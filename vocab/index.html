@@ -185,6 +185,8 @@ h2{font-size:1.45rem;margin:26px 0 12px}
 .reglage label.titre-r{display:block;font-weight:900;margin-bottom:8px}
 .actif{display:flex;gap:10px;align-items:center;font-weight:800;margin:14px 0 2px}
 .actif input{width:22px;height:22px;accent-color:var(--pri)}
+.champ-heure{font:inherit;font-family:var(--titre);font-size:1.5rem;padding:8px 14px;border:var(--b) solid var(--trait);border-radius:14px;background:var(--fond);color:var(--texte);min-height:50px;box-shadow:0 3px 0 var(--ligne)}
+.lien-r{border:0;background:none;padding:0;font:inherit;font-weight:900;color:var(--pri);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .theme{border:var(--b) solid var(--ligne);border-radius:16px;padding:8px 6px 10px;background:var(--surface);display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:900;font-size:.86rem;position:relative;top:0;box-shadow:0 4px 0 var(--ligne);min-height:44px}
 .theme[aria-pressed="true"]{border-color:var(--trait);box-shadow:0 4px 0 var(--trait)}
@@ -2576,7 +2578,7 @@ function aujourdhui() { return jourNum(new Date()) + DECALAGE; }
 function etatNeuf() { return { app: "wordsmith", v: 2, parJour: 5, mots: {}, jours: {}, off: {}, xp: 0, seances: 0, badges: {} }; }
 var etat = Stockage.lire() || etatNeuf();
 var stockageOk = true;
-function enregistrer() { stockageOk = Stockage.ecrire(etat); }
+function enregistrer() { stockageOk = Stockage.ecrire(etat); synchroRappel(); }
 
 var ACTIVES = LISTES.filter(function (l) { return l.dispo; });
 var MOTS = []; ACTIVES.forEach(function (l) { l.mots.forEach(function (m) { m.liste = l.id; MOTS.push(m); }); });
@@ -2919,6 +2921,176 @@ function cheminHTML(fini) {
 }
 
 /* ---------- profil : niveau, stats, badges, thèmes, réglages ---------- */
+/* ---------- rappel quotidien : agenda (fiable), notifications (Android, appli installée), pastille ---------- */
+function reglesRappel() { return etat.rappel || (etat.rappel = { heure: "18:30", notif: false }); }
+var RappelDB = {
+  ouvrir: function () {
+    return new Promise(function (ok, ko) {
+      if (!("indexedDB" in window)) return ko(new Error("pas d'IndexedDB"));
+      var r = indexedDB.open("wordsmith-rappel", 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore("kv"); };
+      r.onsuccess = function () { ok(r.result); };
+      r.onerror = function () { ko(r.error); };
+    });
+  },
+  ecrire: function (v) {
+    return RappelDB.ouvrir().then(function (db) {
+      return new Promise(function (ok) {
+        var tx = db.transaction("kv", "readwrite");
+        tx.objectStore("kv").get("etat").onsuccess = function (e) {
+          var ancien = e.target.result || {};
+          v.notifie = ancien.notifie || 0;           /* jour de la dernière notification, tenu par le service worker */
+          tx.objectStore("kv").put(v, "etat");
+        };
+        tx.oncomplete = function () { db.close(); ok(); };
+        tx.onerror = function () { db.close(); ok(); };
+      });
+    }).catch(function () {});
+  }
+};
+var tSynchro = 0;
+function synchroRappel() {
+  clearTimeout(tSynchro);
+  tSynchro = setTimeout(function () {
+    var r = reglesRappel(), d = aujourdhui();
+    var reste = 0;
+    try { reste = nouveauxDuJour().length + revisionsDuJour().length; } catch (x) {}
+    RappelDB.ecrire({ actif: !!r.notif, heure: r.heure, fini: (etat.jours[d] && etat.jours[d].fini ? d : (etat.jours[d - 1] && etat.jours[d - 1].fini ? d - 1 : DECALAGE)) - DECALAGE, serie: serie(), reste: reste });
+    pastille(reste);
+    planifierLocal();
+  }, 250);
+}
+function pastille(n) {
+  try {
+    if (n > 0 && navigator.setAppBadge) navigator.setAppBadge(n).catch(function () {});
+    else if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function () {});
+  } catch (x) {}
+}
+function minutesDe(h) { var p = (h || "18:30").split(":"); return (+p[0] || 0) * 60 + (+p[1] || 0); }
+function texteRappel() {
+  var s = serie();
+  return s > 0 ? "Ta série de " + pluriel(s, "jour") + " t'attend : une dizaine de minutes pour la garder."
+               : "Tes mots du jour t'attendent : une dizaine de minutes, et la série commence.";
+}
+/* appli ouverte (ou onglet en arrière-plan) : un minuteur suffit */
+var tLocal = 0;
+function planifierLocal() {
+  clearTimeout(tLocal);
+  var r = reglesRappel();
+  if (!r.notif || !("Notification" in window) || Notification.permission !== "granted" || !navigator.serviceWorker) return;
+  var d = aujourdhui();
+  if (etat.jours[d] && etat.jours[d].fini) return;
+  var now = new Date(), ms = (minutesDe(r.heure) - (now.getHours() * 60 + now.getMinutes())) * 6e4 - now.getSeconds() * 1000;
+  if (ms < 0 || ms > 864e5) return;
+  tLocal = setTimeout(function () {
+    var j = aujourdhui();
+    if (etat.jours[j] && etat.jours[j].fini) return;
+    navigator.serviceWorker.ready.then(function (reg) {
+      reg.showNotification("Wordsmith", { body: texteRappel(), icon: "icon-192.png", badge: "icon-192.png", tag: "rappel" });
+    }).catch(function () {});
+  }, ms);
+}
+function debutRappel(heure) {
+  var m = minutesDe(heure), d = new Date(), now = d.getHours() * 60 + d.getMinutes();
+  if (m <= now) d.setDate(d.getDate() + 1);
+  d.setHours(Math.floor(m / 60), m % 60, 0, 0);
+  return d;
+}
+function horo(d) {
+  function z(n) { return (n < 10 ? "0" : "") + n; }
+  return d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + "T" + z(d.getHours()) + z(d.getMinutes()) + "00";
+}
+var TITRE_RAPPEL = "Wordsmith : ta séance du jour";
+function detailRappel() { return "Tes mots nouveaux, puis tes révisions : une dizaine de minutes pour garder ta série. " + new URL("./", location.href).href; }
+function agendaGoogle() {
+  var r = reglesRappel(), a = debutRappel(r.heure), b = new Date(a.getTime() + 15 * 6e4), tz = "";
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (x) {}
+  var u = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(TITRE_RAPPEL) +
+    "&details=" + encodeURIComponent(detailRappel()) + "&dates=" + horo(a) + "/" + horo(b) +
+    (tz ? "&ctz=" + encodeURIComponent(tz) : "") + "&recur=" + encodeURIComponent("RRULE:FREQ=DAILY");
+  r.agenda = true; enregistrer();
+  var w = window.open(u, "_blank");
+  if (w) { try { w.opener = null; } catch (x) {} } else location.href = u;
+}
+function agendaIcs() {
+  var r = reglesRappel(), a = debutRappel(r.heure);
+  function ech(s) { return s.replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,"); }
+  var maintenant = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+  var l = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Wordsmith//Rappel//FR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "BEGIN:VEVENT", "UID:wordsmith-rappel-" + Date.now() + "@wordsmith", "DTSTAMP:" + maintenant, "DTSTART:" + horo(a), "DURATION:PT15M",
+    "RRULE:FREQ=DAILY", "SUMMARY:" + ech(TITRE_RAPPEL), "DESCRIPTION:" + ech(detailRappel()), "URL:" + new URL("./", location.href).href,
+    "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + ech(TITRE_RAPPEL), "TRIGGER:-PT0M", "END:VALARM",
+    "END:VEVENT", "END:VCALENDAR"];
+  var blob = new Blob([l.join("\r\n") + "\r\n"], { type: "text/calendar" });
+  var url = URL.createObjectURL(blob), lien = document.createElement("a");
+  lien.href = url; lien.download = "wordsmith-rappel.ics";
+  document.body.appendChild(lien); lien.click(); lien.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  r.agenda = true; enregistrer();
+}
+function msgRappel(s) { var e = document.getElementById("r-msg"); if (e) e.textContent = s; }
+function activerNotif(box) {
+  var r = reglesRappel();
+  if (!box.checked) {
+    r.notif = false; enregistrer();
+    if (navigator.serviceWorker) navigator.serviceWorker.ready.then(function (reg) { if (reg.periodicSync) reg.periodicSync.unregister("wordsmith-rappel").catch(function () {}); });
+    msgRappel("Notifications coupées.");
+    return;
+  }
+  if (!("Notification" in window) || !navigator.serviceWorker) {
+    box.checked = false;
+    msgRappel("Ce navigateur ne gère pas les notifications : ajoute plutôt le rappel à ton agenda.");
+    return;
+  }
+  Notification.requestPermission().then(function (p) {
+    if (p !== "granted") {
+      box.checked = false;
+      msgRappel("Notifications refusées. Tu peux les autoriser dans les réglages du navigateur, ou passer par l'agenda.");
+      return;
+    }
+    r.notif = true; enregistrer();
+    navigator.serviceWorker.ready.then(function (reg) {
+      reg.showNotification("Wordsmith", { body: "Rappel activé : Blot te fera signe vers " + r.heure + " si ta séance n'est pas faite.", icon: "icon-192.png", badge: "icon-192.png", tag: "rappel" }).catch(function () {});
+      if (!reg.periodicSync) {
+        msgRappel("Notifications autorisées. Ce navigateur ne réveille pas l'appli quand elle est fermée : pour un rappel sûr, ajoute-le aussi à ton agenda.");
+        return;
+      }
+      var essai = function () {
+        return reg.periodicSync.register("wordsmith-rappel", { minInterval: 6 * 3600 * 1000 }).then(function () {
+          msgRappel("C'est réglé. Le téléphone vérifie de temps en temps, appli fermée ; c'est lui qui choisit le moment exact, donc l'agenda reste le plus précis.");
+        });
+      };
+      (navigator.permissions ? navigator.permissions.query({ name: "periodic-background-sync" }) : Promise.resolve({ state: "granted" }))
+        .then(function (st) {
+          if (st.state !== "granted") throw new Error("refus");
+          return essai();
+        })
+        .catch(function () {
+          msgRappel("Notifications autorisées, mais pour qu'elles arrivent appli fermée, installe Wordsmith sur l'écran d'accueil (Chrome, Android). En attendant, l'agenda fait le travail.");
+        });
+    });
+  });
+}
+function rappelHTML() {
+  var r = reglesRappel(), notifOk = "Notification" in window;
+  return '<h2 id="rappel">Rappel quotidien</h2><div class="carte reglage rappel">' +
+    '<label class="titre-r" for="r-heure">Heure du rappel</label>' +
+    '<input type="time" id="r-heure" class="champ-heure" value="' + esc(r.heure) + '">' +
+    '<p class="petit muted" style="margin:10px 0 0">Le plus sûr : un rappel dans ton agenda, qui sonne chaque jour à cette heure.</p>' +
+    '<div class="actions"><button class="btn sec" id="r-google">Ajouter à Google Agenda</button><button class="btn sec" id="r-ics">Autre agenda (iPhone…)</button></div>' +
+    (notifOk ? '<label class="actif"><input type="checkbox" id="r-notif"' + (r.notif && Notification.permission === "granted" ? ' checked' : '') + '> Notifications de l\'appli</label>' : '') +
+    '<p class="petit muted" id="r-msg" style="margin:8px 0 0" aria-live="polite">' + (notifOk ? 'Sur Android, l\'appli installée peut aussi te prévenir si la séance du jour n\'est pas faite.' : '') + '</p></div>';
+}
+function brancherRappel() {
+  var h = document.getElementById("r-heure");
+  if (!h) return;
+  h.onchange = function () { if (/^\d\d:\d\d$/.test(h.value)) { reglesRappel().heure = h.value; enregistrer(); msgRappel("Heure enregistrée : " + h.value + ". Si tu l'as déjà mis dans ton agenda, change-la là-bas aussi."); } };
+  document.getElementById("r-google").onclick = agendaGoogle;
+  document.getElementById("r-ics").onclick = agendaIcs;
+  var n = document.getElementById("r-notif");
+  if (n) n.onchange = function () { activerNotif(n); };
+}
+
 function rendreProgres() {
   var xp = etat.xp || 0, n = niveau(xp), bas = seuil(n), haut = seuil(n + 1);
   var compte = [0, 0, 0, 0, 0, 0];
@@ -2959,6 +3131,7 @@ function rendreProgres() {
     [3, 5, 8].map(function (k) { return '<button data-par="' + k + '" aria-pressed="' + (etat.parJour === k) + '">' + k + '</button>'; }).join("") +
     '</div><p class="petit muted" style="margin:8px 0 0">' + MOTS.length + ' mots en tout : à 5 par jour, de quoi tenir ' + Math.round(MOTS.length / 5 / 30) + ' mois. Compte 10 à 15 minutes par jour.</p>' +
     '<label class="actif"><input type="checkbox" id="son"' + (etat.son === false ? '' : ' checked') + '> Sons et vibrations</label></div>' +
+    rappelHTML() +
     '<details class="carte aide" style="margin-top:14px"><summary><h2>Comment ça marche</h2></summary><ol class="methode">' +
     '<li><b>Découvrir</b> : la définition en anglais, les mots qui vont avec, deux exemples, le piège. Le français reste caché.</li>' +
     '<li><b>Comprendre</b> : retrouver le bon sens du mot dans une phrase.</li>' +
@@ -2975,6 +3148,7 @@ function rendreProgres() {
   document.querySelectorAll("[data-par]").forEach(function (b) {
     b.onclick = function () { etat.parJour = +b.getAttribute("data-par"); enregistrer(); rendreProgres(); rendreJour(); };
   });
+  brancherRappel();
   document.getElementById("son").onchange = function () { etat.son = this.checked; enregistrer(); if (this.checked) son("ok"); };
   document.querySelectorAll("[data-theme-choix]").forEach(function (b) {
     b.onclick = function () {
@@ -3346,11 +3520,14 @@ function bilan() {
     '<div class="jauge"><i id="g-jauge" style="width:' + depart + '%"></i></div>' +
     (badges.length ? '<div class="nouv-badges">' + badges.map(function (b) { return badgeHTML(b, true, true); }).join("") + '</div>' : '') +
     (S.rates.length ? '<div class="carte revient"><b>Ils reviendront demain :</b> ' + S.rates.map(esc).join(", ") + '</div>' : '') +
+    (!dejaFini && !(etat.rappel && (etat.rappel.agenda || etat.rappel.notif)) ? '<div class="carte revient">Pour ne pas casser ta série : <button class="lien-r" id="b-rappel">règle un rappel quotidien</button>.</div>' : '') +
     '</div><div class="pied"><button class="btn large safran" id="b-fin">Continuer</button></div>';
   compter(document.getElementById("g-xp"), 0, S.xp, 1100);
   setTimeout(function () { var g = document.getElementById("g-jauge"); if (g) g.style.width = Math.round((etat.xp - bas) / (haut - bas) * 100) + "%"; }, 350);
   son("fin"); confettis(80);
   document.getElementById("b-fin").onclick = function () { quitter(); };
+  var br = document.getElementById("b-rappel");
+  if (br) br.onclick = function () { quitter(); montrer("progres"); setTimeout(function () { var c = document.getElementById("rappel"); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); }, 120); };
   document.getElementById("b-fin").focus({ preventScroll: true });
   if (nApres > nAvant) setTimeout(function () { montrerNiveau(nApres, acc); }, 1500);
   else if (badges.length) setTimeout(function () { son("badge"); }, 1300);
@@ -3389,6 +3566,7 @@ document.addEventListener("keydown", function (e) {
 
 appliquerTheme();
 rendreTout();
+synchroRappel();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
 </script>
 </body>
