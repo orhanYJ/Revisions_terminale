@@ -185,6 +185,12 @@ h2{font-size:1.45rem;margin:26px 0 12px}
 .reglage label.titre-r{display:block;font-weight:900;margin-bottom:8px}
 .actif{display:flex;gap:10px;align-items:center;font-weight:800;margin:14px 0 2px}
 .actif input{width:22px;height:22px;accent-color:var(--pri)}
+.carte.libre{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.carte.libre>svg{width:40px;height:40px;flex:none}
+.libre .l-txt{flex:1;min-width:160px}
+.libre .l-txt b{display:block;font-family:var(--titre);font-size:1.2rem;font-weight:400}
+.libre .l-txt span{display:block;color:var(--texte2);font-size:.92rem;line-height:1.35}
+.libre .btn{flex:none}
 .champ-heure{font:inherit;font-family:var(--titre);font-size:1.5rem;padding:8px 14px;border:var(--b) solid var(--trait);border-radius:14px;background:var(--fond);color:var(--texte);min-height:50px;box-shadow:0 3px 0 var(--ligne)}
 .lien-r{border:0;background:none;padding:0;font:inherit;font-weight:900;color:var(--pri);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -2325,7 +2331,7 @@ var LISTES = [
 {"s":"Elderly people often feel ___ by staff who speak to them like children.","a":"patronised","fr":"Les personnes âgées se sentent souvent traitées avec condescendance par un personnel qui leur parle comme à des enfants."}],"ecris":"une phrase sur une remarque condescendante","formes":["patronise","patronises","patronised","patronising","patronisingly"]},
 {"id":"e-fickle","w":"fickle","pos":"adjective","ipa":"/ˈfɪkl/","reg":"courant","fr":"inconstant, versatile, changeant","def":"Often changing your opinions, feelings or loyalties, so that people cannot rely on you.","col":["fickle fans","the fickle public","fickle friends","fickle fortune"],"ex":["My cat is [[fickle]]: one day she loves a food, the next day she refuses it.","Public opinion is [[fickle]], and a popular leader can be rejected within months."],"piege":"Négatif : <b>manque de constance</b> dans les sentiments ou la loyauté. Synonyme formel : <i>capricious</i>. Expression : <i>the fickle finger of fate</i> (les caprices du destin).","fam":"fickleness (n.)","trous":[{"s":"Pop stars know that fans are ___ and quickly move on to the next idol.","a":"fickle","fr":"Les pop stars savent que les fans sont versatiles et passent vite à l'idole suivante."},
 {"s":"The ___ of the electorate makes long-term planning difficult for governments.","a":"fickleness","fr":"L'inconstance de l'électorat rend la planification à long terme difficile pour les gouvernements."}],"ecris":"une phrase sur une personne ou un public inconstant","formes":["fickle","fickleness"]}]/*fin*/ },
-{ id: "juste", titre: "Le mot juste", sous: "Moins courants, plus précis, toujours utiles : le terme exact à la place d'une formule vague.", dispo: true, mots: /*mots:juste*/[]/*fin*/ },
+{ id: "juste", titre: "Le mot juste", sous: "Moins courants, plus précis, toujours utiles : le terme exact à la place d'une formule vague.", dispo: false, mots: /*mots:juste*/[]/*fin*/ },
 { id: "argu", titre: "Argumenter et nuancer", sous: "Les mots de l'essay, du DBQ et de l'oral : évaluer, relier, nuancer.", dispo: true, mots: [
 { id: "assess", w: "assess", pos: "verb", ipa: "/əˈses/", reg: "formel",
   fr: "évaluer, juger (en pesant le pour et le contre)",
@@ -2879,9 +2885,11 @@ function rendreJour() {
     (nv.length || rv.length ? '<button class="btn large" data-go>C\'est parti !</button>'
       : (fini ? '<div class="fait">✓ Reviens demain pour continuer ta série.</div>' : (!restants ? '<div class="fait">Tous les mots ont été vus : continue les révisions chaque jour.</div>' : ''))) +
     (!stockageOk ? '<div class="alerte" role="status">Ce navigateur refuse l\'enregistrement (navigation privée ?) : ta progression sera perdue à la fermeture.</div>' : '') +
-    '</div>' + cheminHTML(fini);
+    '</div>' + (vusLibres().length >= 4 ? '<div class="carte libre">' + ic("cible") + '<div class="l-txt"><b>Entraînement libre</b><span>Quelques minutes devant toi ? Revois 10 mots déjà vus, sans toucher à ta séance du jour.</span></div><button class="btn sec" data-libre>Réviser</button></div>' : '') +
+    cheminHTML(fini);
   document.getElementById("v-jour").innerHTML = h;
   document.querySelectorAll("#v-jour [data-go]").forEach(function (b) { b.onclick = demarrer; });
+  document.querySelectorAll("#v-jour [data-libre]").forEach(function (b) { b.onclick = demarrerLibre; });
   var b = document.querySelector("#v-jour .heros .blot");
   if (b) b.onclick = function () { animerBlot(b, "saute"); son("ok"); var bu = document.querySelector("#v-jour .bulle"); if (bu) bu.textContent = messageBlot(nv, rv, fini); };
   majBarre();
@@ -3294,6 +3302,39 @@ function demarrer() {
   history.pushState({ seance: 1 }, "");
   etape();
 }
+/* ---------- entraînement libre : des mots déjà vus, hors calendrier ----------
+   Les boîtes ne bougent pas ; un mot raté revient seulement dès le lendemain.
+   Les mots déjà prévus aujourd'hui sont laissés à la séance du jour. */
+var LIBRE_N = 10;
+function vusLibres() { return MOTS.filter(function (m) { var s = etat.mots[m.id]; return s && (s.ok + s.ko) > 0; }); }
+function fileLibre() {
+  var d = aujourdhui(), fini = !!(etat.jours[d] && etat.jours[d].fini);
+  var vus = vusLibres();
+  var pool = fini ? vus : vus.filter(function (m) { return suivi(m.id).due > d; });
+  if (pool.length < 4) pool = vus;
+  var choisis = pool.map(function (m) {
+    var s = suivi(m.id);
+    return { m: m, p: (6 - s.b) * 1.2 + Math.max(0, s.ko * 2 - s.ok) + Math.random() * 4 };
+  }).sort(function (a, b) { return b.p - a.p; }).slice(0, LIBRE_N).map(function (x) { return x.m; });
+  return melange(choisis).map(function (m) {
+    var t = suivi(m.id).b <= 1 && Math.random() < 0.5 ? "sens" : (Math.random() < 0.3 ? "sens" : "trou");
+    return { id: m.id, type: t, k: Math.floor(Math.random() * m.trous.length), nouveau: false };
+  });
+}
+function seanceLibre() {
+  return { libre: true, decouvrir: [], i: 0, phase: "exo", file: fileLibre(), finNouveaux: 0, j: 0, reprises: {}, bons: 0, total: 0, rates: [], transition: false,
+           xp: 0, combo: 0, comboMax: 0, xpAvant: etat.xp || 0 };
+}
+function demarrerLibre() {
+  S = seanceLibre();
+  if (!S.file.length) { S = null; return; }
+  majCombo();
+  seanceEl.classList.add("on");
+  document.body.classList.add("sans-ia");
+  document.body.style.overflow = "hidden";
+  history.pushState({ seance: 1 }, "");
+  etape();
+}
 function progres() {
   var fait = (S.phase === "decouvrir" ? S.i : S.decouvrir.length + S.j);
   var tot = S.decouvrir.length + S.file.length;
@@ -3331,7 +3372,7 @@ function etape() {
 function entete(it, nom) {
   var dansNv = S.j < S.finNouveaux;
   var pos = dansNv ? (S.j + 1) + ' / ' + S.finNouveaux : (S.j - S.finNouveaux + 1) + ' / ' + (S.file.length - S.finNouveaux);
-  return '<div class="etape">' + (it.reprise ? "Encore une fois" : (dansNv ? "Mots du jour" : "Révisions")) + ' · ' + nom + ' · ' + pos + '</div>';
+  return '<div class="etape">' + (it.reprise ? "Encore une fois" : S.libre ? "Entraînement libre" : (dansNv ? "Mots du jour" : "Révisions")) + ' · ' + nom + ' · ' + pos + '</div>';
 }
 
 var BRAVO = ["Exact !", "Bien vu !", "Parfait !", "Nickel !", "Yes!", "Spot on!", "Bravo !", "Well done!"];
@@ -3475,12 +3516,16 @@ function gainXP(it) { return it.reprise ? 3 : it.type === "sens" ? 5 : it.type =
 function noter(it, bon) {
   var m = PAR_ID[it.id], d = aujourdhui();
   var s = etat.mots[it.id] || { b: 0, due: 0, ok: 0, ko: 0 };
-  var j = etat.jours[d] || (etat.jours[d] = { nv: 0, rv: 0 });
+  var j = S.libre ? null : (etat.jours[d] || (etat.jours[d] = { nv: 0, rv: 0 }));
   S.total++;
-  if (bon) { S.bons++; S.combo++; S.comboMax = Math.max(S.comboMax, S.combo); var g = gainXP(it); S.xp += g; etat.xp = (etat.xp || 0) + g; }
+  if (bon) { S.bons++; S.combo++; S.comboMax = Math.max(S.comboMax, S.combo); var g = S.libre ? (it.reprise ? 1 : it.type === "sens" ? 2 : 3) : gainXP(it); S.xp += g; etat.xp = (etat.xp || 0) + g; }
   else S.combo = 0;
   majCombo();
-  var compte = !it.reprise && !(it.nouveau && it.type === "sens");
+  var compte = !S.libre && !it.reprise && !(it.nouveau && it.type === "sens");
+  if (S.libre && !bon && !it.reprise) {       /* entraînement libre : la boîte reste, le mot revient demain */
+    s.due = Math.min(s.due || d + 1, d + 1);
+    if (S.rates.indexOf(m.w) < 0) S.rates.push(m.w);
+  }
   if (compte) {
     if (it.nouveau) { j.nv++; etat.tour = (etat.tour || 0) + 1; } else j.rv++;
     if (bon) { s.ok++; s.b = Math.min(5, s.b + 1); s.due = d + INTERVALLES[s.b]; }
@@ -3497,7 +3542,28 @@ function noter(it, bon) {
 }
 function suivant() { S.j++; etape(); }
 
+function bilanLibre() {
+  var nAvant = niveau(S.xpAvant), nApres = niveau(etat.xp);
+  enregistrer();
+  document.getElementById("s-prog").style.width = "100%";
+  var taux = S.total ? Math.round(S.bons / S.total * 100) : 100;
+  var acc = ACCESSOIRES.filter(function (a) { return a.niv > nAvant && a.niv <= nApres; })[0];
+  corps.innerHTML = '<div class="bilan">' + blot("joie", 130, "fete") +
+    '<h1>Entraînement terminé</h1><p class="muted" style="margin:0">Tes boîtes de révision n\'ont pas bougé : ta séance du jour reste la même.</p>' +
+    '<div class="gains"><div class="gain g1"><span>XP GAGNÉS</span><b>' + ic("goutte") + '<span id="g-xp" style="all:unset">0</span></b></div>' +
+    '<div class="gain g2"><span>RÉUSSITE</span><b>' + taux + ' %</b></div>' +
+    '<div class="gain g3"><span>MEILLEURE SÉRIE</span><b>' + ic("feu") + S.comboMax + '</b></div></div>' +
+    (S.rates.length ? '<div class="carte revient"><b>À revoir dès demain :</b> ' + S.rates.map(esc).join(", ") + '</div>' : '') +
+    '</div><div class="pied"><div class="ligne-btn"><button class="btn sec" id="b-encore">Encore 10 mots</button><button class="btn safran" id="b-fin">Terminer</button></div></div>';
+  compter(document.getElementById("g-xp"), 0, S.xp, 900);
+  son("fin"); if (taux >= 80) confettis(40);
+  document.getElementById("b-fin").onclick = function () { quitter(); };
+  document.getElementById("b-encore").onclick = function () { S = seanceLibre(); majCombo(); etape(); };
+  document.getElementById("b-fin").focus({ preventScroll: true });
+  if (nApres > nAvant) setTimeout(function () { montrerNiveau(nApres, acc); }, 1200);
+}
 function bilan() {
+  if (S.libre) return bilanLibre();
   var d = aujourdhui();
   var dejaFini = etat.jours[d] && etat.jours[d].fini;
   (etat.jours[d] || (etat.jours[d] = { nv: 0, rv: 0 })).fini = true;
