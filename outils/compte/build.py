@@ -14,8 +14,9 @@ import hashlib, os, re
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(os.path.dirname(ICI))
-# Wordsmith et tous les sites qui ont « Par cœur »
-SITES = ["vocab", "pc", "dnl", "svt", "philo", "acl-ecrit", "acl-lughnasa", "acl-bricklane", "acl-oral", "acl-oral-1984", "acl-oral-butler"]
+# Wordsmith, tous les sites qui ont « Par cœur », et l'appli à part « Par cœur »
+SITES = ["vocab", "pc", "dnl", "svt", "philo", "acl-ecrit", "acl-lughnasa", "acl-bricklane", "acl-oral", "acl-oral-1984", "acl-oral-butler",
+         "par-coeur"]   # l'appli à part « Par cœur » (outils/par-coeur/appli.py)
 
 
 def lire(p):

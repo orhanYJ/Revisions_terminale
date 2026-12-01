@@ -12,13 +12,26 @@
    Progression : localStorage, clé « par-coeur », COMMUNE à tous les sites (même origine) :
    un seul niveau, une seule série, et chaque site voit les cartes dues des autres.
    Exception à la règle « pas de localStorage » du projet, comme Pouls.
-   Mouvement : coupé si l'appareil demande moins d'animations. */
+   Mouvement : coupé si l'appareil demande moins d'animations.
+
+   Deux modes, un seul moteur :
+   - dans un site (APPLI = null) : bouton d'en-tête, calque, cartes du seul site SITE ;
+   - dans l'appli à part par-coeur/ (APPLI = { sources: [{site, url, nom}], … }) : page pleine, cartes de
+     plusieurs sites chargées à la demande (une source par site), identifiants préfixés par le site de chaque
+     carte, mascotte de la matière de chaque carte (MASCOTTES). Le code propre à l'appli (accueil, dose du jour)
+     est inséré à la place du repère APPLI-CODE par outils/par-coeur/appli.py ; les sites ne l'ont pas. */
 (function () {
   "use strict";
   if (window.__parCoeur) return;
   window.__parCoeur = true;
 
   /*CONFIG*/
+  if (typeof APPLI === "undefined") var APPLI = null;   /* ancien bloc CONFIG sans APPLI : mode site */
+  if (typeof MASCOTTES === "undefined") var MASCOTTES = null;
+  /* sources des cartes : le site lui-même, ou (appli) chaque site, chargé seulement quand il sert */
+  var SOURCES = APPLI ? APPLI.sources : [{ site: SITE, url: DONNEES, nom: NOM }];
+  var MASC = MASCOTTES || {};
+  if (!APPLI) MASC[SITE] = MASCOTTE;
 
   /* ============================================================
      PROGRESSION
@@ -70,31 +83,48 @@
   /* ============================================================
      CARTES DU SITE
      ============================================================ */
-  var D = null, UNITES = [], CARTES = [], CARTE = {};
+  var DATA = {}, UNITES = [], CARTES = [], CARTE = {};
   function h36(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  /* toutes les cartes chargées, dans l'ordre des sources ; identifiant = site de la carte + empreinte de sa clé */
   function preparer() {
-    UNITES = D.unites; CARTES = []; CARTE = {};
-    UNITES.forEach(function (u, ui) {
-      u.n = ui;
-      u.paquets.forEach(function (p, pi) {
-        p.u = u; p.n = pi;
-        p.cartes.forEach(function (k) {
-          k.id = SITE + ":" + h36(k.k);
-          k.p = p; k.u = u;
-          if (!CARTE[k.id]) { CARTE[k.id] = k; CARTES.push(k); }
+    UNITES = []; CARTES = []; CARTE = {};
+    SOURCES.forEach(function (src) {
+      var D = DATA[src.site];
+      if (!D) return;
+      D.unites.forEach(function (u) {
+        u.n = UNITES.length; u.site = src.site; UNITES.push(u);
+        u.paquets.forEach(function (p, pi) {
+          p.u = u; p.n = pi;
+          p.cartes.forEach(function (k) {
+            k.id = src.site + ":" + h36(k.k);
+            k.p = p; k.u = u; k.site = src.site;
+            if (!CARTE[k.id]) { CARTE[k.id] = k; CARTES.push(k); }
+          });
         });
       });
     });
   }
-  function charger(fin) {
-    if (D) return fin();
-    var s = document.createElement("script");
-    s.src = DONNEES;
-    s.onload = function () { D = window.PAR_COEUR_DATA && window.PAR_COEUR_DATA[SITE]; if (!D) return erreur(); preparer(); styleSite(); fin(); };
-    s.onerror = erreur;
-    document.head.appendChild(s);
-    function erreur() { ecran.innerHTML = '<div class="vide"><p>Les cartes n\'ont pas pu être chargées. Vérifie la connexion, puis réessaie.</p><button class="btn" data-a="fermer">Fermer</button></div>'; }
+  /* charge les cartes des sites demandés (tous ceux de SOURCES par défaut), puis fin() ; ko() si l'un échoue */
+  function chargerSites(sites, fin, ko) {
+    var manque = SOURCES.filter(function (s) { return sites.indexOf(s.site) >= 0 && !DATA[s.site]; }), reste = manque.length, rate = false;
+    if (!reste) return fin();
+    manque.forEach(function (src) {
+      var s = document.createElement("script");
+      s.src = src.url;
+      s.onload = function () {
+        var D = window.PAR_COEUR_DATA && window.PAR_COEUR_DATA[src.site];
+        if (!D) return erreur();
+        DATA[src.site] = D; styleSite(D);
+        if (--reste === 0 && !rate) { preparer(); fin(); }
+      };
+      s.onerror = erreur;
+      document.head.appendChild(s);
+    });
+    function erreur() { if (rate) return; rate = true; (ko || erreurChargement)(); }
   }
+  function erreurChargement() { ecran.innerHTML = '<div class="vide"><p>Les cartes n\'ont pas pu être chargées. Vérifie la connexion, puis réessaie.</p><button class="btn" data-a="fermer">' + (APPLI ? "Revenir" : "Fermer") + '</button></div>'; }
+  function charger(fin) { chargerSites(SOURCES.map(function (s) { return s.site; }), fin); }
+  function siteDe(id) { return String(id).split(":")[0]; }
   function vues(liste) { return liste.filter(function (k) { return etat.cartes[k.id]; }); }
   function acquises(liste) { return liste.filter(function (k) { var s = etat.cartes[k.id]; return s && s.b >= MAITRISE; }); }
   function cartesU(u) { var t = []; u.paquets.forEach(function (p) { t = t.concat(p.cartes); }); return t; }
@@ -148,8 +178,10 @@
       '<g class="b-fete b-crayon"><path d="M98 22 l14 -14 l6 6 l-14 14z" fill="#f2c14e" stroke="var(--trait)" stroke-width="2" stroke-linejoin="round"/><path d="M98 22 l-3 9 l9 -3z" fill="#f6e3c0" stroke="var(--trait)" stroke-width="2" stroke-linejoin="round"/></g>' +
       '</g><g class="b-zzz"><text x="96" y="30">z</text><text x="104" y="19">z</text><text x="111" y="10">z</text></g></svg>';
   var NOM_MASCOTTE = (MASCOTTE && MASCOTTE.nom) || "Bristol";
-  function bristol(humeur, taille, extra) {
-    return '<div class="bristol ' + (humeur || "") + ' ' + (extra || "") + '" style="width:' + (taille || 96) + 'px">' + ((MASCOTTE && MASCOTTE.svg) || SVG_BRISTOL) + '</div>';
+  /* site : mascotte de la matière de ce site (appli : celle de la carte en cours) ; sinon celle du site, ou Bristol */
+  function bristol(humeur, taille, extra, site) {
+    var m = (site && MASC[site]) || MASCOTTE;
+    return '<div class="bristol ' + (humeur || "") + ' ' + (extra || "") + '"' + (site && APPLI ? ' data-s="' + esc(site) + '"' : '') + ' style="width:' + (taille || 96) + 'px">' + ((m && m.svg) || SVG_BRISTOL) + '</div>';
   }
   function animer(el, c) { if (!el) return; el.classList.remove("saute", "secoue", "fete"); void el.offsetWidth; el.classList.add(c); }
 
@@ -226,9 +258,9 @@
     voile.addEventListener("click", clic);
     voile.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); retour(); } });
   }
-  function styleSite() {
-    if (D.css && !racine.querySelector("style.site")) {
-      var s = document.createElement("style"); s.className = "site"; s.textContent = D.css; racine.insertBefore(s, voile);
+  function styleSite(D) {   /* règles CSS du site utiles au rendu de ses cartes (fractions de PC…), une fois par site */
+    if (D.css && !D.__style) {
+      var s = document.createElement("style"); s.className = "site"; s.textContent = D.css; racine.insertBefore(s, voile); D.__style = true;
     }
   }
   function annonce(t) { var a = voile.querySelector(".annonce"); a.textContent = ""; setTimeout(function () { a.textContent = t; }, 30); }
@@ -236,12 +268,13 @@
   function ouvrir(uniteId) {
     construire();
     etat = lire();
-    etat.sites[SITE] = { nom: NOM, url: location.pathname };
+    if (!APPLI) etat.sites[SITE] = { nom: NOM, url: location.pathname };
     if (ouvert) return;
     ouvert = true;
     dernierFocus = document.activeElement;
     document.documentElement.style.overflow = "hidden";
     voile.classList.add("on");
+    if (APPLI) { voile.classList.add("page"); return APPLI_DEBUT(); }   /* appli : page pleine, jamais fermée */
     if (!reduit) { voile.classList.remove("entre"); void voile.offsetWidth; voile.classList.add("entre"); }
     history.pushState({ parCoeur: 1 }, "");
     ecran.innerHTML = '<div class="vide">' + bristol("", 90, "flotte") + '<p>Chargement des cartes…</p></div>';
@@ -253,7 +286,7 @@
     });
   }
   function fermer(parHistorique) {
-    if (!ouvert) return;
+    if (!ouvert || APPLI) return;
     if (S) S = null;
     ouvert = false;
     voile.classList.remove("on", "seance");
@@ -262,7 +295,7 @@
     if (!parHistorique) history.back();
     if (dernierFocus && dernierFocus.focus) try { dernierFocus.focus({ preventScroll: true }); } catch (x) {}
   }
-  function retour() { if (S) quitterSeance(); else fermer(); }
+  function retour() { if (S) quitterSeance(); else if (!APPLI) fermer(); }
   var attente = null;   /* action à lancer une fois revenu à l'accueil de l'appli (bouton « Paquet suivant »…) */
   function puis(f) { attente = f; history.back(); }
   window.addEventListener("popstate", function () {
@@ -271,7 +304,7 @@
       S = null; voile.classList.remove("seance");
       var f = attente; attente = null;
       if (f) f(); else accueil();
-    } else fermer(true);
+    } else if (!APPLI) fermer(true);
   });
 
   /* ============================================================
@@ -365,7 +398,7 @@
     if (!b || b.tagName === "INPUT") return;
     var a = b.getAttribute("data-a");
     if (b.tagName === "A") return;
-    if (a === "fermer") return fermer();
+    if (a === "fermer") return APPLI ? accueil() : fermer();
     if (a === "quitter") return quitterSeance();
     if (a === "reviser") return demarrer("revision");
     if (a === "libre") return demarrer("libre");
@@ -387,15 +420,45 @@
      étapes : decouvre, qcm, rappel
      ============================================================ */
   function nouvelleS(type, etapes, extra) {
-    var s = { type: type, etapes: etapes, j: 0, reprises: {}, bons: 0, total: 0, rates: [], xp: 0, combo: 0, comboMax: 0, xpAvant: etat.xp };
+    var s = { type: type, etapes: etapes, j: 0, reprises: {}, bons: 0, total: 0, rates: [], xp: 0, combo: 0, comboMax: 0, xpAvant: etat.xp,
+              tm: Date.now(), duree: 0, parSite: {} };
     for (var k in (extra || {})) s[k] = extra[k];
     return s;
+  }
+  /* temps réellement passé : chaque réponse ajoute le temps écoulé depuis la précédente (plafonné à 2 min 30,
+     page cachée exclue) au total de la séance et à celui du jour ; il affine aussi la durée moyenne de chaque
+     type d'exercice (etat.durees, en secondes), qui sert à remplir la dose du jour de l'appli */
+  function chrono(type) {
+    if (!S) return;
+    var t = Date.now(), dt = Math.min(t - S.tm, 150000), d = aujourdhui();
+    S.tm = t;
+    if (dt <= 0) return;
+    S.duree += dt;
+    etat.temps = etat.temps || {};
+    etat.temps[d] = Math.round((etat.temps[d] || 0) + dt / 1000);
+    if (type && dt >= 2000 && dt < 150000) {   /* une réponse en moins de 2 s ne dit rien de la durée d'un exercice */
+      etat.durees = etat.durees || {};
+      var m = etat.durees[type];
+      etat.durees[type] = Math.round(typeof m === "number" ? m * .8 + dt / 1000 * .2 : dt / 1000);
+    }
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (!S) return;
+    if (document.hidden) { chrono(); S.cache = true; } else if (S.cache) { S.tm = Date.now(); S.cache = false; }
+  });
+  /* activité par matière (site) : dernier jour, et bilan de la séance */
+  function activite(site, bon, neuve) {
+    var d = aujourdhui();
+    etat.derniers = etat.derniers || {};
+    etat.derniers[site] = d;
+    var p = S.parSite[site] = S.parSite[site] || { bons: 0, total: 0, neuves: 0 };
+    if (neuve) p.neuves++; else { p.total++; if (bon) p.bons++; }
   }
   function distracteurs(k, n) {
     var rt = sansBalises(k.r), vus = {}; vus[rt] = 1;
     var memeU = [], autres = [];
     melange(CARTES).forEach(function (c) {
-      if (c === k || c.g !== k.g) return;
+      if (c === k || c.g !== k.g || c.site !== k.site) return;
       var t = sansBalises(c.r); if (vus[t]) return; vus[t] = 1;
       (c.u === k.u ? memeU : autres).push(c);
     });
@@ -407,17 +470,20 @@
   function court(h, n) { var t = sansBalises(h); return t.length <= (n || 110) ? t : ""; }
   /* exercices sur plusieurs cartes : remettre des dates dans l'ordre, relier deux colonnes */
   function exosGroupe(liste, reserve) {
-    var et = [], vusD = {};
+    /* les cartes d'un exercice viennent toutes du même site (l'appli mêle plusieurs matières) */
+    var et = [], vusD = {}, datees = liste.filter(function (k) { return typeof k.date === "number"; });
+    var sd = datees.length ? pick(datees).site : null;
     var dat = melange(liste.concat(melange(reserve || []))).filter(function (k) {
-      if (typeof k.date !== "number" || vusD[k.date]) return false; vusD[k.date] = 1; return true;
+      if (typeof k.date !== "number" || k.site !== sd || vusD[k.date]) return false; vusD[k.date] = 1; return true;
     });
-    if (dat.length >= 4 && liste.some(function (k) { return typeof k.date === "number"; })) et.push({ k: "ordre", ids: dat.slice(0, Math.min(5, dat.length)).map(function (k) { return k.id; }) });
+    if (dat.length >= 4 && datees.length) et.push({ k: "ordre", ids: dat.slice(0, Math.min(5, dat.length)).map(function (k) { return k.id; }) });
     var parG = {};
+    function cg(k) { return k.site + "|" + k.g; }
     liste.concat(reserve || []).forEach(function (k) {
       if (!k.g || !(k.qc || court(k.q)) || !(k.rc || court(k.r))) return;
-      var t = k.rc || court(k.r); (parG[k.g] = parG[k.g] || {})[t] = parG[k.g][t] || k;
+      var t = k.rc || court(k.r), g = cg(k); (parG[g] = parG[g] || {})[t] = parG[g][t] || k;
     });
-    var gs = Object.keys(parG).filter(function (g) { return Object.keys(parG[g]).length >= 4 && liste.some(function (k) { return k.g === g; }); });
+    var gs = Object.keys(parG).filter(function (g) { return Object.keys(parG[g]).length >= 4 && liste.some(function (k) { return cg(k) === g; }); });
     if (gs.length) {
       var g = pick(gs), cand = Object.keys(parG[g]).map(function (t) { return parG[g][t]; });
       var dans = melange(cand.filter(function (k) { return liste.indexOf(k) >= 0; })), hors = melange(cand.filter(function (k) { return liste.indexOf(k) < 0; }));
@@ -426,33 +492,41 @@
     return et;
   }
   function inserer(et, extra) { extra.forEach(function (e) { et.splice(Math.floor(et.length / 2 + Math.random() * (et.length / 2 + 1)), 0, e); }); return et; }
+  /* étapes d'un paquet de cartes nouvelles : découverte, QCM, relier, de tête, ordre (mode « apprendre ») */
+  function etapesApprendre(p) {
+    var et = [], neuves = p.cartes.filter(function (k) { return !etat.cartes[k.id]; });
+    neuves.forEach(function (k) { et.push({ k: "decouvre", id: k.id }); });
+    melange(neuves.filter(peutQCM)).forEach(function (k) { et.push({ k: "qcm", id: k.id, mode: "apprendre" }); });
+    var gr = exosGroupe(neuves, vues(cartesU(p.u)));
+    gr.filter(function (e) { return e.k === "relier"; }).forEach(function (e) { et.push(e); });
+    melange(neuves).forEach(function (k) { et.push({ k: principal(k), id: k.id, neuve: true, mode: "apprendre" }); });
+    gr.filter(function (e) { return e.k === "ordre"; }).forEach(function (e) { et.push(e); });
+    return et;
+  }
+  /* une étape par carte déjà vue (QCM en boîte 1, de tête ensuite) ; mode = revision, libre ou repasse */
+  function etapeRevue(k, mode) {
+    var s = etat.cartes[k.id], b = s ? s.b : 1;
+    if ((b <= 1 || (mode !== "revision" && Math.random() < .4)) && peutQCM(k)) return { k: "qcm", id: k.id, mode: mode };
+    if (k.inv && b >= 2 && !k.cit && !k.pts && Math.random() < .35) return { k: "rappel", id: k.id, inv: true, mode: mode };
+    return { k: principal(k), id: k.id, mode: mode };
+  }
   function demarrer(type, p) {
     var et = [];
-    if (type === "apprendre") {
-      var neuves = p.cartes.filter(function (k) { return !etat.cartes[k.id]; });
-      neuves.forEach(function (k) { et.push({ k: "decouvre", id: k.id }); });
-      melange(neuves.filter(peutQCM)).forEach(function (k) { et.push({ k: "qcm", id: k.id }); });
-      var gr = exosGroupe(neuves, vues(cartesU(p.u)));
-      gr.filter(function (e) { return e.k === "relier"; }).forEach(function (e) { et.push(e); });
-      melange(neuves).forEach(function (k) { et.push({ k: principal(k), id: k.id, neuve: true }); });
-      gr.filter(function (e) { return e.k === "ordre"; }).forEach(function (e) { et.push(e); });
-      S = nouvelleS(type, et, { p: p });
-    } else {
+    if (type === "apprendre") et = etapesApprendre(p);
+    else {
       var liste;
       if (type === "revision") liste = dues().sort(function (a, b) { return etat.cartes[a.id].due - etat.cartes[b.id].due; }).slice(0, PAQUET_REV);
       else if (type === "repasse") liste = p.cartes.slice();
       else liste = vues(CARTES).map(function (k) { var s = etat.cartes[k.id]; return { k: k, p: (7 - s.b) * 1.2 + Math.max(0, s.ko * 2 - s.ok) + Math.random() * 4 }; })
         .sort(function (a, b) { return b.p - a.p; }).slice(0, LIBRE_N).map(function (x) { return x.k; });
       if (!liste.length) return;
-      melange(liste).forEach(function (k) {
-        var s = etat.cartes[k.id], b = s ? s.b : 1;
-        if ((b <= 1 || (type !== "revision" && Math.random() < .4)) && peutQCM(k)) et.push({ k: "qcm", id: k.id });
-        else if (k.inv && b >= 2 && !k.cit && !k.pts && Math.random() < .35) et.push({ k: "rappel", id: k.id, inv: true });
-        else et.push({ k: principal(k), id: k.id });
-      });
+      melange(liste).forEach(function (k) { et.push(etapeRevue(k, type)); });
       inserer(et, exosGroupe(liste, vues(CARTES)));
-      S = nouvelleS(type, et, { p: p });
     }
+    lancer(type, et, { p: p });
+  }
+  function lancer(type, et, extra) {
+    S = nouvelleS(type, et, extra);
     voile.classList.add("seance");
     history.pushState({ parCoeur: 2 }, "");
     majBarre(true);
@@ -469,10 +543,11 @@
     ecran.scrollTop = 0;
     if (S.j >= S.etapes.length) return bilan();
     var it = S.etapes[S.j];
+    S.site = siteDe(it.id || it.ids[0]);
     ({ decouvre: etDecouvre, qcm: etQCM, rappel: etRappel, trous: etTrous, points: etPoints, ordre: etOrdre, relier: etRelier })[it.k](it);
   }
   function suivant() { S.j++; etape(); }
-  function nomS() { return { apprendre: "Nouvelles cartes", revision: "Révisions", libre: "Entraînement libre", repasse: "Revoir le paquet" }[S.type]; }
+  function nomS() { return { apprendre: "Nouvelles cartes", revision: "Révisions", libre: "Entraînement libre", repasse: "Revoir le paquet", dose: "Dose du jour" }[S.type]; }
   function compte(k) {
     var n = 0, i = 0;
     S.etapes.forEach(function (e, j) { if (e.k === k) { n++; if (j <= S.j) i++; } });
@@ -493,7 +568,7 @@
       '<div class="r">' + k.r + '</div>' + (k.pts ? '<ul class="pts">' + k.pts.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul>' : '') +
       (k.x ? '<div class="x">' + k.x + '</div>' : '') + frHTML(k) + '</div>' +
       '<p class="astuce">Lis la carte, redis-la dans ta tête. Tu vas la retrouver juste après.</p>' + pied(bouton("cont", "J'ai lu"));
-    surClic("cont", function () { S.xp += 1; etat.xp += 1; suivant(); });
+    surClic("cont", function () { S.xp += 1; etat.xp += 1; chrono("decouvre"); activite(k.site, true, true); suivant(); });
   }
 
   function etQCM(it) {
@@ -567,7 +642,7 @@
       rep.forEach(function (w) { deja[normMot(w)] = 1; });
       var autres = [];
       melange(CARTES).some(function (c) {
-        if (!c.cit || c === k) return false;
+        if (!c.cit || c === k || c.site !== k.site) return false;
         decouper(c.cit).forEach(function (t) { if (t.mot.length >= 4 && !deja[normMot(t.mot)] && autres.length < 3) { deja[normMot(t.mot)] = 1; autres.push(t.mot); } });
         return autres.length >= 3;
       });
@@ -639,9 +714,10 @@
   }
 
   /* exercices sur plusieurs cartes : les boîtes ne bougent pas, ils rapportent de l'XP */
-  function noterGroupe(bon, base) {
+  function noterGroupe(bon, base, type) {
     var d = aujourdhui();
     S.total++; etat.jours[d] = (etat.jours[d] || 0) + 1;
+    chrono(type); activite(S.site, bon);
     var g = 0;
     if (bon) { S.bons++; S.combo++; S.comboMax = Math.max(S.comboMax, S.combo); g = S.type === "libre" || S.type === "repasse" ? Math.ceil(base / 3) : base; }
     else S.combo = 0;
@@ -651,7 +727,7 @@
     return g;
   }
   function finGroupe(bon, titreOk, titreKo, corps) {
-    var g = noterGroupe(bon, 8);
+    var g = noterGroupe(bon, 8, S.etapes[S.j].k);
     $("retour").innerHTML = retourHTML(bon ? "ok" : "ko", bon ? titreOk : titreKo, corps || "");
     colorer(); reagir(bon);
     $("btns").innerHTML = bouton("cont", "Continuer");
@@ -718,13 +794,15 @@
   function noter(it, bon, base) {
     var d = aujourdhui(), s = etat.cartes[it.id] || { b: 0, due: 0, ok: 0, ko: 0 };
     S.total++; etat.jours[d] = (etat.jours[d] || 0) + 1;
-    var g = 0, libre = S.type === "libre" || S.type === "repasse";
+    /* mode de la carte : celui de la séance, ou (dose du jour de l'appli) celui de l'étape : apprendre / revision */
+    var mode = it.mode || S.type, g = 0, libre = mode === "libre" || mode === "repasse";
+    chrono(it.k); activite(siteDe(it.id), bon);
     if (bon) { S.bons++; S.combo++; S.comboMax = Math.max(S.comboMax, S.combo); g = libre || it.reprise ? Math.ceil(base / 3) : base; }
     else S.combo = 0;
     majCombo();
     if (!it.reprise) {
       if (libre) { if (!bon && s.b) s.due = Math.min(s.due, d + 1); }
-      else if (S.type === "apprendre") { if (!s.b) { s.b = 1; s.due = d + 1; } }
+      else if (mode === "apprendre") { if (!s.b) { s.b = 1; s.due = d + 1; } }
       else if (bon) { s.b = Math.min(6, s.b + 1); s.due = d + INTERVALLES[s.b]; }
       else { s.b = 1; s.due = d + 1; }
       if (bon) s.ok++; else s.ko++;
@@ -742,7 +820,7 @@
   }
   var BRAVO = ["Exact !", "Bien vu !", "Parfait !", "Nickel !", "Bravo !", "Impeccable !"];
   function retourHTML(c, t, corps) {
-    return '<div class="retour ' + c + '" role="status"><div class="r-tete">' + bristol(c === "ok" ? "joie" : "triste", 44, "mini") + '<b>' + t + '</b></div>' + (corps || "") + '</div>';
+    return '<div class="retour ' + c + '" role="status"><div class="r-tete">' + bristol(c === "ok" ? "joie" : "triste", 44, "mini", S && S.site) + '<b>' + t + '</b></div>' + (corps || "") + '</div>';
   }
   function reagir(bon) { animer(ecran.querySelector(".retour .bristol"), bon ? "saute" : "secoue"); son(bon ? "ok" : "ko"); vibre(bon ? 12 : [30, 40, 30]); }
   function colorer() { var p = $("pied"), r = ecran.querySelector(".retour"); if (p && r) p.className = "pied " + (r.classList.contains("ok") ? "ok" : "ko"); }
@@ -754,8 +832,12 @@
   }
 
   function bilan() {
-    var bonus = { apprendre: 20, revision: 10, libre: 0, repasse: 0 }[S.type], titreB = "Séance terminée !", sous = "", suite = "";
-    if (S.type === "apprendre") {
+    var bonus = { apprendre: 20, revision: 10, libre: 0, repasse: 0, dose: 20 }[S.type], titreB = "Séance terminée !", sous = "", suite = "";
+    chrono();
+    if (S.type === "dose") {   /* appli : titre selon la dose du jour */
+      var tt = APPLI_TITRE(S); titreB = tt[0]; sous = tt[1];
+      suite = '<button class="btn large" id="b-dose">Encore 5 minutes</button>';
+    } else if (S.type === "apprendre") {
       titreB = "Paquet appris !";
       sous = "Ces cartes reviendront demain, puis de plus en plus espacées.";
       var nx = prochainPaquet();
@@ -776,12 +858,13 @@
     var pr = barre.querySelector(".prog i"); if (pr) pr.style.width = "100%";
     var taux = S.total ? Math.round(S.bons / S.total * 100) : 100;
     var depart = nAp > nAv ? 0 : Math.max(0, Math.round((S.xpAvant - bas) / (haut - bas) * 100));
-    ecran.innerHTML = '<div class="bilan">' + bristol("joie", 130, "fete") + '<h1>' + titreB + '</h1><p class="muted">' + esc(sous) + '</p>' +
+    if (APPLI) { var plus = -1; Object.keys(S.parSite).forEach(function (s) { var x = S.parSite[s].total + S.parSite[s].neuves; if (x > plus) { plus = x; S.site = s; } }); }
+    ecran.innerHTML = '<div class="bilan">' + bristol("joie", 130, "fete", S.site) + '<h1>' + titreB + '</h1><p class="muted">' + esc(sous) + '</p>' +
       '<div class="gains"><div class="gain g1"><span>XP GAGNÉS</span><b>' + IC.eclair + '<span id="g-xp">0</span></b></div>' +
       '<div class="gain g2"><span>RÉUSSITE</span><b>' + taux + ' %</b></div>' +
       '<div class="gain g3"><span>MEILLEURE SÉRIE</span><b>' + IC.feu + S.comboMax + '</b></div></div>' +
       '<div class="niv-l"><b>Niveau ' + nAp + ' · ' + esc(titre(nAp)) + '</b><span>' + (etat.xp - bas) + ' / ' + (haut - bas) + ' XP</span></div>' +
-      '<div class="jauge"><i id="g-jauge" style="width:' + depart + '%"></i></div>' +
+      '<div class="jauge"><i id="g-jauge" style="width:' + depart + '%"></i></div>' + (APPLI ? APPLI_BILAN(S) : '') +
       (S.rates.length ? '<div class="carte revient"><b>À revoir bientôt :</b><ul>' + S.rates.slice(0, 8).map(function (k) { return '<li>' + k.q + '</li>'; }).join("") + '</ul></div>' : '') +
       '</div>' + pied(suite + '<button class="btn large acc" id="b-fin">Terminer</button>');
     compter($("g-xp"), 0, S.xp, 1100);
@@ -792,12 +875,13 @@
     if ((b = $("b-suite"))) b.onclick = function () { var x = S.suite; puis(function () { demarrer("apprendre", x); }); };
     if ((b = $("b-encore"))) b.onclick = function () { puis(function () { demarrer("revision"); }); };
     if ((b = $("b-libre"))) b.onclick = function () { puis(function () { demarrer("libre"); }); };
+    if ((b = $("b-dose"))) b.onclick = function () { puis(function () { APPLI_ENCORE(); }); };
     if (nAp > nAv) setTimeout(function () { montrerNiveau(nAp); }, 1400);
   }
   function montrerNiveau(n) {
     var o = document.createElement("div");
     o.className = "niveau-up"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Niveau supérieur");
-    o.innerHTML = '<div class="nu-carte">' + bristol("joie", 130, "fete") + '<div class="etape">Niveau supérieur !</div><div class="nu-n">' + n + '</div><p class="nu-t">' + esc(titre(n)) + '</p><button class="btn large acc">Continuer</button></div>';
+    o.innerHTML = '<div class="nu-carte">' + bristol("joie", 130, "fete", S && S.site) + '<div class="etape">Niveau supérieur !</div><div class="nu-n">' + n + '</div><p class="nu-t">' + esc(titre(n)) + '</p><button class="btn large acc">Continuer</button></div>';
     voile.appendChild(o);
     son("niveau"); confettis(110); vibre([20, 60, 20]);
     var b = o.querySelector("button"); b.focus(); b.onclick = function () { o.remove(); };
@@ -824,8 +908,13 @@
         majBouton();
         if (ouvert && !S) accueil();
       },
-      regles: { items: ["cartes"], jours: ["jours"], compteurs: ["xp", "seances"], union: ["sites"] }
+      regles: { items: ["cartes"], jours: ["jours", "temps", "derniers"], compteurs: ["xp", "seances"], union: ["sites"] }
     });
+    if (APPLI) {   /* appli à part : pas de bouton ni de liens, la page est l'appli */
+      window.addEventListener("storage", function (e) { if (e.key === CLE && ouvert && !S) { etat = lire(); accueil(); } });
+      document.addEventListener("visibilitychange", function () { if (!document.hidden && ouvert && !S) { etat = lire(); accueil(); } });
+      return ouvrir();
+    }
     var css = document.createElement("style");
     css.id = "par-coeur-hote";
     css.textContent = ".pq-ouvrir{position:relative}.pq-ouvrir svg{width:1.15em;height:1.15em;flex:none}" +
@@ -912,6 +1001,8 @@
     etoile: svg('<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 17l-5.2 2.6 1-5.8-4.3-4.1 5.9-.9z" fill="currentColor"/>'),
     eclair: svg('<path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor" stroke="none"/>')
   };
+
+  /*APPLI-CODE*/
 
   /*CSS*/
 

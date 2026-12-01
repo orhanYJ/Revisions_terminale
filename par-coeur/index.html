@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Par cœur — Révisions Terminale</title>
+<meta name="description" content="Apprendre par cœur, toutes matières réunies : une dose de 10 à 30 minutes par jour, les cartes à revoir d'abord, puis des cartes nouvelles, avec les matières conseillées selon ta progression.">
+<meta name="theme-color" content="#F4F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111019" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Par cœur">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="polices/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/figtree-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* affichage choisi (Auto, Clair, Sombre), appliqué avant l'affichage : pas de flash */
+(function () {
+  try { var e = JSON.parse(localStorage.getItem("par-coeur") || "{}"); if (e && (e.theme === "clair" || e.theme === "sombre")) document.documentElement.setAttribute("data-theme", e.theme); } catch (x) {}
+})();
+</script>
+<style>
+@font-face{font-family:"PQ Titre";src:url(polices/bricolage-grotesque-latin-600-normal.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"PQ Titre";src:url(polices/bricolage-grotesque-latin-800-normal.woff2) format("woff2");font-weight:800 900;font-display:swap}
+@font-face{font-family:"PQ Texte";src:url(polices/figtree-latin-400-normal.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"PQ Texte";src:url(polices/figtree-latin-400-italic.woff2) format("woff2");font-weight:400 600;font-style:italic;font-display:swap}
+@font-face{font-family:"PQ Texte";src:url(polices/figtree-latin-600-normal.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"PQ Texte";src:url(polices/figtree-latin-800-normal.woff2) format("woff2");font-weight:800 900;font-display:swap}
+/* polices des cartes des matières (formules de physique-chimie…), servies par leur site */
+@font-face{font-family:"PC Formules";font-style:normal;font-weight:400 700;font-display:swap;src:url(../pc/serie/fonts/stixtwotext-400-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"PC Formules";font-style:normal;font-weight:400 700;font-display:swap;src:url(../pc/serie/fonts/stixtwotext-400-greek.woff2) format("woff2");unicode-range:U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF}
+@font-face{font-family:"PC Formules";font-style:italic;font-weight:400 700;font-display:swap;src:url(../pc/serie/fonts/stixtwotext-400-it-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"PC Formules";font-style:italic;font-weight:400 700;font-display:swap;src:url(../pc/serie/fonts/stixtwotext-400-it-greek.woff2) format("woff2");unicode-range:U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF}
+/* jetons de couleur de l'appli, repris par le calque (Shadow DOM) : clair, sombre, ou choix de l'élève */
+:root{
+  --ap-fond:#F4F2F7;--ap-carte:#FFFFFF;--ap-encre:#1C1A2E;--ap-encre2:#5D5970;--ap-ligne:#E2DEEA;
+  --ap-acc:#C2255C;--ap-acc-fonce:#9C1446;--ap-sur-acc:#FFFFFF;--ap-vert:#1E8653;--ap-sur-vert:#FFFFFF;--ap-rouge:#C8323F;--ap-doux:#FBE8EF;
+  --ap-ombre:0 1px 2px rgba(28,26,46,.05),0 6px 18px -10px rgba(28,26,46,.22);--ap-ombre2:0 2px 4px rgba(28,26,46,.04),0 18px 40px -20px rgba(28,26,46,.35);
+  --ap-ombre-c:rgba(28,26,46,.35);--ap-medaille:#FBFAFD;--ap-logo-a:#F3B6CB;--ap-aurore-o:1;--ap-orange-fonce:#A33E00;--ap-prusse:#1F3B73;--ap-m-pct:100%;
+  color-scheme:light
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="clair"]){
+  --ap-fond:#111019;--ap-carte:#1B1A26;--ap-encre:#F2EFF8;--ap-encre2:#AAA5BE;--ap-ligne:#2E2C3D;
+  --ap-acc:#FF6FA3;--ap-acc-fonce:#FF9DC1;--ap-sur-acc:#2B0716;--ap-vert:#52D292;--ap-sur-vert:#0B2117;--ap-rouge:#FF7C7C;--ap-doux:#33192A;
+  --ap-ombre:0 1px 0 rgba(255,255,255,.03),0 8px 22px -12px rgba(0,0,0,.7);--ap-ombre2:0 1px 0 rgba(255,255,255,.04),0 20px 44px -18px rgba(0,0,0,.8);
+  --ap-ombre-c:rgba(0,0,0,.6);--ap-medaille:#E9E6F2;--ap-logo-a:#6B2A45;--ap-aurore-o:.5;--ap-orange-fonce:#FF9A5C;--ap-prusse:#9DB8F0;--ap-m-pct:72%;
+  color-scheme:dark
+}}
+:root[data-theme="sombre"]{
+  --ap-fond:#111019;--ap-carte:#1B1A26;--ap-encre:#F2EFF8;--ap-encre2:#AAA5BE;--ap-ligne:#2E2C3D;
+  --ap-acc:#FF6FA3;--ap-acc-fonce:#FF9DC1;--ap-sur-acc:#2B0716;--ap-vert:#52D292;--ap-sur-vert:#0B2117;--ap-rouge:#FF7C7C;--ap-doux:#33192A;
+  --ap-ombre:0 1px 0 rgba(255,255,255,.03),0 8px 22px -12px rgba(0,0,0,.7);--ap-ombre2:0 1px 0 rgba(255,255,255,.04),0 20px 44px -18px rgba(0,0,0,.8);
+  --ap-ombre-c:rgba(0,0,0,.6);--ap-medaille:#E9E6F2;--ap-logo-a:#6B2A45;--ap-aurore-o:.5;--ap-orange-fonce:#FF9A5C;--ap-prusse:#9DB8F0;--ap-m-pct:72%;
+  color-scheme:dark
+}
+html,body{margin:0;background:var(--ap-fond);color:var(--ap-encre);font-family:"PQ Texte",system-ui,sans-serif}
+.attente-page{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px 16px;font-weight:600;color:var(--ap-encre2)}
+.attente-page b{display:block;font-family:"PQ Titre",system-ui,sans-serif;font-size:2rem;color:var(--ap-encre);margin-bottom:6px}
+</style>
+<!-- compte:debut — connexion et synchronisation (../commun/compte/ ; outils/compte/build.py) ; à conserver lors des mises à jour -->
+<script src="../commun/compte/compte.js?v=3fbfdd52"></script>
+<!-- compte:fin -->
+<!-- par-coeur:debut — appli « Par cœur » (par-coeur.js ; outils/par-coeur/appli.py) ; à conserver lors des mises à jour -->
+<script src="par-coeur.js?v=fd0f8691" defer></script>
+<!-- par-coeur:fin -->
+</head>
+<body>
+<main class="attente-page"><div><b>Par cœur</b>Chargement…<noscript><p>Cette appli a besoin de JavaScript.</p></noscript></div></main>
+</body>
+</html>

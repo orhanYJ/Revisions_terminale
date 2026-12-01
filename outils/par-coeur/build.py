@@ -115,6 +115,8 @@ def construire(site):
     css = re.sub(r"\n\s*", "\n", css).strip()
     assert moteur.count("/*CONFIG*/") == 1 and moteur.count("/*CSS*/") == 1
     moteur = moteur.replace("/*CONFIG*/", config, 1).replace("/*CSS*/", "var CSS = " + js(css) + ";", 1)
+    assert moteur.count("/*APPLI-CODE*/") == 1
+    moteur = moteur.replace("/*APPLI-CODE*/", "/* (code de l'appli à part par-coeur/ : absent des sites) */", 1)
     v_js = empreinte(moteur)
     change = ecrire(os.path.join(dossier, "par-coeur-data.js"), data)
     change |= ecrire(os.path.join(dossier, "par-coeur.js"), moteur)

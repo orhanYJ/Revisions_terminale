@@ -1,13 +1,13 @@
 // Service worker — L'Index raisonné (PWA)
 // Stratégie : réseau d'abord pour la page (HTML), cache d'abord pour les assets.
-const CACHE = "philo-v70";
+const CACHE = "philo-v72";
 const CORE = [/* compte */ '../commun/compte/compte.js?v=3fbfdd52', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, 
   "./",
   "./index.html",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png"
-, /* par-coeur */ './par-coeur.js?v=14b775be', './par-coeur-data.js?v=42847815'];
+, /* par-coeur */ './par-coeur.js?v=bef77c6f', './par-coeur-data.js?v=42847815'];
 
 // Installation : pré-cache des ressources de base.
 self.addEventListener("install", function (event) {
