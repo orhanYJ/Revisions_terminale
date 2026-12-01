@@ -1,5 +1,5 @@
-var CACHE = "vocab-v10";
-var ASSETS = [/* compte */ '../commun/compte/compte.js?v=5d229910', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, "./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "assistant.js?v=10", "polices/lilita-one.woff2", "polices/nunito-600.woff2", "polices/nunito-800.woff2", "polices/nunito-900.woff2", "polices/fraunces-600.woff2", "polices/fraunces-700.woff2", "polices/fraunces-600-italic.woff2"];
+var CACHE = "vocab-v11";
+var ASSETS = [/* compte */ '../commun/compte/compte.js?v=b6107d17', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, "./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "assistant.js?v=10", "polices/lilita-one.woff2", "polices/nunito-600.woff2", "polices/nunito-800.woff2", "polices/nunito-900.woff2", "polices/fraunces-600.woff2", "polices/fraunces-700.woff2", "polices/fraunces-600-italic.woff2"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(

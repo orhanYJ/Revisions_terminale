@@ -284,7 +284,8 @@
         '<span class="pastille niv" title="' + esc(titre(n)) + ' · ' + (etat.xp - bas) + ' / ' + (haut - bas) + ' XP">Niv. ' + n + '</span></div>';
   }
   function message(nd, pro) {
-    var h = new Date().getHours(), salut = h < 12 ? "Bonjour !" : h < 18 ? "Salut !" : "Bonsoir !";
+    var h = new Date().getHours(), pr = window.Compte && Compte.profil() ? Compte.profil().nom : "";
+    var salut = (h < 12 ? "Bonjour" : h < 18 ? "Salut" : "Bonsoir") + (pr ? " " + pr : "") + " !";
     if (!vues(CARTES).length) return salut + " Je suis Bristol. Ici, on apprend par cœur ce qu'il faut savoir sans réfléchir le jour du bac. Commence par le premier paquet : quelques cartes, cinq minutes.";
     if (nd) return salut + " " + pluriel(nd, "carte t'attend", "cartes t'attendent") + " aujourd'hui. Les revoir maintenant, c'est ce qui les fait rester.";
     if (pro) return salut + " Rien à revoir pour l'instant. Un paquet de plus ?";
