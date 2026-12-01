@@ -1,0 +1,250 @@
+/* Par cœur — identité « Atlas » de l'histoire-géographie (DNL).
+   Dérivée de l'habillage « Atlas de révision » du site : parchemin quadrillé de méridiens, bleu de Prusse,
+   filets or, rouge sceau, Cormorant Garamond pour les titres et Inter pour le texte.
+   Les cartes sont des feuilles d'atlas (double filet d'encadrement, repères de graticule aux coins), le contexte
+   est un tampon d'archives, le parcours est un itinéraire en pointillé jalonné de médaillons, la progression
+   une barre d'échelle, l'ordre chronologique une frise. Aucune ombre pleine, aucun contour épais.
+   Mascotte : Caret, tortue caret à carapace-globe. */
+
+:host{--or:var(--gold,#B8924F);--or-clair:#D9B56E;--or-fonce:var(--gold-2,#8E6F37);--prusse:var(--slate,#17233F);--prusse2:var(--slate-2,#22325A);
+  --filet:color-mix(in srgb,var(--encre) 22%,transparent);--ombre-papier:0 1px 0 rgba(255,255,255,.65) inset,0 10px 22px -16px rgba(23,35,63,.55)}
+
+/* le calque : parchemin quadrillé, vignettage doux */
+.voile{background-color:var(--fond2);color:var(--encre);font-size:16px;
+  background-image:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(110,90,50,.10) 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><path d='M0 60H120M60 0V120' stroke='%23B8924F' stroke-opacity='.13' stroke-width='.8'/><path d='M0 0H120M0 120H120M0 0V120M120 0V120' stroke='%23B8924F' stroke-opacity='.07' stroke-width='.8'/><circle cx='60' cy='60' r='1.2' fill='%23B8924F' fill-opacity='.22'/></svg>");
+  background-size:auto,120px 120px}
+:focus-visible{outline:2px solid var(--or-fonce);outline-offset:2px}
+
+/* barre du haut : le dos de l'atlas */
+.barre{background:var(--prusse);color:#F2ECDE;border-bottom:1px solid var(--or);gap:10px;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.05),transparent 60%),repeating-linear-gradient(90deg,transparent 0 118px,rgba(184,146,79,.10) 118px 119px);
+  box-shadow:0 1px 0 rgba(184,146,79,.35),0 3px 0 -1px var(--prusse),0 4px 0 -1px rgba(184,146,79,.45)}
+.rond{width:38px;height:38px;border:1px solid var(--or);background:transparent;color:#F2ECDE;box-shadow:inset 0 0 0 3px var(--prusse),inset 0 0 0 4px rgba(184,146,79,.45)}
+.rond:active{transform:scale(.94);box-shadow:inset 0 0 0 3px var(--prusse),inset 0 0 0 4px rgba(184,146,79,.45)}
+.rond svg{width:17px;height:17px}
+.b-titre b{font-family:var(--f-titre);font-size:1.35rem;font-weight:700;letter-spacing:.01em;font-variant:small-caps;line-height:1}
+.b-titre span{color:var(--or-clair);font-size:.76rem;letter-spacing:.02em;margin-top:2px}
+.pastille{border:1px solid rgba(184,146,79,.7);border-radius:3px;background:rgba(184,146,79,.10);color:#F2ECDE;font-weight:600;font-size:.8rem;padding:3px 8px;font-variant-numeric:lining-nums}
+.pastille svg{color:var(--or-clair)}
+.pastille.niv{background:var(--or);color:var(--prusse);border-color:var(--or)}
+/* barre d'échelle (progression de la séance) */
+.prog{height:9px;border:1px solid rgba(242,236,222,.75);border-radius:0;background:repeating-linear-gradient(90deg,rgba(242,236,222,.22) 0 10%,transparent 10% 20%)}
+.prog i{border-radius:0;background:repeating-linear-gradient(90deg,var(--or-clair) 0 10px,#F2ECDE 10px 20px)}
+.combo{color:var(--or-clair);font-family:var(--f-titre);font-size:1.15rem}
+
+/* boutons : étiquettes de cartographe, coins vifs, filet intérieur */
+.btn{border:1px solid color-mix(in srgb,var(--encre) 45%,transparent);border-radius:4px;background:var(--fond);color:var(--encre);
+  font-weight:600;font-size:.98rem;letter-spacing:.01em;box-shadow:var(--ombre-papier)}
+.btn:active:not(:disabled){transform:translateY(1px);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 4px 10px -8px rgba(23,35,63,.6)}
+.btn.acc{background:var(--prusse);color:#F6F1E4;border-color:var(--prusse);
+  box-shadow:inset 0 0 0 2px var(--prusse),inset 0 0 0 3px rgba(217,181,110,.7),0 10px 20px -12px rgba(23,35,63,.8)}
+.btn.acc:active:not(:disabled){box-shadow:inset 0 0 0 2px var(--prusse),inset 0 0 0 3px rgba(217,181,110,.7)}
+.btn.ok{background:var(--vert);color:#F6F1E4;border-color:var(--vert);box-shadow:inset 0 0 0 2px var(--vert),inset 0 0 0 3px rgba(242,236,222,.45)}
+.btn.ko{background:var(--fond);color:var(--rouge);border-color:var(--rouge)}
+.btn.petit{min-height:40px;box-shadow:none}
+.btn.grand{min-height:62px;padding:10px 14px;gap:12px}
+.btn.grand svg{width:22px;height:22px;padding:8px;box-sizing:content-box;border-radius:50%;border:1px solid currentColor;opacity:.95}
+.btn.grand.acc svg{border-color:var(--or-clair);color:var(--or-clair)}
+.btn.grand small{font-weight:500;letter-spacing:0}
+
+/* accueil : la mascotte et son cartouche */
+.tete{align-items:center;margin-bottom:20px}
+.bulle{border:1px solid var(--or-fonce);border-radius:2px;background:var(--fond);box-shadow:var(--ombre-papier);outline:1px solid color-mix(in srgb,var(--or) 55%,transparent);outline-offset:3px;
+  font-weight:500;font-size:.94rem;margin:6px 4px 6px 8px;padding:12px 14px}
+.bulle::before{left:-8px;bottom:22px;width:13px;height:13px;border-left:1px solid var(--or-fonce);border-bottom:1px solid var(--or-fonce);background:var(--fond)}
+.ailleurs b{font-family:var(--f-titre);font-size:1.05rem;font-weight:700;color:var(--encre)}
+.ailleurs a{border:1px solid var(--trait);border-radius:3px;font-weight:600;background:var(--fond)}
+.stats{gap:0;border-top:1px solid var(--encre);border-bottom:1px solid var(--encre);margin-top:20px;padding:2px 0;
+  background:linear-gradient(var(--encre),var(--encre)) 0 3px/100% 1px no-repeat,linear-gradient(var(--encre),var(--encre)) 0 calc(100% - 3px)/100% 1px no-repeat}
+.stats div{border:0;border-radius:0;background:none;box-shadow:none;padding:12px 4px}
+.stats div+div{border-left:1px solid var(--filet)}
+.stats b{font-family:var(--f-titre);font-size:1.9rem;font-weight:700;font-variant-numeric:lining-nums;color:var(--prusse)}
+.stats span{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--encre2)}
+.sec{display:flex;align-items:center;gap:10px;font-family:var(--f-titre);font-weight:700;font-size:1.5rem;font-variant:small-caps;letter-spacing:.02em;color:var(--prusse)}
+.sec::before{content:"";flex:none;width:9px;height:9px;border:1px solid var(--or);transform:rotate(45deg);background:color-mix(in srgb,var(--or) 30%,transparent)}
+.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--or),transparent)}
+
+/* parcours : feuilles d'atlas, itinéraire pointillé, médaillons */
+.unite{position:relative;border:1px solid var(--trait);border-radius:3px;background:var(--fond);box-shadow:var(--ombre-papier)}
+.unite::before{content:"";position:absolute;inset:4px;border:1px solid color-mix(in srgb,var(--or) 38%,transparent);pointer-events:none}
+.u-tete{position:relative;padding:14px 16px}
+.u-t b{font-family:var(--f-titre);font-size:1.22rem;font-weight:700;line-height:1.15}
+.u-t small{font-weight:500;font-size:.78rem}
+.u-jauge{width:58px;height:7px;border:1px solid var(--encre);border-radius:0;background:repeating-linear-gradient(90deg,var(--fond) 0 20%,color-mix(in srgb,var(--encre) 10%,var(--fond)) 20% 40%)}
+.u-jauge i{background:color-mix(in srgb,var(--or) 55%,var(--fond))}
+.u-jauge i.a{background:var(--prusse)}
+.chev{color:var(--or-fonce)}
+.noeuds{position:relative;padding:4px 16px 18px}
+.noeuds::before{content:"";position:absolute;left:41px;top:14px;bottom:30px;border-left:2px dotted color-mix(in srgb,var(--or-fonce) 70%,transparent)}
+.noeuds li{transform:none;margin:8px 0;gap:14px}
+.noeud{position:relative;width:52px;height:52px;border:1px solid var(--encre);background:var(--fond);color:var(--prusse);
+  box-shadow:inset 0 0 0 3px var(--fond),inset 0 0 0 4px var(--or),0 6px 12px -8px rgba(23,35,63,.6);font-family:var(--f-titre);font-size:1.35rem;font-weight:700;font-variant-numeric:lining-nums}
+.noeud:active{transform:scale(.95);box-shadow:inset 0 0 0 3px var(--fond),inset 0 0 0 4px var(--or)}
+.noeud svg{width:22px;height:22px}
+.noeud.fait{background:color-mix(in srgb,var(--vert) 16%,var(--fond));color:var(--vert);box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--vert) 16%,var(--fond)),inset 0 0 0 4px var(--vert)}
+.noeud.acq{background:var(--or);color:var(--prusse);border-color:var(--or-fonce);box-shadow:inset 0 0 0 3px var(--or),inset 0 0 0 4px var(--prusse)}
+.noeud.prochain{background:var(--prusse);color:#F6F1E4;border-color:var(--prusse);box-shadow:inset 0 0 0 3px var(--prusse),inset 0 0 0 4px var(--or-clair),0 0 0 4px color-mix(in srgb,var(--or) 25%,transparent)}
+.n-t{font-weight:600;font-size:.88rem}
+.n-t small{font-weight:500;font-size:.76rem}
+
+/* profil */
+.profil{position:relative;border:1px solid var(--trait);border-radius:3px;background:var(--fond);box-shadow:var(--ombre-papier)}
+.profil::before{content:"";position:absolute;inset:4px;border:1px solid color-mix(in srgb,var(--or) 38%,transparent);pointer-events:none}
+.profil>*{position:relative}
+.p-niv b{font-family:var(--f-titre);font-size:1.15rem}
+.jauge{height:9px;border:1px solid var(--encre);border-radius:0;background:repeating-linear-gradient(90deg,var(--fond) 0 10%,color-mix(in srgb,var(--encre) 9%,var(--fond)) 10% 20%)}
+.jauge i{background:var(--prusse)}
+.ligne{font-weight:600}
+.ligne input{accent-color:var(--prusse)}
+details summary{font-weight:600;color:var(--prusse)}
+.compte-pq{border-top:1px solid var(--filet)}
+.cpt-avatar{border:1px solid var(--or);background:var(--prusse);color:var(--or-clair)}
+.cpt-champ input{border:1px solid var(--trait);border-radius:3px}
+.cpt-btn{border:1px solid color-mix(in srgb,var(--encre) 45%,transparent);border-radius:4px;font-weight:600;box-shadow:var(--ombre-papier)}
+.cpt-btn:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.cpt-lien{color:var(--prusse)}
+
+/* séance : la carte est une feuille d'atlas, le contexte un tampon d'archives */
+.etape{display:flex;align-items:center;gap:8px;font-size:.7rem;font-weight:600;letter-spacing:.14em;color:var(--encre2)}
+.etape::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--trait),transparent)}
+.carte{position:relative;border:1px solid color-mix(in srgb,var(--encre) 55%,transparent);border-radius:2px;padding:20px 18px 18px;
+  background-color:var(--fond);
+  background-image:linear-gradient(var(--or),var(--or)),linear-gradient(var(--or),var(--or)),linear-gradient(var(--or),var(--or)),linear-gradient(var(--or),var(--or)),
+    linear-gradient(var(--or),var(--or)),linear-gradient(var(--or),var(--or)),linear-gradient(var(--or),var(--or)),linear-gradient(var(--or),var(--or));
+  background-size:12px 1px,1px 12px,12px 1px,1px 12px,12px 1px,1px 12px,12px 1px,1px 12px;
+  background-position:7px 7px,7px 7px,calc(100% - 7px) 7px,calc(100% - 7px) 7px,7px calc(100% - 7px),7px calc(100% - 7px),calc(100% - 7px) calc(100% - 7px),calc(100% - 7px) calc(100% - 7px);
+  background-repeat:no-repeat;
+  box-shadow:inset 0 0 0 4px var(--fond),inset 0 0 0 5px color-mix(in srgb,var(--or) 45%,transparent),0 14px 26px -18px rgba(23,35,63,.65)}
+.ctx{display:inline-block;margin:0 0 12px;padding:3px 9px 2px;border:1.5px solid var(--acc-fonce);border-radius:3px;color:var(--acc-fonce);
+  font-size:.66rem;font-weight:700;letter-spacing:.12em;transform:rotate(-1.5deg);transform-origin:0 50%;
+  box-shadow:inset 0 0 0 2px var(--fond),inset 0 0 0 2.6px color-mix(in srgb,var(--acc-fonce) 55%,transparent);background:color-mix(in srgb,var(--acc-fonce) 4%,var(--fond))}
+.q{font-family:var(--f-titre);font-size:1.42rem;line-height:1.24;font-weight:700;color:var(--encre)}
+.flash.inv .q{font-family:var(--f-texte);font-size:1.02rem;line-height:1.5;font-weight:500}
+.qq{font-family:var(--f-titre);font-style:italic;font-size:1.08rem;font-weight:600;color:var(--encre2)}
+.r{font-size:1.02rem;line-height:1.5}
+.flash .r,.decouvre .r{margin-top:14px;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--or-fonce) 70%,transparent)}
+.decouvre .r{font-weight:500}
+.x{color:var(--encre2);font-size:.9rem}
+.x p{margin:6px 0 0}
+.x i{color:var(--prusse)}
+.x ul,.r ul,.fr ul{margin:6px 0 0;padding-left:1.1em}
+.x-pli summary,.fr-pli summary{font-size:.84rem;font-weight:600;color:var(--prusse);letter-spacing:.02em}
+.fr-pli .fr{padding:8px 10px;border-left:2px solid var(--or);background:color-mix(in srgb,var(--or) 7%,var(--fond));color:var(--encre);font-size:.9rem}
+.astuce{font-style:italic;font-family:var(--f-titre);font-size:1rem;font-weight:500}
+
+/* QCM : légendes de carte, lettres en médaillon */
+.opt{border:1px solid var(--trait);border-radius:3px;background:var(--fond);box-shadow:var(--ombre-papier);min-height:54px;font-size:.95rem;line-height:1.4;align-items:flex-start}
+.opt:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.opt .lettre{width:28px;height:28px;margin-top:1px;border:1px solid var(--encre);border-radius:50%;font-family:var(--f-titre);font-size:1rem;font-weight:700;box-shadow:inset 0 0 0 2px var(--fond),inset 0 0 0 3px var(--or)}
+.opt.bien{background:color-mix(in srgb,var(--vert) 12%,var(--fond));border-color:var(--vert)}
+.opt.bien .lettre{box-shadow:none}
+.opt.faux{background:color-mix(in srgb,var(--rouge) 9%,var(--fond));border-color:var(--rouge)}
+.opt.faux .lettre{box-shadow:none}
+
+/* pied de séance : bandeau de légende */
+.pied{background:var(--fond);border-top:1px solid var(--or);box-shadow:0 -1px 0 var(--fond),0 -2px 0 color-mix(in srgb,var(--or) 45%,transparent),0 -10px 24px -16px rgba(23,35,63,.5)}
+.pied.ok{background:color-mix(in srgb,var(--vert) 10%,var(--fond))}
+.pied.ko{background:color-mix(in srgb,var(--rouge) 8%,var(--fond))}
+.r-tete b{font-family:var(--f-titre);font-size:1.3rem;font-weight:700}
+
+/* dates et chiffres : en grand, chiffres alignés, comme sur une frise */
+.pq-date,.pq-chiffre{font-family:var(--f-titre);font-weight:700;font-size:1.55rem;line-height:1.1;color:var(--prusse);font-variant-numeric:lining-nums}
+.pq-chiffre{color:var(--acc-fonce)}
+.o-r .pq-date,.o-r .pq-chiffre{font-size:1.2rem}
+.q .pq-date,.q .pq-chiffre{font-size:1.15em}
+
+/* citation, trous, tuiles */
+.cit{border-left:2px solid var(--or);border-radius:0;background:color-mix(in srgb,var(--or) 6%,var(--fond));font-family:var(--f-titre);font-size:1.15rem}
+.trou{border-bottom:2px dotted var(--or-fonce);border-radius:2px 2px 0 0;background:color-mix(in srgb,var(--or) 10%,var(--fond))}
+.tuile{border:1px solid var(--trait);border-radius:3px;box-shadow:var(--ombre-papier);font-weight:600}
+.tuile:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+
+/* points clés : jalons en losange */
+.pts{list-style:none;padding-left:0}
+.pts li{position:relative;padding-left:20px}
+.pts li::before{content:"";position:absolute;left:3px;top:.55em;width:7px;height:7px;border:1px solid var(--or-fonce);transform:rotate(45deg);background:color-mix(in srgb,var(--or) 35%,transparent)}
+.pts.coche li{padding-left:0}
+.pts.coche li::before{display:none}
+.pts.coche label{border:1px solid var(--trait);border-radius:3px;background:var(--fond)}
+.pts.coche input{accent-color:var(--vert)}
+
+/* remettre dans l'ordre : une frise verticale */
+.opts.ordre{position:relative;padding-left:4px}
+.opts.ordre::before{content:"";position:absolute;left:29px;top:18px;bottom:18px;width:2px;background:repeating-linear-gradient(180deg,var(--prusse) 0 8px,color-mix(in srgb,var(--or) 70%,var(--fond)) 8px 16px)}
+.ordre-el{position:relative;border:1px solid var(--trait);border-radius:3px;background:var(--fond);box-shadow:var(--ombre-papier);font-weight:600;min-height:52px}
+.ordre-el .rang{border:1px solid var(--prusse);border-style:solid;background:var(--fond);font-family:var(--f-titre);font-size:1.05rem;color:var(--prusse);box-shadow:inset 0 0 0 2px var(--fond),inset 0 0 0 3px color-mix(in srgb,var(--or) 70%,transparent)}
+.ordre-el.choisi .rang{background:var(--prusse);color:#F6F1E4;box-shadow:inset 0 0 0 2px var(--prusse),inset 0 0 0 3px var(--or-clair)}
+.ordre-corr{list-style:none;padding-left:0;border-left:2px solid var(--or);margin-left:4px}
+.ordre-corr li{padding-left:10px}
+.ordre-corr b,.retour .ordre-corr b{font-family:var(--f-titre);font-size:1.02rem;color:var(--prusse)}
+
+/* relier */
+.rel{border:1px solid var(--trait);border-radius:3px;background:var(--fond);box-shadow:var(--ombre-papier);font-weight:600}
+.rel.sel{border-color:var(--prusse);background:color-mix(in srgb,var(--prusse) 10%,var(--fond));box-shadow:inset 0 0 0 1px var(--prusse)}
+.rel.paire{box-shadow:none}
+
+/* bilan, gains, niveau supérieur */
+.bilan h1{font-family:var(--f-titre);font-size:2.1rem;font-weight:700;color:var(--prusse)}
+.gains{gap:10px}
+.gain{border:1px solid var(--trait);border-radius:3px;box-shadow:var(--ombre-papier)}
+.gain>span{font-weight:600;letter-spacing:.03em;font-size:.62rem}
+.gain b{font-variant-numeric:lining-nums;font-size:1.5rem}
+.g1>span{background:#76592A}.g1 b svg{color:#76592A}
+.g2>span{background:var(--vert);color:#F6F1E4}
+.g3>span{background:var(--acc-fonce)}.g3 b svg{color:var(--acc-fonce)}
+.niveau-up{background:rgba(23,35,63,.62)}
+.nu-carte{border:1px solid var(--or-fonce);border-radius:3px;background:var(--fond);box-shadow:inset 0 0 0 5px var(--fond),inset 0 0 0 6px var(--or),0 24px 40px -20px rgba(0,0,0,.6)}
+.nu-n{font-weight:700;color:var(--acc-fonce);font-variant-numeric:lining-nums}
+.nu-t{font-family:var(--f-titre);font-size:1.2rem}
+.xp-vol{color:var(--or-fonce);font-family:var(--f-titre);font-size:1.2rem;text-shadow:0 1px 0 var(--fond)}
+
+/* Caret, la tortue cartographe */
+.m-ombre{fill:color-mix(in srgb,var(--encre) 16%,transparent)}
+.m-peau{fill:#86A99A;stroke:var(--encre);stroke-width:2;stroke-linejoin:round}
+.m-tete{fill:#8FB2A2}
+.m-cou{fill:#6F9585;stroke:var(--encre);stroke-width:2;stroke-linejoin:round}
+.m-ecaille{fill:none;stroke:color-mix(in srgb,var(--encre) 45%,transparent);stroke-width:1.6;stroke-linecap:round}
+.m-globe{fill:var(--prusse)}
+.m-terre{fill:#E6D8B6;opacity:.9}
+.m-grat path,.m-grat ellipse{fill:none;stroke:var(--or);stroke-width:1.1;opacity:.75}
+.m-equateur{fill:none;stroke:var(--or-clair);stroke-width:1.8}
+.m-cercle{fill:none;stroke:var(--encre);stroke-width:2.2}
+.m-blanc{fill:#FFFDF7;stroke:var(--encre);stroke-width:1.8}
+.m-pup{fill:var(--encre)}
+.m-reflet{fill:#fff}
+.m-joue{fill:#D98C7A;opacity:.5}
+.m-bouche{fill:none;stroke:var(--encre);stroke-width:2.4;stroke-linecap:round}
+.bristol .b-yeux-joie,.bristol .b-yeux-dort{stroke:var(--encre);stroke-width:2.6}
+.bristol .b-ouverte{fill:#7A2E2A;stroke:var(--encre);stroke-width:2}
+.b-yeux{transform-origin:60px 41px}
+.m-hampe{fill:none;stroke:var(--encre);stroke-width:2.4;stroke-linecap:round}
+.m-drapeau{fill:var(--acc-fonce);stroke:var(--encre);stroke-width:1.6;stroke-linejoin:round}
+.m-pommeau{fill:var(--or)}
+.b-fete{display:none}
+.bristol.fete .b-fete,.tete .bristol .b-fete,.nu-carte .bristol .b-fete{display:inline}
+.b-zzz text{font-family:var(--f-titre);font-weight:700;font-size:15px;fill:var(--prusse)}
+
+/* mouvement */
+@media (prefers-reduced-motion:no-preference){
+  .voile.entre{animation:deplie .42s cubic-bezier(.2,.8,.2,1)}
+  @keyframes deplie{from{opacity:0;clip-path:inset(0 0 0 50%)}}
+  .flotte svg{animation:nage 4.2s ease-in-out infinite}
+  @keyframes nage{25%{transform:translate(-2px,-4px) rotate(-2deg)}50%{transform:translate(0,-6px)}75%{transform:translate(2px,-3px) rotate(2deg)}}
+  .m-terres{animation:tourne-globe 16s linear infinite}
+  @keyframes tourne-globe{to{transform:translateX(-68px)}}
+  .fete .m-fanion .m-drapeau,.tete .m-drapeau{animation:flotter 1.6s ease-in-out infinite;transform-origin:108px 57px}
+  @keyframes flotter{50%{transform:scaleX(.8) skewY(-6deg)}}
+  .noeud.prochain{animation:balise 2.2s ease-in-out infinite}
+  @keyframes balise{50%{box-shadow:inset 0 0 0 3px var(--prusse),inset 0 0 0 4px var(--or-clair),0 0 0 10px color-mix(in srgb,var(--or) 18%,transparent)}}
+  .ctx{animation:tampon .38s cubic-bezier(.3,1.6,.5,1) both}
+  @keyframes tampon{from{opacity:0;transform:rotate(-1.5deg) scale(1.5)}}
+  .flash.tourne{animation:feuillet .42s ease-out}
+  @keyframes feuillet{0%{transform:perspective(800px) rotateX(0)}45%{transform:perspective(800px) rotateX(72deg)}100%{transform:perspective(800px) rotateX(0)}}
+  .carte,.opts .opt,.retour,.ordre-el{animation:monte .32s both}
+  .ordre-el:nth-child(2){animation-delay:.05s}.ordre-el:nth-child(3){animation-delay:.1s}.ordre-el:nth-child(4){animation-delay:.15s}.ordre-el:nth-child(5){animation-delay:.2s}
+  .sec::after{transform-origin:0 50%;animation:trace .7s ease-out both}
+  @keyframes trace{from{transform:scaleX(0)}}
+  .nu-carte{animation:sceau .5s cubic-bezier(.3,1.5,.5,1)}
+  @keyframes sceau{from{opacity:0;transform:scale(.7) rotate(-6deg)}}
+}

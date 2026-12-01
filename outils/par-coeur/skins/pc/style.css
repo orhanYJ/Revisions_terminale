@@ -1,0 +1,269 @@
+/* Par cœur · Physique-chimie — identité « Liaisons » (skins/pc).
+   Dérivée de l'identité du site (pc/elements.css) : la molécule, orange dominant sur graphite,
+   IBM Plex (Sans, Condensed, Mono), réseau d'hexagones, formules sur bandeau graphite.
+   - plus de contours épais ni d'ombres pleines décalées (style « autocollant » de la base) :
+     filets fins, ombres douces, pastilles arrondies comme sur le site ;
+   - barre du haut graphite, comme l'en-tête du site ; étiquettes en Plex Mono capitales ;
+   - le parcours est une chaîne d'atomes : un paquet = un atome (creux en pointillé tant qu'il
+     n'est pas vu, plein ensuite, graphite quand il est acquis), une liaison double se forme entre
+     deux paquets vus ; le prochain paquet a un électron qui tourne autour ;
+   - chaque chapitre est une case du tableau périodique (symbole de l'accueil du site, numéro) ;
+   - cartes comme les encadrés de définition du site (puces d'atomes), statistiques et gains
+     comme des cases d'éléments ; une bonne réponse forme une liaison en haut du panneau ;
+   - mascotte Bromo, un caméléon qui vire de couleur comme un indicateur coloré.
+   Tout passe par les variables du site (--line, --halo, --graphite…), redéfinies par le thème
+   « Pleine lumière » et le mode sombre : héritées dans le Shadow DOM, elles suivent seules.
+   Le thème « Pleine lumière » définit en plus --ciel (ciel étoilé) et --spectre (dégradé du
+   spectre) : utilisés quand ils existent, sinon l'orange de « Liaisons ». */
+
+.voile{--pq-ligne:var(--line,color-mix(in srgb,var(--encre) 14%,transparent));--pq-halo:var(--halo,color-mix(in srgb,var(--acc) 12%,var(--fond)));
+  --pq-halo2:var(--halo-2,color-mix(in srgb,var(--acc) 30%,var(--fond)));--pq-graphite:var(--graphite,#1B1A1E);--pq-sur-g:var(--sur-graphite,#F4F1F7);
+  --pq-sur-g2:var(--sur-graphite-2,#A9A4B2);--pq-ombre:var(--shadow,0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.06));
+  --pq-mono:var(--f-mono,ui-monospace,Menlo,Consolas,monospace);
+  --pq-atome:radial-gradient(circle at 34% 30%,color-mix(in srgb,var(--acc) 50%,#fff),var(--acc) 55%,color-mix(in srgb,var(--acc) 72%,#000));
+  background:var(--ciel,none),var(--fond2);background-color:var(--fond2);background-attachment:fixed;font-family:var(--f-texte)}
+/* réseau d'hexagones à la couleur du thème (masque : la couleur suit --acc) */
+.voile::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--acc);opacity:.07;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0L56 16V48.5L28 64.5L0 48.5V16ZM28 64.5V97' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E") 0 0/56px 97px;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0L56 16V48.5L28 64.5L0 48.5V16ZM28 64.5V97' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E") 0 0/56px 97px}
+.barre,.ecran{position:relative;z-index:1}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* ---------- barre du haut : graphite, comme l'en-tête du site ---------- */
+.barre{background:var(--pq-graphite);color:var(--pq-sur-g);border-bottom:0;gap:12px;box-shadow:0 1px 0 rgba(255,255,255,.04)}
+.barre::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--spectre,var(--acc));opacity:.85}
+.rond{width:38px;height:38px;border:1px solid #3B3842;background:transparent;color:var(--pq-sur-g);box-shadow:none}
+.rond:hover{border-color:var(--acc)}
+.rond:active{transform:scale(.94);box-shadow:none}
+.b-titre b{font-family:var(--f-titre);font-weight:700;font-size:1.2rem;letter-spacing:.01em;color:var(--pq-sur-g)}
+.b-titre span{font-family:var(--pq-mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pq-sur-g2)}
+.pastille{border:1px solid #3B3842;background:transparent;color:var(--pq-sur-g);font-family:var(--pq-mono);font-weight:600;font-size:.74rem;padding:4px 10px;letter-spacing:.02em}
+.pastille svg{color:#FF9A5C}
+.pastille.niv{border:0;background:var(--pq-atome);color:var(--sur-acc);box-shadow:0 2px 8px color-mix(in srgb,var(--acc) 40%,transparent)}
+/* progression d'une séance : une liaison qui s'allonge, un atome au bout */
+.prog{height:4px;border:0;border-radius:2px;background:rgba(255,255,255,.14);overflow:visible;position:relative}
+.prog i{position:relative;border-radius:2px;background:var(--spectre,var(--acc));background-size:calc(100vw - 140px) 100%}
+.prog i::after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--pq-atome);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+.combo{color:#FF9A5C;font-family:var(--pq-mono);font-weight:700}
+
+/* ---------- écran ---------- */
+.ecran{padding-top:20px}
+.muted{color:var(--encre2)}
+.vide{font-family:var(--f-texte)}
+
+/* ---------- boutons : pastilles fines, l'action principale en orange ---------- */
+.btn{border:1.5px solid var(--pq-ligne);border-radius:999px;background:var(--fond);color:var(--encre);box-shadow:none;font-family:var(--f-texte);font-weight:700;
+  transition:transform .12s,border-color .2s,background-color .2s,box-shadow .2s}
+.btn:hover:not(:disabled){border-color:var(--acc)}
+.btn:active:not(:disabled){transform:scale(.97);box-shadow:none}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:var(--sur-acc);box-shadow:0 6px 18px -6px color-mix(in srgb,var(--acc) 70%,transparent)}
+.btn.acc:active:not(:disabled){box-shadow:0 2px 8px -4px color-mix(in srgb,var(--acc) 70%,transparent)}
+.btn.ok{background:var(--vert);border-color:var(--vert);color:var(--fond)}
+.btn.ko{background:var(--fond);border-color:color-mix(in srgb,var(--rouge) 55%,var(--fond));color:var(--rouge)}
+.btn.petit{box-shadow:none;font-size:.85rem}
+.btn.grand{border-radius:20px;min-height:68px;padding:10px 16px 10px 12px;gap:14px;box-shadow:var(--pq-ombre)}
+.btn.grand svg{width:40px;height:40px;padding:9px;border-radius:50%;background:var(--pq-halo);color:var(--acc-fonce)}
+.btn.grand.acc svg{background:rgba(255,255,255,.22);color:var(--sur-acc)}
+.btn.grand small{font-family:var(--pq-mono);font-weight:400;font-size:.7rem;letter-spacing:.03em;opacity:.85}
+
+/* ---------- accueil ---------- */
+.bulle{border:1.5px solid var(--pq-ligne);border-radius:20px;box-shadow:var(--pq-ombre);font-weight:500;font-size:.95rem;line-height:1.5}
+.bulle::before{border-left:1.5px solid var(--pq-ligne);border-bottom:1.5px solid var(--pq-ligne);left:-10px;width:17px;height:17px}
+.ailleurs b{font-family:var(--pq-mono);font-weight:600;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+.ailleurs a{border:1.5px solid var(--pq-ligne);background:var(--fond);font-weight:600}
+.ailleurs a:hover{border-color:var(--acc)}
+.sec{font-family:var(--f-titre);font-weight:700;font-size:1.35rem;padding-bottom:10px;
+  background:radial-gradient(circle at 5px calc(100% - 4px),var(--acc) 4.5px,transparent 5px) no-repeat,
+             radial-gradient(circle at calc(100% - 4px) calc(100% - 4px),var(--pq-ligne) 3.5px,transparent 4px) no-repeat,
+             linear-gradient(var(--pq-ligne),var(--pq-ligne)) 0 calc(100% - 3px)/100% 2px no-repeat}
+/* statistiques : trois cases du tableau périodique */
+.stats div{position:relative;border:1.5px solid var(--pq-ligne);border-radius:12px;box-shadow:none;background:var(--fond);padding:22px 6px 8px}
+.stats div::before{position:absolute;left:8px;top:5px;font-family:var(--pq-mono);font-size:.62rem;font-weight:600;letter-spacing:.04em;color:var(--acc-fonce)}
+.stats div:nth-child(1)::before{content:"Vu"}.stats div:nth-child(2)::before{content:"Aq"}.stats div:nth-child(3)::before{content:"Rv"}
+.stats div:nth-child(2){border-color:color-mix(in srgb,var(--acc) 45%,var(--pq-ligne))}
+.stats b{font-family:var(--f-titre);font-size:1.7rem}
+.stats span{font-family:var(--pq-mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- parcours : chapitres en cases d'éléments, paquets en chaîne d'atomes ---------- */
+.unite{border:1.5px solid var(--pq-ligne);border-radius:18px;box-shadow:var(--pq-ombre);background:var(--fond)}
+.ouverte.unite{border-color:var(--pq-halo2)}
+.u-tete{position:relative;gap:12px;padding:12px 14px}
+.u-tete::before{flex:none;width:46px;height:46px;border-radius:9px;display:grid;place-items:center;padding-top:6px;
+  font-family:var(--f-titre);font-weight:700;font-size:1.15rem;color:var(--sur-acc);background:var(--pq-atome);box-shadow:0 3px 9px -2px color-mix(in srgb,var(--acc) 55%,transparent)}
+.u-tete::after{position:absolute;left:19px;top:15px;font-family:var(--pq-mono);font-size:.56rem;font-weight:600;color:var(--sur-acc);opacity:.85}
+.u-t b{font-family:var(--f-titre);font-weight:700;font-size:1.05rem}
+.u-t small{font-family:var(--pq-mono);font-weight:400;font-size:.68rem;letter-spacing:.02em}
+.u-jauge{height:6px;border:0;background:var(--pq-halo)}
+.u-jauge i{background:color-mix(in srgb,var(--acc) 40%,var(--pq-halo))}
+.u-jauge i.a{background:var(--acc)}
+.chev{color:var(--encre2)}
+.noeuds{padding:4px 14px 18px 22px}
+.noeuds li{position:relative;transform:none;margin:12px 0}
+/* les liaisons : moitié haute et moitié basse de chaque maillon, derrière les atomes */
+.noeuds li::before,.noeuds li::after{content:"";position:absolute;left:26px;width:2px;margin-left:-1px;z-index:0;
+  background:repeating-linear-gradient(to bottom,var(--pq-ligne) 0 3px,transparent 3px 7px)}
+.noeuds li::before{top:-12px;height:calc(50% + 12px)}
+.noeuds li::after{top:50%;bottom:0}
+.noeuds li:first-child::before,.noeuds li:last-child::after{display:none}
+/* liaison formée (double) entre deux paquets vus */
+.noeuds li:has(>.fait)+li:has(>.fait)::before,.noeuds li:has(>.fait):has(+li>.fait)::after{width:7px;margin-left:-3.5px;
+  background:linear-gradient(90deg,var(--encre2) 0 2px,transparent 2px 5px,var(--encre2) 5px 7px)}
+.noeud{position:relative;z-index:1;width:52px;height:52px;border:1.5px dashed color-mix(in srgb,var(--encre) 28%,transparent);background:var(--fond);box-shadow:none;
+  font-family:var(--pq-mono);font-weight:600;font-size:1rem;color:var(--encre2)}
+.noeud:active{transform:scale(.93);box-shadow:none}
+.noeud.fait{border:0;background:var(--pq-atome);color:var(--sur-acc);box-shadow:0 3px 9px -2px color-mix(in srgb,var(--acc) 60%,transparent)}
+.noeud.acq{border:0;background:radial-gradient(circle at 34% 30%,#4A4652,var(--pq-graphite) 60%);color:#FFB27F;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
+.noeud.prochain{border:1.5px solid var(--acc);background:var(--pq-halo);color:var(--acc-fonce)}
+/* le prochain paquet : une orbite et son électron */
+.noeud.prochain::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--acc) 60%,transparent)}
+.noeud.prochain::before{content:"";position:absolute;left:50%;top:-11px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--acc);
+  box-shadow:0 0 6px color-mix(in srgb,var(--acc) 70%,transparent);transform-origin:4px 37px}
+.n-t{font-weight:600}
+.n-t small{font-family:var(--pq-mono);font-weight:400;font-size:.68rem;letter-spacing:.02em}
+
+/* ---------- profil ---------- */
+.profil{border:1.5px solid var(--pq-ligne);border-radius:18px;box-shadow:var(--pq-ombre)}
+.p-niv b{font-family:var(--f-titre);font-size:1.08rem}
+.p-niv small{font-family:var(--pq-mono);font-weight:400;font-size:.7rem}
+.jauge{height:8px;border:0;background:var(--pq-halo)}
+.jauge i{background:var(--spectre,var(--acc));background-size:calc(100vw - 120px) 100%;border-radius:4px}
+.ligne{font-weight:600}
+details summary{font-weight:700}
+.compte-pq{border-top:1.5px dashed var(--pq-ligne)}
+.cpt-titre{font-family:var(--f-titre);font-size:1.05rem}
+.cpt-btn{border:1.5px solid var(--pq-ligne);border-radius:999px;box-shadow:none;font-weight:700}
+.cpt-btn:hover:not(:disabled){border-color:var(--acc)}
+.cpt-btn:active:not(:disabled){transform:scale(.97);box-shadow:none}
+.cpt-prim{background:var(--fond);border-color:var(--pq-ligne);color:var(--encre)}
+.cpt-avatar{border:0;background:var(--pq-atome);color:var(--sur-acc)}
+.cpt-champ input{border:1.5px solid var(--pq-ligne);border-radius:12px;background:var(--fond)}
+.cpt-champ input:focus{border-color:var(--acc);outline:none}
+
+/* ---------- séance ---------- */
+.etape{font-family:var(--pq-mono);font-weight:600;font-size:.66rem;letter-spacing:.14em;color:var(--encre2)}
+.carte{position:relative;overflow:hidden;border:1.5px solid var(--pq-ligne);border-radius:20px;box-shadow:var(--pq-ombre);background:var(--fond);padding:18px 16px 16px}
+/* hexagone et cercle en filigrane, comme les encadrés de formules du site */
+.carte::after{content:"";position:absolute;right:-20px;top:-20px;width:86px;height:86px;pointer-events:none;background:var(--acc);opacity:.18;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 8L86 29V71L50 92L14 71V29Z' fill='none' stroke='%23000' stroke-width='3'/%3E%3Ccircle cx='50' cy='50' r='21' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 8L86 29V71L50 92L14 71V29Z' fill='none' stroke='%23000' stroke-width='3'/%3E%3Ccircle cx='50' cy='50' r='21' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E") center/contain no-repeat}
+.carte>*{position:relative;z-index:1}
+/* carte nouvelle : un encadré de définition du site, avec ses puces d'atomes */
+.carte.decouvre{background:var(--pq-halo);border-color:var(--pq-halo2);padding-left:38px}
+.carte.decouvre::before{content:"";position:absolute;left:14px;top:21px;width:10px;height:10px;border-radius:50%;background:var(--acc);
+  box-shadow:0 19px 0 -1.5px color-mix(in srgb,var(--acc) 55%,transparent),0 35px 0 -3px color-mix(in srgb,var(--acc) 28%,transparent)}
+.carte.revient{padding-left:16px}
+.ctx{display:flex;align-items:center;gap:7px;font-family:var(--pq-mono);font-weight:600;font-size:.64rem;letter-spacing:.12em;color:var(--acc-fonce)}
+.carte:not(.decouvre) .ctx::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.q{font-family:var(--f-titre);font-weight:700;font-size:1.35rem;line-height:1.25;letter-spacing:-.005em}
+.qq{font-family:var(--f-texte);font-weight:500;font-size:.92rem}
+.astuce{font-size:.82rem}
+.x-pli summary,.fr-pli summary{font-family:var(--pq-mono);font-weight:600;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--encre2)}
+/* définitions (cartes tirées des encadrés du cours) */
+.pq-def{margin:0;font-size:1.04rem;line-height:1.55}
+.flash .r .pq-def,.decouvre .r .pq-def{padding:12px 14px;border-radius:14px;background:var(--fond);border:1.5px solid var(--pq-ligne)}
+.decouvre .r .pq-def{border-color:var(--pq-halo2)}
+.o-r .pq-def{font-size:.92rem;line-height:1.4}
+.retour .pq-def{font-size:.95rem}
+.pq-encadre{margin-top:8px;padding:10px 12px;border-left:3px solid var(--acc);border-radius:0 12px 12px 0;background:var(--pq-halo);font-size:.9rem;line-height:1.5}
+.pq-encadre ul{margin:6px 0 0;padding-left:1.2em}
+.pq-encadre p{margin:0 0 6px}
+.pq-ctx{font-family:var(--pq-mono);font-size:.68rem;letter-spacing:.04em}
+/* QCM : chaque lettre est un atome */
+.opts{gap:9px}
+.opt{border:1.5px solid var(--pq-ligne);border-radius:16px;box-shadow:none;background:var(--fond);transition:border-color .2s,background-color .2s,transform .12s}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:active:not(:disabled){transform:scale(.985);box-shadow:none}
+.opt .lettre{width:30px;height:30px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--acc) 60%,transparent);color:var(--acc-fonce);font-family:var(--pq-mono);font-weight:600;font-size:.8rem}
+.opt.bien{border-color:var(--vert);background:color-mix(in srgb,var(--vert) 12%,var(--fond))}
+.opt.bien .lettre{background:var(--vert);border-color:var(--vert);color:var(--fond)}
+.opt.faux{border-color:var(--rouge);background:color-mix(in srgb,var(--rouge) 9%,var(--fond))}
+.opt.faux .lettre{background:var(--rouge);border-color:var(--rouge);color:var(--fond)}
+/* panneau du bas ; une bonne réponse forme une liaison entre deux atomes */
+.pied{background:var(--fond);border-top:1px solid var(--pq-ligne);box-shadow:0 -10px 30px -12px rgba(0,0,0,.18)}
+.pied.ok{background:color-mix(in srgb,var(--vert) 10%,var(--fond))}
+.pied.ko{background:color-mix(in srgb,var(--rouge) 8%,var(--fond))}
+.pied.ok::before{content:"";position:absolute;left:12px;right:12px;top:-5px;height:10px;pointer-events:none;
+  background:radial-gradient(circle,var(--vert) 4.5px,transparent 5px) left center/10px 10px no-repeat,
+             radial-gradient(circle,var(--vert) 4.5px,transparent 5px) right center/10px 10px no-repeat,
+             linear-gradient(var(--vert),var(--vert)) center/calc(100% - 16px) 2px no-repeat}
+.r-tete b{font-family:var(--f-titre);font-weight:700;font-size:1.2rem}
+/* citation, trous, tuiles, points, ordre, relier */
+.cit{border-left:3px solid var(--acc);background:var(--pq-halo)}
+.tuile{border:1.5px solid var(--pq-ligne);border-radius:999px;box-shadow:none;font-weight:700}
+.tuile:active:not(:disabled){transform:scale(.95);box-shadow:none}
+.pts.coche label{border:1.5px solid var(--pq-ligne)}
+.ordre-el{border:1.5px solid var(--pq-ligne);border-radius:16px;box-shadow:none;font-weight:600}
+.ordre-el .rang{border:1.5px dashed color-mix(in srgb,var(--encre) 30%,transparent);font-family:var(--pq-mono);font-size:.82rem}
+.ordre-el.choisi .rang{border:0;background:var(--pq-atome);color:var(--sur-acc)}
+.rel{border:1.5px solid var(--pq-ligne);border-radius:14px;box-shadow:none;font-weight:600;transition:border-color .2s,background-color .2s}
+.rel.sel{border-color:var(--acc);background:var(--pq-halo)}
+.rel.paire{box-shadow:none;border-style:solid;border-width:1.5px}
+
+/* ---------- bilan et niveau ---------- */
+.bilan h1{font-family:var(--f-titre);font-weight:700}
+.gains{gap:10px}
+.gain{position:relative;border:1.5px solid var(--pq-ligne);border-radius:12px;box-shadow:none;background:var(--fond);text-align:left}
+.gain>span{padding:7px 9px 0;background:none!important;color:var(--encre2)!important;font-family:var(--pq-mono);font-weight:600;font-size:.56rem;letter-spacing:.08em}
+.gain b{justify-content:flex-start;padding:4px 9px 10px;font-size:1.5rem}
+.g1{border-top:4px solid #E0A800}.g2{border-top:4px solid var(--vert)}.g3{border-top:4px solid #F06A2A}
+.niv-l b{font-family:var(--f-titre)}
+.niv-l span{font-family:var(--pq-mono);font-weight:400;font-size:.75rem}
+.niveau-up{background:color-mix(in srgb,var(--pq-graphite) 70%,transparent)}
+.nu-carte{border:1.5px solid var(--pq-ligne);border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.nu-n{display:grid;place-items:center;width:104px;height:104px;margin:8px auto 6px;border-radius:50%;background:var(--pq-atome);color:var(--sur-acc);font-size:3rem;
+  box-shadow:0 0 0 7px var(--fond),0 0 0 8.5px color-mix(in srgb,var(--acc) 45%,transparent)}
+.nu-t{font-family:var(--f-titre);font-size:1.1rem}
+/* confettis : des atomes */
+.confettis i{width:11px;height:11px;border-radius:50%!important}
+.xp-vol{font-family:var(--pq-mono);color:var(--acc-fonce);text-shadow:0 1px 0 var(--fond)}
+
+/* ---------- Bromo, le caméléon indicateur coloré ---------- */
+.bristol{--m-peau:var(--acc)}
+.bristol.joie{--m-peau:color-mix(in srgb,var(--vert) 78%,var(--acc))}
+.bristol.triste{--m-peau:color-mix(in srgb,var(--rouge) 72%,var(--acc))}
+.bristol svg{--m-ligne:color-mix(in srgb,var(--m-peau) 30%,#140c08)}
+.m-ombre{fill:color-mix(in srgb,var(--encre) 16%,transparent)}
+.m-baton{stroke:var(--encre2);stroke-width:5;stroke-linecap:round}
+.m-atome{fill:var(--encre)}
+.m-reflet{fill:#fff;opacity:.4}
+.m-peau,.m-tourelle{fill:var(--m-peau);stroke:var(--m-ligne);stroke-width:1.8;stroke-linejoin:round}
+.m-queue-bord{fill:none;stroke:var(--m-ligne);stroke-width:10.5;stroke-linecap:round}
+.m-queue{fill:none;stroke:var(--m-peau);stroke-width:7;stroke-linecap:round}
+.m-ventre{fill:color-mix(in srgb,var(--m-peau) 45%,#fff8ef)}
+.m-hexa{fill:none;stroke:color-mix(in srgb,var(--m-peau) 70%,#140c08);stroke-width:1.4;stroke-linejoin:round;opacity:.7}
+.m-crete{fill:none;stroke:var(--m-ligne);stroke-width:1.6;stroke-linecap:round;opacity:.7}
+.m-luisant{fill:#fff;opacity:.32}
+.m-blanc{fill:#fff}
+.m-pup{fill:#17121C}
+.m-eclat{fill:#fff}
+.m-joue{fill:#FF6F8A;opacity:.5}
+.m-trait,.b-moue{fill:none;stroke:var(--m-ligne);stroke-width:2.5;stroke-linecap:round}
+.b-yeux-joie,.b-yeux-dort{stroke:var(--m-ligne);stroke-width:2.6}
+.b-ouverte{fill:#6B1E2A;stroke:var(--m-ligne);stroke-width:2;stroke-linejoin:round}
+.m-sangle{fill:none;stroke:#2C2930;stroke-width:3.2;stroke-linecap:round}
+.m-verre{fill:#BDE7FA;fill-opacity:.9;stroke:#2C2930;stroke-width:2.2}
+.m-pont{stroke:#2C2930;stroke-width:3;stroke-linecap:round}
+.b-fete{display:none}
+.bristol.fete .b-fete,.tete .bristol .b-fete,.vide .bristol .b-fete{display:inline}
+.b-zzz text{font-family:var(--pq-mono);font-weight:700;fill:var(--encre2)}
+.b-yeux{transform-origin:60px 58px}
+
+/* ---------- mouvement ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .m-peau,.m-tourelle,.m-queue,.m-ventre{transition:fill .6s ease,stroke .6s ease}
+  .noeud.prochain{animation:none}
+  .noeud.prochain::before{animation:pq-orbite 2.6s linear infinite}
+  @keyframes pq-orbite{to{transform:rotate(360deg)}}
+  .pied.ok::before{animation:pq-liaison .45s cubic-bezier(.3,.8,.3,1) both}
+  @keyframes pq-liaison{from{transform:scaleX(.08);opacity:0}to{transform:none;opacity:1}}
+  .ouverte .noeuds li{animation:pq-monte .4s both}
+  @keyframes pq-monte{from{opacity:0;translate:-8px 0}}
+  .noeud.fait{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+  .noeud.fait:hover{transform:scale(1.07)}
+  .flotte svg{animation:pq-flotte 3.6s ease-in-out infinite}
+  @keyframes pq-flotte{50%{transform:translateY(-4px)}}
+  .nu-n{animation:pq-noyau 1.2s cubic-bezier(.3,1.5,.5,1) both}
+  @keyframes pq-noyau{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.08)}100%{transform:none}}
+  .carte.decouvre::before{animation:pq-puces .5s .1s both}
+  @keyframes pq-puces{from{opacity:0;transform:translateY(-6px)}}
+}

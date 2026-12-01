@@ -2,7 +2,8 @@
 """Construit l'appli « Par cœur » de chaque site.
 
 Pour chaque site déclaré dans SITES :
-- <site>/par-coeur.js       = moteur.js + style.css + bloc CONFIG du site ;
+- <site>/par-coeur.js       = moteur.js + style.css + identité de la matière (skins/<skin>/ : style.css,
+                               mascotte.svg, mascotte.json {nom}) + bloc CONFIG du site ;
 - <site>/par-coeur-data.js  = cartes tirées du site par sites/<site>.py ;
 - <site>/index.html         = bloc <!-- par-coeur:debut --> … <!-- par-coeur:fin --> posé ou mis à jour
                                (avant <!-- assistant:debut -->) ;
@@ -17,20 +18,9 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(os.path.dirname(ICI))
 sys.path[:0] = [ICI, os.path.join(ICI, "sites")]
 
-SITES = {
-    "pc": {
-        "couleurs": {
-            "fond": "var(--surface, #FFFFFF)", "fond2": "var(--bg, #FBF8F4)",
-            "encre": "var(--ink, #24170C)", "encre2": "var(--ink-2, #5C4A39)", "trait": "var(--ink, #24170C)",
-            "acc": "var(--orange, #E45C10)", "acc-fonce": "var(--orange-deep, #A33E00)", "sur-acc": "var(--surface, #FFFFFF)",
-            "vert": "var(--ok, #2E7D32)", "rouge": "var(--ko, #B3261E)",
-        },
-        "polices": {"texte": 'var(--f-sans, system-ui, sans-serif)', "titre": 'var(--f-cond, var(--f-sans, system-ui, sans-serif))'},
-        "bouton": {"avant": "#btnCherche", "classe": "btn-theme btn-cherche", "libelle": "Par cœur"},
-        # le bouton en plus ne doit pas faire déborder l'en-tête sur un téléphone de 360 px
-        "css_hote": "@media (max-width:400px){header{gap:6px}header .pq-ouvrir{padding-left:7px;padding-right:7px}header #btnTheme{padding-left:9px;padding-right:9px}}@media (max-width:340px){header{gap:4px;padding-left:10px;padding-right:10px}}",
-    },
-}
+def sites():
+    """Les sites qui ont un extracteur dans sites/<site>.py (avec CONFIG et extraire())."""
+    return sorted(f[:-3] for f in os.listdir(os.path.join(ICI, "sites")) if f.endswith(".py") and not f.startswith("_"))
 
 
 def lire(p):
@@ -53,21 +43,59 @@ def js(v):
     return json.dumps(v, ensure_ascii=False).replace("</", "<\\/")
 
 
-def construire(site):
-    cfg = SITES[site]
-    mod = importlib.import_module(site)
-    dossier = os.path.join(RACINE, site)
-    donnees = mod.extraire(lire(os.path.join(RACINE, mod.SOURCE)))
+def verifier(site, donnees):
+    """Contrôle le format des cartes (voir CAHIER.md)."""
+    cles = set()
     for u in donnees["unites"]:
+        assert u.get("id") and u.get("titre") and u.get("court") and u.get("paquets"), "%s : unité incomplète %r" % (site, u.get("id"))
         for p in u["paquets"]:
+            assert p.get("titre") and p.get("cartes"), "%s : paquet vide dans %s" % (site, u["id"])
             for k in p["cartes"]:
                 for ch in ("k", "q", "r"):
-                    assert k.get(ch), "%s : carte sans « %s » dans %s" % (site, ch, u["id"])
-    liens = [{"ancre": u["ancre"], "unite": u["id"], "texte": u["lien"]} for u in donnees["unites"] if u.get("ancre")]
+                    assert k.get(ch), "%s : carte sans « %s » dans %s : %r" % (site, ch, u["id"], k.get("k"))
+                assert k["k"] not in cles, "%s : clé en double %r" % (site, k["k"])
+                cles.add(k["k"])
+                if "date" in k:
+                    assert isinstance(k["date"], (int, float)), "%s : date non numérique %r" % (site, k["k"])
+                if "pts" in k:
+                    assert isinstance(k["pts"], list) and len(k["pts"]) >= 2, "%s : pts trop courts %r" % (site, k["k"])
+                if "cit" in k:
+                    assert isinstance(k["cit"], str) and len(k["cit"].split()) >= 2, "%s : cit trop courte %r" % (site, k["k"])
+                for ch in k:
+                    assert ch in CHAMPS, "%s : champ inconnu « %s » (%r)" % (site, ch, k["k"])
+
+
+CHAMPS = {"k", "t", "q", "qq", "r", "x", "g", "fr", "inv", "qqi", "date", "dl", "ev", "cit", "pts", "qc", "rc"}
+
+
+def skin(nom):
+    """Identité de la matière : feuille de style et mascotte (facultatives)."""
+    d = os.path.join(ICI, "skins", nom or "")
+    css = lire(os.path.join(d, "style.css")) if nom and os.path.exists(os.path.join(d, "style.css")) else ""
+    masc = None
+    if nom and os.path.exists(os.path.join(d, "mascotte.svg")):
+        svg = re.sub(r"<!--.*?-->", "", lire(os.path.join(d, "mascotte.svg")), flags=re.S)
+        svg = re.sub(r"<\?xml[^>]*>", "", svg)
+        svg = re.sub(r">\s+<", "><", svg).strip()
+        info = json.load(open(os.path.join(d, "mascotte.json"), encoding="utf-8"))
+        masc = {"nom": info["nom"], "svg": svg}
+    return css, masc
+
+
+def construire(site):
+    mod = importlib.import_module(site)
+    cfg = mod.CONFIG
+    dossier = os.path.join(RACINE, site)
+    donnees = mod.extraire(lire(os.path.join(RACINE, mod.SOURCE)))
+    verifier(site, donnees)
+    liens = list(donnees.pop("liens", []))
     for u in donnees["unites"]:
+        if u.get("ancre"):
+            liens.append({"ancre": u["ancre"], "unite": u["id"], "texte": u["lien"]})
         u.pop("ancre", None); u.pop("lien", None)
     data = "window.PAR_COEUR_DATA=window.PAR_COEUR_DATA||{};window.PAR_COEUR_DATA[" + js(site) + "]=" + js(donnees) + ";\n"
     v_data = empreinte(data)
+    css_skin, masc = skin(cfg.get("skin"))
     config = "\n".join([
         "/* ---------- CONFIG (propre à chaque site, écrit par outils/par-coeur/build.py) ---------- */",
         "  var SITE = " + js(site) + ";",
@@ -78,10 +106,12 @@ def construire(site):
         "  var BOUTON = " + js(cfg["bouton"]) + ";",
         "  var LIENS = " + js(liens) + ";",
         "  var CSS_HOTE = " + js(cfg.get("css_hote", "")) + ";",
+        "  var MASCOTTE = " + js(masc) + ";",
+        "  var REGLAGES = " + ("{ cles: " + js(cfg["reglages"]["cles"]) + ", appliquer: " + cfg["reglages"]["js"] + " }" if cfg.get("reglages") else "null") + ";",
         "  /* ---------- fin CONFIG ---------- */",
     ])
     moteur = lire(os.path.join(ICI, "moteur.js"))
-    css = re.sub(r"/\*.*?\*/", "", lire(os.path.join(ICI, "style.css")), flags=re.S)
+    css = re.sub(r"/\*.*?\*/", "", lire(os.path.join(ICI, "style.css")) + "\n" + css_skin, flags=re.S)
     css = re.sub(r"\n\s*", "\n", css).strip()
     assert moteur.count("/*CONFIG*/") == 1 and moteur.count("/*CSS*/") == 1
     moteur = moteur.replace("/*CONFIG*/", config, 1).replace("/*CSS*/", "var CSS = " + js(css) + ";", 1)
@@ -112,11 +142,11 @@ def construire(site):
     if m:
         sw2 = sw[:m.start()] + " /* par-coeur */ " + fichiers + sw[m.end():]
     else:
-        m2 = re.search(r"(const ASSETS = \[.*?)(\])", sw, re.S)
+        m2 = re.search(r"((?:const|var) (?:ASSETS|CORE) = \[.*?)(\])", sw, re.S)
         assert m2, "ASSETS introuvable dans " + sp
         sw2 = sw[:m2.end(1)] + ", /* par-coeur */ " + fichiers + sw[m2.end(1):]
     if sw2 != sw or change:
-        sw2 = re.sub(r"(const CACHE = '[a-z-]+?-v)(\d+)", lambda x: x.group(1) + str(int(x.group(2)) + 1), sw2, count=1) if change or sw2 != sw else sw2
+        sw2 = re.sub(r"(CACHE = ['\"][a-z-]+?-v)(\d+)", lambda x: x.group(1) + str(int(x.group(2)) + 1), sw2, count=1)
         ecrire(sp, sw2)
     n = sum(len(p["cartes"]) for u in donnees["unites"] for p in u["paquets"])
     print("%s : %d cartes, %d paquets ; par-coeur.js %d Ko, par-coeur-data.js %d Ko%s" % (
@@ -125,5 +155,5 @@ def construire(site):
 
 
 if __name__ == "__main__":
-    for s in (sys.argv[1:] or list(SITES)):
+    for s in (sys.argv[1:] or sites()):
         construire(s)
