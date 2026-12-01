@@ -1,0 +1,1742 @@
+{
+ "id": "ana4",
+ "mat": "ana",
+ "titre": "L'appareil respiratoire : anatomie et physiologie",
+ "intro": "<p class=\"lead\">Respirer, c'est faire entrer l'O<sub>2</sub> dans le sang et en faire sortir le CO<sub>2</sub> : c'est l'<strong>hématose</strong>. L'appareil respiratoire associe des conduits qui amènent l'air, une immense surface d'échange, et une pompe faite de muscles et de plèvres. Chaque élément explique une situation clinique fréquente.</p>",
+ "prerequis": [
+  {
+   "t": "Respiration cellulaire",
+   "x": "Les cellules oxydent les nutriments dans leurs mitochondries pour produire de l'ATP : elles consomment du dioxygène et rejettent du dioxyde de carbone. Le sang apporte l'O₂ aux cellules et emporte leur CO₂ vers les poumons.",
+   "site": "svt"
+  },
+  {
+   "t": "Pression d'un gaz",
+   "x": "Un gaz enfermé exerce une pression sur les parois. À température constante, si son volume augmente, sa pression diminue, et inversement (loi de Boyle-Mariotte : P × V reste constant). Un gaz s'écoule des hautes vers les basses pressions.",
+   "site": "pc"
+  },
+  {
+   "t": "La diffusion",
+   "x": "Des molécules se déplacent spontanément de là où elles sont le plus concentrées vers là où elles le sont le moins : c'est la diffusion, un phénomène passif, sans dépense d'énergie, d'autant plus rapide que la distance à parcourir est courte.",
+   "site": "svt"
+  },
+  {
+   "t": "Acides, bases et pH",
+   "x": "Un acide cède un ion H⁺ ; une base le capte. pH = −log[H₃O⁺] : plus il est bas, plus la solution est acide. Le CO₂ dissous dans l'eau forme un acide, ce qui abaisse le pH.",
+   "site": "pc"
+  },
+  {
+   "t": "Hématies et hémoglobine",
+   "x": "Les globules rouges (hématies) sont des cellules sans noyau remplies d'hémoglobine, une protéine qui fixe le dioxygène grâce au fer qu'elle contient et le transporte des poumons vers les tissus.",
+   "site": "svt"
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "Le plan d'ensemble et les voies aériennes supérieures",
+   "html": "<p>L'air suit un trajet continu : fosses nasales, pharynx, larynx, trachée, bronches, bronchioles, alvéoles. On distingue deux zones fonctionnelles :</p>\n<ul>\n<li>la <strong>zone de conduction</strong>, du nez aux bronchioles terminales : elle conduit, filtre, réchauffe et humidifie l'air, mais ne fait <strong>aucun échange</strong>. Son volume, environ <strong>150 mL</strong>, est l'<strong>espace mort anatomique</strong> ;</li>\n<li>la <strong>zone respiratoire</strong> : bronchioles respiratoires, canaux alvéolaires et <strong>alvéoles</strong>, où se font les échanges gazeux.</li>\n</ul>\n<p>Entre la trachée et les alvéoles, l'arbre bronchique se divise environ <strong>23 fois</strong> de suite, chaque conduit donnant deux conduits plus fins.</p>\n<h3>Les voies aériennes supérieures</h3>\n<ul>\n<li>Les <strong>fosses nasales</strong>, dont la paroi latérale porte trois cornets, filtrent l'air (poils, mucus), le <strong>réchauffent</strong> et l'<strong>humidifient</strong> ; leur toit porte la muqueuse olfactive.</li>\n<li>Le <strong>pharynx</strong> est un carrefour commun à l'air et aux aliments (rhinopharynx, oropharynx, laryngopharynx).</li>\n<li>Le <strong>larynx</strong>, dans le cou, en avant des vertèbres C4 à C6, est un squelette de cartilages : le <strong>thyroïde</strong> (la « pomme d'Adam »), le <strong>cricoïde</strong> en dessous (seul anneau complet), les deux <strong>aryténoïdes</strong>, qui orientent les cordes vocales, et l'<strong>épiglotte</strong>, qui bascule sur l'entrée du larynx pendant la déglutition. Les <strong>plis vocaux</strong> (cordes vocales) délimitent la <strong>glotte</strong> et produisent la voix.</li>\n</ul>\n<p>Selon les ouvrages, le larynx est rangé dans les voies supérieures (usage français courant) ou inférieures.</p>\n<div class=\"cle\"><b>Idée et exemple</b>Presque tous les muscles du larynx sont commandés par le <strong>nerf laryngé récurrent</strong>, branche du nerf vague. À gauche, il descend dans le thorax et remonte sous la crosse de l'aorte : une chirurgie de la thyroïde ou un cancer du poumon peuvent le léser. La corde vocale est alors paralysée et la voix devient rauque (<strong>dysphonie</strong>).</div>",
+   "retenir": [
+    "L'air passe par les fosses nasales, le pharynx, le larynx, la trachée, les bronches, les bronchioles et les alvéoles ; l'arbre bronchique se divise environ 23 fois.",
+    "Zone de conduction (du nez aux bronchioles terminales) : elle conduit, filtre, réchauffe et humidifie l'air, sans échange ; son volume, ≈ 150 mL, est l'espace mort anatomique.",
+    "Zone respiratoire : bronchioles respiratoires, canaux alvéolaires et alvéoles, siège des échanges gazeux.",
+    "Le pharynx est un carrefour air-aliments ; le larynx (devant C4-C6) : cartilages thyroïde, cricoïde (seul anneau complet), aryténoïdes et épiglotte ; les plis vocaux délimitent la glotte.",
+    "Le nerf laryngé récurrent, branche du vague, commande presque tous les muscles du larynx ; à gauche, il passe sous la crosse de l'aorte : sa lésion donne une voix rauque (dysphonie)."
+   ],
+   "cartes": [
+    {
+     "q": "Segments parcourus par l'air, dans l'ordre ?",
+     "r": "Fosses nasales, pharynx, larynx, trachée, bronches, bronchioles, alvéoles."
+    },
+    {
+     "q": "Limites de la zone de conduction ?",
+     "r": "Du nez aux bronchioles terminales."
+    },
+    {
+     "q": "Rôles de la zone de conduction ?",
+     "r": "Conduire, filtrer, réchauffer et humidifier l'air ; elle ne fait aucun échange."
+    },
+    {
+     "q": "Qu'est-ce que l'espace mort anatomique, et quel est son volume ?",
+     "r": "Le volume de la zone de conduction : environ 150 mL."
+    },
+    {
+     "q": "Constituants de la zone respiratoire ?",
+     "r": "Bronchioles respiratoires, canaux alvéolaires, alvéoles."
+    },
+    {
+     "q": "Combien de divisions successives entre la trachée et les alvéoles ?",
+     "r": "Environ 23."
+    },
+    {
+     "q": "Que porte le toit des fosses nasales ?",
+     "r": "La muqueuse olfactive."
+    },
+    {
+     "q": "Les trois étages du pharynx ?",
+     "r": "Rhinopharynx, oropharynx, laryngopharynx."
+    },
+    {
+     "q": "Devant quelles vertèbres se trouve le larynx ?",
+     "r": "Devant C4 à C6."
+    },
+    {
+     "q": "Quel cartilage forme la « pomme d'Adam » ?",
+     "r": "Le cartilage thyroïde."
+    },
+    {
+     "q": "Quel est le seul anneau cartilagineux complet du larynx ?",
+     "r": "Le cricoïde."
+    },
+    {
+     "q": "Rôle des cartilages aryténoïdes ?",
+     "r": "Orienter les cordes vocales."
+    },
+    {
+     "q": "Rôle de l'épiglotte ?",
+     "r": "Basculer sur l'entrée du larynx pendant la déglutition."
+    },
+    {
+     "q": "Qu'est-ce que la glotte ?",
+     "r": "L'espace délimité par les plis vocaux (cordes vocales), qui produisent la voix."
+    },
+    {
+     "q": "Quel nerf commande presque tous les muscles du larynx ?",
+     "r": "Le nerf laryngé récurrent, branche du nerf vague."
+    },
+    {
+     "q": "Pourquoi le nerf laryngé récurrent gauche est-il exposé ?",
+     "r": "Il descend dans le thorax et remonte sous la crosse de l'aorte : chirurgie de la thyroïde ou cancer du poumon peuvent le léser."
+    },
+    {
+     "q": "Conséquence d'une lésion du nerf laryngé récurrent ?",
+     "r": "Une corde vocale paralysée : voix rauque (dysphonie)."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Quelles structures appartiennent à la zone respiratoire, celle des échanges ?",
+     "p": [
+      [
+       "Les alvéoles.",
+       1,
+       ""
+      ],
+      [
+       "La trachée.",
+       0,
+       "Zone de conduction : aucun échange."
+      ],
+      [
+       "Les canaux alvéolaires.",
+       1,
+       ""
+      ],
+      [
+       "Les bronchioles terminales.",
+       0,
+       "Elles terminent la zone de conduction ; les échanges commencent aux bronchioles respiratoires."
+      ],
+      [
+       "Les fosses nasales.",
+       0,
+       "Zone de conduction : elles filtrent, réchauffent et humidifient l'air."
+      ]
+     ]
+    },
+    {
+     "q": "Larynx : quelles propositions sont exactes ?",
+     "p": [
+      [
+       "La « pomme d'Adam » correspond au cartilage thyroïde.",
+       1,
+       ""
+      ],
+      [
+       "L'épiglotte bascule sur l'entrée du larynx pendant la déglutition.",
+       1,
+       ""
+      ],
+      [
+       "Les aryténoïdes orientent les cordes vocales.",
+       1,
+       ""
+      ],
+      [
+       "Le nerf laryngé récurrent gauche passe sous la crosse de l'aorte.",
+       1,
+       ""
+      ],
+      [
+       "Une lésion du nerf laryngé récurrent fait perdre l'odorat.",
+       0,
+       "Elle paralyse une corde vocale : la voix devient rauque (dysphonie)."
+      ]
+     ]
+    },
+    {
+     "q": "À propos des voies aériennes supérieures :",
+     "p": [
+      [
+       "Les fosses nasales réchauffent et humidifient l'air.",
+       1,
+       ""
+      ],
+      [
+       "Le pharynx est commun au passage de l'air et des aliments.",
+       1,
+       ""
+      ],
+      [
+       "Le larynx est situé en avant des vertèbres C4 à C6.",
+       1,
+       ""
+      ],
+      [
+       "Le cartilage thyroïde est le seul anneau cartilagineux complet du larynx.",
+       0,
+       "C'est le cricoïde ; le thyroïde forme la « pomme d'Adam »."
+      ],
+      [
+       "L'espace mort anatomique est d'environ 500 mL.",
+       0,
+       "Il est d'environ 150 mL."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "La trachée et les bronches",
+   "html": "<p>La <strong>trachée</strong> est un tube d'environ <strong>12 cm</strong> de long et <strong>2 cm</strong> de diamètre, qui descend du cou (C6) dans le médiastin jusqu'à sa bifurcation, la <strong>carène</strong>, vers T4-T5. Elle est maintenue ouverte par <strong>16 à 20 anneaux cartilagineux en fer à cheval</strong>, ouverts en arrière ; la paroi postérieure, membraneuse et musculaire, est au contact de l'œsophage, qu'elle laisse se dilater au passage des aliments.</p>\n<p>Elle est tapissée, comme les bronches, d'un <strong>épithélium cilié</strong> riche en cellules à mucus (cellules caliciformes) : les poussières collent au mucus, que les cils font remonter vers le pharynx, où il est avalé. C'est l'<strong>escalator mucociliaire</strong>, ralenti par le tabac.</p>\n<p>La trachée se divise en deux <strong>bronches souches</strong> (principales), très différentes :</p>\n<div class=\"defile\"><table>\n<tr><th>Bronche souche droite</th><th>Bronche souche gauche</th></tr>\n<tr><td>courte (≈ 2,5 cm), large</td><td>longue (≈ 5 cm), plus étroite</td></tr>\n<tr><td>presque verticale (≈ 25° avec la verticale)</td><td>plus horizontale (≈ 45°), elle passe sous la crosse de l'aorte</td></tr>\n<tr><td>donne 3 bronches lobaires</td><td>donne 2 bronches lobaires</td></tr>\n</table></div>\n<div class=\"cle\"><b>Idée et exemple : les corps étrangers inhalés</b>Une cacahuète inhalée par un enfant suit la voie la plus directe : elle tombe le plus souvent dans la <strong>bronche droite</strong>, plus verticale et plus large. Pour la même raison, une sonde d'intubation enfoncée trop loin glisse dans la bronche droite : seul le poumon droit est ventilé.</div>\n<p>Les bronches lobaires se divisent en bronches <strong>segmentaires</strong> (une dizaine par poumon), qui définissent les <strong>segments pulmonaires</strong>, unités que le chirurgien peut retirer isolément. Puis viennent les <strong>bronchioles</strong> (moins de 1 mm de diamètre). En descendant, le cartilage diminue puis <strong>disparaît</strong> (les bronchioles n'en ont plus), tandis que la part de <strong>muscle lisse</strong> augmente. Ce muscle est contracté par le système parasympathique et relâché par l'adrénaline, via des récepteurs <strong>β2</strong>.</p>\n<div class=\"cle\"><b>Idée et exemple : l'asthme</b>Dans la crise d'asthme, le muscle lisse des petites bronches se contracte et la muqueuse, enflammée, gonfle : l'air passe mal, surtout à l'expiration (sifflements). Le traitement de la crise est un <strong>bronchodilatateur</strong> inhalé, le salbutamol, qui stimule les récepteurs β2 et relâche le muscle lisse.</div>",
+   "retenir": [
+    "Trachée : ≈ 12 cm sur 2 cm, de C6 à la carène (T4-T5), 16 à 20 anneaux cartilagineux en fer à cheval ouverts en arrière ; paroi postérieure au contact de l'œsophage.",
+    "Épithélium cilié riche en cellules caliciformes : l'escalator mucociliaire fait remonter le mucus vers le pharynx ; le tabac le ralentit.",
+    "Bronche souche droite courte (≈ 2,5 cm), large, presque verticale (≈ 25°), 3 bronches lobaires ; gauche longue (≈ 5 cm), plus horizontale (≈ 45°), sous la crosse de l'aorte, 2 lobaires.",
+    "Corps étrangers inhalés et sonde d'intubation trop enfoncée vont dans la bronche droite.",
+    "Vers les bronchioles (< 1 mm), le cartilage disparaît et le muscle lisse augmente : contracté par le parasympathique, relâché par l'adrénaline (récepteurs β2) ; le salbutamol traite la crise d'asthme."
+   ],
+   "cartes": [
+    {
+     "q": "Dimensions de la trachée ?",
+     "r": "≈ 12 cm de long, 2 cm de diamètre."
+    },
+    {
+     "q": "À quel niveau se trouve la carène ?",
+     "r": "Vers T4-T5."
+    },
+    {
+     "q": "Forme des cartilages de la trachée ?",
+     "r": "16 à 20 anneaux en fer à cheval, ouverts en arrière."
+    },
+    {
+     "q": "Pourquoi la paroi postérieure de la trachée n'a-t-elle pas de cartilage ?",
+     "r": "Membraneuse et musculaire, au contact de l'œsophage, elle le laisse se dilater au passage des aliments."
+    },
+    {
+     "q": "Qu'est-ce que l'escalator mucociliaire ?",
+     "r": "Les poussières collent au mucus, que les cils font remonter vers le pharynx, où il est avalé."
+    },
+    {
+     "q": "Quelles cellules sécrètent le mucus des voies aériennes ?",
+     "r": "Les cellules caliciformes."
+    },
+    {
+     "q": "Effet du tabac sur l'escalator mucociliaire ?",
+     "r": "Il le ralentit."
+    },
+    {
+     "q": "Longueur des bronches souches droite et gauche ?",
+     "r": "Droite ≈ 2,5 cm ; gauche ≈ 5 cm."
+    },
+    {
+     "q": "Angle des bronches souches avec la verticale ?",
+     "r": "Droite ≈ 25° ; gauche ≈ 45°."
+    },
+    {
+     "q": "Quelle bronche souche passe sous la crosse de l'aorte ?",
+     "r": "La gauche."
+    },
+    {
+     "q": "Nombre de bronches lobaires de chaque côté ?",
+     "r": "3 à droite, 2 à gauche."
+    },
+    {
+     "q": "Où tombe le plus souvent un corps étranger inhalé, et pourquoi ?",
+     "r": "Dans la bronche droite, plus verticale et plus large."
+    },
+    {
+     "q": "Risque d'une sonde d'intubation enfoncée trop loin ?",
+     "r": "Elle glisse dans la bronche droite : seul le poumon droit est ventilé."
+    },
+    {
+     "q": "Qu'est-ce qu'un segment pulmonaire ?",
+     "r": "Le territoire d'une bronche segmentaire, que le chirurgien peut retirer isolément."
+    },
+    {
+     "q": "Diamètre et particularité des bronchioles ?",
+     "r": "Moins de 1 mm ; elles n'ont plus de cartilage."
+    },
+    {
+     "q": "Commande du muscle lisse bronchique ?",
+     "r": "Contracté par le parasympathique ; relâché par l'adrénaline via les récepteurs β2."
+    },
+    {
+     "q": "Mécanisme de la crise d'asthme ?",
+     "r": "Le muscle lisse des petites bronches se contracte et la muqueuse enflammée gonfle : l'air passe mal, surtout à l'expiration."
+    },
+    {
+     "q": "Traitement de la crise d'asthme ?",
+     "r": "Un bronchodilatateur inhalé, le salbutamol, qui stimule les récepteurs β2."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Un enfant de 3 ans inhale une cacahuète. Quelles propositions sont exactes ?",
+     "p": [
+      [
+       "La bronche la plus souvent atteinte est la plus courte et la plus large des deux bronches souches.",
+       1,
+       "La droite, aussi la plus verticale."
+      ],
+      [
+       "La bronche souche gauche forme un angle d'environ 45° avec la verticale.",
+       1,
+       ""
+      ],
+      [
+       "La bronche souche gauche passe sous la crosse de l'aorte.",
+       1,
+       ""
+      ],
+      [
+       "La bronche souche droite donne deux bronches lobaires.",
+       0,
+       "Elle en donne trois."
+      ],
+      [
+       "La carène, bifurcation de la trachée, se situe vers T4-T5.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "Trachée et escalator mucociliaire : quelles propositions sont exactes ?",
+     "p": [
+      [
+       "La trachée mesure environ 12 cm de long.",
+       1,
+       ""
+      ],
+      [
+       "Sa paroi postérieure, sans cartilage, est au contact de l'œsophage.",
+       1,
+       ""
+      ],
+      [
+       "Les cellules caliciformes sécrètent le mucus.",
+       1,
+       ""
+      ],
+      [
+       "Le tabac accélère l'escalator mucociliaire.",
+       0,
+       "Il le ralentit."
+      ],
+      [
+       "Le mucus est poussé par les cils vers les alvéoles.",
+       0,
+       "Il remonte vers le pharynx, où il est avalé."
+      ]
+     ]
+    },
+    {
+     "q": "À propos du muscle lisse bronchique et de l'asthme :",
+     "p": [
+      [
+       "La part de muscle lisse augmente quand on descend dans l'arbre bronchique.",
+       1,
+       ""
+      ],
+      [
+       "L'adrénaline relâche le muscle lisse bronchique.",
+       1,
+       ""
+      ],
+      [
+       "Pendant la crise d'asthme, l'air passe surtout mal à l'inspiration.",
+       0,
+       "Il passe surtout mal à l'expiration (sifflements)."
+      ],
+      [
+       "Le salbutamol bloque les récepteurs β2.",
+       0,
+       "Il les stimule, ce qui relâche le muscle lisse."
+      ],
+      [
+       "Une bronche segmentaire définit un segment pulmonaire.",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Les poumons et la plèvre",
+   "html": "<h3>Les poumons</h3>\n<p>Les deux poumons occupent le thorax de part et d'autre du <strong>médiastin</strong> (cœur, gros vaisseaux, trachée, œsophage). Chacun a la forme d'un demi-cône : un <strong>sommet</strong> (apex) qui dépasse la clavicule de 2 à 3 cm, une <strong>base</strong> posée sur le diaphragme, et une face médiale creusée par le <strong>hile</strong>, porte d'entrée de la bronche souche, de l'artère pulmonaire, des veines pulmonaires et des nerfs.</p>\n<figure><svg viewBox=\"0 0 340 312\" width=\"340\" role=\"img\" aria-label=\"Trachée, bronches et poumons vus de face, avec les lobes et les scissures\"><path d=\"M124 46C102 48 82 98 76 156C72 206 72 246 78 264C104 252 132 250 154 258C157 220 156 182 152 152C149 120 146 72 134 50Z\" fill=\"var(--accent)\" fill-opacity=\".10\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M216 46C238 48 258 98 264 156C268 206 268 246 262 264C242 254 222 252 204 260C200 250 204 236 216 228C224 220 214 196 196 186C192 150 194 80 206 50Z\" fill=\"var(--accent)\" fill-opacity=\".10\" stroke=\"currentColor\" stroke-width=\"1.6\"/><g fill=\"none\" stroke=\"var(--m3)\" stroke-width=\"1.8\" stroke-dasharray=\"5 3\"><path d=\"M77 142C98 180 116 220 128 254\"/><path d=\"M152 150C130 152 106 156 84 157\"/><path d=\"M263 130C246 170 228 218 216 252\"/></g><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M170 18V108 M170 106L156 138 M170 106L210 148\" stroke=\"currentColor\" stroke-width=\"15\"/><path d=\"M156 138L130 112 M156 138L150 170 M150 170L138 198 M150 170L114 222 M210 148L232 120 M210 148L246 212\" stroke=\"currentColor\" stroke-width=\"8\"/><path d=\"M170 18V108 M170 106L156 138 M170 106L210 148\" stroke=\"var(--carte)\" stroke-width=\"11\"/><path d=\"M156 138L130 112 M156 138L150 170 M150 170L138 198 M150 170L114 222 M210 148L232 120 M210 148L246 212\" stroke=\"var(--carte)\" stroke-width=\"4.5\"/></g><g stroke=\"var(--doux)\" stroke-width=\"1.2\"><path d=\"M165 26H175\"/><path d=\"M165 35H175\"/><path d=\"M165 44H175\"/><path d=\"M165 53H175\"/><path d=\"M165 62H175\"/><path d=\"M165 71H175\"/><path d=\"M165 80H175\"/><path d=\"M165 89H175\"/><path d=\"M165 98H175\"/></g><path d=\"M48 284C76 256 132 256 168 280C200 260 260 262 292 286\" fill=\"none\" stroke=\"var(--m2)\" stroke-width=\"2.4\"/><g stroke=\"currentColor\" stroke-width=\"1\" opacity=\".55\" fill=\"none\"><path d=\"M118 20L161 124\"/><path d=\"M248 20L194 130\"/><path d=\"M182 36H178\"/><path d=\"M60 98H104\"/><path d=\"M68 142L118 153\"/><path d=\"M60 188H86\"/><path d=\"M52 240L134 238\"/><path d=\"M280 98H234\"/><path d=\"M280 156L254 160\"/><path d=\"M280 212L218 214\"/><path d=\"M280 244H254\"/></g><g fill=\"currentColor\"><circle cx=\"104\" cy=\"98\" r=\"2\"/><circle cx=\"86\" cy=\"188\" r=\"2\"/><circle cx=\"134\" cy=\"238\" r=\"2\"/><circle cx=\"234\" cy=\"98\" r=\"2\"/><circle cx=\"254\" cy=\"244\" r=\"2\"/></g><g font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"4\" y=\"16\">bronche souche droite</text><text x=\"336\" y=\"16\" text-anchor=\"end\">bronche souche gauche</text><text x=\"184\" y=\"40\">trachée</text><text x=\"4\" y=\"94\">lobe</text><text x=\"4\" y=\"106\">supérieur</text><text x=\"4\" y=\"138\" fill=\"var(--m3)\">scissure</text><text x=\"4\" y=\"150\" fill=\"var(--m3)\">horizontale</text><text x=\"4\" y=\"184\">lobe</text><text x=\"4\" y=\"196\">inférieur</text><text x=\"4\" y=\"236\">lobe</text><text x=\"4\" y=\"248\">moyen</text><text x=\"284\" y=\"94\">lobe</text><text x=\"284\" y=\"106\">supérieur</text><text x=\"284\" y=\"152\" fill=\"var(--m3)\">scissure</text><text x=\"284\" y=\"164\" fill=\"var(--m3)\">oblique</text><text x=\"284\" y=\"208\">incisure</text><text x=\"284\" y=\"220\">cardiaque</text><text x=\"284\" y=\"240\">lobe</text><text x=\"284\" y=\"252\">inférieur</text><text x=\"30\" y=\"306\">poumon droit</text><text x=\"170\" y=\"306\" text-anchor=\"middle\" fill=\"var(--m2)\">diaphragme</text><text x=\"310\" y=\"306\" text-anchor=\"end\">poumon gauche</text></g></svg><figcaption>Vue de face : le poumon droit du patient est à gauche de l'image. Pointillés : scissures.</figcaption></figure>\n<ul>\n<li>Le <strong>poumon droit</strong> a <strong>3 lobes</strong> (supérieur, moyen, inférieur), séparés par <strong>2 scissures</strong> (oblique et horizontale). Il est plus large, mais plus court, car le foie soulève la coupole droite du diaphragme.</li>\n<li>Le <strong>poumon gauche</strong> a <strong>2 lobes</strong> (supérieur, inférieur), séparés par <strong>1 scissure</strong> (oblique). Il est creusé par le cœur : c'est l'<strong>incisure cardiaque</strong>, sous laquelle une languette du lobe supérieur, la <strong>lingula</strong>, tient la place du lobe moyen.</li>\n</ul>\n<p>Les poumons ont deux circulations. La circulation <strong>fonctionnelle</strong> sert aux échanges : les <strong>artères pulmonaires</strong>, issues du ventricule droit, apportent un sang <strong>pauvre en O<sub>2</sub></strong> ; les <strong>veines pulmonaires</strong> ramènent au cœur gauche un sang <strong>riche en O<sub>2</sub></strong>. La circulation <strong>nourricière</strong> passe par les petites artères bronchiques, issues de l'aorte.</p>\n<div class=\"piege\"><b>Pièges de concours</b>Artère ne veut pas dire « sang riche en O<sub>2</sub> » : l'artère pulmonaire transporte du sang pauvre en O<sub>2</sub>, la veine pulmonaire du sang riche en O<sub>2</sub>. Sur une vue de face, le poumon droit du patient est à <strong>gauche</strong> de l'image. Droite : 3 lobes, 2 scissures ; gauche : 2 lobes, 1 scissure.</div>\n\n<h3>La plèvre</h3>\n<p>Chaque poumon est enveloppé d'une séreuse à deux feuillets : la <strong>plèvre viscérale</strong>, collée au poumon (elle s'enfonce dans les scissures), et la <strong>plèvre pariétale</strong>, qui tapisse la paroi du thorax, le diaphragme et le médiastin. Les deux feuillets se rejoignent au hile. Entre eux, la <strong>cavité pleurale</strong> est un espace virtuel contenant quelques millilitres de liquide.</p>\n<p>Le poumon, élastique, tend à se rétracter vers le hile ; la paroi thoracique tend à s'écarter. Ces deux forces opposées créent dans la cavité pleurale une <strong>pression négative</strong> (inférieure à la pression atmosphérique d'environ 5 cmH<sub>2</sub>O au repos). Le film liquide colle le poumon à la paroi, comme deux lames de verre mouillées : quand le thorax s'agrandit, le poumon suit.</p>\n<div class=\"cle\"><b>Idée et exemple : le pneumothorax</b>Si de l'air entre dans la cavité pleurale (rupture d'une petite bulle à la surface du poumon, typiquement chez un homme jeune, grand, mince et fumeur, ou plaie du thorax), la pression pleurale devient égale à la pression atmosphérique : plus rien ne retient le poumon, qui se <strong>rétracte</strong> vers le hile. Le patient ressent une douleur thoracique brutale et un essoufflement. Si l'air s'accumule sous pression (pneumothorax compressif), c'est une urgence : il faut l'évacuer par une aiguille ou un drain.</div>",
+   "retenir": [
+    "Chaque poumon : apex qui dépasse la clavicule de 2 à 3 cm, base sur le diaphragme, hile sur la face médiale (bronche souche, artère et veines pulmonaires, nerfs).",
+    "Poumon droit : 3 lobes, 2 scissures (oblique et horizontale), plus large mais plus court ; poumon gauche : 2 lobes, 1 scissure oblique, incisure cardiaque et lingula.",
+    "Circulation fonctionnelle (artères pulmonaires pauvres en O₂, veines pulmonaires riches en O₂) et nourricière (artères bronchiques, issues de l'aorte).",
+    "Plèvre viscérale collée au poumon, pariétale contre la paroi ; la cavité pleurale, virtuelle, est en pression négative (≈ −5 cmH₂O au repos), ce qui colle le poumon à la paroi.",
+    "Pneumothorax : de l'air dans la cavité pleurale, le poumon se rétracte vers le hile ; s'il est compressif, c'est une urgence (aiguille ou drain)."
+   ],
+   "cartes": [
+    {
+     "q": "De combien l'apex du poumon dépasse-t-il la clavicule ?",
+     "r": "De 2 à 3 cm."
+    },
+    {
+     "q": "Qu'est-ce qui entre ou sort par le hile pulmonaire ?",
+     "r": "La bronche souche, l'artère pulmonaire, les veines pulmonaires et des nerfs."
+    },
+    {
+     "q": "Lobes du poumon droit ?",
+     "r": "Supérieur, moyen, inférieur."
+    },
+    {
+     "q": "Scissures du poumon droit ?",
+     "r": "Oblique et horizontale."
+    },
+    {
+     "q": "Lobes et scissure du poumon gauche ?",
+     "r": "Lobes supérieur et inférieur ; une seule scissure, oblique."
+    },
+    {
+     "q": "Pourquoi le poumon droit est-il plus court que le gauche ?",
+     "r": "Le foie soulève la coupole droite du diaphragme."
+    },
+    {
+     "q": "Qu'est-ce que la lingula ?",
+     "r": "Une languette du lobe supérieur gauche, sous l'incisure cardiaque, qui tient la place du lobe moyen."
+    },
+    {
+     "q": "Qu'est-ce que l'incisure cardiaque ?",
+     "r": "L'échancrure creusée par le cœur dans le poumon gauche."
+    },
+    {
+     "q": "Les deux circulations du poumon ?",
+     "r": "Fonctionnelle (artères et veines pulmonaires, pour les échanges) et nourricière (artères bronchiques, issues de l'aorte)."
+    },
+    {
+     "q": "Sur une vue de face, de quel côté de l'image est le poumon droit du patient ?",
+     "r": "À gauche de l'image."
+    },
+    {
+     "q": "Plèvre viscérale et plèvre pariétale : où sont-elles ?",
+     "r": "Viscérale : collée au poumon, elle s'enfonce dans les scissures ; pariétale : tapisse la paroi, le diaphragme et le médiastin."
+    },
+    {
+     "q": "Où les deux feuillets de la plèvre se rejoignent-ils ?",
+     "r": "Au hile."
+    },
+    {
+     "q": "Pourquoi la pression pleurale est-elle négative ?",
+     "r": "Le poumon élastique tend à se rétracter vers le hile, la paroi thoracique tend à s'écarter."
+    },
+    {
+     "q": "Valeur de la pression pleurale au repos ?",
+     "r": "≈ 5 cmH₂O sous la pression atmosphérique."
+    },
+    {
+     "q": "Pourquoi le poumon suit-il la paroi quand le thorax s'agrandit ?",
+     "r": "Le film liquide pleural le colle à la paroi, comme deux lames de verre mouillées."
+    },
+    {
+     "q": "Qu'est-ce qu'un pneumothorax ?",
+     "r": "De l'air dans la cavité pleurale : la pression devient atmosphérique et le poumon se rétracte vers le hile."
+    },
+    {
+     "q": "Terrain typique du pneumothorax spontané ?",
+     "r": "Homme jeune, grand, mince et fumeur (rupture d'une petite bulle à la surface du poumon)."
+    },
+    {
+     "q": "Conduite à tenir devant un pneumothorax compressif ?",
+     "r": "Urgence : évacuer l'air par une aiguille ou un drain."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Lobes et scissures : quelles propositions sont exactes ?",
+     "p": [
+      [
+       "Le poumon gauche n'a que deux lobes, supérieur et inférieur.",
+       1,
+       ""
+      ],
+      [
+       "Le poumon droit possède 2 scissures.",
+       1,
+       ""
+      ],
+      [
+       "Le lobe moyen appartient au poumon gauche.",
+       0,
+       "Au poumon droit ; à gauche, la lingula en tient la place."
+      ],
+      [
+       "Le poumon gauche est creusé par l'incisure cardiaque.",
+       1,
+       ""
+      ],
+      [
+       "Les deux poumons ont le même nombre de lobes.",
+       0,
+       "3 à droite, 2 à gauche."
+      ]
+     ]
+    },
+    {
+     "q": "Le pneumothorax : quelles propositions sont exactes ?",
+     "p": [
+      [
+       "Il correspond à de l'air dans la cavité pleurale.",
+       1,
+       ""
+      ],
+      [
+       "Il s'explique par la disparition de la pression négative dans la cavité pleurale.",
+       1,
+       ""
+      ],
+      [
+       "Il correspond à du sang dans les alvéoles.",
+       0,
+       "C'est de l'air entre les deux feuillets de la plèvre."
+      ],
+      [
+       "Il survient seulement après un traumatisme.",
+       0,
+       "Il peut être spontané, par rupture d'une petite bulle à la surface du poumon."
+      ],
+      [
+       "Il provoque une douleur thoracique brutale et un essoufflement.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "Circulation pulmonaire et hile : quelles propositions sont exactes ?",
+     "p": [
+      [
+       "Les artères pulmonaires naissent du ventricule droit.",
+       1,
+       ""
+      ],
+      [
+       "Les artères bronchiques, issues de l'aorte, nourrissent le poumon.",
+       1,
+       ""
+      ],
+      [
+       "La bronche souche entre dans le poumon par le hile.",
+       1,
+       ""
+      ],
+      [
+       "Le sang des artères pulmonaires est le plus oxygéné de l'organisme.",
+       0,
+       "Il est pauvre en O₂ : il vient du ventricule droit."
+      ],
+      [
+       "L'apex du poumon reste sous le niveau de la clavicule.",
+       0,
+       "Il la dépasse de 2 à 3 cm."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Les alvéoles et la barrière alvéolo-capillaire",
+   "html": "<p>Les deux poumons comptent environ <strong>300 à 500 millions d'alvéoles</strong> (≈ 0,2 mm de diamètre chacune), soit une surface d'échange d'environ <strong>70 à 100 m²</strong>, entourée d'un réseau serré de capillaires. La paroi alvéolaire contient :</p>\n<ul>\n<li>les <strong>pneumocytes de type I</strong>, cellules très aplaties qui couvrent environ 95 % de la surface et laissent passer les gaz ;</li>\n<li>les <strong>pneumocytes de type II</strong>, cellules cubiques qui sécrètent le <strong>surfactant</strong> et peuvent remplacer les pneumocytes I ;</li>\n<li>des <strong>macrophages alvéolaires</strong>, qui avalent les poussières et les microbes.</li>\n</ul>\n<div class=\"def\"><b>Définition</b>La <strong>barrière alvéolo-capillaire</strong> est la paroi que les gaz traversent : le pneumocyte I, les lames basales (souvent fusionnées) et la cellule endothéliale du capillaire. Son épaisseur n'est que d'environ <strong>0,5 µm</strong>.</div>\n<p>Le <strong>surfactant</strong>, mélange de phospholipides et de protéines, abaisse la tension superficielle du film d'eau qui tapisse les alvéoles. Sans lui, les petites alvéoles s'affaisseraient à chaque expiration et l'inspiration demanderait un effort considérable.</p>\n<div class=\"cle\"><b>Idée et exemple : le grand prématuré</b>Le surfactant n'est produit en quantité suffisante qu'en fin de grossesse (vers 34-35 semaines). Le grand prématuré en manque : ses alvéoles s'affaissent, c'est la <strong>maladie des membranes hyalines</strong> (détresse respiratoire du nouveau-né). On la prévient par des corticoïdes donnés à la mère avant l'accouchement (ils accélèrent la maturation du poumon) et on la traite en instillant du surfactant dans la trachée du bébé.</div>",
+   "retenir": [
+    "300 à 500 millions d'alvéoles d'≈ 0,2 mm : une surface d'échange de 70 à 100 m², entourée d'un réseau serré de capillaires.",
+    "Pneumocytes I (aplatis, ≈ 95 % de la surface, laissent passer les gaz), pneumocytes II (cubiques, sécrètent le surfactant, remplacent les I), macrophages alvéolaires.",
+    "Barrière alvéolo-capillaire : pneumocyte I, lames basales (souvent fusionnées), cellule endothéliale ; ≈ 0,5 µm d'épaisseur.",
+    "Le surfactant (phospholipides et protéines) abaisse la tension superficielle : sans lui, les petites alvéoles s'affaisseraient à chaque expiration.",
+    "Suffisant seulement vers 34-35 semaines : le grand prématuré fait une maladie des membranes hyalines, prévenue par des corticoïdes donnés à la mère et traitée par instillation de surfactant."
+   ],
+   "cartes": [
+    {
+     "q": "Nombre d'alvéoles des deux poumons ?",
+     "r": "Environ 300 à 500 millions."
+    },
+    {
+     "q": "Surface d'échange des deux poumons ?",
+     "r": "Environ 70 à 100 m²."
+    },
+    {
+     "q": "Diamètre d'une alvéole ?",
+     "r": "Environ 0,2 mm."
+    },
+    {
+     "q": "Forme et rôle des pneumocytes de type I ?",
+     "r": "Très aplatis, ils couvrent ≈ 95 % de la surface et laissent passer les gaz."
+    },
+    {
+     "q": "Rôles des pneumocytes de type II ?",
+     "r": "Sécréter le surfactant et remplacer les pneumocytes I."
+    },
+    {
+     "q": "Rôle des macrophages alvéolaires ?",
+     "r": "Avaler les poussières et les microbes."
+    },
+    {
+     "q": "Couches de la barrière alvéolo-capillaire ?",
+     "r": "Pneumocyte I, lames basales (souvent fusionnées), cellule endothéliale du capillaire."
+    },
+    {
+     "q": "Épaisseur de la barrière alvéolo-capillaire ?",
+     "r": "Environ 0,5 µm."
+    },
+    {
+     "q": "Composition du surfactant ?",
+     "r": "Un mélange de phospholipides et de protéines."
+    },
+    {
+     "q": "Effet du surfactant ?",
+     "r": "Il abaisse la tension superficielle du film d'eau alvéolaire : les petites alvéoles ne s'affaissent pas."
+    },
+    {
+     "q": "À partir de quel terme le surfactant est-il suffisant ?",
+     "r": "Vers 34-35 semaines de grossesse."
+    },
+    {
+     "q": "Cause de la maladie des membranes hyalines ?",
+     "r": "Le manque de surfactant du grand prématuré : ses alvéoles s'affaissent."
+    },
+    {
+     "q": "Prévention de la maladie des membranes hyalines ?",
+     "r": "Des corticoïdes donnés à la mère avant l'accouchement, qui accélèrent la maturation du poumon."
+    },
+    {
+     "q": "Traitement de la maladie des membranes hyalines ?",
+     "r": "Instiller du surfactant dans la trachée du bébé."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Alvéoles et surfactant : quelles propositions sont exactes ?",
+     "p": [
+      [
+       "Les pneumocytes de type I couvrent environ 95 % de la surface alvéolaire.",
+       1,
+       ""
+      ],
+      [
+       "Les macrophages alvéolaires avalent poussières et microbes.",
+       1,
+       ""
+      ],
+      [
+       "Avant un accouchement très prématuré, des corticoïdes donnés à la mère accélèrent la maturation des poumons du fœtus.",
+       1,
+       ""
+      ],
+      [
+       "Le surfactant est une protéine pure.",
+       0,
+       "C'est un mélange de phospholipides et de protéines."
+      ],
+      [
+       "La surface d'échange des deux poumons est d'environ 1 m².",
+       0,
+       "Environ 70 à 100 m²."
+      ]
+     ]
+    },
+    {
+     "q": "À propos de la barrière alvéolo-capillaire :",
+     "p": [
+      [
+       "Elle comprend la cellule endothéliale du capillaire.",
+       1,
+       ""
+      ],
+      [
+       "Elle mesure environ 0,5 µm d'épaisseur.",
+       1,
+       ""
+      ],
+      [
+       "Elle comprend un pneumocyte de type II.",
+       0,
+       "Elle comprend le pneumocyte I ; les pneumocytes II, cubiques, sécrètent le surfactant."
+      ],
+      [
+       "Les pneumocytes de type II peuvent remplacer les pneumocytes de type I.",
+       1,
+       ""
+      ],
+      [
+       "Le surfactant est produit en quantité suffisante dès 24 semaines de grossesse.",
+       0,
+       "Seulement vers 34-35 semaines."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Les muscles et la mécanique ventilatoire",
+   "html": "<h3>Le diaphragme</h3>\n<p>Le <strong>diaphragme</strong> est une cloison musculaire en forme de double coupole qui sépare le thorax de l'abdomen. C'est le <strong>principal muscle inspiratoire</strong> : en se contractant, il s'abaisse (de 1 à 2 cm au repos, jusqu'à une dizaine en inspiration forcée) et agrandit le thorax de haut en bas. Il est commandé par le <strong>nerf phrénique</strong>, issu des racines cervicales <strong>C3, C4 et C5</strong>.</p>\n<div class=\"cle\"><b>Idée et exemple</b>Parce que le nerf phrénique naît haut dans le cou, une section de la moelle épinière <strong>au-dessus de C3</strong> paralyse le diaphragme : le blessé ne peut survivre que sous ventilation artificielle. Une lésion sous C5 épargne le diaphragme : le patient tétraplégique respire seul, même si ses muscles intercostaux sont paralysés.</div>\n<h3>Les autres muscles</h3>\n<ul>\n<li>Les <strong>intercostaux externes</strong> soulèvent les côtes à l'inspiration et agrandissent le thorax d'avant en arrière et sur les côtés.</li>\n<li>À l'effort ou en cas de gêne respiratoire, des muscles <strong>inspiratoires accessoires</strong> s'y ajoutent : sterno-cléido-mastoïdiens, scalènes.</li>\n<li>Les muscles <strong>expiratoires</strong> (abdominaux, intercostaux internes) n'interviennent que dans l'expiration <strong>forcée</strong> : effort, toux, souffler une bougie.</li>\n</ul>\n<h3>Inspiration active, expiration passive</h3>\n<p>Loi de Boyle-Mariotte : à température constante, quand le volume d'un gaz augmente, sa pression diminue.</p>\n<ul>\n<li><strong>Inspiration</strong> (active) : les muscles se contractent, le thorax et donc les poumons s'agrandissent, la pression dans les alvéoles descend d'environ 1 mmHg sous la pression atmosphérique, et l'air entre.</li>\n<li><strong>Expiration au repos</strong> (passive) : les muscles se relâchent, le poumon revient à sa taille par sa seule <strong>élasticité</strong>, la pression alvéolaire dépasse un peu la pression atmosphérique, et l'air sort. <strong>Aucun muscle</strong> n'est nécessaire.</li>\n</ul>\n<div class=\"piege\"><b>Pièges de concours</b>Au repos, l'expiration est <strong>passive</strong>. L'air entre parce que le thorax s'agrandit, et non l'inverse : ce sont les poumons qui suivent la paroi. Le diaphragme <strong>s'abaisse</strong> quand il se contracte.</div>",
+   "retenir": [
+    "Le diaphragme, en double coupole, est le principal muscle inspiratoire : il s'abaisse en se contractant (1 à 2 cm au repos, jusqu'à une dizaine en inspiration forcée).",
+    "Il est commandé par le nerf phrénique (racines C3, C4, C5) : une section médullaire au-dessus de C3 le paralyse, une lésion sous C5 l'épargne.",
+    "Intercostaux externes inspiratoires ; inspirateurs accessoires (sterno-cléido-mastoïdiens, scalènes) ; expirateurs (abdominaux, intercostaux internes) seulement en expiration forcée.",
+    "Inspiration active : le thorax s'agrandit, la pression alvéolaire baisse d'≈ 1 mmHg (Boyle-Mariotte), l'air entre.",
+    "Expiration de repos passive, par le seul retour élastique du poumon."
+   ],
+   "cartes": [
+    {
+     "q": "Principal muscle inspiratoire ?",
+     "r": "Le diaphragme."
+    },
+    {
+     "q": "Que fait le diaphragme quand il se contracte ?",
+     "r": "Il s'abaisse et agrandit le thorax de haut en bas."
+    },
+    {
+     "q": "Descente du diaphragme au repos et en inspiration forcée ?",
+     "r": "1 à 2 cm au repos ; jusqu'à une dizaine de centimètres en inspiration forcée."
+    },
+    {
+     "q": "Quel nerf commande le diaphragme, et quelles sont ses racines ?",
+     "r": "Le nerf phrénique, issu des racines C3, C4 et C5."
+    },
+    {
+     "q": "Conséquence respiratoire d'une section de la moelle au-dessus de C3 ?",
+     "r": "Le diaphragme est paralysé : survie seulement sous ventilation artificielle."
+    },
+    {
+     "q": "Pourquoi un tétraplégique dont la lésion est sous C5 respire-t-il seul ?",
+     "r": "Son diaphragme est épargné, le nerf phrénique naissant plus haut."
+    },
+    {
+     "q": "Rôle des intercostaux externes ?",
+     "r": "Soulever les côtes à l'inspiration : le thorax s'agrandit d'avant en arrière et sur les côtés."
+    },
+    {
+     "q": "Citer deux muscles inspiratoires accessoires.",
+     "r": "Les sterno-cléido-mastoïdiens et les scalènes."
+    },
+    {
+     "q": "Quand interviennent les muscles expiratoires ?",
+     "r": "Seulement en expiration forcée : effort, toux, souffler une bougie."
+    },
+    {
+     "q": "Quels sont les muscles expiratoires ?",
+     "r": "Les abdominaux et les intercostaux internes."
+    },
+    {
+     "q": "Énoncer la loi de Boyle-Mariotte.",
+     "r": "À température constante, quand le volume d'un gaz augmente, sa pression diminue."
+    },
+    {
+     "q": "De combien baisse la pression alvéolaire à l'inspiration ?",
+     "r": "D'environ 1 mmHg sous la pression atmosphérique."
+    },
+    {
+     "q": "Mécanisme de l'expiration de repos ?",
+     "r": "Passive : les muscles se relâchent et le poumon revient à sa taille par sa seule élasticité."
+    },
+    {
+     "q": "L'air entre-t-il parce que les poumons se gonflent d'eux-mêmes ?",
+     "r": "Non : le thorax s'agrandit, les poumons le suivent, la pression baisse et l'air entre."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Muscles respiratoires : quelles propositions sont exactes ?",
+     "p": [
+      [
+       "Les scalènes et les sterno-cléido-mastoïdiens sont des inspirateurs accessoires.",
+       1,
+       ""
+      ],
+      [
+       "La toux fait intervenir les muscles expiratoires.",
+       1,
+       ""
+      ],
+      [
+       "Un tétraplégique dont la lésion est sous C5 peut respirer seul grâce à son diaphragme.",
+       1,
+       ""
+      ],
+      [
+       "Au repos, le diaphragme s'abaisse d'une dizaine de centimètres à chaque inspiration.",
+       0,
+       "De 1 à 2 cm au repos ; une dizaine seulement en inspiration forcée."
+      ],
+      [
+       "Les intercostaux internes se contractent à chaque expiration calme.",
+       0,
+       "L'expiration calme est passive ; ils n'interviennent qu'en expiration forcée."
+      ]
+     ]
+    },
+    {
+     "q": "À propos de la mécanique ventilatoire :",
+     "p": [
+      [
+       "À l'inspiration, l'agrandissement du thorax fait baisser la pression alvéolaire.",
+       1,
+       ""
+      ],
+      [
+       "Pendant l'expiration de repos, la pression alvéolaire dépasse un peu la pression atmosphérique.",
+       1,
+       ""
+      ],
+      [
+       "L'expiration de repos exige la contraction des intercostaux internes.",
+       0,
+       "Elle est passive ; les intercostaux internes n'interviennent qu'en expiration forcée."
+      ],
+      [
+       "Le nerf phrénique naît des racines C3 à C5.",
+       1,
+       ""
+      ],
+      [
+       "Une lésion de la moelle sous C5 paralyse le diaphragme.",
+       0,
+       "Elle l'épargne : le nerf phrénique naît plus haut."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Les volumes pulmonaires",
+   "html": "<p>La <strong>spirométrie</strong> mesure les volumes d'air mobilisés. Ordres de grandeur chez un homme jeune (plus faibles chez la femme, variables avec la taille et l'âge) :</p>\n<figure><svg viewBox=\"0 0 340 236\" width=\"340\" role=\"img\" aria-label=\"Spirogramme : volume courant, volumes de réserve, volume résiduel, capacité vitale et capacité pulmonaire totale\"><rect x=\"37\" y=\"176\" width=\"167\" height=\"36\" fill=\"var(--doux)\" opacity=\".15\"/><path d=\"M36 32H206\" stroke=\"var(--doux)\" stroke-dasharray=\"4 4\" fill=\"none\"/><g stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"><path d=\"M36 22V212H206\"/></g><path d=\"M32 212H36\" stroke=\"currentColor\"/><path d=\"M32 152H36\" stroke=\"currentColor\"/><path d=\"M32 92H36\" stroke=\"currentColor\"/><path d=\"M32 32H36\" stroke=\"currentColor\"/><path d=\"M40 140L41 139.8L42 139.1L43 138L44 136.6L45 134.9L46 133.1L47 131.3L48 129.5L49 127.9L50 126.6L51 125.6L52 125.1L53 125L54 125.4L55 126.2L56 127.4L57 128.9L58 130.7L59 132.5L60 134.3L61 136.1L62 137.6L63 138.8L64 139.6L65 140L66 139.9L67 139.4L68 138.4L69 137.1L70 135.5L71 133.7L72 131.9L73 130.1L74 128.4L75 127L76 125.9L77 125.2L78 125L79 125.2L80 125.9L81 127L82 128.4L83 130.1L84 131.9L85 133.7L86 135.5L87 137.1L88 138.4L89 139.4L90 139.9L91 140L92 139.6L93 138.8L94 137.6L95 136.1L96 134.3L97 132.5L98 130.7L99 128.9L100 127.4L101 126.2L102 125.4L103 125L104 125.1L105 125.6L106 126.6L107 127.9L108 129.5L109 131.3L110 133.1L111 134.9L112 136.6L113 138L114 139.1L115 139.8L116 140L117 139.5L118 138.2L119 135.9L120 132.8L121 128.8L122 124.2L123 118.9L124 113L125 106.7L126 100L127 93L128 86L129 79L130 72L131 65.3L132 59L133 53.1L134 47.8L135 43.2L136 39.2L137 36.1L138 33.8L139 32.5L140 32L141 32.3L142 33.4L143 35.1L144 37.5L145 40.5L146 44.1L147 48.3L148 53.1L149 58.3L150 64L151 70.1L152 76.4L153 83.1L154 90L155 96.9L156 104L157 111.1L158 118L159 124.9L160 131.6L161 137.9L162 144L163 149.7L164 154.9L165 159.7L166 163.9L167 167.5L168 170.5L169 172.9L170 174.6L171 175.7L172 176L173 175.5L174 174.2L175 172.1L176 169.2L177 165.8L178 162L179 158L180 154L181 150.2L182 146.8L183 143.9L184 141.8L185 140.5L186 140L187 139.5L188 138.2L189 136.2L190 133.8L191 131.2L192 128.8L193 126.8L194 125.5L195 125L196 125.5L197 126.8L198 128.8L199 131.2L200 133.8L201 136.2L202 138.2L203 139.5L204 140\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><path d=\"M210 31.5H214V125.5H210\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M210 124.5H214V140.5H210\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/><path d=\"M210 139.5H214V176.5H210\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M210 175.5H214V212.5H210\" fill=\"none\" stroke=\"var(--doux)\" stroke-width=\"1.4\"/><path d=\"M290 31.5H294V176.5H290\" fill=\"none\" stroke=\"var(--m3)\" stroke-width=\"1.4\"/><g font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"29\" y=\"216\" text-anchor=\"end\">0</text><text x=\"29\" y=\"156\" text-anchor=\"end\">2</text><text x=\"29\" y=\"96\" text-anchor=\"end\">4</text><text x=\"29\" y=\"36\" text-anchor=\"end\">6</text><text x=\"4\" y=\"14\">volume (L)</text><text x=\"206\" y=\"228\" text-anchor=\"end\">temps</text><text x=\"42\" y=\"26\" fill=\"var(--doux)\">CPT ≈ 6 L</text><text x=\"220\" y=\"82.5\">VRI ≈ 3 L</text><text x=\"220\" y=\"136.5\" fill=\"var(--accent)\">VT ≈ 0,5 L</text><text x=\"220\" y=\"163\">VRE ≈ 1,2 L</text><text x=\"220\" y=\"198\" fill=\"var(--doux)\">VR ≈ 1,2 L</text><text x=\"300\" y=\"102\" fill=\"var(--m3)\">CV</text><text x=\"300\" y=\"115\" fill=\"var(--m3)\">≈ 4,8 L</text></g></svg><figcaption>Respiration calme, puis inspiration et expiration maximales. Le volume résiduel (grisé) ne sort jamais : la courbe ne descend pas sous lui.</figcaption></figure>\n<div class=\"defile\"><table>\n<tr><th>Volume ou capacité</th><th>Définition</th><th>Valeur</th></tr>\n<tr><td><b>Volume courant</b> (VT)</td><td>volume d'une respiration calme</td><td>≈ <strong>0,5 L</strong></td></tr>\n<tr><td><b>Volume de réserve inspiratoire</b> (VRI)</td><td>ce qu'on peut inspirer en plus, au maximum</td><td>≈ 3 L</td></tr>\n<tr><td><b>Volume de réserve expiratoire</b> (VRE)</td><td>ce qu'on peut expirer en plus, en forçant</td><td>≈ 1,2 L</td></tr>\n<tr><td><b>Volume résiduel</b> (VR)</td><td>ce qui reste après une expiration forcée</td><td>≈ 1,2 L</td></tr>\n<tr><td><b>Capacité vitale</b> (CV)</td><td>VT + VRI + VRE : le plus grand volume mobilisable</td><td>≈ <strong>4 à 5 L</strong></td></tr>\n<tr><td><b>Capacité résiduelle fonctionnelle</b> (CRF)</td><td>VRE + VR : ce qui reste en fin d'expiration calme</td><td>≈ 2,4 L</td></tr>\n<tr><td><b>Capacité pulmonaire totale</b> (CPT)</td><td>CV + VR</td><td>≈ <strong>6 L</strong></td></tr>\n</table></div>\n<p>Au repos, on respire 12 à 16 fois par minute : la <strong>ventilation</strong> est d'environ 6 à 8 L/min. Comme les 150 premiers millilitres de chaque inspiration restent dans l'espace mort, seuls ≈ 350 mL par cycle atteignent les alvéoles.</p>\n<div class=\"cle\"><b>Idée et exemple : la BPCO</b>Le spiromètre mesure aussi le <strong>VEMS</strong>, volume expiré pendant la première seconde d'une expiration forcée. Le rapport VEMS/CV dépasse normalement 70 %. Dans la <strong>bronchopneumopathie chronique obstructive</strong> (BPCO) du fumeur, comme dans l'asthme, les bronches rétrécies freinent l'expiration : le VEMS s'effondre et le rapport passe sous 70 %. C'est un <strong>trouble obstructif</strong>.</div>\n<div class=\"piege\"><b>Piège de concours</b>Le <strong>volume résiduel</strong> ne peut jamais être expiré : un spiromètre simple ne le mesure pas, ni donc la CRF et la CPT, qui le contiennent.</div>",
+   "retenir": [
+    "Chez l'homme jeune : volume courant ≈ 0,5 L, réserve inspiratoire ≈ 3 L, réserve expiratoire ≈ 1,2 L, volume résiduel ≈ 1,2 L.",
+    "CV = VT + VRI + VRE ≈ 4 à 5 L ; CRF = VRE + VR ≈ 2,4 L ; CPT = CV + VR ≈ 6 L.",
+    "Le volume résiduel ne s'expire jamais : un spiromètre simple ne mesure ni le VR, ni la CRF, ni la CPT.",
+    "Au repos, 12 à 16 cycles par minute, soit ≈ 6 à 8 L/min ; seuls ≈ 350 mL par cycle atteignent les alvéoles.",
+    "Le rapport VEMS/CV dépasse normalement 70 % ; en dessous, c'est un trouble obstructif (BPCO, asthme)."
+   ],
+   "cartes": [
+    {
+     "q": "Volume courant : définition et valeur ?",
+     "r": "Le volume d'une respiration calme : ≈ 0,5 L."
+    },
+    {
+     "q": "Volume de réserve inspiratoire ?",
+     "r": "Ce qu'on peut inspirer en plus, au maximum : ≈ 3 L."
+    },
+    {
+     "q": "Volume de réserve expiratoire ?",
+     "r": "Ce qu'on peut expirer en plus, en forçant : ≈ 1,2 L."
+    },
+    {
+     "q": "Volume résiduel ?",
+     "r": "Ce qui reste après une expiration forcée : ≈ 1,2 L."
+    },
+    {
+     "q": "Capacité vitale : définition et valeur ?",
+     "r": "VT + VRI + VRE, le plus grand volume mobilisable : ≈ 4 à 5 L."
+    },
+    {
+     "q": "Capacité résiduelle fonctionnelle ?",
+     "r": "VRE + VR : ce qui reste en fin d'expiration calme, ≈ 2,4 L."
+    },
+    {
+     "q": "Capacité pulmonaire totale ?",
+     "r": "CV + VR ≈ 6 L."
+    },
+    {
+     "q": "Quels volumes un spiromètre simple ne peut-il pas mesurer ?",
+     "r": "Le volume résiduel, donc aussi la CRF et la CPT, qui le contiennent."
+    },
+    {
+     "q": "Fréquence respiratoire de repos ?",
+     "r": "12 à 16 cycles par minute."
+    },
+    {
+     "q": "Ventilation de repos ?",
+     "r": "Environ 6 à 8 L/min."
+    },
+    {
+     "q": "Quel volume atteint les alvéoles à chaque cycle de repos ?",
+     "r": "≈ 350 mL : les 150 premiers millilitres restent dans l'espace mort."
+    },
+    {
+     "q": "Qu'est-ce que le VEMS ?",
+     "r": "Le volume expiré pendant la première seconde d'une expiration forcée."
+    },
+    {
+     "q": "Valeur normale du rapport VEMS/CV ?",
+     "r": "Plus de 70 %."
+    },
+    {
+     "q": "Qu'est-ce qu'un trouble obstructif ?",
+     "r": "Des bronches rétrécies freinent l'expiration : le VEMS s'effondre et VEMS/CV passe sous 70 % (BPCO, asthme)."
+    },
+    {
+     "q": "Que signifie BPCO ?",
+     "r": "Bronchopneumopathie chronique obstructive (typiquement du fumeur)."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Spirométrie chez une jeune femme : capacité vitale 3,2 L, volume résiduel 1,0 L. Quelles propositions sont exactes ?",
+     "p": [
+      [
+       "Sa capacité pulmonaire totale est de 4,2 L.",
+       1,
+       "CPT = CV + VR."
+      ],
+      [
+       "Si son volume de réserve expiratoire vaut 0,8 L, sa capacité résiduelle fonctionnelle vaut 1,8 L.",
+       1,
+       "CRF = VRE + VR."
+      ],
+      [
+       "Un spiromètre simple suffit à mesurer sa capacité pulmonaire totale.",
+       0,
+       "La CPT contient le volume résiduel, qui ne s'expire jamais."
+      ],
+      [
+       "Avec un volume courant de 0,5 L et 14 cycles par minute, sa ventilation est de 7 L/min.",
+       1,
+       ""
+      ],
+      [
+       "Sur ces 0,5 L, la totalité atteint les alvéoles.",
+       0,
+       "Environ 150 mL restent dans l'espace mort anatomique."
+      ]
+     ]
+    },
+    {
+     "q": "À propos des volumes pulmonaires :",
+     "p": [
+      [
+       "La capacité résiduelle fonctionnelle est ce qui reste dans les poumons en fin d'expiration calme.",
+       1,
+       ""
+      ],
+      [
+       "Le volume de réserve inspiratoire est d'environ 3 L.",
+       1,
+       ""
+      ],
+      [
+       "La capacité vitale comprend le volume résiduel.",
+       0,
+       "CV = VT + VRI + VRE ; c'est la CPT qui contient le VR."
+      ],
+      [
+       "Dans la BPCO, le VEMS est diminué.",
+       1,
+       ""
+      ],
+      [
+       "Un rapport VEMS/CV de 85 % évoque un trouble obstructif.",
+       0,
+       "Le rapport normal dépasse 70 % ; un trouble obstructif le fait passer sous 70 %."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Les échanges gazeux",
+   "html": "<p>Les gaz traversent la barrière par <strong>diffusion passive</strong>, sans transporteur, de la pression partielle la plus haute vers la plus basse. Le débit est d'autant plus grand que la surface est vaste, la paroi mince et la différence de pression élevée (loi de Fick).</p>\n<div class=\"def\"><b>Définition</b>La <strong>pression partielle</strong> d'un gaz dans un mélange est la part de la pression totale due à ce gaz : pression totale × fraction du gaz. L'air contient 21 % d'O<sub>2</sub> ; au niveau de la mer (760 mmHg), la PO<sub>2</sub> de l'air sec est donc d'environ 160 mmHg (1 kPa ≈ 7,5 mmHg).</div>\n<div class=\"defile\"><table>\n<tr><th></th><th>PO<sub>2</sub></th><th>PCO<sub>2</sub></th></tr>\n<tr><td>Air sec</td><td>≈ 160 mmHg (21 kPa)</td><td>≈ 0,3 mmHg</td></tr>\n<tr><td>Air alvéolaire</td><td>≈ 100 mmHg (13 kPa)</td><td>≈ 40 mmHg (5,3 kPa)</td></tr>\n<tr><td>Sang veineux arrivant au poumon</td><td>≈ 40 mmHg</td><td>≈ 46 mmHg</td></tr>\n<tr><td>Sang artériel quittant le poumon</td><td>≈ 95 mmHg (normes : 80 à 100)</td><td>≈ 40 mmHg</td></tr>\n</table></div>\n<p>L'O<sub>2</sub> passe de l'alvéole au sang (différence ≈ 60 mmHg) ; le CO<sub>2</sub> passe du sang à l'alvéole (différence ≈ 6 mmHg seulement). Le CO<sub>2</sub> diffuse pourtant aussi bien, car il est environ <strong>20 fois plus soluble</strong> que l'O<sub>2</sub>. Au repos, une hématie reste environ 0,75 s dans le capillaire, alors que l'équilibre est atteint en 0,25 s : il reste une marge pour l'effort.</p>\n<p>Exemples : la fibrose pulmonaire épaissit la barrière ; l'emphysème détruit les parois alvéolaires et réduit la surface : l'O<sub>2</sub> passe mal.</p>\n<div class=\"piege\"><b>Piège de concours</b>En altitude, l'air contient toujours <strong>21 %</strong> d'O<sub>2</sub> : c'est la pression totale qui baisse (environ de moitié vers 5 500 m), donc la PO<sub>2</sub>. D'où l'essoufflement et le mal aigu des montagnes.</div>",
+   "retenir": [
+    "Les gaz traversent la barrière par diffusion passive, de la pression partielle la plus haute vers la plus basse ; le débit croît avec la surface, la minceur de la paroi et la différence de pression (loi de Fick).",
+    "Pression partielle = pression totale × fraction du gaz : PO₂ de l'air sec ≈ 160 mmHg au niveau de la mer (1 kPa ≈ 7,5 mmHg).",
+    "Air alvéolaire : PO₂ ≈ 100 et PCO₂ ≈ 40 mmHg ; sang veineux : 40 et 46 ; sang artériel : ≈ 95 (80 à 100) et 40.",
+    "Le CO₂, environ 20 fois plus soluble que l'O₂, diffuse aussi bien malgré une différence de 6 mmHg ; l'équilibre est atteint en 0,25 s pour ≈ 0,75 s de passage.",
+    "En altitude, l'air contient toujours 21 % d'O₂ mais la pression totale baisse (≈ moitié vers 5 500 m) ; la fibrose épaissit la barrière, l'emphysème réduit la surface."
+   ],
+   "cartes": [
+    {
+     "q": "Comment les gaz traversent-ils la barrière alvéolo-capillaire ?",
+     "r": "Par diffusion passive, sans transporteur, de la pression partielle la plus haute vers la plus basse."
+    },
+    {
+     "q": "Trois facteurs qui augmentent le débit de diffusion (loi de Fick) ?",
+     "r": "Une grande surface, une paroi mince, une grande différence de pression partielle."
+    },
+    {
+     "q": "Définir la pression partielle d'un gaz.",
+     "r": "La part de la pression totale due à ce gaz : pression totale × fraction du gaz."
+    },
+    {
+     "q": "PO₂ de l'air sec au niveau de la mer ?",
+     "r": "≈ 160 mmHg (21 % de 760 mmHg), soit ≈ 21 kPa."
+    },
+    {
+     "q": "Combien de mmHg vaut 1 kPa ?",
+     "r": "Environ 7,5 mmHg."
+    },
+    {
+     "q": "PO₂ et PCO₂ de l'air alvéolaire ?",
+     "r": "≈ 100 mmHg et ≈ 40 mmHg."
+    },
+    {
+     "q": "PO₂ et PCO₂ du sang veineux qui arrive au poumon ?",
+     "r": "≈ 40 mmHg et ≈ 46 mmHg."
+    },
+    {
+     "q": "PO₂ du sang artériel ?",
+     "r": "≈ 95 mmHg (normes : 80 à 100)."
+    },
+    {
+     "q": "Pourquoi le CO₂ diffuse-t-il bien malgré une différence de 6 mmHg ?",
+     "r": "Il est environ 20 fois plus soluble que l'O₂."
+    },
+    {
+     "q": "Temps de passage d'une hématie dans le capillaire, et temps d'équilibre ?",
+     "r": "≈ 0,75 s ; l'équilibre est atteint en 0,25 s, ce qui laisse une marge pour l'effort."
+    },
+    {
+     "q": "Pourquoi la fibrose pulmonaire gêne-t-elle le passage de l'O₂ ?",
+     "r": "Elle épaissit la barrière alvéolo-capillaire."
+    },
+    {
+     "q": "Pourquoi l'emphysème gêne-t-il le passage de l'O₂ ?",
+     "r": "Il détruit les parois alvéolaires et réduit la surface d'échange."
+    },
+    {
+     "q": "En altitude, que devient la proportion d'O₂ dans l'air ?",
+     "r": "Elle reste de 21 % ; c'est la pression totale, donc la PO₂, qui baisse."
+    },
+    {
+     "q": "Vers quelle altitude la pression atmosphérique est-elle divisée par deux environ ?",
+     "r": "Vers 5 500 m."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Comment les gaz traversent-ils la barrière alvéolo-capillaire ?",
+     "p": [
+      [
+       "Par diffusion passive.",
+       1,
+       ""
+      ],
+      [
+       "Grâce à des pompes qui consomment de l'ATP.",
+       0,
+       "Diffusion passive, sans transporteur."
+      ],
+      [
+       "De la pression partielle la plus élevée vers la plus basse.",
+       1,
+       ""
+      ],
+      [
+       "D'autant mieux que la barrière est mince.",
+       1,
+       ""
+      ],
+      [
+       "D'autant mieux que la surface d'échange est réduite.",
+       0,
+       "Plus la surface est vaste, plus le débit est grand (loi de Fick)."
+      ]
+     ]
+    },
+    {
+     "q": "Pressions partielles : quelles propositions sont exactes ?",
+     "p": [
+      [
+       "Au niveau de la mer, la PO₂ de l'air sec est d'environ 160 mmHg.",
+       1,
+       ""
+      ],
+      [
+       "La PCO₂ du sang veineux qui arrive au poumon est d'environ 46 mmHg.",
+       1,
+       ""
+      ],
+      [
+       "La PO₂ du sang veineux qui arrive au poumon est d'environ 40 mmHg.",
+       1,
+       ""
+      ],
+      [
+       "En altitude, la proportion d'O₂ dans l'air passe sous 21 %.",
+       0,
+       "Elle reste de 21 % ; c'est la pression totale qui baisse."
+      ],
+      [
+       "1 kPa vaut environ 75 mmHg.",
+       0,
+       "1 kPa ≈ 7,5 mmHg."
+      ]
+     ]
+    },
+    {
+     "q": "À propos des échanges gazeux :",
+     "p": [
+      [
+       "La différence de PO₂ entre l'air alvéolaire et le sang veineux est d'environ 60 mmHg.",
+       1,
+       ""
+      ],
+      [
+       "Le CO₂ passe du sang vers l'alvéole.",
+       1,
+       ""
+      ],
+      [
+       "La PCO₂ alvéolaire est d'environ 46 mmHg.",
+       0,
+       "Elle est d'environ 40 mmHg ; 46 mmHg est la PCO₂ du sang veineux."
+      ],
+      [
+       "L'emphysème réduit la surface d'échange.",
+       1,
+       ""
+      ],
+      [
+       "Au repos, l'équilibre des pressions n'est atteint qu'à la toute fin du passage dans le capillaire.",
+       0,
+       "Il est atteint en 0,25 s sur ≈ 0,75 s : il reste une marge pour l'effort."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Le transport des gaz dans le sang",
+   "html": "<h3>L'O<sub>2</sub></h3>\n<p>Environ <strong>98,5 %</strong> de l'O<sub>2</sub> voyage fixé sur l'<strong>hémoglobine</strong> des hématies ; à peine 1,5 % est dissous dans le plasma. Chaque hémoglobine, tétramère à 4 hèmes (avec un fer Fe<sup>2+</sup> chacun), fixe jusqu'à <strong>4 O<sub>2</sub></strong>. Avec ≈ 15 g d'hémoglobine par décilitre, le sang artériel transporte environ 20 mL d'O<sub>2</sub> pour 100 mL. Il est saturé à ≈ 97 % ; le sang veineux revient encore saturé à ≈ 75 % au repos : les tissus ne prélèvent qu'un quart de l'O<sub>2</sub> offert.</p>\n<p>La courbe de fixation est <strong>sigmoïde</strong> (coopérativité, chapitre « protéines »). L'affinité de l'hémoglobine pour l'O<sub>2</sub> <strong>baisse</strong> (la courbe se déplace vers la droite) quand la PCO<sub>2</sub>, l'acidité (effet Bohr), la température ou le 2,3-BPG augmentent : c'est le cas dans un muscle à l'effort, qui reçoit ainsi plus d'O<sub>2</sub>.</p>\n<div class=\"cle\"><b>Idée et exemple : le monoxyde de carbone</b>Le CO, produit par un chauffage mal réglé, se fixe sur l'hémoglobine environ <strong>200 fois plus fort</strong> que l'O<sub>2</sub> (carboxyhémoglobine) : le sang ne transporte plus l'O<sub>2</sub>, sans que la PO<sub>2</sub> baisse. Piège pratique : un oxymètre de pouls ordinaire confond les deux formes et affiche une saturation faussement normale. Le traitement est l'O<sub>2</sub> pur, parfois en caisson hyperbare.</div>\n<h3>Le CO<sub>2</sub></h3>\n<ul>\n<li>≈ <strong>70 %</strong> sous forme d'<strong>ions bicarbonate</strong> (HCO<sub>3</sub><sup>−</sup>) : dans l'hématie, l'<strong>anhydrase carbonique</strong> accélère la réaction CO<sub>2</sub> + H<sub>2</sub>O ⇌ H<sub>2</sub>CO<sub>3</sub> ⇌ H<sup>+</sup> + HCO<sub>3</sub><sup>−</sup>, et le bicarbonate sort dans le plasma en échange d'un ion Cl<sup>−</sup> ;</li>\n<li>≈ <strong>20 %</strong> fixé sur l'hémoglobine (carbaminohémoglobine), sur les fonctions amine de la globine, <strong>pas sur l'hème</strong> ;</li>\n<li>≈ <strong>7 à 10 %</strong> dissous.</li>\n</ul>\n<p>Le CO<sub>2</sub> fabrique donc de l'acide : si on hypoventile, le CO<sub>2</sub> s'accumule et le sang s'acidifie (<strong>acidose respiratoire</strong>) ; si on hyperventile, par exemple dans une crise d'angoisse, le CO<sub>2</sub> baisse et le sang devient alcalin (<strong>alcalose respiratoire</strong>, avec des fourmillements des doigts et des lèvres).</p>",
+   "retenir": [
+    "≈ 98,5 % de l'O₂ est fixé sur l'hémoglobine (4 hèmes à Fe²⁺, jusqu'à 4 O₂), 1,5 % est dissous ; le sang artériel transporte ≈ 20 mL d'O₂ pour 100 mL.",
+    "Saturation ≈ 97 % dans le sang artériel, encore ≈ 75 % dans le sang veineux au repos : les tissus ne prélèvent qu'un quart de l'O₂ offert.",
+    "Courbe de fixation sigmoïde ; une hausse de PCO₂, d'acidité (effet Bohr), de température ou de 2,3-BPG la déplace à droite : l'O₂ est mieux libéré.",
+    "Le CO se fixe ≈ 200 fois plus fort que l'O₂ ; l'oxymètre de pouls peut afficher une saturation faussement normale ; traitement : O₂ pur.",
+    "CO₂ : ≈ 70 % en bicarbonate (anhydrase carbonique, échange contre Cl⁻), ≈ 20 % sur la globine, 7 à 10 % dissous ; hypoventilation → acidose, hyperventilation → alcalose respiratoire."
+   ],
+   "cartes": [
+    {
+     "q": "Quelle part de l'O₂ voyage fixée sur l'hémoglobine ?",
+     "r": "≈ 98,5 % ; à peine 1,5 % est dissous dans le plasma."
+    },
+    {
+     "q": "Combien de molécules d'O₂ une hémoglobine peut-elle fixer, et pourquoi ?",
+     "r": "Jusqu'à 4 : c'est un tétramère à 4 hèmes, chacun avec un fer Fe²⁺."
+    },
+    {
+     "q": "Contenu en O₂ du sang artériel ?",
+     "r": "≈ 20 mL d'O₂ pour 100 mL de sang (avec ≈ 15 g d'hémoglobine par dL)."
+    },
+    {
+     "q": "Saturation de l'hémoglobine dans le sang artériel et veineux au repos ?",
+     "r": "≈ 97 % et ≈ 75 %."
+    },
+    {
+     "q": "Quelle part de l'O₂ offert les tissus prélèvent-ils au repos ?",
+     "r": "Environ un quart."
+    },
+    {
+     "q": "Forme de la courbe de fixation de l'O₂ sur l'hémoglobine ?",
+     "r": "Sigmoïde (coopérativité)."
+    },
+    {
+     "q": "Facteurs qui déplacent la courbe de l'hémoglobine vers la droite ?",
+     "r": "Une hausse de la PCO₂, de l'acidité (effet Bohr), de la température ou du 2,3-BPG."
+    },
+    {
+     "q": "Conséquence d'un déplacement de la courbe vers la droite ?",
+     "r": "L'affinité baisse : l'O₂ est mieux libéré, comme dans un muscle à l'effort."
+    },
+    {
+     "q": "Affinité du monoxyde de carbone pour l'hémoglobine ?",
+     "r": "Environ 200 fois celle de l'O₂ (carboxyhémoglobine)."
+    },
+    {
+     "q": "La PO₂ baisse-t-elle dans l'intoxication au CO ?",
+     "r": "Non : le sang ne transporte plus l'O₂, sans que la PO₂ baisse."
+    },
+    {
+     "q": "Piège de l'oxymètre de pouls dans l'intoxication au CO ?",
+     "r": "Il confond les deux formes et affiche une saturation faussement normale."
+    },
+    {
+     "q": "Traitement de l'intoxication au CO ?",
+     "r": "L'O₂ pur, parfois en caisson hyperbare."
+    },
+    {
+     "q": "Les trois formes de transport du CO₂ ?",
+     "r": "≈ 70 % en bicarbonate, ≈ 20 % fixé sur l'hémoglobine, 7 à 10 % dissous."
+    },
+    {
+     "q": "Rôle de l'anhydrase carbonique ?",
+     "r": "Accélérer, dans l'hématie, la réaction CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻."
+    },
+    {
+     "q": "Contre quel ion le bicarbonate sort-il de l'hématie ?",
+     "r": "Un ion Cl⁻."
+    },
+    {
+     "q": "Où le CO₂ se fixe-t-il sur l'hémoglobine ?",
+     "r": "Sur les fonctions amine de la globine, pas sur l'hème."
+    },
+    {
+     "q": "Conséquence d'une hypoventilation sur le pH sanguin ?",
+     "r": "Le CO₂ s'accumule et le sang s'acidifie : acidose respiratoire."
+    },
+    {
+     "q": "Conséquence d'une hyperventilation (crise d'angoisse) ?",
+     "r": "Le CO₂ baisse et le sang devient alcalin : alcalose respiratoire, avec fourmillements des doigts et des lèvres."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Transport des gaz dans le sang : quelles propositions sont exactes ?",
+     "p": [
+      [
+       "Le plasma transporte, dissoute, la majeure partie de l'O₂.",
+       0,
+       "À peine 1,5 % ; l'essentiel est fixé sur l'hémoglobine."
+      ],
+      [
+       "Une molécule d'hémoglobine peut fixer jusqu'à 4 O₂.",
+       1,
+       ""
+      ],
+      [
+       "Le CO₂ voyage surtout dissous dans le plasma.",
+       0,
+       "Surtout sous forme de bicarbonate (≈ 70 %)."
+      ],
+      [
+       "Le monoxyde de carbone empêche l'hémoglobine de transporter l'O₂.",
+       1,
+       ""
+      ],
+      [
+       "Le sang veineux qui revient au cœur ne contient plus d'O₂.",
+       0,
+       "Au repos, il est encore saturé à ≈ 75 %."
+      ]
+     ]
+    },
+    {
+     "q": "À propos de l'hémoglobine et du transport du CO₂ :",
+     "p": [
+      [
+       "Une hausse de température diminue l'affinité de l'hémoglobine pour l'O₂.",
+       1,
+       ""
+      ],
+      [
+       "L'effet Bohr désigne l'effet de l'acidité sur l'affinité de l'hémoglobine pour l'O₂.",
+       1,
+       ""
+      ],
+      [
+       "Le CO₂ se fixe sur le fer de l'hème.",
+       0,
+       "Il se fixe sur les fonctions amine de la globine."
+      ],
+      [
+       "Le bicarbonate sort de l'hématie en échange d'un ion Cl⁻.",
+       1,
+       ""
+      ],
+      [
+       "Le monoxyde de carbone fait baisser la PO₂ du sang.",
+       0,
+       "Il bloque l'hémoglobine sans que la PO₂ baisse."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "La commande de la respiration",
+   "html": "<p>Le rythme respiratoire est produit automatiquement par des neurones du <strong>tronc cérébral</strong>, surtout du <strong>bulbe rachidien</strong>, modulés par le pont ; ils commandent le diaphragme et les intercostaux. Le cortex peut la modifier volontairement (parler, retenir sa respiration), pour un temps seulement. Ce rythme est ajusté par des <strong>chémorécepteurs</strong> :</p>\n<ul>\n<li><strong>centraux</strong>, dans le bulbe, sensibles à l'acidité du liquide cérébrospinal, donc à la <strong>PCO<sub>2</sub></strong> : c'est le principal stimulus en temps normal ;</li>\n<li><strong>périphériques</strong>, dans les glomus carotidiens et aortiques, sensibles surtout à une forte <strong>baisse de la PO<sub>2</sub></strong> (sous ≈ 60 mmHg).</li>\n</ul>\n<div class=\"cle\"><b>Idée et exemple : l'hyperventilation avant l'apnée</b>Un plongeur qui hyperventile avant une apnée abaisse son CO<sub>2</sub> : l'envie de respirer, déclenchée surtout par le CO<sub>2</sub>, arrive plus tard. L'O<sub>2</sub>, lui, continue de baisser : le plongeur peut perdre connaissance sous l'eau sans avoir ressenti le besoin de remonter.</div>\n\n<div class=\"cle\"><b>Bilan</b>Conduction (150 mL d'espace mort) puis échanges. Bronche droite courte, large, verticale : corps étrangers. Poumon droit 3 lobes, gauche 2. Cavité pleurale en pression négative : le pneumothorax affaisse le poumon. Barrière de 0,5 µm sur 70 à 100 m², surfactant. Inspiration active (diaphragme, nerf phrénique C3-C5), expiration passive au repos. VT 0,5 L, CV 4 à 5 L, CPT 6 L. Diffusion selon les pressions partielles. O<sub>2</sub> sur l'hémoglobine, CO<sub>2</sub> surtout en bicarbonate. Commande bulbaire, pilotée surtout par le CO<sub>2</sub>.</div>\n\n<details><summary>Hors programme : la compliance pulmonaire</summary>\n<div class=\"hp\"><b>Hors programme</b>La <strong>compliance</strong> mesure la facilité avec laquelle le poumon se laisse distendre : c'est le volume gagné pour une variation de pression donnée. Elle <strong>diminue</strong> dans la fibrose (poumon raide, inspiration pénible) et <strong>augmente</strong> dans l'emphysème (poumon trop mou, qui perd son élasticité : c'est alors l'expiration qui devient difficile).</div>\n</details>\n<p class=\"src\">Fiche originale rédigée pour ce site, niveau début de première année, vérifiée sur les ouvrages de référence (Marieb, <em>Anatomie et physiologie humaines</em> ; Guyton et Hall, <em>Physiologie médicale</em> ; Kamina, <em>Anatomie clinique</em>). Elle ne remplace pas le cours de la faculté.</p>",
+   "retenir": [
+    "Le rythme respiratoire naît automatiquement dans le tronc cérébral, surtout le bulbe rachidien, modulé par le pont ; il commande le diaphragme et les intercostaux.",
+    "Le cortex peut modifier volontairement la respiration (parler, retenir son souffle), pour un temps seulement.",
+    "Chémorécepteurs centraux, dans le bulbe : sensibles à l'acidité du liquide cérébrospinal, donc à la PCO₂, principal stimulus en temps normal.",
+    "Chémorécepteurs périphériques, dans les glomus carotidiens et aortiques : sensibles surtout à une forte baisse de la PO₂ (sous ≈ 60 mmHg).",
+    "Hyperventiler avant une apnée abaisse le CO₂ et retarde l'envie de respirer, alors que l'O₂ continue de baisser : risque de perte de connaissance sous l'eau."
+   ],
+   "cartes": [
+    {
+     "q": "Où naît le rythme respiratoire ?",
+     "r": "Dans le tronc cérébral, surtout le bulbe rachidien, modulé par le pont."
+    },
+    {
+     "q": "Quels muscles les neurones respiratoires du tronc cérébral commandent-ils ?",
+     "r": "Le diaphragme et les intercostaux."
+    },
+    {
+     "q": "Rôle du cortex dans la respiration ?",
+     "r": "Il la modifie volontairement (parler, retenir sa respiration), pour un temps seulement."
+    },
+    {
+     "q": "Où sont les chémorécepteurs centraux, et à quoi sont-ils sensibles ?",
+     "r": "Dans le bulbe ; à l'acidité du liquide cérébrospinal, donc à la PCO₂."
+    },
+    {
+     "q": "Principal stimulus de la ventilation en temps normal ?",
+     "r": "La PCO₂."
+    },
+    {
+     "q": "Où sont les chémorécepteurs périphériques ?",
+     "r": "Dans les glomus carotidiens et aortiques."
+    },
+    {
+     "q": "À quoi les chémorécepteurs périphériques sont-ils surtout sensibles ?",
+     "r": "À une forte baisse de la PO₂, sous ≈ 60 mmHg."
+    },
+    {
+     "q": "Pourquoi hyperventiler avant une apnée est-il dangereux ?",
+     "r": "Le CO₂ baisse et retarde l'envie de respirer, mais l'O₂ continue de baisser : perte de connaissance possible sous l'eau."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos de la commande de la respiration :",
+     "p": [
+      [
+       "Le rythme respiratoire de base est produit surtout par le bulbe rachidien.",
+       1,
+       ""
+      ],
+      [
+       "Le pont module le rythme respiratoire.",
+       1,
+       ""
+      ],
+      [
+       "Les chémorécepteurs centraux sont surtout sensibles à la PO₂.",
+       0,
+       "Ils sont sensibles à l'acidité du liquide cérébrospinal, donc à la PCO₂."
+      ],
+      [
+       "Les glomus carotidiens contiennent des chémorécepteurs périphériques.",
+       1,
+       ""
+      ],
+      [
+       "Le cortex peut supprimer durablement la respiration.",
+       0,
+       "Il ne la modifie que volontairement et pour un temps."
+      ]
+     ]
+    },
+    {
+     "q": "Un plongeur hyperventile longuement avant une apnée. Quelles propositions sont exactes ?",
+     "p": [
+      [
+       "Sa PCO₂ baisse avant la plongée.",
+       1,
+       ""
+      ],
+      [
+       "L'envie de respirer apparaît plus tard que d'habitude.",
+       1,
+       ""
+      ],
+      [
+       "Sa PO₂ cesse de baisser pendant l'apnée.",
+       0,
+       "L'O₂ continue de baisser pendant l'apnée."
+      ],
+      [
+       "Il risque de perdre connaissance sans avoir ressenti le besoin de remonter.",
+       1,
+       ""
+      ],
+      [
+       "L'envie de respirer est déclenchée surtout par la baisse de l'O₂.",
+       0,
+       "Elle est déclenchée surtout par le CO₂."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "examen": [
+  {
+   "q": "À propos des voies aériennes :",
+   "p": [
+    [
+     "L'espace mort anatomique représente environ 150 mL.",
+     1,
+     ""
+    ],
+    [
+     "Les échanges gazeux ont lieu dans la trachée et les bronches.",
+     0,
+     "Elles appartiennent à la zone de conduction : aucun échange."
+    ],
+    [
+     "Le cricoïde est le seul anneau cartilagineux complet du larynx.",
+     1,
+     ""
+    ],
+    [
+     "Les plis vocaux délimitent la glotte.",
+     1,
+     ""
+    ],
+    [
+     "Les anneaux cartilagineux de la trachée sont ouverts en avant.",
+     0,
+     "Ouverts en arrière, du côté de l'œsophage."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des bronches :",
+   "p": [
+    [
+     "La bronche souche droite est plus verticale que la gauche.",
+     1,
+     ""
+    ],
+    [
+     "La bronche souche gauche est plus courte que la droite.",
+     0,
+     "Elle est plus longue (≈ 5 cm contre ≈ 2,5 cm)."
+    ],
+    [
+     "Un corps étranger inhalé tombe le plus souvent dans la bronche droite.",
+     1,
+     ""
+    ],
+    [
+     "Les bronchioles possèdent des anneaux cartilagineux.",
+     0,
+     "Elles n'ont plus de cartilage."
+    ],
+    [
+     "Le système parasympathique relâche le muscle lisse bronchique.",
+     0,
+     "Il le contracte ; l'adrénaline le relâche, via les récepteurs β2."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des poumons et de la plèvre :",
+   "p": [
+    [
+     "Le poumon droit compte 3 lobes.",
+     1,
+     ""
+    ],
+    [
+     "Le poumon gauche possède une scissure horizontale.",
+     0,
+     "Il n'a qu'une scissure, oblique."
+    ],
+    [
+     "La lingula appartient au lobe supérieur gauche.",
+     1,
+     ""
+    ],
+    [
+     "Les veines pulmonaires transportent un sang riche en O₂.",
+     1,
+     ""
+    ],
+    [
+     "La pression dans la cavité pleurale est normalement supérieure à la pression atmosphérique.",
+     0,
+     "Elle est négative, c'est-à-dire inférieure."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des alvéoles et de la ventilation :",
+   "p": [
+    [
+     "Les pneumocytes de type II sécrètent le surfactant.",
+     1,
+     ""
+    ],
+    [
+     "La barrière alvéolo-capillaire mesure environ 0,5 µm d'épaisseur.",
+     1,
+     ""
+    ],
+    [
+     "Le diaphragme s'élève lorsqu'il se contracte.",
+     0,
+     "Il s'abaisse."
+    ],
+    [
+     "Le nerf phrénique est issu des racines C3 à C5.",
+     1,
+     ""
+    ],
+    [
+     "Au repos, l'expiration nécessite la contraction des muscles abdominaux.",
+     0,
+     "Au repos, elle est passive."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des volumes pulmonaires :",
+   "p": [
+    [
+     "Le volume courant est d'environ 0,5 L.",
+     1,
+     ""
+    ],
+    [
+     "La capacité vitale est égale à VT + VRI + VRE.",
+     1,
+     ""
+    ],
+    [
+     "Le volume résiduel peut être mesuré par un spiromètre simple.",
+     0,
+     "Il ne peut jamais être expiré."
+    ],
+    [
+     "La capacité pulmonaire totale est d'environ 6 L chez l'homme jeune.",
+     1,
+     ""
+    ],
+    [
+     "Dans un trouble obstructif, le rapport VEMS/CV est inférieur à 70 %.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos des échanges et du transport des gaz :",
+   "p": [
+    [
+     "La PO₂ alvéolaire est d'environ 100 mmHg.",
+     1,
+     ""
+    ],
+    [
+     "Le CO₂ est environ 20 fois moins soluble que l'O₂.",
+     0,
+     "Il est environ 20 fois plus soluble."
+    ],
+    [
+     "La plus grande partie du CO₂ est transportée sous forme de bicarbonate.",
+     1,
+     ""
+    ],
+    [
+     "Le CO₂ se fixe sur le fer de l'hème.",
+     0,
+     "Sur les fonctions amine de la globine."
+    ],
+    [
+     "Environ 98,5 % de l'O₂ est transporté fixé sur l'hémoglobine.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos de la plèvre et du pneumothorax :",
+   "p": [
+    [
+     "La plèvre viscérale tapisse la paroi thoracique.",
+     0,
+     "C'est la plèvre pariétale ; la viscérale est collée au poumon."
+    ],
+    [
+     "La cavité pleurale contient quelques millilitres de liquide.",
+     1,
+     ""
+    ],
+    [
+     "Lors d'un pneumothorax, le poumon se rétracte vers le hile.",
+     1,
+     ""
+    ],
+    [
+     "Un pneumothorax compressif est une urgence.",
+     1,
+     ""
+    ],
+    [
+     "Le pneumothorax spontané survient typiquement chez l'homme jeune, grand et mince.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos de la mécanique ventilatoire et du surfactant :",
+   "p": [
+    [
+     "Pendant l'inspiration, la pression alvéolaire devient inférieure à la pression atmosphérique.",
+     1,
+     ""
+    ],
+    [
+     "Les intercostaux externes sont des muscles expiratoires.",
+     0,
+     "Ils sont inspiratoires : ils soulèvent les côtes."
+    ],
+    [
+     "Une section de la moelle au-dessus de C3 paralyse le diaphragme.",
+     1,
+     ""
+    ],
+    [
+     "Le surfactant augmente la tension superficielle dans les alvéoles.",
+     0,
+     "Il l'abaisse."
+    ],
+    [
+     "La maladie des membranes hyalines est due à un manque de surfactant.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos du transport des gaz et de la commande respiratoire :",
+   "p": [
+    [
+     "Le monoxyde de carbone se fixe sur l'hémoglobine environ 200 fois plus fort que l'O₂.",
+     1,
+     ""
+    ],
+    [
+     "Une hausse de la PCO₂ augmente l'affinité de l'hémoglobine pour l'O₂.",
+     0,
+     "Elle la diminue : la courbe se déplace vers la droite."
+    ],
+    [
+     "En temps normal, le principal stimulus de la ventilation est la PCO₂.",
+     1,
+     ""
+    ],
+    [
+     "Les chémorécepteurs périphériques sont situés dans le bulbe rachidien.",
+     0,
+     "Ils sont dans les glomus carotidiens et aortiques ; les chémorécepteurs centraux sont bulbaires."
+    ],
+    [
+     "L'hyperventilation provoque une alcalose respiratoire.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "Crise d'asthme : quelles propositions sont exactes ?",
+   "p": [
+    [
+     "Le muscle lisse des petites bronches se contracte.",
+     1,
+     ""
+    ],
+    [
+     "L'air passe surtout mal à l'expiration.",
+     1,
+     ""
+    ],
+    [
+     "Le salbutamol est un bronchodilatateur.",
+     1,
+     ""
+    ],
+    [
+     "Le salbutamol bloque les récepteurs β2.",
+     0,
+     "Il les stimule, ce qui relâche le muscle lisse."
+    ],
+    [
+     "Le VEMS augmente pendant la crise.",
+     0,
+     "Il baisse : c'est un trouble obstructif."
+    ]
+   ]
+  },
+  {
+   "q": "Ventilation au repos : quelles propositions sont exactes ?",
+   "p": [
+    [
+     "L'inspiration est active : elle demande une contraction musculaire.",
+     1,
+     ""
+    ],
+    [
+     "Le diaphragme est le principal muscle inspiratoire.",
+     1,
+     ""
+    ],
+    [
+     "L'expiration calme est due au retour élastique du poumon.",
+     1,
+     ""
+    ],
+    [
+     "L'air entre parce que les poumons se gonflent d'eux-mêmes.",
+     0,
+     "Les poumons suivent la paroi thoracique qui s'agrandit."
+    ],
+    [
+     "On respire environ 40 fois par minute au repos.",
+     0,
+     "12 à 16 fois par minute."
+    ]
+   ]
+  },
+  {
+   "q": "Hémoglobine, CO₂ et commande respiratoire : quelles propositions sont exactes ?",
+   "p": [
+    [
+     "Dans un muscle à l'effort, l'acidité et la chaleur favorisent la libération d'O₂ par l'hémoglobine.",
+     1,
+     ""
+    ],
+    [
+     "L'anhydrase carbonique des hématies accélère la formation de bicarbonate.",
+     1,
+     ""
+    ],
+    [
+     "Lors d'une intoxication au CO, l'oxymètre de pouls peut afficher une saturation faussement normale.",
+     1,
+     ""
+    ],
+    [
+     "Un plongeur qui hyperventile avant une apnée retarde l'envie de respirer sans aucun risque.",
+     0,
+     "L'O₂ continue de baisser : il peut perdre connaissance sous l'eau."
+    ],
+    [
+     "Le rythme respiratoire de base est produit par le cortex cérébral.",
+     0,
+     "Par le tronc cérébral (surtout le bulbe) ; le cortex n'intervient que volontairement."
+    ]
+   ]
+  }
+ ],
+ "signalements": [
+  "Les voies aériennes supérieures : « fosses nasales, cloisonnées par trois cornets » était inexact (la cloison est le septum nasal ; les cornets sont des reliefs de la paroi latérale de chaque fosse). Reformulé : « dont la paroi latérale porte trois cornets ».",
+  "Les voies aériennes supérieures : le larynx est placé en avant de C4 à C6 ; beaucoup d'ouvrages donnent C3 à C6 chez l'adulte. Non modifié.",
+  "Questions d'entraînement existantes : les 16 sont reprises sans changement ; trois qui croisent plusieurs leçons (asthme et VEMS ; ventilation de repos ; hémoglobine et commande respiratoire) sont placées dans l'examen.",
+  "Découpage : « Le plan d'ensemble » et « Les voies aériennes supérieures » regroupées."
+ ]
+}

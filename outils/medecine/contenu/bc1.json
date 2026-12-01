@@ -1,0 +1,1228 @@
+{
+ "id": "bc1",
+ "mat": "bc",
+ "titre": "La cellule eucaryote : organisation et outils d'observation",
+ "intro": "<p class=\"lead\">La cellule est l'unité de base du vivant. Ce chapitre fait le tour de sa diversité, de sa taille, de ses compartiments et des techniques pour l'observer et l'analyser : tout le reste de la biologie cellulaire s'appuie dessus.</p>",
+ "prerequis": [
+  {
+   "t": "La cellule, unité du vivant",
+   "x": "Tous les êtres vivants sont faits de cellules. Une cellule animale comprend une membrane plasmique qui la limite, un cytoplasme et un noyau qui renferme l'ADN. Les cellules d'un même organisme ont la même information génétique.",
+   "site": "svt"
+  },
+  {
+   "t": "De l'ADN à la protéine",
+   "x": "Un gène est une portion d'ADN. Dans le noyau, il est transcrit en ARN messager ; dans le cytoplasme, les ribosomes traduisent cet ARNm en protéine. Une cellule n'exprime qu'une partie de ses gènes, ce qui fait sa spécialisation.",
+   "site": "svt"
+  },
+  {
+   "t": "Mitose et caryotype",
+   "x": "Avant de se diviser, la cellule réplique son ADN : chaque chromosome a alors deux chromatides. En métaphase, les chromosomes, très condensés, sont alignés au milieu de la cellule sur le fuseau ; c'est à ce stade qu'on les photographie pour établir un caryotype.",
+   "site": "svt"
+  },
+  {
+   "t": "Unités de longueur et ordres de grandeur",
+   "x": "1 mm = 1 000 µm et 1 µm = 1 000 nm. Une cellule humaine mesure de l'ordre de 10 µm, une bactérie quelques µm, une protéine quelques nm. Passer d'un ordre de grandeur au suivant, c'est multiplier par 10.",
+   "site": "pc"
+  },
+  {
+   "t": "Lumière et diffraction",
+   "x": "La lumière visible a une longueur d'onde d'environ 400 nm (violet) à 700-800 nm (rouge). À cause de la diffraction, un instrument d'optique ne peut pas séparer des détails beaucoup plus petits que la longueur d'onde utilisée.",
+   "site": "pc"
+  },
+  {
+   "t": "Acides, bases et charges",
+   "x": "Un acide cède un ion H⁺, une base le capte. Une molécule qui porte des groupements acides (comme l'ADN et l'ARN, riches en phosphates) est chargée négativement et attire les molécules chargées positivement, et inversement.",
+   "site": "pc"
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "La cellule : unité, diversité et taille",
+   "html": "<h3>La théorie cellulaire</h3>\n<div class=\"def\"><b>Définition</b>La <strong>théorie cellulaire</strong> pose trois principes : tout être vivant est fait d'une ou de plusieurs cellules ; la cellule est l'unité de structure et de fonctionnement du vivant ; toute cellule provient d'une cellule préexistante.</div>\n<p>Elle s'est construite au XIX<sup>e</sup> siècle : Schleiden pour les végétaux (1838), Schwann pour les animaux (1839), puis Virchow (1855) avec la formule <em>omnis cellula e cellula</em>, « toute cellule vient d'une cellule ». Le mot « cellule » remonte à Hooke (1665), qui observait les logettes vides d'une lame de liège. Virchow en a tiré la <strong>pathologie cellulaire</strong> : une maladie est d'abord un dérèglement de cellules.</p>\n<h3>La diversité des cellules humaines</h3>\n<p>Un adulte compte de l'ordre de <strong>30 000 milliards de cellules</strong> (3 × 10<sup>13</sup>), et à peu près autant de bactéries (le microbiote). Les hématies représentent plus de 80 % de nos cellules en nombre. On distingue classiquement environ <strong>200 types cellulaires</strong>.</p>\n<div class=\"defile\"><table>\n<tr><th>Cellule</th><th>Taille (ordre de grandeur)</th><th>Particularité</th></tr>\n<tr><td>Hématie</td><td>≈ 7,5 µm de diamètre</td><td>disque biconcave, sans noyau ni organites</td></tr>\n<tr><td>Plaquette</td><td>2 à 3 µm</td><td>fragment de cellule de la moelle osseuse, sans noyau</td></tr>\n<tr><td>Hépatocyte</td><td>≈ 20 à 30 µm</td><td>souvent deux noyaux</td></tr>\n<tr><td>Ovocyte</td><td>≈ 100 à 120 µm</td><td>l'une des plus grosses cellules humaines</td></tr>\n<tr><td>Neurone moteur</td><td>axone jusqu'à ≈ 1 m</td><td>de la moelle épinière lombaire aux muscles du pied</td></tr>\n<tr><td>Fibre musculaire squelettique</td><td>plusieurs centimètres de long</td><td>des centaines de noyaux : née de la fusion de cellules</td></tr>\n</table></div>\n<p>Presque toutes ces cellules portent le <strong>même génome</strong> : elles diffèrent par les gènes qu'elles expriment, c'est la <strong>différenciation</strong>. Exceptions : hématies et plaquettes n'ont pas de noyau, les gamètes sont haploïdes.</p>\n<div class=\"lienT\"><b>Lien avec la Terminale</b>Le syncytiotrophoblaste du placenta, autre cellule à plusieurs noyaux, naît d'une fusion de cellules grâce à la syncytine, protéine d'origine rétrovirale vue en SVT (chapitre 2).</div>\n<div class=\"cle\"><b>Idée et exemple</b>La structure d'une cellule reflète sa fonction. Le <strong>plasmocyte</strong>, qui sécrète des anticorps, est rempli de RE rugueux, donc très basophile en HES. L'<strong>hématie</strong> a perdu noyau et mitochondries pour se remplir d'hémoglobine : elle vit de la glycolyse et ne consomme pas l'O<sub>2</sub> qu'elle transporte.</div>\n<div class=\"piege\"><b>Piège de concours</b>« Toutes les cellules humaines ont un noyau » : faux (hématie mature, plaquette). « Une cellule a un seul noyau » : faux aussi (fibre musculaire squelettique, ostéoclaste, hépatocyte souvent binucléé).</div>\n<h3>Taille et rapport surface/volume</h3>\n<p>Une cellule échange tout (nutriments, O<sub>2</sub>, déchets) à travers sa membrane, donc par sa <strong>surface</strong> ; ses besoins dépendent de sa masse, donc de son <strong>volume</strong>.</p>\n<div class=\"def\"><b>Définition</b>Pour une sphère de rayon r : S = 4πr², V = 4/3 πr³, donc <strong>S/V = 3/r</strong>. Quand le rayon double, la surface est multipliée par 4, le volume par 8 : le rapport surface/volume est divisé par 2.</div>\n<p>Exemple : pour r = 5 µm, S/V = 0,6 µm<sup>−1</sup> ; pour r = 50 µm, 0,06 µm<sup>−1</sup>. S'y ajoute la lenteur de la <strong>diffusion</strong>, dont le temps croît comme le <strong>carré</strong> de la distance : quelques centièmes de seconde pour franchir 10 µm, plusieurs heures pour 1 cm.</p>\n<p>Les cellules contournent ces limites : en <strong>augmentant leur surface</strong> (les microvillosités des entérocytes de l'intestin grêle la multiplient par 20 environ), en <strong>s'allongeant plutôt qu'en grossissant</strong> (un axone d'un mètre ne dépasse pas une vingtaine de µm de diamètre), en <strong>compartimentant</strong> (les membranes internes multiplient les surfaces de réaction).</p>\n<div class=\"cle\"><b>Idée et exemple : la sphérocytose héréditaire</b>Une protéine qui soutient la membrane de l'hématie (spectrine, ankyrine…) est anormale. L'hématie perd de la membrane sans perdre de volume : son rapport S/V baisse, elle devient une sphère rigide qui ne se déforme plus pour franchir les fentes étroites de la rate. La rate la détruit : anémie, ictère, grosse rate.</div>",
+   "retenir": [
+    "Théorie cellulaire : tout être vivant est fait de cellules, unités de structure et de fonctionnement, et toute cellule provient d'une cellule préexistante (Virchow, 1855).",
+    "Un adulte compte environ 30 000 milliards de cellules (dont plus de 80 % d'hématies) réparties en quelque 200 types.",
+    "Presque toutes portent le même génome et diffèrent par les gènes exprimés : c'est la différenciation ; exceptions : hématies et plaquettes sans noyau, gamètes haploïdes.",
+    "Pour une sphère, S/V = 3/r : quand le rayon double, le rapport est divisé par 2 ; le temps de diffusion croît comme le carré de la distance.",
+    "Les cellules contournent cette limite en augmentant leur surface (microvillosités), en s'allongeant (axone) ou en se compartimentant."
+   ],
+   "cartes": [
+    {
+     "q": "Quels sont les trois principes de la théorie cellulaire ?",
+     "r": "Tout être vivant est fait de cellules ; la cellule est l'unité de structure et de fonctionnement ; toute cellule provient d'une cellule préexistante."
+    },
+    {
+     "q": "Qui a formulé « omnis cellula e cellula » ?",
+     "r": "Virchow, en 1855 ; il en a tiré la pathologie cellulaire."
+    },
+    {
+     "q": "Combien de cellules compte un adulte ?",
+     "r": "De l'ordre de 30 000 milliards (3 × 10¹³), et à peu près autant de bactéries du microbiote."
+    },
+    {
+     "q": "Quelle est la cellule la plus nombreuse de l'organisme ?",
+     "r": "L'hématie : plus de 80 % des cellules en nombre."
+    },
+    {
+     "q": "Qu'est-ce que la différenciation cellulaire ?",
+     "r": "Des cellules qui portent le même génome diffèrent par les gènes qu'elles expriment."
+    },
+    {
+     "q": "Citez deux éléments du sang dépourvus de noyau.",
+     "r": "L'hématie mature et la plaquette."
+    },
+    {
+     "q": "Citez trois cellules humaines qui ont plusieurs noyaux.",
+     "r": "La fibre musculaire squelettique, l'ostéoclaste, l'hépatocyte (souvent binucléé) ; aussi le syncytiotrophoblaste du placenta."
+    },
+    {
+     "q": "Pourquoi l'hématie ne consomme-t-elle pas l'O₂ qu'elle transporte ?",
+     "r": "Elle a perdu ses mitochondries : elle vit de la glycolyse."
+    },
+    {
+     "q": "Que devient le rapport surface/volume d'une sphère quand son rayon double ?",
+     "r": "Il est divisé par 2, car S/V = 3/r (la surface est multipliée par 4, le volume par 8)."
+    },
+    {
+     "q": "Comment le temps de diffusion varie-t-il avec la distance ?",
+     "r": "Comme le carré de la distance : quelques centièmes de seconde pour 10 µm, plusieurs heures pour 1 cm."
+    },
+    {
+     "q": "Pourquoi l'hématie de la sphérocytose héréditaire est-elle détruite par la rate ?",
+     "r": "Elle perd de la membrane sans perdre de volume : S/V baisse, elle devient une sphère rigide qui ne franchit plus les fentes de la rate."
+    },
+    {
+     "q": "Taille d'une hématie et d'un ovocyte ?",
+     "r": "Hématie ≈ 7,5 µm de diamètre ; ovocyte ≈ 100 à 120 µm."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos de la théorie cellulaire et de la diversité des cellules humaines :",
+     "p": [
+      [
+       "Le mot « cellule » remonte à Hooke, qui observait une lame de liège.",
+       1,
+       ""
+      ],
+      [
+       "Schwann a étendu la théorie cellulaire aux végétaux en 1839.",
+       0,
+       "Schwann l'a étendue aux animaux (1839) ; les végétaux étaient le domaine de Schleiden (1838)."
+      ],
+      [
+       "On distingue classiquement environ 200 types cellulaires chez l'humain.",
+       1,
+       ""
+      ],
+      [
+       "Les gamètes portent le même génome diploïde que les autres cellules.",
+       0,
+       "Les gamètes sont haploïdes : c'est l'une des exceptions au génome commun."
+      ],
+      [
+       "La plaquette est un fragment de cellule de la moelle osseuse, sans noyau.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos de la taille des cellules :",
+     "p": [
+      [
+       "Une cellule sphérique de 5 µm de rayon a un rapport S/V de 0,6 µm⁻¹.",
+       1,
+       "S/V = 3/r = 3/5."
+      ],
+      [
+       "Quand le rayon d'une cellule sphérique double, son volume est multiplié par 4.",
+       0,
+       "Par 8 ; c'est la surface qui est multipliée par 4."
+      ],
+      [
+       "Un axone d'un mètre de long mesure environ un millimètre de diamètre.",
+       0,
+       "Il ne dépasse pas une vingtaine de µm : la cellule s'allonge plutôt qu'elle ne grossit."
+      ],
+      [
+       "Les microvillosités des entérocytes multiplient leur surface par 20 environ.",
+       1,
+       ""
+      ],
+      [
+       "Le temps de diffusion est proportionnel à la distance à parcourir.",
+       0,
+       "Il croît comme le carré de la distance : quelques centièmes de seconde pour 10 µm, plusieurs heures pour 1 cm."
+      ]
+     ]
+    },
+    {
+     "q": "Un patient atteint de sphérocytose héréditaire présente une anémie. Concernant ses hématies :",
+     "p": [
+      [
+       "Une protéine qui soutient leur membrane (spectrine, ankyrine…) est anormale.",
+       1,
+       ""
+      ],
+      [
+       "Elles perdent du volume tout en gardant leur membrane.",
+       0,
+       "C'est l'inverse : elles perdent de la membrane sans perdre de volume."
+      ],
+      [
+       "Leur rapport surface/volume augmente.",
+       0,
+       "Il diminue : elles deviennent sphériques."
+      ],
+      [
+       "Elles se déforment plus facilement dans les fentes étroites de la rate.",
+       0,
+       "Devenues des sphères rigides, elles ne se déforment plus."
+      ],
+      [
+       "Elles sont détruites dans le foie, et la rate diminue de volume.",
+       0,
+       "La rate les détruit et grossit (anémie, ictère, grosse rate)."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Deux plans d'organisation",
+   "html": "<p>Les cellules se rangent en deux grands types. La différence essentielle est la présence, chez les eucaryotes, de <strong>compartiments internes limités par des membranes</strong>, dont le noyau.</p>\n<div class=\"defile\"><table>\n<tr><th></th><th>Procaryote (bactérie)</th><th>Eucaryote (animal, végétal, champignon)</th></tr>\n<tr><td>Taille typique</td><td>1 à 5 µm</td><td>10 à 100 µm</td></tr>\n<tr><td>ADN</td><td>dans le cytoplasme (nucléoïde), un chromosome en général circulaire, souvent des plasmides</td><td>dans un noyau limité par une enveloppe à deux membranes ; plusieurs chromosomes linéaires associés à des histones</td></tr>\n<tr><td>Organites membranaires</td><td>absents</td><td>nombreux (réticulum, Golgi, mitochondries…)</td></tr>\n<tr><td>Ribosomes</td><td>70S</td><td>80S dans le cytosol</td></tr>\n<tr><td>Paroi</td><td>peptidoglycane chez la plupart des bactéries</td><td>aucune chez les cellules animales</td></tr>\n<tr><td>Cytosquelette</td><td>protéines apparentées, rudimentaire</td><td>développé (actine, microtubules, filaments intermédiaires)</td></tr>\n</table></div>\n<div class=\"cle\"><b>Idée et exemple</b>La <strong>compartimentation</strong> permet de faire coexister dans la même cellule des réactions aux conditions incompatibles. Exemple : le lysosome maintient un pH d'environ 4,5 à 5 pour ses enzymes digestives, alors que le cytosol reste vers 7,2 ; si ces enzymes se répandaient dans le cytosol, elles y seraient peu actives, ce qui protège la cellule.</div>\n<div class=\"cle\"><b>Idée et exemple : les antibiotiques</b>Les antibiotiques visent ce qui distingue la bactérie de nos cellules. Les <strong>pénicillines</strong> bloquent la fabrication du peptidoglycane ; les <strong>aminosides</strong> (gentamicine) et les <strong>macrolides</strong> (érythromycine) bloquent le ribosome 70S en épargnant le 80S. Nos mitochondries ont toutefois des ribosomes de type bactérien : c'est l'une des explications de la toxicité de certains aminosides pour l'oreille interne.</div>\n<div class=\"lienT\"><b>Lien avec la Terminale</b>Les mitochondries et les chloroplastes possèdent leur propre ADN circulaire et des ribosomes de type bactérien : ce sont des traces de l'endosymbiose vue en SVT (chapitre 2, partie III).</div>",
+   "retenir": [
+    "Les eucaryotes ont des compartiments internes limités par des membranes, dont le noyau ; les procaryotes (bactéries) n'en ont pas.",
+    "Bactérie : 1 à 5 µm, ADN dans le nucléoïde (chromosome en général circulaire, plasmides), ribosomes 70S, paroi de peptidoglycane ; eucaryote : 10 à 100 µm, chromosomes linéaires avec histones, ribosomes 80S.",
+    "La compartimentation fait coexister des conditions incompatibles : pH ≈ 4,5 à 5 dans le lysosome, ≈ 7,2 dans le cytosol.",
+    "Les antibiotiques visent ce qui est propre aux bactéries : les pénicillines bloquent la fabrication du peptidoglycane, les aminosides et les macrolides le ribosome 70S.",
+    "Mitochondries et chloroplastes ont un ADN circulaire et des ribosomes de type bactérien, traces de l'endosymbiose."
+   ],
+   "cartes": [
+    {
+     "q": "Quelle est la différence essentielle entre procaryote et eucaryote ?",
+     "r": "L'eucaryote possède des compartiments internes limités par des membranes, dont le noyau ; le procaryote n'en a pas."
+    },
+    {
+     "q": "Où se trouve l'ADN d'une bactérie ?",
+     "r": "Dans le cytoplasme (nucléoïde) : un chromosome en général circulaire, souvent accompagné de plasmides."
+    },
+    {
+     "q": "Taille typique d'une bactérie et d'une cellule eucaryote ?",
+     "r": "Bactérie : 1 à 5 µm ; cellule eucaryote : 10 à 100 µm."
+    },
+    {
+     "q": "Quel type de ribosomes chez la bactérie et dans le cytosol eucaryote ?",
+     "r": "70S chez la bactérie ; 80S dans le cytosol eucaryote."
+    },
+    {
+     "q": "De quoi est faite la paroi de la plupart des bactéries ?",
+     "r": "De peptidoglycane ; les cellules animales n'ont aucune paroi."
+    },
+    {
+     "q": "Quelle est la cible des pénicillines ?",
+     "r": "La fabrication du peptidoglycane de la paroi bactérienne."
+    },
+    {
+     "q": "Citez deux familles d'antibiotiques qui bloquent le ribosome 70S.",
+     "r": "Les aminosides (gentamicine) et les macrolides (érythromycine)."
+    },
+    {
+     "q": "Pourquoi certains aminosides sont-ils toxiques pour l'oreille interne ?",
+     "r": "Nos mitochondries ont des ribosomes de type bactérien, que ces antibiotiques peuvent gêner."
+    },
+    {
+     "q": "Pourquoi les enzymes d'un lysosome qui se répandraient dans le cytosol y feraient-elles peu de dégâts ?",
+     "r": "Elles travaillent à pH ≈ 4,5 à 5 ; au pH du cytosol (≈ 7,2), elles sont peu actives."
+    },
+    {
+     "q": "Pourquoi les mitochondries et les chloroplastes ont-ils un ADN circulaire et des ribosomes de type bactérien ?",
+     "r": "Ce sont des traces de leur origine par endosymbiose."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos des cellules procaryotes et eucaryotes :",
+     "p": [
+      [
+       "Chez les eucaryotes, les chromosomes linéaires sont associés à des histones.",
+       1,
+       ""
+      ],
+      [
+       "Les bactéries possèdent un réticulum endoplasmique rudimentaire.",
+       0,
+       "Elles n'ont aucun organite membranaire."
+      ],
+      [
+       "Les bactéries n'ont aucune protéine de cytosquelette.",
+       0,
+       "Elles ont des protéines apparentées, formant un cytosquelette rudimentaire."
+      ],
+      [
+       "Les bactéries possèdent souvent des plasmides en plus de leur chromosome.",
+       1,
+       ""
+      ],
+      [
+       "Les cellules animales sont entourées d'une paroi de peptidoglycane.",
+       0,
+       "Les cellules animales n'ont pas de paroi ; le peptidoglycane est propre aux bactéries."
+      ]
+     ]
+    },
+    {
+     "q": "À propos des antibiotiques :",
+     "p": [
+      [
+       "La gentamicine est un aminoside.",
+       1,
+       ""
+      ],
+      [
+       "L'érythromycine bloque le ribosome 80S du cytosol humain.",
+       0,
+       "Elle bloque le ribosome 70S bactérien en épargnant le 80S."
+      ],
+      [
+       "Les pénicillines bloquent la fabrication du peptidoglycane.",
+       1,
+       ""
+      ],
+      [
+       "Les antibiotiques visent ce qui distingue la bactérie de nos cellules.",
+       1,
+       ""
+      ],
+      [
+       "Les ribosomes mitochondriaux, de type bactérien, peuvent être gênés par certains aminosides.",
+       1,
+       "C'est l'une des explications de leur toxicité pour l'oreille interne."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Visite des compartiments",
+   "html": "<figure><svg viewBox=\"0 0 340 290\" width=\"340\" role=\"img\" aria-label=\"Schéma d'une cellule animale : noyau, nucléole, RE rugueux et lisse, Golgi, mitochondries, lysosome, peroxysome, ribosomes libres\"><ellipse cx=\"170\" cy=\"150\" rx=\"86\" ry=\"116\" fill=\"var(--accent)\" fill-opacity=\".06\" stroke=\"currentColor\" stroke-width=\"2.2\"/><path d=\"M157.6 191A46 46 0 0 1 104.8 161.7\" fill=\"none\" stroke=\"var(--m5)\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"152.5\" cy=\"195.8\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"140.6\" cy=\"195.5\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"129.1\" cy=\"192.3\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"118.7\" cy=\"186.5\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"110\" cy=\"178.5\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"103.4\" cy=\"168.6\" r=\"1.6\" fill=\"currentColor\"/><path d=\"M159 197.8A53 53 0 0 1 98.2 164.1\" fill=\"none\" stroke=\"var(--m5)\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"153.1\" cy=\"202.8\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"139.6\" cy=\"202.4\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"126.5\" cy=\"198.8\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"114.6\" cy=\"192.2\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"104.7\" cy=\"183\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"97.1\" cy=\"171.7\" r=\"1.6\" fill=\"currentColor\"/><path d=\"M160.5 204.7A60 60 0 0 1 91.6 166.5\" fill=\"none\" stroke=\"var(--m5)\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"153.8\" cy=\"209.7\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"138.5\" cy=\"209.3\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"123.9\" cy=\"205.3\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"110.5\" cy=\"197.9\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"99.3\" cy=\"187.6\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"90.9\" cy=\"174.9\" r=\"1.6\" fill=\"currentColor\"/><path d=\"M155.9 183.2L157.6 191\" stroke=\"var(--m5)\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M112.3 159L104.8 161.7\" stroke=\"var(--m5)\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"148\" cy=\"146\" r=\"38\" fill=\"var(--m3)\" fill-opacity=\".10\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"148\" cy=\"146\" r=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M178.5 157.1L185.1 159.5\" stroke=\"var(--carte)\" stroke-width=\"3.2\"/><path d=\"M153.6 178L154.9 184.9\" stroke=\"var(--carte)\" stroke-width=\"3.2\"/><path d=\"M123.1 166.9L117.7 171.4\" stroke=\"var(--carte)\" stroke-width=\"3.2\"/><path d=\"M117.5 134.9L110.9 132.5\" stroke=\"var(--carte)\" stroke-width=\"3.2\"/><path d=\"M142.4 114L141.1 107.1\" stroke=\"var(--carte)\" stroke-width=\"3.2\"/><path d=\"M172.9 125.1L178.3 120.6\" stroke=\"var(--carte)\" stroke-width=\"3.2\"/><circle cx=\"140\" cy=\"138\" r=\"10\" fill=\"var(--m3)\" opacity=\".55\"/><g fill=\"currentColor\" opacity=\".35\"><circle cx=\"160\" cy=\"130\" r=\"2\"/><circle cx=\"166\" cy=\"152\" r=\"2.2\"/><circle cx=\"150\" cy=\"166\" r=\"2\"/><circle cx=\"131\" cy=\"158\" r=\"1.8\"/><circle cx=\"158\" cy=\"146\" r=\"1.6\"/></g><path d=\"M195 82Q210 89 225 82\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><path d=\"M193 89Q210 96 227 89\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><path d=\"M193 96Q210 103 227 96\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><path d=\"M195 103Q210 110 225 103\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><g fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.4\"><circle cx=\"196\" cy=\"72\" r=\"3.2\"/><circle cx=\"212\" cy=\"70\" r=\"3.2\"/><circle cx=\"228\" cy=\"76\" r=\"3.2\"/></g><g transform=\"translate(222 170) rotate(18)\"><ellipse cx=\"0\" cy=\"0\" rx=\"21\" ry=\"9\" fill=\"var(--or)\" fill-opacity=\".18\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M-15 0L-12 -6L-9 6L-5 -6L-1 6L3 -6L7 6L11 -6L14 2\" fill=\"none\" stroke=\"var(--or)\" stroke-width=\"1.3\"/></g><g transform=\"translate(150 228) rotate(-12)\"><ellipse cx=\"0\" cy=\"0\" rx=\"21\" ry=\"9\" fill=\"var(--or)\" fill-opacity=\".18\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M-15 0L-12 -6L-9 6L-5 -6L-1 6L3 -6L7 6L11 -6L14 2\" fill=\"none\" stroke=\"var(--or)\" stroke-width=\"1.3\"/></g><circle cx=\"234\" cy=\"130\" r=\"7\" fill=\"var(--m4)\" fill-opacity=\".3\" stroke=\"currentColor\" stroke-width=\"1.3\"/><g fill=\"var(--m4)\"><circle cx=\"232\" cy=\"128\" r=\"1.4\"/><circle cx=\"237\" cy=\"132\" r=\"1.4\"/></g><circle cx=\"196\" cy=\"236\" r=\"7.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><rect x=\"193\" y=\"233\" width=\"6\" height=\"6\" fill=\"var(--or)\"/><g fill=\"none\" stroke=\"var(--m5)\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M196 200q5 -6 10 0t10 0t10 0\"/><path d=\"M200 210q5 -6 10 0t10 0t10 0\"/></g><g fill=\"currentColor\"><circle cx=\"112\" cy=\"88\" r=\"1.6\"/><circle cx=\"120\" cy=\"82\" r=\"1.6\"/><circle cx=\"126\" cy=\"92\" r=\"1.6\"/><circle cx=\"116\" cy=\"97\" r=\"1.6\"/><circle cx=\"178\" cy=\"196\" r=\"1.6\"/><circle cx=\"185\" cy=\"186\" r=\"1.6\"/></g><g stroke=\"currentColor\" stroke-width=\"1\" opacity=\".55\" fill=\"none\"><path d=\"M80 88L110 90\"/><path d=\"M80 122L136 134\"/><path d=\"M80 156L109 152\"/><path d=\"M80 196L100 186\"/><path d=\"M80 240L134 232\"/><path d=\"M260 48L230 66\"/><path d=\"M260 96L228 90\"/><path d=\"M260 132L242 131\"/><path d=\"M260 172L240 174\"/><path d=\"M260 206L237 206\"/><path d=\"M260 240L204 237\"/><path d=\"M260 270L184 254\"/></g><g font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"76\" y=\"84\" text-anchor=\"end\">ribosomes</text><text x=\"76\" y=\"96\" text-anchor=\"end\">libres</text><text x=\"76\" y=\"126\" text-anchor=\"end\" fill=\"var(--m3)\">nucléole</text><text x=\"76\" y=\"154\" text-anchor=\"end\">enveloppe</text><text x=\"76\" y=\"166\" text-anchor=\"end\">nucléaire</text><text x=\"76\" y=\"194\" text-anchor=\"end\" fill=\"var(--m5)\">RE rugueux</text><text x=\"76\" y=\"244\" text-anchor=\"end\">mitochondrie</text><text x=\"264\" y=\"46\">membrane</text><text x=\"264\" y=\"58\">plasmique</text><text x=\"264\" y=\"94\" fill=\"var(--accent)\">appareil</text><text x=\"264\" y=\"106\" fill=\"var(--accent)\">de Golgi</text><text x=\"264\" y=\"136\">lysosome</text><text x=\"264\" y=\"176\">mitochondrie</text><text x=\"264\" y=\"210\" fill=\"var(--m5)\">RE lisse</text><text x=\"264\" y=\"244\">peroxysome</text><text x=\"264\" y=\"274\" fill=\"var(--doux)\">cytosol</text></g></svg><figcaption>Cellule animale schématique (proportions non respectées). Le RE rugueux, couvert de ribosomes, prolonge l'enveloppe nucléaire.</figcaption></figure>\n<div class=\"defile\"><table>\n<tr><th>Compartiment</th><th>Structure</th><th>Rôle principal</th></tr>\n<tr><td><b>Membrane plasmique</b></td><td>bicouche lipidique d'environ 7,5 nm, avec des protéines</td><td>limite la cellule, contrôle les échanges, reconnaissance</td></tr>\n<tr><td><b>Cytosol</b></td><td>gel aqueux riche en protéines</td><td>nombreuses réactions du métabolisme (glycolyse), synthèse des protéines sur les ribosomes libres</td></tr>\n<tr><td><b>Noyau</b></td><td>enveloppe nucléaire à deux membranes, percée de pores ; chromatine ; nucléole</td><td>conserve l'ADN, lieu de la transcription ; le nucléole fabrique les ARN ribosomiques et assemble les sous-unités des ribosomes</td></tr>\n<tr><td><b>Réticulum endoplasmique rugueux (RER)</b></td><td>sacs aplatis couverts de ribosomes sur leur face cytosolique ; en continuité avec la membrane externe de l'enveloppe nucléaire</td><td>synthèse des protéines destinées à être sécrétées, insérées dans les membranes ou envoyées aux lysosomes</td></tr>\n<tr><td><b>Réticulum endoplasmique lisse (REL)</b></td><td>tubules sans ribosomes</td><td>synthèse des lipides, détoxification (très développé dans les hépatocytes), réserve de calcium (réticulum sarcoplasmique du muscle)</td></tr>\n<tr><td><b>Appareil de Golgi</b></td><td>empilement de saccules (dictyosome) avec une face <em>cis</em> tournée vers le RE et une face <em>trans</em> de sortie</td><td>maturation des protéines (glycosylation), tri et expédition</td></tr>\n<tr><td><b>Lysosomes</b></td><td>vésicules à pH acide (≈ 4,5 à 5)</td><td>digestion intracellulaire grâce à des hydrolases acides</td></tr>\n<tr><td><b>Peroxysomes</b></td><td>vésicules à une membrane</td><td>réactions d'oxydation ; la catalase détruit l'eau oxygénée (H<sub>2</sub>O<sub>2</sub>) produite</td></tr>\n<tr><td><b>Mitochondries</b></td><td>deux membranes ; l'interne forme des crêtes ; matrice ; ADN propre</td><td>respiration cellulaire et production d'ATP</td></tr>\n<tr><td><b>Cytosquelette</b></td><td>microfilaments d'actine (≈ 7 nm), filaments intermédiaires (≈ 10 nm), microtubules (≈ 25 nm)</td><td>forme, mouvements, transport intracellulaire</td></tr>\n</table></div>\n<p>Pour fixer les ordres de grandeur, la répartition du volume dans un hépatocyte (cellule du foie) : cytosol ≈ 54 %, mitochondries ≈ 22 %, RER ≈ 9 %, REL et Golgi ≈ 6 %, noyau ≈ 6 %, peroxysomes, lysosomes et endosomes ≈ 1 % chacun. <span class=\"note\">(chiffres tirés d'Alberts, <em>Biologie moléculaire de la cellule</em>)</span></p>\n<div class=\"piege\"><b>Piège de concours</b>« Le RE lisse porte des ribosomes » : faux, c'est ce qui le distingue du RE rugueux. Autre classique : la membrane externe de l'enveloppe nucléaire est en continuité avec le RER, et peut elle aussi porter des ribosomes.</div>",
+   "retenir": [
+    "Le noyau, limité par une enveloppe à deux membranes percée de pores, conserve l'ADN et transcrit ; le nucléole fabrique les ARN ribosomiques et assemble les sous-unités des ribosomes.",
+    "Le RE rugueux, couvert de ribosomes et en continuité avec l'enveloppe nucléaire, synthétise les protéines sécrétées, membranaires ou lysosomales ; le RE lisse, sans ribosomes, fait les lipides, la détoxification et stocke le calcium.",
+    "Le Golgi (face cis vers le RE, face trans de sortie) fait mûrir, trie et expédie ; les lysosomes (pH ≈ 4,5 à 5) digèrent ; les peroxysomes oxydent (catalase) ; les mitochondries respirent et font l'ATP.",
+    "Membrane plasmique ≈ 7,5 nm ; actine ≈ 7 nm, filaments intermédiaires ≈ 10 nm, microtubules ≈ 25 nm.",
+    "Dans un hépatocyte : cytosol ≈ 54 % du volume, mitochondries ≈ 22 %, RER ≈ 9 %, noyau ≈ 6 %."
+   ],
+   "cartes": [
+    {
+     "q": "Épaisseur de la membrane plasmique ?",
+     "r": "Environ 7,5 nm (bicouche lipidique avec des protéines)."
+    },
+    {
+     "q": "Quels sont les rôles du nucléole ?",
+     "r": "Fabriquer les ARN ribosomiques et assembler les sous-unités des ribosomes."
+    },
+    {
+     "q": "Décrivez l'enveloppe nucléaire.",
+     "r": "Deux membranes percées de pores ; la membrane externe, en continuité avec le RER, peut porter des ribosomes."
+    },
+    {
+     "q": "Quelles protéines sont synthétisées sur le RE rugueux ?",
+     "r": "Celles destinées à être sécrétées, insérées dans les membranes ou envoyées aux lysosomes."
+    },
+    {
+     "q": "Qu'est-ce qui distingue le RE lisse du RE rugueux ?",
+     "r": "Il n'a pas de ribosomes (tubules lisses)."
+    },
+    {
+     "q": "Citez trois rôles du RE lisse.",
+     "r": "Synthèse des lipides ; détoxification (hépatocyte) ; réserve de calcium (réticulum sarcoplasmique du muscle)."
+    },
+    {
+     "q": "Que sont les faces cis et trans de l'appareil de Golgi ?",
+     "r": "Cis : tournée vers le RE ; trans : face de sortie."
+    },
+    {
+     "q": "Comment appelle-t-on l'empilement de saccules du Golgi ?",
+     "r": "Un dictyosome."
+    },
+    {
+     "q": "Quelle enzyme du peroxysome détruit l'eau oxygénée produite par ses oxydations ?",
+     "r": "La catalase."
+    },
+    {
+     "q": "Dans quel compartiment se déroule la glycolyse ?",
+     "r": "Dans le cytosol."
+    },
+    {
+     "q": "Diamètre des trois filaments du cytosquelette ?",
+     "r": "Actine ≈ 7 nm ; filaments intermédiaires ≈ 10 nm ; microtubules ≈ 25 nm."
+    },
+    {
+     "q": "Quel compartiment occupe le plus de volume dans un hépatocyte ?",
+     "r": "Le cytosol, ≈ 54 % (les mitochondries ≈ 22 %, le noyau ≈ 6 %)."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos du noyau et du réticulum endoplasmique :",
+     "p": [
+      [
+       "La membrane externe de l'enveloppe nucléaire est en continuité avec le RE rugueux.",
+       1,
+       ""
+      ],
+      [
+       "La membrane externe de l'enveloppe nucléaire peut porter des ribosomes.",
+       1,
+       ""
+      ],
+      [
+       "Le RE lisse synthétise les protéines destinées à être sécrétées.",
+       0,
+       "C'est le rôle du RE rugueux ; le RE lisse synthétise les lipides."
+      ],
+      [
+       "Le RE lisse est très développé dans les hépatocytes, où il participe à la détoxification.",
+       1,
+       ""
+      ],
+      [
+       "Le nucléole est le lieu de la traduction des ARN messagers.",
+       0,
+       "Il fabrique les ARN ribosomiques et assemble les sous-unités des ribosomes ; la traduction a lieu sur les ribosomes, hors du noyau."
+      ]
+     ]
+    },
+    {
+     "q": "À propos des autres compartiments :",
+     "p": [
+      [
+       "Les lysosomes digèrent grâce à des hydrolases acides.",
+       1,
+       ""
+      ],
+      [
+       "Les microtubules sont les plus fins des filaments du cytosquelette.",
+       0,
+       "Ce sont les plus gros (≈ 25 nm) ; les plus fins sont les microfilaments d'actine (≈ 7 nm)."
+      ],
+      [
+       "La membrane interne de la mitochondrie forme des crêtes.",
+       1,
+       ""
+      ],
+      [
+       "Les mitochondries occupent environ 6 % du volume d'un hépatocyte.",
+       0,
+       "Environ 22 % ; 6 %, c'est la part du noyau."
+      ],
+      [
+       "Le réticulum sarcoplasmique du muscle est une forme de RE rugueux.",
+       0,
+       "C'est du RE lisse, qui sert de réserve de calcium."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Voir la cellule : les microscopes",
+   "html": "<div class=\"def\"><b>Définition</b>Le <strong>pouvoir de résolution</strong> est la plus petite distance qui sépare deux points encore vus distincts. Plus il est petit, plus l'image est détaillée. À ne pas confondre avec le <strong>grossissement</strong> : agrandir une image floue n'apporte aucun détail.</div>\n<div class=\"defile\"><table>\n<tr><th>Instrument</th><th>Résolution</th><th>Ce qu'on voit</th></tr>\n<tr><td>Œil nu</td><td>≈ 0,1 à 0,2 mm</td><td>un ovocyte humain, à peine</td></tr>\n<tr><td>Microscope optique (MO)</td><td>≈ 0,2 µm</td><td>cellules, noyaux, grosses structures</td></tr>\n<tr><td>Microscope électronique à transmission (MET)</td><td>de l'ordre du nm sur un échantillon biologique</td><td>ultrastructure : organites, membranes</td></tr>\n</table></div>\n<p>La résolution du microscope optique est limitée par la <strong>longueur d'onde de la lumière visible</strong> (400 à 700 nm) : elle vaut environ <strong>d = 0,61 λ / ON</strong>, où ON est l'ouverture numérique de l'objectif (au mieux ≈ 1,4 avec un objectif à <strong>immersion</strong> dans l'huile). Avec λ = 500 nm, d ≈ 0,2 µm : au-delà d'un grossissement d'environ × 1 000, l'image grossit sans gagner de détail. Les électrons ont une longueur d'onde bien plus courte, d'où le gain du microscope électronique.</p>\n<figure><svg viewBox=\"0 0 340 236\" width=\"340\" role=\"img\" aria-label=\"Échelle logarithmique des tailles, de l'atome à l'ovocyte, avec le domaine de l'œil, du microscope optique et du microscope électronique\"><path d=\"M30 130H312\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M30 126V134\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M70 126V134\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M110 126V134\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M150 126V134\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M190 126V134\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M230 126V134\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M270 126V134\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M310 126V134\" stroke=\"currentColor\" stroke-width=\"1.4\"/><g stroke=\"currentColor\" stroke-width=\"1\" opacity=\".45\" fill=\"none\"><path d=\"M30 112V126\"/><path d=\"M98 92V126\"/><path d=\"M125.9 72V126\"/><path d=\"M150 52V126\"/><path d=\"M190 32V126\"/><path d=\"M202 32V126\"/><path d=\"M225 52V126\"/><path d=\"M245.9 72V126\"/><path d=\"M273.2 92V126\"/></g><g fill=\"var(--accent)\"><circle cx=\"30\" cy=\"130\" r=\"2.6\"/><circle cx=\"98\" cy=\"130\" r=\"2.6\"/><circle cx=\"125.9\" cy=\"130\" r=\"2.6\"/><circle cx=\"150\" cy=\"130\" r=\"2.6\"/><circle cx=\"190\" cy=\"130\" r=\"2.6\"/><circle cx=\"202\" cy=\"130\" r=\"2.6\"/><circle cx=\"225\" cy=\"130\" r=\"2.6\"/><circle cx=\"245.9\" cy=\"130\" r=\"2.6\"/><circle cx=\"273.2\" cy=\"130\" r=\"2.6\"/></g><g font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"33\" y=\"108\" text-anchor=\"start\">atome</text><text x=\"95\" y=\"88\" text-anchor=\"end\">protéine</text><text x=\"122.9\" y=\"68\" text-anchor=\"end\">ribosome</text><text x=\"147\" y=\"48\" text-anchor=\"end\">virus</text><text x=\"187\" y=\"28\" text-anchor=\"end\">mitochondrie</text><text x=\"205\" y=\"28\" text-anchor=\"start\">bactérie</text><text x=\"228\" y=\"48\" text-anchor=\"start\">hématie</text><text x=\"248.9\" y=\"68\" text-anchor=\"start\">hépatocyte</text><text x=\"276.2\" y=\"88\" text-anchor=\"start\">ovocyte</text><text x=\"30\" y=\"148\" text-anchor=\"middle\" fill=\"var(--doux)\">0,1 nm</text><text x=\"70\" y=\"148\" text-anchor=\"middle\" fill=\"var(--doux)\">1 nm</text><text x=\"110\" y=\"148\" text-anchor=\"middle\" fill=\"var(--doux)\">10 nm</text><text x=\"150\" y=\"148\" text-anchor=\"middle\" fill=\"var(--doux)\">100 nm</text><text x=\"190\" y=\"148\" text-anchor=\"middle\" fill=\"var(--doux)\">1 µm</text><text x=\"230\" y=\"148\" text-anchor=\"middle\" fill=\"var(--doux)\">10 µm</text><text x=\"270\" y=\"148\" text-anchor=\"middle\" fill=\"var(--doux)\">100 µm</text><text x=\"310\" y=\"148\" text-anchor=\"middle\" fill=\"var(--doux)\">1 mm</text></g><rect x=\"270\" y=\"170\" width=\"64\" height=\"6\" rx=\"3\" fill=\"var(--or)\" opacity=\".75\"/><path d=\"M270 167V179\" stroke=\"var(--or)\" stroke-width=\"2\"/><rect x=\"162\" y=\"196\" width=\"172\" height=\"6\" rx=\"3\" fill=\"var(--accent)\" opacity=\".75\"/><path d=\"M162 193V205\" stroke=\"var(--accent)\" stroke-width=\"2\"/><rect x=\"70\" y=\"222\" width=\"264\" height=\"6\" rx=\"3\" fill=\"var(--m3)\" opacity=\".75\"/><path d=\"M70 219V231\" stroke=\"var(--m3)\" stroke-width=\"2\"/><g font-family=\"system-ui,sans-serif\" font-size=\"11\"><text x=\"334\" y=\"164\" text-anchor=\"end\" fill=\"var(--or)\">œil nu (≈ 0,1 mm)</text><text x=\"334\" y=\"190\" text-anchor=\"end\" fill=\"var(--accent)\">microscope optique (≈ 0,2 µm)</text><text x=\"334\" y=\"216\" text-anchor=\"end\" fill=\"var(--m3)\">microscope électronique (≈ 1 nm)</text></g></svg><figcaption>Échelle logarithmique : chaque graduation multiplie la taille par 10. Chaque barre commence à la limite de résolution de l'instrument.</figcaption></figure>\n\n<h3>Le microscope optique et les colorations</h3>\n<p>Préparation classique d'un tissu : <strong>fixation</strong> (formol, pour figer les structures), <strong>inclusion</strong> en paraffine, <strong>coupe</strong> au microtome (environ 5 µm d'épaisseur), puis <strong>coloration</strong>, car les cellules sont presque transparentes.</p>\n<p>La coloration la plus courante est l'<strong>HES</strong> (hématoxyline, éosine, safran) :</p>\n<ul>\n<li>l'<strong>hématoxyline</strong>, colorant basique, colore en violet-bleu les structures acides : le noyau (ADN), et le RER (riche en ARN). Ces structures sont dites <strong>basophiles</strong> ;</li>\n<li>l'<strong>éosine</strong>, colorant acide, colore en rose les structures basiques : la plupart des protéines du cytoplasme. Elles sont dites <strong>acidophiles</strong> (ou éosinophiles) ;</li>\n<li>le safran colore le collagène en jaune.</li>\n</ul>\n<div class=\"piege\"><b>Piège de concours</b>« Basophile » signifie « qui aime le colorant basique », donc que la structure est <strong>acide</strong>. Une structure basophile n'est pas basique.</div>\n<div class=\"cle\"><b>Idée et exemple : la biopsie</b>Sur une biopsie colorée en HES, le pathologiste reconnaît les cellules cancéreuses : noyau gros, irrégulier et très coloré, rapport noyau/cytoplasme élevé, mitoses nombreuses. C'est cet examen qui affirme un cancer. Pendant une opération, un <strong>examen extemporané</strong> sur coupe congelée, sans paraffine, répond en une vingtaine de minutes.</div>\n\n<h3>La fluorescence</h3>\n<p>Un <strong>fluorochrome</strong> absorbe une lumière et en réémet une autre, de <strong>longueur d'onde plus grande</strong> (le fluorochrome perd un peu d'énergie au passage). En <strong>immunofluorescence</strong>, un anticorps qui reconnaît une protéine précise est couplé à un fluorochrome : on voit où se trouve cette protéine. La <strong>GFP</strong> (protéine fluorescente verte d'une méduse, <em>Aequorea victoria</em>), fusionnée à une protéine par génie génétique, permet de suivre cette protéine dans une cellule <strong>vivante</strong>. Le <strong>microscope confocal</strong>, qui élimine la lumière hors du plan de mise au point, donne des coupes optiques nettes.</p>\n\n<h3>Les microscopes électroniques</h3>\n<ul>\n<li><strong>MET (transmission)</strong> : les électrons traversent une coupe ultrafine (50 à 100 nm), après fixation au glutaraldéhyde et au tétroxyde d'osmium et inclusion en résine. Le contraste vient de sels de métaux lourds (uranyle, plomb) : les zones qui les fixent arrêtent les électrons et apparaissent <strong>sombres</strong> (« denses aux électrons »). La membrane plasmique y apparaît en trois feuillets, sombre-clair-sombre (aspect <strong>trilamellaire</strong>). L'échantillon est mort.</li>\n<li><strong>MEB (balayage)</strong> : un faisceau d'électrons balaie la <strong>surface</strong> d'un échantillon recouvert d'une fine couche de métal. On obtient une image en relief de la surface, sans voir l'intérieur.</li>\n</ul>",
+   "retenir": [
+    "Le pouvoir de résolution est la plus petite distance entre deux points vus distincts : ≈ 0,1 à 0,2 mm à l'œil nu, ≈ 0,2 µm au microscope optique, de l'ordre du nm au MET sur un échantillon biologique.",
+    "La résolution optique est limitée par la longueur d'onde (d ≈ 0,61 λ / ON) : au-delà d'un grossissement d'environ × 1 000, l'image grossit sans gagner de détail.",
+    "Coupe pour le microscope optique : fixation (formol), paraffine, coupe de ≈ 5 µm, coloration HES ; l'hématoxyline colore en violet-bleu les structures acides (basophiles : noyau, RER), l'éosine en rose les structures basiques (acidophiles).",
+    "Un fluorochrome réémet une lumière de longueur d'onde plus grande ; immunofluorescence, GFP (cellule vivante) et microscope confocal localisent les protéines.",
+    "MET : coupe ultrafine de 50 à 100 nm, contraste par métaux lourds, membrane trilamellaire, échantillon mort ; MEB : image en relief de la surface."
+   ],
+   "cartes": [
+    {
+     "q": "Qu'est-ce que le pouvoir de résolution ?",
+     "r": "La plus petite distance qui sépare deux points encore vus distincts ; plus il est petit, plus l'image est détaillée."
+    },
+    {
+     "q": "Résolution de l'œil nu, du microscope optique et du MET ?",
+     "r": "Œil ≈ 0,1 à 0,2 mm ; microscope optique ≈ 0,2 µm ; MET de l'ordre du nm sur un échantillon biologique."
+    },
+    {
+     "q": "Qu'est-ce qui limite la résolution du microscope optique ?",
+     "r": "La longueur d'onde de la lumière visible : d ≈ 0,61 λ / ON."
+    },
+    {
+     "q": "À quoi sert un objectif à immersion dans l'huile ?",
+     "r": "À porter l'ouverture numérique jusqu'à ≈ 1,4, donc à améliorer la résolution."
+    },
+    {
+     "q": "Quelles sont les étapes de préparation d'une coupe pour le microscope optique ?",
+     "r": "Fixation (formol), inclusion en paraffine, coupe au microtome (≈ 5 µm), coloration."
+    },
+    {
+     "q": "Que colore l'hématoxyline ?",
+     "r": "En violet-bleu, les structures acides : le noyau (ADN) et le RER (riche en ARN)."
+    },
+    {
+     "q": "Que signifie « basophile » ?",
+     "r": "Qui fixe le colorant basique : la structure est donc acide."
+    },
+    {
+     "q": "Que colore l'éosine ?",
+     "r": "En rose, les structures basiques : la plupart des protéines du cytoplasme (acidophiles)."
+    },
+    {
+     "q": "Pourquoi un fluorochrome émet-il à une longueur d'onde plus grande que celle qu'il absorbe ?",
+     "r": "Il perd un peu d'énergie au passage."
+    },
+    {
+     "q": "Quel est l'intérêt de la GFP ?",
+     "r": "Fusionnée à une protéine par génie génétique, elle permet de suivre cette protéine dans une cellule vivante."
+    },
+    {
+     "q": "Comment le contraste est-il obtenu au MET ?",
+     "r": "Par des sels de métaux lourds (uranyle, plomb) : les zones qui les fixent arrêtent les électrons et apparaissent sombres."
+    },
+    {
+     "q": "MET ou MEB : lequel donne une image en relief de la surface ?",
+     "r": "Le MEB (balayage), sur un échantillon recouvert d'une fine couche de métal."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos du microscope optique :",
+     "p": [
+      [
+       "Sa résolution est limitée par la longueur d'onde de la lumière visible.",
+       1,
+       ""
+      ],
+      [
+       "Avec λ = 500 nm et une ouverture numérique de 1,4, sa résolution est d'environ 0,2 µm.",
+       1,
+       "d = 0,61 × 500 / 1,4 ≈ 220 nm."
+      ],
+      [
+       "Au-delà d'un grossissement d'environ × 1 000, l'image grossit sans gagner de détail.",
+       1,
+       ""
+      ],
+      [
+       "Une coupe de tissu pour le microscope optique mesure environ 50 µm d'épaisseur.",
+       0,
+       "Environ 5 µm."
+      ],
+      [
+       "Un objectif à immersion dans l'huile porte l'ouverture numérique jusqu'à ≈ 1,4.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "Une biopsie est colorée en HES. Sur cette coupe :",
+     "p": [
+      [
+       "Le noyau apparaît violet-bleu car il fixe l'hématoxyline.",
+       1,
+       ""
+      ],
+      [
+       "Le cytoplasme d'un plasmocyte, rempli de RE rugueux, est très basophile.",
+       1,
+       ""
+      ],
+      [
+       "Une structure acidophile est une structure acide.",
+       0,
+       "Acidophile = qui fixe le colorant acide (éosine) : la structure est basique."
+      ],
+      [
+       "Le collagène apparaît rose grâce au safran.",
+       0,
+       "Le safran colore le collagène en jaune."
+      ],
+      [
+       "Une cellule cancéreuse présente typiquement un rapport noyau/cytoplasme élevé.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos de la fluorescence et de la microscopie électronique :",
+     "p": [
+      [
+       "En immunofluorescence, un anticorps couplé à un fluorochrome localise une protéine précise.",
+       1,
+       ""
+      ],
+      [
+       "Le MET permet d'observer des cellules vivantes.",
+       0,
+       "L'échantillon est fixé, inclus et coupé : il est mort."
+      ],
+      [
+       "Au MET, les zones qui fixent les sels de métaux lourds apparaissent claires.",
+       0,
+       "Elles arrêtent les électrons et apparaissent sombres (« denses aux électrons »)."
+      ],
+      [
+       "Le MEB montre l'intérieur des organites.",
+       0,
+       "Il ne montre que la surface, en relief."
+      ],
+      [
+       "Pour le MET, on fixe l'échantillon au glutaraldéhyde et au tétroxyde d'osmium.",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Repérer les molécules, cultiver et compter les cellules",
+   "html": "<h3>Repérer une molécule dans la cellule</h3>\n<p>La <strong>cytochimie</strong> révèle une famille de molécules par une réaction colorée qui lui est propre :</p>\n<div class=\"defile\"><table>\n<tr><th>Technique</th><th>Révèle</th><th>Exemple</th></tr>\n<tr><td>PAS (acide périodique-Schiff)</td><td>glycogène, glycoprotéines, mucus (rose-magenta)</td><td>glycogène des hépatocytes, membranes basales</td></tr>\n<tr><td>Perls</td><td>le fer (en bleu)</td><td>surcharge en fer du foie</td></tr>\n<tr><td>Soudan, rouge à l'huile</td><td>les lipides</td><td>sur coupe congelée seulement</td></tr>\n</table></div>\n<p>Les lipides exigent une coupe congelée, car les solvants de l'inclusion en paraffine les dissolvent : en HES, une cellule adipeuse paraît vide. La <strong>cytochimie enzymatique</strong> montre où une enzyme est active (phosphatase acide des lysosomes).</p>\n<p>L'<strong>immunocytochimie</strong> suit le principe de l'immunofluorescence, mais l'anticorps porte une enzyme (souvent une peroxydase) qui forme un précipité brun, visible au microscope optique ordinaire.</p>\n<div class=\"cle\"><b>Idée et exemple : le récepteur HER2</b>Dans 15 à 20 % des cancers du sein, les cellules fabriquent en excès un récepteur de membrane, HER2. L'immunohistochimie sur la biopsie le montre (membranes brunes). Ces patientes reçoivent un anticorps anti-HER2, le trastuzumab, inutile dans les autres cancers du sein.</div>\n<p>En <strong>autoradiographie</strong>, les cellules incorporent un précurseur radioactif, souvent marqué au tritium (<sup>3</sup>H) : <sup>3</sup>H-thymidine dans l'ADN (seules les cellules en phase S sont marquées), <sup>3</sup>H-uridine dans l'ARN, acide aminé marqué dans les protéines. Une émulsion photographique posée sur la coupe se couvre de grains d'argent noirs au-dessus des structures marquées. Un marquage bref suivi dans le temps (impulsion puis chasse) a révélé le trajet des protéines sécrétées (fiche « Le système endomembranaire »).</p>\n<h3>Cultiver et compter les cellules</h3>\n<p>En <strong>culture</strong>, des cellules vivent et se divisent <em>in vitro</em> : 37 °C, milieu stérile riche en nutriments et facteurs de croissance, atmosphère à 5 % de CO<sub>2</sub> qui maintient le pH. Une <strong>culture primaire</strong>, issue d'un tissu, ne fait qu'un nombre limité de divisions (quelques dizaines). Une <strong>lignée cellulaire</strong>, souvent issue d'un cancer, se divise indéfiniment : la lignée HeLa provient du cancer du col de l'utérus d'Henrietta Lacks (1951).</p>\n<div class=\"cle\"><b>Idée et exemple : le caryotype</b>On met en culture des lymphocytes du sang (ou des cellules du liquide amniotique en diagnostic prénatal), on stimule leur division puis on la bloque en métaphase par la <strong>colchicine</strong>, qui empêche la formation du fuseau. Les chromosomes condensés sont photographiés et classés par paires : on diagnostique ainsi une trisomie 21.</div>\n<p>En <strong>cytométrie en flux</strong>, des cellules en suspension défilent une à une, des milliers par seconde, devant un laser. L'appareil mesure pour chacune la lumière diffusée (taille, granularité) et la fluorescence d'anticorps fixés sur ses protéines de surface : il compte des populations précises dans un mélange.</p>\n<div class=\"cle\"><b>Idée et exemple : le suivi de l'infection par le VIH</b>Le VIH détruit les lymphocytes T qui portent la protéine CD4. La cytométrie en flux les compte : normalement 500 à 1 500 par mm³ environ ; sous 200 par mm³, le risque d'infections opportunistes (stade sida) devient majeur.</div>",
+   "retenir": [
+    "La cytochimie révèle une famille de molécules par une réaction colorée : PAS (glycogène, glycoprotéines, mucus), Perls (fer), Soudan ou rouge à l'huile (lipides, sur coupe congelée).",
+    "L'immunocytochimie couple l'anticorps à une enzyme (peroxydase) qui forme un précipité brun : la recherche de HER2 sur une biopsie de cancer du sein décide du traitement par trastuzumab.",
+    "Autoradiographie : ³H-thymidine dans l'ADN (cellules en phase S), ³H-uridine dans l'ARN, acides aminés marqués dans les protéines.",
+    "Une culture primaire fait un nombre limité de divisions, une lignée (HeLa) se divise indéfiniment ; la colchicine bloque les cellules en métaphase pour le caryotype.",
+    "La cytométrie en flux compte des populations de cellules : lymphocytes T CD4 normalement 500 à 1 500/mm³, stade sida sous 200/mm³."
+   ],
+   "cartes": [
+    {
+     "q": "Que révèle la coloration PAS ?",
+     "r": "Le glycogène, les glycoprotéines et le mucus, en rose-magenta."
+    },
+    {
+     "q": "Que révèle la coloration de Perls ?",
+     "r": "Le fer, en bleu (exemple : surcharge en fer du foie)."
+    },
+    {
+     "q": "Pourquoi les lipides exigent-ils une coupe congelée ?",
+     "r": "Les solvants de l'inclusion en paraffine les dissolvent : en HES, une cellule adipeuse paraît vide."
+    },
+    {
+     "q": "Quel est le principe de l'immunocytochimie ?",
+     "r": "Un anticorps porte une enzyme (souvent une peroxydase) qui forme un précipité brun, visible au microscope optique ordinaire."
+    },
+    {
+     "q": "Quel médicament reçoivent les patientes dont le cancer du sein surexprime HER2 ?",
+     "r": "Le trastuzumab, un anticorps anti-HER2 (15 à 20 % des cancers du sein sont concernés)."
+    },
+    {
+     "q": "Quel précurseur radioactif marque les cellules en phase S ?",
+     "r": "La ³H-thymidine, incorporée dans l'ADN."
+    },
+    {
+     "q": "Que marque la ³H-uridine ?",
+     "r": "L'ARN."
+    },
+    {
+     "q": "Dans quelles conditions cultive-t-on des cellules ?",
+     "r": "37 °C, milieu stérile riche en nutriments et facteurs de croissance, atmosphère à 5 % de CO₂ qui maintient le pH."
+    },
+    {
+     "q": "Culture primaire ou lignée cellulaire : laquelle se divise indéfiniment ?",
+     "r": "La lignée (souvent issue d'un cancer, comme HeLa) ; la culture primaire ne fait que quelques dizaines de divisions."
+    },
+    {
+     "q": "Comment la colchicine permet-elle d'établir un caryotype ?",
+     "r": "Elle empêche la formation du fuseau et bloque les cellules en métaphase, où les chromosomes sont condensés."
+    },
+    {
+     "q": "Que mesure la cytométrie en flux pour chaque cellule ?",
+     "r": "La lumière diffusée (taille, granularité) et la fluorescence des anticorps fixés sur ses protéines de surface."
+    },
+    {
+     "q": "Sous quel taux de lymphocytes T CD4 le risque d'infections opportunistes devient-il majeur ?",
+     "r": "Sous 200/mm³ (stade sida) ; la normale est d'environ 500 à 1 500/mm³."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos de la localisation des molécules dans la cellule :",
+     "p": [
+      [
+       "Le PAS colore le glycogène des hépatocytes.",
+       1,
+       ""
+      ],
+      [
+       "La coloration de Perls révèle les lipides.",
+       0,
+       "Elle révèle le fer ; les lipides sont révélés par le Soudan ou le rouge à l'huile."
+      ],
+      [
+       "En immunocytochimie, le précipité formé par la peroxydase est visible au microscope optique ordinaire.",
+       1,
+       ""
+      ],
+      [
+       "En autoradiographie, des grains d'argent noirs apparaissent au-dessus des structures marquées.",
+       1,
+       ""
+      ],
+      [
+       "Seules les cellules en phase G1 incorporent la ³H-thymidine.",
+       0,
+       "Ce sont les cellules en phase S, qui répliquent leur ADN."
+      ]
+     ]
+    },
+    {
+     "q": "À propos de la culture et du comptage des cellules :",
+     "p": [
+      [
+       "Les cellules en culture sont placées sous une atmosphère à 5 % de CO₂, qui maintient le pH.",
+       1,
+       ""
+      ],
+      [
+       "Une culture primaire se divise indéfiniment.",
+       0,
+       "Elle ne fait qu'un nombre limité de divisions ; c'est la lignée qui se divise indéfiniment."
+      ],
+      [
+       "Pour un caryotype prénatal, on peut cultiver des cellules du liquide amniotique.",
+       1,
+       ""
+      ],
+      [
+       "En cytométrie en flux, les cellules défilent une à une devant un laser, des milliers par seconde.",
+       1,
+       ""
+      ],
+      [
+       "Le VIH détruit les lymphocytes T qui portent la protéine CD4.",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Séparer les organites : le fractionnement cellulaire",
+   "html": "<p>Pour étudier un organite, on l'isole. Les cellules sont d'abord <strong>broyées</strong> (homogénéisation) dans un milieu <strong>isotonique</strong> (souvent du saccharose) et <strong>au froid</strong> (4 °C), pour que les organites ne gonflent pas et que les enzymes ne les dégradent pas.</p>\n<p>La <strong>centrifugation différentielle</strong> consiste à centrifuger le broyat à des accélérations croissantes. À chaque étape, les éléments les plus gros et les plus denses tombent au fond (le culot) ; on récupère le liquide (le surnageant) pour l'étape suivante.</p>\n<div class=\"defile\"><table>\n<tr><th>Accélération (ordre de grandeur)</th><th>Le culot contient</th></tr>\n<tr><td>≈ 1 000 g, 10 min</td><td>noyaux (et cellules non broyées)</td></tr>\n<tr><td>≈ 20 000 g</td><td>mitochondries, lysosomes, peroxysomes</td></tr>\n<tr><td>≈ 100 000 g</td><td>microsomes (fragments de RE et de membranes)</td></tr>\n<tr><td>≈ 200 000 g et plus</td><td>ribosomes</td></tr>\n<tr><td>dernier surnageant</td><td>le cytosol</td></tr>\n</table></div>\n<p>Pour séparer plus finement, on centrifuge sur un <strong>gradient de densité</strong> (de saccharose, par exemple) : chaque organite s'arrête au niveau où la densité du milieu égale la sienne.</p>\n<div class=\"piege\"><b>Piège de concours</b>La vitesse de sédimentation s'exprime en <strong>Svedberg (S)</strong>. Elle dépend de la masse <em>et</em> de la forme : les S ne s'additionnent pas. Un ribosome eucaryote 80S est fait d'une sous-unité 60S et d'une sous-unité 40S (et 60 + 40 ≠ 80).</div>\n<p>Une fraction n'est jamais parfaitement pure : on y dose une <strong>enzyme marqueur</strong>, propre à un compartiment. Mitochondrie : succinate déshydrogénase ; lysosome : phosphatase acide ; peroxysome : catalase ; RE (microsomes) : glucose-6-phosphatase ; membrane plasmique : 5'-nucléotidase ; cytosol : lactate déshydrogénase (LDH). Le noyau se repère à son ADN.</p>\n<div class=\"cle\"><b>Idée et exemple : la découverte du lysosome</b>En 1955, Christian de Duve fractionne du foie de rat. L'activité de la phosphatase acide, faible juste après la préparation, augmente si la fraction vieillit ou si l'on abîme ses membranes : l'enzyme est enfermée dans une particule limitée par une membrane, le <strong>lysosome</strong> (prix Nobel 1974). Même logique à l'hôpital : une hausse des transaminases dans le sang signale la mort d'hépatocytes (hépatite).</div>\n\n<div class=\"cle\"><b>Bilan</b>30 000 milliards de cellules, 200 types, un même génome ; le rapport S/V (3/r) limite leur taille. L'eucaryote est compartimenté, la bactérie non, ce qu'exploitent les antibiotiques. Microscope optique (≈ 0,2 µm), électronique (≈ 1 nm) ; cytochimie, immunocytochimie et autoradiographie localisent les molécules ; cultures et cytométrie étudient les cellules ; le fractionnement isole les organites, contrôlés par leurs enzymes marqueurs.</div>\n\n<details><summary>Hors programme : voir encore plus fin</summary>\n<div class=\"hp\"><b>Hors programme</b>La microscopie de <strong>super-résolution</strong> contourne la limite optique grâce à la fluorescence (prix Nobel de chimie 2014 : Betzig, Hell, Moerner). La <strong>cryo-microscopie électronique</strong> observe des molécules congelées sans coloration et reconstruit leur structure en 3D (prix Nobel de chimie 2017).</div>\n</details>\n<p class=\"src\">Fiche originale rédigée pour ce site, niveau début de première année, vérifiée sur les ouvrages de référence (Alberts, <em>Biologie moléculaire de la cellule</em>). Elle ne remplace pas le cours de la faculté.</p>",
+   "retenir": [
+    "On broie les cellules dans un milieu isotonique (saccharose) et au froid (4 °C) pour que les organites ne gonflent pas et ne soient pas dégradés.",
+    "Centrifugation différentielle : noyaux vers 1 000 g, mitochondries, lysosomes et peroxysomes vers 20 000 g, microsomes vers 100 000 g, ribosomes vers 200 000 g ; le dernier surnageant est le cytosol.",
+    "Sur un gradient de densité, chaque organite s'arrête là où la densité du milieu égale la sienne.",
+    "Les Svedberg dépendent de la masse et de la forme : ils ne s'additionnent pas (60S + 40S = 80S).",
+    "Enzymes marqueurs : succinate déshydrogénase (mitochondrie), phosphatase acide (lysosome), catalase (peroxysome), glucose-6-phosphatase (RE), 5'-nucléotidase (membrane plasmique), LDH (cytosol)."
+   ],
+   "cartes": [
+    {
+     "q": "Pourquoi broie-t-on les cellules dans un milieu isotonique et au froid ?",
+     "r": "Pour que les organites ne gonflent pas et que les enzymes ne les dégradent pas."
+    },
+    {
+     "q": "Quel est le principe de la centrifugation différentielle ?",
+     "r": "Des accélérations croissantes : à chaque étape, les éléments les plus gros et les plus denses tombent dans le culot ; le surnageant passe à l'étape suivante."
+    },
+    {
+     "q": "Que contient le culot à ≈ 1 000 g ?",
+     "r": "Les noyaux (et les cellules non broyées)."
+    },
+    {
+     "q": "Que contient le culot à ≈ 20 000 g ?",
+     "r": "Les mitochondries, les lysosomes et les peroxysomes."
+    },
+    {
+     "q": "Que sont les microsomes ?",
+     "r": "Des fragments de RE et de membranes, qui sédimentent vers 100 000 g."
+    },
+    {
+     "q": "Que contient le dernier surnageant d'une centrifugation différentielle ?",
+     "r": "Le cytosol."
+    },
+    {
+     "q": "Quel est le principe de la centrifugation sur gradient de densité ?",
+     "r": "Chaque organite s'arrête au niveau où la densité du milieu égale la sienne."
+    },
+    {
+     "q": "Pourquoi les Svedberg ne s'additionnent-ils pas ?",
+     "r": "La vitesse de sédimentation dépend de la masse et de la forme : 60S + 40S donnent un ribosome 80S."
+    },
+    {
+     "q": "Enzymes marqueurs de la mitochondrie et du lysosome ?",
+     "r": "Succinate déshydrogénase (mitochondrie) ; phosphatase acide (lysosome)."
+    },
+    {
+     "q": "Enzymes marqueurs du peroxysome et de la membrane plasmique ?",
+     "r": "Catalase (peroxysome) ; 5'-nucléotidase (membrane plasmique)."
+    },
+    {
+     "q": "Enzymes marqueurs du RE et du cytosol ?",
+     "r": "Glucose-6-phosphatase (RE, microsomes) ; lactate déshydrogénase, LDH (cytosol)."
+    },
+    {
+     "q": "Quelle observation a permis à de Duve de découvrir le lysosome (1955) ?",
+     "r": "L'activité de phosphatase acide d'une fraction augmentait quand ses membranes étaient abîmées : l'enzyme était enfermée dans une particule membranaire."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Un broyat de foie est soumis à une centrifugation différentielle :",
+     "p": [
+      [
+       "Le broyage se fait dans un milieu hypotonique pour libérer le contenu des organites.",
+       0,
+       "Il se fait en milieu isotonique (saccharose), pour que les organites ne gonflent pas."
+      ],
+      [
+       "Les noyaux sédimentent dès les faibles accélérations, vers 1 000 g.",
+       1,
+       ""
+      ],
+      [
+       "Les ribosomes sédimentent avant les mitochondries.",
+       0,
+       "Après : vers 200 000 g et plus, contre ≈ 20 000 g pour les mitochondries."
+      ],
+      [
+       "Les microsomes sont des fragments de RE et de membranes.",
+       1,
+       ""
+      ],
+      [
+       "Le dernier surnageant contient le cytosol.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos des enzymes marqueurs :",
+     "p": [
+      [
+       "La 5'-nucléotidase est un marqueur du noyau.",
+       0,
+       "Elle marque la membrane plasmique ; le noyau se repère à son ADN."
+      ],
+      [
+       "La glucose-6-phosphatase est un marqueur du lysosome.",
+       0,
+       "Elle marque le RE (microsomes) ; le marqueur du lysosome est la phosphatase acide."
+      ],
+      [
+       "La lactate déshydrogénase est un marqueur du cytosol.",
+       1,
+       ""
+      ],
+      [
+       "La succinate déshydrogénase est un marqueur du peroxysome.",
+       0,
+       "Elle marque la mitochondrie ; le peroxysome est marqué par la catalase."
+      ],
+      [
+       "Une enzyme marqueur sert à estimer la pureté d'une fraction.",
+       1,
+       "Une fraction n'est jamais parfaitement pure."
+      ]
+     ]
+    },
+    {
+     "q": "À propos de la découverte du lysosome :",
+     "p": [
+      [
+       "Elle est due à Christian de Duve, qui fractionnait du foie de rat en 1955.",
+       1,
+       ""
+      ],
+      [
+       "L'activité de phosphatase acide d'une fraction diminue quand on abîme ses membranes.",
+       0,
+       "Elle augmente : l'enzyme, libérée de sa particule, devient accessible."
+      ],
+      [
+       "Cette observation montre que l'enzyme est enfermée dans une particule limitée par une membrane.",
+       1,
+       ""
+      ],
+      [
+       "Elle a été récompensée par le prix Nobel en 1974.",
+       1,
+       ""
+      ],
+      [
+       "Une hausse des transaminases dans le sang signale la mort d'hépatocytes.",
+       1,
+       "Même logique : des enzymes enfermées dans une cellule apparaissent quand elle est détruite."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "examen": [
+  {
+   "q": "À propos de la théorie cellulaire et des deux types cellulaires :",
+   "p": [
+    [
+     "Toute cellule provient d'une cellule préexistante.",
+     1,
+     "C'est le principe de Virchow (1855)."
+    ],
+    [
+     "Les procaryotes possèdent un noyau limité par une membrane simple.",
+     0,
+     "Les procaryotes n'ont pas de noyau : leur ADN est dans le cytoplasme (nucléoïde)."
+    ],
+    [
+     "Les ribosomes du cytosol des eucaryotes sont de type 80S.",
+     1,
+     ""
+    ],
+    [
+     "Les pénicillines agissent en bloquant le ribosome 70S des bactéries.",
+     0,
+     "Elles bloquent la fabrication du peptidoglycane de la paroi ; ce sont les aminosides et les macrolides qui bloquent le ribosome 70S."
+    ],
+    [
+     "Les procaryotes possèdent de petites mitochondries.",
+     0,
+     "Aucun organite membranaire chez les procaryotes."
+    ]
+   ]
+  },
+  {
+   "q": "À propos de la diversité et de la taille des cellules humaines :",
+   "p": [
+    [
+     "Un adulte compte de l'ordre de 30 000 milliards de cellules.",
+     1,
+     ""
+    ],
+    [
+     "Les hématies représentent plus de 80 % de nos cellules en nombre.",
+     1,
+     ""
+    ],
+    [
+     "L'hématie mature possède un noyau, mais pas de mitochondries.",
+     0,
+     "Elle n'a ni noyau ni mitochondries : elle vit de la glycolyse."
+    ],
+    [
+     "Pour une sphère, le rapport surface/volume vaut 3/r : il est divisé par 2 quand le rayon double.",
+     1,
+     ""
+    ],
+    [
+     "Dans la sphérocytose héréditaire, l'hématie gagne de la membrane et son rapport surface/volume augmente.",
+     0,
+     "Elle perd de la membrane sans perdre de volume : son rapport S/V diminue, elle devient une sphère rigide détruite par la rate."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des microscopes :",
+   "p": [
+    [
+     "Le pouvoir de résolution du microscope optique est d'environ 0,2 µm.",
+     1,
+     ""
+    ],
+    [
+     "Augmenter le grossissement améliore toujours la résolution.",
+     0,
+     "Grossir une image floue n'ajoute aucun détail."
+    ],
+    [
+     "Un objectif à immersion dans l'huile augmente l'ouverture numérique, donc améliore la résolution.",
+     1,
+     "d = 0,61 λ / ON : plus l'ON est grande, plus d est petit."
+    ],
+    [
+     "Le microscope confocal donne des coupes optiques nettes en éliminant la lumière venue d'en dehors du plan de mise au point.",
+     1,
+     ""
+    ],
+    [
+     "Le microscope électronique à balayage donne une image en relief de la surface.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos des colorations et de la cytochimie :",
+   "p": [
+    [
+     "L'éosine colore les noyaux en violet-bleu.",
+     0,
+     "C'est l'hématoxyline ; l'éosine colore en rose la plupart des protéines du cytoplasme."
+    ],
+    [
+     "Une structure basophile est une structure basique.",
+     0,
+     "Basophile = qui fixe le colorant basique, donc structure acide."
+    ],
+    [
+     "La coloration de Perls met en évidence le glycogène.",
+     0,
+     "Perls révèle le fer ; le glycogène est révélé par le PAS."
+    ],
+    [
+     "En HES, une cellule adipeuse paraît vide car ses lipides ont été dissous lors de l'inclusion en paraffine.",
+     1,
+     ""
+    ],
+    [
+     "Une coupe pour le microscope optique mesure environ 50 nm d'épaisseur.",
+     0,
+     "Environ 5 µm. 50 à 100 nm, c'est la coupe ultrafine du MET."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des organites et du fractionnement cellulaire :",
+   "p": [
+    [
+     "L'enveloppe nucléaire est formée de deux membranes.",
+     1,
+     ""
+    ],
+    [
+     "Le RE lisse porte des ribosomes sur sa face cytosolique.",
+     0,
+     "C'est le RE rugueux qui porte des ribosomes."
+    ],
+    [
+     "En centrifugation différentielle, les noyaux sédimentent dès les faibles accélérations.",
+     1,
+     ""
+    ],
+    [
+     "Une sous-unité 60S et une sous-unité 40S forment un ribosome 100S.",
+     0,
+     "Elles forment un ribosome 80S : les Svedberg ne s'additionnent pas."
+    ],
+    [
+     "La catalase est l'enzyme marqueur des peroxysomes.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos des techniques de localisation et d'étude des cellules :",
+   "p": [
+    [
+     "Un fluorochrome émet une lumière de longueur d'onde plus courte que celle qui l'excite.",
+     0,
+     "Plus longue : une partie de l'énergie est perdue."
+    ],
+    [
+     "En autoradiographie, la ³H-uridine permet de repérer la synthèse d'ADN.",
+     0,
+     "Elle s'incorpore dans l'ARN ; c'est la ³H-thymidine qui marque l'ADN (cellules en phase S)."
+    ],
+    [
+     "En immunocytochimie, une peroxydase couplée à l'anticorps forme un précipité brun visible au microscope optique.",
+     1,
+     ""
+    ],
+    [
+     "Pour établir un caryotype, on bloque en prophase la division de lymphocytes en culture grâce à la colchicine.",
+     0,
+     "On les bloque en métaphase : la colchicine empêche la formation du fuseau."
+    ],
+    [
+     "Chez l'adulte, un taux de lymphocytes T CD4 inférieur à 200 par mm³ est normal.",
+     0,
+     "Il est normalement de 500 à 1 500 par mm³ ; sous 200, c'est le stade sida."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des compartiments cellulaires :",
+   "p": [
+    [
+     "Le nucléole est le lieu de synthèse des ARN ribosomiques.",
+     1,
+     ""
+    ],
+    [
+     "Les mitochondries possèdent leur propre ADN.",
+     1,
+     ""
+    ],
+    [
+     "Le noyau occupe environ la moitié du volume d'un hépatocyte.",
+     0,
+     "Environ 6 % ; c'est le cytosol qui en occupe environ la moitié."
+    ],
+    [
+     "La face trans de l'appareil de Golgi est tournée vers le RE.",
+     0,
+     "C'est la face cis ; la face trans est la face de sortie."
+    ],
+    [
+     "Le réticulum sarcoplasmique du muscle stocke du sodium.",
+     0,
+     "Du calcium."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des techniques d'observation et d'analyse :",
+   "p": [
+    [
+     "La résolution pratique du MET sur un échantillon biologique est de l'ordre du nanomètre.",
+     1,
+     ""
+    ],
+    [
+     "Le microscope électronique à transmission permet d'observer des cellules vivantes.",
+     0,
+     "L'échantillon est fixé, inclus, coupé : il est mort."
+    ],
+    [
+     "En MET, les structures qui fixent les sels de métaux lourds apparaissent sombres.",
+     1,
+     ""
+    ],
+    [
+     "La GFP permet de suivre une protéine dans une cellule vivante.",
+     1,
+     ""
+    ],
+    [
+     "Le trastuzumab est destiné aux cancers du sein dont les cellules fabriquent en excès le récepteur HER2.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos de l'organisation et de l'étude des cellules :",
+   "p": [
+    [
+     "Le chromosome bactérien est en général circulaire.",
+     1,
+     ""
+    ],
+    [
+     "Une lignée cellulaire comme HeLa se divise indéfiniment, contrairement à une culture primaire.",
+     1,
+     ""
+    ],
+    [
+     "Le pH lysosomal est d'environ 7,2.",
+     0,
+     "Environ 4,5 à 5 ; 7,2 est le pH du cytosol."
+    ],
+    [
+     "La phosphatase acide est l'enzyme marqueur des lysosomes.",
+     1,
+     ""
+    ],
+    [
+     "Les microvillosités des entérocytes diminuent leur surface d'échange.",
+     0,
+     "Elles la multiplient par 20 environ."
+    ]
+   ]
+  },
+  {
+   "q": "On veut suivre une protéine dans une cellule vivante, puis préciser dans quel organite elle s'accumule. Quelles approches conviennent ?",
+   "p": [
+    [
+     "Fusionner la protéine à la GFP.",
+     1,
+     ""
+    ],
+    [
+     "Observer les cellules vivantes au microscope électronique à transmission.",
+     0,
+     "Au MET, l'échantillon est fixé, inclus et coupé : il est mort."
+    ],
+    [
+     "Isoler l'organite par fractionnement, puis contrôler la pureté de la fraction par une enzyme marqueur.",
+     1,
+     ""
+    ],
+    [
+     "Révéler la protéine par la coloration de Perls.",
+     0,
+     "Perls révèle le fer, pas une protéine précise."
+    ],
+    [
+     "Obtenir des coupes optiques nettes au microscope confocal.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos des ordres de grandeur :",
+   "p": [
+    [
+     "Une hématie (≈ 7,5 µm) est visible au microscope optique.",
+     1,
+     ""
+    ],
+    [
+     "Un ovocyte humain est à peine visible à l'œil nu.",
+     1,
+     ""
+    ],
+    [
+     "Les trois feuillets de la membrane plasmique (≈ 7,5 nm) se distinguent au microscope optique.",
+     0,
+     "7,5 nm est bien en dessous de 0,2 µm : l'aspect trilamellaire ne se voit qu'au MET."
+    ],
+    [
+     "Une bactérie est en général plus grande qu'une cellule eucaryote.",
+     0,
+     "Bactérie : 1 à 5 µm ; cellule eucaryote : 10 à 100 µm."
+    ],
+    [
+     "La résolution du MET sur un échantillon biologique est environ 200 fois meilleure que celle du microscope optique.",
+     1,
+     "≈ 1 nm contre ≈ 0,2 µm."
+    ]
+   ]
+  },
+  {
+   "q": "À propos de cellules particulières :",
+   "p": [
+    [
+     "Le plasmocyte, qui sécrète des anticorps, est rempli de RE rugueux.",
+     1,
+     ""
+    ],
+    [
+     "L'hématie mature a perdu noyau et mitochondries.",
+     1,
+     ""
+    ],
+    [
+     "La lignée HeLa provient d'un cancer du col de l'utérus.",
+     1,
+     ""
+    ],
+    [
+     "La fibre musculaire squelettique, qui a des centaines de noyaux, naît de la fusion de cellules.",
+     1,
+     ""
+    ],
+    [
+     "Les lymphocytes T CD4 d'un patient se comptent par autoradiographie.",
+     0,
+     "Ils se comptent par cytométrie en flux, grâce à un anticorps fluorescent anti-CD4."
+    ]
+   ]
+  }
+ ],
+ "signalements": [
+  "Aucune erreur factuelle relevée dans le texte du chapitre ; chiffres revus (30 000 milliards de cellules, S/V = 3/r, résolutions, enzymes marqueurs, répartition des volumes de l'hépatocyte d'après Alberts).",
+  "Leçon « Visite des compartiments » : 9 003 caractères, à cause du schéma SVG (≈ 6 000 caractères) ; le texte seul fait ≈ 2 900 caractères, la leçon est donc de taille normale à la lecture.",
+  "Leçon « Repérer les molécules, cultiver et compter les cellules » : le texte nomme Henrietta Lacks (origine de la lignée HeLa), personne réelle qui n'est ni savante ni éponyme d'une maladie ; nom laissé dans le cours (fait historique), absent des cartes et QCM. À retirer si la règle doit s'appliquer aussi au cours.",
+  "Sections courtes regroupées (leçons 1 et 5), chacune sous un intertitre <h3> reprenant son ancien titre."
+ ]
+}

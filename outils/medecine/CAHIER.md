@@ -1,0 +1,74 @@
+# Cahier des charges — contenu de l'appli « médecine »
+
+L'appli `medecine/` aide un élève de Terminale (spé SVT et physique-chimie, **sans maths**) à prendre
+de l'avance sur la première année de santé (licence portail santé, rentrée 2027). Il l'ouvre quand il a
+du temps (mercredi, week-end), pas tous les jours. Il veut **apprendre du vrai contenu**, exigeant.
+
+Les sources sont dans `outils/medecine/contenu/<id>.json` (un fichier par chapitre), reprises d'un
+ancien site. `python3 outils/medecine/build.py` les injecte dans `medecine/index.html`.
+
+## Format d'un chapitre
+
+```json
+{
+  "id": "bc4", "mat": "bc", "titre": "…", "intro": "<p class=\"lead\">…</p>",
+  "prerequis": [ { "t": "Titre court", "x": "Rappel en 1 à 3 phrases, autosuffisant.", "site": "svt" } ],
+  "lecons": [
+    {
+      "titre": "Les microtubules",
+      "html": "… le cours (HTML) …",
+      "retenir": ["3 à 5 phrases courtes : l'essentiel de la leçon"],
+      "cartes": [ { "q": "Question", "r": "Réponse courte" } ],
+      "qcm": [ { "q": "À propos de … :", "p": [ ["proposition", 1, "explication"], … 5 propositions ] } ]
+    }
+  ],
+  "examen": [ … QCM du même format, sur tout le chapitre … ],
+  "signalements": ["ce que tu as corrigé ou qui te semble douteux dans le cours, avec la leçon"]
+}
+```
+
+Supprimer les champs `cartes_existantes` et `entrain_existant` une fois leur contenu réparti.
+
+## Règles
+
+**Prérequis** (`prerequis`, 3 à 6) : ce qu'il faut savoir du lycée pour suivre le chapitre (Première et
+Terminale : SVT, physique-chimie, éventuellement collège). Chaque rappel est **expliqué**, pas seulement
+nommé (« Un acide cède un ion H⁺ ; une base le capte. pH = −log[H₃O⁺] : plus il est bas, plus c'est
+acide. »). `site` vaut `"svt"`, `"pc"` ou `null`. Pas de maths au-delà de la 2de (l'élève n'en fait plus).
+
+**Leçons** : une leçon = 4 à 8 minutes de lecture (environ 1 500 à 7 000 caractères de HTML).
+- Regrouper les sections trop courtes avec leur voisine (titre commun), découper les trop longues à un `<h3>`.
+- **Le texte du cours ne change pas**, sauf erreur factuelle (corrigée et signalée dans `signalements`).
+  Garder les classes existantes (`def`, `lead`, `ex`, tableaux…). Tout `<h2>` restant devient `<h3>`.
+- `retenir` : 3 à 5 phrases, chacune une idée, chiffres et mots clés compris.
+
+**Cartes** (`cartes`, 6 à 12 par leçon, davantage pour une leçon de pure mémoire, ex. les 20 acides aminés) :
+- une seule chose demandée par carte ; réponse de 30 mots au plus (une liste courte est permise) ;
+- **tout est dans le texte de la leçon** : rien d'ajouté ;
+- variées : définition, chiffre ou ordre de grandeur, comparaison (A ≠ B), mécanisme (« pourquoi… ? »),
+  exemple clinique, piège classique, classement, « citez les trois… » ;
+- formulée pour être répondue sans voir le cours (pas de « selon le texte », « dans cette leçon ») ;
+- reprendre les cartes de `cartes_existantes` en les rangeant dans la bonne leçon (corriger si besoin).
+
+**QCM** (format concours : 5 propositions, de 1 à 5 vraies, chacune `[texte, 1 ou 0, explication]`) :
+- 2 ou 3 par leçon (`qcm`), sur cette leçon seulement ; reprendre les questions de `entrain_existant`
+  dans la leçon qui leur correspond (ou dans `examen` si elles croisent plusieurs leçons) ;
+- `examen` : garder les 9 QCM existants (corriger si besoin), en ajouter jusqu'à 12 au total ;
+- **explication obligatoire pour chaque proposition fausse** (ce qui est vrai à la place), conseillée
+  pour les vraies quand elle apprend quelque chose ;
+- pièges réalistes (inversion, mauvais chiffre, mauvais organite), pas de mots qui trahissent la réponse
+  (« toujours », « jamais » uniquement quand c'est le sujet) ; pas d'énoncé négatif ;
+- varier le nombre de propositions vraies (pas toujours 2 ou 3).
+
+**Langue et ton** : français clair, tutoiement interdit dans les cartes et QCM (forme impersonnelle),
+unités et symboles corrects (µm, Da, K⁺, Na⁺/K⁺-ATPase, 10⁻³), espaces avant `: ; ? !`.
+Pas de nom de personne réelle autre que les savants et les maladies éponymes. Pas de mention d'un
+« cours », d'un « professeur » ou de « l'ancien site ».
+
+**Exactitude** : niveau début de première année de santé, conforme aux ouvrages de référence. En cas de
+doute sur un fait du cours, le vérifier ; corriger et signaler. Ne rien inventer.
+
+## Contrôle
+
+`python3 outils/medecine/verifier.py [id …]` : champs, nombre de cartes et de QCM, 5 propositions dont au
+moins une vraie, explication de chaque fausse, taille des leçons, HTML équilibré. Doit finir sans erreur.

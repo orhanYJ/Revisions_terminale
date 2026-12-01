@@ -1,48 +1,47 @@
-/* Service worker — Protocole Santé
-   Réseau d'abord pour la page (mises à jour immédiates), repli cache hors ligne.
-   Assets : cache d'abord. */
-const CACHE = "sante-v9";
-const ASSETS = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png"];
+var CACHE = "pouls-v1";
+var ASSETS = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "assistant.js?v=11", "polices/lilita-one.woff2", "polices/nunito-600.woff2", "polices/nunito-800.woff2", "polices/nunito-900.woff2", "polices/fraunces-600.woff2", "polices/fraunces-700.woff2", "polices/fraunces-600-italic.woff2"];
 
-self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));
-  self.skipWaiting();
-});
-
-self.addEventListener("activate", (e) => {
+self.addEventListener("install", function (e) {
   e.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); })
+      .then(function () { return self.skipWaiting(); })
   );
 });
 
-self.addEventListener("fetch", (e) => {
-  const req = e.request;
-  if (req.method !== "GET") return;
-  const url = new URL(req.url);
-  const isHtml = req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/");
-  if (isHtml) {
+self.addEventListener("activate", function (e) {
+  e.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (k) { return k !== CACHE; })
+        .map(function (k) { return caches.delete(k); }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+self.addEventListener("fetch", function (e) {
+  if (e.request.method !== "GET") return;
+  var isPage = e.request.mode === "navigate" || e.request.destination === "document";
+  if (isPage) {
+    /* page : réseau d'abord, cache en secours */
     e.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put("./", copy));
-          return res;
-        })
-        .catch(() => caches.match("./"))
+      fetch(e.request.url, { cache: "no-cache" }).then(function (r) {
+        var copy = r.clone();
+        caches.open(CACHE).then(function (c) { c.put("./", copy); });
+        return r;
+      }).catch(function () {
+        return caches.match("./").then(function (r) { return r || caches.match("index.html"); });
+      })
     );
   } else {
+    /* assets : cache d'abord, réseau en secours */
     e.respondWith(
-      caches.match(req).then(
-        (hit) =>
-          hit ||
-          fetch(req).then((res) => {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(req, copy));
-            return res;
-          })
-      )
+      caches.match(e.request).then(function (r) {
+        return r || fetch(e.request).then(function (resp) {
+          var copy = resp.clone();
+          caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+          return resp;
+        });
+      })
     );
   }
 });
+

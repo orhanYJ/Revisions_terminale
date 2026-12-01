@@ -1,0 +1,1171 @@
+{
+ "id": "bio3",
+ "mat": "bio",
+ "titre": "Les glucides",
+ "intro": "<p class=\"lead\">Les glucides sont la première source d'énergie de l'organisme, mais aussi des réserves (glycogène), des matériaux (cellulose), des pièces de l'ADN et de l'ARN, et des signaux de reconnaissance à la surface des cellules. Tout part d'une petite famille de molécules, les oses.</p>",
+ "prerequis": [
+  {
+   "t": "Groupes caractéristiques",
+   "x": "Alcool –OH, aldéhyde –CHO (en bout de chaîne), cétone C=O (à l'intérieur de la chaîne) : on les repère sur une formule semi-développée. Un ose porte un carbonyle (aldéhyde ou cétone) et plusieurs fonctions alcool.",
+   "site": "pc"
+  },
+  {
+   "t": "Carbone asymétrique et énantiomères",
+   "x": "Un carbone qui porte quatre groupes différents est asymétrique : la molécule et son image dans un miroir ne sont pas superposables, comme les deux mains. Ces deux formes sont des énantiomères.",
+   "site": null
+  },
+  {
+   "t": "Oxydant et réducteur",
+   "x": "Un réducteur cède des électrons, un oxydant en capte. Dans la liqueur de Fehling, les ions Cu²⁺ (bleus) sont l'oxydant : un sucre réducteur les réduit à chaud en Cu₂O, rouge brique.",
+   "site": "pc"
+  },
+  {
+   "t": "Osmose",
+   "x": "L'eau traverse une membrane vers le compartiment le plus concentré en particules dissoutes. L'effet dépend du nombre de particules, pas de leur taille.",
+   "site": "svt"
+  },
+  {
+   "t": "Digestion et absorption",
+   "x": "Les enzymes digestives hydrolysent les grosses molécules des aliments (l'eau coupe une liaison) ; chaque enzyme est spécifique d'une liaison. Seules les petites molécules obtenues traversent la paroi de l'intestin grêle.",
+   "site": "svt"
+  },
+  {
+   "t": "Glycémie",
+   "x": "La glycémie, taux de glucose dans le sang, reste proche de 1 g/L grâce à deux hormones du pancréas : l'insuline la fait baisser (stockage du glucose), le glucagon la fait monter (libération du glucose par le foie).",
+   "site": "svt"
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "Classer les glucides ; la structure des oses",
+   "html": "<ul>\n<li>Les <strong>oses</strong> (monosaccharides, « sucres simples ») ne peuvent pas être hydrolysés en molécules plus petites. Beaucoup ont pour formule C<sub>n</sub>(H<sub>2</sub>O)<sub>n</sub>, d'où l'ancien nom d'« hydrates de carbone ».</li>\n<li>Les <strong>osides</strong> libèrent des oses par hydrolyse. Les <strong>holosides</strong> ne contiennent que des oses : diholosides (2 oses), oligosides (quelques-uns), polyosides (des centaines à des milliers). Les <strong>hétérosides</strong> associent des oses à une partie non glucidique : glycoprotéines, glycolipides, nucléosides.</li>\n</ul>\n<p>Valeur énergétique des glucides digestibles : environ <strong>4 kcal (17 kJ) par gramme</strong>.</p>\n<h3>Les oses : structure et nomenclature</h3>\n<div class=\"def\"><b>Définition</b>Un <strong>ose</strong> est une chaîne de 3 à 7 carbones portant une fonction <strong>carbonyle</strong> et une fonction <strong>alcool</strong> (–OH) sur chacun des autres carbones. Si le carbonyle est un <strong>aldéhyde</strong> (–CHO, en C1), c'est un <strong>aldose</strong> ; si c'est une <strong>cétone</strong> (C=O, en général en C2), c'est un <strong>cétose</strong>.</div>\n<p>On combine fonction et nombre de carbones : le glucose est un <strong>aldohexose</strong> (aldose à 6 carbones), le fructose un <strong>cétohexose</strong>, le ribose un <strong>aldopentose</strong>. Les plus petits oses sont deux trioses : le <strong>glycéraldéhyde</strong> (aldose) et la <strong>dihydroxyacétone</strong> (cétose).</p>\n\n<h3>Carbones asymétriques et séries D et L</h3>\n<p>Un carbone qui porte quatre substituants différents est <strong>asymétrique</strong> : deux arrangements existent, images l'un de l'autre dans un miroir et non superposables, les <strong>énantiomères</strong>. Le glycéraldéhyde en a un (son C2), d'où le D- et le L-glycéraldéhyde. La dihydroxyacétone n'en a aucun : c'est le seul ose sans carbone asymétrique.</p>\n<p>Un aldose à <em>n</em> carbones possède <em>n</em> − 2 carbones asymétriques, donc 2<sup><em>n</em>−2</sup> stéréo-isomères : il existe 16 aldohexoses (8 D et 8 L). Un cétohexose a 3 carbones asymétriques, donc 8 stéréo-isomères.</p>\n\n<h3>La représentation de Fischer</h3>\n<ul>\n<li>La chaîne est verticale, le carbone le plus oxydé (le C1 d'un aldose) en haut.</li>\n<li>Les liaisons horizontales pointent vers l'observateur, les verticales vers l'arrière.</li>\n<li>La série dépend du <strong>carbone asymétrique le plus éloigné du carbonyle</strong> (l'avant-dernier carbone, le C5 d'un hexose) : –OH à <strong>droite</strong>, série <strong>D</strong> ; à <strong>gauche</strong>, série <strong>L</strong>.</li>\n</ul>\n<p>Les oses naturels de l'organisme sont presque tous de la série D.</p>\n<figure><svg viewBox=\"0 0 340 240\" width=\"340\" role=\"img\" aria-label=\"Projections de Fischer du D-glucose, du D-galactose et du D-fructose\">\n<g stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\">\n<path d=\"M60 50V184M38 70H82M38 100H82M38 130H82M38 160H82\"/>\n<path d=\"M170 50V184M148 70H192M148 100H192M148 130H192M148 160H192\"/>\n<path d=\"M280 50V184M280 68H300M280 72H300M258 100H302M258 130H302M258 160H302\"/>\n</g>\n<g font-family=\"system-ui,sans-serif\" font-size=\"12\" fill=\"currentColor\">\n<text x=\"60\" y=\"45\" text-anchor=\"middle\">CHO</text><text x=\"170\" y=\"45\" text-anchor=\"middle\">CHO</text><text x=\"280\" y=\"45\" text-anchor=\"middle\">CH₂OH</text>\n<text x=\"60\" y=\"198\" text-anchor=\"middle\">CH₂OH</text><text x=\"170\" y=\"198\" text-anchor=\"middle\">CH₂OH</text><text x=\"280\" y=\"198\" text-anchor=\"middle\">CH₂OH</text>\n<text x=\"86\" y=\"74\">OH</text><text x=\"34\" y=\"74\" text-anchor=\"end\">H</text>\n<text x=\"34\" y=\"104\" text-anchor=\"end\">HO</text><text x=\"86\" y=\"104\">H</text>\n<text x=\"86\" y=\"134\">OH</text><text x=\"34\" y=\"134\" text-anchor=\"end\">H</text>\n<text x=\"86\" y=\"164\" fill=\"var(--accent)\" font-weight=\"700\">OH</text><text x=\"34\" y=\"164\" text-anchor=\"end\">H</text>\n<text x=\"196\" y=\"74\">OH</text><text x=\"144\" y=\"74\" text-anchor=\"end\">H</text>\n<text x=\"144\" y=\"104\" text-anchor=\"end\">HO</text><text x=\"196\" y=\"104\">H</text>\n<text x=\"144\" y=\"134\" text-anchor=\"end\" fill=\"var(--m3)\" font-weight=\"700\">HO</text><text x=\"196\" y=\"134\">H</text>\n<text x=\"196\" y=\"164\" fill=\"var(--accent)\" font-weight=\"700\">OH</text><text x=\"144\" y=\"164\" text-anchor=\"end\">H</text>\n<text x=\"304\" y=\"74\">O</text>\n<text x=\"254\" y=\"104\" text-anchor=\"end\">HO</text><text x=\"306\" y=\"104\">H</text>\n<text x=\"306\" y=\"134\">OH</text><text x=\"254\" y=\"134\" text-anchor=\"end\">H</text>\n<text x=\"306\" y=\"164\" fill=\"var(--accent)\" font-weight=\"700\">OH</text><text x=\"254\" y=\"164\" text-anchor=\"end\">H</text>\n<text x=\"60\" y=\"220\" text-anchor=\"middle\" font-weight=\"600\">D-glucose</text><text x=\"170\" y=\"220\" text-anchor=\"middle\" font-weight=\"600\">D-galactose</text><text x=\"280\" y=\"220\" text-anchor=\"middle\" font-weight=\"600\">D-fructose</text>\n</g>\n<g font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"var(--doux)\">\n<text x=\"60\" y=\"234\" text-anchor=\"middle\">aldohexose</text><text x=\"170\" y=\"234\" text-anchor=\"middle\">aldohexose</text><text x=\"280\" y=\"234\" text-anchor=\"middle\">cétohexose</text>\n<text x=\"4\" y=\"45\">1</text><text x=\"4\" y=\"74\">2</text><text x=\"4\" y=\"104\">3</text><text x=\"4\" y=\"134\">4</text><text x=\"4\" y=\"164\">5</text><text x=\"4\" y=\"198\">6</text>\n</g>\n</svg><figcaption>En bleu-vert, l'–OH du C5, à droite : série D. En violet, le C4 du galactose, seule différence avec le glucose.</figcaption></figure>\n<div class=\"def\"><b>Définition</b>Deux <strong>épimères</strong> sont des oses qui ne diffèrent que par la configuration d'<strong>un seul</strong> carbone asymétrique. Le galactose est l'épimère en C4 du glucose ; le mannose, son épimère en C2.</div>\n<div class=\"cle\"><b>Idée et exemple : la galactosémie congénitale</b>Un seul carbone de différence suffit pour que le galactose ait besoin de ses propres enzymes avant de rejoindre la voie du glucose. Dans la galactosémie congénitale, maladie héréditaire, l'une de ces enzymes manque : nourri au lait, le nouveau-né accumule du galactose et ses dérivés, qui sont toxiques (vomissements, ictère, atteinte du foie, cataracte). Le traitement est un régime sans lactose ni galactose.</div>\n<div class=\"piege\"><b>Pièges de concours</b>D et L ne disent rien du sens de rotation de la lumière polarisée, noté (+) dextrogyre ou (−) lévogyre : le D-glucose est dextrogyre mais le D-fructose est lévogyre. Glucose et fructose ne sont pas épimères : l'un est un aldose, l'autre un cétose ; ce sont des isomères de fonction, de même formule C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>.</div>",
+   "retenir": [
+    "Oses : non hydrolysables ; osides : libèrent des oses par hydrolyse (holosides = oses seuls ; hétérosides = oses + partie non glucidique) ; glucides digestibles ≈ 4 kcal (17 kJ) par gramme.",
+    "Ose = chaîne de 3 à 7 carbones, un carbonyle et des –OH : aldose (aldéhyde en C1) ou cétose (cétone, en général en C2) ; glucose = aldohexose, fructose = cétohexose, ribose = aldopentose.",
+    "Aldose à n carbones : n − 2 carbones asymétriques et 2ⁿ⁻² stéréo-isomères (16 aldohexoses) ; la dihydroxyacétone n'en a aucun.",
+    "En Fischer, la série dépend du carbone asymétrique le plus éloigné du carbonyle : –OH à droite = D ; les oses de l'organisme sont presque tous D.",
+    "Épimères : un seul carbone asymétrique diffère (galactose en C4, mannose en C2 du glucose) ; D/L ne prédit pas le pouvoir rotatoire (le D-fructose est lévogyre)."
+   ],
+   "cartes": [
+    {
+     "q": "Ose et oside : quelle différence ?",
+     "r": "Un ose ne peut pas être hydrolysé en molécules plus petites ; un oside libère des oses par hydrolyse."
+    },
+    {
+     "q": "Holoside et hétéroside : quelle différence ?",
+     "r": "Un holoside ne contient que des oses ; un hétéroside associe des oses à une partie non glucidique (glycoprotéines, glycolipides, nucléosides)."
+    },
+    {
+     "q": "Aldose et cétose : quelle différence ?",
+     "r": "L'aldose porte un aldéhyde (–CHO) en C1 ; le cétose une cétone, en général en C2."
+    },
+    {
+     "q": "Quel type d'ose est le glucose ?",
+     "r": "Un aldohexose (aldose à 6 carbones)."
+    },
+    {
+     "q": "Quels sont les deux trioses ?",
+     "r": "Le glycéraldéhyde (aldose) et la dihydroxyacétone (cétose)."
+    },
+    {
+     "q": "Quel est le seul ose sans carbone asymétrique ?",
+     "r": "La dihydroxyacétone."
+    },
+    {
+     "q": "Combien existe-t-il d'aldohexoses stéréo-isomères ?",
+     "r": "16 (4 carbones asymétriques, 2⁴), dont 8 D et 8 L."
+    },
+    {
+     "q": "Quel carbone détermine la série D ou L d'un ose ?",
+     "r": "Le carbone asymétrique le plus éloigné du carbonyle (C5 d'un hexose) : –OH à droite en Fischer = D."
+    },
+    {
+     "q": "Qu'est-ce que des épimères ?",
+     "r": "Des oses qui ne diffèrent que par la configuration d'un seul carbone asymétrique."
+    },
+    {
+     "q": "De quel carbone le galactose est-il l'épimère du glucose ?",
+     "r": "Du C4 (le mannose est l'épimère en C2)."
+    },
+    {
+     "q": "Le glucose et le fructose sont-ils épimères ?",
+     "r": "Non : l'un est un aldose, l'autre un cétose ; ce sont des isomères de fonction de formule C₆H₁₂O₆."
+    },
+    {
+     "q": "Qu'est-ce que la galactosémie congénitale ?",
+     "r": "Le déficit héréditaire d'une enzyme du galactose : le nouveau-né nourri au lait accumule du galactose toxique ; traitement par régime sans lactose ni galactose."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos de la classification des glucides :",
+     "p": [
+      [
+       "Les oses ne peuvent pas être hydrolysés en molécules plus petites.",
+       1,
+       ""
+      ],
+      [
+       "Les glycoprotéines sont des holosides.",
+       0,
+       "Ce sont des hétérosides : des oses associés à une partie non glucidique."
+      ],
+      [
+       "Un polyoside contient des centaines à des milliers d'oses.",
+       1,
+       ""
+      ],
+      [
+       "Les glucides digestibles fournissent environ 9 kcal par gramme.",
+       0,
+       "Environ 4 kcal (17 kJ) par gramme."
+      ],
+      [
+       "Les nucléosides sont des hétérosides.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos de la structure des oses :",
+     "p": [
+      [
+       "Un cétose porte en général sa fonction cétone sur le C2.",
+       1,
+       ""
+      ],
+      [
+       "Le glycéraldéhyde est un triose de type aldose.",
+       1,
+       ""
+      ],
+      [
+       "Un aldopentose possède 3 carbones asymétriques.",
+       1,
+       "n − 2 = 3."
+      ],
+      [
+       "Un cétohexose possède 4 carbones asymétriques.",
+       0,
+       "Il en a 3, donc 8 stéréo-isomères."
+      ],
+      [
+       "Le fructose est un aldohexose.",
+       0,
+       "C'est un cétohexose."
+      ]
+     ]
+    },
+    {
+     "q": "À propos de la représentation de Fischer, des séries et des épimères :",
+     "p": [
+      [
+       "Un ose est de la série D si l'–OH de son avant-dernier carbone est à droite.",
+       1,
+       ""
+      ],
+      [
+       "Le carbone le plus oxydé est placé en bas de la représentation.",
+       0,
+       "Il est placé en haut (le C1 d'un aldose)."
+      ],
+      [
+       "Les liaisons horizontales pointent vers l'observateur.",
+       1,
+       ""
+      ],
+      [
+       "Le galactose et le glucose ne diffèrent que par la configuration de leur C4.",
+       1,
+       ""
+      ],
+      [
+       "Le traitement de la galactosémie congénitale repose sur un régime sans lactose ni galactose.",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "La cyclisation ; les oses à connaître",
+   "html": "<p>En solution, les oses de 5 carbones et plus existent surtout sous forme <strong>cyclique</strong>. Une fonction –OH de la chaîne réagit avec le carbonyle de la même molécule et forme un <strong>hémiacétal</strong> interne :</p>\n<ul>\n<li>pour le glucose, l'–OH du C5 réagit avec l'aldéhyde du C1 : on obtient un cycle à 6 sommets (5 carbones et 1 oxygène), dit <strong>pyranose</strong> ;</li>\n<li>le fructose peut faire réagir l'–OH du C5 avec la cétone du C2 : cycle à 5 sommets (4 carbones et 1 oxygène), dit <strong>furanose</strong>, la forme qu'il a dans le saccharose. Le ribose de l'ARN et de l'ATP est lui aussi un furanose.</li>\n</ul>\n<h3>La représentation de Haworth</h3>\n<p>Le cycle est dessiné à plat, vu en perspective, l'oxygène en arrière à droite. Règle de passage : un –OH à droite en Fischer est placé <strong>sous</strong> le plan en Haworth ; un –OH à gauche, <strong>au-dessus</strong>. Pour un ose D, le CH<sub>2</sub>OH (le C6) est au-dessus du plan.</p>\n<h3>Les anomères α et β</h3>\n<p>La cyclisation crée un nouveau carbone asymétrique, le <strong>carbone anomérique</strong> (C1 d'un aldose, C2 d'un cétose), qui porte l'–OH dit hémiacétalique. Deux formes en découlent, les <strong>anomères</strong> :</p>\n<ul>\n<li><strong>α</strong> : l'–OH anomérique est du côté opposé au CH<sub>2</sub>OH (sous le plan pour un ose D) ;</li>\n<li><strong>β</strong> : l'–OH anomérique est du même côté que le CH<sub>2</sub>OH (au-dessus du plan).</li>\n</ul>\n<figure><svg viewBox=\"0 0 340 196\" width=\"340\" role=\"img\" aria-label=\"Représentation de Haworth de l'alpha et du bêta-D-glucopyranose\">\n<defs><marker id=\"bio3-fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs>\n<g stroke=\"currentColor\" fill=\"none\" stroke-linejoin=\"round\">\n<path d=\"M20 86L48 62H103M114 68L134 86\" stroke-width=\"1.6\"/><path d=\"M134 86L106 110H48L20 86\" stroke-width=\"4\"/>\n<path d=\"M48 62V40M20 86V106M48 110V92M106 110V130\" stroke-width=\"1.6\"/>\n<path d=\"M190 86L218 62H273M284 68L304 86\" stroke-width=\"1.6\"/><path d=\"M304 86L276 110H218L190 86\" stroke-width=\"4\"/>\n<path d=\"M218 62V40M190 86V106M218 110V92M276 110V130\" stroke-width=\"1.6\"/>\n</g>\n<path d=\"M134 86V108\" stroke=\"var(--accent)\" stroke-width=\"2\"/><path d=\"M304 86V64\" stroke=\"var(--m3)\" stroke-width=\"2\"/>\n<g stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" opacity=\".75\"><path d=\"M155 82H175\" marker-end=\"url(#bio3-fl)\"/><path d=\"M175 94H155\" marker-end=\"url(#bio3-fl)\"/></g>\n<g font-family=\"system-ui,sans-serif\" font-size=\"12\" fill=\"currentColor\" text-anchor=\"middle\">\n<text x=\"108\" y=\"67\">O</text><text x=\"278\" y=\"67\">O</text>\n<text x=\"48\" y=\"34\">CH₂OH</text><text x=\"218\" y=\"34\">CH₂OH</text>\n<text x=\"20\" y=\"120\">OH</text><text x=\"48\" y=\"88\">OH</text><text x=\"106\" y=\"144\">OH</text>\n<text x=\"190\" y=\"120\">OH</text><text x=\"218\" y=\"88\">OH</text><text x=\"276\" y=\"144\">OH</text>\n<text x=\"134\" y=\"122\" fill=\"var(--accent)\" font-weight=\"700\">OH</text><text x=\"304\" y=\"58\" fill=\"var(--m3)\" font-weight=\"700\">OH</text>\n<text x=\"77\" y=\"170\" font-weight=\"600\">α-D-glucopyranose</text><text x=\"247\" y=\"170\" font-weight=\"600\">β-D-glucopyranose</text>\n</g>\n<g font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"var(--doux)\" text-anchor=\"middle\">\n<text x=\"77\" y=\"186\">OH du C1 sous le plan</text><text x=\"247\" y=\"186\">OH du C1 côté CH₂OH</text>\n<text x=\"140\" y=\"80\" text-anchor=\"start\">1</text><text x=\"316\" y=\"100\" text-anchor=\"start\">1</text>\n</g>\n</svg><figcaption>Les deux anomères du glucose (les H ne sont pas dessinés) ; en solution, ils s'interconvertissent en passant par la forme ouverte (mutarotation).</figcaption></figure>\n<div class=\"def\"><b>Définition</b>La <strong>mutarotation</strong> est l'interconversion spontanée des anomères α et β en solution, en passant par la forme ouverte. On la repère parce que le pouvoir rotatoire de la solution change jusqu'à un équilibre. Pour le glucose, cet équilibre contient environ <strong>un tiers d'α et deux tiers de β</strong>, et moins de 1 % de forme ouverte.</div>\n<div class=\"piege\"><b>Piège de concours</b>α et β ne sont pas des énantiomères : ils ne diffèrent que par le carbone anomérique (ce sont des épimères particuliers). L'α-D-glucose et le β-D-glucose sont tous deux de la série D.</div>\n<h3>Les oses à connaître</h3>\n<div class=\"defile\"><table>\n<tr><th>Ose</th><th>Type</th><th>Où on le trouve, rôle</th></tr>\n<tr><td><b>D-glucose</b></td><td>aldohexose</td><td>carburant universel des cellules, sucre du sang ; unité de l'amidon, du glycogène et de la cellulose</td></tr>\n<tr><td><b>D-fructose</b></td><td>cétohexose</td><td>fruits, miel ; avec le glucose dans le saccharose ; utilisé surtout par le foie</td></tr>\n<tr><td><b>D-galactose</b></td><td>aldohexose, épimère en C4 du glucose</td><td>avec le glucose dans le lactose du lait ; dans des glycolipides et glycoprotéines</td></tr>\n<tr><td><b>D-ribose</b></td><td>aldopentose</td><td>ARN, ATP, NAD</td></tr>\n<tr><td><b>2-désoxy-D-ribose</b></td><td>aldopentose sans –OH en C2</td><td>ADN (le « désoxy » de l'acide désoxyribonucléique)</td></tr>\n</table></div>\n<p>Dérivés à connaître de nom : la <strong>N-acétylglucosamine</strong> (ose aminé des N-glycanes et de la chitine), l'<strong>acide sialique</strong> (au bout des chaînes du glycocalyx), l'<strong>acide glucuronique</strong> (le foie l'accroche à la bilirubine pour pouvoir l'éliminer).</p>",
+   "retenir": [
+    "En solution, les oses de 5 carbones et plus sont surtout cycliques : un –OH réagit avec le carbonyle et forme un hémiacétal interne.",
+    "Glucose : –OH du C5 + aldéhyde du C1 → pyranose (6 sommets) ; fructose du saccharose et ribose : furanose (5 sommets).",
+    "Haworth : –OH à droite en Fischer = sous le plan ; pour un ose D, le CH₂OH est au-dessus ; α = –OH anomérique opposé au CH₂OH, β = du même côté.",
+    "Mutarotation : interconversion α ⇌ β par la forme ouverte ; équilibre du glucose ≈ 1/3 α, 2/3 β, moins de 1 % de forme ouverte.",
+    "À connaître : D-glucose, D-fructose, D-galactose, D-ribose (ARN, ATP, NAD), 2-désoxy-D-ribose (ADN) ; dérivés : N-acétylglucosamine, acide sialique, acide glucuronique."
+   ],
+   "cartes": [
+    {
+     "q": "Quelle fonction se forme lors de la cyclisation d'un ose ?",
+     "r": "Un hémiacétal interne : un –OH de la chaîne réagit avec le carbonyle de la même molécule."
+    },
+    {
+     "q": "Quels groupes réagissent lors de la cyclisation du glucose ?",
+     "r": "L'–OH du C5 et l'aldéhyde du C1."
+    },
+    {
+     "q": "Pyranose et furanose : quelle différence ?",
+     "r": "Pyranose : cycle à 6 sommets (5 carbones et 1 oxygène) ; furanose : cycle à 5 sommets (4 carbones et 1 oxygène)."
+    },
+    {
+     "q": "Sous quelle forme cyclique le fructose se trouve-t-il dans le saccharose ?",
+     "r": "Sous forme furanose."
+    },
+    {
+     "q": "Comment passe-t-on de la représentation de Fischer à celle de Haworth ?",
+     "r": "Un –OH à droite en Fischer est placé sous le plan ; un –OH à gauche, au-dessus."
+    },
+    {
+     "q": "Qu'est-ce que le carbone anomérique ?",
+     "r": "Le carbone asymétrique créé par la cyclisation (C1 d'un aldose, C2 d'un cétose), qui porte l'–OH hémiacétalique."
+    },
+    {
+     "q": "Où est l'–OH anomérique de l'anomère α d'un ose D, en Haworth ?",
+     "r": "Sous le plan, du côté opposé au CH₂OH."
+    },
+    {
+     "q": "Qu'est-ce que la mutarotation ?",
+     "r": "L'interconversion spontanée des anomères α et β en solution, par la forme ouverte ; le pouvoir rotatoire change jusqu'à l'équilibre."
+    },
+    {
+     "q": "Quelle est la composition d'une solution de glucose à l'équilibre ?",
+     "r": "Environ un tiers d'α, deux tiers de β et moins de 1 % de forme ouverte."
+    },
+    {
+     "q": "Les anomères α et β sont-ils des énantiomères ?",
+     "r": "Non : ils ne diffèrent que par le carbone anomérique ; tous deux sont de la même série (D)."
+    },
+    {
+     "q": "Qu'est-ce qui distingue le 2-désoxy-D-ribose du D-ribose ?",
+     "r": "Il n'a pas d'–OH en C2 ; il entre dans l'ADN, le ribose dans l'ARN, l'ATP et le NAD."
+    },
+    {
+     "q": "À quoi sert l'acide glucuronique dans le foie ?",
+     "r": "Le foie l'accroche à la bilirubine pour pouvoir l'éliminer."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos de la cyclisation des oses :",
+     "p": [
+      [
+       "Elle forme un hémiacétal interne.",
+       1,
+       ""
+      ],
+      [
+       "Le cycle pyranose comporte 6 sommets, dont 1 oxygène.",
+       1,
+       ""
+      ],
+      [
+       "Le ribose de l'ATP est un furanose.",
+       1,
+       "Cycle à 5 sommets."
+      ],
+      [
+       "Le carbone anomérique d'un cétose est le C2.",
+       1,
+       ""
+      ],
+      [
+       "En solution, les oses de 5 carbones et plus existent surtout sous forme cyclique.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos de la représentation de Haworth d'un ose de la série D :",
+     "p": [
+      [
+       "Le CH₂OH (le C6) est dessiné au-dessus du plan.",
+       1,
+       ""
+      ],
+      [
+       "Un –OH placé à gauche en Fischer est dessiné au-dessus du plan.",
+       1,
+       ""
+      ],
+      [
+       "Dans l'anomère α, l'–OH anomérique est du même côté que le CH₂OH.",
+       0,
+       "Il est du côté opposé (sous le plan) ; du même côté, c'est l'anomère β."
+      ],
+      [
+       "L'oxygène du cycle est dessiné en arrière à droite.",
+       1,
+       ""
+      ],
+      [
+       "Les anomères α et β s'interconvertissent en passant par la forme ouverte.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos de la mutarotation et des oses à connaître :",
+     "p": [
+      [
+       "La mutarotation se repère au changement du pouvoir rotatoire d'une solution jusqu'à un équilibre.",
+       1,
+       ""
+      ],
+      [
+       "À l'équilibre, une solution de glucose contient environ deux tiers d'anomère α.",
+       0,
+       "Deux tiers de β et un tiers d'α."
+      ],
+      [
+       "L'ADN contient du 2-désoxy-D-ribose.",
+       1,
+       ""
+      ],
+      [
+       "La N-acétylglucosamine entre dans la composition de la chitine.",
+       1,
+       ""
+      ],
+      [
+       "Le galactose est un aldopentose.",
+       0,
+       "C'est un aldohexose, épimère en C4 du glucose."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Pouvoir réducteur, liaison osidique et diholosides",
+   "html": "<p>Un ose dont le carbone anomérique est <strong>libre</strong> peut s'ouvrir et présenter sa fonction carbonyle, capable de <strong>réduire</strong> un oxydant doux. Test classique : la <strong>liqueur de Fehling</strong>, bleue (ions Cu<sup>2+</sup>), donne à chaud un précipité <strong>rouge brique</strong> d'oxyde de cuivre (Cu<sub>2</sub>O) avec un sucre réducteur.</p>\n<p>Tous les oses sont réducteurs, <strong>y compris le fructose</strong> : en milieu basique, il se réarrange en aldose. Un diholoside est réducteur s'il garde au moins un carbone anomérique libre.</p>\n<div class=\"cle\"><b>Idée et exemple : l'hémoglobine glyquée (HbA1c)</b>Le glucose, par sa fonction carbonyle, se fixe lentement et sans enzyme sur les fonctions amine des protéines : c'est la <strong>glycation</strong>. Plus la glycémie est haute, plus la part d'hémoglobine glyquée augmente. Comme une hématie vit environ <strong>120 jours</strong>, le taux d'<strong>HbA1c</strong> reflète la glycémie moyenne des 2 à 3 derniers mois : c'est l'examen de suivi des diabétiques (≈ 4 à 6 % chez une personne non diabétique ; objectif fréquent chez le diabétique ≈ 7 %). La glycation des protéines des vaisseaux et du cristallin participe aux complications du diabète.</div>\n<h3>La liaison osidique</h3>\n<div class=\"def\"><b>Définition</b>La <strong>liaison osidique</strong> (ou glycosidique) unit le <strong>carbone anomérique</strong> d'un ose à une fonction –OH d'une autre molécule (liaison O-osidique), avec élimination d'une molécule d'eau. Faite sur un azote, elle est N-osidique : c'est le cas entre la base azotée et le ribose d'un nucléotide, ou entre un N-glycane et une asparagine.</div>\n<ul>\n<li>On la nomme par la configuration (α ou β) du carbone anomérique engagé, suivie des numéros des carbones liés : α(1→4), β(1→4), α(1→6).</li>\n<li>Une fois engagé, le carbone anomérique est <strong>bloqué</strong> : plus de mutarotation ni de pouvoir réducteur pour cet ose.</li>\n<li>L'hydrolyse se fait par des enzymes, les <strong>glycosidases</strong>, spécifiques à la fois des oses et du type de liaison (α ou β).</li>\n</ul>\n<h3>Les diholosides</h3>\n<div class=\"defile\"><table>\n<tr><th>Diholoside</th><th>Composition et liaison</th><th>Réducteur ?</th><th>Origine, enzyme</th></tr>\n<tr><td><b>Maltose</b></td><td>glucose α(1→4) glucose</td><td>oui</td><td>digestion de l'amidon ; maltase</td></tr>\n<tr><td><b>Lactose</b></td><td>galactose β(1→4) glucose</td><td>oui</td><td>sucre du lait (≈ 50 g/L dans le lait de vache, ≈ 70 g/L dans le lait maternel) ; lactase</td></tr>\n<tr><td><b>Saccharose</b></td><td>glucose α(1→2)β fructose : la liaison unit les deux carbones anomériques</td><td><strong>non</strong></td><td>sucre de table (canne, betterave) ; saccharase</td></tr>\n</table></div>\n<div class=\"cle\"><b>Idée et exemple : l'intolérance au lactose</b>La lactase est une enzyme de la bordure en brosse de l'intestin grêle. Chez la plupart des humains (environ deux tiers de la population mondiale), son activité baisse après le sevrage : c'est l'hypolactasie primaire de l'adulte, rare en Europe du Nord, majoritaire en Asie et en Afrique. Le lactose non digéré arrive dans le côlon : il y attire l'eau par osmose (diarrhée) et y est fermenté par les bactéries (gaz, ballonnements, douleurs). Le diagnostic repose sur un test respiratoire à l'hydrogène. Ce n'est pas une allergie : il suffit de réduire le lactose (les fromages affinés en contiennent très peu) ou de prendre de la lactase en comprimés.</div>",
+   "retenir": [
+    "Un ose à carbone anomérique libre peut s'ouvrir et réduire la liqueur de Fehling (bleue, Cu²⁺) en Cu₂O rouge brique ; tous les oses sont réducteurs, fructose compris.",
+    "Glycation : fixation lente, sans enzyme, du glucose sur les amines des protéines ; l'HbA1c reflète la glycémie des 2 à 3 derniers mois (hématie ≈ 120 jours).",
+    "Liaison osidique : carbone anomérique + –OH (O-osidique) ou azote (N-osidique), avec perte d'eau ; elle bloque mutarotation et pouvoir réducteur ; nommée α ou β (1→4…).",
+    "Maltose = Glc α(1→4) Glc ; lactose = Gal β(1→4) Glc ; saccharose = Glc α(1→2)β Fru, seul non réducteur (deux carbones anomériques engagés).",
+    "Intolérance au lactose : baisse de la lactase après le sevrage (≈ 2/3 des humains) ; diarrhée osmotique et fermentation dans le côlon ; ce n'est pas une allergie."
+   ],
+   "cartes": [
+    {
+     "q": "À quelle condition un sucre est-il réducteur ?",
+     "r": "Il doit avoir un carbone anomérique libre, qui lui permet de s'ouvrir et de présenter sa fonction carbonyle."
+    },
+    {
+     "q": "Comment se manifeste un sucre réducteur avec la liqueur de Fehling ?",
+     "r": "À chaud, la liqueur bleue (Cu²⁺) donne un précipité rouge brique d'oxyde de cuivre (Cu₂O)."
+    },
+    {
+     "q": "Le fructose est-il un sucre réducteur ?",
+     "r": "Oui : en milieu basique, il se réarrange en aldose."
+    },
+    {
+     "q": "Qu'est-ce que la glycation ?",
+     "r": "La fixation lente, sans enzyme, du glucose (par sa fonction carbonyle) sur les fonctions amine des protéines."
+    },
+    {
+     "q": "Pourquoi l'HbA1c reflète-t-elle la glycémie des 2 à 3 derniers mois ?",
+     "r": "Parce qu'une hématie vit environ 120 jours."
+    },
+    {
+     "q": "Qu'est-ce que la liaison osidique ?",
+     "r": "La liaison entre le carbone anomérique d'un ose et un –OH (O-osidique) ou un azote (N-osidique) d'une autre molécule, avec élimination d'eau."
+    },
+    {
+     "q": "Que devient le carbone anomérique engagé dans une liaison osidique ?",
+     "r": "Il est bloqué : plus de mutarotation ni de pouvoir réducteur pour cet ose."
+    },
+    {
+     "q": "Quelle est la composition du maltose ?",
+     "r": "Deux glucoses liés en α(1→4)."
+    },
+    {
+     "q": "Quelle est la composition du lactose ?",
+     "r": "Galactose β(1→4) glucose."
+    },
+    {
+     "q": "Pourquoi le saccharose n'est-il pas réducteur ?",
+     "r": "Sa liaison α(1→2)β unit les deux carbones anomériques du glucose et du fructose."
+    },
+    {
+     "q": "Pourquoi l'intolérance au lactose donne-t-elle diarrhée et ballonnements ?",
+     "r": "Le lactose non digéré attire l'eau par osmose dans le côlon et y est fermenté par les bactéries (gaz)."
+    },
+    {
+     "q": "Comment fait-on le diagnostic d'intolérance au lactose ?",
+     "r": "Par un test respiratoire à l'hydrogène."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos du pouvoir réducteur :",
+     "p": [
+      [
+       "Un sucre réducteur donne à chaud un précipité rouge brique avec la liqueur de Fehling.",
+       1,
+       ""
+      ],
+      [
+       "Le fructose n'est pas réducteur, car c'est un cétose.",
+       0,
+       "Il est réducteur : en milieu basique, il se réarrange en aldose."
+      ],
+      [
+       "Le précipité rouge brique est de l'oxyde de cuivre Cu₂O.",
+       1,
+       ""
+      ],
+      [
+       "Un diholoside est réducteur s'il garde au moins un carbone anomérique libre.",
+       1,
+       ""
+      ],
+      [
+       "La glycation de l'hémoglobine est catalysée par une enzyme.",
+       0,
+       "Elle se fait lentement, sans enzyme."
+      ]
+     ]
+    },
+    {
+     "q": "À propos de la liaison osidique :",
+     "p": [
+      [
+       "Elle engage le carbone anomérique d'un ose.",
+       1,
+       ""
+      ],
+      [
+       "Sa formation libère une molécule d'eau.",
+       1,
+       ""
+      ],
+      [
+       "Elle est hydrolysée par des glycosidases, spécifiques des oses et du type de liaison.",
+       1,
+       ""
+      ],
+      [
+       "La liaison entre un N-glycane et une asparagine est O-osidique.",
+       0,
+       "Elle est N-osidique."
+      ],
+      [
+       "Une fois engagé, le carbone anomérique ne peut plus faire de mutarotation.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos des diholosides et de l'intolérance au lactose :",
+     "p": [
+      [
+       "Le lactose est formé de galactose et de glucose liés en β(1→4).",
+       1,
+       ""
+      ],
+      [
+       "Le maltose n'est pas réducteur.",
+       0,
+       "Il est réducteur ; seul le saccharose ne l'est pas."
+      ],
+      [
+       "La lactase est une enzyme de la bordure en brosse de l'intestin grêle.",
+       1,
+       ""
+      ],
+      [
+       "L'hypolactasie primaire de l'adulte est majoritaire en Europe du Nord.",
+       0,
+       "Elle y est rare ; elle est majoritaire en Asie et en Afrique."
+      ],
+      [
+       "Le diagnostic d'intolérance au lactose repose sur un test respiratoire à l'hydrogène.",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Les polyosides",
+   "html": "<h3>Les réserves de glucose : amidon et glycogène</h3>\n<ul>\n<li>L'<strong>amidon</strong>, réserve des végétaux (céréales, pommes de terre, légumineuses), est la première source de glucides de notre alimentation. Il associe deux polymères de glucose :\n <ul>\n <li>l'<strong>amylose</strong> (≈ 20 à 30 %) : longue chaîne <strong>linéaire</strong> liée en <strong>α(1→4)</strong>, enroulée en hélice ; c'est elle qui se colore en bleu par l'eau iodée ;</li>\n <li>l'<strong>amylopectine</strong> (≈ 70 à 80 %) : chaînes α(1→4) portant des <strong>ramifications α(1→6)</strong> environ tous les 24 à 30 glucoses.</li>\n </ul></li>\n<li>Le <strong>glycogène</strong>, réserve des animaux, est construit comme l'amylopectine mais <strong>plus ramifié</strong> (un branchement tous les 8 à 12 glucoses) et plus compact. Il est stocké surtout dans le <strong>foie</strong> et les <strong>muscles</strong>.</li>\n</ul>\n<p>Les ramifications multiplient les extrémités non réductrices, d'où les enzymes détachent les glucoses : le glycogène se mobilise très vite. Celui du foie maintient la glycémie entre les repas, car le foie possède la <strong>glucose-6-phosphatase</strong> qui libère le glucose dans le sang ; celui du muscle est consommé sur place, le muscle n'ayant pas cette enzyme.</p>\n<div class=\"cle\"><b>Idée et exemple : pourquoi stocker du glycogène plutôt que du glucose</b>La pression osmotique dépend du <strong>nombre</strong> de particules dissoutes, pas de leur taille. Une molécule de glycogène contient des dizaines de milliers de glucoses mais ne compte que pour une particule. Si l'hépatocyte gardait ce stock sous forme de glucose libre, l'eau entrerait massivement par osmose et la cellule gonflerait jusqu'à éclater (voir la fiche « La membrane plasmique »).</div>\n<h3>La cellulose</h3>\n<p>La <strong>cellulose</strong>, constituant des parois végétales, est la molécule organique la plus abondante sur Terre. C'est une chaîne <strong>linéaire</strong> de glucoses liés en <strong>β(1→4)</strong>. Avec cette liaison, chaque glucose est retourné par rapport au précédent : la chaîne est droite et rigide, et des chaînes parallèles s'associent par de très nombreuses liaisons hydrogène en <strong>microfibrilles</strong> insolubles et résistantes.</p>\n<div class=\"cle\"><b>Idée et exemple : pourquoi l'humain ne digère pas la cellulose</b>Nos enzymes digestives ne coupent que des liaisons précises : les α(1→4) et α(1→6) de l'amidon et du glycogène (amylases salivaire et pancréatique, puis enzymes de la bordure en brosse), la liaison du lactose, celle du saccharose. Nous n'avons pas de <strong>cellulase</strong>, l'enzyme qui hydrolyse la liaison β(1→4) entre deux glucoses. La cellulose traverse donc l'intestin grêle intacte : c'est une <strong>fibre alimentaire</strong>, qui augmente le volume des selles et facilite le transit. Les ruminants la digèrent grâce aux micro-organismes de leur panse, qui possèdent des cellulases.</div>\n<div class=\"piege\"><b>Pièges de concours</b>Le saccharose est le seul des trois diholosides à ne pas être réducteur : ses deux carbones anomériques sont engagés. « L'humain ne digère aucune liaison β » : faux, le lactose est lié en β(1→4) et la lactase (une β-galactosidase) le coupe. Ce qui nous manque, c'est l'enzyme de la cellulose.</div>\n<p>Au bout de la digestion, seuls les <strong>oses</strong> sont absorbés par l'intestin, grâce à des transporteurs : SGLT1 pour le glucose et le galactose, GLUT5 pour le fructose. Autres polyosides à connaître de nom : la <strong>chitine</strong> (carapace des insectes, paroi des champignons) et les <strong>glycosaminoglycanes</strong>, faits d'unités de deux oses différents, comme l'acide hyaluronique de la synovie ou l'<strong>héparine</strong>, un anticoagulant.</p>",
+   "retenir": [
+    "Amidon (réserve végétale) : amylose linéaire en α(1→4), 20 à 30 %, bleue à l'eau iodée ; amylopectine α(1→4) ramifiée en α(1→6) tous les 24 à 30 glucoses, 70 à 80 %.",
+    "Glycogène (réserve animale, foie et muscles) : plus ramifié (tous les 8 à 12 glucoses), donc vite mobilisé par ses nombreuses extrémités non réductrices.",
+    "Seul le foie, qui a la glucose-6-phosphatase, libère du glucose dans le sang ; stocker du glycogène plutôt que du glucose libre évite l'entrée d'eau par osmose.",
+    "Cellulose : glucoses en β(1→4), chaînes droites en microfibrilles ; sans cellulase, l'humain ne la digère pas (fibre alimentaire), alors que la lactase coupe bien une liaison β.",
+    "Seuls les oses sont absorbés : SGLT1 pour le glucose et le galactose, GLUT5 pour le fructose."
+   ],
+   "cartes": [
+    {
+     "q": "Quels sont les deux polymères de l'amidon, et dans quelles proportions ?",
+     "r": "L'amylose (≈ 20 à 30 %) et l'amylopectine (≈ 70 à 80 %)."
+    },
+    {
+     "q": "Comment est construite l'amylose ?",
+     "r": "Une longue chaîne linéaire de glucoses liés en α(1→4), enroulée en hélice."
+    },
+    {
+     "q": "Quel constituant de l'amidon se colore en bleu par l'eau iodée ?",
+     "r": "L'amylose."
+    },
+    {
+     "q": "Tous les combien de glucoses l'amylopectine et le glycogène sont-ils ramifiés ?",
+     "r": "Amylopectine : tous les 24 à 30 glucoses ; glycogène : tous les 8 à 12."
+    },
+    {
+     "q": "Pourquoi le glycogène se mobilise-t-il très vite ?",
+     "r": "Ses ramifications multiplient les extrémités non réductrices, d'où les enzymes détachent les glucoses."
+    },
+    {
+     "q": "Pourquoi seul le glycogène du foie sert-il à maintenir la glycémie ?",
+     "r": "Le foie possède la glucose-6-phosphatase, qui libère le glucose dans le sang ; le muscle ne l'a pas."
+    },
+    {
+     "q": "Pourquoi stocker du glycogène plutôt que du glucose libre ?",
+     "r": "La pression osmotique dépend du nombre de particules : une molécule de glycogène compte pour une seule ; le glucose libre ferait entrer l'eau massivement."
+    },
+    {
+     "q": "Comment est construite la cellulose ?",
+     "r": "Une chaîne linéaire de glucoses liés en β(1→4)."
+    },
+    {
+     "q": "Pourquoi la cellulose forme-t-elle des microfibrilles résistantes ?",
+     "r": "Ses chaînes droites et rigides s'associent en parallèle par de très nombreuses liaisons hydrogène."
+    },
+    {
+     "q": "Pourquoi l'humain ne digère-t-il pas la cellulose ?",
+     "r": "Il n'a pas de cellulase, l'enzyme qui hydrolyse la liaison β(1→4) entre deux glucoses."
+    },
+    {
+     "q": "Comment les ruminants digèrent-ils la cellulose ?",
+     "r": "Grâce aux micro-organismes de leur panse, qui possèdent des cellulases."
+    },
+    {
+     "q": "Quels transporteurs intestinaux absorbent le glucose, le galactose et le fructose ?",
+     "r": "SGLT1 pour le glucose et le galactose, GLUT5 pour le fructose."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos de l'amidon et du glycogène :",
+     "p": [
+      [
+       "L'amylopectine porte des ramifications α(1→6).",
+       1,
+       ""
+      ],
+      [
+       "Le glycogène est ramifié environ tous les 24 à 30 glucoses.",
+       0,
+       "Tous les 8 à 12 ; 24 à 30, c'est l'amylopectine."
+      ],
+      [
+       "L'amylose représente environ 70 à 80 % de l'amidon.",
+       0,
+       "Environ 20 à 30 % ; l'amylopectine en fait 70 à 80 %."
+      ],
+      [
+       "Le glycogène est la réserve glucidique des végétaux.",
+       0,
+       "Des animaux ; celle des végétaux est l'amidon."
+      ],
+      [
+       "Les ramifications multiplient les extrémités non réductrices.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos de la cellulose :",
+     "p": [
+      [
+       "C'est la molécule organique la plus abondante sur Terre.",
+       1,
+       ""
+      ],
+      [
+       "Ses glucoses sont liés en α(1→4).",
+       0,
+       "En β(1→4)."
+      ],
+      [
+       "Ses chaînes parallèles s'associent par des liaisons hydrogène en microfibrilles.",
+       1,
+       ""
+      ],
+      [
+       "Elle traverse l'intestin grêle humain sans être digérée.",
+       1,
+       "C'est une fibre alimentaire, qui facilite le transit."
+      ],
+      [
+       "L'humain ne possède aucune enzyme capable de couper une liaison β.",
+       0,
+       "La lactase (une β-galactosidase) coupe la liaison β(1→4) du lactose ; ce qui manque, c'est la cellulase."
+      ]
+     ]
+    },
+    {
+     "q": "À propos du devenir des glucides :",
+     "p": [
+      [
+       "Le muscle libère dans le sang le glucose de son glycogène.",
+       0,
+       "Sans glucose-6-phosphatase, il le consomme sur place."
+      ],
+      [
+       "Le glucose et le galactose sont absorbés par SGLT1.",
+       1,
+       ""
+      ],
+      [
+       "Le fructose est absorbé par GLUT5.",
+       1,
+       ""
+      ],
+      [
+       "Les diholosides sont absorbés tels quels par l'intestin.",
+       0,
+       "Seuls les oses sont absorbés."
+      ],
+      [
+       "L'héparine, un glycosaminoglycane, est un anticoagulant.",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "La glycémie et le diabète",
+   "html": "<div class=\"def\"><b>Définition</b>La <strong>glycémie</strong> est la concentration du glucose dans le plasma. À jeun, elle est normalement d'environ <strong>0,70 à 1,10 g/L</strong> (3,9 à 6,1 mmol/L ; la masse molaire du glucose étant 180 g/mol, 1 g/L ≈ 5,5 mmol/L). Deux heures après un repas, elle reste en général sous 1,40 g/L.</div>\n<p>Elle est maintenue par deux hormones du pancréas endocrine (îlots de Langerhans) :</p>\n<ul>\n<li>l'<strong>insuline</strong> (cellules β), seule hormone <strong>hypoglycémiante</strong> : elle fait entrer le glucose dans le muscle et le tissu adipeux (transporteur GLUT4) et favorise son stockage en glycogène ;</li>\n<li>le <strong>glucagon</strong> (cellules α), <strong>hyperglycémiant</strong> : il fait dégrader le glycogène du foie et fabriquer du glucose neuf (néoglucogenèse). L'adrénaline, le cortisol et l'hormone de croissance élèvent aussi la glycémie.</li>\n</ul>\n<p>Le cerveau consomme environ 120 g de glucose par jour et en dépend presque exclusivement : une <strong>hypoglycémie</strong> (seuil d'alerte habituel : 0,70 g/L chez le diabétique traité) donne sueurs, tremblements, confusion, voire coma.</p>\n<div class=\"def\"><b>Définition</b>Le <strong>diabète</strong> sucré est défini par une glycémie à jeun ≥ <strong>1,26 g/L</strong> (7 mmol/L) à deux reprises, ou ≥ 2 g/L (11,1 mmol/L) à n'importe quel moment avec des symptômes. Les recommandations internationales admettent aussi une HbA1c ≥ 6,5 %.</div>\n<ul>\n<li><strong>Type 1</strong> (≈ 10 % des cas) : destruction auto-immune des cellules β, donc manque d'insuline ; début souvent chez l'enfant ou l'adulte jeune ; traitement par insuline, à vie.</li>\n<li><strong>Type 2</strong> (≈ 90 %) : <strong>résistance des tissus à l'insuline</strong> associée à un déficit progressif de sa sécrétion ; favorisé par le surpoids et la sédentarité ; traitement par l'hygiène de vie puis des médicaments (la metformine en premier), parfois l'insuline.</li>\n</ul>\n<div class=\"cle\"><b>Idée et exemple : la glycosurie</b>Le rein filtre le glucose puis le réabsorbe entièrement grâce aux transporteurs SGLT, qui sont <strong>saturables</strong>. Au-delà d'une glycémie d'environ <strong>1,8 g/L</strong> (le seuil rénal), ils sont débordés : du glucose passe dans les urines (glycosurie) et entraîne de l'eau par osmose. D'où les signes du diabète déséquilibré : urines abondantes (polyurie) et soif intense (polydipsie). Une classe de médicaments du diabète de type 2, les <strong>gliflozines</strong>, bloque SGLT2 pour faire éliminer volontairement du glucose dans les urines.</div>\n<div class=\"lienT\"><b>Pour la suite</b>La régulation de la glycémie par l'insuline et le glucagon, et les deux types de diabète, relèvent de la physiologie : ils seront approfondis dans la suite du programme.</div>\n\n<div class=\"cle\"><b>Bilan</b>Aldoses ou cétoses de 3 à 7 carbones ; série D si l'–OH de l'avant-dernier carbone est à droite en Fischer. Cyclisés (pyranose, furanose), ils ont deux anomères, α et β, qui s'interconvertissent (mutarotation). Carbone anomérique libre : sucre réducteur ; engagé dans une liaison osidique : bloqué (saccharose non réducteur). Amidon et glycogène : glucose en α(1→4) et α(1→6), digérés ; cellulose : β(1→4), non digérée. Glycémie à jeun ≈ 0,70 à 1,10 g/L ; diabète à partir de 1,26 g/L.</div>\n\n<details><summary>Hors programme : pourquoi le β domine</summary>\n<div class=\"hp\"><b>Hors programme</b>Le cycle pyranose n'est pas plat : il adopte une conformation en <strong>chaise</strong>. Dans le β-D-glucopyranose, tous les gros substituants (–OH et CH<sub>2</sub>OH) sont en position équatoriale, la plus dégagée ; dans l'anomère α, l'–OH du C1 est axial, plus encombré. C'est pourquoi la forme β est majoritaire à l'équilibre, et pourquoi le glucose est l'ose le plus répandu dans la nature.</div>\n</details>\n<p class=\"src\">Fiche originale rédigée pour ce site, niveau début de première année, vérifiée sur les ouvrages de référence (Lehninger, <em>Principes de biochimie</em>). Elle ne remplace pas le cours de la faculté.</p>",
+   "retenir": [
+    "Glycémie à jeun ≈ 0,70 à 1,10 g/L (3,9 à 6,1 mmol/L ; 1 g/L ≈ 5,5 mmol/L) ; en général moins de 1,40 g/L deux heures après un repas.",
+    "Insuline (cellules β), seule hormone hypoglycémiante (GLUT4, glycogène) ; glucagon (cellules α) hyperglycémiant, comme l'adrénaline, le cortisol et l'hormone de croissance.",
+    "Le cerveau consomme ≈ 120 g de glucose par jour ; hypoglycémie (alerte à 0,70 g/L chez le diabétique traité) : sueurs, tremblements, confusion, voire coma.",
+    "Diabète : glycémie à jeun ≥ 1,26 g/L à deux reprises, ou ≥ 2 g/L avec symptômes (ou HbA1c ≥ 6,5 %) ; type 1 auto-immun (≈ 10 %), type 2 par insulinorésistance (≈ 90 %).",
+    "Au-delà de ≈ 1,8 g/L, les SGLT rénaux sont saturés : glycosurie, polyurie, polydipsie ; les gliflozines bloquent SGLT2."
+   ],
+   "cartes": [
+    {
+     "q": "Quelle est la glycémie normale à jeun ?",
+     "r": "Environ 0,70 à 1,10 g/L (3,9 à 6,1 mmol/L)."
+    },
+    {
+     "q": "Comment convertir une glycémie de g/L en mmol/L ?",
+     "r": "1 g/L ≈ 5,5 mmol/L (masse molaire du glucose : 180 g/mol)."
+    },
+    {
+     "q": "Quelle est la seule hormone hypoglycémiante, et quelles cellules la sécrètent ?",
+     "r": "L'insuline, sécrétée par les cellules β des îlots de Langerhans."
+    },
+    {
+     "q": "Par quel transporteur l'insuline fait-elle entrer le glucose dans le muscle et le tissu adipeux ?",
+     "r": "GLUT4."
+    },
+    {
+     "q": "Comment le glucagon élève-t-il la glycémie ?",
+     "r": "Il fait dégrader le glycogène du foie et fabriquer du glucose neuf (néoglucogenèse)."
+    },
+    {
+     "q": "Combien de glucose le cerveau consomme-t-il par jour ?",
+     "r": "Environ 120 g ; il en dépend presque exclusivement."
+    },
+    {
+     "q": "Quels sont les critères du diabète sucré ?",
+     "r": "Glycémie à jeun ≥ 1,26 g/L (7 mmol/L) à deux reprises, ou ≥ 2 g/L à n'importe quel moment avec des symptômes."
+    },
+    {
+     "q": "Quel est le mécanisme du diabète de type 1 ?",
+     "r": "La destruction auto-immune des cellules β, donc un manque d'insuline ; traitement par insuline, à vie."
+    },
+    {
+     "q": "Quel est le mécanisme du diabète de type 2 ?",
+     "r": "Une résistance des tissus à l'insuline associée à un déficit progressif de sa sécrétion ; favorisé par le surpoids et la sédentarité."
+    },
+    {
+     "q": "À partir de quelle glycémie apparaît une glycosurie ?",
+     "r": "Au-delà d'environ 1,8 g/L, le seuil rénal : les transporteurs SGLT, saturables, sont débordés."
+    },
+    {
+     "q": "Pourquoi le diabète déséquilibré donne-t-il polyurie et soif intense ?",
+     "r": "Le glucose qui passe dans les urines entraîne de l'eau par osmose."
+    },
+    {
+     "q": "Comment agissent les gliflozines ?",
+     "r": "Elles bloquent SGLT2 pour faire éliminer volontairement du glucose dans les urines."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos de la régulation de la glycémie :",
+     "p": [
+      [
+       "L'insuline est sécrétée par les cellules β des îlots de Langerhans.",
+       1,
+       ""
+      ],
+      [
+       "Le glucagon favorise le stockage du glucose en glycogène.",
+       0,
+       "Il fait dégrader le glycogène du foie ; c'est l'insuline qui favorise le stockage."
+      ],
+      [
+       "Le cortisol élève la glycémie.",
+       1,
+       ""
+      ],
+      [
+       "Une glycémie de 1 g/L correspond à environ 5,5 mmol/L.",
+       1,
+       ""
+      ],
+      [
+       "Le cerveau consomme environ 120 g de glucose par jour.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos du diabète sucré :",
+     "p": [
+      [
+       "Le diabète de type 1 représente environ 90 % des cas.",
+       0,
+       "Environ 10 % ; le type 2 en représente environ 90 %."
+      ],
+      [
+       "Le diabète de type 1 est dû à une résistance des tissus à l'insuline.",
+       0,
+       "Il est dû à la destruction auto-immune des cellules β ; la résistance caractérise le type 2."
+      ],
+      [
+       "Une glycémie à jeun de 1,15 g/L mesurée deux fois suffit à poser le diagnostic.",
+       0,
+       "Il faut une glycémie à jeun ≥ 1,26 g/L (7 mmol/L) à deux reprises."
+      ],
+      [
+       "Le traitement médicamenteux du type 2 commence en général par la metformine.",
+       1,
+       ""
+      ],
+      [
+       "Une HbA1c ≥ 6,5 % est admise comme critère par les recommandations internationales.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "Un patient diabétique déséquilibré a une glycémie de 3 g/L :",
+     "p": [
+      [
+       "Ses transporteurs SGLT rénaux sont débordés.",
+       1,
+       ""
+      ],
+      [
+       "Du glucose apparaît dans ses urines.",
+       1,
+       ""
+      ],
+      [
+       "Il urine peu, car le glucose retient l'eau dans le sang.",
+       0,
+       "Le glucose urinaire entraîne de l'eau par osmose : il urine beaucoup (polyurie)."
+      ],
+      [
+       "Il peut ressentir une soif intense.",
+       1,
+       "C'est la polydipsie."
+      ],
+      [
+       "Les gliflozines agissent en stimulant SGLT2.",
+       0,
+       "Elles bloquent SGLT2 pour faire éliminer du glucose dans les urines."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "examen": [
+  {
+   "q": "À propos des oses :",
+   "p": [
+    [
+     "Le glucose est un aldohexose.",
+     1,
+     ""
+    ],
+    [
+     "Le ribose est un cétopentose.",
+     0,
+     "C'est un aldopentose."
+    ],
+    [
+     "La dihydroxyacétone ne possède aucun carbone asymétrique.",
+     1,
+     ""
+    ],
+    [
+     "La série D ou L est fixée par le carbone asymétrique le plus éloigné du carbonyle.",
+     1,
+     ""
+    ],
+    [
+     "Un ose de la série D est forcément dextrogyre.",
+     0,
+     "Aucun lien entre D/L et le pouvoir rotatoire : le D-fructose est lévogyre."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des isomères des oses :",
+   "p": [
+    [
+     "Le galactose est l'épimère en C4 du glucose.",
+     1,
+     ""
+    ],
+    [
+     "Le glucose et le fructose sont épimères.",
+     0,
+     "L'un est un aldose, l'autre un cétose : ce sont des isomères de fonction."
+    ],
+    [
+     "Il existe 16 aldohexoses stéréo-isomères.",
+     1,
+     ""
+    ],
+    [
+     "Les anomères α et β du D-glucose sont des énantiomères.",
+     0,
+     "Ils ne diffèrent que par le carbone anomérique : ce ne sont pas des images en miroir."
+    ],
+    [
+     "Le mannose est l'épimère en C2 du glucose.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos de la cyclisation du glucose :",
+   "p": [
+    [
+     "Elle résulte de la réaction de l'–OH du C5 avec l'aldéhyde du C1.",
+     1,
+     ""
+    ],
+    [
+     "Elle donne un cycle à 6 sommets, dit pyranose.",
+     1,
+     ""
+    ],
+    [
+     "Elle crée un nouveau carbone asymétrique, le carbone anomérique.",
+     1,
+     ""
+    ],
+    [
+     "Dans l'anomère β-D, l'–OH anomérique est du même côté que le CH₂OH en représentation de Haworth.",
+     1,
+     ""
+    ],
+    [
+     "En solution, à l'équilibre, la forme ouverte est majoritaire.",
+     0,
+     "Moins de 1 % ; environ un tiers d'α et deux tiers de β."
+    ]
+   ]
+  },
+  {
+   "q": "À propos du pouvoir réducteur et de la liaison osidique :",
+   "p": [
+    [
+     "Le fructose est un sucre réducteur.",
+     1,
+     ""
+    ],
+    [
+     "Un ose dont le carbone anomérique est engagé dans une liaison osidique garde son pouvoir réducteur.",
+     0,
+     "Il le perd : le cycle ne peut plus s'ouvrir."
+    ],
+    [
+     "Le saccharose est un sucre réducteur.",
+     0,
+     "Non : ses deux carbones anomériques sont engagés dans la liaison."
+    ],
+    [
+     "Le taux d'HbA1c reflète la glycémie des dernières 24 heures.",
+     0,
+     "Celle des 2 à 3 derniers mois, l'hématie vivant environ 120 jours."
+    ],
+    [
+     "La liaison entre une base azotée et le ribose d'un nucléotide est N-osidique.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos des diholosides :",
+   "p": [
+    [
+     "Le maltose est formé d'un glucose et d'un galactose.",
+     0,
+     "De deux glucoses liés en α(1→4)."
+    ],
+    [
+     "Le lactose est hydrolysé par la saccharase.",
+     0,
+     "Par la lactase, une β-galactosidase de la bordure en brosse."
+    ],
+    [
+     "Le saccharose est le sucre du lait.",
+     0,
+     "C'est le lactose ; le saccharose est le sucre de table."
+    ],
+    [
+     "Dans le saccharose, la liaison osidique unit les deux carbones anomériques.",
+     1,
+     ""
+    ],
+    [
+     "L'intolérance au lactose est une allergie aux protéines du lait.",
+     0,
+     "C'est un déficit en lactase, sans mécanisme immunitaire."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des polyosides :",
+   "p": [
+    [
+     "L'amylose est ramifiée par des liaisons α(1→6).",
+     0,
+     "L'amylose est linéaire ; c'est l'amylopectine qui est ramifiée."
+    ],
+    [
+     "Le glycogène est plus ramifié que l'amylopectine.",
+     1,
+     ""
+    ],
+    [
+     "La cellulose est un polymère de glucoses liés en β(1→4).",
+     1,
+     ""
+    ],
+    [
+     "L'humain ne digère pas la cellulose car il n'a pas de cellulase.",
+     1,
+     ""
+    ],
+    [
+     "Le glycogène musculaire sert directement à maintenir la glycémie.",
+     0,
+     "Le muscle n'a pas de glucose-6-phosphatase : il consomme son glycogène sur place."
+    ]
+   ]
+  },
+  {
+   "q": "À propos de la glycémie et du diabète :",
+   "p": [
+    [
+     "La glycémie normale à jeun est d'environ 0,70 à 1,10 g/L.",
+     1,
+     ""
+    ],
+    [
+     "Le diabète est défini par une glycémie à jeun ≥ 1,26 g/L à deux reprises.",
+     1,
+     ""
+    ],
+    [
+     "Le glucagon est hypoglycémiant.",
+     0,
+     "Il est hyperglycémiant ; l'insuline est la seule hormone hypoglycémiante."
+    ],
+    [
+     "Le diabète de type 1 est dû à une destruction auto-immune des cellules β.",
+     1,
+     ""
+    ],
+    [
+     "Au-delà d'une glycémie d'environ 1,8 g/L, du glucose apparaît dans les urines.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos des polyosides et de la digestion :",
+   "p": [
+    [
+     "L'amylopectine représente la plus grande partie de l'amidon.",
+     1,
+     ""
+    ],
+    [
+     "L'amylose se colore en bleu par l'eau iodée.",
+     1,
+     ""
+    ],
+    [
+     "Le fructose est absorbé par l'intestin grâce au transporteur GLUT5.",
+     1,
+     ""
+    ],
+    [
+     "Stocker le glucose sous forme de glycogène limite la pression osmotique dans la cellule.",
+     1,
+     ""
+    ],
+    [
+     "Le glycogène est stocké surtout dans le foie et les muscles.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos des oses et de leur cyclisation :",
+   "p": [
+    [
+     "Le 2-désoxyribose de l'ADN n'a pas de fonction –OH en C2.",
+     1,
+     ""
+    ],
+    [
+     "En Haworth, un –OH situé à droite en Fischer est dessiné au-dessus du plan.",
+     0,
+     "Il est dessiné sous le plan."
+    ],
+    [
+     "La mutarotation est l'interconversion des anomères α et β en solution.",
+     1,
+     ""
+    ],
+    [
+     "Le fructose peut former un cycle furanose à 5 sommets.",
+     1,
+     ""
+    ],
+    [
+     "Le ribose de l'ARN est un hexose.",
+     0,
+     "C'est un pentose (aldopentose)."
+    ]
+   ]
+  },
+  {
+   "q": "À propos du glucose :",
+   "p": [
+    [
+     "C'est un aldohexose de formule C₆H₁₂O₆.",
+     1,
+     ""
+    ],
+    [
+     "Sa forme cyclique est un pyranose.",
+     1,
+     ""
+    ],
+    [
+     "Il est l'unité de l'amidon, du glycogène et de la cellulose.",
+     1,
+     ""
+    ],
+    [
+     "Le D-glucose est lévogyre.",
+     0,
+     "Il est dextrogyre ; c'est le D-fructose qui est lévogyre."
+    ],
+    [
+     "Il est absorbé par l'intestin grâce à GLUT5.",
+     0,
+     "Grâce à SGLT1 ; GLUT5 transporte le fructose."
+    ]
+   ]
+  },
+  {
+   "q": "À propos du lactose :",
+   "p": [
+    [
+     "C'est un sucre réducteur.",
+     1,
+     ""
+    ],
+    [
+     "Il contient du galactose.",
+     1,
+     ""
+    ],
+    [
+     "Le lait maternel en contient davantage que le lait de vache.",
+     1,
+     "≈ 70 g/L contre ≈ 50 g/L."
+    ],
+    [
+     "Il est hydrolysé par une α-glucosidase.",
+     0,
+     "Par la lactase, une β-galactosidase."
+    ],
+    [
+     "Dans la galactosémie congénitale, il doit être exclu de l'alimentation.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos des liaisons α et β entre glucoses :",
+   "p": [
+    [
+     "L'amylose est liée en α(1→4).",
+     1,
+     ""
+    ],
+    [
+     "La cellulose est liée en β(1→4).",
+     1,
+     ""
+    ],
+    [
+     "Le saccharose est lié en β(1→4).",
+     0,
+     "Glucose α(1→2)β fructose : la liaison unit les deux carbones anomériques."
+    ],
+    [
+     "Les amylases salivaire et pancréatique coupent les liaisons α(1→4) de l'amidon.",
+     1,
+     ""
+    ],
+    [
+     "La liaison β(1→4) donne une chaîne droite et rigide.",
+     1,
+     "Chaque glucose est retourné par rapport au précédent."
+    ]
+   ]
+  }
+ ],
+ "signalements": [
+  "Aucune erreur factuelle relevée ; texte du cours inchangé. Les sections courtes (classement, oses à connaître, pouvoir réducteur, liaison osidique, diholosides) ont été rattachées à leur voisine sous un titre commun.",
+  "Leçon « La glycémie et le diabète » : le cours cite la metformine et les gliflozines (pharmacologie) ; exact, mais au-delà du programme de biochimie de première année."
+ ]
+}

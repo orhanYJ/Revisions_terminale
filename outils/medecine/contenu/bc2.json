@@ -1,0 +1,1361 @@
+{
+ "id": "bc2",
+ "mat": "bc",
+ "titre": "La membrane plasmique : structure et échanges",
+ "intro": "<p class=\"lead\">La membrane plasmique sépare la cellule de son milieu tout en contrôlant ce qui entre et sort. Sa structure (une bicouche de lipides où flottent des protéines) explique directement ses propriétés de transport, au cœur de la physiologie : rein, nerf, intestin, muscle.</p>",
+ "prerequis": [
+  {
+   "t": "Molécules polaires et apolaires",
+   "x": "Une molécule polaire (eau, sucres) se mélange à l'eau : elle est hydrophile. Une longue chaîne carbonée, apolaire, ne s'y dissout pas : elle est hydrophobe. Les ions, chargés, s'entourent de molécules d'eau.",
+   "site": "pc"
+  },
+  {
+   "t": "Les acides gras",
+   "x": "Un acide gras est une longue chaîne carbonée terminée par une fonction acide. Il est saturé s'il n'a que des liaisons simples C–C, insaturé s'il porte une ou plusieurs doubles liaisons C=C. Les triglycérides et la plupart des phospholipides sont construits sur le glycérol.",
+   "site": "pc"
+  },
+  {
+   "t": "Concentration et diffusion",
+   "x": "La concentration d'un soluté est la quantité dissoute par litre (mol/L ou mmol/L). Spontanément, un soluté diffuse de là où il est le plus concentré vers là où il l'est le moins, jusqu'à égaliser les concentrations.",
+   "site": "pc"
+  },
+  {
+   "t": "L'ATP, monnaie énergétique",
+   "x": "L'ATP fournit l'énergie aux activités de la cellule : son hydrolyse en ADP et phosphate libère de l'énergie. Il est produit surtout par la respiration, dans les mitochondries.",
+   "site": "svt"
+  },
+  {
+   "t": "Le message nerveux",
+   "x": "Au repos, l'intérieur d'un neurone est négatif (≈ −70 mV). Le message nerveux est une suite de potentiels d'action, brèves inversions de ce potentiel. À la jonction neuromusculaire, l'acétylcholine libérée par le neurone déclenche la contraction de la fibre musculaire.",
+   "site": "svt"
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "La composition : les lipides de la membrane",
+   "html": "<p>En masse, une membrane plasmique contient en moyenne <strong>autant de lipides que de protéines</strong>, plus quelques pour cent de glucides. Les proportions varient avec la fonction : la myéline, qui isole les axones, est très riche en lipides (≈ 80 %) ; la membrane interne de la mitochondrie, chargée d'enzymes de la respiration, est très riche en protéines (≈ 75 %). Les lipides étant bien plus petits, on compte tout de même environ <strong>50 lipides pour une protéine</strong>.</p>\n\n<h3>Les lipides : des molécules amphiphiles</h3>\n<div class=\"def\"><b>Définition</b>Une molécule <strong>amphiphile</strong> possède une partie <strong>hydrophile</strong> (la tête polaire, qui aime l'eau) et une partie <strong>hydrophobe</strong> (les queues d'acides gras, qui la fuient). Dans l'eau, ces molécules se rangent spontanément en <strong>bicouche</strong> : les têtes vers l'eau, les queues cachées au centre.</div>\n<ul>\n<li><strong>Phospholipides</strong>, les plus nombreux. Les glycérophospholipides (phosphatidylcholine, phosphatidyléthanolamine, phosphatidylsérine, phosphatidylinositol) sont construits sur le glycérol, qui porte deux acides gras et un phosphate relié à un groupement polaire ; la <strong>sphingomyéline</strong> est construite sur la sphingosine : c'est un sphingolipide, pas un glycérophospholipide.</li>\n<li><strong>Cholestérol</strong>, abondant dans les membranes animales (jusqu'à une molécule par phospholipide). Il s'intercale entre les phospholipides, sa fonction –OH tournée vers les têtes polaires.</li>\n<li><strong>Glycolipides</strong>, porteurs de sucres, uniquement sur le feuillet externe.</li>\n</ul>\n<figure><svg viewBox=\"0 0 340 232\" width=\"340\" role=\"img\" aria-label=\"Schéma de la bicouche lipidique avec cholestérol, protéine transmembranaire et glycocalyx\"><path d=\"M19 69v26M25 69v26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"22\" cy=\"62\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M19 131v-26M25 131v-26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"22\" cy=\"138\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M35 69v26M41 69v26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"38\" cy=\"62\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M35 131v-26M41 131v-26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"38\" cy=\"138\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M51 69v26M57 69v26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"54\" cy=\"62\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M51 131v-26M57 131v-26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"54\" cy=\"138\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M67 69v26M73 69v26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"70\" cy=\"62\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M67 131v-26M73 131v-26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"70\" cy=\"138\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M83 69v26M89 69v26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"86\" cy=\"62\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M83 131v-26M89 131v-26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"86\" cy=\"138\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M99 69v26M105 69v26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"102\" cy=\"62\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M99 131v-26M105 131v-26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"102\" cy=\"138\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M115 69v26M121 69v26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"118\" cy=\"62\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M115 131v-26M121 131v-26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"118\" cy=\"138\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M131 69v26M137 69v26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"134\" cy=\"62\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M131 131v-26M137 131v-26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"134\" cy=\"138\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M211 69v26M217 69v26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"214\" cy=\"62\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M211 131v-26M217 131v-26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"214\" cy=\"138\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M227 69v26M233 69v26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"230\" cy=\"62\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M227 131v-26M233 131v-26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"230\" cy=\"138\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M243 69v26M249 69v26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"246\" cy=\"62\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M243 131v-26M249 131v-26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"246\" cy=\"138\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M259 69v26M265 69v26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"262\" cy=\"62\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M259 131v-26M265 131v-26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"262\" cy=\"138\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M275 69v26M281 69v26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"278\" cy=\"62\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M275 131v-26M281 131v-26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"278\" cy=\"138\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M291 69v26M297 69v26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"294\" cy=\"62\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M291 131v-26M297 131v-26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"294\" cy=\"138\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M307 69v26M313 69v26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"310\" cy=\"62\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M307 131v-26M313 131v-26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"310\" cy=\"138\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M323 69v26M329 69v26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"326\" cy=\"62\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><path d=\"M323 131v-26M329 131v-26\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".55\" fill=\"none\"/><circle cx=\"326\" cy=\"138\" r=\"6\" fill=\"var(--accent)\" opacity=\".8\"/><rect x=\"65\" y=\"72\" width=\"7\" height=\"20\" rx=\"2\" fill=\"var(--or)\"/><rect x=\"241\" y=\"72\" width=\"7\" height=\"20\" rx=\"2\" fill=\"var(--or)\"/><rect x=\"305\" y=\"72\" width=\"7\" height=\"20\" rx=\"2\" fill=\"var(--or)\"/><rect x=\"113\" y=\"108\" width=\"7\" height=\"20\" rx=\"2\" fill=\"var(--or)\"/><rect x=\"156\" y=\"40\" width=\"44\" height=\"120\" rx=\"16\" fill=\"var(--m3)\" opacity=\".75\"/><path d=\"M178 40v-14l-8 -9M178 26l8 -9\" stroke=\"var(--m2)\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"170\" cy=\"16\" r=\"3.2\" fill=\"var(--m2)\"/><circle cx=\"186\" cy=\"16\" r=\"3.2\" fill=\"var(--m2)\"/><circle cx=\"178\" cy=\"26\" r=\"3.2\" fill=\"var(--m2)\"/><path d=\"M94 56v-14l-8 -9M94 42l8 -9\" stroke=\"var(--m2)\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"86\" cy=\"32\" r=\"3.2\" fill=\"var(--m2)\"/><circle cx=\"102\" cy=\"32\" r=\"3.2\" fill=\"var(--m2)\"/><circle cx=\"94\" cy=\"42\" r=\"3.2\" fill=\"var(--m2)\"/><path d=\"M270 56v-14l-8 -9M270 42l8 -9\" stroke=\"var(--m2)\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"262\" cy=\"32\" r=\"3.2\" fill=\"var(--m2)\"/><circle cx=\"278\" cy=\"32\" r=\"3.2\" fill=\"var(--m2)\"/><circle cx=\"270\" cy=\"42\" r=\"3.2\" fill=\"var(--m2)\"/><g font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"4\" y=\"12\">milieu extracellulaire</text><text x=\"4\" y=\"166\">cytosol</text><text x=\"214\" y=\"12\" fill=\"var(--m2)\">glycocalyx</text><text x=\"12\" y=\"200\" fill=\"var(--doux)\">cœur hydrophobe</text><text x=\"150\" y=\"214\" fill=\"var(--m3)\">protéine intrinsèque</text><text x=\"262\" y=\"200\" fill=\"var(--or)\">cholestérol</text></g><g stroke=\"currentColor\" stroke-width=\"1\" opacity=\".5\" fill=\"none\"><path d=\"M52 188V100\"/><path d=\"M178 200V162\"/><path d=\"M296 188l10 -96\"/></g></svg><figcaption>Têtes polaires (ronds) vers l’eau, queues hydrophobes au centre ; sucres uniquement à l’extérieur.</figcaption></figure>",
+   "retenir": [
+    "En masse, une membrane contient autant de lipides que de protéines (plus quelques % de glucides), mais environ 50 lipides pour une protéine, les lipides étant bien plus petits.",
+    "Les proportions varient avec la fonction : myéline ≈ 80 % de lipides, membrane interne de la mitochondrie ≈ 75 % de protéines.",
+    "Les lipides membranaires sont amphiphiles (tête polaire hydrophile, queues hydrophobes) : dans l'eau, ils forment spontanément une bicouche.",
+    "Les glycérophospholipides (phosphatidylcholine, -éthanolamine, -sérine, -inositol) sont construits sur le glycérol ; la sphingomyéline, construite sur la sphingosine, est un sphingolipide.",
+    "Le cholestérol (jusqu'à une molécule par phospholipide) s'intercale entre les phospholipides, –OH vers les têtes ; les glycolipides sont uniquement sur le feuillet externe."
+   ],
+   "cartes": [
+    {
+     "q": "Proportion de lipides et de protéines dans une membrane plasmique ?",
+     "r": "En masse, à peu près autant ; en nombre, environ 50 lipides pour une protéine."
+    },
+    {
+     "q": "Pourquoi compte-t-on environ 50 lipides pour une protéine, alors que la masse est partagée à moitié ?",
+     "r": "Les lipides sont bien plus petits que les protéines."
+    },
+    {
+     "q": "Quelle membrane est très riche en lipides, laquelle très riche en protéines ?",
+     "r": "La myéline (≈ 80 % de lipides) ; la membrane interne de la mitochondrie (≈ 75 % de protéines)."
+    },
+    {
+     "q": "Qu'est-ce qu'une molécule amphiphile ?",
+     "r": "Une molécule qui a une partie hydrophile (tête polaire) et une partie hydrophobe (queues d'acides gras)."
+    },
+    {
+     "q": "Pourquoi les lipides membranaires forment-ils une bicouche dans l'eau ?",
+     "r": "Ils sont amphiphiles : les têtes polaires se tournent vers l'eau, les queues hydrophobes se cachent au centre."
+    },
+    {
+     "q": "Citez les quatre principaux glycérophospholipides.",
+     "r": "Phosphatidylcholine, phosphatidyléthanolamine, phosphatidylsérine, phosphatidylinositol."
+    },
+    {
+     "q": "Comment est construit un glycérophospholipide ?",
+     "r": "Sur le glycérol, qui porte deux acides gras et un phosphate relié à un groupement polaire."
+    },
+    {
+     "q": "La sphingomyéline est-elle un glycérophospholipide ?",
+     "r": "Non : construite sur la sphingosine, c'est un sphingolipide."
+    },
+    {
+     "q": "Comment le cholestérol est-il placé dans la bicouche ?",
+     "r": "Intercalé entre les phospholipides, sa fonction –OH tournée vers les têtes polaires."
+    },
+    {
+     "q": "Où sont situés les glycolipides de la membrane plasmique ?",
+     "r": "Uniquement sur le feuillet externe."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos des lipides membranaires :",
+     "p": [
+      [
+       "Les phospholipides sont les lipides les plus nombreux de la membrane.",
+       1,
+       ""
+      ],
+      [
+       "La phosphatidylsérine est construite sur le glycérol.",
+       1,
+       "C'est un glycérophospholipide."
+      ],
+      [
+       "La sphingomyéline est construite sur le glycérol.",
+       0,
+       "Elle est construite sur la sphingosine : c'est un sphingolipide."
+      ],
+      [
+       "Le cholestérol peut atteindre une molécule par phospholipide dans les membranes animales.",
+       1,
+       ""
+      ],
+      [
+       "La fonction –OH du cholestérol est enfouie au centre de la bicouche.",
+       0,
+       "Elle est tournée vers les têtes polaires."
+      ]
+     ]
+    },
+    {
+     "q": "À propos de la composition de la membrane plasmique :",
+     "p": [
+      [
+       "En masse, elle contient en moyenne autant de lipides que de protéines.",
+       1,
+       ""
+      ],
+      [
+       "La myéline est l'une des membranes les plus riches en protéines.",
+       0,
+       "Elle est très riche en lipides (≈ 80 %), ce qui lui permet d'isoler les axones."
+      ],
+      [
+       "La membrane interne de la mitochondrie contient environ 75 % de protéines.",
+       1,
+       ""
+      ],
+      [
+       "Dans l'eau, les queues d'acides gras des phospholipides se tournent vers le milieu aqueux.",
+       0,
+       "Elles sont hydrophobes et se cachent au centre de la bicouche."
+      ],
+      [
+       "Les glycolipides sont répartis à parts égales entre les deux feuillets.",
+       0,
+       "Ils sont uniquement sur le feuillet externe."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Asymétrie, protéines et glycocalyx",
+   "html": "<h3>Une membrane asymétrique</h3>\n<p>Les deux feuillets n'ont pas la même composition. Le feuillet <strong>externe</strong> est riche en phosphatidylcholine, sphingomyéline et glycolipides ; le feuillet <strong>interne</strong> (cytosolique) en phosphatidyléthanolamine, <strong>phosphatidylsérine</strong> et phosphatidylinositol. Cette asymétrie est entretenue par des enzymes, les <strong>flippases</strong>, qui consomment de l'ATP pour ramener certains lipides du côté cytosolique.</p>\n<div class=\"cle\"><b>Idée et exemple</b>L'asymétrie porte une information. Quand une cellule entre en <strong>apoptose</strong> (mort cellulaire programmée), la phosphatidylsérine passe sur le feuillet externe : c'est un signal « mange-moi » reconnu par les macrophages, qui éliminent la cellule sans inflammation.</div>\n\n<h3>Les protéines membranaires</h3>\n<div class=\"defile\"><table>\n<tr><th>Type</th><th>Liaison à la membrane</th><th>Exemple</th></tr>\n<tr><td><b>Intrinsèques</b> (transmembranaires)</td><td>traversent la bicouche, souvent par une ou plusieurs <strong>hélices α</strong> d'environ 20 acides aminés hydrophobes ; il faut un <strong>détergent</strong> pour les extraire</td><td>les récepteurs couplés aux protéines G traversent <strong>7 fois</strong> la membrane ; la pompe Na<sup>+</sup>/K<sup>+</sup></td></tr>\n<tr><td><b>Extrinsèques</b> (périphériques)</td><td>accrochées par des liaisons faibles aux têtes polaires ou à d'autres protéines ; détachées par un changement de pH ou de concentration en sels</td><td>la spectrine, sous la membrane de l'hématie</td></tr>\n<tr><td><b>Ancrées à un lipide</b></td><td>fixées de façon covalente à un lipide inséré dans un feuillet</td><td>les protéines à ancre <strong>GPI</strong>, sur la face externe</td></tr>\n</table></div>\n<p>Leurs rôles : transporter, recevoir des signaux (récepteurs), catalyser (enzymes), faire adhérer les cellules entre elles, ancrer le cytosquelette.</p>\n\n<h3>Le glycocalyx</h3>\n<p>Les chaînes de sucres portées par les glycolipides et les glycoprotéines forment, <strong>sur la face externe uniquement</strong>, un revêtement appelé <strong>glycocalyx</strong>. Il sert à la reconnaissance entre cellules. Exemple : les <strong>groupes sanguins ABO</strong> sont définis par de petites chaînes de sucres à la surface des hématies.</p>\n<div class=\"cle\"><b>Idée et exemple : les sélectines</b>Les <strong>sélectines</strong> sont des protéines qui reconnaissent des sucres précis. Lors d'une inflammation, les cellules endothéliales des petites veines exposent des sélectines qui accrochent au passage les sucres du glycocalyx des leucocytes : ces liaisons faibles, sans cesse défaites et refaites, font <strong>rouler</strong> le leucocyte le long de la paroi. Des <strong>intégrines</strong> l'arrêtent ensuite fermement avant qu'il ne traverse la paroi vers le foyer infectieux. Dans les <strong>déficits d'adhésion leucocytaire</strong>, maladies génétiques rares, cette cascade est interrompue : infections bactériennes graves et répétées, sans pus.</div>",
+   "retenir": [
+    "Feuillet externe riche en phosphatidylcholine, sphingomyéline et glycolipides ; feuillet interne en phosphatidyléthanolamine, phosphatidylsérine et phosphatidylinositol ; des flippases à ATP entretiennent l'asymétrie.",
+    "En apoptose, la phosphatidylsérine passe sur le feuillet externe : signal « mange-moi » pour les macrophages, sans inflammation.",
+    "Protéines intrinsèques (hélices α d'≈ 20 acides aminés hydrophobes, extraites par un détergent), extrinsèques (liaisons faibles, détachées par le pH ou les sels) et ancrées à un lipide (ancre GPI, face externe).",
+    "Le glycocalyx, formé par les sucres des glycolipides et glycoprotéines, est uniquement sur la face externe et sert à la reconnaissance (groupes ABO).",
+    "Les sélectines font rouler le leucocyte, les intégrines l'arrêtent : leur défaut (déficit d'adhésion leucocytaire) donne des infections bactériennes graves sans pus."
+   ],
+   "cartes": [
+    {
+     "q": "Quels phospholipides dominent dans le feuillet externe ?",
+     "r": "La phosphatidylcholine et la sphingomyéline (avec les glycolipides)."
+    },
+    {
+     "q": "Quels phospholipides dominent dans le feuillet interne (cytosolique) ?",
+     "r": "La phosphatidyléthanolamine, la phosphatidylsérine et le phosphatidylinositol."
+    },
+    {
+     "q": "Qui entretient l'asymétrie des deux feuillets ?",
+     "r": "Les flippases, qui consomment de l'ATP pour ramener certains lipides du côté cytosolique."
+    },
+    {
+     "q": "Quel signal membranaire envoie une cellule en apoptose ?",
+     "r": "La phosphatidylsérine passe sur le feuillet externe : signal « mange-moi » reconnu par les macrophages."
+    },
+    {
+     "q": "Comment une protéine intrinsèque traverse-t-elle la bicouche ?",
+     "r": "Souvent par une ou plusieurs hélices α d'environ 20 acides aminés hydrophobes."
+    },
+    {
+     "q": "Intrinsèque ou extrinsèque : quelle protéine exige un détergent pour être extraite ?",
+     "r": "L'intrinsèque ; l'extrinsèque se détache par un changement de pH ou de concentration en sels."
+    },
+    {
+     "q": "Donnez un exemple de protéine extrinsèque.",
+     "r": "La spectrine, sous la membrane de l'hématie."
+    },
+    {
+     "q": "Qu'est-ce qu'une protéine à ancre GPI ?",
+     "r": "Une protéine fixée de façon covalente à un lipide inséré dans le feuillet externe."
+    },
+    {
+     "q": "Qu'est-ce que le glycocalyx ?",
+     "r": "Le revêtement formé par les sucres des glycolipides et des glycoprotéines, sur la face externe uniquement."
+    },
+    {
+     "q": "Qu'est-ce qui définit les groupes sanguins ABO ?",
+     "r": "De petites chaînes de sucres à la surface des hématies (glycocalyx)."
+    },
+    {
+     "q": "Rôles des sélectines et des intégrines dans la sortie d'un leucocyte ?",
+     "r": "Les sélectines le font rouler le long de la paroi (liaisons faibles) ; les intégrines l'arrêtent fermement."
+    },
+    {
+     "q": "Quelle est la conséquence d'un déficit d'adhésion leucocytaire ?",
+     "r": "Des infections bactériennes graves et répétées, sans pus : la cascade d'adhésion est interrompue."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos de l'asymétrie membranaire :",
+     "p": [
+      [
+       "Dans une cellule saine, la phosphatidylsérine est surtout dans le feuillet externe.",
+       0,
+       "Elle est surtout dans le feuillet interne ; elle ne passe à l'extérieur qu'en apoptose."
+      ],
+      [
+       "Les flippases consomment de l'ATP pour ramener certains lipides du côté cytosolique.",
+       1,
+       ""
+      ],
+      [
+       "Le passage de la phosphatidylsérine sur le feuillet externe est reconnu par les macrophages.",
+       1,
+       ""
+      ],
+      [
+       "L'élimination d'une cellule en apoptose déclenche une forte inflammation.",
+       0,
+       "Elle se fait sans inflammation."
+      ],
+      [
+       "La sphingomyéline est surtout dans le feuillet externe.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos des protéines membranaires :",
+     "p": [
+      [
+       "Une protéine intrinsèque se détache par un simple changement de concentration en sels.",
+       0,
+       "Il faut un détergent ; le changement de pH ou de sels détache les protéines extrinsèques."
+      ],
+      [
+       "La spectrine est une protéine extrinsèque.",
+       1,
+       ""
+      ],
+      [
+       "Les protéines à ancre GPI sont situées sur la face externe.",
+       1,
+       ""
+      ],
+      [
+       "La pompe Na⁺/K⁺ est une protéine intrinsèque.",
+       1,
+       ""
+      ],
+      [
+       "Une hélice transmembranaire est faite d'environ 20 acides aminés hydrophiles.",
+       0,
+       "D'acides aminés hydrophobes, au contact du cœur de la bicouche."
+      ]
+     ]
+    },
+    {
+     "q": "Lors d'une inflammation, des leucocytes quittent le sang vers un foyer infectieux :",
+     "p": [
+      [
+       "Les sélectines des cellules endothéliales reconnaissent des sucres du glycocalyx des leucocytes.",
+       1,
+       ""
+      ],
+      [
+       "Les liaisons entre sélectines et sucres sont des liaisons stables qui immobilisent le leucocyte.",
+       0,
+       "Ce sont des liaisons faibles, sans cesse défaites et refaites : le leucocyte roule."
+      ],
+      [
+       "Les sélectines arrêtent fermement le leucocyte avant qu'il traverse la paroi.",
+       0,
+       "Ce sont les intégrines qui l'arrêtent fermement."
+      ],
+      [
+       "Le glycocalyx du leucocyte est tourné vers son cytosol.",
+       0,
+       "Il est sur la face externe uniquement."
+      ],
+      [
+       "Un déficit d'adhésion leucocytaire donne des infections virales bénignes.",
+       0,
+       "Il donne des infections bactériennes graves et répétées, sans pus."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Une mosaïque fluide",
+   "html": "<div class=\"def\"><b>Définition</b>Le <strong>modèle de la mosaïque fluide</strong> (Singer et Nicolson, 1972) décrit la membrane comme une bicouche lipidique fluide dans laquelle les protéines sont insérées et peuvent se déplacer latéralement.</div>\n<p>Les phospholipides bougent sans cesse : <strong>diffusion latérale</strong> dans leur feuillet (rapide), <strong>rotation</strong> sur eux-mêmes, agitation des queues. En revanche, le passage d'un feuillet à l'autre (<strong>bascule</strong> ou <em>flip-flop</em>) est <strong>très rare</strong> spontanément : la tête polaire devrait traverser le cœur hydrophobe. C'est pourquoi il faut des flippases.</p>\n<div class=\"cle\"><b>Idée et exemple</b>Les protéines aussi se déplacent dans le plan de la membrane. <strong>Expérience de Frye et Edidin (1970)</strong> : on fusionne une cellule humaine et une cellule de souris, dont les protéines membranaires sont marquées par deux fluorochromes différents. À 37 °C, les deux couleurs sont mélangées sur toute la surface en environ 40 minutes ; à basse température, elles restent séparées.</div>\n<h3>Ce qui règle la fluidité</h3>\n<div class=\"defile\"><table>\n<tr><th>Augmente la fluidité</th><th>Diminue la fluidité</th></tr>\n<tr><td>acides gras <strong>insaturés</strong> (leurs doubles liaisons cis créent des coudes qui empêchent les queues de s'empiler)</td><td>acides gras <strong>saturés</strong>, rectilignes, qui s'empilent serré</td></tr>\n<tr><td>chaînes <strong>courtes</strong></td><td>chaînes <strong>longues</strong></td></tr>\n<tr><td>température <strong>élevée</strong></td><td>température <strong>basse</strong></td></tr>\n</table></div>\n<p>Le <strong>cholestérol joue le rôle de tampon</strong> : à température élevée, il rigidifie la membrane ; à basse température, il empêche les queues de se figer en cristaux.</p>\n<h3>Les radeaux lipidiques</h3>\n<p>La bicouche n'est pas homogène. Le cholestérol et les sphingolipides, dont les longues chaînes saturées s'empilent bien, se regroupent dans le feuillet externe en <strong>microdomaines</strong> plus épais et moins fluides : les <strong>radeaux lipidiques</strong>. Ils concentrent certaines protéines (à ancre GPI, récepteurs de signalisation) et serviraient de plates-formes de signalisation ; leur taille (≈ 10 à 200 nm) et leur durée de vie, très brève, restent discutées.</p>",
+   "retenir": [
+    "Mosaïque fluide (Singer et Nicolson, 1972) : une bicouche lipidique fluide où les protéines se déplacent latéralement.",
+    "Les phospholipides diffusent vite dans leur feuillet et tournent sur eux-mêmes ; la bascule d'un feuillet à l'autre (flip-flop) est très rare spontanément, d'où les flippases.",
+    "Frye et Edidin (1970) : après fusion d'une cellule humaine et d'une cellule de souris, les protéines marquées se mélangent en ≈ 40 min à 37 °C, pas à basse température.",
+    "La fluidité augmente avec les acides gras insaturés, les chaînes courtes et la température ; le cholestérol joue le rôle de tampon.",
+    "Les radeaux lipidiques (cholestérol et sphingolipides, ≈ 10 à 200 nm) sont des microdomaines du feuillet externe plus épais et moins fluides."
+   ],
+   "cartes": [
+    {
+     "q": "Que décrit le modèle de la mosaïque fluide ?",
+     "r": "Une bicouche lipidique fluide où les protéines insérées se déplacent latéralement (Singer et Nicolson, 1972)."
+    },
+    {
+     "q": "Quels mouvements un phospholipide fait-il facilement ?",
+     "r": "La diffusion latérale dans son feuillet (rapide), la rotation sur lui-même, l'agitation de ses queues."
+    },
+    {
+     "q": "Pourquoi la bascule spontanée (flip-flop) d'un phospholipide est-elle très rare ?",
+     "r": "Sa tête polaire devrait traverser le cœur hydrophobe de la bicouche."
+    },
+    {
+     "q": "Que montre l'expérience de Frye et Edidin (1970) ?",
+     "r": "Que les protéines membranaires se déplacent dans le plan de la membrane."
+    },
+    {
+     "q": "Dans l'expérience de Frye et Edidin, en combien de temps les marquages se mélangent-ils ?",
+     "r": "En environ 40 minutes à 37 °C ; à basse température, ils restent séparés."
+    },
+    {
+     "q": "Pourquoi les acides gras insaturés augmentent-ils la fluidité ?",
+     "r": "Leurs doubles liaisons cis créent des coudes qui empêchent les queues de s'empiler."
+    },
+    {
+     "q": "Citez trois facteurs qui augmentent la fluidité membranaire.",
+     "r": "Acides gras insaturés, chaînes courtes, température élevée."
+    },
+    {
+     "q": "En quoi le cholestérol est-il un tampon de fluidité ?",
+     "r": "À température élevée, il rigidifie la membrane ; à basse température, il empêche les queues de se figer en cristaux."
+    },
+    {
+     "q": "Que sont les radeaux lipidiques ?",
+     "r": "Des microdomaines du feuillet externe, riches en cholestérol et sphingolipides, plus épais et moins fluides."
+    },
+    {
+     "q": "Quelles protéines se concentrent dans les radeaux lipidiques ?",
+     "r": "Certaines protéines à ancre GPI et des récepteurs de signalisation."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos de la fluidité membranaire :",
+     "p": [
+      [
+       "Des chaînes d'acides gras longues diminuent la fluidité.",
+       1,
+       ""
+      ],
+      [
+       "Des chaînes d'acides gras courtes augmentent la fluidité.",
+       1,
+       ""
+      ],
+      [
+       "À température élevée, le cholestérol rigidifie la membrane.",
+       1,
+       ""
+      ],
+      [
+       "La diffusion latérale d'un phospholipide dans son feuillet est rapide.",
+       1,
+       ""
+      ],
+      [
+       "Les acides gras saturés, coudés, empêchent les queues de s'empiler.",
+       0,
+       "Les saturés sont rectilignes et s'empilent serré ; ce sont les insaturés (doubles liaisons cis) qui sont coudés."
+      ]
+     ]
+    },
+    {
+     "q": "À propos du modèle de la mosaïque fluide et des radeaux lipidiques :",
+     "p": [
+      [
+       "Le modèle a été proposé par Frye et Edidin en 1970.",
+       0,
+       "Par Singer et Nicolson en 1972 ; Frye et Edidin ont montré en 1970 que les protéines diffusent."
+      ],
+      [
+       "Dans l'expérience de Frye et Edidin, les marquages restent séparés à 37 °C.",
+       0,
+       "Ils se mélangent en ≈ 40 min à 37 °C ; ils restent séparés à basse température."
+      ],
+      [
+       "Les radeaux lipidiques sont enrichis en cholestérol et en sphingolipides.",
+       1,
+       ""
+      ],
+      [
+       "Les radeaux lipidiques se trouvent surtout dans le feuillet cytosolique.",
+       0,
+       "Ils se forment dans le feuillet externe."
+      ],
+      [
+       "La taille et la durée de vie des radeaux lipidiques restent discutées.",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Traverser la bicouche : diffusion et canaux",
+   "html": "<h3>Ce qui traverse la bicouche seule</h3>\n<p>Le cœur hydrophobe de la bicouche filtre les molécules selon leur taille et leur polarité :</p>\n<ul>\n<li><strong>passent facilement</strong> : les petites molécules apolaires (O<sub>2</sub>, CO<sub>2</sub>, N<sub>2</sub>) et les molécules liposolubles (hormones stéroïdes) ;</li>\n<li><strong>passent lentement</strong> : les petites molécules polaires non chargées (eau, urée, éthanol) ;</li>\n<li><strong>ne passent pas</strong> : les <strong>ions</strong> (Na<sup>+</sup>, K<sup>+</sup>, Cl<sup>−</sup>, Ca<sup>2+</sup>), même minuscules, et les grosses molécules polaires (glucose, acides aminés).</li>\n</ul>\n<p>Pour une molécule qui traverse seule, la vitesse dépend surtout de sa <strong>liposolubilité</strong> et de sa taille. Tout ce qui ne passe pas a besoin d'une <strong>protéine de transport</strong>.</p>\n<h3>Le transport passif : dans le sens du gradient</h3>\n<p>Le soluté va de la zone où il est le plus concentré vers celle où il l'est moins, <strong>sans dépense d'énergie</strong>. Pour un ion, il faut tenir compte de la concentration <em>et</em> de la charge électrique de part et d'autre : on parle de <strong>gradient électrochimique</strong> (§ 5).</p>\n<ul>\n<li><strong>Diffusion simple</strong> : à travers la bicouche, sans protéine. Le flux est proportionnel au gradient : il n'y a <strong>pas de saturation</strong>. Selon la <strong>loi de Fick</strong>, il est proportionnel à la surface d'échange et à la différence de concentration, et inversement proportionnel à l'épaisseur à traverser : les poumons échangent les gaz sur 70 à 100 m² à travers 0,5 µm, et une fibrose, qui épaissit cette barrière, gêne les échanges.</li>\n<li><strong>Diffusion facilitée</strong> : grâce à une protéine, de deux sortes.\n <ul>\n <li>Les <strong>canaux</strong> forment un pore aqueux sélectif. Ils sont très rapides (jusqu'à des millions d'ions par seconde) et souvent commandés : ouverts par un changement de voltage ou par la fixation d'une molécule. Les <strong>aquaporines</strong> sont des canaux à eau, très nombreux dans le rein.</li>\n <li>Les <strong>transporteurs</strong> fixent le soluté puis changent de forme pour le libérer de l'autre côté. Ils sont spécifiques, plus lents et <strong>saturables</strong> : quand tous sont occupés, le flux plafonne (comme une enzyme). Exemple : les <strong>GLUT</strong>, transporteurs du glucose ; GLUT4, dans le muscle et le tissu adipeux, n'est placé dans la membrane qu'en présence d'insuline. Un transporteur d'un seul soluté est un <strong>uniport</strong>.</li>\n </ul></li>\n</ul>\n<figure><svg viewBox=\"0 0 320 200\" width=\"320\" role=\"img\" aria-label=\"Flux en fonction de la concentration : droite pour la diffusion simple, courbe qui plafonne pour un transporteur\">\n<g stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"><path d=\"M40 170V20M40 170h260\"/></g>\n<path d=\"M40 170L230 30\" stroke=\"var(--m2)\" stroke-width=\"2.5\" fill=\"none\"/>\n<path d=\"M40 170C70 100 110 72 160 62S260 52 295 50\" stroke=\"var(--accent)\" stroke-width=\"2.5\" fill=\"none\"/>\n<path d=\"M40 46h258\" stroke=\"var(--accent)\" stroke-dasharray=\"5 4\" fill=\"none\"/>\n<g font-family=\"system-ui,sans-serif\" font-size=\"12\" fill=\"currentColor\">\n<text x=\"10\" y=\"18\">flux</text><text x=\"300\" y=\"190\" text-anchor=\"end\">concentration du soluté</text>\n<text x=\"175\" y=\"110\" fill=\"var(--m2)\">diffusion simple</text>\n<text x=\"215\" y=\"76\" fill=\"var(--accent)\">transporteur</text>\n<text x=\"44\" y=\"40\" fill=\"var(--accent)\">flux maximal (saturation)</text></g>\n</svg><figcaption>Un transporteur sature, la diffusion simple non.</figcaption></figure>\n<h3>Les canaux ioniques</h3>\n<p>Un canal est <strong>sélectif</strong> : son filtre, tapissé d'atomes placés pour un type d'ion, laisse passer le K<sup>+</sup> des milliers de fois mieux que le Na<sup>+</sup>, pourtant plus petit. On les classe selon ce qui les ouvre.</p>\n<div class=\"defile\"><table>\n<tr><th>Canal</th><th>Ce qui l'ouvre</th><th>Exemples</th></tr>\n<tr><td><b>De fuite</b></td><td>presque toujours ouvert</td><td>canaux K<sup>+</sup> du potentiel de repos (§ 5)</td></tr>\n<tr><td><b>Voltage-dépendant</b></td><td>une variation du potentiel de membrane</td><td>canaux Na<sup>+</sup> du potentiel d'action ; canaux Ca<sup>2+</sup> du cœur et des artères, cibles des inhibiteurs calciques (hypertension)</td></tr>\n<tr><td><b>Ligand-dépendant</b></td><td>la fixation d'une molécule (neurotransmetteur)</td><td>récepteur nicotinique de l'acétylcholine ; récepteur GABA<sub>A</sub>, canal à Cl<sup>−</sup></td></tr>\n<tr><td><b>Mécanosensible</b></td><td>une déformation de la membrane</td><td>cellules ciliées de l'oreille interne, toucher</td></tr>\n</table></div>\n<div class=\"cle\"><b>Idée et exemple : le récepteur nicotinique</b>À la jonction neuromusculaire, le nerf libère de l'<strong>acétylcholine</strong>, qui se fixe sur le <strong>récepteur nicotinique</strong> du muscle : un canal de 5 sous-unités, ouvert par la fixation de 2 acétylcholines. Le Na<sup>+</sup> entre, la fibre se dépolarise et se contracte. Les <strong>curares</strong> bloquent ce récepteur : ils relâchent les muscles pendant une anesthésie (le patient est alors ventilé). Dans la <strong>myasthénie</strong>, maladie auto-immune, des anticorps contre ce récepteur donnent une faiblesse musculaire aggravée par l'effort (paupières qui tombent, vision double).</div>\n<div class=\"cle\"><b>Idée et exemple : bloquer les canaux sodium</b>Les canaux Na<sup>+</sup> voltage-dépendants s'ouvrent à la dépolarisation, déclenchent le potentiel d'action, puis se ferment d'eux-mêmes (<strong>inactivation</strong>) en une milliseconde environ. Les <strong>anesthésiques locaux</strong> (lidocaïne) les bloquent : le message de la douleur ne remonte plus le nerf.</div>",
+   "retenir": [
+    "Sans protéine, passent facilement les petites molécules apolaires (O₂, CO₂, N₂) et liposolubles (stéroïdes), lentement les petites molécules polaires non chargées (eau, urée, éthanol) ; les ions et les grosses molécules polaires (glucose, acides aminés) ne passent pas.",
+    "Le transport passif suit le gradient, sans dépense d'énergie ; la diffusion simple n'est pas saturable et suit la loi de Fick (flux proportionnel à la surface et à la différence de concentration, inversement proportionnel à l'épaisseur).",
+    "Diffusion facilitée : canaux (pore aqueux sélectif, très rapide, souvent commandé ; aquaporines) et transporteurs (spécifiques, plus lents, saturables ; GLUT, GLUT4 placé sous l'effet de l'insuline).",
+    "Canaux de fuite, voltage-dépendants (Na⁺ du potentiel d'action, Ca²⁺ cibles des inhibiteurs calciques), ligand-dépendants (récepteur nicotinique, GABA-A à Cl⁻) et mécanosensibles.",
+    "Les curares et les auto-anticorps de la myasthénie visent le récepteur nicotinique ; la lidocaïne bloque les canaux Na⁺ voltage-dépendants."
+   ],
+   "cartes": [
+    {
+     "q": "Quelles molécules traversent facilement une bicouche lipidique sans protéine ?",
+     "r": "Les petites molécules apolaires (O₂, CO₂, N₂) et les molécules liposolubles (hormones stéroïdes)."
+    },
+    {
+     "q": "Pourquoi les ions, même minuscules, ne traversent-ils pas la bicouche seule ?",
+     "r": "Le cœur hydrophobe arrête les particules chargées : il leur faut une protéine de transport."
+    },
+    {
+     "q": "Qu'énonce la loi de Fick ?",
+     "r": "Le flux de diffusion est proportionnel à la surface et à la différence de concentration, inversement proportionnel à l'épaisseur."
+    },
+    {
+     "q": "Pourquoi une fibrose pulmonaire gêne-t-elle les échanges gazeux ?",
+     "r": "Elle épaissit la barrière (≈ 0,5 µm normalement) : d'après la loi de Fick, le flux diminue."
+    },
+    {
+     "q": "Diffusion simple ou transporteur : lequel est saturable ?",
+     "r": "Le transporteur : quand tous sont occupés, le flux plafonne ; la diffusion simple ne sature pas."
+    },
+    {
+     "q": "Pourquoi un canal est-il bien plus rapide qu'un transporteur ?",
+     "r": "Il forme un pore (jusqu'à des millions d'ions par seconde), alors que le transporteur fixe le soluté et change de forme."
+    },
+    {
+     "q": "Que sont les aquaporines ?",
+     "r": "Des canaux à eau, très nombreux dans le rein."
+    },
+    {
+     "q": "Quand GLUT4 est-il placé dans la membrane ?",
+     "r": "En présence d'insuline, dans le muscle et le tissu adipeux."
+    },
+    {
+     "q": "Classez les canaux ioniques selon ce qui les ouvre.",
+     "r": "De fuite (presque toujours ouverts), voltage-dépendants, ligand-dépendants, mécanosensibles."
+    },
+    {
+     "q": "Comment agissent les curares ?",
+     "r": "Ils bloquent le récepteur nicotinique de la jonction neuromusculaire : les muscles se relâchent (le patient anesthésié est ventilé)."
+    },
+    {
+     "q": "Quelle est la cause de la myasthénie ?",
+     "r": "Des auto-anticorps contre le récepteur nicotinique : faiblesse musculaire aggravée par l'effort."
+    },
+    {
+     "q": "Comment agissent les anesthésiques locaux comme la lidocaïne ?",
+     "r": "Ils bloquent les canaux Na⁺ voltage-dépendants : le message de la douleur ne remonte plus le nerf."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos du passage des molécules à travers une bicouche lipidique pure :",
+     "p": [
+      [
+       "Le CO₂ a besoin d'un canal pour la traverser.",
+       0,
+       "Petite molécule apolaire, il la traverse facilement seul."
+      ],
+      [
+       "Les hormones stéroïdes, liposolubles, la traversent facilement.",
+       1,
+       ""
+      ],
+      [
+       "Le glucose la traverse par diffusion simple.",
+       0,
+       "Grosse molécule polaire, il ne passe pas seul : il lui faut un transporteur (GLUT)."
+      ],
+      [
+       "L'urée la traverse lentement.",
+       1,
+       ""
+      ],
+      [
+       "Le Ca²⁺, très petit, la traverse plus vite que l'eau.",
+       0,
+       "Les ions ne traversent pas la bicouche seule, même minuscules."
+      ]
+     ]
+    },
+    {
+     "q": "À propos de la diffusion facilitée :",
+     "p": [
+      [
+       "Elle consomme de l'ATP.",
+       0,
+       "Elle est passive : elle suit le gradient, sans dépense d'énergie."
+      ],
+      [
+       "Un transporteur est saturable, comme une enzyme.",
+       1,
+       ""
+      ],
+      [
+       "Un canal forme un pore aqueux sélectif.",
+       1,
+       ""
+      ],
+      [
+       "Un uniport transporte deux solutés à la fois.",
+       0,
+       "Un uniport transporte un seul soluté."
+      ],
+      [
+       "Un canal K⁺ laisse mieux passer le Na⁺ que le K⁺, car le Na⁺ est plus petit.",
+       0,
+       "Son filtre laisse passer le K⁺ des milliers de fois mieux que le Na⁺, pourtant plus petit."
+      ]
+     ]
+    },
+    {
+     "q": "À propos des canaux ioniques :",
+     "p": [
+      [
+       "Le récepteur nicotinique est un canal de 5 sous-unités, ouvert par la fixation de 2 acétylcholines.",
+       1,
+       ""
+      ],
+      [
+       "Dans la myasthénie, la faiblesse musculaire diminue à l'effort.",
+       0,
+       "Elle s'aggrave à l'effort."
+      ],
+      [
+       "Les inhibiteurs calciques, prescrits dans l'hypertension, visent des canaux Ca²⁺ voltage-dépendants.",
+       1,
+       ""
+      ],
+      [
+       "Les canaux Na⁺ voltage-dépendants se ferment d'eux-mêmes en une milliseconde environ.",
+       1,
+       "C'est l'inactivation."
+      ],
+      [
+       "Les cellules ciliées de l'oreille interne utilisent des canaux mécanosensibles.",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Le gradient électrochimique et le potentiel de membrane",
+   "html": "<p>La face cytosolique de la membrane est négative par rapport à l'extérieur : c'est le <strong>potentiel de membrane</strong>. Un ion subit donc deux forces : la <strong>force chimique</strong>, vers le côté où il est le moins concentré, et la <strong>force électrique</strong>, qui attire les cations vers la face négative.</p>\n<div class=\"def\"><b>Définition</b>Le <strong>potentiel d'équilibre</strong> d'un ion (E<sub>ion</sub>) est le potentiel de membrane pour lequel la force électrique compense exactement la force chimique : le flux net de cet ion est nul, même si ses canaux sont ouverts. Il se calcule par l'<strong>équation de Nernst</strong>.</div>\n<p>Ordre de grandeur à retenir : à 37 °C, pour un ion à une charge, chaque <strong>facteur 10</strong> entre les concentrations vaut environ <strong>60 mV</strong> (30 mV pour Ca<sup>2+</sup>, à deux charges). Le K<sup>+</sup> est ≈ 30 fois plus concentré dedans (log 30 ≈ 1,5) : E<sub>K</sub> ≈ −1,5 × 60 ≈ <strong>−90 mV</strong>, négatif car seule une face interne négative retient le K<sup>+</sup>. Le Na<sup>+</sup>, ≈ 10 fois plus concentré dehors : E<sub>Na</sub> ≈ <strong>+60 mV</strong>. Le Ca<sup>2+</sup>, ≈ 10 000 fois plus concentré dehors : E<sub>Ca</sub> ≈ +120 mV.</p>\n<p>Au repos, la membrane est surtout perméable au K<sup>+</sup>, par les canaux de fuite : le K<sup>+</sup> sort jusqu'à ce que la face interne soit assez négative pour le retenir. Le <strong>potentiel de repos</strong> (≈ −70 mV dans un neurone, ≈ −90 mV dans une fibre musculaire) est donc proche de E<sub>K</sub>, sans l'atteindre, car un peu de Na<sup>+</sup> entre. Une quantité infime d'ions suffit : les concentrations ne changent pas de façon mesurable. Loin de son équilibre, le Na<sup>+</sup> entre en force dès que ses canaux s'ouvrent : c'est la dépolarisation.</p>\n<div class=\"cle\"><b>Idée et exemple : l'hyperkaliémie</b>Si le K<sup>+</sup> du plasma augmente (insuffisance rénale), l'écart de concentration diminue : E<sub>K</sub> devient moins négatif et les cellules se dépolarisent. Le cœur est menacé : troubles du rythme (ondes T pointues à l'électrocardiogramme), voire arrêt cardiaque. Au-delà d'environ 6 à 6,5 mmol/L (normale 3,5 à 5), c'est une urgence ; c'est aussi pourquoi le chlorure de potassium ne s'injecte jamais vite dans une veine.</div>\n<div class=\"piege\"><b>Pièges de concours</b>Au potentiel d'équilibre, les ions traversent encore : c'est le flux <strong>net</strong> qui est nul. Le potentiel de repos est dû surtout à la fuite de K<sup>+</sup>, pas à la pompe Na<sup>+</sup>/K<sup>+</sup> (qui n'y ajoute que quelques mV, mais entretient les gradients). Il est proche de E<sub>K</sub>, pas égal.</div>",
+   "retenir": [
+    "La face cytosolique est négative : un ion subit une force chimique (vers le côté où il est le moins concentré) et une force électrique.",
+    "Au potentiel d'équilibre d'un ion (équation de Nernst), les deux forces se compensent : le flux net est nul, même si ses canaux sont ouverts.",
+    "À 37 °C, un facteur 10 de concentrations vaut ≈ 60 mV pour un ion à une charge (30 mV pour Ca²⁺) : potentiel d'équilibre ≈ −90 mV pour K⁺, ≈ +60 mV pour Na⁺, ≈ +120 mV pour Ca²⁺.",
+    "Le potentiel de repos (≈ −70 mV dans un neurone, ≈ −90 mV dans une fibre musculaire) vient surtout de la fuite de K⁺ : il est proche de celui du K⁺ sans l'atteindre ; la pompe Na⁺/K⁺ n'y ajoute que quelques mV.",
+    "L'hyperkaliémie rend le potentiel d'équilibre du K⁺ moins négatif et dépolarise les cellules : troubles du rythme cardiaque, urgence au-delà de ≈ 6 à 6,5 mmol/L."
+   ],
+   "cartes": [
+    {
+     "q": "Quelles deux forces s'exercent sur un ion de part et d'autre de la membrane ?",
+     "r": "La force chimique, vers le côté où il est le moins concentré, et la force électrique, qui attire les cations vers la face négative."
+    },
+    {
+     "q": "Qu'est-ce que le potentiel d'équilibre d'un ion ?",
+     "r": "Le potentiel de membrane où la force électrique compense la force chimique : le flux net de l'ion est nul (équation de Nernst)."
+    },
+    {
+     "q": "Au potentiel d'équilibre, les ions cessent-ils de traverser la membrane ?",
+     "r": "Non : ils traversent encore, mais le flux net est nul."
+    },
+    {
+     "q": "À 37 °C, combien de mV vaut un facteur 10 entre les concentrations ?",
+     "r": "≈ 60 mV pour un ion à une charge ; ≈ 30 mV pour Ca²⁺, à deux charges."
+    },
+    {
+     "q": "Pourquoi le potentiel d'équilibre du K⁺ (≈ −90 mV) est-il négatif ?",
+     "r": "Le K⁺, ≈ 30 fois plus concentré dedans, tend à sortir : seule une face interne négative le retient."
+    },
+    {
+     "q": "Potentiels d'équilibre du Na⁺ et du Ca²⁺ ?",
+     "r": "Na⁺ ≈ +60 mV (≈ 10 fois plus concentré dehors) ; Ca²⁺ ≈ +120 mV (≈ 10 000 fois plus concentré dehors)."
+    },
+    {
+     "q": "Potentiel de repos d'un neurone et d'une fibre musculaire ?",
+     "r": "≈ −70 mV dans un neurone ; ≈ −90 mV dans une fibre musculaire."
+    },
+    {
+     "q": "Pourquoi le potentiel de repos est-il proche du potentiel d'équilibre du K⁺, sans l'atteindre ?",
+     "r": "Au repos, la membrane est surtout perméable au K⁺ (canaux de fuite), mais un peu de Na⁺ entre."
+    },
+    {
+     "q": "Quelle part du potentiel de repos revient directement à la pompe Na⁺/K⁺ ?",
+     "r": "Quelques mV seulement ; son rôle est surtout d'entretenir les gradients."
+    },
+    {
+     "q": "Pourquoi le Na⁺ entre-t-il en force dès que ses canaux s'ouvrent ?",
+     "r": "Il est loin de son équilibre (≈ +60 mV) alors que la membrane est négative : c'est la dépolarisation."
+    },
+    {
+     "q": "Pourquoi l'hyperkaliémie menace-t-elle le cœur ?",
+     "r": "L'écart de K⁺ diminue, son potentiel d'équilibre devient moins négatif et les cellules se dépolarisent : troubles du rythme, voire arrêt cardiaque."
+    },
+    {
+     "q": "Au-delà de quelle kaliémie l'hyperkaliémie est-elle une urgence ?",
+     "r": "Au-delà d'environ 6 à 6,5 mmol/L (normale : 3,5 à 5 mmol/L)."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos des potentiels d'équilibre, à 37 °C :",
+     "p": [
+      [
+       "Pour un ion à une charge, un rapport de concentrations de 100 correspond à environ 120 mV.",
+       1,
+       "Deux facteurs 10 : 2 × 60 mV."
+      ],
+      [
+       "Le potentiel d'équilibre du Ca²⁺ est d'environ +120 mV.",
+       1,
+       ""
+      ],
+      [
+       "Pour le Ca²⁺, un facteur 10 entre les concentrations vaut environ 60 mV.",
+       0,
+       "Environ 30 mV, car l'ion porte deux charges."
+      ],
+      [
+       "Le K⁺ est environ 30 fois plus concentré à l'extérieur de la cellule.",
+       0,
+       "Il est environ 30 fois plus concentré à l'intérieur."
+      ],
+      [
+       "Au potentiel d'équilibre d'un ion, ses canaux sont nécessairement fermés.",
+       0,
+       "Ils peuvent être ouverts : c'est le flux net qui est nul."
+      ]
+     ]
+    },
+    {
+     "q": "À propos du potentiel de repos :",
+     "p": [
+      [
+       "Il est dû surtout à la fuite de K⁺ par des canaux de fuite.",
+       1,
+       ""
+      ],
+      [
+       "Il est bien plus proche du potentiel d'équilibre du K⁺ que de celui du Na⁺.",
+       1,
+       "Il en est proche sans l'atteindre, car un peu de Na⁺ entre."
+      ],
+      [
+       "Il s'établit par le passage d'une quantité infime d'ions, sans changement mesurable des concentrations.",
+       1,
+       ""
+      ],
+      [
+       "Il vaut environ −90 mV dans une fibre musculaire.",
+       1,
+       ""
+      ],
+      [
+       "La pompe Na⁺/K⁺ en est la principale cause directe.",
+       0,
+       "Elle n'y ajoute que quelques mV ; elle entretient surtout les gradients."
+      ]
+     ]
+    },
+    {
+     "q": "Un patient en insuffisance rénale a une kaliémie à 7 mmol/L :",
+     "p": [
+      [
+       "Sa kaliémie dépasse la normale.",
+       1,
+       "La normale est de 3,5 à 5 mmol/L."
+      ],
+      [
+       "Le potentiel d'équilibre du K⁺ de ses cellules devient plus négatif.",
+       0,
+       "L'écart de concentration diminue : il devient moins négatif."
+      ],
+      [
+       "Ses cellules ont tendance à se dépolariser.",
+       1,
+       ""
+      ],
+      [
+       "Son électrocardiogramme peut montrer des ondes T pointues.",
+       1,
+       ""
+      ],
+      [
+       "Sa situation ne devient une urgence qu'au-delà de 10 mmol/L.",
+       0,
+       "C'est une urgence au-delà d'environ 6 à 6,5 mmol/L."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Le transport actif : contre le gradient",
+   "html": "<p>Faire passer un soluté du côté où il est déjà plus concentré demande de l'<strong>énergie</strong>.</p>\n<h3>Transport actif primaire : l'énergie de l'ATP</h3>\n<p>La <strong>pompe Na<sup>+</sup>/K<sup>+</sup>-ATPase</strong> est l'exemple central. Pour chaque ATP hydrolysé, elle fait <strong>sortir 3 Na<sup>+</sup></strong> et <strong>entrer 2 K<sup>+</sup></strong>. Elle sort donc une charge positive de plus qu'elle n'en fait entrer : elle est <strong>électrogène</strong>.</p>\n<div class=\"defile\"><table>\n<tr><th>Ion</th><th>Dans la cellule</th><th>Hors de la cellule</th></tr>\n<tr><td>Na<sup>+</sup></td><td>≈ 10 à 15 mmol/L</td><td>≈ 145 mmol/L</td></tr>\n<tr><td>K<sup>+</sup></td><td>≈ 140 mmol/L</td><td>≈ 4 à 5 mmol/L</td></tr>\n</table></div>\n<p>Ces gradients sont vitaux : ils servent à l'influx nerveux et au transport de nombreuses molécules. La pompe consomme une grande part de l'ATP d'une cellule au repos (environ un tiers, davantage dans les neurones). Elle est bloquée par l'<strong>ouabaïne</strong> et par la <strong>digoxine</strong>, médicament de l'insuffisance cardiaque.</p>\n<p>Autres pompes à connaître : la Ca<sup>2+</sup>-ATPase, qui maintient le calcium très bas dans le cytosol ; la <strong>H<sup>+</sup>/K<sup>+</sup>-ATPase</strong> de l'estomac, qui acidifie le suc gastrique et que bloquent les inhibiteurs de la pompe à protons (oméprazole), prescrits contre les brûlures d'estomac.</p>\n<p>On classe les pompes en familles : <strong>type P</strong>, qui se phosphorylent à chaque cycle (Na<sup>+</sup>/K<sup>+</sup>, Ca<sup>2+</sup>, H<sup>+</sup>/K<sup>+</sup>) ; <strong>type V</strong>, pompes à H<sup>+</sup> qui acidifient lysosomes et endosomes ; <strong>type F</strong>, l'ATP synthase de la mitochondrie, qui fonctionne à l'envers et fabrique de l'ATP ; enfin les <strong>transporteurs ABC</strong> (<em>ATP-binding cassette</em>), la plus grande famille.</p>\n<div class=\"cle\"><b>Idée et exemple : la résistance multiple aux anticancéreux</b>La <strong>glycoprotéine P</strong> (gène <em>MDR1</em>, <em>multidrug resistance</em>) est une pompe ABC qui expulse hors de la cellule de nombreuses molécules hydrophobes. Beaucoup de cellules tumorales la fabriquent en excès : elles rejettent la chimiothérapie et deviennent résistantes à plusieurs anticancéreux sans parenté chimique (anthracyclines, vinca-alcaloïdes, taxanes). La protéine CFTR de la mucoviscidose est aussi une protéine ABC, mais c'est un canal à chlorure.</div>\n\n<h3>Transport actif secondaire : l'énergie d'un gradient</h3>\n<p>Le transporteur n'utilise pas d'ATP directement : il profite de l'entrée d'ions Na<sup>+</sup>, qui descendent le gradient créé par la pompe, pour faire passer un autre soluté contre son propre gradient.</p>\n<ul>\n<li><strong>Symport</strong> : les deux solutés vont dans le <strong>même sens</strong>. Exemple : <strong>SGLT1</strong> fait entrer 2 Na<sup>+</sup> avec 1 glucose dans les cellules de l'intestin ; d'autres SGLT réabsorbent le glucose dans le rein.</li>\n<li><strong>Antiport</strong> : les deux solutés vont en <strong>sens opposés</strong>. Exemple : l'échangeur Na<sup>+</sup>/Ca<sup>2+</sup>, qui fait entrer 3 Na<sup>+</sup> et sortir 1 Ca<sup>2+</sup>, dans le muscle cardiaque.</li>\n</ul>\n<div class=\"piege\"><b>Pièges de concours</b>La diffusion facilitée utilise une protéine mais reste <strong>passive</strong>. Le transport actif secondaire ne consomme pas d'ATP <em>directement</em> (il en dépend indirectement, via la pompe). La pompe Na<sup>+</sup>/K<sup>+</sup> est un transport actif <strong>primaire</strong>.</div>",
+   "retenir": [
+    "Transport actif primaire : la Na⁺/K⁺-ATPase sort 3 Na⁺ et fait entrer 2 K⁺ par ATP ; elle est électrogène et consomme environ un tiers de l'ATP d'une cellule au repos.",
+    "Na⁺ ≈ 10 à 15 mmol/L dedans et ≈ 145 dehors ; K⁺ ≈ 140 dedans et ≈ 4 à 5 dehors ; la pompe est bloquée par l'ouabaïne et la digoxine.",
+    "Pompes de type P (se phosphorylent : Na⁺/K⁺, Ca²⁺, H⁺/K⁺ gastrique bloquée par l'oméprazole), type V (acidifient lysosomes et endosomes), type F (ATP synthase) et transporteurs ABC (glycoprotéine P ; CFTR, canal à chlorure).",
+    "Transport actif secondaire : l'entrée de Na⁺ dans le sens de son gradient entraîne un autre soluté contre le sien ; symport (SGLT1 : 2 Na⁺ + 1 glucose) ou antiport (3 Na⁺ entrent, 1 Ca²⁺ sort).",
+    "La diffusion facilitée reste passive ; le transport actif secondaire ne consomme pas d'ATP directement mais dépend de la pompe."
+   ],
+   "cartes": [
+    {
+     "q": "Combien d'ions la Na⁺/K⁺-ATPase transporte-t-elle par ATP ?",
+     "r": "Elle fait sortir 3 Na⁺ et entrer 2 K⁺ pour 1 ATP hydrolysé."
+    },
+    {
+     "q": "Pourquoi la pompe Na⁺/K⁺ est-elle électrogène ?",
+     "r": "Elle fait sortir une charge positive de plus qu'elle n'en fait entrer."
+    },
+    {
+     "q": "Concentrations de Na⁺ dans et hors de la cellule ?",
+     "r": "≈ 10 à 15 mmol/L dedans ; ≈ 145 mmol/L dehors."
+    },
+    {
+     "q": "Concentrations de K⁺ dans et hors de la cellule ?",
+     "r": "≈ 140 mmol/L dedans ; ≈ 4 à 5 mmol/L dehors."
+    },
+    {
+     "q": "Quelle part de l'ATP d'une cellule au repos la pompe Na⁺/K⁺ consomme-t-elle ?",
+     "r": "Environ un tiers, davantage dans les neurones."
+    },
+    {
+     "q": "Quelles molécules bloquent la pompe Na⁺/K⁺ ?",
+     "r": "L'ouabaïne et la digoxine, médicament de l'insuffisance cardiaque."
+    },
+    {
+     "q": "Quelle pompe acidifie le suc gastrique ?",
+     "r": "La H⁺/K⁺-ATPase, bloquée par les inhibiteurs de la pompe à protons (oméprazole)."
+    },
+    {
+     "q": "Que font les pompes de type V et de type F ?",
+     "r": "Type V : pompes à H⁺ qui acidifient lysosomes et endosomes ; type F : l'ATP synthase mitochondriale, qui fabrique l'ATP."
+    },
+    {
+     "q": "Qu'est-ce que la glycoprotéine P (gène MDR1) ?",
+     "r": "Une pompe ABC qui expulse des molécules hydrophobes : en excès dans une tumeur, elle la rend résistante à plusieurs anticancéreux."
+    },
+    {
+     "q": "CFTR, protéine de la mucoviscidose, est-elle une pompe ?",
+     "r": "Elle appartient à la famille ABC, mais fonctionne comme un canal à chlorure."
+    },
+    {
+     "q": "Quel est le principe du transport actif secondaire ?",
+     "r": "Profiter de l'entrée de Na⁺ dans le sens de son gradient (créé par la pompe) pour faire passer un autre soluté contre son gradient."
+    },
+    {
+     "q": "Symport ou antiport : quelle différence ?",
+     "r": "Symport : deux solutés dans le même sens (SGLT1 : 2 Na⁺ + 1 glucose) ; antiport : sens opposés (échangeur : 3 Na⁺ entrent, 1 Ca²⁺ sort)."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos de la pompe Na⁺/K⁺-ATPase :",
+     "p": [
+      [
+       "Elle fait entrer 3 Na⁺ et sortir 2 K⁺ par ATP hydrolysé.",
+       0,
+       "C'est l'inverse : elle fait sortir 3 Na⁺ et entrer 2 K⁺."
+      ],
+      [
+       "C'est un transport actif primaire.",
+       1,
+       ""
+      ],
+      [
+       "C'est une pompe de type P.",
+       1,
+       "Elle se phosphoryle à chaque cycle."
+      ],
+      [
+       "La digoxine, utilisée dans l'insuffisance cardiaque, la bloque.",
+       1,
+       ""
+      ],
+      [
+       "Les gradients qu'elle entretient servent à l'influx nerveux et au transport d'autres molécules.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos des autres transports actifs :",
+     "p": [
+      [
+       "SGLT1 fait entrer 2 Na⁺ avec 1 glucose dans les cellules de l'intestin.",
+       1,
+       ""
+      ],
+      [
+       "Le transport actif secondaire hydrolyse directement de l'ATP.",
+       0,
+       "Il utilise le gradient de Na⁺ et ne dépend de l'ATP qu'indirectement, via la pompe."
+      ],
+      [
+       "L'échangeur Na⁺/Ca²⁺ du muscle cardiaque fait sortir 3 Na⁺ et entrer 1 Ca²⁺.",
+       0,
+       "Il fait entrer 3 Na⁺ et sortir 1 Ca²⁺."
+      ],
+      [
+       "L'oméprazole bloque la H⁺/K⁺-ATPase de l'estomac.",
+       1,
+       ""
+      ],
+      [
+       "Les transporteurs ABC forment la plus petite famille de pompes.",
+       0,
+       "C'est la plus grande famille."
+      ]
+     ]
+    },
+    {
+     "q": "Une tumeur devient résistante à la fois à une anthracycline, à un vinca-alcaloïde et à un taxane :",
+     "p": [
+      [
+       "Une pompe ABC, la glycoprotéine P, peut en être responsable.",
+       1,
+       ""
+      ],
+      [
+       "Cette pompe fait entrer les anticancéreux dans les cellules tumorales.",
+       0,
+       "Elle les expulse hors de la cellule."
+      ],
+      [
+       "Cette résistance ne concerne qu'une seule famille chimique d'anticancéreux.",
+       0,
+       "Elle touche plusieurs anticancéreux sans parenté chimique : anthracyclines, vinca-alcaloïdes, taxanes."
+      ],
+      [
+       "La glycoprotéine P est codée par le gène MDR1.",
+       1,
+       ""
+      ],
+      [
+       "La glycoprotéine P est un canal à chlorure.",
+       0,
+       "C'est CFTR, autre protéine de la famille ABC, qui est un canal à chlorure."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "L'osmose",
+   "html": "<div class=\"def\"><b>Définition</b>L'<strong>osmose</strong> est le passage de l'eau à travers une membrane, du compartiment le <strong>moins</strong> concentré en solutés vers le compartiment le <strong>plus</strong> concentré.</div>\n<p>L'osmolarité du plasma est d'environ <strong>290 mOsm/L</strong>. Une solution de même osmolarité est dite <strong>isotonique</strong> : c'est le cas du sérum physiologique, à <strong>9 g/L de NaCl</strong> (0,9 %). L'osmolarité compte les <strong>particules</strong> : une mole de glucose donne une osmole, une mole de NaCl, dissociée en Na<sup>+</sup> et Cl<sup>−</sup>, environ deux.</p>\n<div class=\"def\"><b>Définition</b>La <strong>tonicité</strong> décrit l'effet d'une solution sur le volume d'une cellule. Contrairement à l'osmolarité, elle ne compte que les solutés qui <strong>ne traversent pas</strong> la membrane, les seuls à retenir l'eau.</div>\n<div class=\"cle\"><b>Idée et exemple : l'hématie</b>Dans un milieu <strong>hypotonique</strong> (eau pure), l'eau entre, l'hématie gonfle puis éclate : c'est l'<strong>hémolyse</strong>. Dans un milieu <strong>hypertonique</strong>, l'eau sort et l'hématie se ratatine (aspect crénelé). D'où l'usage de solutions isotoniques pour les perfusions.</div>\n<div class=\"piege\"><b>Piège de concours</b>Une solution d'<strong>urée</strong> à 290 mOsm/L est iso-osmotique au plasma mais <strong>hypotonique</strong> : l'urée entre dans l'hématie, l'eau la suit, l'hématie éclate. Iso-osmotique ne veut pas dire isotonique.</div>\n<p>Les grosses molécules et les particules franchissent la membrane dans des vésicules (endocytose, exocytose) : ce sera le chapitre « Système endomembranaire ».</p>\n\n<div class=\"cle\"><b>Bilan</b>Une bicouche de lipides amphiphiles, asymétrique et fluide, avec des radeaux plus rigides, portant des protéines et, à l'extérieur, un glycocalyx. Seules les petites molécules, surtout apolaires, la franchissent sans aide (loi de Fick). Le reste passe par des protéines : canaux (de fuite, voltage- ou ligand-dépendants) et transporteurs dans le sens du gradient électrochimique ; pompes à ATP (P, V, F, ABC) ou cotransporteurs contre le gradient. Le potentiel de repos, proche de E<sub>K</sub>, naît de la fuite de K<sup>+</sup>. L'eau suit les solutés qui ne traversent pas.</div>\n\n<details><summary>Hors programme : l'équation de Nernst complète et le FRAP</summary>\n<div class=\"hp\"><b>Hors programme</b>E<sub>ion</sub> = (RT / zF) × ln (C<sub>ext</sub> / C<sub>int</sub>), avec z la charge de l'ion et F la constante de Faraday ; à 37 °C, RT/F × ln 10 ≈ 61,5 mV, d'où la règle des 60 mV. Quand plusieurs ions traversent, l'équation de Goldman pondère leurs gradients par la perméabilité de la membrane à chacun. La technique <strong>FRAP</strong> mesure la fluidité : on éteint au laser la fluorescence d'une petite zone de membrane et on chronomètre le retour de molécules fluorescentes venues d'à côté.</div>\n</details>\n<p class=\"src\">Fiche originale rédigée pour ce site, niveau début de première année, vérifiée sur les ouvrages de référence (Alberts, <em>Biologie moléculaire de la cellule</em>). Elle ne remplace pas le cours de la faculté.</p>",
+   "retenir": [
+    "L'osmose est le passage de l'eau à travers une membrane, du compartiment le moins concentré en solutés vers le plus concentré.",
+    "Le plasma est à ≈ 290 mOsm/L ; le sérum physiologique (NaCl à 9 g/L) est isotonique ; une mole de NaCl donne environ deux osmoles, une mole de glucose une seule.",
+    "La tonicité ne compte que les solutés qui ne traversent pas la membrane : c'est elle qui décide du volume de la cellule.",
+    "En milieu hypotonique, l'hématie gonfle et éclate (hémolyse) ; en milieu hypertonique, elle se ratatine.",
+    "Une solution d'urée à 290 mOsm/L est iso-osmotique mais hypotonique : l'urée entre, l'eau la suit, l'hématie éclate."
+   ],
+   "cartes": [
+    {
+     "q": "Qu'est-ce que l'osmose ?",
+     "r": "Le passage de l'eau à travers une membrane, du compartiment le moins concentré en solutés vers le plus concentré."
+    },
+    {
+     "q": "Quelle est l'osmolarité du plasma ?",
+     "r": "Environ 290 mOsm/L."
+    },
+    {
+     "q": "Quelle est la composition du sérum physiologique ?",
+     "r": "Du NaCl à 9 g/L (0,9 %), isotonique au plasma."
+    },
+    {
+     "q": "Combien d'osmoles donnent une mole de glucose et une mole de NaCl ?",
+     "r": "Glucose : une osmole ; NaCl, dissocié en Na⁺ et Cl⁻ : environ deux."
+    },
+    {
+     "q": "Quelle différence entre osmolarité et tonicité ?",
+     "r": "L'osmolarité compte toutes les particules ; la tonicité ne compte que les solutés qui ne traversent pas la membrane."
+    },
+    {
+     "q": "Pourquoi seuls les solutés qui ne traversent pas la membrane comptent-ils pour la tonicité ?",
+     "r": "Ce sont les seuls à retenir l'eau de leur côté."
+    },
+    {
+     "q": "Que devient une hématie dans l'eau pure ?",
+     "r": "L'eau entre, elle gonfle puis éclate : c'est l'hémolyse."
+    },
+    {
+     "q": "Que devient une hématie en milieu hypertonique ?",
+     "r": "L'eau sort, elle se ratatine (aspect crénelé)."
+    },
+    {
+     "q": "Pourquoi une solution d'urée à 290 mOsm/L fait-elle éclater les hématies ?",
+     "r": "L'urée traverse la membrane et entre, l'eau la suit : la solution est iso-osmotique mais hypotonique."
+    },
+    {
+     "q": "Comment les grosses molécules et les particules franchissent-elles la membrane ?",
+     "r": "Dans des vésicules, par endocytose et exocytose."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos de l'osmose et de l'osmolarité :",
+     "p": [
+      [
+       "L'eau passe du compartiment le plus concentré en solutés vers le moins concentré.",
+       0,
+       "C'est l'inverse : elle va vers le compartiment le plus concentré."
+      ],
+      [
+       "Une solution de NaCl à 9 g/L est isotonique au plasma.",
+       1,
+       ""
+      ],
+      [
+       "Une solution de glucose à 290 mmol/L a une osmolarité d'environ 580 mOsm/L.",
+       0,
+       "Environ 290 mOsm/L : une mole de glucose donne une seule osmole."
+      ],
+      [
+       "Une solution de NaCl à 145 mmol/L a une osmolarité proche de 290 mOsm/L.",
+       1,
+       "Chaque NaCl donne environ deux particules."
+      ],
+      [
+       "L'osmolarité compte les particules dissoutes.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "Des hématies sont plongées dans différentes solutions :",
+     "p": [
+      [
+       "Dans l'eau pure, elles gonflent puis éclatent.",
+       1,
+       ""
+      ],
+      [
+       "Dans une solution hypertonique, elles gonflent.",
+       0,
+       "Elles perdent de l'eau et se ratatinent."
+      ],
+      [
+       "Dans une solution d'urée à 290 mOsm/L, elles gardent leur volume.",
+       0,
+       "Elles éclatent : l'urée entre et l'eau la suit, la solution est hypotonique."
+      ],
+      [
+       "Dans du sérum physiologique, leur volume ne change pas.",
+       1,
+       ""
+      ],
+      [
+       "Une solution iso-osmotique au plasma est toujours isotonique.",
+       0,
+       "Non : la solution d'urée à 290 mOsm/L est iso-osmotique mais hypotonique."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "examen": [
+  {
+   "q": "À propos de la composition de la membrane plasmique :",
+   "p": [
+    [
+     "Les phospholipides sont des molécules amphiphiles.",
+     1,
+     ""
+    ],
+    [
+     "Les glycolipides sont situés sur le feuillet cytosolique.",
+     0,
+     "Sur le feuillet externe uniquement."
+    ],
+    [
+     "La phosphatidylsérine est surtout localisée dans le feuillet cytosolique.",
+     1,
+     ""
+    ],
+    [
+     "Une membrane contient environ deux fois plus de molécules de lipides que de protéines.",
+     0,
+     "Environ 50 lipides pour une protéine : les lipides sont bien plus petits, même si la masse est partagée à peu près à moitié."
+    ],
+    [
+     "Les protéines extrinsèques ne peuvent être extraites qu'avec un détergent.",
+     0,
+     "C'est le cas des intrinsèques ; les extrinsèques se détachent par un changement de pH ou de concentration en sels."
+    ]
+   ]
+  },
+  {
+   "q": "À propos de la fluidité membranaire et des radeaux lipidiques :",
+   "p": [
+    [
+     "Le passage spontané d'un phospholipide d'un feuillet à l'autre est fréquent.",
+     0,
+     "Il est très rare : la tête polaire devrait traverser le cœur hydrophobe."
+    ],
+    [
+     "Les acides gras insaturés augmentent la fluidité.",
+     1,
+     ""
+    ],
+    [
+     "Une baisse de température augmente la fluidité.",
+     0,
+     "Elle la diminue."
+    ],
+    [
+     "L'expérience de Frye et Edidin montre que les protéines membranaires diffusent dans le plan de la membrane.",
+     1,
+     ""
+    ],
+    [
+     "Les radeaux lipidiques sont plus fluides que le reste de la membrane.",
+     0,
+     "Moins fluides : le cholestérol et les sphingolipides à longues chaînes saturées s'y empilent bien."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des protéines membranaires et du glycocalyx :",
+   "p": [
+    [
+     "Une protéine transmembranaire traverse souvent la bicouche par une hélice α riche en acides aminés hydrophobes.",
+     1,
+     ""
+    ],
+    [
+     "Les récepteurs couplés aux protéines G traversent 7 fois la membrane.",
+     1,
+     ""
+    ],
+    [
+     "Les chaînes glucidiques du glycocalyx sont tournées vers le cytosol.",
+     0,
+     "Vers le milieu extracellulaire."
+    ],
+    [
+     "Les sélectines reconnaissent des sucres portés par le glycocalyx des leucocytes.",
+     1,
+     ""
+    ],
+    [
+     "Les sélectines suffisent à arrêter fermement le leucocyte sur la paroi du vaisseau.",
+     0,
+     "Leurs liaisons faibles le font rouler ; ce sont les intégrines qui l'arrêtent fermement."
+    ]
+   ]
+  },
+  {
+   "q": "À propos du transport passif :",
+   "p": [
+    [
+     "Le dioxygène traverse la bicouche par diffusion simple.",
+     1,
+     ""
+    ],
+    [
+     "Les transporteurs de la diffusion facilitée sont saturables.",
+     1,
+     ""
+    ],
+    [
+     "Le récepteur nicotinique de l'acétylcholine est un canal ligand-dépendant.",
+     1,
+     ""
+    ],
+    [
+     "Les ions Na⁺ traversent facilement une bicouche lipidique pure.",
+     0,
+     "Les ions ne traversent pas la bicouche seule, même s'ils sont minuscules."
+    ],
+    [
+     "D'après la loi de Fick, le flux de diffusion augmente avec l'épaisseur de la membrane à traverser.",
+     0,
+     "Il diminue quand l'épaisseur augmente ; il augmente avec la surface et la différence de concentration."
+    ]
+   ]
+  },
+  {
+   "q": "À propos du potentiel de membrane :",
+   "p": [
+    [
+     "Au potentiel d'équilibre d'un ion, le flux net de cet ion est nul.",
+     1,
+     ""
+    ],
+    [
+     "Le potentiel d'équilibre du K⁺ est d'environ −90 mV.",
+     1,
+     ""
+    ],
+    [
+     "Le potentiel d'équilibre du Na⁺ est d'environ −60 mV.",
+     0,
+     "Environ +60 mV : plus concentré dehors, le Na⁺ tend à entrer, et seule une face interne positive l'en empêcherait."
+    ],
+    [
+     "Le potentiel de repos d'un neurone est proche du potentiel d'équilibre du K⁺.",
+     1,
+     ""
+    ],
+    [
+     "À 37 °C, pour un ion à une charge, un rapport de concentrations de 10 correspond à environ 60 mV.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos des transports actifs et de l'osmose :",
+   "p": [
+    [
+     "La pompe Na⁺/K⁺-ATPase fait sortir 3 Na⁺ et entrer 2 K⁺ pour un ATP hydrolysé.",
+     1,
+     ""
+    ],
+    [
+     "Le symport Na⁺/glucose SGLT1 utilise le gradient de Na⁺ créé par la pompe Na⁺/K⁺.",
+     1,
+     ""
+    ],
+    [
+     "La glycoprotéine P (MDR1) est un transporteur ABC qui peut expulser des anticancéreux hors des cellules tumorales.",
+     1,
+     ""
+    ],
+    [
+     "Dans un antiport, les deux solutés traversent la membrane dans le même sens.",
+     0,
+     "En sens opposés ; dans le même sens, c'est un symport."
+    ],
+    [
+     "Une solution d'urée à 290 mOsm/L est isotonique pour l'hématie.",
+     0,
+     "Elle est iso-osmotique mais hypotonique : l'urée entre, l'eau la suit, l'hématie éclate."
+    ]
+   ]
+  },
+  {
+   "q": "À propos de la membrane plasmique :",
+   "p": [
+    [
+     "L'asymétrie des feuillets est entretenue par des flippases consommant de l'ATP.",
+     1,
+     ""
+    ],
+    [
+     "L'exposition de la phosphatidylsérine sur le feuillet externe est un signal d'apoptose.",
+     1,
+     ""
+    ],
+    [
+     "La myéline est particulièrement riche en protéines.",
+     0,
+     "En lipides (≈ 80 %)."
+    ],
+    [
+     "La sphingomyéline est un glycérophospholipide.",
+     0,
+     "C'est un sphingolipide."
+    ],
+    [
+     "Dans les déficits d'adhésion leucocytaire, les infections bactériennes s'accompagnent d'abondantes collections de pus.",
+     0,
+     "Au contraire : les leucocytes ne sortent pas des vaisseaux, il n'y a pas de pus."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des canaux et des transporteurs :",
+   "p": [
+    [
+     "Les aquaporines sont des canaux à eau.",
+     1,
+     ""
+    ],
+    [
+     "GLUT4 est placé dans la membrane en présence d'insuline.",
+     1,
+     ""
+    ],
+    [
+     "Le récepteur GABA-A est un canal à Na⁺.",
+     0,
+     "C'est un canal à Cl⁻."
+    ],
+    [
+     "Les anesthésiques locaux comme la lidocaïne bloquent les canaux Na⁺ voltage-dépendants.",
+     1,
+     ""
+    ],
+    [
+     "Les curares activent le récepteur nicotinique de la jonction neuromusculaire.",
+     0,
+     "Ils le bloquent, d'où le relâchement musculaire recherché en anesthésie."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des gradients, des transports actifs et de l'osmose :",
+   "p": [
+    [
+     "L'échangeur Na⁺/Ca²⁺ est un antiport.",
+     1,
+     ""
+    ],
+    [
+     "Une hyperkaliémie rend le potentiel d'équilibre du K⁺ moins négatif et dépolarise les cellules.",
+     1,
+     ""
+    ],
+    [
+     "Les pompes de type V acidifient l'intérieur des lysosomes.",
+     1,
+     ""
+    ],
+    [
+     "Dans un milieu hypertonique, une hématie gonfle.",
+     0,
+     "Elle perd de l'eau et se ratatine."
+    ],
+    [
+     "La concentration extracellulaire de Na⁺ est d'environ 15 mmol/L.",
+     0,
+     "Environ 145 mmol/L ; 10 à 15 mmol/L, c'est dans la cellule."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des différents modes de transport :",
+   "p": [
+    [
+     "La diffusion simple et la diffusion facilitée se font dans le sens du gradient.",
+     1,
+     ""
+    ],
+    [
+     "Le flux de glucose par les GLUT plafonne à forte concentration, pas celui de l'O₂ à travers la bicouche.",
+     1,
+     "Le transporteur est saturable, la diffusion simple non."
+    ],
+    [
+     "Les canaux sont plus lents que les transporteurs.",
+     0,
+     "Ils sont bien plus rapides : jusqu'à des millions d'ions par seconde."
+    ],
+    [
+     "Le symport SGLT1 consomme directement de l'ATP.",
+     0,
+     "Il utilise le gradient de Na⁺ créé par la pompe Na⁺/K⁺ : transport actif secondaire."
+    ],
+    [
+     "La pompe H⁺/K⁺ de l'estomac et la pompe Na⁺/K⁺ appartiennent à la même famille de pompes.",
+     1,
+     "Ce sont deux pompes de type P."
+    ]
+   ]
+  },
+  {
+   "q": "À propos d'un neurone au repos :",
+   "p": [
+    [
+     "Sa face cytosolique est négative par rapport à l'extérieur.",
+     1,
+     ""
+    ],
+    [
+     "Son potentiel de repos est d'environ −70 mV.",
+     1,
+     ""
+    ],
+    [
+     "Ses gradients de Na⁺ et de K⁺ sont entretenus par la Na⁺/K⁺-ATPase.",
+     1,
+     ""
+    ],
+    [
+     "Ses canaux de fuite laissent surtout passer le Na⁺.",
+     0,
+     "Ils laissent surtout passer le K⁺."
+    ],
+    [
+     "Si ses canaux Na⁺ s'ouvrent, le Na⁺ entre et le dépolarise.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos de la membrane plasmique et des médicaments :",
+   "p": [
+    [
+     "La digoxine bloque la pompe Na⁺/K⁺.",
+     1,
+     ""
+    ],
+    [
+     "L'oméprazole bloque les canaux Na⁺ voltage-dépendants.",
+     0,
+     "Il bloque la H⁺/K⁺-ATPase de l'estomac ; les canaux Na⁺ sont bloqués par la lidocaïne."
+    ],
+    [
+     "Les curares activent le récepteur GABA-A.",
+     0,
+     "Ils bloquent le récepteur nicotinique de la jonction neuromusculaire."
+    ],
+    [
+     "La lidocaïne empêche le message de la douleur de remonter le nerf.",
+     1,
+     ""
+    ],
+    [
+     "Le chlorure de potassium ne s'injecte jamais vite dans une veine.",
+     1,
+     "Une montée brutale du K⁺ plasmatique dépolarise les cellules cardiaques."
+    ]
+   ]
+  }
+ ],
+ "signalements": [
+  "Aucune erreur factuelle relevée dans le texte du chapitre ; valeurs revues (50 lipides par protéine, règle des 60 mV, E_K ≈ −90 mV, E_Na ≈ +60 mV, E_Ca ≈ +120 mV, concentrations de Na⁺ et K⁺, stœchiométries 3/2, 2/1 et 3/1, 290 mOsm/L).",
+  "Leçon 1 « La composition : les lipides de la membrane » : 8 899 caractères, dont ≈ 7 100 pour le schéma SVG de la bicouche ; le texte seul est court (≈ 1 800 caractères). La section d'origine « La composition » (≈ 11 900 caractères) a été coupée à l'intertitre « Une membrane asymétrique ».",
+  "Leçon 4 : les sections courtes « Ce qui traverse la bicouche seule » et « Le transport passif » ont été regroupées, chacune sous son ancien titre en <h3>.",
+  "Les renvois « (§ 5) » de la leçon 4 désignent la partie « Le gradient électrochimique et le potentiel de membrane », qui reste la 5e leçon : renvoi toujours juste.",
+  "Point discutable laissé tel quel : l'éthanol est classé parmi les molécules qui traversent « lentement » ; il traverse en réalité assez facilement (petite molécule peu polaire), mais ce classement est celui d'Alberts."
+ ]
+}
