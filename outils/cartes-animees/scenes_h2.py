@@ -217,8 +217,8 @@ def scenes():
     # ---------------- I.2 la prise du pouvoir
     add("I.2", 15, [12.6, 42.4, 7.0], L("22-30 octobre 1922", "22–30 October 1922"),
         L("La marche sur Rome", "The March on Rome"),
-        L("Les Chemises noires marchent sur Rome : environ 20 000 selon la classe, bien moins qu'espéré, non violents pendant la marche, mais chacun sait qu'ils peuvent l'être. La menace suffit : le roi Victor-Emmanuel III refuse l'état de siège et nomme Mussolini président du Conseil le 30 octobre. Une intimidation, pas un coup d'État.",
-          "The Blackshirts marched on Rome: about 20,000 according to the class, far fewer than hoped — not violent during the march, but everyone knew they could be. The threat was enough: King Victor Emmanuel III refused martial law and appointed Mussolini prime minister on 30 October. Intimidation, not a coup."), pins=["rome_p"], cles=["fasc"],
+        L("Les Chemises noires marchent sur Rome : environ 20 000 selon les estimations retenues, bien moins qu'espéré, non violents pendant la marche, mais chacun sait qu'ils peuvent l'être. La menace suffit : le roi Victor-Emmanuel III refuse l'état de siège et nomme Mussolini président du Conseil le 30 octobre. Une intimidation, pas un coup d'État.",
+          "The Blackshirts marched on Rome: about 20,000 by common estimates, far fewer than hoped — not violent during the march, but everyone knew they could be. The threat was enough: King Victor Emmanuel III refused martial law and appointed Mussolini prime minister on 30 October. Intimidation, not a coup."), pins=["rome_p"], cles=["fasc"],
         arrows=[F((12.4, 43.3), (12.45, 42.05), ROUGE, 0.12, w=3, id="mr1"), F((11.6, 42.4), (12.35, 41.95), ROUGE, -0.2, w=3, id="mr2"),
                 F((13.4, 42.4), (12.6, 41.95), ROUGE, 0.2, w=3, id="mr3")])
     add("I.2", 15, [10.5, 51.5, 5.2], L("1928-1932", "1928–1932"),
