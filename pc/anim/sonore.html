@@ -205,7 +205,7 @@ function draw(c){
     const o1 = oA*k(3.6, 4.4), o2 = oA*k(8.6, 9.4);
     sp += sph(48, o1, OR) + sph(96, o2, OR);
     const a1 = -2.3, a2 = -.55;
-    lab += cote(SX, SY, SX + 48*Math.cos(a1), SY + 48*Math.sin(a1), 'd', OR, o1, -9, -2, 11);
+    lab += cote(SX, SY, SX + 48*Math.cos(a1), SY + 48*Math.sin(a1), 'd', OR, o1, 9, -6, 11);
     lab += cote(SX, SY, SX + 96*Math.cos(a2), SY + 96*Math.sin(a2), '2d', OR, o2, 4, -10, 11);
     lab += pill(SX - 92, SY + 70, 'S = 4πd²', OR, 10, o1*(1 - k(8.4, 9)));
     lab += pill(SX + 112, SY + 92, 'S × 4', OR, 10, o2);
@@ -291,7 +291,7 @@ function draw(c){
     });
     lab += txt(AX - 70, yLin(.5), 'échelle', GRIS, 8.4, oLin, 'middle', 400) + txt(AX - 70, yLin(.5) + 12, 'linéaire', GRIS, 8.4, oLin, 'middle', 400);
     /* graduations logarithmiques : une par puissance de 10 */
-    const oDec = oC*k(31.4, 32.4);
+    const oDec = oC*k(30.6, 31.8);
     for(let e = -12; e <= 1; e++){
       const y = yLog(10*(e + 12));
       sp += `<line x1="${AX - 5}" y1="${f(y)}" x2="${AX + 5}" y2="${f(y)}" stroke="${BLANC}" stroke-width="1" opacity="${op(oDec)}"/>`;
@@ -345,9 +345,10 @@ function draw(c){
       cells += hp(p[0], p[1], s, a);
       /* fronts d'onde qui partent vers la droite */
       const x0 = p[0] + 6*s, ph = (t*30 + i*7) % 28;
-      for(let r = ph; r < 150; r += 28){
+      for(let r = ph; r < 210; r += 28){
         if(r < 6) continue;
-        chr += `<path d="${arcD(x0, p[1], r, -.62, .62)}" fill="none" stroke="${EAU}" stroke-width="1.4" opacity="${op(a*clamp(12/r, 0, .9)*clamp((150 - r)/20, 0, 1))}"/>`;
+        const am = Math.min(.62, Math.asin(Math.min(1, (p[1] - 34)/r)), Math.asin(Math.min(1, (262 - p[1])/r)));
+        chr += `<path d="${arcD(x0, p[1], r, -am, am)}" fill="none" stroke="${EAU}" stroke-width="1.4" opacity="${op(a*clamp(14/r, 0, .9)*clamp((210 - r)/24, 0, 1))}"/>`;
       }
     });
     nuc += sono(300, 150, `${virg(L, 1)} dB`, oD*k(38.8, 39.6));
@@ -373,10 +374,10 @@ function draw(c){
   /* ===== étape 5 : on s'éloigne, −6 dB par doublement de la distance ===== */
   const oE = k(52.2, 53)*(1 - k(63.2, 64));
   if(oE > 0){
-    const SX = 40, SY = 140, ECH = 75, YA = 236;
+    const SX = 40, SY = 140, ECH = 66, YA = 236;
     const d = 1 + kAt(t, 55.2, 56.6) + 2*kAt(t, 58.6, 60.2);
     const L = 10*Math.log10(1e-3/(4*Math.PI*d*d)/1e-12);
-    const xm = SX + ECH*d + 33;                          /* le micro est à la distance d */
+    const xm = SX + 2 + ECH*d + 33;                          /* le micro est à la distance d */
     cells += hp(SX - 4, SY, 1.05, oE);
     /* fronts d'onde, de plus en plus pâles */
     const ph = (t*34) % 30;
@@ -396,7 +397,7 @@ function draw(c){
     sp += `<line x1="${f(xm - 33)}" y1="${SY + 6}" x2="${f(xm - 33)}" y2="${YA - 6}" stroke="${GRIS}" stroke-width="1" stroke-dasharray="2 3" opacity="${op(oE*k(53, 53.8))}"/>`;
     st.micro = [xm - 33, SY];
     /* relevés laissés à chaque position */
-    const rel = [[1, 79.0, 53.8], [2, 73.0, 56.8], [4, 67.0, 60.4]];
+    const rel = [[1, 79.0, 55], [2, 73.0, 56.8], [4, 67.0, 60.4]];
     rel.forEach(([dd, LL, ta]) => {
       lab += pill(SX + 2 + ECH*dd, 88, `${virg(LL, 1)} dB`, ORANGE, 9.4, oE*k(ta, ta + .6));
     });
