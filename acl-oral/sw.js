@@ -1,7 +1,7 @@
 // Network-first for pages, cache-first for static assets.
 // The page must never go stale: a published change has to appear on next load.
-const CACHE = 'acloral-v18';
-const ASSETS = [/* compte */ '../commun/compte/compte.js?v=3fbfdd52', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', './index.html', './manifest.json', './icon-192.png', './icon-512.png', /* par-coeur */ './par-coeur.js?v=fdcbe8d9', './par-coeur-data.js?v=8867b7de'];
+const CACHE = 'acloral-v19';
+const ASSETS = [/* compte */ '../commun/compte/compte.js?v=3fbfdd52', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', './index.html', './manifest.json', './icon-192.png', './icon-512.png', /* par-coeur */ './par-coeur.js?v=7f6253bb', './par-coeur-data.js?v=8867b7de'];
 
 self.addEventListener('install', e => {
   e.waitUntil(

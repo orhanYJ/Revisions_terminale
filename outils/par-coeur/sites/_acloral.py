@@ -141,7 +141,7 @@ def detail_citation(f):
     if f["procede"]:
         x += '<p class="pq-l"><b>Device.</b> ' + e(f["procede"]) + "</p>"
     if f["effet"]:
-        x += '<p class="pq-l"><b>Effect.</b> ' + e(phrases(f["effet"], 2)) + "</p>"
+        x += '<p class="pq-l"><b>Effect.</b> ' + e(phrases(f["effet"], 2, 360)) + "</p>"
     if f["oral"]:
         x += '<p class="pq-l pq-oral"><b>In the oral.</b> ' + e(phrases(f["oral"], 2, 330)) + "</p>"
     if f["issues"]:

@@ -33,6 +33,8 @@ AUTRES = [
 ]
 # qui parle, pour les six fiches-citations (dans l'ordre du site)
 LOCUTEURS = ["O’Brien’s words, in Winston’s dream", "Syme", "Winston", "Winston", "O’Brien", "Winston (the diary)"]
+# « Qui le dit ? » : sans le rêve (phrase attribuée à O'Brien, mais rêvée par Winston : réponse ambiguë)
+QUI_P8 = {1: "Syme", 2: "Winston", 3: "Winston", 4: "O’Brien", 5: "Winston"}
 QUI_AUTRES = {"Who controls the past controls the future": "The Party (a slogan)", "Syme will be vaporized": "Winston",
               "a boot stamping on a human face — for ever": "O’Brien", "You do not exist": "O’Brien",
               "He loved Big Brother.": "The narrator (last sentence)"}
@@ -81,11 +83,12 @@ def extraire(html):
             "r": e(f["ref"] if f["ref"].startswith("P") else re.sub(r"^[^·]*·\s*", "", f["ref"])),
             "x": detail_citation(f), "fr": fr_citation(f),
         })
-        qui.append({
-            "k": "qui|" + f["cit"][:48], "t": "Qui le dit ?",
-            "q": cit_html(f["cit"]), "qq": "Who says it?", "r": e(LOCUTEURS[i]),
-            "x": "<p>" + e(f["ref"]) + ".</p>", "g": "qui", "qc": court(f["cit"]), "rc": LOCUTEURS[i],
-        })
+        if i in QUI_P8:
+            qui.append({
+                "k": "qui|" + f["cit"][:48], "t": "Qui le dit ?",
+                "q": cit_html(f["cit"]), "qq": "Who says it?", "r": e(QUI_P8[i]),
+                "x": "<p>" + e(f["ref"]) + ".</p>", "g": "qui", "qc": court(f["cit"]), "rc": QUI_P8[i],
+            })
     for c, qui_l, ou, montre, s in AUTRES:
         assert c.rstrip(".") in txt(sec[s]), "citation absente du site : " + c
         cits.append({

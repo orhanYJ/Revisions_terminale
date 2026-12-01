@@ -167,8 +167,7 @@ details summary{font-weight:600;font-family:'Spectral',Georgia,serif;font-size:1
 .relier .col:first-child .rel{font-family:'Spectral',Georgia,serif;font-style:italic;font-size:.98rem}
 .relier .col:last-child .rel{font-family:'Spectral',Georgia,serif;font-weight:600;font-size:1rem}
 .rel.sel{background:color-mix(in srgb,var(--acc) 14%,var(--fond));border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
-.rel.paire{--c:var(--vert);box-shadow:none;opacity:.8}
-.rel.paire:nth-child(2n){--c:var(--acc-fonce)}
+.rel.paire{--c:hsl(calc(170 + var(--n,0) * 75) 42% 42%);box-shadow:inset 3px 0 0 var(--c);opacity:.9}
 /* bas de séance */
 .pied{background:var(--fond);border-top:1px solid var(--trait);box-shadow:0 -10px 24px -18px color-mix(in srgb,var(--encre) 60%,transparent)}
 .pied.ok{background:color-mix(in srgb,var(--vert) 9%,var(--fond));border-top:2px solid var(--vert)}
@@ -184,7 +183,7 @@ details summary{font-weight:600;font-family:'Spectral',Georgia,serif;font-size:1
 .gain b{font-family:'Spectral',Georgia,serif;font-weight:600}
 .gain b svg{color:var(--acc)!important}
 .niv-l span{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:500}
-.niveau-up{background:color-mix(in srgb,var(--encre) 62%,transparent)}
+.niveau-up{background:rgba(12,14,20,.58)}
 .nu-carte{position:relative;border:1px solid var(--acc);border-radius:3px;box-shadow:0 0 0 6px var(--fond),0 0 0 7px var(--trait),0 24px 50px -20px rgba(0,0,0,.6);padding:26px 22px}
 .nu-carte::before{content:"Ex libris";display:block;font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--acc-fonce);margin-bottom:4px}
 .nu-n{font-family:'Spectral',Georgia,serif;font-weight:600;color:var(--acc-fonce)}

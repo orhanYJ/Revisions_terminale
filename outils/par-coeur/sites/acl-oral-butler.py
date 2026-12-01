@@ -24,7 +24,7 @@ MOIS = {m: i for i, m in enumerate(["January", "February", "March", "April", "Ma
 MOMENTS = {
     1: [2, 4, 6, 7], 2: [2, 4, 13, 17], 3: [2, 7, 17, 20], 4: [2, 15, 19, 20], 5: [2, 5, 14, 17],
     6: [2, 14, 20, 26], 7: [3, 8, 13, 16], 8: [8, 14, 15, 18], 9: [3, 7, 10, 14], 10: [2, 10, 15, 16],
-    11: [2, 7, 9, 18], 12: [2, 12, 16, 22], 13: [2, 8, 14, 23], 14: [3, 15, 24, 31], 15: [12, 15, 22, 32],
+    11: [2, 7, 8, 18], 12: [2, 12, 16, 22], 13: [2, 8, 14, 23], 14: [3, 15, 24, 31], 15: [12, 15, 22, 32],
     16: [4, 32, 35, 38], 17: [10, 22, 25, 32], 18: [22, 29, 32, 35], 19: [2, 14, 33, 37], 20: [4, 8, 28, 34],
     21: [14, 19, 20, 25], 22: [10, 15, 22, 27], 23: [13, 23, 26, 34], 24: [3, 17, 37, 45], 25: [2, 18, 39, 49],
 }
@@ -35,7 +35,7 @@ LAUREN = "Lauren"
 PERE = "Lauren’s father"
 LOCUTEURS = {
     (1, 0): LAUREN, (1, 1): LAUREN, (1, 2): "Cory", (2, 2): LAUREN, (2, 3): LAUREN,
-    (3, 0): LAUREN, (3, 1): PERE, (3, 2): LAUREN, (3, 3): "an Earthseed verse (the credo)", (3, 4): LAUREN,
+    (3, 0): LAUREN, (3, 1): PERE, (3, 2): LAUREN, (3, 3): "an Earthseed verse", (3, 4): LAUREN,
     (4, 1): PERE, (4, 2): PERE, (4, 3): LAUREN, (5, 1): LAUREN, (5, 2): LAUREN, (5, 3): LAUREN,
     (6, 1): PERE, (6, 2): PERE, (6, 3): PERE, (6, 4): LAUREN, (7, 1): "an Earthseed verse", (7, 2): "an Earthseed verse",
     (7, 3): PERE, (8, 1): LAUREN, (8, 2): LAUREN, (8, 3): "Keith", (9, 1): "Cory", (9, 2): LAUREN, (9, 3): "Keith",
@@ -79,6 +79,9 @@ def scene(c, cid, n):
         return titre, txt(p)
     titre, bref = decoupe(ps[("brief", "en")])
     titre_fr, bref_fr = decoupe(ps[("brief", "fr")])
+    idx = c.select_one('.sceneidx a[href="#%s-s%d"]' % (cid, n))   # le titre de l'index des scènes, plus parlant
+    if idx:
+        titre, titre_fr = en(idx), fr(idx)
     _, plein = decoupe(ps[("full", "en")])
     return titre, bref, titre_fr, bref_fr, plein
 
@@ -112,7 +115,7 @@ def extraire(html):
             moments.append({
                 "k": cid + "|m|s%d" % sn, "t": "Moment clé",
                 "q": e(t), "qq": "What happens — and why does it matter?",
-                "r": e(bref), "x": "<p>" + e(phrases(plein, 3, 520)) + "</p>",
+                "r": e(bref), "x": "<p>" + e(phrases(plein, 2, 400)) + "</p>",
                 "fr": "<p><b>" + e(t_fr) + ".</b> " + e(bref_fr) + "</p>",
                 "g": "moment", "date": round(date + sn / 1e6, 6), "dl": "Ch. %d" % n, "ev": t if len(t) <= 70 else t[:68] + "…",
                 "qc": court(t),
