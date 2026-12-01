@@ -50,7 +50,8 @@ CIT = {
     "21": "Dancing as if language had surrendered to movement […] Dancing as if language no longer existed because words were no longer necessary …",
 }
 # coquilles de reconnaissance de caractères du PDF dans les fiches, corrigées avant la vérification
-OCR = {"be- tween": "between"}
+# (vide : « be- tween », « our s », « hen », « MAGIE », « al » ont été corrigés dans la page le 01/12/2026)
+OCR = {}
 # le double trait d'union du PDF (« us? -- women ») est un tiret : rendu « — » dans la citation à apprendre
 TIRET = (" -- ", " — ")
 

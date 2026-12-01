@@ -1,4 +1,4 @@
-const CACHE = 'acl-bricklane-v16';
+const CACHE = 'acl-bricklane-v17';
 const PREFIXE = 'acl-bricklane-';   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
 const ASSETS = [/* compte */ '../commun/compte/compte.js?v=3fbfdd52', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', './index.html', './manifest.json', './icon-192.png', './icon-512.png', /* par-coeur */ './par-coeur.js?v=efece986', './par-coeur-data.js?v=82686d71'];
 self.addEventListener('install', e => {
