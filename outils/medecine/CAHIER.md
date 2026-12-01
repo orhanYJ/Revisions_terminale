@@ -72,3 +72,56 @@ doute sur un fait du cours, le vérifier ; corriger et signaler. Ne rien invente
 
 `python3 outils/medecine/verifier.py [id …]` : champs, nombre de cartes et de QCM, 5 propositions dont au
 moins une vraie, explication de chaque fausse, taille des leçons, HTML équilibré. Doit finir sans erreur.
+
+## Format des leçons, version 2 (décision d'Orhan, 01/12/2026)
+
+> « Il manque cruellement d'illustrations : les images, les schémas, c'est très important, au moins sur ce que
+> je n'ai pas vu en Terminale. Évite absolument les gros textes compacts. Des mots-clés, des listes, des
+> bullet points. Synthétique, mais en rentrant dans les détails : synthétique sans être résumé. »
+
+**Rien n'est supprimé du fond** : chaque fait, chiffre, mécanisme, exemple clinique et piège de la version 1
+reste, reformulé en éléments courts. Ce qui change, c'est la forme.
+
+**Règles d'écriture**
+- Pas de paragraphe de plus de deux lignes (≈ 200 caractères). Le texte courant devient des listes.
+- Chaque puce = une idée : **mot-clé en gras** + deux-points + détail court (chiffre, mécanisme, exemple).
+  Sous-puces permises pour détailler (un seul niveau).
+- Mots-clés du cours en `<strong>` ; pas de phrases d'introduction ni de transition (« Voyons maintenant… »).
+- Titre de leçon inchangé (il sert d'identifiant à la progression), sauf nécessité.
+
+**Illustrations : au moins une par leçon**, souvent deux ou trois, en priorité sur ce qui n'est pas au
+programme de Terminale. Schéma qui montre le phénomène (structure légendée, trajet, cycle, comparaison,
+graphe), pas une décoration.
+- Schéma SVG dessiné : `<figure class="schema"><svg viewBox="0 0 340 H" role="img" aria-label="…">…</svg>
+  <figcaption>…</figcaption></figure>`. Largeur 340, texte ≥ 11 unités, `font-family="inherit"`.
+  Couleurs **uniquement** par variables, pour suivre le thème clair / sombre : `currentColor` (traits, texte),
+  `var(--accent)`, `var(--m2)` (ocre), `var(--m3)` (violet), `var(--m4)` (rouge : sang oxygéné, artères),
+  `var(--m5)` (vert), `var(--or)`, `var(--carte)` (fond d'une forme), `var(--doux)` (légende secondaire) ;
+  `fill-opacity` pour les aplats. Pas de noir, de blanc ou de couleur écrite en dur (sauf `#fff` sur un aplat
+  foncé). Identifiants internes (`marker`, `pattern`) préfixés par le chapitre (`ana3-…`). Légendes reliées par
+  des traits fins, sans chevauchement.
+- Photo (microscopie, pièce anatomique, imagerie) quand elle apporte quelque chose qu'un schéma ne donne pas :
+  `<figure class="photo"><img src="img/<chap>-<nom>.webp" alt="…" loading="lazy" width="W" height="H">
+  <figcaption>Légende.<small>Auteur, licence, Wikimedia Commons</small></figcaption></figure>`.
+  Fichier dans `medecine/img/`, WebP, 900 px de large au plus, moins de 120 Ko. Licence libre (domaine public,
+  CC0, CC BY, CC BY-SA) ; auteur et licence toujours écrits. Recherche par la skill `image-deep-research`
+  (Wikimedia Commons ; le téléchargement direct de Wikimedia renvoie souvent 429, passer par les adresses
+  qu'elle donne). Pas de photo choquante inutile.
+
+**Blocs disponibles** (styles dans `modele/ajouts.css`) :
+- `<p class="accroche">` : une phrase en tête de leçon, ce qu'on va comprendre.
+- `<div class="cles"><span>mot</span>…</div>` : 4 à 8 mots-clés de la leçon, juste après l'accroche.
+- `<ul class="pts"><li><b>Mot-clé</b> : détail</li>…</ul>` : la liste principale.
+- `<ol class="etapes"><li><b>Étape</b> : détail</li>…</ol>` : une suite d'étapes (cycle, trajet, mécanisme).
+- `<div class="duo"><div><h4>A</h4><ul><li>…</li></ul></div><div><h4>B</h4><ul>…</ul></div></div>` : comparaison.
+- `<div class="chiffres"><div><b>70</b><span>battements / min au repos</span></div>…</div>` : 2 à 4 chiffres clés.
+- `<div class="def"><b>Définition</b>…</div>`, `.cle` (à retenir), `.piege`, `.hp` (hors programme), `.lienT`
+  (lien avec la Terminale) : une ou deux phrases au plus.
+- Tableaux dans `<div class="defile"><table>…</table></div>` ; `<h3>` pour les sous-parties.
+
+**Cartes et QCM** : garder les questions telles quelles (leur texte sert d'identifiant) ; vérifier que chaque
+réponse et chaque proposition reste justifiée par la nouvelle leçon. `retenir` peut être resserré.
+
+**Contrôle visuel obligatoire** : `python3 outils/medecine/build.py && node outils/medecine/apercu.js <id>` produit
+une capture par leçon en clair et en sombre (390 px) ; regarder chacune (schémas lisibles, légendes à leur place,
+rien qui déborde, couleurs justes dans les deux thèmes).
