@@ -25,6 +25,7 @@
 @font-face{font-family:"H Garamond";src:url(hlp/polices/ebg.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"H Garamond";src:url(hlp/polices/ebg-it.woff2) format("woff2");font-style:italic;font-display:swap}
 @font-face{font-family:"H Titrage";src:url(hlp/polices/titrage.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"H Bricolage";src:url(par-coeur/polices/bricolage-grotesque-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 
 
 @property --ca{syntax:"<color>";inherits:true;initial-value:#B7D94C}
@@ -180,6 +181,7 @@ body{font-family:var(--sys);line-height:1.5;-webkit-font-smoothing:antialiased;c
 .f-acle .nom{font-family:"H Spectral",Georgia,serif;font-style:italic;font-weight:500}
 .f-aclo .nom{font-family:"H Grotesk",var(--sys);font-weight:700;letter-spacing:-.02em}
 .f-it .nom{font-family:"H Garamond",Georgia,serif;font-style:italic}
+.f-pq .nom{font-family:"H Bricolage","H Grotesk",var(--sys);font-weight:800;letter-spacing:-.025em}
 @keyframes cli{50%{opacity:0}}
 
 
@@ -236,6 +238,11 @@ body{font-family:var(--sys);line-height:1.5;-webkit-font-smoothing:antialiased;c
 /* Red Pen */
 .stylo{animation:stylo 6s ease-in-out infinite}
 @keyframes stylo{0%{transform:translate(-120px,0)}45%{transform:translate(120px,0)}50%{transform:translate(120px,62px)}90%{transform:translate(-60px,62px)}100%{transform:translate(-120px,0)}}
+/* Par cœur : cartes qui se retournent, pastilles des matières en orbite */
+.retourne{transform-box:fill-box;transform-origin:center;animation:retourne 4.8s cubic-bezier(.45,0,.2,1) infinite var(--de,0s)}
+@keyframes retourne{0%,30%{transform:scaleX(1)}45%,80%{transform:scaleX(-1)}95%,100%{transform:scaleX(1)}}
+.bat{transform-box:fill-box;transform-origin:center;animation:bat 1.6s ease-in-out infinite}
+@keyframes bat{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.16)}28%{transform:scale(.96)}}
 /* Italien */
 .ruban{stroke-dasharray:40 18;animation:ruban 3s linear infinite var(--de,0s)}
 @keyframes ruban{to{stroke-dashoffset:-116}}
@@ -318,6 +325,9 @@ footer{margin-top:22px;color:#6F747D;font-size:13px}
     <a href="redpen/" style="--p:#E2483D"><img src="redpen/icon-192.png" alt="">The Red Pen <small>Anglais</small></a>
     <a href="vocab/" style="--p:#E3A03A"><img src="vocab/icon-192.png" alt="">Wordsmith <small>Vocabulaire anglais</small></a>
     <a href="italien/" style="--p:#1F7A4D"><img src="italien/icon-192.png" alt="">La Grammatica <small>Italien</small></a>
+  </div></div>
+  <div class="groupe"><h3>Toutes les matières</h3><div class="puces">
+    <a href="par-coeur/" style="--p:#FF6FA3"><img src="par-coeur/icon-192.png" alt="">Par cœur <small>La dose du jour : physique-chimie, histoire-géo, SVT, philo, ACL</small></a>
   </div></div>
   <p class="astuce"><b>Sur le téléphone :</b> ouvre une matière, puis « Ajouter à l'écran d'accueil » dans le menu du navigateur. Elle s'ouvre alors comme une application ; la plupart des matières restent consultables sans connexion après une première visite.</p>
   <footer>Révisions Terminale · sites gratuits, sans compte ni publicité, construits sur le programme officiel de Terminale.</footer>
@@ -430,6 +440,17 @@ footer{margin-top:22px;color:#6F747D;font-size:13px}
         '<ellipse class="trace boucle" style="--l:330;--du:6s;--de:1.5s" cx="160" cy="225" rx="70" ry="26" fill="none" stroke="currentColor" stroke-width="3.5"/>'+
         '<text x="290" y="322" font-family="H Instrument,Georgia,serif" font-style="italic" font-size="38" fill="currentColor">C1</text>'+
         '<g class="stylo"><g transform="translate(200 120) rotate(35)"><rect x="-7" y="-70" width="14" height="70" rx="3" fill="#C9A45C"/><path d="M-7 0 L7 0 L0 18 Z" fill="currentColor"/></g></g></svg>';
+    },
+    paquet:function(a){
+      var C=['#EA580C','#2F5DB8','#2F7D52','#C8811F','#A8832C','#8C8279'],o='';
+      C.forEach(function(c,i){var t=i/6*Math.PI*2-Math.PI/2;o+='<circle cx="'+(200+Math.cos(t)*132).toFixed(1)+'" cy="'+(200+Math.sin(t)*132).toFixed(1)+'" r="13" fill="'+c+'" stroke="'+a.ink+'" stroke-width="3"/>';});
+      return '<svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="132" fill="none" stroke="'+a.ink+'" stroke-opacity=".18" stroke-width="2" stroke-dasharray="4 10"/>'+
+        '<g class="tourne vb" style="--d:28s">'+o+'</g>'+
+        '<rect x="118" y="116" width="128" height="170" rx="20" fill="'+a.ink+'" fill-opacity=".22" transform="rotate(-12 182 201)"/>'+
+        '<g class="retourne"><rect x="150" y="108" width="128" height="170" rx="20" fill="'+a.ink+'"/>'+
+        '<rect x="170" y="236" width="88" height="8" rx="4" fill="currentColor" opacity=".35"/><rect x="170" y="252" width="60" height="8" rx="4" fill="currentColor" opacity=".35"/></g>'+
+        '<g class="bat"><path d="M214 222c-17-11-27-20-27-31 0-8 6-14 13-14 6 0 11 3 14 8 3-5 8-8 14-8 7 0 13 6 13 14 0 11-10 20-27 31z" fill="currentColor"/></g>'+
+        '<text x="200" y="384" text-anchor="middle" font-family="H Bricolage,H Grotesk,sans-serif" font-weight="800" font-size="26" fill="'+a.ink+'" letter-spacing="1">10 À 30 MIN PAR JOUR</text></svg>';
     },
     ruban:function(a){
       var w='';[['#1F7A4D',150,0],['#FFFFFF',190,-.5],['#C8102E',230,-1]].forEach(function(r){w+='<path class="ruban" style="--de:'+r[2]+'s" d="M20 '+r[1]+' C90 '+(r[1]-40)+' 150 '+(r[1]+40)+' 210 '+r[1]+' S330 '+(r[1]-40)+' 390 '+r[1]+'" fill="none" stroke="'+r[0]+'" stroke-width="22" stroke-linecap="round"/>';});
@@ -601,6 +622,16 @@ footer{margin-top:22px;color:#6F747D;font-size:13px}
       '<path class="f" d="M32 12C24 8 12 8 4 12v42c8-4 20-4 28 0 8-4 20-4 28 0V12c-8-4-20-4-28 0z"/><path d="M32 12v42"/><path d="M10 20h16M10 27h14M38 20h16M38 27h12" opacity=".55"/>'+tx(47,42,'A–Z',8,'ta'),
       '<path class="f" d="M38 4l22 22-28 28H10V32z" stroke-width="1.8"/><path class="a" d="M38 4l22 22M10 54l14-14" stroke-width="2"/><circle class="af p" cx="26" cy="38" r="3"/>'
     ],
+    'par-coeur':[
+      '<rect class="f" x="12" y="14" width="34" height="44" rx="6" transform="rotate(-10 29 36)"/><rect class="f" x="20" y="8" width="34" height="44" rx="6" transform="rotate(6 37 30)"/><path class="af p" d="M37 38c-6-4-9-7-9-10.5 0-2.6 2-4.5 4.4-4.5 1.9 0 3.6 1 4.6 2.7 1-1.7 2.7-2.7 4.6-2.7 2.4 0 4.4 1.9 4.4 4.5 0 3.5-3 6.5-9 10.5z"/>',
+      '<path class="f" d="M4 26h56v32H4z"/><path d="M15 26v32M26 26v32M37 26v32M48 26v32"/><rect class="afs" x="6" y="12" width="7" height="14" rx="1"/><rect class="afs" x="17" y="16" width="7" height="10" rx="1"/><rect class="afs" x="28" y="18" width="7" height="8" rx="1"/><rect class="afs" x="39" y="20" width="7" height="6" rx="1"/><rect class="afs" x="50" y="22" width="7" height="4" rx="1"/>'+tx(9.5,45,'1',8)+tx(20.5,45,'3',8)+tx(31.5,45,'7',8)+tx(42.5,45,'14',7)+tx(53.5,45,'30',7),
+      '<circle class="f" cx="32" cy="34" r="24" stroke-width="2"/><path class="a" d="M32 10a24 24 0 0 1 22.8 31.4" stroke-width="4.5"/><path d="M28 4h8M32 4v6"/><path class="rv" style="transform-origin:32px 34px" d="M32 34V18" stroke-width="2.4"/>'+tx(32,44,'15 min',7.5),
+      '<circle cx="32" cy="32" r="22" opacity=".35" stroke-dasharray="2 4"/><g class="rv lent" style="transform-origin:32px 32px"><circle class="ff" cx="32" cy="10" r="4.5"/><circle class="af" cx="51" cy="21" r="4.5"/><circle class="ff" cx="51" cy="43" r="4.5"/><circle class="af" cx="32" cy="54" r="4.5"/><circle class="ff" cx="13" cy="43" r="4.5"/><circle class="af" cx="13" cy="21" r="4.5"/></g><path class="af p" d="M32 38c-4.5-3-7-5.2-7-7.8 0-2 1.5-3.4 3.3-3.4 1.5 0 2.8.8 3.7 2 .9-1.2 2.2-2 3.7-2 1.8 0 3.3 1.4 3.3 3.4 0 2.6-2.5 4.8-7 7.8z"/>',
+      '<rect class="f" x="6" y="10" width="52" height="46" rx="5"/><path d="M6 22h52M18 4v10M46 4v10"/><circle class="af" cx="15" cy="31" r="3"/><circle class="af c" cx="27" cy="31" r="3"/><circle class="af" cx="49" cy="31" r="3"/><circle class="af c d2" cx="27" cy="45" r="3"/><path d="M38 31h2M15 45h2M38 45h2M49 45h2" opacity=".5"/>',
+      '<path class="afs o" d="M32 4c4 10 18 17 18 32a18 18 0 0 1-36 0c0-9 6-13 8-19 3 5 5 7 6 4 1-6 2-11 4-17z" stroke-width="1.8"/><path class="af" d="M32 32c2 4 7 7 7 12a7 7 0 0 1-14 0c0-3 3-6 7-12z"/>'+tx(32,62,'semaines',6),
+      '<rect class="f" x="8" y="8" width="48" height="50" rx="6"/><path class="a" d="M15 20l4 4 7-8M15 34l4 4 7-8" stroke-width="2.4"/><path d="M31 21h18M31 35h14M31 49h16" opacity=".6"/><rect x="14" y="44" width="10" height="10" rx="2" opacity=".6"/>',
+      '<g class="retourne"><rect class="f" x="14" y="8" width="36" height="48" rx="6" stroke-width="2"/></g>'+tx(32,40,'?',20,'ta')
+    ],
     italien:[
       '<g transform="rotate(5 32 62)"><path class="f" d="M20 62V12h24v50"/><path d="M18 12h28M20 20h24M20 28h24M20 36h24M20 44h24M20 52h24"/><path d="M24 20v8M30 20v8M36 20v8M24 36v8M30 36v8M36 36v8" opacity=".6"/><path class="f" d="M24 12V6h16v6"/></g>',
       '<circle cx="14" cy="50" r="8" stroke-width="2.2"/><circle cx="50" cy="50" r="8" stroke-width="2.2"/><path class="f" d="M20 44c4-10 12-14 22-14h6l4 12c-6 0-10 4-10 8H24c0-3-2-5-4-6z"/><path class="af" d="M28 30h14l2-4H30z"/><path d="M48 30l-4-18M40 12h8" stroke-width="2"/><circle class="af c" cx="53" cy="24" r="2"/>',
@@ -628,7 +659,8 @@ footer{margin-top:22px;color:#6F747D;font-size:13px}
     {id:'acl-oral',f:'aclo',mat:'ACL oral · BFI',nom:'Dystopian Writing',desc:'Dystopia, read and linked for the oral',m:'ondes',c1:'#100E0C',c2:'#3A1E0E',ink:'#F6E9DC',acc:'#FF8A3D',glow:'#FF8A3D',fond:'#4A2410',forme:[7,2,.14],sous:[['1984','acl-oral-1984/'],['Parable of the Sower','acl-oral-butler/']]},
     {id:'redpen',f:'redpen',mat:'Anglais B1 → C1',nom:'The Red Pen',desc:'English grammar, corrected in red',m:'stylo',c1:'#0D1525',c2:'#1E2D4A',ink:'#EDE6D6',acc:'#E2483D',glow:'#FF5A4E',fond:'#1E2D4A',forme:[8,2.7,.1]},
     {id:'vocab',f:'vocab',mat:'Vocabulaire anglais',nom:'Wordsmith',desc:'Five words a day, for good',m:'stylo',c1:'#22142f',c2:'#3b2257',ink:'#F7F0E6',acc:'#E3A03A',glow:'#F0B453',fond:'#3b2257',forme:[7,2.3,.12]},
-    {id:'italien',f:'it',mat:'Italien LVB',nom:'La Grammatica',desc:'La grammaire de A2 à B2, en français',m:'ruban',c1:'#F7F2E5',c2:'#D3E4D2',ink:'#1E3A2B',acc:'#1F7A4D',glow:'#6FD39A',fond:'#12452E',forme:[9,2.2,.1]}
+    {id:'italien',f:'it',mat:'Italien LVB',nom:'La Grammatica',desc:'La grammaire de A2 à B2, en français',m:'ruban',c1:'#F7F2E5',c2:'#D3E4D2',ink:'#1E3A2B',acc:'#1F7A4D',glow:'#6FD39A',fond:'#12452E',forme:[9,2.2,.1]},
+    {id:'par-coeur',f:'pq',mat:'Toutes les matières',nom:'Par cœur',desc:'Une dose par jour, toutes les matières réunies',m:'paquet',c1:'#25101F',c2:'#4E1B45',ink:'#FCEFF5',acc:'#FF6FA3',glow:'#FF6FA3',fond:'#4E1B45',forme:[8,2.4,.11]}
   ];
   var N=APPS.length;
   var reduit=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;

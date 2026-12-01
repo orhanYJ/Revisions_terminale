@@ -1,0 +1,32 @@
+{
+ "pc": {
+  "acc": "#EA580C",
+  "acc_fonce": "#C2410C",
+  "trait": "#1B1A1E"
+ },
+ "dnl": {
+  "acc": "#17233F",
+  "acc_fonce": "#8E2F2A",
+  "trait": "#B9AB89"
+ },
+ "svt": {
+  "acc": "#2F7D52",
+  "acc_fonce": "#1F5C3B",
+  "trait": "#8A9B8C"
+ },
+ "philo": {
+  "acc": "rgb(200,129,31)",
+  "acc_fonce": "rgb(168,104,26)",
+  "trait": "rgb(201,192,170)"
+ },
+ "acl-ecrit": {
+  "acc": "#16233F",
+  "acc_fonce": "#7A5B1C",
+  "trait": "#16233F"
+ },
+ "acl-oral": {
+  "acc": "#d5642a",
+  "acc_fonce": "#e89a5c",
+  "trait": "#332c25"
+ }
+}
