@@ -1,0 +1,39 @@
+<!-- Mélano, une petite drosophile (Drosophila melanogaster) aux yeux rouges du type sauvage.
+     Classes du contrat : b-yeux, b-yeux-joie, b-yeux-dort, b-sourire, b-ouverte, b-moue, b-zzz, b-fete (une loupe). -->
+<svg viewBox="0 0 120 132" aria-hidden="true">
+  <ellipse class="m-ombre" cx="60" cy="126" rx="30" ry="4"/>
+  <g class="m-corps">
+    <g class="m-pattes">
+      <path d="M47 84 q-13 2 -20 12 l-5 6"/><path d="M46 92 q-11 7 -14 18 l-3 7"/><path d="M50 100 q-6 9 -7 19 l-1 6"/>
+      <path d="M73 84 q13 2 20 12 l5 6"/><path d="M74 92 q11 7 14 18 l3 7"/><path d="M70 100 q6 9 7 19 l1 6"/>
+    </g>
+    <g class="m-ailes">
+      <g class="m-aile-g"><path class="m-aile" d="M50 72 C34 62 10 58 6 68 C2 78 22 86 50 80 Z"/><path class="m-nervure" d="M48 75 C34 71 18 69 9 70 M44 78 C32 78 20 79 13 77"/></g>
+      <g class="m-aile-d"><path class="m-aile" d="M70 72 C86 62 110 58 114 68 C118 78 98 86 70 80 Z"/><path class="m-nervure" d="M72 75 C86 71 102 69 111 70 M76 78 C88 78 100 79 107 77"/></g>
+    </g>
+    <ellipse class="m-abdomen" cx="60" cy="102" rx="16" ry="18"/>
+    <path class="m-bande" d="M45.5 98 q14.5 6 29 0"/><path class="m-bande" d="M46.5 107 q13.5 5.5 27 0"/><path class="m-bande" d="M50 115 q10 4 20 0"/>
+    <ellipse class="m-thorax" cx="60" cy="80" rx="17" ry="11"/>
+    <g class="m-antennes"><path d="M53 29 q-4 -11 -13 -15"/><path d="M67 29 q4 -11 13 -15"/><path class="m-soie" d="M44 17 l-3 -4 M47 21 l-4 -2 M76 17 l3 -4 M73 21 l4 -2"/></g>
+    <circle class="m-tete" cx="60" cy="51" r="24"/>
+    <ellipse class="m-oeil" cx="44.5" cy="48" rx="11" ry="13"/>
+    <ellipse class="m-oeil" cx="75.5" cy="48" rx="11" ry="13"/>
+    <g class="b-yeux">
+      <circle class="m-pupille" cx="46" cy="50" r="4.6"/><circle class="m-pupille" cx="74" cy="50" r="4.6"/>
+      <circle class="m-reflet" cx="47.8" cy="47.6" r="1.8"/><circle class="m-reflet" cx="75.8" cy="47.6" r="1.8"/>
+    </g>
+    <path class="b-yeux-joie" d="M38 51 q6.5 -8 13 0 M69 51 q6.5 -8 13 0"/>
+    <path class="b-yeux-dort" d="M38 48 q6.5 6 13 0 M69 48 q6.5 6 13 0"/>
+    <ellipse class="m-joue" cx="41" cy="63" rx="4.2" ry="2.4"/><ellipse class="m-joue" cx="79" cy="63" rx="4.2" ry="2.4"/>
+    <path class="b-bouche b-sourire" d="M54 63 q6 5 12 0"/>
+    <path class="b-bouche b-ouverte" d="M53 61.5 q7 10 14 0 z"/>
+    <path class="b-bouche b-moue" d="M54 66 q6 -4 12 0"/>
+    <g class="b-fete m-loupe">
+      <path class="m-manche" d="M103 104 l10 13"/>
+      <circle class="m-verre" cx="97" cy="96" r="10"/>
+      <path class="m-eclat" d="M92 91 q3 -3 7 -2"/>
+      <path class="m-tient" d="M75 96 q10 2 17 0"/>
+    </g>
+  </g>
+  <g class="b-zzz"><text x="88" y="26">z</text><text x="97" y="16">z</text><text x="105" y="8">z</text></g>
+</svg>
