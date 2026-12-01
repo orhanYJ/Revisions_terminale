@@ -148,6 +148,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .example.geo::before{background:var(--geo)}
 .example.hist::before{background:var(--hist)}
 .example-text{font-size:14px;color:#413b2f}
+.ex-ligne{display:block}.ex-ligne+.ex-ligne{margin-top:5px}.ex-lien{font-style:italic;color:var(--slate,#17233F)}.ex-aussi{font-size:13.5px}
 .example-text strong{color:var(--slate)}
 
 /* ===== FR toggle ===== */
@@ -1500,6 +1501,14 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") glFermer(); 
 window.addEventListener("scroll", () => { if (glFixe) glPlacer(); else glFermer(); }, { passive: true });
 window.addEventListener("resize", glPlacer);
 
+/* exemple d'une idée (01/12/2026) : lignes séparées par \n (« Also: » / « Aussi : » = second exemple),
+   la phrase qui relie l'exemple à l'idée (« This shows… » / « Cela montre… ») mise à part */
+const exParts = ex => String(ex || "").split("\n").map((l, i) => {
+  const m = /^([\s\S]*?)((?:This shows|This is why|Cela montre)[\s\S]*)$/.exec(l);
+  const aussi = /^(Also|Aussi)\s*:/.test(l);
+  return React.createElement("span", { key: i, className: "ex-ligne" + (aussi ? " ex-aussi" : "") },
+    m ? [glT(m[1]), React.createElement("span", { key: "l", className: "ex-lien" }, glT(m[2]))] : glT(l));
+});
 function Idea({
   idea,
   accent,
@@ -1528,7 +1537,7 @@ function Idea({
     className: "example " + accent
   }, React.createElement("div", {
     className: "example-text"
-  }, glT(ex))), !FR && idea.fr && React.createElement("button", {
+  }, exParts(ex))), !FR && idea.fr && React.createElement("button", {
     className: "fr-toggle" + (open ? " open" : ""),
     onClick: () => setOpen(o => !o)
   }, "FR ", open ? "▲" : "▼"), !FR && idea.fr && React.createElement("div", {
@@ -1543,7 +1552,7 @@ function Idea({
     }
   }, idea.fr.text), React.createElement("div", {
     className: "fr-ex"
-  }, React.createElement("strong", null, "Ex. —"), " ", idea.fr.ex))))));
+  }, React.createElement("strong", null, "Ex. —"), " ", exParts(idea.fr.ex)))))));
 }
 const H2EuropeMap = () => React.createElement("div", {
   className: "schema"
