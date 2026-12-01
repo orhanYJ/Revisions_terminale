@@ -1,7 +1,7 @@
 // Network-first for pages, cache-first for static assets.
 // The page must never go stale: a published change has to appear on next load.
-const CACHE = 'orwell-v11';
-const ASSETS = [/* compte */ '../commun/compte/compte.js?v=3fbfdd52', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', './index.html', './manifest.json', './icon-192.png', './icon-512.png', /* par-coeur */ './par-coeur.js?v=7c68be34', './par-coeur-data.js?v=f4058860'];
+const CACHE = 'orwell-v12';
+const ASSETS = [/* compte */ '../commun/compte/compte.js?v=3fbfdd52', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', './index.html', './manifest.json', './icon-192.png', './icon-512.png', /* par-coeur */ './par-coeur.js?v=d0739efe', './par-coeur-data.js?v=00f93ad8'];
 
 self.addEventListener('install', e => {
   e.waitUntil(

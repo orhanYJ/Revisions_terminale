@@ -253,13 +253,13 @@ details p{font-size:.9rem;color:var(--encre2)}
 .b-bouche{fill:none;stroke:var(--trait);stroke-width:2.6;stroke-linecap:round}
 .b-ouverte{fill:#7a2230;stroke:var(--trait);stroke-width:2.2}
 .b-yeux-joie,.b-yeux-dort{fill:none;stroke:var(--trait);stroke-width:2.8;stroke-linecap:round;display:none}
-.b-ouverte,.b-moue,.b-zzz,.b-crayon{display:none}
+.b-ouverte,.b-moue,.b-zzz,.b-crayon,.b-fete{display:none}
 .b-zzz text{font:900 13px/1 system-ui,sans-serif;fill:var(--encre2)}
 .bristol.joie .b-yeux{display:none}.bristol.joie .b-yeux-joie{display:inline}
 .bristol.joie .b-sourire{display:none}.bristol.joie .b-ouverte{display:inline}
 .bristol.triste .b-sourire{display:none}.bristol.triste .b-moue{display:inline}
 .bristol.dort .b-yeux{display:none}.bristol.dort .b-yeux-dort,.bristol.dort .b-zzz{display:inline}
-.bristol.fete .b-crayon,.tete .bristol .b-crayon{display:inline}
+.bristol.fete .b-crayon,.tete .bristol .b-crayon,.bristol.fete .b-fete,.tete .bristol .b-fete{display:inline}
 .bristol.mini{flex:none}
 
 /* confettis et XP */

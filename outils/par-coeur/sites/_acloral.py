@@ -170,6 +170,7 @@ def court(t, n=110):
 # CSS des cartes (ajouté à celui du site) : lignes du détail, key issues
 CSS_DETAIL = (CSS_CARTES +
               ".pq-l{margin:0 0 8px}.pq-l b{font-family:var(--f-titre);font-size:1.08em;color:var(--acc-fonce);font-weight:700;margin-right:2px}"
+              ".retour .pq-l b{color:var(--acc-fonce)}"
               ".pq-oral{padding:8px 11px;border-radius:4px;background:color-mix(in srgb,var(--acc) 9%,transparent)}"
               ".pq-ki{margin:8px 0 0;font:600 .72rem/1.5 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em;color:var(--encre2);text-transform:uppercase}"
               "q{quotes:'“' '”' '‘' '’';font-style:italic}")
