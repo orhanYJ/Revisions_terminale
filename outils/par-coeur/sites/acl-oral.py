@@ -25,9 +25,6 @@ POEMES = {
     "morning": ("Morning in the Burned House", "Atwood", "The descent into the ash-house, in four stages."),
 }
 ETUDIES = ["1984", "Parable of the Sower", "Darkness", "Eve to Her Daughters", "Morning in the Burned House"]
-# intitulés des fiches d'Eve, écrits en français dans la version anglaise du site
-REF_EVE = {"résignation": "resignation", "énumération": "the enumeration", "sophisme": "the sophism",
-           "le pivot": "the pivot", "appel": "the call", "clôture": "the close"}
 # « Quel poème ? » : rangs des fiches retenues
 QUEL = {"darkness": [0, 3, 6, 8], "eve": [0, 1, 5, 6], "morning": [0, 2, 3, 5]}
 
@@ -70,8 +67,8 @@ PONTS = [
 
 
 def ref_en(sid, ref):
-    if sid == "eve":
-        return REF_EVE.get(ref, ref.replace("v.", "l. ").replace("l.  ", "l. "))
+    """Repère en anglais : les fiches donnent leur intitulé dans les deux langues (« l. 1 », « the pivot ») ;
+    un « v. » resté en français devient « l. »."""
     return ref.replace("v. ", "l. ").replace("v.", "l. ")
 
 

@@ -85,23 +85,13 @@ def e(s):
 
 # ---------------------------------------------------------------- corrections (erreurs du site) et exclusions
 
-# (chapitre, texte fautif, texte juste) : appliqué aux textes anglais et français avant de faire les cartes
-CORRIGER = [
-    # vote nazi de juillet 1932 : 37,3 % (H1 et les résultats officiels : 37,27 %) ; H2 écrit 37,4 %
-    ("H2", "37.4%", "37.3%"), ("H2", "37,4 %", "37,3 %"),
-    # la ligne de démarcation n'est pas abolie en novembre 1942 (invasion de la zone libre) mais le 1er mars 1943
-    ("H3", "The line separating the occupied zone from the “free zone” until November 1942.",
-           "The line separating the occupied zone from the “free zone” (1940–1942)."),
-    ("H3", "La ligne séparant la zone occupée de la « zone libre » jusqu'en novembre 1942.",
-           "La ligne séparant la zone occupée de la « zone libre » (1940-1942)."),
-]
+# (chapitre, texte fautif, texte juste) : appliqué aux textes anglais et français avant de faire les cartes.
+# Vide depuis le 01/12/2026 : les erreurs relevées (vote nazi de juillet 1932, ligne de démarcation…) sont corrigées
+# dans le site lui-même ; ne s'en servir que pour une erreur du site pas encore corrigée.
+CORRIGER = []
 
-# cartes écartées (clé k, ou début de clé) : erreurs du site ou contenu qui n'est pas à savoir par cœur
+# cartes écartées (clé k, ou début de clé) : contenu qui n'est pas à savoir par cœur
 EXCLURE = {
-    "H3|def|government in exile",                     # la France libre n'est pas un gouvernement en exil
-    "H3|date|Hitler defines the New Order before the Reichstag",   # citation du 11/12/1941 sans source vérifiable
-    "H3|ex|Intro|The New European Order (key term)",  # même citation
-    "H2|ex|III.2|Discredited today, appeasement",     # phrase bancale dans l'exemple (Canada / India)
     "H2|ex|Intro|1929 opened two crises at once",     # l'exemple décrit l'ouverture du chapitre, pas un fait
     "H1|pers|Melita Maschmann",                       # connue seulement comme source d'une étude de documents
     "H1|chiffre|The stock market tripled",            # la question donne la réponse (×3)

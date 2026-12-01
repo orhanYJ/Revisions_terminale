@@ -19,7 +19,7 @@ l'explication du site. Ainsi le QCM et l'exercice « relier » demandent l'auteu
 jamais deux fois le même auteur parmi les réponses), et la citation à trous fait retrouver les mots.
 Les formules non littérales (« ≈ paraphrase » du site, « esprit de… », « formule résumant… ») et les noms
 de concepts (« le voile d'ignorance ») deviennent des cartes « idée -> auteur », sans citation à trous.
-Les proverbes et formules sans auteur (« tradition ») ne donnent pas de carte.
+Les proverbes et formules sans auteur (« tradition ») ou d'attribution incertaine ne donnent pas de carte.
 """
 import json, os, re, subprocess, unicodedata
 from commun import paquets, decouper
@@ -316,8 +316,8 @@ def extraire(html):
         ordre_cle.append(h)
 
     for c in D["CITATIONS"]:
-        if sans_acc(c["auteur"]).startswith("tradition"):
-            continue   # proverbes, formules sans auteur
+        if sans_acc(c["auteur"]).startswith(("tradition", "attribution incertaine")):
+            continue   # proverbes, formules sans auteur ou d'attribution incertaine
         a = auteur_de(c["auteur"])
         nom = a["nom"] if a else c["auteur"]
         litt = c.get("litt", True) is not False and not non_litt(c["src"])
@@ -326,7 +326,7 @@ def extraire(html):
                 litt, "cit")
     for a in D["AUTEURS"]:
         for c in a["citations"]:
-            litt = not non_litt(c["src"])
+            litt = c.get("litt", True) is not False and not non_litt(c["src"])
             src = c["src"] if sans_acc(a["nom"].split()[-1]) in sans_acc(c["src"]) else a["nom"] + ", " + c["src"]
             ajouter(c["t"], src, a["nom"], c["expl"], None, None, litt, "aut")
             cc = cits.get(cle_texte(c["t"]))

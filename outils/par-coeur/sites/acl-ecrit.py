@@ -79,10 +79,10 @@ def methode(soup):
     })
     temps = soup.select("#epreuve-temps ul.dash li[data-lang=en]")
     temps_fr = soup.select("#epreuve-temps ul.dash li[data-lang=fr]")
-    assert "55 min" in txt(temps[0]) and "45–50 min" in txt(temps[1])
+    assert "55 min per essay" in txt(temps[0]) and "3 h 30" in txt(temps[0]) and "45 min" in txt(temps[1])
     g_epreuve.append({
         "k": "epreuve|temps", "t": "The exam", "q": "Timing: how long for each piece?",
-        "qq": "Minutes per piece", "r": "About 55 min per piece: the commentary 45–50 min, a full hour for each essay.",
+        "qq": "Minutes per piece", "r": "Commentary 45 min, each essay 55 min (3 h 30 of writing); about 10 min to read and choose, about 20 min to proofread.",
         "x": "".join("<p>" + html_de(li) + "</p>" for li in temps[:3]),
         "fr": "".join("<p>" + html_de(li) + "</p>" for li in temps_fr[:3]),
     })

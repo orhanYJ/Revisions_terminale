@@ -28,7 +28,7 @@
   /* ---------- CONFIG (propre à chaque site, écrit par outils/par-coeur/build.py) ---------- */
   var SITE = "acl-oral";
   var NOM = "ACL oral · Dystopie";
-  var DONNEES = "par-coeur-data.js?v=8867b7de";
+  var DONNEES = "par-coeur-data.js?v=0ea9ec91";
   var COULEURS = {"fond": "var(--char-2, #1b1815)", "fond2": "var(--char, #12100e)", "encre": "var(--ash, #ded3c9)", "encre2": "var(--ash-dim, #9a8f84)", "trait": "var(--line, #332c25)", "acc": "var(--ember, #d5642a)", "acc-fonce": "var(--ember-soft, #e89a5c)", "sur-acc": "var(--char, #12100e)", "vert": "#9ccc83", "rouge": "#f07f86"};
   var POLICES = {"texte": "'Spectral', Georgia, serif", "titre": "'Cormorant Garamond', Georgia, serif"};
   var BOUTON = {"apres": ".mtoggle", "classe": "pq-acl", "libelle": "Par cœur", "flottant": "right:16px;top:16px"};
