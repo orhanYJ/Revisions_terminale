@@ -3,67 +3,956 @@
  "mat": "bio",
  "titre": "Peptides et protéines : les niveaux de structure",
  "intro": "<p class=\"lead\">Une protéine est une chaîne d'acides aminés repliée dans une forme précise, et c'est cette forme qui lui donne sa fonction. On décrit cette construction en quatre niveaux, de la séquence à l'assemblage de plusieurs chaînes.</p>",
- "prerequis": [],
+ "prerequis": [
+  {
+   "t": "Liaisons faibles",
+   "x": "Liaison hydrogène : attraction entre un H porté par un atome électronégatif (N, O) et un autre atome électronégatif. Liaison ionique : attraction entre charges opposées. Bien plus faibles qu'une liaison covalente, elles se rompent facilement, par exemple à la chaleur.",
+   "site": "pc"
+  },
+  {
+   "t": "Hydrophile et hydrophobe",
+   "x": "Un groupe polaire ou chargé (–OH, –NH₃⁺, –COO⁻) s'entoure d'eau : il est hydrophile. Une chaîne carbonée apolaire ne se mêle pas à l'eau : elle est hydrophobe, et les parties hydrophobes se regroupent entre elles.",
+   "site": "pc"
+  },
+  {
+   "t": "Condensation et hydrolyse",
+   "x": "Une condensation unit deux molécules en libérant une molécule d'eau (formation d'un amide ou d'un ester) ; l'hydrolyse est la réaction inverse : l'eau coupe la liaison.",
+   "site": "pc"
+  },
+  {
+   "t": "Les acides aminés",
+   "x": "Un acide aminé porte sur son carbone α une amine, un acide carboxylique et une chaîne latérale R ; 20 sont utilisés. Les chaînes apolaires fuient l'eau ; deux cystéines peuvent former un pont disulfure (–S–S–).",
+   "site": null
+  },
+  {
+   "t": "Du gène à la protéine",
+   "x": "Le ribosome lit l'ARN messager codon par codon et relie les acides aminés dans l'ordre fixé par le gène. La séquence obtenue détermine la forme de la protéine, donc sa fonction.",
+   "site": "svt"
+  },
+  {
+   "t": "Mutation et phénotype moléculaire",
+   "x": "Une mutation peut remplacer un acide aminé par un autre ; si la protéine change de forme, son activité change, et le phénotype aussi (exemple : l'hémoglobine S de la drépanocytose).",
+   "site": "svt"
+  }
+ ],
  "lecons": [
   {
-   "titre": "La liaison peptidique",
-   "html": "<div class=\"def\"><b>Définition</b>La <strong>liaison peptidique</strong> unit la fonction α-carboxyle (–COOH) d'un acide aminé à la fonction α-amine (–NH<sub>2</sub>) du suivant. Sa formation libère une molécule d'<strong>eau</strong> (condensation). C'est une liaison <strong>amide</strong> : –CO–NH–.</div>\n<figure><svg viewBox=\"0 0 330 120\" width=\"330\" role=\"img\" aria-label=\"La liaison peptidique est plane\">\n<rect x=\"96\" y=\"22\" width=\"140\" height=\"78\" rx=\"10\" fill=\"var(--accent)\" opacity=\".12\"/>\n<g font-family=\"system-ui,sans-serif\" font-size=\"17\" fill=\"currentColor\" text-anchor=\"middle\">\n<text x=\"60\" y=\"66\">C<tspan font-size=\"11\" dy=\"-7\">α</tspan></text>\n<text x=\"128\" y=\"66\" font-weight=\"700\">C</text><text x=\"128\" y=\"22\" font-size=\"15\">O</text>\n<text x=\"204\" y=\"66\" font-weight=\"700\">N</text><text x=\"204\" y=\"112\" font-size=\"15\">H</text>\n<text x=\"272\" y=\"66\">C<tspan font-size=\"11\" dy=\"-7\">α</tspan></text></g>\n<g stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"76\" y1=\"60\" x2=\"116\" y2=\"60\"/><line x1=\"140\" y1=\"60\" x2=\"190\" y2=\"60\"/><line x1=\"140\" y1=\"65\" x2=\"190\" y2=\"65\" stroke-dasharray=\"4 4\"/><line x1=\"124\" y1=\"44\" x2=\"124\" y2=\"28\"/><line x1=\"132\" y1=\"44\" x2=\"132\" y2=\"28\"/><line x1=\"204\" y1=\"72\" x2=\"204\" y2=\"96\"/><line x1=\"218\" y1=\"60\" x2=\"258\" y2=\"60\"/></g>\n<text x=\"165\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"var(--accent)\" text-anchor=\"middle\">plan rigide</text>\n</svg><figcaption>Les six atomes encadrés sont dans le même plan ; la liaison C–N a un caractère partiel de double liaison (pointillé).</figcaption></figure>\n<p>Ses propriétés, très interrogées :</p>\n<ul>\n<li>par <strong>résonance</strong> (mésomérie) entre C=O et C–N, la liaison C–N a un <strong>caractère partiel de double liaison</strong> : elle est plus courte qu'une liaison simple et <strong>ne tourne pas</strong> ;</li>\n<li>les six atomes Cα–C(=O)–N(–H)–Cα sont <strong>coplanaires</strong> : la liaison est plane et rigide ;</li>\n<li>la configuration <strong>trans</strong> (les deux Cα de part et d'autre) est très largement majoritaire ; la configuration cis se rencontre surtout devant une proline ;</li>\n<li>la chaîne garde sa souplesse grâce aux rotations possibles <strong>de part et d'autre du Cα</strong> (angles φ et ψ) ;</li>\n<li>le C=O (accepteur) et le N–H (donneur) de chaque liaison peuvent former des <strong>liaisons hydrogène</strong> : c'est la base de la structure secondaire.</li>\n</ul>\n<p>La liaison peptidique est stable. On la coupe par des <strong>enzymes</strong> (protéases) ou par une hydrolyse acide forte à chaud (HCl 6 mol/L, 110 °C, 24 h), qui a l'inconvénient de détruire le <strong>tryptophane</strong>. Les protéases coupent des liaisons précises : la <strong>trypsine</strong> après une lysine ou une arginine (sauf devant une proline), la <strong>chymotrypsine</strong> surtout après un acide aminé aromatique (Phe, Tyr, Trp).</p>",
-   "cartes": [],
-   "qcm": []
-  },
-  {
-   "titre": "Peptides et protéines",
-   "html": "<ul>\n<li>Un acide aminé engagé dans une chaîne s'appelle un <strong>résidu</strong>.</li>\n<li>Par convention, une séquence s'écrit de l'extrémité <strong>N-terminale</strong> (amine libre, à gauche) vers l'extrémité <strong>C-terminale</strong> (carboxyle libre, à droite). Ala-Gly et Gly-Ala sont donc deux dipeptides différents.</li>\n<li>On parle d'<strong>oligopeptide</strong> pour quelques résidus, de <strong>polypeptide</strong> au-delà, et de <strong>protéine</strong> à partir d'environ 50 résidus.</li>\n<li>Ordre de grandeur : un résidu pèse en moyenne <strong>110 Da</strong>. Une protéine de 300 acides aminés pèse donc environ 33 kDa.</li>\n</ul>\n<p>Exemples de peptides actifs : l'<strong>ocytocine</strong> et la <strong>vasopressine</strong> (hormone antidiurétique), 9 acides aminés chacune ; l'<strong>insuline</strong>, 51 acides aminés en deux chaînes A (21) et B (30) reliées par deux ponts disulfures. Le <strong>glutathion</strong>, tripeptide (Glu-Cys-Gly) présent dans toutes les cellules, protège contre les oxydants ; sa première liaison passe par la chaîne latérale du glutamate.</p>",
-   "cartes": [],
-   "qcm": []
-  },
-  {
-   "titre": "La structure primaire",
-   "html": "<div class=\"def\"><b>Définition</b>La <strong>structure primaire</strong> est la <strong>séquence</strong> des acides aminés, de N- à C-terminal. Elle est dictée par le gène.</div>\n<div class=\"cle\"><b>Idée et exemple</b>La séquence contient toute l'information nécessaire au repliement. <strong>Expérience d'Anfinsen</strong> (années 1950-1960, prix Nobel 1972) : la ribonucléase, dépliée par l'urée et le β-mercaptoéthanol, perd son activité ; quand on retire lentement ces agents, elle se replie seule et retrouve son activité.</div>\n<div class=\"cle\"><b>Idée et exemple</b>Changer un seul acide aminé peut suffire à rendre malade. Dans la <strong>drépanocytose</strong>, l'hémoglobine S porte une <strong>valine à la place d'un glutamate en position 6 de la chaîne β</strong>. Ce résidu apolaire en surface fait s'agréger les hémoglobines quand elles manquent d'oxygène, et les hématies se déforment en faucille.</div>\n<div class=\"lienT\"><b>Lien avec la Terminale</b>Les familles multigéniques (globines, TP du chapitre 1 de SVT) se comparent justement par leurs structures primaires.</div>",
-   "cartes": [],
-   "qcm": []
+   "titre": "Liaison peptidique, peptides et structure primaire",
+   "html": "<div class=\"def\"><b>Définition</b>La <strong>liaison peptidique</strong> unit la fonction α-carboxyle (–COOH) d'un acide aminé à la fonction α-amine (–NH<sub>2</sub>) du suivant. Sa formation libère une molécule d'<strong>eau</strong> (condensation). C'est une liaison <strong>amide</strong> : –CO–NH–.</div>\n<figure><svg viewBox=\"0 0 330 120\" width=\"330\" role=\"img\" aria-label=\"La liaison peptidique est plane\">\n<rect x=\"96\" y=\"22\" width=\"140\" height=\"78\" rx=\"10\" fill=\"var(--accent)\" opacity=\".12\"/>\n<g font-family=\"system-ui,sans-serif\" font-size=\"17\" fill=\"currentColor\" text-anchor=\"middle\">\n<text x=\"60\" y=\"66\">C<tspan font-size=\"11\" dy=\"-7\">α</tspan></text>\n<text x=\"128\" y=\"66\" font-weight=\"700\">C</text><text x=\"128\" y=\"22\" font-size=\"15\">O</text>\n<text x=\"204\" y=\"66\" font-weight=\"700\">N</text><text x=\"204\" y=\"112\" font-size=\"15\">H</text>\n<text x=\"272\" y=\"66\">C<tspan font-size=\"11\" dy=\"-7\">α</tspan></text></g>\n<g stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"76\" y1=\"60\" x2=\"116\" y2=\"60\"/><line x1=\"140\" y1=\"60\" x2=\"190\" y2=\"60\"/><line x1=\"140\" y1=\"65\" x2=\"190\" y2=\"65\" stroke-dasharray=\"4 4\"/><line x1=\"124\" y1=\"44\" x2=\"124\" y2=\"28\"/><line x1=\"132\" y1=\"44\" x2=\"132\" y2=\"28\"/><line x1=\"204\" y1=\"72\" x2=\"204\" y2=\"96\"/><line x1=\"218\" y1=\"60\" x2=\"258\" y2=\"60\"/></g>\n<text x=\"165\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"var(--accent)\" text-anchor=\"middle\">plan rigide</text>\n</svg><figcaption>Les six atomes encadrés sont dans le même plan ; la liaison C–N a un caractère partiel de double liaison (pointillé).</figcaption></figure>\n<p>Ses propriétés, très interrogées :</p>\n<ul>\n<li>par <strong>résonance</strong> (mésomérie) entre C=O et C–N, la liaison C–N a un <strong>caractère partiel de double liaison</strong> : elle est plus courte qu'une liaison simple et <strong>ne tourne pas</strong> ;</li>\n<li>les six atomes Cα–C(=O)–N(–H)–Cα sont <strong>coplanaires</strong> : la liaison est plane et rigide ;</li>\n<li>la configuration <strong>trans</strong> (les deux Cα de part et d'autre) est très largement majoritaire ; la configuration cis se rencontre surtout devant une proline ;</li>\n<li>la chaîne garde sa souplesse grâce aux rotations possibles <strong>de part et d'autre du Cα</strong> (angles φ et ψ) ;</li>\n<li>le C=O (accepteur) et le N–H (donneur) de chaque liaison peuvent former des <strong>liaisons hydrogène</strong> : c'est la base de la structure secondaire.</li>\n</ul>\n<p>La liaison peptidique est stable. On la coupe par des <strong>enzymes</strong> (protéases) ou par une hydrolyse acide forte à chaud (HCl 6 mol/L, 110 °C, 24 h), qui a l'inconvénient de détruire le <strong>tryptophane</strong>. Les protéases coupent des liaisons précises : la <strong>trypsine</strong> après une lysine ou une arginine (sauf devant une proline), la <strong>chymotrypsine</strong> surtout après un acide aminé aromatique (Phe, Tyr, Trp).</p>\n<h3>Peptides et protéines</h3>\n<ul>\n<li>Un acide aminé engagé dans une chaîne s'appelle un <strong>résidu</strong>.</li>\n<li>Par convention, une séquence s'écrit de l'extrémité <strong>N-terminale</strong> (amine libre, à gauche) vers l'extrémité <strong>C-terminale</strong> (carboxyle libre, à droite). Ala-Gly et Gly-Ala sont donc deux dipeptides différents.</li>\n<li>On parle d'<strong>oligopeptide</strong> pour quelques résidus, de <strong>polypeptide</strong> au-delà, et de <strong>protéine</strong> à partir d'environ 50 résidus.</li>\n<li>Ordre de grandeur : un résidu pèse en moyenne <strong>110 Da</strong>. Une protéine de 300 acides aminés pèse donc environ 33 kDa.</li>\n</ul>\n<p>Exemples de peptides actifs : l'<strong>ocytocine</strong> et la <strong>vasopressine</strong> (hormone antidiurétique), 9 acides aminés chacune ; l'<strong>insuline</strong>, 51 acides aminés en deux chaînes A (21) et B (30) reliées par deux ponts disulfures. Le <strong>glutathion</strong>, tripeptide (Glu-Cys-Gly) présent dans toutes les cellules, protège contre les oxydants ; sa première liaison passe par la chaîne latérale du glutamate.</p>\n<h3>La structure primaire</h3>\n<div class=\"def\"><b>Définition</b>La <strong>structure primaire</strong> est la <strong>séquence</strong> des acides aminés, de N- à C-terminal. Elle est dictée par le gène.</div>\n<div class=\"cle\"><b>Idée et exemple</b>La séquence contient toute l'information nécessaire au repliement. <strong>Expérience d'Anfinsen</strong> (années 1950-1960, prix Nobel 1972) : la ribonucléase, dépliée par l'urée et le β-mercaptoéthanol, perd son activité ; quand on retire lentement ces agents, elle se replie seule et retrouve son activité.</div>\n<div class=\"cle\"><b>Idée et exemple</b>Changer un seul acide aminé peut suffire à rendre malade. Dans la <strong>drépanocytose</strong>, l'hémoglobine S porte une <strong>valine à la place d'un glutamate en position 6 de la chaîne β</strong>. Ce résidu apolaire en surface fait s'agréger les hémoglobines quand elles manquent d'oxygène, et les hématies se déforment en faucille.</div>\n<div class=\"lienT\"><b>Lien avec la Terminale</b>Les familles multigéniques (globines, étudiées en SVT de Terminale) se comparent justement par leurs structures primaires.</div>",
+   "retenir": [
+    "La liaison peptidique unit l'α-COOH d'un acide aminé à l'α-NH₂ du suivant en libérant de l'eau : c'est un amide –CO–NH–.",
+    "Caractère partiel de double liaison : C–N plus courte et sans rotation, six atomes coplanaires, configuration trans dominante ; la souplesse vient des angles φ et ψ autour du Cα.",
+    "Coupure par hydrolyse acide (HCl 6 mol/L, 110 °C, 24 h, qui détruit le tryptophane) ou par des protéases : trypsine après Lys ou Arg, chymotrypsine après Phe, Tyr, Trp.",
+    "Séquence écrite de N- vers C-terminal ; protéine à partir d'environ 50 résidus ; ≈ 110 Da par résidu.",
+    "La structure primaire, dictée par le gène, contient l'information du repliement (Anfinsen) ; une seule substitution (Glu → Val en β6) donne la drépanocytose."
+   ],
+   "cartes": [
+    {
+     "q": "Quelles fonctions la liaison peptidique unit-elle, et que libère sa formation ?",
+     "r": "L'α-COOH d'un acide aminé et l'α-NH₂ du suivant ; elle libère une molécule d'eau (liaison amide –CO–NH–)."
+    },
+    {
+     "q": "Pourquoi la liaison C–N peptidique ne tourne-t-elle pas ?",
+     "r": "Par résonance avec C=O, elle a un caractère partiel de double liaison (elle est aussi plus courte qu'une liaison simple)."
+    },
+    {
+     "q": "Quels atomes de la liaison peptidique sont coplanaires ?",
+     "r": "Les six atomes Cα–C(=O)–N(–H)–Cα."
+    },
+    {
+     "q": "Quelle configuration de la liaison peptidique domine, et où rencontre-t-on l'autre ?",
+     "r": "La configuration trans ; la cis se rencontre surtout devant une proline."
+    },
+    {
+     "q": "D'où vient la souplesse de la chaîne polypeptidique ?",
+     "r": "Des rotations possibles de part et d'autre du Cα (angles φ et ψ)."
+    },
+    {
+     "q": "Après quels résidus la trypsine coupe-t-elle ?",
+     "r": "Après une lysine ou une arginine, sauf devant une proline."
+    },
+    {
+     "q": "Après quels résidus la chymotrypsine coupe-t-elle ?",
+     "r": "Surtout après un acide aminé aromatique (Phe, Tyr, Trp)."
+    },
+    {
+     "q": "Quel est l'inconvénient de l'hydrolyse acide totale d'une protéine ?",
+     "r": "Elle détruit le tryptophane."
+    },
+    {
+     "q": "Dans quel sens écrit-on une séquence peptidique ?",
+     "r": "De l'extrémité N-terminale (amine libre, à gauche) vers l'extrémité C-terminale (carboxyle libre, à droite)."
+    },
+    {
+     "q": "À partir de combien de résidus parle-t-on de protéine ?",
+     "r": "D'environ 50 résidus."
+    },
+    {
+     "q": "Comment est construite l'insuline ?",
+     "r": "51 acides aminés en deux chaînes, A (21) et B (30), reliées par deux ponts disulfures."
+    },
+    {
+     "q": "Que montre l'expérience d'Anfinsen ?",
+     "r": "La ribonucléase dépliée par l'urée et le β-mercaptoéthanol se replie seule et retrouve son activité quand on les retire : la séquence contient l'information du repliement."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos de la liaison peptidique :",
+     "p": [
+      [
+       "C'est une liaison amide.",
+       1,
+       ""
+      ],
+      [
+       "Sa liaison C–N est plus longue qu'une liaison simple.",
+       0,
+       "Plus courte : elle a un caractère partiel de double liaison."
+      ],
+      [
+       "La configuration cis est la plus fréquente.",
+       0,
+       "La trans est très largement majoritaire ; la cis se rencontre surtout devant une proline."
+      ],
+      [
+       "Son C=O peut accepter une liaison hydrogène et son N–H en donner une.",
+       1,
+       ""
+      ],
+      [
+       "Les rotations autour du Cα (angles φ et ψ) donnent sa souplesse à la chaîne.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos de la coupure des liaisons peptidiques :",
+     "p": [
+      [
+       "La trypsine coupe après une lysine ou une arginine, sauf devant une proline.",
+       1,
+       ""
+      ],
+      [
+       "La chymotrypsine coupe surtout après un acide aminé aromatique.",
+       1,
+       ""
+      ],
+      [
+       "L'hydrolyse acide totale se fait à froid, en quelques minutes.",
+       0,
+       "Elle demande HCl 6 mol/L, 110 °C, 24 h."
+      ],
+      [
+       "L'hydrolyse acide totale détruit le tryptophane.",
+       1,
+       ""
+      ],
+      [
+       "La liaison peptidique se rompt spontanément dans l'eau.",
+       0,
+       "Elle est stable : il faut des protéases ou une hydrolyse acide forte à chaud."
+      ]
+     ]
+    },
+    {
+     "q": "À propos des peptides et de la structure primaire :",
+     "p": [
+      [
+       "L'insuline compte 51 acides aminés répartis en deux chaînes.",
+       1,
+       ""
+      ],
+      [
+       "Le glutathion est un tripeptide.",
+       1,
+       "Glu-Cys-Gly ; il protège les cellules contre les oxydants."
+      ],
+      [
+       "L'extrémité N-terminale porte un carboxyle libre.",
+       0,
+       "Une amine libre ; le carboxyle libre est à l'extrémité C-terminale."
+      ],
+      [
+       "La structure primaire est dictée par le gène.",
+       1,
+       ""
+      ],
+      [
+       "Dans l'expérience d'Anfinsen, la ribonucléase dénaturée retrouve son activité quand on retire lentement l'urée et le β-mercaptoéthanol.",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
   },
   {
    "titre": "La structure secondaire",
    "html": "<div class=\"def\"><b>Définition</b>La <strong>structure secondaire</strong> est un repliement <strong>local</strong> et régulier de la chaîne, stabilisé par des <strong>liaisons hydrogène entre les C=O et les N–H de la chaîne principale</strong> (pas entre les chaînes latérales).</div>\n<h3>Pourquoi l'hélice et le feuillet ?</h3>\n<p>Chaque résidu ne peut tourner qu'autour de deux liaisons : N–Cα (angle <strong>φ</strong>) et Cα–C (angle <strong>ψ</strong>). Beaucoup de combinaisons sont impossibles, car elles feraient se heurter des atomes. Le <strong>diagramme de Ramachandran</strong> porte ψ en fonction de φ : seules quelques zones sont permises, et ce sont justement celles de l'hélice α et du feuillet β. La <strong>glycine</strong>, dont la chaîne latérale se réduit à un H, accède à des zones interdites aux autres ; la <strong>proline</strong>, dont le cycle bloque φ, est au contraire très contrainte.</p>\n<figure><svg viewBox=\"0 0 340 236\" width=\"340\" role=\"img\" aria-label=\"Diagramme de Ramachandran simplifié\"><rect x=\"50.0\" y=\"20.0\" width=\"180\" height=\"180\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M140.0 20.0V200.0M50.0 110.0H230.0\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"3 4\" opacity=\".45\" fill=\"none\"/><path d=\"M50.0 20.0H117.5C120.0 40.0 112.5 60.0 100.0 62.5C80.0 65.0 60.0 55.0 50.0 60.0Z\" fill=\"var(--m3)\" opacity=\".7\"/><ellipse cx=\"105.0\" cy=\"130.0\" rx=\"24\" ry=\"16\" fill=\"var(--accent)\" opacity=\".7\"/><ellipse cx=\"170.0\" cy=\"87.5\" rx=\"9\" ry=\"11\" fill=\"var(--m4)\" opacity=\".55\"/><g stroke=\"currentColor\" stroke-width=\"1\" opacity=\".55\" fill=\"none\"><path d=\"M244 36L105.0 40.0\"/><path d=\"M244 84L179.0 87.5\"/><path d=\"M244 130L129.0 130.0\"/></g><g font-family=\"system-ui,sans-serif\" font-size=\"12\" fill=\"currentColor\"><text x=\"248\" y=\"40\" fill=\"var(--m3)\">feuillet β</text><text x=\"248\" y=\"82\" fill=\"var(--m4)\">hélice gauche</text><text x=\"248\" y=\"97\" fill=\"var(--doux)\">(surtout Gly)</text><text x=\"248\" y=\"134\" fill=\"var(--accent)\">hélice α</text><text x=\"140.0\" y=\"230\" text-anchor=\"middle\">φ (degrés)</text><text x=\"14\" y=\"114.0\" text-anchor=\"middle\">ψ</text></g><g font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"var(--doux)\"><text x=\"50.0\" y=\"214\" text-anchor=\"middle\">−180</text><text x=\"140.0\" y=\"214\" text-anchor=\"middle\">0</text><text x=\"230.0\" y=\"214\" text-anchor=\"middle\">180</text><text x=\"45.0\" y=\"28.0\" text-anchor=\"end\">180</text><text x=\"45.0\" y=\"114.0\" text-anchor=\"end\">0</text><text x=\"45.0\" y=\"200.0\" text-anchor=\"end\">−180</text></g></svg><figcaption>Diagramme de Ramachandran simplifié : seules les zones colorées (combinaisons d’angles φ et ψ) sont permises ; le reste ferait se heurter des atomes.</figcaption></figure>\n<h3>L'hélice α</h3>\n<ul>\n<li>hélice <strong>droite</strong>, <strong>3,6 résidus par tour</strong>, 0,15 nm par résidu, d'où un pas de 0,54 nm ;</li>\n<li>le C=O du résidu <em>n</em> est lié par liaison hydrogène au N–H du résidu <strong><em>n</em> + 4</strong>, parallèlement à l'axe ;</li>\n<li>les chaînes latérales pointent <strong>vers l'extérieur</strong> de l'hélice ;</li>\n<li>la <strong>proline</strong> casse les hélices (son azote n'a pas de H et son cycle bloque la rotation) ; la glycine, trop souple, les déstabilise aussi ;</li>\n<li>une hélice <strong>amphipathique</strong> aligne ses résidus hydrophobes sur une face ; deux hélices de ce type peuvent s'enrouler en <strong>super-hélice</strong> (kératine α, myosine).</li>\n</ul>\n<p>Exemple : les hélices transmembranaires (chapitre membrane) ; la kératine α des cheveux, faite d'hélices α enroulées entre elles.</p>\n<h3>Le feuillet β</h3>\n<ul>\n<li>des segments presque complètement étirés (<strong>brins β</strong>, ≈ 0,35 nm par résidu) côte à côte, reliés par des liaisons hydrogène <strong>entre brins voisins</strong> ;</li>\n<li>brins <strong>parallèles</strong> (même sens) ou <strong>antiparallèles</strong> (sens opposés, liaisons hydrogène mieux alignées, plus stables) ;</li>\n<li>aspect plissé ; les chaînes latérales pointent alternativement d'un côté et de l'autre du feuillet.</li>\n</ul>\n<p>Exemple : la fibroïne de la soie, faite presque entièrement de feuillets β.</p>\n<p>Entre ces éléments, des <strong>coudes β</strong> (4 résidus ; le C=O du premier est lié au N–H du quatrième), souvent riches en glycine et en proline, et des <strong>boucles</strong> changent la direction de la chaîne.</p>\n<figure><svg viewBox=\"0 0 340 262\" width=\"340\" role=\"img\" aria-label=\"Hélice α vue de profil et feuillet β antiparallèle, avec leurs liaisons hydrogène\"><path d=\"M75.0 96.0 L76.2 95.9 L77.3 95.5 L78.5 94.8 L79.7 93.9 L80.8 92.8 L82.0 91.4 L83.2 89.8 L84.3 88.1 L85.5 86.1 L86.7 84.0 L87.8 81.8 L89.0 79.4 L90.2 77.0 L91.3 74.5 L92.5 72.0 L93.7 69.5 L94.8 67.0 L96.0 64.6 L97.2 62.2 L98.3 60.0 L99.5 57.9 L100.7 55.9 L101.8 54.2 L103.0 52.6 L104.2 51.2 L105.3 50.1 L106.5 49.2 L107.7 48.5 L108.8 48.1 L110.0 48.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" opacity=\".35\" stroke-linecap=\"round\"/><path d=\"M145.0 96.0 L146.2 95.9 L147.3 95.5 L148.5 94.8 L149.7 93.9 L150.8 92.8 L152.0 91.4 L153.2 89.8 L154.3 88.1 L155.5 86.1 L156.7 84.0 L157.8 81.8 L159.0 79.4 L160.2 77.0 L161.3 74.5 L162.5 72.0 L163.7 69.5 L164.8 67.0 L166.0 64.6 L167.2 62.2 L168.3 60.0 L169.5 57.9 L170.7 55.9 L171.8 54.2 L173.0 52.6 L174.2 51.2 L175.3 50.1 L176.5 49.2 L177.7 48.5 L178.8 48.1 L180.0 48.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" opacity=\".35\" stroke-linecap=\"round\"/><path d=\"M215.0 96.0 L216.2 95.9 L217.3 95.5 L218.5 94.8 L219.7 93.9 L220.8 92.8 L222.0 91.4 L223.2 89.8 L224.3 88.1 L225.5 86.1 L226.7 84.0 L227.8 81.8 L229.0 79.4 L230.2 77.0 L231.3 74.5 L232.5 72.0 L233.7 69.5 L234.8 67.0 L236.0 64.6 L237.2 62.2 L238.3 60.0 L239.5 57.9 L240.7 55.9 L241.8 54.2 L243.0 52.6 L244.2 51.2 L245.3 50.1 L246.5 49.2 L247.7 48.5 L248.8 48.1 L250.0 48.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" opacity=\".35\" stroke-linecap=\"round\"/><path d=\"M40.0 48.0L117.8 53.6\" stroke=\"var(--or)\" stroke-width=\"1.6\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M117.8 53.6L195.6 67.8\" stroke=\"var(--or)\" stroke-width=\"1.6\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M137.2 90.4L215.0 96.0\" stroke=\"var(--or)\" stroke-width=\"1.6\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M40.0 48.0 L41.2 48.1 L42.3 48.5 L43.5 49.2 L44.7 50.1 L45.8 51.2 L47.0 52.6 L48.2 54.2 L49.3 55.9 L50.5 57.9 L51.7 60.0 L52.8 62.2 L54.0 64.6 L55.2 67.0 L56.3 69.5 L57.5 72.0 L58.7 74.5 L59.8 77.0 L61.0 79.4 L62.2 81.8 L63.3 84.0 L64.5 86.1 L65.7 88.1 L66.8 89.8 L68.0 91.4 L69.2 92.8 L70.3 93.9 L71.5 94.8 L72.7 95.5 L73.8 95.9 L75.0 96.0\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M110.0 48.0 L111.2 48.1 L112.3 48.5 L113.5 49.2 L114.7 50.1 L115.8 51.2 L117.0 52.6 L118.2 54.2 L119.3 55.9 L120.5 57.9 L121.7 60.0 L122.8 62.2 L124.0 64.6 L125.2 67.0 L126.3 69.5 L127.5 72.0 L128.7 74.5 L129.8 77.0 L131.0 79.4 L132.2 81.8 L133.3 84.0 L134.5 86.1 L135.7 88.1 L136.8 89.8 L138.0 91.4 L139.2 92.8 L140.3 93.9 L141.5 94.8 L142.7 95.5 L143.8 95.9 L145.0 96.0\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M180.0 48.0 L181.2 48.1 L182.3 48.5 L183.5 49.2 L184.7 50.1 L185.8 51.2 L187.0 52.6 L188.2 54.2 L189.3 55.9 L190.5 57.9 L191.7 60.0 L192.8 62.2 L194.0 64.6 L195.2 67.0 L196.3 69.5 L197.5 72.0 L198.7 74.5 L199.8 77.0 L201.0 79.4 L202.2 81.8 L203.3 84.0 L204.5 86.1 L205.7 88.1 L206.8 89.8 L208.0 91.4 L209.2 92.8 L210.3 93.9 L211.5 94.8 L212.7 95.5 L213.8 95.9 L215.0 96.0\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"40.0\" cy=\"48.0\" r=\"3\" fill=\"currentColor\" opacity=\"1\"/><circle cx=\"59.4\" cy=\"76.2\" r=\"3\" fill=\"currentColor\" opacity=\"1\"/><circle cx=\"78.9\" cy=\"94.6\" r=\"3\" fill=\"currentColor\" opacity=\".4\"/><circle cx=\"98.3\" cy=\"60.0\" r=\"3\" fill=\"currentColor\" opacity=\".4\"/><circle cx=\"117.8\" cy=\"53.6\" r=\"3\" fill=\"currentColor\" opacity=\"1\"/><circle cx=\"137.2\" cy=\"90.4\" r=\"3\" fill=\"currentColor\" opacity=\"1\"/><circle cx=\"156.7\" cy=\"84.0\" r=\"3\" fill=\"currentColor\" opacity=\".4\"/><circle cx=\"176.1\" cy=\"49.4\" r=\"3\" fill=\"currentColor\" opacity=\".4\"/><circle cx=\"195.6\" cy=\"67.8\" r=\"3\" fill=\"currentColor\" opacity=\"1\"/><circle cx=\"215.0\" cy=\"96.0\" r=\"3\" fill=\"currentColor\" opacity=\"1\"/><circle cx=\"234.4\" cy=\"67.8\" r=\"3\" fill=\"currentColor\" opacity=\".4\"/><path d=\"M40.0 108v8M110.0 108v8M40.0 112H110.0\" stroke=\"currentColor\" stroke-width=\"1\" fill=\"none\"/><path d=\"M256 96L179.1 94.2\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".55\" fill=\"none\"/><path d=\"M30 171H208V166L226 176L208 186V181H30Z\" fill=\"var(--m3)\" opacity=\".8\"/><path d=\"M226 203H48V198L30 208L48 218V213H226Z\" fill=\"var(--m3)\" opacity=\".8\"/><path d=\"M30 235H208V230L226 240L208 250V245H30Z\" fill=\"var(--m3)\" opacity=\".8\"/><path d=\"M56 182V202M68 214V234\" stroke=\"var(--or)\" stroke-width=\"1.6\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M86 182V202M98 214V234\" stroke=\"var(--or)\" stroke-width=\"1.6\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M116 182V202M128 214V234\" stroke=\"var(--or)\" stroke-width=\"1.6\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M146 182V202M158 214V234\" stroke=\"var(--or)\" stroke-width=\"1.6\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M176 182V202M188 214V234\" stroke=\"var(--or)\" stroke-width=\"1.6\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M236 168L222 176\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".55\" fill=\"none\"/><path d=\"M236 222L189 224\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".55\" fill=\"none\"/><g font-family=\"system-ui,sans-serif\" font-size=\"12\" fill=\"currentColor\"><text x=\"4\" y=\"16\" font-weight=\"600\">hélice α (droite)</text><text x=\"40\" y=\"130\">pas 0,54 nm = 3,6 résidus</text><text x=\"260\" y=\"96\" fill=\"var(--or)\">liaison H</text><text x=\"260\" y=\"111\" fill=\"var(--or)\">n → n + 4</text><text x=\"4\" y=\"152\" font-weight=\"600\">feuillet β antiparallèle</text><text x=\"240\" y=\"166\" fill=\"var(--m3)\">brin β</text><text x=\"240\" y=\"181\" fill=\"var(--doux)\">(sens N → C)</text><text x=\"240\" y=\"220\" fill=\"var(--or)\">liaisons H</text><text x=\"240\" y=\"235\" fill=\"var(--or)\">entre brins</text></g></svg><figcaption>En haut, l’hélice α vue de profil : les points sont les Cα, les liaisons H (pointillés) relient deux tours successifs, parallèlement à l’axe. En bas, trois brins β côte à côte, liés entre eux.</figcaption></figure>",
-   "cartes": [],
-   "qcm": []
+   "retenir": [
+    "Structure secondaire : repliement local et régulier, stabilisé par des liaisons hydrogène entre les C=O et les N–H de la chaîne principale.",
+    "Le diagramme de Ramachandran (ψ en fonction de φ) ne permet que quelques zones, celles de l'hélice α et du feuillet β ; la glycine est la plus libre, la proline la plus contrainte.",
+    "Hélice α : droite, 3,6 résidus par tour, pas de 0,54 nm, liaison C=O (n) – N–H (n + 4), chaînes latérales vers l'extérieur ; cassée par la proline.",
+    "Feuillet β : brins étirés (≈ 0,35 nm par résidu) liés entre brins voisins, parallèles ou antiparallèles (plus stables) ; chaînes latérales alternées de part et d'autre.",
+    "Coudes β (4 résidus, souvent Gly et Pro) et boucles changent la direction ; kératine α = hélices enroulées, fibroïne de la soie = feuillets β."
+   ],
+   "cartes": [
+    {
+     "q": "Qu'est-ce que la structure secondaire d'une protéine ?",
+     "r": "Un repliement local et régulier de la chaîne, stabilisé par des liaisons hydrogène entre les C=O et les N–H de la chaîne principale."
+    },
+    {
+     "q": "Que représente le diagramme de Ramachandran ?",
+     "r": "L'angle ψ en fonction de l'angle φ de chaque résidu : seules quelques zones sont permises, celles de l'hélice α et du feuillet β."
+    },
+    {
+     "q": "Pourquoi beaucoup de combinaisons des angles φ et ψ sont-elles impossibles ?",
+     "r": "Elles feraient se heurter des atomes."
+    },
+    {
+     "q": "Pourquoi la glycine accède-t-elle à des zones du diagramme de Ramachandran interdites aux autres ?",
+     "r": "Sa chaîne latérale se réduit à un atome d'hydrogène."
+    },
+    {
+     "q": "Combien de résidus compte un tour d'hélice α ?",
+     "r": "3,6 résidus."
+    },
+    {
+     "q": "Quel est le pas de l'hélice α ?",
+     "r": "0,54 nm (0,15 nm par résidu)."
+    },
+    {
+     "q": "Dans une hélice α, à quel N–H le C=O du résidu n est-il lié ?",
+     "r": "À celui du résidu n + 4, parallèlement à l'axe."
+    },
+    {
+     "q": "Pourquoi la proline casse-t-elle les hélices α ?",
+     "r": "Son azote n'a pas de H et son cycle bloque la rotation."
+    },
+    {
+     "q": "Qu'est-ce qu'une hélice amphipathique ?",
+     "r": "Une hélice qui aligne ses résidus hydrophobes sur une face ; deux peuvent s'enrouler en super-hélice (kératine α, myosine)."
+    },
+    {
+     "q": "Feuillets β parallèles ou antiparallèles : lesquels sont les plus stables ?",
+     "r": "Les antiparallèles, dont les liaisons hydrogène sont mieux alignées."
+    },
+    {
+     "q": "Qu'est-ce qu'un coude β ?",
+     "r": "Un enchaînement de 4 résidus où le C=O du premier est lié au N–H du quatrième ; souvent riche en glycine et proline, il change la direction de la chaîne."
+    },
+    {
+     "q": "Quelle protéine est faite presque entièrement de feuillets β ?",
+     "r": "La fibroïne de la soie."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos de l'hélice α :",
+     "p": [
+      [
+       "C'est une hélice droite.",
+       1,
+       ""
+      ],
+      [
+       "Elle compte 3,6 résidus par tour.",
+       1,
+       ""
+      ],
+      [
+       "Ses liaisons hydrogène sont perpendiculaires à l'axe de l'hélice.",
+       0,
+       "Elles sont parallèles à l'axe."
+      ],
+      [
+       "La glycine, très souple, la stabilise.",
+       0,
+       "Trop souple, la glycine la déstabilise."
+      ],
+      [
+       "La kératine α des cheveux est faite d'hélices α enroulées entre elles.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos du feuillet β et des coudes :",
+     "p": [
+      [
+       "Les brins β sont des segments enroulés en hélice.",
+       0,
+       "Ce sont des segments presque complètement étirés."
+      ],
+      [
+       "Un résidu occupe environ 0,15 nm le long d'un brin β.",
+       0,
+       "Environ 0,35 nm ; 0,15 nm est l'élévation par résidu dans l'hélice α."
+      ],
+      [
+       "Dans un feuillet β, toutes les chaînes latérales pointent du même côté.",
+       0,
+       "Elles pointent alternativement d'un côté et de l'autre du feuillet."
+      ],
+      [
+       "Les coudes β sont souvent riches en glycine et en proline.",
+       1,
+       ""
+      ],
+      [
+       "Les feuillets β parallèles sont plus stables que les antiparallèles.",
+       0,
+       "C'est l'inverse : les liaisons hydrogène sont mieux alignées dans les antiparallèles."
+      ]
+     ]
+    },
+    {
+     "q": "À propos des angles φ et ψ :",
+     "p": [
+      [
+       "L'angle φ correspond à la rotation autour de la liaison N–Cα.",
+       1,
+       ""
+      ],
+      [
+       "L'angle ψ correspond à la rotation autour de la liaison Cα–C.",
+       1,
+       ""
+      ],
+      [
+       "Le diagramme de Ramachandran porte ψ en fonction de φ.",
+       1,
+       ""
+      ],
+      [
+       "Pour la plupart des résidus, toutes les combinaisons de φ et ψ sont possibles.",
+       0,
+       "Beaucoup sont impossibles, car elles feraient se heurter des atomes."
+      ],
+      [
+       "Les zones permises correspondent à l'hélice α et au feuillet β.",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
   },
   {
    "titre": "La structure tertiaire",
    "html": "<div class=\"def\"><b>Définition</b>La <strong>structure tertiaire</strong> est la forme en trois dimensions d'une chaîne entière, stabilisée par des interactions entre <strong>chaînes latérales</strong>, parfois très éloignées dans la séquence.</div>\n<ul>\n<li>l'<strong>effet hydrophobe</strong>, force principale : les chaînes apolaires se regroupent <strong>au cœur</strong> de la protéine, loin de l'eau ; les chaînes polaires et chargées restent en surface ;</li>\n<li>des <strong>liaisons hydrogène</strong>, des <strong>liaisons ioniques</strong> (ponts salins), des forces de van der Waals ;</li>\n<li>des <strong>ponts disulfures</strong> entre cystéines : les seules liaisons <strong>covalentes</strong> de la liste, fréquentes dans les protéines extracellulaires (le cytosol, réducteur, les défait).</li>\n</ul>\n<h3>Motifs et domaines</h3>\n<div class=\"def\"><b>Définition</b>Un <strong>motif</strong> (structure supersecondaire) est une association courte et fréquente de quelques éléments de structure secondaire. Un <strong>domaine</strong> est une région de la chaîne (≈ 50 à 250 acides aminés) qui se replie de façon compacte et indépendante, et porte souvent une fonction propre.</div>\n<ul>\n<li><strong>hélice-boucle-hélice</strong> : dans la <strong>main EF</strong> de la calmoduline, la boucle fixe un ion Ca<sup>2+</sup> ; dans certains facteurs de transcription, le motif assemble deux protéines qui se fixent ensemble sur l'ADN ;</li>\n<li><strong>doigt de zinc</strong> : une trentaine de résidus repliés autour d'un ion <strong>Zn<sup>2+</sup></strong>, tenu par des cystéines (et souvent des histidines) ; il s'insère dans le grand sillon de l'ADN (facteurs de transcription, récepteurs des hormones stéroïdes) ;</li>\n<li><strong>glissière à leucine</strong> : deux hélices portant une leucine tous les 7 résidus s'enroulent l'une sur l'autre et assemblent deux facteurs de transcription.</li>\n</ul>\n<div class=\"cle\"><b>Idée et exemple : des domaines réutilisés</b>Les mêmes domaines se retrouvent dans des protéines différentes, comme des pièces combinées au cours de l'évolution. Les anticorps sont faits de <strong>domaines immunoglobuline</strong> (≈ 110 acides aminés : 2 par chaîne légère, 4 par chaîne lourde d'IgG), présents aussi dans de nombreux récepteurs. Le récepteur des œstrogènes associe un domaine qui fixe l'hormone et un domaine à doigts de zinc qui fixe l'ADN : le <strong>tamoxifène</strong>, utilisé dans le cancer du sein, occupe le premier et empêche l'activation.</div>\n<div class=\"defile\"><table>\n<tr><th>Protéines globulaires</th><th>Protéines fibreuses</th></tr>\n<tr><td>compactes, solubles</td><td>allongées, insolubles</td></tr>\n<tr><td>rôles dynamiques : enzymes, transport (myoglobine, hémoglobine), anticorps</td><td>rôles de structure : collagène, kératine, fibroïne</td></tr>\n</table></div>\n<div class=\"cle\"><b>Idée et exemple : le collagène</b>Protéine la plus abondante du corps, il est fait de <strong>trois chaînes enroulées en triple hélice</strong>. Sa séquence répète le motif <strong>Gly-X-Y</strong> (une glycine tous les trois résidus, la seule assez petite pour tenir au centre de la triple hélice), X étant souvent une proline et Y une hydroxyproline. L'hydroxylation de la proline exige de la <strong>vitamine C</strong> : sans elle, le collagène est fragile, c'est le <strong>scorbut</strong> (gencives qui saignent, mauvaise cicatrisation).</div>",
-   "cartes": [],
-   "qcm": []
+   "retenir": [
+    "Structure tertiaire : forme 3D d'une chaîne entière, stabilisée par des interactions entre chaînes latérales parfois éloignées dans la séquence.",
+    "Force principale : l'effet hydrophobe (chaînes apolaires au cœur) ; s'y ajoutent liaisons hydrogène, ponts salins, van der Waals et ponts disulfures, seules liaisons covalentes (protéines extracellulaires).",
+    "Motif : association courte de quelques éléments secondaires (main EF, doigt de zinc, glissière à leucine) ; domaine : région de 50 à 250 acides aminés repliée de façon indépendante.",
+    "Domaines réutilisés : domaine immunoglobuline (≈ 110 acides aminés) des anticorps ; le tamoxifène occupe le domaine de fixation de l'hormone du récepteur des œstrogènes.",
+    "Globulaires (solubles, dynamiques) ≠ fibreuses (insolubles, de structure) ; collagène : triple hélice, motif Gly-X-Y, hydroxyproline dépendante de la vitamine C."
+   ],
+   "cartes": [
+    {
+     "q": "Qu'est-ce que la structure tertiaire d'une protéine ?",
+     "r": "La forme en trois dimensions d'une chaîne entière, stabilisée par des interactions entre chaînes latérales, parfois très éloignées dans la séquence."
+    },
+    {
+     "q": "Quelle est la force principale du repliement d'une protéine ?",
+     "r": "L'effet hydrophobe : les chaînes apolaires se regroupent au cœur, loin de l'eau."
+    },
+    {
+     "q": "Quelles sont les seules liaisons covalentes de la structure tertiaire ?",
+     "r": "Les ponts disulfures entre cystéines."
+    },
+    {
+     "q": "Pourquoi les ponts disulfures sont-ils surtout présents dans les protéines extracellulaires ?",
+     "r": "Le cytosol, réducteur, les défait."
+    },
+    {
+     "q": "Qu'est-ce qu'un motif (structure supersecondaire) ?",
+     "r": "Une association courte et fréquente de quelques éléments de structure secondaire."
+    },
+    {
+     "q": "Qu'est-ce qu'un domaine protéique ?",
+     "r": "Une région d'environ 50 à 250 acides aminés qui se replie de façon compacte et indépendante, souvent avec une fonction propre."
+    },
+    {
+     "q": "Qu'est-ce qu'un doigt de zinc ?",
+     "r": "Une trentaine de résidus repliés autour d'un Zn²⁺ tenu par des cystéines (souvent des histidines) ; il s'insère dans le grand sillon de l'ADN."
+    },
+    {
+     "q": "Qu'est-ce qu'une glissière à leucine ?",
+     "r": "Deux hélices portant une leucine tous les 7 résidus, enroulées l'une sur l'autre, qui assemblent deux facteurs de transcription."
+    },
+    {
+     "q": "Combien de domaines immunoglobuline portent les chaînes d'une IgG ?",
+     "r": "2 par chaîne légère, 4 par chaîne lourde (≈ 110 acides aminés chacun)."
+    },
+    {
+     "q": "Comment agit le tamoxifène ?",
+     "r": "Il occupe le domaine qui fixe l'hormone du récepteur des œstrogènes et empêche son activation (cancer du sein)."
+    },
+    {
+     "q": "Protéines globulaires et fibreuses : quelle différence ?",
+     "r": "Globulaires : compactes, solubles, rôles dynamiques (enzymes, transport, anticorps). Fibreuses : allongées, insolubles, rôles de structure (collagène, kératine, fibroïne)."
+    },
+    {
+     "q": "Pourquoi le collagène porte-t-il une glycine tous les trois résidus ?",
+     "r": "C'est le seul résidu assez petit pour tenir au centre de la triple hélice."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos des forces qui stabilisent la structure tertiaire :",
+     "p": [
+      [
+       "L'effet hydrophobe en est la force principale.",
+       1,
+       ""
+      ],
+      [
+       "Les ponts salins sont des liaisons ioniques entre chaînes latérales.",
+       1,
+       ""
+      ],
+      [
+       "Les ponts disulfures sont fréquents dans les protéines du cytosol.",
+       0,
+       "Le cytosol, réducteur, les défait : ils sont fréquents dans les protéines extracellulaires."
+      ],
+      [
+       "Les liaisons hydrogène de la structure tertiaire s'établissent entre chaînes latérales.",
+       1,
+       ""
+      ],
+      [
+       "Les forces de van der Waals sont des liaisons covalentes.",
+       0,
+       "Ce sont des interactions faibles ; les seules liaisons covalentes sont les ponts disulfures."
+      ]
+     ]
+    },
+    {
+     "q": "À propos des motifs et des domaines :",
+     "p": [
+      [
+       "La main EF de la calmoduline fixe un ion Ca²⁺.",
+       1,
+       "Dans la boucle de son motif hélice-boucle-hélice."
+      ],
+      [
+       "Le doigt de zinc s'insère dans le petit sillon de l'ADN.",
+       0,
+       "Dans le grand sillon."
+      ],
+      [
+       "Dans une glissière à leucine, une leucine revient tous les 7 résidus.",
+       1,
+       ""
+      ],
+      [
+       "Un domaine compte en général 5 à 10 acides aminés.",
+       0,
+       "Environ 50 à 250 acides aminés."
+      ],
+      [
+       "Le tamoxifène se fixe sur le domaine à doigts de zinc du récepteur des œstrogènes.",
+       0,
+       "Il occupe le domaine qui fixe l'hormone ; les doigts de zinc fixent l'ADN."
+      ]
+     ]
+    },
+    {
+     "q": "À propos du collagène et des protéines fibreuses :",
+     "p": [
+      [
+       "Le collagène est la protéine la plus abondante du corps.",
+       1,
+       ""
+      ],
+      [
+       "Il est formé de trois chaînes enroulées en triple hélice.",
+       1,
+       ""
+      ],
+      [
+       "Sa séquence répète le motif Gly-X-Y, où Y est souvent une hydroxyproline.",
+       1,
+       ""
+      ],
+      [
+       "Les protéines fibreuses sont compactes et solubles.",
+       0,
+       "Elles sont allongées et insolubles ; compactes et solubles, ce sont les globulaires."
+      ],
+      [
+       "Les enzymes et les anticorps sont des protéines fibreuses.",
+       0,
+       "Ce sont des protéines globulaires."
+      ]
+     ]
+    }
+   ]
   },
   {
-   "titre": "La structure quaternaire",
-   "html": "<div class=\"def\"><b>Définition</b>La <strong>structure quaternaire</strong> est l'<strong>association de plusieurs chaînes polypeptidiques</strong> (sous-unités), le plus souvent par des liaisons non covalentes. Une protéine faite d'une seule chaîne n'en a pas.</div>\n<div class=\"cle\"><b>Idée et exemple : myoglobine et hémoglobine</b>La <strong>myoglobine</strong> du muscle est un monomère (une chaîne, un hème) : pas de structure quaternaire, courbe de fixation de l'O<sub>2</sub> hyperbolique. L'<strong>hémoglobine</strong> est un <strong>tétramère α<sub>2</sub>β<sub>2</sub></strong> : la fixation d'un O<sub>2</sub> sur une sous-unité facilite la fixation sur les autres (coopérativité), d'où une courbe <strong>sigmoïde</strong>. Cette propriété permet à l'hémoglobine de charger l'O<sub>2</sub> dans les poumons et de le libérer dans les tissus.</div>\n<p>Autre exemple : les anticorps (IgG), faits de deux chaînes lourdes et deux chaînes légères reliées par des ponts disulfures. Le collagène, fait de trois chaînes, a lui aussi une structure quaternaire.</p>",
-   "cartes": [],
-   "qcm": []
+   "titre": "Structure quaternaire et modifications post-traductionnelles",
+   "html": "<div class=\"def\"><b>Définition</b>La <strong>structure quaternaire</strong> est l'<strong>association de plusieurs chaînes polypeptidiques</strong> (sous-unités), le plus souvent par des liaisons non covalentes. Une protéine faite d'une seule chaîne n'en a pas.</div>\n<div class=\"cle\"><b>Idée et exemple : myoglobine et hémoglobine</b>La <strong>myoglobine</strong> du muscle est un monomère (une chaîne, un hème) : pas de structure quaternaire, courbe de fixation de l'O<sub>2</sub> hyperbolique. L'<strong>hémoglobine</strong> est un <strong>tétramère α<sub>2</sub>β<sub>2</sub></strong> : la fixation d'un O<sub>2</sub> sur une sous-unité facilite la fixation sur les autres (coopérativité), d'où une courbe <strong>sigmoïde</strong>. Cette propriété permet à l'hémoglobine de charger l'O<sub>2</sub> dans les poumons et de le libérer dans les tissus.</div>\n<p>Autre exemple : les anticorps (IgG), faits de deux chaînes lourdes et deux chaînes légères reliées par des ponts disulfures. Le collagène, fait de trois chaînes, a lui aussi une structure quaternaire.</p>\n<h3>Les modifications post-traductionnelles</h3>\n<p>Après sa synthèse, une protéine est souvent modifiée chimiquement, ce qui élargit beaucoup le répertoire des 20 acides aminés.</p>\n<div class=\"defile\"><table>\n<tr><th>Modification</th><th>Sur quoi</th><th>Rôle, exemple</th></tr>\n<tr><td><b>Phosphorylation</b></td><td>sérine, thréonine, tyrosine</td><td>interrupteur réversible (kinases, phosphatases) qui allume ou éteint une protéine</td></tr>\n<tr><td><b>Glycosylation</b></td><td>asparagine (N-, dans le RE) ; sérine, thréonine (O-, surtout dans le Golgi)</td><td>protéines sécrétées et membranaires ; glycocalyx</td></tr>\n<tr><td><b>Hydroxylation</b></td><td>proline, lysine</td><td>collagène (vitamine C)</td></tr>\n<tr><td><b>γ-carboxylation</b></td><td>glutamate (vitamine K)</td><td>facteurs de coagulation II, VII, IX, X</td></tr>\n<tr><td><b>Clivage</b></td><td>coupure d'une partie de la chaîne</td><td>proinsuline → insuline + peptide C</td></tr>\n<tr><td><b>Lipidation</b></td><td>ajout d'un acide gras, d'un prényle, d'une ancre GPI</td><td>accrochage à une membrane</td></tr>\n<tr><td><b>Ubiquitination</b></td><td>lysine</td><td>marquage pour la destruction par le protéasome</td></tr>\n</table></div>\n<div class=\"cle\"><b>Idée et exemple : les antivitamines K</b>Les facteurs de coagulation II, VII, IX et X ne fonctionnent que si plusieurs de leurs glutamates ont été <strong>γ-carboxylés</strong> dans le foie, réaction qui exige de la <strong>vitamine K</strong> : les carboxyles ajoutés fixent le Ca<sup>2+</sup>. Les <strong>antivitamines K</strong> (warfarine), prescrites contre les caillots, bloquent le recyclage de la vitamine K : le foie produit des facteurs inactifs. On surveille leur effet par une prise de sang (l'INR) ; en cas de surdosage, l'antidote est la vitamine K.</div>\n<p>Autre exemple : de la <strong>proinsuline</strong> est découpé le <strong>peptide C</strong>, libéré en même quantité que l'insuline ; son dosage mesure la sécrétion propre du pancréas, même chez un diabétique traité par insuline injectée.</p>",
+   "retenir": [
+    "Structure quaternaire : association de plusieurs chaînes (sous-unités), le plus souvent par des liaisons non covalentes ; une protéine à une seule chaîne n'en a pas.",
+    "Myoglobine : monomère, courbe hyperbolique ; hémoglobine : tétramère α₂β₂, coopérative, courbe sigmoïde (charge l'O₂ dans les poumons, le libère dans les tissus).",
+    "Phosphorylation (Ser, Thr, Tyr) = interrupteur réversible ; N-glycosylation sur Asn dans le RE, O-glycosylation sur Ser ou Thr surtout dans le Golgi.",
+    "γ-carboxylation du glutamate (vitamine K) des facteurs II, VII, IX, X ; les antivitamines K bloquent le recyclage de la vitamine K (suivi par l'INR, antidote : vitamine K).",
+    "Proinsuline → insuline + peptide C (reflet de la sécrétion propre du pancréas) ; ubiquitine sur une lysine = destruction par le protéasome."
+   ],
+   "cartes": [
+    {
+     "q": "Qu'est-ce que la structure quaternaire ?",
+     "r": "L'association de plusieurs chaînes polypeptidiques (sous-unités), le plus souvent par des liaisons non covalentes."
+    },
+    {
+     "q": "La myoglobine a-t-elle une structure quaternaire ?",
+     "r": "Non : c'est un monomère (une chaîne, un hème), à courbe de fixation de l'O₂ hyperbolique."
+    },
+    {
+     "q": "Quelle est la composition de l'hémoglobine ?",
+     "r": "Un tétramère α₂β₂."
+    },
+    {
+     "q": "Pourquoi la courbe de fixation de l'O₂ sur l'hémoglobine est-elle sigmoïde ?",
+     "r": "Par coopérativité : la fixation d'un O₂ sur une sous-unité facilite la fixation sur les autres."
+    },
+    {
+     "q": "Comment est construite une IgG ?",
+     "r": "Deux chaînes lourdes et deux chaînes légères reliées par des ponts disulfures."
+    },
+    {
+     "q": "Sur quel résidu et où se fait la N-glycosylation ?",
+     "r": "Sur une asparagine, dans le réticulum endoplasmique."
+    },
+    {
+     "q": "Sur quels résidus et où se fait la O-glycosylation ?",
+     "r": "Sur une sérine ou une thréonine, surtout dans le Golgi."
+    },
+    {
+     "q": "À quoi sert la γ-carboxylation des facteurs de coagulation ?",
+     "r": "Les carboxyles ajoutés aux glutamates fixent le Ca²⁺ : sans eux, les facteurs II, VII, IX et X sont inactifs."
+    },
+    {
+     "q": "Comment agissent les antivitamines K ?",
+     "r": "Elles bloquent le recyclage de la vitamine K : le foie produit des facteurs de coagulation inactifs."
+    },
+    {
+     "q": "Quel est l'antidote d'un surdosage en antivitamine K ?",
+     "r": "La vitamine K."
+    },
+    {
+     "q": "Pourquoi dose-t-on le peptide C chez un diabétique sous insuline ?",
+     "r": "Libéré en même quantité que l'insuline lors du clivage de la proinsuline, il mesure la sécrétion propre du pancréas."
+    },
+    {
+     "q": "Quel est le rôle de l'ubiquitination ?",
+     "r": "Fixée sur une lysine, l'ubiquitine marque la protéine pour sa destruction par le protéasome."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos de la structure quaternaire :",
+     "p": [
+      [
+       "Elle correspond à l'association de plusieurs sous-unités.",
+       1,
+       ""
+      ],
+      [
+       "Les sous-unités sont le plus souvent associées par des liaisons non covalentes.",
+       1,
+       ""
+      ],
+      [
+       "La courbe de fixation de l'O₂ sur la myoglobine est sigmoïde.",
+       0,
+       "Elle est hyperbolique (monomère, pas de coopérativité) ; la sigmoïde est celle de l'hémoglobine."
+      ],
+      [
+       "La coopérativité permet à l'hémoglobine de charger l'O₂ dans les poumons et de le libérer dans les tissus.",
+       1,
+       ""
+      ],
+      [
+       "Une protéine faite d'une seule chaîne n'a pas de structure quaternaire.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos des modifications post-traductionnelles :",
+     "p": [
+      [
+       "La phosphorylation est une modification réversible.",
+       1,
+       "Kinases et phosphatases en font un interrupteur."
+      ],
+      [
+       "L'ubiquitination se fait sur une sérine.",
+       0,
+       "Sur une lysine ; elle marque la protéine pour le protéasome."
+      ],
+      [
+       "Une ancre GPI permet d'accrocher une protéine à une membrane.",
+       1,
+       ""
+      ],
+      [
+       "La O-glycosylation se fait surtout dans le Golgi.",
+       1,
+       ""
+      ],
+      [
+       "La N-glycosylation se fait sur une thréonine.",
+       0,
+       "Sur une asparagine, dans le réticulum endoplasmique."
+      ]
+     ]
+    },
+    {
+     "q": "Chez un patient traité par antivitamine K (warfarine) :",
+     "p": [
+      [
+       "Le foie produit des facteurs II, VII, IX et X qui ne sont pas correctement γ-carboxylés.",
+       1,
+       ""
+      ],
+      [
+       "Les facteurs de coagulation fixent mal le Ca²⁺.",
+       1,
+       ""
+      ],
+      [
+       "L'effet du traitement est surveillé par l'INR.",
+       1,
+       ""
+      ],
+      [
+       "En cas de surdosage, l'antidote est la vitamine C.",
+       0,
+       "C'est la vitamine K."
+      ],
+      [
+       "Le médicament agit en détruisant les facteurs de coagulation déjà formés.",
+       0,
+       "Il bloque le recyclage de la vitamine K : les nouveaux facteurs sont produits inactifs."
+      ]
+     ]
+    }
+   ]
   },
   {
-   "titre": "Les modifications post-traductionnelles",
-   "html": "<p>Après sa synthèse, une protéine est souvent modifiée chimiquement, ce qui élargit beaucoup le répertoire des 20 acides aminés.</p>\n<div class=\"defile\"><table>\n<tr><th>Modification</th><th>Sur quoi</th><th>Rôle, exemple</th></tr>\n<tr><td><b>Phosphorylation</b></td><td>sérine, thréonine, tyrosine</td><td>interrupteur réversible (kinases, phosphatases) qui allume ou éteint une protéine</td></tr>\n<tr><td><b>Glycosylation</b></td><td>asparagine (N-, dans le RE) ; sérine, thréonine (O-, surtout dans le Golgi)</td><td>protéines sécrétées et membranaires ; glycocalyx</td></tr>\n<tr><td><b>Hydroxylation</b></td><td>proline, lysine</td><td>collagène (vitamine C)</td></tr>\n<tr><td><b>γ-carboxylation</b></td><td>glutamate (vitamine K)</td><td>facteurs de coagulation II, VII, IX, X</td></tr>\n<tr><td><b>Clivage</b></td><td>coupure d'une partie de la chaîne</td><td>proinsuline → insuline + peptide C</td></tr>\n<tr><td><b>Lipidation</b></td><td>ajout d'un acide gras, d'un prényle, d'une ancre GPI</td><td>accrochage à une membrane</td></tr>\n<tr><td><b>Ubiquitination</b></td><td>lysine</td><td>marquage pour la destruction par le protéasome</td></tr>\n</table></div>\n<div class=\"cle\"><b>Idée et exemple : les antivitamines K</b>Les facteurs de coagulation II, VII, IX et X ne fonctionnent que si plusieurs de leurs glutamates ont été <strong>γ-carboxylés</strong> dans le foie, réaction qui exige de la <strong>vitamine K</strong> : les carboxyles ajoutés fixent le Ca<sup>2+</sup>. Les <strong>antivitamines K</strong> (warfarine), prescrites contre les caillots, bloquent le recyclage de la vitamine K : le foie produit des facteurs inactifs. On surveille leur effet par une prise de sang (l'INR) ; en cas de surdosage, l'antidote est la vitamine K.</div>\n<p>Autre exemple : de la <strong>proinsuline</strong> est découpé le <strong>peptide C</strong>, libéré en même quantité que l'insuline ; son dosage mesure la sécrétion propre du pancréas, même chez un diabétique traité par insuline injectée.</p>",
-   "cartes": [],
-   "qcm": []
-  },
-  {
-   "titre": "La dénaturation",
-   "html": "<div class=\"def\"><b>Définition</b>La <strong>dénaturation</strong> est la perte des structures secondaire, tertiaire et quaternaire, donc de la fonction, <strong>sans rupture des liaisons peptidiques</strong> : la structure primaire est conservée.</div>\n<p>Agents dénaturants : la <strong>chaleur</strong>, les pH extrêmes, l'<strong>urée</strong>, les détergents (SDS), les solvants organiques. Les <strong>réducteurs</strong> (β-mercaptoéthanol) coupent les <strong>ponts disulfures</strong>, pas les liaisons peptidiques. La dénaturation est souvent irréversible (le blanc d'œuf cuit ne redevient pas transparent), parfois réversible (Anfinsen).</p>\n<div class=\"piege\"><b>Pièges de concours</b>Les liaisons hydrogène de la structure secondaire concernent la chaîne principale ; celles de la structure tertiaire, les chaînes latérales. « La dénaturation rompt les liaisons peptidiques » : faux. « Le β-mercaptoéthanol hydrolyse la protéine » : faux, il réduit les ponts disulfures.</div>",
-   "cartes": [],
-   "qcm": []
-  },
-  {
-   "titre": "Le repliement et ses ratés",
-   "html": "<p>Dans la cellule, la chaîne naissante sort du ribosome dans un cytosol encombré. Des <strong>protéines chaperons</strong> l'empêchent de s'agréger le temps qu'elle se replie ; beaucoup sont des <strong>protéines de choc thermique</strong> (HSP), comme HSP70, qui se fixe aux segments hydrophobes encore exposés. Les chaperons ne contiennent pas l'information du repliement : ils évitent les mauvaises rencontres. Une protéine qui reste mal repliée est marquée par l'ubiquitine et détruite par le <strong>protéasome</strong>.</p>\n<p>Quand ce contrôle est débordé, certaines protéines changent de forme et s'empilent en <strong>fibres amyloïdes</strong> : des feuillets β empilés, très stables, insolubles, résistants aux protéases. Ce sont des <strong>maladies conformationnelles</strong> : la séquence peut être normale, c'est la forme qui est fausse. Le diagnostic d'amylose se fait sur une biopsie colorée au <strong>rouge Congo</strong> : les dépôts apparaissent vert-jaune en lumière polarisée.</p>\n<div class=\"defile\"><table>\n<tr><th>Maladie</th><th>Protéine qui s'agrège</th></tr>\n<tr><td>Alzheimer</td><td>peptide <strong>Aβ</strong> (plaques hors des neurones) et <strong>tau</strong> (dans les neurones)</td></tr>\n<tr><td>Parkinson</td><td><strong>α-synucléine</strong> (corps de Lewy)</td></tr>\n<tr><td>Amylose AL</td><td><strong>chaînes légères</strong> d'immunoglobulines produites par un clone de plasmocytes ; cœur, rein, nerfs</td></tr>\n<tr><td>Amylose à transthyrétine</td><td>transthyrétine mutée ou, chez le sujet âgé, normale ; cœur, nerfs</td></tr>\n<tr><td>Maladies à prions</td><td>protéine prion PrP</td></tr>\n</table></div>\n<div class=\"cle\"><b>Idée et exemple : les prions</b>La protéine prion normale (PrP<sup>C</sup>), à la surface des neurones, est riche en hélices α. Sa forme pathologique (PrP<sup>Sc</sup>) a la <strong>même séquence</strong> mais est riche en <strong>feuillets β</strong> ; elle s'agrège, résiste aux protéases et à la chaleur, et <strong>convertit</strong> les PrP<sup>C</sup> qu'elle touche, comme une réaction en chaîne. C'est un agent infectieux <strong>sans acide nucléique</strong> (Prusiner, prix Nobel 1997). Le cerveau prend un aspect d'éponge : c'est la <strong>maladie de Creutzfeldt-Jakob</strong>, le plus souvent sporadique, parfois transmise (hormone de croissance extraite d'hypophyses humaines, viande de bovins atteints de « vache folle »).</div>",
-   "cartes": [],
-   "qcm": []
+   "titre": "Dénaturation, repliement et maladies conformationnelles",
+   "html": "<div class=\"def\"><b>Définition</b>La <strong>dénaturation</strong> est la perte des structures secondaire, tertiaire et quaternaire, donc de la fonction, <strong>sans rupture des liaisons peptidiques</strong> : la structure primaire est conservée.</div>\n<p>Agents dénaturants : la <strong>chaleur</strong>, les pH extrêmes, l'<strong>urée</strong>, les détergents (SDS), les solvants organiques. Les <strong>réducteurs</strong> (β-mercaptoéthanol) coupent les <strong>ponts disulfures</strong>, pas les liaisons peptidiques. La dénaturation est souvent irréversible (le blanc d'œuf cuit ne redevient pas transparent), parfois réversible (Anfinsen).</p>\n<div class=\"piege\"><b>Pièges de concours</b>Les liaisons hydrogène de la structure secondaire concernent la chaîne principale ; celles de la structure tertiaire, les chaînes latérales. « La dénaturation rompt les liaisons peptidiques » : faux. « Le β-mercaptoéthanol hydrolyse la protéine » : faux, il réduit les ponts disulfures.</div>\n<h3>Le repliement et ses ratés</h3>\n<p>Dans la cellule, la chaîne naissante sort du ribosome dans un cytosol encombré. Des <strong>protéines chaperons</strong> l'empêchent de s'agréger le temps qu'elle se replie ; beaucoup sont des <strong>protéines de choc thermique</strong> (HSP), comme HSP70, qui se fixe aux segments hydrophobes encore exposés. Les chaperons ne contiennent pas l'information du repliement : ils évitent les mauvaises rencontres. Une protéine qui reste mal repliée est marquée par l'ubiquitine et détruite par le <strong>protéasome</strong>.</p>\n<p>Quand ce contrôle est débordé, certaines protéines changent de forme et s'empilent en <strong>fibres amyloïdes</strong> : des feuillets β empilés, très stables, insolubles, résistants aux protéases. Ce sont des <strong>maladies conformationnelles</strong> : la séquence peut être normale, c'est la forme qui est fausse. Le diagnostic d'amylose se fait sur une biopsie colorée au <strong>rouge Congo</strong> : les dépôts apparaissent vert-jaune en lumière polarisée.</p>\n<div class=\"defile\"><table>\n<tr><th>Maladie</th><th>Protéine qui s'agrège</th></tr>\n<tr><td>Alzheimer</td><td>peptide <strong>Aβ</strong> (plaques hors des neurones) et <strong>tau</strong> (dans les neurones)</td></tr>\n<tr><td>Parkinson</td><td><strong>α-synucléine</strong> (corps de Lewy)</td></tr>\n<tr><td>Amylose AL</td><td><strong>chaînes légères</strong> d'immunoglobulines produites par un clone de plasmocytes ; cœur, rein, nerfs</td></tr>\n<tr><td>Amylose à transthyrétine</td><td>transthyrétine mutée ou, chez le sujet âgé, normale ; cœur, nerfs</td></tr>\n<tr><td>Maladies à prions</td><td>protéine prion PrP</td></tr>\n</table></div>\n<div class=\"cle\"><b>Idée et exemple : les prions</b>La protéine prion normale (PrP<sup>C</sup>), à la surface des neurones, est riche en hélices α. Sa forme pathologique (PrP<sup>Sc</sup>) a la <strong>même séquence</strong> mais est riche en <strong>feuillets β</strong> ; elle s'agrège, résiste aux protéases et à la chaleur, et <strong>convertit</strong> les PrP<sup>C</sup> qu'elle touche, comme une réaction en chaîne. C'est un agent infectieux <strong>sans acide nucléique</strong> (Prusiner, prix Nobel 1997). Le cerveau prend un aspect d'éponge : c'est la <strong>maladie de Creutzfeldt-Jakob</strong>, le plus souvent sporadique, parfois transmise (hormone de croissance extraite d'hypophyses humaines, viande de bovins atteints de « vache folle »).</div>",
+   "retenir": [
+    "Dénaturation : perte des structures secondaire, tertiaire et quaternaire, donc de la fonction, sans rupture des liaisons peptidiques.",
+    "Agents : chaleur, pH extrêmes, urée, SDS, solvants ; le β-mercaptoéthanol réduit les ponts disulfures ; souvent irréversible (blanc d'œuf cuit), parfois réversible (Anfinsen).",
+    "Les chaperons (HSP70) évitent l'agrégation sans porter l'information du repliement ; une protéine mal repliée est ubiquitinée et détruite par le protéasome.",
+    "Fibres amyloïdes : feuillets β empilés, insolubles, résistants aux protéases ; rouge Congo, vert-jaune en lumière polarisée ; la séquence peut être normale.",
+    "Alzheimer : Aβ et tau ; Parkinson : α-synucléine ; amylose AL : chaînes légères ; prion pathologique : même séquence, riche en feuillets β, infectieux sans acide nucléique."
+   ],
+   "cartes": [
+    {
+     "q": "Qu'est-ce que la dénaturation d'une protéine ?",
+     "r": "La perte des structures secondaire, tertiaire et quaternaire, donc de la fonction, sans rupture des liaisons peptidiques."
+    },
+    {
+     "q": "Quelle structure est conservée lors de la dénaturation ?",
+     "r": "La structure primaire."
+    },
+    {
+     "q": "Que coupe le β-mercaptoéthanol ?",
+     "r": "Les ponts disulfures (c'est un réducteur), pas les liaisons peptidiques."
+    },
+    {
+     "q": "Quel est le rôle des protéines chaperons ?",
+     "r": "Empêcher la chaîne naissante de s'agréger le temps qu'elle se replie ; elles ne contiennent pas l'information du repliement."
+    },
+    {
+     "q": "Que devient une protéine qui reste mal repliée ?",
+     "r": "Elle est marquée par l'ubiquitine et détruite par le protéasome."
+    },
+    {
+     "q": "Qu'est-ce qu'une fibre amyloïde ?",
+     "r": "Un empilement de feuillets β, très stable, insoluble et résistant aux protéases."
+    },
+    {
+     "q": "Comment fait-on le diagnostic d'amylose ?",
+     "r": "Sur une biopsie colorée au rouge Congo : les dépôts apparaissent vert-jaune en lumière polarisée."
+    },
+    {
+     "q": "Quelles protéines s'agrègent dans la maladie d'Alzheimer ?",
+     "r": "Le peptide Aβ (plaques hors des neurones) et la protéine tau (dans les neurones)."
+    },
+    {
+     "q": "Quelle protéine forme les corps de Lewy de la maladie de Parkinson ?",
+     "r": "L'α-synucléine."
+    },
+    {
+     "q": "Quelle protéine forme les dépôts de l'amylose AL ?",
+     "r": "Des chaînes légères d'immunoglobulines produites par un clone de plasmocytes."
+    },
+    {
+     "q": "Qu'est-ce qui distingue la protéine prion pathologique de la normale ?",
+     "r": "Même séquence, mais forme riche en feuillets β (la normale est riche en hélices α) ; elle s'agrège et convertit les protéines normales qu'elle touche."
+    },
+    {
+     "q": "Comment la maladie de Creutzfeldt-Jakob survient-elle ?",
+     "r": "Le plus souvent de façon sporadique ; parfois transmise (hormone de croissance extraite d'hypophyses humaines, viande de bovins atteints de « vache folle »)."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos de la dénaturation :",
+     "p": [
+      [
+       "Elle conserve la structure primaire.",
+       1,
+       ""
+      ],
+      [
+       "Elle entraîne la perte de la fonction de la protéine.",
+       1,
+       ""
+      ],
+      [
+       "Le SDS est un agent dénaturant.",
+       1,
+       ""
+      ],
+      [
+       "Elle est parfois réversible, comme dans l'expérience d'Anfinsen.",
+       1,
+       ""
+      ],
+      [
+       "Le blanc d'œuf cuit est un exemple de dénaturation irréversible.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos du repliement dans la cellule :",
+     "p": [
+      [
+       "HSP70 se fixe aux segments hydrophobes encore exposés de la chaîne naissante.",
+       1,
+       ""
+      ],
+      [
+       "Les chaperons portent l'information qui fixe la forme finale de la protéine.",
+       0,
+       "L'information est dans la séquence ; les chaperons évitent seulement les mauvaises rencontres."
+      ],
+      [
+       "Une protéine restée mal repliée est marquée par l'ubiquitine puis détruite par le protéasome.",
+       1,
+       ""
+      ],
+      [
+       "Beaucoup de chaperons sont des protéines de choc thermique.",
+       1,
+       ""
+      ],
+      [
+       "Le repliement se déroule dans un cytosol pauvre en protéines.",
+       0,
+       "Le cytosol est encombré, d'où le rôle des chaperons."
+      ]
+     ]
+    },
+    {
+     "q": "À propos des maladies conformationnelles :",
+     "p": [
+      [
+       "Les fibres amyloïdes sont formées de feuillets β empilés.",
+       1,
+       ""
+      ],
+      [
+       "Dans la maladie de Parkinson, l'α-synucléine forme les corps de Lewy.",
+       1,
+       ""
+      ],
+      [
+       "Une protéine amyloïde a forcément une séquence anormale.",
+       0,
+       "La séquence peut être normale : c'est la forme qui est fausse."
+      ],
+      [
+       "La forme pathologique du prion convertit les protéines prion normales qu'elle touche.",
+       1,
+       ""
+      ],
+      [
+       "Colorés au rouge Congo, les dépôts amyloïdes apparaissent vert-jaune en lumière polarisée.",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
   },
   {
    "titre": "Étudier une protéine au laboratoire",
    "html": "<h3>La doser</h3>\n<ul>\n<li><strong>Absorbance à 280 nm</strong>, due au tryptophane et à la tyrosine (loi de Beer-Lambert) : rapide, mais faussée par les acides nucléiques, qui absorbent fort à 260 nm.</li>\n<li><strong>Réaction du biuret</strong> : en milieu basique, les ions Cu<sup>2+</sup> donnent une couleur violette avec les liaisons peptidiques ; il en faut au moins deux (un tripeptide au minimum).</li>\n</ul>\n<h3>La purifier</h3>\n<p>La <strong>dialyse</strong> (sac de membrane semi-perméable) élimine sels et petites molécules. Les chromatographies font passer le mélange dans une colonne de billes :</p>\n<div class=\"defile\"><table>\n<tr><th>Chromatographie</th><th>Sépare selon</th><th>Principe</th></tr>\n<tr><td><b>D'exclusion</b> (gel-filtration)</td><td>la taille</td><td>les petites protéines entrent dans les pores des billes et sont retardées : les <strong>grosses sortent les premières</strong></td></tr>\n<tr><td><b>Échangeuse d'ions</b></td><td>la charge</td><td>les billes chargées retiennent les protéines de charge opposée, décrochées ensuite par du sel ou un changement de pH</td></tr>\n<tr><td><b>D'affinité</b></td><td>une liaison spécifique</td><td>les billes portent un ligand (substrat, anticorps) que seule la protéine voulue reconnaît : la plus sélective</td></tr>\n</table></div>\n<p>Comme un acide aminé, une protéine a un <strong>pHi</strong> : chargée + à un pH inférieur, − à un pH supérieur. C'est à son pHi qu'elle est le moins soluble : la caséine du lait précipite vers pH 4,6, d'où le lait qui caille en s'acidifiant.</p>\n<h3>La séparer par électrophorèse</h3>\n<ul>\n<li><strong>SDS-PAGE</strong> : sans SDS, une protéine migre selon sa charge, sa taille et sa forme. Le SDS, détergent chargé négativement, dénature les protéines et les couvre de charges négatives proportionnellement à leur longueur. Dans un gel de polyacrylamide, elles migrent vers l'anode selon leur seule taille : les plus petites vont le plus loin. Avec un réducteur, une IgG donne deux bandes : chaînes lourdes (≈ 50 kDa) et légères (≈ 25 kDa).</li>\n<li><strong>Focalisation isoélectrique</strong> : dans un gradient de pH, chaque protéine s'arrête là où le pH égale son pHi. Suivie d'une SDS-PAGE, elle donne l'électrophorèse <strong>bidimensionnelle</strong>.</li>\n</ul>\n<div class=\"cle\"><b>Idée et exemple : l'électrophorèse des protéines sériques</b>Elle sépare les protéines du sérum à pH basique (≈ 8,6), où presque toutes sont chargées négativement. On distingue l'<strong>albumine</strong>, la plus abondante (≈ 55 à 65 %) et la plus rapide, puis les α1, α2, β et γ-globulines ; les anticorps sont surtout dans la zone γ. Dans le <strong>myélome multiple</strong>, cancer d'un clone de plasmocytes, un anticorps unique est produit en masse : il dessine un <strong>pic étroit</strong> (monoclonal) au lieu de la bosse large des anticorps normaux.</div>\n<div class=\"piege\"><b>Pièges de concours</b>En chromatographie d'exclusion, les <strong>grosses</strong> protéines sortent <strong>en premier</strong> ; en SDS-PAGE, ce sont les <strong>petites</strong> qui vont le plus loin. L'absorbance à 280 nm vient des noyaux aromatiques, pas de la liaison peptidique. Les prions ne contiennent ni ADN ni ARN. Une protéine amyloïde n'a pas forcément une séquence anormale.</div>\n\n<div class=\"cle\"><b>Bilan</b>Primaire : la séquence, liée par des liaisons peptidiques planes et trans. Secondaire : hélices α et feuillets β, tenus par des liaisons hydrogène du squelette, seules zones permises du diagramme de Ramachandran. Tertiaire : la forme 3D, faite de motifs et de domaines, tenue surtout par l'effet hydrophobe et, hors des cellules, par des ponts disulfures. Quaternaire : l'association de sous-unités (coopérativité de l'hémoglobine). Les modifications post-traductionnelles modulent l'activité ; les chaperons aident le repliement, dont les ratés donnent les maladies conformationnelles.</div>\n\n<details><summary>Hors programme : séquencer une protéine ; les protéines sans forme fixe</summary>\n<div class=\"hp\"><b>Hors programme</b>La <strong>dégradation d'Edman</strong> détache et identifie un à un les résidus depuis l'extrémité N-terminale ; au-delà de quelques dizaines de cycles, le rendement chute, d'où le séquençage de fragments remis en ordre par leurs chevauchements. Aujourd'hui, la <strong>spectrométrie de masse</strong> identifie les protéines et leurs modifications. Par ailleurs, de nombreuses protéines (de l'ordre d'un tiers chez l'humain) portent de longues régions <strong>intrinsèquement désordonnées</strong>, pauvres en résidus hydrophobes, qui ne prennent forme qu'au contact d'un partenaire (tau, α-synucléine).</div>\n</details>\n<p class=\"src\">Fiche originale rédigée pour ce site, niveau début de première année, vérifiée sur les ouvrages de référence (Lehninger, <em>Principes de biochimie</em>). Elle ne remplace pas le cours de la faculté.</p>",
-   "cartes": [],
-   "qcm": []
+   "retenir": [
+    "Dosage : absorbance à 280 nm (Trp, Tyr ; faussée par les acides nucléiques, qui absorbent à 260 nm) ou biuret (Cu²⁺, violet, au moins deux liaisons peptidiques).",
+    "Chromatographie d'exclusion : selon la taille, les grosses protéines sortent en premier ; échangeuse d'ions : selon la charge ; d'affinité : selon un ligand spécifique, la plus sélective.",
+    "Une protéine est la moins soluble à son pHi (caséine vers pH 4,6) ; en focalisation isoélectrique, elle s'arrête là où pH = pHi.",
+    "SDS-PAGE : le SDS dénature et charge négativement ; migration vers l'anode selon la seule taille, les petites vont le plus loin (IgG réduite : 50 et 25 kDa).",
+    "Électrophorèse des protéines sériques à pH 8,6 : albumine (55 à 65 %) la plus rapide, puis α1, α2, β, γ ; pic étroit monoclonal dans le myélome multiple."
+   ],
+   "cartes": [
+    {
+     "q": "Pourquoi les protéines absorbent-elles à 280 nm ?",
+     "r": "Grâce aux noyaux aromatiques du tryptophane et de la tyrosine."
+    },
+    {
+     "q": "Qu'est-ce qui fausse le dosage des protéines à 280 nm ?",
+     "r": "Les acides nucléiques, qui absorbent fort à 260 nm."
+    },
+    {
+     "q": "Sur quoi repose la réaction du biuret ?",
+     "r": "En milieu basique, les ions Cu²⁺ donnent une couleur violette avec les liaisons peptidiques ; il en faut au moins deux (tripeptide minimum)."
+    },
+    {
+     "q": "En chromatographie d'exclusion, quelles protéines sortent en premier ?",
+     "r": "Les plus grosses : les petites entrent dans les pores des billes et sont retardées."
+    },
+    {
+     "q": "Selon quel critère la chromatographie échangeuse d'ions sépare-t-elle les protéines ?",
+     "r": "Selon leur charge ; elles sont décrochées ensuite par du sel ou un changement de pH."
+    },
+    {
+     "q": "Quelle chromatographie est la plus sélective ?",
+     "r": "La chromatographie d'affinité : les billes portent un ligand que seule la protéine voulue reconnaît."
+    },
+    {
+     "q": "Pourquoi le lait caille-t-il en s'acidifiant ?",
+     "r": "La caséine précipite vers son pHi (≈ 4,6) : c'est à son pHi qu'une protéine est le moins soluble."
+    },
+    {
+     "q": "Quel est le rôle du SDS en SDS-PAGE ?",
+     "r": "Il dénature les protéines et les couvre de charges négatives proportionnelles à leur longueur : elles migrent selon leur seule taille."
+    },
+    {
+     "q": "En SDS-PAGE, quelles protéines vont le plus loin ?",
+     "r": "Les plus petites."
+    },
+    {
+     "q": "Qu'est-ce que la focalisation isoélectrique ?",
+     "r": "Dans un gradient de pH, chaque protéine s'arrête là où le pH égale son pHi ; suivie d'une SDS-PAGE, elle donne l'électrophorèse bidimensionnelle."
+    },
+    {
+     "q": "Quelle est la protéine la plus abondante et la plus rapide à l'électrophorèse des protéines sériques ?",
+     "r": "L'albumine (≈ 55 à 65 %)."
+    },
+    {
+     "q": "Qu'observe-t-on à l'électrophorèse des protéines sériques dans un myélome multiple ?",
+     "r": "Un pic étroit (monoclonal) : un anticorps unique produit en masse par un clone de plasmocytes."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos du dosage et de la purification des protéines :",
+     "p": [
+      [
+       "L'absorbance à 280 nm est due à la liaison peptidique.",
+       0,
+       "Elle est due aux noyaux aromatiques du tryptophane et de la tyrosine."
+      ],
+      [
+       "Un dipeptide donne une réaction du biuret positive.",
+       0,
+       "Il faut au moins deux liaisons peptidiques, donc au moins un tripeptide."
+      ],
+      [
+       "La dialyse élimine les sels et les petites molécules.",
+       1,
+       ""
+      ],
+      [
+       "La chromatographie d'affinité est la plus sélective.",
+       1,
+       ""
+      ],
+      [
+       "La chromatographie échangeuse d'ions sépare les protéines selon leur taille.",
+       0,
+       "Selon leur charge ; selon la taille, c'est la chromatographie d'exclusion."
+      ]
+     ]
+    },
+    {
+     "q": "À propos de l'électrophorèse des protéines :",
+     "p": [
+      [
+       "En SDS-PAGE, les protéines migrent vers l'anode.",
+       1,
+       ""
+      ],
+      [
+       "En SDS-PAGE, les plus grosses protéines vont le plus loin.",
+       0,
+       "Ce sont les plus petites."
+      ],
+      [
+       "En focalisation isoélectrique, une protéine s'arrête là où le pH égale son pHi.",
+       1,
+       ""
+      ],
+      [
+       "Une protéine est le moins soluble à son pHi.",
+       1,
+       ""
+      ],
+      [
+       "Avec un réducteur, une IgG donne en SDS-PAGE deux bandes, vers 50 et 25 kDa.",
+       1,
+       "Chaînes lourdes et chaînes légères."
+      ]
+     ]
+    },
+    {
+     "q": "À propos de l'électrophorèse des protéines sériques :",
+     "p": [
+      [
+       "Elle se fait à pH basique, vers 8,6.",
+       1,
+       ""
+      ],
+      [
+       "À ce pH, presque toutes les protéines sériques sont chargées positivement.",
+       0,
+       "Elles sont chargées négativement."
+      ],
+      [
+       "L'albumine en est la fraction la plus abondante.",
+       1,
+       ""
+      ],
+      [
+       "Les anticorps se trouvent surtout dans la zone α1.",
+       0,
+       "Dans la zone γ."
+      ],
+      [
+       "Dans le myélome multiple, on observe un pic étroit au lieu de la bosse large des anticorps normaux.",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
   }
  ],
  "examen": [
@@ -336,8 +1225,102 @@
      "De chaînes légères d'immunoglobulines ; la transthyrétine forme un autre type d'amylose."
     ]
    ]
+  },
+  {
+   "q": "À propos des liaisons hydrogène dans les protéines :",
+   "p": [
+    [
+     "Dans la structure secondaire, elles relient des C=O et des N–H de la chaîne principale.",
+     1,
+     ""
+    ],
+    [
+     "Dans la structure tertiaire, elles relient surtout des chaînes latérales.",
+     1,
+     ""
+    ],
+    [
+     "Le C=O et le N–H de chaque liaison peptidique peuvent en former.",
+     1,
+     ""
+    ],
+    [
+     "Ce sont des liaisons covalentes.",
+     0,
+     "Ce sont des liaisons faibles ; parmi les liaisons qui stabilisent la forme, seuls les ponts disulfures sont covalents."
+    ],
+    [
+     "La dénaturation par la chaleur les laisse intactes.",
+     0,
+     "La dénaturation détruit les structures secondaire et tertiaire, que ces liaisons stabilisent."
+    ]
+   ]
+  },
+  {
+   "q": "À propos de l'hémoglobine S de la drépanocytose :",
+   "p": [
+    [
+     "Elle porte une valine à la place d'un glutamate en position 6 de la chaîne β.",
+     1,
+     ""
+    ],
+    [
+     "Le résidu substitué est apolaire et situé en surface.",
+     1,
+     ""
+    ],
+    [
+     "Les hémoglobines S s'agrègent surtout quand elles manquent d'oxygène.",
+     1,
+     ""
+    ],
+    [
+     "La mutation touche la chaîne α.",
+     0,
+     "Elle touche la chaîne β."
+    ],
+    [
+     "La substitution modifie la structure primaire sans changer la forme des hématies.",
+     0,
+     "Les hématies se déforment en faucille."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des prions :",
+   "p": [
+    [
+     "La protéine prion normale est riche en hélices α.",
+     1,
+     ""
+    ],
+    [
+     "La forme pathologique a une séquence différente de la forme normale.",
+     0,
+     "Même séquence : c'est la conformation qui change."
+    ],
+    [
+     "La forme pathologique résiste aux protéases et à la chaleur.",
+     1,
+     ""
+    ],
+    [
+     "La maladie de Creutzfeldt-Jakob est le plus souvent sporadique.",
+     1,
+     ""
+    ],
+    [
+     "Les prions ont été découverts par Anfinsen.",
+     0,
+     "Par Prusiner (prix Nobel 1997) ; Anfinsen a montré que la séquence porte l'information du repliement."
+    ]
+   ]
   }
  ],
- "cartes_existantes": [],
- "entrain_existant": []
+ "signalements": [
+  "Aucune erreur factuelle relevée ; texte du cours inchangé (sections courtes regroupées par deux ou trois sous un titre commun).",
+  "Leçon « La structure secondaire » laissée d'un seul tenant (10 347 caractères, dont 7 300 de figures SVG) : le texte seul se lit en 4 à 5 minutes ; verifier.py la signale comme longue.",
+  "Leçon « Liaison peptidique… » : l'encadré « Lien avec la Terminale » renvoie au « TP du chapitre 1 de SVT » (familles multigéniques, globines) ; ce numéro dépend de la progression de chaque classe.",
+  "« Le collagène, fait de trois chaînes, a lui aussi une structure quaternaire » : formulation admise par beaucoup de manuels, mais certains auteurs rangent la triple hélice dans la structure secondaire ou tertiaire ; laissé tel quel."
+ ]
 }

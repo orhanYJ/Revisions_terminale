@@ -3,43 +3,967 @@
  "mat": "bc",
  "titre": "Le cytosquelette et les jonctions",
  "intro": "<p class=\"lead\">Le cytosquelette est un réseau de filaments de protéines qui donne sa forme à la cellule, la fait bouger, transporte ses organites et sépare ses chromosomes. Les jonctions l'accrochent à celui des cellules voisines ou à la matrice : ensemble, ils font tenir les tissus.</p>",
- "prerequis": [],
+ "prerequis": [
+  {
+   "t": "Mitose et chromatides",
+   "x": "Avant la mitose, chaque chromosome est répliqué en deux chromatides sœurs. Elles se condensent, s'alignent au milieu de la cellule (métaphase), puis se séparent vers deux pôles opposés (anaphase) ; la cellule se coupe ensuite en deux.",
+   "site": "svt"
+  },
+  {
+   "t": "La contraction musculaire",
+   "x": "Une fibre musculaire contient des myofibrilles faites de filaments d'actine et de myosine ; la contraction consomme de l'ATP et est déclenchée par la libération d'ions Ca²⁺ dans la fibre.",
+   "site": "svt"
+  },
+  {
+   "t": "Le neurone",
+   "x": "Un neurone a un corps cellulaire, où se trouve le noyau et où sont fabriquées les protéines, et un long prolongement, l'axone, qui conduit le message jusqu'à la synapse. Un axone moteur peut mesurer près d'un mètre.",
+   "site": "svt"
+  },
+  {
+   "t": "Les épithéliums",
+   "x": "Un épithélium est un tissu de cellules jointives qui recouvre une surface (peau) ou tapisse une cavité (intestin, bronches). Ses cellules ont une face apicale, tournée vers la lumière ou l'extérieur, et une face basale, posée sur une fine couche de matrice.",
+   "site": "svt"
+  },
+  {
+   "t": "Anticorps et auto-immunité",
+   "x": "Un anticorps est une protéine qui reconnaît très spécifiquement une molécule (son antigène). Dans une maladie auto-immune, l'organisme fabrique des anticorps contre ses propres protéines. Au laboratoire, des anticorps marqués servent à repérer une protéine dans un tissu.",
+   "site": "svt"
+  }
+ ],
  "lecons": [
   {
-   "titre": "Trois familles de filaments",
-   "html": "<p>On distingue trois familles de filaments : les <strong>microfilaments d'actine</strong> (≈ 7 nm, les plus fins), les <strong>microtubules</strong> (≈ 25 nm, des tubes creux) et les <strong>filaments intermédiaires</strong> (≈ 10 nm). Les deux premiers sont des <strong>polymères dynamiques</strong> : ils s'assemblent et se défont sans cesse à partir de sous-unités qui fixent un nucléotide (ATP pour l'actine, GTP pour la tubuline) ; ils sont <strong>polarisés</strong> et servent de rails à des <strong>protéines motrices</strong>. Les filaments intermédiaires sont stables, non polarisés et sans moteur : ce sont des câbles de résistance mécanique.</p>",
-   "cartes": [],
-   "qcm": []
+   "titre": "Trois familles de filaments ; les microfilaments d'actine",
+   "html": "<p>On distingue trois familles de filaments : les <strong>microfilaments d'actine</strong> (≈ 7 nm, les plus fins), les <strong>microtubules</strong> (≈ 25 nm, des tubes creux) et les <strong>filaments intermédiaires</strong> (≈ 10 nm). Les deux premiers sont des <strong>polymères dynamiques</strong> : ils s'assemblent et se défont sans cesse à partir de sous-unités qui fixent un nucléotide (ATP pour l'actine, GTP pour la tubuline) ; ils sont <strong>polarisés</strong> et servent de rails à des <strong>protéines motrices</strong>. Les filaments intermédiaires sont stables, non polarisés et sans moteur : ce sont des câbles de résistance mécanique.</p>\n<h3>De l'actine G à l'actine F</h3>\n<p>L'actine est l'une des protéines les plus abondantes des cellules eucaryotes. Le monomère, globulaire, s'appelle <strong>actine G</strong> ; il fixe une molécule d'<strong>ATP</strong>. Les monomères s'assemblent en un filament, l'<strong>actine F</strong> (filamenteuse), fait de deux brins enroulés en hélice.</p>\n<div class=\"def\"><b>Définition</b>Un filament d'actine est <strong>polarisé</strong> : tous ses monomères sont orientés dans le même sens. L'extrémité <strong>(+)</strong>, dite barbelée, s'allonge vite ; l'extrémité <strong>(−)</strong>, dite pointue, s'allonge lentement.</div>\n<p>La polymérisation commence par une <strong>nucléation</strong> (quelques monomères s'associent en un petit noyau : c'est l'étape lente, contrôlée par la cellule), suivie d'une <strong>élongation</strong> : des actines G liées à l'ATP s'ajoutent, surtout à l'extrémité (+). Une fois incorporée, l'actine hydrolyse son ATP en ADP ; l'actine-ADP se détache plus facilement, surtout par l'extrémité (−). À l'état stationnaire, des monomères s'ajoutent en (+) pendant que d'autres partent en (−) : la longueur reste constante, mais les sous-unités défilent le long du filament. C'est le <strong>tapis roulant</strong> (<em>treadmilling</em>).</p>\n<div class=\"cle\"><b>Idée et exemple</b>La polymérisation de l'actine produit à elle seule une force capable de pousser. La bactérie <strong><em>Listeria monocytogenes</em></strong>, responsable de la listériose (grave chez la femme enceinte et la personne immunodéprimée), détourne cette machinerie : elle fait polymériser l'actine de la cellule infectée derrière elle, en une « comète » qui la propulse dans le cytoplasme puis jusque dans la cellule voisine, sans repasser par le milieu extérieur.</div>\n\n<h3>Où trouve-t-on l'actine ?</h3>\n<ul>\n<li>Le <strong>cortex</strong>, réseau serré sous la membrane plasmique, qui lui donne forme et résistance.</li>\n<li>Les <strong>microvillosités</strong> : chacune contient un faisceau rigide de 20 à 30 filaments parallèles, extrémité (+) au sommet, reliés entre eux par des protéines de liaison (villine, fimbrine). Exemple : la <strong>bordure en brosse</strong> des entérocytes de l'intestin grêle, qui multiplie la surface d'absorption.</li>\n<li>Les <strong>fibres de stress</strong>, faisceaux contractiles qui ancrent la cellule à la matrice.</li>\n<li>Les <strong>lamellipodes</strong> et les <strong>filopodes</strong>, expansions poussées par la polymérisation, qui font ramper la cellule. Exemple : le polynucléaire neutrophile qui migre vers un foyer infectieux.</li>\n</ul>\n\n<h3>Les myosines, moteurs de l'actine</h3>\n<p>Les <strong>myosines</strong> sont des protéines motrices : leur tête se fixe à l'actine et hydrolyse l'ATP pour avancer le long du filament, presque toujours vers l'extrémité (+). Il en existe de nombreuses classes.</p>\n<ul>\n<li>La <strong>myosine II</strong> s'assemble en filaments épais. Dans le muscle strié, les filaments épais de myosine tirent sur les filaments fins d'actine du sarcomère et les font glisser : c'est la <strong>contraction</strong>, déclenchée par une élévation du Ca<sup>2+</sup> dans le cytosol. Les filaments ne raccourcissent pas : ils glissent les uns sur les autres.</li>\n<li>Pendant la <strong>cytocinèse</strong>, dernière étape de la division, un <strong>anneau contractile</strong> d'actine et de myosine II se forme sous la membrane, à l'équateur de la cellule. En se resserrant comme un cordon de bourse, il étrangle la cellule et sépare les deux cellules filles.</li>\n<li>La <strong>myosine V</strong> transporte des vésicules le long des filaments d'actine, sur de courtes distances, près de la membrane.</li>\n</ul>\n<div class=\"cle\"><b>Idée et exemple</b>Un moteur défectueux suffit à rendre malade. La <strong>cardiomyopathie hypertrophique</strong>, cause classique de mort subite chez le jeune sportif, est souvent due à la mutation d'un gène d'une protéine du sarcomère, en particulier la chaîne lourde de la myosine cardiaque.</div>\n<p>Deux toxines servent d'outils au laboratoire : la <strong>phalloïdine</strong> (tirée de l'amanite phalloïde) stabilise les filaments d'actine et, rendue fluorescente, permet de les voir au microscope ; les <strong>cytochalasines</strong> bloquent l'allongement à l'extrémité (+), si bien que la cytocinèse échoue.</p>",
+   "retenir": [
+    "Trois familles : microfilaments d'actine (≈ 7 nm), microtubules (≈ 25 nm, tubes creux), filaments intermédiaires (≈ 10 nm) ; actine et microtubules sont dynamiques, polarisés, fixent un nucléotide (ATP, GTP) et portent des moteurs.",
+    "L'actine G fixe l'ATP et s'assemble en actine F (deux brins en hélice) ; l'extrémité (+) barbelée s'allonge vite, la (−) pointue lentement.",
+    "Polymérisation : nucléation lente puis élongation ; à l'état stationnaire, le tapis roulant ajoute en (+) et retire en (−) sans changer la longueur.",
+    "L'actine forme le cortex, les microvillosités (20 à 30 filaments, villine, fimbrine), les fibres de stress, les lamellipodes et filopodes ; Listeria détourne sa polymérisation pour se propulser.",
+    "Les myosines avancent vers le (+) : myosine II (contraction par glissement, anneau contractile de la cytocinèse), myosine V (vésicules) ; la phalloïdine stabilise l'actine, les cytochalasines bloquent son extrémité (+)."
+   ],
+   "cartes": [
+    {
+     "q": "Quelles sont les trois familles de filaments du cytosquelette, et leur diamètre ?",
+     "r": "Microfilaments d'actine (≈ 7 nm), filaments intermédiaires (≈ 10 nm), microtubules (≈ 25 nm)."
+    },
+    {
+     "q": "Quelles familles de filaments sont des polymères dynamiques et polarisés ?",
+     "r": "Les microfilaments d'actine et les microtubules ; les filaments intermédiaires sont stables et non polarisés."
+    },
+    {
+     "q": "Actine G et actine F : de quoi s'agit-il ?",
+     "r": "Actine G : le monomère globulaire, qui fixe l'ATP ; actine F : le filament, deux brins enroulés en hélice."
+    },
+    {
+     "q": "Quelle extrémité d'un filament d'actine s'allonge vite ?",
+     "r": "L'extrémité (+), dite barbelée ; l'extrémité (−), pointue, s'allonge lentement."
+    },
+    {
+     "q": "Quelle est l'étape lente de la polymérisation de l'actine ?",
+     "r": "La nucléation (quelques monomères forment un petit noyau), contrôlée par la cellule."
+    },
+    {
+     "q": "Qu'est-ce que le tapis roulant (treadmilling) ?",
+     "r": "À l'état stationnaire, des monomères s'ajoutent en (+) et d'autres partent en (−) : la longueur reste constante, les sous-unités défilent."
+    },
+    {
+     "q": "Comment Listeria monocytogenes se déplace-t-elle dans la cellule infectée ?",
+     "r": "Elle fait polymériser l'actine derrière elle en une « comète » qui la propulse jusque dans la cellule voisine."
+    },
+    {
+     "q": "Que contient une microvillosité ?",
+     "r": "Un faisceau rigide de 20 à 30 filaments d'actine parallèles, extrémité (+) au sommet, reliés par la villine et la fimbrine."
+    },
+    {
+     "q": "Comment la myosine II fait-elle contracter le muscle strié ?",
+     "r": "Les filaments épais de myosine tirent sur les filaments fins d'actine et les font glisser, sans raccourcir, quand le Ca²⁺ cytosolique monte."
+    },
+    {
+     "q": "Qu'est-ce que l'anneau contractile ?",
+     "r": "Un anneau d'actine et de myosine II formé à l'équateur pendant la cytocinèse : il étrangle la cellule en deux."
+    },
+    {
+     "q": "Effets de la phalloïdine et des cytochalasines sur l'actine ?",
+     "r": "La phalloïdine stabilise les filaments ; les cytochalasines bloquent leur allongement à l'extrémité (+), et la cytocinèse échoue."
+    },
+    {
+     "q": "Quelle maladie cardiaque peut causer une mutation de la chaîne lourde de la myosine cardiaque ?",
+     "r": "La cardiomyopathie hypertrophique, cause classique de mort subite chez le jeune sportif."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Quels éléments font partie du cytosquelette ?",
+     "p": [
+      [
+       "Les microtubules.",
+       1,
+       ""
+      ],
+      [
+       "Les filaments intermédiaires.",
+       1,
+       ""
+      ],
+      [
+       "Les microfilaments d'actine.",
+       1,
+       ""
+      ],
+      [
+       "Les ribosomes.",
+       0,
+       "Ce sont des complexes qui fabriquent les protéines, pas des filaments."
+      ],
+      [
+       "Le réticulum endoplasmique.",
+       0,
+       "C'est un compartiment limité par une membrane, pas un filament."
+      ]
+     ]
+    },
+    {
+     "q": "Une cellule en culture est traitée par une cytochalasine. Que peut-on prévoir ?",
+     "p": [
+      [
+       "Les structures qui dépendent de la polymérisation de l'actine sont perturbées.",
+       1,
+       ""
+      ],
+      [
+       "Sa division risque de ne pas séparer les deux cellules filles.",
+       1,
+       "L'anneau contractile de la cytocinèse ne fonctionne plus."
+      ],
+      [
+       "Ses microtubules se dépolymérisent.",
+       0,
+       "La cytochalasine vise l'actine, pas la tubuline."
+      ],
+      [
+       "Ses lamellipodes poussent mieux la membrane.",
+       0,
+       "Ils dépendent justement de la polymérisation de l'actine."
+      ],
+      [
+       "Sa lamina nucléaire disparaît.",
+       0,
+       "La lamina est faite de lamines, des filaments intermédiaires."
+      ]
+     ]
+    },
+    {
+     "q": "Listeria monocytogenes : quelles propositions sont exactes ?",
+     "p": [
+      [
+       "Elle se propulse en faisant polymériser l'actine de la cellule infectée.",
+       1,
+       ""
+      ],
+      [
+       "Elle passe d'une cellule à la voisine sans repasser par le milieu extérieur.",
+       1,
+       ""
+      ],
+      [
+       "Elle se déplace dans la cellule grâce à un flagelle 9 + 2.",
+       0,
+       "Elle est poussée par une « comète » d'actine."
+      ],
+      [
+       "La listériose est particulièrement grave chez la femme enceinte.",
+       1,
+       ""
+      ],
+      [
+       "Elle avance en tirant sur les microtubules grâce aux kinésines.",
+       0,
+       "C'est la polymérisation de l'actine qui la pousse."
+      ]
+     ]
+    }
+   ]
   },
   {
-   "titre": "Les microfilaments d'actine",
-   "html": "<h3>De l'actine G à l'actine F</h3>\n<p>L'actine est l'une des protéines les plus abondantes des cellules eucaryotes. Le monomère, globulaire, s'appelle <strong>actine G</strong> ; il fixe une molécule d'<strong>ATP</strong>. Les monomères s'assemblent en un filament, l'<strong>actine F</strong> (filamenteuse), fait de deux brins enroulés en hélice.</p>\n<div class=\"def\"><b>Définition</b>Un filament d'actine est <strong>polarisé</strong> : tous ses monomères sont orientés dans le même sens. L'extrémité <strong>(+)</strong>, dite barbelée, s'allonge vite ; l'extrémité <strong>(−)</strong>, dite pointue, s'allonge lentement.</div>\n<p>La polymérisation commence par une <strong>nucléation</strong> (quelques monomères s'associent en un petit noyau : c'est l'étape lente, contrôlée par la cellule), suivie d'une <strong>élongation</strong> : des actines G liées à l'ATP s'ajoutent, surtout à l'extrémité (+). Une fois incorporée, l'actine hydrolyse son ATP en ADP ; l'actine-ADP se détache plus facilement, surtout par l'extrémité (−). À l'état stationnaire, des monomères s'ajoutent en (+) pendant que d'autres partent en (−) : la longueur reste constante, mais les sous-unités défilent le long du filament. C'est le <strong>tapis roulant</strong> (<em>treadmilling</em>).</p>\n<div class=\"cle\"><b>Idée et exemple</b>La polymérisation de l'actine produit à elle seule une force capable de pousser. La bactérie <strong><em>Listeria monocytogenes</em></strong>, responsable de la listériose (grave chez la femme enceinte et la personne immunodéprimée), détourne cette machinerie : elle fait polymériser l'actine de la cellule infectée derrière elle, en une « comète » qui la propulse dans le cytoplasme puis jusque dans la cellule voisine, sans repasser par le milieu extérieur.</div>\n\n<h3>Où trouve-t-on l'actine ?</h3>\n<ul>\n<li>Le <strong>cortex</strong>, réseau serré sous la membrane plasmique, qui lui donne forme et résistance.</li>\n<li>Les <strong>microvillosités</strong> : chacune contient un faisceau rigide de 20 à 30 filaments parallèles, extrémité (+) au sommet, reliés entre eux par des protéines de liaison (villine, fimbrine). Exemple : la <strong>bordure en brosse</strong> des entérocytes de l'intestin grêle, qui multiplie la surface d'absorption.</li>\n<li>Les <strong>fibres de stress</strong>, faisceaux contractiles qui ancrent la cellule à la matrice.</li>\n<li>Les <strong>lamellipodes</strong> et les <strong>filopodes</strong>, expansions poussées par la polymérisation, qui font ramper la cellule. Exemple : le polynucléaire neutrophile qui migre vers un foyer infectieux.</li>\n</ul>\n\n<h3>Les myosines, moteurs de l'actine</h3>\n<p>Les <strong>myosines</strong> sont des protéines motrices : leur tête se fixe à l'actine et hydrolyse l'ATP pour avancer le long du filament, presque toujours vers l'extrémité (+). Il en existe de nombreuses classes.</p>\n<ul>\n<li>La <strong>myosine II</strong> s'assemble en filaments épais. Dans le muscle strié, les filaments épais de myosine tirent sur les filaments fins d'actine du sarcomère et les font glisser : c'est la <strong>contraction</strong>, déclenchée par une élévation du Ca<sup>2+</sup> dans le cytosol. Les filaments ne raccourcissent pas : ils glissent les uns sur les autres.</li>\n<li>Pendant la <strong>cytocinèse</strong>, dernière étape de la division, un <strong>anneau contractile</strong> d'actine et de myosine II se forme sous la membrane, à l'équateur de la cellule. En se resserrant comme un cordon de bourse, il étrangle la cellule et sépare les deux cellules filles.</li>\n<li>La <strong>myosine V</strong> transporte des vésicules le long des filaments d'actine, sur de courtes distances, près de la membrane.</li>\n</ul>\n<div class=\"cle\"><b>Idée et exemple</b>Un moteur défectueux suffit à rendre malade. La <strong>cardiomyopathie hypertrophique</strong>, cause classique de mort subite chez le jeune sportif, est souvent due à la mutation d'un gène d'une protéine du sarcomère, en particulier la chaîne lourde de la myosine cardiaque.</div>\n<p>Deux toxines servent d'outils au laboratoire : la <strong>phalloïdine</strong> (tirée de l'amanite phalloïde) stabilise les filaments d'actine et, rendue fluorescente, permet de les voir au microscope ; les <strong>cytochalasines</strong> bloquent l'allongement à l'extrémité (+), si bien que la cytocinèse échoue.</p>",
-   "cartes": [],
-   "qcm": []
+   "titre": "Les microtubules : structure, dynamique et transport",
+   "html": "<h3>Structure et polarité</h3>\n<p>La sous-unité des microtubules est un <strong>hétérodimère de tubulines α et β</strong>, chacune liée à une molécule de <strong>GTP</strong>. Les dimères s'alignent bout à bout en <strong>protofilaments</strong> ; <strong>13 protofilaments</strong> s'associent côte à côte en un <strong>tube creux</strong> d'environ 25 nm de diamètre. Le microtubule est polarisé : la tubuline β est exposée à l'extrémité <strong>(+)</strong>, qui s'allonge vite, la tubuline α à l'extrémité <strong>(−)</strong>.</p>\n\n<h3>Le centrosome, centre organisateur</h3>\n<p>Dans une cellule animale, les microtubules partent d'un centre organisateur situé près du noyau : le <strong>centrosome</strong>. Il contient deux <strong>centrioles</strong> disposés à angle droit, chacun étant un petit cylindre de <strong>9 triplets</strong> de microtubules, entourés d'un matériel riche en <strong>tubuline γ</strong>. Ce sont des anneaux de tubuline γ qui amorcent (nucléent) les microtubules. Les extrémités (−) restent ancrées dans le centrosome ; les extrémités (+) rayonnent vers la périphérie.</p>\n\n<h3>L'instabilité dynamique</h3>\n<p>Après l'incorporation d'un dimère, la tubuline β hydrolyse son GTP en GDP ; le GTP de la tubuline α, lui, n'est jamais hydrolysé. Tant que l'extrémité (+) porte une <strong>coiffe de tubuline-GTP</strong>, le microtubule s'allonge. Si l'hydrolyse rattrape l'extrémité, la coiffe disparaît : les protofilaments chargés de GDP s'écartent en se recourbant et le microtubule se raccourcit très vite (<strong>catastrophe</strong>). Il peut ensuite repartir (<strong>sauvetage</strong>).</p>\n<div class=\"def\"><b>Définition</b>L'<strong>instabilité dynamique</strong> est l'alternance, pour chaque microtubule, de phases de croissance lente et de raccourcissement rapide. Elle permet aux microtubules d'explorer en permanence le cytoplasme et de se stabiliser là où ils rencontrent une cible, par exemple un chromosome pendant la mitose.</div>\n<p>Des protéines associées aux microtubules (MAP) les stabilisent. Exemple : la <strong>protéine tau</strong> des axones. Dans la <strong>maladie d'Alzheimer</strong>, tau, anormalement phosphorylée, se détache des microtubules et s'agrège dans les neurones en dégénérescences neurofibrillaires.</p>\n\n<h3>Kinésines et dynéines : le transport sur rails</h3>\n<p>Deux familles de moteurs, qui hydrolysent l'ATP, se déplacent le long des microtubules en portant des vésicules ou des organites :</p>\n<ul>\n<li>la plupart des <strong>kinésines</strong> vont vers l'extrémité <strong>(+)</strong>, donc du centre vers la périphérie ;</li>\n<li>les <strong>dynéines</strong> vont vers l'extrémité <strong>(−)</strong>, donc de la périphérie vers le centrosome.</li>\n</ul>\n<p>Exemple : l'<strong>axone</strong>, qui peut mesurer près d'un mètre (de la moelle épinière au pied). Ses microtubules ont tous leur extrémité (+) vers la terminaison. Les protéines, fabriquées dans le corps cellulaire, descendent vers la synapse par les kinésines (<strong>transport antérograde</strong>) ; d'autres vésicules remontent par les dynéines (<strong>transport rétrograde</strong>).</p>\n<div class=\"cle\"><b>Idée et exemple</b>Certains virus voyagent sur ces rails. Le <strong>virus de la rage</strong>, inoculé par une morsure, remonte les axones jusqu'au système nerveux central par transport rétrograde ; l'incubation est d'autant plus courte que la morsure est proche de la tête. Le virus de l'herpès remonte de même jusqu'aux ganglions sensitifs, où il reste latent.</div>",
+   "retenir": [
+    "Sous-unité : hétérodimère de tubulines α et β liées au GTP ; 13 protofilaments forment un tube creux de ≈ 25 nm ; la tubuline β est exposée à l'extrémité (+), l'α à la (−).",
+    "Le centrosome (deux centrioles à angle droit de 9 triplets, matériel riche en tubuline γ) nuclée les microtubules : (−) ancrées au centre, (+) vers la périphérie.",
+    "Instabilité dynamique : la coiffe de tubuline-GTP fait croître ; quand l'hydrolyse du GTP de la β la rattrape, c'est la catastrophe (raccourcissement rapide), puis parfois le sauvetage.",
+    "Les MAP, comme tau, stabilisent les microtubules ; tau anormalement phosphorylée s'agrège dans la maladie d'Alzheimer.",
+    "Les kinésines vont vers le (+) (transport antérograde de l'axone), les dynéines vers le (−) (transport rétrograde, emprunté par les virus de la rage et de l'herpès)."
+   ],
+   "cartes": [
+    {
+     "q": "Quelle est la sous-unité des microtubules ?",
+     "r": "Un hétérodimère de tubulines α et β, chacune liée à une molécule de GTP."
+    },
+    {
+     "q": "Combien de protofilaments forment un microtubule ?",
+     "r": "13, associés côte à côte en un tube creux d'environ 25 nm de diamètre."
+    },
+    {
+     "q": "Quelle tubuline est exposée à l'extrémité (+) d'un microtubule ?",
+     "r": "La tubuline β ; la tubuline α est exposée à l'extrémité (−)."
+    },
+    {
+     "q": "Décrivez le centrosome d'une cellule animale.",
+     "r": "Deux centrioles à angle droit (9 triplets de microtubules chacun), entourés d'un matériel riche en tubuline γ, qui amorce les microtubules."
+    },
+    {
+     "q": "Où sont les extrémités (−) et (+) des microtubules d'une cellule animale ?",
+     "r": "(−) ancrées dans le centrosome, près du noyau ; (+) rayonnant vers la périphérie."
+    },
+    {
+     "q": "Quel GTP est hydrolysé après l'incorporation d'un dimère de tubuline ?",
+     "r": "Celui de la tubuline β ; celui de la tubuline α n'est jamais hydrolysé."
+    },
+    {
+     "q": "Qu'est-ce qu'une catastrophe ?",
+     "r": "La perte de la coiffe de tubuline-GTP : les protofilaments s'écartent en se recourbant et le microtubule raccourcit très vite."
+    },
+    {
+     "q": "Qu'est-ce que l'instabilité dynamique, et à quoi sert-elle ?",
+     "r": "L'alternance de croissance lente et de raccourcissement rapide : les microtubules explorent le cytoplasme et se stabilisent sur une cible."
+    },
+    {
+     "q": "Quel est le rôle de tau, et que devient-elle dans la maladie d'Alzheimer ?",
+     "r": "Elle stabilise les microtubules des axones ; anormalement phosphorylée, elle s'en détache et s'agrège (dégénérescences neurofibrillaires)."
+    },
+    {
+     "q": "Vers quelle extrémité se déplacent les kinésines et les dynéines ?",
+     "r": "La plupart des kinésines vers le (+), donc vers la périphérie ; les dynéines vers le (−), donc vers le centrosome."
+    },
+    {
+     "q": "Transport antérograde et rétrograde dans l'axone : sens et moteurs ?",
+     "r": "Antérograde, du corps cellulaire vers la synapse, par les kinésines ; rétrograde, vers le corps cellulaire, par les dynéines."
+    },
+    {
+     "q": "Comment le virus de la rage atteint-il le système nerveux central ?",
+     "r": "Par transport rétrograde le long des axones ; l'incubation est d'autant plus courte que la morsure est proche de la tête."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Quels moteurs moléculaires circulent sur les microtubules ?",
+     "p": [
+      [
+       "Les kinésines.",
+       1,
+       ""
+      ],
+      [
+       "Les dynéines.",
+       1,
+       ""
+      ],
+      [
+       "Les myosines.",
+       0,
+       "Elles circulent sur l'actine."
+      ],
+      [
+       "Les connexines.",
+       0,
+       "Ce sont les protéines des jonctions communicantes, pas des moteurs."
+      ],
+      [
+       "Les cadhérines.",
+       0,
+       "Ce sont des protéines d'adhérence entre cellules."
+      ]
+     ]
+    },
+    {
+     "q": "Un microtubule perd sa coiffe de tubuline-GTP. Que se passe-t-il ?",
+     "p": [
+      [
+       "Il entre en catastrophe et se raccourcit rapidement.",
+       1,
+       ""
+      ],
+      [
+       "Ses protofilaments s'écartent en se recourbant.",
+       1,
+       ""
+      ],
+      [
+       "Il s'allonge plus vite.",
+       0,
+       "La perte de la coiffe déclenche le raccourcissement."
+      ],
+      [
+       "Il ne pourra plus jamais repousser.",
+       0,
+       "Un sauvetage reste possible."
+      ],
+      [
+       "Il se transforme en filament intermédiaire.",
+       0,
+       "Une famille de filaments ne se transforme pas en une autre."
+      ]
+     ]
+    },
+    {
+     "q": "Transport dans l'axone : quelles affirmations sont exactes ?",
+     "p": [
+      [
+       "Les microtubules de l'axone ont leur extrémité (+) tournée vers la terminaison.",
+       1,
+       ""
+      ],
+      [
+       "Le virus de la rage atteint le système nerveux central par transport rétrograde.",
+       1,
+       ""
+      ],
+      [
+       "Le transport rétrograde va de la terminaison vers le corps cellulaire.",
+       1,
+       ""
+      ],
+      [
+       "Les protéines destinées à la synapse sont fabriquées dans la terminaison axonale.",
+       0,
+       "Elles sont fabriquées dans le corps cellulaire, puis descendent grâce aux kinésines."
+      ],
+      [
+       "Une morsure à la jambe donne une incubation de la rage plus courte qu'une morsure au visage.",
+       0,
+       "C'est l'inverse : plus la morsure est proche de la tête, plus l'incubation est courte."
+      ]
+     ]
+    }
+   ]
   },
   {
-   "titre": "Les microtubules",
-   "html": "<h3>Structure et polarité</h3>\n<p>La sous-unité des microtubules est un <strong>hétérodimère de tubulines α et β</strong>, chacune liée à une molécule de <strong>GTP</strong>. Les dimères s'alignent bout à bout en <strong>protofilaments</strong> ; <strong>13 protofilaments</strong> s'associent côte à côte en un <strong>tube creux</strong> d'environ 25 nm de diamètre. Le microtubule est polarisé : la tubuline β est exposée à l'extrémité <strong>(+)</strong>, qui s'allonge vite, la tubuline α à l'extrémité <strong>(−)</strong>.</p>\n\n<h3>Le centrosome, centre organisateur</h3>\n<p>Dans une cellule animale, les microtubules partent d'un centre organisateur situé près du noyau : le <strong>centrosome</strong>. Il contient deux <strong>centrioles</strong> disposés à angle droit, chacun étant un petit cylindre de <strong>9 triplets</strong> de microtubules, entourés d'un matériel riche en <strong>tubuline γ</strong>. Ce sont des anneaux de tubuline γ qui amorcent (nucléent) les microtubules. Les extrémités (−) restent ancrées dans le centrosome ; les extrémités (+) rayonnent vers la périphérie.</p>\n\n<h3>L'instabilité dynamique</h3>\n<p>Après l'incorporation d'un dimère, la tubuline β hydrolyse son GTP en GDP ; le GTP de la tubuline α, lui, n'est jamais hydrolysé. Tant que l'extrémité (+) porte une <strong>coiffe de tubuline-GTP</strong>, le microtubule s'allonge. Si l'hydrolyse rattrape l'extrémité, la coiffe disparaît : les protofilaments chargés de GDP s'écartent en se recourbant et le microtubule se raccourcit très vite (<strong>catastrophe</strong>). Il peut ensuite repartir (<strong>sauvetage</strong>).</p>\n<div class=\"def\"><b>Définition</b>L'<strong>instabilité dynamique</strong> est l'alternance, pour chaque microtubule, de phases de croissance lente et de raccourcissement rapide. Elle permet aux microtubules d'explorer en permanence le cytoplasme et de se stabiliser là où ils rencontrent une cible, par exemple un chromosome pendant la mitose.</div>\n<p>Des protéines associées aux microtubules (MAP) les stabilisent. Exemple : la <strong>protéine tau</strong> des axones. Dans la <strong>maladie d'Alzheimer</strong>, tau, anormalement phosphorylée, se détache des microtubules et s'agrège dans les neurones en dégénérescences neurofibrillaires.</p>\n\n<h3>Kinésines et dynéines : le transport sur rails</h3>\n<p>Deux familles de moteurs, qui hydrolysent l'ATP, se déplacent le long des microtubules en portant des vésicules ou des organites :</p>\n<ul>\n<li>la plupart des <strong>kinésines</strong> vont vers l'extrémité <strong>(+)</strong>, donc du centre vers la périphérie ;</li>\n<li>les <strong>dynéines</strong> vont vers l'extrémité <strong>(−)</strong>, donc de la périphérie vers le centrosome.</li>\n</ul>\n<p>Exemple : l'<strong>axone</strong>, qui peut mesurer près d'un mètre (de la moelle épinière au pied). Ses microtubules ont tous leur extrémité (+) vers la terminaison. Les protéines, fabriquées dans le corps cellulaire, descendent vers la synapse par les kinésines (<strong>transport antérograde</strong>) ; d'autres vésicules remontent par les dynéines (<strong>transport rétrograde</strong>).</p>\n<div class=\"cle\"><b>Idée et exemple</b>Certains virus voyagent sur ces rails. Le <strong>virus de la rage</strong>, inoculé par une morsure, remonte les axones jusqu'au système nerveux central par transport rétrograde ; l'incubation est d'autant plus courte que la morsure est proche de la tête. Le virus de l'herpès remonte de même jusqu'aux ganglions sensitifs, où il reste latent.</div>\n\n<h3>Cils et flagelles</h3>\n<p>Les cils et flagelles mobiles sont des prolongements de la membrane soutenus par un <strong>axonème</strong> : <strong>9 doublets</strong> de microtubules en périphérie et <strong>2 microtubules</strong> isolés au centre, d'où la formule <strong>« 9 + 2 »</strong>. Des bras de <strong>dynéine</strong>, fixés sur chaque doublet, tirent sur le doublet voisin ; les doublets étant reliés entre eux, ce glissement devient une courbure : le cil bat. À sa base, l'axonème part d'un <strong>corps basal</strong>, de même structure qu'un centriole (9 triplets, sans paire centrale).</p>\n<figure><svg viewBox=\"0 0 340 214\" width=\"340\" role=\"img\" aria-label=\"Coupe transversale d'un axonème 9 + 2\"><circle cx=\"108\" cy=\"104\" r=\"96\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M100 40L93 40L93 37.5\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M100 32L93 32L93 34.5\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"108\" cy=\"36\" r=\"7.5\" fill=\"var(--accent)\" opacity=\".85\"/><circle cx=\"121\" cy=\"36\" r=\"6.5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><path d=\"M108 46L108 78\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".3\"/><path d=\"M143 49.8L137.6 45.3L139.3 43.4\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M148.2 43.7L142.8 39.2L141.2 41.1\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"151.7\" cy=\"51.9\" r=\"7.5\" fill=\"var(--accent)\" opacity=\".85\"/><circle cx=\"161.7\" cy=\"60.3\" r=\"6.5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><path d=\"M145.3 59.6L124.7 84.1\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".3\"/><path d=\"M169.6 85L168.4 78.1L170.9 77.7\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M177.5 83.6L176.3 76.7L173.8 77.2\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"175\" cy=\"92.2\" r=\"7.5\" fill=\"var(--accent)\" opacity=\".85\"/><circle cx=\"177.2\" cy=\"105\" r=\"6.5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><path d=\"M165.1 93.9L133.6 99.5\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".3\"/><path d=\"M167.4 129.1L170.9 123L173.1 124.3\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M174.4 133.1L177.9 127L175.7 125.8\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"166.9\" cy=\"138\" r=\"7.5\" fill=\"var(--accent)\" opacity=\".85\"/><circle cx=\"160.4\" cy=\"149.3\" r=\"6.5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><path d=\"M158.2 133L130.5 117\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".3\"/><path d=\"M137.4 161.4L144 159L144.8 161.4\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M140.1 168.9L146.7 166.5L145.9 164.2\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"131.3\" cy=\"167.9\" r=\"7.5\" fill=\"var(--accent)\" opacity=\".85\"/><circle cx=\"119\" cy=\"172.3\" r=\"6.5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><path d=\"M127.8 158.5L116.9 128.4\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".3\"/><path d=\"M93.6 166.9L100.2 169.3L99.4 171.6\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M90.9 174.4L97.5 176.8L98.3 174.4\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"84.7\" cy=\"167.9\" r=\"7.5\" fill=\"var(--accent)\" opacity=\".85\"/><circle cx=\"72.5\" cy=\"163.5\" r=\"6.5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><path d=\"M88.2 158.5L99.1 128.4\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".3\"/><path d=\"M56.6 142.9L60.1 149L57.9 150.2\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M49.6 146.9L53.1 153L55.3 151.7\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"49.1\" cy=\"138\" r=\"7.5\" fill=\"var(--accent)\" opacity=\".85\"/><circle cx=\"42.6\" cy=\"126.7\" r=\"6.5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><path d=\"M57.8 133L85.5 117\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".3\"/><path d=\"M43.6 100.8L42.4 107.7L39.9 107.2\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M35.7 99.4L34.5 106.3L37 106.7\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"41\" cy=\"92.2\" r=\"7.5\" fill=\"var(--accent)\" opacity=\".85\"/><circle cx=\"43.3\" cy=\"79.4\" r=\"6.5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><path d=\"M50.9 93.9L82.4 99.5\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".3\"/><path d=\"M60.7 60.1L55.4 64.6L53.8 62.7\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M55.6 54L50.2 58.5L51.8 60.4\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"64.3\" cy=\"51.9\" r=\"7.5\" fill=\"var(--accent)\" opacity=\".85\"/><circle cx=\"74.2\" cy=\"43.6\" r=\"6.5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><path d=\"M70.7 59.6L91.3 84.1\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".3\"/><circle cx=\"99\" cy=\"104\" r=\"7.5\" fill=\"var(--m3)\"/><circle cx=\"117\" cy=\"104\" r=\"7.5\" fill=\"var(--m3)\"/><g stroke=\"currentColor\" stroke-width=\"1\" opacity=\".55\" fill=\"none\"><path d=\"M153.1 19.2L214 22\"/><path d=\"M159.7 51.9L214 66\"/><path d=\"M125 106L214 112\"/><path d=\"M179.9 129L214 158\"/></g><g font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"218\" y=\"25\">membrane plasmique</text><text x=\"218\" y=\"64\" fill=\"var(--accent)\">doublet de</text><text x=\"218\" y=\"77\" fill=\"var(--accent)\">microtubules (× 9)</text><text x=\"218\" y=\"110\" fill=\"var(--m3)\">paire centrale</text><text x=\"218\" y=\"123\" fill=\"var(--m3)\">(2 microtubules)</text><text x=\"218\" y=\"156\" fill=\"var(--m4)\">bras de dynéine</text><text x=\"218\" y=\"169\" fill=\"var(--doux)\">(moteur du battement)</text></g></svg><figcaption>Coupe transversale d'un cil mobile : la structure 9&nbsp;+&nbsp;2.</figcaption></figure>\n<ul>\n<li>Les <strong>cils</strong>, courts et nombreux, battent de façon coordonnée. Exemples : l'épithélium des voies respiratoires, qui fait remonter le mucus et les poussières vers le pharynx (l'escalator mucociliaire) ; la trompe utérine, qui fait progresser l'ovocyte.</li>\n<li>Le <strong>flagelle</strong>, long et unique, propulse le spermatozoïde.</li>\n<li>La plupart des cellules portent aussi un <strong>cil primaire</strong>, immobile, sans paire centrale (« 9 + 0 »), qui sert d'antenne sensorielle.</li>\n</ul>\n<div class=\"cle\"><b>Idée et exemple</b>Dans la <strong>dyskinésie ciliaire primitive</strong>, maladie génétique, les bras de dynéine manquent ou fonctionnent mal : les cils ne battent plus. Le mucus stagne dans les bronches et les sinus (infections à répétition) et les hommes sont souvent stériles (spermatozoïdes immobiles). Environ la moitié des malades ont un <strong>situs inversus</strong> (organes inversés en miroir), car des cils de l'embryon fixent la gauche et la droite : c'est le <strong>syndrome de Kartagener</strong>.</div>\n\n<h3>Le fuseau mitotique et ses poisons</h3>\n<p>Au début de la mitose, le centrosome, dupliqué, forme deux pôles d'où partent les microtubules du <strong>fuseau mitotique</strong> : certains s'accrochent aux chromosomes par leurs <strong>kinétochores</strong>, d'autres se chevauchent entre les pôles. En anaphase, les microtubules kinétochoriens raccourcissent et tirent les chromatides sœurs vers les pôles opposés. Le fuseau ne fonctionne que si ses microtubules peuvent <strong>à la fois</strong> s'allonger et se raccourcir.</p>\n<div class=\"lienT\"><b>Lien avec la Terminale</b>La mitose et la méiose vues au lycée reposent entièrement sur ce fuseau.</div>\n<p>Les <strong>poisons du fuseau</strong> bloquent les cellules en métaphase, par deux mécanismes opposés :</p>\n<div class=\"defile\"><table>\n<tr><th>Poison</th><th>Origine</th><th>Action</th><th>Usage médical</th></tr>\n<tr><td><b>Colchicine</b></td><td>colchique (plante)</td><td>se fixe à la tubuline libre et <strong>empêche la polymérisation</strong></td><td><strong>crise de goutte</strong> (elle freine les polynucléaires), péricardite ; au laboratoire, arrêt des cellules en métaphase pour établir un caryotype</td></tr>\n<tr><td><b>Vinca-alcaloïdes</b> (vincristine, vinblastine)</td><td>pervenche de Madagascar</td><td><strong>empêchent la polymérisation</strong></td><td>chimiothérapie (leucémies, lymphomes)</td></tr>\n<tr><td><b>Taxanes</b> (taxol ou paclitaxel, docétaxel)</td><td>if (arbre)</td><td><strong>stabilisent</strong> les microtubules, <strong>empêchent la dépolymérisation</strong></td><td>chimiothérapie (cancers du sein, de l'ovaire, du poumon)</td></tr>\n</table></div>\n<p>Ces anticancéreux frappent les cellules qui se divisent vite : tumeur, mais aussi moelle osseuse (baisse des globules blancs). Ils perturbent aussi le transport axonal, d'où des <strong>neuropathies périphériques</strong> (fourmillements des mains et des pieds).</p>\n<div class=\"piege\"><b>Pièges de concours</b>La colchicine et le taxol bloquent tous deux la mitose, mais en sens <strong>opposés</strong> : la colchicine empêche l'assemblage, le taxol empêche le désassemblage. Le centriole et le corps basal sont faits de 9 <strong>triplets</strong> ; l'axonème, de 9 <strong>doublets</strong> + 2. Les <strong>microvillosités</strong> contiennent de l'actine ; les <strong>cils</strong>, des microtubules. Les kinésines vont (le plus souvent) vers le (+), les dynéines vers le (−).</div>",
-   "cartes": [],
-   "qcm": []
+   "titre": "Cils et flagelles",
+   "html": "<h3>Cils et flagelles</h3>\n<p>Les cils et flagelles mobiles sont des prolongements de la membrane soutenus par un <strong>axonème</strong> : <strong>9 doublets</strong> de microtubules en périphérie et <strong>2 microtubules</strong> isolés au centre, d'où la formule <strong>« 9 + 2 »</strong>. Des bras de <strong>dynéine</strong>, fixés sur chaque doublet, tirent sur le doublet voisin ; les doublets étant reliés entre eux, ce glissement devient une courbure : le cil bat. À sa base, l'axonème part d'un <strong>corps basal</strong>, de même structure qu'un centriole (9 triplets, sans paire centrale).</p>\n<figure><svg viewBox=\"0 0 340 214\" width=\"340\" role=\"img\" aria-label=\"Coupe transversale d'un axonème 9 + 2\"><circle cx=\"108\" cy=\"104\" r=\"96\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M100 40L93 40L93 37.5\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M100 32L93 32L93 34.5\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"108\" cy=\"36\" r=\"7.5\" fill=\"var(--accent)\" opacity=\".85\"/><circle cx=\"121\" cy=\"36\" r=\"6.5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><path d=\"M108 46L108 78\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".3\"/><path d=\"M143 49.8L137.6 45.3L139.3 43.4\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M148.2 43.7L142.8 39.2L141.2 41.1\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"151.7\" cy=\"51.9\" r=\"7.5\" fill=\"var(--accent)\" opacity=\".85\"/><circle cx=\"161.7\" cy=\"60.3\" r=\"6.5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><path d=\"M145.3 59.6L124.7 84.1\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".3\"/><path d=\"M169.6 85L168.4 78.1L170.9 77.7\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M177.5 83.6L176.3 76.7L173.8 77.2\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"175\" cy=\"92.2\" r=\"7.5\" fill=\"var(--accent)\" opacity=\".85\"/><circle cx=\"177.2\" cy=\"105\" r=\"6.5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><path d=\"M165.1 93.9L133.6 99.5\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".3\"/><path d=\"M167.4 129.1L170.9 123L173.1 124.3\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M174.4 133.1L177.9 127L175.7 125.8\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"166.9\" cy=\"138\" r=\"7.5\" fill=\"var(--accent)\" opacity=\".85\"/><circle cx=\"160.4\" cy=\"149.3\" r=\"6.5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><path d=\"M158.2 133L130.5 117\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".3\"/><path d=\"M137.4 161.4L144 159L144.8 161.4\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M140.1 168.9L146.7 166.5L145.9 164.2\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"131.3\" cy=\"167.9\" r=\"7.5\" fill=\"var(--accent)\" opacity=\".85\"/><circle cx=\"119\" cy=\"172.3\" r=\"6.5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><path d=\"M127.8 158.5L116.9 128.4\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".3\"/><path d=\"M93.6 166.9L100.2 169.3L99.4 171.6\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M90.9 174.4L97.5 176.8L98.3 174.4\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"84.7\" cy=\"167.9\" r=\"7.5\" fill=\"var(--accent)\" opacity=\".85\"/><circle cx=\"72.5\" cy=\"163.5\" r=\"6.5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><path d=\"M88.2 158.5L99.1 128.4\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".3\"/><path d=\"M56.6 142.9L60.1 149L57.9 150.2\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M49.6 146.9L53.1 153L55.3 151.7\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"49.1\" cy=\"138\" r=\"7.5\" fill=\"var(--accent)\" opacity=\".85\"/><circle cx=\"42.6\" cy=\"126.7\" r=\"6.5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><path d=\"M57.8 133L85.5 117\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".3\"/><path d=\"M43.6 100.8L42.4 107.7L39.9 107.2\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M35.7 99.4L34.5 106.3L37 106.7\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"41\" cy=\"92.2\" r=\"7.5\" fill=\"var(--accent)\" opacity=\".85\"/><circle cx=\"43.3\" cy=\"79.4\" r=\"6.5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><path d=\"M50.9 93.9L82.4 99.5\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".3\"/><path d=\"M60.7 60.1L55.4 64.6L53.8 62.7\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M55.6 54L50.2 58.5L51.8 60.4\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"64.3\" cy=\"51.9\" r=\"7.5\" fill=\"var(--accent)\" opacity=\".85\"/><circle cx=\"74.2\" cy=\"43.6\" r=\"6.5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><path d=\"M70.7 59.6L91.3 84.1\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".3\"/><circle cx=\"99\" cy=\"104\" r=\"7.5\" fill=\"var(--m3)\"/><circle cx=\"117\" cy=\"104\" r=\"7.5\" fill=\"var(--m3)\"/><g stroke=\"currentColor\" stroke-width=\"1\" opacity=\".55\" fill=\"none\"><path d=\"M153.1 19.2L214 22\"/><path d=\"M159.7 51.9L214 66\"/><path d=\"M125 106L214 112\"/><path d=\"M179.9 129L214 158\"/></g><g font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"218\" y=\"25\">membrane plasmique</text><text x=\"218\" y=\"64\" fill=\"var(--accent)\">doublet de</text><text x=\"218\" y=\"77\" fill=\"var(--accent)\">microtubules (× 9)</text><text x=\"218\" y=\"110\" fill=\"var(--m3)\">paire centrale</text><text x=\"218\" y=\"123\" fill=\"var(--m3)\">(2 microtubules)</text><text x=\"218\" y=\"156\" fill=\"var(--m4)\">bras de dynéine</text><text x=\"218\" y=\"169\" fill=\"var(--doux)\">(moteur du battement)</text></g></svg><figcaption>Coupe transversale d'un cil mobile : la structure 9&nbsp;+&nbsp;2.</figcaption></figure>\n<ul>\n<li>Les <strong>cils</strong>, courts et nombreux, battent de façon coordonnée. Exemples : l'épithélium des voies respiratoires, qui fait remonter le mucus et les poussières vers le pharynx (l'escalator mucociliaire) ; la trompe utérine, qui fait progresser l'ovocyte.</li>\n<li>Le <strong>flagelle</strong>, long et unique, propulse le spermatozoïde.</li>\n<li>La plupart des cellules portent aussi un <strong>cil primaire</strong>, immobile, sans paire centrale (« 9 + 0 »), qui sert d'antenne sensorielle.</li>\n</ul>\n<div class=\"cle\"><b>Idée et exemple</b>Dans la <strong>dyskinésie ciliaire primitive</strong>, maladie génétique, les bras de dynéine manquent ou fonctionnent mal : les cils ne battent plus. Le mucus stagne dans les bronches et les sinus (infections à répétition) et les hommes sont souvent stériles (spermatozoïdes immobiles). Environ la moitié des malades ont un <strong>situs inversus</strong> (organes inversés en miroir), car des cils de l'embryon fixent la gauche et la droite : c'est le <strong>syndrome de Kartagener</strong>.</div>",
+   "retenir": [
+    "Cils et flagelles mobiles sont soutenus par un axonème « 9 + 2 » : 9 doublets de microtubules en périphérie, 2 microtubules au centre.",
+    "Les bras de dynéine tirent sur le doublet voisin ; les doublets étant reliés, le glissement devient une courbure : le cil bat.",
+    "L'axonème part d'un corps basal, de même structure qu'un centriole : 9 triplets, sans paire centrale.",
+    "Cils courts et nombreux (escalator mucociliaire, trompe utérine), flagelle long et unique (spermatozoïde), cil primaire immobile « 9 + 0 » (antenne sensorielle).",
+    "Dyskinésie ciliaire primitive : dynéine absente ou défectueuse, infections respiratoires, stérilité masculine ; avec situs inversus (environ la moitié des cas), c'est le syndrome de Kartagener."
+   ],
+   "cartes": [
+    {
+     "q": "Quelle est la structure de l'axonème d'un cil mobile ?",
+     "r": "« 9 + 2 » : 9 doublets de microtubules en périphérie et 2 microtubules isolés au centre."
+    },
+    {
+     "q": "Comment un cil bat-il ?",
+     "r": "Les bras de dynéine d'un doublet tirent sur le doublet voisin ; les doublets étant reliés entre eux, ce glissement devient une courbure."
+    },
+    {
+     "q": "Quelle est la structure du corps basal ?",
+     "r": "Celle d'un centriole : 9 triplets de microtubules, sans paire centrale."
+    },
+    {
+     "q": "Quel est le rôle des cils de l'épithélium respiratoire ?",
+     "r": "Faire remonter le mucus et les poussières vers le pharynx (escalator mucociliaire)."
+    },
+    {
+     "q": "Quel est le rôle des cils de la trompe utérine ?",
+     "r": "Faire progresser l'ovocyte."
+    },
+    {
+     "q": "Cils et flagelle : quelle différence ?",
+     "r": "Les cils sont courts, nombreux et battent de façon coordonnée ; le flagelle est long et unique (spermatozoïde)."
+    },
+    {
+     "q": "Qu'est-ce que le cil primaire ?",
+     "r": "Un cil immobile, sans paire centrale (« 9 + 0 »), porté par la plupart des cellules : une antenne sensorielle."
+    },
+    {
+     "q": "Quel est le défaut de la dyskinésie ciliaire primitive, et quelles en sont les conséquences ?",
+     "r": "Bras de dynéine absents ou défectueux : le mucus stagne (infections bronchiques et sinusiennes), les spermatozoïdes sont immobiles."
+    },
+    {
+     "q": "Pourquoi environ la moitié des malades de dyskinésie ciliaire ont-ils un situs inversus ?",
+     "r": "Des cils de l'embryon fixent la gauche et la droite ; l'association avec le situs inversus est le syndrome de Kartagener."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Cils, flagelles et corps basal : quelles propositions sont exactes ?",
+     "p": [
+      [
+       "Les cils de l'épithélium respiratoire font remonter le mucus vers le pharynx.",
+       1,
+       ""
+      ],
+      [
+       "Le flagelle du spermatozoïde est soutenu par un axonème.",
+       1,
+       ""
+      ],
+      [
+       "Le cil bat grâce à des bras de kinésine fixés sur chaque doublet.",
+       0,
+       "Ce sont des bras de dynéine."
+      ],
+      [
+       "Le cil primaire est mobile et possède une paire centrale.",
+       0,
+       "Il est immobile, de structure 9 + 0."
+      ],
+      [
+       "Le corps basal a la même structure qu'un centriole.",
+       1,
+       "9 triplets, sans paire centrale."
+      ]
+     ]
+    },
+    {
+     "q": "Un jeune homme a des bronchites et des sinusites à répétition, une stérilité et des organes inversés en miroir :",
+     "p": [
+      [
+       "Le tableau évoque un syndrome de Kartagener.",
+       1,
+       ""
+      ],
+      [
+       "Ses cils ne battent plus, car les bras de dynéine manquent ou fonctionnent mal.",
+       1,
+       ""
+      ],
+      [
+       "Sa stérilité s'explique par des spermatozoïdes immobiles.",
+       1,
+       ""
+      ],
+      [
+       "Son situs inversus vient d'un défaut des microvillosités de l'embryon.",
+       0,
+       "Il vient d'un défaut des cils de l'embryon, qui fixent la gauche et la droite."
+      ],
+      [
+       "Ses infections bronchiques répétées s'expliquent par la stagnation du mucus.",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
   },
   {
-   "titre": "Les filaments intermédiaires",
-   "html": "<p>Les filaments intermédiaires sont faits de protéines <strong>fibreuses</strong> dont la partie centrale est une hélice α. Deux monomères s'enroulent en dimère ; deux dimères s'accolent tête-bêche (antiparallèles) en tétramère ; les tétramères s'assemblent en une corde. Le tétramère étant symétrique, le filament <strong>n'a pas de polarité</strong> : aucun moteur ne peut s'y déplacer. L'assemblage ne consomme ni ATP ni GTP.</p>\n<p>Leur rôle est <strong>mécanique</strong> : ils résistent bien mieux à l'étirement que l'actine et les microtubules et, reliés de cellule à cellule par les desmosomes, répartissent les forces dans tout le tissu. Ils abondent dans l'épiderme, le muscle, l'axone.</p>\n<div class=\"defile\"><table>\n<tr><th>Famille</th><th>Où ?</th></tr>\n<tr><td><b>Kératines</b> (une cinquantaine)</td><td>cellules <strong>épithéliales</strong> ; formes dures dans les cheveux et les ongles</td></tr>\n<tr><td><b>Vimentine</b></td><td>cellules d'origine <strong>mésenchymateuse</strong> : fibroblastes, cellules endothéliales, leucocytes</td></tr>\n<tr><td><b>Desmine</b></td><td>cellules <strong>musculaires</strong> (striées et lisses)</td></tr>\n<tr><td><b>GFAP</b> (protéine gliale fibrillaire acide)</td><td>astrocytes (cellules gliales)</td></tr>\n<tr><td><b>Neurofilaments</b></td><td><strong>neurones</strong>, surtout l'axone, dont ils règlent le calibre</td></tr>\n<tr><td><b>Lamines</b></td><td><strong>noyau</strong> de toutes les cellules : elles forment la lamina nucléaire, sous la membrane interne de l'enveloppe ; leur phosphorylation au début de la mitose fait se désassembler l'enveloppe</td></tr>\n</table></div>\n<div class=\"cle\"><b>Idée et exemple : l'épidermolyse bulleuse simple</b>Dans cette maladie génétique, une mutation touche les <strong>kératines 5 ou 14</strong>, propres aux cellules de la couche basale de l'épiderme. Leurs filaments, défectueux, ne résistent plus aux contraintes : au moindre frottement, ces cellules se rompent et la peau forme des <strong>bulles</strong>. La maladie montre directement le rôle mécanique de ces filaments.</div>\n<div class=\"cle\"><b>Idée et exemple : le diagnostic en cancérologie</b>Une tumeur garde en règle le type de filament intermédiaire de son tissu d'origine. En révélant ces protéines par des anticorps sur une biopsie (<strong>immunohistochimie</strong>), le pathologiste oriente le diagnostic, même devant une métastase dont l'origine est inconnue : <strong>cytokératines</strong> → carcinome (tumeur épithéliale, la plus fréquente) ; <strong>vimentine</strong> → sarcome (tumeur du tissu conjonctif) ; <strong>desmine</strong> → tumeur musculaire ; <strong>GFAP</strong> → tumeur gliale.</div>",
-   "cartes": [],
-   "qcm": []
+   "titre": "Le fuseau mitotique et ses poisons",
+   "html": "<h3>Le fuseau mitotique et ses poisons</h3>\n<p>Au début de la mitose, le centrosome, dupliqué, forme deux pôles d'où partent les microtubules du <strong>fuseau mitotique</strong> : certains s'accrochent aux chromosomes par leurs <strong>kinétochores</strong>, d'autres se chevauchent entre les pôles. En anaphase, les microtubules kinétochoriens raccourcissent et tirent les chromatides sœurs vers les pôles opposés. Le fuseau ne fonctionne que si ses microtubules peuvent <strong>à la fois</strong> s'allonger et se raccourcir.</p>\n<div class=\"lienT\"><b>Lien avec la Terminale</b>La mitose et la méiose vues au lycée reposent entièrement sur ce fuseau.</div>\n<p>Les <strong>poisons du fuseau</strong> bloquent les cellules en métaphase, par deux mécanismes opposés :</p>\n<div class=\"defile\"><table>\n<tr><th>Poison</th><th>Origine</th><th>Action</th><th>Usage médical</th></tr>\n<tr><td><b>Colchicine</b></td><td>colchique (plante)</td><td>se fixe à la tubuline libre et <strong>empêche la polymérisation</strong></td><td><strong>crise de goutte</strong> (elle freine les polynucléaires), péricardite ; au laboratoire, arrêt des cellules en métaphase pour établir un caryotype</td></tr>\n<tr><td><b>Vinca-alcaloïdes</b> (vincristine, vinblastine)</td><td>pervenche de Madagascar</td><td><strong>empêchent la polymérisation</strong></td><td>chimiothérapie (leucémies, lymphomes)</td></tr>\n<tr><td><b>Taxanes</b> (taxol ou paclitaxel, docétaxel)</td><td>if (arbre)</td><td><strong>stabilisent</strong> les microtubules, <strong>empêchent la dépolymérisation</strong></td><td>chimiothérapie (cancers du sein, de l'ovaire, du poumon)</td></tr>\n</table></div>\n<p>Ces anticancéreux frappent les cellules qui se divisent vite : tumeur, mais aussi moelle osseuse (baisse des globules blancs). Ils perturbent aussi le transport axonal, d'où des <strong>neuropathies périphériques</strong> (fourmillements des mains et des pieds).</p>\n<div class=\"piege\"><b>Pièges de concours</b>La colchicine et le taxol bloquent tous deux la mitose, mais en sens <strong>opposés</strong> : la colchicine empêche l'assemblage, le taxol empêche le désassemblage. Le centriole et le corps basal sont faits de 9 <strong>triplets</strong> ; l'axonème, de 9 <strong>doublets</strong> + 2. Les <strong>microvillosités</strong> contiennent de l'actine ; les <strong>cils</strong>, des microtubules. Les kinésines vont (le plus souvent) vers le (+), les dynéines vers le (−).</div>",
+   "retenir": [
+    "Le centrosome dupliqué forme les deux pôles du fuseau : des microtubules s'accrochent aux kinétochores des chromosomes, d'autres se chevauchent entre les pôles.",
+    "En anaphase, les microtubules kinétochoriens raccourcissent et tirent les chromatides sœurs vers les pôles : le fuseau doit pouvoir s'allonger et se raccourcir.",
+    "Colchicine (colchique) et vinca-alcaloïdes (pervenche de Madagascar) empêchent la polymérisation ; les taxanes (if) stabilisent les microtubules ; tous bloquent les cellules en métaphase.",
+    "Usages : colchicine dans la goutte, la péricardite et le caryotype ; vinca-alcaloïdes dans les leucémies et lymphomes ; taxanes dans les cancers du sein, de l'ovaire et du poumon.",
+    "Ces anticancéreux touchent aussi la moelle osseuse (baisse des globules blancs) et le transport axonal (neuropathies périphériques)."
+   ],
+   "cartes": [
+    {
+     "q": "Qu'est-ce qu'un kinétochore ?",
+     "r": "La structure par laquelle un chromosome s'accroche aux microtubules du fuseau."
+    },
+    {
+     "q": "Que se passe-t-il en anaphase ?",
+     "r": "Les microtubules kinétochoriens raccourcissent et tirent les chromatides sœurs vers les pôles opposés."
+    },
+    {
+     "q": "Pourquoi un poison qui stabilise les microtubules bloque-t-il la mitose ?",
+     "r": "Le fuseau ne fonctionne que si ses microtubules peuvent à la fois s'allonger et se raccourcir."
+    },
+    {
+     "q": "Comment agit la colchicine ?",
+     "r": "Elle se fixe à la tubuline libre et empêche la polymérisation des microtubules."
+    },
+    {
+     "q": "Comment agissent les taxanes ?",
+     "r": "Ils stabilisent les microtubules et empêchent leur dépolymérisation."
+    },
+    {
+     "q": "D'où viennent les vinca-alcaloïdes et les taxanes ?",
+     "r": "Vinca-alcaloïdes (vincristine, vinblastine) : la pervenche de Madagascar ; taxanes (paclitaxel, docétaxel) : l'if."
+    },
+    {
+     "q": "Quels sont les usages médicaux de la colchicine ?",
+     "r": "La crise de goutte (elle freine les polynucléaires) et la péricardite ; au laboratoire, l'arrêt en métaphase pour le caryotype."
+    },
+    {
+     "q": "Dans quels cancers utilise-t-on les vinca-alcaloïdes et les taxanes ?",
+     "r": "Vinca-alcaloïdes : leucémies, lymphomes ; taxanes : cancers du sein, de l'ovaire, du poumon."
+    },
+    {
+     "q": "Pourquoi les poisons du fuseau provoquent-ils des neuropathies périphériques ?",
+     "r": "Ils perturbent aussi le transport axonal, qui circule sur les microtubules."
+    },
+    {
+     "q": "Pourquoi ces anticancéreux font-ils baisser les globules blancs ?",
+     "r": "Ils frappent toutes les cellules qui se divisent vite, dont celles de la moelle osseuse."
+    },
+    {
+     "q": "Centriole, corps basal et axonème : doublets ou triplets ?",
+     "r": "Centriole et corps basal : 9 triplets ; axonème : 9 doublets + 2."
+    },
+    {
+     "q": "Quels filaments trouve-t-on dans les microvillosités, et lesquels dans les cils ?",
+     "r": "De l'actine dans les microvillosités ; des microtubules dans les cils."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Colchicine et taxol (paclitaxel) : quelles affirmations sont exactes ?",
+     "p": [
+      [
+       "Ils bloquent tous deux la mitose.",
+       1,
+       "Les cellules restent bloquées en métaphase."
+      ],
+      [
+       "Ils agissent tous deux sur les microtubules.",
+       1,
+       ""
+      ],
+      [
+       "Ils agissent par le même mécanisme.",
+       0,
+       "Mécanismes opposés : la colchicine empêche l'assemblage, le taxol le désassemblage."
+      ],
+      [
+       "Le taxol est utilisé en chimiothérapie des cancers.",
+       1,
+       "Sein, ovaire, poumon."
+      ],
+      [
+       "La colchicine agit sur les filaments d'actine.",
+       0,
+       "Elle se fixe à la tubuline libre."
+      ]
+     ]
+    },
+    {
+     "q": "Fuseau mitotique et anticancéreux : quelles propositions sont exactes ?",
+     "p": [
+      [
+       "Des microtubules s'attachent aux chromosomes au niveau des kinétochores.",
+       1,
+       ""
+      ],
+      [
+       "En anaphase, le raccourcissement des microtubules kinétochoriens sépare les chromatides sœurs.",
+       1,
+       ""
+      ],
+      [
+       "Un médicament qui fige les microtubules laisse le fuseau fonctionner normalement.",
+       0,
+       "Le fuseau doit pouvoir s'allonger et raccourcir : le taxol, qui fige, le bloque."
+      ],
+      [
+       "La vincristine est extraite de la pervenche de Madagascar.",
+       1,
+       ""
+      ],
+      [
+       "Les chimiothérapies anti-microtubules épargnent la moelle osseuse.",
+       0,
+       "Elles touchent les cellules qui se divisent vite, dont celles de la moelle (baisse des globules blancs)."
+      ]
+     ]
+    }
+   ]
   },
   {
-   "titre": "Le tableau à savoir",
-   "html": "<div class=\"defile\"><table>\n<tr><th></th><th>Microfilaments</th><th>Microtubules</th><th>Filaments intermédiaires</th></tr>\n<tr><td><b>Diamètre</b></td><td>≈ 7 nm</td><td>≈ 25 nm</td><td>≈ 10 nm</td></tr>\n<tr><td><b>Sous-unité</b></td><td>actine G (globulaire)</td><td>dimère de tubulines α et β</td><td>protéines fibreuses variables selon le tissu</td></tr>\n<tr><td><b>Nucléotide</b></td><td>ATP</td><td>GTP</td><td>aucun</td></tr>\n<tr><td><b>Polarité</b></td><td>oui</td><td>oui ; (−) au centrosome</td><td>non</td></tr>\n<tr><td><b>Moteurs</b></td><td>myosines</td><td>kinésines (vers +), dynéines (vers −)</td><td>aucun</td></tr>\n<tr><td><b>Rôles</b></td><td>cortex, microvillosités, contraction, cytocinèse, migration</td><td>transport, cils et flagelles, fuseau mitotique, place des organites</td><td>résistance mécanique, lamina nucléaire</td></tr>\n<tr><td><b>Poisons</b></td><td>phalloïdine, cytochalasines</td><td>colchicine, vinca-alcaloïdes, taxanes</td><td>—</td></tr>\n</table></div>",
-   "cartes": [],
-   "qcm": []
+   "titre": "Les filaments intermédiaires et le tableau de synthèse",
+   "html": "<p>Les filaments intermédiaires sont faits de protéines <strong>fibreuses</strong> dont la partie centrale est une hélice α. Deux monomères s'enroulent en dimère ; deux dimères s'accolent tête-bêche (antiparallèles) en tétramère ; les tétramères s'assemblent en une corde. Le tétramère étant symétrique, le filament <strong>n'a pas de polarité</strong> : aucun moteur ne peut s'y déplacer. L'assemblage ne consomme ni ATP ni GTP.</p>\n<p>Leur rôle est <strong>mécanique</strong> : ils résistent bien mieux à l'étirement que l'actine et les microtubules et, reliés de cellule à cellule par les desmosomes, répartissent les forces dans tout le tissu. Ils abondent dans l'épiderme, le muscle, l'axone.</p>\n<div class=\"defile\"><table>\n<tr><th>Famille</th><th>Où ?</th></tr>\n<tr><td><b>Kératines</b> (une cinquantaine)</td><td>cellules <strong>épithéliales</strong> ; formes dures dans les cheveux et les ongles</td></tr>\n<tr><td><b>Vimentine</b></td><td>cellules d'origine <strong>mésenchymateuse</strong> : fibroblastes, cellules endothéliales, leucocytes</td></tr>\n<tr><td><b>Desmine</b></td><td>cellules <strong>musculaires</strong> (striées et lisses)</td></tr>\n<tr><td><b>GFAP</b> (protéine gliale fibrillaire acide)</td><td>astrocytes (cellules gliales)</td></tr>\n<tr><td><b>Neurofilaments</b></td><td><strong>neurones</strong>, surtout l'axone, dont ils règlent le calibre</td></tr>\n<tr><td><b>Lamines</b></td><td><strong>noyau</strong> de toutes les cellules : elles forment la lamina nucléaire, sous la membrane interne de l'enveloppe ; leur phosphorylation au début de la mitose fait se désassembler l'enveloppe</td></tr>\n</table></div>\n<div class=\"cle\"><b>Idée et exemple : l'épidermolyse bulleuse simple</b>Dans cette maladie génétique, une mutation touche les <strong>kératines 5 ou 14</strong>, propres aux cellules de la couche basale de l'épiderme. Leurs filaments, défectueux, ne résistent plus aux contraintes : au moindre frottement, ces cellules se rompent et la peau forme des <strong>bulles</strong>. La maladie montre directement le rôle mécanique de ces filaments.</div>\n<div class=\"cle\"><b>Idée et exemple : le diagnostic en cancérologie</b>Une tumeur garde en règle le type de filament intermédiaire de son tissu d'origine. En révélant ces protéines par des anticorps sur une biopsie (<strong>immunohistochimie</strong>), le pathologiste oriente le diagnostic, même devant une métastase dont l'origine est inconnue : <strong>cytokératines</strong> → carcinome (tumeur épithéliale, la plus fréquente) ; <strong>vimentine</strong> → sarcome (tumeur du tissu conjonctif) ; <strong>desmine</strong> → tumeur musculaire ; <strong>GFAP</strong> → tumeur gliale.</div>\n<h3>Le tableau à savoir</h3>\n<div class=\"defile\"><table>\n<tr><th></th><th>Microfilaments</th><th>Microtubules</th><th>Filaments intermédiaires</th></tr>\n<tr><td><b>Diamètre</b></td><td>≈ 7 nm</td><td>≈ 25 nm</td><td>≈ 10 nm</td></tr>\n<tr><td><b>Sous-unité</b></td><td>actine G (globulaire)</td><td>dimère de tubulines α et β</td><td>protéines fibreuses variables selon le tissu</td></tr>\n<tr><td><b>Nucléotide</b></td><td>ATP</td><td>GTP</td><td>aucun</td></tr>\n<tr><td><b>Polarité</b></td><td>oui</td><td>oui ; (−) au centrosome</td><td>non</td></tr>\n<tr><td><b>Moteurs</b></td><td>myosines</td><td>kinésines (vers +), dynéines (vers −)</td><td>aucun</td></tr>\n<tr><td><b>Rôles</b></td><td>cortex, microvillosités, contraction, cytocinèse, migration</td><td>transport, cils et flagelles, fuseau mitotique, place des organites</td><td>résistance mécanique, lamina nucléaire</td></tr>\n<tr><td><b>Poisons</b></td><td>phalloïdine, cytochalasines</td><td>colchicine, vinca-alcaloïdes, taxanes</td><td>—</td></tr>\n</table></div>",
+   "retenir": [
+    "Filaments intermédiaires (≈ 10 nm) : protéines fibreuses à hélice α, assemblées en dimères puis en tétramères antiparallèles ; sans polarité, sans moteur, sans ATP ni GTP.",
+    "Leur rôle est mécanique : ils résistent à l'étirement et, reliés par les desmosomes, répartissent les forces dans le tissu.",
+    "Kératines (épithéliums), vimentine (cellules mésenchymateuses), desmine (muscle), GFAP (astrocytes), neurofilaments (neurones), lamines (lamina nucléaire de toutes les cellules).",
+    "Épidermolyse bulleuse simple : kératines 5 ou 14 de la couche basale mutées, bulles au moindre frottement.",
+    "Une tumeur garde le filament de son tissu d'origine : cytokératines → carcinome, vimentine → sarcome, desmine → tumeur musculaire, GFAP → tumeur gliale."
+   ],
+   "cartes": [
+    {
+     "q": "Comment s'assemble un filament intermédiaire ?",
+     "r": "Deux monomères s'enroulent en dimère, deux dimères s'accolent tête-bêche en tétramère, les tétramères forment une corde."
+    },
+    {
+     "q": "Pourquoi les filaments intermédiaires n'ont-ils pas de polarité, et quelle en est la conséquence ?",
+     "r": "Le tétramère, fait de deux dimères antiparallèles, est symétrique : aucun moteur ne peut s'y déplacer."
+    },
+    {
+     "q": "Quel est le rôle principal des filaments intermédiaires ?",
+     "r": "Mécanique : résister à l'étirement et, reliés par les desmosomes, répartir les forces dans le tissu."
+    },
+    {
+     "q": "Quel filament intermédiaire trouve-t-on dans les cellules épithéliales ?",
+     "r": "Les kératines (une cinquantaine), dont les formes dures des cheveux et des ongles."
+    },
+    {
+     "q": "Dans quelles cellules trouve-t-on la vimentine ?",
+     "r": "Dans les cellules d'origine mésenchymateuse : fibroblastes, cellules endothéliales, leucocytes."
+    },
+    {
+     "q": "Desmine et GFAP : dans quelles cellules ?",
+     "r": "Desmine : cellules musculaires, striées et lisses ; GFAP : astrocytes."
+    },
+    {
+     "q": "Que sont les lamines ?",
+     "r": "Les filaments intermédiaires du noyau de toutes les cellules : elles forment la lamina, sous la membrane interne de l'enveloppe."
+    },
+    {
+     "q": "Pourquoi l'enveloppe nucléaire se désassemble-t-elle au début de la mitose ?",
+     "r": "Les lamines sont phosphorylées."
+    },
+    {
+     "q": "Quel est le mécanisme de l'épidermolyse bulleuse simple ?",
+     "r": "Une mutation des kératines 5 ou 14 de la couche basale : ces cellules se rompent au moindre frottement et la peau forme des bulles."
+    },
+    {
+     "q": "Quel filament intermédiaire oriente vers un carcinome, lequel vers un sarcome ?",
+     "r": "Cytokératines : carcinome (tumeur épithéliale) ; vimentine : sarcome (tumeur du tissu conjonctif)."
+    },
+    {
+     "q": "Quel nucléotide fixent l'actine, la tubuline et les filaments intermédiaires ?",
+     "r": "ATP pour l'actine ; GTP pour la tubuline ; aucun pour les filaments intermédiaires."
+    },
+    {
+     "q": "Quels moteurs circulent sur chaque famille de filaments ?",
+     "r": "Myosines sur l'actine ; kinésines et dynéines sur les microtubules ; aucun sur les filaments intermédiaires."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Diamètre et nucléotide des filaments : quelles affirmations sont exactes ?",
+     "p": [
+      [
+       "Le microtubule est le plus gros des trois filaments.",
+       1,
+       "≈ 25 nm."
+      ],
+      [
+       "Le filament d'actine est le plus fin des trois.",
+       1,
+       "≈ 7 nm."
+      ],
+      [
+       "Le filament intermédiaire mesure environ 10 nm.",
+       1,
+       ""
+      ],
+      [
+       "Le filament intermédiaire est plus gros qu'un microtubule.",
+       0,
+       "≈ 10 nm contre ≈ 25 nm."
+      ],
+      [
+       "L'actine fixe du GTP et la tubuline de l'ATP.",
+       0,
+       "C'est l'inverse : ATP pour l'actine, GTP pour la tubuline."
+      ]
+     ]
+    },
+    {
+     "q": "Qu'est-ce qui distingue les filaments intermédiaires des deux autres familles ?",
+     "p": [
+      [
+       "Aucune protéine motrice ne se déplace sur eux.",
+       1,
+       ""
+      ],
+      [
+       "Leur protéine varie selon le type de cellule.",
+       1,
+       "Kératines, vimentine, desmine, lamines…"
+      ],
+      [
+       "Leur rôle principal est la résistance mécanique.",
+       1,
+       ""
+      ],
+      [
+       "Ils forment le fuseau mitotique.",
+       0,
+       "Ce sont les microtubules."
+      ],
+      [
+       "Ils sont faits de tubuline.",
+       0,
+       "De protéines fibreuses (kératines, vimentine, desmine…)."
+      ]
+     ]
+    },
+    {
+     "q": "Immunohistochimie des filaments intermédiaires : quelles propositions sont exactes ?",
+     "p": [
+      [
+       "Une tumeur dont les cellules expriment la desmine est probablement d'origine musculaire.",
+       1,
+       ""
+      ],
+      [
+       "Une tumeur qui exprime la GFAP oriente vers une tumeur gliale.",
+       1,
+       ""
+      ],
+      [
+       "Une tumeur qui exprime la vimentine évoque un sarcome.",
+       1,
+       ""
+      ],
+      [
+       "Ce marquage est inutile devant une métastase d'origine inconnue.",
+       0,
+       "C'est justement là qu'il aide à retrouver le tissu d'origine."
+      ],
+      [
+       "Les carcinomes sont des tumeurs du tissu conjonctif.",
+       0,
+       "Ce sont des tumeurs épithéliales ; les sarcomes viennent du tissu conjonctif."
+      ]
+     ]
+    }
+   ]
   },
   {
-   "titre": "Les jonctions cellulaires",
-   "html": "<p>Dans un épithélium, chaque cellule est reliée à ses voisines et à la <strong>lame basale</strong> (fine couche de matrice sous l'épithélium). Chaque jonction associe une <strong>protéine transmembranaire</strong> et, le plus souvent, un élément du cytosquelette, par l'intermédiaire de protéines d'ancrage.</p>\n<figure><svg viewBox=\"0 0 340 312\" width=\"340\" role=\"img\" aria-label=\"Les jonctions entre deux cellules épithéliales voisines, du pôle apical à la lame basale\"><rect x=\"26\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"37\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"48\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"59\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"70\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"81\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"92\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"103\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"114\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"125\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"136\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"147\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"158\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"169\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"180\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"204\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"216\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"227\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"20\" y=\"56\" width=\"170\" height=\"200\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"198\" y=\"56\" width=\"40\" height=\"200\" fill=\"var(--carte)\"/><path d=\"M238 56H198V256H238\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M238 56V256\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"3 4\" opacity=\".5\"/><path d=\"M189 64H199\" stroke=\"var(--m3)\" stroke-width=\"2.6\"/><path d=\"M189 69H199\" stroke=\"var(--m3)\" stroke-width=\"2.6\"/><path d=\"M189 74H199\" stroke=\"var(--m3)\" stroke-width=\"2.6\"/><path d=\"M190 86H198\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/><path d=\"M190 91H198\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/><path d=\"M190 96H198\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/><path d=\"M190 101H198\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/><circle cx=\"183\" cy=\"88\" r=\"2.3\" fill=\"var(--m4)\"/><circle cx=\"183\" cy=\"94\" r=\"2.3\" fill=\"var(--m4)\"/><circle cx=\"183\" cy=\"100\" r=\"2.3\" fill=\"var(--m4)\"/><circle cx=\"205\" cy=\"88\" r=\"2.3\" fill=\"var(--m4)\"/><circle cx=\"205\" cy=\"94\" r=\"2.3\" fill=\"var(--m4)\"/><circle cx=\"205\" cy=\"100\" r=\"2.3\" fill=\"var(--m4)\"/><rect x=\"184\" y=\"122\" width=\"4\" height=\"26\" fill=\"currentColor\"/><rect x=\"200\" y=\"122\" width=\"4\" height=\"26\" fill=\"currentColor\"/><path d=\"M188 126H200\" stroke=\"var(--accent)\" stroke-width=\"1.2\"/><path d=\"M188 131H200\" stroke=\"var(--accent)\" stroke-width=\"1.2\"/><path d=\"M188 136H200\" stroke=\"var(--accent)\" stroke-width=\"1.2\"/><path d=\"M188 141H200\" stroke=\"var(--accent)\" stroke-width=\"1.2\"/><path d=\"M188 146H200\" stroke=\"var(--accent)\" stroke-width=\"1.2\"/><path d=\"M184 127C150 112 146 152 184 143\" fill=\"none\" stroke=\"var(--m2)\" stroke-width=\"1.6\"/><path d=\"M184 136C140 150 122 208 100 248\" fill=\"none\" stroke=\"var(--m2)\" stroke-width=\"1.6\"/><rect x=\"189\" y=\"172\" width=\"10\" height=\"4\" rx=\"1\" fill=\"var(--m5)\"/><rect x=\"189\" y=\"179\" width=\"10\" height=\"4\" rx=\"1\" fill=\"var(--m5)\"/><rect x=\"189\" y=\"186\" width=\"10\" height=\"4\" rx=\"1\" fill=\"var(--m5)\"/><rect x=\"189\" y=\"193\" width=\"10\" height=\"4\" rx=\"1\" fill=\"var(--m5)\"/><rect x=\"86\" y=\"248\" width=\"26\" height=\"4\" fill=\"currentColor\"/><path d=\"M90 252V261\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/><path d=\"M96 252V261\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/><path d=\"M102 252V261\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/><path d=\"M108 252V261\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/><path d=\"M92 248C80 226 118 226 106 248\" fill=\"none\" stroke=\"var(--m2)\" stroke-width=\"1.6\"/><rect x=\"14\" y=\"260\" width=\"228\" height=\"5\" rx=\"2\" fill=\"var(--doux)\"/><g stroke=\"currentColor\" stroke-width=\"1\" opacity=\".55\" fill=\"none\"><path d=\"M62 28V39\"/><path d=\"M200 69L244 58\"/><path d=\"M209 94H244\"/><path d=\"M205 135H244\"/><path d=\"M200 186H244\"/><path d=\"M104 267L118 284\"/></g><g font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"20\" y=\"22\">microvillosités</text><text x=\"248\" y=\"61\">jonction serrée</text><text x=\"248\" y=\"91\">jonction</text><text x=\"248\" y=\"103\">adhérente</text><text x=\"248\" y=\"139\">desmosome</text><text x=\"248\" y=\"183\">jonction</text><text x=\"248\" y=\"195\">communicante</text><text x=\"248\" y=\"267\">lame basale</text><text x=\"112\" y=\"297\">hémidesmosome</text></g></svg><figcaption>Deux cellules épithéliales voisines (espace entre elles exagéré). Ocre : filaments intermédiaires ; points rouges : faisceau d'actine coupé en travers ; traits bleu-vert : cadhérines et intégrines ; violet : claudines ; vert : connexons.</figcaption></figure>\n\n<h3>Les jonctions serrées (étanches)</h3>\n<p>Situées au pôle apical, elles forment une ceinture continue où les membranes de deux cellules voisines semblent soudées, grâce aux protéines transmembranaires <strong>claudines</strong> et <strong>occludine</strong>, reliées à l'actine. Elles ont deux rôles :</p>\n<ul>\n<li><strong>barrière</strong> : elles bloquent le passage <em>entre</em> les cellules (voie paracellulaire) ; pour traverser l'épithélium, une molécule doit passer <em>à travers</em> les cellules, par leurs transporteurs ;</li>\n<li><strong>clôture</strong> : elles empêchent les protéines membranaires de diffuser de la face apicale à la face basolatérale, ce qui maintient la <strong>polarité</strong> de la cellule.</li>\n</ul>\n<p>Exemple : la <strong>barrière hémato-encéphalique</strong>. Les cellules des capillaires du cerveau sont unies par des jonctions serrées très étanches : beaucoup de médicaments n'atteignent pas le cerveau.</p>\n\n<h3>Les jonctions adhérentes</h3>\n<p>Juste sous les jonctions serrées, une ceinture d'adhérence unit les cellules par des <strong>cadhérines</strong> : la cadhérine d'une cellule se lie à la même cadhérine de la cellule voisine, en présence de <strong>Ca<sup>2+</sup></strong> (le nom vient de <em>calcium-dependent adhesion</em>). Côté cytosol, les cadhérines sont reliées par les <strong>caténines</strong> à un faisceau de filaments d'<strong>actine</strong>.</p>\n<div class=\"cle\"><b>Idée et exemple</b>La <strong>E-cadhérine</strong> (épithéliale) maintient les cellules épithéliales ensemble. Sa perte est une étape clé de l'invasion tumorale : les cellules de carcinome qui ne l'expriment plus se détachent et migrent, d'où des métastases.</div>\n\n<h3>Les desmosomes</h3>\n<p>Ce sont des points d'ancrage très solides, comme des boutons-pression entre deux cellules. Leurs protéines transmembranaires sont des cadhérines particulières, les <strong>desmogléines</strong> et les <strong>desmocollines</strong>. Côté cytosol, une plaque dense (desmoplakine) les relie aux <strong>filaments intermédiaires</strong> : kératines dans l'épiderme, desmine dans le muscle cardiaque. Les desmosomes abondent là où les contraintes sont fortes : <strong>épiderme</strong>, <strong>myocarde</strong>.</p>\n\n<h3>Les hémidesmosomes et les contacts focaux</h3>\n<p>Ils attachent la cellule à la <strong>matrice</strong>, par une <strong>intégrine</strong> qui se lie à des protéines de la matrice (la laminine de la lame basale, par exemple). Dans l'<strong>hémidesmosome</strong>, l'intégrine est reliée aux <strong>filaments intermédiaires</strong> (kératines) ; dans le <strong>contact focal</strong>, elle est reliée à l'<strong>actine</strong> des fibres de stress et sert notamment à la migration.</p>\n<div class=\"cle\"><b>Idée et exemple : deux maladies bulleuses auto-immunes</b>Dans le <strong>pemphigus</strong>, le patient fabrique des anticorps contre ses propres <strong>desmogléines</strong>. Les cellules de l'épiderme se détachent les unes des autres : des bulles se forment <em>dans</em> l'épiderme, fragiles, vite rompues en érosions, y compris dans la bouche. Dans la <strong>pemphigoïde bulleuse</strong>, plus fréquente chez le sujet âgé, les anticorps visent des protéines des <strong>hémidesmosomes</strong> : l'épiderme entier se décolle du derme, et les bulles, situées <em>sous</em> l'épiderme, sont tendues et solides.</div>\n\n<h3>Les jonctions communicantes (gap)</h3>\n<p>Six <strong>connexines</strong> forment un <strong>connexon</strong>, demi-canal qui traverse la membrane. Deux connexons alignés forment un canal d'environ 1,5 nm qui relie directement deux cytoplasmes. Y passent les <strong>ions</strong> et les petites molécules (jusqu'à environ 1 000 Da : glucose, AMPc), pas les protéines. Ces jonctions ne font pas adhérer les cellules et ne sont reliées à aucun filament.</p>\n<p>Elles assurent un <strong>couplage électrique</strong>. Exemples : dans le <strong>myocarde</strong>, elles propagent la dépolarisation de cellule en cellule, si bien que le cœur se contracte d'un bloc ; dans l'utérus, leur nombre augmente fortement en fin de grossesse, ce qui synchronise les contractions de l'accouchement. Une mutation de la connexine 26 est la cause la plus fréquente des surdités héréditaires isolées de l'enfant.</p>\n<div class=\"defile\"><table>\n<tr><th>Jonction</th><th>Protéine transmembranaire</th><th>Relie la cellule à…</th><th>Cytosquelette</th><th>Rôle</th></tr>\n<tr><td><b>Serrée</b></td><td>claudines, occludine</td><td>la cellule voisine</td><td>actine</td><td>étanchéité, polarité</td></tr>\n<tr><td><b>Adhérente</b></td><td>cadhérines (E-cadhérine)</td><td>la cellule voisine</td><td>actine (via les caténines)</td><td>adhérence</td></tr>\n<tr><td><b>Desmosome</b></td><td>desmogléines, desmocollines</td><td>la cellule voisine</td><td>filaments intermédiaires</td><td>résistance mécanique</td></tr>\n<tr><td><b>Hémidesmosome</b></td><td>intégrines</td><td>la lame basale</td><td>filaments intermédiaires</td><td>ancrage</td></tr>\n<tr><td><b>Contact focal</b></td><td>intégrines</td><td>la matrice</td><td>actine</td><td>ancrage, migration</td></tr>\n<tr><td><b>Communicante</b></td><td>connexines</td><td>la cellule voisine</td><td>aucun</td><td>passage d'ions et de petites molécules</td></tr>\n</table></div>\n<div class=\"piege\"><b>Pièges de concours</b>Desmosomes et hémidesmosomes sont reliés aux <strong>filaments intermédiaires</strong> ; jonctions adhérentes et contacts focaux, à l'<strong>actine</strong>. Les <strong>cadhérines</strong> unissent deux cellules ; les <strong>intégrines</strong> unissent une cellule à la matrice. Les cadhérines exigent du Ca<sup>2+</sup>. Les jonctions communicantes ne font pas adhérer les cellules. Pemphigus : bulle <em>dans</em> l'épiderme (desmosomes) ; pemphigoïde : bulle <em>sous</em> l'épiderme (hémidesmosomes).</div>\n\n<div class=\"cle\"><b>Bilan</b>Actine (7 nm, ATP, myosines) : forme, mouvement, contraction, cytocinèse. Microtubules (25 nm, GTP, instabilité dynamique, kinésines vers le +, dynéines vers le −) : transport, cils 9 + 2, fuseau, cible de la colchicine et du taxol. Filaments intermédiaires (10 nm, non polarisés, propres à chaque tissu) : résistance mécanique, diagnostic des tumeurs. Jonctions serrées : étanchéité ; adhérentes et desmosomes : solidité ; hémidesmosomes : ancrage à la lame basale ; communicantes : échanges entre cellules.</div>\n\n<details><summary>Hors programme : comment la cellule amorce ses filaments d'actine</summary>\n<div class=\"hp\"><b>Hors programme</b>Le <strong>complexe Arp2/3</strong> fait naître un filament sur le flanc d'un autre : il construit le réseau ramifié des lamellipodes, et <em>Listeria</em> le recrute. Les <strong>formines</strong> produisent des filaments longs et non ramifiés.</div>\n</details>\n<p class=\"src\">Fiche originale rédigée pour ce site, niveau début de première année, vérifiée sur les ouvrages de référence (Alberts, <em>Biologie moléculaire de la cellule</em>). Elle ne remplace pas le cours de la faculté.</p>",
-   "cartes": [],
-   "qcm": []
+   "titre": "Les jonctions entre cellules voisines : serrées, adhérentes, desmosomes",
+   "html": "<p>Dans un épithélium, chaque cellule est reliée à ses voisines et à la <strong>lame basale</strong> (fine couche de matrice sous l'épithélium). Chaque jonction associe une <strong>protéine transmembranaire</strong> et, le plus souvent, un élément du cytosquelette, par l'intermédiaire de protéines d'ancrage.</p>\n<figure><svg viewBox=\"0 0 340 312\" width=\"340\" role=\"img\" aria-label=\"Les jonctions entre deux cellules épithéliales voisines, du pôle apical à la lame basale\"><rect x=\"26\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"37\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"48\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"59\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"70\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"81\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"92\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"103\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"114\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"125\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"136\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"147\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"158\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"169\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"180\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"204\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"216\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"227\" y=\"40\" width=\"6\" height=\"20\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"20\" y=\"56\" width=\"170\" height=\"200\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"198\" y=\"56\" width=\"40\" height=\"200\" fill=\"var(--carte)\"/><path d=\"M238 56H198V256H238\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M238 56V256\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"3 4\" opacity=\".5\"/><path d=\"M189 64H199\" stroke=\"var(--m3)\" stroke-width=\"2.6\"/><path d=\"M189 69H199\" stroke=\"var(--m3)\" stroke-width=\"2.6\"/><path d=\"M189 74H199\" stroke=\"var(--m3)\" stroke-width=\"2.6\"/><path d=\"M190 86H198\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/><path d=\"M190 91H198\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/><path d=\"M190 96H198\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/><path d=\"M190 101H198\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/><circle cx=\"183\" cy=\"88\" r=\"2.3\" fill=\"var(--m4)\"/><circle cx=\"183\" cy=\"94\" r=\"2.3\" fill=\"var(--m4)\"/><circle cx=\"183\" cy=\"100\" r=\"2.3\" fill=\"var(--m4)\"/><circle cx=\"205\" cy=\"88\" r=\"2.3\" fill=\"var(--m4)\"/><circle cx=\"205\" cy=\"94\" r=\"2.3\" fill=\"var(--m4)\"/><circle cx=\"205\" cy=\"100\" r=\"2.3\" fill=\"var(--m4)\"/><rect x=\"184\" y=\"122\" width=\"4\" height=\"26\" fill=\"currentColor\"/><rect x=\"200\" y=\"122\" width=\"4\" height=\"26\" fill=\"currentColor\"/><path d=\"M188 126H200\" stroke=\"var(--accent)\" stroke-width=\"1.2\"/><path d=\"M188 131H200\" stroke=\"var(--accent)\" stroke-width=\"1.2\"/><path d=\"M188 136H200\" stroke=\"var(--accent)\" stroke-width=\"1.2\"/><path d=\"M188 141H200\" stroke=\"var(--accent)\" stroke-width=\"1.2\"/><path d=\"M188 146H200\" stroke=\"var(--accent)\" stroke-width=\"1.2\"/><path d=\"M184 127C150 112 146 152 184 143\" fill=\"none\" stroke=\"var(--m2)\" stroke-width=\"1.6\"/><path d=\"M184 136C140 150 122 208 100 248\" fill=\"none\" stroke=\"var(--m2)\" stroke-width=\"1.6\"/><rect x=\"189\" y=\"172\" width=\"10\" height=\"4\" rx=\"1\" fill=\"var(--m5)\"/><rect x=\"189\" y=\"179\" width=\"10\" height=\"4\" rx=\"1\" fill=\"var(--m5)\"/><rect x=\"189\" y=\"186\" width=\"10\" height=\"4\" rx=\"1\" fill=\"var(--m5)\"/><rect x=\"189\" y=\"193\" width=\"10\" height=\"4\" rx=\"1\" fill=\"var(--m5)\"/><rect x=\"86\" y=\"248\" width=\"26\" height=\"4\" fill=\"currentColor\"/><path d=\"M90 252V261\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/><path d=\"M96 252V261\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/><path d=\"M102 252V261\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/><path d=\"M108 252V261\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/><path d=\"M92 248C80 226 118 226 106 248\" fill=\"none\" stroke=\"var(--m2)\" stroke-width=\"1.6\"/><rect x=\"14\" y=\"260\" width=\"228\" height=\"5\" rx=\"2\" fill=\"var(--doux)\"/><g stroke=\"currentColor\" stroke-width=\"1\" opacity=\".55\" fill=\"none\"><path d=\"M62 28V39\"/><path d=\"M200 69L244 58\"/><path d=\"M209 94H244\"/><path d=\"M205 135H244\"/><path d=\"M200 186H244\"/><path d=\"M104 267L118 284\"/></g><g font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"20\" y=\"22\">microvillosités</text><text x=\"248\" y=\"61\">jonction serrée</text><text x=\"248\" y=\"91\">jonction</text><text x=\"248\" y=\"103\">adhérente</text><text x=\"248\" y=\"139\">desmosome</text><text x=\"248\" y=\"183\">jonction</text><text x=\"248\" y=\"195\">communicante</text><text x=\"248\" y=\"267\">lame basale</text><text x=\"112\" y=\"297\">hémidesmosome</text></g></svg><figcaption>Deux cellules épithéliales voisines (espace entre elles exagéré). Ocre : filaments intermédiaires ; points rouges : faisceau d'actine coupé en travers ; traits bleu-vert : cadhérines et intégrines ; violet : claudines ; vert : connexons.</figcaption></figure>\n\n<h3>Les jonctions serrées (étanches)</h3>\n<p>Situées au pôle apical, elles forment une ceinture continue où les membranes de deux cellules voisines semblent soudées, grâce aux protéines transmembranaires <strong>claudines</strong> et <strong>occludine</strong>, reliées à l'actine. Elles ont deux rôles :</p>\n<ul>\n<li><strong>barrière</strong> : elles bloquent le passage <em>entre</em> les cellules (voie paracellulaire) ; pour traverser l'épithélium, une molécule doit passer <em>à travers</em> les cellules, par leurs transporteurs ;</li>\n<li><strong>clôture</strong> : elles empêchent les protéines membranaires de diffuser de la face apicale à la face basolatérale, ce qui maintient la <strong>polarité</strong> de la cellule.</li>\n</ul>\n<p>Exemple : la <strong>barrière hémato-encéphalique</strong>. Les cellules des capillaires du cerveau sont unies par des jonctions serrées très étanches : beaucoup de médicaments n'atteignent pas le cerveau.</p>\n\n<h3>Les jonctions adhérentes</h3>\n<p>Juste sous les jonctions serrées, une ceinture d'adhérence unit les cellules par des <strong>cadhérines</strong> : la cadhérine d'une cellule se lie à la même cadhérine de la cellule voisine, en présence de <strong>Ca<sup>2+</sup></strong> (le nom vient de <em>calcium-dependent adhesion</em>). Côté cytosol, les cadhérines sont reliées par les <strong>caténines</strong> à un faisceau de filaments d'<strong>actine</strong>.</p>\n<div class=\"cle\"><b>Idée et exemple</b>La <strong>E-cadhérine</strong> (épithéliale) maintient les cellules épithéliales ensemble. Sa perte est une étape clé de l'invasion tumorale : les cellules de carcinome qui ne l'expriment plus se détachent et migrent, d'où des métastases.</div>\n\n<h3>Les desmosomes</h3>\n<p>Ce sont des points d'ancrage très solides, comme des boutons-pression entre deux cellules. Leurs protéines transmembranaires sont des cadhérines particulières, les <strong>desmogléines</strong> et les <strong>desmocollines</strong>. Côté cytosol, une plaque dense (desmoplakine) les relie aux <strong>filaments intermédiaires</strong> : kératines dans l'épiderme, desmine dans le muscle cardiaque. Les desmosomes abondent là où les contraintes sont fortes : <strong>épiderme</strong>, <strong>myocarde</strong>.</p>",
+   "retenir": [
+    "Chaque jonction associe une protéine transmembranaire et, le plus souvent, un élément du cytosquelette par des protéines d'ancrage.",
+    "Jonctions serrées (claudines, occludine, reliées à l'actine), au pôle apical : barrière qui bloque la voie entre les cellules, clôture qui maintient la polarité ; exemple : la barrière hémato-encéphalique.",
+    "Jonctions adhérentes : chaque cadhérine se lie à la même cadhérine de la cellule voisine en présence de Ca²⁺, et à l'actine par les caténines ; la perte de la E-cadhérine favorise l'invasion des carcinomes.",
+    "Desmosomes : desmogléines et desmocollines, plaque de desmoplakine, filaments intermédiaires (kératines dans l'épiderme, desmine dans le myocarde) ; abondants là où les contraintes sont fortes."
+   ],
+   "cartes": [
+    {
+     "q": "Que relie une jonction cellulaire ?",
+     "r": "Une protéine transmembranaire et, le plus souvent, un élément du cytosquelette, par l'intermédiaire de protéines d'ancrage."
+    },
+    {
+     "q": "Quelles sont les protéines transmembranaires des jonctions serrées ?",
+     "r": "Les claudines et l'occludine, reliées à l'actine."
+    },
+    {
+     "q": "Quels sont les deux rôles des jonctions serrées ?",
+     "r": "Barrière : elles bloquent le passage entre les cellules ; clôture : elles maintiennent la polarité apicale/basolatérale."
+    },
+    {
+     "q": "Comment une molécule traverse-t-elle un épithélium muni de jonctions serrées ?",
+     "r": "À travers les cellules, par leurs transporteurs, et non entre elles."
+    },
+    {
+     "q": "Sur quoi repose la barrière hémato-encéphalique ?",
+     "r": "Sur des jonctions serrées très étanches entre les cellules des capillaires du cerveau."
+    },
+    {
+     "q": "Comment les cadhérines font-elles adhérer deux cellules ?",
+     "r": "La cadhérine d'une cellule se lie à la même cadhérine de la cellule voisine, en présence de Ca²⁺."
+    },
+    {
+     "q": "Comment les jonctions adhérentes sont-elles reliées au cytosquelette ?",
+     "r": "Par les caténines, à un faisceau de filaments d'actine."
+    },
+    {
+     "q": "Pourquoi la perte de la E-cadhérine favorise-t-elle les métastases ?",
+     "r": "Les cellules de carcinome qui ne l'expriment plus se détachent et migrent."
+    },
+    {
+     "q": "Quelles sont les protéines transmembranaires des desmosomes ?",
+     "r": "Des cadhérines particulières : les desmogléines et les desmocollines."
+    },
+    {
+     "q": "À quoi les desmosomes sont-ils reliés côté cytosol ?",
+     "r": "Par une plaque dense (desmoplakine), aux filaments intermédiaires : kératines dans l'épiderme, desmine dans le myocarde."
+    },
+    {
+     "q": "Où les desmosomes sont-ils les plus nombreux ?",
+     "r": "Là où les contraintes sont fortes : épiderme, myocarde."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Jonctions serrées, adhérentes et desmosomes : quelles propositions sont exactes ?",
+     "p": [
+      [
+       "La barrière hémato-encéphalique repose sur des jonctions serrées très étanches entre cellules des capillaires.",
+       1,
+       ""
+      ],
+      [
+       "Claudines et occludine sont les protéines transmembranaires des jonctions serrées.",
+       1,
+       ""
+      ],
+      [
+       "La perte de la E-cadhérine favorise l'invasion par les cellules de carcinome.",
+       1,
+       ""
+      ],
+      [
+       "Les jonctions serrées empêchent les protéines membranaires de diffuser de la face apicale à la face basolatérale.",
+       1,
+       "C'est leur rôle de « clôture »."
+      ],
+      [
+       "Les cadhérines des jonctions adhérentes sont reliées aux filaments intermédiaires.",
+       0,
+       "Elles sont reliées à l'actine par les caténines ; ce sont les desmosomes qui sont reliés aux filaments intermédiaires."
+      ]
+     ]
+    },
+    {
+     "q": "À propos des jonctions entre cellules voisines :",
+     "p": [
+      [
+       "Les jonctions serrées sont situées au pôle basal de la cellule.",
+       0,
+       "Elles sont situées au pôle apical."
+      ],
+      [
+       "Les cadhérines n'assurent l'adhérence qu'en présence de Ca²⁺.",
+       1,
+       "D'où leur nom : calcium-dependent adhesion."
+      ],
+      [
+       "La desmoplakine relie les desmosomes aux filaments d'actine.",
+       0,
+       "Elle les relie aux filaments intermédiaires."
+      ],
+      [
+       "Dans l'épiderme, les desmosomes sont reliés à la desmine.",
+       0,
+       "Ils y sont reliés aux kératines ; la desmine est le filament des desmosomes du myocarde."
+      ],
+      [
+       "Les jonctions adhérentes forment une ceinture juste sous les jonctions serrées.",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Hémidesmosomes, contacts focaux et jonctions communicantes",
+   "html": "<h3>Les hémidesmosomes et les contacts focaux</h3>\n<p>Ils attachent la cellule à la <strong>matrice</strong>, par une <strong>intégrine</strong> qui se lie à des protéines de la matrice (la laminine de la lame basale, par exemple). Dans l'<strong>hémidesmosome</strong>, l'intégrine est reliée aux <strong>filaments intermédiaires</strong> (kératines) ; dans le <strong>contact focal</strong>, elle est reliée à l'<strong>actine</strong> des fibres de stress et sert notamment à la migration.</p>\n<div class=\"cle\"><b>Idée et exemple : deux maladies bulleuses auto-immunes</b>Dans le <strong>pemphigus</strong>, le patient fabrique des anticorps contre ses propres <strong>desmogléines</strong>. Les cellules de l'épiderme se détachent les unes des autres : des bulles se forment <em>dans</em> l'épiderme, fragiles, vite rompues en érosions, y compris dans la bouche. Dans la <strong>pemphigoïde bulleuse</strong>, plus fréquente chez le sujet âgé, les anticorps visent des protéines des <strong>hémidesmosomes</strong> : l'épiderme entier se décolle du derme, et les bulles, situées <em>sous</em> l'épiderme, sont tendues et solides.</div>\n\n<h3>Les jonctions communicantes (gap)</h3>\n<p>Six <strong>connexines</strong> forment un <strong>connexon</strong>, demi-canal qui traverse la membrane. Deux connexons alignés forment un canal d'environ 1,5 nm qui relie directement deux cytoplasmes. Y passent les <strong>ions</strong> et les petites molécules (jusqu'à environ 1 000 Da : glucose, AMPc), pas les protéines. Ces jonctions ne font pas adhérer les cellules et ne sont reliées à aucun filament.</p>\n<p>Elles assurent un <strong>couplage électrique</strong>. Exemples : dans le <strong>myocarde</strong>, elles propagent la dépolarisation de cellule en cellule, si bien que le cœur se contracte d'un bloc ; dans l'utérus, leur nombre augmente fortement en fin de grossesse, ce qui synchronise les contractions de l'accouchement. Une mutation de la connexine 26 est la cause la plus fréquente des surdités héréditaires isolées de l'enfant.</p>\n<div class=\"defile\"><table>\n<tr><th>Jonction</th><th>Protéine transmembranaire</th><th>Relie la cellule à…</th><th>Cytosquelette</th><th>Rôle</th></tr>\n<tr><td><b>Serrée</b></td><td>claudines, occludine</td><td>la cellule voisine</td><td>actine</td><td>étanchéité, polarité</td></tr>\n<tr><td><b>Adhérente</b></td><td>cadhérines (E-cadhérine)</td><td>la cellule voisine</td><td>actine (via les caténines)</td><td>adhérence</td></tr>\n<tr><td><b>Desmosome</b></td><td>desmogléines, desmocollines</td><td>la cellule voisine</td><td>filaments intermédiaires</td><td>résistance mécanique</td></tr>\n<tr><td><b>Hémidesmosome</b></td><td>intégrines</td><td>la lame basale</td><td>filaments intermédiaires</td><td>ancrage</td></tr>\n<tr><td><b>Contact focal</b></td><td>intégrines</td><td>la matrice</td><td>actine</td><td>ancrage, migration</td></tr>\n<tr><td><b>Communicante</b></td><td>connexines</td><td>la cellule voisine</td><td>aucun</td><td>passage d'ions et de petites molécules</td></tr>\n</table></div>\n<div class=\"piege\"><b>Pièges de concours</b>Desmosomes et hémidesmosomes sont reliés aux <strong>filaments intermédiaires</strong> ; jonctions adhérentes et contacts focaux, à l'<strong>actine</strong>. Les <strong>cadhérines</strong> unissent deux cellules ; les <strong>intégrines</strong> unissent une cellule à la matrice. Les cadhérines exigent du Ca<sup>2+</sup>. Les jonctions communicantes ne font pas adhérer les cellules. Pemphigus : bulle <em>dans</em> l'épiderme (desmosomes) ; pemphigoïde : bulle <em>sous</em> l'épiderme (hémidesmosomes).</div>\n\n<div class=\"cle\"><b>Bilan</b>Actine (7 nm, ATP, myosines) : forme, mouvement, contraction, cytocinèse. Microtubules (25 nm, GTP, instabilité dynamique, kinésines vers le +, dynéines vers le −) : transport, cils 9 + 2, fuseau, cible de la colchicine et du taxol. Filaments intermédiaires (10 nm, non polarisés, propres à chaque tissu) : résistance mécanique, diagnostic des tumeurs. Jonctions serrées : étanchéité ; adhérentes et desmosomes : solidité ; hémidesmosomes : ancrage à la lame basale ; communicantes : échanges entre cellules.</div>\n\n<details><summary>Hors programme : comment la cellule amorce ses filaments d'actine</summary>\n<div class=\"hp\"><b>Hors programme</b>Le <strong>complexe Arp2/3</strong> fait naître un filament sur le flanc d'un autre : il construit le réseau ramifié des lamellipodes, et <em>Listeria</em> le recrute. Les <strong>formines</strong> produisent des filaments longs et non ramifiés.</div>\n</details>\n<p class=\"src\">Fiche originale rédigée pour ce site, niveau début de première année, vérifiée sur les ouvrages de référence (Alberts, <em>Biologie moléculaire de la cellule</em>). Elle ne remplace pas le cours de la faculté.</p>",
+   "retenir": [
+    "Hémidesmosomes et contacts focaux attachent la cellule à la matrice par une intégrine, reliée aux filaments intermédiaires dans l'hémidesmosome (lame basale), à l'actine des fibres de stress dans le contact focal (migration).",
+    "Pemphigus : anticorps anti-desmogléines, bulles fragiles dans l'épiderme, atteinte de la bouche ; pemphigoïde bulleuse (sujet âgé) : anticorps contre les hémidesmosomes, bulles tendues sous l'épiderme.",
+    "Six connexines forment un connexon ; deux connexons forment un canal de ≈ 1,5 nm qui laisse passer ions et petites molécules (jusqu'à ≈ 1 000 Da), sans adhérence ni filament.",
+    "Le couplage électrique par les jonctions communicantes fait contracter le myocarde d'un bloc et synchronise l'utérus à l'accouchement ; une mutation de la connexine 26 est la première cause de surdité héréditaire isolée de l'enfant.",
+    "Cadhérines entre deux cellules, intégrines entre cellule et matrice ; desmosomes et hémidesmosomes vers les filaments intermédiaires, jonctions adhérentes et contacts focaux vers l'actine."
+   ],
+   "cartes": [
+    {
+     "q": "Quelle protéine attache la cellule à la matrice ?",
+     "r": "Une intégrine, qui se lie à des protéines de la matrice, comme la laminine de la lame basale."
+    },
+    {
+     "q": "Hémidesmosome et contact focal : à quel filament l'intégrine est-elle reliée ?",
+     "r": "Hémidesmosome : filaments intermédiaires (kératines) ; contact focal : actine des fibres de stress."
+    },
+    {
+     "q": "Quelle est la cible des anticorps dans le pemphigus ?",
+     "r": "Les desmogléines des desmosomes : les cellules de l'épiderme se détachent les unes des autres."
+    },
+    {
+     "q": "Où sont situées les bulles du pemphigus, et quel est leur aspect ?",
+     "r": "Dans l'épiderme ; fragiles, vite rompues en érosions, y compris dans la bouche."
+    },
+    {
+     "q": "Quelle est la cible des anticorps dans la pemphigoïde bulleuse ?",
+     "r": "Des protéines des hémidesmosomes : l'épiderme entier se décolle du derme."
+    },
+    {
+     "q": "Où sont situées les bulles de la pemphigoïde bulleuse, et quel est leur aspect ?",
+     "r": "Sous l'épiderme ; tendues et solides."
+    },
+    {
+     "q": "Qu'est-ce qu'un connexon ?",
+     "r": "Un demi-canal formé de six connexines, qui traverse la membrane."
+    },
+    {
+     "q": "Que laisse passer une jonction communicante ?",
+     "r": "Les ions et les petites molécules jusqu'à ≈ 1 000 Da (glucose, AMPc), pas les protéines."
+    },
+    {
+     "q": "Les jonctions communicantes font-elles adhérer les cellules ?",
+     "r": "Non, et elles ne sont reliées à aucun filament du cytosquelette."
+    },
+    {
+     "q": "Quel est le rôle des jonctions communicantes dans le myocarde ?",
+     "r": "Propager la dépolarisation de cellule en cellule : le cœur se contracte d'un bloc."
+    },
+    {
+     "q": "Pourquoi les jonctions communicantes de l'utérus se multiplient-elles en fin de grossesse ?",
+     "r": "Pour synchroniser les contractions de l'accouchement."
+    },
+    {
+     "q": "Quelle est la cause la plus fréquente des surdités héréditaires isolées de l'enfant ?",
+     "r": "Une mutation de la connexine 26."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Deux patients ont des maladies bulleuses auto-immunes :",
+     "p": [
+      [
+       "Dans le pemphigus, les anticorps visent les desmogléines.",
+       1,
+       ""
+      ],
+      [
+       "Dans le pemphigus, les bulles sont situées sous l'épiderme.",
+       0,
+       "Elles sont dans l'épiderme ; la bulle sous l'épiderme est celle de la pemphigoïde."
+      ],
+      [
+       "Dans le pemphigus, la bouche est épargnée.",
+       0,
+       "Les bulles, vite rompues en érosions, touchent aussi la bouche."
+      ],
+      [
+       "Dans la pemphigoïde bulleuse, les bulles sont fragiles et vite rompues.",
+       0,
+       "Elles sont tendues et solides ; les bulles fragiles sont celles du pemphigus."
+      ],
+      [
+       "Dans la pemphigoïde bulleuse, l'épiderme entier se décolle du derme.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos des jonctions communicantes et des contacts avec la matrice :",
+     "p": [
+      [
+       "Le canal formé par deux connexons mesure environ 1,5 nm.",
+       1,
+       ""
+      ],
+      [
+       "Un connexon est formé de deux connexines.",
+       0,
+       "Il est formé de six connexines."
+      ],
+      [
+       "Les jonctions communicantes sont reliées aux filaments intermédiaires.",
+       0,
+       "Elles ne sont reliées à aucun filament."
+      ],
+      [
+       "Le contact focal relie une intégrine aux filaments intermédiaires.",
+       0,
+       "Il la relie à l'actine des fibres de stress ; c'est l'hémidesmosome qui est relié aux filaments intermédiaires."
+      ],
+      [
+       "L'hémidesmosome attache la cellule à la lame basale.",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
   }
  ],
  "examen": [
@@ -312,129 +1236,6 @@
      ""
     ]
    ]
-  }
- ],
- "cartes_existantes": [],
- "entrain_existant": [
-  {
-   "q": "Quels éléments font partie du cytosquelette ?",
-   "p": [
-    [
-     "Les microtubules.",
-     1,
-     ""
-    ],
-    [
-     "Les filaments intermédiaires.",
-     1,
-     ""
-    ],
-    [
-     "Les microfilaments d'actine.",
-     1,
-     ""
-    ],
-    [
-     "Les ribosomes.",
-     0,
-     "Ce sont des complexes qui fabriquent les protéines, pas des filaments."
-    ],
-    [
-     "Le réticulum endoplasmique.",
-     0,
-     "C'est un compartiment limité par une membrane, pas un filament."
-    ]
-   ]
-  },
-  {
-   "q": "Diamètre et nucléotide des filaments : quelles affirmations sont exactes ?",
-   "p": [
-    [
-     "Le microtubule est le plus gros des trois filaments.",
-     1,
-     "≈ 25 nm."
-    ],
-    [
-     "Le filament d'actine est le plus fin des trois.",
-     1,
-     "≈ 7 nm."
-    ],
-    [
-     "Le filament intermédiaire mesure environ 10 nm.",
-     1,
-     ""
-    ],
-    [
-     "Le filament intermédiaire est plus gros qu'un microtubule.",
-     0,
-     "≈ 10 nm contre ≈ 25 nm."
-    ],
-    [
-     "L'actine fixe du GTP et la tubuline de l'ATP.",
-     0,
-     "C'est l'inverse : ATP pour l'actine, GTP pour la tubuline."
-    ]
-   ]
-  },
-  {
-   "q": "Quels moteurs moléculaires circulent sur les microtubules ?",
-   "p": [
-    [
-     "Les kinésines.",
-     1,
-     ""
-    ],
-    [
-     "Les dynéines.",
-     1,
-     ""
-    ],
-    [
-     "Les myosines.",
-     0,
-     "Elles circulent sur l'actine."
-    ],
-    [
-     "Les connexines.",
-     0,
-     "Ce sont les protéines des jonctions communicantes, pas des moteurs."
-    ],
-    [
-     "Les cadhérines.",
-     0,
-     "Ce sont des protéines d'adhérence entre cellules."
-    ]
-   ]
-  },
-  {
-   "q": "Colchicine et taxol (paclitaxel) : quelles affirmations sont exactes ?",
-   "p": [
-    [
-     "Ils bloquent tous deux la mitose.",
-     1,
-     "Les cellules restent bloquées en métaphase."
-    ],
-    [
-     "Ils agissent tous deux sur les microtubules.",
-     1,
-     ""
-    ],
-    [
-     "Ils agissent par le même mécanisme.",
-     0,
-     "Mécanismes opposés : la colchicine empêche l'assemblage, le taxol le désassemblage."
-    ],
-    [
-     "Le taxol est utilisé en chimiothérapie des cancers.",
-     1,
-     "Sein, ovaire, poumon."
-    ],
-    [
-     "La colchicine agit sur les filaments d'actine.",
-     0,
-     "Elle se fixe à la tubuline libre."
-    ]
-   ]
   },
   {
    "q": "Quelles associations entre une jonction et son rôle sont exactes ?",
@@ -463,186 +1264,6 @@
      "Jonction adhérente : passage de petites molécules entre deux cytoplasmes.",
      0,
      "C'est la jonction communicante ; la jonction adhérente fait adhérer, par les cadhérines."
-    ]
-   ]
-  },
-  {
-   "q": "Qu'est-ce qui distingue les filaments intermédiaires des deux autres familles ?",
-   "p": [
-    [
-     "Aucune protéine motrice ne se déplace sur eux.",
-     1,
-     ""
-    ],
-    [
-     "Leur protéine varie selon le type de cellule.",
-     1,
-     "Kératines, vimentine, desmine, lamines…"
-    ],
-    [
-     "Leur rôle principal est la résistance mécanique.",
-     1,
-     ""
-    ],
-    [
-     "Ils forment le fuseau mitotique.",
-     0,
-     "Ce sont les microtubules."
-    ],
-    [
-     "Ils sont faits de tubuline.",
-     0,
-     "De protéines fibreuses (kératines, vimentine, desmine…)."
-    ]
-   ]
-  },
-  {
-   "q": "Une cellule en culture est traitée par une cytochalasine. Que peut-on prévoir ?",
-   "p": [
-    [
-     "Les structures qui dépendent de la polymérisation de l'actine sont perturbées.",
-     1,
-     ""
-    ],
-    [
-     "Sa division risque de ne pas séparer les deux cellules filles.",
-     1,
-     "L'anneau contractile de la cytocinèse ne fonctionne plus."
-    ],
-    [
-     "Ses microtubules se dépolymérisent.",
-     0,
-     "La cytochalasine vise l'actine, pas la tubuline."
-    ],
-    [
-     "Ses lamellipodes poussent mieux la membrane.",
-     0,
-     "Ils dépendent justement de la polymérisation de l'actine."
-    ],
-    [
-     "Sa lamina nucléaire disparaît.",
-     0,
-     "La lamina est faite de lamines, des filaments intermédiaires."
-    ]
-   ]
-  },
-  {
-   "q": "Listeria monocytogenes : quelles propositions sont exactes ?",
-   "p": [
-    [
-     "Elle se propulse en faisant polymériser l'actine de la cellule infectée.",
-     1,
-     ""
-    ],
-    [
-     "Elle passe d'une cellule à la voisine sans repasser par le milieu extérieur.",
-     1,
-     ""
-    ],
-    [
-     "Elle se déplace dans la cellule grâce à un flagelle 9 + 2.",
-     0,
-     "Elle est poussée par une « comète » d'actine."
-    ],
-    [
-     "La listériose est particulièrement grave chez la femme enceinte.",
-     1,
-     ""
-    ],
-    [
-     "Elle avance en tirant sur les microtubules grâce aux kinésines.",
-     0,
-     "C'est la polymérisation de l'actine qui la pousse."
-    ]
-   ]
-  },
-  {
-   "q": "Microvillosités, cils et corps basal : quelles propositions sont exactes ?",
-   "p": [
-    [
-     "La villine et la fimbrine relient entre eux les filaments d'une microvillosité.",
-     1,
-     ""
-    ],
-    [
-     "Les cils de l'épithélium respiratoire font remonter le mucus vers le pharynx.",
-     1,
-     ""
-    ],
-    [
-     "Une microvillosité bat grâce à des bras de dynéine.",
-     0,
-     "Elle ne bat pas : c'est un faisceau rigide d'actine ; le battement est propre aux cils."
-    ],
-    [
-     "Le cil primaire est mobile et possède une paire centrale.",
-     0,
-     "Il est immobile, de structure 9 + 0."
-    ],
-    [
-     "Le corps basal a la même structure qu'un centriole.",
-     1,
-     ""
-    ]
-   ]
-  },
-  {
-   "q": "Un microtubule perd sa coiffe de tubuline-GTP. Que se passe-t-il ?",
-   "p": [
-    [
-     "Il entre en catastrophe et se raccourcit rapidement.",
-     1,
-     ""
-    ],
-    [
-     "Ses protofilaments s'écartent en se recourbant.",
-     1,
-     ""
-    ],
-    [
-     "Il s'allonge plus vite.",
-     0,
-     "La perte de la coiffe déclenche le raccourcissement."
-    ],
-    [
-     "Il ne pourra plus jamais repousser.",
-     0,
-     "Un sauvetage reste possible."
-    ],
-    [
-     "Il se transforme en filament intermédiaire.",
-     0,
-     "Une famille de filaments ne se transforme pas en une autre."
-    ]
-   ]
-  },
-  {
-   "q": "Transport dans l'axone : quelles affirmations sont exactes ?",
-   "p": [
-    [
-     "Les microtubules de l'axone ont leur extrémité (+) tournée vers la terminaison.",
-     1,
-     ""
-    ],
-    [
-     "Le virus de la rage atteint le système nerveux central par transport rétrograde.",
-     1,
-     ""
-    ],
-    [
-     "Le transport rétrograde va de la terminaison vers le corps cellulaire.",
-     1,
-     ""
-    ],
-    [
-     "Les protéines destinées à la synapse sont fabriquées dans la terminaison axonale.",
-     0,
-     "Elles sont fabriquées dans le corps cellulaire, puis descendent grâce aux kinésines."
-    ],
-    [
-     "Une morsure à la jambe donne une incubation de la rage plus courte qu'une morsure au visage.",
-     0,
-     "C'est l'inverse : plus la morsure est proche de la tête, plus l'incubation est courte."
     ]
    ]
   },
@@ -677,66 +1298,6 @@
    ]
   },
   {
-   "q": "Fuseau mitotique et anticancéreux : quelles propositions sont exactes ?",
-   "p": [
-    [
-     "Des microtubules s'attachent aux chromosomes au niveau des kinétochores.",
-     1,
-     ""
-    ],
-    [
-     "En anaphase, le raccourcissement des microtubules kinétochoriens sépare les chromatides sœurs.",
-     1,
-     ""
-    ],
-    [
-     "Un médicament qui fige les microtubules laisse le fuseau fonctionner normalement.",
-     0,
-     "Le fuseau doit pouvoir s'allonger et raccourcir : le taxol, qui fige, le bloque."
-    ],
-    [
-     "La vincristine est extraite de la pervenche de Madagascar.",
-     1,
-     ""
-    ],
-    [
-     "Les chimiothérapies anti-microtubules épargnent la moelle osseuse.",
-     0,
-     "Elles touchent les cellules qui se divisent vite, dont celles de la moelle (baisse des globules blancs)."
-    ]
-   ]
-  },
-  {
-   "q": "Immunohistochimie des filaments intermédiaires : quelles propositions sont exactes ?",
-   "p": [
-    [
-     "Une tumeur dont les cellules expriment la desmine est probablement d'origine musculaire.",
-     1,
-     ""
-    ],
-    [
-     "Une tumeur qui exprime la GFAP oriente vers une tumeur gliale.",
-     1,
-     ""
-    ],
-    [
-     "Une tumeur qui exprime la vimentine évoque un sarcome.",
-     1,
-     ""
-    ],
-    [
-     "Ce marquage est inutile devant une métastase d'origine inconnue.",
-     0,
-     "C'est justement là qu'il aide à retrouver le tissu d'origine."
-    ],
-    [
-     "Les carcinomes sont des tumeurs du tissu conjonctif.",
-     0,
-     "Ce sont des tumeurs épithéliales ; les sarcomes viennent du tissu conjonctif."
-    ]
-   ]
-  },
-  {
    "q": "Desmosomes, hémidesmosomes et maladies bulleuses : quelles propositions sont exactes ?",
    "p": [
     [
@@ -765,36 +1326,13 @@
      "C'est une intégrine."
     ]
    ]
-  },
-  {
-   "q": "Jonctions serrées, adhérentes et communicantes : quelles propositions sont exactes ?",
-   "p": [
-    [
-     "La barrière hémato-encéphalique repose sur des jonctions serrées très étanches entre cellules des capillaires.",
-     1,
-     ""
-    ],
-    [
-     "Claudines et occludine sont les protéines transmembranaires des jonctions serrées.",
-     1,
-     ""
-    ],
-    [
-     "La perte de la E-cadhérine favorise l'invasion par les cellules de carcinome.",
-     1,
-     ""
-    ],
-    [
-     "Un connexon est formé de six connexines.",
-     1,
-     ""
-    ],
-    [
-     "Dans l'utérus, les jonctions communicantes se multiplient en fin de grossesse.",
-     1,
-     "Elles synchronisent les contractions de l'accouchement."
-    ]
-   ]
   }
+ ],
+ "signalements": [
+  "Aucune erreur factuelle relevée dans le texte du chapitre ; points revus : diamètres 7/10/25 nm, 13 protofilaments, GTP de la β hydrolysé, 9 triplets / 9 doublets + 2, origines et mécanismes de la colchicine, des vinca-alcaloïdes et des taxanes, kératines 5 et 14, connexine 26.",
+  "La section « Les microtubules » (≈ 13 000 caractères) a été coupée en trois leçons aux intertitres « Cils et flagelles » et « Le fuseau mitotique et ses poisons » ; « Les jonctions cellulaires » (≈ 13 000 caractères) en deux leçons à l'intertitre « Les hémidesmosomes et les contacts focaux ».",
+  "Sections courtes regroupées : « Trois familles de filaments » (658 caractères) avec l'actine, « Le tableau à savoir » (994 caractères) avec les filaments intermédiaires.",
+  "Les 16 QCM d'entraînement existants ont été répartis : 13 dans les leçons, 3 dans l'examen (ceux qui croisent deux leçons : jonctions et rôles ; Alzheimer et dyskinésie ciliaire ; desmosomes, hémidesmosomes et maladies bulleuses). Deux ont été retouchés pour rester dans leur leçon : « Microvillosités, cils et corps basal » (propositions sur les microvillosités remplacées par des propositions sur l'axonème) et « Jonctions serrées, adhérentes et communicantes » (propositions sur les jonctions communicantes remplacées par des propositions sur les jonctions serrées et adhérentes).",
+  "Simplification à garder en tête : le tableau des jonctions donne les intégrines comme seule protéine transmembranaire de l'hémidesmosome ; d'autres protéines y participent (dont celle visée dans la pemphigoïde bulleuse, le BP180 ou collagène XVII), ce que le texte évite de contredire en parlant de « protéines des hémidesmosomes »."
  ]
 }

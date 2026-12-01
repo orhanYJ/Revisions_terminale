@@ -3,67 +3,908 @@
  "mat": "bio",
  "titre": "Les enzymes",
  "intro": "<p class=\"lead\">À 37 °C, presque toutes les réactions du vivant seraient beaucoup trop lentes sans catalyseur. Les enzymes les accélèrent de façon spécifique et réglable. Elles sont aussi la cible d'une grande partie des médicaments et, dosées dans le sang, des marqueurs de maladies.</p>",
- "prerequis": [],
+ "prerequis": [
+  {
+   "t": "Catalyseur",
+   "x": "Un catalyseur accélère une réaction sans être consommé et sans changer l'état final : on le retrouve intact à la fin. Les enzymes sont des catalyseurs biologiques.",
+   "site": "pc"
+  },
+  {
+   "t": "Vitesse de réaction",
+   "x": "La vitesse d'une réaction augmente avec la concentration des réactifs et avec la température, car les molécules se rencontrent plus souvent. Sur une courbe concentration = f(temps), la vitesse est la pente de la courbe.",
+   "site": "pc"
+  },
+  {
+   "t": "Forme et fonction des protéines",
+   "x": "La forme en trois dimensions d'une protéine dépend de sa séquence d'acides aminés ; la chaleur ou un pH extrême la déforment (dénaturation) et lui font perdre sa fonction.",
+   "site": null
+  },
+  {
+   "t": "Enzyme et substrat",
+   "x": "Le substrat se fixe sur le site actif de l'enzyme, dont la forme lui est complémentaire : il se forme un complexe enzyme-substrat transitoire, puis le produit est libéré et l'enzyme recommence.",
+   "site": "svt"
+  },
+  {
+   "t": "Enzymes digestives",
+   "x": "Chaque enzyme digestive agit sur un substrat précis et dans des conditions précises de pH et de température : l'amylase salivaire dans la bouche, la pepsine dans l'estomac acide.",
+   "site": "svt"
+  }
+ ],
  "lecons": [
   {
    "titre": "Qu'est-ce qu'une enzyme ?",
    "html": "<div class=\"def\"><b>Définition</b>Une <strong>enzyme</strong> est un <strong>catalyseur biologique</strong>, presque toujours une protéine. Elle accélère une réaction sans être consommée : on la retrouve intacte à la fin, prête à recommencer. La molécule transformée est le <strong>substrat</strong>, celle qui est formée le <strong>produit</strong>.</div>\n<p>Comme tout catalyseur, une enzyme :</p>\n<ul>\n<li><strong>abaisse l'énergie d'activation</strong>, la « marche » d'énergie à franchir pour passer des réactifs aux produits, en stabilisant l'<strong>état de transition</strong> (la forme intermédiaire, instable, de la réaction) ;</li>\n<li><strong>ne modifie pas l'équilibre</strong> : elle accélère autant la réaction dans un sens que dans l'autre, et l'équilibre est seulement atteint plus vite ;</li>\n<li><strong>ne rend pas possible une réaction impossible</strong> : elle ne change pas la variation d'énergie (ΔG) entre réactifs et produits. Une réaction défavorable doit être couplée à une réaction favorable, souvent l'hydrolyse de l'ATP ;</li>\n<li>agit en très petite quantité, avec des accélérations considérables (souvent d'un facteur un million ou davantage).</li>\n</ul>\n<figure><svg viewBox=\"0 0 330 214\" width=\"330\" role=\"img\" aria-label=\"Profil énergétique d'une réaction avec et sans enzyme : l'enzyme abaisse l'énergie d'activation sans changer l'écart entre réactifs et produits\"><defs><marker id=\"bio5-fr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10Z\" fill=\"var(--m4)\"/></marker><marker id=\"bio5-fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10Z\" fill=\"var(--accent)\"/></marker><marker id=\"bio5-fn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10Z\" fill=\"currentColor\"/></marker></defs><path d=\"M36 190V10M36 190H322\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M80 130H300\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"3 4\" opacity=\".5\" fill=\"none\"/><path d=\"M46 130H80C120 130 135 40 165 40C195 40 210 165 250 165H300\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"2.4\"/><path d=\"M46 130H80C120 130 135 95 165 95C195 95 210 165 250 165H300\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.4\"/><path d=\"M174 128V44\" stroke=\"var(--m4)\" stroke-width=\"1.4\" marker-start=\"url(#bio5-fr)\" marker-end=\"url(#bio5-fr)\" fill=\"none\"/><path d=\"M156 128V99\" stroke=\"var(--accent)\" stroke-width=\"1.4\" marker-start=\"url(#bio5-fa)\" marker-end=\"url(#bio5-fa)\" fill=\"none\"/><path d=\"M290 132V163\" stroke=\"currentColor\" stroke-width=\"1.4\" marker-start=\"url(#bio5-fn)\" marker-end=\"url(#bio5-fn)\" fill=\"none\"/><g stroke=\"currentColor\" stroke-width=\"1\" opacity=\".5\" fill=\"none\"><path d=\"M216 64L177 76\"/><path d=\"M220 118L159 114\"/></g><g font-family=\"system-ui,sans-serif\" font-size=\"12\" fill=\"currentColor\"><text transform=\"translate(22 100) rotate(-90)\" text-anchor=\"middle\">énergie</text><text x=\"322\" y=\"206\" text-anchor=\"end\">avancement de la réaction</text><text x=\"46\" y=\"148\">réactifs</text><text x=\"250\" y=\"182\">produits</text><text x=\"220\" y=\"68\" fill=\"var(--m4)\">E<tspan font-size=\"9\" dy=\"3\">a</tspan><tspan dy=\"-3\"> sans enzyme</tspan></text><text x=\"224\" y=\"122\" fill=\"var(--accent)\">E<tspan font-size=\"9\" dy=\"3\">a</tspan><tspan dy=\"-3\"> avec enzyme</tspan></text><text x=\"298\" y=\"152\">ΔG</text></g><g font-family=\"system-ui,sans-serif\" font-size=\"11\"><path d=\"M216 16H236\" stroke=\"var(--m4)\" stroke-width=\"2.4\"/><text x=\"242\" y=\"20\" fill=\"var(--m4)\">sans enzyme</text><path d=\"M216 32H236\" stroke=\"var(--accent)\" stroke-width=\"2.4\"/><text x=\"242\" y=\"36\" fill=\"var(--accent)\">avec enzyme</text></g></svg><figcaption>L'enzyme abaisse la « bosse » de l'énergie d'activation (E<sub>a</sub>) ; l'écart ΔG entre réactifs et produits, donc l'équilibre, ne change pas.</figcaption></figure>\n<div class=\"cle\"><b>Idée et exemple : l'anhydrase carbonique</b>Dans les hématies, l'anhydrase carbonique catalyse CO<sub>2</sub> + H<sub>2</sub>O ⇌ HCO<sub>3</sub><sup>−</sup> + H<sup>+</sup>. Chaque molécule d'enzyme traite environ un million de molécules par seconde, assez pour charger le CO<sub>2</sub> dans les tissus et le décharger dans les poumons pendant le court passage du sang. Elle accélère les deux sens : celui qui l'emporte dépend seulement des concentrations. Son inhibiteur, l'<strong>acétazolamide</strong>, est utilisé contre le glaucome et le mal aigu des montagnes.</div>\n<p>Quelques catalyseurs biologiques ne sont pas des protéines : ce sont des ARN, les <strong>ribozymes</strong>. Dans le ribosome, par exemple, c'est un ARN ribosomique qui forme la liaison peptidique.</p>",
-   "cartes": [],
-   "qcm": []
+   "retenir": [
+    "Enzyme : catalyseur biologique, presque toujours une protéine, retrouvé intact ; elle transforme un substrat en produit.",
+    "Elle abaisse l'énergie d'activation en stabilisant l'état de transition, souvent d'un facteur un million ou davantage.",
+    "Elle ne change ni l'équilibre ni le ΔG : elle accélère les deux sens et ne rend pas possible une réaction défavorable, qui doit être couplée (souvent à l'hydrolyse de l'ATP).",
+    "Anhydrase carbonique : CO₂ + H₂O ⇌ HCO₃⁻ + H⁺, environ un million de molécules par seconde ; inhibée par l'acétazolamide.",
+    "Les ribozymes sont des catalyseurs faits d'ARN : dans le ribosome, un ARN ribosomique forme la liaison peptidique."
+   ],
+   "cartes": [
+    {
+     "q": "Qu'est-ce qu'une enzyme ?",
+     "r": "Un catalyseur biologique, presque toujours une protéine, qui accélère une réaction sans être consommé."
+    },
+    {
+     "q": "Par quel mécanisme une enzyme accélère-t-elle une réaction ?",
+     "r": "Elle abaisse l'énergie d'activation en stabilisant l'état de transition."
+    },
+    {
+     "q": "Une enzyme change-t-elle l'équilibre ou le ΔG d'une réaction ?",
+     "r": "Non : elle accélère autant les deux sens ; l'équilibre est seulement atteint plus vite."
+    },
+    {
+     "q": "Qu'est-ce que l'état de transition d'une réaction ?",
+     "r": "La forme intermédiaire, instable, par laquelle passent les réactifs pour devenir produits."
+    },
+    {
+     "q": "Comment une réaction défavorable peut-elle se faire dans la cellule ?",
+     "r": "En étant couplée à une réaction favorable, souvent l'hydrolyse de l'ATP : l'enzyme seule ne change pas ΔG."
+    },
+    {
+     "q": "De quel ordre est l'accélération apportée par une enzyme ?",
+     "r": "Souvent d'un facteur un million ou davantage."
+    },
+    {
+     "q": "Quelle réaction l'anhydrase carbonique catalyse-t-elle ?",
+     "r": "CO₂ + H₂O ⇌ HCO₃⁻ + H⁺, dans les hématies."
+    },
+    {
+     "q": "Combien de molécules une molécule d'anhydrase carbonique traite-t-elle par seconde ?",
+     "r": "Environ un million."
+    },
+    {
+     "q": "Qu'est-ce qui décide du sens de la réaction catalysée par l'anhydrase carbonique ?",
+     "r": "Seulement les concentrations : l'enzyme accélère les deux sens (chargement du CO₂ dans les tissus, déchargement dans les poumons)."
+    },
+    {
+     "q": "Dans quelles situations utilise-t-on l'acétazolamide ?",
+     "r": "Contre le glaucome et le mal aigu des montagnes ; c'est un inhibiteur de l'anhydrase carbonique."
+    },
+    {
+     "q": "Qu'est-ce qu'un ribozyme ?",
+     "r": "Un catalyseur biologique fait d'ARN, comme l'ARN ribosomique qui forme la liaison peptidique dans le ribosome."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos des propriétés d'une enzyme :",
+     "p": [
+      [
+       "Elle est consommée au cours de la réaction.",
+       0,
+       "Elle est retrouvée intacte, prête à recommencer."
+      ],
+      [
+       "Elle stabilise l'état de transition.",
+       1,
+       ""
+      ],
+      [
+       "Elle accélère la réaction dans les deux sens.",
+       1,
+       ""
+      ],
+      [
+       "Elle rend possible, à elle seule, une réaction thermodynamiquement défavorable.",
+       0,
+       "Elle ne change pas ΔG : la réaction doit être couplée à une réaction favorable, souvent l'hydrolyse de l'ATP."
+      ],
+      [
+       "Elle agit en très petite quantité.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos de l'anhydrase carbonique :",
+     "p": [
+      [
+       "Elle catalyse la transformation du CO₂ et de l'eau en bicarbonate et H⁺.",
+       1,
+       ""
+      ],
+      [
+       "Elle se trouve dans les hématies.",
+       1,
+       ""
+      ],
+      [
+       "Elle favorise la formation de bicarbonate quelles que soient les concentrations.",
+       0,
+       "Elle accélère les deux sens ; celui qui l'emporte dépend seulement des concentrations."
+      ],
+      [
+       "Chaque molécule d'enzyme traite environ mille molécules par seconde.",
+       0,
+       "Environ un million."
+      ],
+      [
+       "L'acétazolamide, son inhibiteur, est utilisé contre le glaucome.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos des catalyseurs biologiques :",
+     "p": [
+      [
+       "Toutes les enzymes sont des protéines.",
+       0,
+       "Presque toutes : certains catalyseurs sont des ARN, les ribozymes."
+      ],
+      [
+       "Dans le ribosome, la liaison peptidique est formée par un ARN ribosomique.",
+       1,
+       ""
+      ],
+      [
+       "Une enzyme modifie la variation d'énergie ΔG entre réactifs et produits.",
+       0,
+       "ΔG est inchangé ; seule l'énergie d'activation baisse."
+      ],
+      [
+       "En présence d'enzyme, l'équilibre est atteint plus vite.",
+       1,
+       ""
+      ],
+      [
+       "La molécule transformée par l'enzyme s'appelle le produit.",
+       0,
+       "C'est le substrat ; la molécule formée est le produit."
+      ]
+     ]
+    }
+   ]
   },
   {
-   "titre": "Le site actif",
-   "html": "<div class=\"def\"><b>Définition</b>Le <strong>site actif</strong> est la petite région de l'enzyme, souvent une poche ou une fente, où le substrat se fixe et se transforme. Il réunit quelques acides aminés parfois très éloignés dans la séquence, rapprochés par le repliement de la chaîne (structure tertiaire, chapitre des protéines).</div>\n<p>On y distingue les acides aminés du <strong>site de fixation</strong>, qui reconnaissent et retiennent le substrat par des liaisons faibles (hydrogène, ioniques, hydrophobes), et ceux du <strong>site catalytique</strong>, qui réalisent la transformation. Il se forme un <strong>complexe enzyme-substrat</strong> (ES) transitoire : E + S ⇌ ES → E + P.</p>\n<p>Conséquence directe : tout ce qui détruit la structure tertiaire (chaleur, pH extrême, agents dénaturants) détruit le site actif, donc l'activité.</p>",
-   "cartes": [],
-   "qcm": []
-  },
-  {
-   "titre": "La spécificité",
-   "html": "<p>Une enzyme est spécifique <strong>du substrat</strong>, de façon étroite (l'uréase n'hydrolyse que l'urée) ou plus large (une lipase attaque de nombreux triglycérides), et <strong>de la réaction</strong> : elle catalyse un seul type de transformation. Elle est souvent <strong>stéréospécifique</strong> : elle distingue deux énantiomères, comme les acides aminés L et D (chapitre des acides aminés). Deux modèles décrivent la reconnaissance :</p>\n<div class=\"defile\"><table>\n<tr><th>Modèle</th><th>Idée</th><th>Limite ou exemple</th></tr>\n<tr><td><b>Clé-serrure</b> (Emil Fischer, 1894)</td><td>le site actif a d'emblée une forme rigide, exactement complémentaire du substrat</td><td>explique la spécificité, mais pas les changements de forme observés</td></tr>\n<tr><td><b>Ajustement induit</b> (Daniel Koshland, 1958)</td><td>le site actif est souple ; la fixation du substrat <strong>modifie la conformation</strong> de l'enzyme, qui se referme sur lui</td><td>l'<strong>hexokinase</strong> se referme comme une mâchoire autour du glucose ; c'est le modèle retenu aujourd'hui</td></tr>\n</table></div>",
-   "cartes": [],
-   "qcm": []
-  },
-  {
-   "titre": "Cofacteurs et coenzymes",
-   "html": "<p>Beaucoup d'enzymes ont besoin d'un partenaire non protéique, le <strong>cofacteur</strong>. La partie protéique seule, inactive, s'appelle l'<strong>apoenzyme</strong> ; associée à son cofacteur, elle forme l'<strong>holoenzyme</strong>, active.</p>\n<ul>\n<li>Le cofacteur peut être un <strong>ion métallique</strong> : Zn<sup>2+</sup> de l'anhydrase carbonique, Mg<sup>2+</sup> associé à l'ATP dans les kinases, fer ou cuivre des cytochromes.</li>\n<li>Ce peut être une molécule organique, un <strong>coenzyme</strong>. Lié très solidement, parfois de façon covalente, c'est un <strong>groupement prosthétique</strong> (l'hème des cytochromes, le FAD de la succinate déshydrogénase). S'il se fixe et se détache à chaque réaction, comme le NAD<sup>+</sup>, c'est un cosubstrat, régénéré par une autre réaction.</li>\n</ul>\n<p>Nous ne savons pas fabriquer la plupart des coenzymes : ils dérivent des <strong>vitamines</strong>, surtout celles du groupe B, d'où les maladies de carence.</p>\n<div class=\"defile\"><table>\n<tr><th>Vitamine</th><th>Coenzyme</th><th>Exemple de rôle</th></tr>\n<tr><td>B1 (thiamine)</td><td>thiamine pyrophosphate</td><td>pyruvate déshydrogénase (chapitre de la mitochondrie)</td></tr>\n<tr><td>B2 (riboflavine)</td><td>FAD, FMN</td><td>succinate déshydrogénase, chaîne respiratoire</td></tr>\n<tr><td>B3 (niacine)</td><td>NAD<sup>+</sup>, NADP<sup>+</sup></td><td>déshydrogénases</td></tr>\n<tr><td>B5 (acide pantothénique)</td><td>coenzyme A</td><td>acétyl-CoA</td></tr>\n<tr><td>B6 (pyridoxine)</td><td>phosphate de pyridoxal</td><td><strong>transaminases</strong> (partie 10)</td></tr>\n<tr><td>B8 (biotine)</td><td>biotine</td><td>carboxylases</td></tr>\n</table></div>\n<div class=\"cle\"><b>Idée et exemple : la vitamine B1 chez le patient alcoolique</b>L'alcoolisme chronique avec dénutrition entraîne souvent une carence en thiamine. Privée de son coenzyme, la pyruvate déshydrogénase fonctionne mal et les neurones, très dépendants du glucose, manquent d'énergie : c'est l'<strong>encéphalopathie de Gayet-Wernicke</strong> (confusion, troubles de l'équilibre et des mouvements des yeux). D'où une règle des urgences : chez un patient alcoolique dénutri, on donne de la vitamine B1 <strong>avant</strong> de perfuser du glucose, qui épuiserait le peu de thiamine restant.</div>",
-   "cartes": [],
-   "qcm": []
+   "titre": "Site actif, spécificité et cofacteurs",
+   "html": "<div class=\"def\"><b>Définition</b>Le <strong>site actif</strong> est la petite région de l'enzyme, souvent une poche ou une fente, où le substrat se fixe et se transforme. Il réunit quelques acides aminés parfois très éloignés dans la séquence, rapprochés par le repliement de la chaîne (structure tertiaire, chapitre des protéines).</div>\n<p>On y distingue les acides aminés du <strong>site de fixation</strong>, qui reconnaissent et retiennent le substrat par des liaisons faibles (hydrogène, ioniques, hydrophobes), et ceux du <strong>site catalytique</strong>, qui réalisent la transformation. Il se forme un <strong>complexe enzyme-substrat</strong> (ES) transitoire : E + S ⇌ ES → E + P.</p>\n<p>Conséquence directe : tout ce qui détruit la structure tertiaire (chaleur, pH extrême, agents dénaturants) détruit le site actif, donc l'activité.</p>\n<h3>La spécificité</h3>\n<p>Une enzyme est spécifique <strong>du substrat</strong>, de façon étroite (l'uréase n'hydrolyse que l'urée) ou plus large (une lipase attaque de nombreux triglycérides), et <strong>de la réaction</strong> : elle catalyse un seul type de transformation. Elle est souvent <strong>stéréospécifique</strong> : elle distingue deux énantiomères, comme les acides aminés L et D (chapitre des acides aminés). Deux modèles décrivent la reconnaissance :</p>\n<div class=\"defile\"><table>\n<tr><th>Modèle</th><th>Idée</th><th>Limite ou exemple</th></tr>\n<tr><td><b>Clé-serrure</b> (Emil Fischer, 1894)</td><td>le site actif a d'emblée une forme rigide, exactement complémentaire du substrat</td><td>explique la spécificité, mais pas les changements de forme observés</td></tr>\n<tr><td><b>Ajustement induit</b> (Daniel Koshland, 1958)</td><td>le site actif est souple ; la fixation du substrat <strong>modifie la conformation</strong> de l'enzyme, qui se referme sur lui</td><td>l'<strong>hexokinase</strong> se referme comme une mâchoire autour du glucose ; c'est le modèle retenu aujourd'hui</td></tr>\n</table></div>\n<h3>Cofacteurs et coenzymes</h3>\n<p>Beaucoup d'enzymes ont besoin d'un partenaire non protéique, le <strong>cofacteur</strong>. La partie protéique seule, inactive, s'appelle l'<strong>apoenzyme</strong> ; associée à son cofacteur, elle forme l'<strong>holoenzyme</strong>, active.</p>\n<ul>\n<li>Le cofacteur peut être un <strong>ion métallique</strong> : Zn<sup>2+</sup> de l'anhydrase carbonique, Mg<sup>2+</sup> associé à l'ATP dans les kinases, fer ou cuivre des cytochromes.</li>\n<li>Ce peut être une molécule organique, un <strong>coenzyme</strong>. Lié très solidement, parfois de façon covalente, c'est un <strong>groupement prosthétique</strong> (l'hème des cytochromes, le FAD de la succinate déshydrogénase). S'il se fixe et se détache à chaque réaction, comme le NAD<sup>+</sup>, c'est un cosubstrat, régénéré par une autre réaction.</li>\n</ul>\n<p>Nous ne savons pas fabriquer la plupart des coenzymes : ils dérivent des <strong>vitamines</strong>, surtout celles du groupe B, d'où les maladies de carence.</p>\n<div class=\"defile\"><table>\n<tr><th>Vitamine</th><th>Coenzyme</th><th>Exemple de rôle</th></tr>\n<tr><td>B1 (thiamine)</td><td>thiamine pyrophosphate</td><td>pyruvate déshydrogénase (chapitre de la mitochondrie)</td></tr>\n<tr><td>B2 (riboflavine)</td><td>FAD, FMN</td><td>succinate déshydrogénase, chaîne respiratoire</td></tr>\n<tr><td>B3 (niacine)</td><td>NAD<sup>+</sup>, NADP<sup>+</sup></td><td>déshydrogénases</td></tr>\n<tr><td>B5 (acide pantothénique)</td><td>coenzyme A</td><td>acétyl-CoA</td></tr>\n<tr><td>B6 (pyridoxine)</td><td>phosphate de pyridoxal</td><td><strong>transaminases</strong> (voir « Les enzymes du sang »)</td></tr>\n<tr><td>B8 (biotine)</td><td>biotine</td><td>carboxylases</td></tr>\n</table></div>\n<div class=\"cle\"><b>Idée et exemple : la vitamine B1 chez le patient alcoolique</b>L'alcoolisme chronique avec dénutrition entraîne souvent une carence en thiamine. Privée de son coenzyme, la pyruvate déshydrogénase fonctionne mal et les neurones, très dépendants du glucose, manquent d'énergie : c'est l'<strong>encéphalopathie de Gayet-Wernicke</strong> (confusion, troubles de l'équilibre et des mouvements des yeux). D'où une règle des urgences : chez un patient alcoolique dénutri, on donne de la vitamine B1 <strong>avant</strong> de perfuser du glucose, qui épuiserait le peu de thiamine restant.</div>",
+   "retenir": [
+    "Site actif : petite poche d'acides aminés éloignés dans la séquence, rapprochés par le repliement ; site de fixation (liaisons faibles) et site catalytique ; E + S ⇌ ES → E + P.",
+    "Spécificité de substrat (étroite : uréase ; large : lipase) et de réaction, souvent stéréospécificité (L ou D).",
+    "Clé-serrure (Fischer, 1894) : site rigide ; ajustement induit (Koshland, 1958) : le substrat modifie la conformation de l'enzyme (hexokinase) ; c'est le modèle retenu.",
+    "Apoenzyme (inactive) + cofacteur = holoenzyme ; cofacteur = ion métallique (Zn²⁺, Mg²⁺, fer, cuivre) ou coenzyme ; groupement prosthétique lié solidement (hème, FAD) ≠ cosubstrat (NAD⁺).",
+    "Coenzymes issus des vitamines B : B1 thiamine pyrophosphate, B2 FAD et FMN, B3 NAD⁺, B5 coenzyme A, B6 phosphate de pyridoxal, B8 biotine ; carence en B1 → Gayet-Wernicke."
+   ],
+   "cartes": [
+    {
+     "q": "Qu'est-ce que le site actif ?",
+     "r": "La petite poche de l'enzyme où le substrat se fixe et se transforme, formée d'acides aminés rapprochés par le repliement."
+    },
+    {
+     "q": "Site de fixation et site catalytique : quelle différence ?",
+     "r": "Le site de fixation reconnaît et retient le substrat par des liaisons faibles ; le site catalytique réalise la transformation."
+    },
+    {
+     "q": "Pourquoi la chaleur ou un pH extrême suppriment-ils l'activité d'une enzyme ?",
+     "r": "Ils détruisent la structure tertiaire, donc le site actif."
+    },
+    {
+     "q": "Qu'est-ce que la stéréospécificité d'une enzyme ?",
+     "r": "Sa capacité à distinguer deux énantiomères, comme les acides aminés L et D."
+    },
+    {
+     "q": "Clé-serrure ou ajustement induit : quelle différence ?",
+     "r": "Clé-serrure (Fischer) : site rigide, complémentaire du substrat. Ajustement induit (Koshland) : le substrat modifie la forme de l'enzyme, qui se referme sur lui."
+    },
+    {
+     "q": "Quel exemple illustre l'ajustement induit ?",
+     "r": "L'hexokinase, qui se referme comme une mâchoire autour du glucose."
+    },
+    {
+     "q": "Apoenzyme et holoenzyme : définitions ?",
+     "r": "Apoenzyme : partie protéique seule, inactive. Holoenzyme : apoenzyme + cofacteur, active."
+    },
+    {
+     "q": "Groupement prosthétique ou cosubstrat : quelle différence ?",
+     "r": "Le groupement prosthétique reste lié solidement (hème, FAD) ; le cosubstrat (NAD⁺) se détache à chaque réaction."
+    },
+    {
+     "q": "De quelles vitamines dérivent le FAD, le NAD⁺ et le coenzyme A ?",
+     "r": "FAD : B2 ; NAD⁺ : B3 ; coenzyme A : B5."
+    },
+    {
+     "q": "De quelle vitamine dérive le phosphate de pyridoxal, et quelles enzymes l'utilisent ?",
+     "r": "De la vitamine B6 ; les transaminases."
+    },
+    {
+     "q": "De quelle vitamine dérive la thiamine pyrophosphate, et quelle enzyme l'utilise ?",
+     "r": "De la vitamine B1 ; la pyruvate déshydrogénase."
+    },
+    {
+     "q": "Pourquoi donner la vitamine B1 avant le glucose chez un alcoolique dénutri ?",
+     "r": "Le glucose épuiserait la thiamine restante, coenzyme de la pyruvate déshydrogénase : risque d'encéphalopathie de Gayet-Wernicke."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos du site actif et de la spécificité :",
+     "p": [
+      [
+       "Le site actif est une petite région de l'enzyme, souvent une poche ou une fente.",
+       1,
+       ""
+      ],
+      [
+       "Le complexe enzyme-substrat est une liaison définitive.",
+       0,
+       "Il est transitoire : E + S ⇌ ES → E + P."
+      ],
+      [
+       "L'uréase n'hydrolyse que l'urée.",
+       1,
+       ""
+      ],
+      [
+       "Une lipase attaque de nombreux triglycérides.",
+       1,
+       ""
+      ],
+      [
+       "Le modèle clé-serrure explique les changements de forme de l'enzyme.",
+       0,
+       "Il ne les explique pas ; c'est le modèle de l'ajustement induit."
+      ]
+     ]
+    },
+    {
+     "q": "À propos des cofacteurs :",
+     "p": [
+      [
+       "L'holoenzyme est l'association de l'apoenzyme et de son cofacteur.",
+       1,
+       ""
+      ],
+      [
+       "L'hème des cytochromes est un groupement prosthétique.",
+       1,
+       ""
+      ],
+      [
+       "Le Mg²⁺ est associé à l'ATP dans les kinases.",
+       1,
+       ""
+      ],
+      [
+       "Le NAD⁺ reste lié de façon covalente à son enzyme.",
+       0,
+       "C'est un cosubstrat : il se fixe et se détache à chaque réaction, puis est régénéré par une autre réaction."
+      ],
+      [
+       "La biotine est le coenzyme des déshydrogénases.",
+       0,
+       "Celui des carboxylases ; les déshydrogénases utilisent le NAD⁺ (B3) ou le FAD (B2)."
+      ]
+     ]
+    },
+    {
+     "q": "À propos des vitamines et de la carence en thiamine :",
+     "p": [
+      [
+       "La thiamine pyrophosphate dérive de la vitamine B1.",
+       1,
+       ""
+      ],
+      [
+       "Le coenzyme A dérive de la vitamine B5.",
+       1,
+       ""
+      ],
+      [
+       "La pyruvate déshydrogénase a besoin de thiamine pyrophosphate.",
+       1,
+       ""
+      ],
+      [
+       "L'encéphalopathie de Gayet-Wernicke associe confusion, troubles de l'équilibre et des mouvements des yeux.",
+       1,
+       ""
+      ],
+      [
+       "L'organisme fabrique la plupart des coenzymes sans apport alimentaire.",
+       0,
+       "Il ne sait pas fabriquer la plupart d'entre eux : ils dérivent des vitamines."
+      ]
+     ]
+    }
+   ]
   },
   {
    "titre": "La classification internationale",
    "html": "<p>Chaque enzyme reçoit un <strong>numéro EC</strong> (<em>Enzyme Commission</em>) de quatre nombres : classe, sous-classe, sous-sous-classe et numéro d'ordre. Par exemple, l'acétylcholinestérase est EC 3.1.1.7 : une hydrolase (3) qui coupe une liaison ester (3.1). Depuis 2018, on compte <strong>7 classes</strong>, définies par le type de réaction :</p>\n<div class=\"defile\"><table>\n<tr><th>Classe</th><th>Réaction catalysée</th><th>Exemple</th></tr>\n<tr><td><b>1. Oxydoréductases</b></td><td>transferts d'électrons (oxydations, réductions)</td><td>lactate déshydrogénase, catalase</td></tr>\n<tr><td><b>2. Transférases</b></td><td>transfert d'un groupement d'une molécule à une autre</td><td><strong>kinases</strong> (phosphate venu de l'ATP), transaminases</td></tr>\n<tr><td><b>3. Hydrolases</b></td><td>coupure d'une liaison par l'eau</td><td>pepsine, lipase, phosphatases</td></tr>\n<tr><td><b>4. Lyases</b></td><td>coupure ou formation d'une liaison sans eau ni oxydation, souvent avec formation ou disparition d'une double liaison</td><td>anhydrase carbonique, aldolase</td></tr>\n<tr><td><b>5. Isomérases</b></td><td>réarrangement à l'intérieur d'une molécule</td><td>triose phosphate isomérase</td></tr>\n<tr><td><b>6. Ligases</b></td><td>union de deux molécules couplée à l'hydrolyse de l'ATP</td><td>ADN ligase, pyruvate carboxylase</td></tr>\n<tr><td><b>7. Translocases</b></td><td>déplacement d'ions ou de molécules à travers une membrane</td><td>Na<sup>+</sup>/K<sup>+</sup>-ATPase, ATP synthase (autrefois classées parmi les hydrolases)</td></tr>\n</table></div>\n<div class=\"piege\"><b>Pièges de concours</b>Une <strong>kinase</strong> est une transférase, pas une ligase ; une <strong>phosphatase</strong>, qui retire un phosphate grâce à l'eau, est une hydrolase. Les « synthétases » consomment de l'ATP (ligases), les « synthases » non. Les manuels d'avant 2018 ne comptent que 6 classes : les translocases sont la 7<sup>e</sup>.</div>",
-   "cartes": [],
-   "qcm": []
+   "retenir": [
+    "Numéro EC à quatre nombres : classe, sous-classe, sous-sous-classe, numéro d'ordre (acétylcholinestérase : EC 3.1.1.7, une hydrolase qui coupe un ester).",
+    "Sept classes depuis 2018 : oxydoréductases, transférases, hydrolases, lyases, isomérases, ligases, translocases.",
+    "Kinase = transférase (phosphate de l'ATP) ; phosphatase = hydrolase ; anhydrase carbonique et aldolase = lyases ; ADN ligase et pyruvate carboxylase = ligases.",
+    "Synthétases (ligases) consomment de l'ATP, synthases non ; la Na⁺/K⁺-ATPase et l'ATP synthase sont des translocases, autrefois classées parmi les hydrolases."
+   ],
+   "cartes": [
+    {
+     "q": "Que désignent les quatre nombres d'un numéro EC ?",
+     "r": "La classe, la sous-classe, la sous-sous-classe et le numéro d'ordre de l'enzyme."
+    },
+    {
+     "q": "Citez dans l'ordre les 7 classes d'enzymes.",
+     "r": "Oxydoréductases, transférases, hydrolases, lyases, isomérases, ligases, translocases (la septième depuis 2018)."
+    },
+    {
+     "q": "Quel type de réaction catalyse une oxydoréductase ? Exemple ?",
+     "r": "Un transfert d'électrons (oxydation, réduction) ; lactate déshydrogénase, catalase."
+    },
+    {
+     "q": "Quel type de réaction catalyse une lyase ? Exemple ?",
+     "r": "La coupure ou la formation d'une liaison sans eau ni oxydation, souvent avec une double liaison ; anhydrase carbonique, aldolase."
+    },
+    {
+     "q": "Quel type de réaction catalyse une ligase ? Exemple ?",
+     "r": "L'union de deux molécules couplée à l'hydrolyse de l'ATP ; ADN ligase, pyruvate carboxylase."
+    },
+    {
+     "q": "Quel type de réaction catalyse une translocase ? Exemple ?",
+     "r": "Le déplacement d'ions ou de molécules à travers une membrane ; Na⁺/K⁺-ATPase, ATP synthase."
+    },
+    {
+     "q": "Quel exemple d'isomérase connaître ?",
+     "r": "La triose phosphate isomérase (réarrangement à l'intérieur d'une molécule)."
+    },
+    {
+     "q": "Dans quelle classe ranger une kinase ? une phosphatase ?",
+     "r": "Kinase : transférase (2). Phosphatase : hydrolase (3)."
+    },
+    {
+     "q": "Synthétase et synthase : quelle différence ?",
+     "r": "Une synthétase consomme de l'ATP (c'est une ligase) ; une synthase non."
+    },
+    {
+     "q": "Dans quelle classe range-t-on l'acétylcholinestérase ?",
+     "r": "Les hydrolases (EC 3.1.1.7) : elle coupe une liaison ester."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos des classes d'enzymes :",
+     "p": [
+      [
+       "La lactate déshydrogénase est une oxydoréductase.",
+       1,
+       ""
+      ],
+      [
+       "Les transaminases sont des transférases.",
+       1,
+       ""
+      ],
+      [
+       "La pepsine est une lyase.",
+       0,
+       "C'est une hydrolase : elle coupe une liaison par l'eau."
+      ],
+      [
+       "La triose phosphate isomérase appartient à la classe 5.",
+       1,
+       ""
+      ],
+      [
+       "La pyruvate carboxylase est une ligase.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos des numéros EC et des pièges de classification :",
+     "p": [
+      [
+       "Le numéro EC comporte quatre nombres.",
+       1,
+       ""
+      ],
+      [
+       "Le premier nombre du numéro EC indique la classe.",
+       1,
+       ""
+      ],
+      [
+       "Une synthase consomme de l'ATP.",
+       0,
+       "Ce sont les synthétases (ligases) qui en consomment ; les synthases non."
+      ],
+      [
+       "Les manuels antérieurs à 2018 comptent 6 classes.",
+       1,
+       "Les translocases sont la 7e classe."
+      ],
+      [
+       "Une phosphatase est une transférase.",
+       0,
+       "C'est une hydrolase : elle retire le phosphate grâce à l'eau."
+      ]
+     ]
+    }
+   ]
   },
   {
    "titre": "La cinétique michaélienne",
-   "html": "<h3>La vitesse initiale</h3>\n<p>On mesure l'activité d'une enzyme par la vitesse d'apparition du produit. On retient la <strong>vitesse initiale</strong> (v<sub>0</sub>), mesurée au tout début de la réaction : le substrat n'a presque pas été consommé et le produit, encore rare, ne donne pas de réaction inverse. Sur la courbe [P] en fonction du temps, c'est la pente de la partie rectiligne du départ.</p>\n<h3>L'effet de la concentration en substrat</h3>\n<p>À quantité d'enzyme fixée, v<sub>0</sub> augmente avec la concentration en substrat [S], d'abord presque proportionnellement, puis de moins en moins, jusqu'à un plateau : la <strong>vitesse maximale</strong> (V<sub>max</sub>). Tous les sites actifs sont alors occupés : l'enzyme est <strong>saturée</strong>, comme un transporteur membranaire (chapitre de la membrane). La courbe est une <strong>hyperbole</strong>, décrite par l'équation de <strong>Michaelis-Menten</strong> (1913) :</p>\n<p><strong>v<sub>0</sub> = V<sub>max</sub> × [S] / (K<sub>m</sub> + [S])</strong></p>\n<figure><svg viewBox=\"0 0 330 214\" width=\"330\" role=\"img\" aria-label=\"Vitesse initiale en fonction de la concentration en substrat : hyperbole michaélienne et sigmoïde allostérique\"><path d=\"M48 186V12M48 186H318\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><g stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"4 4\" opacity=\".55\" fill=\"none\"><path d=\"M48 50H318\"/><path d=\"M48 118H148\"/><path d=\"M98 118V186\"/><path d=\"M148 118V186\"/></g><path d=\"M48.0 186.0L52.5 174.8L57.0 165.3L61.5 157.1L66.0 150.0L70.5 143.8L75.0 138.3L79.5 133.4L84.0 129.1L88.5 125.1L93.0 121.6L97.5 118.3L102.0 115.4L106.5 112.7L111.0 110.2L115.5 107.9L120.0 105.7L124.5 103.8L129.0 101.9L133.5 100.2L138.0 98.6L142.5 97.1L147.0 95.6L151.5 94.3L156.0 93.0L160.5 91.8L165.0 90.7L169.5 89.7L174.0 88.6L178.5 87.7L183.0 86.8L187.5 85.9L192.0 85.1L196.5 84.3L201.0 83.5L205.5 82.8L210.0 82.1L214.5 81.4L219.0 80.8L223.5 80.2L228.0 79.6L232.5 79.0L237.0 78.5L241.5 77.9L246.0 77.4L250.5 76.9L255.0 76.5L259.5 76.0L264.0 75.6L268.5 75.1L273.0 74.7L277.5 74.3L282.0 73.9L286.5 73.6L291.0 73.2L295.5 72.9L300.0 72.5L304.5 72.2L309.0 71.9L313.5 71.6L318.0 71.2\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.5\"/><path d=\"M48.0 186.0L52.5 186.0L57.0 185.9L61.5 185.7L66.0 185.2L70.5 184.5L75.0 183.4L79.5 181.9L84.0 179.9L88.5 177.5L93.0 174.6L97.5 171.3L102.0 167.5L106.5 163.3L111.0 158.8L115.5 154.0L120.0 149.0L124.5 143.9L129.0 138.8L133.5 133.7L138.0 128.7L142.5 123.8L147.0 119.0L151.5 114.5L156.0 110.2L160.5 106.1L165.0 102.3L169.5 98.7L174.0 95.3L178.5 92.2L183.0 89.3L187.5 86.6L192.0 84.1L196.5 81.8L201.0 79.7L205.5 77.7L210.0 75.9L214.5 74.2L219.0 72.7L223.5 71.2L228.0 69.9L232.5 68.7L237.0 67.5L241.5 66.5L246.0 65.5L250.5 64.6L255.0 63.8L259.5 63.0L264.0 62.3L268.5 61.6L273.0 61.0L277.5 60.4L282.0 59.8L286.5 59.3L291.0 58.9L295.5 58.4L300.0 58.0L304.5 57.6L309.0 57.2L313.5 56.9L318.0 56.6\" fill=\"none\" stroke=\"var(--m3)\" stroke-width=\"2.5\"/><g font-family=\"system-ui,sans-serif\" font-size=\"12\" fill=\"currentColor\"><text x=\"54\" y=\"18\">v<tspan font-size=\"9\" dy=\"3\">0</tspan></text><text x=\"318\" y=\"204\" text-anchor=\"end\">[S]</text><text x=\"44\" y=\"54\" text-anchor=\"end\">V<tspan font-size=\"9\" dy=\"3\">max</tspan></text><text x=\"44\" y=\"116\" text-anchor=\"end\">V<tspan font-size=\"9\" dy=\"3\">max</tspan></text><text x=\"44\" y=\"130\" text-anchor=\"end\">/ 2</text><text x=\"98\" y=\"202\" text-anchor=\"middle\" fill=\"var(--accent)\">K<tspan font-size=\"9\" dy=\"3\">m</tspan></text><text x=\"148\" y=\"202\" text-anchor=\"middle\" fill=\"var(--m3)\">K<tspan font-size=\"9\" dy=\"3\">0,5</tspan></text><text x=\"56\" y=\"72\" fill=\"var(--accent)\">hyperbole</text><text x=\"56\" y=\"86\" fill=\"var(--accent)\">(michaélienne)</text><text x=\"206\" y=\"134\" fill=\"var(--m3)\">sigmoïde</text><text x=\"206\" y=\"148\" fill=\"var(--m3)\">(allostérique)</text></g></svg><figcaption>À V<sub>max</sub>/2, on lit K<sub>m</sub> sur l'axe des abscisses. Une enzyme allostérique donne une courbe en S.</figcaption></figure>\n<div class=\"def\"><b>Définition</b>La <strong>constante de Michaelis</strong> (K<sub>m</sub>) est la concentration en substrat pour laquelle la vitesse initiale vaut la <strong>moitié de V<sub>max</sub></strong>. Elle s'exprime en concentration (mol/L), est propre à un couple enzyme-substrat et ne dépend pas de la quantité d'enzyme. Elle reflète, de façon approchée, l'<strong>affinité</strong> de l'enzyme pour son substrat, en sens inverse : <strong>plus K<sub>m</sub> est petit, plus l'affinité est grande</strong> (il faut peu de substrat pour occuper la moitié des sites).</div>\n<p>V<sub>max</sub>, elle, est proportionnelle à la quantité d'enzyme : doubler l'enzyme double V<sub>max</sub> sans changer K<sub>m</sub>. Rapportée à un seul site actif, elle donne le <strong>nombre de rotations</strong> (k<sub>cat</sub>), nombre de molécules de substrat transformées par seconde par chaque site. Deux cas limites : si [S] est très inférieure à K<sub>m</sub>, v<sub>0</sub> est à peu près proportionnelle à [S] ; si [S] est très supérieure à K<sub>m</sub>, v<sub>0</sub> ≈ V<sub>max</sub>, et ajouter du substrat ne sert plus à rien.</p>\n<div class=\"cle\"><b>Idée et exemple : hexokinase et glucokinase</b>Deux enzymes phosphorylent le glucose qui entre dans les cellules. L'<strong>hexokinase</strong> du muscle et du cerveau a un K<sub>m</sub> très bas (≈ 0,1 mmol/L) : à la glycémie normale (≈ 5 mmol/L), elle est saturée, et ces tissus captent le glucose même quand il se fait rare. La <strong>glucokinase</strong> du foie et des cellules β du pancréas n'est à demi saturée que vers 10 mmol/L : son activité suit les variations de la glycémie, ce qui permet au foie de stocker le glucose après un repas et au pancréas de « mesurer » la glycémie pour libérer l'insuline. Une mutation qui affaiblit la glucokinase donne une forme héréditaire de diabète modéré (MODY 2).</div>\n<h3>La représentation de Lineweaver-Burk</h3>\n<p>Une hyperbole se lit mal : V<sub>max</sub> n'est jamais atteinte sur le graphique. On trace donc les inverses (représentation en « double inverse ») :</p>\n<p><strong>1/v<sub>0</sub> = (K<sub>m</sub>/V<sub>max</sub>) × 1/[S] + 1/V<sub>max</sub></strong></p>\n<p>On obtient une <strong>droite</strong> de pente K<sub>m</sub>/V<sub>max</sub>, qui coupe l'axe des ordonnées en <strong>1/V<sub>max</sub></strong> et l'axe des abscisses en <strong>−1/K<sub>m</sub></strong>. Elle sert à déterminer K<sub>m</sub> et V<sub>max</sub>, et à reconnaître le type d'un inhibiteur (partie 8).</p>",
-   "cartes": [],
-   "qcm": []
+   "html": "<h3>La vitesse initiale</h3>\n<p>On mesure l'activité d'une enzyme par la vitesse d'apparition du produit. On retient la <strong>vitesse initiale</strong> (v<sub>0</sub>), mesurée au tout début de la réaction : le substrat n'a presque pas été consommé et le produit, encore rare, ne donne pas de réaction inverse. Sur la courbe [P] en fonction du temps, c'est la pente de la partie rectiligne du départ.</p>\n<h3>L'effet de la concentration en substrat</h3>\n<p>À quantité d'enzyme fixée, v<sub>0</sub> augmente avec la concentration en substrat [S], d'abord presque proportionnellement, puis de moins en moins, jusqu'à un plateau : la <strong>vitesse maximale</strong> (V<sub>max</sub>). Tous les sites actifs sont alors occupés : l'enzyme est <strong>saturée</strong>, comme un transporteur membranaire (chapitre de la membrane). La courbe est une <strong>hyperbole</strong>, décrite par l'équation de <strong>Michaelis-Menten</strong> (1913) :</p>\n<p><strong>v<sub>0</sub> = V<sub>max</sub> × [S] / (K<sub>m</sub> + [S])</strong></p>\n<figure><svg viewBox=\"0 0 330 214\" width=\"330\" role=\"img\" aria-label=\"Vitesse initiale en fonction de la concentration en substrat : hyperbole michaélienne et sigmoïde allostérique\"><path d=\"M48 186V12M48 186H318\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><g stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"4 4\" opacity=\".55\" fill=\"none\"><path d=\"M48 50H318\"/><path d=\"M48 118H148\"/><path d=\"M98 118V186\"/><path d=\"M148 118V186\"/></g><path d=\"M48.0 186.0L52.5 174.8L57.0 165.3L61.5 157.1L66.0 150.0L70.5 143.8L75.0 138.3L79.5 133.4L84.0 129.1L88.5 125.1L93.0 121.6L97.5 118.3L102.0 115.4L106.5 112.7L111.0 110.2L115.5 107.9L120.0 105.7L124.5 103.8L129.0 101.9L133.5 100.2L138.0 98.6L142.5 97.1L147.0 95.6L151.5 94.3L156.0 93.0L160.5 91.8L165.0 90.7L169.5 89.7L174.0 88.6L178.5 87.7L183.0 86.8L187.5 85.9L192.0 85.1L196.5 84.3L201.0 83.5L205.5 82.8L210.0 82.1L214.5 81.4L219.0 80.8L223.5 80.2L228.0 79.6L232.5 79.0L237.0 78.5L241.5 77.9L246.0 77.4L250.5 76.9L255.0 76.5L259.5 76.0L264.0 75.6L268.5 75.1L273.0 74.7L277.5 74.3L282.0 73.9L286.5 73.6L291.0 73.2L295.5 72.9L300.0 72.5L304.5 72.2L309.0 71.9L313.5 71.6L318.0 71.2\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.5\"/><path d=\"M48.0 186.0L52.5 186.0L57.0 185.9L61.5 185.7L66.0 185.2L70.5 184.5L75.0 183.4L79.5 181.9L84.0 179.9L88.5 177.5L93.0 174.6L97.5 171.3L102.0 167.5L106.5 163.3L111.0 158.8L115.5 154.0L120.0 149.0L124.5 143.9L129.0 138.8L133.5 133.7L138.0 128.7L142.5 123.8L147.0 119.0L151.5 114.5L156.0 110.2L160.5 106.1L165.0 102.3L169.5 98.7L174.0 95.3L178.5 92.2L183.0 89.3L187.5 86.6L192.0 84.1L196.5 81.8L201.0 79.7L205.5 77.7L210.0 75.9L214.5 74.2L219.0 72.7L223.5 71.2L228.0 69.9L232.5 68.7L237.0 67.5L241.5 66.5L246.0 65.5L250.5 64.6L255.0 63.8L259.5 63.0L264.0 62.3L268.5 61.6L273.0 61.0L277.5 60.4L282.0 59.8L286.5 59.3L291.0 58.9L295.5 58.4L300.0 58.0L304.5 57.6L309.0 57.2L313.5 56.9L318.0 56.6\" fill=\"none\" stroke=\"var(--m3)\" stroke-width=\"2.5\"/><g font-family=\"system-ui,sans-serif\" font-size=\"12\" fill=\"currentColor\"><text x=\"54\" y=\"18\">v<tspan font-size=\"9\" dy=\"3\">0</tspan></text><text x=\"318\" y=\"204\" text-anchor=\"end\">[S]</text><text x=\"44\" y=\"54\" text-anchor=\"end\">V<tspan font-size=\"9\" dy=\"3\">max</tspan></text><text x=\"44\" y=\"116\" text-anchor=\"end\">V<tspan font-size=\"9\" dy=\"3\">max</tspan></text><text x=\"44\" y=\"130\" text-anchor=\"end\">/ 2</text><text x=\"98\" y=\"202\" text-anchor=\"middle\" fill=\"var(--accent)\">K<tspan font-size=\"9\" dy=\"3\">m</tspan></text><text x=\"148\" y=\"202\" text-anchor=\"middle\" fill=\"var(--m3)\">K<tspan font-size=\"9\" dy=\"3\">0,5</tspan></text><text x=\"56\" y=\"72\" fill=\"var(--accent)\">hyperbole</text><text x=\"56\" y=\"86\" fill=\"var(--accent)\">(michaélienne)</text><text x=\"206\" y=\"134\" fill=\"var(--m3)\">sigmoïde</text><text x=\"206\" y=\"148\" fill=\"var(--m3)\">(allostérique)</text></g></svg><figcaption>À V<sub>max</sub>/2, on lit K<sub>m</sub> sur l'axe des abscisses. Une enzyme allostérique donne une courbe en S.</figcaption></figure>\n<div class=\"def\"><b>Définition</b>La <strong>constante de Michaelis</strong> (K<sub>m</sub>) est la concentration en substrat pour laquelle la vitesse initiale vaut la <strong>moitié de V<sub>max</sub></strong>. Elle s'exprime en concentration (mol/L), est propre à un couple enzyme-substrat et ne dépend pas de la quantité d'enzyme. Elle reflète, de façon approchée, l'<strong>affinité</strong> de l'enzyme pour son substrat, en sens inverse : <strong>plus K<sub>m</sub> est petit, plus l'affinité est grande</strong> (il faut peu de substrat pour occuper la moitié des sites).</div>\n<p>V<sub>max</sub>, elle, est proportionnelle à la quantité d'enzyme : doubler l'enzyme double V<sub>max</sub> sans changer K<sub>m</sub>. Rapportée à un seul site actif, elle donne le <strong>nombre de rotations</strong> (k<sub>cat</sub>), nombre de molécules de substrat transformées par seconde par chaque site. Deux cas limites : si [S] est très inférieure à K<sub>m</sub>, v<sub>0</sub> est à peu près proportionnelle à [S] ; si [S] est très supérieure à K<sub>m</sub>, v<sub>0</sub> ≈ V<sub>max</sub>, et ajouter du substrat ne sert plus à rien.</p>\n<div class=\"cle\"><b>Idée et exemple : hexokinase et glucokinase</b>Deux enzymes phosphorylent le glucose qui entre dans les cellules. L'<strong>hexokinase</strong> du muscle et du cerveau a un K<sub>m</sub> très bas (≈ 0,1 mmol/L) : à la glycémie normale (≈ 5 mmol/L), elle est saturée, et ces tissus captent le glucose même quand il se fait rare. La <strong>glucokinase</strong> du foie et des cellules β du pancréas n'est à demi saturée que vers 10 mmol/L : son activité suit les variations de la glycémie, ce qui permet au foie de stocker le glucose après un repas et au pancréas de « mesurer » la glycémie pour libérer l'insuline. Une mutation qui affaiblit la glucokinase donne une forme héréditaire de diabète modéré (MODY 2).</div>\n<h3>La représentation de Lineweaver-Burk</h3>\n<p>Une hyperbole se lit mal : V<sub>max</sub> n'est jamais atteinte sur le graphique. On trace donc les inverses (représentation en « double inverse ») :</p>\n<p><strong>1/v<sub>0</sub> = (K<sub>m</sub>/V<sub>max</sub>) × 1/[S] + 1/V<sub>max</sub></strong></p>\n<p>On obtient une <strong>droite</strong> de pente K<sub>m</sub>/V<sub>max</sub>, qui coupe l'axe des ordonnées en <strong>1/V<sub>max</sub></strong> et l'axe des abscisses en <strong>−1/K<sub>m</sub></strong>. Elle sert à déterminer K<sub>m</sub> et V<sub>max</sub>, et à reconnaître le type d'un inhibiteur (voir « Les inhibitions »).</p>",
+   "retenir": [
+    "On mesure la vitesse initiale v₀, pente du départ de la courbe [P] = f(t), quand le substrat est à peine consommé et le produit encore rare.",
+    "v₀ = Vmax × [S] / (Km + [S]) : hyperbole ; à saturation, tous les sites actifs sont occupés et v₀ = Vmax.",
+    "Km = [S] qui donne Vmax/2 (en mol/L), propre au couple enzyme-substrat ; plus il est petit, plus l'affinité est grande ; Vmax est proportionnelle à la quantité d'enzyme (kcat par site).",
+    "Hexokinase (Km ≈ 0,1 mmol/L) saturée à la glycémie normale ; glucokinase du foie et du pancréas (demi-saturation vers 10 mmol/L) qui suit la glycémie ; MODY 2.",
+    "Lineweaver-Burk : 1/v₀ = (Km/Vmax) × 1/[S] + 1/Vmax ; droite qui coupe les ordonnées en 1/Vmax et les abscisses en −1/Km."
+   ],
+   "cartes": [
+    {
+     "q": "Pourquoi mesure-t-on la vitesse initiale v₀ ?",
+     "r": "Au début, le substrat est à peine consommé et le produit trop rare pour une réaction inverse."
+    },
+    {
+     "q": "Comment évolue v₀ quand [S] augmente, à quantité d'enzyme fixée ?",
+     "r": "Elle augmente d'abord presque proportionnellement, puis de moins en moins, jusqu'au plateau Vmax : la courbe est une hyperbole."
+    },
+    {
+     "q": "Qu'est-ce que la vitesse maximale (Vmax) ?",
+     "r": "La vitesse atteinte quand l'enzyme est saturée : tous les sites actifs sont occupés."
+    },
+    {
+     "q": "Écrivez l'équation de Michaelis-Menten.",
+     "r": "v₀ = Vmax × [S] / (Km + [S])."
+    },
+    {
+     "q": "Que représente le Km, et comment varie-t-il avec l'affinité ?",
+     "r": "La concentration en substrat donnant v₀ = Vmax/2 ; plus il est petit, plus l'affinité est grande."
+    },
+    {
+     "q": "Que se passe-t-il si l'on double la quantité d'enzyme ?",
+     "r": "Vmax double ; Km ne change pas."
+    },
+    {
+     "q": "Qu'est-ce que le nombre de rotations (kcat) ?",
+     "r": "Le nombre de molécules de substrat transformées par seconde par chaque site actif."
+    },
+    {
+     "q": "Que vaut v₀ quand [S] est très inférieure au Km ? très supérieure ?",
+     "r": "Très inférieure : v₀ à peu près proportionnelle à [S]. Très supérieure : v₀ ≈ Vmax."
+    },
+    {
+     "q": "Pourquoi la glucokinase hépatique suit-elle la glycémie, et pas l'hexokinase musculaire ?",
+     "r": "La glucokinase est à demi saturée vers 10 mmol/L, donc pas saturée à 5 mmol/L ; l'hexokinase (Km ≈ 0,1 mmol/L) l'est déjà."
+    },
+    {
+     "q": "Qu'est-ce que le diabète MODY 2 ?",
+     "r": "Une forme héréditaire de diabète modéré, due à une mutation qui affaiblit la glucokinase."
+    },
+    {
+     "q": "Pourquoi utilise-t-on la représentation de Lineweaver-Burk ?",
+     "r": "Une hyperbole se lit mal (Vmax n'est jamais atteinte) ; en traçant les inverses, on obtient une droite qui donne Km et Vmax."
+    },
+    {
+     "q": "Où la droite de Lineweaver-Burk coupe-t-elle les axes ?",
+     "r": "Ordonnée : 1/Vmax ; abscisse : −1/Km ; pente : Km/Vmax."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos de la vitesse initiale et de la saturation :",
+     "p": [
+      [
+       "La vitesse initiale est la pente de la partie rectiligne du départ de la courbe [P] = f(t).",
+       1,
+       ""
+      ],
+      [
+       "Quand l'enzyme est saturée, ajouter du substrat augmente encore nettement v₀.",
+       0,
+       "v₀ ≈ Vmax : ajouter du substrat ne sert plus à rien."
+      ],
+      [
+       "Pour [S] très inférieure au Km, v₀ est à peu près proportionnelle à [S].",
+       1,
+       ""
+      ],
+      [
+       "La courbe v₀ = f([S]) d'une enzyme michaélienne est une droite.",
+       0,
+       "C'est une hyperbole."
+      ],
+      [
+       "Le kcat est le nombre de molécules de substrat transformées par seconde par chaque site actif.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "Une enzyme a un Km de 2 mmol/L pour son substrat :",
+     "p": [
+      [
+       "Pour [S] = 2 mmol/L, v₀ = Vmax/2.",
+       1,
+       ""
+      ],
+      [
+       "Si l'on double la quantité d'enzyme, son Km passe à 4 mmol/L.",
+       0,
+       "Km ne dépend pas de la quantité d'enzyme ; c'est Vmax qui double."
+      ],
+      [
+       "Une enzyme de Km 0,1 mmol/L pour le même substrat aurait une plus grande affinité pour lui.",
+       1,
+       "Plus Km est petit, plus l'affinité est grande."
+      ],
+      [
+       "Ce Km s'exprime en unité de concentration (mol/L).",
+       1,
+       ""
+      ],
+      [
+       "Si l'on double la quantité d'enzyme, Vmax double.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos de l'hexokinase, de la glucokinase et de Lineweaver-Burk :",
+     "p": [
+      [
+       "À la glycémie normale, l'hexokinase du muscle est saturée.",
+       1,
+       ""
+      ],
+      [
+       "La glucokinase se trouve dans le foie et dans les cellules β du pancréas.",
+       1,
+       ""
+      ],
+      [
+       "L'activité de la glucokinase reste la même quelle que soit la glycémie.",
+       0,
+       "Elle suit les variations de la glycémie : demi-saturation vers 10 mmol/L."
+      ],
+      [
+       "La pente de la droite de Lineweaver-Burk vaut Km/Vmax.",
+       1,
+       ""
+      ],
+      [
+       "La droite de Lineweaver-Burk coupe l'axe des ordonnées en −1/Km.",
+       0,
+       "Elle coupe l'axe des ordonnées en 1/Vmax et l'axe des abscisses en −1/Km."
+      ]
+     ]
+    }
+   ]
   },
   {
-   "titre": "Température et pH",
-   "html": "<ul>\n<li><strong>Température</strong> : la vitesse augmente d'abord avec la température (les molécules se rencontrent plus souvent), jusqu'à un <strong>optimum</strong> voisin de 37 à 40 °C pour la plupart des enzymes humaines. Au-delà, l'enzyme se <strong>dénature</strong> et l'activité chute brutalement, souvent de façon irréversible. Le froid ralentit les enzymes sans les détruire : c'est pourquoi on conserve les organes à greffer vers 4 °C.</li>\n<li><strong>pH</strong> : chaque enzyme a un <strong>pH optimal</strong>. Le pH modifie la charge des acides aminés du site actif et du substrat (chapitre des acides aminés) ; loin de l'optimum, l'activité s'effondre, voire l'enzyme se dénature.</li>\n</ul>\n<div class=\"cle\"><b>Idée et exemple : pepsine et trypsine</b>Deux protéases digestives, deux milieux. La <strong>pepsine</strong>, sécrétée dans l'estomac, a un pH optimal d'environ <strong>2</strong>, adapté au suc gastrique très acide. La <strong>trypsine</strong>, d'origine pancréatique, agit dans l'intestin grêle à un pH optimal d'environ <strong>8</strong>, une fois l'acidité neutralisée par les bicarbonates. Toutes deux sont sécrétées sous forme inactive (<strong>pepsinogène</strong>, <strong>trypsinogène</strong> : des <strong>zymogènes</strong>), activée seulement dans la lumière digestive, si bien que la cellule qui les fabrique ne se digère pas elle-même. Si la trypsine s'active trop tôt, dans le pancréas, l'organe s'autodigère : c'est la <strong>pancréatite aiguë</strong>.</div>",
-   "cartes": [],
-   "qcm": []
+   "titre": "Température, pH et inhibitions",
+   "html": "<h3>Température et pH</h3>\n<ul>\n<li><strong>Température</strong> : la vitesse augmente d'abord avec la température (les molécules se rencontrent plus souvent), jusqu'à un <strong>optimum</strong> voisin de 37 à 40 °C pour la plupart des enzymes humaines. Au-delà, l'enzyme se <strong>dénature</strong> et l'activité chute brutalement, souvent de façon irréversible. Le froid ralentit les enzymes sans les détruire : c'est pourquoi on conserve les organes à greffer vers 4 °C.</li>\n<li><strong>pH</strong> : chaque enzyme a un <strong>pH optimal</strong>. Le pH modifie la charge des acides aminés du site actif et du substrat (chapitre des acides aminés) ; loin de l'optimum, l'activité s'effondre, voire l'enzyme se dénature.</li>\n</ul>\n<div class=\"cle\"><b>Idée et exemple : pepsine et trypsine</b>Deux protéases digestives, deux milieux. La <strong>pepsine</strong>, sécrétée dans l'estomac, a un pH optimal d'environ <strong>2</strong>, adapté au suc gastrique très acide. La <strong>trypsine</strong>, d'origine pancréatique, agit dans l'intestin grêle à un pH optimal d'environ <strong>8</strong>, une fois l'acidité neutralisée par les bicarbonates. Toutes deux sont sécrétées sous forme inactive (<strong>pepsinogène</strong>, <strong>trypsinogène</strong> : des <strong>zymogènes</strong>), activée seulement dans la lumière digestive, si bien que la cellule qui les fabrique ne se digère pas elle-même. Si la trypsine s'active trop tôt, dans le pancréas, l'organe s'autodigère : c'est la <strong>pancréatite aiguë</strong>.</div>\n<h3>Les inhibitions</h3>\n<p>Un <strong>inhibiteur</strong> diminue l'activité d'une enzyme. Il est <strong>réversible</strong> s'il se fixe par des liaisons faibles et peut se détacher, <strong>irréversible</strong> s'il se lie de façon covalente et inactive l'enzyme définitivement.</p>\n<h3>Les trois inhibitions réversibles</h3>\n<ul>\n<li><strong>Compétitive</strong> : l'inhibiteur ressemble au substrat et se fixe sur le <strong>site actif</strong> de l'enzyme libre. Substrat et inhibiteur sont en compétition : un <strong>excès de substrat lève l'inhibition</strong>. Il faut plus de substrat pour atteindre la moitié de V<sub>max</sub> : le K<sub>m</sub> apparent <strong>augmente</strong>, V<sub>max</sub> est <strong>inchangée</strong>.</li>\n<li><strong>Non compétitive</strong> : l'inhibiteur se fixe sur un <strong>autre site</strong>, aussi bien sur l'enzyme libre que sur le complexe ES, et met une partie des enzymes hors service. Ajouter du substrat n'y change rien : V<sub>max</sub> <strong>diminue</strong>, K<sub>m</sub> est <strong>inchangé</strong>.</li>\n<li><strong>Incompétitive</strong> : l'inhibiteur se fixe <strong>seulement sur le complexe ES</strong>. Il diminue V<sub>max</sub> et K<sub>m</sub> <strong>dans la même proportion</strong>.</li>\n</ul>\n<div class=\"defile\"><table>\n<tr><th>Inhibition</th><th>Se fixe sur</th><th>K<sub>m</sub> apparent</th><th>V<sub>max</sub> apparente</th><th>Lineweaver-Burk</th><th>Exemple</th></tr>\n<tr><td><b>Compétitive</b></td><td>E (site actif)</td><td>↑</td><td>=</td><td>droites sécantes sur l'axe des ordonnées</td><td><strong>statines</strong> sur l'HMG-CoA réductase</td></tr>\n<tr><td><b>Non compétitive</b></td><td>E et ES (autre site)</td><td>=</td><td>↓</td><td>droites sécantes sur l'axe des abscisses</td><td>névirapine (anti-VIH) sur la transcriptase inverse</td></tr>\n<tr><td><b>Incompétitive</b></td><td>ES seulement</td><td>↓</td><td>↓</td><td>droites parallèles</td><td>lithium sur l'inositol monophosphatase</td></tr>\n</table></div>\n<figure><svg viewBox=\"0 0 330 232\" width=\"330\" role=\"img\" aria-label=\"Représentation de Lineweaver-Burk sans inhibiteur et avec les trois types d'inhibiteurs réversibles\"><path d=\"M110 176V10M14 170H322\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M52.0 174.0L300.0 50.0\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\"/><path d=\"M76.0 173.3L252.0 26.6\" stroke=\"var(--m4)\" stroke-width=\"2.2\" fill=\"none\"/><path d=\"M56.0 174.4L190.0 27.0\" stroke=\"var(--m3)\" stroke-width=\"2.2\" fill=\"none\"/><path d=\"M16.0 172.0L300.0 30.0\" stroke=\"var(--m2)\" stroke-width=\"2.2\" stroke-dasharray=\"6 4\" fill=\"none\"/><g fill=\"currentColor\"><circle cx=\"110\" cy=\"145\" r=\"3\"/><circle cx=\"60\" cy=\"170\" r=\"3\"/></g><g font-family=\"system-ui,sans-serif\" font-size=\"12\" fill=\"currentColor\"><text x=\"116\" y=\"18\">1/v<tspan font-size=\"9\" dy=\"3\">0</tspan></text><text x=\"322\" y=\"188\" text-anchor=\"end\">1/[S]</text><text x=\"116\" y=\"160\">1/V<tspan font-size=\"9\" dy=\"3\">max</tspan></text><text x=\"56\" y=\"190\" text-anchor=\"middle\">−1/K<tspan font-size=\"9\" dy=\"3\">m</tspan></text></g><g font-family=\"system-ui,sans-serif\" font-size=\"11\"><path d=\"M14 202H34\" stroke=\"currentColor\" stroke-width=\"2.2\"/><text x=\"40\" y=\"206\" fill=\"currentColor\">sans inhibiteur</text><path d=\"M172 202H192\" stroke=\"var(--m4)\" stroke-width=\"2.2\"/><text x=\"198\" y=\"206\" fill=\"var(--m4)\">compétitive</text><path d=\"M14 222H34\" stroke=\"var(--m3)\" stroke-width=\"2.2\"/><text x=\"40\" y=\"226\" fill=\"var(--m3)\">non compétitive</text><path d=\"M172 222H192\" stroke=\"var(--m2)\" stroke-width=\"2.2\" stroke-dasharray=\"6 4\"/><text x=\"198\" y=\"226\" fill=\"var(--m2)\">incompétitive</text></g></svg><figcaption>Compétitive : même ordonnée à l'origine (V<sub>max</sub> inchangée). Non compétitive : même abscisse (K<sub>m</sub> inchangé). Incompétitive : droite parallèle.</figcaption></figure>\n<div class=\"cle\"><b>Idée et exemple : les statines</b>L'<strong>HMG-CoA réductase</strong> catalyse l'étape limitante de la synthèse du cholestérol dans le foie. Les statines (atorvastatine, rosuvastatine) portent une partie qui ressemble à son substrat et occupent son site actif : ce sont des inhibiteurs <strong>compétitifs</strong>. Le foie, qui fabrique moins de cholestérol, capte alors davantage de cholestérol LDL dans le sang. Autre exemple compétitif : dans l'intoxication au méthanol ou à l'éthylène glycol (antigel), le <strong>fomépizole</strong> occupe l'alcool déshydrogénase et empêche la formation des dérivés toxiques.</div>\n<h3>Les inhibitions irréversibles</h3>\n<p>L'inhibiteur se lie de façon <strong>covalente</strong>, souvent à un acide aminé du site actif. L'activité ne revient que lorsque la cellule a fabriqué de <strong>nouvelles molécules d'enzyme</strong>.</p>\n<div class=\"cle\"><b>Idée et exemple : l'aspirine</b>L'aspirine (acide acétylsalicylique) <strong>acétyle</strong> une sérine de la <strong>cyclo-oxygénase</strong> (COX), de façon irréversible. Dans les plaquettes, la COX ne fabrique plus de thromboxane A<sub>2</sub>, qui favorise l'agrégation. Or les plaquettes n'ont <strong>pas de noyau</strong> : elles ne peuvent pas refaire l'enzyme. L'effet antiagrégant dure donc toute leur vie, <strong>7 à 10 jours</strong>, bien après l'élimination de l'aspirine. L'ibuprofène, lui, inhibe la COX de façon réversible et compétitive. Autres inhibiteurs irréversibles : la pénicilline, qui bloque les enzymes de construction de la paroi bactérienne, et les organophosphorés (insecticides, gaz sarin), qui bloquent l'acétylcholinestérase.</div>\n<div class=\"piege\"><b>Pièges de concours</b>Non compétitive n'est pas incompétitive : la première ne change pas K<sub>m</sub>, la seconde le diminue. Une inhibition compétitive ne change pas V<sub>max</sub> : avec assez de substrat, on l'atteint toujours. Une inhibition irréversible ne se lève ni par un excès de substrat ni par dilution.</div>",
+   "retenir": [
+    "Optimum de température vers 37 à 40 °C pour les enzymes humaines ; au-delà, dénaturation, souvent irréversible ; le froid ralentit sans détruire (greffons conservés vers 4 °C).",
+    "Chaque enzyme a un pH optimal : pepsine ≈ 2 (estomac), trypsine ≈ 8 (intestin) ; sécrétées sous forme de zymogènes ; trypsine activée trop tôt = pancréatite aiguë.",
+    "Compétitive : site actif de E, Km ↑, Vmax = (levée par excès de substrat ; statines, fomépizole). Non compétitive : E et ES, Km =, Vmax ↓. Incompétitive : ES seul, Km et Vmax ↓.",
+    "Lineweaver-Burk : droites sécantes sur l'axe des ordonnées (compétitive), sur l'axe des abscisses (non compétitive), parallèles (incompétitive).",
+    "Irréversible : liaison covalente, activité rendue seulement par de nouvelles enzymes ; aspirine (acétyle la COX, effet de 7 à 10 jours sur les plaquettes sans noyau), pénicilline, organophosphorés."
+   ],
+   "cartes": [
+    {
+     "q": "Que se passe-t-il au-delà de la température optimale d'une enzyme ?",
+     "r": "Elle se dénature : l'activité chute brutalement, souvent de façon irréversible (le froid, lui, ralentit sans détruire)."
+    },
+    {
+     "q": "Pepsine et trypsine : pH optimal et lieu d'action ?",
+     "r": "Pepsine : pH ≈ 2, estomac. Trypsine : pH ≈ 8, intestin grêle."
+    },
+    {
+     "q": "Qu'est-ce qu'un zymogène ?",
+     "r": "La forme inactive d'une enzyme (pepsinogène, trypsinogène), activée seulement dans la lumière digestive : la cellule qui la fabrique ne se digère pas."
+    },
+    {
+     "q": "Quel est le mécanisme de la pancréatite aiguë ?",
+     "r": "La trypsine s'active trop tôt, dans le pancréas : l'organe s'autodigère."
+    },
+    {
+     "q": "Inhibiteur réversible et irréversible : quelle différence ?",
+     "r": "Le réversible se fixe par des liaisons faibles et peut se détacher ; l'irréversible se lie de façon covalente et inactive l'enzyme définitivement."
+    },
+    {
+     "q": "Pourquoi un excès de substrat lève-t-il une inhibition compétitive ?",
+     "r": "Substrat et inhibiteur se disputent le même site actif."
+    },
+    {
+     "q": "Effets des inhibiteurs compétitif, non compétitif et incompétitif sur Km et Vmax ?",
+     "r": "Compétitif : Km ↑, Vmax =. Non compétitif : Km =, Vmax ↓. Incompétitif : Km ↓ et Vmax ↓."
+    },
+    {
+     "q": "À quoi ressemblent les droites de Lineweaver-Burk dans une inhibition incompétitive ?",
+     "r": "À des droites parallèles."
+    },
+    {
+     "q": "Comment les statines font-elles baisser le cholestérol LDL ?",
+     "r": "Elles inhibent de façon compétitive l'HMG-CoA réductase : le foie fabrique moins de cholestérol et capte plus de LDL."
+    },
+    {
+     "q": "Comment agit le fomépizole dans l'intoxication au méthanol ou à l'éthylène glycol ?",
+     "r": "Il occupe de façon compétitive l'alcool déshydrogénase et empêche la formation des dérivés toxiques."
+    },
+    {
+     "q": "Pourquoi l'effet antiagrégant de l'aspirine dure-t-il 7 à 10 jours ?",
+     "r": "Elle acétyle la cyclo-oxygénase de façon irréversible, et les plaquettes, sans noyau, ne peuvent pas refaire l'enzyme."
+    },
+    {
+     "q": "L'ibuprofène inhibe-t-il la cyclo-oxygénase comme l'aspirine ?",
+     "r": "Non : l'ibuprofène l'inhibe de façon réversible et compétitive ; l'aspirine, de façon irréversible."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos de l'effet de la température et du pH :",
+     "p": [
+      [
+       "La plupart des enzymes humaines ont un optimum de température voisin de 37 à 40 °C.",
+       1,
+       ""
+      ],
+      [
+       "Au-delà de l'optimum, l'activité continue d'augmenter avec la température.",
+       0,
+       "L'enzyme se dénature : l'activité chute brutalement, souvent de façon irréversible."
+      ],
+      [
+       "La trypsine a un pH optimal d'environ 2.",
+       0,
+       "Environ 8 ; c'est la pepsine qui agit vers pH 2."
+      ],
+      [
+       "Le pH modifie la charge des acides aminés du site actif.",
+       1,
+       ""
+      ],
+      [
+       "Le pepsinogène est la forme active de la pepsine.",
+       0,
+       "C'est sa forme inactive (zymogène), activée dans la lumière de l'estomac."
+      ]
+     ]
+    },
+    {
+     "q": "Un inhibiteur augmente le Km apparent d'une enzyme sans modifier sa Vmax :",
+     "p": [
+      [
+       "Il s'agit d'une inhibition compétitive.",
+       1,
+       ""
+      ],
+      [
+       "L'inhibiteur se fixe sur le site actif de l'enzyme libre.",
+       1,
+       ""
+      ],
+      [
+       "Un excès de substrat lève l'inhibition.",
+       1,
+       ""
+      ],
+      [
+       "En Lineweaver-Burk, les droites avec et sans inhibiteur se coupent sur l'axe des abscisses.",
+       0,
+       "Elles se coupent sur l'axe des ordonnées (même 1/Vmax)."
+      ],
+      [
+       "Les statines inhibent l'HMG-CoA réductase de cette façon.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos des inhibitions non compétitive, incompétitive et irréversible :",
+     "p": [
+      [
+       "Un inhibiteur non compétitif se fixe aussi bien sur l'enzyme libre que sur le complexe ES.",
+       1,
+       ""
+      ],
+      [
+       "Un inhibiteur incompétitif diminue Km et Vmax dans la même proportion.",
+       1,
+       ""
+      ],
+      [
+       "La névirapine inhibe la transcriptase inverse du VIH de façon non compétitive.",
+       1,
+       ""
+      ],
+      [
+       "Une inhibition irréversible est levée par dilution.",
+       0,
+       "Ni la dilution ni un excès de substrat ne la lèvent : il faut de nouvelles molécules d'enzyme."
+      ],
+      [
+       "Les organophosphorés inhibent l'acétylcholinestérase de façon réversible.",
+       0,
+       "De façon irréversible."
+      ]
+     ]
+    }
+   ]
   },
   {
-   "titre": "Les inhibitions",
-   "html": "<p>Un <strong>inhibiteur</strong> diminue l'activité d'une enzyme. Il est <strong>réversible</strong> s'il se fixe par des liaisons faibles et peut se détacher, <strong>irréversible</strong> s'il se lie de façon covalente et inactive l'enzyme définitivement.</p>\n<h3>Les trois inhibitions réversibles</h3>\n<ul>\n<li><strong>Compétitive</strong> : l'inhibiteur ressemble au substrat et se fixe sur le <strong>site actif</strong> de l'enzyme libre. Substrat et inhibiteur sont en compétition : un <strong>excès de substrat lève l'inhibition</strong>. Il faut plus de substrat pour atteindre la moitié de V<sub>max</sub> : le K<sub>m</sub> apparent <strong>augmente</strong>, V<sub>max</sub> est <strong>inchangée</strong>.</li>\n<li><strong>Non compétitive</strong> : l'inhibiteur se fixe sur un <strong>autre site</strong>, aussi bien sur l'enzyme libre que sur le complexe ES, et met une partie des enzymes hors service. Ajouter du substrat n'y change rien : V<sub>max</sub> <strong>diminue</strong>, K<sub>m</sub> est <strong>inchangé</strong>.</li>\n<li><strong>Incompétitive</strong> : l'inhibiteur se fixe <strong>seulement sur le complexe ES</strong>. Il diminue V<sub>max</sub> et K<sub>m</sub> <strong>dans la même proportion</strong>.</li>\n</ul>\n<div class=\"defile\"><table>\n<tr><th>Inhibition</th><th>Se fixe sur</th><th>K<sub>m</sub> apparent</th><th>V<sub>max</sub> apparente</th><th>Lineweaver-Burk</th><th>Exemple</th></tr>\n<tr><td><b>Compétitive</b></td><td>E (site actif)</td><td>↑</td><td>=</td><td>droites sécantes sur l'axe des ordonnées</td><td><strong>statines</strong> sur l'HMG-CoA réductase</td></tr>\n<tr><td><b>Non compétitive</b></td><td>E et ES (autre site)</td><td>=</td><td>↓</td><td>droites sécantes sur l'axe des abscisses</td><td>névirapine (anti-VIH) sur la transcriptase inverse</td></tr>\n<tr><td><b>Incompétitive</b></td><td>ES seulement</td><td>↓</td><td>↓</td><td>droites parallèles</td><td>lithium sur l'inositol monophosphatase</td></tr>\n</table></div>\n<figure><svg viewBox=\"0 0 330 232\" width=\"330\" role=\"img\" aria-label=\"Représentation de Lineweaver-Burk sans inhibiteur et avec les trois types d'inhibiteurs réversibles\"><path d=\"M110 176V10M14 170H322\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M52.0 174.0L300.0 50.0\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\"/><path d=\"M76.0 173.3L252.0 26.6\" stroke=\"var(--m4)\" stroke-width=\"2.2\" fill=\"none\"/><path d=\"M56.0 174.4L190.0 27.0\" stroke=\"var(--m3)\" stroke-width=\"2.2\" fill=\"none\"/><path d=\"M16.0 172.0L300.0 30.0\" stroke=\"var(--m2)\" stroke-width=\"2.2\" stroke-dasharray=\"6 4\" fill=\"none\"/><g fill=\"currentColor\"><circle cx=\"110\" cy=\"145\" r=\"3\"/><circle cx=\"60\" cy=\"170\" r=\"3\"/></g><g font-family=\"system-ui,sans-serif\" font-size=\"12\" fill=\"currentColor\"><text x=\"116\" y=\"18\">1/v<tspan font-size=\"9\" dy=\"3\">0</tspan></text><text x=\"322\" y=\"188\" text-anchor=\"end\">1/[S]</text><text x=\"116\" y=\"160\">1/V<tspan font-size=\"9\" dy=\"3\">max</tspan></text><text x=\"56\" y=\"190\" text-anchor=\"middle\">−1/K<tspan font-size=\"9\" dy=\"3\">m</tspan></text></g><g font-family=\"system-ui,sans-serif\" font-size=\"11\"><path d=\"M14 202H34\" stroke=\"currentColor\" stroke-width=\"2.2\"/><text x=\"40\" y=\"206\" fill=\"currentColor\">sans inhibiteur</text><path d=\"M172 202H192\" stroke=\"var(--m4)\" stroke-width=\"2.2\"/><text x=\"198\" y=\"206\" fill=\"var(--m4)\">compétitive</text><path d=\"M14 222H34\" stroke=\"var(--m3)\" stroke-width=\"2.2\"/><text x=\"40\" y=\"226\" fill=\"var(--m3)\">non compétitive</text><path d=\"M172 222H192\" stroke=\"var(--m2)\" stroke-width=\"2.2\" stroke-dasharray=\"6 4\"/><text x=\"198\" y=\"226\" fill=\"var(--m2)\">incompétitive</text></g></svg><figcaption>Compétitive : même ordonnée à l'origine (V<sub>max</sub> inchangée). Non compétitive : même abscisse (K<sub>m</sub> inchangé). Incompétitive : droite parallèle.</figcaption></figure>\n<div class=\"cle\"><b>Idée et exemple : les statines</b>L'<strong>HMG-CoA réductase</strong> catalyse l'étape limitante de la synthèse du cholestérol dans le foie. Les statines (atorvastatine, rosuvastatine) portent une partie qui ressemble à son substrat et occupent son site actif : ce sont des inhibiteurs <strong>compétitifs</strong>. Le foie, qui fabrique moins de cholestérol, capte alors davantage de cholestérol LDL dans le sang. Autre exemple compétitif : dans l'intoxication au méthanol ou à l'éthylène glycol (antigel), le <strong>fomépizole</strong> occupe l'alcool déshydrogénase et empêche la formation des dérivés toxiques.</div>\n<h3>Les inhibitions irréversibles</h3>\n<p>L'inhibiteur se lie de façon <strong>covalente</strong>, souvent à un acide aminé du site actif. L'activité ne revient que lorsque la cellule a fabriqué de <strong>nouvelles molécules d'enzyme</strong>.</p>\n<div class=\"cle\"><b>Idée et exemple : l'aspirine</b>L'aspirine (acide acétylsalicylique) <strong>acétyle</strong> une sérine de la <strong>cyclo-oxygénase</strong> (COX), de façon irréversible. Dans les plaquettes, la COX ne fabrique plus de thromboxane A<sub>2</sub>, qui favorise l'agrégation. Or les plaquettes n'ont <strong>pas de noyau</strong> : elles ne peuvent pas refaire l'enzyme. L'effet antiagrégant dure donc toute leur vie, <strong>7 à 10 jours</strong>, bien après l'élimination de l'aspirine. L'ibuprofène, lui, inhibe la COX de façon réversible et compétitive. Autres inhibiteurs irréversibles : la pénicilline, qui bloque les enzymes de construction de la paroi bactérienne, et les organophosphorés (insecticides, gaz sarin), qui bloquent l'acétylcholinestérase.</div>\n<div class=\"piege\"><b>Pièges de concours</b>Non compétitive n'est pas incompétitive : la première ne change pas K<sub>m</sub>, la seconde le diminue. Une inhibition compétitive ne change pas V<sub>max</sub> : avec assez de substrat, on l'atteint toujours. Une inhibition irréversible ne se lève ni par un excès de substrat ni par dilution.</div>",
-   "cartes": [],
-   "qcm": []
-  },
-  {
-   "titre": "Les enzymes allostériques",
-   "html": "<p>Certaines enzymes, faites de plusieurs sous-unités, possèdent en plus du site actif des <strong>sites régulateurs</strong> (dits allostériques, « autre site »). Un <strong>effecteur</strong> qui s'y fixe modifie la conformation de l'enzyme : un activateur augmente son activité, un inhibiteur la diminue. Les sous-unités s'influencent aussi entre elles : la fixation d'un substrat facilite celle des suivants (<strong>coopérativité</strong>), comme pour l'O<sub>2</sub> sur l'hémoglobine (chapitre des protéines).</p>\n<p>Leur courbe v<sub>0</sub> = f([S]) n'est pas une hyperbole mais une <strong>sigmoïde</strong> (en S, voir la figure de la partie 6) : elles ne suivent pas l'équation de Michaelis-Menten, et l'on parle de K<sub>0,5</sub> plutôt que de K<sub>m</sub>. Autour de K<sub>0,5</sub>, une petite variation de [S] fait beaucoup varier la vitesse : l'enzyme fonctionne comme un interrupteur.</p>\n<div class=\"cle\"><b>Idée et exemple : la phosphofructokinase-1</b>Elle catalyse une étape clé et irréversible de la glycolyse. Elle est <strong>inhibée par l'ATP</strong> et par le citrate, signes que la cellule a assez d'énergie, et <strong>activée par l'AMP</strong>, signe que l'ATP s'épuise : la glycolyse ralentit d'elle-même quand l'énergie abonde. Les enzymes allostériques sont souvent placées au début d'une voie et freinées par son produit final : c'est la <strong>rétro-inhibition</strong>.</div>",
-   "cartes": [],
-   "qcm": []
-  },
-  {
-   "titre": "Les enzymes du sang, outils de diagnostic",
-   "html": "<p>La plupart des enzymes travaillent à l'intérieur des cellules. Quand des cellules sont détruites, leurs enzymes passent dans le sang : une hausse de leur concentration sérique signale une souffrance de l'organe dont elles viennent. On mesure leur activité en <strong>unités internationales</strong> (UI : 1 µmol de substrat transformé par minute) ; l'unité du système international est le katal (1 mol/s).</p>\n<ul>\n<li><strong>Transaminases</strong> (ALAT, ASAT), enzymes à phosphate de pyridoxal. L'ALAT est surtout hépatique ; l'ASAT se trouve aussi dans le cœur, les muscles et les hématies. Une forte hausse signe une <strong>cytolyse hépatique</strong> : hépatite virale aiguë, intoxication au paracétamol.</li>\n<li><strong>Lipase</strong>, d'origine pancréatique : un taux supérieur à <strong>3 fois la normale</strong>, avec une douleur abdominale typique, fait retenir une <strong>pancréatite aiguë</strong>. Elle a remplacé l'amylase, moins spécifique.</li>\n<li><strong>Créatine kinase</strong> (CK) : souffrance musculaire (rhabdomyolyse, myopathies).</li>\n<li><strong>γ-GT et phosphatases alcalines</strong> : gêne à l'écoulement de la bile (cholestase) ; les γ-GT montent aussi avec l'alcool.</li>\n</ul>\n<div class=\"piege\"><b>Piège de concours</b>La <strong>troponine</strong>, marqueur de référence de l'infarctus du myocarde, n'est <strong>pas une enzyme</strong> : c'est une protéine de l'appareil contractile du muscle cardiaque, libérée quand les cardiomyocytes meurent. On la dose par immunoanalyse, en concentration (ng/L), et non par une activité enzymatique.</div>\n\n<div class=\"cle\"><b>Bilan</b>Catalyseur protéique, l'enzyme abaisse l'énergie d'activation sans changer l'équilibre, grâce à un site actif spécifique (ajustement induit), souvent avec un coenzyme dérivé d'une vitamine. Sept classes depuis 2018. Cinétique michaélienne : hyperbole, V<sub>max</sub> à saturation, K<sub>m</sub> = [S] à V<sub>max</sub>/2, petit si l'affinité est grande. Inhibition compétitive : K<sub>m</sub> ↑, V<sub>max</sub> = ; non compétitive : K<sub>m</sub> =, V<sub>max</sub> ↓ ; incompétitive : les deux ↓ ; l'aspirine est irréversible. Enzymes allostériques : sigmoïde. Transaminases et lipase sériques signent une lésion d'organe ; la troponine n'est pas une enzyme.</div>\n\n<details><summary>Hors programme : d'où vient l'équation de Michaelis-Menten</summary>\n<div class=\"hp\"><b>Hors programme</b>On écrit E + S ⇌ ES → E + P avec trois constantes de vitesse : k<sub>1</sub> (formation de ES), k<sub>−1</sub> (dissociation de ES) et k<sub>2</sub> = k<sub>cat</sub> (formation du produit). En supposant que [ES] reste constante pendant la mesure (état stationnaire), on obtient l'équation de la fiche avec K<sub>m</sub> = (k<sub>−1</sub> + k<sub>2</sub>)/k<sub>1</sub>. K<sub>m</sub> ne mesure donc vraiment l'affinité que si k<sub>2</sub> est petit devant k<sub>−1</sub>. Le rapport k<sub>cat</sub>/K<sub>m</sub> mesure l'efficacité de l'enzyme ; pour l'anhydrase carbonique ou l'acétylcholinestérase, il approche la limite fixée par la vitesse de diffusion des molécules dans l'eau.</div>\n</details>\n<p class=\"src\">Fiche originale rédigée pour ce site, niveau début de première année, vérifiée sur les ouvrages de référence (Lehninger, <em>Principes de biochimie</em> ; nomenclature des enzymes de l'IUBMB). Elle ne remplace pas le cours de la faculté.</p>",
-   "cartes": [],
-   "qcm": []
+   "titre": "Enzymes allostériques ; enzymes du sang",
+   "html": "<p>Certaines enzymes, faites de plusieurs sous-unités, possèdent en plus du site actif des <strong>sites régulateurs</strong> (dits allostériques, « autre site »). Un <strong>effecteur</strong> qui s'y fixe modifie la conformation de l'enzyme : un activateur augmente son activité, un inhibiteur la diminue. Les sous-unités s'influencent aussi entre elles : la fixation d'un substrat facilite celle des suivants (<strong>coopérativité</strong>), comme pour l'O<sub>2</sub> sur l'hémoglobine (chapitre des protéines).</p>\n<p>Leur courbe v<sub>0</sub> = f([S]) n'est pas une hyperbole mais une <strong>sigmoïde</strong> (en S, voir la figure de « La cinétique michaélienne ») : elles ne suivent pas l'équation de Michaelis-Menten, et l'on parle de K<sub>0,5</sub> plutôt que de K<sub>m</sub>. Autour de K<sub>0,5</sub>, une petite variation de [S] fait beaucoup varier la vitesse : l'enzyme fonctionne comme un interrupteur.</p>\n<div class=\"cle\"><b>Idée et exemple : la phosphofructokinase-1</b>Elle catalyse une étape clé et irréversible de la glycolyse. Elle est <strong>inhibée par l'ATP</strong> et par le citrate, signes que la cellule a assez d'énergie, et <strong>activée par l'AMP</strong>, signe que l'ATP s'épuise : la glycolyse ralentit d'elle-même quand l'énergie abonde. Les enzymes allostériques sont souvent placées au début d'une voie et freinées par son produit final : c'est la <strong>rétro-inhibition</strong>.</div>\n<h3>Les enzymes du sang, outils de diagnostic</h3>\n<p>La plupart des enzymes travaillent à l'intérieur des cellules. Quand des cellules sont détruites, leurs enzymes passent dans le sang : une hausse de leur concentration sérique signale une souffrance de l'organe dont elles viennent. On mesure leur activité en <strong>unités internationales</strong> (UI : 1 µmol de substrat transformé par minute) ; l'unité du système international est le katal (1 mol/s).</p>\n<ul>\n<li><strong>Transaminases</strong> (ALAT, ASAT), enzymes à phosphate de pyridoxal. L'ALAT est surtout hépatique ; l'ASAT se trouve aussi dans le cœur, les muscles et les hématies. Une forte hausse signe une <strong>cytolyse hépatique</strong> : hépatite virale aiguë, intoxication au paracétamol.</li>\n<li><strong>Lipase</strong>, d'origine pancréatique : un taux supérieur à <strong>3 fois la normale</strong>, avec une douleur abdominale typique, fait retenir une <strong>pancréatite aiguë</strong>. Elle a remplacé l'amylase, moins spécifique.</li>\n<li><strong>Créatine kinase</strong> (CK) : souffrance musculaire (rhabdomyolyse, myopathies).</li>\n<li><strong>γ-GT et phosphatases alcalines</strong> : gêne à l'écoulement de la bile (cholestase) ; les γ-GT montent aussi avec l'alcool.</li>\n</ul>\n<div class=\"piege\"><b>Piège de concours</b>La <strong>troponine</strong>, marqueur de référence de l'infarctus du myocarde, n'est <strong>pas une enzyme</strong> : c'est une protéine de l'appareil contractile du muscle cardiaque, libérée quand les cardiomyocytes meurent. On la dose par immunoanalyse, en concentration (ng/L), et non par une activité enzymatique.</div>\n\n<div class=\"cle\"><b>Bilan</b>Catalyseur protéique, l'enzyme abaisse l'énergie d'activation sans changer l'équilibre, grâce à un site actif spécifique (ajustement induit), souvent avec un coenzyme dérivé d'une vitamine. Sept classes depuis 2018. Cinétique michaélienne : hyperbole, V<sub>max</sub> à saturation, K<sub>m</sub> = [S] à V<sub>max</sub>/2, petit si l'affinité est grande. Inhibition compétitive : K<sub>m</sub> ↑, V<sub>max</sub> = ; non compétitive : K<sub>m</sub> =, V<sub>max</sub> ↓ ; incompétitive : les deux ↓ ; l'aspirine est irréversible. Enzymes allostériques : sigmoïde. Transaminases et lipase sériques signent une lésion d'organe ; la troponine n'est pas une enzyme.</div>\n\n<details><summary>Hors programme : d'où vient l'équation de Michaelis-Menten</summary>\n<div class=\"hp\"><b>Hors programme</b>On écrit E + S ⇌ ES → E + P avec trois constantes de vitesse : k<sub>1</sub> (formation de ES), k<sub>−1</sub> (dissociation de ES) et k<sub>2</sub> = k<sub>cat</sub> (formation du produit). En supposant que [ES] reste constante pendant la mesure (état stationnaire), on obtient l'équation de la fiche avec K<sub>m</sub> = (k<sub>−1</sub> + k<sub>2</sub>)/k<sub>1</sub>. K<sub>m</sub> ne mesure donc vraiment l'affinité que si k<sub>2</sub> est petit devant k<sub>−1</sub>. Le rapport k<sub>cat</sub>/K<sub>m</sub> mesure l'efficacité de l'enzyme ; pour l'anhydrase carbonique ou l'acétylcholinestérase, il approche la limite fixée par la vitesse de diffusion des molécules dans l'eau.</div>\n</details>\n<p class=\"src\">Fiche originale rédigée pour ce site, niveau début de première année, vérifiée sur les ouvrages de référence (Lehninger, <em>Principes de biochimie</em> ; nomenclature des enzymes de l'IUBMB). Elle ne remplace pas le cours de la faculté.</p>",
+   "retenir": [
+    "Enzymes allostériques : plusieurs sous-unités, sites régulateurs où des effecteurs activent ou inhibent ; coopérativité entre sous-unités.",
+    "Courbe sigmoïde, hors de l'équation de Michaelis-Menten (K0,5 au lieu de Km) ; autour de K0,5, l'enzyme fonctionne comme un interrupteur.",
+    "Phosphofructokinase-1 : inhibée par l'ATP et le citrate, activée par l'AMP ; enzymes allostériques souvent en début de voie, freinées par le produit final (rétro-inhibition).",
+    "Enzymes sériques en UI (1 µmol/min) : transaminases (ALAT surtout hépatique) pour la cytolyse hépatique ; lipase > 3 fois la normale pour la pancréatite aiguë ; CK pour le muscle ; γ-GT et phosphatases alcalines pour la cholestase.",
+    "La troponine, marqueur de référence de l'infarctus, n'est pas une enzyme : on la dose en concentration (ng/L) par immunoanalyse."
+   ],
+   "cartes": [
+    {
+     "q": "Qu'est-ce qu'un effecteur allostérique ?",
+     "r": "Une molécule qui se fixe sur un site régulateur, distinct du site actif, et modifie la conformation de l'enzyme : activateur ou inhibiteur."
+    },
+    {
+     "q": "Quelle courbe donne une enzyme allostérique, et pourquoi ?",
+     "r": "Une sigmoïde, à cause de la coopérativité entre ses sous-unités ; on parle de K0,5 et non de Km."
+    },
+    {
+     "q": "Pourquoi une enzyme allostérique se comporte-t-elle comme un interrupteur ?",
+     "r": "Autour de K0,5, une petite variation de [S] fait beaucoup varier la vitesse."
+    },
+    {
+     "q": "Quels effecteurs règlent la phosphofructokinase-1 ?",
+     "r": "Elle est inhibée par l'ATP et le citrate (énergie abondante) et activée par l'AMP (ATP qui s'épuise)."
+    },
+    {
+     "q": "Qu'est-ce que la rétro-inhibition ?",
+     "r": "Le freinage de l'enzyme allostérique placée au début d'une voie par le produit final de cette voie."
+    },
+    {
+     "q": "Pourquoi la concentration d'une enzyme augmente-t-elle dans le sang ?",
+     "r": "Des cellules sont détruites et libèrent leurs enzymes : c'est le signe d'une souffrance de l'organe d'origine."
+    },
+    {
+     "q": "Qu'est-ce qu'une unité internationale (UI) d'activité enzymatique ?",
+     "r": "La quantité d'enzyme qui transforme 1 µmol de substrat par minute (l'unité SI est le katal, 1 mol/s)."
+    },
+    {
+     "q": "Quelles enzymes sériques signent une cytolyse hépatique ?",
+     "r": "Les transaminases, surtout l'ALAT, d'origine hépatique (l'ASAT vient aussi du cœur, des muscles et des hématies)."
+    },
+    {
+     "q": "Quelle enzyme sérique fait retenir une pancréatite aiguë ?",
+     "r": "La lipase, au-delà de 3 fois la normale, avec une douleur abdominale typique."
+    },
+    {
+     "q": "Que signe une élévation de la créatine kinase (CK) ?",
+     "r": "Une souffrance musculaire (rhabdomyolyse, myopathies)."
+    },
+    {
+     "q": "Que signe une élévation des γ-GT et des phosphatases alcalines ?",
+     "r": "Une gêne à l'écoulement de la bile (cholestase) ; les γ-GT montent aussi avec l'alcool."
+    },
+    {
+     "q": "La troponine est-elle une enzyme ?",
+     "r": "Non : protéine de l'appareil contractile cardiaque, marqueur d'infarctus, dosée en concentration par immunoanalyse."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos des enzymes allostériques :",
+     "p": [
+      [
+       "Elles suivent l'équation de Michaelis-Menten.",
+       0,
+       "Leur courbe est sigmoïde : elles ne la suivent pas, et l'on parle de K0,5."
+      ],
+      [
+       "Un effecteur allostérique modifie la conformation de l'enzyme.",
+       1,
+       ""
+      ],
+      [
+       "Autour de K0,5, une petite variation de [S] fait beaucoup varier la vitesse.",
+       1,
+       ""
+      ],
+      [
+       "La phosphofructokinase-1 est activée par le citrate.",
+       0,
+       "Elle est inhibée par le citrate et l'ATP, activée par l'AMP."
+      ],
+      [
+       "Dans la rétro-inhibition, le produit final d'une voie freine une enzyme placée au début de cette voie.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos des enzymes sériques :",
+     "p": [
+      [
+       "Une unité internationale correspond à 1 µmol de substrat transformé par minute.",
+       1,
+       ""
+      ],
+      [
+       "L'ASAT se trouve uniquement dans le foie.",
+       0,
+       "Elle se trouve aussi dans le cœur, les muscles et les hématies ; c'est l'ALAT qui est surtout hépatique."
+      ],
+      [
+       "Une intoxication au paracétamol peut faire monter fortement les transaminases.",
+       1,
+       ""
+      ],
+      [
+       "La créatine kinase s'élève dans les cholestases.",
+       0,
+       "Elle s'élève dans les souffrances musculaires ; la cholestase élève les γ-GT et les phosphatases alcalines."
+      ],
+      [
+       "L'amylase a remplacé la lipase pour le diagnostic de la pancréatite aiguë.",
+       0,
+       "C'est l'inverse : la lipase a remplacé l'amylase, moins spécifique."
+      ]
+     ]
+    },
+    {
+     "q": "Un patient consulte pour une douleur thoracique évocatrice d'infarctus du myocarde :",
+     "p": [
+      [
+       "Le marqueur de référence à doser est la troponine.",
+       1,
+       ""
+      ],
+      [
+       "La troponine est dosée par immunoanalyse, en ng/L.",
+       1,
+       ""
+      ],
+      [
+       "La troponine est une enzyme du muscle cardiaque.",
+       0,
+       "C'est une protéine de l'appareil contractile, pas une enzyme."
+      ],
+      [
+       "La troponine passe dans le sang quand des cardiomyocytes meurent.",
+       1,
+       ""
+      ],
+      [
+       "Une hausse des γ-GT confirmerait l'infarctus.",
+       0,
+       "Les γ-GT signent une cholestase (ou une consommation d'alcool)."
+      ]
+     ]
+    }
+   ]
   }
  ],
  "examen": [
@@ -336,109 +1177,103 @@
      ""
     ]
    ]
+  },
+  {
+   "q": "À propos des statines :",
+   "p": [
+    [
+     "Elles inhibent l'HMG-CoA réductase.",
+     1,
+     ""
+    ],
+    [
+     "Ce sont des inhibiteurs compétitifs : une partie de leur molécule ressemble au substrat.",
+     1,
+     ""
+    ],
+    [
+     "Elles augmentent la Vmax apparente de l'HMG-CoA réductase.",
+     0,
+     "Compétitives, elles laissent Vmax inchangée et augmentent le Km apparent."
+    ],
+    [
+     "Sous statine, le foie capte davantage de cholestérol LDL dans le sang.",
+     1,
+     ""
+    ],
+    [
+     "L'HMG-CoA réductase catalyse l'étape limitante de la synthèse du cholestérol.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos de l'aspirine :",
+   "p": [
+    [
+     "Elle acétyle une sérine de la cyclo-oxygénase.",
+     1,
+     ""
+    ],
+    [
+     "Son effet antiagrégant disparaît dès qu'elle est éliminée du sang.",
+     0,
+     "Il dure toute la vie des plaquettes, 7 à 10 jours."
+    ],
+    [
+     "Dans les plaquettes, elle bloque la production de thromboxane A₂.",
+     1,
+     ""
+    ],
+    [
+     "Les plaquettes ne peuvent pas refaire la cyclo-oxygénase, car elles n'ont pas de noyau.",
+     1,
+     ""
+    ],
+    [
+     "C'est un inhibiteur réversible et compétitif, comme l'ibuprofène.",
+     0,
+     "Elle est irréversible ; c'est l'ibuprofène qui est réversible et compétitif."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des vitamines et des coenzymes :",
+   "p": [
+    [
+     "Les transaminases ont pour coenzyme le phosphate de pyridoxal.",
+     1,
+     ""
+    ],
+    [
+     "Le FAD dérive de la vitamine B2.",
+     1,
+     ""
+    ],
+    [
+     "Les carboxylases utilisent la biotine.",
+     1,
+     ""
+    ],
+    [
+     "Le NAD⁺ dérive de la vitamine B6.",
+     0,
+     "Il dérive de la vitamine B3 (niacine)."
+    ],
+    [
+     "La pyruvate déshydrogénase utilise la thiamine pyrophosphate.",
+     1,
+     ""
+    ]
+   ]
   }
  ],
- "cartes_existantes": [
-  [
-   "Qu'est-ce qu'une enzyme ?",
-   "Un catalyseur biologique, presque toujours une protéine, qui accélère une réaction sans être consommé."
-  ],
-  [
-   "Par quel mécanisme une enzyme accélère-t-elle une réaction ?",
-   "Elle abaisse l'énergie d'activation en stabilisant l'état de transition."
-  ],
-  [
-   "Une enzyme change-t-elle l'équilibre ou le ΔG d'une réaction ?",
-   "Non : elle accélère autant les deux sens ; l'équilibre est seulement atteint plus vite."
-  ],
-  [
-   "Qu'est-ce que le site actif ?",
-   "La petite poche de l'enzyme où le substrat se fixe et se transforme, formée d'acides aminés rapprochés par le repliement."
-  ],
-  [
-   "Clé-serrure ou ajustement induit : quelle différence ?",
-   "Clé-serrure (Fischer) : site rigide, complémentaire du substrat. Ajustement induit (Koshland) : le substrat modifie la forme de l'enzyme, qui se referme sur lui."
-  ],
-  [
-   "Apoenzyme et holoenzyme : définitions ?",
-   "Apoenzyme : partie protéique seule, inactive. Holoenzyme : apoenzyme + cofacteur, active."
-  ],
-  [
-   "Groupement prosthétique ou cosubstrat : quelle différence ?",
-   "Le groupement prosthétique reste lié solidement (hème, FAD) ; le cosubstrat (NAD⁺) se détache à chaque réaction."
-  ],
-  [
-   "De quelles vitamines dérivent le FAD, le NAD⁺ et le coenzyme A ?",
-   "FAD : B2 ; NAD⁺ : B3 ; coenzyme A : B5."
-  ],
-  [
-   "Pourquoi donner la vitamine B1 avant le glucose chez un alcoolique dénutri ?",
-   "Le glucose épuiserait la thiamine restante, coenzyme de la pyruvate déshydrogénase : risque d'encéphalopathie de Gayet-Wernicke."
-  ],
-  [
-   "Citez dans l'ordre les 7 classes d'enzymes.",
-   "Oxydoréductases, transférases, hydrolases, lyases, isomérases, ligases, translocases (la septième depuis 2018)."
-  ],
-  [
-   "Dans quelle classe ranger une kinase ? une phosphatase ?",
-   "Kinase : transférase (2). Phosphatase : hydrolase (3)."
-  ],
-  [
-   "Pourquoi mesure-t-on la vitesse initiale v₀ ?",
-   "Au début, le substrat est à peine consommé et le produit trop rare pour une réaction inverse."
-  ],
-  [
-   "Écrivez l'équation de Michaelis-Menten.",
-   "v₀ = Vmax × [S] / (Km + [S])."
-  ],
-  [
-   "Que représente le Km, et comment varie-t-il avec l'affinité ?",
-   "La concentration en substrat donnant v₀ = Vmax/2 ; plus il est petit, plus l'affinité est grande."
-  ],
-  [
-   "Que se passe-t-il si l'on double la quantité d'enzyme ?",
-   "Vmax double ; Km ne change pas."
-  ],
-  [
-   "Pourquoi la glucokinase hépatique suit-elle la glycémie, et pas l'hexokinase musculaire ?",
-   "La glucokinase est à demi saturée vers 10 mmol/L, donc pas saturée à 5 mmol/L ; l'hexokinase (Km ≈ 0,1 mmol/L) l'est déjà."
-  ],
-  [
-   "Où la droite de Lineweaver-Burk coupe-t-elle les axes ?",
-   "Ordonnée : 1/Vmax ; abscisse : −1/Km ; pente : Km/Vmax."
-  ],
-  [
-   "Que se passe-t-il au-delà de la température optimale d'une enzyme ?",
-   "Elle se dénature : l'activité chute brutalement, souvent de façon irréversible (le froid, lui, ralentit sans détruire)."
-  ],
-  [
-   "Pepsine et trypsine : pH optimal et lieu d'action ?",
-   "Pepsine : pH ≈ 2, estomac. Trypsine : pH ≈ 8, intestin grêle."
-  ],
-  [
-   "Effets des inhibiteurs compétitif, non compétitif et incompétitif sur Km et Vmax ?",
-   "Compétitif : Km ↑, Vmax =. Non compétitif : Km =, Vmax ↓. Incompétitif : Km ↓ et Vmax ↓."
-  ],
-  [
-   "Comment les statines font-elles baisser le cholestérol LDL ?",
-   "Elles inhibent de façon compétitive l'HMG-CoA réductase : le foie fabrique moins de cholestérol et capte plus de LDL."
-  ],
-  [
-   "Pourquoi l'effet antiagrégant de l'aspirine dure-t-il 7 à 10 jours ?",
-   "Elle acétyle la cyclo-oxygénase de façon irréversible, et les plaquettes, sans noyau, ne peuvent pas refaire l'enzyme."
-  ],
-  [
-   "Quelle courbe donne une enzyme allostérique, et pourquoi ?",
-   "Une sigmoïde, à cause de la coopérativité entre ses sous-unités ; on parle de K0,5 et non de Km."
-  ],
-  [
-   "Quelles enzymes sériques signent une cytolyse hépatique ? une pancréatite aiguë ?",
-   "Les transaminases (surtout l'ALAT) ; la lipase, au-delà de 3 fois la normale."
-  ],
-  [
-   "La troponine est-elle une enzyme ?",
-   "Non : protéine de l'appareil contractile cardiaque, marqueur d'infarctus, dosée en concentration par immunoanalyse."
-  ]
- ],
- "entrain_existant": []
+ "signalements": [
+  "Aucune erreur factuelle relevée dans le cours.",
+  "Renvois internes corrigés : « transaminases (partie 10) », « le type d'un inhibiteur (partie 8) » et « voir la figure de la partie 6 » renvoyaient à l'ancienne numérotation en dix parties ; ils nomment désormais la leçon visée (« Les enzymes du sang », « Les inhibitions », « La cinétique michaélienne »).",
+  "Regroupements : site actif, spécificité et cofacteurs en une leçon ; température et pH avec les inhibitions (titres <h3> « Température et pH » et « Les inhibitions » ajoutés) ; enzymes allostériques avec les enzymes du sang.",
+  "Cartes existantes : les 25 ont été réparties ; « Quelles enzymes sériques signent une cytolyse hépatique ? une pancréatite aiguë ? » (deux questions en une) a été scindée en deux cartes.",
+  "Point à surveiller : la règle « les synthétases consomment de l'ATP, les synthases non » est une règle de nomenclature classique qui souffre des exceptions historiques ; laissée telle quelle."
+ ]
 }
