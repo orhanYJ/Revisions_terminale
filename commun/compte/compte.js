@@ -17,6 +17,9 @@
    jours (maximum par champ), compteurs (XP… : on ajoute ce que l'autre appareil a gagné depuis la
    dernière synchronisation), max, union ; tout le reste (réglages) vient de l'état modifié en dernier.
 
+   Profil (nom et photo, choisis par l'élève) : document users/{uid}/donnees/profil, synchronisé comme une appli ;
+   photo recadrée en carré 192 px (JPEG) dans le document même. Compte.profil() → { nom, photo } ou null.
+
    Tests : window.COMPTE_SIMULATION = { uid, email, nom } avant le chargement remplace la connexion
    Google par un faux compte (l'API REST reste appelée : la simuler côté test). */
 (function () {
@@ -59,7 +62,7 @@
   function signaler() {
     abonnes.forEach(function (f) { try { f(E); } catch (e) {} });
     cartes = cartes.filter(function (el) { return el.isConnected; });
-    cartes.forEach(rendreCarte);
+    cartes.forEach(function (el) { if (!el.__edit) rendreCarte(el); });
   }
 
   /* ---------- SDK Firebase Authentication (chargé à la demande) ---------- */
@@ -89,7 +92,7 @@
   function surUtilisateur(u) {
     if (u) {
       user = u;
-      session = { uid: u.uid, email: u.email || "", nom: u.displayName || "" };
+      session = { uid: u.uid, email: u.email || "", nom: u.displayName || "", photo: u.photoURL || "" };
       ecrireLS("compte", session);
       E.statut = "connecte"; E.email = session.email; E.nom = session.nom; E.erreur = "";
       signaler();
@@ -125,7 +128,7 @@
     });
   }
   function oublier() {
-    if (session) Object.keys(apps).forEach(function (cle) { ecrireLS("compte-vu:" + session.uid + ":" + cle, null); });
+    if (session) { Object.keys(apps).forEach(function (cle) { ecrireLS("compte-vu:" + session.uid + ":" + cle, null); }); ecrireLS("compte-profil:" + session.uid, null); }
     user = null; session = null; ecrireLS("compte", null);
     E.statut = "deconnecte"; E.email = E.nom = ""; E.derniere = 0; E.erreur = "";
     signaler();
@@ -152,7 +155,7 @@
       .catch(function (e) { E.enCours = 0; E.erreur = (e && e.code) ? messageErreur(e) : "La suppression a échoué. Réessaie."; signaler(); return false; });
   }
   function utilisateurSimule() {
-    return { uid: SIMU.uid, email: SIMU.email, displayName: SIMU.nom || "", getIdToken: function () { return Promise.resolve("simulation"); } };
+    return { uid: SIMU.uid, email: SIMU.email, displayName: SIMU.nom || "", photoURL: SIMU.photo || "", getIdToken: function () { return Promise.resolve("simulation"); } };
   }
   function jeton() { return SIMU ? Promise.resolve("simulation") : user.getIdToken(); }
 
@@ -281,13 +284,60 @@
     });
   }
 
+  /* ---------- profil (nom, photo) ---------- */
+  function cleProfil() { return "compte-profil:" + (session ? session.uid : ""); }
+  function profilLocal() { return lireLS(cleProfil()) || {}; }
+  function profil() {
+    if (!session) return null;
+    var p = profilLocal();
+    return { nom: p.nom || session.nom || (session.email || "").split("@")[0], photo: p.photo !== undefined ? p.photo : (session.photo || "") };
+  }
+  function enregistrerProfil(nom, photo) {
+    var p = profilLocal();
+    p.nom = String(nom || "").trim().slice(0, 30); p.photo = photo || "";
+    ecrireLS(cleProfil(), p);
+    modifie("profil");
+    signaler();
+  }
+  brancher("profil", { lire: profilLocal, appliquer: function (e) { ecrireLS(cleProfil(), e); signaler(); }, regles: {} });
+  function reduirePhoto(f) {
+    return new Promise(function (ok, ko) {
+      var u = URL.createObjectURL(f), i = new Image();
+      i.onload = function () {
+        var T = 192, c = document.createElement("canvas"), x = c.getContext("2d"), cote = Math.min(i.naturalWidth, i.naturalHeight);
+        c.width = c.height = T;
+        x.fillStyle = "#fff"; x.fillRect(0, 0, T, T);
+        x.drawImage(i, (i.naturalWidth - cote) / 2, (i.naturalHeight - cote) / 2, cote, cote, 0, 0, T, T);
+        URL.revokeObjectURL(u);
+        ok(c.toDataURL("image/jpeg", 0.82));
+      };
+      i.onerror = function () { URL.revokeObjectURL(u); ko(new Error("image")); };
+      i.src = u;
+    });
+  }
+  function avatar(p, cls) {
+    var nom = (p && p.nom) || E.email || "?";
+    return '<span class="cpt-avatar' + (cls ? " " + cls : "") + '" aria-hidden="true">' +
+      (p && p.photo ? '<img src="' + esc(p.photo) + '" alt="" referrerpolicy="no-referrer">' : esc(nom.charAt(0).toUpperCase())) + '</span>';
+  }
+
   /* ---------- carte « Compte » (affichée par chaque appli, stylée par elle : classes cpt-*) ---------- */
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var G = '<svg class="cpt-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.5 5.8c4.4-4 6.8-10 6.8-17.2z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4-13.6-9.6l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
   function heure(t) { var d = new Date(t); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
   function rendreCarte(el) {
     var h, lien = '<a class="cpt-lien" href="' + esc(CONFIDENTIALITE) + '" target="_blank" rel="noopener">Confidentialité</a>';
-    if ((E.statut === "deconnecte" || E.statut === "connexion") && el.__consent) {
+    if (el.__edit && E.statut === "connecte") {
+      var d = el.__edit;
+      h = '<b class="cpt-titre">Mon profil</b>' +
+        '<div class="cpt-edit">' + avatar(d, "cpt-grand") + '<div class="cpt-act">' +
+        '<label class="cpt-btn">Changer la photo<input type="file" accept="image/*" data-cpt="fichier" hidden></label>' +
+        (session.photo && d.photo !== session.photo ? '<button type="button" class="cpt-btn" data-cpt="photo-google">Photo Google</button>' : '') +
+        (d.photo ? '<button type="button" class="cpt-btn" data-cpt="sans-photo">Sans photo</button>' : '') + '</div></div>' +
+        '<label class="cpt-champ">Prénom ou pseudo<input type="text" maxlength="30" autocomplete="nickname" data-cpt-nom value="' + esc(d.nom) + '"></label>' +
+        '<p class="cpt-txt">Ton nom et ta photo s\'affichent sur tes appareils, dans les sites de révision ; ils ne sont montrés à personne d\'autre.</p>' +
+        '<div class="cpt-act"><button type="button" class="cpt-btn" data-cpt="annuler-profil">Annuler</button><button type="button" class="cpt-btn cpt-prim" data-cpt="enregistrer-profil">Enregistrer</button></div>';
+    } else if ((E.statut === "deconnecte" || E.statut === "connexion") && el.__consent) {
       h = '<b class="cpt-titre">Avant de te connecter</b><ul class="cpt-liste">' +
         '<li>Ta progression (cartes, mots, XP, réglages) sera enregistrée en ligne, chez Google Firebase, en Europe, pour la retrouver sur tes autres appareils.</li>' +
         '<li>Ton compte est lié à ton adresse e-mail Google. Le responsable du site peut voir la liste des comptes (adresses e-mail), pas ce que tu révises.</li>' +
@@ -301,16 +351,19 @@
     } else {
       var etat = E.statut === "attente" ? "Reconnexion…" : E.enCours ? "Synchronisation…" : E.horsLigne ? "Hors ligne : ce sera synchronisé au retour du réseau." :
         E.derniere ? "Synchronisé à " + heure(E.derniere) + "." : "Connecté.";
-      h = '<div class="cpt-tete"><span class="cpt-avatar" aria-hidden="true">' + esc((E.nom || E.email || "?").charAt(0).toUpperCase()) + '</span>' +
-        '<div><b class="cpt-titre">' + esc(E.nom || "Connecté") + '</b><p class="cpt-txt">' + esc(E.email) + '</p></div></div>' +
+      var p = profil();
+      h = '<div class="cpt-tete">' + avatar(p) +
+        '<div><b class="cpt-titre">' + esc((p && p.nom) || "Connecté") + '</b><p class="cpt-txt">' + esc(E.email) + '</p></div></div>' +
         '<p class="cpt-etat' + (E.horsLigne ? ' cpt-hl' : '') + '" aria-live="polite">' + esc(etat) + '</p>' +
         '<div class="cpt-act"><button type="button" class="cpt-btn" data-cpt="synchro"' + (E.statut !== "connecte" ? ' disabled' : '') + '>Synchroniser maintenant</button>' +
+        '<button type="button" class="cpt-btn" data-cpt="profil"' + (E.statut !== "connecte" ? ' disabled' : '') + '>Modifier mon profil</button>' +
         '<button type="button" class="cpt-btn" data-cpt="deconnecter">Se déconnecter</button></div>' +
         '<details class="cpt-plus"><summary>Supprimer mon compte</summary><p class="cpt-txt">Efface ton compte et ta progression en ligne. Ce qui est enregistré sur cet appareil reste.</p>' +
         '<button type="button" class="cpt-btn cpt-danger" data-cpt="supprimer"' + (E.statut !== "connecte" ? ' disabled' : '') + '>Supprimer définitivement</button></details>' +
         '<p class="cpt-txt">' + lien + '</p>';
     }
     if (E.erreur) h += '<p class="cpt-err" role="alert">' + esc(E.erreur) + '</p>';
+    if (el.__msg) h += '<p class="cpt-err" role="alert">' + esc(el.__msg) + '</p>';
     el.innerHTML = h;
   }
   function clicCarte(e) {
@@ -321,12 +374,26 @@
     else if (a === "annuler") { el.__consent = false; rendreCarte(el); }
     else if (a === "connecter") connecter().then(function () { el.__consent = false; signaler(); });
     else if (a === "synchro") synchroniser();
+    else if (a === "profil") { var p = profil(); el.__edit = { nom: p.nom, photo: p.photo }; el.__msg = ""; rendreCarte(el); var ch = el.querySelector("[data-cpt-nom]"); if (ch) ch.focus(); }
+    else if (a === "photo-google") { el.__edit.photo = session.photo; rendreCarte(el); }
+    else if (a === "sans-photo") { el.__edit.photo = ""; rendreCarte(el); }
+    else if (a === "annuler-profil") { el.__edit = null; el.__msg = ""; rendreCarte(el); }
+    else if (a === "enregistrer-profil") { var d = el.__edit; el.__edit = null; el.__msg = ""; enregistrerProfil(d.nom, d.photo); }
     else if (a === "deconnecter") { if (confirm("Te déconnecter sur cet appareil ? Ta progression reste ici et en ligne.")) deconnecter(); }
     else if (a === "supprimer") { if (confirm("Supprimer ton compte et ta progression en ligne ? C'est définitif.")) supprimer(); }
   }
   function carte(el) {
     if (!el) return;
-    if (cartes.indexOf(el) < 0) { cartes.push(el); el.addEventListener("click", clicCarte); }
+    if (cartes.indexOf(el) < 0) {
+      cartes.push(el);
+      el.addEventListener("click", clicCarte);
+      el.addEventListener("input", function (e) { if (el.__edit && e.target.hasAttribute("data-cpt-nom")) el.__edit.nom = e.target.value; });
+      el.addEventListener("change", function (e) {
+        if (!el.__edit || e.target.getAttribute("data-cpt") !== "fichier" || !e.target.files[0]) return;
+        reduirePhoto(e.target.files[0]).then(function (url) { if (el.__edit) { el.__edit.photo = url; el.__msg = ""; rendreCarte(el); } },
+          function () { el.__msg = "Cette image n'a pas pu être lue. Essaie une photo en JPEG ou PNG."; rendreCarte(el); });
+      });
+    }
     el.classList.add("cpt");
     rendreCarte(el);
   }
@@ -347,7 +414,7 @@
   window.Compte = {
     brancher: brancher, modifie: modifie, carte: carte, synchroniser: synchroniser,
     connecter: connecter, deconnecter: deconnecter, supprimer: supprimer,
-    etat: function () { return clone(E); }, surChange: function (f) { abonnes.push(f); },
+    etat: function () { return clone(E); }, surChange: function (f) { abonnes.push(f); }, profil: profil,
     confidentialite: CONFIDENTIALITE, _fusionner: fusionner
   };
 })();

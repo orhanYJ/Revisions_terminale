@@ -116,6 +116,13 @@ details p{font-size:.9rem;color:var(--encre2)}
 .cpt-liste li{margin:4px 0}
 .cpt-lien{color:var(--acc-fonce);font-weight:700}
 .cpt-avatar{flex:none;width:38px;height:38px;border-radius:50%;border:2.5px solid var(--trait);background:var(--acc);color:var(--sur-acc);display:grid;place-items:center;font-weight:900}
+.cpt-avatar{overflow:hidden}
+.cpt-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.cpt-edit{display:flex;gap:14px;align-items:center;margin-top:10px}
+.cpt-edit .cpt-act{margin-top:0;flex:1}
+.cpt-grand{width:72px;height:72px;font-size:1.6rem}
+.cpt-champ{display:flex;flex-direction:column;gap:4px;margin-top:12px;font-weight:800;font-size:.88rem}
+.cpt-champ input{font:inherit;font-weight:600;font-size:1rem;padding:10px 12px;border:2.5px solid var(--trait);border-radius:12px;background:var(--fond2);color:var(--encre)}
 .cpt-etat{margin:10px 0 0;font-size:.85rem;font-weight:700}
 .cpt-hl{color:var(--rouge)}
 .cpt-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
