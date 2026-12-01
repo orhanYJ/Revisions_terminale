@@ -178,3 +178,39 @@
 .cours .defile{max-width:100%}
 body:not(.sans-ia) #seance .pied{padding-left:88px}
 .bilan .etoiles svg{width:34px;height:34px}
+
+/* ---------- format synthétique des leçons (v2) ---------- */
+.cours .accroche{font-weight:800;font-size:1.08rem;line-height:1.45;margin:4px 0 12px}
+.cours .cles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.cours .cles span{background:var(--pri-l);border:2px solid var(--pri);color:var(--texte);border-radius:99px;padding:2px 10px;font-weight:900;font-size:.84rem}
+.cours ul.pts{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.cours ul.pts>li{position:relative;padding:7px 10px 7px 30px;background:var(--surface);border:1.5px solid var(--ligne);border-radius:12px;line-height:1.42;margin:0}
+.cours ul.pts>li::before{content:"";position:absolute;left:11px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--pri);box-shadow:0 0 0 2px var(--pri-l)}
+.cours ul.pts>li>b:first-child{color:var(--pri-d)}
+[data-theme="garde"] .cours ul.pts>li>b:first-child{color:var(--pri)}
+.cours ul.pts ul{margin:4px 0 0;padding-left:1.1em}
+.cours ul.pts ul li{margin:2px 0;font-size:.95rem}
+.cours ol.etapes{list-style:none;padding:0;margin:10px 0;counter-reset:et;position:relative}
+.cours ol.etapes>li{position:relative;padding:4px 0 12px 44px;margin:0;counter-increment:et;line-height:1.42}
+.cours ol.etapes>li::before{content:counter(et);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--pri);color:var(--sur-pri);border:2px solid var(--trait);display:grid;place-items:center;font-family:var(--titre);font-size:.95rem;z-index:1}
+.cours ol.etapes>li::after{content:"";position:absolute;left:14px;top:30px;bottom:0;width:3px;background:var(--ligne)}
+.cours ol.etapes>li:last-child::after{display:none}
+.cours .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.cours .duo>div{background:var(--surface);border:var(--b) solid var(--ligne);border-radius:14px;padding:8px 10px;font-size:.92rem;min-width:0}
+.cours .duo h4{margin:0 0 4px;font-family:var(--titre);font-weight:400;font-size:1.02rem;color:var(--pri-d)}
+.cours .duo>div:nth-child(2) h4{color:var(--svg-m4)}
+[data-theme="garde"] .cours .duo h4{color:var(--pri)}
+.cours .duo ul{margin:0;padding-left:1.05em}
+.cours .duo li{margin:3px 0;line-height:1.35}
+.cours .chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:12px 0}
+.cours .chiffres>div{background:var(--acc-l);border:var(--b) solid var(--acc-d);border-radius:14px;padding:8px;text-align:center}
+.cours .chiffres b{display:block;font-family:var(--titre);font-weight:400;font-size:1.35rem;line-height:1.1;color:var(--acc-d)}
+[data-theme="garde"] .cours .chiffres b{color:var(--acc)}
+.cours .chiffres span{display:block;font-size:.78rem;font-weight:800;line-height:1.25;margin-top:3px}
+.cours figure.schema{padding:8px 6px}
+.cours figure.schema svg{width:100%;height:auto;display:block;color:var(--texte)}
+.cours figure.photo{padding:0;overflow:hidden}
+.cours figure.photo img{display:block;width:100%;height:auto;background:var(--fond2)}
+.cours figure.photo figcaption{padding:8px 10px;text-align:left}
+.cours figcaption small{display:block;font-size:.72rem;opacity:.85;margin-top:2px}
+.cours .def,.cours .cle,.cours .piege,.cours .hp,.cours .lienT{line-height:1.42}
