@@ -28,8 +28,8 @@ CONFIG = {
     },
     "polices": {"texte": 'var(--f-sans, system-ui, sans-serif)', "titre": 'var(--f-cond, var(--f-sans, system-ui, sans-serif))'},
     "bouton": {"avant": "#btnCherche", "classe": "btn-theme btn-cherche", "libelle": "Par cœur"},
-    # le bouton en plus ne doit pas faire déborder l'en-tête sur un téléphone de 360 px
-    "css_hote": "@media (max-width:400px){header{gap:6px}header .pq-ouvrir{padding-left:7px;padding-right:7px}header #btnTheme{padding-left:9px;padding-right:9px}}@media (max-width:340px){header{gap:4px;padding-left:10px;padding-right:10px}}"
+    # le bouton en plus ne doit pas faire déborder l'en-tête sur un téléphone de 320 à 400 px
+    "css_hote": "@media (max-width:400px){header{gap:6px}header .pq-ouvrir{padding-left:7px;padding-right:7px}header #btnTheme{padding-left:9px;padding-right:9px}}@media (max-width:359px){header{gap:3px;padding-left:10px;padding-right:10px}header .brand{gap:6px}header #btnTheme{padding-left:6px;padding-right:6px;letter-spacing:0}}"
     # liens des chapitres dans l'identité du site (filet fin, ombre douce, icône en atome), pas en « autocollant »
     ".pq-lien{border:1.5px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow);font-family:var(--f-sans);transition:border-color .2s}"
     ".pq-lien:hover{border-color:var(--orange)}.pq-lien:active{transform:scale(.99);box-shadow:var(--shadow)}"
