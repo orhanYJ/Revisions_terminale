@@ -89,7 +89,7 @@ reste, reformulé en éléments courts. Ce qui change, c'est la forme.
 - Mots-clés du cours en `<strong>` ; pas de phrases d'introduction ni de transition (« Voyons maintenant… »).
 - Titre de leçon inchangé (il sert d'identifiant à la progression), sauf nécessité.
 
-**Illustrations : au moins une par leçon**, souvent deux ou trois, en priorité sur ce qui n'est pas au
+**Illustrations : au moins deux par leçon, trois ou plus quand le sujet s'y prête** (Orhan, après le pilote du cœur : « tu peux même ajouter un peu plus de schémas »), en priorité sur ce qui n'est pas au
 programme de Terminale. Schéma qui montre le phénomène (structure légendée, trajet, cycle, comparaison,
 graphe), pas une décoration.
 - Schéma SVG dessiné : `<figure class="schema"><svg viewBox="0 0 340 H" role="img" aria-label="…">…</svg>
