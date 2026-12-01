@@ -1,0 +1,337 @@
+{
+ "id": "ana3",
+ "mat": "ana",
+ "titre": "Le cœur : anatomie et physiologie",
+ "intro": "<p class=\"lead\">Le cœur est une double pompe musculaire d'environ 300 g qui fait circuler près de 5 litres de sang par minute au repos, soit plus de 7 000 litres par jour. Son anatomie explique le trajet du sang ; son tissu nodal explique l'électrocardiogramme.</p>",
+ "prerequis": [],
+ "lecons": [
+  {
+   "titre": "Situation et enveloppes",
+   "html": "<p>Le cœur est dans le thorax, au sein du <strong>médiastin</strong>, la région médiane comprise entre les deux poumons, derrière le sternum, au-dessus du diaphragme et en avant de l'œsophage (médiastin moyen selon la Terminologia Anatomica ; le découpage du médiastin varie selon les écoles).</p>\n<ul>\n<li>Il a la forme d'une pyramide couchée dont l'axe est oblique <strong>en avant, à gauche et en bas</strong> : environ deux tiers de sa masse sont à gauche de la ligne médiane.</li>\n<li>Sa <strong>base</strong>, où arrivent et partent les gros vaisseaux, regarde en arrière, en haut et à droite. Sa <strong>pointe</strong> (apex) est en avant, en bas et à gauche, contre la paroi, au niveau du <strong>5<sup>e</sup> espace intercostal gauche</strong> sur la ligne médio-claviculaire : c'est là qu'on sent battre le cœur (choc de pointe).</li>\n<li>Il pèse environ <strong>250 à 300 g</strong> chez l'adulte, la taille d'un poing.</li>\n<li>Sa face antérieure (sterno-costale) est formée surtout par le <strong>ventricule droit</strong> ; sa face gauche (pulmonaire) et sa pointe, par le <strong>ventricule gauche</strong> ; sa face inférieure repose sur le diaphragme.</li>\n</ul>\n<h3>Le péricarde</h3>\n<ul>\n<li>Le <strong>péricarde fibreux</strong> est un sac résistant et <strong>inextensible</strong>, fixé au centre tendineux du diaphragme et au sternum : il maintient le cœur en place.</li>\n<li>Le <strong>péricarde séreux</strong> a deux feuillets : le feuillet <strong>pariétal</strong> tapisse le péricarde fibreux, le feuillet <strong>viscéral</strong>, ou <strong>épicarde</strong>, recouvre le cœur. Entre eux, la <strong>cavité péricardique</strong> contient quelques dizaines de millilitres de liquide qui permettent au cœur de glisser à chaque battement.</li>\n</ul>\n<div class=\"cle\"><b>Idée et exemple : la tamponnade</b>Le péricarde fibreux ne se dilate pas. Si du liquide ou du sang s'accumule vite dans la cavité péricardique (péricardite, plaie du cœur), il comprime les cavités, qui ne peuvent plus se remplir : le débit cardiaque s'effondre. Urgence vitale, traitée en évacuant le liquide par ponction.</div>\n<p>La paroi du cœur compte trois couches : l'épicarde, le <strong>myocarde</strong> (le muscle, fait de cardiomyocytes) et l'<strong>endocarde</strong>, fine couche qui tapisse les cavités et les valves, en continuité avec l'endothélium des vaisseaux.</p>",
+   "cartes": [],
+   "qcm": []
+  },
+  {
+   "titre": "Configuration externe et interne",
+   "html": "<p>Le cœur a <strong>quatre cavités</strong> : deux <strong>atriums</strong> (anciennement oreillettes), qui reçoivent le sang, et deux <strong>ventricules</strong>, qui l'éjectent. On parle de cœur droit (atrium droit, AD, et ventricule droit, VD) et de cœur gauche (AG et VG). Chez l'adulte, les deux moitiés <strong>ne communiquent pas</strong> : le septum interatrial et le septum interventriculaire les séparent.</p>\n<p>En surface, le <strong>sillon coronaire</strong> (ou atrio-ventriculaire) fait le tour du cœur entre atriums et ventricules ; les <strong>sillons interventriculaires</strong> antérieur et postérieur (inférieur) marquent la limite entre les deux ventricules. Ces sillons logent les vaisseaux coronaires. Chaque atrium porte un petit prolongement en cul-de-sac, l'<strong>auricule</strong>.</p>\n<div class=\"defile\"><table>\n<tr><th>Cavité</th><th>Reçoit</th><th>Envoie vers</th><th>Particularités</th></tr>\n<tr><td><b>AD</b></td><td>veines caves supérieure et inférieure, sinus coronaire</td><td>VD, par la valve tricuspide</td><td>contient le nœud sinusal</td></tr>\n<tr><td><b>VD</b></td><td>AD</td><td>tronc pulmonaire, par la valve pulmonaire</td><td>paroi mince (≈ 3 à 5 mm), section en croissant</td></tr>\n<tr><td><b>AG</b></td><td>4 veines pulmonaires</td><td>VG, par la valve mitrale</td><td>cavité la plus postérieure, au contact de l'œsophage</td></tr>\n<tr><td><b>VG</b></td><td>AG</td><td>aorte, par la valve aortique</td><td>paroi épaisse (≈ 10 mm), forme la pointe</td></tr>\n</table></div>\n<div class=\"cle\"><b>Idée et exemple</b>L'épaisseur de la paroi suit la pression à vaincre. Le VG éjecte dans l'aorte à environ 120 mmHg, le VD dans l'artère pulmonaire à environ 25 mmHg : la paroi du VG est environ trois fois plus épaisse. Quand la pression à vaincre augmente durablement (hypertension artérielle, rétrécissement de la valve aortique), le VG s'épaissit encore : c'est l'<strong>hypertrophie ventriculaire gauche</strong>.</div>\n<div class=\"piege\"><b>Piège de concours</b>Le VG est plus épais, mais il n'éjecte <strong>pas plus de sang</strong> que le VD : les deux pompes sont montées en série et ont le même débit (≈ 5 L/min au repos). Il éjecte le même volume, à une pression bien plus forte.</div>",
+   "cartes": [],
+   "qcm": []
+  },
+  {
+   "titre": "Les valves",
+   "html": "<p>Quatre valves imposent au sang un <strong>sens unique</strong>. Elles s'ouvrent et se ferment <strong>passivement</strong>, sous l'effet des différences de pression de part et d'autre.</p>\n<div class=\"defile\"><table>\n<tr><th>Valve</th><th>Position</th><th>Structure</th></tr>\n<tr><td><b>Tricuspide</b></td><td>entre AD et VD</td><td>3 cuspides, retenues par des cordages tendineux attachés aux muscles papillaires (piliers)</td></tr>\n<tr><td><b>Mitrale</b></td><td>entre AG et VG</td><td>2 cuspides (bicuspide), cordages et piliers</td></tr>\n<tr><td><b>Pulmonaire</b></td><td>entre VD et tronc pulmonaire</td><td>3 valvules semi-lunaires (sigmoïdes) « en nid de pigeon », sans cordages</td></tr>\n<tr><td><b>Aortique</b></td><td>entre VG et aorte</td><td>3 valvules semi-lunaires, sans cordages ; les artères coronaires naissent juste au-dessus</td></tr>\n</table></div>\n<p>Moyen mnémotechnique : la mitrale, comme la mitre d'un évêque, a deux pointes, et elle est à gauche. Pendant la contraction des ventricules, les <strong>piliers</strong> se contractent aussi et tendent les cordages : ils empêchent les valves atrio-ventriculaires de se retourner dans les atriums. Ils ne servent pas à les ouvrir.</p>\n<p>Les quatre valves sont fixées sur le <strong>squelette fibreux</strong> du cœur, un plan de tissu conjonctif dense situé entre atriums et ventricules. Il sert de charpente et <strong>isole électriquement</strong> les atriums des ventricules.</p>\n<p>Une valve peut être malade de deux façons : elle s'ouvre mal (<strong>rétrécissement</strong>, ou sténose) ou se ferme mal (<strong>insuffisance</strong>, avec une fuite). Dans les deux cas, le sang devient turbulent et produit un <strong>souffle</strong> à l'auscultation. Exemple : le rétrécissement aortique calcifié, valvulopathie la plus fréquente du sujet âgé dans les pays développés.</p>",
+   "cartes": [],
+   "qcm": []
+  },
+  {
+   "titre": "Les gros vaisseaux et les deux circulations",
+   "html": "<ul>\n<li>Les <strong>veines caves</strong> supérieure (sang de la tête, du cou et des membres supérieurs) et inférieure (sang de la partie du corps sous le diaphragme) arrivent à l'AD.</li>\n<li>Le <strong>tronc pulmonaire</strong> part du VD et se divise en artères pulmonaires droite et gauche.</li>\n<li>Les <strong>veines pulmonaires</strong>, au nombre de quatre (deux par poumon), arrivent à l'AG.</li>\n<li>L'<strong>aorte</strong> part du VG, monte (aorte ascendante, qui donne les coronaires), décrit une crosse d'où naissent le tronc brachio-céphalique, l'artère carotide commune gauche et l'artère subclavière gauche, puis descend dans le thorax et l'abdomen.</li>\n</ul>\n<figure><svg viewBox=\"0 0 340 312\" width=\"340\" role=\"img\" aria-label=\"Schéma fonctionnel de la petite et de la grande circulation à travers les quatre cavités du cœur\">\n<defs><marker id=\"ana3-fl\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs>\n<rect x=\"100\" y=\"10\" width=\"140\" height=\"38\" rx=\"10\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n<rect x=\"60\" y=\"250\" width=\"210\" height=\"38\" rx=\"10\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n<g stroke=\"currentColor\" stroke-width=\"1.5\">\n<rect x=\"50\" y=\"100\" width=\"100\" height=\"45\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\".15\"/>\n<rect x=\"50\" y=\"155\" width=\"100\" height=\"60\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\".15\"/>\n<rect x=\"190\" y=\"100\" width=\"100\" height=\"45\" rx=\"8\" fill=\"var(--m4)\" fill-opacity=\".15\"/>\n<rect x=\"190\" y=\"155\" width=\"100\" height=\"60\" rx=\"8\" fill=\"var(--m4)\" fill-opacity=\".15\"/>\n</g>\n<g fill=\"none\" stroke-width=\"3\" stroke-linejoin=\"round\">\n<path d=\"M150 185H170V54\" stroke=\"var(--accent)\"/>\n<path d=\"M60 269H20V122H44\" stroke=\"var(--accent)\"/>\n<path d=\"M240 29H312V122H296\" stroke=\"var(--m4)\"/>\n<path d=\"M240 215V244\" stroke=\"var(--m4)\"/>\n</g>\n<g stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#ana3-fl)\"><path d=\"M170 62V50\"/><path d=\"M38 122H48\"/><path d=\"M302 122H292\"/><path d=\"M240 238V248\"/></g>\n<g stroke=\"var(--or)\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M87 150H113\"/><path d=\"M227 150H253\"/><path d=\"M162 80H178\"/><path d=\"M232 230H248\"/></g>\n<g font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"var(--or)\" font-weight=\"700\"><text x=\"119\" y=\"154\">T</text><text x=\"259\" y=\"154\">M</text><text x=\"156\" y=\"84\" text-anchor=\"end\">P</text><text x=\"254\" y=\"234\">A</text></g>\n<g font-family=\"system-ui,sans-serif\" fill=\"currentColor\" text-anchor=\"middle\">\n<text x=\"170\" y=\"28\" font-size=\"12\" font-weight=\"600\">poumons</text><text x=\"170\" y=\"42\" font-size=\"11\" fill=\"var(--doux)\">(hématose)</text>\n<text x=\"165\" y=\"267\" font-size=\"12\" font-weight=\"600\">organes</text><text x=\"165\" y=\"281\" font-size=\"11\" fill=\"var(--doux)\">(tête, membres, viscères)</text>\n<text x=\"100\" y=\"120\" font-size=\"13\" font-weight=\"700\">AD</text><text x=\"100\" y=\"135\" font-size=\"11\">atrium droit</text>\n<text x=\"100\" y=\"180\" font-size=\"13\" font-weight=\"700\">VD</text><text x=\"100\" y=\"196\" font-size=\"11\">ventricule droit</text>\n<text x=\"240\" y=\"120\" font-size=\"13\" font-weight=\"700\">AG</text><text x=\"240\" y=\"135\" font-size=\"11\">atrium gauche</text>\n<text x=\"240\" y=\"180\" font-size=\"13\" font-weight=\"700\">VG</text><text x=\"240\" y=\"196\" font-size=\"11\">ventricule gauche</text>\n</g>\n<g font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"currentColor\">\n<text x=\"164\" y=\"66\" text-anchor=\"end\">tronc pulmonaire</text>\n<text x=\"306\" y=\"66\" text-anchor=\"end\">veines pulmonaires</text>\n<text x=\"26\" y=\"240\">veines caves</text>\n<text x=\"234\" y=\"240\" text-anchor=\"end\">aorte</text>\n<text x=\"94\" y=\"25\" text-anchor=\"end\" fill=\"var(--doux)\">petite</text><text x=\"94\" y=\"38\" text-anchor=\"end\" fill=\"var(--doux)\">circulation</text>\n<text x=\"276\" y=\"265\" fill=\"var(--doux)\">grande</text><text x=\"276\" y=\"278\" fill=\"var(--doux)\">circulation</text>\n<text x=\"86\" y=\"306\">pauvre en O₂</text><text x=\"216\" y=\"306\">riche en O₂</text>\n</g>\n<path d=\"M60 302H80\" stroke=\"var(--accent)\" stroke-width=\"3\"/><path d=\"M190 302H210\" stroke=\"var(--m4)\" stroke-width=\"3\"/>\n</svg><figcaption>Schéma fonctionnel vu de face : le cœur droit est à gauche de l'image et les vaisseaux ne sont pas à leur place anatomique. Valves : T tricuspide, P pulmonaire, M mitrale, A aortique.</figcaption></figure>\n<ul>\n<li>La <strong>petite circulation</strong> (pulmonaire) : VD → tronc et artères pulmonaires → capillaires des poumons, où le sang se charge en O<sub>2</sub> et perd son CO<sub>2</sub> (hématose) → veines pulmonaires → AG. Basse pression (≈ 25/10 mmHg).</li>\n<li>La <strong>grande circulation</strong> (systémique) : VG → aorte → artères → capillaires de tous les organes → veines → veines caves → AD. Haute pression (≈ 120/80 mmHg).</li>\n</ul>\n<div class=\"cle\"><b>Idée et exemple : l'embolie pulmonaire</b>Les deux circulations sont branchées en série, et le sang les parcourt dans un ordre fixe. Un caillot formé dans une veine profonde de la jambe (phlébite) remonte par la veine cave inférieure, traverse l'AD puis le VD, et se bloque dans les artères pulmonaires, de plus en plus fines : c'est l'<strong>embolie pulmonaire</strong>, qui donne un essoufflement brutal et une douleur thoracique.</div>\n<div class=\"piege\"><b>Piège de concours</b>Une artère part du cœur, une veine y revient, <strong>quel que soit son contenu en O<sub>2</sub></strong>. Les artères pulmonaires transportent donc du sang <strong>pauvre</strong> en O<sub>2</sub>, et les veines pulmonaires du sang <strong>riche</strong> en O<sub>2</sub>.</div>",
+   "cartes": [],
+   "qcm": []
+  },
+  {
+   "titre": "La vascularisation du cœur : les coronaires",
+   "html": "<p>Le myocarde ne se nourrit pas du sang qui remplit ses cavités : il a ses propres artères, les <strong>artères coronaires</strong>, qui naissent de l'aorte juste au-dessus de la valve aortique.</p>\n<ul>\n<li>L'<strong>artère coronaire gauche</strong> se divise vite en artère <strong>interventriculaire antérieure</strong> (IVA), dans le sillon du même nom, et artère <strong>circonflexe</strong>, dans le sillon coronaire gauche. Elle irrigue la plus grande partie du VG et du septum.</li>\n<li>L'<strong>artère coronaire droite</strong> chemine dans le sillon coronaire droit. Elle irrigue le cœur droit, une partie de la face inférieure et, chez la plupart des personnes, le nœud atrio-ventriculaire (et souvent le nœud sinusal).</li>\n</ul>\n<p>Le sang veineux du cœur est collecté par des veines qui rejoignent le <strong>sinus coronaire</strong>, lequel s'ouvre dans l'AD. Deux particularités : les coronaires se remplissent surtout pendant la <strong>diastole</strong>, car pendant la systole le muscle contracté écrase les vaisseaux qui le traversent ; et leurs branches sont presque <strong>terminales</strong> (peu d'anastomoses efficaces) : une branche bouchée prive de sang tout son territoire.</p>\n<div class=\"cle\"><b>Idée et exemple : l'infarctus du myocarde</b>Une plaque d'athérome se rompt, un caillot se forme et bouche la coronaire. Le territoire privé d'O<sub>2</sub> souffre (ischémie), puis meurt (nécrose) : les premières lésions irréversibles apparaissent en 20 à 30 minutes et s'étendent en quelques heures. Signe typique : douleur thoracique en étau, derrière le sternum, irradiant au bras gauche et à la mâchoire, durant plus de 20 minutes. L'ECG montre souvent un <strong>sus-décalage du segment ST</strong> ; la troponine augmente dans le sang. Il faut appeler le 15 : le traitement consiste à déboucher l'artère au plus vite (angioplastie avec pose d'un stent, ou médicament thrombolytique). L'occlusion de l'IVA donne un infarctus antérieur, souvent étendu ; celle de la coronaire droite, un infarctus inférieur, parfois compliqué d'un ralentissement du cœur, car le nœud atrio-ventriculaire n'est plus irrigué.</div>",
+   "cartes": [],
+   "qcm": []
+  },
+  {
+   "titre": "Le tissu nodal : le cœur bat tout seul",
+   "html": "<p>Le cœur est <strong>automatique</strong> : il contient des cellules musculaires spécialisées, le <strong>tissu nodal</strong>, qui se dépolarisent spontanément et propagent l'excitation. Preuve : un cœur greffé, dont les nerfs ont été coupés, continue de battre.</p>\n<ol>\n<li>Le <strong>nœud sinusal</strong> (sino-atrial), dans la paroi de l'AD près de l'abouchement de la veine cave supérieure, est le <strong>pacemaker</strong> naturel : il impose le rythme, environ 60 à 100 battements par minute au repos (rythme sinusal).</li>\n<li>L'excitation gagne les deux atriums, qui se contractent.</li>\n<li>Le <strong>nœud atrio-ventriculaire</strong>, dans la partie basse du septum interatrial, près de l'orifice du sinus coronaire, <strong>ralentit</strong> la conduction (≈ 0,1 s). Ce délai laisse aux atriums le temps de finir de remplir les ventricules avant que ceux-ci se contractent.</li>\n<li>Le <strong>faisceau de His</strong> traverse le squelette fibreux : c'est la <strong>seule</strong> voie électrique normale entre atriums et ventricules. Il se divise dans le septum interventriculaire en une branche droite et une branche gauche.</li>\n<li>Le <strong>réseau de Purkinje</strong>, sous l'endocarde, distribue très vite l'excitation à tout le myocarde ventriculaire, de la pointe vers la base : les ventricules se contractent en chassant le sang vers les orifices artériels, situés en haut.</li>\n</ol>\n<p>Si le nœud sinusal fait défaut, un relais plus lent prend la main : le nœud atrio-ventriculaire (≈ 40 à 60 par minute), puis le tissu ventriculaire (≈ 20 à 40 par minute).</p>\n<div class=\"cle\"><b>Idée et exemple : le bloc atrio-ventriculaire complet</b>Si la conduction est interrompue entre atriums et ventricules, les ventricules ne reçoivent plus les ordres du nœud sinusal : ils battent à leur propre rythme d'échappement, lent (≈ 30 à 40 par minute). Le débit cardiaque baisse ; le patient fait des malaises, voire perd connaissance. Le traitement est la pose d'un <strong>stimulateur cardiaque</strong> (pacemaker artificiel), qui envoie des impulsions au ventricule par une sonde.</div>\n<p>Le système nerveux autonome module ce rythme sans le créer : le <strong>sympathique</strong> (noradrénaline) accélère le cœur et renforce sa contraction ; le <strong>parasympathique</strong> (nerf vague, acétylcholine) le ralentit. Au repos, le frein vagal domine : sans lui, le nœud sinusal battrait vers 100 par minute. Les <strong>bêtabloquants</strong>, qui bloquent l'action de la noradrénaline sur le cœur, le ralentissent.</p>",
+   "cartes": [],
+   "qcm": []
+  },
+  {
+   "titre": "Le cycle cardiaque",
+   "html": "<p>Un cycle comprend la <strong>systole</strong> (contraction des ventricules) et la <strong>diastole</strong> (relâchement et remplissage). À 75 battements par minute, il dure 0,8 s : environ 0,3 s de systole et 0,5 s de diastole. Quand le cœur accélère, c'est surtout la diastole qui raccourcit.</p>\n<ol>\n<li><strong>Remplissage</strong> (diastole) : les valves atrio-ventriculaires sont ouvertes ; le sang passe des atriums aux ventricules, d'abord passivement (la plus grande partie, ≈ 70 à 80 %), puis grâce à la <strong>contraction des atriums</strong>, qui ajoute le reste.</li>\n<li><strong>Contraction isovolumétrique</strong> (début de systole) : la pression ventriculaire dépasse la pression atriale et les valves mitrale et tricuspide se ferment. Toutes les valves sont fermées : la pression monte, le volume ne change pas.</li>\n<li><strong>Éjection</strong> : quand la pression du VG dépasse celle de l'aorte (≈ 80 mmHg), les valves aortique et pulmonaire s'ouvrent et le sang est éjecté.</li>\n<li><strong>Relaxation isovolumétrique</strong> (début de diastole) : la pression ventriculaire repasse sous celle des artères, les valves sigmoïdes se ferment. Toutes les valves sont fermées, jusqu'à ce que la pression ventriculaire passe sous la pression atriale : les valves atrio-ventriculaires se rouvrent.</li>\n</ol>\n<div class=\"defile\"><table>\n<tr><th>Grandeur (VG, adulte au repos)</th><th>Valeur</th></tr>\n<tr><td>Volume télédiastolique (VTD, fin de remplissage)</td><td>≈ 120 à 130 mL</td></tr>\n<tr><td>Volume télésystolique (VTS, ce qui reste après l'éjection)</td><td>≈ 50 à 60 mL</td></tr>\n<tr><td>Volume d'éjection systolique (VES = VTD − VTS)</td><td>≈ 70 mL</td></tr>\n<tr><td>Fraction d'éjection (VES ÷ VTD)</td><td>≈ 55 à 70 % ; elle baisse dans l'insuffisance cardiaque</td></tr>\n</table></div>\n<h3>Les bruits du cœur</h3>\n<ul>\n<li><strong>B1</strong> (« toum »), sourd : fermeture des valves <strong>atrio-ventriculaires</strong> (mitrale et tricuspide), au début de la systole ;</li>\n<li><strong>B2</strong> (« ta »), plus sec : fermeture des valves <strong>sigmoïdes</strong> (aortique et pulmonaire), au début de la diastole.</li>\n</ul>\n<p>Entre B1 et B2, le petit silence correspond à la systole ; entre B2 et le B1 suivant, le grand silence correspond à la diastole. Normalement, l'ouverture des valves est silencieuse.</p>\n<div class=\"piege\"><b>Piège de concours</b>Les bruits du cœur viennent de la <strong>fermeture</strong> des valves, pas de la contraction du muscle ni de l'ouverture des valves. B1 marque le début de la systole ventriculaire, pas la contraction des atriums.</div>",
+   "cartes": [],
+   "qcm": []
+  },
+  {
+   "titre": "Le débit cardiaque",
+   "html": "<div class=\"def\"><b>Définition</b>Le <strong>débit cardiaque</strong> (Qc) est le volume de sang éjecté par chaque ventricule en une minute : <strong>Qc = FC × VES</strong> (fréquence cardiaque × volume d'éjection systolique).</div>\n<p>Au repos : 70 battements/min × 70 mL ≈ <strong>5 L/min</strong>, à peu près le volume sanguin total chaque minute. À l'effort, il peut atteindre 20 à 25 L/min, davantage chez un athlète d'endurance. Le VES dépend de trois facteurs :</p>\n<ul>\n<li>la <strong>précharge</strong>, c'est-à-dire le remplissage du ventricule : plus il est étiré en fin de diastole, plus il se contracte fort (<strong>loi de Frank-Starling</strong>) ; le cœur éjecte ainsi ce qu'il reçoit ;</li>\n<li>la <strong>contractilité</strong>, la force propre du muscle, augmentée par le sympathique ;</li>\n<li>la <strong>postcharge</strong>, la résistance à l'éjection (pression artérielle, valve aortique rétrécie) : plus elle est forte, plus l'éjection est difficile.</li>\n</ul>\n<div class=\"cle\"><b>Idée et exemple : le cœur de l'athlète</b>Un sportif d'endurance a souvent une fréquence de repos de 40 à 50 par minute. Son cœur entraîné éjecte un plus grand volume à chaque battement : le débit de repos reste ≈ 5 L/min avec moins de battements. À l'inverse, lors d'une hémorragie, le retour veineux et donc le VES baissent : le cœur accélère (tachycardie) pour maintenir le débit.</div>",
+   "cartes": [],
+   "qcm": []
+  },
+  {
+   "titre": "Initiation à l'électrocardiogramme",
+   "html": "<p>L'<strong>ECG</strong> enregistre, par des électrodes posées sur la peau, l'activité <strong>électrique</strong> du cœur, pas sa contraction. Sur le papier qui défile à 25 mm/s, un petit carreau (1 mm) vaut 0,04 s et un grand carreau (5 mm), 0,20 s.</p>\n<figure><svg viewBox=\"0 0 340 190\" width=\"340\" role=\"img\" aria-label=\"Tracé ECG normal avec onde P, complexe QRS et onde T\">\n<defs><pattern id=\"ana3-pc\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\"><path d=\"M10 0H0V10\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\".5\" opacity=\".35\"/></pattern>\n<pattern id=\"ana3-gc\" width=\"50\" height=\"50\" patternUnits=\"userSpaceOnUse\"><path d=\"M50 0H0V50\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1\" opacity=\".5\"/></pattern></defs>\n<rect x=\"0\" y=\"30\" width=\"340\" height=\"110\" fill=\"url(#ana3-pc)\"/><rect x=\"0\" y=\"30\" width=\"340\" height=\"110\" fill=\"url(#ana3-gc)\"/>\n<path d=\"M10 110H30Q42.5 86 55 110H70L74 116L79 36L85 126L90 110H112Q132 78 152 110H230Q242.5 86 255 110H270L274 116L279 36L285 126L290 110H330\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n<g stroke=\"currentColor\" stroke-width=\"1.2\" fill=\"none\" opacity=\".8\">\n<path d=\"M79 18H279M79 14V22M279 14V22\"/>\n<path d=\"M30 150H70M30 146V154M70 146V154M90 146V154M112 146V154M70 150H90M90 150H112\"/>\n</g>\n<g font-family=\"system-ui,sans-serif\" font-size=\"12\" fill=\"currentColor\" text-anchor=\"middle\" font-weight=\"700\">\n<text x=\"42\" y=\"84\">P</text><text x=\"88\" y=\"46\" text-anchor=\"start\">R</text><text x=\"69\" y=\"129\">Q</text><text x=\"92\" y=\"135\" text-anchor=\"start\">S</text><text x=\"132\" y=\"76\">T</text>\n</g>\n<g font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"currentColor\" text-anchor=\"middle\">\n<text x=\"179\" y=\"12\">RR = 0,8 s, soit 75 par minute</text>\n<text x=\"50\" y=\"166\">PR</text><text x=\"80\" y=\"166\">QRS</text><text x=\"101\" y=\"180\">ST</text>\n<text x=\"334\" y=\"166\" text-anchor=\"end\" fill=\"var(--doux)\">1 grand carreau = 0,20 s</text>\n</g>\n</svg><figcaption>Deux battements normaux : onde P, intervalle PR, complexe QRS, segment ST, onde T.</figcaption></figure>\n<div class=\"defile\"><table>\n<tr><th>Élément</th><th>Ce qu'il traduit</th><th>Durée normale</th></tr>\n<tr><td><b>Onde P</b></td><td>dépolarisation des atriums</td><td>&lt; 0,12 s</td></tr>\n<tr><td><b>Intervalle PR</b></td><td>du début de P au début de QRS : surtout le délai du nœud atrio-ventriculaire</td><td>0,12 à 0,20 s</td></tr>\n<tr><td><b>Complexe QRS</b></td><td>dépolarisation des ventricules (la repolarisation des atriums y est masquée)</td><td>&lt; 0,12 s</td></tr>\n<tr><td><b>Segment ST</b></td><td>ventricules entièrement dépolarisés : normalement plat (isoélectrique)</td><td>—</td></tr>\n<tr><td><b>Onde T</b></td><td>repolarisation des ventricules</td><td>—</td></tr>\n</table></div>\n<p>Le rythme est dit <strong>sinusal</strong> quand chaque QRS est précédé d'une onde P, régulièrement, entre 60 et 100 par minute. En dessous de 60, c'est une bradycardie ; au-dessus de 100, une tachycardie. Calcul rapide : FC ≈ 300 ÷ nombre de grands carreaux entre deux QRS.</p>\n<div class=\"piege\"><b>Piège de concours</b>L'onde P n'est pas la contraction des atriums : c'est leur dépolarisation, qui la précède de peu. L'onde T est la <strong>repolarisation</strong> des ventricules, pas celle des atriums, cachée dans le QRS.</div>\n\n<div class=\"cle\"><b>Bilan</b>Cœur droit vers les poumons (basse pression), cœur gauche vers le corps (haute pression) : même débit, VG plus épais. Valves passives : fermeture des atrio-ventriculaires (B1), puis des sigmoïdes (B2). Coronaires presque terminales, remplies en diastole : leur occlusion donne l'infarctus. Nœud sinusal (rythme), nœud atrio-ventriculaire (délai), His et Purkinje (distribution). Qc = FC × VES ≈ 5 L/min au repos. ECG : P (atriums), QRS (ventricules), T (repolarisation ventriculaire).</div>\n\n<details><summary>Hors programme : la circulation du fœtus</summary>\n<div class=\"hp\"><b>Hors programme</b>Avant la naissance, les poumons ne respirent pas : l'O<sub>2</sub> vient du placenta. Deux courts-circuits évitent la circulation pulmonaire : le <strong>foramen ovale</strong>, entre AD et AG, et le <strong>canal artériel</strong>, entre tronc pulmonaire et aorte. À la naissance, les poumons se déploient, la pression s'inverse entre les atriums et ces passages se ferment. Le foramen ovale laisse une trace, la fosse ovale ; il reste perméable chez environ un adulte sur quatre, souvent sans conséquence.</div>\n</details>\n<p class=\"src\">Fiche originale rédigée pour ce site, niveau début de première année, vérifiée sur les ouvrages de référence (Kamina, <em>Anatomie clinique</em> ; Marieb, <em>Anatomie et physiologie humaines</em> ; Guyton et Hall, <em>Traité de physiologie médicale</em>). Elle ne remplace pas le cours de la faculté.</p>",
+   "cartes": [],
+   "qcm": []
+  }
+ ],
+ "examen": [
+  {
+   "q": "À propos de la situation du cœur :",
+   "p": [
+    [
+     "Le cœur est situé dans le médiastin.",
+     1,
+     ""
+    ],
+    [
+     "Sa pointe se projette au niveau du 5ᵉ espace intercostal gauche.",
+     1,
+     ""
+    ],
+    [
+     "Sa base est orientée en avant, en bas et à gauche.",
+     0,
+     "C'est la pointe ; la base regarde en arrière, en haut et à droite."
+    ],
+    [
+     "La face antérieure du cœur est formée surtout par le ventricule droit.",
+     1,
+     ""
+    ],
+    [
+     "Le péricarde fibreux est très extensible.",
+     0,
+     "Il est inextensible, d'où le danger de la tamponnade."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des cavités cardiaques :",
+   "p": [
+    [
+     "L'atrium droit reçoit les veines caves.",
+     1,
+     ""
+    ],
+    [
+     "L'atrium gauche reçoit les quatre veines pulmonaires.",
+     1,
+     ""
+    ],
+    [
+     "Chez l'adulte sain, le cœur droit et le cœur gauche communiquent à travers le septum interventriculaire.",
+     0,
+     "Ils ne communiquent pas."
+    ],
+    [
+     "La paroi du ventricule gauche est plus épaisse que celle du ventricule droit.",
+     1,
+     ""
+    ],
+    [
+     "Le ventricule gauche éjecte à chaque battement un volume bien plus grand que le ventricule droit.",
+     0,
+     "Le même volume : les deux pompes sont en série et ont le même débit."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des valves cardiaques :",
+   "p": [
+    [
+     "La valve mitrale sépare l'atrium gauche du ventricule gauche.",
+     1,
+     ""
+    ],
+    [
+     "La valve tricuspide possède trois cuspides.",
+     1,
+     ""
+    ],
+    [
+     "Les valves aortique et pulmonaire sont retenues par des cordages tendineux.",
+     0,
+     "Les valves sigmoïdes n'ont pas de cordages ; ce sont les valves atrio-ventriculaires qui en ont."
+    ],
+    [
+     "Les valves s'ouvrent et se ferment passivement, selon les différences de pression.",
+     1,
+     ""
+    ],
+    [
+     "Les piliers empêchent les valves atrio-ventriculaires de se retourner dans les atriums pendant la systole.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos des vaisseaux et des circulations :",
+   "p": [
+    [
+     "Les artères pulmonaires transportent du sang pauvre en O₂.",
+     1,
+     ""
+    ],
+    [
+     "Les veines pulmonaires arrivent à l'atrium droit.",
+     0,
+     "À l'atrium gauche."
+    ],
+    [
+     "Les artères coronaires naissent de l'aorte, juste au-dessus de la valve aortique.",
+     1,
+     ""
+    ],
+    [
+     "La pression est plus basse dans la circulation pulmonaire que dans la circulation systémique.",
+     1,
+     ""
+    ],
+    [
+     "Les coronaires se remplissent surtout pendant la diastole.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos du tissu nodal :",
+   "p": [
+    [
+     "Le nœud sinusal est situé dans la paroi de l'atrium droit.",
+     1,
+     ""
+    ],
+    [
+     "Le nœud atrio-ventriculaire accélère la conduction entre atriums et ventricules.",
+     0,
+     "Il la ralentit (≈ 0,1 s), ce qui laisse les atriums finir de remplir les ventricules."
+    ],
+    [
+     "Le faisceau de His est la seule voie électrique normale entre atriums et ventricules.",
+     1,
+     ""
+    ],
+    [
+     "Un cœur greffé, dont les nerfs ont été coupés, cesse de battre.",
+     0,
+     "Il bat : le cœur est automatique grâce au tissu nodal."
+    ],
+    [
+     "Le nerf vague (parasympathique) ralentit le cœur.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos du cycle cardiaque, du débit et de l'ECG :",
+   "p": [
+    [
+     "Le premier bruit du cœur (B1) correspond à la fermeture des valves atrio-ventriculaires.",
+     1,
+     ""
+    ],
+    [
+     "Le débit cardiaque de repos est d'environ 5 L/min.",
+     1,
+     ""
+    ],
+    [
+     "L'onde P correspond à la dépolarisation des atriums.",
+     1,
+     ""
+    ],
+    [
+     "L'onde T correspond à la repolarisation des atriums.",
+     0,
+     "Des ventricules ; celle des atriums est masquée par le QRS."
+    ],
+    [
+     "Un complexe QRS normal dure plus de 0,20 s.",
+     0,
+     "Moins de 0,12 s ; 0,12 à 0,20 s est la durée normale de l'intervalle PR."
+    ]
+   ]
+  },
+  {
+   "q": "À propos de l'infarctus du myocarde :",
+   "p": [
+    [
+     "Il est le plus souvent dû à un caillot formé sur une plaque d'athérome rompue, qui bouche une coronaire.",
+     1,
+     ""
+    ],
+    [
+     "Les premières lésions irréversibles n'apparaissent qu'après plusieurs jours d'ischémie.",
+     0,
+     "En 20 à 30 minutes, d'où l'urgence à déboucher l'artère."
+    ],
+    [
+     "L'ECG montre souvent un sus-décalage du segment ST.",
+     1,
+     ""
+    ],
+    [
+     "Les branches des coronaires sont richement anastomosées entre elles, ce qui protège le myocarde.",
+     0,
+     "Elles sont presque terminales : une branche bouchée prive de sang tout son territoire."
+    ],
+    [
+     "L'occlusion de l'artère interventriculaire antérieure donne un infarctus inférieur.",
+     0,
+     "Un infarctus antérieur ; l'infarctus inférieur relève surtout de la coronaire droite."
+    ]
+   ]
+  },
+  {
+   "q": "À propos du cycle cardiaque :",
+   "p": [
+    [
+     "Pendant la contraction isovolumétrique, toutes les valves sont fermées.",
+     1,
+     ""
+    ],
+    [
+     "La fraction d'éjection normale est d'environ 20 %.",
+     0,
+     "Elle est d'environ 55 à 70 %."
+    ],
+    [
+     "Quand la fréquence cardiaque augmente, c'est surtout la systole qui raccourcit.",
+     0,
+     "C'est surtout la diastole."
+    ],
+    [
+     "La plus grande partie du remplissage des ventricules est due à la contraction des atriums.",
+     0,
+     "Le remplissage est surtout passif (≈ 70 à 80 %) ; la contraction des atriums ajoute le reste."
+    ],
+    [
+     "Le deuxième bruit (B2) correspond à l'ouverture des valves sigmoïdes.",
+     0,
+     "À leur fermeture, au début de la diastole."
+    ]
+   ]
+  },
+  {
+   "q": "À propos du débit cardiaque et de l'ECG :",
+   "p": [
+    [
+     "Le débit cardiaque est le produit de la fréquence cardiaque par le volume d'éjection systolique.",
+     1,
+     ""
+    ],
+    [
+     "Selon la loi de Frank-Starling, un ventricule plus rempli se contracte plus fort.",
+     1,
+     ""
+    ],
+    [
+     "L'intervalle PR normal dure de 0,12 à 0,20 s.",
+     1,
+     ""
+    ],
+    [
+     "Un sportif d'endurance a souvent une fréquence cardiaque de repos basse, car son volume d'éjection systolique est plus grand.",
+     1,
+     ""
+    ],
+    [
+     "Dans un bloc atrio-ventriculaire complet, les ventricules battent à un rythme d'échappement lent.",
+     1,
+     ""
+    ]
+   ]
+  }
+ ],
+ "cartes_existantes": [],
+ "entrain_existant": []
+}

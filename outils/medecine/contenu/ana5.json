@@ -1,0 +1,432 @@
+{
+ "id": "ana5",
+ "mat": "ana",
+ "titre": "Les reins et les voies urinaires : anatomie et physiologie",
+ "intro": "<p class=\"lead\">Les reins filtrent chaque jour environ 180 litres de plasma pour n'en rejeter, sous forme d'urine, qu'un litre et demi. Ils éliminent les déchets, règlent l'eau, les ions et le pH du sang, et fabriquent des hormones. Cette fiche décrit leur anatomie, le néphron, les trois processus qui forment l'urine, puis les voies qui l'évacuent.</p>",
+ "prerequis": [],
+ "lecons": [
+  {
+   "titre": "Situation des reins",
+   "html": "<p>L'appareil urinaire comprend les <strong>deux reins</strong>, qui fabriquent l'urine, et les <strong>voies urinaires</strong>, qui l'évacuent : uretères, vessie, urètre.</p>\n<ul>\n<li>Les reins sont placés dans la région lombaire, de part et d'autre de la colonne vertébrale, contre la paroi postérieure de l'abdomen (muscles psoas et carré des lombes).</li>\n<li>Ils sont <strong>rétropéritonéaux</strong> : en arrière du péritoine, la membrane qui tapisse la cavité abdominale. On peut donc les aborder par le dos ou le flanc sans ouvrir le péritoine.</li>\n<li>Ils s'étendent environ de la <strong>12<sup>e</sup> vertèbre thoracique à la 3<sup>e</sup> vertèbre lombaire</strong> (T12 à L3). Le <strong>rein droit est plus bas</strong> que le gauche, d'environ 1 à 2 cm, car le foie le repousse. Tous deux descendent de quelques centimètres à chaque inspiration profonde.</li>\n<li>En forme de haricot, chaque rein mesure environ <strong>12 cm de haut, 6 cm de large et 3 cm d'épaisseur</strong>, pour environ <strong>150 g</strong>. Son bord médial, concave, porte le <strong>hile</strong>.</li>\n<li>De dedans en dehors, il est entouré par sa <strong>capsule fibreuse</strong>, une couche de graisse (la graisse périrénale) et le <strong>fascia rénal</strong>. La <strong>glande surrénale</strong> coiffe son pôle supérieur, mais c'est un organe distinct.</li>\n</ul>\n<p>En avant, le rein droit répond au foie, au duodénum et au côlon ; le gauche, à la rate, à la queue du pancréas, à l'estomac et au côlon.</p>\n<div class=\"cle\"><b>Idée et exemple : la greffe rénale</b>Le rein greffé n'est pas placé dans la région lombaire mais dans la <strong>fosse iliaque</strong>, en bas de l'abdomen, toujours en dehors du péritoine. Ses vaisseaux sont branchés sur les vaisseaux iliaques et son uretère dans la vessie, toute proche. Les reins malades du receveur sont le plus souvent laissés en place : on peut donc vivre avec trois reins, dont un seul fonctionne.</div>",
+   "cartes": [],
+   "qcm": []
+  },
+  {
+   "titre": "Configuration interne",
+   "html": "<p>Sur une coupe frontale, on distingue de la périphérie vers le hile :</p>\n<ul>\n<li>la <strong>capsule</strong>, fine et résistante ;</li>\n<li>le <strong>cortex</strong>, zone externe d'environ 1 cm d'épaisseur, d'aspect granuleux : il contient les glomérules ;</li>\n<li>la <strong>médullaire</strong>, formée de 8 à 18 <strong>pyramides rénales</strong> (de Malpighi), striées, dont la base regarde le cortex et le sommet, la <strong>papille</strong>, regarde le centre du rein. Entre les pyramides, le cortex s'enfonce en <strong>colonnes rénales</strong> (de Bertin). Une pyramide et le cortex qui la coiffe forment un <strong>lobe</strong> rénal ;</li>\n<li>le <strong>sinus rénal</strong>, cavité ouverte au hile, qui contient de la graisse, les vaisseaux et les premières voies urinaires.</li>\n</ul>\n<p>L'urine sort par les orifices des papilles dans les <strong>calices mineurs</strong> (une dizaine), qui se réunissent en 2 ou 3 <strong>calices majeurs</strong>, lesquels se jettent dans le <strong>bassinet</strong> (pelvis rénal), entonnoir qui se prolonge par l'uretère. Au <strong>hile</strong>, les éléments se placent, d'avant en arrière : la <strong>veine</strong> rénale, l'<strong>artère</strong> rénale, le bassinet qui devient l'uretère (moyen mnémotechnique : « VAU »).</p>\n<figure><svg viewBox=\"0 0 340 268\" width=\"340\" role=\"img\" aria-label=\"Coupe frontale du rein : capsule, cortex, pyramides de la médullaire, colonnes, papilles, calices, bassinet, uretère et vaisseaux du hile\"><path d=\"M150 22C205 20 236 62 232 108C229 122 214 126 214 135C214 144 229 148 232 162C236 208 205 250 150 248C95 246 68 200 68 135C68 70 95 24 150 22Z\" fill=\"var(--m4)\" fill-opacity=\".10\" stroke=\"currentColor\" stroke-width=\"2.2\"/><path d=\"M189.7 104.1L154.4 49.5Q171.1 34.6 193.0 39.2Z\" fill=\"var(--m4)\" fill-opacity=\".38\" stroke=\"var(--m4)\" stroke-width=\"1.2\"/><path d=\"M185.0 93.0L165.9 48.8\" stroke=\"var(--m4)\" stroke-width=\".8\" opacity=\".6\"/><path d=\"M186.6 92.5L174.2 46.2\" stroke=\"var(--m4)\" stroke-width=\".8\" opacity=\".6\"/><path d=\"M188.2 92.1L182.7 44.3\" stroke=\"var(--m4)\" stroke-width=\".8\" opacity=\".6\"/><path d=\"M175.4 112.4L101.3 72.2Q110.8 47.8 135.2 38.3Z\" fill=\"var(--m4)\" fill-opacity=\".38\" stroke=\"var(--m4)\" stroke-width=\"1.2\"/><path d=\"M165.7 105.1L112.3 64.1\" stroke=\"var(--m4)\" stroke-width=\".8\" opacity=\".6\"/><path d=\"M166.9 103.9L119.3 56.3\" stroke=\"var(--m4)\" stroke-width=\".8\" opacity=\".6\"/><path d=\"M168.1 102.7L127.1 49.3\" stroke=\"var(--m4)\" stroke-width=\".8\" opacity=\".6\"/><path d=\"M167.1 126.7L86.5 129.2Q82.4 104.0 98.5 84.3Z\" fill=\"var(--m4)\" fill-opacity=\".38\" stroke=\"var(--m4)\" stroke-width=\"1.2\"/><path d=\"M155.1 125.2L91.8 117.0\" stroke=\"var(--m4)\" stroke-width=\".8\" opacity=\".6\"/><path d=\"M155.5 123.6L94.0 107.1\" stroke=\"var(--m4)\" stroke-width=\".8\" opacity=\".6\"/><path d=\"M156.0 122.0L97.1 97.5\" stroke=\"var(--m4)\" stroke-width=\".8\" opacity=\".6\"/><path d=\"M167.1 143.3L98.5 185.7Q82.4 166.0 86.5 140.8Z\" fill=\"var(--m4)\" fill-opacity=\".38\" stroke=\"var(--m4)\" stroke-width=\"1.2\"/><path d=\"M156.0 148.0L97.1 172.5\" stroke=\"var(--m4)\" stroke-width=\".8\" opacity=\".6\"/><path d=\"M155.5 146.4L94.0 162.9\" stroke=\"var(--m4)\" stroke-width=\".8\" opacity=\".6\"/><path d=\"M155.1 144.8L91.8 153.0\" stroke=\"var(--m4)\" stroke-width=\".8\" opacity=\".6\"/><path d=\"M175.4 157.6L135.2 231.7Q110.8 222.2 101.3 197.8Z\" fill=\"var(--m4)\" fill-opacity=\".38\" stroke=\"var(--m4)\" stroke-width=\"1.2\"/><path d=\"M168.1 167.3L127.1 220.7\" stroke=\"var(--m4)\" stroke-width=\".8\" opacity=\".6\"/><path d=\"M166.9 166.1L119.3 213.7\" stroke=\"var(--m4)\" stroke-width=\".8\" opacity=\".6\"/><path d=\"M165.7 164.9L112.3 205.9\" stroke=\"var(--m4)\" stroke-width=\".8\" opacity=\".6\"/><path d=\"M189.7 165.9L193.0 230.8Q171.1 235.4 154.4 220.5Z\" fill=\"var(--m4)\" fill-opacity=\".38\" stroke=\"var(--m4)\" stroke-width=\"1.2\"/><path d=\"M188.2 177.9L182.7 225.7\" stroke=\"var(--m4)\" stroke-width=\".8\" opacity=\".6\"/><path d=\"M186.6 177.5L174.2 223.8\" stroke=\"var(--m4)\" stroke-width=\".8\" opacity=\".6\"/><path d=\"M185.0 177.0L165.9 221.2\" stroke=\"var(--m4)\" stroke-width=\".8\" opacity=\".6\"/><path d=\"M189.7 104.1L192.3 113.7\" stroke=\"var(--or)\" stroke-linecap=\"round\" fill=\"none\" stroke-width=\"9\" opacity=\".8\"/><path d=\"M192.3 113.7L206.0 118.0\" stroke=\"var(--or)\" stroke-linecap=\"round\" fill=\"none\" stroke-width=\"5\" opacity=\".8\"/><path d=\"M175.4 112.4L182.4 119.4\" stroke=\"var(--or)\" stroke-linecap=\"round\" fill=\"none\" stroke-width=\"9\" opacity=\".8\"/><path d=\"M182.4 119.4L206.0 118.0\" stroke=\"var(--or)\" stroke-linecap=\"round\" fill=\"none\" stroke-width=\"5\" opacity=\".8\"/><path d=\"M167.1 126.7L176.7 129.3\" stroke=\"var(--or)\" stroke-linecap=\"round\" fill=\"none\" stroke-width=\"9\" opacity=\".8\"/><path d=\"M176.7 129.3L206.0 118.0\" stroke=\"var(--or)\" stroke-linecap=\"round\" fill=\"none\" stroke-width=\"5\" opacity=\".8\"/><path d=\"M167.1 143.3L176.7 140.7\" stroke=\"var(--or)\" stroke-linecap=\"round\" fill=\"none\" stroke-width=\"9\" opacity=\".8\"/><path d=\"M176.7 140.7L206.0 152.0\" stroke=\"var(--or)\" stroke-linecap=\"round\" fill=\"none\" stroke-width=\"5\" opacity=\".8\"/><path d=\"M175.4 157.6L182.4 150.6\" stroke=\"var(--or)\" stroke-linecap=\"round\" fill=\"none\" stroke-width=\"9\" opacity=\".8\"/><path d=\"M182.4 150.6L206.0 152.0\" stroke=\"var(--or)\" stroke-linecap=\"round\" fill=\"none\" stroke-width=\"5\" opacity=\".8\"/><path d=\"M189.7 165.9L192.3 156.3\" stroke=\"var(--or)\" stroke-linecap=\"round\" fill=\"none\" stroke-width=\"9\" opacity=\".8\"/><path d=\"M192.3 156.3L206.0 152.0\" stroke=\"var(--or)\" stroke-linecap=\"round\" fill=\"none\" stroke-width=\"5\" opacity=\".8\"/><path d=\"M200 112L222 134L222 146L200 158Z\" fill=\"var(--or)\" opacity=\".8\" stroke=\"var(--or)\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M222 141C246 150 250 196 246 266\" stroke=\"var(--or)\" stroke-linecap=\"round\" fill=\"none\" stroke-width=\"6\"/><path d=\"M206 124Q240 116 336 112\" stroke=\"var(--accent)\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M206 131Q244 128 336 126\" stroke=\"var(--m4)\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><g stroke=\"currentColor\" stroke-width=\"1\" opacity=\".55\" fill=\"none\"><path d=\"M50 34L94 44\"/><path d=\"M44 74L84 82\"/><path d=\"M68 222L144.3 188.7\"/><path d=\"M52 170L103.7 189.5\"/><path d=\"M258 22L177.4 110.4\"/><path d=\"M258 42L194.3 109.9\"/><path d=\"M258 62L210 117\"/><path d=\"M258 168L222 146\"/><path d=\"M258 236L250 236\"/></g><g font-family=\"system-ui,sans-serif\" font-size=\"12\" fill=\"currentColor\"><text x=\"4\" y=\"38\">capsule</text><text x=\"4\" y=\"78\">cortex</text><text x=\"4\" y=\"226\" fill=\"var(--m4)\">pyramide</text><text x=\"4\" y=\"240\" fill=\"var(--m4)\">(médullaire)</text><text x=\"4\" y=\"170\">colonne</text><text x=\"4\" y=\"184\">rénale</text><text x=\"262\" y=\"26\">papille</text><text x=\"262\" y=\"46\" fill=\"var(--or)\">calice mineur</text><text x=\"262\" y=\"66\" fill=\"var(--or)\">calice majeur</text><text x=\"336\" y=\"104\" text-anchor=\"end\" fill=\"var(--accent)\">veine rénale</text><text x=\"336\" y=\"144\" text-anchor=\"end\" fill=\"var(--m4)\">artère rénale</text><text x=\"262\" y=\"172\" fill=\"var(--or)\">bassinet</text><text x=\"262\" y=\"240\" fill=\"var(--or)\">uretère</text></g></svg><figcaption>Coupe frontale d'un rein. Les vaisseaux et le bassinet passent par le hile, sur le bord médial concave.</figcaption></figure>\n<div class=\"piege\"><b>Piège de concours</b>Les pyramides appartiennent à la <strong>médullaire</strong>, les colonnes rénales au <strong>cortex</strong>. Les glomérules sont tous dans le cortex : la médullaire ne contient que des anses de Henlé, des tubes collecteurs et des vaisseaux.</div>",
+   "cartes": [],
+   "qcm": []
+  },
+  {
+   "titre": "La vascularisation",
+   "html": "<p>Les reins reçoivent environ <strong>1,2 L de sang par minute</strong>, soit <strong>20 à 25 % du débit cardiaque</strong>, alors qu'ils ne représentent qu'environ 0,5 % du poids du corps. Ce débit énorme ne sert pas à les nourrir : il sert à filtrer.</p>\n<ul>\n<li>Chaque <strong>artère rénale</strong> naît de l'<strong>aorte abdominale</strong>, vers L1-L2. La droite, plus longue, passe en arrière de la veine cave inférieure.</li>\n<li>Dans le rein, elle se divise en <strong>artères segmentaires</strong>, <strong>terminales</strong> (sans anastomoses entre elles), puis en artères interlobaires (dans les colonnes), arquées (à la limite entre cortex et médullaire) et interlobulaires (dans le cortex).</li>\n<li>Chaque <strong>artériole afférente</strong> forme un glomérule, peloton de capillaires, d'où repart une <strong>artériole efférente</strong>. Celle-ci donne un second réseau de capillaires autour des tubules (capillaires péritubulaires) et, pour les néphrons profonds, des vaisseaux droits qui descendent dans la médullaire.</li>\n<li>Les <strong>veines rénales</strong> rejoignent la veine cave inférieure. La gauche, plus longue, passe en avant de l'aorte et reçoit la veine gonadique gauche (testiculaire ou ovarienne) ; à droite, la veine gonadique se jette directement dans la veine cave.</li>\n</ul>\n<div class=\"cle\"><b>Idée et exemple</b>Le glomérule est un réseau de capillaires placé <strong>entre deux artérioles</strong>, et non entre une artériole et une veinule. En réglant le calibre de l'une ou de l'autre, le rein règle la pression dans le glomérule, donc la filtration. Les artères segmentaires étant terminales, l'obstruction de l'une d'elles (par un caillot venu du cœur, par exemple) tue le territoire qu'elle irrigue : c'est l'<strong>infarctus rénal</strong>.</div>",
+   "cartes": [],
+   "qcm": []
+  },
+  {
+   "titre": "Le néphron, unité fonctionnelle",
+   "html": "<div class=\"def\"><b>Définition</b>Le <strong>néphron</strong> est l'unité structurale et fonctionnelle du rein : un minuscule tube qui fabrique l'urine à partir du plasma. Chaque rein en compte environ <strong>1 million</strong>, avec de grandes variations d'une personne à l'autre. Leur nombre est fixé à la naissance : un néphron détruit n'est pas remplacé.</div>\n<p>Il comprend, dans l'ordre suivi par le liquide :</p>\n<ol>\n<li>le <strong>corpuscule rénal</strong> (de Malpighi), dans le cortex : le <strong>glomérule</strong>, peloton de capillaires, entouré par la <strong>capsule de Bowman</strong>, coupe à double paroi qui recueille le filtrat. Son feuillet interne est fait de cellules à prolongements, les <strong>podocytes</strong>, qui enlacent les capillaires ;</li>\n<li>le <strong>tubule contourné proximal</strong>, dans le cortex : ses cellules portent une bordure en brosse (microvillosités) et sont riches en mitochondries, car elles réabsorbent l'essentiel du filtrat par des transports actifs ;</li>\n<li>l'<strong>anse de Henlé</strong>, en épingle à cheveux : une branche descendante plonge dans la médullaire, une branche ascendante remonte vers le cortex ;</li>\n<li>le <strong>tubule contourné distal</strong>, dans le cortex, qui revient au contact de son propre glomérule (appareil juxtaglomérulaire, partie 6) ;</li>\n<li>le <strong>tube collecteur</strong>, commun à plusieurs néphrons, qui descend à travers la médullaire jusqu'à une papille.</li>\n</ol>\n<p>Environ 85 % des néphrons sont <strong>corticaux</strong>, à anse courte ; les autres, <strong>juxtamédullaires</strong>, ont une anse longue qui plonge profondément dans la médullaire et permettent de concentrer l'urine.</p>\n<figure><svg viewBox=\"0 0 340 300\" width=\"340\" role=\"img\" aria-label=\"Schéma d'un néphron : glomérule et capsule de Bowman, tubule proximal, anse de Henlé, tubule distal, tube collecteur\"><path d=\"M0 130H250\" stroke=\"var(--doux)\" stroke-width=\"1\" stroke-dasharray=\"5 4\" fill=\"none\"/><path d=\"M58 26L84 56\" stroke=\"var(--m4)\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M100 56L124 28\" stroke=\"var(--m4)\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"92\" cy=\"74\" r=\"22\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"86\" cy=\"68\" r=\"6\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\"/><circle cx=\"98\" cy=\"68\" r=\"6\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\"/><circle cx=\"84\" cy=\"79\" r=\"6\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\"/><circle cx=\"96\" cy=\"80\" r=\"6\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\"/><circle cx=\"91\" cy=\"74\" r=\"6\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\"/><path d=\"M92 96C92 114 112 114 116 102C120 88 140 88 140 102C140 116 160 116 160 102C160 88 178 88 178 104V140\" stroke=\"var(--m5)\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M178 140V250A12 12 0 0 0 202 250V128\" stroke=\"var(--or)\" stroke-width=\"4\" fill=\"none\"/><path d=\"M202 130V70C202 46 140 40 112 52C132 30 200 22 244 36\" stroke=\"var(--m3)\" stroke-width=\"4.5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M246 24V292\" stroke=\"var(--accent)\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><g stroke=\"currentColor\" stroke-width=\"1\" opacity=\".55\" fill=\"none\"><path d=\"M58 62L82 70\"/><path d=\"M62 93L74 86\"/><path d=\"M60 156L128 106\"/><path d=\"M256 68L205 92\"/><path d=\"M256 268L196 262\"/><path d=\"M256 202L250 202\"/></g><g font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"4\" y=\"14\" fill=\"var(--m4)\">artériole afférente</text><text x=\"128\" y=\"14\" fill=\"var(--m4)\">artériole efférente</text><text x=\"4\" y=\"64\" fill=\"var(--m4)\">glomérule</text><text x=\"4\" y=\"96\">capsule de</text><text x=\"4\" y=\"109\">Bowman</text><text x=\"4\" y=\"160\" fill=\"var(--m5)\">tubule</text><text x=\"4\" y=\"173\" fill=\"var(--m5)\">proximal</text><text x=\"260\" y=\"66\" fill=\"var(--m3)\">tubule</text><text x=\"260\" y=\"79\" fill=\"var(--m3)\">distal</text><text x=\"260\" y=\"200\" fill=\"var(--accent)\">tube</text><text x=\"260\" y=\"213\" fill=\"var(--accent)\">collecteur</text><text x=\"260\" y=\"266\" fill=\"var(--or)\">anse de</text><text x=\"260\" y=\"279\" fill=\"var(--or)\">Henlé</text><text x=\"336\" y=\"124\" text-anchor=\"end\" fill=\"var(--doux)\">cortex</text><text x=\"336\" y=\"146\" text-anchor=\"end\" fill=\"var(--doux)\">médullaire</text></g></svg><figcaption>Un néphron et le tube collecteur où il se déverse. Le tubule distal revient au contact des artérioles de son propre glomérule.</figcaption></figure>",
+   "cartes": [],
+   "qcm": []
+  },
+  {
+   "titre": "Les trois processus qui forment l'urine",
+   "html": "<h3>La filtration glomérulaire</h3>\n<p>Dans le glomérule, la pression du sang pousse l'eau et les petites molécules du plasma vers la capsule de Bowman, à travers la <strong>barrière de filtration</strong>. Ce passage est <strong>passif</strong>. La barrière a trois couches : l'endothélium des capillaires, percé de pores (fenêtré) ; la membrane basale ; les fentes entre les prolongements des podocytes. Elle trie selon la <strong>taille</strong> et la <strong>charge</strong> :</p>\n<ul>\n<li>passent librement : l'eau, les ions, le glucose, les acides aminés, l'urée, la créatinine ;</li>\n<li>ne passent presque pas : les protéines de la taille de l'albumine (chargée négativement) et au-delà ;</li>\n<li>ne passent pas : les cellules du sang.</li>\n</ul>\n<p>Le filtrat, ou <strong>urine primitive</strong>, a donc la composition du plasma <strong>sans ses protéines</strong>.</p>\n<div class=\"def\"><b>Définition</b>Le <strong>débit de filtration glomérulaire</strong> (DFG) est le volume de plasma filtré par l'ensemble des glomérules par unité de temps. Chez l'adulte jeune, il vaut environ <strong>120 mL/min</strong>, soit environ <strong>180 L par jour</strong> : le plasma (≈ 3 L) est filtré une soixantaine de fois par jour.</div>\n<p>En pratique, on estime le DFG à partir de la <strong>créatinine</strong> du sang, un déchet produit par les muscles à débit à peu près constant, filtré et non réabsorbé : quand le DFG baisse, la créatininémie monte. Des formules (comme CKD-EPI) tiennent compte de l'âge et du sexe.</p>\n<h3>La réabsorption tubulaire</h3>\n<p>Le long du tubule, l'essentiel du filtrat repasse dans le sang des capillaires péritubulaires : <strong>plus de 99 % de l'eau</strong> et du sodium, la totalité du glucose et des acides aminés. Le tubule proximal en assure la plus grande part : environ deux tiers de l'eau et du sodium filtrés, et tout le glucose.</p>\n<div class=\"defile\"><table>\n<tr><th>Par jour</th><th>Filtré</th><th>Excrété dans l'urine</th><th>Part réabsorbée</th></tr>\n<tr><td>Eau</td><td>≈ 180 L</td><td>≈ 1,5 L</td><td>≈ 99 %</td></tr>\n<tr><td>Sodium</td><td>≈ 25 000 mmol</td><td>≈ 150 mmol (selon les apports)</td><td>≈ 99,5 %</td></tr>\n<tr><td>Glucose</td><td>≈ 180 g</td><td>0</td><td>100 %</td></tr>\n<tr><td>Urée</td><td>filtrée librement</td><td>environ la moitié</td><td>≈ 50 %</td></tr>\n</table></div>\n<div class=\"cle\"><b>Idée et exemple : le glucose dans l'urine</b>Le glucose est réabsorbé dans le tubule proximal par des cotransporteurs sodium-glucose, surtout <strong>SGLT2</strong> (chapitre de la membrane). Ces transporteurs sont saturables : au-delà d'une glycémie d'environ <strong>1,8 g/L</strong> (10 mmol/L), le glucose filtré dépasse leur capacité et passe dans l'urine. C'est la <strong>glycosurie</strong> du diabète mal équilibré. Des médicaments, les <strong>gliflozines</strong> (dapagliflozine, empagliflozine), bloquent volontairement SGLT2 : le patient diabétique élimine ainsi une partie de son glucose dans l'urine.</div>\n<h3>La sécrétion tubulaire</h3>\n<p>À l'inverse, les cellules du tubule prennent certaines substances dans le sang des capillaires péritubulaires et les déversent dans le tubule : des ions <strong>H<sup>+</sup></strong> (équilibre acide-base), du <strong>K<sup>+</sup></strong> et de nombreux <strong>médicaments</strong>. La pénicilline, par exemple, est si vite sécrétée par le tubule proximal qu'on l'a autrefois associée au probénécide, qui freine cette sécrétion, pour prolonger son action.</p>\n<p>Au total : <strong>excrété = filtré − réabsorbé + sécrété</strong>.</p>\n<p>La <strong>diurèse</strong>, volume d'urine émis, est d'environ <strong>1,5 L par jour</strong> chez l'adulte, selon ce qu'il boit et ce qu'il perd par la sueur. On parle d'<strong>oligurie</strong> en dessous de 500 mL par jour, d'<strong>anurie</strong> en dessous de 100 mL par jour, de <strong>polyurie</strong> au-delà de 3 L par jour. L'urine normale ne contient ni glucose ni cellules sanguines, et presque pas de protéines.</p>\n<div class=\"piege\"><b>Pièges de concours</b>Le DFG (≈ 120 mL/min, 180 L/j) n'est pas la diurèse (≈ 1,5 L/j) : la différence est réabsorbée. La filtration est passive ; la réabsorption du glucose et du sodium est active. Sécrétion (du sang vers le tubule) et réabsorption (du tubule vers le sang) vont en sens inverses.</div>",
+   "cartes": [],
+   "qcm": []
+  },
+  {
+   "titre": "Les rôles endocrines du rein",
+   "html": "<ul>\n<li><strong>Rénine</strong> : libérée par des cellules de la paroi de l'artériole afférente (appareil juxtaglomérulaire) quand la pression artérielle ou le volume sanguin baissent. C'est une enzyme : elle coupe l'angiotensinogène, fabriqué par le foie, en angiotensine I, que l'<strong>enzyme de conversion</strong> transforme en <strong>angiotensine II</strong>. Celle-ci resserre les artérioles et stimule la sécrétion d'aldostérone : la pression remonte. Des médicaments très prescrits contre l'hypertension bloquent ce système (inhibiteurs de l'enzyme de conversion, sartans).</li>\n<li><strong>Érythropoïétine</strong> (EPO) : produite par des cellules du tissu situé entre les tubules du cortex quand le sang apporte trop peu d'O<sub>2</sub>, elle stimule la production des globules rouges par la moelle osseuse.</li>\n<li><strong>Activation de la vitamine D</strong> : le tubule proximal ajoute un groupement –OH à la 25-hydroxyvitamine D venue du foie et la transforme en <strong>calcitriol</strong> (1,25-dihydroxyvitamine D), forme active qui augmente l'absorption intestinale du calcium.</li>\n</ul>\n<div class=\"cle\"><b>Idée et exemple : l'insuffisance rénale chronique</b>C'est la perte progressive et irréversible de néphrons, définie par un DFG inférieur à 60 mL/min (rapporté à 1,73 m<sup>2</sup> de surface corporelle), ou par des signes d'atteinte rénale comme des protéines dans l'urine, pendant plus de 3 mois. Ses premières causes sont le <strong>diabète</strong> et l'<strong>hypertension</strong>. Ses complications reproduisent la liste des fonctions perdues : urée, créatinine et potassium s'accumulent ; une <strong>anémie</strong> apparaît faute d'EPO (on injecte de l'EPO de synthèse) ; le calcium baisse et les os souffrent faute de calcitriol ; la pression artérielle monte. Au stade terminal (DFG inférieur à 15 mL/min), il faut une <strong>dialyse</strong> ou une <strong>greffe</strong>.</div>",
+   "cartes": [],
+   "qcm": []
+  },
+  {
+   "titre": "Deux hormones qui règlent l'urine",
+   "html": "<div class=\"defile\"><table>\n<tr><th></th><th>Hormone antidiurétique (ADH, vasopressine)</th><th>Aldostérone</th></tr>\n<tr><td>Nature, origine</td><td>peptide de 9 acides aminés fabriqué par l'<strong>hypothalamus</strong>, libéré par la <strong>posthypophyse</strong></td><td>stéroïde fabriqué par la <strong>corticosurrénale</strong></td></tr>\n<tr><td>Stimulus principal</td><td>hausse de l'osmolarité du plasma (déshydratation) ; forte baisse du volume sanguin</td><td>angiotensine II ; hausse du potassium sanguin</td></tr>\n<tr><td>Cible</td><td>tube collecteur</td><td>fin du tubule distal et tube collecteur</td></tr>\n<tr><td>Effet</td><td>insertion d'<strong>aquaporines</strong> dans la membrane : réabsorption d'<strong>eau</strong> ; urine concentrée et peu abondante</td><td>réabsorption de <strong>Na<sup>+</sup></strong> (l'eau suit) et sécrétion de <strong>K<sup>+</sup></strong></td></tr>\n</table></div>\n<div class=\"cle\"><b>Idée et exemple : le diabète insipide</b>Sans ADH (lésion de l'hypothalamus ou de l'hypophyse), ou quand le rein n'y répond plus, le tube collecteur reste imperméable à l'eau. Le patient urine plusieurs litres par jour d'une urine très diluée et boit énormément pour compenser. Plus banal : l'alcool freine la sécrétion d'ADH, d'où l'envie fréquente d'uriner après en avoir bu. Côté aldostérone, la <strong>spironolactone</strong>, qui bloque son récepteur, est un diurétique qui épargne le potassium.</div>",
+   "cartes": [],
+   "qcm": []
+  },
+  {
+   "titre": "Les voies urinaires",
+   "html": "<h3>Les uretères</h3>\n<p>Chaque <strong>uretère</strong> conduit l'urine du bassinet à la vessie. C'est un conduit musculaire d'environ <strong>25 à 30 cm</strong>, rétropéritonéal, qui descend contre le muscle psoas, croise les vaisseaux iliaques à l'entrée du petit bassin et pénètre obliquement dans la paroi de la vessie. Ce trajet oblique fait office de valve et empêche l'urine de remonter vers le rein. L'urine y progresse par des ondes de contraction (<strong>péristaltisme</strong>), et pas seulement par gravité.</p>\n<div class=\"cle\"><b>Idée et exemple : la colique néphrétique</b>L'uretère présente trois rétrécissements : à sa sortie du bassinet, au croisement des vaisseaux iliaques et à son entrée dans la vessie. C'est là que se bloquent les <strong>calculs</strong> (les « pierres » urinaires). En amont de l'obstacle, la pression monte brutalement et distend l'uretère et le bassinet : douleur lombaire soudaine, très intense, qui irradie vers l'aine et les organes génitaux. C'est la <strong>colique néphrétique</strong>.</div>\n<h3>La vessie</h3>\n<p>La <strong>vessie</strong> est un réservoir musculaire situé dans le petit bassin, en arrière de la symphyse pubienne, sous le péritoine. Sa paroi contient un muscle lisse, le <strong>détrusor</strong>, et est tapissée d'un épithélium très extensible, l'urothélium. Sa capacité physiologique est d'environ <strong>300 à 500 mL</strong> ; l'envie d'uriner apparaît vers 150 à 300 mL. Pleine, elle remonte au-dessus du pubis et devient palpable (on parle de <strong>globe vésical</strong> en cas de rétention). Sur sa face interne, le <strong>trigone</strong> est un triangle lisse limité par les deux orifices des uretères et l'orifice de l'urètre. En arrière de la vessie se trouvent le rectum chez l'homme, l'utérus et le vagin chez la femme.</p>\n<h3>L'urètre</h3>\n<p>L'<strong>urètre</strong> conduit l'urine de la vessie à l'extérieur. Deux <strong>sphincters</strong> le contrôlent : un sphincter lisse, involontaire, au col de la vessie, et un sphincter strié, volontaire. La miction associe la contraction du détrusor et le relâchement des sphincters.</p>\n<div class=\"defile\"><table>\n<tr><th></th><th>Femme</th><th>Homme</th></tr>\n<tr><td>Longueur</td><td>≈ 3 à 4 cm</td><td>≈ 16 à 20 cm</td></tr>\n<tr><td>Fonction</td><td>urinaire seulement</td><td>urinaire et génitale (sperme)</td></tr>\n<tr><td>Trajet</td><td>court, presque rectiligne ; s'ouvre dans la vulve, entre le clitoris et l'orifice du vagin</td><td>traverse la <strong>prostate</strong> (urètre prostatique), le périnée (urètre membraneux) puis la verge (urètre spongieux)</td></tr>\n</table></div>\n<div class=\"cle\"><b>Idée et exemple : les infections urinaires</b>Les infections urinaires sont beaucoup plus fréquentes chez la femme : environ une femme sur deux en fera au moins une dans sa vie. L'urètre féminin est <strong>court</strong> et son orifice est <strong>proche de l'anus</strong> : les bactéries du tube digestif, surtout <em>Escherichia coli</em>, remontent facilement jusqu'à la vessie (<strong>cystite</strong>). Si elles remontent par l'uretère jusqu'au rein, c'est une <strong>pyélonéphrite</strong>, avec fièvre et douleur lombaire. Chez l'homme âgé, c'est surtout l'augmentation de volume de la prostate, qui gêne l'écoulement de l'urine, qui favorise les infections.</div>\n<div class=\"piege\"><b>Piège de concours</b>L'<strong>uretère</strong> (un de chaque côté) va du rein à la vessie ; l'<strong>urètre</strong> (unique) va de la vessie à l'extérieur. Et c'est le rein <strong>droit</strong> qui est le plus bas.</div>\n\n<div class=\"cle\"><b>Bilan</b>Deux reins rétropéritonéaux (T12 à L3, le droit plus bas), de 150 g environ : cortex avec les glomérules, médullaire en pyramides, calices, bassinet. Ils reçoivent 20 à 25 % du débit cardiaque. Environ 1 million de néphrons par rein (glomérule et capsule de Bowman, tubule proximal, anse de Henlé, tubule distal), qui se déversent dans les tubes collecteurs. Filtration passive (DFG ≈ 120 mL/min, 180 L/j), réabsorption de plus de 99 % de l'eau, sécrétion : diurèse ≈ 1,5 L/j. Hormones : rénine, EPO, calcitriol ; l'ADH fait réabsorber l'eau, l'aldostérone le sodium. Uretères de 25 à 30 cm, vessie, urètre court chez la femme, d'où ses infections plus fréquentes.</div>\n\n<details><summary>Hors programme : comment l'anse de Henlé concentre l'urine</summary>\n<div class=\"hp\"><b>Hors programme</b>La branche ascendante de l'anse pompe du NaCl hors du tubule mais reste imperméable à l'eau ; la branche descendante laisse sortir l'eau. Ce dispositif à contre-courant crée dans la médullaire une concentration croissante vers les papilles (jusqu'à environ 1 200 mOsm/L, quatre fois celle du plasma). En présence d'ADH, le tube collecteur, qui traverse cette médullaire très concentrée, perd son eau par osmose : l'urine peut alors atteindre cette concentration. Les diurétiques de l'anse (furosémide) bloquent le cotransporteur Na<sup>+</sup>-K<sup>+</sup>-2Cl<sup>−</sup> de la branche ascendante.</div>\n</details>\n<p class=\"src\">Fiche originale rédigée pour ce site, niveau début de première année, vérifiée sur les ouvrages de référence (Marieb, <em>Anatomie et physiologie humaines</em> ; Kamina, <em>Anatomie clinique</em> ; Guyton et Hall, <em>Physiologie médicale</em>). Elle ne remplace pas le cours de la faculté.</p>",
+   "cartes": [],
+   "qcm": []
+  }
+ ],
+ "examen": [
+  {
+   "q": "À propos de la situation des reins :",
+   "p": [
+    [
+     "Les reins sont rétropéritonéaux.",
+     1,
+     ""
+    ],
+    [
+     "Le rein gauche est plus bas que le rein droit.",
+     0,
+     "C'est le rein droit, repoussé par le foie."
+    ],
+    [
+     "Ils s'étendent environ de T12 à L3.",
+     1,
+     ""
+    ],
+    [
+     "Un rein adulte pèse environ 150 g.",
+     1,
+     ""
+    ],
+    [
+     "Le rein greffé est habituellement placé dans la fosse iliaque.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos de la configuration interne et de la vascularisation du rein :",
+   "p": [
+    [
+     "Les pyramides rénales appartiennent au cortex.",
+     0,
+     "Elles forment la médullaire."
+    ],
+    [
+     "Les colonnes rénales sont des prolongements du cortex entre les pyramides.",
+     1,
+     ""
+    ],
+    [
+     "Les glomérules sont situés dans la médullaire.",
+     0,
+     "Ils sont tous dans le cortex."
+    ],
+    [
+     "Les reins reçoivent environ 20 à 25 % du débit cardiaque.",
+     1,
+     ""
+    ],
+    [
+     "Les artères segmentaires du rein sont terminales.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos du néphron :",
+   "p": [
+    [
+     "Chaque rein contient environ 1 million de néphrons.",
+     1,
+     ""
+    ],
+    [
+     "Un néphron détruit est remplacé par division des néphrons voisins.",
+     0,
+     "Non : leur nombre est fixé à la naissance."
+    ],
+    [
+     "Les cellules du tubule contourné proximal portent une bordure en brosse.",
+     1,
+     ""
+    ],
+    [
+     "Un tube collecteur reçoit l'urine de plusieurs néphrons.",
+     1,
+     ""
+    ],
+    [
+     "La majorité des néphrons sont juxtamédullaires.",
+     0,
+     "Environ 85 % sont corticaux, à anse courte."
+    ]
+   ]
+  },
+  {
+   "q": "À propos de la formation de l'urine :",
+   "p": [
+    [
+     "La filtration glomérulaire est un processus actif.",
+     0,
+     "Elle est passive, poussée par la pression du sang."
+    ],
+    [
+     "Le débit de filtration glomérulaire est d'environ 120 mL/min, soit environ 180 L par jour.",
+     1,
+     ""
+    ],
+    [
+     "L'urine primitive contient normalement beaucoup d'albumine.",
+     0,
+     "L'albumine ne passe presque pas : l'urine primitive est du plasma sans protéines."
+    ],
+    [
+     "La diurèse normale est d'environ 1,5 L par jour.",
+     1,
+     ""
+    ],
+    [
+     "La sécrétion tubulaire fait passer des substances du tubule vers le sang.",
+     0,
+     "Du sang vers le tubule ; l'inverse est la réabsorption."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des rôles endocrines du rein et de l'action des hormones sur le rein :",
+   "p": [
+    [
+     "La rénine est libérée quand la pression artérielle baisse.",
+     1,
+     ""
+    ],
+    [
+     "L'érythropoïétine est produite en réponse à un manque d'O₂.",
+     1,
+     ""
+    ],
+    [
+     "Le rein transforme la 25-hydroxyvitamine D en calcitriol.",
+     1,
+     ""
+    ],
+    [
+     "L'ADH augmente la réabsorption d'eau en faisant insérer des aquaporines dans le tube collecteur.",
+     1,
+     ""
+    ],
+    [
+     "L'aldostérone est libérée par la posthypophyse.",
+     0,
+     "Par la corticosurrénale ; la posthypophyse libère l'ADH."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des voies urinaires :",
+   "p": [
+    [
+     "L'uretère conduit l'urine de la vessie vers l'extérieur.",
+     0,
+     "C'est l'urètre ; l'uretère va du rein à la vessie."
+    ],
+    [
+     "L'uretère mesure environ 25 à 30 cm.",
+     1,
+     ""
+    ],
+    [
+     "Le trajet oblique de l'uretère dans la paroi de la vessie empêche le reflux de l'urine vers le rein.",
+     1,
+     ""
+    ],
+    [
+     "L'urètre féminin mesure environ 3 à 4 cm.",
+     1,
+     ""
+    ],
+    [
+     "Le détrusor est un muscle strié volontaire.",
+     0,
+     "C'est un muscle lisse ; le sphincter strié de l'urètre est volontaire."
+    ]
+   ]
+  },
+  {
+   "q": "À propos de la vascularisation et du néphron :",
+   "p": [
+    [
+     "Le glomérule est situé entre une artériole afférente et une artériole efférente.",
+     1,
+     ""
+    ],
+    [
+     "La veine rénale gauche passe en avant de l'aorte.",
+     1,
+     ""
+    ],
+    [
+     "Le feuillet interne de la capsule de Bowman est formé de podocytes.",
+     1,
+     ""
+    ],
+    [
+     "Le tubule contourné distal revient au contact de son propre glomérule.",
+     1,
+     ""
+    ],
+    [
+     "L'anse de Henlé est entièrement située dans le cortex.",
+     0,
+     "Elle plonge dans la médullaire."
+    ]
+   ]
+  },
+  {
+   "q": "À propos de la réabsorption et de la diurèse :",
+   "p": [
+    [
+     "Plus de 99 % de l'eau filtrée est réabsorbée.",
+     1,
+     ""
+    ],
+    [
+     "Une glycosurie apparaît dès que la glycémie dépasse 1 g/L.",
+     0,
+     "Au-delà d'environ 1,8 g/L (10 mmol/L), quand les SGLT2 sont saturés."
+    ],
+    [
+     "Les gliflozines augmentent la réabsorption du glucose.",
+     0,
+     "Elles bloquent SGLT2 et font éliminer du glucose dans l'urine."
+    ],
+    [
+     "La créatinine est largement réabsorbée par le tubule.",
+     0,
+     "Elle est filtrée et non réabsorbée : c'est pourquoi elle sert à estimer le DFG."
+    ],
+    [
+     "L'anurie se définit par une diurèse inférieure à 500 mL par jour.",
+     0,
+     "Moins de 100 mL par jour ; sous 500 mL, c'est une oligurie."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des hormones et des voies urinaires :",
+   "p": [
+    [
+     "L'aldostérone fait réabsorber le Na⁺ et sécréter le K⁺.",
+     1,
+     ""
+    ],
+    [
+     "L'insuffisance rénale chronique entraîne souvent une anémie par manque d'érythropoïétine.",
+     1,
+     ""
+    ],
+    [
+     "Les infections urinaires sont plus fréquentes chez la femme, notamment parce que son urètre est court.",
+     1,
+     ""
+    ],
+    [
+     "Le trigone vésical est limité par les deux orifices des uretères et l'orifice de l'urètre.",
+     1,
+     ""
+    ],
+    [
+     "L'alcool stimule la sécrétion d'ADH.",
+     0,
+     "Il la freine, d'où l'envie fréquente d'uriner."
+    ]
+   ]
+  }
+ ],
+ "cartes_existantes": [
+  [
+   "Que veut dire que les reins sont rétropéritonéaux ?",
+   "Ils sont en arrière du péritoine : on peut les aborder par le dos ou le flanc sans ouvrir le péritoine."
+  ],
+  [
+   "À quelle hauteur vertébrale sont les reins, et lequel est le plus bas ?",
+   "Environ de T12 à L3 ; le rein droit, repoussé par le foie, est 1 à 2 cm plus bas."
+  ],
+  [
+   "Que contient le cortex rénal ?",
+   "Les glomérules ; il s'enfonce entre les pyramides pour former les colonnes rénales."
+  ],
+  [
+   "Qu'est-ce qu'une pyramide rénale ?",
+   "Une unité striée de la médullaire (8 à 18 par rein), base vers le cortex, sommet (papille) vers le sinus."
+  ],
+  [
+   "Quel trajet suit l'urine de la papille à l'uretère ?",
+   "Papille → calice mineur → calice majeur → bassinet → uretère."
+  ],
+  [
+   "Dans quel ordre se placent les éléments du hile, d'avant en arrière ?",
+   "Veine rénale, artère rénale, bassinet (« VAU »)."
+  ],
+  [
+   "Quelle part du débit cardiaque reçoivent les reins ?",
+   "≈ 20 à 25 % (≈ 1,2 L/min), pour ≈ 0,5 % du poids du corps."
+  ],
+  [
+   "Pourquoi l'occlusion d'une artère segmentaire provoque-t-elle un infarctus rénal ?",
+   "Les artères segmentaires sont terminales, sans anastomoses : leur territoire n'a pas d'autre apport."
+  ],
+  [
+   "Entre quels vaisseaux se trouve le réseau capillaire du glomérule ?",
+   "Entre deux artérioles : l'afférente et l'efférente."
+  ],
+  [
+   "Combien de néphrons par rein, et se renouvellent-ils ?",
+   "≈ 1 million ; leur nombre est fixé à la naissance, un néphron détruit n'est pas remplacé."
+  ],
+  [
+   "Citez dans l'ordre les segments du néphron.",
+   "Glomérule et capsule de Bowman, tubule contourné proximal, anse de Henlé, tubule contourné distal ; puis le tube collecteur."
+  ],
+  [
+   "Pourquoi les cellules du tubule proximal ont-elles une bordure en brosse et beaucoup de mitochondries ?",
+   "Elles réabsorbent l'essentiel du filtrat par transport actif : il faut de la surface et de l'ATP."
+  ],
+  [
+   "Quelles sont les trois couches de la barrière de filtration glomérulaire ?",
+   "L'endothélium fenêtré, la membrane basale, les fentes entre les prolongements des podocytes."
+  ],
+  [
+   "Quelle est la composition de l'urine primitive ?",
+   "Celle du plasma sans ses protéines (ni cellules)."
+  ],
+  [
+   "Quelle est la valeur normale du DFG ?",
+   "≈ 120 mL/min, soit ≈ 180 L de filtrat par jour."
+  ],
+  [
+   "Pourquoi la créatinine sert-elle à estimer le DFG ?",
+   "Produite à débit à peu près constant par les muscles, filtrée et non réabsorbée : elle monte quand le DFG baisse."
+  ],
+  [
+   "Que se passe-t-il quand la glycémie dépasse ≈ 1,8 g/L ?",
+   "Les cotransporteurs SGLT2 du tubule proximal sont saturés : le glucose passe dans l'urine (glycosurie)."
+  ],
+  [
+   "Diurèse normale ; seuils d'oligurie et d'anurie ?",
+   "≈ 1,5 L/j ; oligurie sous 500 mL/j ; anurie sous 100 mL/j."
+  ],
+  [
+   "Que déclenche la sécrétion de rénine ?",
+   "Elle coupe l'angiotensinogène en angiotensine I, convertie en angiotensine II : vasoconstriction et sécrétion d'aldostérone."
+  ],
+  [
+   "Quel rôle joue le rein dans le métabolisme de la vitamine D ?",
+   "Le tubule proximal transforme la 25-hydroxyvitamine D en calcitriol, forme active qui augmente l'absorption du calcium."
+  ],
+  [
+   "Pourquoi l'insuffisance rénale chronique donne-t-elle une anémie ?",
+   "Le rein ne produit plus assez d'érythropoïétine (EPO), qui stimule la fabrication des globules rouges."
+  ],
+  [
+   "ADH et aldostérone : que font-elles réabsorber, et où ?",
+   "ADH : l'eau, par les aquaporines du tube collecteur. Aldostérone : le Na⁺, avec sécrétion de K⁺, en fin de tubule distal et dans le collecteur."
+  ],
+  [
+   "Où se bloquent les calculs dans l'uretère ?",
+   "À ses trois rétrécissements : sortie du bassinet, croisement des vaisseaux iliaques, entrée dans la vessie (colique néphrétique)."
+  ],
+  [
+   "Uretère ou urètre : lequel fait quoi ?",
+   "L'uretère (un de chaque côté) va du rein à la vessie ; l'urètre (unique) va de la vessie à l'extérieur."
+  ],
+  [
+   "Pourquoi les infections urinaires sont-elles plus fréquentes chez la femme ?",
+   "Urètre court (3 à 4 cm) dont l'orifice est proche de l'anus : les bactéries digestives (E. coli) remontent facilement."
+  ]
+ ],
+ "entrain_existant": []
+}

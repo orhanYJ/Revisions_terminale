@@ -1,0 +1,337 @@
+{
+ "id": "ana1",
+ "mat": "ana",
+ "titre": "Le langage de l'anatomie : position, plans, axes et mouvements",
+ "intro": "<p class=\"lead\">L'anatomie a sa langue. Avant d'apprendre un seul os, il faut savoir décrire sans ambiguïté où se trouve une structure et comment bouge une articulation, lire une coupe d'imagerie et se repérer sur le corps d'un patient. Tout le reste de l'anatomie, l'examen clinique et l'imagerie médicale utilisent ce vocabulaire.</p>",
+ "prerequis": [],
+ "lecons": [
+  {
+   "titre": "La position anatomique de référence",
+   "html": "<div class=\"def\"><b>Définition</b>Toute description se fait sur un sujet en <strong>position anatomique</strong> : debout, face à l'observateur, regard horizontal, membres supérieurs le long du corps, <strong>paumes tournées vers l'avant</strong>, membres inférieurs joints, pieds parallèles.</div>\n<p>Conséquence : en position anatomique, le pouce est <strong>latéral</strong> et l'auriculaire (petit doigt) médial. La droite et la gauche sont toujours celles <strong>du sujet</strong>, jamais celles de l'observateur.</p>\n<figure><svg viewBox=\"0 0 320 260\" width=\"320\" role=\"img\" aria-label=\"Les trois plans anatomiques\">\n<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\">\n<circle cx=\"160\" cy=\"40\" r=\"16\"/><path d=\"M160 56v84M160 70l-34 54M160 70l34 54M160 140l-22 90M160 140l22 90\"/></g>\n<rect x=\"148\" y=\"10\" width=\"24\" height=\"230\" fill=\"var(--m3)\" opacity=\".18\"/>\n<rect x=\"95\" y=\"118\" width=\"130\" height=\"16\" fill=\"var(--m2)\" opacity=\".28\"/>\n<g font-family=\"system-ui,sans-serif\" font-size=\"12\" fill=\"currentColor\">\n<text x=\"182\" y=\"22\">plan sagittal médian</text><text x=\"182\" y=\"36\" fill=\"var(--doux)\">(droite / gauche)</text>\n<text x=\"229\" y=\"129\">plan transversal</text><text x=\"229\" y=\"143\" fill=\"var(--doux)\">(haut / bas)</text>\n<text x=\"8\" y=\"200\">plan frontal :</text><text x=\"8\" y=\"214\" fill=\"var(--doux)\">celui de la feuille</text><text x=\"8\" y=\"228\" fill=\"var(--doux)\">(avant / arrière)</text></g>\n</svg><figcaption>Sujet vu de face : le plan frontal est parallèle à la feuille.</figcaption></figure>\n<p>Le patient réel est souvent couché : en <strong>décubitus dorsal</strong> (sur le dos), <strong>ventral</strong> (sur le ventre) ou <strong>latéral</strong> droit ou gauche (sur le côté). Les termes de direction restent pourtant ceux de la position anatomique : chez un patient couché sur le dos, le sternum reste « antérieur », même s'il regarde le plafond. Exemple : la position latérale de sécurité (PLS) est un décubitus latéral qui protège les voies aériennes d'une victime inconsciente qui respire.</p>",
+   "cartes": [],
+   "qcm": []
+  },
+  {
+   "titre": "Les plans et les axes",
+   "html": "<div class=\"defile\"><table>\n<tr><th>Plan</th><th>Orientation</th><th>Sépare</th></tr>\n<tr><td><b>Sagittal</b></td><td>vertical, d'avant en arrière ; le <strong>plan sagittal médian</strong> passe par le milieu du corps</td><td>droite et gauche (le médian en deux moitiés symétriques)</td></tr>\n<tr><td><b>Frontal</b> (ou coronal)</td><td>vertical, parallèle au front</td><td>une partie antérieure et une partie postérieure</td></tr>\n<tr><td><b>Transversal</b> (ou horizontal, axial)</td><td>perpendiculaire au grand axe du corps</td><td>une partie supérieure et une partie inférieure</td></tr>\n</table></div>\n<p>À chaque plan correspond un axe qui lui est perpendiculaire : l'axe <strong>vertical</strong> (ou longitudinal), l'axe <strong>sagittal</strong> (antéro-postérieur) et l'axe <strong>transversal</strong> (de droite à gauche). Un mouvement se fait <strong>dans un plan</strong>, <strong>autour de l'axe perpendiculaire</strong> à ce plan. Exemple : lever le bras devant soi se fait dans le plan sagittal, autour d'un axe transversal qui traverse l'épaule ; l'écarter sur le côté se fait dans le plan frontal, autour d'un axe sagittal.</p>",
+   "cartes": [],
+   "qcm": []
+  },
+  {
+   "titre": "Les plans en imagerie",
+   "html": "<p>L'imagerie découpe le corps selon les mêmes plans : coupes <strong>axiales</strong> (transversales), <strong>coronales</strong> (frontales) et <strong>sagittales</strong>. Chaque technique a ses conventions et ses mots pour dire ce qui est clair ou sombre.</p>\n<ul>\n<li><strong>Radiographie</strong> : les rayons X traversent le corps et l'image est une <strong>projection</strong> où toutes les épaisseurs se superposent ; on fait donc deux <strong>incidences</strong> perpendiculaires, <strong>face</strong> et <strong>profil</strong>. L'os, qui arrête les rayons, est blanc (<strong>radio-opaque</strong>) ; l'air est noir (<strong>radio-transparent</strong>). La radiographie du thorax de face se fait en incidence postéro-antérieure (rayons entrant par le dos, poitrine contre le détecteur), ce qui agrandit moins le cœur.</li>\n<li><strong>Scanner</strong> (tomodensitométrie) : des rayons X tournent autour du patient et l'ordinateur calcule des coupes axiales, puis reconstruit les coupes coronales et sagittales. Les densités sont mesurées en <strong>unités Hounsfield</strong> : eau 0, air −1 000, graisse ≈ −100, os de plusieurs centaines à plus de 1 000.</li>\n<li><strong>IRM</strong> : pas de rayons X, mais un champ magnétique intense et des ondes radio qui font résonner les noyaux d'hydrogène (eau, graisses). C'est le meilleur examen des tissus mous (cerveau, moelle épinière, ligaments, ménisques). Les liquides sont sombres en <strong>T1</strong> et clairs en <strong>T2</strong>. Certains implants métalliques la contre-indiquent.</li>\n<li><strong>Échographie</strong> : une sonde émet des ultrasons et capte leurs échos, en temps réel et sans rayonnement (examen de la grossesse). Les liquides (vessie pleine, vésicule biliaire, kyste) ne renvoient pas d'écho : ils sont <strong>anéchogènes</strong>, noirs. Un calcul renvoie presque tout : il est blanc et projette derrière lui un <strong>cône d'ombre</strong>.</li>\n</ul>\n<div class=\"defile\"><table>\n<tr><th>Examen</th><th>Ce qui est clair</th><th>Ce qui est sombre</th></tr>\n<tr><td>Radiographie</td><td>radio-opaque</td><td>radio-transparent</td></tr>\n<tr><td>Scanner</td><td>hyperdense</td><td>hypodense</td></tr>\n<tr><td>IRM</td><td>hypersignal</td><td>hyposignal</td></tr>\n<tr><td>Échographie</td><td>hyperéchogène</td><td>hypoéchogène ; anéchogène (aucun écho)</td></tr>\n</table></div>\n<p>Convention : une coupe axiale de scanner ou d'IRM est regardée <strong>depuis les pieds</strong> du patient couché sur le dos, l'avant en haut. La droite du patient est donc à <strong>gauche de l'image</strong>, comme sur une radiographie de face, qui se lit comme si l'on faisait face au patient.</p>\n<figure><svg viewBox=\"0 0 340 224\" width=\"340\" role=\"img\" aria-label=\"Coupe axiale schématique de l'abdomen supérieur vue depuis les pieds : le foie, à droite du patient, apparaît à gauche de l'image\"><ellipse cx=\"170\" cy=\"112\" rx=\"92\" ry=\"74\" fill=\"var(--accent)\" fill-opacity=\".05\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M150 50C126 50 106 62 96 84C88 104 92 128 108 140C122 148 136 140 146 124C152 110 156 82 150 50Z\" fill=\"var(--m2)\" fill-opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M180 60C210 50 240 62 244 84C246 100 228 104 210 98C196 94 182 84 180 60Z\" fill=\"var(--or)\" fill-opacity=\".18\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M240 104C254 112 254 140 238 156C244 138 244 120 240 104Z\" fill=\"var(--m4)\" fill-opacity=\".28\" stroke=\"currentColor\" stroke-width=\"1.3\"/><ellipse cx=\"128\" cy=\"156\" rx=\"15\" ry=\"11\" transform=\"rotate(-25 128 156)\" fill=\"var(--m3)\" fill-opacity=\".22\" stroke=\"currentColor\" stroke-width=\"1.3\"/><ellipse cx=\"212\" cy=\"156\" rx=\"15\" ry=\"11\" transform=\"rotate(25 212 156)\" fill=\"var(--m3)\" fill-opacity=\".22\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"170\" cy=\"150\" r=\"16\" fill=\"var(--doux)\" fill-opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M158 162L163 174L170 184L177 174L182 162\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><circle cx=\"182\" cy=\"124\" r=\"7\" fill=\"var(--m4)\" fill-opacity=\".45\" stroke=\"currentColor\" stroke-width=\"1.2\"/><ellipse cx=\"152\" cy=\"124\" rx=\"8\" ry=\"6\" fill=\"var(--accent)\" fill-opacity=\".4\" stroke=\"currentColor\" stroke-width=\"1.2\"/><g stroke=\"currentColor\" stroke-width=\"1\" opacity=\".55\" fill=\"none\"><path d=\"M74 74L104 80\"/><path d=\"M74 120L144 124\"/><path d=\"M74 170L118 162\"/><path d=\"M266 70L238 76\"/><path d=\"M266 98L189 121\"/><path d=\"M266 132L250 132\"/><path d=\"M266 172L222 162\"/><path d=\"M170 192L170 186\"/></g><g font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"currentColor\"><text x=\"70\" y=\"78\" text-anchor=\"end\">foie</text><text x=\"70\" y=\"118\" text-anchor=\"end\">veine cave</text><text x=\"70\" y=\"130\" text-anchor=\"end\">inférieure</text><text x=\"70\" y=\"174\" text-anchor=\"end\">rein droit</text><text x=\"270\" y=\"74\">estomac</text><text x=\"270\" y=\"102\">aorte</text><text x=\"270\" y=\"136\">rate</text><text x=\"270\" y=\"176\">rein gauche</text><text x=\"170\" y=\"206\" text-anchor=\"middle\">vertèbre</text></g><g font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"var(--doux)\"><text x=\"4\" y=\"16\">droite du patient</text><text x=\"170\" y=\"30\" text-anchor=\"middle\">avant</text><text x=\"336\" y=\"16\" text-anchor=\"end\">gauche du patient</text></g></svg><figcaption>Coupe axiale schématique de l'abdomen supérieur, vue depuis les pieds, l'avant en haut : le foie, à droite du patient, est à gauche de l'image ; l'aorte est juste en avant et à gauche de la vertèbre.</figcaption></figure>\n<div class=\"piege\"><b>Piège de concours (imagerie)</b>Sur une coupe axiale ou une radiographie de face, le côté droit du patient apparaît à <strong>gauche de l'image</strong>. Une coupe « coronale » est une coupe frontale, pas une coupe transversale. Et chaque mot a son examen : « hyperdense » ne se dit qu'au scanner, « hypersignal » qu'en IRM.</div>\n<div class=\"cle\"><b>Idée et exemple : choisir le bon examen</b>Devant une suspicion d'appendicite chez un enfant ou une femme jeune, on commence par l'échographie, sans rayons X ; chez l'adulte, le scanner est plus performant. Devant une suspicion de lésion d'un ménisque, c'est l'IRM, car le ménisque est un tissu mou, invisible en radiographie. Devant une fracture, la radiographie de face et de profil suffit le plus souvent.</div>",
+   "cartes": [],
+   "qcm": []
+  },
+  {
+   "titre": "Les termes de direction",
+   "html": "<div class=\"defile\"><table>\n<tr><th>Termes</th><th>Sens</th><th>Exemple</th></tr>\n<tr><td>Supérieur (crânial) / inférieur (caudal)</td><td>vers la tête / vers les pieds</td><td>le nez est supérieur à la bouche</td></tr>\n<tr><td>Antérieur (ventral) / postérieur (dorsal)</td><td>vers l'avant / vers l'arrière</td><td>le sternum est antérieur au cœur</td></tr>\n<tr><td>Médial / latéral</td><td>plus près / plus loin du plan sagittal médian</td><td>le sternum est médial par rapport aux poumons</td></tr>\n<tr><td>Proximal / distal</td><td>plus près / plus loin de la racine du membre</td><td>le coude est proximal par rapport au poignet</td></tr>\n<tr><td>Superficiel / profond</td><td>plus près / plus loin de la surface du corps</td><td>la peau est superficielle par rapport aux muscles</td></tr>\n<tr><td>Interne / externe</td><td>à l'intérieur / à l'extérieur d'une cavité ou d'un organe creux</td><td>la paroi interne de l'estomac</td></tr>\n<tr><td>Homolatéral (ipsilatéral) / controlatéral</td><td>du même côté / du côté opposé</td><td>une lésion cérébrale gauche paralyse le côté droit : la paralysie est controlatérale</td></tr>\n</table></div>\n<p>Pour la main, on parle de face <strong>palmaire</strong> (la paume, antérieure en position anatomique) et de face <strong>dorsale</strong> ; pour le pied, de face <strong>plantaire</strong> et de face <strong>dorsale</strong> (le dessus du pied).</p>\n<div class=\"piege\"><b>Piège de concours</b>Dans l'ancienne nomenclature française, « interne » et « externe » voulaient dire « médial » et « latéral ». Aujourd'hui, interne / externe sont réservés aux cavités et aux organes creux.</div>\n<h3>Les termes propres aux membres</h3>\n<p>À l'avant-bras et à la main, <strong>radial</strong> = latéral (côté du pouce et du radius) et <strong>ulnaire</strong> = médial (côté de l'auriculaire et de l'ulna). À la jambe et au pied, <strong>tibial</strong> = médial et <strong>fibulaire</strong> = latéral. Les doigts sont numérotés de <strong>I à V</strong> à partir du pouce, les orteils de I (le gros orteil, ou hallux) à V.</p>\n<p>Pour l'axe d'un membre, on parle de <strong>valgus</strong> quand le segment distal s'écarte de l'axe du corps et de <strong>varus</strong> quand il s'en rapproche. Le <em>genu valgum</em> donne des genoux qui se touchent et des chevilles écartées (« genoux en X ») ; le <em>genu varum</em>, des jambes arquées. L'<em>hallux valgus</em> est la déviation du gros orteil vers les autres orteils, avec une saillie en dedans (l'« oignon »).</p>",
+   "cartes": [],
+   "qcm": []
+  },
+  {
+   "titre": "Les mouvements",
+   "html": "<div class=\"defile\"><table>\n<tr><th>Mouvement</th><th>Plan</th><th>Définition</th></tr>\n<tr><td><b>Flexion / extension</b></td><td>sagittal (autour d'un axe transversal)</td><td>la flexion plie l'articulation et rapproche en général les segments par l'avant ; l'extension la déplie</td></tr>\n<tr><td><b>Abduction / adduction</b></td><td>frontal (autour d'un axe sagittal)</td><td>l'abduction <strong>éloigne</strong> le membre du plan médian ; l'adduction l'en <strong>rapproche</strong></td></tr>\n<tr><td><b>Rotation médiale / latérale</b></td><td>transversal (autour d'un axe vertical)</td><td>le segment tourne sur son propre axe, vers l'intérieur ou l'extérieur</td></tr>\n<tr><td><b>Circumduction</b></td><td>plusieurs plans</td><td>enchaînement flexion, abduction, extension, adduction : le membre décrit un cône (épaule, hanche)</td></tr>\n</table></div>\n<p>Des mouvements propres à certaines articulations :</p>\n<ul>\n<li><strong>pronation / supination</strong> de l'avant-bras : en pronation, la paume regarde en arrière (ou vers le bas, coude fléchi) ; en supination, elle regarde en avant (position anatomique) ;</li>\n<li><strong>flexion dorsale / flexion plantaire</strong> de la cheville : la flexion dorsale rapproche le dos du pied de la jambe ; la flexion plantaire pointe le pied (se mettre sur la pointe des pieds) ;</li>\n<li><strong>inversion / éversion</strong> du pied : la plante se tourne vers le dedans / vers le dehors ;</li>\n<li><strong>opposition</strong> du pouce : la pulpe du pouce vient au contact de celle des autres doigts.</li>\n</ul>\n<h3>Articulation par articulation</h3>\n<div class=\"defile\"><table>\n<tr><th>Région</th><th>Mouvements</th><th>À retenir</th></tr>\n<tr><td>Épaule</td><td>flexion (antépulsion), extension (rétropulsion), abduction, adduction, rotations médiale et latérale, circumduction</td><td>l'articulation la plus mobile du corps ; l'abduction complète (≈ 180°) exige que la scapula tourne aussi</td></tr>\n<tr><td>Coude et avant-bras</td><td>flexion, extension ; pronation, supination</td><td>pronation et supination : le radius tourne autour de l'ulna</td></tr>\n<tr><td>Poignet</td><td>flexion, extension ; inclinaisons radiale (abduction) et ulnaire (adduction)</td><td></td></tr>\n<tr><td>Hanche</td><td>les mêmes que l'épaule</td><td>plus stable et moins mobile : extension de 10 à 20° seulement</td></tr>\n<tr><td>Genou</td><td>flexion, extension ; faible rotation, genou fléchi</td><td>la flexion amène le mollet contre la cuisse, par l'arrière</td></tr>\n<tr><td>Colonne vertébrale</td><td>flexion, extension, inclinaison latérale, rotation</td><td>le cou est la région la plus mobile ; la région lombaire tourne peu</td></tr>\n</table></div>\n<div class=\"piege\"><b>Piège de concours</b>Au genou, la flexion rapproche les faces <strong>postérieures</strong> des segments : la règle « la flexion rapproche par l'avant » s'inverse, car le membre inférieur a tourné pendant le développement de l'embryon. Et pour valgus / varus, on regarde le segment <strong>distal</strong> : dans le <em>genu valgum</em>, c'est la jambe qui part en dehors.</div>\n<p>Vue de profil, la colonne présente quatre courbures : <strong>lordoses</strong> cervicale et lombaire (concaves en arrière), <strong>cyphoses</strong> thoracique et sacrée (concaves en avant). Une <strong>scoliose</strong> est une déviation latérale avec rotation des vertèbres.</p>\n<div class=\"cle\"><b>Idée et exemple : la fracture du col du fémur</b>Chez une personne âgée qui a chuté, un membre inférieur <strong>raccourci</strong> et en <strong>rotation latérale</strong> (le pied tombe en dehors) évoque d'emblée une fracture du col du fémur. À l'inverse, la luxation postérieure de la hanche (genou projeté contre le tableau de bord) place le membre en flexion, adduction et rotation médiale. Nommer la position, c'est déjà orienter le diagnostic.</div>",
+   "cartes": [],
+   "qcm": []
+  },
+  {
+   "titre": "Les régions et les cavités du corps",
+   "html": "<p>Le corps se divise en tête, cou, tronc (thorax, abdomen, pelvis) et membres. Chaque région a souvent un adjectif latin, qu'on retrouve dans le nom des muscles, des vaisseaux et des nerfs.</p>\n<div class=\"defile\"><table>\n<tr><th>Membre supérieur</th><th>Membre inférieur</th></tr>\n<tr><td>épaule ; aisselle (région axillaire)</td><td>hanche ; fesse (région glutéale) ; aine (région inguinale)</td></tr>\n<tr><td>bras (brachial)</td><td>cuisse (fémoral)</td></tr>\n<tr><td>coude : pli du coude en avant</td><td>genou : creux poplité en arrière</td></tr>\n<tr><td>avant-bras (antébrachial)</td><td>jambe ; mollet (sural)</td></tr>\n<tr><td>poignet (carpien) ; main : paume, dos, doigts</td><td>cheville ; pied : plante, dos, orteils</td></tr>\n</table></div>\n<div class=\"cle\"><b>Idée et exemple : piquer au bon endroit</b>La prise de sang se fait le plus souvent au <strong>pli du coude</strong>, où les veines superficielles sont faciles à voir ; plus profondément et plutôt du côté médial passent l'artère brachiale et le nerf médian, à ne pas atteindre. Une injection intramusculaire dans la fesse se fait dans le <strong>quadrant supéro-latéral</strong>, loin du nerf ischiatique (anciennement nerf sciatique), qui descend dans la partie inféro-médiale de la fesse.</div>\n<p>Le tronc contient deux grandes cavités séparées par le <strong>diaphragme</strong> :</p>\n<ul>\n<li>la <strong>cavité thoracique</strong>, avec les deux cavités pleurales (les poumons) et, entre elles, le <strong>médiastin</strong>, qui contient le cœur, l'œsophage, la trachée et les gros vaisseaux ;</li>\n<li>la <strong>cavité abdomino-pelvienne</strong>, où l'abdomen se prolonge sans séparation par la cavité pelvienne (vessie, rectum, organes génitaux internes).</li>\n</ul>\n<p>Poumons, cœur et la plupart des organes digestifs sont entourés d'une <strong>séreuse</strong> à deux feuillets : un feuillet <strong>pariétal</strong> qui tapisse la paroi, un feuillet <strong>viscéral</strong> collé à l'organe, et entre eux une cavité virtuelle, avec un film de liquide qui permet le glissement. Ce sont la <strong>plèvre</strong>, le <strong>péricarde</strong> séreux et le <strong>péritoine</strong>. La cavité devient réelle en cas de maladie : de l'air entre les deux feuillets de la plèvre, c'est un pneumothorax. Les organes situés derrière le péritoine (reins, pancréas, aorte) sont dits <strong>rétropéritonéaux</strong>.</p>",
+   "cartes": [],
+   "qcm": []
+  },
+  {
+   "titre": "L'abdomen et l'examen clinique",
+   "html": "<p>Deux lignes verticales (les lignes médioclaviculaires prolongées vers le milieu du pli de l'aine) et deux lignes horizontales (sous le rebord des côtes et par les crêtes iliaques) découpent la paroi abdominale en neuf régions, très utilisées pour décrire une douleur.</p>\n<figure><svg viewBox=\"0 0 340 306\" width=\"340\" role=\"img\" aria-label=\"Les neuf régions de l'abdomen, vues de face, avec le point de McBurney\"><path d=\"M48 30C38 92 46 160 40 256L170 298L300 256C294 160 302 92 292 30\" fill=\"var(--accent)\" fill-opacity=\".06\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M42 110L125 80L170 46L215 80L298 110\" fill=\"none\" stroke=\"var(--doux)\" stroke-width=\"1.6\"/><g stroke=\"var(--accent)\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\" fill=\"none\"><path d=\"M125 34V282\"/><path d=\"M215 34V282\"/><path d=\"M42 110H298\"/><path d=\"M41 196H299\"/></g><circle cx=\"170\" cy=\"165\" r=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M40 222L170 165\" stroke=\"var(--m4)\" stroke-width=\"1.2\" stroke-dasharray=\"2 3\" fill=\"none\"/><path d=\"M79.8 199.5l7 7M86.8 199.5l-7 7\" stroke=\"var(--m4)\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"222\" r=\"2.4\" fill=\"var(--m4)\"/><g font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"currentColor\" text-anchor=\"middle\"><text x=\"83\" y=\"58\">hypochondre</text><text x=\"83\" y=\"71\">droit</text><text x=\"170\" y=\"99\">épigastre</text><text x=\"257\" y=\"58\">hypochondre</text><text x=\"257\" y=\"71\">gauche</text><text x=\"83\" y=\"150\">flanc</text><text x=\"83\" y=\"163\">droit</text><text x=\"170\" y=\"136\">région</text><text x=\"170\" y=\"149\">ombilicale</text><text x=\"257\" y=\"150\">flanc</text><text x=\"257\" y=\"163\">gauche</text><text x=\"84\" y=\"236\">fosse iliaque</text><text x=\"84\" y=\"249\">droite</text><text x=\"170\" y=\"238\">hypogastre</text><text x=\"256\" y=\"236\">fosse iliaque</text><text x=\"256\" y=\"249\">gauche</text></g><g font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"var(--doux)\"><text x=\"4\" y=\"16\">droite du patient</text><text x=\"336\" y=\"16\" text-anchor=\"end\">gauche du patient</text></g></svg><figcaption>Paroi abdominale vue de face (la droite du patient est à gauche). Trait gris : rebord des côtes. Croix rouge : point de McBurney, sur la ligne qui joint l'épine iliaque antéro-supérieure (point rouge) à l'ombilic.</figcaption></figure>\n<div class=\"defile\"><table>\n<tr><th>Région</th><th>Organes en regard</th><th>Douleur évocatrice (exemples)</th></tr>\n<tr><td>Hypochondre droit</td><td>foie, vésicule biliaire</td><td>colique hépatique (calcul biliaire)</td></tr>\n<tr><td>Épigastre</td><td>estomac ; pancréas en profondeur</td><td>ulcère, pancréatite ; parfois un infarctus du myocarde</td></tr>\n<tr><td>Hypochondre gauche</td><td>rate</td><td>rupture de rate après un traumatisme</td></tr>\n<tr><td>Flancs</td><td>côlon ; reins en arrière</td><td>colique néphrétique (calcul urinaire), irradiant vers l'aine</td></tr>\n<tr><td>Région ombilicale</td><td>intestin grêle</td><td>début d'appendicite, occlusion</td></tr>\n<tr><td>Fosse iliaque droite</td><td>cæcum, appendice ; ovaire droit</td><td>appendicite ; chez la femme, grossesse extra-utérine</td></tr>\n<tr><td>Hypogastre</td><td>vessie, utérus</td><td>rétention d'urine, cystite</td></tr>\n<tr><td>Fosse iliaque gauche</td><td>côlon sigmoïde ; ovaire gauche</td><td>sigmoïdite de la personne âgée</td></tr>\n</table></div>\n<p>En urgence, on utilise souvent quatre <strong>quadrants</strong>, délimités par la ligne médiane et une ligne horizontale passant par l'ombilic. Repère classique de l'appendicite : le <strong>point de McBurney</strong>, à l'union du tiers latéral et des deux tiers médiaux de la ligne qui joint l'épine iliaque antéro-supérieure à l'ombilic.</p>\n<div class=\"cle\"><b>Idée et exemple : la douleur projetée</b>L'appendicite commence souvent par une douleur mal localisée autour de l'ombilic, qui se fixe en quelques heures dans la fosse iliaque droite : au début, seule la paroi de l'intestin est irritée, et le cerveau localise mal la douleur des viscères ; ensuite, l'inflammation atteint le péritoine pariétal, dont la douleur est précise. De même, la douleur d'un infarctus peut être épigastrique : devant une « douleur d'estomac » chez un patient à risque, on fait un électrocardiogramme.</div>",
+   "cartes": [],
+   "qcm": []
+  },
+  {
+   "titre": "Les repères de surface",
+   "html": "<p>L'examen clinique s'appuie sur des reliefs qu'on voit ou qu'on palpe. Ils servent à situer un organe profond, à compter côtes et vertèbres, à choisir l'endroit d'une ponction.</p>\n<ul>\n<li><strong>Angle sternal</strong> (angle de Louis) : saillie entre le manubrium et le corps du sternum, au niveau du 2<sup>e</sup> cartilage costal. On compte les côtes et les espaces intercostaux à partir de lui.</li>\n<li><strong>Lignes verticales du thorax</strong> : médiane, médioclaviculaire (par le milieu de la clavicule), axillaires antérieure, moyenne et postérieure. Exemple : le choc de pointe du cœur se palpe dans le 5<sup>e</sup> espace intercostal gauche, sur la ligne médioclaviculaire.</li>\n<li><strong>Vertèbre proéminente</strong> : l'épine de C7, habituellement la plus saillante à la base du cou.</li>\n<li><strong>Crêtes iliaques</strong> : la ligne qui joint leurs sommets (ligne de Tuffier) croise la colonne au niveau de L4 ou de l'espace L4-L5.</li>\n</ul>\n<div class=\"cle\"><b>Idée et exemple : la ponction lombaire</b>Pour prélever du liquide cérébro-spinal (suspicion de méningite), on introduit une aiguille entre deux vertèbres lombaires, sous la fin de la moelle épinière (vers L1-L2 chez l'adulte). La ligne de Tuffier repère L4 : on pique en L4-L5 ou L3-L4, où l'aiguille ne rencontre que des racines nerveuses flottant dans le liquide. Un repère de surface permet d'éviter un organe qu'on ne voit pas.</div>",
+   "cartes": [],
+   "qcm": []
+  },
+  {
+   "titre": "La nomenclature",
+   "html": "<p>La référence internationale est la <strong>Terminologia Anatomica</strong> (1998). La nomenclature française s'y est alignée, et plusieurs noms ont changé : péroné → <strong>fibula</strong>, rotule → <strong>patella</strong>, omoplate → <strong>scapula</strong>, cubitus → <strong>ulna</strong>, astragale → <strong>talus</strong>. Les anciens noms restent courants à l'hôpital ; au concours, on attend les nouveaux.</p>\n<p>Beaucoup de noms se décodent avec quelques préfixes de position :</p>\n<div class=\"defile\"><table>\n<tr><th>Préfixe</th><th>Sens</th><th>Exemple</th></tr>\n<tr><td>supra- / infra-, sub-</td><td>au-dessus / au-dessous</td><td>supra-épineux, infra-épineux ; artère subclavière (ancien nom : sous-clavière)</td></tr>\n<tr><td>épi- / hypo-</td><td>sur / sous</td><td>épigastre, hypogastre</td></tr>\n<tr><td>pré- / rétro-</td><td>en avant / en arrière</td><td>prévertébral, rétropéritonéal</td></tr>\n<tr><td>inter- / intra-</td><td>entre / dedans</td><td>intercostal, intramusculaire</td></tr>\n<tr><td>péri- / para-</td><td>autour / à côté</td><td>péricarde, paravertébral</td></tr>\n</table></div>\n<p>Quelques suffixes complètent : <strong>-ite</strong> (inflammation : appendicite), <strong>-ectomie</strong> (ablation : cholécystectomie, ablation de la vésicule biliaire), <strong>-algie</strong> (douleur : lombalgie), <strong>-scopie</strong> (examen avec une caméra : coloscopie).</p>\n\n<div class=\"cle\"><b>Bilan</b>Une position de référence (paumes en avant), trois plans (sagittal, frontal, transversal) et leurs axes, repris par l'imagerie (coupes axiales vues depuis les pieds : droite du patient à gauche de l'image). Des couples de termes (supérieur / inférieur, antérieur / postérieur, médial / latéral, proximal / distal, superficiel / profond ; radial / ulnaire, tibial / fibulaire ; valgus / varus) et de mouvements (flexion / extension, abduction / adduction, rotations, pronation / supination). Neuf régions abdominales et quelques repères de surface relient ce vocabulaire à l'examen du patient.</div>\n<p class=\"src\">Fiche originale rédigée pour ce site, niveau début de première année, vérifiée sur la Terminologia Anatomica et les ouvrages d'anatomie générale (Kamina, Marieb). Elle ne remplace pas le cours de la faculté.</p>",
+   "cartes": [],
+   "qcm": []
+  }
+ ],
+ "examen": [
+  {
+   "q": "À propos de la position anatomique :",
+   "p": [
+    [
+     "Les paumes sont tournées vers l'avant.",
+     1,
+     ""
+    ],
+    [
+     "Les membres supérieurs sont écartés à 90°.",
+     0,
+     "Ils sont le long du corps."
+    ],
+    [
+     "Chez un patient couché en décubitus dorsal, le sternum reste décrit comme antérieur.",
+     1,
+     ""
+    ],
+    [
+     "Le pouce est en position médiale.",
+     0,
+     "Paumes en avant, le pouce est latéral."
+    ],
+    [
+     "Droite et gauche désignent les côtés du sujet.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos des plans anatomiques et des coupes :",
+   "p": [
+    [
+     "Le plan sagittal médian sépare le corps en moitiés droite et gauche.",
+     1,
+     ""
+    ],
+    [
+     "Sur une coupe axiale de scanner, le foie apparaît à gauche de l'image.",
+     1,
+     "Coupe vue depuis les pieds : la droite du patient est à gauche de l'image."
+    ],
+    [
+     "Le plan transversal est perpendiculaire au grand axe du corps.",
+     1,
+     ""
+    ],
+    [
+     "Une coupe coronale est une coupe transversale.",
+     0,
+     "Coronale = frontale."
+    ],
+    [
+     "Les coupes axiales de scanner sont classiquement vues depuis la tête du patient.",
+     0,
+     "Elles sont vues depuis les pieds."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des techniques d'imagerie :",
+   "p": [
+    [
+     "En échographie, l'urine contenue dans la vessie est anéchogène.",
+     1,
+     ""
+    ],
+    [
+     "Au scanner, la densité de l'eau vaut 0 unité Hounsfield et celle de l'air −1 000.",
+     1,
+     ""
+    ],
+    [
+     "Le terme « hypersignal » s'emploie pour décrire une image de scanner.",
+     0,
+     "Il est propre à l'IRM ; au scanner, on dit hyperdense."
+    ],
+    [
+     "En IRM, les liquides apparaissent clairs en T2.",
+     1,
+     "Ils sont sombres en T1."
+    ],
+    [
+     "La radiographie du thorax de face se fait classiquement en incidence postéro-antérieure.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos des termes de direction :",
+   "p": [
+    [
+     "Le coude est proximal par rapport au poignet.",
+     1,
+     ""
+    ],
+    [
+     "Le sternum est latéral par rapport aux poumons.",
+     0,
+     "Il est médial."
+    ],
+    [
+     "À l'avant-bras, « radial » est synonyme de latéral.",
+     1,
+     ""
+    ],
+    [
+     "Dans un genu valgum, les genoux se touchent et les chevilles sont écartées.",
+     1,
+     ""
+    ],
+    [
+     "Dans la nomenclature actuelle, « interne » est synonyme de « médial ».",
+     0,
+     "Interne / externe sont réservés aux cavités et organes creux."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des mouvements :",
+   "p": [
+    [
+     "La flexion et l'extension se font dans un plan sagittal.",
+     1,
+     ""
+    ],
+    [
+     "L'abduction rapproche le membre du plan médian.",
+     0,
+     "Elle l'éloigne ; l'adduction le rapproche."
+    ],
+    [
+     "Au genou, la flexion rapproche les faces postérieures de la jambe et de la cuisse.",
+     1,
+     ""
+    ],
+    [
+     "Dans une fracture du col du fémur, le membre inférieur est typiquement allongé et en rotation médiale.",
+     0,
+     "Il est raccourci et en rotation latérale."
+    ],
+    [
+     "La flexion plantaire rapproche le dos du pied de la jambe.",
+     0,
+     "C'est la flexion dorsale."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des régions, de l'abdomen et des repères de surface :",
+   "p": [
+    [
+     "Le médiastin est situé entre les deux cavités pleurales.",
+     1,
+     ""
+    ],
+    [
+     "L'épigastre est situé sous l'ombilic.",
+     0,
+     "Au-dessus de la région ombilicale."
+    ],
+    [
+     "Le point de McBurney se situe sur la ligne qui joint l'épine iliaque antéro-supérieure à l'ombilic.",
+     1,
+     ""
+    ],
+    [
+     "La ligne qui joint le sommet des crêtes iliaques croise la colonne au niveau de L1.",
+     0,
+     "Au niveau de L4 ou de l'espace L4-L5 (ligne de Tuffier)."
+    ],
+    [
+     "L'hypochondre droit contient surtout la rate.",
+     0,
+     "Le foie ; la rate est dans l'hypochondre gauche."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des termes et des mouvements :",
+   "p": [
+    [
+     "Proximal et distal s'emploient surtout pour les membres.",
+     1,
+     ""
+    ],
+    [
+     "Chez l'humain, ventral est synonyme d'antérieur.",
+     1,
+     ""
+    ],
+    [
+     "L'inclinaison ulnaire du poignet correspond à une abduction.",
+     0,
+     "C'est une adduction ; l'inclinaison radiale est l'abduction."
+    ],
+    [
+     "La circumduction enchaîne flexion, abduction, extension et adduction.",
+     1,
+     ""
+    ],
+    [
+     "Le plan horizontal est un plan sagittal.",
+     0,
+     "Horizontal = transversal."
+    ]
+   ]
+  },
+  {
+   "q": "À propos de la nomenclature :",
+   "p": [
+    [
+     "« Rotule » se dit aujourd'hui « patella ».",
+     1,
+     ""
+    ],
+    [
+     "« Péroné » se dit aujourd'hui « fibula ».",
+     1,
+     ""
+    ],
+    [
+     "Le préfixe « rétro- » signifie « en arrière », comme dans « rétropéritonéal ».",
+     1,
+     ""
+    ],
+    [
+     "« Controlatéral » signifie « du même côté ».",
+     0,
+     "Du côté opposé."
+    ],
+    [
+     "Une structure profonde est plus éloignée de la surface du corps qu'une structure superficielle.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos des régions, des séreuses et de l'examen clinique :",
+   "p": [
+    [
+     "Les reins et le pancréas sont des organes rétropéritonéaux.",
+     1,
+     ""
+    ],
+    [
+     "Une injection intramusculaire dans la fesse se fait dans le quadrant supéro-latéral.",
+     1,
+     ""
+    ],
+    [
+     "Les flancs sont des régions de la paroi thoracique.",
+     0,
+     "Ce sont des régions de l'abdomen."
+    ],
+    [
+     "La ponction lombaire se fait classiquement en L1-L2, au niveau de la fin de la moelle épinière.",
+     0,
+     "On pique en L4-L5 ou L3-L4, sous la fin de la moelle (vers L1-L2), où l'aiguille ne rencontre que des racines."
+    ],
+    [
+     "L'angle sternal se situe au niveau du 5ᵉ cartilage costal.",
+     0,
+     "Au niveau du 2ᵉ cartilage costal ; on compte les côtes à partir de lui."
+    ]
+   ]
+  }
+ ],
+ "cartes_existantes": [],
+ "entrain_existant": []
+}
