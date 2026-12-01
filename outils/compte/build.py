@@ -6,7 +6,7 @@
 - pour chaque site de SITES :
   * index.html : bloc <!-- compte:debut --> … <!-- compte:fin --> dans le <head> (script synchrone, avant
     « Par cœur » et l'assistant) ;
-  * sw.js : les requêtes vers une autre origine (Google) ne passent jamais par le cache, les deux fichiers
+  * sw.js : les requêtes vers les services Google (connexion, base) ne passent jamais par le cache, les deux fichiers
     sont précachés, et le nom du cache monte si quelque chose a changé.
 Rejouable. Usage : python3 outils/compte/build.py
 """
@@ -14,7 +14,8 @@ import hashlib, os, re
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(os.path.dirname(ICI))
-SITES = ["pc", "vocab"]
+# Wordsmith et tous les sites qui ont « Par cœur »
+SITES = ["vocab", "pc", "dnl", "svt", "philo", "acl-ecrit", "acl-lughnasa", "acl-bricklane", "acl-oral", "acl-oral-1984", "acl-oral-butler"]
 
 
 def lire(p):
@@ -63,15 +64,18 @@ def main():
         sp = os.path.join(d, "sw.js")
         sw = lire(sp)
         sw2 = sw
-        if "/* compte : autre origine */" not in sw2:
-            m = re.search(r"(addEventListener\(['\"]fetch['\"], function \(e\) \{\n(\s*)if \(e\.request\.method !== ['\"]GET['\"]\) return;\n)", sw2)
+        sw2 = re.sub(r"\n[ \t]*if \(new URL\(e\.request\.url\)\.origin !== location\.origin\) return;   /\* compte : autre origine \*/", "", sw2)
+        if "/* compte : services Google" not in sw2:
+            f = sw2.index("fetch", sw2.index("addEventListener"))
+            m = re.compile(r"\n([ \t]*)if \(([\w.]+)\.method !== ['\"]GET['\"]\) return;[^\n]*\n").search(sw2, f)
             assert m, "gestionnaire fetch introuvable dans " + sp
-            sw2 = sw2[:m.end()] + m.group(2) + "if (new URL(e.request.url).origin !== location.origin) return;   /* compte : autre origine */\n" + sw2[m.end():]
+            ligne = m.group(1) + "if (/(^|\\.)(googleapis|firebaseapp|google)\\.com$/.test(new URL(" + m.group(2) + ".url).hostname)) return;   /* compte : services Google, jamais en cache */\n"
+            sw2 = sw2[:m.end()] + ligne + sw2[m.end():]
         fichiers = "/* compte */ '../commun/compte/compte.js?v=" + v_js + "', '../commun/compte/firebase-auth.js?v=" + v_sdk + "' /* fin compte */, "
         if "/* compte */" in sw2:
             sw2 = re.sub(r"/\* compte \*/ .*? /\* fin compte \*/, ", fichiers, sw2, count=1)
         else:
-            m = re.search(r"((?:const|var) ASSETS = \[)", sw2)
+            m = re.search(r"((?:const|var) (?:ASSETS|CORE) = \[)", sw2)
             assert m, "ASSETS introuvable dans " + sp
             sw2 = sw2[:m.end()] + fichiers + sw2[m.end():]
         if sw2 != sw or change:

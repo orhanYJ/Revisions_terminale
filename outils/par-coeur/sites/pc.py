@@ -13,6 +13,34 @@ from bs4 import BeautifulSoup
 from commun import html_de, texte_de, paquets
 
 NOM = "Physique-chimie"
+
+# couleurs (variables CSS du site), polices, place du bouton, identité (skins/<skin>/), réglages synchronisés
+CONFIG = {
+    "couleurs": {
+        "fond": "var(--surface, #FFFFFF)", "fond2": "var(--bg, #FBF8F4)",
+        "encre": "var(--ink, #24170C)", "encre2": "var(--ink-2, #5C4A39)", "trait": "var(--ink, #24170C)",
+        "acc": "var(--orange, #E45C10)", "acc-fonce": "var(--orange-deep, #A33E00)", "sur-acc": "var(--surface, #FFFFFF)",
+        "vert": "var(--ok, #2E7D32)", "rouge": "var(--ko, #B3261E)",
+    },
+    "polices": {"texte": 'var(--f-sans, system-ui, sans-serif)', "titre": 'var(--f-cond, var(--f-sans, system-ui, sans-serif))'},
+    "bouton": {"avant": "#btnCherche", "classe": "btn-theme btn-cherche", "libelle": "Par cœur"},
+    # le bouton en plus ne doit pas faire déborder l'en-tête sur un téléphone de 360 px
+    "css_hote": "@media (max-width:400px){header{gap:6px}header .pq-ouvrir{padding-left:7px;padding-right:7px}header #btnTheme{padding-left:9px;padding-right:9px}}@media (max-width:340px){header{gap:4px;padding-left:10px;padding-right:10px}}",
+    "skin": "pc",
+    # réglages d'affichage synchronisés avec le compte : clés de localStorage et fonction qui les applique
+    "reglages": {"cles": ["pc-identite", "pc-mode"], "js": """function (chg) {
+  var d = document.documentElement;
+  if (chg["pc-mode"] === "clair" || chg["pc-mode"] === "sombre") d.setAttribute("data-theme", chg["pc-mode"]);
+  if ("pc-identite" in chg) {
+    var l = document.getElementById("css-lumiere");
+    if (chg["pc-identite"] === "lumiere") {
+      d.setAttribute("data-identite", "lumiere");
+      if (!l) { l = document.createElement("link"); l.rel = "stylesheet"; l.href = "lumiere.css?v=1"; l.id = "css-lumiere"; document.head.appendChild(l); }
+    } else { d.removeAttribute("data-identite"); if (l) l.remove(); }
+  }
+}"""},
+}
+
 SOURCE = "pc/index.html"
 EXCLUS = {"fx-st-hp", "fx-st-donnee"}
 

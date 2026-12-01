@@ -173,6 +173,45 @@ details p{font-size:.9rem;color:var(--encre2)}
 .revient{margin-top:16px;text-align:left}
 .revient ul{margin:6px 0 0;padding-left:1.2em;font-size:.92rem}
 
+/* nouveaux exercices : citation à trous, points clés, ordre, relier ; complément en français */
+.cit{margin:12px 0 0;padding:12px 14px;border-left:4px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%,var(--fond));border-radius:0 12px 12px 0;font-size:1.02rem;line-height:1.9;font-style:italic}
+.cit.trous{font-style:normal}
+.trou{display:inline-block;min-width:4.2em;min-height:1.7em;padding:0 8px;margin:0 2px;vertical-align:baseline;border:0;border-bottom:3px solid var(--acc);border-radius:6px 6px 0 0;background:color-mix(in srgb,var(--acc) 12%,var(--fond));font:inherit;font-weight:800;color:var(--encre);line-height:1.5}
+.trou.plein{background:color-mix(in srgb,var(--acc) 22%,var(--fond))}
+.trou.juste{border-color:var(--vert);background:color-mix(in srgb,var(--vert) 18%,var(--fond))}
+.trou.faux{border-color:var(--rouge);background:color-mix(in srgb,var(--rouge) 14%,var(--fond));text-decoration:line-through}
+.corr{font-weight:800;color:var(--vert);margin-left:4px}
+.tuiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;justify-content:center}
+.tuile{padding:8px 13px;border:2.5px solid var(--trait);border-radius:12px;background:var(--fond);box-shadow:0 3px 0 var(--trait);font-weight:800;font-size:.98rem}
+.tuile:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--trait)}
+.tuile:disabled{opacity:.25;box-shadow:none}
+.pts{margin:10px 0 0;padding-left:1.2em}
+.pts li{margin:5px 0}
+.pts.coche{list-style:none;padding:0}
+.pts.coche label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:2px solid color-mix(in srgb,var(--encre) 18%,transparent);border-radius:12px;margin:6px 0;cursor:pointer}
+.pts.coche input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--vert)}
+.pts.coche label:has(input:checked){border-color:var(--vert);background:color-mix(in srgb,var(--vert) 10%,var(--fond))}
+.ordre-el{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:2.5px solid var(--trait);border-radius:16px;background:var(--fond);box-shadow:0 4px 0 var(--trait);text-align:left;min-height:54px;font-weight:700}
+.ordre-el .rang{flex:none;width:30px;height:30px;border-radius:50%;border:2px dashed var(--trait);display:grid;place-items:center;font-weight:900}
+.ordre-el.choisi .rang{border-style:solid;background:var(--acc);color:var(--sur-acc)}
+.ordre-corr{margin:8px 0 0;padding-left:1.3em;font-size:.92rem}
+.ordre-corr li{margin:4px 0}
+.relier{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.relier .col{display:flex;flex-direction:column;gap:10px}
+.rel{flex:1;padding:10px;border:2.5px solid var(--trait);border-radius:14px;background:var(--fond);box-shadow:0 3px 0 var(--trait);font-weight:700;font-size:.88rem;line-height:1.3;text-align:left;min-height:56px}
+.rel.sel{background:color-mix(in srgb,var(--acc) 20%,var(--fond));border-color:var(--acc)}
+.rel.paire{--c:hsl(calc(140 + var(--n,0) * 55) 55% 45%);border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--fond));box-shadow:none;opacity:.85}
+.rel.non{border-color:var(--rouge)}
+.fr-pli{margin-top:10px;font-size:.92rem}
+.fr-pli summary{cursor:pointer;font-weight:800;color:var(--encre2)}
+.fr-pli .fr{margin-top:6px;color:var(--encre2)}
+.flash.inv .q{font-weight:600}
+@media (prefers-reduced-motion:no-preference){
+  .rel.non{animation:secoueBtn .35s}
+  @keyframes secoueBtn{25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+  .rel.paire,.trou.plein{animation:pop .3s}
+}
+
 /* bilan */
 .bilan{text-align:center}
 .bilan .bristol{margin:0 auto}

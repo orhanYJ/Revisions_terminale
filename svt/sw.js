@@ -4,11 +4,11 @@
    Les animations (anim/*.html) sont des pages à part : elles ont leur propre
    entrée de cache, pour ne jamais écraser la page d'accueil. Même chose pour les
    vidéos des chapitres (serie/*.html) ; leurs MP3 passent par le réseau. */
-const CACHE = "svt-v40";
+const CACHE = "svt-v42";
 const ANIMS = ["mitose", "replication", "expression", "enzyme", "globe", "tectonique",
   "ecosysteme", "immunite", "anticorps", "clonal", "meiose", "nondisj", "coinegal", "globines",
   "thg", "insuline", "endosymbiose"];
-const ASSETS = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png",
+const ASSETS = [/* compte */ '../commun/compte/compte.js?v=3fbfdd52', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, "./", "index.html", "manifest.json", "icon-192.png", "icon-512.png",
   "anim/moteur.css?v=7", "anim/moteur.js?v=7", "carte-mentale.js?v=7"].concat(ANIMS.map((a) => "anim/" + a + ".html"));
 
 self.addEventListener("install", (e) => {
@@ -27,6 +27,7 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
+  if (/(^|\.)(googleapis|firebaseapp|google)\.com$/.test(new URL(req.url).hostname)) return;   /* compte : services Google, jamais en cache */
   const url = new URL(req.url);
   // vidéos des chapitres (serie/voix/*.mp3) : lues par plages, laissées au réseau
   if (url.pathname.endsWith(".mp3")) return;

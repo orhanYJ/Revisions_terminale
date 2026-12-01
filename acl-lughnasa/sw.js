@@ -1,5 +1,5 @@
-const CACHE = 'acl-lughnasa-v9';
-const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE = 'acl-lughnasa-v11';
+const ASSETS = [/* compte */ '../commun/compte/compte.js?v=3fbfdd52', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
@@ -9,6 +9,7 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  if (/(^|\.)(googleapis|firebaseapp|google)\.com$/.test(new URL(e.request.url).hostname)) return;   /* compte : services Google, jamais en cache */
   const url = new URL(e.request.url);
   // vidéos résumé-analyse : les MP3 sont lus par plages (réponses 206, impossibles à mettre en cache) ; on les laisse passer
   if (url.pathname.endsWith('.mp3') || e.request.headers.has('range')) return;

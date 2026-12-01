@@ -125,9 +125,10 @@
   function niveau(xp) { var n = 1; while (xp >= seuil(n + 1)) n++; return n; }
   function titre(n) { return n <= TITRES.length ? TITRES[n - 1] : "Légende du bac ★" + (n - TITRES.length); }
 
-  /* Bristol, la mascotte : une fiche bristol à anneau, bandeau à la couleur du site */
-  function bristol(humeur, taille, extra) {
-    return '<div class="bristol ' + (humeur || "") + ' ' + (extra || "") + '" style="width:' + (taille || 96) + 'px"><svg viewBox="0 0 120 132" aria-hidden="true">' +
+  /* La mascotte : celle du site (CONFIG MASCOTTE = { nom, svg }), sinon Bristol, une fiche bristol à anneau.
+     Contrat du SVG (viewBox 0 0 120 132) : classes b-yeux, b-yeux-joie, b-yeux-dort, b-sourire, b-ouverte, b-moue,
+     b-zzz, b-fete (accessoire montré à l'accueil et au bilan) ; les humeurs joie / triste / dort les montrent ou les cachent. */
+  var SVG_BRISTOL = '<svg viewBox="0 0 120 132" aria-hidden="true">' +
       '<ellipse class="b-ombre" cx="60" cy="127" rx="34" ry="4"/>' +
       '<g class="b-corps">' +
       '<path class="b-bras" d="M20 84 q-12 2 -15 -11"/><path class="b-bras" d="M100 84 q12 2 15 -11"/>' +
@@ -144,8 +145,11 @@
       '<path class="b-bouche b-sourire" d="M53 85 q7 7 14 0"/>' +
       '<path class="b-bouche b-ouverte" d="M51 83 q9 13 18 0z"/>' +
       '<path class="b-bouche b-moue" d="M53 89 q7 -5 14 0"/>' +
-      '<g class="b-crayon"><path d="M98 22 l14 -14 l6 6 l-14 14z" fill="#f2c14e" stroke="var(--trait)" stroke-width="2" stroke-linejoin="round"/><path d="M98 22 l-3 9 l9 -3z" fill="#f6e3c0" stroke="var(--trait)" stroke-width="2" stroke-linejoin="round"/></g>' +
-      '</g><g class="b-zzz"><text x="96" y="30">z</text><text x="104" y="19">z</text><text x="111" y="10">z</text></g></svg></div>';
+      '<g class="b-fete b-crayon"><path d="M98 22 l14 -14 l6 6 l-14 14z" fill="#f2c14e" stroke="var(--trait)" stroke-width="2" stroke-linejoin="round"/><path d="M98 22 l-3 9 l9 -3z" fill="#f6e3c0" stroke="var(--trait)" stroke-width="2" stroke-linejoin="round"/></g>' +
+      '</g><g class="b-zzz"><text x="96" y="30">z</text><text x="104" y="19">z</text><text x="111" y="10">z</text></g></svg>';
+  var NOM_MASCOTTE = (MASCOTTE && MASCOTTE.nom) || "Bristol";
+  function bristol(humeur, taille, extra) {
+    return '<div class="bristol ' + (humeur || "") + ' ' + (extra || "") + '" style="width:' + (taille || 96) + 'px">' + ((MASCOTTE && MASCOTTE.svg) || SVG_BRISTOL) + '</div>';
   }
   function animer(el, c) { if (!el) return; el.classList.remove("saute", "secoue", "fete"); void el.offsetWidth; el.classList.add(c); }
 
@@ -286,7 +290,7 @@
   function message(nd, pro) {
     var h = new Date().getHours(), pr = window.Compte && Compte.profil() ? Compte.profil().nom : "";
     var salut = (h < 12 ? "Bonjour" : h < 18 ? "Salut" : "Bonsoir") + (pr ? " " + pr : "") + " !";
-    if (!vues(CARTES).length) return salut + " Je suis Bristol. Ici, on apprend par cœur ce qu'il faut savoir sans réfléchir le jour du bac. Commence par le premier paquet : quelques cartes, cinq minutes.";
+    if (!vues(CARTES).length) return salut + " Je suis " + NOM_MASCOTTE + ". Ici, on apprend par cœur ce qu'il faut savoir sans réfléchir le jour du bac. Commence par le premier paquet : quelques cartes, cinq minutes.";
     if (nd) return salut + " " + pluriel(nd, "carte t'attend", "cartes t'attendent") + " aujourd'hui. Les revoir maintenant, c'est ce qui les fait rester.";
     if (pro) return salut + " Rien à revoir pour l'instant. Un paquet de plus ?";
     return "Tu as vu toutes les cartes de ce site. Reviens quand elles seront dues, ou entraîne-toi librement.";
@@ -398,13 +402,40 @@
     return memeU.concat(autres).slice(0, n);
   }
   function peutQCM(k) { return k.g && distracteurs(k, 3).length === 3; }
+  /* exercice principal d'une carte : citation à trous, réponse à points clés, ou carte de tête */
+  function principal(k) { return k.cit ? "trous" : k.pts ? "points" : "rappel"; }
+  function court(h, n) { var t = sansBalises(h); return t.length <= (n || 110) ? t : ""; }
+  /* exercices sur plusieurs cartes : remettre des dates dans l'ordre, relier deux colonnes */
+  function exosGroupe(liste, reserve) {
+    var et = [], vusD = {};
+    var dat = melange(liste.concat(melange(reserve || []))).filter(function (k) {
+      if (typeof k.date !== "number" || vusD[k.date]) return false; vusD[k.date] = 1; return true;
+    });
+    if (dat.length >= 4 && liste.some(function (k) { return typeof k.date === "number"; })) et.push({ k: "ordre", ids: dat.slice(0, Math.min(5, dat.length)).map(function (k) { return k.id; }) });
+    var parG = {};
+    liste.concat(reserve || []).forEach(function (k) {
+      if (!k.g || !(k.qc || court(k.q)) || !(k.rc || court(k.r))) return;
+      var t = k.rc || court(k.r); (parG[k.g] = parG[k.g] || {})[t] = parG[k.g][t] || k;
+    });
+    var gs = Object.keys(parG).filter(function (g) { return Object.keys(parG[g]).length >= 4 && liste.some(function (k) { return k.g === g; }); });
+    if (gs.length) {
+      var g = pick(gs), cand = Object.keys(parG[g]).map(function (t) { return parG[g][t]; });
+      var dans = melange(cand.filter(function (k) { return liste.indexOf(k) >= 0; })), hors = melange(cand.filter(function (k) { return liste.indexOf(k) < 0; }));
+      et.push({ k: "relier", ids: dans.concat(hors).slice(0, 4).map(function (k) { return k.id; }) });
+    }
+    return et;
+  }
+  function inserer(et, extra) { extra.forEach(function (e) { et.splice(Math.floor(et.length / 2 + Math.random() * (et.length / 2 + 1)), 0, e); }); return et; }
   function demarrer(type, p) {
     var et = [];
     if (type === "apprendre") {
       var neuves = p.cartes.filter(function (k) { return !etat.cartes[k.id]; });
       neuves.forEach(function (k) { et.push({ k: "decouvre", id: k.id }); });
       melange(neuves.filter(peutQCM)).forEach(function (k) { et.push({ k: "qcm", id: k.id }); });
-      melange(neuves).forEach(function (k) { et.push({ k: "rappel", id: k.id, neuve: true }); });
+      var gr = exosGroupe(neuves, vues(cartesU(p.u)));
+      gr.filter(function (e) { return e.k === "relier"; }).forEach(function (e) { et.push(e); });
+      melange(neuves).forEach(function (k) { et.push({ k: principal(k), id: k.id, neuve: true }); });
+      gr.filter(function (e) { return e.k === "ordre"; }).forEach(function (e) { et.push(e); });
       S = nouvelleS(type, et, { p: p });
     } else {
       var liste;
@@ -415,8 +446,11 @@
       if (!liste.length) return;
       melange(liste).forEach(function (k) {
         var s = etat.cartes[k.id], b = s ? s.b : 1;
-        et.push({ k: (b <= 1 || (type !== "revision" && Math.random() < .4)) && peutQCM(k) ? "qcm" : "rappel", id: k.id });
+        if ((b <= 1 || (type !== "revision" && Math.random() < .4)) && peutQCM(k)) et.push({ k: "qcm", id: k.id });
+        else if (k.inv && b >= 2 && !k.cit && !k.pts && Math.random() < .35) et.push({ k: "rappel", id: k.id, inv: true });
+        else et.push({ k: principal(k), id: k.id });
       });
+      inserer(et, exosGroupe(liste, vues(CARTES)));
       S = nouvelleS(type, et, { p: p });
     }
     voile.classList.add("seance");
@@ -435,7 +469,7 @@
     ecran.scrollTop = 0;
     if (S.j >= S.etapes.length) return bilan();
     var it = S.etapes[S.j];
-    ({ decouvre: etDecouvre, qcm: etQCM, rappel: etRappel })[it.k](it);
+    ({ decouvre: etDecouvre, qcm: etQCM, rappel: etRappel, trous: etTrous, points: etPoints, ordre: etOrdre, relier: etRelier })[it.k](it);
   }
   function suivant() { S.j++; etape(); }
   function nomS() { return { apprendre: "Nouvelles cartes", revision: "Révisions", libre: "Entraînement libre", repasse: "Revoir le paquet" }[S.type]; }
@@ -445,6 +479,7 @@
     return i + " / " + n;
   }
   function entete(it, label) { return '<div class="etape">' + (it.reprise ? "Encore une fois" : nomS()) + ' · ' + label + '</div>'; }
+  function frHTML(k) { return k.fr ? '<details class="fr-pli"><summary>En français</summary><div class="fr">' + k.fr + '</div></details>' : ''; }
   function ctx(k) { return '<div class="ctx">' + esc(k.u.court) + ' · ' + esc(k.t || "") + '</div>'; }
   function pied(btns) { return '<div class="pied" id="pied"><div id="retour"></div><div class="ligne-btn" id="btns">' + btns + '</div></div>'; }
   function bouton(id, txt, cls) { return '<button class="btn ' + (cls || "large acc") + '" id="' + id + '">' + txt + '</button>'; }
@@ -454,7 +489,9 @@
   function etDecouvre(it) {
     var k = CARTE[it.id];
     ecran.innerHTML = entete(it, "découverte " + compte("decouvre")) +
-      '<div class="carte decouvre">' + ctx(k) + '<div class="q">' + k.q + '</div><div class="r">' + k.r + '</div>' + (k.x ? '<div class="x">' + k.x + '</div>' : '') + '</div>' +
+      '<div class="carte decouvre">' + ctx(k) + '<div class="q">' + k.q + '</div>' + (k.cit ? '<blockquote class="cit">' + esc(k.cit) + '</blockquote>' : '') +
+      '<div class="r">' + k.r + '</div>' + (k.pts ? '<ul class="pts">' + k.pts.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul>' : '') +
+      (k.x ? '<div class="x">' + k.x + '</div>' : '') + frHTML(k) + '</div>' +
       '<p class="astuce">Lis la carte, redis-la dans ta tête. Tu vas la retrouver juste après.</p>' + pied(bouton("cont", "J'ai lu"));
     surClic("cont", function () { S.xp += 1; etat.xp += 1; suivant(); });
   }
@@ -474,7 +511,7 @@
         opts.forEach(function (x) { x.disabled = true; if (it.opts[+x.getAttribute("data-i")] === k) x.classList.add("bien"); });
         if (!bon) b.classList.add("faux");
         var g = noter(it, bon, 4);
-        $("retour").innerHTML = retourHTML(bon ? "ok" : "ko", bon ? pick(BRAVO) : "Ce n'était pas celle-là", bon ? "" : '<p class="pq-ctx">La bonne réponse :</p><div class="r">' + k.r + '</div>');
+        $("retour").innerHTML = retourHTML(bon ? "ok" : "ko", bon ? pick(BRAVO) : "Ce n'était pas celle-là", bon ? "" : '<p class="pq-ctx">La bonne réponse :</p><div class="r">' + k.r + '</div>' + frHTML(k));
         colorer(); reagir(bon);
         $("btns").innerHTML = bouton("cont", "Continuer");
         surClic("cont", suivant);
@@ -485,19 +522,196 @@
   }
 
   function etRappel(it) {
-    var k = CARTE[it.id];
+    var k = CARTE[it.id], q = it.inv ? k.r : k.q, r = it.inv ? k.q : k.r, qq = it.inv ? (k.qqi || "À quoi cela correspond-il ?") : (k.qq || "La réponse ?");
     ecran.innerHTML = entete(it, "de tête " + compte("rappel")) +
-      '<div class="carte flash" id="flash">' + ctx(k) + '<div class="q">' + k.q + '</div><p class="qq">' + esc(k.qq || "La réponse ?") + '</p><div id="rep"></div></div>' +
+      '<div class="carte flash' + (it.inv ? ' inv' : '') + '" id="flash">' + ctx(k) + '<div class="q">' + q + '</div><p class="qq">' + esc(qq) + '</p><div id="rep"></div></div>' +
       '<p class="astuce">Dis la réponse dans ta tête (ou écris-la au brouillon), puis retourne la carte.</p>' + pied(bouton("voir", "Voir la réponse"));
     surClic("voir", function () {
       son("tourne");
       var f = $("flash"); f.classList.remove("tourne"); void f.offsetWidth; f.classList.add("tourne");
-      $("rep").innerHTML = '<div class="r">' + k.r + '</div>' + (k.x ? '<details class="x-pli"><summary>Le détail</summary><div class="x">' + k.x + '</div></details>' : '');
+      $("rep").innerHTML = '<div class="r">' + r + '</div>' + (k.x ? '<details class="x-pli"><summary>Le détail</summary><div class="x">' + k.x + '</div></details>' : '') + frHTML(k);
       ecran.querySelector(".astuce").textContent = "Sois honnête : une carte « pas sue » revient plus vite, c'est fait pour.";
       $("btns").innerHTML = '<button class="btn large ko" id="non">Pas su</button><button class="btn large ok" id="oui">Je savais</button>';
       $("oui").onclick = function () { var g = noter(it, true, 6); son("ok"); vibre(12); plusXP(g, this); suivant(); };
       $("non").onclick = function () { noter(it, false, 6); son("ko"); vibre([30, 40, 30]); suivant(); };
       $("oui").focus({ preventScroll: true });
+    });
+  }
+
+  /* ---- citation à trous : un mot au début et quelques mots à la fin, ou un mot fort au milieu ---- */
+  function decouper(t) {
+    return t.split(/\s+/).filter(Boolean).map(function (w) {
+      var m = w.match(/^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/u);
+      return { avant: m[1], mot: m[2], apres: m[3] };
+    });
+  }
+  function normMot(w) { return String(w).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘]/g, "'"); }
+  function choisirTrous(toks) {
+    var idx = toks.map(function (t, i) { return t.mot ? i : -1; }).filter(function (i) { return i >= 0; });
+    var long = idx.slice().sort(function (a, b) { return toks[b].mot.length - toks[a].mot.length; });
+    if (idx.length <= 5) return [long[0]];
+    var fin = idx.slice(-Math.min(3, Math.max(2, Math.floor(idx.length / 4))));
+    if (Math.random() < .55) {
+      var debut = idx.slice(0, 2).filter(function (i) { return fin.indexOf(i) < 0 && toks[i].mot.length > 2; })[0];
+      return (debut !== undefined ? [debut] : []).concat(fin);
+    }
+    var milieu = long.filter(function (i) { return fin.indexOf(i) < 0; })[0];
+    return [milieu].concat(fin.slice(-2)).sort(function (a, b) { return a - b; });
+  }
+  function etTrous(it) {
+    var k = CARTE[it.id];
+    if (!it.toks) {
+      it.toks = decouper(k.cit);
+      it.trous = choisirTrous(it.toks);
+      var rep = it.trous.map(function (i) { return it.toks[i].mot; }), deja = {};
+      rep.forEach(function (w) { deja[normMot(w)] = 1; });
+      var autres = [];
+      melange(CARTES).some(function (c) {
+        if (!c.cit || c === k) return false;
+        decouper(c.cit).forEach(function (t) { if (t.mot.length >= 4 && !deja[normMot(t.mot)] && autres.length < 3) { deja[normMot(t.mot)] = 1; autres.push(t.mot); } });
+        return autres.length >= 3;
+      });
+      it.tuiles = melange(rep.concat(autres));
+      it.mis = it.trous.map(function () { return -1; });
+    }
+    var fini = it.fait;
+    function texte() {
+      return it.toks.map(function (t, i) {
+        var n = it.trous.indexOf(i);
+        if (n < 0) return esc(t.avant + t.mot + t.apres);
+        var w = it.mis[n] >= 0 ? it.tuiles[it.mis[n]] : "", etat2 = fini ? (normMot(w) === normMot(t.mot) ? " juste" : " faux") : "";
+        return esc(t.avant) + '<button class="trou' + (w ? " plein" : "") + etat2 + '" data-n="' + n + '"' + (fini ? " disabled" : "") + '>' + (w ? esc(w) : "&nbsp;") + '</button>' +
+          (fini && etat2 === " faux" ? '<span class="corr">' + esc(t.mot) + '</span>' : '') + esc(t.apres);
+      }).join(" ");
+    }
+    ecran.innerHTML = entete(it, "compléter " + compte("trous")) +
+      '<div class="carte">' + ctx(k) + '<div class="q">' + k.q + '</div><p class="qq">' + esc(k.qq || "Complète la citation.") + '</p>' +
+      '<blockquote class="cit trous" id="cit">' + texte() + '</blockquote></div>' +
+      '<div class="tuiles" id="tuiles">' + it.tuiles.map(function (w, i) { return '<button class="tuile" data-t="' + i + '"' + (it.mis.indexOf(i) >= 0 || fini ? " disabled" : "") + '>' + esc(w) + '</button>'; }).join("") + '</div>' +
+      pied(fini ? "" : bouton("valider", "Valider", "large acc"));
+    function maj() { ecran.querySelector("#cit").innerHTML = texte(); ecran.querySelectorAll(".tuile").forEach(function (b) { b.disabled = it.mis.indexOf(+b.getAttribute("data-t")) >= 0; }); var v = $("valider"); if (v) v.disabled = it.mis.indexOf(-1) >= 0; brancher(); }
+    function brancher() {
+      ecran.querySelectorAll(".trou").forEach(function (b) { b.onclick = function () { it.mis[+b.getAttribute("data-n")] = -1; son("tourne"); maj(); }; });
+    }
+    ecran.querySelectorAll(".tuile").forEach(function (b) {
+      b.onclick = function () { var n = it.mis.indexOf(-1); if (n < 0) return; it.mis[n] = +b.getAttribute("data-t"); son("tourne"); maj(); };
+    });
+    brancher();
+    var v = $("valider");
+    if (v) { v.disabled = true; v.onclick = function () {
+      it.fait = true; fini = true;
+      var bon = it.trous.every(function (i, n) { return normMot(it.tuiles[it.mis[n]]) === normMot(it.toks[i].mot); });
+      ecran.querySelector("#cit").innerHTML = texte();
+      ecran.querySelectorAll(".tuile").forEach(function (b) { b.disabled = true; });
+      var g = noter(it, bon, 8);
+      $("retour").innerHTML = retourHTML(bon ? "ok" : "ko", bon ? pick(BRAVO) : "Presque : relis la citation", (k.r && !bon ? '<div class="r">' + k.r + '</div>' : '') + (k.x ? '<div class="x">' + k.x + '</div>' : '') + frHTML(k));
+      colorer(); reagir(bon);
+      $("btns").innerHTML = bouton("cont", "Continuer");
+      surClic("cont", suivant);
+      if (g) plusXP(g, $("cont"));
+    }; }
+  }
+
+  /* ---- réponse détaillée : on coche les points clés qu'on avait trouvés ---- */
+  function etPoints(it) {
+    var k = CARTE[it.id];
+    ecran.innerHTML = entete(it, "expliquer " + compte("points")) +
+      '<div class="carte flash" id="flash">' + ctx(k) + '<div class="q">' + k.q + '</div><p class="qq">' + esc(k.qq || "Explique, avec les points clés.") + '</p><div id="rep"></div></div>' +
+      '<p class="astuce">Réponds dans ta tête, à voix haute ou au brouillon, puis compare point par point.</p>' + pied(bouton("voir", "Voir les points clés"));
+    surClic("voir", function () {
+      son("tourne");
+      $("rep").innerHTML = '<div class="r">' + k.r + '</div><ul class="pts coche">' + k.pts.map(function (x, i) {
+        return '<li><label><input type="checkbox" data-p="' + i + '"><span>' + x + '</span></label></li>';
+      }).join("") + '</ul>' + (k.x ? '<details class="x-pli"><summary>Le détail</summary><div class="x">' + k.x + '</div></details>' : '') + frHTML(k);
+      ecran.querySelector(".astuce").textContent = "Coche les points que tu avais dits. Il en faut au moins " + Math.ceil(k.pts.length * .7) + " sur " + k.pts.length + ".";
+      $("btns").innerHTML = bouton("valider", "Valider");
+      surClic("valider", function () {
+        var n = ecran.querySelectorAll(".pts input:checked").length, bon = n >= Math.ceil(k.pts.length * .7);
+        ecran.querySelectorAll(".pts input").forEach(function (c) { c.disabled = true; });
+        var g = noter(it, bon, 8);
+        $("retour").innerHTML = retourHTML(bon ? "ok" : "ko", n + " point" + (n > 1 ? "s" : "") + " sur " + k.pts.length, bon ? "" : '<p class="petit">Elle reviendra vite : relis les points oubliés.</p>');
+        colorer(); reagir(bon);
+        $("btns").innerHTML = bouton("cont", "Continuer");
+        surClic("cont", suivant);
+        if (g) plusXP(g, $("cont"));
+      });
+    });
+  }
+
+  /* exercices sur plusieurs cartes : les boîtes ne bougent pas, ils rapportent de l'XP */
+  function noterGroupe(bon, base) {
+    var d = aujourdhui();
+    S.total++; etat.jours[d] = (etat.jours[d] || 0) + 1;
+    var g = 0;
+    if (bon) { S.bons++; S.combo++; S.comboMax = Math.max(S.comboMax, S.combo); g = S.type === "libre" || S.type === "repasse" ? Math.ceil(base / 3) : base; }
+    else S.combo = 0;
+    majCombo();
+    S.xp += g; etat.xp += g;
+    enregistrer();
+    return g;
+  }
+  function finGroupe(bon, titreOk, titreKo, corps) {
+    var g = noterGroupe(bon, 8);
+    $("retour").innerHTML = retourHTML(bon ? "ok" : "ko", bon ? titreOk : titreKo, corps || "");
+    colorer(); reagir(bon);
+    $("btns").innerHTML = bouton("cont", "Continuer");
+    surClic("cont", suivant);
+    if (g) plusXP(g, $("cont"));
+  }
+  function libelle(k) { return k.ev || k.qc || sansBalises(k.q); }
+  function etOrdre(it) {
+    var ks = it.ids.map(function (id) { return CARTE[id]; });
+    if (!it.mel) { it.mel = melange(ks); it.rang = []; }
+    function rendre(fini) {
+      return it.mel.map(function (k, i) {
+        var n = it.rang.indexOf(i);
+        return '<button class="ordre-el' + (n >= 0 ? " choisi" : "") + '" data-i="' + i + '"' + (fini ? " disabled" : "") + '><span class="rang">' + (n >= 0 ? n + 1 : "") + '</span><span class="o-r">' + esc(libelle(k)) + '</span></button>';
+      }).join("");
+    }
+    ecran.innerHTML = '<div class="etape">' + nomS() + ' · dans l\'ordre</div>' +
+      '<div class="carte"><div class="q">Remets dans l\'ordre chronologique</div><p class="qq">Touche du plus ancien au plus récent.</p></div>' +
+      '<div class="opts ordre" id="ordre">' + rendre(false) + '</div>' + pied(bouton("valider", "Valider"));
+    function brancher() {
+      ecran.querySelectorAll(".ordre-el").forEach(function (b) {
+        b.onclick = function () {
+          var i = +b.getAttribute("data-i"), n = it.rang.indexOf(i);
+          if (n >= 0) it.rang = it.rang.slice(0, n); else it.rang.push(i);
+          son("tourne"); $("ordre").innerHTML = rendre(false); brancher(); $("valider").disabled = it.rang.length < it.mel.length;
+        };
+      });
+    }
+    brancher();
+    $("valider").disabled = true;
+    $("valider").onclick = function () {
+      var juste = ks.slice().sort(function (a, b) { return a.date - b.date; });
+      var bon = it.rang.every(function (i, n) { return it.mel[i] === juste[n]; });
+      $("ordre").innerHTML = rendre(true);
+      finGroupe(bon, pick(BRAVO), "Pas tout à fait", '<ol class="ordre-corr">' + juste.map(function (k) { return '<li><b>' + esc(k.dl || sansBalises(k.r)) + '</b> · ' + esc(libelle(k)) + '</li>'; }).join("") + '</ol>');
+    };
+  }
+  function etRelier(it) {
+    var ks = it.ids.map(function (id) { return CARTE[id]; });
+    if (!it.d) { it.g = melange(ks); it.d = melange(ks); it.ok = []; it.err = 0; it.sel = -1; }
+    ecran.innerHTML = '<div class="etape">' + nomS() + ' · relier</div>' +
+      '<div class="carte"><div class="q">Relie chaque élément à sa réponse</div><p class="qq">Touche un élément à gauche, puis sa réponse à droite.</p></div>' +
+      '<div class="relier"><div class="col" id="col-g">' + it.g.map(function (k, i) { return '<button class="rel g" data-i="' + i + '">' + esc(k.qc || sansBalises(k.q)) + '</button>'; }).join("") + '</div>' +
+      '<div class="col" id="col-d">' + it.d.map(function (k, i) { return '<button class="rel d" data-i="' + i + '">' + esc(k.rc || sansBalises(k.r)) + '</button>'; }).join("") + '</div></div>' + pied("");
+    var G = ecran.querySelectorAll(".rel.g"), Dd = ecran.querySelectorAll(".rel.d");
+    G.forEach(function (b) { b.onclick = function () { G.forEach(function (x) { x.classList.remove("sel"); }); b.classList.add("sel"); it.sel = +b.getAttribute("data-i"); son("tourne"); }; });
+    Dd.forEach(function (b) {
+      b.onclick = function () {
+        if (it.sel < 0) return;
+        var kg = it.g[it.sel], kd = it.d[+b.getAttribute("data-i")], bg = G[it.sel];
+        if (kg === kd) {
+          bg.classList.remove("sel"); bg.classList.add("paire"); b.classList.add("paire"); bg.disabled = b.disabled = true;
+          bg.style.setProperty("--n", it.ok.length); b.style.setProperty("--n", it.ok.length);
+          it.ok.push(kg); it.sel = -1; son("ok"); vibre(8);
+          if (it.ok.length === ks.length) finGroupe(it.err === 0, pick(BRAVO), it.err + " erreur" + (it.err > 1 ? "s" : ""), "");
+        } else {
+          it.err++; son("ko"); vibre([20, 30, 20]);
+          [bg, b].forEach(function (x) { x.classList.remove("non"); void x.offsetWidth; x.classList.add("non"); });
+        }
+      };
     });
   }
 
@@ -518,7 +732,7 @@
     if (!bon) {
       var k = CARTE[it.id];
       if (S.rates.indexOf(k) < 0) S.rates.push(k);
-      if (!S.reprises[it.id]) { S.reprises[it.id] = 1; S.etapes.push({ k: "rappel", id: it.id, reprise: true }); }
+      if (!S.reprises[it.id]) { S.reprises[it.id] = 1; S.etapes.push({ k: principal(k), id: it.id, reprise: true }); }
     }
     s.t = Date.now();   /* date de la dernière révision : la plus récente gagne quand deux appareils se synchronisent */
     etat.cartes[it.id] = s;
@@ -621,27 +835,53 @@
       ".pq-lien:active{transform:translateY(2px);box-shadow:0 1px 0 " + COULEURS.trait + "}" +
       ".pq-lien .pq-i{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:" + COULEURS.acc + ";color:" + COULEURS["sur-acc"] + "}" +
       ".pq-lien .pq-i svg{width:22px;height:22px}.pq-lien small{display:block;font-weight:500;opacity:.75;font-size:.85em}" +
+      ".pq-flottant{position:fixed;" + (BOUTON.flottant || "right:16px;bottom:16px") + ";z-index:60;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:2px solid " + COULEURS.trait + ";background:" + COULEURS.acc + ";color:" + COULEURS["sur-acc"] + ";box-shadow:0 3px 0 " + COULEURS.trait + ";cursor:pointer;padding:0}" +
+      ".pq-flottant span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.pq-flottant svg{width:24px;height:24px}" +
       "@media print{.pq-ouvrir,.pq-lien{display:none!important}}" + (CSS_HOTE || "");
     document.head.appendChild(css);
-    var ancre = BOUTON.avant && document.querySelector(BOUTON.avant);
     bouton1 = document.createElement("button");
     bouton1.type = "button";
-    bouton1.className = "pq-ouvrir " + (BOUTON.classe || "");
     bouton1.title = "Apprendre par cœur";
     bouton1.innerHTML = IC.cartes + '<span>' + esc(BOUTON.libelle || "Par cœur") + '</span><b class="pq-pastille" hidden></b>';
     bouton1.onclick = function () { ouvrir(); };
-    if (ancre) ancre.parentNode.insertBefore(bouton1, ancre);
-    else { bouton1.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:60"; document.body.appendChild(bouton1); }
     majBouton();
-    (LIENS || []).forEach(function (l) {
-      var el = document.querySelector(l.ancre);
-      if (!el) return;
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "pq-lien";
-      b.innerHTML = '<span class="pq-i">' + IC.cartes + '</span><span>' + esc(l.texte) + '<small>Cartes qui reviennent jusqu\'à ce que tu les saches</small></span>';
-      b.onclick = function () { ouvrir(l.unite); };
-      el.parentNode.insertBefore(b, el.nextSibling);
-    });
+    /* le bouton se pose dans l'en-tête du site (avant / après / dans un élément) ; les sites construits
+       en React affichent leur en-tête plus tard ou le redessinent : on le repose tant qu'il le faut.
+       Sans en-tête trouvé, bouton rond flottant. */
+    function placer() {
+      var sel = BOUTON.avant || BOUTON.apres || BOUTON.dans, a = sel && document.querySelector(sel);
+      if (a) {
+        if (bouton1.isConnected && !bouton1.classList.contains("pq-flottant") && (BOUTON.dans ? bouton1.parentNode === a : bouton1.parentNode === a.parentNode)) return;
+        bouton1.className = "pq-ouvrir " + (BOUTON.classe || "");
+        if (BOUTON.dans) a.appendChild(bouton1);
+        else a.parentNode.insertBefore(bouton1, BOUTON.avant ? a : a.nextSibling);
+      } else if (!bouton1.isConnected) {
+        bouton1.className = "pq-ouvrir pq-flottant";
+        document.body.appendChild(bouton1);
+      }
+    }
+    function placerLiens() {
+      (LIENS || []).forEach(function (l) {
+        document.querySelectorAll(l.ancre).forEach(function (el) {
+          if (el.__pqLien && el.__pqLien.isConnected) return;
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "pq-lien";
+          b.innerHTML = '<span class="pq-i">' + IC.cartes + '</span><span>' + esc(l.texte) + '<small>' + esc(l.sous || "Des cartes qui reviennent jusqu'à ce que tu les saches") + '</small></span>';
+          b.onclick = function () { ouvrir(l.unite); };
+          if (l.place === "avant") el.parentNode.insertBefore(b, el);
+          else if (l.place === "dans") el.appendChild(b);
+          else el.parentNode.insertBefore(b, el.nextSibling);
+          el.__pqLien = b;
+        });
+      });
+    }
+    placer(); placerLiens();
+    var attenteMaj = 0;
+    new MutationObserver(function () {
+      if (attenteMaj) return;
+      attenteMaj = setTimeout(function () { attenteMaj = 0; placer(); placerLiens(); }, 250);
+    }).observe(document.body, { childList: true, subtree: true });
+    if (window.Compte && REGLAGES && Compte.reglages) Compte.reglages(REGLAGES.cles, REGLAGES.appliquer);
     window.addEventListener("storage", function (e) { if (e.key === CLE) majBouton(); });
     document.addEventListener("visibilitychange", function () { if (!document.hidden) majBouton(); });
   }
