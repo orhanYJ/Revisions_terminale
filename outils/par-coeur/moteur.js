@@ -861,7 +861,16 @@
         document.body.appendChild(bouton1);
       }
     }
+    var poses = [];
     function placerLiens() {
+      /* un site React peut réutiliser un élément pour un autre chapitre : un lien dont l'ancre ne répond plus
+         à son sélecteur est retiré, puis reposé là où il faut */
+      poses = poses.filter(function (b) {
+        var ok = false;
+        try { ok = b.isConnected && b.__ancre.isConnected && b.__ancre.matches(b.__sel); } catch (x) {}
+        if (!ok) { b.remove(); if (b.__ancre && b.__ancre.__pqLien === b) b.__ancre.__pqLien = null; }
+        return ok;
+      });
       (LIENS || []).forEach(function (l) {
         var els = [];
         try { els = document.querySelectorAll(l.ancre); } catch (x) {}   /* sélecteur que le navigateur ne connaît pas (ex. :has) : lien ignoré */
@@ -874,7 +883,7 @@
           if (l.place === "avant") el.parentNode.insertBefore(b, el);
           else if (l.place === "dans") el.appendChild(b);
           else el.parentNode.insertBefore(b, el.nextSibling);
-          el.__pqLien = b;
+          el.__pqLien = b; b.__ancre = el; b.__sel = l.ancre; poses.push(b);
         });
       });
     }
