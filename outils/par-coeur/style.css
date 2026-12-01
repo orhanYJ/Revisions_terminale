@@ -105,6 +105,29 @@ details summary{cursor:pointer;font-weight:800}
 details p{font-size:.9rem;color:var(--encre2)}
 .alerte{color:var(--rouge);font-weight:700;font-size:.9rem}
 
+/* carte « Compte » (rendue par commun/compte/compte.js) */
+.compte-pq{border-top:2px dashed color-mix(in srgb,var(--encre) 20%,transparent);padding-top:12px}
+.cpt-tete{display:flex;gap:12px;align-items:flex-start}
+.cpt-g{width:22px;height:22px;flex:none}
+.cpt-tete .cpt-g{width:30px;height:30px;margin-top:2px}
+.cpt-titre{display:block;font-weight:800}
+.cpt-txt{margin:3px 0 0;font-size:.88rem;color:var(--encre2)}
+.cpt-liste{margin:8px 0;padding-left:1.2em;font-size:.88rem;color:var(--encre2)}
+.cpt-liste li{margin:4px 0}
+.cpt-lien{color:var(--acc-fonce);font-weight:700}
+.cpt-avatar{flex:none;width:38px;height:38px;border-radius:50%;border:2.5px solid var(--trait);background:var(--acc);color:var(--sur-acc);display:grid;place-items:center;font-weight:900}
+.cpt-etat{margin:10px 0 0;font-size:.85rem;font-weight:700}
+.cpt-hl{color:var(--rouge)}
+.cpt-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cpt-btn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 14px;border:2.5px solid var(--trait);border-radius:14px;background:var(--fond);color:var(--encre);font-weight:800;font-size:.9rem;box-shadow:0 3px 0 var(--trait)}
+.cpt-btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--trait)}
+.cpt-btn:disabled{opacity:.55}
+.cpt-prim{background:var(--fond);border-color:var(--trait)}
+.cpt-danger{color:var(--rouge);margin-top:8px}
+.cpt-plus{margin-top:10px}
+.cpt-plus summary{font-size:.85rem;color:var(--encre2);font-weight:700}
+.cpt-err{margin:10px 0 0;color:var(--rouge);font-weight:700;font-size:.88rem}
+
 /* séance */
 .etape{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--encre2);margin-bottom:10px}
 .carte{background:var(--fond);border:2.5px solid var(--trait);border-radius:20px;padding:16px;box-shadow:0 5px 0 var(--trait)}

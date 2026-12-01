@@ -42,6 +42,7 @@
   var etat = lire(), stockageOk = true;
   function enregistrer() {
     try { localStorage.setItem(CLE, JSON.stringify(etat)); stockageOk = true; } catch (x) { stockageOk = false; }
+    if (window.Compte) Compte.modifie(CLE);   /* synchronisation en ligne si un compte est connecté (commun/compte) */
   }
   var DECALAGE = parseInt(new URLSearchParams(location.search).get("decalage") || "0", 10) || 0;   /* tests : ?decalage=3 */
   function jourNum(d) { return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
@@ -321,12 +322,14 @@
     h += '<h2 class="sec">Profil</h2><div class="profil">' +
       '<div class="p-niv">' + bristol("joie", 64) + '<div><b>Niveau ' + n + ' · ' + esc(titre(n)) + '</b><div class="jauge"><i style="width:' + Math.round((etat.xp - bas) / (haut - bas) * 100) + '%"></i></div><small>' + (etat.xp - bas) + ' / ' + (haut - bas) + ' XP · série de ' + pluriel(serie(), "semaine") + '</small></div></div>' +
       '<label class="ligne"><input type="checkbox" data-a="son"' + (etat.son !== false ? ' checked' : '') + '> Sons et vibrations</label>' +
+      (window.Compte ? '<div class="compte-pq"></div>' : '') +
       '<details><summary>Comment ça marche</summary><p>Un paquet = quelques cartes nouvelles : tu les découvres, tu les reconnais parmi d\'autres, puis tu les retrouves de tête. Ensuite chaque carte revient le lendemain, puis à 3, 7, 14, 30 et 60 jours si tu la sais ; une carte ratée revient le lendemain. Elle est acquise à partir de la boîte 4. Pas de séance obligatoire : les cartes dues t\'attendent.</p>' +
-      '<p>Ta progression est enregistrée sur ce téléphone et partagée entre tous les sites de révision : un seul niveau, une seule série. Pour changer de téléphone, enregistre-la dans un fichier, puis ouvre ce fichier sur le nouveau.</p>' +
+      '<p>Ta progression est enregistrée sur ce téléphone et partagée entre tous les sites de révision : un seul niveau, une seule série. Pour la retrouver sur un autre appareil, connecte-toi avec Google (carte « Compte ») ; sans compte, enregistre-la dans un fichier, puis ouvre ce fichier sur l\'autre appareil.</p>' +
       '<div class="ligne-btn"><button class="btn petit" data-a="exporter">Enregistrer ma progression</button><label class="btn petit">Reprendre une progression<input type="file" accept=".json,application/json" data-a="importer" hidden></label></div></details>' +
       (stockageOk ? '' : '<p class="alerte">Ce navigateur refuse l\'enregistrement : ta progression sera perdue en fermant la page.</p>') + '</div>';
     ecran.innerHTML = h;
     ecran.scrollTop = 0;
+    if (window.Compte) Compte.carte(ecran.querySelector(".compte-pq"));
     var f = ecran.querySelector(".actions .btn"); if (f) f.focus({ preventScroll: true });
     var cb = ecran.querySelector("[data-a=son]"); if (cb) cb.onchange = function () { etat.son = cb.checked; enregistrer(); };
     var fi = ecran.querySelector("[data-a=importer]"); if (fi) fi.onchange = function () { importer(fi.files[0]); };
@@ -516,6 +519,7 @@
       if (S.rates.indexOf(k) < 0) S.rates.push(k);
       if (!S.reprises[it.id]) { S.reprises[it.id] = 1; S.etapes.push({ k: "rappel", id: it.id, reprise: true }); }
     }
+    s.t = Date.now();   /* date de la dernière révision : la plus récente gagne quand deux appareils se synchronisent */
     etat.cartes[it.id] = s;
     S.xp += g; etat.xp += g;
     enregistrer();
@@ -597,6 +601,16 @@
     bouton1.setAttribute("aria-label", "Par cœur" + (n ? " : " + pluriel(n, "carte à revoir", "cartes à revoir") : ""));
   }
   function poser() {
+    if (window.Compte) Compte.brancher(CLE, {
+      lire: lire,
+      appliquer: function (e) {   /* progression fusionnée avec la copie en ligne */
+        etat = e;
+        try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (x) {}
+        majBouton();
+        if (ouvert && !S) accueil();
+      },
+      regles: { items: ["cartes"], jours: ["jours"], compteurs: ["xp", "seances"], union: ["sites"] }
+    });
     var css = document.createElement("style");
     css.id = "par-coeur-hote";
     css.textContent = ".pq-ouvrir{position:relative}.pq-ouvrir svg{width:1.15em;height:1.15em;flex:none}" +

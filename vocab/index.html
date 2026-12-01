@@ -120,6 +120,26 @@ h2{font-size:1.45rem;margin:26px 0 12px}
 .btn:active{top:5px;box-shadow:0 0 0 var(--trait)}
 .btn.large{width:100%}
 .btn.sec{background:var(--surface);color:var(--texte)}
+/* carte « Compte » (rendue par commun/compte/compte.js) */
+.cpt-tete{display:flex;gap:12px;align-items:flex-start}
+.cpt-g{width:22px;height:22px;flex:none}
+.cpt-tete .cpt-g{width:32px;height:32px;margin-top:2px}
+.cpt-titre{display:block;font-family:var(--titre);font-size:1.25rem;font-weight:400;letter-spacing:.02em}
+.cpt-txt{margin:4px 0 0;font-size:.92rem;color:var(--texte2)}
+.cpt-liste{margin:10px 0;padding-left:1.2em;font-size:.92rem;color:var(--texte2)}
+.cpt-liste li{margin:5px 0}
+.cpt-lien{color:var(--texte);font-weight:800}
+.cpt-avatar{flex:none;width:40px;height:40px;border-radius:50%;border:var(--b) solid var(--trait);background:var(--pri);color:var(--sur-pri);display:grid;place-items:center;font-family:var(--titre);font-size:1.2rem}
+.cpt-etat{margin:12px 0 0;font-size:.9rem;font-weight:800}
+.cpt-hl{color:var(--ko-d)}
+.cpt-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.cpt-btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 16px;border:var(--b) solid var(--trait);border-radius:14px;background:var(--surface);color:var(--texte);font-family:var(--titre);font-size:1rem;letter-spacing:.02em;box-shadow:0 4px 0 var(--trait);cursor:pointer}
+.cpt-btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--trait)}
+.cpt-btn:disabled{opacity:.55;cursor:default}
+.cpt-danger{color:var(--ko-d);margin-top:10px}
+.cpt-plus{margin-top:12px}
+.cpt-plus summary{cursor:pointer;font-size:.9rem;color:var(--texte2);font-weight:800}
+.cpt-err{margin:12px 0 0;color:var(--ko-d);font-weight:800;font-size:.92rem}
 .btn.safran{background:var(--acc);color:#2b1a04}
 .btn.ok{background:var(--ok);color:#fff}
 .btn.ko{background:var(--ko);color:#fff}
@@ -474,6 +494,9 @@ body:not(.sans-ia) #seance .pied{padding-bottom:calc(88px + env(safe-area-inset-
 .badge .medaille text{font-family:var(--titre)}
 
 </style>
+<!-- compte:debut — connexion et synchronisation (../commun/compte/ ; outils/compte/build.py) ; à conserver lors des mises à jour -->
+<script src="../commun/compte/compte.js?v=5d229910"></script>
+<!-- compte:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=10" defer></script>
 <!-- assistant:fin -->
@@ -2984,7 +3007,17 @@ function aujourdhui() { return jourNum(new Date()) + DECALAGE; }
 function etatNeuf() { return { app: "wordsmith", v: 2, parJour: 5, mots: {}, jours: {}, off: {}, xp: 0, seances: 0, badges: {} }; }
 var etat = Stockage.lire() || etatNeuf();
 var stockageOk = true;
-function enregistrer() { stockageOk = Stockage.ecrire(etat); synchroRappel(); }
+function enregistrer() { stockageOk = Stockage.ecrire(etat); synchroRappel(); if (window.Compte) Compte.modifie(CLE); }
+/* compte Google (commun/compte) : progression synchronisée entre appareils ; la révision la plus récente de chaque mot gagne */
+if (window.Compte) Compte.brancher(CLE, {
+  lire: function () { return etat; },
+  appliquer: function (e) {
+    try { etat = Stockage.valider(e); } catch (x) { return; }
+    stockageOk = Stockage.ecrire(etat); synchroRappel(); appliquerTheme();
+    if (!S) rendreTout();
+  },
+  regles: { items: ["mots"], jours: ["jours"], compteurs: ["xp", "seances", "phrases", "tour"], max: ["record"], union: ["badges"] }
+});
 
 var ACTIVES = LISTES.filter(function (l) { return l.dispo; });
 var MOTS = []; ACTIVES.forEach(function (l) { l.mots.forEach(function (m) { m.liste = l.id; MOTS.push(m); }); });
@@ -3547,10 +3580,12 @@ function rendreProgres() {
     '<li><b>Revoir</b> : après les mots du jour, les anciens reviennent après 1, 3, 7, 14 puis 30 jours. Une erreur fait revenir le mot le lendemain.</li>' +
     '<li><b>L\'employer</b> : au bout de quelques révisions, tu écris ta propre phrase.</li>' +
     '<li><b>Progresser</b> : chaque bonne réponse rapporte des XP ; les niveaux habillent Blot, les badges récompensent la régularité.</li></ol></details>' +
-    '<details class="carte aide" style="margin-top:14px"><summary><h2>Changer de téléphone</h2></summary><p>Ta progression s\'enregistre toute seule sur cet appareil. Pour la retrouver ailleurs, exporte-la ici puis importe le fichier sur l\'autre téléphone.</p>' +
+    (window.Compte ? '<div class="carte compte-ws" id="compte-ws" style="margin-top:14px"></div>' : '') +
+    '<details class="carte aide" style="margin-top:14px"><summary><h2>Changer de téléphone sans compte</h2></summary><p>Ta progression s\'enregistre toute seule sur cet appareil. Sans compte, tu peux aussi l\'exporter ici puis importer le fichier sur l\'autre téléphone.</p>' +
     '<div class="actions"><button class="btn sec" id="exporter">Exporter ma progression</button><button class="btn sec" id="charger">Importer un fichier</button></div>' +
     '<p class="petit muted" id="msg-imp" style="margin:10px 0 0" aria-live="polite"></p></details>';
   document.getElementById("v-progres").innerHTML = h;
+  if (window.Compte) Compte.carte(document.getElementById("compte-ws"));
   document.getElementById("exporter").onclick = function () { Stockage.exporter(etat); annonce("Progression exportée."); };
   document.getElementById("charger").onclick = function () { document.getElementById("f-import").click(); };
   document.querySelectorAll("[data-par]").forEach(function (b) {
@@ -3930,6 +3965,7 @@ function noter(it, bon) {
     if (bon) { s.ok++; s.b = Math.min(5, s.b + 1); s.due = d + INTERVALLES[s.b]; }
     else { s.ko++; s.b = 1; s.due = d + 1; if (S.rates.indexOf(m.w) < 0) S.rates.push(m.w); }
   }
+  s.t = Date.now();   /* dernière révision : la plus récente gagne entre deux appareils */
   etat.mots[it.id] = s;
   if (!bon && !S.reprises[it.id + it.type]) {
     S.reprises[it.id + it.type] = 1;
