@@ -134,7 +134,9 @@ def extraire(html):
         for tr in rangs[1:]:
             tds = tr.find_all("td")
             if len(tds) == 3:
-                pts.append("<b>" + e(en(tds[0])) + "</b> (" + e(en(tds[1]) or txt(tds[1])) + ") — " + e(phrases(en(tds[2]), 1, 150)))
+                ou = en(tds[1]) or txt(tds[1])
+                ou = "l. " + ou if ou[:1].isdigit() else ou
+                pts.append("<b>" + e(en(tds[0])) + "</b> (" + e(ou) + ") — " + e(phrases(en(tds[2]), 1, 150)))
         cartes = [{
             "k": sid + "|structure", "t": "Structure", "q": "The structure of <i>" + e(titre) + "</i>", "qq": "Name the stages, in order.",
             "r": e(resume), "pts": pts,
