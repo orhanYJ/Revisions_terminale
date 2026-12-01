@@ -52,7 +52,7 @@
      "r": "Tout être vivant est fait de cellules ; la cellule est l'unité de structure et de fonctionnement ; toute cellule provient d'une cellule préexistante."
     },
     {
-     "q": "Qui a formulé « omnis cellula e cellula », et quand ?",
+     "q": "Qui a formulé « omnis cellula e cellula » ?",
      "r": "Virchow, en 1855 ; il en a tiré la pathologie cellulaire."
     },
     {
@@ -80,8 +80,8 @@
      "r": "Elle a perdu ses mitochondries : elle vit de la glycolyse."
     },
     {
-     "q": "Que vaut le rapport surface/volume d'une sphère, et que devient-il si le rayon double ?",
-     "r": "S/V = 3/r ; il est divisé par 2 (surface × 4, volume × 8)."
+     "q": "Que devient le rapport surface/volume d'une sphère quand son rayon double ?",
+     "r": "Il est divisé par 2, car S/V = 3/r (la surface est multipliée par 4, le volume par 8)."
     },
     {
      "q": "Comment le temps de diffusion varie-t-il avec la distance ?",
@@ -237,8 +237,8 @@
      "r": "Elles travaillent à pH ≈ 4,5 à 5 ; au pH du cytosol (≈ 7,2), elles sont peu actives."
     },
     {
-     "q": "Quels organites ont un ADN circulaire et des ribosomes de type bactérien, et pourquoi ?",
-     "r": "Les mitochondries et les chloroplastes : traces de leur origine par endosymbiose."
+     "q": "Pourquoi les mitochondries et les chloroplastes ont-ils un ADN circulaire et des ribosomes de type bactérien ?",
+     "r": "Ce sont des traces de leur origine par endosymbiose."
     }
    ],
    "qcm": [
@@ -348,8 +348,8 @@
      "r": "Un dictyosome."
     },
     {
-     "q": "Quel est le rôle du peroxysome, et son enzyme clé ?",
-     "r": "Des réactions d'oxydation ; la catalase détruit l'eau oxygénée (H₂O₂) produite."
+     "q": "Quelle enzyme du peroxysome détruit l'eau oxygénée produite par ses oxydations ?",
+     "r": "La catalase."
     },
     {
      "q": "Dans quel compartiment se déroule la glycolyse ?",
@@ -360,8 +360,8 @@
      "r": "Actine ≈ 7 nm ; filaments intermédiaires ≈ 10 nm ; microtubules ≈ 25 nm."
     },
     {
-     "q": "Dans un hépatocyte, quel compartiment occupe le plus de volume, et quelle part pour les mitochondries ?",
-     "r": "Le cytosol (≈ 54 %) ; les mitochondries ≈ 22 %."
+     "q": "Quel compartiment occupe le plus de volume dans un hépatocyte ?",
+     "r": "Le cytosol, ≈ 54 % (les mitochondries ≈ 22 %, le noyau ≈ 6 %)."
     }
    ],
    "qcm": [
@@ -459,8 +459,8 @@
      "r": "Fixation (formol), inclusion en paraffine, coupe au microtome (≈ 5 µm), coloration."
     },
     {
-     "q": "Que colore l'hématoxyline, et de quelle couleur ?",
-     "r": "Les structures acides (noyau, RER riche en ARN), en violet-bleu."
+     "q": "Que colore l'hématoxyline ?",
+     "r": "En violet-bleu, les structures acides : le noyau (ADN) et le RER (riche en ARN)."
     },
     {
      "q": "Que signifie « basophile » ?",
@@ -479,8 +479,8 @@
      "r": "Fusionnée à une protéine par génie génétique, elle permet de suivre cette protéine dans une cellule vivante."
     },
     {
-     "q": "Épaisseur d'une coupe pour le MET et origine du contraste ?",
-     "r": "50 à 100 nm ; sels de métaux lourds (uranyle, plomb) : les zones qui les fixent apparaissent sombres."
+     "q": "Comment le contraste est-il obtenu au MET ?",
+     "r": "Par des sels de métaux lourds (uranyle, plomb) : les zones qui les fixent arrêtent les électrons et apparaissent sombres."
     },
     {
      "q": "MET ou MEB : lequel donne une image en relief de la surface ?",
@@ -608,8 +608,8 @@
      "r": "Un anticorps porte une enzyme (souvent une peroxydase) qui forme un précipité brun, visible au microscope optique ordinaire."
     },
     {
-     "q": "Quelle part des cancers du sein surexprime HER2, et quel traitement en découle ?",
-     "r": "15 à 20 % ; ces patientes reçoivent le trastuzumab, anticorps anti-HER2."
+     "q": "Quel médicament reçoivent les patientes dont le cancer du sein surexprime HER2 ?",
+     "r": "Le trastuzumab, un anticorps anti-HER2 (15 à 20 % des cancers du sein sont concernés)."
     },
     {
      "q": "Quel précurseur radioactif marque les cellules en phase S ?",
@@ -636,8 +636,8 @@
      "r": "La lumière diffusée (taille, granularité) et la fluorescence des anticorps fixés sur ses protéines de surface."
     },
     {
-     "q": "Taux normal de lymphocytes T CD4, et seuil du stade sida ?",
-     "r": "Normalement 500 à 1 500/mm³ environ ; sous 200/mm³, risque majeur d'infections opportunistes."
+     "q": "Sous quel taux de lymphocytes T CD4 le risque d'infections opportunistes devient-il majeur ?",
+     "r": "Sous 200/mm³ (stade sida) ; la normale est d'environ 500 à 1 500/mm³."
     }
    ],
    "qcm": [
@@ -731,8 +731,8 @@
      "r": "Les mitochondries, les lysosomes et les peroxysomes."
     },
     {
-     "q": "Que sont les microsomes, et vers quelle accélération sédimentent-ils ?",
-     "r": "Des fragments de RE et de membranes ; vers 100 000 g."
+     "q": "Que sont les microsomes ?",
+     "r": "Des fragments de RE et de membranes, qui sédimentent vers 100 000 g."
     },
     {
      "q": "Que contient le dernier surnageant d'une centrifugation différentielle ?",

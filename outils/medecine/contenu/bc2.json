@@ -178,8 +178,8 @@
      "r": "Souvent par une ou plusieurs hélices α d'environ 20 acides aminés hydrophobes."
     },
     {
-     "q": "Comment détache-t-on une protéine intrinsèque ? une protéine extrinsèque ?",
-     "r": "Intrinsèque : avec un détergent ; extrinsèque : par un changement de pH ou de concentration en sels."
+     "q": "Intrinsèque ou extrinsèque : quelle protéine exige un détergent pour être extraite ?",
+     "r": "L'intrinsèque ; l'extrinsèque se détache par un changement de pH ou de concentration en sels."
     },
     {
      "q": "Donnez un exemple de protéine extrinsèque.",
@@ -190,7 +190,7 @@
      "r": "Une protéine fixée de façon covalente à un lipide inséré dans le feuillet externe."
     },
     {
-     "q": "Qu'est-ce que le glycocalyx, et où se trouve-t-il ?",
+     "q": "Qu'est-ce que le glycocalyx ?",
      "r": "Le revêtement formé par les sucres des glycolipides et des glycoprotéines, sur la face externe uniquement."
     },
     {
@@ -311,8 +311,8 @@
    ],
    "cartes": [
     {
-     "q": "Que décrit le modèle de la mosaïque fluide, et qui l'a proposé ?",
-     "r": "Une bicouche lipidique fluide où les protéines insérées se déplacent latéralement ; Singer et Nicolson, 1972."
+     "q": "Que décrit le modèle de la mosaïque fluide ?",
+     "r": "Une bicouche lipidique fluide où les protéines insérées se déplacent latéralement (Singer et Nicolson, 1972)."
     },
     {
      "q": "Quels mouvements un phospholipide fait-il facilement ?",
@@ -446,8 +446,8 @@
      "r": "Le transporteur : quand tous sont occupés, le flux plafonne ; la diffusion simple ne sature pas."
     },
     {
-     "q": "Canal ou transporteur : lequel est le plus rapide, et pourquoi ?",
-     "r": "Le canal (jusqu'à des millions d'ions par seconde) : il forme un pore, alors que le transporteur fixe le soluté et change de forme."
+     "q": "Pourquoi un canal est-il bien plus rapide qu'un transporteur ?",
+     "r": "Il forme un pore (jusqu'à des millions d'ions par seconde), alors que le transporteur fixe le soluté et change de forme."
     },
     {
      "q": "Que sont les aquaporines ?",
@@ -595,8 +595,8 @@
      "r": "≈ 60 mV pour un ion à une charge ; ≈ 30 mV pour Ca²⁺, à deux charges."
     },
     {
-     "q": "Potentiel d'équilibre du K⁺, et pourquoi est-il négatif ?",
-     "r": "≈ −90 mV : le K⁺, ≈ 30 fois plus concentré dedans, n'est retenu que par une face interne négative."
+     "q": "Pourquoi le potentiel d'équilibre du K⁺ (≈ −90 mV) est-il négatif ?",
+     "r": "Le K⁺, ≈ 30 fois plus concentré dedans, tend à sortir : seule une face interne négative le retient."
     },
     {
      "q": "Potentiels d'équilibre du Na⁺ et du Ca²⁺ ?",
@@ -623,8 +623,8 @@
      "r": "L'écart de K⁺ diminue, son potentiel d'équilibre devient moins négatif et les cellules se dépolarisent : troubles du rythme, voire arrêt cardiaque."
     },
     {
-     "q": "Kaliémie normale, et seuil d'urgence ?",
-     "r": "Normale de 3,5 à 5 mmol/L ; urgence au-delà d'environ 6 à 6,5 mmol/L."
+     "q": "Au-delà de quelle kaliémie l'hyperkaliémie est-elle une urgence ?",
+     "r": "Au-delà d'environ 6 à 6,5 mmol/L (normale : 3,5 à 5 mmol/L)."
     }
    ],
    "qcm": [
@@ -756,8 +756,8 @@
      "r": "L'ouabaïne et la digoxine, médicament de l'insuffisance cardiaque."
     },
     {
-     "q": "Quelle pompe acidifie le suc gastrique, et quel médicament la bloque ?",
-     "r": "La H⁺/K⁺-ATPase ; les inhibiteurs de la pompe à protons (oméprazole)."
+     "q": "Quelle pompe acidifie le suc gastrique ?",
+     "r": "La H⁺/K⁺-ATPase, bloquée par les inhibiteurs de la pompe à protons (oméprazole)."
     },
     {
      "q": "Que font les pompes de type V et de type F ?",
@@ -776,8 +776,8 @@
      "r": "Profiter de l'entrée de Na⁺ dans le sens de son gradient (créé par la pompe) pour faire passer un autre soluté contre son gradient."
     },
     {
-     "q": "Symport et antiport : définition et exemple de chacun ?",
-     "r": "Symport, même sens : SGLT1 (2 Na⁺ + 1 glucose) ; antiport, sens opposés : échangeur Na⁺/Ca²⁺ (3 Na⁺ entrent, 1 Ca²⁺ sort)."
+     "q": "Symport ou antiport : quelle différence ?",
+     "r": "Symport : deux solutés dans le même sens (SGLT1 : 2 Na⁺ + 1 glucose) ; antiport : sens opposés (échangeur : 3 Na⁺ entrent, 1 Ca²⁺ sort)."
     }
    ],
    "qcm": [

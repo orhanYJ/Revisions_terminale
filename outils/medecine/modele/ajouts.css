@@ -171,3 +171,10 @@
 .vf-btns .btn:disabled.ok,.vf-btns .btn:disabled.ko{opacity:1}
 .vf-btns .btn.ok{background:var(--ok);color:#fff}
 .vf-btns .btn.ko{background:var(--ko);color:#fff}
+.s-corps>*{min-width:0;max-width:100%}
+.cours{min-width:0;overflow-wrap:break-word}
+.cours svg{max-width:100%;height:auto}
+.cours figure{max-width:100%;overflow:hidden}
+.cours .defile{max-width:100%}
+body:not(.sans-ia) #seance .pied{padding-left:88px}
+.bilan .etoiles svg{width:34px;height:34px}

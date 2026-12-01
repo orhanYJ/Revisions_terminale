@@ -43,7 +43,7 @@
    ],
    "cartes": [
     {
-     "q": "Quelles sont les trois familles de filaments du cytosquelette, et leur diamètre ?",
+     "q": "Citez les trois familles de filaments du cytosquelette avec leur diamètre.",
      "r": "Microfilaments d'actine (≈ 7 nm), filaments intermédiaires (≈ 10 nm), microtubules (≈ 25 nm)."
     },
     {
@@ -224,12 +224,12 @@
      "r": "La perte de la coiffe de tubuline-GTP : les protofilaments s'écartent en se recourbant et le microtubule raccourcit très vite."
     },
     {
-     "q": "Qu'est-ce que l'instabilité dynamique, et à quoi sert-elle ?",
-     "r": "L'alternance de croissance lente et de raccourcissement rapide : les microtubules explorent le cytoplasme et se stabilisent sur une cible."
+     "q": "À quoi sert l'instabilité dynamique des microtubules ?",
+     "r": "En alternant croissance lente et raccourcissement rapide, les microtubules explorent le cytoplasme et se stabilisent sur une cible (chromosome en mitose)."
     },
     {
-     "q": "Quel est le rôle de tau, et que devient-elle dans la maladie d'Alzheimer ?",
-     "r": "Elle stabilise les microtubules des axones ; anormalement phosphorylée, elle s'en détache et s'agrège (dégénérescences neurofibrillaires)."
+     "q": "Que devient la protéine tau dans la maladie d'Alzheimer ?",
+     "r": "Anormalement phosphorylée, elle se détache des microtubules qu'elle stabilise et s'agrège dans les neurones (dégénérescences neurofibrillaires)."
     },
     {
      "q": "Vers quelle extrémité se déplacent les kinésines et les dynéines ?",
@@ -377,8 +377,8 @@
      "r": "Un cil immobile, sans paire centrale (« 9 + 0 »), porté par la plupart des cellules : une antenne sensorielle."
     },
     {
-     "q": "Quel est le défaut de la dyskinésie ciliaire primitive, et quelles en sont les conséquences ?",
-     "r": "Bras de dynéine absents ou défectueux : le mucus stagne (infections bronchiques et sinusiennes), les spermatozoïdes sont immobiles."
+     "q": "Quel est le défaut en cause dans la dyskinésie ciliaire primitive ?",
+     "r": "Les bras de dynéine manquent ou fonctionnent mal : les cils ne battent plus (mucus qui stagne, spermatozoïdes immobiles)."
     },
     {
      "q": "Pourquoi environ la moitié des malades de dyskinésie ciliaire ont-ils un situs inversus ?",
@@ -504,7 +504,7 @@
      "r": "Centriole et corps basal : 9 triplets ; axonème : 9 doublets + 2."
     },
     {
-     "q": "Quels filaments trouve-t-on dans les microvillosités, et lesquels dans les cils ?",
+     "q": "Microvillosités et cils : quels filaments les soutiennent ?",
      "r": "De l'actine dans les microvillosités ; des microtubules dans les cils."
     }
    ],
@@ -587,8 +587,8 @@
      "r": "Deux monomères s'enroulent en dimère, deux dimères s'accolent tête-bêche en tétramère, les tétramères forment une corde."
     },
     {
-     "q": "Pourquoi les filaments intermédiaires n'ont-ils pas de polarité, et quelle en est la conséquence ?",
-     "r": "Le tétramère, fait de deux dimères antiparallèles, est symétrique : aucun moteur ne peut s'y déplacer."
+     "q": "Pourquoi aucun moteur ne se déplace-t-il sur les filaments intermédiaires ?",
+     "r": "Ils n'ont pas de polarité : le tétramère, fait de deux dimères antiparallèles, est symétrique."
     },
     {
      "q": "Quel est le rôle principal des filaments intermédiaires ?",
@@ -866,16 +866,16 @@
      "r": "Les desmogléines des desmosomes : les cellules de l'épiderme se détachent les unes des autres."
     },
     {
-     "q": "Où sont situées les bulles du pemphigus, et quel est leur aspect ?",
-     "r": "Dans l'épiderme ; fragiles, vite rompues en érosions, y compris dans la bouche."
+     "q": "Où sont situées les bulles du pemphigus ?",
+     "r": "Dans l'épiderme : fragiles, elles se rompent vite en érosions, y compris dans la bouche."
     },
     {
      "q": "Quelle est la cible des anticorps dans la pemphigoïde bulleuse ?",
      "r": "Des protéines des hémidesmosomes : l'épiderme entier se décolle du derme."
     },
     {
-     "q": "Où sont situées les bulles de la pemphigoïde bulleuse, et quel est leur aspect ?",
-     "r": "Sous l'épiderme ; tendues et solides."
+     "q": "Où sont situées les bulles de la pemphigoïde bulleuse ?",
+     "r": "Sous l'épiderme, qui se décolle du derme : elles sont tendues et solides."
     },
     {
      "q": "Qu'est-ce qu'un connexon ?",

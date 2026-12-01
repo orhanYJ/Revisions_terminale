@@ -3,55 +3,797 @@
  "mat": "bc",
  "titre": "Les mitochondries, les peroxysomes et l'énergie cellulaire",
  "intro": "<p class=\"lead\">Une cellule consomme de l'ATP sans arrêt. L'essentiel sort des mitochondries, qui brûlent les nutriments avec l'oxygène respiré. Les peroxysomes réalisent d'autres oxydations et détruisent l'eau oxygénée qu'ils produisent. Cette fiche relie leur structure à leur fonction, puis aux maladies et aux poisons qui les touchent.</p>",
- "prerequis": [],
+ "prerequis": [
+  {
+   "t": "Respiration et fermentation",
+   "x": "La respiration oxyde complètement le glucose grâce au dioxygène, en CO₂ et en eau, et produit beaucoup d'ATP. Sans dioxygène, la fermentation ne dégrade le glucose qu'en partie et produit beaucoup moins d'ATP.",
+   "site": "svt"
+  },
+  {
+   "t": "Oxydation et réduction",
+   "x": "Une oxydation est une perte d'électrons, une réduction un gain. Un oxydant capte des électrons, un réducteur en cède ; le dioxygène est un oxydant puissant, qui accepte facilement des électrons.",
+   "site": "pc"
+  },
+  {
+   "t": "L'endosymbiose",
+   "x": "Mitochondries et chloroplastes descendent de bactéries englobées par une cellule ancestrale. Ils en ont gardé une double membrane, un ADN circulaire et des ribosomes de type bactérien.",
+   "site": "svt"
+  },
+  {
+   "t": "Gènes du noyau et hérédité",
+   "x": "Un enfant reçoit la moitié de ses chromosomes de chaque parent : les gènes du noyau se transmettent selon les lois de Mendel, par le père comme par la mère. Un garçon (XY) tient son unique chromosome X de sa mère.",
+   "site": "svt"
+  },
+  {
+   "t": "Le transport du dioxygène",
+   "x": "Dans le sang, le dioxygène est transporté par l'hémoglobine des hématies, qui le fixe dans les poumons et le libère dans les tissus. Une molécule qui prend sa place sur l'hémoglobine prive les tissus d'O₂.",
+   "site": "svt"
+  }
+ ],
  "lecons": [
   {
    "titre": "La structure de la mitochondrie",
    "html": "<p>Les mitochondries sont des organites allongés d'environ <strong>0,5 à 1 µm de diamètre</strong> et de 1 à plusieurs µm de long : à peu près la taille d'une bactérie. Une cellule en contient de quelques centaines à quelques milliers, d'autant plus qu'elle dépense d'énergie. Elles occupent environ 22 % du volume d'un hépatocyte (chapitre 1), et environ 25 à 35 % de celui d'une cellule du muscle cardiaque. L'<strong>hématie</strong> mature, elle, n'en a <strong>aucune</strong>. Elles forment un réseau mobile qui fusionne et se divise sans cesse.</p>\n<p>On y distingue quatre compartiments, de l'extérieur vers l'intérieur :</p>\n<div class=\"defile\"><table>\n<tr><th>Compartiment</th><th>Caractéristiques</th><th>Ce qui s'y passe</th></tr>\n<tr><td><b>Membrane externe</b></td><td>lisse ; percée de <strong>porines</strong>, de larges canaux qui laissent passer les molécules jusqu'à environ 5 000 Da</td><td>échanges avec le cytosol ; entrée des protéines importées</td></tr>\n<tr><td><b>Espace intermembranaire</b></td><td>étroit ; pour les petites molécules, composition proche de celle du cytosol</td><td>accumulation des protons (H<sup>+</sup>) pompés par la chaîne respiratoire ; contient le <strong>cytochrome c</strong></td></tr>\n<tr><td><b>Membrane interne</b></td><td>repliée en <strong>crêtes</strong> qui multiplient sa surface ; très riche en protéines (≈ 75 % de sa masse) et en <strong>cardiolipine</strong>, un phospholipide à quatre acides gras ; <strong>imperméable aux ions</strong>, H<sup>+</sup> compris</td><td>porte la <strong>chaîne respiratoire</strong> et l'<strong>ATP synthase</strong> ; transporteurs spécifiques (ADP/ATP, pyruvate, phosphate)</td></tr>\n<tr><td><b>Matrice</b></td><td>gel très concentré en enzymes ; contient l'ADN mitochondrial et des ribosomes propres</td><td><strong>cycle de Krebs</strong>, oxydation du pyruvate, <strong>β-oxydation</strong> des acides gras</td></tr>\n</table></div>\n<figure><svg viewBox=\"0 0 340 222\" width=\"340\" role=\"img\" aria-label=\"Coupe d'une mitochondrie : membrane externe, espace intermembranaire, membrane interne repliée en crêtes, matrice avec ADN et ribosomes\"><rect x=\"20\" y=\"64\" width=\"300\" height=\"104\" rx=\"52\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M72 74H91V119A5 5 0 0 0 101 119V74H147V119A5 5 0 0 0 157 119V74H203V119A5 5 0 0 0 213 119V74H268A42 42 0 0 1 268 158H241V113A5 5 0 0 0 231 113V158H185V113A5 5 0 0 0 175 113V158H129V113A5 5 0 0 0 119 113V158H72A42 42 0 0 1 72 74Z\" fill=\"var(--m5)\" fill-opacity=\".14\" stroke=\"var(--m5)\" stroke-width=\"2\"/><circle cx=\"56\" cy=\"112\" r=\"7\" fill=\"none\" stroke=\"var(--or)\" stroke-width=\"1.8\"/><circle cx=\"66\" cy=\"132\" r=\"5\" fill=\"none\" stroke=\"var(--or)\" stroke-width=\"1.8\"/><circle cx=\"281\" cy=\"118\" r=\"6\" fill=\"none\" stroke=\"var(--or)\" stroke-width=\"1.8\"/><circle cx=\"140\" cy=\"146\" r=\"2.2\" fill=\"var(--m3)\"/><circle cx=\"148\" cy=\"139\" r=\"2.2\" fill=\"var(--m3)\"/><circle cx=\"159\" cy=\"147\" r=\"2.2\" fill=\"var(--m3)\"/><circle cx=\"166\" cy=\"138\" r=\"2.2\" fill=\"var(--m3)\"/><circle cx=\"196\" cy=\"92\" r=\"2.2\" fill=\"var(--m3)\"/><circle cx=\"204\" cy=\"100\" r=\"2.2\" fill=\"var(--m3)\"/><circle cx=\"110\" cy=\"92\" r=\"2.2\" fill=\"var(--m3)\"/><circle cx=\"258\" cy=\"136\" r=\"2.2\" fill=\"var(--m3)\"/><circle cx=\"264\" cy=\"146\" r=\"2.2\" fill=\"var(--m3)\"/><g stroke=\"currentColor\" stroke-width=\"1\" opacity=\".55\" fill=\"none\"><path d=\"M46 21L80 63\"/><path d=\"M170 45V68\"/><path d=\"M300 21L262 73\"/><path d=\"M90 186L100 146\"/><path d=\"M262 185L242 140\"/><path d=\"M30 204L52 120\"/><path d=\"M156 204V150\"/></g><g font-family=\"system-ui,sans-serif\" font-size=\"12\" fill=\"currentColor\"><text x=\"4\" y=\"16\">membrane externe</text><text x=\"170\" y=\"40\" text-anchor=\"middle\">espace intermembranaire</text><text x=\"336\" y=\"16\" text-anchor=\"end\" fill=\"var(--m5)\">membrane interne</text><text x=\"70\" y=\"198\">matrice</text><text x=\"252\" y=\"198\" fill=\"var(--m5)\">crête</text><text x=\"4\" y=\"216\" fill=\"var(--or)\">ADN mitochondrial</text><text x=\"140\" y=\"216\" fill=\"var(--m3)\">ribosomes</text></g></svg><figcaption>Les crêtes sont des replis de la membrane interne ; l'espace qu'elles enferment communique avec l'espace intermembranaire.</figcaption></figure>\n<div class=\"cle\"><b>Idée et exemple</b>Plus une cellule a besoin d'ATP, plus ses mitochondries sont nombreuses et riches en crêtes. Les cellules du muscle cardiaque en sont remplies. Les cellules qui fabriquent des hormones stéroïdes (corticosurrénale, gonades) ont des crêtes de forme <strong>tubulaire</strong> : une partie de la synthèse du cortisol se déroule dans leurs mitochondries.</div>\n<div class=\"piege\"><b>Piège de concours</b>C'est la membrane <strong>interne</strong>, et non l'externe, qui est imperméable aux ions et qui porte la chaîne respiratoire. La membrane externe, grâce à ses porines, est au contraire très perméable aux petites molécules.</div>",
-   "cartes": [],
-   "qcm": []
+   "retenir": [
+    "Mitochondries : ≈ 0,5 à 1 µm de diamètre, de quelques centaines à quelques milliers par cellule selon ses besoins (≈ 22 % du volume d'un hépatocyte, 25 à 35 % d'une cellule cardiaque, aucune dans l'hématie), en réseau qui fusionne et se divise.",
+    "Membrane externe lisse, percée de porines (molécules jusqu'à ≈ 5 000 Da) ; l'espace intermembranaire accumule les H⁺ pompés et contient le cytochrome c.",
+    "Membrane interne repliée en crêtes, ≈ 75 % de protéines, riche en cardiolipine, imperméable aux ions (H⁺ compris) : elle porte la chaîne respiratoire, l'ATP synthase et des transporteurs.",
+    "Matrice : cycle de Krebs, oxydation du pyruvate, β-oxydation des acides gras ; ADN et ribosomes propres.",
+    "Plus une cellule a besoin d'ATP, plus ses mitochondries sont nombreuses et riches en crêtes ; les cellules qui fabriquent des stéroïdes ont des crêtes tubulaires."
+   ],
+   "cartes": [
+    {
+     "q": "Quelles sont les dimensions d'une mitochondrie ?",
+     "r": "≈ 0,5 à 1 µm de diamètre et 1 à plusieurs µm de long : à peu près la taille d'une bactérie."
+    },
+    {
+     "q": "Combien de mitochondries une cellule contient-elle ?",
+     "r": "De quelques centaines à quelques milliers, d'autant plus qu'elle dépense d'énergie."
+    },
+    {
+     "q": "Quelle cellule humaine n'a aucune mitochondrie ?",
+     "r": "L'hématie mature."
+    },
+    {
+     "q": "Quelle part du volume d'une cellule du muscle cardiaque les mitochondries occupent-elles ?",
+     "r": "Environ 25 à 35 % (environ 22 % dans un hépatocyte)."
+    },
+    {
+     "q": "Pourquoi la membrane externe de la mitochondrie laisse-t-elle passer les petites molécules ?",
+     "r": "Elle est percée de porines, de larges canaux qui laissent passer les molécules jusqu'à ≈ 5 000 Da."
+    },
+    {
+     "q": "Que contient l'espace intermembranaire ?",
+     "r": "Les protons pompés par la chaîne respiratoire et le cytochrome c ; pour les petites molécules, sa composition est proche de celle du cytosol."
+    },
+    {
+     "q": "Citez trois caractéristiques de la membrane interne mitochondriale.",
+     "r": "Repliée en crêtes ; très riche en protéines (≈ 75 %) et en cardiolipine ; imperméable aux ions, H⁺ compris."
+    },
+    {
+     "q": "Qu'est-ce que la cardiolipine ?",
+     "r": "Un phospholipide à quatre acides gras, abondant dans la membrane interne de la mitochondrie."
+    },
+    {
+     "q": "Que sont les crêtes mitochondriales ?",
+     "r": "Des replis de la membrane interne qui multiplient sa surface ; l'espace qu'elles enferment communique avec l'espace intermembranaire."
+    },
+    {
+     "q": "Quelle membrane mitochondriale porte la chaîne respiratoire et l'ATP synthase ?",
+     "r": "La membrane interne."
+    },
+    {
+     "q": "Que trouve-t-on dans la matrice mitochondriale ?",
+     "r": "Les enzymes du cycle de Krebs, de l'oxydation du pyruvate et de la β-oxydation ; l'ADN mitochondrial et des ribosomes propres."
+    },
+    {
+     "q": "Quelle particularité ont les mitochondries des cellules qui fabriquent des stéroïdes ?",
+     "r": "Des crêtes tubulaires : une partie de la synthèse du cortisol s'y déroule."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos des membranes de la mitochondrie :",
+     "p": [
+      [
+       "La membrane externe laisse passer les molécules jusqu'à environ 5 000 Da.",
+       1,
+       "Grâce à ses porines."
+      ],
+      [
+       "La membrane interne est riche en cardiolipine.",
+       1,
+       ""
+      ],
+      [
+       "Les protons pompés par la chaîne respiratoire s'accumulent dans la matrice.",
+       0,
+       "Ils s'accumulent dans l'espace intermembranaire."
+      ],
+      [
+       "La membrane externe porte l'ATP synthase.",
+       0,
+       "C'est la membrane interne."
+      ],
+      [
+       "La membrane interne possède des transporteurs spécifiques de l'ADP et de l'ATP.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos de la répartition des mitochondries :",
+     "p": [
+      [
+       "L'hématie mature en contient quelques dizaines.",
+       0,
+       "Elle n'en a aucune."
+      ],
+      [
+       "Elles occupent environ 25 à 35 % du volume d'une cellule du muscle cardiaque.",
+       1,
+       ""
+      ],
+      [
+       "Ce sont des organites fixes, isolés les uns des autres.",
+       0,
+       "Elles forment un réseau mobile qui fusionne et se divise sans cesse."
+      ],
+      [
+       "Une cellule qui dépense beaucoup d'énergie a davantage de mitochondries, riches en crêtes.",
+       1,
+       ""
+      ],
+      [
+       "Le cytochrome c se trouve dans la matrice.",
+       0,
+       "Il se trouve dans l'espace intermembranaire."
+      ]
+     ]
+    }
+   ]
   },
   {
-   "titre": "L'ADN mitochondrial",
-   "html": "<p>La mitochondrie possède son propre génome, l'<strong>ADN mitochondrial</strong> (ADNmt) :</p>\n<ul>\n<li><strong>circulaire</strong>, double brin, sans histones, présent en plusieurs copies par mitochondrie, donc en centaines à milliers de copies par cellule ;</li>\n<li>minuscule : environ <strong>16,6 kb</strong> (16 569 paires de bases) ;</li>\n<li><strong>37 gènes</strong> : <strong>13 protéines</strong>, toutes des sous-unités de la chaîne respiratoire ou de l'ATP synthase, et 24 ARN (22 ARN de transfert et 2 ARN ribosomiques) qui servent à les traduire sur place ;</li>\n<li>très compact, sans introns.</li>\n</ul>\n<p>Or une mitochondrie contient plus d'un millier de protéines. Toutes les autres sont codées par le <strong>noyau</strong>, fabriquées dans le cytosol puis <strong>importées</strong> à travers les deux membranes. Une maladie mitochondriale peut donc venir d'une mutation de l'ADNmt <em>ou</em> d'un gène nucléaire.</p>\n<h3>Une hérédité maternelle</h3>\n<p>L'ovocyte apporte au zygote plusieurs centaines de milliers de copies d'ADNmt. Les mitochondries du spermatozoïde, logées dans sa pièce intermédiaire, sont détruites peu après la fécondation. L'ADNmt se transmet donc <strong>par la mère seule</strong> : une mère porteuse d'une mutation peut la transmettre à tous ses enfants, filles et garçons ; un père porteur ne la transmet à aucun.</p>\n<p>Une cellule peut contenir un mélange d'ADNmt normal et muté (<strong>hétéroplasmie</strong>). Les symptômes n'apparaissent qu'au-delà d'une certaine proportion de copies mutées (<strong>effet de seuil</strong>) : la gravité varie donc beaucoup entre enfants d'une même famille. Les organes les plus touchés sont les plus gourmands en énergie : cerveau, muscles, cœur, rétine, oreille interne.</p>\n<div class=\"cle\"><b>Idée et exemple : la neuropathie optique de Leber</b>Une mutation ponctuelle de l'ADNmt, dans un gène d'une sous-unité du complexe I de la chaîne respiratoire, provoque une perte brutale de la vision centrale chez l'adolescent ou l'adulte jeune, plus souvent chez l'homme. Les cellules du nerf optique, très consommatrices d'ATP, meurent les premières. La mutation se transmet par la mère, mais tous les porteurs ne tombent pas malades. Autre exemple, le <strong>syndrome MELAS</strong> associe atteinte musculaire, épisodes qui ressemblent à des accidents vasculaires cérébraux et <strong>acidose lactique</strong> (voir la fermentation, partie 5).</div>\n<div class=\"piege\"><b>Pièges de concours</b>« Toutes les protéines de la mitochondrie sont codées par l'ADNmt » : faux, seulement 13. « Une maladie mitochondriale se transmet toujours par la mère » : faux si le gène en cause est nucléaire (transmission mendélienne classique).</div>",
-   "cartes": [],
-   "qcm": []
+   "titre": "L'ADN mitochondrial, héritage d'une bactérie",
+   "html": "<p>La mitochondrie possède son propre génome, l'<strong>ADN mitochondrial</strong> (ADNmt) :</p>\n<ul>\n<li><strong>circulaire</strong>, double brin, sans histones, présent en plusieurs copies par mitochondrie, donc en centaines à milliers de copies par cellule ;</li>\n<li>minuscule : environ <strong>16,6 kb</strong> (16 569 paires de bases) ;</li>\n<li><strong>37 gènes</strong> : <strong>13 protéines</strong>, toutes des sous-unités de la chaîne respiratoire ou de l'ATP synthase, et 24 ARN (22 ARN de transfert et 2 ARN ribosomiques) qui servent à les traduire sur place ;</li>\n<li>très compact, sans introns.</li>\n</ul>\n<p>Or une mitochondrie contient plus d'un millier de protéines. Toutes les autres sont codées par le <strong>noyau</strong>, fabriquées dans le cytosol puis <strong>importées</strong> à travers les deux membranes. Une maladie mitochondriale peut donc venir d'une mutation de l'ADNmt <em>ou</em> d'un gène nucléaire.</p>\n<h3>Une hérédité maternelle</h3>\n<p>L'ovocyte apporte au zygote plusieurs centaines de milliers de copies d'ADNmt. Les mitochondries du spermatozoïde, logées dans sa pièce intermédiaire, sont détruites peu après la fécondation. L'ADNmt se transmet donc <strong>par la mère seule</strong> : une mère porteuse d'une mutation peut la transmettre à tous ses enfants, filles et garçons ; un père porteur ne la transmet à aucun.</p>\n<p>Une cellule peut contenir un mélange d'ADNmt normal et muté (<strong>hétéroplasmie</strong>). Les symptômes n'apparaissent qu'au-delà d'une certaine proportion de copies mutées (<strong>effet de seuil</strong>) : la gravité varie donc beaucoup entre enfants d'une même famille. Les organes les plus touchés sont les plus gourmands en énergie : cerveau, muscles, cœur, rétine, oreille interne.</p>\n<div class=\"cle\"><b>Idée et exemple : la neuropathie optique de Leber</b>Une mutation ponctuelle de l'ADNmt, dans un gène d'une sous-unité du complexe I de la chaîne respiratoire, provoque une perte brutale de la vision centrale chez l'adolescent ou l'adulte jeune, plus souvent chez l'homme. Les cellules du nerf optique, très consommatrices d'ATP, meurent les premières. La mutation se transmet par la mère, mais tous les porteurs ne tombent pas malades. Autre exemple, le <strong>syndrome MELAS</strong> associe atteinte musculaire, épisodes qui ressemblent à des accidents vasculaires cérébraux et <strong>acidose lactique</strong> (voir la fermentation, partie 5).</div>\n<div class=\"piege\"><b>Pièges de concours</b>« Toutes les protéines de la mitochondrie sont codées par l'ADNmt » : faux, seulement 13. « Une maladie mitochondriale se transmet toujours par la mère » : faux si le gène en cause est nucléaire (transmission mendélienne classique).</div>\n<h3>Une ancienne bactérie</h3>\n<div class=\"lienT\"><b>Lien avec la Terminale</b>La mitochondrie descend d'une bactérie (une <strong>α-protéobactérie</strong>) englobée par une cellule hôte il y a environ 1,5 à 2 milliards d'années : c'est la <strong>théorie endosymbiotique</strong>, vue en SVT (chapitre 2, partie III). Arguments à citer : double membrane ; membrane interne riche en cardiolipine, comme celle des bactéries ; ADN circulaire sans histones ; ribosomes proches de ceux des bactéries ; division par scission. Au fil de l'évolution, la plupart des gènes de la bactérie sont passés dans le noyau.</div>\n<p>Conséquence médicale : les aminosides (gentamicine), antibiotiques qui visent les ribosomes bactériens, peuvent aussi gêner les ribosomes mitochondriaux et rendre sourd, surtout en cas de mutation particulière de l'ARN ribosomique mitochondrial.</p>",
+   "retenir": [
+    "L'ADNmt humain est circulaire, sans histones ni introns, de ≈ 16,6 kb, présent en centaines à milliers de copies par cellule ; 37 gènes : 13 protéines (chaîne respiratoire, ATP synthase), 22 ARNt et 2 ARNr.",
+    "Les autres protéines mitochondriales (plus d'un millier) sont codées par le noyau et importées : une maladie mitochondriale peut venir d'un gène nucléaire, à transmission mendélienne.",
+    "Hérédité maternelle : l'ovocyte apporte des centaines de milliers de copies, les mitochondries du spermatozoïde sont détruites ; une mère transmet à tous ses enfants, un père à aucun.",
+    "Hétéroplasmie et effet de seuil rendent la gravité variable ; les organes gourmands en énergie sont touchés (neuropathie optique de Leber, syndrome MELAS).",
+    "La mitochondrie descend d'une α-protéobactérie (≈ 1,5 à 2 milliards d'années) : double membrane, cardiolipine, ADN circulaire, ribosomes de type bactérien, division par scission ; d'où la toxicité de certains aminosides pour l'oreille."
+   ],
+   "cartes": [
+    {
+     "q": "Quelle est la taille de l'ADN mitochondrial humain ?",
+     "r": "≈ 16,6 kb (16 569 paires de bases) : un ADN circulaire, double brin, sans histones."
+    },
+    {
+     "q": "Que codent les 37 gènes de l'ADN mitochondrial ?",
+     "r": "13 protéines (chaîne respiratoire, ATP synthase), 22 ARN de transfert et 2 ARN ribosomiques."
+    },
+    {
+     "q": "D'où viennent les protéines mitochondriales non codées par l'ADN mitochondrial ?",
+     "r": "Du noyau : fabriquées dans le cytosol, puis importées à travers les deux membranes."
+    },
+    {
+     "q": "Pourquoi une maladie mitochondriale peut-elle se transmettre selon les lois de Mendel ?",
+     "r": "Quand le gène en cause est nucléaire : la plupart des protéines de la mitochondrie sont codées par le noyau."
+    },
+    {
+     "q": "Pourquoi l'ADN mitochondrial se transmet-il par la mère seule ?",
+     "r": "L'ovocyte en apporte des centaines de milliers de copies ; les mitochondries du spermatozoïde sont détruites après la fécondation."
+    },
+    {
+     "q": "Qu'est-ce que l'hétéroplasmie ?",
+     "r": "La présence, dans une même cellule, d'un mélange d'ADNmt normal et muté."
+    },
+    {
+     "q": "Qu'est-ce que l'effet de seuil d'une maladie mitochondriale ?",
+     "r": "Les symptômes n'apparaissent qu'au-delà d'une certaine proportion de copies mutées : la gravité varie entre enfants d'une même famille."
+    },
+    {
+     "q": "Quels organes les maladies mitochondriales touchent-elles surtout ?",
+     "r": "Les plus gourmands en énergie : cerveau, muscles, cœur, rétine, oreille interne."
+    },
+    {
+     "q": "Quel est le tableau de la neuropathie optique de Leber ?",
+     "r": "Perte brutale de la vision centrale chez l'adulte jeune, surtout l'homme ; mutation de l'ADNmt touchant le complexe I, transmise par la mère."
+    },
+    {
+     "q": "Qu'associe le syndrome MELAS ?",
+     "r": "Une atteinte musculaire, des épisodes qui ressemblent à des accidents vasculaires cérébraux et une acidose lactique."
+    },
+    {
+     "q": "Quels arguments plaident pour l'origine bactérienne de la mitochondrie ?",
+     "r": "Double membrane, cardiolipine, ADN circulaire sans histones, ribosomes de type bactérien, division par scission (ancêtre : une α-protéobactérie)."
+    },
+    {
+     "q": "Pourquoi certains aminosides peuvent-ils rendre sourd ?",
+     "r": "Ils visent les ribosomes bactériens et peuvent gêner les ribosomes mitochondriaux, surtout en cas de mutation de l'ARN ribosomique mitochondrial."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Une femme porte une mutation de l'ADN mitochondrial ; son conjoint n'en porte pas :",
+     "p": [
+      [
+       "Elle peut la transmettre à ses filles comme à ses fils.",
+       1,
+       ""
+      ],
+      [
+       "Ses fils porteurs la transmettront à leurs enfants.",
+       0,
+       "Un père ne transmet son ADN mitochondrial à aucun de ses enfants."
+      ],
+      [
+       "Tous ses enfants porteurs seront atteints avec la même gravité.",
+       0,
+       "Hétéroplasmie et effet de seuil font varier la gravité d'un enfant à l'autre."
+      ],
+      [
+       "Les mitochondries du spermatozoïde sont détruites peu après la fécondation.",
+       1,
+       ""
+      ],
+      [
+       "L'ovocyte apporte au zygote plusieurs centaines de milliers de copies d'ADNmt.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos de l'ADN mitochondrial et de l'origine de la mitochondrie :",
+     "p": [
+      [
+       "L'ADN mitochondrial contient de nombreux introns.",
+       0,
+       "Il est très compact, sans introns."
+      ],
+      [
+       "Ses 13 gènes de protéines codent des sous-unités de la chaîne respiratoire ou de l'ATP synthase.",
+       1,
+       ""
+      ],
+      [
+       "La neuropathie optique de Leber se révèle surtout chez la femme âgée.",
+       0,
+       "Elle se révèle chez l'adolescent ou l'adulte jeune, plus souvent chez l'homme."
+      ],
+      [
+       "La mitochondrie descend d'une cyanobactérie.",
+       0,
+       "Elle descend d'une α-protéobactérie."
+      ],
+      [
+       "Au fil de l'évolution, la plupart des gènes de la bactérie ancestrale sont passés dans le noyau.",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
   },
   {
-   "titre": "Une ancienne bactérie",
-   "html": "<div class=\"lienT\"><b>Lien avec la Terminale</b>La mitochondrie descend d'une bactérie (une <strong>α-protéobactérie</strong>) englobée par une cellule hôte il y a environ 1,5 à 2 milliards d'années : c'est la <strong>théorie endosymbiotique</strong>, vue en SVT (chapitre 2, partie III). Arguments à citer : double membrane ; membrane interne riche en cardiolipine, comme celle des bactéries ; ADN circulaire sans histones ; ribosomes proches de ceux des bactéries ; division par scission. Au fil de l'évolution, la plupart des gènes de la bactérie sont passés dans le noyau.</div>\n<p>Conséquence médicale : les aminosides (gentamicine), antibiotiques qui visent les ribosomes bactériens, peuvent aussi gêner les ribosomes mitochondriaux et rendre sourd, surtout en cas de mutation particulière de l'ARN ribosomique mitochondrial.</p>",
-   "cartes": [],
-   "qcm": []
+   "titre": "La respiration cellulaire : de la glycolyse au cycle de Krebs",
+   "html": "<p>La respiration cellulaire oxyde complètement les nutriments, par exemple le glucose, et récupère l'énergie libérée sous forme d'<strong>ATP</strong> :</p>\n<p><strong>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub> → 6 CO<sub>2</sub> + 6 H<sub>2</sub>O + énergie</strong></p>\n<div class=\"def\"><b>Définition</b>L'<strong>ATP</strong> (adénosine triphosphate) est la « monnaie énergétique » de la cellule. Son hydrolyse en ADP + phosphate (P<sub>i</sub>) libère environ <strong>30 kJ/mol</strong> dans les conditions standard, davantage dans la cellule. L'organisme n'en stocke presque pas : il le régénère en continu.</div>\n<p>Les électrons arrachés aux nutriments sont confiés à deux <strong>coenzymes transporteurs</strong> : le NAD<sup>+</sup>, qui devient <strong>NADH</strong>, et le FAD, qui devient <strong>FADH<sub>2</sub></strong>. Ils alimentent la chaîne respiratoire. Le glucose est traité en quatre étapes.</p>\n<h3>Étape 1 : la glycolyse, dans le cytosol</h3>\n<p>Une molécule de glucose (6 carbones) est coupée en <strong>2 pyruvates</strong> (3 carbones). Bilan net : <strong>2 ATP</strong> et <strong>2 NADH</strong>. La glycolyse ne consomme <strong>pas d'oxygène</strong> : c'est la seule voie qui reste quand l'O<sub>2</sub> manque.</p>\n<h3>Étape 2 : l'oxydation du pyruvate, dans la matrice</h3>\n<p>Dans la matrice, le complexe de la <strong>pyruvate déshydrogénase</strong> transforme le pyruvate en <strong>acétyl-CoA</strong> (2 carbones), en libérant <strong>1 CO<sub>2</sub></strong> et <strong>1 NADH</strong>. Ce complexe a besoin d'un coenzyme dérivé de la vitamine B1 (chapitre des enzymes).</p>\n<h3>Étape 3 : le cycle de Krebs, dans la matrice</h3>\n<p>L'acétyl-CoA se combine à l'oxaloacétate (4 C) pour former du citrate (6 C), oxydé ensuite pas à pas jusqu'à régénérer l'oxaloacétate. Chaque tour produit <strong>2 CO<sub>2</sub></strong>, <strong>3 NADH</strong>, <strong>1 FADH<sub>2</sub></strong> et <strong>1 GTP</strong> (l'équivalent d'un ATP). Il faut <strong>deux tours</strong> par glucose. C'est aussi le carrefour où aboutissent les acides gras et une partie des acides aminés.</p>",
+   "retenir": [
+    "La respiration oxyde complètement le glucose (C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O) et récupère l'énergie sous forme d'ATP.",
+    "L'hydrolyse de l'ATP en ADP + Pi libère ≈ 30 kJ/mol (conditions standard) ; l'organisme n'en stocke presque pas et le régénère sans cesse.",
+    "Les électrons arrachés aux nutriments sont confiés au NAD⁺ (→ NADH) et au FAD (→ FADH₂), qui alimentent la chaîne respiratoire.",
+    "Glycolyse, dans le cytosol et sans O₂ : 1 glucose → 2 pyruvates, avec un bilan net de 2 ATP et 2 NADH.",
+    "Dans la matrice, la pyruvate déshydrogénase (coenzyme dérivé de la vitamine B1) donne acétyl-CoA + CO₂ + NADH ; chaque tour du cycle de Krebs donne 2 CO₂, 3 NADH, 1 FADH₂ et 1 GTP, deux tours par glucose."
+   ],
+   "cartes": [
+    {
+     "q": "Quelle est l'équation bilan de la respiration d'un glucose ?",
+     "r": "C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + énergie."
+    },
+    {
+     "q": "Quelle énergie libère l'hydrolyse de l'ATP ?",
+     "r": "Environ 30 kJ/mol dans les conditions standard (ATP → ADP + Pi), davantage dans la cellule."
+    },
+    {
+     "q": "L'organisme stocke-t-il de l'ATP ?",
+     "r": "Presque pas : il le régénère en continu."
+    },
+    {
+     "q": "Quels coenzymes transportent les électrons arrachés aux nutriments ?",
+     "r": "Le NAD⁺, qui devient NADH, et le FAD, qui devient FADH₂."
+    },
+    {
+     "q": "Où a lieu la glycolyse et quel est son bilan net ?",
+     "r": "Dans le cytosol, sans O₂ : 1 glucose → 2 pyruvates, avec 2 ATP et 2 NADH."
+    },
+    {
+     "q": "Pourquoi la glycolyse est-elle la seule voie qui reste quand l'O₂ manque ?",
+     "r": "Elle ne consomme pas d'oxygène."
+    },
+    {
+     "q": "Que devient un pyruvate dans la matrice ?",
+     "r": "La pyruvate déshydrogénase le transforme en acétyl-CoA en libérant 1 CO₂ et 1 NADH (coenzyme dérivé de la vitamine B1)."
+    },
+    {
+     "q": "Comment l'acétyl-CoA entre-t-il dans le cycle de Krebs ?",
+     "r": "Il se combine à l'oxaloacétate (4 C) pour former du citrate (6 C)."
+    },
+    {
+     "q": "Que rapporte un tour du cycle de Krebs ?",
+     "r": "2 CO₂, 3 NADH, 1 FADH₂ et 1 GTP ; il faut deux tours par glucose."
+    },
+    {
+     "q": "Pourquoi faut-il deux tours du cycle de Krebs par glucose ?",
+     "r": "Un glucose donne deux pyruvates, donc deux acétyl-CoA."
+    },
+    {
+     "q": "Pourquoi dit-on que le cycle de Krebs est un carrefour ?",
+     "r": "Les acides gras et une partie des acides aminés y aboutissent aussi."
+    },
+    {
+     "q": "Où se déroulent la glycolyse et le cycle de Krebs ?",
+     "r": "Glycolyse : dans le cytosol ; oxydation du pyruvate et cycle de Krebs : dans la matrice mitochondriale."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos de la glycolyse :",
+     "p": [
+      [
+       "Elle se déroule dans le cytosol.",
+       1,
+       ""
+      ],
+      [
+       "Elle coupe un glucose en 2 pyruvates.",
+       1,
+       ""
+      ],
+      [
+       "Son bilan net est de 2 ATP et 2 NADH par glucose.",
+       1,
+       ""
+      ],
+      [
+       "Elle s'arrête dès que l'O₂ manque.",
+       0,
+       "Elle ne consomme pas d'O₂ : c'est la seule voie qui reste quand il manque."
+      ],
+      [
+       "Le pyruvate compte 6 atomes de carbone.",
+       0,
+       "Il en compte 3 ; c'est le glucose qui en a 6."
+      ]
+     ]
+    },
+    {
+     "q": "À propos de l'oxydation du pyruvate et du cycle de Krebs :",
+     "p": [
+      [
+       "La pyruvate déshydrogénase transforme le pyruvate en acétyl-CoA, à 2 carbones.",
+       1,
+       ""
+      ],
+      [
+       "Les acides gras et une partie des acides aminés aboutissent aussi au cycle de Krebs.",
+       1,
+       ""
+      ],
+      [
+       "L'acétyl-CoA se combine à l'oxaloacétate pour former du citrate.",
+       1,
+       ""
+      ],
+      [
+       "Chaque tour du cycle de Krebs libère 3 CO₂.",
+       0,
+       "Il en libère 2 (et produit 3 NADH, 1 FADH₂, 1 GTP)."
+      ],
+      [
+       "Pour un glucose, le cycle de Krebs fait deux tours.",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
   },
   {
-   "titre": "La respiration cellulaire",
-   "html": "<p>La respiration cellulaire oxyde complètement les nutriments, par exemple le glucose, et récupère l'énergie libérée sous forme d'<strong>ATP</strong> :</p>\n<p><strong>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub> → 6 CO<sub>2</sub> + 6 H<sub>2</sub>O + énergie</strong></p>\n<div class=\"def\"><b>Définition</b>L'<strong>ATP</strong> (adénosine triphosphate) est la « monnaie énergétique » de la cellule. Son hydrolyse en ADP + phosphate (P<sub>i</sub>) libère environ <strong>30 kJ/mol</strong> dans les conditions standard, davantage dans la cellule. L'organisme n'en stocke presque pas : il le régénère en continu.</div>\n<p>Les électrons arrachés aux nutriments sont confiés à deux <strong>coenzymes transporteurs</strong> : le NAD<sup>+</sup>, qui devient <strong>NADH</strong>, et le FAD, qui devient <strong>FADH<sub>2</sub></strong>. Ils alimentent la chaîne respiratoire. Le glucose est traité en quatre étapes.</p>\n<h3>Étape 1 : la glycolyse, dans le cytosol</h3>\n<p>Une molécule de glucose (6 carbones) est coupée en <strong>2 pyruvates</strong> (3 carbones). Bilan net : <strong>2 ATP</strong> et <strong>2 NADH</strong>. La glycolyse ne consomme <strong>pas d'oxygène</strong> : c'est la seule voie qui reste quand l'O<sub>2</sub> manque.</p>\n<h3>Étape 2 : l'oxydation du pyruvate, dans la matrice</h3>\n<p>Dans la matrice, le complexe de la <strong>pyruvate déshydrogénase</strong> transforme le pyruvate en <strong>acétyl-CoA</strong> (2 carbones), en libérant <strong>1 CO<sub>2</sub></strong> et <strong>1 NADH</strong>. Ce complexe a besoin d'un coenzyme dérivé de la vitamine B1 (chapitre des enzymes).</p>\n<h3>Étape 3 : le cycle de Krebs, dans la matrice</h3>\n<p>L'acétyl-CoA se combine à l'oxaloacétate (4 C) pour former du citrate (6 C), oxydé ensuite pas à pas jusqu'à régénérer l'oxaloacétate. Chaque tour produit <strong>2 CO<sub>2</sub></strong>, <strong>3 NADH</strong>, <strong>1 FADH<sub>2</sub></strong> et <strong>1 GTP</strong> (l'équivalent d'un ATP). Il faut <strong>deux tours</strong> par glucose. C'est aussi le carrefour où aboutissent les acides gras et une partie des acides aminés.</p>\n<h3>Étape 4 : la chaîne respiratoire et l'ATP synthase, sur la membrane interne</h3>\n<p>Le NADH et le FADH<sub>2</sub> cèdent leurs électrons à quatre complexes protéiques, qui se les passent grâce à deux transporteurs mobiles, l'<strong>ubiquinone</strong> (coenzyme Q, dans la membrane) et le <strong>cytochrome c</strong> (dans l'espace intermembranaire), jusqu'à l'<strong>O<sub>2</sub>, accepteur final</strong>, réduit en eau au niveau du complexe IV.</p>\n<ul>\n<li>Complexe I (NADH déshydrogénase) : reçoit les électrons du NADH.</li>\n<li>Complexe II (succinate déshydrogénase) : reçoit ceux du FADH<sub>2</sub> ; c'est aussi une enzyme du cycle de Krebs.</li>\n<li>Complexe III, puis complexe IV (<strong>cytochrome c oxydase</strong>), qui transfère les électrons à l'O<sub>2</sub>.</li>\n</ul>\n<p>L'énergie libérée par ce transfert sert aux complexes <strong>I, III et IV</strong> à <strong>pomper des protons</strong> de la matrice vers l'espace intermembranaire (le complexe II n'en pompe pas). Comme la membrane interne est imperméable aux ions, il se crée un <strong>gradient électrochimique de protons</strong>, comparable à l'eau retenue par un barrage. Les protons ne peuvent revenir dans la matrice qu'en traversant l'<strong>ATP synthase</strong> : ce flux fait tourner une partie de l'enzyme, et cette rotation assemble l'ATP à partir d'ADP et de P<sub>i</sub>.</p>\n<figure><svg viewBox=\"0 0 340 206\" width=\"340\" role=\"img\" aria-label=\"Chaîne respiratoire : complexes I à IV pompant des protons, ubiquinone et cytochrome c, puis ATP synthase\"><defs><marker id=\"bc5-fh\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"var(--m4)\"/></marker><marker id=\"bc5-fe\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"var(--or)\"/></marker></defs><rect x=\"0\" y=\"80\" width=\"340\" height=\"30\" fill=\"var(--doux)\" opacity=\".16\"/><path d=\"M0 80H340M0 110H340\" stroke=\"var(--doux)\" stroke-width=\"1.2\"/><rect x=\"12\" y=\"64\" width=\"46\" height=\"62\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\".22\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><rect x=\"66\" y=\"102\" width=\"30\" height=\"24\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\".22\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><rect x=\"124\" y=\"64\" width=\"46\" height=\"62\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\".22\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><rect x=\"206\" y=\"64\" width=\"46\" height=\"62\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\".22\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><circle cx=\"110\" cy=\"95\" r=\"9\" fill=\"var(--or)\" fill-opacity=\".35\" stroke=\"var(--or)\" stroke-width=\"1.4\"/><circle cx=\"188\" cy=\"70\" r=\"9\" fill=\"var(--or)\" fill-opacity=\".35\" stroke=\"var(--or)\" stroke-width=\"1.4\"/><rect x=\"274\" y=\"78\" width=\"44\" height=\"34\" rx=\"6\" fill=\"var(--m3)\" fill-opacity=\".25\" stroke=\"var(--m3)\" stroke-width=\"1.6\"/><rect x=\"292\" y=\"112\" width=\"8\" height=\"12\" fill=\"var(--m3)\" opacity=\".7\"/><circle cx=\"296\" cy=\"140\" r=\"17\" fill=\"var(--m3)\" fill-opacity=\".25\" stroke=\"var(--m3)\" stroke-width=\"1.6\"/><path d=\"M52 95H99\" stroke=\"var(--or)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\" fill=\"none\" marker-end=\"url(#bc5-fe)\"/><path d=\"M94 104L102 101\" stroke=\"var(--or)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\" fill=\"none\" marker-end=\"url(#bc5-fe)\"/><path d=\"M120 95H130\" stroke=\"var(--or)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\" fill=\"none\" marker-end=\"url(#bc5-fe)\"/><path d=\"M160 72Q170 62 177 68\" stroke=\"var(--or)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\" fill=\"none\" marker-end=\"url(#bc5-fe)\"/><path d=\"M198 70Q208 66 214 74\" stroke=\"var(--or)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\" fill=\"none\" marker-end=\"url(#bc5-fe)\"/><path d=\"M229 120V130\" stroke=\"var(--or)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\" fill=\"none\" marker-end=\"url(#bc5-fe)\"/><path d=\"M35 60V38\" stroke=\"var(--m4)\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#bc5-fh)\"/><path d=\"M147 60V38\" stroke=\"var(--m4)\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#bc5-fh)\"/><path d=\"M229 60V38\" stroke=\"var(--m4)\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#bc5-fh)\"/><path d=\"M296 36V74\" stroke=\"var(--m4)\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#bc5-fh)\"/><g font-family=\"system-ui,sans-serif\" fill=\"currentColor\" text-anchor=\"middle\"><g font-size=\"12\" font-weight=\"600\"><text x=\"35\" y=\"100\">I</text><text x=\"81\" y=\"119\">II</text><text x=\"147\" y=\"100\">III</text><text x=\"229\" y=\"100\">IV</text></g><g font-size=\"11\"><text x=\"110\" y=\"99\">Q</text><text x=\"188\" y=\"74\">c</text></g><g font-size=\"12\" fill=\"var(--m4)\"><text x=\"35\" y=\"31\">H⁺</text><text x=\"147\" y=\"31\">H⁺</text><text x=\"229\" y=\"31\">H⁺</text><text x=\"296\" y=\"29\">H⁺</text></g><g font-size=\"11\"><text x=\"35\" y=\"144\">NADH</text><text x=\"84\" y=\"144\">FADH₂</text><text x=\"229\" y=\"146\">O₂ → H₂O</text></g><text x=\"336\" y=\"170\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--m3)\">ATP synthase</text><text x=\"336\" y=\"185\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--m3)\">ADP + P<tspan font-size=\"8\" dy=\"3\">i</tspan><tspan dy=\"-3\"> → ATP</tspan></text></g><g font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"var(--doux)\"><text x=\"4\" y=\"12\">espace intermembranaire (H⁺ concentrés)</text><text x=\"4\" y=\"198\">matrice</text></g><path d=\"M120 194H140\" stroke=\"var(--or)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/><text x=\"146\" y=\"198\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"var(--or)\">trajet des électrons</text></svg><figcaption>Sur la membrane interne (bande grise), les complexes I, III et IV pompent des protons ; leur retour par l'ATP synthase fabrique l'ATP. Q : ubiquinone ; c : cytochrome c.</figcaption></figure>\n<div class=\"def\"><b>Définition</b>La <strong>phosphorylation oxydative</strong> est la synthèse d'ATP couplée au transfert d'électrons vers l'O<sub>2</sub>, par l'intermédiaire du gradient de protons. Ce mécanisme, le <strong>couplage chimiosmotique</strong>, a été proposé par Peter Mitchell en 1961 (prix Nobel 1978).</div>\n<h3>Le bilan</h3>\n<div class=\"defile\"><table>\n<tr><th>Étape (pour 1 glucose)</th><th>Lieu</th><th>ATP produits directement</th><th>Coenzymes réduits</th><th>CO<sub>2</sub></th></tr>\n<tr><td>Glycolyse</td><td>cytosol</td><td>2</td><td>2 NADH</td><td>0</td></tr>\n<tr><td>Oxydation des 2 pyruvates</td><td>matrice</td><td>0</td><td>2 NADH</td><td>2</td></tr>\n<tr><td>Cycle de Krebs (2 tours)</td><td>matrice</td><td>2 (GTP)</td><td>6 NADH, 2 FADH<sub>2</sub></td><td>4</td></tr>\n<tr><td>Phosphorylation oxydative</td><td>membrane interne</td><td>≈ 26 à 28</td><td>réoxyde les 10 NADH et les 2 FADH<sub>2</sub></td><td>0</td></tr>\n</table></div>\n<p>Chaque NADH rapporte environ <strong>2,5 ATP</strong> et chaque FADH<sub>2</sub> environ <strong>1,5 ATP</strong>. Le total est donc d'environ <strong>30 à 32 ATP par glucose</strong>, dont près de 90 % viennent de la phosphorylation oxydative. Les manuels anciens donnaient 36 à 38 ATP (3 par NADH, 2 par FADH<sub>2</sub>) : ces valeurs ont été <strong>révisées à la baisse</strong> quand on a mesuré le nombre réel de protons nécessaires par ATP, transport de l'ADP, de l'ATP et du phosphate compris. Le reste de l'énergie part en <strong>chaleur</strong>.</p>\n<div class=\"piege\"><b>Pièges de concours</b>Le CO<sub>2</sub> est produit dans la <strong>matrice</strong> (pyruvate déshydrogénase et cycle de Krebs), pas par la chaîne respiratoire ; l'O<sub>2</sub> consommé finit dans l'<strong>eau</strong>, pas dans le CO<sub>2</sub>. La glycolyse se déroule dans le <strong>cytosol</strong>, pas dans la mitochondrie. Seule enzyme du cycle de Krebs à ne pas être libre dans la matrice : la succinate déshydrogénase, enchâssée dans la membrane interne (c'est le complexe II).</div>",
-   "cartes": [],
-   "qcm": []
+   "titre": "La chaîne respiratoire et le bilan énergétique",
+   "html": "<h3>Étape 4 : la chaîne respiratoire et l'ATP synthase, sur la membrane interne</h3>\n<p>Le NADH et le FADH<sub>2</sub> cèdent leurs électrons à quatre complexes protéiques, qui se les passent grâce à deux transporteurs mobiles, l'<strong>ubiquinone</strong> (coenzyme Q, dans la membrane) et le <strong>cytochrome c</strong> (dans l'espace intermembranaire), jusqu'à l'<strong>O<sub>2</sub>, accepteur final</strong>, réduit en eau au niveau du complexe IV.</p>\n<ul>\n<li>Complexe I (NADH déshydrogénase) : reçoit les électrons du NADH.</li>\n<li>Complexe II (succinate déshydrogénase) : reçoit ceux du FADH<sub>2</sub> ; c'est aussi une enzyme du cycle de Krebs.</li>\n<li>Complexe III, puis complexe IV (<strong>cytochrome c oxydase</strong>), qui transfère les électrons à l'O<sub>2</sub>.</li>\n</ul>\n<p>L'énergie libérée par ce transfert sert aux complexes <strong>I, III et IV</strong> à <strong>pomper des protons</strong> de la matrice vers l'espace intermembranaire (le complexe II n'en pompe pas). Comme la membrane interne est imperméable aux ions, il se crée un <strong>gradient électrochimique de protons</strong>, comparable à l'eau retenue par un barrage. Les protons ne peuvent revenir dans la matrice qu'en traversant l'<strong>ATP synthase</strong> : ce flux fait tourner une partie de l'enzyme, et cette rotation assemble l'ATP à partir d'ADP et de P<sub>i</sub>.</p>\n<figure><svg viewBox=\"0 0 340 206\" width=\"340\" role=\"img\" aria-label=\"Chaîne respiratoire : complexes I à IV pompant des protons, ubiquinone et cytochrome c, puis ATP synthase\"><defs><marker id=\"bc5-fh\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"var(--m4)\"/></marker><marker id=\"bc5-fe\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"var(--or)\"/></marker></defs><rect x=\"0\" y=\"80\" width=\"340\" height=\"30\" fill=\"var(--doux)\" opacity=\".16\"/><path d=\"M0 80H340M0 110H340\" stroke=\"var(--doux)\" stroke-width=\"1.2\"/><rect x=\"12\" y=\"64\" width=\"46\" height=\"62\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\".22\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><rect x=\"66\" y=\"102\" width=\"30\" height=\"24\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\".22\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><rect x=\"124\" y=\"64\" width=\"46\" height=\"62\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\".22\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><rect x=\"206\" y=\"64\" width=\"46\" height=\"62\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\".22\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><circle cx=\"110\" cy=\"95\" r=\"9\" fill=\"var(--or)\" fill-opacity=\".35\" stroke=\"var(--or)\" stroke-width=\"1.4\"/><circle cx=\"188\" cy=\"70\" r=\"9\" fill=\"var(--or)\" fill-opacity=\".35\" stroke=\"var(--or)\" stroke-width=\"1.4\"/><rect x=\"274\" y=\"78\" width=\"44\" height=\"34\" rx=\"6\" fill=\"var(--m3)\" fill-opacity=\".25\" stroke=\"var(--m3)\" stroke-width=\"1.6\"/><rect x=\"292\" y=\"112\" width=\"8\" height=\"12\" fill=\"var(--m3)\" opacity=\".7\"/><circle cx=\"296\" cy=\"140\" r=\"17\" fill=\"var(--m3)\" fill-opacity=\".25\" stroke=\"var(--m3)\" stroke-width=\"1.6\"/><path d=\"M52 95H99\" stroke=\"var(--or)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\" fill=\"none\" marker-end=\"url(#bc5-fe)\"/><path d=\"M94 104L102 101\" stroke=\"var(--or)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\" fill=\"none\" marker-end=\"url(#bc5-fe)\"/><path d=\"M120 95H130\" stroke=\"var(--or)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\" fill=\"none\" marker-end=\"url(#bc5-fe)\"/><path d=\"M160 72Q170 62 177 68\" stroke=\"var(--or)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\" fill=\"none\" marker-end=\"url(#bc5-fe)\"/><path d=\"M198 70Q208 66 214 74\" stroke=\"var(--or)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\" fill=\"none\" marker-end=\"url(#bc5-fe)\"/><path d=\"M229 120V130\" stroke=\"var(--or)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\" fill=\"none\" marker-end=\"url(#bc5-fe)\"/><path d=\"M35 60V38\" stroke=\"var(--m4)\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#bc5-fh)\"/><path d=\"M147 60V38\" stroke=\"var(--m4)\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#bc5-fh)\"/><path d=\"M229 60V38\" stroke=\"var(--m4)\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#bc5-fh)\"/><path d=\"M296 36V74\" stroke=\"var(--m4)\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#bc5-fh)\"/><g font-family=\"system-ui,sans-serif\" fill=\"currentColor\" text-anchor=\"middle\"><g font-size=\"12\" font-weight=\"600\"><text x=\"35\" y=\"100\">I</text><text x=\"81\" y=\"119\">II</text><text x=\"147\" y=\"100\">III</text><text x=\"229\" y=\"100\">IV</text></g><g font-size=\"11\"><text x=\"110\" y=\"99\">Q</text><text x=\"188\" y=\"74\">c</text></g><g font-size=\"12\" fill=\"var(--m4)\"><text x=\"35\" y=\"31\">H⁺</text><text x=\"147\" y=\"31\">H⁺</text><text x=\"229\" y=\"31\">H⁺</text><text x=\"296\" y=\"29\">H⁺</text></g><g font-size=\"11\"><text x=\"35\" y=\"144\">NADH</text><text x=\"84\" y=\"144\">FADH₂</text><text x=\"229\" y=\"146\">O₂ → H₂O</text></g><text x=\"336\" y=\"170\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--m3)\">ATP synthase</text><text x=\"336\" y=\"185\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--m3)\">ADP + P<tspan font-size=\"8\" dy=\"3\">i</tspan><tspan dy=\"-3\"> → ATP</tspan></text></g><g font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"var(--doux)\"><text x=\"4\" y=\"12\">espace intermembranaire (H⁺ concentrés)</text><text x=\"4\" y=\"198\">matrice</text></g><path d=\"M120 194H140\" stroke=\"var(--or)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/><text x=\"146\" y=\"198\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"var(--or)\">trajet des électrons</text></svg><figcaption>Sur la membrane interne (bande grise), les complexes I, III et IV pompent des protons ; leur retour par l'ATP synthase fabrique l'ATP. Q : ubiquinone ; c : cytochrome c.</figcaption></figure>\n<div class=\"def\"><b>Définition</b>La <strong>phosphorylation oxydative</strong> est la synthèse d'ATP couplée au transfert d'électrons vers l'O<sub>2</sub>, par l'intermédiaire du gradient de protons. Ce mécanisme, le <strong>couplage chimiosmotique</strong>, a été proposé par Peter Mitchell en 1961 (prix Nobel 1978).</div>\n<h3>Le bilan</h3>\n<div class=\"defile\"><table>\n<tr><th>Étape (pour 1 glucose)</th><th>Lieu</th><th>ATP produits directement</th><th>Coenzymes réduits</th><th>CO<sub>2</sub></th></tr>\n<tr><td>Glycolyse</td><td>cytosol</td><td>2</td><td>2 NADH</td><td>0</td></tr>\n<tr><td>Oxydation des 2 pyruvates</td><td>matrice</td><td>0</td><td>2 NADH</td><td>2</td></tr>\n<tr><td>Cycle de Krebs (2 tours)</td><td>matrice</td><td>2 (GTP)</td><td>6 NADH, 2 FADH<sub>2</sub></td><td>4</td></tr>\n<tr><td>Phosphorylation oxydative</td><td>membrane interne</td><td>≈ 26 à 28</td><td>réoxyde les 10 NADH et les 2 FADH<sub>2</sub></td><td>0</td></tr>\n</table></div>\n<p>Chaque NADH rapporte environ <strong>2,5 ATP</strong> et chaque FADH<sub>2</sub> environ <strong>1,5 ATP</strong>. Le total est donc d'environ <strong>30 à 32 ATP par glucose</strong>, dont près de 90 % viennent de la phosphorylation oxydative. Les manuels anciens donnaient 36 à 38 ATP (3 par NADH, 2 par FADH<sub>2</sub>) : ces valeurs ont été <strong>révisées à la baisse</strong> quand on a mesuré le nombre réel de protons nécessaires par ATP, transport de l'ADP, de l'ATP et du phosphate compris. Le reste de l'énergie part en <strong>chaleur</strong>.</p>\n<div class=\"piege\"><b>Pièges de concours</b>Le CO<sub>2</sub> est produit dans la <strong>matrice</strong> (pyruvate déshydrogénase et cycle de Krebs), pas par la chaîne respiratoire ; l'O<sub>2</sub> consommé finit dans l'<strong>eau</strong>, pas dans le CO<sub>2</sub>. La glycolyse se déroule dans le <strong>cytosol</strong>, pas dans la mitochondrie. Seule enzyme du cycle de Krebs à ne pas être libre dans la matrice : la succinate déshydrogénase, enchâssée dans la membrane interne (c'est le complexe II).</div>",
+   "retenir": [
+    "NADH (complexe I) et FADH₂ (complexe II) cèdent leurs électrons, passés par l'ubiquinone et le cytochrome c jusqu'aux complexes III puis IV, où l'O₂, accepteur final, est réduit en eau.",
+    "Les complexes I, III et IV pompent des protons de la matrice vers l'espace intermembranaire (pas le II) ; la membrane interne, imperméable, retient ce gradient comme un barrage.",
+    "Les protons rentrent par l'ATP synthase, dont une partie tourne et assemble ADP + Pi en ATP : c'est la phosphorylation oxydative, ou couplage chimiosmotique (Mitchell, 1961, Nobel 1978).",
+    "Bilan : ≈ 2,5 ATP par NADH et ≈ 1,5 par FADH₂, soit ≈ 30 à 32 ATP par glucose, dont près de 90 % par phosphorylation oxydative ; les anciens 36 à 38 ATP ont été révisés à la baisse.",
+    "Le CO₂ naît dans la matrice (pyruvate déshydrogénase, Krebs), l'O₂ finit dans l'eau ; la succinate déshydrogénase, seule enzyme de Krebs enchâssée dans la membrane interne, est le complexe II."
+   ],
+   "cartes": [
+    {
+     "q": "NADH et FADH₂ : à quel complexe chacun cède-t-il ses électrons ?",
+     "r": "NADH : complexe I (NADH déshydrogénase) ; FADH₂ : complexe II (succinate déshydrogénase)."
+    },
+    {
+     "q": "Quels complexes de la chaîne respiratoire pompent des protons ?",
+     "r": "Les complexes I, III et IV, de la matrice vers l'espace intermembranaire ; le complexe II n'en pompe pas."
+    },
+    {
+     "q": "Quels sont les deux transporteurs mobiles d'électrons de la chaîne ?",
+     "r": "L'ubiquinone (coenzyme Q), dans la membrane interne, et le cytochrome c, dans l'espace intermembranaire."
+    },
+    {
+     "q": "Quel est l'accepteur final des électrons de la chaîne respiratoire ?",
+     "r": "L'O₂, réduit en eau au niveau du complexe IV (cytochrome c oxydase)."
+    },
+    {
+     "q": "Pourquoi la membrane interne doit-elle être imperméable aux ions ?",
+     "r": "Pour que le gradient de protons se maintienne : les H⁺ ne peuvent revenir dans la matrice qu'à travers l'ATP synthase."
+    },
+    {
+     "q": "Comment l'ATP synthase fabrique-t-elle l'ATP ?",
+     "r": "Les protons rentrent dans la matrice à travers elle ; ce flux fait tourner une partie de l'enzyme, qui assemble ADP + Pi en ATP."
+    },
+    {
+     "q": "Qu'est-ce que la phosphorylation oxydative ?",
+     "r": "La synthèse d'ATP couplée au transfert d'électrons vers l'O₂, par l'intermédiaire du gradient de protons (couplage chimiosmotique)."
+    },
+    {
+     "q": "Combien d'ATP rapportent un NADH et un FADH₂ ?",
+     "r": "Environ 2,5 ATP par NADH et 1,5 par FADH₂."
+    },
+    {
+     "q": "Pourquoi le bilan de la respiration est-il passé de 36-38 à 30-32 ATP par glucose ?",
+     "r": "On a mesuré le nombre réel de protons nécessaires par ATP, transport de l'ADP, de l'ATP et du phosphate compris."
+    },
+    {
+     "q": "Quelle part de l'ATP d'un glucose vient de la phosphorylation oxydative ?",
+     "r": "Près de 90 % (≈ 26 à 28 ATP sur ≈ 30 à 32)."
+    },
+    {
+     "q": "Où est produit le CO₂ de la respiration ?",
+     "r": "Dans la matrice (pyruvate déshydrogénase et cycle de Krebs), pas par la chaîne respiratoire."
+    },
+    {
+     "q": "Que devient l'énergie des nutriments qui n'est pas convertie en ATP ?",
+     "r": "Elle part en chaleur."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos de la chaîne respiratoire :",
+     "p": [
+      [
+       "Le complexe I reçoit les électrons du NADH.",
+       1,
+       ""
+      ],
+      [
+       "Le complexe II est aussi une enzyme du cycle de Krebs.",
+       1,
+       "C'est la succinate déshydrogénase."
+      ],
+      [
+       "L'ubiquinone est un transporteur mobile situé dans l'espace intermembranaire.",
+       0,
+       "L'ubiquinone circule dans la membrane interne ; c'est le cytochrome c qui est dans l'espace intermembranaire."
+      ],
+      [
+       "Le complexe IV, ou cytochrome c oxydase, transfère les électrons à l'O₂.",
+       1,
+       ""
+      ],
+      [
+       "Les protons sont pompés de l'espace intermembranaire vers la matrice.",
+       0,
+       "Ils sont pompés de la matrice vers l'espace intermembranaire ; ils reviennent dans la matrice par l'ATP synthase."
+      ]
+     ]
+    },
+    {
+     "q": "À propos du bilan énergétique de la respiration d'un glucose :",
+     "p": [
+      [
+       "Il est d'environ 30 à 32 ATP.",
+       1,
+       ""
+      ],
+      [
+       "La phosphorylation oxydative réoxyde 10 NADH et 2 FADH₂.",
+       1,
+       ""
+      ],
+      [
+       "La glycolyse et le cycle de Krebs fournissent directement 4 ATP (ou GTP) en tout.",
+       1,
+       "2 par la glycolyse, 2 GTP par les deux tours du cycle."
+      ],
+      [
+       "Le CO₂ est produit par la chaîne respiratoire.",
+       0,
+       "Il est produit dans la matrice, par la pyruvate déshydrogénase et le cycle de Krebs."
+      ],
+      [
+       "Le couplage chimiosmotique a été proposé par Peter Mitchell en 1961.",
+       1,
+       "Prix Nobel 1978."
+      ]
+     ]
+    }
+   ]
   },
   {
-   "titre": "Sans oxygène : la fermentation lactique",
-   "html": "<p>Quand l'O<sub>2</sub> manque, la chaîne respiratoire s'arrête faute d'accepteur final. Le NADH n'est plus réoxydé et le NAD<sup>+</sup> vient à manquer, ce qui bloquerait aussi la glycolyse. La <strong>lactate déshydrogénase</strong> (LDH) réduit alors le pyruvate en <strong>lactate</strong>, ce qui régénère le NAD<sup>+</sup>. La glycolyse peut continuer, mais ne fournit que <strong>2 ATP par glucose</strong>, soit environ 15 fois moins que la respiration.</p>\n<div class=\"cle\"><b>Idée et exemple : le muscle à l'effort</b>Pendant un effort intense et bref (un 400 m couru à fond), l'apport d'O<sub>2</sub> ne suit plus la demande des fibres musculaires : elles fermentent, et le lactate passe dans le sang. Le foie le reconvertit en glucose (<strong>cycle de Cori</strong>) et le cœur l'utilise comme carburant. Contrairement à une idée reçue, les <strong>courbatures</strong> du lendemain ne sont pas dues au lactate, éliminé dans l'heure qui suit l'effort, mais à de petites lésions des fibres musculaires.</div>\n<p>L'<strong>hématie</strong>, sans mitochondries, tire tout son ATP de la glycolyse suivie de la fermentation lactique. En réanimation, une <strong>lactatémie</strong> élevée (la normale est inférieure à environ 2 mmol/L) signale que des tissus manquent d'oxygène, par exemple au cours d'un état de choc.</p>",
-   "cartes": [],
-   "qcm": []
-  },
-  {
-   "titre": "Les poisons de la chaîne respiratoire",
-   "html": "<p>Bloquer la chaîne respiratoire prive les cellules d'ATP ; le cœur et le cerveau, les plus gourmands, sont touchés les premiers.</p>\n<div class=\"defile\"><table>\n<tr><th>Poison</th><th>Cible</th><th>Circonstances</th><th>Traitement</th></tr>\n<tr><td><b>Cyanure</b> (CN<sup>−</sup>)</td><td>se fixe sur le fer de la <strong>cytochrome c oxydase</strong> (complexe IV) : les électrons ne passent plus à l'O<sub>2</sub></td><td>fumées d'incendie (plastiques, laine), industrie, amandes de noyaux d'abricot</td><td>antidote : l'<strong>hydroxocobalamine</strong> (une forme de vitamine B12), qui capte le cyanure</td></tr>\n<tr><td><b>Monoxyde de carbone</b> (CO)</td><td>surtout l'<strong>hémoglobine</strong>, qu'il fixe environ 200 fois mieux que l'O<sub>2</sub> (carboxyhémoglobine) ; il inhibe aussi le complexe IV</td><td>chaudières mal entretenues, braseros en lieu clos, incendies ; gaz incolore et inodore</td><td>oxygène à fort débit, parfois en caisson hyperbare</td></tr>\n</table></div>\n<div class=\"cle\"><b>Idée et exemple : la victime d'incendie</b>Une victime de fumées d'incendie est souvent intoxiquée à la fois par le CO et par le cyanure. Dans l'intoxication au cyanure, le sang reste bien oxygéné mais les cellules ne peuvent plus utiliser l'O<sub>2</sub> : le sang veineux reste rouge vif, et une <strong>acidose lactique</strong> apparaît, signe que les cellules se sont rabattues sur la fermentation.</div>",
-   "cartes": [],
-   "qcm": []
-  },
-  {
-   "titre": "La mitochondrie et l'apoptose",
-   "html": "<p>La mitochondrie décide aussi de la mort de la cellule. L'<strong>apoptose</strong> est une mort programmée, propre et sans inflammation (chapitre de la membrane).</p>\n<p>Dans la <strong>voie mitochondriale</strong> (ou intrinsèque), un stress grave (ADN endommagé, par exemple) active des protéines de la famille <strong>Bcl-2</strong> (Bax, Bak) qui percent la membrane externe. Le <strong>cytochrome c</strong> s'échappe alors de l'espace intermembranaire vers le cytosol. Il s'y associe à la protéine Apaf-1 pour former l'<strong>apoptosome</strong>, qui active une cascade de protéases, les <strong>caspases</strong> (caspase 9, puis caspase 3), qui découpent les protéines de la cellule. Bcl-2 lui-même, au contraire, empêche cette fuite et protège la cellule.</p>\n<div class=\"cle\"><b>Idée et exemple</b>Le cytochrome c a deux rôles selon l'endroit où il se trouve : transporteur d'électrons dans l'espace intermembranaire, signal de mort dans le cytosol. Certains cancers du sang fabriquent trop de Bcl-2 : leurs cellules ne meurent plus quand elles le devraient. Un médicament, le <strong>vénétoclax</strong>, bloque Bcl-2 et rend à ces cellules la capacité d'entrer en apoptose ; il est utilisé dans la leucémie lymphoïde chronique.</div>",
-   "cartes": [],
-   "qcm": []
+   "titre": "Fermentation, poisons de la chaîne respiratoire et apoptose",
+   "html": "<h3>Sans oxygène : la fermentation lactique</h3>\n<p>Quand l'O<sub>2</sub> manque, la chaîne respiratoire s'arrête faute d'accepteur final. Le NADH n'est plus réoxydé et le NAD<sup>+</sup> vient à manquer, ce qui bloquerait aussi la glycolyse. La <strong>lactate déshydrogénase</strong> (LDH) réduit alors le pyruvate en <strong>lactate</strong>, ce qui régénère le NAD<sup>+</sup>. La glycolyse peut continuer, mais ne fournit que <strong>2 ATP par glucose</strong>, soit environ 15 fois moins que la respiration.</p>\n<div class=\"cle\"><b>Idée et exemple : le muscle à l'effort</b>Pendant un effort intense et bref (un 400 m couru à fond), l'apport d'O<sub>2</sub> ne suit plus la demande des fibres musculaires : elles fermentent, et le lactate passe dans le sang. Le foie le reconvertit en glucose (<strong>cycle de Cori</strong>) et le cœur l'utilise comme carburant. Contrairement à une idée reçue, les <strong>courbatures</strong> du lendemain ne sont pas dues au lactate, éliminé dans l'heure qui suit l'effort, mais à de petites lésions des fibres musculaires.</div>\n<p>L'<strong>hématie</strong>, sans mitochondries, tire tout son ATP de la glycolyse suivie de la fermentation lactique. En réanimation, une <strong>lactatémie</strong> élevée (la normale est inférieure à environ 2 mmol/L) signale que des tissus manquent d'oxygène, par exemple au cours d'un état de choc.</p>\n<h3>Les poisons de la chaîne respiratoire</h3>\n<p>Bloquer la chaîne respiratoire prive les cellules d'ATP ; le cœur et le cerveau, les plus gourmands, sont touchés les premiers.</p>\n<div class=\"defile\"><table>\n<tr><th>Poison</th><th>Cible</th><th>Circonstances</th><th>Traitement</th></tr>\n<tr><td><b>Cyanure</b> (CN<sup>−</sup>)</td><td>se fixe sur le fer de la <strong>cytochrome c oxydase</strong> (complexe IV) : les électrons ne passent plus à l'O<sub>2</sub></td><td>fumées d'incendie (plastiques, laine), industrie, amandes de noyaux d'abricot</td><td>antidote : l'<strong>hydroxocobalamine</strong> (une forme de vitamine B12), qui capte le cyanure</td></tr>\n<tr><td><b>Monoxyde de carbone</b> (CO)</td><td>surtout l'<strong>hémoglobine</strong>, qu'il fixe environ 200 fois mieux que l'O<sub>2</sub> (carboxyhémoglobine) ; il inhibe aussi le complexe IV</td><td>chaudières mal entretenues, braseros en lieu clos, incendies ; gaz incolore et inodore</td><td>oxygène à fort débit, parfois en caisson hyperbare</td></tr>\n</table></div>\n<div class=\"cle\"><b>Idée et exemple : la victime d'incendie</b>Une victime de fumées d'incendie est souvent intoxiquée à la fois par le CO et par le cyanure. Dans l'intoxication au cyanure, le sang reste bien oxygéné mais les cellules ne peuvent plus utiliser l'O<sub>2</sub> : le sang veineux reste rouge vif, et une <strong>acidose lactique</strong> apparaît, signe que les cellules se sont rabattues sur la fermentation.</div>\n<h3>La mitochondrie et l'apoptose</h3>\n<p>La mitochondrie décide aussi de la mort de la cellule. L'<strong>apoptose</strong> est une mort programmée, propre et sans inflammation (chapitre de la membrane).</p>\n<p>Dans la <strong>voie mitochondriale</strong> (ou intrinsèque), un stress grave (ADN endommagé, par exemple) active des protéines de la famille <strong>Bcl-2</strong> (Bax, Bak) qui percent la membrane externe. Le <strong>cytochrome c</strong> s'échappe alors de l'espace intermembranaire vers le cytosol. Il s'y associe à la protéine Apaf-1 pour former l'<strong>apoptosome</strong>, qui active une cascade de protéases, les <strong>caspases</strong> (caspase 9, puis caspase 3), qui découpent les protéines de la cellule. Bcl-2 lui-même, au contraire, empêche cette fuite et protège la cellule.</p>\n<div class=\"cle\"><b>Idée et exemple</b>Le cytochrome c a deux rôles selon l'endroit où il se trouve : transporteur d'électrons dans l'espace intermembranaire, signal de mort dans le cytosol. Certains cancers du sang fabriquent trop de Bcl-2 : leurs cellules ne meurent plus quand elles le devraient. Un médicament, le <strong>vénétoclax</strong>, bloque Bcl-2 et rend à ces cellules la capacité d'entrer en apoptose ; il est utilisé dans la leucémie lymphoïde chronique.</div>",
+   "retenir": [
+    "Sans O₂, la chaîne s'arrête et le NAD⁺ vient à manquer ; la LDH réduit le pyruvate en lactate et régénère le NAD⁺ : la glycolyse continue, mais ne donne que 2 ATP par glucose (≈ 15 fois moins).",
+    "À l'effort intense, le muscle fermente ; le foie reconvertit le lactate en glucose (cycle de Cori), le cœur le brûle ; les courbatures viennent de petites lésions des fibres, pas du lactate.",
+    "Une lactatémie élevée (normale < ≈ 2 mmol/L) signale des tissus privés d'O₂, par exemple dans un état de choc.",
+    "Le cyanure bloque la cytochrome c oxydase (antidote : hydroxocobalamine) : sang veineux rouge vif, acidose lactique ; le CO se fixe ≈ 200 fois mieux que l'O₂ sur l'hémoglobine (oxygène à fort débit, parfois hyperbare).",
+    "Voie mitochondriale de l'apoptose : Bax et Bak percent la membrane externe, le cytochrome c sort et forme l'apoptosome avec Apaf-1, qui active les caspases 9 puis 3 ; Bcl-2 protège, le vénétoclax le bloque."
+   ],
+   "cartes": [
+    {
+     "q": "Que se passe-t-il dans une cellule quand l'O₂ manque ?",
+     "r": "La LDH réduit le pyruvate en lactate, ce qui régénère le NAD⁺ : la glycolyse continue, mais ne donne que 2 ATP par glucose."
+    },
+    {
+     "q": "Que devient le lactate produit par le muscle à l'effort ?",
+     "r": "Le foie le reconvertit en glucose (cycle de Cori) ; le cœur l'utilise comme carburant."
+    },
+    {
+     "q": "D'où viennent les courbatures du lendemain d'un effort ?",
+     "r": "De petites lésions des fibres musculaires ; le lactate, lui, est éliminé dans l'heure qui suit l'effort."
+    },
+    {
+     "q": "Que signale une lactatémie élevée en réanimation ?",
+     "r": "Des tissus qui manquent d'oxygène, par exemple dans un état de choc (normale inférieure à ≈ 2 mmol/L)."
+    },
+    {
+     "q": "Comment agit le cyanure ?",
+     "r": "Il se fixe sur le fer de la cytochrome c oxydase (complexe IV) : les électrons ne passent plus à l'O₂."
+    },
+    {
+     "q": "Quel est l'antidote de l'intoxication au cyanure ?",
+     "r": "L'hydroxocobalamine, une forme de vitamine B12, qui capte le cyanure."
+    },
+    {
+     "q": "Pourquoi le sang veineux reste-t-il rouge vif dans l'intoxication au cyanure ?",
+     "r": "Les cellules ne peuvent plus utiliser l'O₂ apporté : le sang reste bien oxygéné."
+    },
+    {
+     "q": "Quelle est la cible principale du monoxyde de carbone ?",
+     "r": "L'hémoglobine, qu'il fixe environ 200 fois mieux que l'O₂ (carboxyhémoglobine) ; il inhibe aussi le complexe IV."
+    },
+    {
+     "q": "Que fait le cytochrome c quand il quitte la mitochondrie ?",
+     "r": "Dans le cytosol, il forme l'apoptosome avec Apaf-1, qui active les caspases (9 puis 3) : la cellule entre en apoptose."
+    },
+    {
+     "q": "Quel rôle joue Bcl-2 dans l'apoptose ?",
+     "r": "Il empêche la fuite du cytochrome c et protège la cellule ; Bax et Bak, de la même famille, percent la membrane externe."
+    },
+    {
+     "q": "Comment agit le vénétoclax ?",
+     "r": "Il bloque Bcl-2 et rend aux cellules qui en fabriquent trop la capacité d'entrer en apoptose (leucémie lymphoïde chronique)."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Un coureur termine un 400 m couru à fond :",
+     "p": [
+      [
+       "Ses fibres musculaires ont fermenté, faute d'un apport suffisant d'O₂.",
+       1,
+       ""
+      ],
+      [
+       "La lactate déshydrogénase a réduit le pyruvate en lactate.",
+       1,
+       "Ce qui régénère le NAD⁺."
+      ],
+      [
+       "Son lactate sera en partie reconverti en glucose par le foie.",
+       1,
+       "C'est le cycle de Cori."
+      ],
+      [
+       "Ses courbatures du lendemain viendront du lactate accumulé dans ses muscles.",
+       0,
+       "Elles viennent de petites lésions des fibres ; le lactate est éliminé dans l'heure."
+      ],
+      [
+       "La fermentation lui a fourni environ 15 fois plus d'ATP par glucose que la respiration.",
+       0,
+       "Environ 15 fois moins : 2 ATP par glucose contre ≈ 30 à 32."
+      ]
+     ]
+    },
+    {
+     "q": "Une victime est retirée d'un incendie :",
+     "p": [
+      [
+       "Elle peut être intoxiquée à la fois par le CO et par le cyanure.",
+       1,
+       ""
+      ],
+      [
+       "Le cyanure bloque le complexe I de la chaîne respiratoire.",
+       0,
+       "Il bloque le complexe IV, la cytochrome c oxydase."
+      ],
+      [
+       "Le CO se fixe sur l'hémoglobine environ 20 fois mieux que l'O₂.",
+       0,
+       "Environ 200 fois mieux."
+      ],
+      [
+       "Une acidose lactique signale que ses cellules se sont rabattues sur la fermentation.",
+       1,
+       ""
+      ],
+      [
+       "L'hydroxocobalamine est l'antidote du monoxyde de carbone.",
+       0,
+       "C'est l'antidote du cyanure ; le CO se traite par l'oxygène à fort débit, parfois en caisson hyperbare."
+      ]
+     ]
+    },
+    {
+     "q": "À propos de la voie mitochondriale de l'apoptose :",
+     "p": [
+      [
+       "Le cytochrome c libéré dans le cytosol forme l'apoptosome avec Apaf-1.",
+       1,
+       ""
+      ],
+      [
+       "La caspase 3 est activée avant la caspase 9.",
+       0,
+       "La caspase 9 est activée d'abord, puis la caspase 3."
+      ],
+      [
+       "Bax et Bak protègent la cellule en empêchant la fuite du cytochrome c.",
+       0,
+       "Ils percent la membrane externe ; c'est Bcl-2 qui empêche la fuite."
+      ],
+      [
+       "L'apoptose s'accompagne d'une forte inflammation.",
+       0,
+       "C'est une mort propre, sans inflammation."
+      ],
+      [
+       "Le vénétoclax stimule Bcl-2 pour protéger les cellules saines.",
+       0,
+       "Il bloque Bcl-2, pour rendre aux cellules cancéreuses qui en fabriquent trop la capacité d'entrer en apoptose."
+      ]
+     ]
+    }
+   ]
   },
   {
    "titre": "Les peroxysomes",
    "html": "<p>Les peroxysomes sont de petites vésicules d'environ 0,1 à 1 µm, limitées par <strong>une seule membrane</strong>. Ils n'ont <strong>ni ADN ni ribosomes</strong> : toutes leurs protéines (au moins une cinquantaine d'enzymes) sont fabriquées dans le cytosol puis importées grâce à un court signal d'adressage. Ils sont particulièrement nombreux dans le <strong>foie</strong> et le <strong>rein</strong>.</p>\n<h3>Des oxydations qui produisent de l'eau oxygénée</h3>\n<p>Leurs <strong>oxydases</strong> utilisent l'O<sub>2</sub> pour oxyder divers substrats (notés RH<sub>2</sub>) en produisant du <strong>peroxyde d'hydrogène</strong> (H<sub>2</sub>O<sub>2</sub>, l'eau oxygénée), toxique :</p>\n<p><strong>RH<sub>2</sub> + O<sub>2</sub> → R + H<sub>2</sub>O<sub>2</sub></strong></p>\n<p>La <strong>catalase</strong>, enzyme marqueur du peroxysome, le détruit aussitôt (2 H<sub>2</sub>O<sub>2</sub> → 2 H<sub>2</sub>O + O<sub>2</sub>), ou s'en sert pour oxyder d'autres molécules, dont une partie de l'alcool dans le foie. Contrairement à la mitochondrie, ces oxydations ne fabriquent <strong>pas d'ATP</strong> : l'énergie part en chaleur.</p>\n<h3>Le métabolisme des lipides</h3>\n<ul>\n<li>La <strong>β-oxydation des acides gras à très longue chaîne</strong> (22 carbones et plus) commence obligatoirement dans le peroxysome, qui les raccourcit ; les chaînes raccourcies sont achevées dans la mitochondrie. Les acides gras plus courts sont oxydés directement dans la mitochondrie.</li>\n<li>La synthèse des <strong>plasmalogènes</strong>, des phospholipides abondants dans la <strong>myéline</strong>.</li>\n</ul>\n<div class=\"cle\"><b>Idée et exemple : l'adrénoleucodystrophie liée à l'X</b>Le gène <em>ABCD1</em>, porté par le chromosome X, code un transporteur de la membrane du peroxysome qui y fait entrer les acides gras à très longue chaîne. Muté, il les laisse s'accumuler dans le sang et les tissus. Chez le garçon, qui n'a qu'un X, la forme cérébrale détruit la myéline du cerveau, souvent entre 4 et 10 ans, et s'associe à une insuffisance des glandes surrénales. On dose ces acides gras dans le plasma pour le diagnostic ; une greffe de cellules souches hématopoïétiques, faite tôt, peut stopper l'évolution. Plus grave, le <strong>syndrome de Zellweger</strong> (mutation d'un gène <em>PEX</em>) empêche la formation de peroxysomes fonctionnels : le nourrisson meurt le plus souvent avant un an.</div>\n<div class=\"defile\"><table>\n<tr><th></th><th>Mitochondrie</th><th>Peroxysome</th></tr>\n<tr><td>Membranes</td><td>deux</td><td>une</td></tr>\n<tr><td>ADN, ribosomes</td><td>oui</td><td>non</td></tr>\n<tr><td>Devenir de l'O<sub>2</sub></td><td>réduit en H<sub>2</sub>O par la chaîne respiratoire</td><td>réduit en H<sub>2</sub>O<sub>2</sub> par les oxydases</td></tr>\n<tr><td>Production d'ATP</td><td>oui, l'essentiel de celui de la cellule</td><td>non</td></tr>\n<tr><td>β-oxydation</td><td>acides gras courts, moyens et longs</td><td>acides gras à très longue chaîne (début)</td></tr>\n</table></div>\n<div class=\"piege\"><b>Piège de concours</b>Ne pas confondre peroxysome et lysosome, deux vésicules à une membrane. Le lysosome contient des <strong>hydrolases acides</strong> et digère ; le peroxysome contient des <strong>oxydases et la catalase</strong> et oxyde. Le peroxysome ne bourgeonne pas de l'appareil de Golgi et ne produit pas d'ATP.</div>\n\n<div class=\"cle\"><b>Bilan</b>La mitochondrie, ancienne bactérie à deux membranes et à ADN circulaire maternel, fait le cycle de Krebs dans sa matrice et la phosphorylation oxydative sur sa membrane interne : électrons jusqu'à l'O<sub>2</sub>, gradient de protons, ATP synthase, environ 30 à 32 ATP par glucose. Sans O<sub>2</sub>, la fermentation lactique n'en donne que 2. Le cyanure et le CO bloquent la chaîne ; le cytochrome c libéré déclenche l'apoptose. Le peroxysome, à une membrane et sans ADN, produit de l'H<sub>2</sub>O<sub>2</sub> détruite par la catalase et raccourcit les acides gras à très longue chaîne.</div>\n\n<details><summary>Hors programme : le découplage et la graisse brune</summary>\n<div class=\"hp\"><b>Hors programme</b>Si les protons rentrent dans la matrice sans passer par l'ATP synthase, la chaîne respiratoire tourne « à vide » : l'énergie part en chaleur. Le nouveau-né utilise ce <strong>découplage</strong> pour se réchauffer : sa <strong>graisse brune</strong>, très riche en mitochondries, possède une protéine, la <strong>thermogénine</strong> (UCP1), qui laisse fuir les protons à travers la membrane interne.</div>\n</details>\n<p class=\"src\">Fiche originale rédigée pour ce site, niveau début de première année, vérifiée sur les ouvrages de référence (Alberts, <em>Biologie moléculaire de la cellule</em> ; Lehninger, <em>Principes de biochimie</em>). Elle ne remplace pas le cours de la faculté.</p>",
-   "cartes": [],
-   "qcm": []
+   "retenir": [
+    "Peroxysomes : vésicules de ≈ 0,1 à 1 µm à une seule membrane, sans ADN ni ribosomes ; leurs enzymes (au moins une cinquantaine) sont importées du cytosol grâce à un court signal ; nombreux dans le foie et le rein.",
+    "Leurs oxydases font RH₂ + O₂ → R + H₂O₂ ; la catalase, enzyme marqueur, détruit l'H₂O₂ (2 H₂O₂ → 2 H₂O + O₂) ou s'en sert pour oxyder d'autres molécules (une partie de l'alcool) ; aucun ATP n'est produit.",
+    "La β-oxydation des acides gras à très longue chaîne (22 C et plus) commence obligatoirement dans le peroxysome ; il synthétise aussi les plasmalogènes de la myéline.",
+    "Adrénoleucodystrophie liée à l'X : transporteur ABCD1 défectueux, acides gras à très longue chaîne accumulés, démyélinisation cérébrale du garçon et insuffisance surrénale ; syndrome de Zellweger (gène PEX) : pas de peroxysomes fonctionnels.",
+    "Peroxysome et lysosome ont une seule membrane, mais le premier oxyde (oxydases, catalase) et le second digère (hydrolases acides) ; le peroxysome ne bourgeonne pas du Golgi."
+   ],
+   "cartes": [
+    {
+     "q": "Décrivez un peroxysome.",
+     "r": "Une petite vésicule (≈ 0,1 à 1 µm) limitée par une seule membrane, sans ADN ni ribosomes."
+    },
+    {
+     "q": "D'où viennent les protéines du peroxysome ?",
+     "r": "Elles sont fabriquées dans le cytosol puis importées grâce à un court signal d'adressage."
+    },
+    {
+     "q": "Que produisent les oxydases du peroxysome ?",
+     "r": "Du peroxyde d'hydrogène (H₂O₂), aussitôt détruit par la catalase : 2 H₂O₂ → 2 H₂O + O₂."
+    },
+    {
+     "q": "Les oxydations du peroxysome produisent-elles de l'ATP ?",
+     "r": "Non : l'énergie part en chaleur."
+    },
+    {
+     "q": "Quels acides gras commencent leur β-oxydation dans le peroxysome ?",
+     "r": "Ceux à très longue chaîne (22 carbones et plus) ; raccourcis, ils sont achevés dans la mitochondrie."
+    },
+    {
+     "q": "Quels lipides de la myéline le peroxysome synthétise-t-il ?",
+     "r": "Les plasmalogènes."
+    },
+    {
+     "q": "Quel est le mécanisme de l'adrénoleucodystrophie liée à l'X ?",
+     "r": "Mutation d'ABCD1 : les acides gras à très longue chaîne n'entrent plus dans le peroxysome et s'accumulent (démyélinisation, insuffisance surrénale)."
+    },
+    {
+     "q": "Comment confirme-t-on une adrénoleucodystrophie liée à l'X ?",
+     "r": "En dosant les acides gras à très longue chaîne dans le plasma."
+    },
+    {
+     "q": "Quel traitement peut stopper l'évolution de l'adrénoleucodystrophie cérébrale ?",
+     "r": "Une greffe de cellules souches hématopoïétiques, faite tôt."
+    },
+    {
+     "q": "Qu'est-ce que le syndrome de Zellweger ?",
+     "r": "Une mutation d'un gène PEX empêche la formation de peroxysomes fonctionnels ; le nourrisson meurt le plus souvent avant un an."
+    },
+    {
+     "q": "Peroxysome et lysosome : qu'est-ce qui les distingue ?",
+     "r": "Le peroxysome contient des oxydases et la catalase, et oxyde ; le lysosome contient des hydrolases acides, et digère."
+    },
+    {
+     "q": "Que devient l'O₂ dans la mitochondrie et dans le peroxysome ?",
+     "r": "Mitochondrie : réduit en H₂O par la chaîne respiratoire ; peroxysome : réduit en H₂O₂ par les oxydases."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos des peroxysomes :",
+     "p": [
+      [
+       "Ils sont limités par une seule membrane.",
+       1,
+       ""
+      ],
+      [
+       "Ils fabriquent une partie de leurs protéines sur leurs propres ribosomes.",
+       0,
+       "Ils n'ont ni ADN ni ribosomes : toutes leurs protéines sont importées du cytosol."
+      ],
+      [
+       "Leurs oxydases produisent du peroxyde d'hydrogène.",
+       1,
+       ""
+      ],
+      [
+       "La catalase participe à l'oxydation d'une partie de l'alcool dans le foie.",
+       1,
+       ""
+      ],
+      [
+       "Ils bourgeonnent de l'appareil de Golgi.",
+       0,
+       "Le peroxysome ne bourgeonne pas du Golgi."
+      ]
+     ]
+    },
+    {
+     "q": "Un garçon de 7 ans présente une démyélinisation cérébrale et une insuffisance surrénale :",
+     "p": [
+      [
+       "Le tableau évoque une adrénoleucodystrophie liée à l'X.",
+       1,
+       ""
+      ],
+      [
+       "Le gène en cause, ABCD1, code un transporteur de la membrane du peroxysome.",
+       1,
+       ""
+      ],
+      [
+       "Ses acides gras à très longue chaîne sont abaissés dans le plasma.",
+       0,
+       "Ils sont élevés : faute d'entrer dans le peroxysome, ils s'accumulent dans le sang et les tissus."
+      ],
+      [
+       "Sa mère peut porter la mutation sur l'un de ses chromosomes X.",
+       1,
+       "Le garçon tient son unique chromosome X de sa mère."
+      ],
+      [
+       "Une greffe de cellules souches hématopoïétiques, faite tôt, peut stopper l'évolution.",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
   }
  ],
  "examen": [
@@ -324,109 +1066,102 @@
      "Une seule."
     ]
    ]
+  },
+  {
+   "q": "Mitochondrie et peroxysome : quelles propositions sont exactes ?",
+   "p": [
+    [
+     "Tous deux consomment de l'O₂.",
+     1,
+     "La mitochondrie le réduit en eau, le peroxysome en H₂O₂."
+    ],
+    [
+     "Tous deux produisent de l'ATP.",
+     0,
+     "Seule la mitochondrie en produit ; les oxydations du peroxysome dégagent de la chaleur."
+    ],
+    [
+     "Seule la mitochondrie possède un ADN et des ribosomes.",
+     1,
+     ""
+    ],
+    [
+     "La β-oxydation des acides gras courts, moyens et longs se fait dans la mitochondrie.",
+     1,
+     ""
+    ],
+    [
+     "Le peroxysome est limité par deux membranes, la mitochondrie par une seule.",
+     0,
+     "C'est l'inverse : deux membranes pour la mitochondrie, une pour le peroxysome."
+    ]
+   ]
+  },
+  {
+   "q": "À propos du cytochrome c :",
+   "p": [
+    [
+     "Il se trouve normalement dans l'espace intermembranaire.",
+     1,
+     ""
+    ],
+    [
+     "C'est un transporteur mobile d'électrons de la chaîne respiratoire.",
+     1,
+     ""
+    ],
+    [
+     "Passé dans le cytosol, il déclenche l'apoptose.",
+     1,
+     ""
+    ],
+    [
+     "C'est la cible directe du cyanure.",
+     0,
+     "Le cyanure se fixe sur la cytochrome c oxydase (complexe IV), pas sur le cytochrome c."
+    ],
+    [
+     "Il reste dans la mitochondrie quand Bax et Bak percent la membrane externe.",
+     0,
+     "Il s'échappe alors vers le cytosol."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des maladies et des intoxications qui touchent la mitochondrie :",
+   "p": [
+    [
+     "Le syndrome MELAS s'accompagne d'une acidose lactique.",
+     1,
+     ""
+    ],
+    [
+     "La neuropathie optique de Leber est transmise par la mère.",
+     1,
+     ""
+    ],
+    [
+     "Une acidose lactique apparaît dans l'intoxication au cyanure.",
+     1,
+     ""
+    ],
+    [
+     "Une maladie mitochondriale due à un gène nucléaire se transmet par la mère seule.",
+     0,
+     "Elle suit une transmission mendélienne classique, par l'un ou l'autre parent."
+    ],
+    [
+     "Les maladies mitochondriales touchent surtout la peau et les os.",
+     0,
+     "Elles touchent surtout les organes gourmands en énergie : cerveau, muscles, cœur, rétine, oreille interne."
+    ]
+   ]
   }
  ],
- "cartes_existantes": [
-  [
-   "Pourquoi la membrane externe de la mitochondrie laisse-t-elle passer les petites molécules ?",
-   "Elle est percée de porines, de larges canaux qui laissent passer les molécules jusqu'à ≈ 5 000 Da."
-  ],
-  [
-   "Citez trois caractéristiques de la membrane interne mitochondriale.",
-   "Repliée en crêtes ; très riche en protéines (≈ 75 %) et en cardiolipine ; imperméable aux ions, H⁺ compris."
-  ],
-  [
-   "Que trouve-t-on dans la matrice mitochondriale ?",
-   "Les enzymes du cycle de Krebs, de l'oxydation du pyruvate et de la β-oxydation ; l'ADN mitochondrial et des ribosomes propres."
-  ],
-  [
-   "Quelle cellule n'a aucune mitochondrie ? Lesquelles en sont les plus riches ?",
-   "L'hématie mature n'en a aucune. Les cellules du muscle cardiaque en sont remplies (≈ 25 à 35 % de leur volume)."
-  ],
-  [
-   "Taille et contenu en gènes de l'ADN mitochondrial humain ?",
-   "≈ 16,6 kb (16 569 pb), circulaire, sans histones ; 37 gènes : 13 protéines, 22 ARNt, 2 ARNr."
-  ],
-  [
-   "D'où viennent les protéines mitochondriales non codées par l'ADN mitochondrial ?",
-   "Du noyau : fabriquées dans le cytosol, puis importées à travers les deux membranes."
-  ],
-  [
-   "Pourquoi l'ADN mitochondrial se transmet-il par la mère seule ?",
-   "L'ovocyte en apporte des centaines de milliers de copies ; les mitochondries du spermatozoïde sont détruites après la fécondation."
-  ],
-  [
-   "Qu'appelle-t-on hétéroplasmie et effet de seuil ?",
-   "Mélange d'ADNmt normal et muté dans une cellule ; les symptômes n'apparaissent qu'au-delà d'une certaine proportion de copies mutées."
-  ],
-  [
-   "Quel est le tableau de la neuropathie optique de Leber ?",
-   "Perte brutale de la vision centrale chez l'adulte jeune, surtout l'homme ; mutation de l'ADNmt touchant le complexe I, transmise par la mère."
-  ],
-  [
-   "Quels arguments plaident pour l'origine bactérienne de la mitochondrie ?",
-   "Double membrane, cardiolipine, ADN circulaire sans histones, ribosomes de type bactérien, division par scission (ancêtre : une α-protéobactérie)."
-  ],
-  [
-   "Où a lieu la glycolyse et quel est son bilan net ?",
-   "Dans le cytosol, sans O₂ : 1 glucose → 2 pyruvates, avec 2 ATP et 2 NADH."
-  ],
-  [
-   "Que devient un pyruvate dans la matrice ?",
-   "La pyruvate déshydrogénase le transforme en acétyl-CoA en libérant 1 CO₂ et 1 NADH (coenzyme dérivé de la vitamine B1)."
-  ],
-  [
-   "Que rapporte un tour du cycle de Krebs ?",
-   "2 CO₂, 3 NADH, 1 FADH₂ et 1 GTP ; il faut deux tours par glucose."
-  ],
-  [
-   "Quels complexes de la chaîne respiratoire pompent des protons, et vers où ?",
-   "Les complexes I, III et IV, de la matrice vers l'espace intermembranaire ; le complexe II n'en pompe pas."
-  ],
-  [
-   "Quels sont les deux transporteurs mobiles d'électrons de la chaîne ?",
-   "L'ubiquinone (coenzyme Q), dans la membrane interne, et le cytochrome c, dans l'espace intermembranaire."
-  ],
-  [
-   "Quel est l'accepteur final des électrons, et que devient-il ?",
-   "L'O₂, réduit en eau au niveau du complexe IV (cytochrome c oxydase)."
-  ],
-  [
-   "Comment l'ATP synthase fabrique-t-elle l'ATP ?",
-   "Les protons rentrent dans la matrice à travers elle ; ce flux fait tourner une partie de l'enzyme, qui assemble ADP + Pi en ATP."
-  ],
-  [
-   "Combien d'ATP par glucose, et pourquoi ne dit-on plus 36 à 38 ?",
-   "≈ 30 à 32 : on compte aujourd'hui ≈ 2,5 ATP par NADH et ≈ 1,5 par FADH₂, coût des transports compris."
-  ],
-  [
-   "Où est produit le CO₂ de la respiration, et où finit l'O₂ consommé ?",
-   "Le CO₂ vient de la matrice (pyruvate déshydrogénase, cycle de Krebs) ; l'O₂ finit dans l'eau."
-  ],
-  [
-   "Que se passe-t-il dans une cellule quand l'O₂ manque ?",
-   "La LDH réduit le pyruvate en lactate, ce qui régénère le NAD⁺ : la glycolyse continue, mais ne donne que 2 ATP par glucose."
-  ],
-  [
-   "Comment agit le cyanure, et quel est son antidote ?",
-   "Il bloque la cytochrome c oxydase (complexe IV) : les cellules n'utilisent plus l'O₂. Antidote : l'hydroxocobalamine."
-  ],
-  [
-   "Quelle est la cible principale du monoxyde de carbone ?",
-   "L'hémoglobine, qu'il fixe ≈ 200 fois mieux que l'O₂ ; il inhibe aussi le complexe IV. Traitement : O₂ à fort débit, voire hyperbare."
-  ],
-  [
-   "Que fait le cytochrome c quand il quitte la mitochondrie ?",
-   "Dans le cytosol, il forme l'apoptosome avec Apaf-1, qui active les caspases (9 puis 3) : la cellule entre en apoptose."
-  ],
-  [
-   "Que produisent les oxydases du peroxysome, et qui élimine ce produit ?",
-   "Du peroxyde d'hydrogène (H₂O₂), détruit par la catalase : 2 H₂O₂ → 2 H₂O + O₂."
-  ],
-  [
-   "Quel est le mécanisme de l'adrénoleucodystrophie liée à l'X ?",
-   "Mutation d'ABCD1 : les acides gras à très longue chaîne n'entrent plus dans le peroxysome et s'accumulent (démyélinisation, insuffisance surrénale)."
-  ]
- ],
- "entrain_existant": []
+ "signalements": [
+  "Aucune erreur factuelle relevée dans le texte du chapitre ; valeurs revues : ADNmt de 16 569 pb, 37 gènes (13 protéines, 22 ARNt, 2 ARNr), bilan de Krebs, 2,5 et 1,5 ATP par NADH et FADH₂, 30 à 32 ATP par glucose (10 NADH et 2 FADH₂, total 28 + 4), Mitchell 1961 / Nobel 1978, CO ≈ 200 fois plus affin que l'O₂, caspases 9 puis 3.",
+  "La section « La respiration cellulaire » (≈ 9 900 caractères) a été coupée en deux leçons à l'intertitre « Étape 4 » ; regroupements : « L'ADN mitochondrial » avec « Une ancienne bactérie » (835 caractères), et « Fermentation », « Poisons » et « Apoptose » (≈ 1 300 caractères chacune) dans une même leçon, chacune sous son ancien titre en <h3>.",
+  "Le renvoi « (voir la fermentation, partie 5) » de la leçon 2 reste juste : la fermentation ouvre la 5e leçon.",
+  "Cartes existantes (25) toutes reprises et rangées ; corrigées pour ne demander qu'une chose : « taille et contenu en gènes de l'ADNmt », « hétéroplasmie et effet de seuil », « hématie / muscle cardiaque », « cyanure : mécanisme et antidote » ont été dédoublées ; « 36 à 38 ATP », « CO₂ et O₂ », « complexes qui pompent des protons », « accepteur final » et « oxydases du peroxysome » reformulées ; la réponse sur le CO a été raccourcie (traitement retiré)."
+ ]
 }
