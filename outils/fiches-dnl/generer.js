@@ -27,6 +27,8 @@ function lire(nom) {
 }
 
 const esc = t => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+/* exemple : lignes séparées par \n (« Also: » / « Aussi : »), phrase de lien « This shows… » / « Cela montre… » en italique */
+const exHtml = ex => String(ex).split("\n").map(l => { const m = /^([\s\S]*?)((?:This shows|This is why|Cela montre)[\s\S]*)$/.exec(l); return m ? esc(m[1]) + "<em>" + esc(m[2]) + "</em>" : esc(l); }).join("<br>");
 const T = {
   en: { kicker: "DNL History-Geography · Terminale BFI", frise: "Ten dates to know", frise2: "Dates to know", enjeu: "The big picture", objective: "Objective", ki: "Key Issues", kt: "Key Terms", carte: "Summary map", zoom: "Zoom", serie: "Stage by stage (same colours)", schema: "Summary diagram", cours: "The lesson", ex: "Example", hors: "extra", acteurs: "Key figures", chiffres: "Numbers", vocab: "Vocabulary", partiel: "Partial sheet: only what has been taught in class so far. Still to come: ", genere: "Revision Atlas · printable sheet", pdate: "Generated on " },
   fr: { kicker: "DNL Histoire-Géographie · Terminale BFI", frise: "Dix dates à connaître", frise2: "Dates à connaître", enjeu: "L'enjeu", objective: "Objectif", ki: "Key Issues", kt: "Key Terms", carte: "Carte de synthèse", zoom: "Zoom", serie: "Étape par étape (mêmes couleurs)", schema: "Schéma de synthèse", cours: "Le cours", ex: "Exemple", hors: "complément", acteurs: "Acteurs", chiffres: "Chiffres clés", vocab: "Vocabulaire", partiel: "Fiche partielle : seulement ce qui a été vu en classe. Reste à venir : ", genere: "Atlas de révision · fiche imprimable", pdate: "Générée le " }
@@ -86,7 +88,7 @@ function fiche(code, lang) {
   const horsCours = ex => /outside the course|from outside|hors du cours|hors cours/i.test(ex || "");
   const idee = (it) => {
     const ti = F ? it.fr.title : it.title, tx = F ? it.fr.text : it.text, ex = F ? it.fr.ex : it.example;
-    return `<div class="idee"><h4>${esc(ti)}</h4><p>${esc(tx)}</p>${ex ? `<div class="ex"><span class="exl">${t.ex}${horsCours(ex) ? ` · <em>${t.hors}</em>` : ""}</span> ${esc(ex)}</div>` : ""}</div>`;
+    return `<div class="idee"><h4>${esc(ti)}</h4><p>${esc(tx)}</p>${ex ? `<div class="ex"><span class="exl">${t.ex}${horsCours(ex) ? ` · <em>${t.hors}</em>` : ""}</span> ${exHtml(ex)}</div>` : ""}</div>`;
   };
   const kf = m.keyFigures || d.keyFigures;
   const date = new Date().toLocaleDateString(F ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
