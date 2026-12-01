@@ -300,6 +300,9 @@ footer{margin-top:22px;color:#6F747D;font-size:13px}
 <section class="direct" id="direct">
   <h2>Accès direct</h2>
   <p>Toutes les matières, en un clic.</p>
+  <div class="groupe"><h3>Toutes les matières</h3><div class="puces">
+    <a href="par-coeur/" style="--p:#FF6FA3"><img src="par-coeur/icon-192.png" alt="">Par cœur <small>La dose du jour : physique-chimie, histoire-géo, SVT, philo, ACL</small></a>
+  </div></div>
   <div class="groupe"><h3>Spécialités</h3><div class="puces">
     <a href="svt/" style="--p:#B7D94C"><img src="svt/icon-192.png" alt="">Le Vif du sujet <small>SVT</small></a>
     <a href="pc/" style="--p:#F26B1D"><img src="pc/icon-192.png" alt="">Liaisons <small>Physique-Chimie</small></a>
@@ -326,11 +329,8 @@ footer{margin-top:22px;color:#6F747D;font-size:13px}
     <a href="vocab/" style="--p:#E3A03A"><img src="vocab/icon-192.png" alt="">Wordsmith <small>Vocabulaire anglais</small></a>
     <a href="italien/" style="--p:#1F7A4D"><img src="italien/icon-192.png" alt="">La Grammatica <small>Italien</small></a>
   </div></div>
-  <div class="groupe"><h3>Toutes les matières</h3><div class="puces">
-    <a href="par-coeur/" style="--p:#FF6FA3"><img src="par-coeur/icon-192.png" alt="">Par cœur <small>La dose du jour : physique-chimie, histoire-géo, SVT, philo, ACL</small></a>
-  </div></div>
   <p class="astuce"><b>Sur le téléphone :</b> ouvre une matière, puis « Ajouter à l'écran d'accueil » dans le menu du navigateur. Elle s'ouvre alors comme une application ; la plupart des matières restent consultables sans connexion après une première visite.</p>
-  <footer>Révisions Terminale · sites gratuits, sans compte ni publicité, construits sur le programme officiel de Terminale.</footer>
+  <footer>Révisions Terminale · sites gratuits et sans publicité (compte facultatif, pour retrouver sa progression sur tous ses appareils), construits sur le programme officiel de Terminale.</footer>
 </section>
 
 <script>
@@ -646,6 +646,7 @@ footer{margin-top:22px;color:#6F747D;font-size:13px}
 
   /* ---------- les matières ---------- */
   var APPS=[
+    {id:'par-coeur',f:'pq',mat:'Toutes les matières',nom:'Par cœur',desc:'Une dose par jour, toutes les matières réunies',m:'paquet',c1:'#25101F',c2:'#4E1B45',ink:'#FCEFF5',acc:'#FF6FA3',glow:'#FF6FA3',fond:'#4E1B45',forme:[8,2.4,.11]},
     {id:'svt',f:'svt',mat:'SVT',nom:'Le Vif <em>du sujet</em>',txt:'Le Vif du sujet',desc:'Génétique et évolution, unité par unité',m:'feuilles',c1:'#0F2218',c2:'#2F5E3A',ink:'#F7F4EC',acc:'#B7D94C',glow:'#B7D94C',fond:'#1E4A2C',forme:[9,2,.12]},
     {id:'pc',f:'pc',mat:'Physique-Chimie',nom:'Liaisons',desc:'Comprendre chaque formule, pas la réciter',m:'molecule',c1:'#141317',c2:'#3A2618',ink:'#F4EFE9',acc:'#F26B1D',glow:'#FF7A2E',fond:'#4A2410',forme:[7,2.3,.08]},
     {id:'maths',f:'maths',mat:'Mathématiques',nom:'CQFD',desc:'Tout le programme, démontré et entraîné',m:'carnet',c1:'#FBF8EF',c2:'#E2DBC4',ink:'#1F3A93',acc:'#D7263D',glow:'#6E92FF',fond:'#1A2A6B',forme:[8,3.3,.05]},
@@ -659,8 +660,7 @@ footer{margin-top:22px;color:#6F747D;font-size:13px}
     {id:'acl-oral',f:'aclo',mat:'ACL oral · BFI',nom:'Dystopian Writing',desc:'Dystopia, read and linked for the oral',m:'ondes',c1:'#100E0C',c2:'#3A1E0E',ink:'#F6E9DC',acc:'#FF8A3D',glow:'#FF8A3D',fond:'#4A2410',forme:[7,2,.14],sous:[['1984','acl-oral-1984/'],['Parable of the Sower','acl-oral-butler/']]},
     {id:'redpen',f:'redpen',mat:'Anglais B1 → C1',nom:'The Red Pen',desc:'English grammar, corrected in red',m:'stylo',c1:'#0D1525',c2:'#1E2D4A',ink:'#EDE6D6',acc:'#E2483D',glow:'#FF5A4E',fond:'#1E2D4A',forme:[8,2.7,.1]},
     {id:'vocab',f:'vocab',mat:'Vocabulaire anglais',nom:'Wordsmith',desc:'Five words a day, for good',m:'stylo',c1:'#22142f',c2:'#3b2257',ink:'#F7F0E6',acc:'#E3A03A',glow:'#F0B453',fond:'#3b2257',forme:[7,2.3,.12]},
-    {id:'italien',f:'it',mat:'Italien LVB',nom:'La Grammatica',desc:'La grammaire de A2 à B2, en français',m:'ruban',c1:'#F7F2E5',c2:'#D3E4D2',ink:'#1E3A2B',acc:'#1F7A4D',glow:'#6FD39A',fond:'#12452E',forme:[9,2.2,.1]},
-    {id:'par-coeur',f:'pq',mat:'Toutes les matières',nom:'Par cœur',desc:'Une dose par jour, toutes les matières réunies',m:'paquet',c1:'#25101F',c2:'#4E1B45',ink:'#FCEFF5',acc:'#FF6FA3',glow:'#FF6FA3',fond:'#4E1B45',forme:[8,2.4,.11]}
+    {id:'italien',f:'it',mat:'Italien LVB',nom:'La Grammatica',desc:'La grammaire de A2 à B2, en français',m:'ruban',c1:'#F7F2E5',c2:'#D3E4D2',ink:'#1E3A2B',acc:'#1F7A4D',glow:'#6FD39A',fond:'#12452E',forme:[9,2.2,.1]}
   ];
   var N=APPS.length;
   var reduit=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
