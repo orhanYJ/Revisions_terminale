@@ -23,10 +23,20 @@ CHAPITRES.forEach(function (c) {
     l.cartes.forEach(function (k) { k.id = h36(c.id + "|" + k.q); k.l = l; CARTES.push(k); CARTE[k.id] = k; });
     l.vf = [];
     l.qcm.forEach(function (q) { q.p.forEach(function (p) { l.vf.push({ t: p[0], v: p[1], e: p[2], q: q.q }); }); });
-    l.texte = null;
   });
 });
-function texteDe(l) { if (l.texte === null) { var d = document.createElement("div"); d.innerHTML = l.html; l.texte = d.textContent.replace(/\s+/g, " "); } return l.texte; }
+function texteDe(l) { return l.t; }   /* texte brut de la leçon (sans les schémas), calculé par build.py */
+/* Le HTML des leçons est chargé chapitre par chapitre (lecons/<id>.json), précaché par le service worker. */
+var chargements = {};
+function chargerChapitre(c) {
+  if (c.lecons.every(function (l) { return typeof l.html === "string"; })) return Promise.resolve();
+  if (!chargements[c.id]) chargements[c.id] = fetch("lecons/" + c.id + ".json?v=" + c.v).then(function (r) {
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }).then(function (t) { c.lecons.forEach(function (l, i) { l.html = t[i]; }); })
+    .catch(function (e) { delete chargements[c.id]; throw e; });
+  return chargements[c.id];
+}
 function minutesDe(l) { return Math.max(3, Math.round(texteDe(l).length / 1000 + l.cartes.length * 0.3 + l.qcm.length * 1.2)); }
 
 /* ============================================================
@@ -713,6 +723,16 @@ function etPrerequis() {
 }
 function etLire() {
   var l = S.l, c = l.ch;
+  if (typeof l.html !== "string") {
+    corps.innerHTML = entete(nomSeance() + ' · Lire') + '<p class="muted" style="margin-top:40px;text-align:center">Chargement du cours…</p>';
+    var s0 = S;
+    chargerChapitre(c).then(function () { if (S === s0) etape(); }, function () {
+      if (S !== s0) return;
+      corps.innerHTML = entete(nomSeance() + ' · Lire') + '<p class="consigne">Le cours n\'a pas pu être chargé.</p><p class="muted">Il faut une connexion la première fois que l\'appli s\'ouvre après une mise à jour.</p>' + pied(bouton("suite", "Réessayer"));
+      surClic("suite", etape);
+    });
+    return;
+  }
   corps.innerHTML = entete(nomSeance() + ' · Lire') +
     '<p class="sous-lecon">' + esc(MAT[c.mat].nom) + ' · ' + esc(c.titre) + '</p><h1 class="titre-lecon">' + esc(l.titre) + '</h1>' +
     (l.n === 0 && c.intro ? '<div class="cours">' + c.intro + '</div>' : '') +
