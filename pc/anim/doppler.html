@@ -145,15 +145,16 @@ function cercles(t, deb, fin, T, c, X, Y, rmax, col, o, clip, w=1.6){
   }
   return s;
 }
-function source(x, y, o, v, t, nom='S'){
+function source(x, y, o, v, t, nom='S', haut=true){
   if(o <= 0) return '';
   const p = 6 + 1.2*Math.sin(t*9);
   let s = `<g opacity="${op(o)}"><circle cx="${f(x)}" cy="${y}" r="${f(p + 5)}" fill="url(#halo)"/><circle cx="${f(x)}" cy="${y}" r="6" fill="${ORANGE}" stroke="#FFE3C4" stroke-width="1"/>`;
-  s += `<text x="${f(x)}" y="${y - 13}" font-size="10" font-weight="700" fill="${ORANGE}">${nom}</text></g>`;
+  const sg = Math.sign(v) || 1;
+  s += haut ? `<text x="${f(x - 11*sg)}" y="${y - 10}" font-size="10" font-weight="700" fill="${ORANGE}">${nom}</text></g>` : `<text x="${f(x)}" y="${y - 12}" font-size="10" font-weight="700" fill="${ORANGE}">${nom}</text></g>`;
   if(Math.abs(v) > .5){
-    const L = Math.min(58, 8 + Math.abs(v)), sg = Math.sign(v);
-    s += fleche(x + 9*sg, y, x + (9 + L)*sg, y, ORANGE, o);
-    s += `<text x="${f(x + (9 + L*.6)*sg)}" y="${y - 7}" font-size="10" font-weight="700" fill="${ORANGE}" opacity="${op(o)}">v</text>`;
+    const L = Math.min(58, 8 + Math.abs(v)), yy = haut ? y - 16 : y, x0 = haut ? x - 2*sg : x + 9*sg;
+    s += fleche(x0, yy, x0 + L*sg, yy, ORANGE, o);
+    s += `<text x="${f(x0 + L*.55*sg)}" y="${yy - 7}" font-size="10" font-weight="700" fill="${ORANGE}" opacity="${op(o)}">v</text>`;
   }
   return s;
 }
@@ -199,7 +200,7 @@ function paliers(P, t){
 }
 
 /* ===== scène A (étapes 1 à 3) : source qui démarre, deux observateurs ===== */
-const A = {Y:131, c:30, T:1, tm:13, x0:100, vd:9, OG:24, OD:376};   /* dessin : v = 0,3 v_onde */
+const A = {Y:131, c:30, T:1, tm:13, x0:90, vd:9, OG:30, OD:368};   /* dessin : v = 0,3 v_onde */
 const XA = tn => A.x0 + A.vd*Math.max(0, tn - A.tm);
 const ARR_D = [], ARR_G = [], EMIS_A = [];
 for(let n = -12; n <= 40; n++){
@@ -228,10 +229,10 @@ const D = {Y:131, c:30, T:1, xs:236};
 const VD = [[54,0],[55.5,10],[58,10],[59,34],[61.5,34],[62.5,68],[64.4,68],[65.3,102],[66.3,102],[67.8,340]];
 
 /* ===== scène E (étape 7) : radar et voiture ===== */
-const E = {Y:131, c:40, T:.8, xr:34, X0:360, vd:10, t0:74};   /* dessin : v = 0,25 v_onde */
+const E = {Y:131, c:40, T:.8, xr:34, X0:300, vd:10, t0:74};   /* dessin : v = 0,25 v_onde */
 const XE = t => E.X0 - E.vd*(t - E.t0);
 const RAD = [];
-for(let n = Math.ceil(66/E.T); n <= Math.floor(86/E.T); n++){
+for(let n = Math.ceil(60/E.T); n <= Math.floor(86/E.T); n++){
   const tn = n*E.T, tr = (E.X0 + E.vd*E.t0 - E.xr + E.c*tn)/(E.c + E.vd), xr = XE(tr);
   RAD.push({tn, tr, xr, ta: tr + (xr - E.xr)/E.c});
 }
@@ -252,13 +253,13 @@ function draw(c){
   if(oA > 0){
     cells += `<rect x="10" y="36" width="380" height="190" rx="10" fill="#0E1C33" opacity="${op(oA)}"/>`;
     lab += `<text x="14" y="28" font-size="8.6" fill="${GRIS}" text-anchor="start" opacity="${op(oA)}">vue de dessus : une source sonore S, deux observateurs immobiles</text>`;
-    lab += `<text x="384" y="44" font-size="7.8" fill="${GRIS}" text-anchor="end" opacity="${op(oA*k(13, 14))}">dessin : v = 0,3 v${riche('_{onde}', 7.8)} (exagéré)</text>`;
+    lab += `<text x="388" y="236" font-size="7.8" fill="${GRIS}" text-anchor="end" opacity="${op(oA*k(13, 14))}">dessin : v = 0,3 v${riche('_{onde}', 7.8)} (exagéré)</text>`;
     chr += cercles(t, -12, 40, A.T, A.c, XA, A.Y, 420, EAU, oA, 'zoneA');
     const Xs = XA(t), v = t > A.tm ? A.vd*clamp((t - A.tm)/.4, 0, 1) : 0;
     /* éclair d'émission */
     const ph = t/A.T - Math.floor(t/A.T);
     if(ph < .25) fx += `<circle cx="${f(Xs)}" cy="${A.Y}" r="${f(6 + 14*ph/.25)}" fill="none" stroke="#FFE3C4" stroke-width="1.2" opacity="${op(oA*(1 - ph/.25))}"/>`;
-    fx += source(Xs, A.Y, oA, v*3, t);
+    fx += source(Xs, A.Y, oA, v*2.2, t);
     fx += observateur(A.OG, A.Y, oA, eclair(ARR_G, t)*(t > 25 || t < 12 ? 1 : 0), 'derrière');
     fx += observateur(A.OD, A.Y, oA, eclair(ARR_D, t)*(t > 25 || t < 12 ? 1 : 0), 'devant');
     const rf = (3 + t - Math.floor(t))*A.c; st.front = [Xs + rf*Math.cos(-.6), A.Y + rf*Math.sin(-.6)];
@@ -295,46 +296,50 @@ function draw(c){
   if(oC > 0){
     const u = kAt(t, 39, 43.2);
     const d1 = 250, d2 = 75;
-    const boite = (y0, titre) => `<rect x="10" y="${y0}" width="380" height="80" rx="10" fill="#0E1C33" opacity="${op(oC)}"/><text x="18" y="${y0 + 13}" font-size="8.6" font-weight="700" fill="${GRIS}" text-anchor="start" opacity="${op(oC)}">${titre}</text>`;
-    cells += boite(36, 'devant : la source va vers l\'observateur') + boite(124, 'derrière : la source s\'éloigne de l\'observateur');
-    lab += `<text x="384" y="49" font-size="7.8" fill="${GRIS}" text-anchor="end" opacity="${op(oC)}">dessin : v = 0,3 v${riche('_{onde}', 7.8)}</text>`;
+    const boite = (y0, titre) => `<rect x="10" y="${y0}" width="380" height="88" rx="10" fill="#0E1C33" opacity="${op(oC)}"/><text x="18" y="${y0 + 14}" font-size="9" font-weight="700" fill="${GRIS}" text-anchor="start" opacity="${op(oC)}">${titre}</text>`;
+    cells += boite(36, 'devant') + boite(132, 'derrière');
+    lab += `<text x="14" y="28" font-size="8.6" fill="${GRIS}" text-anchor="start" opacity="${op(oC)}">deux bips successifs, émis à T${riche('_{em}', 8.6)} d'intervalle (dessin : v = 0,3 v${riche('_{onde}', 8.6)})</text>`;
     /* un front = arc de cercle centré sur la position d'émission */
     const arc = (cx, cy, r, sens, col, o) => {
       if(r < 2 || o <= 0) return '';
-      const a = Math.min(1.3, 24/r);
+      const a = Math.min(1.3, 18/r);
       let d = '';
       for(let i = 0; i <= 16; i++){ const th = -a + 2*a*i/16; d += (i ? 'L' : 'M') + f(cx + sens*r*Math.cos(th)) + ' ' + f(cy + r*Math.sin(th)); }
       return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.2" opacity="${op(o)}"/>`;
     };
     const ob = k(43.2, 43.8);
-    for(const [Y, S0, sens, Ox, oD] of [[82, 44, 1, 382, 1], [170, 300, -1, 22, k(48.6, 49.4)]]){
-      const xs = S0 + sens*d2*u, Y0 = Y + 4;
+    for(const [y0, S0, sens, Ox, oD] of [[36, 44, 1, 380, 1], [132, 300, -1, 22, k(48.6, 49.4)]]){
+      const xs = S0 + sens*d2*u, Y0 = y0 + 50, yh = y0 + 23, yb = y0 + 74;
       /* position de départ, fantôme */
-      fx += `<circle cx="${S0}" cy="${Y0}" r="6" fill="none" stroke="${ORANGE}" stroke-dasharray="2 2" opacity="${op(oC*.7*(t > 39 ? 1 : 0))}"/>`;
-      fx += `<text x="${S0}" y="${Y0 + 19}" font-size="8.6" font-weight="700" fill="${ORANGE}" opacity="${op(oC*k(39.2, 39.8))}">bip 1</text>`;
-      chr += arc(S0, Y0, d1*u, sens, EAU, oC*(t > 39 ? 1 : 0));
+      const on = t > 39 ? 1 : 0;
+      fx += `<circle cx="${S0}" cy="${Y0}" r="6" fill="none" stroke="${ORANGE}" stroke-dasharray="2 2" opacity="${op(oC*.7*on)}"/>`;
+      fx += `<text x="${S0}" y="${Y0 + 15}" font-size="8.4" font-weight="700" fill="${ORANGE}" opacity="${op(oC*k(40.2, 40.8))}">bip 1</text>`;
+      chr += arc(S0, Y0, d1*u, sens, EAU, oC*on);
       if(t > 39 && t < 39.5) fx += `<circle cx="${S0}" cy="${Y0}" r="${f(6 + 30*(t - 39))}" fill="none" stroke="#FFE3C4" opacity="${op(oC*(1 - (t - 39)/.5))}"/>`;
       if(t > 43.2 && t < 43.7) fx += `<circle cx="${f(xs)}" cy="${Y0}" r="${f(6 + 30*(t - 43.2))}" fill="none" stroke="#FFE3C4" opacity="${op(oC*(1 - (t - 43.2)/.5))}"/>`;
-      fx += source(xs, Y0, oC, 20*sens*(u < 1 && t > 39 ? 1 : .6), t, 'S');
-      fx += `<text x="${f(xs)}" y="${Y0 + 19}" font-size="8.6" font-weight="700" fill="${ORANGE}" opacity="${op(oC*ob)}">bip 2</text>`;
-      fx += observateur(Ox, Y0 - 2, oC, 0, '');
-      fx += `<text x="${Ox}" y="${Y0 + 22}" font-size="9" font-weight="700" fill="${BLANC}" opacity="${op(oC)}">O</text>`;
-      /* cotes */
-      const xf = S0 + sens*d1*u;
-      lab += cote(Math.min(S0, xf), Y - 22, Math.max(S0, xf), Y - 22, 'd₁ = v_{onde} T_{em}', OR, oC*oD*k(43.8, 44.6), 0, -9, 9.4);
-      lab += cote(Math.min(S0, xs), Y + 30, Math.max(S0, xs), Y + 30, 'd₂', ORANGE, oC*oD*k(45.2, 46), 0, -8, 9.4);
-      const ol = oC*oD*k(46.6, 47.4)*(sens > 0 ? 1 : k(49.4, 50.2));
-      if(sens > 0) lab += cote(xs, Y + 30, xf, Y + 30, 'λ_{rec} = d₁ − d₂', VERT, ol, 0, -8, 9.4);
-      else lab += cote(xf, Y + 39, xs, Y + 39, 'λ_{rec} = d₁ + d₂', VERT, ol, 0, -8, 9.4);
+      fx += source(xs, Y0, oC, sens*(u < 1 && on ? 22 : 14), t, 'S', false);
+      fx += `<text x="${f(xs)}" y="${Y0 + 15}" font-size="8.4" font-weight="700" fill="${ORANGE}" opacity="${op(oC*ob)}">bip 2</text>`;
+      fx += observateur(Ox, Y0, oC, 0, 'O');
+      /* cotes : en haut d₁ (et d₂ derrière), en bas la chaîne qui donne λ_rec */
+      const xf = S0 + sens*d1*u, oh = oC*oD*k(43.8, 44.6), o2 = oC*oD*k(45.2, 46);
+      lab += cote(Math.min(S0, xf), yh, Math.max(S0, xf), yh, 'd₁ = v_{onde} T_{em}', OR, oh, 0, -8, 9.4);
+      if(sens > 0){
+        lab += cote(S0, yb, xs, yb, 'd₂', ORANGE, o2, 0, 8, 9.4);
+        lab += cote(xs, yb, xf, yb, 'λ_{rec} = d₁ − d₂', VERT, oC*k(46.6, 47.4), 0, 8, 9.4);
+      } else {
+        lab += cote(S0, yh, xs, yh, 'd₂', ORANGE, o2, 0, -8, 9.4);
+        lab += cote(xf, yb, xs, yb, 'λ_{rec} = d₁ + d₂', VERT, oC*k(49.4, 50.2), 0, 8, 9.4);
+      }
     }
-    lab += pill(200, 222, 'pendant T_{em}, le bip 1 parcourt d₁ = v_{onde} × T_{em}', OR, 8.6, k(43.8, 44.6));
-    lab += pill(200, 246, 'et la source avance de d₂ = v × T_{em}', ORANGE, 8.6, k(45.2, 46));
-    lab += pill(200, 270, 'devant : λ_{rec} = (v_{onde} − v) × T_{em}', EAU, 8.8, k(46.6, 47.4));
-    lab += pill(200, 296, 'f_{rec} = v_{onde} / λ_{rec} = f_{em} × v_{onde} / (v_{onde} − v)', VERT, 9.2, k(47.8, 48.6));
-    lab += pill(200, 322, 'derrière : λ_{rec} = (v_{onde} + v) × T_{em}', EAU, 8.8, k(49.4, 50.2));
-    lab += pill(200, 348, 'f_{rec} = f_{em} × v_{onde} / (v_{onde} + v)', VERT, 9.2, k(50.4, 51.2));
-    lab += pill(200, 378, 'devant : 440 × 340 / (340 − 34) = 488,9 Hz', OR, 8.8, k(51.4, 52.2));
-    lab += pill(200, 404, 'derrière : 440 × 340 / (340 + 34) = 400,0 Hz', OR, 8.8, k(52.2, 53));
+    lab += pill(200, 236, 'le bip 2 part une période T_{em} après le bip 1', BLANC, 8.6, k(39.6, 40.4)*(1 - k(43.4, 43.8)));
+    lab += pill(200, 236, 'pendant T_{em}, le bip 1 parcourt d₁ = v_{onde} × T_{em}', OR, 8.6, k(43.8, 44.6));
+    lab += pill(200, 260, 'et la source avance de d₂ = v × T_{em}', ORANGE, 8.6, k(45.2, 46));
+    lab += pill(200, 284, 'devant : λ_{rec} = (v_{onde} − v) × T_{em}', EAU, 8.8, k(46.6, 47.4));
+    lab += pill(200, 309, 'f_{rec} = v_{onde} / λ_{rec} = f_{em} × v_{onde} / (v_{onde} − v)', VERT, 9.2, k(47.8, 48.6));
+    lab += pill(200, 334, 'derrière : λ_{rec} = (v_{onde} + v) × T_{em}', EAU, 8.8, k(49.4, 50.2));
+    lab += pill(200, 359, 'f_{rec} = f_{em} × v_{onde} / (v_{onde} + v)', VERT, 9.2, k(50.4, 51.2));
+    lab += pill(200, 386, 'devant : 440 × 340 / (340 − 34) = 488,9 Hz', OR, 8.8, k(51.4, 52.2));
+    lab += pill(200, 410, 'derrière : 440 × 340 / (340 + 34) = 400,0 Hz', OR, 8.8, k(52.2, 53));
   }
 
   /* ===== D : étapes 5 et 6, la vitesse augmente ===== */
@@ -346,7 +351,7 @@ function draw(c){
     const X = tn => D.xs - vd*(t - tn);
     chr += cercles(t, t - 16, t, D.T, D.c, X, D.Y, 460, EAU, oD, 'zoneA');
     fx += source(D.xs, D.Y, oD, 8 + 50*b, t);
-    st.mur = [D.xs + 7, D.Y - 18];
+    st.mur = [D.xs + 1, D.Y + 44];
     const oR = oD*k(54.6, 55.4)*(1 - k(66.2, 66.8));
     const fa = 440*340/(340 - v), fb = 440*340/(340 + v), ap = b*440, err = fa - 440 > .01 ? (fa - 440 - ap)/(fa - 440)*100 : 0;
     lab += pill(200, 248, `v = ${Math.round(v)} m/s ≈ ${Math.round(v*3.6)} km/h (v / v_{onde} = ${virg(b, 2)})`, ORANGE, 8.8, oR);
@@ -360,7 +365,7 @@ function draw(c){
     lab += pill(200, 286, 'f_{em} × v_{onde} / (v_{onde} − v) : division par zéro', KO, 8.8, oD*k(68.8, 69.6));
     lab += pill(200, 312, 'c\'est le « mur du son » d\'un avion à Mach 1', BLANC, 8.8, oD*k(70.2, 71));
     lab += pill(200, 340, 'au-delà (v > v_{onde}) : cône de Mach, bang — hors programme', GRIS, 8.4, oD*k(71.4, 72.2));
-    lab += pill(200, 370, 'la formule du cours suppose v < v_{onde}', VERT, 9, oD*k(72.4, 73));
+    lab += pill(200, 370, 'ces formules supposent v < v_{onde}', VERT, 9, oD*k(72.4, 73));
   }
 
   /* ===== E : étape 7, réflexion sur une cible mobile ===== */
@@ -368,22 +373,22 @@ function draw(c){
   if(oE > 0){
     cells += `<rect x="10" y="36" width="380" height="190" rx="10" fill="#0E1C33" opacity="${op(oE)}"/>`;
     lab += `<text x="14" y="28" font-size="8.6" fill="${GRIS}" text-anchor="start" opacity="${op(oE)}">un radar immobile vise une voiture qui s'approche</text>`;
-    lab += `<text x="384" y="44" font-size="7.8" fill="${GRIS}" text-anchor="end" opacity="${op(oE)}">dessin : v = 0,25 v${riche('_{onde}', 7.8)} (très exagéré)</text>`;
+    lab += `<text x="388" y="238" font-size="7.8" fill="${GRIS}" text-anchor="end" opacity="${op(oE)}">dessin : v = 0,25 v${riche('_{onde}', 7.8)} (très exagéré)</text>`;
     const Xc = XE(t), H = 26;
     for(const r of RAD){
       if(t < r.tn) continue;
       if(t < r.tr){
         const x = E.xr + E.c*(t - r.tn);
-        if(x > E.xr + 2) chr += `<line x1="${f(x)}" y1="${E.Y - H}" x2="${f(x)}" y2="${E.Y + H}" stroke="${EAU}" stroke-width="1.8" opacity="${op(oE*.85)}"/>`;
-        if(!st.inc && x > 110 && x < Xc - 20) st.inc = [x, E.Y - H + 4];
+        if(x > E.xr + 2) chr += `<line x1="${f(x)}" y1="${E.Y - H}" x2="${f(x)}" y2="${E.Y + H}" stroke="${EAU}" stroke-width="1.8" opacity="${op(oE*.85)}" clip-path="url(#zoneA)"/>`;
+        if(x > E.xr + 2 && (!st.inc || Math.abs(x - 96) < Math.abs(st.inc[0] - 96))) st.inc = [x, E.Y - H + 4];
       } else {
         const rho = E.c*(t - r.tr);
         if(r.xr - rho < E.xr || rho < 1) continue;
         const a = Math.min(1.25, H/rho);
         let d = '';
         for(let i = 0; i <= 14; i++){ const th = Math.PI - a + 2*a*i/14; d += (i ? 'L' : 'M') + f(r.xr + rho*Math.cos(th)) + ' ' + f(E.Y + rho*Math.sin(th)); }
-        chr += `<path d="${d}" fill="none" stroke="${ROSE}" stroke-width="1.8" opacity="${op(oE*.9)}"/>`;
-        if(!st.refl && rho > 30) st.refl = [r.xr - rho*Math.cos(a*.7), E.Y + rho*Math.sin(a*.7)];
+        chr += `<path d="${d}" fill="none" stroke="${ROSE}" stroke-width="1.8" opacity="${op(oE*.9)}" clip-path="url(#zoneA)"/>`;
+        if(!st.refl || Math.abs(rho - 80) < Math.abs(st.reflR - 80)){ st.reflR = rho; st.refl = [r.xr - rho*Math.cos(a*.8), E.Y - rho*Math.sin(a*.8)]; }
       }
     }
     /* radar */
@@ -421,7 +426,7 @@ function draw(c){
     if(Math.abs(a) > .05) fx += fleche(F.xs - 14*Math.sign(a), F.Y + 22, F.xs - (14 + 34*Math.abs(a))*Math.sign(a), F.Y + 22, ORANGE, oF);
     fx += `<text x="${F.xs}" y="${F.Y - 22}" font-size="9" font-weight="700" fill="${OR}" opacity="${op(oF)}">étoile</text>`;
     /* lunette sur Terre */
-    fx += `<g opacity="${op(oF)}"><path d="M360 ${F.Y - 5} L382 ${F.Y - 8} L382 ${F.Y + 8} L360 ${F.Y + 5} Z" fill="#C9C2D6"/><path d="M372 ${F.Y + 6} L366 ${F.Y + 22} M372 ${F.Y + 6} L378 ${F.Y + 22}" stroke="#C9C2D6" stroke-width="1.6"/><text x="371" y="${F.Y + 34}" font-size="8.4" font-weight="700" fill="${GRIS}">Terre</text></g>`;
+    fx += `<g opacity="${op(oF)}"><path d="M358 ${F.Y - 8} L382 ${F.Y - 4} L382 ${F.Y + 4} L358 ${F.Y + 8} Z" fill="#C9C2D6"/><path d="M372 ${F.Y + 6} L366 ${F.Y + 22} M372 ${F.Y + 6} L378 ${F.Y + 22}" stroke="#C9C2D6" stroke-width="1.6"/><text x="371" y="${F.Y + 34}" font-size="8.4" font-weight="700" fill="${GRIS}">Terre</text></g>`;
     /* spectres */
     const bande = (y, titre) => `<text x="30" y="${y - 6}" font-size="8.6" font-weight="700" fill="${GRIS}" text-anchor="start" opacity="${op(oF)}">${titre}</text><rect x="30" y="${y}" width="340" height="26" rx="3" fill="url(#spectre)" opacity="${op(oF)}"/>`;
     nuc += bande(190, 'spectre de référence : hydrogène au laboratoire');
@@ -450,7 +455,7 @@ function draw(c){
 const SCENES = [
  {t:0, e:12, title:"1. Une source immobile",
   text:"Une source sonore S, immobile, émet un bip toutes les T<sub>em</sub> secondes : f<sub>em</sub> = 1 / T<sub>em</sub>. Chaque bip part dans toutes les directions à la célérité <strong>v<sub>onde</sub></strong> (340 m·s<sup>−1</sup> dans l'air) : les fronts d'onde sont des cercles <strong>centrés sur la source</strong>, régulièrement espacés de λ = v<sub>onde</sub> × T<sub>em</sub>. Devant comme derrière, les bips arrivent au même rythme : les deux observateurs perçoivent <strong>la même fréquence</strong>, f<sub>em</sub>.",
-  state:"Source immobile : f_rec = f_em pour tous les observateurs"},
+  state:"Source immobile : fréquence reçue = fréquence émise, pour tous"},
  {t:12, e:25, title:"2. La source se met en mouvement",
   text:"La source avance vers l'observateur de droite à la vitesse v, plus petite que v<sub>onde</sub>. Chaque front reste un cercle, mais <strong>centré sur la position qu'avait la source au moment du bip</strong> : les centres avancent avec elle. Devant, les fronts sont <strong>resserrés</strong> (λ plus courte) ; derrière, ils sont <strong>écartés</strong> (λ plus longue). L'onde, elle, se propage toujours à v<sub>onde</sub> : sa célérité dépend du milieu, pas de la source.",
   state:"Devant : λ plus courte · derrière : λ plus longue"},
@@ -459,13 +464,13 @@ const SCENES = [
   state:"Δf > 0 si la source s'approche, Δf < 0 si elle s'éloigne"},
  {t:37, e:54, title:"4. Établir la formule (à une dimension)",
   text:"Deux bips successifs sont émis à T<sub>em</sub> d'intervalle. Pendant ce temps, le premier front parcourt <strong>d₁ = v<sub>onde</sub> × T<sub>em</sub></strong> et la source <strong>d₂ = v × T<sub>em</sub></strong>, dans le même sens. Devant, les deux fronts sont donc séparés de λ<sub>rec</sub> = d₁ − d₂ = (v<sub>onde</sub> − v) × T<sub>em</sub>. Avec f<sub>rec</sub> = v<sub>onde</sub> / λ<sub>rec</sub> et T<sub>em</sub> = 1 / f<sub>em</sub> : <strong>f<sub>rec</sub> = f<sub>em</sub> × v<sub>onde</sub> / (v<sub>onde</sub> − v)</strong>. Derrière, λ<sub>rec</sub> = d₁ + d₂ = (v<sub>onde</sub> + v) × T<sub>em</sub> et <strong>f<sub>rec</sub> = f<sub>em</sub> × v<sub>onde</sub> / (v<sub>onde</sub> + v)</strong>. Pour f<sub>em</sub> = 440 Hz et v = 34 m·s<sup>−1</sup> : 488,9 Hz devant, 400,0 Hz derrière.",
-  state:"Source qui s'approche : v_onde − v · qui s'éloigne : v_onde + v"},
+  state:"Au dénominateur : v onde − v si la source s'approche, v onde + v si elle s'éloigne"},
  {t:54, e:66, title:"5. Plus la source va vite…",
   text:"Plus v est grande, plus les fronts se resserrent devant et plus le décalage est grand. Quand v est <strong>petite devant v<sub>onde</sub></strong>, on peut écrire <strong>|Δf| ≈ (v / v<sub>onde</sub>) × f<sub>em</sub></strong>, devant comme derrière. À 34 m·s<sup>−1</sup>, cela donne 44 Hz, au lieu de +48,9 Hz devant et −40,0 Hz derrière : une erreur d'environ 10 %. À 10 m·s<sup>−1</sup>, l'erreur tombe à 3 % ; à 102 m·s<sup>−1</sup>, elle atteint 30 %.",
-  state:"|Δf| ≈ (v / v_onde) × f_em, seulement si v ≪ v_onde"},
+  state:"|Δf| ≈ (v / v onde) × f émise, seulement si v ≪ v onde"},
  {t:66, e:74, title:"6. Quand la source rattrape ses propres ondes",
   text:"Si v se rapproche de v<sub>onde</sub>, les fronts s'empilent juste devant la source : c'est le « mur du son » qu'un avion franchit à Mach 1. La formule f<sub>em</sub> × v<sub>onde</sub> / (v<sub>onde</sub> − v) n'a plus de sens (division par zéro). Au-delà, les fronts forment un cône qui produit le « bang » supersonique : c'est <strong>hors programme</strong>.",
-  state:"Les formules supposent v < v_onde"},
+  state:"Les formules supposent v < v onde"},
  {t:74, e:86, title:"7. Radar et échographie : un aller-retour",
   text:"Un radar immobile émet une onde de fréquence f<sub>em</sub> vers une voiture qui s'approche. La voiture, qui va au-devant des fronts, en reçoit davantage : <strong>premier décalage</strong>. Elle renvoie l'onde en avançant, comme une source mobile : <strong>deuxième décalage</strong>, dans le même sens. Pour v ≪ v<sub>onde</sub> : <strong>|Δf| ≈ 2 × (v / v<sub>onde</sub>) × f<sub>em</sub></strong>. Radar à 24 GHz, voiture à 108 km/h (30 m·s<sup>−1</sup>), ondes à 3,0 × 10<sup>8</sup> m·s<sup>−1</sup> : Δf ≈ 4,8 kHz. L'échographie Doppler mesure de la même façon la vitesse du sang, avec des ultrasons.",
   state:"Réflexion sur une cible mobile : facteur 2"},
@@ -478,7 +483,7 @@ const CALL = [
   {a:1.6, b:6.4, text:"front d'onde (un bip)", lab:[300,58], anc:st => st.front ? [st.front] : [], col:EAU},
   {a:76, b:80, text:"onde émise", lab:[110,56], anc:st => st.inc ? [st.inc] : [], col:EAU},
   {a:78.4, b:83, text:"onde réfléchie", lab:[250,56], anc:st => st.refl ? [st.refl] : [], col:ROSE},
-  {a:68.2, b:72.6, text:"fronts empilés", lab:[330,62], anc:st => st.mur ? [st.mur] : [], col:OR}
+  {a:68.2, b:72.6, text:"fronts empilés", lab:[318,204], anc:st => st.mur ? [st.mur] : [], col:OR}
 ];
 
 const CUES = [[.2,'step'],[12.2,'step'],[13.2,'whoosh'],[25.2,'step'],[27.8,'pop'],[33,'good'],[37.2,'step'],[39,'pop'],[43.2,'pop'],[48.2,'good'],[54.2,'step'],[59,'whoosh'],[62.5,'whoosh'],[66.2,'step'],[67.6,'spark'],[74.2,'step'],[80.2,'good'],[86.2,'step'],[88.4,'whoosh'],[92.6,'whoosh'],[96,'final']];
@@ -486,11 +491,11 @@ const CUES = [[.2,'step'],[12.2,'step'],[13.2,'whoosh'],[25.2,'step'],[27.8,'pop
 const QUIZ = [
  {q:"Une ambulance qui émet un son de 440 Hz roule vers un piéton immobile. Le piéton entend…",
   o:["un son plus aigu, de fréquence supérieure à 440 Hz","un son plus grave, de fréquence inférieure à 440 Hz","exactement 440 Hz, mais plus fort"], a:0,
-  ex:"Devant la source, les fronts sont resserrés : ils arrivent plus souvent, donc f_rec > f_em."},
+  ex:"Devant la source, les fronts sont resserrés : ils arrivent plus souvent, donc f<sub>rec</sub> > f<sub>em</sub>."},
  {q:"Une source de 680 Hz s'éloigne d'un observateur immobile à 20 m·s⁻¹ (son à 340 m·s⁻¹). L'observateur reçoit environ…",
-  o:["720 Hz","642 Hz","640 Hz exactement, car Δf = (v / v_onde) × f_em"], a:1,
-  ex:"La source s'éloigne : f_rec = f_em × v_onde / (v_onde + v) = 680 × 340 / 360 ≈ 642 Hz. L'approximation donnerait 680 − 40 = 640 Hz, proche mais pas exacte."},
- {q:"Pourquoi un radar qui mesure la vitesse d'une voiture voit-il un décalage d'environ 2 × (v / c) × f_em ?",
+  o:["720 Hz","642 Hz","640 Hz exactement, car le décalage vaut (v / v onde) × f émise"], a:1,
+  ex:"La source s'éloigne : f<sub>rec</sub> = f<sub>em</sub> × v<sub>onde</sub> / (v<sub>onde</sub> + v) = 680 × 340 / 360 ≈ 642 Hz. L'approximation donnerait 680 − 40 = 640 Hz, proche mais pas exacte."},
+ {q:"Pourquoi un radar qui mesure la vitesse d'une voiture voit-il un décalage d'environ 2 × (v / c) × f émise ?",
   o:["Parce que l'onde fait l'aller et le retour à la vitesse 2c","Parce que l'onde est décalée deux fois : reçue par la voiture en mouvement, puis renvoyée par elle","Parce que la voiture émet sa propre onde en plus de celle du radar"], a:1,
   ex:"La voiture joue deux rôles successifs : récepteur mobile, puis émetteur mobile. Les deux décalages s'ajoutent."},
  {q:"Dans le spectre d'une galaxie, la raie Hα (656,3 nm au laboratoire) est observée à 663,0 nm. La galaxie…",
