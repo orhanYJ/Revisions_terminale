@@ -37,7 +37,7 @@ def main():
     base = lire("base.css")
     i, j = base.index("/* ---------- Thèmes"), base.index(":root{\n  --titre")
     css = base[:i] + lire("themes.css") + "\n" + base[j:]
-    css = css.replace('[data-theme="minuit"]', '[data-theme="garde"]') + "\n" + lire("ajouts.css")
+    css = css.replace('[data-theme="minuit"]', '[data-theme="garde"]') + "\n" + lire("ajouts.css") + "\n" + lire("identite.css")
     chaps = chapitres()
     med = os.path.join(RACINE, "medecine")
     dl = os.path.join(med, "lecons")

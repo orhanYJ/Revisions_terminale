@@ -25,7 +25,7 @@
 @font-face{font-family:"H Garamond";src:url(hlp/polices/ebg.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"H Garamond";src:url(hlp/polices/ebg-it.woff2) format("woff2");font-style:italic;font-display:swap}
 @font-face{font-family:"H Titrage";src:url(hlp/polices/titrage.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"H Fraunces";src:url(medecine/polices/fraunces-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"H Archivo";src:url(medecine/polices/archivo-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"H Bricolage";src:url(par-coeur/polices/bricolage-grotesque-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 
 
@@ -182,7 +182,7 @@ body{font-family:var(--sys);line-height:1.5;-webkit-font-smoothing:antialiased;c
 .f-acle .nom{font-family:"H Spectral",Georgia,serif;font-style:italic;font-weight:500}
 .f-aclo .nom{font-family:"H Grotesk",var(--sys);font-weight:700;letter-spacing:-.02em}
 .f-it .nom{font-family:"H Garamond",Georgia,serif;font-style:italic}
-.f-pouls .nom{font-family:"H Fraunces",Georgia,serif;font-weight:700;font-size:15cqw;letter-spacing:-.01em}
+.f-pouls .nom{font-family:"H Archivo",system-ui,sans-serif;font-weight:800;font-size:14cqw;letter-spacing:.02em;text-transform:uppercase}
 .f-pq .nom{font-family:"H Bricolage","H Grotesk",var(--sys);font-weight:800;letter-spacing:-.025em}
 @keyframes cli{50%{opacity:0}}
 
@@ -485,7 +485,7 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
         '<path d="M176 84c-6 3-10 9-11 16" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/></g>'+
         '<path d="'+ecg+'" fill="none" stroke="'+a.ink+'" stroke-opacity=".14" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>'+
         '<path class="trace boucle" style="--l:700;--du:2.8s" d="'+ecg+'" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>'+
-        '<text x="200" y="376" text-anchor="middle" font-family="H Fraunces,Georgia,serif" font-weight="700" font-size="30" fill="'+a.ink+'">72 bpm</text></svg>';
+        '<text x="200" y="376" text-anchor="middle" font-family="H Archivo,system-ui,sans-serif" font-weight="800" font-size="30" fill="'+a.ink+'">72 bpm</text></svg>';
     },
     ruban:function(a){
       var w='';[['#1F7A4D',150,0],['#FFFFFF',190,-.5],['#C8102E',230,-1]].forEach(function(r){w+='<path class="ruban" style="--de:'+r[2]+'s" d="M20 '+r[1]+' C90 '+(r[1]-40)+' 150 '+(r[1]+40)+' 210 '+r[1]+' S330 '+(r[1]-40)+' 390 '+r[1]+'" fill="none" stroke="'+r[0]+'" stroke-width="22" stroke-linecap="round"/>';});
@@ -706,7 +706,7 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
     {id:'redpen',f:'redpen',mat:'Anglais B1 → C1',nom:'The Red Pen',desc:'English grammar, corrected in red',m:'stylo',c1:'#0D1525',c2:'#1E2D4A',ink:'#EDE6D6',acc:'#E2483D',glow:'#FF5A4E',fond:'#1E2D4A',forme:[8,2.7,.1]},
     {id:'vocab',f:'vocab',mat:'Vocabulaire anglais',nom:'Wordsmith',desc:'Five words a day, for good',m:'stylo',c1:'#22142f',c2:'#3b2257',ink:'#F7F0E6',acc:'#E3A03A',glow:'#F0B453',fond:'#3b2257',forme:[7,2.3,.12]},
     {id:'italien',f:'it',mat:'Italien LVB',nom:'La Grammatica',desc:'La grammaire de A2 à B2, en français',m:'ruban',c1:'#F7F2E5',c2:'#D3E4D2',ink:'#1E3A2B',acc:'#1F7A4D',glow:'#6FD39A',fond:'#12452E',forme:[9,2.2,.1]},
-    {id:'medecine',f:'pouls',mat:'Santé · après le bac',nom:'Pouls',desc:'Prendre de l’avance sur la première année de santé',m:'pouls',c1:'#EFF8F6',c2:'#C9E8E2',ink:'#14303A',acc:'#0E8F87',glow:'#4FD1C5',fond:'#0E4A46',forme:[9,2.1,.1]}
+    {id:'medecine',f:'pouls',mat:'Santé · après le bac',nom:'Pouls',desc:'Prendre de l’avance sur la première année de santé',m:'pouls',c1:'#F2F5F8',c2:'#D7E6F2',ink:'#0B2A3C',acc:'#0067B1',glow:'#5AB0F0',fond:'#0B3558',forme:[9,2.1,.1]}
   ];
   var N=APPS.length;
   var reduit=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
