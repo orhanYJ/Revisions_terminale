@@ -644,6 +644,328 @@
      ]
     }
    ]
+  },
+  {
+   "titre": "Moment dipolaire et polarité des molécules",
+   "html": "<p class=\"accroche\">Une molécule peut contenir des liaisons polarisées sans être polaire : tout dépend de sa forme. Et la polarité décide de ce qui se dissout dans quoi.</p><div class=\"cles\"><span>dipôle</span><span>moment dipolaire μ</span><span>debye</span><span>molécule polaire</span><span>molécule apolaire</span><span>hydrophile</span><span>hydrophobe</span><span>amphiphile</span></div><h3>Le moment dipolaire d'une liaison</h3><ul class=\"pts\"><li><b>Dipôle</b> : deux charges opposées (+q et −q) séparées d'une distance d.</li><li><b>Moment dipolaire</b> : vecteur μ, de norme <strong>μ = q × d</strong>.</li><li><b>Unité</b> : le <strong>debye</strong> (D) ; 1 D ≈ 3,3 × 10⁻³⁰ C·m.</li><li><b>Liaison polarisée</b> : chaque liaison polarisée porte un moment, d'autant plus grand que Δχ est grand.</li></ul><figure class=\"schema\"><svg viewBox=\"0 0 340 158\" role=\"img\" aria-label=\"Le dipôle de la liaison H–Cl : charge partielle positive sur H, négative sur Cl, moment dipolaire orienté de Cl vers H\"><g font-family=\"inherit\"><defs><marker id=\"chim2-f4\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--m4)\"/></marker></defs><path d=\"M120.9 50L192 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"110\" y=\"57.2\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">H</text><text x=\"210\" y=\"57.2\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">Cl</text><path d=\"M229.7 54.6L229.7 45.4\" stroke=\"var(--m3)\" stroke-width=\"1.7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M214.6 35.5L205.4 35.5\" stroke=\"var(--m3)\" stroke-width=\"1.7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M205.4 64.5L214.6 64.5\" stroke=\"var(--m3)\" stroke-width=\"1.7\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"110\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">δ+</text><text x=\"210\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" fill=\"var(--m3)\" font-weight=\"700\">δ−</text><path d=\"M206 86L116 86\" stroke=\"var(--m4)\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#chim2-f4)\"/><text x=\"160\" y=\"104\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">moment dipolaire μ</text><text x=\"160\" y=\"120\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">orienté de δ− vers δ+ ; μ = q × d</text><path d=\"M110 134L210 134\" stroke=\"var(--doux)\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M110 129L110 139\" stroke=\"var(--doux)\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M210 129L210 139\" stroke=\"var(--doux)\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"160\" y=\"150\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">d = 127 pm ; μ(HCl) = 1,08 D</text></g></svg><figcaption>Une liaison polarisée est un petit dipôle. Convention des physiciens (UICPA) : la flèche va de la charge − vers la charge +.</figcaption></figure><div class=\"piege\"><b>Piège</b>Deux conventions coexistent. En physique (et pour l'UICPA), μ va de <strong>− vers +</strong>. Beaucoup de livres de chimie organique dessinent l'inverse (flèche barrée, du + vers le −). Vérifier la convention de sa faculté.</div><h3>Le moment dipolaire d'une molécule</h3><ul class=\"pts\"><li><b>Règle</b> : μ de la molécule = <strong>somme vectorielle</strong> des moments de ses liaisons (et de ses doublets non liants).</li><li><b>Molécule polaire</b> : μ ≠ 0, ses centres des charges + et − ne coïncident pas.</li><li><b>Molécule apolaire</b> : μ = 0, soit sans liaison polarisée, soit avec des moments qui s'<strong>annulent</strong> par symétrie.</li></ul><figure class=\"schema\"><svg viewBox=\"0 0 340 258\" role=\"img\" aria-label=\"Moments dipolaires de l'eau, du dioxyde de carbone, de l'ammoniac et du méthane\"><g font-family=\"inherit\"><defs><marker id=\"chim2-f2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--m2)\"/></marker><marker id=\"chim2-f4\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--m4)\"/></marker></defs><path d=\"M76.9 42.3L59.3 55.9\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M93.1 42.3L110.7 55.9\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"85\" y=\"41.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">O</text><text x=\"51.8\" y=\"67.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">H</text><text x=\"118.2\" y=\"67.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">H</text><path d=\"M81.8 23.5L74.3 28.8\" stroke=\"var(--m3)\" stroke-width=\"1.7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M95.7 28.8L88.2 23.5\" stroke=\"var(--m3)\" stroke-width=\"1.7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M83.8 49.6L63.9 65\" stroke=\"var(--m2)\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#chim2-f2)\"/><path d=\"M86.2 49.6L106.1 65\" stroke=\"var(--m2)\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#chim2-f2)\"/><path d=\"M85 52L85 102\" stroke=\"var(--m4)\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#chim2-f4)\"/><text x=\"93\" y=\"100\" font-size=\"11\" text-anchor=\"start\" fill=\"var(--m4)\" font-weight=\"700\">μ = 1,85 D</text><text x=\"85\" y=\"122\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">H₂O coudée : polaire</text><path d=\"M223.1 49.4L244.9 49.4\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M223.1 54.6L244.9 54.6\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M265.1 49.4L286.9 49.4\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M265.1 54.6L286.9 54.6\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"213\" y=\"57.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">O</text><text x=\"255\" y=\"57.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">C</text><text x=\"297\" y=\"57.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">O</text><path d=\"M217.6 39.8L208.4 39.8\" stroke=\"var(--m3)\" stroke-width=\"1.7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M208.4 64.2L217.6 64.2\" stroke=\"var(--m3)\" stroke-width=\"1.7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M301.6 39.8L292.4 39.8\" stroke=\"var(--m3)\" stroke-width=\"1.7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M292.4 64.2L301.6 64.2\" stroke=\"var(--m3)\" stroke-width=\"1.7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M221 28L245 28\" stroke=\"var(--m2)\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#chim2-f2)\"/><path d=\"M289 28L265 28\" stroke=\"var(--m2)\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#chim2-f2)\"/><text x=\"255\" y=\"86\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">μ = 0</text><text x=\"255\" y=\"100\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">les deux moments s'annulent</text><text x=\"255\" y=\"122\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">CO₂ linéaire : apolaire</text><path d=\"M61.2 171.1L48.6 178.3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M70 176.5L66.4 189.5L73.6 189.5z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\".8\" stroke-linejoin=\"round\"/><path d=\"M78.5 171.6L79.1 170.6\" stroke=\"currentColor\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M80.1 173L81.2 171.2\" stroke=\"currentColor\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M81.7 174.5L83.2 171.9\" stroke=\"currentColor\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M83.2 175.9L85.2 172.5\" stroke=\"currentColor\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M84.8 177.3L87.2 173.1\" stroke=\"currentColor\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M86.4 178.8L89.2 173.8\" stroke=\"currentColor\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M87.9 180.2L91.3 174.4\" stroke=\"currentColor\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M89.5 181.6L93.3 175.1\" stroke=\"currentColor\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"70\" y=\"171.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">N</text><text x=\"40.6\" y=\"188.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">H</text><text x=\"70\" y=\"205.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">H</text><text x=\"99.4\" y=\"188.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">H</text><path d=\"M74.6 153.8L65.4 153.8\" stroke=\"var(--m3)\" stroke-width=\"1.7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M128 158L128 206\" stroke=\"var(--m4)\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#chim2-f4)\"/><text x=\"134\" y=\"184\" font-size=\"11\" text-anchor=\"start\" fill=\"var(--m4)\" font-weight=\"700\">μ = 1,47 D</text><text x=\"85\" y=\"250\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">NH₃ pyramidale : polaire</text><path d=\"M246.6 166.1L234.9 157.8\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M263.4 166.1L275.1 157.8\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M249.1 180.5L238.2 189.7L244.1 193.8z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\".8\" stroke-linejoin=\"round\"/><path d=\"M260.5 180.8L261.4 180.1\" stroke=\"currentColor\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M261.2 182.7L262.9 181.5\" stroke=\"currentColor\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M262 184.6L264.4 182.8\" stroke=\"currentColor\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M262.7 186.4L265.9 184.2\" stroke=\"currentColor\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M263.5 188.3L267.4 185.5\" stroke=\"currentColor\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M264.2 190.2L268.9 186.9\" stroke=\"currentColor\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M265 192L270.4 188.2\" stroke=\"currentColor\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M265.7 193.9L271.9 189.6\" stroke=\"currentColor\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"255\" y=\"177.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">C</text><text x=\"227.2\" y=\"158.1\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">H</text><text x=\"282.8\" y=\"158.1\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">H</text><text x=\"235.5\" y=\"205.6\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">H</text><text x=\"274.5\" y=\"205.6\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">H</text><text x=\"255\" y=\"226\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">μ = 0 (symétrie)</text><text x=\"255\" y=\"250\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">CH₄ tétraédrique : apolaire</text><path d=\"M170 10L170 252\" stroke=\"var(--doux)\" stroke-width=\"0.8\" fill=\"none\" stroke-linecap=\"round\" opacity=\".4\"/><path d=\"M8 132L332 132\" stroke=\"var(--doux)\" stroke-width=\"0.8\" fill=\"none\" stroke-linecap=\"round\" opacity=\".4\"/></g></svg><figcaption>Flèches ocre : moments de liaison (de O vers H, de O vers C). Flèche rouge : moment total de la molécule (pour NH₃, dessiné à côté). La forme décide s'ils s'additionnent ou s'annulent.</figcaption></figure><div class=\"defile\"><table><tr><th>Molécule</th><th>Géométrie</th><th>μ (D)</th><th>Bilan</th></tr><tr><td>H₂O</td><td>coudée</td><td>1,85</td><td>polaire</td></tr><tr><td>NH₃</td><td>pyramidale</td><td>1,47</td><td>polaire</td></tr><tr><td>HCl</td><td>linéaire</td><td>1,08</td><td>polaire</td></tr><tr><td>CHCl₃</td><td>tétraèdre déformé</td><td>≈ 1,0</td><td>polaire</td></tr><tr><td>CO₂</td><td>linéaire</td><td>0</td><td>apolaire</td></tr><tr><td>CCl₄</td><td>tétraédrique</td><td>0</td><td>apolaire</td></tr><tr><td>CH₄</td><td>tétraédrique</td><td>0</td><td>apolaire</td></tr></table></div><div class=\"cle\"><b>À retenir</b>Liaisons polarisées + forme symétrique (CO₂, CCl₄) = molécule <strong>apolaire</strong>. C'est la géométrie VSEPR qui tranche.</div><ul class=\"pts\"><li><b>CCl₄ et CHCl₃</b> : même forme, mais remplacer un Cl par un H casse la symétrie ; le chloroforme CHCl₃, ancien anesthésique, est polaire.</li><li><b>L'eau</b> : très polaire grâce à sa forme coudée ; si elle était linéaire, comme CO₂, elle serait apolaire et perdrait son rôle de solvant du vivant.</li></ul><h3>Polarité et solubilité</h3><ul class=\"pts\"><li><b>« Qui se ressemble s'assemble »</b> : un composé polaire se dissout dans un solvant polaire, un apolaire dans un apolaire.</li><li><b>Hydrophiles</b> (polaires ou chargés) : ions, glucose (nombreux O–H), urée, acides aminés. Ils voyagent <strong>dissous dans le plasma</strong>.</li><li><b>Hydrophobes</b> (apolaires) : triglycérides, cholestérol, vitamines A, D, E, K. Dans le sang, ils voyagent dans des <strong>lipoprotéines</strong>.</li><li><b>Amphiphiles</b> : une partie polaire et une partie apolaire : phospholipides des membranes, savons, sels biliaires.</li></ul><figure class=\"schema\"><svg viewBox=\"0 0 340 150\" role=\"img\" aria-label=\"Molécules amphiphiles à l'interface eau-huile : tête polaire dans l'eau, queues apolaires dans l'huile\"><g font-family=\"inherit\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"74\" rx=\"0\" fill=\"var(--accent)\" fill-opacity=\"0.12\" stroke=\"none\"/><rect x=\"0\" y=\"74\" width=\"340\" height=\"76\" rx=\"0\" fill=\"var(--m2)\" fill-opacity=\"0.14\" stroke=\"none\"/><path d=\"M0 74L340 74\" stroke=\"currentColor\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" opacity=\".6\"/><text x=\"10\" y=\"18\" font-size=\"11\" text-anchor=\"start\" fill=\"var(--accent)\" font-weight=\"700\">eau (polaire)</text><text x=\"10\" y=\"144\" font-size=\"11\" text-anchor=\"start\" fill=\"var(--m2)\" font-weight=\"700\">huile, graisse (apolaire)</text><circle cx=\"40\" cy=\"62\" r=\"9\" fill=\"var(--m4)\" fill-opacity=\"0.45\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M36 71L39 80L33 89L39 98L33 107L39 116L33 125\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M44 71L47 80L41 89L47 98L41 107L47 116L41 125\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"80\" cy=\"62\" r=\"9\" fill=\"var(--m4)\" fill-opacity=\"0.45\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M76 71L79 80L73 89L79 98L73 107L79 116L73 125\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 71L87 80L81 89L87 98L81 107L87 116L81 125\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"120\" cy=\"62\" r=\"9\" fill=\"var(--m4)\" fill-opacity=\"0.45\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M116 71L119 80L113 89L119 98L113 107L119 116L113 125\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M124 71L127 80L121 89L127 98L121 107L127 116L121 125\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"160\" cy=\"62\" r=\"9\" fill=\"var(--m4)\" fill-opacity=\"0.45\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M156 71L159 80L153 89L159 98L153 107L159 116L153 125\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M164 71L167 80L161 89L167 98L161 107L167 116L161 125\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"200\" cy=\"62\" r=\"9\" fill=\"var(--m4)\" fill-opacity=\"0.45\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M196 71L199 80L193 89L199 98L193 107L199 116L193 125\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M204 71L207 80L201 89L207 98L201 107L207 116L201 125\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"272\" y=\"48\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">têtes polaires :</text><text x=\"272\" y=\"61\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">hydrophiles</text><path d=\"M228 58L210 62\" stroke=\"currentColor\" stroke-width=\"0.8\" fill=\"none\" stroke-linecap=\"round\" opacity=\".7\"/><text x=\"272\" y=\"104\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">queues apolaires :</text><text x=\"272\" y=\"117\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">hydrophobes</text><path d=\"M222 108L206 108\" stroke=\"currentColor\" stroke-width=\"0.8\" fill=\"none\" stroke-linecap=\"round\" opacity=\".7\"/></g></svg><figcaption>Une molécule amphiphile (phospholipide, savon, sel biliaire) se place à la frontière : c'est ainsi que la bile disperse les graisses en fines gouttelettes.</figcaption></figure><div class=\"duo\"><div><h4>Passer la membrane</h4><ul><li>Le cœur de la membrane est <strong>apolaire</strong>.</li><li>O₂, CO₂, petites molécules apolaires : diffusent librement.</li><li>Médicaments liposolubles : franchissent mieux les membranes, y compris vers le cerveau.</li></ul></div><div><h4>Être éliminé</h4><ul><li>Le rein élimine surtout des molécules <strong>hydrosolubles</strong>.</li><li>Le foie rend de nombreux médicaments plus polaires (en leur greffant des groupes O–H, sulfate…) pour qu'ils soient éliminés dans l'urine.</li></ul></div></div><div class=\"lienT\"><b>Lien avec le lycée</b>Molécule polaire, solubilité et savons sont vus en Première (spécialité physique-chimie). Le moment dipolaire chiffré en debye est nouveau.</div>",
+   "retenir": [
+    "Moment dipolaire : μ = q × d, en debye (D) ; orienté de − vers + en physique (convention inverse dans certains livres de chimie).",
+    "μ d'une molécule = somme vectorielle des moments de liaison : polaire si μ ≠ 0, apolaire si μ = 0.",
+    "H₂O (coudée, 1,85 D) et NH₃ (pyramidale, 1,47 D) sont polaires ; CO₂ (linéaire) et CH₄, CCl₄ (tétraédriques) sont apolaires.",
+    "Qui se ressemble s'assemble : les hydrophiles (ions, glucose) se dissolvent dans le plasma, les hydrophobes (lipides, vitamines A, D, E, K) voyagent dans des lipoprotéines.",
+    "Les amphiphiles (phospholipides, savons, sels biliaires) ont une tête polaire et une queue apolaire."
+   ],
+   "cartes": [
+    {
+     "q": "Formule du moment dipolaire d'un dipôle ?",
+     "r": "μ = q × d (charge × distance entre les charges)."
+    },
+    {
+     "q": "Unité usuelle du moment dipolaire ?",
+     "r": "Le debye (D), environ 3,3 × 10⁻³⁰ C·m."
+    },
+    {
+     "q": "Orientation du moment dipolaire selon la convention des physiciens (UICPA) ?",
+     "r": "De la charge négative vers la charge positive."
+    },
+    {
+     "q": "Comment obtient-on le moment dipolaire d'une molécule ?",
+     "r": "Par la somme vectorielle des moments de ses liaisons (et de ses doublets non liants)."
+    },
+    {
+     "q": "Pourquoi CO₂ est-il apolaire malgré ses liaisons C=O polarisées ?",
+     "r": "La molécule est linéaire : les deux moments, opposés, s'annulent."
+    },
+    {
+     "q": "Moment dipolaire de l'eau ?",
+     "r": "1,85 D : l'eau coudée est polaire."
+    },
+    {
+     "q": "Pourquoi CCl₄ est-il apolaire alors que CHCl₃ est polaire ?",
+     "r": "CCl₄ est un tétraèdre symétrique (moments annulés) ; remplacer un Cl par un H casse la symétrie."
+    },
+    {
+     "q": "NH₃ est-elle polaire ?",
+     "r": "Oui (1,47 D) : pyramidale, ses moments ne s'annulent pas."
+    },
+    {
+     "q": "Que signifie « qui se ressemble s'assemble » ?",
+     "r": "Un composé polaire se dissout dans un solvant polaire, un composé apolaire dans un solvant apolaire."
+    },
+    {
+     "q": "Citer quatre vitamines liposolubles.",
+     "r": "A, D, E et K."
+    },
+    {
+     "q": "Comment les lipides voyagent-ils dans le sang ?",
+     "r": "Dans des lipoprotéines, car ils sont hydrophobes."
+    },
+    {
+     "q": "Qu'est-ce qu'une molécule amphiphile ? Un exemple.",
+     "r": "Une molécule à tête polaire et queue apolaire : phospholipide, savon, sel biliaire."
+    },
+    {
+     "q": "Pourquoi O₂ et CO₂ traversent-ils facilement la membrane ?",
+     "r": "Petits et apolaires, ils diffusent à travers son cœur apolaire."
+    },
+    {
+     "q": "Pourquoi le foie rend-il les médicaments plus polaires ?",
+     "r": "Pour qu'ils deviennent hydrosolubles et soient éliminés par le rein dans l'urine."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos du moment dipolaire :",
+     "p": [
+      [
+       "Il s'exprime usuellement en debye.",
+       1,
+       ""
+      ],
+      [
+       "Une molécule qui contient des liaisons polarisées est toujours polaire.",
+       0,
+       "Non : CO₂ et CCl₄ ont des liaisons polarisées mais sont apolaires par symétrie."
+      ],
+      [
+       "Le moment dipolaire d'une molécule est la somme vectorielle des moments de ses liaisons.",
+       1,
+       ""
+      ],
+      [
+       "Le moment dipolaire de CH₄ est nul.",
+       1,
+       ""
+      ],
+      [
+       "Le moment dipolaire de H₂O est nul car ses deux liaisons O–H sont identiques.",
+       0,
+       "Elles sont identiques mais pas opposées : la molécule est coudée, μ = 1,85 D."
+      ]
+     ]
+    },
+    {
+     "q": "Parmi ces molécules, lesquelles sont polaires ?",
+     "p": [
+      [
+       "NH₃",
+       1,
+       "Pyramidale : 1,47 D."
+      ],
+      [
+       "CO₂",
+       0,
+       "Linéaire : les deux moments s'annulent."
+      ],
+      [
+       "CHCl₃",
+       1,
+       "Tétraèdre non symétrique."
+      ],
+      [
+       "CCl₄",
+       0,
+       "Tétraèdre symétrique : μ = 0."
+      ],
+      [
+       "HCl",
+       1,
+       "1,08 D."
+      ]
+     ]
+    },
+    {
+     "q": "À propos de la polarité et de la solubilité :",
+     "p": [
+      [
+       "Le glucose est hydrophile.",
+       1,
+       "Ses nombreux groupes O–H sont polaires."
+      ],
+      [
+       "Le cholestérol circule dissous librement dans le plasma.",
+       0,
+       "Hydrophobe, il voyage dans des lipoprotéines."
+      ],
+      [
+       "La vitamine C est une vitamine liposoluble.",
+       0,
+       "Elle est hydrosoluble ; les liposolubles sont A, D, E et K."
+      ],
+      [
+       "Les sels biliaires sont amphiphiles.",
+       1,
+       ""
+      ],
+      [
+       "Le rein élimine surtout des molécules hydrosolubles.",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "L'hybridation des orbitales : liaisons σ et π",
+   "html": "<p class=\"accroche\">Le carbone n'a que deux électrons célibataires, il fait pourtant quatre liaisons identiques : l'hybridation explique ce paradoxe et la forme des molécules organiques.</p><div class=\"cles\"><span>orbitale atomique</span><span>hybridation</span><span>sp³</span><span>sp²</span><span>sp</span><span>liaison σ</span><span>liaison π</span><span>rotation bloquée</span><span>isomères cis / trans</span></div><h3>Le paradoxe du carbone</h3><ul class=\"pts\"><li><b>Orbitale atomique</b> : zone où l'électron a de fortes chances de se trouver. <strong>s</strong> : sphère ; <strong>p</strong> : deux lobes, trois orientations (px, py, pz) à 90°.</li><li><b>Carbone isolé</b> : 1s² 2s² 2p² ; seulement <strong>2 électrons célibataires</strong>, il devrait faire 2 liaisons.</li><li><b>Dans CH₄</b> : <strong>4 liaisons identiques</strong> à 109,5°.</li><li><b>Solution</b> (Pauling, 1931) : <strong>promotion</strong> d'un électron 2s vers 2p, puis <strong>mélange</strong> (hybridation) des orbitales 2s et 2p en orbitales nouvelles, toutes équivalentes.</li></ul><figure class=\"schema\"><svg viewBox=\"0 0 340 188\" role=\"img\" aria-label=\"Cases quantiques du carbone : état fondamental, promotion d'un électron 2s vers 2p, puis mélange en quatre orbitales sp3\"><g font-family=\"inherit\"><defs><marker id=\"chim2-fl\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs><path d=\"M14 150L14 20\" stroke=\"currentColor\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#chim2-fl)\"/><text x=\"20\" y=\"22\" font-size=\"11\" text-anchor=\"start\" fill=\"var(--doux)\">énergie</text><rect x=\"44\" y=\"112\" width=\"20\" height=\"20\" rx=\"2\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M50 128L50 116\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M50 116L47 120\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M58 116L58 128\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M58 128L61 124\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"54\" y=\"146\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">2s</text><rect x=\"30\" y=\"52\" width=\"20\" height=\"20\" rx=\"2\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M40 68L40 56\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M40 56L37 60\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"52\" y=\"52\" width=\"20\" height=\"20\" rx=\"2\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M62 68L62 56\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M62 56L59 60\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"74\" y=\"52\" width=\"20\" height=\"20\" rx=\"2\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"63\" y=\"86\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">2p</text><text x=\"63\" y=\"168\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">état fondamental</text><text x=\"63\" y=\"181\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">2 e⁻ célibataires</text><path d=\"M104 92L122 92\" stroke=\"currentColor\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#chim2-fl)\"/><rect x=\"150\" y=\"112\" width=\"20\" height=\"20\" rx=\"2\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M160 128L160 116\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M160 116L157 120\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"160\" y=\"146\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">2s</text><rect x=\"136\" y=\"52\" width=\"20\" height=\"20\" rx=\"2\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M146 68L146 56\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M146 56L143 60\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"158\" y=\"52\" width=\"20\" height=\"20\" rx=\"2\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M168 68L168 56\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M168 56L165 60\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"180\" y=\"52\" width=\"20\" height=\"20\" rx=\"2\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M190 68L190 56\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M190 56L187 60\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"169\" y=\"86\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">2p</text><path d=\"M156 108Q140 90 146 74\" stroke=\"var(--m4)\" stroke-width=\"1.2\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-dasharray=\"3 2\" marker-end=\"url(#chim2-fl)\"/><text x=\"169\" y=\"168\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">promotion</text><text x=\"169\" y=\"181\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">un e⁻ 2s → 2p</text><path d=\"M210 92L228 92\" stroke=\"currentColor\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#chim2-fl)\"/><rect x=\"238\" y=\"82\" width=\"20\" height=\"20\" rx=\"2\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M248 98L248 86\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M248 86L245 90\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"260\" y=\"82\" width=\"20\" height=\"20\" rx=\"2\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M270 98L270 86\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M270 86L267 90\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"282\" y=\"82\" width=\"20\" height=\"20\" rx=\"2\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M292 98L292 86\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M292 86L289 90\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"304\" y=\"82\" width=\"20\" height=\"20\" rx=\"2\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M314 98L314 86\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M314 86L311 90\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"238\" y=\"82\" width=\"20\" height=\"20\" rx=\"2\" fill=\"var(--accent)\" fill-opacity=\"0.18\" stroke=\"none\"/><rect x=\"260\" y=\"82\" width=\"20\" height=\"20\" rx=\"2\" fill=\"var(--accent)\" fill-opacity=\"0.18\" stroke=\"none\"/><rect x=\"282\" y=\"82\" width=\"20\" height=\"20\" rx=\"2\" fill=\"var(--accent)\" fill-opacity=\"0.18\" stroke=\"none\"/><rect x=\"304\" y=\"82\" width=\"20\" height=\"20\" rx=\"2\" fill=\"var(--accent)\" fill-opacity=\"0.18\" stroke=\"none\"/><text x=\"282\" y=\"118\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">4 × sp³</text><text x=\"282\" y=\"168\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">hybridation</text><text x=\"282\" y=\"181\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">4 orbitales identiques</text></g></svg><figcaption>Le carbone isolé n'a que 2 électrons célibataires. Après promotion et mélange de 2s avec les trois 2p, il dispose de 4 orbitales sp³ identiques, chacune avec un électron : 4 liaisons.</figcaption></figure><h3>Trois hybridations</h3><div class=\"defile\"><table><tr><th></th><th>Mélange</th><th>Hybrides</th><th>Géométrie</th><th>p restantes</th></tr><tr><td><b>sp³</b></td><td>1 s + 3 p</td><td>4</td><td>tétraèdre, 109,5°</td><td>0</td></tr><tr><td><b>sp²</b></td><td>1 s + 2 p</td><td>3</td><td>trigonale plane, 120°</td><td>1</td></tr><tr><td><b>sp</b></td><td>1 s + 1 p</td><td>2</td><td>linéaire, 180°</td><td>2</td></tr></table></div><figure class=\"schema\"><svg viewBox=\"0 0 340 150\" role=\"img\" aria-label=\"Forme des orbitales hybrides : sp3 en tétraèdre, sp2 en triangle plan avec une orbitale p perpendiculaire, sp linéaire avec deux orbitales p\"><g font-family=\"inherit\"><ellipse cx=\"57\" cy=\"49\" rx=\"17\" ry=\"8.5\" transform=\"rotate(-90 57 49)\" fill=\"var(--accent)\" fill-opacity=\"0.3\" stroke=\"var(--accent)\" stroke-width=\"1\"/><ellipse cx=\"42.6\" cy=\"71.2\" rx=\"15.3\" ry=\"8.5\" transform=\"rotate(-200 42.6 71.2)\" fill=\"var(--accent)\" fill-opacity=\"0.3\" stroke=\"var(--accent)\" stroke-width=\"1\"/><ellipse cx=\"71.4\" cy=\"71.2\" rx=\"15.3\" ry=\"8.5\" transform=\"rotate(-340 71.4 71.2)\" fill=\"var(--accent)\" fill-opacity=\"0.3\" stroke=\"var(--accent)\" stroke-width=\"1\"/><ellipse cx=\"55.8\" cy=\"79.5\" rx=\"13.6\" ry=\"8.5\" transform=\"rotate(-265 55.8 79.5)\" fill=\"var(--accent)\" fill-opacity=\"0.5\" stroke=\"var(--accent)\" stroke-width=\"1\"/><circle cx=\"57\" cy=\"66\" r=\"3\" fill=\"currentColor\" stroke=\"none\"/><text x=\"57\" y=\"128\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">sp³ : 4 orbitales</text><text x=\"57\" y=\"141\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">tétraèdre, 109,5°</text><ellipse cx=\"170\" cy=\"50\" rx=\"16\" ry=\"7\" transform=\"rotate(-90 170 50)\" fill=\"var(--m3)\" fill-opacity=\"0.25\" stroke=\"var(--m3)\" stroke-width=\"1\"/><ellipse cx=\"170\" cy=\"82\" rx=\"16\" ry=\"7\" transform=\"rotate(-270 170 82)\" fill=\"var(--m3)\" fill-opacity=\"0.15\" stroke=\"var(--m3)\" stroke-width=\"1\"/><ellipse cx=\"187\" cy=\"66\" rx=\"17\" ry=\"8.5\" transform=\"rotate(0 187 66)\" fill=\"var(--accent)\" fill-opacity=\"0.3\" stroke=\"var(--accent)\" stroke-width=\"1\"/><ellipse cx=\"159.6\" cy=\"58.7\" rx=\"12.8\" ry=\"8.5\" transform=\"rotate(-145 159.6 58.7)\" fill=\"var(--accent)\" fill-opacity=\"0.3\" stroke=\"var(--accent)\" stroke-width=\"1\"/><ellipse cx=\"159.6\" cy=\"73.3\" rx=\"12.8\" ry=\"8.5\" transform=\"rotate(-215 159.6 73.3)\" fill=\"var(--accent)\" fill-opacity=\"0.3\" stroke=\"var(--accent)\" stroke-width=\"1\"/><circle cx=\"170\" cy=\"66\" r=\"3\" fill=\"currentColor\" stroke=\"none\"/><text x=\"170\" y=\"128\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">sp² : 3 orbitales à 120°</text><text x=\"170\" y=\"141\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">+ 1 orbitale p</text><ellipse cx=\"283\" cy=\"51\" rx=\"15\" ry=\"7\" transform=\"rotate(-90 283 51)\" fill=\"var(--m3)\" fill-opacity=\"0.25\" stroke=\"var(--m3)\" stroke-width=\"1\"/><ellipse cx=\"283\" cy=\"81\" rx=\"15\" ry=\"7\" transform=\"rotate(-270 283 81)\" fill=\"var(--m3)\" fill-opacity=\"0.15\" stroke=\"var(--m3)\" stroke-width=\"1\"/><ellipse cx=\"292.8\" cy=\"59.1\" rx=\"12\" ry=\"6\" transform=\"rotate(-35 292.8 59.1)\" fill=\"var(--m3)\" fill-opacity=\"0.18\" stroke=\"var(--m3)\" stroke-width=\"1\"/><ellipse cx=\"273.2\" cy=\"72.9\" rx=\"12\" ry=\"6\" transform=\"rotate(-215 273.2 72.9)\" fill=\"var(--m3)\" fill-opacity=\"0.108\" stroke=\"var(--m3)\" stroke-width=\"1\"/><ellipse cx=\"300\" cy=\"66\" rx=\"17\" ry=\"8.5\" transform=\"rotate(0 300 66)\" fill=\"var(--accent)\" fill-opacity=\"0.3\" stroke=\"var(--accent)\" stroke-width=\"1\"/><ellipse cx=\"266\" cy=\"66\" rx=\"17\" ry=\"8.5\" transform=\"rotate(-180 266 66)\" fill=\"var(--accent)\" fill-opacity=\"0.3\" stroke=\"var(--accent)\" stroke-width=\"1\"/><circle cx=\"283\" cy=\"66\" r=\"3\" fill=\"currentColor\" stroke=\"none\"/><text x=\"283\" y=\"128\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">sp : 2 orbitales à 180°</text><text x=\"283\" y=\"141\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">+ 2 orbitales p</text><path d=\"M113 14L113 146\" stroke=\"var(--doux)\" stroke-width=\"0.8\" fill=\"none\" stroke-linecap=\"round\" opacity=\".4\"/><path d=\"M227 14L227 146\" stroke=\"var(--doux)\" stroke-width=\"0.8\" fill=\"none\" stroke-linecap=\"round\" opacity=\".4\"/></g></svg><figcaption>En couleur : orbitales hybrides (une liaison σ chacune). En violet : orbitales p non hybridées, perpendiculaires, qui forment les liaisons π.</figcaption></figure><div class=\"cle\"><b>Règle rapide</b>Compter autour de l'atome les liaisons σ et les doublets non liants : <strong>4 → sp³</strong>, <strong>3 → sp²</strong>, <strong>2 → sp</strong>. Autrement dit : que des liaisons simples → sp³ ; une double → sp² ; une triple ou deux doubles → sp.</div><h3>Liaisons σ et π</h3><ul class=\"pts\"><li><b>Liaison σ</b> (sigma) : recouvrement <strong>axial</strong> de deux orbitales (hybrides ou s). Toute liaison simple est σ. Rotation <strong>libre</strong> autour d'elle.</li><li><b>Liaison π</b> (pi) : recouvrement <strong>latéral</strong> de deux orbitales p parallèles, de part et d'autre de l'axe.</li><li><b>Liaison double</b> = 1 σ + 1 π. <b>Triple</b> = 1 σ + 2 π.</li><li><b>π plus faible</b> que σ : C=C (614) − C–C (348) ≈ 266 kJ/mol pour la π. Ses électrons, plus exposés, rendent la double liaison <strong>réactive</strong> (réactions d'addition).</li></ul><figure class=\"schema\"><svg viewBox=\"0 0 340 164\" role=\"img\" aria-label=\"Liaison sigma par recouvrement axial sur l'axe des noyaux, liaison pi par recouvrement latéral de deux orbitales p parallèles\"><g font-family=\"inherit\"><ellipse cx=\"113\" cy=\"40\" rx=\"23\" ry=\"11\" transform=\"rotate(0 113 40)\" fill=\"var(--accent)\" fill-opacity=\"0.3\" stroke=\"var(--accent)\" stroke-width=\"1\"/><ellipse cx=\"83\" cy=\"40\" rx=\"7\" ry=\"6\" transform=\"rotate(-180 83 40)\" fill=\"var(--accent)\" fill-opacity=\"0.15\" stroke=\"var(--accent)\" stroke-width=\"1\"/><ellipse cx=\"147\" cy=\"40\" rx=\"23\" ry=\"11\" transform=\"rotate(-180 147 40)\" fill=\"var(--accent)\" fill-opacity=\"0.3\" stroke=\"var(--accent)\" stroke-width=\"1\"/><ellipse cx=\"177\" cy=\"40\" rx=\"7\" ry=\"6\" transform=\"rotate(0 177 40)\" fill=\"var(--accent)\" fill-opacity=\"0.15\" stroke=\"var(--accent)\" stroke-width=\"1\"/><ellipse cx=\"130\" cy=\"40\" rx=\"14\" ry=\"9\" transform=\"rotate(0 130 40)\" fill=\"var(--accent)\" fill-opacity=\"0.5\" stroke=\"none\"/><circle cx=\"90\" cy=\"40\" r=\"3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"170\" cy=\"40\" r=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M40 40L220 40\" stroke=\"var(--doux)\" stroke-width=\"0.8\" fill=\"none\" stroke-linecap=\"round\" stroke-dasharray=\"3 3\"/><text x=\"232\" y=\"34\" font-size=\"12\" text-anchor=\"start\" fill=\"var(--accent)\" font-weight=\"700\">σ : axial,</text><text x=\"232\" y=\"48\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\">sur l'axe</text><text x=\"232\" y=\"61\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\">rotation libre</text><ellipse cx=\"106\" cy=\"105\" rx=\"17\" ry=\"9\" transform=\"rotate(-90 106 105)\" fill=\"var(--m3)\" fill-opacity=\"0.28\" stroke=\"var(--m3)\" stroke-width=\"1\"/><ellipse cx=\"106\" cy=\"139\" rx=\"17\" ry=\"9\" transform=\"rotate(-270 106 139)\" fill=\"var(--m3)\" fill-opacity=\"0.2\" stroke=\"var(--m3)\" stroke-width=\"1\"/><circle cx=\"106\" cy=\"122\" r=\"3\" fill=\"currentColor\" stroke=\"none\"/><ellipse cx=\"154\" cy=\"105\" rx=\"17\" ry=\"9\" transform=\"rotate(-90 154 105)\" fill=\"var(--m3)\" fill-opacity=\"0.28\" stroke=\"var(--m3)\" stroke-width=\"1\"/><ellipse cx=\"154\" cy=\"139\" rx=\"17\" ry=\"9\" transform=\"rotate(-270 154 139)\" fill=\"var(--m3)\" fill-opacity=\"0.2\" stroke=\"var(--m3)\" stroke-width=\"1\"/><circle cx=\"154\" cy=\"122\" r=\"3\" fill=\"currentColor\" stroke=\"none\"/><ellipse cx=\"130\" cy=\"98\" rx=\"28\" ry=\"9\" transform=\"rotate(0 130 98)\" fill=\"var(--m3)\" fill-opacity=\"0.35\" stroke=\"none\"/><ellipse cx=\"130\" cy=\"146\" rx=\"28\" ry=\"9\" transform=\"rotate(0 130 146)\" fill=\"var(--m3)\" fill-opacity=\"0.35\" stroke=\"none\"/><path d=\"M40 122L220 122\" stroke=\"var(--doux)\" stroke-width=\"0.8\" fill=\"none\" stroke-linecap=\"round\" stroke-dasharray=\"3 3\"/><text x=\"232\" y=\"116\" font-size=\"12\" text-anchor=\"start\" fill=\"var(--m3)\" font-weight=\"700\">π : latéral,</text><text x=\"232\" y=\"130\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\">au-dessus et</text><text x=\"232\" y=\"143\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\">au-dessous de l'axe</text><path d=\"M8 82L332 82\" stroke=\"var(--doux)\" stroke-width=\"0.8\" fill=\"none\" stroke-linecap=\"round\" opacity=\".4\"/></g></svg><figcaption>σ : les orbitales se recouvrent bout à bout, sur l'axe qui joint les noyaux. π : deux orbitales p parallèles se recouvrent de côté ; recouvrement plus faible, liaison plus faible.</figcaption></figure><h3>sp² : l'éthylène et la rotation bloquée</h3><ol class=\"etapes\"><li><b>Chaque C</b> est sp² : 3 orbitales à 120° font 3 liaisons σ (2 C–H, 1 C–C).</li><li><b>L'orbitale p</b> restante de chaque C est perpendiculaire au plan ; les deux p parallèles forment la <strong>π</strong>.</li><li><b>Conséquence 1</b> : la molécule est <strong>plane</strong> (6 atomes dans un plan).</li><li><b>Conséquence 2</b> : tourner autour de C=C désalignerait les p et casserait la π : <strong>rotation bloquée</strong>.</li></ol><figure class=\"schema\"><svg viewBox=\"0 0 340 168\" role=\"img\" aria-label=\"Éthylène : six atomes dans un plan, liaison sigma entre les carbones et nuage pi au-dessus et au-dessous du plan\"><g font-family=\"inherit\"><path d=\"M40 112L236 112L300 84L104 84Z\" stroke=\"currentColor\" stroke-width=\"0.8\" fill=\"var(--doux)\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill-opacity=\"0.08\" opacity=\".6\"/><ellipse cx=\"138\" cy=\"78\" rx=\"20\" ry=\"9\" transform=\"rotate(-90 138 78)\" fill=\"var(--m3)\" fill-opacity=\"0.22\" stroke=\"var(--m3)\" stroke-width=\"1\"/><ellipse cx=\"138\" cy=\"118\" rx=\"20\" ry=\"9\" transform=\"rotate(-270 138 118)\" fill=\"var(--m3)\" fill-opacity=\"0.16\" stroke=\"var(--m3)\" stroke-width=\"1\"/><ellipse cx=\"202\" cy=\"78\" rx=\"20\" ry=\"9\" transform=\"rotate(-90 202 78)\" fill=\"var(--m3)\" fill-opacity=\"0.22\" stroke=\"var(--m3)\" stroke-width=\"1\"/><ellipse cx=\"202\" cy=\"118\" rx=\"20\" ry=\"9\" transform=\"rotate(-270 202 118)\" fill=\"var(--m3)\" fill-opacity=\"0.16\" stroke=\"var(--m3)\" stroke-width=\"1\"/><ellipse cx=\"170\" cy=\"66\" rx=\"50\" ry=\"9\" transform=\"rotate(0 170 66)\" fill=\"var(--m3)\" fill-opacity=\"0.3\" stroke=\"none\"/><ellipse cx=\"170\" cy=\"130\" rx=\"50\" ry=\"9\" transform=\"rotate(0 170 130)\" fill=\"var(--m3)\" fill-opacity=\"0.3\" stroke=\"none\"/><path d=\"M148.1 98L191.9 98\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M128.2 95.5L106.8 90.2\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M128.6 101.8L116.5 106.6\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M211.8 95.5L233.2 90.2\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M211.4 101.8L223.5 106.6\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"138\" y=\"103.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">C</text><text x=\"202\" y=\"103.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">C</text><text x=\"98\" y=\"93.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">H</text><text x=\"108\" y=\"115.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">H</text><text x=\"242\" y=\"93.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">H</text><text x=\"232\" y=\"115.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">H</text><text x=\"170\" y=\"40\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m3)\" font-weight=\"700\">π : nuage au-dessus et au-dessous du plan</text><text x=\"170\" y=\"160\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">σ (trait) : squelette dans le plan, 6 atomes coplanaires</text></g></svg><figcaption>Éthylène C₂H₄ : C=C = une liaison σ + une liaison π. Pour tourner autour de C=C, il faudrait rompre π : la rotation est bloquée.</figcaption></figure><ul class=\"pts\"><li><b>Isomérie cis / trans</b> (Z / E) : grâce à la rotation bloquée, deux substituants peuvent être du même côté (cis) ou de part et d'autre (trans) de la double liaison ; ce sont deux molécules différentes.</li><li><b>Acides gras insaturés naturels</b> : surtout <strong>cis</strong> ; le coude empêche les chaînes de s'empiler, la membrane reste <strong>fluide</strong> et l'huile liquide.</li><li><b>Acides gras trans</b> (huiles partiellement hydrogénées) : chaînes droites, associés à un risque <strong>cardiovasculaire</strong> accru.</li><li><b>Vision</b> : la lumière fait passer le <strong>rétinal</strong> de la forme 11-cis à la forme tout-trans ; ce changement de forme déclenche le signal nerveux.</li></ul><figure class=\"schema\"><svg viewBox=\"0 0 340 150\" role=\"img\" aria-label=\"Acide gras cis coudé au niveau de sa double liaison, acide gras trans presque droit\"><g font-family=\"inherit\"><path d=\"M14 80L34 80\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M34 80L44 62.7\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M44 62.7L64 62.7\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M64 62.7L74 45.4\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M74 45.4L94 45.4\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M78 49.9L90 49.9\" stroke=\"var(--m4)\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M94 45.4L104 62.7\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M104 62.7L124 62.7\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M124 62.7L134 80\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M134 80L154 80\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M184 112L204 112\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M204 112L214 94.7\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M214 94.7L234 94.7\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M234 94.7L244 77.4\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M244 77.4L264 77.4\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M248 81.9L260 81.9\" stroke=\"var(--m4)\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M264 77.4L274 60\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M274 60L294 60\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M294 60L304 42.7\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M304 42.7L324 42.7\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"85\" y=\"128\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">cis (Z) : coude</text><text x=\"85\" y=\"142\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">acide oléique (huile d'olive)</text><text x=\"258\" y=\"128\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">trans (E) : droite</text><text x=\"258\" y=\"142\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">acide élaïdique (« gras trans »)</text><path d=\"M170 14L170 144\" stroke=\"var(--doux)\" stroke-width=\"0.8\" fill=\"none\" stroke-linecap=\"round\" opacity=\".4\"/></g></svg><figcaption>Même formule, même double liaison (en rouge) : seule la disposition change, et elle est figée. Chaînes simplifiées (squelette, sans les H).</figcaption></figure><h3>sp : la triple liaison</h3><ul class=\"pts\"><li><b>Éthyne</b> (acétylène) H–C≡C–H : chaque C est sp, molécule <strong>linéaire</strong> ; C≡C = 1 σ + 2 π (perpendiculaires entre elles).</li><li><b>Autres C sp</b> : le carbone de CO₂ (deux doubles liaisons), celui de HCN.</li><li><b>Longueurs</b> : C–C 154 pm (sp³) &gt; C=C 134 pm (sp²) &gt; C≡C 120 pm (sp).</li></ul><div class=\"piege\"><b>Piège</b>L'hybridation s'applique aussi à N et O : dans NH₃ et H₂O, ils sont <strong>sp³</strong> (doublets non liants logés dans des orbitales sp³), d'où des angles proches de 109,5°.</div><div class=\"hp\"><b>Pour aller plus loin</b>L'hybridation est un <strong>modèle</strong> qui rend compte des géométries. Un azote voisin d'une double liaison (amide de la liaison peptidique) est sp² : son doublet participe à la mésomérie (leçon suivante).</div>",
+   "retenir": [
+    "Le carbone (2s² 2p²) n'a que 2 électrons célibataires ; promotion d'un électron 2s → 2p puis hybridation donnent 4 orbitales équivalentes.",
+    "sp³ (1 s + 3 p) : 4 orbitales, tétraèdre 109,5° ; sp² (1 s + 2 p) : 3 à 120° + 1 p ; sp (1 s + 1 p) : 2 à 180° + 2 p.",
+    "Liaison σ : recouvrement axial, rotation libre ; liaison π : recouvrement latéral de deux p parallèles, plus faible (≈ 266 kJ/mol pour C=C).",
+    "Double liaison = 1 σ + 1 π : molécule plane autour de C=C et rotation bloquée, d'où les isomères cis / trans (acides gras, rétinal).",
+    "Règle : 4 liaisons σ + doublets → sp³, 3 → sp², 2 → sp ; N et O de NH₃ et H₂O sont sp³."
+   ],
+   "cartes": [
+    {
+     "q": "Configuration électronique du carbone isolé et nombre d'électrons célibataires ?",
+     "r": "1s² 2s² 2p² : 2 électrons célibataires."
+    },
+    {
+     "q": "Quelles sont les deux étapes qui permettent au carbone de faire 4 liaisons identiques ?",
+     "r": "La promotion d'un électron 2s vers 2p, puis le mélange (hybridation) des orbitales 2s et 2p."
+    },
+    {
+     "q": "Hybridation sp³ : quelles orbitales mélangées, combien d'hybrides, quel angle ?",
+     "r": "1 s + 3 p → 4 orbitales sp³ en tétraèdre, 109,5°."
+    },
+    {
+     "q": "Hybridation sp² : géométrie et orbitale restante ?",
+     "r": "3 orbitales sp² à 120° dans un plan, plus 1 orbitale p perpendiculaire."
+    },
+    {
+     "q": "Hybridation sp : géométrie et orbitales restantes ?",
+     "r": "2 orbitales sp à 180° (linéaire), plus 2 orbitales p perpendiculaires."
+    },
+    {
+     "q": "Différence entre liaison σ et liaison π ?",
+     "r": "σ : recouvrement axial, sur l'axe des noyaux ; π : recouvrement latéral de deux orbitales p parallèles."
+    },
+    {
+     "q": "Composition d'une liaison double et d'une liaison triple ?",
+     "r": "Double : 1 σ + 1 π. Triple : 1 σ + 2 π."
+    },
+    {
+     "q": "Pourquoi la rotation autour d'une double liaison C=C est-elle bloquée ?",
+     "r": "Tourner désalignerait les deux orbitales p et romprait la liaison π."
+    },
+    {
+     "q": "Combien d'atomes de l'éthylène sont dans un même plan ?",
+     "r": "Les 6 (2 C et 4 H)."
+    },
+    {
+     "q": "Hybridation du carbone dans CO₂ ?",
+     "r": "sp (deux liaisons doubles, molécule linéaire)."
+    },
+    {
+     "q": "Hybridation de l'oxygène dans l'eau ?",
+     "r": "sp³ (2 liaisons σ + 2 doublets non liants)."
+    },
+    {
+     "q": "Pourquoi les acides gras cis rendent-ils la membrane plus fluide ?",
+     "r": "Leur chaîne est coudée au niveau de la double liaison : les chaînes s'empilent mal."
+    },
+    {
+     "q": "Quel changement de forme déclenche la vision ?",
+     "r": "L'isomérisation du rétinal de 11-cis en tout-trans sous l'effet de la lumière."
+    },
+    {
+     "q": "Énergie approximative de la liaison π d'une double liaison C=C ?",
+     "r": "Environ 266 kJ/mol (614 − 348), moins que la σ."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos de l'hybridation du carbone :",
+     "p": [
+      [
+       "Un carbone sp³ forme quatre liaisons σ orientées vers les sommets d'un tétraèdre.",
+       1,
+       ""
+      ],
+      [
+       "L'hybridation sp² mélange une orbitale s et deux orbitales p.",
+       1,
+       ""
+      ],
+      [
+       "Un carbone sp possède une orbitale p non hybridée.",
+       0,
+       "Deux orbitales p non hybridées."
+      ],
+      [
+       "Le carbone d'une liaison triple est sp.",
+       1,
+       ""
+      ],
+      [
+       "Les orbitales sp² forment entre elles des angles de 109,5°.",
+       0,
+       "120° : elles sont dans un même plan."
+      ]
+     ]
+    },
+    {
+     "q": "À propos des liaisons σ et π :",
+     "p": [
+      [
+       "Une liaison simple est une liaison σ.",
+       1,
+       ""
+      ],
+      [
+       "Une liaison π résulte d'un recouvrement axial.",
+       0,
+       "D'un recouvrement latéral de deux orbitales p parallèles."
+      ],
+      [
+       "Une liaison double comporte deux liaisons π.",
+       0,
+       "Une σ et une π."
+      ],
+      [
+       "La liaison π est plus faible que la liaison σ.",
+       1,
+       ""
+      ],
+      [
+       "La rotation est libre autour d'une liaison σ seule.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos de la double liaison C=C :",
+     "p": [
+      [
+       "Les six atomes de l'éthylène sont dans un même plan.",
+       1,
+       ""
+      ],
+      [
+       "L'existence d'isomères cis et trans vient de la rotation bloquée autour de C=C.",
+       1,
+       ""
+      ],
+      [
+       "Les acides gras insaturés naturels sont majoritairement trans.",
+       0,
+       "Majoritairement cis ; les trans viennent surtout des huiles partiellement hydrogénées."
+      ],
+      [
+       "Une chaîne d'acide gras cis est coudée.",
+       1,
+       ""
+      ],
+      [
+       "La lumière fait passer le rétinal de la forme tout-trans à la forme 11-cis.",
+       0,
+       "L'inverse : de 11-cis à tout-trans."
+      ]
+     ]
+    }
+   ]
   }
  ],
  "examen": [],
