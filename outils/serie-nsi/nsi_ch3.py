@@ -36,7 +36,7 @@ RYTHME = "vivant"
 # graphies données à la voix seulement (sous-titres et écran gardent l'orthographe normale) ; un seul mot par graphie
 # pour que le calage des mots reste juste
 PRONONCIATION = {
-    "Append": "Apennde", "Print": "Prinnte", "Pop": "Pope", "None": "Nonne",
+    "Append": "Apennde", "Print": "Prinnte", "Pop": "Pope", "Insert": "Innsèrte", "ListeChainee": "Liste-chaînée",
     "append": "appennde", "print": "printe", "pop": "pope", "None": "nonne", "True": "trou", "False": "folse",
     "IndexError": "inndèxe-érreur", "deque": "dèk", "popleft": "pope-lèfte", "split": "splitte", "insert": "innsèrte",
     "len": "lène", "LIFO": "lifo", "FIFO": "fifo", "Last-In-First-Out": "laste-inne-feurste-aoute",
@@ -45,6 +45,9 @@ PRONONCIATION = {
     "Cliff": "Clif", "Herbert": "Èrbert", "Bauer": "Baoueur", "Samelson": "Zamelsonne", "Kellerprinzip": "Kèlleur-prinntsip",
     "Hewlett-Packard": "Hioulette-Packarde", "HP": "ache-pé", "NPI": "N-P-I", "collections": "collècchone",
     "init": "inite", "assert": "assèrte", "File2P": "File-deux-pé",
+    "lst": "elle-esse-té", "str": "esse-té-erre", "Allen": "Aleune", "Friedrich": "Fridrich",
+    # variables d'une lettre dites seules (jamais un morceau de mot ni une élision : « l'ancienne », « d'abord »)
+    "§l": "L", "§m": "M", "§p": "P", "§b": "B", "§c": "C", "§d": "D", "§x": "X",
 }
 LIAISONS = "maths"   # jamais de liaison devant une lettre ou un nombre
 
@@ -696,7 +699,7 @@ SCENES = [
         "{lcb.l0}On pourrait rendre l'ajout en queue constant, en gardant aussi une référence vers le dernier maillon. "
         "Retiens cette idée : c'est exactement ce que fera la file, tout à l'heure.",
         "{-lcb}{-lqh}{lcu}{lcu.1}Essayons. {lcu.2}On ajoute en tête huit, cinq, puis trois. {lcu.4}On ajoute treize en queue. "
-        "{lcu.5}Avec une méthode str qui relie les valeurs par des flèches, l'affichage donne : "
+        "{lcu.5}Avec une méthode str, cachée ici, qui relie les valeurs par des flèches, l'affichage donne : "
         "{lcu.s1}trois, cinq, huit, treize, None. Et la longueur vaut quatre. "
         "{lcu.6}On supprime la tête : {lcu.s2}la méthode renvoie trois, et il reste cinq, huit, treize.",
         "{-lcu}",
@@ -728,7 +731,7 @@ SCENES = [
         "{cmp.1}Lire ou modifier l'élément d'indice i. Le tableau le fait en temps constant : il calcule directement l'adresse de la case. "
         "La liste chaînée doit suivre i liens : coût linéaire.",
         "{cmp.2}Ajouter ou retirer à la fin. Pour le tableau, append et pop sans argument : temps constant, en moyenne. "
-        "Pour la liste chaînée : linéaire, sauf si l'on garde une référence vers la queue.",
+        "Pour la liste chaînée : linéaire, il faut parcourir toute la chaîne. Avec une référence vers le dernier maillon, l'ajout à la fin devient constant.",
         "{cmp.3}Ajouter ou retirer au début. Là, tout s'inverse ! La liste chaînée le fait en temps constant. "
         "Mais pour le tableau, insert en zéro et pop de zéro doivent décaler tous les éléments : coût linéaire.",
         "{cmp.4}Et la longueur : constante pour le tableau, grâce à len. Linéaire pour la liste chaînée, sauf si l'on tient un compteur.",
@@ -744,7 +747,7 @@ SCENES = [
         "cmp": dict(type="illu", nom="grille", x=40, y=130, w=1200, h=460, l=[340, 440, 420], rh=86, fs=22,
                     entetes=["opération", "tableau dynamique (`list`)", "liste chaînée"],
                     lignes=[["l'élément d'indice i", "constant : `t[i]`", "linéaire (suivre i liens)"],
-                            ["ajouter / retirer à la fin", "constant (en moyenne) :\n`append`, `pop()`", "linéaire, ou constant avec\nune référence vers la queue"],
+                            ["ajouter / retirer à la fin", "constant (en moyenne) :\n`append`, `pop()`", "linéaire (ajout constant avec\nune référence vers la queue)"],
                             ["ajouter / retirer au début", "linéaire :\n`insert(0, x)`, `pop(0)`", "constant"],
                             ["longueur", "constant : `len(t)`", "linéaire (constant avec\nun compteur)"]]),
         "dec": dict(type="illu", nom="boites", x=100, y=140, w=1080, h=480, bw=120, structs=[
@@ -825,7 +828,7 @@ SCENES = [
         "{npi.l19}{npi.s1}Trois, quatre, plus, deux, fois donne bien quatorze. "
         "{npi.l20}Et dix, deux, huit, fois, plus, trois, moins : {npi.s2}vingt-trois. C'est dix, plus deux fois huit, moins trois.",
         "{-npi}{hist2}Cette idée a une histoire. {hist2.1}En mille neuf cent cinquante-cinq, à Munich, Friedrich Bauer et Klaus Samelson "
-        "décrivent l'évaluation des expressions à l'aide d'une pile. Ils l'appellent le principe de la cave : Kellerprinzip. "
+        "décrivent l'évaluation des expressions à l'aide d'une pile. Leur idée prendra le nom de principe de la cave : Kellerprinzip. "
         "{hist2.2}Et en mille neuf cent soixante-douze, la calculatrice de poche HP trente-cinq, de Hewlett-Packard, fonctionne en notation polonaise inverse.",
         "{-hist2}",
     ], vis={
@@ -967,7 +970,7 @@ SCENES = [
         "{pg1.1}Pile : on retire le dernier ajouté. Avec une liste Python : append, puis pop sans argument. "
         "{pg1.2}File : on retire le premier ajouté. Append, puis pop de zéro.",
         "{-pg1}{pg2}Deuxième piège : dépiler une structure vide. {pg2.2}On empile un. {pg2.3}On le dépile. {pg2.4}Et on dépile encore. "
-        "{pg2.e}IndexError : pop from empty list. Le réflexe : tester est vide avant de dépiler. Par exemple, tant que la pile n'est pas vide, on dépile.",
+        "{pg2.e}IndexError : on a fait pop sur une liste vide. Le réflexe : tester est vide avant de dépiler. Par exemple, tant que la pile n'est pas vide, on dépile.",
         "{-pg2}{pg3}{pg3c}Troisième piège, sournois : perdre la tête de la liste en la parcourant. {pg3.l1-4}Cette fonction afficher avance en déplaçant "
         "lst point tête elle-même. {pg3.l6-9}On crée la liste trois, cinq, huit, {pg3c.1}et on l'affiche.",
         "{pg3.l4}{pg3c.2}À chaque tour, la tête avance. {pg3c.3}Et encore. {pg3c.4}Jusqu'à None. "
@@ -1072,7 +1075,7 @@ SCENES = [
         "{e4.l6-9}Puis la version à plusieurs sortes : correcte, mal fermée, croisée, et un crochet resté ouvert. "
         "{e4.l11-12}{e4.s}Tous les tests passent.",
         "{-e4}{epc.q5}{oc}Question cinq, à l'oral. Pour une seule sorte de parenthèses, un simple compteur suffirait. "
-        "Mais avec plusieurs sortes, prends : parenthèse, crochet, fermante, crochet fermant. "
+        "Mais avec plusieurs sortes, prends : parenthèse ouvrante, crochet ouvrant, parenthèse fermante, crochet fermant. "
         "Un compteur par sorte trouverait autant d'ouvrantes que de fermantes de chaque sorte. Et pourtant, elles se croisent !",
         "{oc.1}La pile, elle, mémorise l'ordre. {oc.2}On empile la parenthèse, {oc.3}puis le crochet. "
         "{oc.4}Arrive une parenthèse fermante : on dépile… un crochet. Ce n'est pas la bonne ouvrante : False. "
@@ -1116,7 +1119,7 @@ SCENES = [
         "{-r1}{ex3c.q2}{nav}Question deux. Au départ, la page courante est accueil, et les deux piles sont vides. "
         "{nav.1}On visite a : accueil passe dans précédentes. {nav.2}On visite b, {nav.3}puis c.",
         "{nav.4}Retour : c passe dans suivantes, et on revient sur b. {nav.5}Encore retour : b passe dans suivantes, et on revient sur a.",
-        "{nav.6}On visite d : a part dans précédentes, d devient la page courante, et suivantes est vidée. "
+        "{nav.6}On visite d : la page a passe dans précédentes, d devient la page courante, et suivantes est vidée. "
         "{nav.7}Et un dernier retour : d passe dans suivantes, on revient sur a.",
         "{-nav}{ex3c.q3}{nv}Question trois. {nv.l7-10}Visiter : on empile la page courante dans précédentes, la nouvelle adresse devient la page courante, "
         "{nv.l10}et pour vider suivantes, le plus simple est de créer une pile neuve.",
