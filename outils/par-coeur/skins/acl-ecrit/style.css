@@ -233,3 +233,12 @@ details summary{font-family:var(--f-titre);font-weight:600;font-size:1.05rem;col
   @keyframes rel-plume{50%{transform:rotate(4deg)}}
   .confettis i{animation-timing-function:cubic-bezier(.3,.5,.4,1)}
 }
+
+/* ---------- réponse tapée : une ligne d'écriture sur le feuillet, filet doré ---------- */
+.saisie{min-height:50px;border:1px solid var(--rel-filet);border-bottom:2px solid var(--rel-or);border-radius:2px;background:var(--rel-feuille);box-shadow:none;
+  font-family:var(--f-titre);font-size:1.25rem;font-weight:500;color:var(--encre);padding:8px 14px}
+.saisie::placeholder{font-style:italic;font-weight:400}
+.saisie:focus{outline:0;border-color:var(--rel-or);box-shadow:0 0 0 3px rgba(196,160,82,.22)}
+.saisie.juste{border-color:var(--vert);background:rgba(47,106,79,.08);box-shadow:inset 3px 0 0 var(--vert)}
+.saisie.presque{border-color:var(--vert);border-style:dashed;background:rgba(47,106,79,.05)}
+.saisie.faux{border-color:var(--rouge);background:rgba(128,32,40,.06);box-shadow:inset 3px 0 0 var(--rouge)}

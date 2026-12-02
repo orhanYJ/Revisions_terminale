@@ -250,3 +250,12 @@ details summary{font-weight:600;font-family:'Spectral',Georgia,serif;font-size:1
   @keyframes pq-filet{from{opacity:0;letter-spacing:.8em}}
   .confettis i{animation-timing-function:cubic-bezier(.3,.5,.5,1)}
 }
+
+/* ---------- réponse tapée : une ligne de fiche, filet fin et filet rouge de marge ---------- */
+.saisie{min-height:50px;border:1px solid var(--trait);border-radius:2px;background:var(--fond);box-shadow:inset 3px 0 0 color-mix(in srgb,var(--rouge) 45%,transparent);
+  font-family:'Spectral',Georgia,serif;font-size:1.25rem;font-weight:500;color:var(--encre);padding:8px 14px}
+.saisie::placeholder{font-style:italic}
+.saisie:focus{outline:0;border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc),0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+.saisie.juste{border-color:var(--vert);background:color-mix(in srgb,var(--vert) 10%,var(--fond));box-shadow:inset 3px 0 0 var(--vert)}
+.saisie.presque{border-color:var(--vert);border-style:dashed;background:color-mix(in srgb,var(--vert) 6%,var(--fond));box-shadow:inset 3px 0 0 var(--vert)}
+.saisie.faux{border-color:var(--rouge);background:color-mix(in srgb,var(--rouge) 8%,var(--fond));box-shadow:inset 3px 0 0 var(--rouge)}

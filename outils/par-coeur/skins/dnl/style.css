@@ -248,3 +248,12 @@ details summary{font-weight:600;color:var(--prusse)}
   .nu-carte{animation:sceau .5s cubic-bezier(.3,1.5,.5,1)}
   @keyframes sceau{from{opacity:0;transform:scale(.7) rotate(-6deg)}}
 }
+
+/* ---------- réponse tapée : un cartouche d'atlas, filet or ---------- */
+.saisie{min-height:50px;border:1px solid var(--filet);border-bottom:2px solid var(--or);border-radius:2px;background:var(--fond);box-shadow:var(--ombre-papier);
+  font-family:var(--f-titre);font-size:1.3rem;font-weight:700;color:var(--encre);padding:8px 14px}
+.saisie::placeholder{font-family:var(--f-texte);font-size:.95rem;font-weight:500}
+.saisie:focus{outline:0;border-color:var(--or-fonce);box-shadow:0 0 0 3px color-mix(in srgb,var(--or) 25%,transparent)}
+.saisie.juste{border-color:var(--vert);background:color-mix(in srgb,var(--vert) 12%,var(--fond));box-shadow:none}
+.saisie.presque{border-color:var(--vert);border-style:dashed;background:color-mix(in srgb,var(--vert) 7%,var(--fond));box-shadow:none}
+.saisie.faux{border-color:var(--rouge);background:color-mix(in srgb,var(--rouge) 9%,var(--fond));box-shadow:none}

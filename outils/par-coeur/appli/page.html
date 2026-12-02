@@ -58,6 +58,10 @@ html,body{margin:0;background:var(--ap-fond);color:var(--ap-encre);font-family:"
 <!-- par-coeur:debut — appli « Par cœur » (par-coeur.js ; outils/par-coeur/appli.py) ; à conserver lors des mises à jour -->
 <script src="par-coeur.js?v=__V_JS__" defer></script>
 <!-- par-coeur:fin -->
+<script>
+/* service worker : hors ligne, et rappel quotidien (notifications, Chrome Android) */
+if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+</script>
 </head>
 <body>
 <main class="attente-page"><div><b>Par cœur</b>Chargement…<noscript><p>Cette appli a besoin de JavaScript.</p></noscript></div></main>
