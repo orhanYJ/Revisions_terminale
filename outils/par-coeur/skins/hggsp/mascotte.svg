@@ -1,0 +1,36 @@
+<!-- Dring, le téléphone rouge de la salle de crise (la ligne directe des grandes crises) : un poste à cadran rotatif,
+     le combiné posé sur sa fourche, un cordon en fil rouge. À l'accueil et aux fêtes, il sonne (b-fete : ondes de
+     sonnerie). Couleurs : variables du calque et du site (mode sombre suivi). -->
+<svg viewBox="0 0 120 132" aria-hidden="true">
+  <ellipse class="m-ombre" cx="60" cy="126" rx="40" ry="4"/>
+  <g class="m-corps">
+    <path class="m-cordon" d="M104 96 q9 1 8 8 q-1 6 -7 5 q-5 -1 -2 -5 q4 -4 8 1 q3 5 -1 9 q-4 3 -6 -1 q-1 -4 4 -4 q6 1 6 8 q0 6 -6 9"/>
+    <rect class="m-pied" x="24" y="115" width="14" height="6" rx="2.5"/>
+    <rect class="m-pied" x="82" y="115" width="14" height="6" rx="2.5"/>
+    <path class="m-base" d="M32 50 H88 Q97 50 99 59 L109 108 Q111 118 101 118 H19 Q9 118 11 108 L21 59 Q23 50 32 50 Z"/>
+    <path class="m-lustre" d="M27 60 L22 86"/>
+    <path class="m-fourche" d="M36 50 V40 M84 50 V40"/>
+    <g class="m-combine">
+      <path d="M12 38 Q11 24 26 24 H94 Q109 24 108 38 Q107 46 97 46 Q90 46 88 39 L86 34 H34 L32 39 Q30 46 23 46 Q13 46 12 38 Z"/>
+    </g>
+    <g class="b-yeux">
+      <ellipse class="m-blanc" cx="47" cy="68" rx="6.4" ry="7.4"/><ellipse class="m-blanc" cx="73" cy="68" rx="6.4" ry="7.4"/>
+      <circle class="m-pup" cx="48" cy="69.5" r="3.6"/><circle class="m-pup" cx="74" cy="69.5" r="3.6"/>
+      <circle class="m-reflet" cx="49.4" cy="67.6" r="1.2"/><circle class="m-reflet" cx="75.4" cy="67.6" r="1.2"/>
+    </g>
+    <path class="b-yeux-joie" d="M40.5 70 q6.5 -8 13 0M66.5 70 q6.5 -8 13 0"/>
+    <path class="b-yeux-dort" d="M40.5 68 q6.5 6 13 0M66.5 68 q6.5 6 13 0"/>
+    <ellipse class="m-joue" cx="35.5" cy="78" rx="4.6" ry="2.6"/><ellipse class="m-joue" cx="84.5" cy="78" rx="4.6" ry="2.6"/>
+    <path class="b-sourire m-bouche" d="M54 79 q6 5 12 0"/>
+    <path class="b-ouverte" d="M53 78 q7 10 14 0z"/>
+    <path class="b-moue m-bouche" d="M54.5 82.5 q5.5 -4 11 0"/>
+    <circle class="m-cadran" cx="60" cy="102" r="12.5"/>
+    <circle class="m-trou" cx="52.5" cy="104.7" r="1.9"/><circle class="m-trou" cx="52.3" cy="99.8" r="1.9"/><circle class="m-trou" cx="55.1" cy="95.7" r="1.9"/><circle class="m-trou" cx="59.7" cy="94.0" r="1.9"/><circle class="m-trou" cx="64.5" cy="95.4" r="1.9"/><circle class="m-trou" cx="67.5" cy="99.3" r="1.9"/><circle class="m-trou" cx="67.7" cy="104.2" r="1.9"/><circle class="m-trou" cx="64.9" cy="108.3" r="1.9"/>
+    <circle class="m-centre" cx="60" cy="102" r="3.6"/>
+    <g class="b-fete">
+      <path class="m-sonne" d="M7 22 q-4 7 0 14 M2 17 q-7 12 0 24"/>
+      <path class="m-sonne" d="M113 22 q4 7 0 14 M118 17 q7 12 0 24"/>
+    </g>
+  </g>
+  <g class="b-zzz"><text x="92" y="17">z</text><text x="100" y="9">z</text><text x="108" y="2">z</text></g>
+</svg>

@@ -1,0 +1,2365 @@
+[
+ {
+  "id": "numero-atomique",
+  "mot": "Numéro atomique (Z)",
+  "mots": [
+   "numéro atomique"
+  ],
+  "def": "Nombre de protons du noyau, noté Z. Il définit l'élément : Z = 6 est toujours du carbone.",
+  "place": "Dans un atome neutre, il y a autant d'électrons que de protons. Le tableau périodique range les éléments par Z croissant ; les règles CIP classent les groupes d'abord par le Z de l'atome lié.",
+  "piege": "Un ion garde son Z : seul le nombre d'électrons change.",
+  "voir": [
+   "nombre-de-masse",
+   "isotope"
+  ],
+  "ch": "chim1",
+  "lecon": "Le noyau, les isotopes et la mole"
+ },
+ {
+  "id": "nombre-de-masse",
+  "mot": "Nombre de masse (A)",
+  "mots": [
+   "nombre de masse"
+  ],
+  "def": "Nombre de nucléons du noyau (protons + neutrons), noté A ; le nombre de neutrons vaut N = A − Z.",
+  "place": "Il s'écrit en haut à gauche du symbole (¹⁴C). Deux isotopes d'un même élément ont le même Z mais des A différents.",
+  "piege": "Même A ne veut pas dire même élément : ¹⁴C et ¹⁴N sont deux éléments différents.",
+  "voir": [
+   "numero-atomique",
+   "isotope"
+  ],
+  "ch": "chim1",
+  "lecon": "Le noyau, les isotopes et la mole"
+ },
+ {
+  "id": "isotope",
+  "mot": "Isotopes",
+  "mots": [
+   "isotopes",
+   "isotope"
+  ],
+  "def": "Atomes de même numéro atomique Z mais de nombres de neutrons différents, donc de nombres de masse A différents.",
+  "place": "Ils ont les mêmes électrons, donc la même chimie ; seuls la masse et parfois la stabilité du noyau changent. Carbone : ¹²C (98,9 %), ¹³C (1,1 %), ¹⁴C radioactif. La médecine nucléaire utilise des isotopes radioactifs (iode 131, technétium 99m, fluor 18).",
+  "piege": "Deux isotopes ont le même Z, pas le même A.",
+  "voir": [
+   "numero-atomique",
+   "nombre-de-masse",
+   "radio-isotope"
+  ],
+  "ch": "chim1",
+  "lecon": "Le noyau, les isotopes et la mole"
+ },
+ {
+  "id": "unite-de-masse-atomique",
+  "mot": "Unité de masse atomique (dalton)",
+  "mots": [
+   "unité de masse atomique",
+   "dalton"
+  ],
+  "def": "Unité de masse des atomes : 1 u = 1/12 de la masse d'un atome de carbone 12, soit environ 1,66 × 10⁻²⁷ kg. En biochimie, on l'appelle le dalton (Da).",
+  "place": "La masse molaire en g/mol a la même valeur numérique que la masse de l'atome en u. Les masses des protéines s'expriment en kDa : l'hémoglobine pèse environ 64,5 kDa.",
+  "voir": [
+   "masse-molaire",
+   "mole"
+  ],
+  "ch": "chim1",
+  "lecon": "Le noyau, les isotopes et la mole"
+ },
+ {
+  "id": "mole",
+  "mot": "Mole",
+  "mots": [
+   "mole",
+   "constante d'Avogadro"
+  ],
+  "def": "Unité de quantité de matière : une mole est un paquet de 6,02 × 10²³ entités (constante d'Avogadro, Nₐ).",
+  "place": "On passe d'une masse à une quantité de matière par la masse molaire : n = m / M. Les analyses de sang donnent souvent les concentrations en mmol/L.",
+  "voir": [
+   "masse-molaire",
+   "unite-de-masse-atomique"
+  ],
+  "ch": "chim1",
+  "lecon": "Le noyau, les isotopes et la mole"
+ },
+ {
+  "id": "masse-molaire",
+  "mot": "Masse molaire",
+  "mots": [
+   "masse molaire"
+  ],
+  "def": "Masse d'une mole d'une espèce, en g/mol ; pour un atome, même nombre que sa masse en u (C : 12,0 ; H : 1,0 ; O : 16,0).",
+  "place": "Celle du tableau est une moyenne pondérée par l'abondance des isotopes. Exemple : le glucose C₆H₁₂O₆ a M = 180 g/mol, donc une glycémie de 0,9 g/L vaut 5 mmol/L.",
+  "voir": [
+   "mole",
+   "isotope"
+  ],
+  "ch": "chim1",
+  "lecon": "Le noyau, les isotopes et la mole"
+ },
+ {
+  "id": "radioactivite",
+  "mot": "Radioactivité",
+  "mots": [
+   "radioactivité"
+  ],
+  "def": "Transformation spontanée d'un noyau instable, qui émet un rayonnement (α, β⁻, β⁺ ou γ).",
+  "place": "La stabilité dépend de l'équilibre entre protons et neutrons ; au-delà du plomb (Z = 82), aucun noyau n'est stable. β⁻ : noyau trop riche en neutrons ; β⁺ : trop riche en protons ; γ : un noyau excité se désexcite sans changer Z ni A.",
+  "voir": [
+   "demi-vie",
+   "radio-isotope"
+  ],
+  "ch": "chim1",
+  "lecon": "Radioactivité et radio-isotopes en médecine"
+ },
+ {
+  "id": "demi-vie",
+  "mot": "Période radioactive (demi-vie)",
+  "mots": [
+   "demi-vie"
+  ],
+  "def": "Durée T au bout de laquelle la moitié des noyaux radioactifs d'un échantillon s'est désintégrée.",
+  "place": "Elle va de minutes à des millénaires : fluor 18, 110 min ; technétium 99m, 6 h ; iode 131, 8 jours ; carbone 14, 5 730 ans. En médecine, une période courte limite l'irradiation du patient.",
+  "piege": "Au bout de deux périodes, il reste un quart des noyaux, pas zéro.",
+  "voir": [
+   "radioactivite",
+   "radio-isotope"
+  ],
+  "ch": "chim1",
+  "lecon": "Radioactivité et radio-isotopes en médecine"
+ },
+ {
+  "id": "radio-isotope",
+  "mot": "Radio-isotope",
+  "mots": [
+   "radio-isotope"
+  ],
+  "def": "Isotope dont le noyau est instable, donc radioactif.",
+  "place": "La médecine nucléaire s'en sert pour voir (technétium 99m en scintigraphie, fluor 18 en TEP) et pour soigner (iode 131 contre l'hyperthyroïdie et certains cancers de la thyroïde).",
+  "voir": [
+   "isotope",
+   "radioactivite",
+   "demi-vie"
+  ],
+  "ch": "chim1",
+  "lecon": "Radioactivité et radio-isotopes en médecine"
+ },
+ {
+  "id": "niveau-d-energie",
+  "mot": "Niveaux d'énergie (quantification)",
+  "mots": [
+   "niveaux d'énergie",
+   "quantification"
+  ],
+  "def": "Dans un atome, l'énergie de l'électron ne prend que certaines valeurs précises, les niveaux d'énergie : elle est quantifiée.",
+  "place": "Pour l'hydrogène, Eₙ = −13,6 / n² eV. Un électron ne change de niveau qu'en absorbant ou en émettant un photon d'énergie égale à l'écart entre deux niveaux, d'où les spectres de raies.",
+  "voir": [
+   "etat-fondamental",
+   "photon",
+   "spectre-de-raies"
+  ],
+  "ch": "chim1",
+  "lecon": "Niveaux d'énergie et spectres de raies"
+ },
+ {
+  "id": "etat-fondamental",
+  "mot": "État fondamental, états excités",
+  "mots": [
+   "état fondamental",
+   "états excités"
+  ],
+  "def": "L'état fondamental est le niveau d'énergie le plus bas de l'atome (n = 1), le plus stable ; les niveaux supérieurs sont des états excités.",
+  "place": "Un électron excité redescend vite vers le bas en émettant un photon. Une énergie négative signifie que l'électron est lié au noyau ; 0 eV correspond à l'électron arraché.",
+  "voir": [
+   "niveau-d-energie",
+   "photon"
+  ],
+  "ch": "chim1",
+  "lecon": "Niveaux d'énergie et spectres de raies"
+ },
+ {
+  "id": "photon",
+  "mot": "Photon",
+  "mots": [
+   "photon",
+   "photons"
+  ],
+  "def": "Grain de lumière, d'énergie E = hν = hc/λ (h = 6,63 × 10⁻³⁴ J·s).",
+  "place": "Un atome n'absorbe que les photons dont l'énergie vaut exactement l'écart entre deux de ses niveaux, et en émet de même en redescendant. Dans la vision, un photon fait passer le rétinal de 11-cis à tout-trans.",
+  "voir": [
+   "niveau-d-energie",
+   "spectre-de-raies"
+  ],
+  "ch": "chim1",
+  "lecon": "Niveaux d'énergie et spectres de raies"
+ },
+ {
+  "id": "spectre-de-raies",
+  "mot": "Spectre de raies",
+  "mots": [
+   "raies"
+  ],
+  "def": "Spectre formé de quelques longueurs d'onde précises : raies colorées sur fond noir en émission, raies noires sur un spectre continu en absorption.",
+  "place": "Un élément absorbe les longueurs d'onde qu'il sait émettre ; chaque élément a sa signature (raie jaune du sodium à 589 nm, raie rouge de l'hydrogène à 656 nm). La spectrométrie d'absorption atomique dose ainsi un élément, par exemple le plomb sanguin.",
+  "voir": [
+   "niveau-d-energie",
+   "photon"
+  ],
+  "ch": "chim1",
+  "lecon": "Niveaux d'énergie et spectres de raies"
+ },
+ {
+  "id": "orbitale",
+  "mot": "Orbitale",
+  "mots": [
+   "orbitale",
+   "orbitales"
+  ],
+  "def": "Région de l'espace où un électron a une forte probabilité de se trouver (souvent 95 %), décrite par une fonction d'onde ; elle contient au plus deux électrons, de spins opposés.",
+  "place": "Elle est fixée par le trio (n, l, m) : s sphérique, p en deux lobes selon x, y ou z, d en quatre lobes pour la plupart. Les liaisons se forment par recouvrement d'orbitales.",
+  "voir": [
+   "nombres-quantiques",
+   "sous-couche",
+   "hybridation"
+  ],
+  "ch": "chim1",
+  "lecon": "Nombres quantiques et orbitales"
+ },
+ {
+  "id": "nombres-quantiques",
+  "mot": "Nombres quantiques",
+  "mots": [
+   "nombres quantiques"
+  ],
+  "def": "Les quatre nombres qui décrivent l'état d'un électron : n (principal), l (secondaire, de 0 à n − 1), m (magnétique, de −l à +l) et s (spin, +½ ou −½).",
+  "place": "n fixe la couche et la taille, l la sous-couche et la forme, m l'orientation de l'orbitale. Le principe de Pauli interdit à deux électrons d'avoir les quatre mêmes.",
+  "piege": "Comme l ≤ n − 1, les sous-couches 1p, 2d et 3f n'existent pas.",
+  "voir": [
+   "orbitale",
+   "sous-couche",
+   "spin",
+   "principe-de-pauli"
+  ],
+  "ch": "chim1",
+  "lecon": "Nombres quantiques et orbitales"
+ },
+ {
+  "id": "spin",
+  "mot": "Spin",
+  "mots": [
+   "spin",
+   "spins"
+  ],
+  "def": "Quatrième nombre quantique de l'électron, qui ne prend que deux valeurs, +½ ou −½ (noté ↑ ou ↓).",
+  "place": "Deux électrons d'une même orbitale ont des spins opposés (Pauli) ; dans une sous-couche, les électrons célibataires ont des spins parallèles (Hund).",
+  "voir": [
+   "principe-de-pauli",
+   "regle-de-hund",
+   "nombres-quantiques"
+  ],
+  "ch": "chim1",
+  "lecon": "Nombres quantiques et orbitales"
+ },
+ {
+  "id": "sous-couche",
+  "mot": "Sous-couche (s, p, d, f)",
+  "mots": [
+   "sous-couche",
+   "sous-couches"
+  ],
+  "def": "Ensemble des orbitales de même n et de même l : l = 0, 1, 2, 3 donnent les sous-couches s, p, d, f, avec 1, 3, 5 et 7 orbitales.",
+  "place": "Une couche n contient n² orbitales, donc 2n² électrons. L'énergie d'une sous-couche dépend de n et de l (sauf dans l'hydrogène) : d'où l'ordre de remplissage de Klechkowski.",
+  "voir": [
+   "orbitale",
+   "regle-de-klechkowski",
+   "configuration-electronique"
+  ],
+  "ch": "chim1",
+  "lecon": "Nombres quantiques et orbitales"
+ },
+ {
+  "id": "configuration-electronique",
+  "mot": "Configuration électronique",
+  "mots": [
+   "configuration électronique",
+   "configurations électroniques"
+  ],
+  "def": "Répartition des électrons d'un atome ou d'un ion dans les sous-couches, par exemple C : 1s² 2s² 2p².",
+  "place": "Elle s'écrit avec les règles de Pauli, Klechkowski et Hund, souvent en abrégé à partir du gaz noble précédent (Fe : [Ar] 3d⁶ 4s²). Elle fixe les électrons de valence, donc la place dans le tableau et la chimie de l'élément.",
+  "piege": "Exceptions à connaître : chrome [Ar] 3d⁵ 4s¹ et cuivre [Ar] 3d¹⁰ 4s¹.",
+  "voir": [
+   "regle-de-klechkowski",
+   "regle-de-hund",
+   "electrons-de-valence"
+  ],
+  "ch": "chim1",
+  "lecon": "Configurations électroniques"
+ },
+ {
+  "id": "principe-de-pauli",
+  "mot": "Principe de Pauli",
+  "mots": [
+   "Pauli"
+  ],
+  "def": "Deux électrons d'un même atome n'ont jamais les quatre mêmes nombres quantiques : une orbitale contient donc au plus deux électrons, de spins opposés.",
+  "place": "C'est la première des trois règles qui permettent d'écrire une configuration électronique.",
+  "voir": [
+   "spin",
+   "orbitale",
+   "configuration-electronique"
+  ],
+  "ch": "chim1",
+  "lecon": "Configurations électroniques"
+ },
+ {
+  "id": "regle-de-klechkowski",
+  "mot": "Règle de Klechkowski",
+  "mots": [
+   "Klechkowski"
+  ],
+  "def": "Les sous-couches se remplissent par n + l croissant ; à égalité, celle de plus petit n d'abord (1s, 2s, 2p, 3s, 3p, 4s, 3d…).",
+  "place": "Elle donne l'ordre de remplissage des configurations électroniques.",
+  "piege": "La 4s se remplit avant la 3d, mais quand l'atome devient un ion, c'est la 4s qui se vide la première (Fe²⁺ : [Ar] 3d⁶).",
+  "voir": [
+   "configuration-electronique",
+   "sous-couche"
+  ],
+  "ch": "chim1",
+  "lecon": "Configurations électroniques"
+ },
+ {
+  "id": "regle-de-hund",
+  "mot": "Règle de Hund",
+  "mots": [
+   "Hund"
+  ],
+  "def": "Dans une sous-couche, les électrons occupent d'abord le plus d'orbitales possible, avec des spins parallèles, avant de s'apparier.",
+  "place": "Elle explique les électrons célibataires : 2 pour le carbone, 3 pour l'azote, 2 pour l'oxygène.",
+  "voir": [
+   "electron-celibataire",
+   "spin",
+   "configuration-electronique"
+  ],
+  "ch": "chim1",
+  "lecon": "Configurations électroniques"
+ },
+ {
+  "id": "electrons-de-valence",
+  "mot": "Électrons de valence",
+  "mots": [
+   "électrons de valence"
+  ],
+  "def": "Électrons de la couche la plus externe (n le plus grand), plus ceux d'une sous-couche d incomplète pour les métaux de transition.",
+  "place": "Eux seuls forment les liaisons : ils fixent la place dans le tableau, les ions formés et le nombre de liaisons (C 4, N 5, O 6, Cl 7). Le schéma de Lewis ne compte qu'eux.",
+  "piege": "Pour O, on compte 6 électrons de valence, pas 8 (Z).",
+  "voir": [
+   "schema-de-lewis",
+   "regle-de-l-octet"
+  ],
+  "ch": "chim1",
+  "lecon": "Configurations électroniques"
+ },
+ {
+  "id": "electron-celibataire",
+  "mot": "Électron célibataire",
+  "mots": [
+   "électrons célibataires",
+   "électron célibataire"
+  ],
+  "def": "Électron seul dans son orbitale, non apparié.",
+  "place": "Ce sont eux qui forment les liaisons covalentes (C en a 2 à l'état isolé, N 3, O 2). Une espèce qui en porte un est un radical, très réactive ; le dioxygène en possède deux.",
+  "voir": [
+   "regle-de-hund",
+   "radical",
+   "hybridation"
+  ],
+  "ch": "chim1",
+  "lecon": "Configurations électroniques"
+ },
+ {
+  "id": "tableau-periodique",
+  "mot": "Tableau périodique",
+  "mots": [
+   "tableau périodique"
+  ],
+  "def": "Classement des 118 éléments par numéro atomique croissant, en 7 périodes (lignes) et 18 colonnes (groupes).",
+  "place": "Sa forme découle des configurations : la période donne la couche n externe, la colonne la configuration de valence (chimie voisine), le bloc (s, p, d, f) la dernière sous-couche remplie. Mendeleïev l'a conçu en 1869 et prédit des éléments inconnus.",
+  "piege": "L'hydrogène est en colonne 1, mais ce n'est pas un alcalin : c'est un non-métal.",
+  "voir": [
+   "configuration-electronique",
+   "alcalins",
+   "halogene",
+   "gaz-noble"
+  ],
+  "ch": "chim1",
+  "lecon": "La classification périodique"
+ },
+ {
+  "id": "gaz-noble",
+  "mot": "Gaz nobles",
+  "mots": [
+   "gaz noble",
+   "gaz nobles"
+  ],
+  "def": "Éléments de la colonne 18 (He, Ne, Ar, Kr, Xe, Rn), à couche externe pleine (ns² np⁶, He 1s²), qui ne réagissent presque pas.",
+  "place": "Les autres atomes tendent à prendre leur configuration (règle de l'octet) ; on abrège les configurations à partir d'eux ([Ne], [Ar]). L'hélium liquide refroidit les aimants des IRM ; le radon augmente le risque de cancer du poumon.",
+  "voir": [
+   "regle-de-l-octet",
+   "tableau-periodique"
+  ],
+  "ch": "chim1",
+  "lecon": "La classification périodique"
+ },
+ {
+  "id": "alcalins",
+  "mot": "Alcalins",
+  "mots": [
+   "alcalins"
+  ],
+  "def": "Métaux de la colonne 1 (sauf H) : Li, Na, K… ; configuration de valence ns¹, ils forment des ions M⁺.",
+  "place": "Métaux mous très réactifs, d'énergie d'ionisation faible. Le carbonate de lithium traite le trouble bipolaire ; Na⁺ et K⁺ sont les grands cations du corps.",
+  "voir": [
+   "alcalino-terreux",
+   "cation",
+   "tableau-periodique"
+  ],
+  "ch": "chim1",
+  "lecon": "La classification périodique"
+ },
+ {
+  "id": "alcalino-terreux",
+  "mot": "Alcalino-terreux",
+  "mots": [
+   "alcalino-terreux"
+  ],
+  "def": "Métaux de la colonne 2 (Be, Mg, Ca, Sr, Ba) ; configuration ns², ils forment des ions M²⁺.",
+  "place": "Le calcium est dans les os ; Mg²⁺ s'associe à l'ATP ; le sulfate de baryum, opaque aux rayons X, sert d'opacifiant digestif.",
+  "voir": [
+   "alcalins",
+   "cation"
+  ],
+  "ch": "chim1",
+  "lecon": "La classification périodique"
+ },
+ {
+  "id": "halogene",
+  "mot": "Halogènes",
+  "mots": [
+   "halogènes",
+   "halogène"
+  ],
+  "def": "Éléments de la colonne 17 (F, Cl, Br, I), de configuration ns² np⁵ : très électronégatifs, ils forment des ions X⁻.",
+  "place": "Ils font une liaison et portent trois doublets non liants. En chimie organique, un halogène lié au carbone (halogénure R–X) est un attracteur −I et un bon groupe partant. Fluorure du dentifrice, iode de la thyroïde, antiseptiques chlorés.",
+  "voir": [
+   "halogenure",
+   "electronegativite",
+   "anion"
+  ],
+  "ch": "chim1",
+  "lecon": "La classification périodique"
+ },
+ {
+  "id": "metaux-de-transition",
+  "mot": "Métaux de transition",
+  "mots": [
+   "métaux de transition"
+  ],
+  "def": "Éléments du bloc d (colonnes 3 à 12) : Fe, Cu, Zn, Co, Mn…",
+  "place": "Ils forment souvent plusieurs ions (Fe²⁺/Fe³⁺, Cu⁺/Cu²⁺), souvent colorés, et servent de cofacteurs d'enzymes. Le cobalt est au centre de la vitamine B12, le platine du cisplatine.",
+  "voir": [
+   "tableau-periodique",
+   "electrons-de-valence",
+   "cofacteur"
+  ],
+  "ch": "chim1",
+  "lecon": "La classification périodique"
+ },
+ {
+  "id": "energie-d-ionisation",
+  "mot": "Énergie d'ionisation",
+  "mots": [
+   "ionisation"
+  ],
+  "def": "Énergie à fournir pour arracher l'électron le moins lié d'un atome isolé : X → X⁺ + e⁻.",
+  "place": "Elle augmente de gauche à droite et diminue de haut en bas : maximum pour l'hélium (24,6 eV), minimum pour les alcalins du bas (Cs 3,9 eV). Le saut entre la 1ʳᵉ (5,1 eV) et la 2ᵉ (47 eV) du sodium explique Na⁺ et jamais Na²⁺.",
+  "voir": [
+   "electronegativite",
+   "affinite-electronique"
+  ],
+  "ch": "chim1",
+  "lecon": "Évolution des propriétés dans le tableau"
+ },
+ {
+  "id": "affinite-electronique",
+  "mot": "Affinité électronique",
+  "mots": [
+   "affinité électronique"
+  ],
+  "def": "Énergie libérée quand un atome isolé capte un électron : X + e⁻ → X⁻.",
+  "place": "Grande pour les halogènes (Cl 349 kJ/mol, la plus grande), presque nulle pour les gaz nobles ; elle augmente globalement vers la droite, avec beaucoup d'irrégularités.",
+  "piege": "Son signe dépend des ouvrages : raisonner sur la tendance, pas sur le signe.",
+  "voir": [
+   "energie-d-ionisation",
+   "halogene"
+  ],
+  "ch": "chim1",
+  "lecon": "Évolution des propriétés dans le tableau"
+ },
+ {
+  "id": "regle-de-l-octet",
+  "mot": "Règle de l'octet",
+  "mots": [
+   "règle de l'octet"
+  ],
+  "def": "Un atome des blocs s et p tend à s'entourer de 8 électrons sur sa couche externe, comme le gaz noble le plus proche.",
+  "place": "Elle prévoit les ions formés (Na⁺, Cl⁻) et le nombre de liaisons (C 4, N 3, O 2). C, N, O et F ne dépassent jamais 8 électrons ; P, S ou Cl le peuvent (hypervalence), B et Al restent souvent en dessous (lacune électronique).",
+  "voir": [
+   "gaz-noble",
+   "schema-de-lewis",
+   "hypervalence"
+  ],
+  "ch": "chim1",
+  "lecon": "Les ions et leur rôle dans le corps"
+ },
+ {
+  "id": "cation",
+  "mot": "Cation",
+  "mots": [
+   "cation",
+   "cations"
+  ],
+  "def": "Ion positif : l'atome a perdu un ou plusieurs électrons (Na⁺, K⁺, Ca²⁺, Fe²⁺).",
+  "place": "Les métaux, à gauche du tableau, forment des cations. Un cation est plus petit que son atome. Na⁺ est le principal cation extracellulaire, K⁺ le principal cation intracellulaire.",
+  "voir": [
+   "anion",
+   "alcalins",
+   "potentiel-de-repos"
+  ],
+  "ch": "chim1",
+  "lecon": "Les ions et leur rôle dans le corps"
+ },
+ {
+  "id": "anion",
+  "mot": "Anion",
+  "mots": [
+   "anion"
+  ],
+  "def": "Ion négatif : l'atome a gagné un ou plusieurs électrons (Cl⁻, O²⁻, HCO₃⁻).",
+  "place": "Les non-métaux, à droite du tableau, forment des anions ; un anion est plus gros que son atome. Cl⁻ est le principal anion extracellulaire.",
+  "voir": [
+   "cation",
+   "halogene"
+  ],
+  "ch": "chim1",
+  "lecon": "Les ions et leur rôle dans le corps"
+ },
+ {
+  "id": "liaison-covalente",
+  "mot": "Liaison covalente",
+  "mots": [
+   "liaison covalente"
+  ],
+  "def": "Mise en commun d'une paire d'électrons (un doublet liant) entre deux atomes, chacun en apportant en général un.",
+  "place": "Le doublet, entre les deux noyaux, est attiré par les deux à la fois. C'est la liaison des molécules du vivant, surtout entre non-métaux ; 150 à 950 kJ/mol, contre 0,5 à 30 pour une interaction faible.",
+  "voir": [
+   "schema-de-lewis",
+   "liaison-polarisee"
+  ],
+  "ch": "chim2",
+  "lecon": "La liaison covalente et le schéma de Lewis"
+ },
+ {
+  "id": "doublet-non-liant",
+  "mot": "Doublet non liant",
+  "mots": [
+   "doublet non liant",
+   "doublets non liants"
+  ],
+  "def": "Paire d'électrons de valence qui appartient à un seul atome, notée par un trait sur l'atome ; on dit aussi doublet libre.",
+  "place": "O en porte 2, N 1, un halogène 3. Ils repoussent les autres doublets (géométrie VSEPR), captent H⁺ (bases), acceptent les liaisons hydrogène et se délocalisent par mésomérie.",
+  "piege": "L'hydrogène n'en porte jamais.",
+  "voir": [
+   "vsepr",
+   "mesomerie",
+   "nucleophile"
+  ],
+  "ch": "chim2",
+  "lecon": "La liaison covalente et le schéma de Lewis"
+ },
+ {
+  "id": "schema-de-lewis",
+  "mot": "Schéma de Lewis",
+  "mots": [
+   "schéma de Lewis",
+   "schémas de Lewis"
+  ],
+  "def": "Représentation d'une molécule ou d'un ion qui montre tous les électrons de valence : doublets liants (traits entre atomes), doublets non liants et charges formelles.",
+  "place": "Méthode : compter les électrons de valence (± la charge), diviser par 2, bâtir le squelette, compléter les octets, créer des liaisons multiples s'il manque des électrons, vérifier. Il sert de point de départ à la VSEPR et à la mésomérie.",
+  "piege": "On ne compte que les électrons de valence, pas tous les électrons.",
+  "voir": [
+   "electrons-de-valence",
+   "charge-formelle",
+   "regle-de-l-octet",
+   "vsepr"
+  ],
+  "ch": "chim2",
+  "lecon": "La liaison covalente et le schéma de Lewis"
+ },
+ {
+  "id": "charge-formelle",
+  "mot": "Charge formelle",
+  "mots": [
+   "charge formelle",
+   "charges formelles"
+  ],
+  "def": "Charge attribuée à un atome d'un schéma de Lewis : électrons de valence de l'atome isolé − (électrons de ses doublets non liants + nombre de ses liaisons).",
+  "place": "Leur somme vaut la charge de l'entité. Raccourcis : N à 4 liaisons +1 (ammonium) ; O à 3 liaisons +1 (oxonium) ; O à 1 liaison et 3 doublets −1. On cherche le schéma qui en a le moins, la charge − sur l'atome le plus électronégatif.",
+  "piege": "C'est une comptabilité, pas la charge réelle : dans NH₄⁺, la charge + est en réalité répartie sur les H.",
+  "voir": [
+   "schema-de-lewis",
+   "electronegativite"
+  ],
+  "ch": "chim2",
+  "lecon": "Charges formelles et exceptions à l'octet"
+ },
+ {
+  "id": "lacune-electronique",
+  "mot": "Lacune électronique",
+  "mots": [
+   "lacune électronique",
+   "lacune"
+  ],
+  "def": "Case vide : un atome entouré de moins de 8 électrons, comme le bore de BF₃ (6 électrons) ou le carbone d'un carbocation.",
+  "place": "Une lacune attire un doublet : l'atome qui la porte est un acide de Lewis, un électrophile (BF₃ + NH₃ → F₃B–NH₃).",
+  "voir": [
+   "acide-de-lewis",
+   "carbocation",
+   "electrophile"
+  ],
+  "ch": "chim2",
+  "lecon": "Charges formelles et exceptions à l'octet"
+ },
+ {
+  "id": "acide-de-lewis",
+  "mot": "Acide et base de Lewis",
+  "mots": [
+   "acide de Lewis",
+   "base de Lewis"
+  ],
+  "def": "Un acide de Lewis accepte un doublet d'électrons (il a une lacune) ; une base de Lewis donne un doublet (souvent un doublet non liant).",
+  "place": "En chimie organique, on parle d'électrophile et de nucléophile : BF₃ ou un carbocation sont des acides de Lewis, NH₃ ou HO⁻ des bases de Lewis.",
+  "voir": [
+   "electrophile",
+   "nucleophile",
+   "lacune-electronique"
+  ],
+  "ch": "chim2",
+  "lecon": "Charges formelles et exceptions à l'octet"
+ },
+ {
+  "id": "hypervalence",
+  "mot": "Hypervalence",
+  "mots": [
+   "hypervalence",
+   "hypervalents"
+  ],
+  "def": "Situation d'un atome entouré de plus de 8 électrons dans un schéma de Lewis : possible à partir de la 3ᵉ période (P, S, Cl…), jamais pour C, N, O.",
+  "place": "PCl₅ : 10 électrons autour de P ; SF₆ : 12 autour de S. Le phosphate PO₄³⁻ s'écrit souvent avec une liaison P=O (10 électrons), parfois avec quatre liaisons simples et P⊕.",
+  "voir": [
+   "regle-de-l-octet",
+   "schema-de-lewis"
+  ],
+  "ch": "chim2",
+  "lecon": "Charges formelles et exceptions à l'octet"
+ },
+ {
+  "id": "radical",
+  "mot": "Radical",
+  "mots": [
+   "radicaux"
+  ],
+  "def": "Espèce qui porte un électron célibataire (noté par un point), souvent à cause d'un nombre impair d'électrons ; très réactive.",
+  "place": "Il naît d'une homolyse. Exemples : NO, messager qui relâche le muscle lisse des vaisseaux ; anion superoxyde et radical hydroxyle, responsables du stress oxydant.",
+  "voir": [
+   "electron-celibataire",
+   "fleche-courbe"
+  ],
+  "ch": "chim2",
+  "lecon": "Charges formelles et exceptions à l'octet"
+ },
+ {
+  "id": "vsepr",
+  "mot": "Méthode VSEPR",
+  "mots": [
+   "VSEPR",
+   "figure de répulsion"
+  ],
+  "def": "Méthode (Gillespie, 1957) qui prévoit la géométrie d'une molécule : autour d'un atome central, les doublets se repoussent et s'écartent au maximum.",
+  "place": "Notation AXₙEₘ (n atomes liés, une liaison multiple comptant pour un ; m doublets non liants). n + m donne la figure de répulsion (2 droite, 3 triangle, 4 tétraèdre, 5 bipyramide, 6 octaèdre) ; la géométrie se nomme d'après les seuls atomes : CH₄ tétraédrique, NH₃ pyramidale, H₂O coudée.",
+  "piege": "H₂O (AX₂E₂) est coudée et CO₂ (AX₂) linéaire : les doublets non liants font la différence.",
+  "voir": [
+   "tetraedrique",
+   "doublet-non-liant",
+   "moment-dipolaire"
+  ],
+  "ch": "chim2",
+  "lecon": "La géométrie des molécules : la méthode VSEPR"
+ },
+ {
+  "id": "tetraedrique",
+  "mot": "Géométrie tétraédrique",
+  "mots": [
+   "tétraédrique"
+  ],
+  "def": "Disposition de quatre directions vers les sommets d'un tétraèdre, à 109,5° les unes des autres (AX₄ : CH₄, NH₄⁺, phosphate).",
+  "place": "C'est celle du carbone qui ne fait que des liaisons simples (sp³). Avec des doublets non liants, les angles se resserrent : NH₃ ≈ 107°, H₂O ≈ 104,5°. Un carbone tétraédrique lié à quatre groupes différents est asymétrique.",
+  "voir": [
+   "vsepr",
+   "hybridation",
+   "carbone-asymetrique"
+  ],
+  "ch": "chim2",
+  "lecon": "La géométrie des molécules : la méthode VSEPR"
+ },
+ {
+  "id": "electronegativite",
+  "mot": "Électronégativité",
+  "mots": [
+   "électronégativité",
+   "échelle de Pauling"
+  ],
+  "def": "Aptitude d'un atome engagé dans une liaison à attirer vers lui les électrons du doublet ; on la mesure sur l'échelle de Pauling, sans unité.",
+  "place": "Elle augmente de gauche à droite et vers le haut du tableau : F 3,98 > O 3,44 > Cl 3,16 ≈ N 3,04 > C 2,55 ≈ S > H 2,20. L'écart entre deux atomes liés décide si la liaison est apolaire, polarisée ou ionique.",
+  "piege": "Pour les molécules du vivant, retenir l'ordre O > N > C > H.",
+  "voir": [
+   "liaison-polarisee",
+   "liaison-ionique",
+   "effet-inductif"
+  ],
+  "ch": "chim2",
+  "lecon": "Électronégativité : liaison polarisée, ionique et métallique"
+ },
+ {
+  "id": "liaison-polarisee",
+  "mot": "Liaison polarisée",
+  "mots": [
+   "liaison polarisée",
+   "liaisons polarisées"
+  ],
+  "def": "Liaison covalente entre deux atomes d'électronégativités différentes (Δχ environ entre 0,4 et 1,7) : le doublet est plus près de l'atome le plus électronégatif, qui porte δ−.",
+  "place": "O–H, N–H, C–O, C=O, C–Cl sont polarisées ; C–H (Δχ = 0,35) l'est à peine. La polarisation crée des sites δ+ attaqués par les nucléophiles (carbone du carbonyle) et rend possibles les liaisons hydrogène.",
+  "piege": "Les seuils 0,4 et 1,7 varient selon les ouvrages : il n'y a pas de frontière nette.",
+  "voir": [
+   "electronegativite",
+   "charge-partielle",
+   "moment-dipolaire",
+   "liaison-ionique"
+  ],
+  "ch": "chim2",
+  "lecon": "Électronégativité : liaison polarisée, ionique et métallique"
+ },
+ {
+  "id": "charge-partielle",
+  "mot": "Charges partielles (δ+, δ−)",
+  "mots": [
+   "charges partielles",
+   "charge partielle"
+  ],
+  "def": "Fractions de charge élémentaire portées par les atomes d'une liaison polarisée : δ− sur le plus électronégatif, δ+ sur l'autre.",
+  "place": "Dans C=O, le carbone δ+ est électrophile ; dans O–H et N–H, l'hydrogène δ+ fait les liaisons hydrogène. Elles orientent les molécules d'eau autour des ions.",
+  "voir": [
+   "liaison-polarisee",
+   "electrophile",
+   "liaison-hydrogene"
+  ],
+  "ch": "chim2",
+  "lecon": "Électronégativité : liaison polarisée, ionique et métallique"
+ },
+ {
+  "id": "liaison-ionique",
+  "mot": "Liaison ionique",
+  "mots": [
+   "liaison ionique"
+  ],
+  "def": "Attraction électrostatique entre ions de charges opposées, après transfert d'un électron entre atomes d'électronégativités très différentes (Δχ > 1,7 environ), comme dans Na⁺Cl⁻.",
+  "place": "Non directionnelle, elle donne des cristaux durs mais cassants, à fusion élevée (NaCl 801 °C), isolants à l'état solide, conducteurs fondus ou dissous. Os : cristal d'hydroxyapatite.",
+  "piege": "Une liaison est plus ou moins ionique : pas de frontière nette avec la covalente polarisée.",
+  "voir": [
+   "electronegativite",
+   "cation",
+   "anion"
+  ],
+  "ch": "chim2",
+  "lecon": "Électronégativité : liaison polarisée, ionique et métallique"
+ },
+ {
+  "id": "moment-dipolaire",
+  "mot": "Moment dipolaire",
+  "mots": [
+   "moment dipolaire"
+  ],
+  "def": "Vecteur μ qui mesure la séparation des charges d'un dipôle : μ = q × d, en debyes (1 D ≈ 3,3 × 10⁻³⁰ C·m).",
+  "place": "Celui d'une molécule est la somme vectorielle des moments de ses liaisons : H₂O 1,85 D, polaire ; CO₂ et CCl₄ 0, apolaires malgré des liaisons polarisées, car leur forme symétrique les annule.",
+  "piege": "Deux conventions de sens coexistent (de − vers + en physique, l'inverse dans beaucoup de livres de chimie organique).",
+  "voir": [
+   "molecule-polaire",
+   "liaison-polarisee",
+   "vsepr"
+  ],
+  "ch": "chim2",
+  "lecon": "Moment dipolaire et polarité des molécules"
+ },
+ {
+  "id": "molecule-polaire",
+  "mot": "Molécule polaire, molécule apolaire",
+  "mots": [
+   "molécule polaire",
+   "molécule apolaire"
+  ],
+  "def": "Une molécule est polaire si son moment dipolaire n'est pas nul (centres des charges + et − séparés), apolaire s'il est nul.",
+  "place": "« Qui se ressemble s'assemble » : un composé polaire se dissout dans un solvant polaire, un apolaire dans un apolaire. L'eau, coudée, est très polaire ; si elle était linéaire, elle ne serait pas le solvant du vivant.",
+  "piege": "Des liaisons polarisées ne suffisent pas : c'est la géométrie qui tranche.",
+  "voir": [
+   "moment-dipolaire",
+   "hydrophobe",
+   "apolaire"
+  ],
+  "ch": "chim2",
+  "lecon": "Moment dipolaire et polarité des molécules"
+ },
+ {
+  "id": "hydrophobe",
+  "mot": "Hydrophile, hydrophobe",
+  "mots": [
+   "hydrophiles",
+   "hydrophobes",
+   "hydrophobe"
+  ],
+  "def": "Hydrophile : polaire ou chargé, qui se mêle à l'eau. Hydrophobe : apolaire (chaînes C–H), qui fuit l'eau.",
+  "place": "Ions, glucose, urée, acides aminés voyagent dissous dans le plasma ; triglycérides, cholestérol et vitamines A, D, E, K voyagent dans des lipoprotéines. Dans l'eau, les parties hydrophobes se regroupent (effet hydrophobe) : cœur des membranes et des protéines.",
+  "voir": [
+   "effet-hydrophobe",
+   "lipoproteine"
+  ],
+  "ch": "chim2",
+  "lecon": "Moment dipolaire et polarité des molécules"
+ },
+ {
+  "id": "amphiphile",
+  "mot": "Amphiphile",
+  "mots": [
+   "amphiphiles"
+  ],
+  "def": "Se dit d'une molécule qui a une partie polaire et une partie apolaire.",
+  "place": "Phospholipides des membranes, savons, sels biliaires : dans l'eau, ils tournent leur tête polaire vers l'eau et cachent leurs chaînes, en bicouche ou en micelle.",
+  "voir": [
+   "hydrophobe",
+   "bicouche-lipidique"
+  ],
+  "ch": "chim2",
+  "lecon": "Moment dipolaire et polarité des molécules"
+ },
+ {
+  "id": "hybridation",
+  "mot": "Hybridation (sp³, sp², sp)",
+  "mots": [
+   "hybridation",
+   "sp³",
+   "sp²"
+  ],
+  "def": "Modèle (Pauling, 1931) qui mélange les orbitales s et p d'un atome en orbitales hybrides équivalentes, pour rendre compte de sa géométrie.",
+  "place": "sp³ (1 s + 3 p) : 4 hybrides, tétraèdre à 109,5° ; sp² : 3 hybrides à 120° dans un plan, plus une p pure ; sp : 2 hybrides à 180°, plus deux p. Règle : compter liaisons σ et doublets non liants autour de l'atome : 4 → sp³, 3 → sp², 2 → sp.",
+  "piege": "Elle s'applique aussi à N et O : dans NH₃ et H₂O, ils sont sp³ ; l'azote d'un amide est sp².",
+  "voir": [
+   "orbitale",
+   "liaison-sigma",
+   "liaison-pi",
+   "tetraedrique"
+  ],
+  "ch": "chim2",
+  "lecon": "L'hybridation des orbitales : liaisons σ et π"
+ },
+ {
+  "id": "liaison-sigma",
+  "mot": "Liaison σ (sigma)",
+  "mots": [
+   "liaison σ",
+   "liaisons σ"
+  ],
+  "def": "Liaison covalente formée par recouvrement axial de deux orbitales, dans l'axe des deux noyaux.",
+  "place": "Toute liaison simple est σ, et la rotation autour d'elle est libre. Une double liaison = 1 σ + 1 π ; une triple = 1 σ + 2 π. L'effet inductif se transmet le long des liaisons σ.",
+  "voir": [
+   "liaison-pi",
+   "hybridation",
+   "rotation-bloquee"
+  ],
+  "ch": "chim2",
+  "lecon": "L'hybridation des orbitales : liaisons σ et π"
+ },
+ {
+  "id": "liaison-pi",
+  "mot": "Liaison π (pi)",
+  "mots": [
+   "liaison π",
+   "électrons π"
+  ],
+  "def": "Liaison covalente formée par recouvrement latéral de deux orbitales p parallèles, de part et d'autre de l'axe des noyaux.",
+  "place": "Plus faible que la σ (≈ 266 kJ/mol dans C=C), ses électrons sont exposés : la double liaison est riche en électrons, donc réactive (additions), et elle bloque la rotation. Les électrons π se délocalisent par mésomérie.",
+  "voir": [
+   "liaison-sigma",
+   "rotation-bloquee",
+   "mesomerie",
+   "hybridation"
+  ],
+  "ch": "chim2",
+  "lecon": "L'hybridation des orbitales : liaisons σ et π"
+ },
+ {
+  "id": "rotation-bloquee",
+  "mot": "Rotation libre, rotation bloquée",
+  "mots": [
+   "rotation bloquée",
+   "rotation libre"
+  ],
+  "def": "Autour d'une liaison simple σ, la rotation est libre ; autour d'une double liaison C=C, elle est bloquée, car tourner romprait la liaison π (≈ 260 kJ/mol).",
+  "place": "La rotation libre fait passer d'une conformation à l'autre sans rien rompre. La rotation bloquée rend possibles deux molécules distinctes, Z et E, et rend l'éthène plan ; la liaison peptidique, partiellement double par mésomérie, ne tourne pas non plus.",
+  "voir": [
+   "liaison-pi",
+   "isomerie-z-e",
+   "conformation"
+  ],
+  "ch": "chim2",
+  "lecon": "L'hybridation des orbitales : liaisons σ et π"
+ },
+ {
+  "id": "mesomerie",
+  "mot": "Mésomérie (résonance)",
+  "mots": [
+   "mésomérie"
+  ],
+  "def": "Description d'une entité par plusieurs schémas de Lewis, les formes limites, qui ne diffèrent que par la place des électrons π et des doublets non liants ; la molécule réelle est intermédiaire entre elles.",
+  "place": "Il faut une conjugaison (un doublet, une charge ou une lacune voisin d'une liaison π). La délocalisation stabilise : carboxylate à deux C–O identiques, liaison peptidique plane, benzène aromatique.",
+  "piege": "La molécule n'oscille pas entre les formes, et la flèche ↔ n'est pas un équilibre ⇌ ; les atomes ne bougent pas.",
+  "voir": [
+   "forme-limite",
+   "delocalisation",
+   "conjugaison",
+   "effet-mesomere"
+  ],
+  "ch": "chim2",
+  "lecon": "La mésomérie : quand un schéma ne suffit pas"
+ },
+ {
+  "id": "forme-limite",
+  "mot": "Formes limites, hybride de résonance",
+  "mots": [
+   "formes limites",
+   "forme limite",
+   "hybride de résonance"
+  ],
+  "def": "Les formes limites sont les schémas de Lewis d'une même entité en mésomérie ; l'hybride de résonance, intermédiaire entre elles, est la molécule réelle.",
+  "place": "Toutes ont le même nombre d'électrons et la même charge totale, et respectent l'octet de C, N, O. La plus représentative a des octets complets, le moins de charges, la charge − sur l'atome le plus électronégatif.",
+  "voir": [
+   "mesomerie",
+   "fleche-courbe"
+  ],
+  "ch": "chim2",
+  "lecon": "La mésomérie : quand un schéma ne suffit pas"
+ },
+ {
+  "id": "delocalisation",
+  "mot": "Délocalisation",
+  "mots": [
+   "délocalisation",
+   "délocalisé",
+   "délocalisée"
+  ],
+  "def": "Répartition d'électrons π ou d'un doublet non liant sur plusieurs atomes, décrite par la mésomérie.",
+  "place": "Elle stabilise : une charge délocalisée rend un acide plus fort (carboxylate, phénolate) et une base plus faible (aniline, amide). Les 6 électrons π du benzène sont délocalisés sur tout le cycle.",
+  "voir": [
+   "mesomerie",
+   "effet-mesomere",
+   "aromaticite"
+  ],
+  "ch": "chim2",
+  "lecon": "La mésomérie : quand un schéma ne suffit pas"
+ },
+ {
+  "id": "conjugaison",
+  "mot": "Conjugaison (système conjugué)",
+  "mots": [
+   "système conjugué",
+   "conjugaison"
+  ],
+  "def": "Alternance d'une liaison π et d'une liaison simple puis d'une autre liaison π (ou d'un doublet, d'une charge, d'une lacune) : les électrons π se délocalisent sur tout le système.",
+  "place": "Un carbone à quatre liaisons simples l'interrompt. Plus elle est longue, plus la lumière absorbée se rapproche du visible : β-carotène orange (11 C=C conjuguées), hème rouge, rétinal pigment de la vision.",
+  "voir": [
+   "mesomerie",
+   "delocalisation",
+   "aromaticite"
+  ],
+  "ch": "chim2",
+  "lecon": "La mésomérie : quand un schéma ne suffit pas"
+ },
+ {
+  "id": "aromaticite",
+  "mot": "Aromaticité",
+  "mots": [
+   "aromaticité",
+   "aromatique",
+   "aromatiques",
+   "cycle aromatique",
+   "règle de Hückel"
+  ],
+  "def": "Stabilité particulière d'un cycle plan, conjugué tout autour, qui compte 4n + 2 électrons π (2, 6, 10…) : règle de Hückel. Le benzène en est le modèle.",
+  "place": "Un cycle aromatique résiste aux additions et préfère la substitution. Il est présent dans la phénylalanine, la tyrosine, le tryptophane, l'histidine, les bases de l'ADN, l'hème et beaucoup de médicaments.",
+  "voir": [
+   "benzene",
+   "mesomerie",
+   "delocalisation"
+  ],
+  "ch": "chim2",
+  "lecon": "La mésomérie : quand un schéma ne suffit pas"
+ },
+ {
+  "id": "interactions-faibles",
+  "mot": "Interactions faibles",
+  "mots": [
+   "interactions faibles"
+  ],
+  "def": "Attractions non covalentes, entre molécules ou entre parties d'une même grosse molécule : liaisons hydrogène, forces de van der Waals, ponts salins (l'effet hydrophobe s'y ajoute).",
+  "place": "De 0,5 à 30 kJ/mol, contre 150 à 950 pour une covalente : réversibles et additives, elles tiennent l'ADN, plient les protéines et permettent les reconnaissances (enzyme / substrat, hormone / récepteur). Les rompre dénature une protéine sans couper de liaison peptidique.",
+  "voir": [
+   "liaison-hydrogene",
+   "van-der-waals",
+   "effet-hydrophobe",
+   "denaturation"
+  ],
+  "ch": "chim2",
+  "lecon": "Les interactions faibles : liaison hydrogène, van der Waals, effet hydrophobe"
+ },
+ {
+  "id": "liaison-hydrogene",
+  "mot": "Liaison hydrogène",
+  "mots": [
+   "liaison hydrogène",
+   "liaisons hydrogène",
+   "liaison H",
+   "liaisons H"
+  ],
+  "def": "Attraction entre un H porté par un atome très électronégatif (N, O, F), qui porte δ+, et un doublet non liant d'un autre atome N, O ou F ; notée X–H···Y.",
+  "place": "5 à 30 kJ/mol, directionnelle (la plus forte quand X, H et Y sont alignés). Elle explique l'ébullition de l'eau à 100 °C, tient les deux brins d'ADN (A=T 2, G≡C 3), les hélices α et les feuillets β.",
+  "piege": "Un H lié à un carbone n'en fait pas ; et ce n'est pas une liaison covalente avec H.",
+  "voir": [
+   "interactions-faibles",
+   "charge-partielle",
+   "helice-alpha"
+  ],
+  "ch": "chim2",
+  "lecon": "Les interactions faibles : liaison hydrogène, van der Waals, effet hydrophobe"
+ },
+ {
+  "id": "van-der-waals",
+  "mot": "Forces de van der Waals",
+  "mots": [
+   "van der Waals",
+   "Keesom",
+   "dipôle induit"
+  ],
+  "def": "Attractions électrostatiques faibles entre dipôles : permanent / permanent (Keesom), permanent / dipôle induit (Debye), instantané / induit (London, ou dispersion).",
+  "place": "Elles existent entre toutes les molécules, même apolaires, croissent avec la taille et n'agissent qu'au contact (0,5 à 5 kJ/mol chacune) : cohésion des chaînes d'acides gras, emboîtement d'un ligand dans sa poche.",
+  "voir": [
+   "interactions-faibles",
+   "liaison-hydrogene",
+   "effet-hydrophobe"
+  ],
+  "ch": "chim2",
+  "lecon": "Les interactions faibles : liaison hydrogène, van der Waals, effet hydrophobe"
+ },
+ {
+  "id": "heteroatome",
+  "mot": "Hétéroatome",
+  "mots": [
+   "hétéroatome",
+   "hétéroatomes"
+  ],
+  "def": "Tout atome d'une molécule organique autre que C et H : O, N, S, halogènes.",
+  "place": "C'est autour de lui que la molécule réagit et qu'on repère les fonctions. En formule topologique, il est toujours écrit avec ses H (OH, NH₂).",
+  "voir": [
+   "formule-topologique",
+   "amine",
+   "halogenure"
+  ],
+  "ch": "chim3",
+  "lecon": "Le carbone et le squelette carboné"
+ },
+ {
+  "id": "formule-brute",
+  "mot": "Formule brute",
+  "mots": [
+   "formule brute"
+  ],
+  "def": "Formule qui donne seulement le nombre de chaque atome (C₂H₆O) : C, puis H, puis les autres par ordre alphabétique.",
+  "place": "Elle ne dit rien de l'enchaînement : plusieurs isomères peuvent la partager. Elle permet de calculer le nombre d'insaturations.",
+  "voir": [
+   "isomere",
+   "insaturation"
+  ],
+  "ch": "chim3",
+  "lecon": "Représenter une molécule : de la formule brute à Cram"
+ },
+ {
+  "id": "formule-topologique",
+  "mot": "Formule topologique",
+  "mots": [
+   "topologique"
+  ],
+  "def": "Représentation du seul squelette en zigzag : chaque segment est une liaison C–C, chaque sommet et chaque extrémité un carbone ; les H des carbones sont sous-entendus.",
+  "place": "Chaque carbone porte assez de H pour faire 4 liaisons. Les hétéroatomes sont toujours écrits, avec leurs H.",
+  "piege": "Une extrémité de trait sans lettre est un CH₃, pas un H.",
+  "voir": [
+   "heteroatome",
+   "formule-brute",
+   "representation-de-cram"
+  ],
+  "ch": "chim3",
+  "lecon": "Représenter une molécule : de la formule brute à Cram"
+ },
+ {
+  "id": "representation-de-cram",
+  "mot": "Représentation de Cram",
+  "mots": [
+   "représentation de Cram",
+   "coin plein",
+   "coin hachuré"
+  ],
+  "def": "Dessin de la disposition dans l'espace autour d'un carbone tétraédrique : trait simple dans le plan, coin plein vers l'avant, coin hachuré vers l'arrière.",
+  "place": "Elle sert à montrer un carbone asymétrique et à dire s'il est R ou S.",
+  "voir": [
+   "carbone-asymetrique",
+   "configuration-r-s",
+   "projection-de-fischer"
+  ],
+  "ch": "chim3",
+  "lecon": "Représenter une molécule : de la formule brute à Cram"
+ },
+ {
+  "id": "enantiomere",
+  "mot": "Énantiomères",
+  "mots": [
+   "énantiomères",
+   "énantiomère"
+  ],
+  "def": "Deux stéréoisomères images l'un de l'autre dans un miroir et non superposables, comme la main droite et la main gauche.",
+  "place": "Ils ont les mêmes propriétés physiques, sauf sur la lumière polarisée (rotations opposées), mais les enzymes et récepteurs, chiraux, les distinguent : le muscle produit le L-lactate, la thalidomide (S) est tératogène.",
+  "piege": "Passer d'un énantiomère à l'autre inverse tous les centres ; n'en inverser qu'une partie donne un diastéréoisomère.",
+  "voir": [
+   "chiralite",
+   "carbone-asymetrique",
+   "diastereoisomere",
+   "melange-racemique"
+  ],
+  "ch": "chim4",
+  "lecon": "Chiralité et configuration R/S"
+ },
+ {
+  "id": "alcane",
+  "mot": "Alcane",
+  "mots": [
+   "alcane",
+   "alcanes"
+  ],
+  "def": "Hydrocarbure saturé non cyclique, de formule CₙH₂ₙ₊₂ ; nom en « -ane » (méthane, éthane, propane, butane…).",
+  "place": "Du méthane au butane, ce sont des gaz. Sans hétéroatome et à liaisons C–H presque apolaires, les alcanes sont peu réactifs.",
+  "voir": [
+   "groupe-alkyle",
+   "alcene"
+  ],
+  "ch": "chim3",
+  "lecon": "Nommer les alcanes et leurs ramifications"
+ },
+ {
+  "id": "groupe-alkyle",
+  "mot": "Groupe alkyle",
+  "mots": [
+   "groupe alkyle",
+   "alkyle",
+   "alkyles"
+  ],
+  "def": "Alcane qui a perdu un H, accroché à une chaîne : « -ane » devient « -yle » (méthyle, éthyle, isopropyle…).",
+  "place": "Les alkyles sont donneurs (effet +I) : ils stabilisent les carbocations (tertiaire > secondaire > primaire) et affaiblissent les acides.",
+  "voir": [
+   "alcane",
+   "effet-inductif",
+   "carbocation"
+  ],
+  "ch": "chim3",
+  "lecon": "Nommer les alcanes et leurs ramifications"
+ },
+ {
+  "id": "alcene",
+  "mot": "Alcène",
+  "mots": [
+   "alcène",
+   "alcènes"
+  ],
+  "def": "Hydrocarbure qui contient au moins une double liaison C=C ; nom en « -ène » (but-2-ène). Avec une seule C=C et sans cycle : CₙH₂ₙ.",
+  "place": "La C=C, plane et riche en électrons, ne tourne pas (isomérie Z/E) et subit des additions (règle de Markovnikov) ; une élimination en crée une. L'alcyne, lui, porte une triple liaison C≡C (« -yne »).",
+  "voir": [
+   "liaison-pi",
+   "isomerie-z-e",
+   "regle-de-markovnikov",
+   "regle-de-zaitsev"
+  ],
+  "ch": "chim3",
+  "lecon": "Alcènes, alcynes, cycles et benzène"
+ },
+ {
+  "id": "benzene",
+  "mot": "Benzène",
+  "mots": [
+   "benzène"
+  ],
+  "def": "Hydrocarbure aromatique C₆H₆ : six carbones sp² en hexagone plan, dessiné avec trois doubles liaisons alternées ou un cercle.",
+  "place": "Ses six liaisons C–C sont identiques (≈ 139 pm) et ses électrons π délocalisés ; il ne réagit pas comme un alcène. En ramification, il devient le groupe phényle C₆H₅–.",
+  "voir": [
+   "aromaticite",
+   "mesomerie",
+   "phenol"
+  ],
+  "ch": "chim3",
+  "lecon": "Alcènes, alcynes, cycles et benzène"
+ },
+ {
+  "id": "classe-alcool-amine",
+  "mot": "Classe d'un alcool ou d'une amine",
+  "mots": [
+   "carbone fonctionnel",
+   "alcool I",
+   "alcool II",
+   "alcool III",
+   "amine I",
+   "amine II",
+   "amine III"
+  ],
+  "def": "Pour un alcool : nombre de carbones liés au carbone fonctionnel (celui qui porte l'OH) ; pour une amine : nombre de carbones liés à l'azote. Classe I (primaire), II (secondaire) ou III (tertiaire).",
+  "place": "La classe d'un alcool fixe son oxydation : I → aldéhyde puis acide ; II → cétone ; III → pas d'oxydation ménagée. Éthanol, alcool I ; propan-2-ol, alcool II ; adrénaline, amine II.",
+  "piege": "Amine : on compte les C liés à l'azote ; alcool : les C liés au carbone qui porte l'OH.",
+  "voir": [
+   "groupe-hydroxyle",
+   "amine",
+   "oxydation-menagee"
+  ],
+  "ch": "chim3",
+  "lecon": "Alcools, phénols, éthers, thiols, amines, halogénures"
+ },
+ {
+  "id": "groupe-hydroxyle",
+  "mot": "Groupe hydroxyle (alcool)",
+  "mots": [
+   "groupe hydroxyle",
+   "hydroxyle"
+  ],
+  "def": "Groupe –OH ; porté par un carbone qui ne fait que des liaisons simples, il définit un alcool.",
+  "place": "Polaire, il fait des liaisons hydrogène et rend la molécule plus hydrophile (glucose, glycérol). Il est attracteur par effet inductif (−I) mais donneur par mésomérie (+M).",
+  "voir": [
+   "classe-alcool-amine",
+   "phenol",
+   "liaison-hydrogene"
+  ],
+  "ch": "chim3",
+  "lecon": "Alcools, phénols, éthers, thiols, amines, halogénures"
+ },
+ {
+  "id": "phenol",
+  "mot": "Phénol",
+  "mots": [
+   "phénol",
+   "phénols"
+  ],
+  "def": "Composé dont le groupe –OH est porté directement par un cycle benzénique.",
+  "place": "Ce n'est pas un alcool : il est plus acide (pKa ≈ 10), car la charge de l'ion phénolate se délocalise dans le cycle. Tyrosine, paracétamol, adrénaline en portent un.",
+  "voir": [
+   "groupe-hydroxyle",
+   "benzene",
+   "delocalisation"
+  ],
+  "ch": "chim3",
+  "lecon": "Alcools, phénols, éthers, thiols, amines, halogénures"
+ },
+ {
+  "id": "ether",
+  "mot": "Éther",
+  "mots": [
+   "éther",
+   "éthers"
+  ],
+  "def": "Composé où un atome d'oxygène relie deux carbones : R–O–R′ ; peu réactif.",
+  "place": "L'éthoxyéthane (« l'éther ») fut le premier anesthésique général (1846) ; le sévoflurane est un éther fluoré. En nomenclature, un éther n'est jamais en suffixe (préfixe « méthoxy- »).",
+  "voir": [
+   "isomerie-de-constitution",
+   "groupe-hydroxyle"
+  ],
+  "ch": "chim3",
+  "lecon": "Alcools, phénols, éthers, thiols, amines, halogénures"
+ },
+ {
+  "id": "thiol",
+  "mot": "Thiol",
+  "mots": [
+   "thiol",
+   "thiols"
+  ],
+  "def": "Composé qui porte le groupe –SH, un soufre à la place de l'oxygène d'un alcool ; odeur forte.",
+  "place": "La cystéine porte un thiol (pKa ≈ 8,3, plus acide qu'un alcool) ; deux thiols s'oxydent en pont disulfure –S–S–. Le SH de la cystéine est un bon nucléophile.",
+  "voir": [
+   "pont-disulfure",
+   "nucleophile"
+  ],
+  "ch": "chim3",
+  "lecon": "Alcools, phénols, éthers, thiols, amines, halogénures"
+ },
+ {
+  "id": "amine",
+  "mot": "Amine",
+  "mots": [
+   "amine",
+   "amines"
+  ],
+  "def": "Composé dont un azote est lié à 1, 2 ou 3 carbones (amine I, II ou III).",
+  "place": "Le doublet non liant de N capte H⁺ : c'est une base (pKa de R–NH₃⁺ ≈ 10 à 11), donc surtout protonée (–NH₃⁺) au pH du sang. Dopamine, adrénaline ; beaucoup de médicaments sont des amines vendues en chlorhydrates.",
+  "piege": "Un N lié à 4 carbones est un ammonium quaternaire, chargé +, plus une amine.",
+  "voir": [
+   "classe-alcool-amine",
+   "amide",
+   "doublet-non-liant"
+  ],
+  "ch": "chim3",
+  "lecon": "Alcools, phénols, éthers, thiols, amines, halogénures"
+ },
+ {
+  "id": "halogenure",
+  "mot": "Halogénure (d'alkyle)",
+  "mots": [
+   "halogénure",
+   "halogénures"
+  ],
+  "def": "Composé R–X où un halogène (F, Cl, Br, I) est lié à un carbone.",
+  "place": "La liaison C–X est polarisée (C δ+) : X est un bon groupe partant, d'où les substitutions nucléophiles et les éliminations. Chloroforme, halothane, produits de contraste iodés.",
+  "voir": [
+   "halogene",
+   "substitution-nucleophile",
+   "groupe-partant"
+  ],
+  "ch": "chim3",
+  "lecon": "Alcools, phénols, éthers, thiols, amines, halogénures"
+ },
+ {
+  "id": "carbonyle",
+  "mot": "Groupe carbonyle",
+  "mots": [
+   "groupe carbonyle",
+   "carbonyle"
+  ],
+  "def": "Groupe C=O. En bout de chaîne, il forme un aldéhyde ; entre deux carbones, une cétone ; avec un O ou un N voisin, un acide, un ester ou un amide.",
+  "place": "Polarisé, son carbone δ+ est électrophile : les nucléophiles l'attaquent (hémiacétals des sucres, imines, hydrolyse des esters). Il est attracteur (−I et −M).",
+  "voir": [
+   "aldehyde",
+   "cetone",
+   "electrophile",
+   "addition-nucleophile"
+  ],
+  "ch": "chim3",
+  "lecon": "Le groupe carbonyle : aldéhydes, cétones, acides, esters, amides"
+ },
+ {
+  "id": "aldehyde",
+  "mot": "Aldéhyde",
+  "mots": [
+   "aldéhyde",
+   "aldéhydes"
+  ],
+  "def": "Composé dont le C=O est en bout de chaîne : le carbone porte au moins un H (–CHO) ; nom en « -al ».",
+  "place": "Il s'oxyde en acide carboxylique et forme hémiacétals et imines. Glucose (aldose), méthanal (formol), éthanal (produit toxique de la dégradation de l'alcool).",
+  "voir": [
+   "carbonyle",
+   "cetone",
+   "oxydation-menagee",
+   "aldose-cetose"
+  ],
+  "ch": "chim3",
+  "lecon": "Le groupe carbonyle : aldéhydes, cétones, acides, esters, amides"
+ },
+ {
+  "id": "cetone",
+  "mot": "Cétone",
+  "mots": [
+   "cétone",
+   "cétones"
+  ],
+  "def": "Composé dont le C=O est entre deux carbones ; nom en « -one » (propanone).",
+  "place": "Produit de l'oxydation d'un alcool secondaire, elle ne s'oxyde pas plus loin. Fructose (cétose), propanone (acétone), un des corps cétoniques.",
+  "voir": [
+   "carbonyle",
+   "aldehyde",
+   "corps-cetoniques"
+  ],
+  "ch": "chim3",
+  "lecon": "Le groupe carbonyle : aldéhydes, cétones, acides, esters, amides"
+ },
+ {
+  "id": "acide-carboxylique",
+  "mot": "Acide carboxylique",
+  "mots": [
+   "acide carboxylique"
+  ],
+  "def": "Composé qui porte le groupe –COOH (un C=O et un OH sur le même carbone) ; acide faible, nommé « acide …-oïque ».",
+  "place": "pKa ≈ 4 à 5 : au pH du sang, il a cédé son H⁺ et se trouve sous forme carboxylate –COO⁻ (lactate, pyruvate, acétate). Avec un alcool, il donne un ester ; avec une amine, un amide. Fonction la plus prioritaire en nomenclature.",
+  "voir": [
+   "carboxylate",
+   "ester",
+   "amide",
+   "pka"
+  ],
+  "ch": "chim3",
+  "lecon": "Le groupe carbonyle : aldéhydes, cétones, acides, esters, amides"
+ },
+ {
+  "id": "carboxylate",
+  "mot": "Carboxylate",
+  "mots": [
+   "carboxylate"
+  ],
+  "def": "Base conjuguée d'un acide carboxylique : R–COO⁻.",
+  "place": "Sa charge est partagée entre les deux O par mésomérie (deux C–O identiques, 127 pm) : c'est ce qui rend l'acide carboxylique plus acide qu'un alcool. Les savons sont des carboxylates d'acides gras.",
+  "voir": [
+   "acide-carboxylique",
+   "mesomerie",
+   "base-conjuguee"
+  ],
+  "ch": "chim3",
+  "lecon": "Le groupe carbonyle : aldéhydes, cétones, acides, esters, amides"
+ },
+ {
+  "id": "ester",
+  "mot": "Ester",
+  "mots": [
+   "ester",
+   "esters"
+  ],
+  "def": "Composé R–COO–R′, formé d'un acide et d'un alcool ; nom en « …-oate de …-yle ».",
+  "place": "Triglycérides, acétylcholine, aspirine, anesthésiques locaux de type procaïne sont des esters ; lipases, estérases et acétylcholinestérase les hydrolysent. Un ester peut masquer un groupe polaire (promédicament).",
+  "voir": [
+   "esterification",
+   "hydrolyse",
+   "saponification-esters",
+   "triglyceride"
+  ],
+  "ch": "chim3",
+  "lecon": "Le groupe carbonyle : aldéhydes, cétones, acides, esters, amides"
+ },
+ {
+  "id": "amide",
+  "mot": "Amide",
+  "mots": [
+   "amide"
+  ],
+  "def": "Composé R–CO–NH–R′, formé d'un acide et d'une amine.",
+  "place": "Le doublet de N est délocalisé vers C=O : liaison C–N partiellement double, plane, et azote non basique. C'est la liaison peptidique ; paracétamol, lidocaïne et cycle β-lactame des pénicillines sont aussi des amides.",
+  "voir": [
+   "liaison-peptidique",
+   "mesomerie",
+   "amine"
+  ],
+  "ch": "chim3",
+  "lecon": "Le groupe carbonyle : aldéhydes, cétones, acides, esters, amides"
+ },
+ {
+  "id": "esterification",
+  "mot": "Estérification",
+  "mots": [
+   "estérification"
+  ],
+  "def": "Réaction d'un acide carboxylique avec un alcool, qui donne un ester et de l'eau.",
+  "place": "Lente, limitée (≈ 2/3 d'ester avec autant d'acide que d'alcool primaire) et catalysée par H⁺ ; un réactif en excès ou l'élimination de l'eau déplace l'équilibre. La réaction inverse est l'hydrolyse.",
+  "voir": [
+   "ester",
+   "hydrolyse",
+   "saponification-esters"
+  ],
+  "ch": "chim3",
+  "lecon": "Le groupe carbonyle : aldéhydes, cétones, acides, esters, amides"
+ },
+ {
+  "id": "hydrolyse",
+  "mot": "Hydrolyse",
+  "mots": [
+   "hydrolyse"
+  ],
+  "def": "Coupure d'une liaison par une molécule d'eau, qui y apporte H et OH ; pour un ester, c'est l'inverse de l'estérification.",
+  "place": "Le corps hydrolyse esters et amides grâce à des enzymes : lipases (triglycérides), acétylcholinestérase, protéases (liaisons peptidiques), estérases (aspirine). L'eau attaque le carbone δ+ du C=O.",
+  "voir": [
+   "ester",
+   "esterification",
+   "hydrolase",
+   "saponification-esters"
+  ],
+  "ch": "chim3",
+  "lecon": "Le groupe carbonyle : aldéhydes, cétones, acides, esters, amides"
+ },
+ {
+  "id": "oxydation-menagee",
+  "mot": "Oxydation ménagée",
+  "mots": [
+   "oxydation ménagée"
+  ],
+  "def": "Oxydation d'un alcool qui garde la chaîne carbonée : alcool I → aldéhyde → acide carboxylique ; alcool II → cétone ; alcool III : rien.",
+  "place": "Au laboratoire : permanganate, dichromate ; dans le corps : déshydrogénases et NAD⁺. Éthanol → éthanal → acétate dans le foie ; lactate ⇌ pyruvate.",
+  "piege": "L'oxydation d'un alcool secondaire s'arrête à la cétone : aller plus loin casserait une liaison C–C.",
+  "voir": [
+   "classe-alcool-amine",
+   "alcool-deshydrogenase",
+   "aldehyde"
+  ],
+  "ch": "chim3",
+  "lecon": "Le groupe carbonyle : aldéhydes, cétones, acides, esters, amides"
+ },
+ {
+  "id": "corps-cetoniques",
+  "mot": "Corps cétoniques",
+  "mots": [
+   "corps cétoniques",
+   "acidocétose"
+  ],
+  "def": "Acétoacétate (acide 3-oxobutanoïque), β-hydroxybutyrate (acide 3-hydroxybutanoïque) et acétone (propanone), fabriqués par le foie.",
+  "place": "Ils sont produits pendant le jeûne ou un diabète de type 1 non traité ; en excès, ils acidifient le sang (acidocétose), et l'acétone expirée donne une haleine fruitée.",
+  "voir": [
+   "cetone",
+   "diabete"
+  ],
+  "ch": "chim3",
+  "lecon": "Le groupe carbonyle : aldéhydes, cétones, acides, esters, amides"
+ },
+ {
+  "id": "alcool-deshydrogenase",
+  "mot": "Alcool et aldéhyde déshydrogénases",
+  "mots": [
+   "alcool déshydrogénase",
+   "aldéhyde déshydrogénase",
+   "ALDH"
+  ],
+  "def": "Enzymes du foie qui oxydent l'éthanol en éthanal (alcool déshydrogénase, ADH), puis l'éthanal en acétate (aldéhyde déshydrogénase, ALDH).",
+  "place": "L'éthanal intermédiaire est toxique. Le disulfirame bloque l'ALDH ; le fomépizole bloque l'ADH et sert d'antidote au méthanol.",
+  "piege": "Ici, ADH désigne l'alcool déshydrogénase, pas l'hormone antidiurétique.",
+  "voir": [
+   "oxydation-menagee",
+   "aldehyde"
+  ],
+  "ch": "chim3",
+  "lecon": "Le groupe carbonyle : aldéhydes, cétones, acides, esters, amides"
+ },
+ {
+  "id": "fonction-principale",
+  "mot": "Fonction principale",
+  "mots": [
+   "fonction principale"
+  ],
+  "def": "La fonction la plus prioritaire d'une molécule : elle donne le suffixe du nom ; les autres deviennent des préfixes.",
+  "place": "Ordre : acide > ester > amide > aldéhyde > cétone > alcool > thiol > amine, puis C=C et C≡C. La chaîne principale est celle qui la porte, et elle reçoit le plus petit numéro. Halogènes et éthers ne sont jamais en suffixe.",
+  "voir": [
+   "acide-carboxylique",
+   "ester",
+   "amine"
+  ],
+  "ch": "chim3",
+  "lecon": "Nommer une molécule à plusieurs fonctions et lire un médicament"
+ },
+ {
+  "id": "isomere",
+  "mot": "Isomères",
+  "mots": [
+   "isomères",
+   "isomère"
+  ],
+  "def": "Composés de même formule brute mais de structures différentes, donc de propriétés différentes.",
+  "place": "Ils sont soit de constitution (enchaînement différent), soit stéréoisomères (même enchaînement, disposition dans l'espace différente).",
+  "piege": "Deux dessins différents ne font pas deux isomères : un zigzag retourné reste la même molécule.",
+  "voir": [
+   "isomerie-de-constitution",
+   "stereoisomere",
+   "formule-brute"
+  ],
+  "ch": "chim4",
+  "lecon": "Isomérie de constitution et stéréoisomérie"
+ },
+ {
+  "id": "isomerie-de-constitution",
+  "mot": "Isomérie de constitution",
+  "mots": [
+   "isomères de constitution",
+   "isomères de chaîne",
+   "isomères de position",
+   "isomères de fonction"
+  ],
+  "def": "Isomérie où l'enchaînement des atomes diffère : la formule semi-développée change.",
+  "place": "De chaîne : squelette différent (butane / méthylpropane ; leucine / isoleucine). De position : même fonction ailleurs (propan-1-ol / propan-2-ol ; citrate / isocitrate). De fonction : fonctions différentes (éthanol / méthoxyméthane ; glucose / fructose).",
+  "voir": [
+   "isomere",
+   "stereoisomere"
+  ],
+  "ch": "chim4",
+  "lecon": "Isomérie de constitution et stéréoisomérie"
+ },
+ {
+  "id": "insaturation",
+  "mot": "Insaturation",
+  "mots": [
+   "insaturation"
+  ],
+  "def": "Un cycle ou une double liaison (C=C, C=O) dans une molécule ; une triple liaison en compte deux.",
+  "place": "Leur nombre se calcule à partir de la formule brute : (2 C + 2 + N − H − X) ÷ 2 (O et S ne comptent pas). 0 : molécule saturée et sans cycle ; 4 ou plus : penser à un benzène. Paracétamol C₈H₉NO₂ : 5.",
+  "voir": [
+   "formule-brute",
+   "acide-gras-sature",
+   "benzene"
+  ],
+  "ch": "chim3",
+  "lecon": "Isomérie de constitution et insaturations"
+ },
+ {
+  "id": "stereoisomere",
+  "mot": "Stéréoisomères",
+  "mots": [
+   "stéréoisomères",
+   "stéréo-isomères"
+  ],
+  "def": "Isomères de même formule développée (mêmes atomes, mêmes liaisons) mais de disposition différente dans l'espace.",
+  "place": "Les conformations passent de l'une à l'autre par rotation autour d'une liaison simple ; les stéréoisomères de configuration (Z/E, énantiomères, diastéréoisomères) exigent de rompre une liaison. n carbones asymétriques donnent au plus 2ⁿ stéréoisomères.",
+  "voir": [
+   "isomere",
+   "conformation",
+   "stereoisomere-de-configuration",
+   "enantiomere"
+  ],
+  "ch": "chim4",
+  "lecon": "Isomérie de constitution et stéréoisomérie"
+ },
+ {
+  "id": "stereoisomere-de-configuration",
+  "mot": "Stéréoisomères de configuration",
+  "mots": [
+   "stéréoisomères de configuration"
+  ],
+  "def": "Stéréoisomères qui ne passent de l'un à l'autre qu'en rompant une liaison : ce sont de vrais composés, stables et isolables.",
+  "place": "Ils regroupent les énantiomères et les diastéréoisomères (dont les isomères Z et E).",
+  "piege": "Deux conformations ne sont pas deux composés : on ne peut pas les séparer dans un flacon.",
+  "voir": [
+   "stereoisomere",
+   "conformation",
+   "enantiomere",
+   "diastereoisomere"
+  ],
+  "ch": "chim4",
+  "lecon": "Isomérie de constitution et stéréoisomérie"
+ },
+ {
+  "id": "diastereoisomere",
+  "mot": "Diastéréoisomères",
+  "mots": [
+   "diastéréoisomères",
+   "diastéréoisomère"
+  ],
+  "def": "Stéréoisomères de configuration qui ne sont pas des énantiomères (pas images miroir) : une partie seulement des centres est inversée, ou isomères Z et E.",
+  "place": "Ils ont des propriétés différentes et se séparent par les méthodes habituelles (cristallisation, chromatographie). Exemples : (Z)- et (E)-but-2-ène ; glucose et galactose ; éphédrine et pseudoéphédrine.",
+  "voir": [
+   "enantiomere",
+   "epimere",
+   "isomerie-z-e",
+   "compose-meso"
+  ],
+  "ch": "chim4",
+  "lecon": "Plusieurs centres : diastéréoisomères et composés méso"
+ },
+ {
+  "id": "conformation",
+  "mot": "Conformation",
+  "mots": [
+   "conformation",
+   "conformations",
+   "conformère",
+   "conformères"
+  ],
+  "def": "Disposition d'une molécule obtenue par rotation autour d'une liaison simple, sans rien rompre.",
+  "place": "Les barrières sont faibles (12 kJ/mol pour l'éthane) : les conformères s'échangent sans cesse et ne sont pas isolables. Butane : anti < gauche < éclipsée < éclipsée totale. Le repliement d'une protéine est une affaire de conformations.",
+  "piege": "Deux conformations sont la même molécule, pas deux isomères.",
+  "voir": [
+   "rotation-bloquee",
+   "conformation-decalee",
+   "projection-de-newman",
+   "conformation-chaise"
+  ],
+  "ch": "chim4",
+  "lecon": "Conformations : l'éthane et le butane"
+ },
+ {
+  "id": "projection-de-newman",
+  "mot": "Projection de Newman",
+  "mots": [
+   "Newman"
+  ],
+  "def": "Regard dans l'axe d'une liaison C–C : le carbone avant est un point d'où partent ses 3 liaisons, le carbone arrière un cercle d'où partent les siennes.",
+  "place": "Elle sert à comparer les conformations et à lire l'angle dièdre (décalée, éclipsée, anti, gauche).",
+  "voir": [
+   "conformation",
+   "angle-diedre"
+  ],
+  "ch": "chim4",
+  "lecon": "Représenter une molécule dans l'espace"
+ },
+ {
+  "id": "projection-de-fischer",
+  "mot": "Projection de Fischer",
+  "mots": [
+   "projection de Fischer"
+  ],
+  "def": "Représentation à plat où la chaîne carbonée est verticale, le carbone le plus oxydé (n° 1) en haut ; à chaque croisement, les liaisons horizontales vont vers l'avant, les verticales vers l'arrière.",
+  "place": "Elle sert pour les sucres et les acides aminés (séries D et L). Une rotation de 180° dans le plan donne la même molécule ; une rotation de 90° ou l'échange de deux groupes, l'énantiomère.",
+  "piege": "On ne retourne jamais une projection de Fischer hors du plan de la feuille : on lirait l'énantiomère.",
+  "voir": [
+   "serie-d-l",
+   "projection-de-haworth",
+   "representation-de-cram"
+  ],
+  "ch": "chim4",
+  "lecon": "Représenter une molécule dans l'espace"
+ },
+ {
+  "id": "projection-de-haworth",
+  "mot": "Projection de Haworth",
+  "mots": [
+   "Haworth"
+  ],
+  "def": "Représentation des oses cycliques : un cycle plat vu de biais, les groupes au-dessus ou au-dessous du plan.",
+  "place": "Un –OH à droite en Fischer passe sous le plan. Le cycle réel n'est pas plat : le glucopyranose adopte une chaise.",
+  "voir": [
+   "projection-de-fischer",
+   "pyranose-furanose",
+   "conformation-chaise"
+  ],
+  "ch": "chim4",
+  "lecon": "Représenter une molécule dans l'espace"
+ },
+ {
+  "id": "angle-diedre",
+  "mot": "Angle dièdre",
+  "mots": [
+   "angle dièdre"
+  ],
+  "def": "Angle entre deux liaisons portées par les deux carbones d'une liaison C–C, vu dans l'axe de cette liaison (en Newman).",
+  "place": "60° : décalée ; 0° : éclipsée. Pour le butane, on suit l'angle entre les deux CH₃ : 180° anti, 60° gauche. Dans une protéine, les angles φ et ψ autour de chaque carbone α décrivent le repliement.",
+  "voir": [
+   "projection-de-newman",
+   "conformation-decalee"
+  ],
+  "ch": "chim4",
+  "lecon": "Conformations : l'éthane et le butane"
+ },
+ {
+  "id": "conformation-decalee",
+  "mot": "Conformations décalée et éclipsée",
+  "mots": [
+   "décalée",
+   "éclipsée",
+   "gêne de torsion"
+  ],
+  "def": "Décalée : liaisons des deux carbones à 60° les unes des autres, la plus stable ; éclipsée : liaisons face à face (0°), la moins stable.",
+  "place": "L'éclipsée de l'éthane coûte 12 kJ/mol (gêne de torsion : répulsion des électrons des liaisons voisines). Dans la chaise du cyclohexane, toutes les liaisons sont décalées.",
+  "voir": [
+   "conformation",
+   "angle-diedre",
+   "gene-sterique"
+  ],
+  "ch": "chim4",
+  "lecon": "Conformations : l'éthane et le butane"
+ },
+ {
+  "id": "gene-sterique",
+  "mot": "Gêne stérique",
+  "mots": [
+   "gêne stérique"
+  ],
+  "def": "Répulsion entre deux groupes volumineux trop proches l'un de l'autre.",
+  "place": "Elle défavorise la conformation gauche du butane (+3,8 kJ/mol) et surtout l'éclipsée totale (≈ +19 kJ/mol), et chasse les substituants du cyclohexane des positions axiales. Elle rend la SN2 quasi impossible sur un carbone tertiaire.",
+  "voir": [
+   "conformation-decalee",
+   "sn2"
+  ],
+  "ch": "chim4",
+  "lecon": "Conformations : l'éthane et le butane"
+ },
+ {
+  "id": "conformation-chaise",
+  "mot": "Chaise et bateau (cyclohexane)",
+  "mots": [
+   "chaise",
+   "bateau"
+  ],
+  "def": "Conformations du cycle à six carbones : la chaise (angles ≈ 111°, toutes les liaisons décalées) est sans tension et la plus stable ; le bateau, éclipsé, coûte ≈ +29 kJ/mol.",
+  "place": "Une chaise bascule dans l'autre environ 100 000 fois par seconde à 25 °C, échangeant positions axiales et équatoriales. β-D-glucopyranose et stéroïdes sont en chaise.",
+  "voir": [
+   "position-axiale-equatoriale",
+   "conformation"
+  ],
+  "ch": "chim4",
+  "lecon": "Le cyclohexane : chaise, axial et équatorial"
+ },
+ {
+  "id": "position-axiale-equatoriale",
+  "mot": "Positions axiale et équatoriale",
+  "mots": [
+   "liaisons axiales",
+   "axiaux",
+   "liaisons équatoriales",
+   "équatoriaux"
+  ],
+  "def": "Dans la chaise du cyclohexane, chaque carbone porte une liaison axiale (parallèle à l'axe du cycle, alternativement en haut et en bas) et une équatoriale (vers l'extérieur).",
+  "place": "Un substituant préfère l'équatoriale (95 % pour un méthyle). Dans le β-D-glucopyranose, les 4 –OH et le –CH₂OH sont tous équatoriaux : c'est l'aldohexose le plus stable.",
+  "piege": "Quand la chaise bascule, un groupe axial devient équatorial, mais un groupe tourné vers le haut reste vers le haut.",
+  "voir": [
+   "conformation-chaise",
+   "anomere"
+  ],
+  "ch": "chim4",
+  "lecon": "Le cyclohexane : chaise, axial et équatorial"
+ },
+ {
+  "id": "regles-cip",
+  "mot": "Règles CIP",
+  "mots": [
+   "règles CIP",
+   "CIP"
+  ],
+  "def": "Règles de Cahn, Ingold et Prelog qui classent les groupes d'un atome : le plus grand numéro atomique de l'atome lié l'emporte ; à égalité, on compare ses voisins terme à terme, puis on avance.",
+  "place": "Une liaison multiple compte double (C=O → {O, O}). Ordre utile : –SH > –OH > –NH₂ > –CH₂SH > –COOH > –CHO > –CH₂OH > –CH₃ > –H. Elles servent à nommer Z/E et R/S.",
+  "piege": "–CH₂SH passe devant –COOH : le S (Z = 16) bat le premier O ; d'où la L-cystéine (R).",
+  "voir": [
+   "isomerie-z-e",
+   "configuration-r-s",
+   "numero-atomique"
+  ],
+  "ch": "chim4",
+  "lecon": "Règles de priorité CIP et isomérie Z/E"
+ },
+ {
+  "id": "isomerie-z-e",
+  "mot": "Isomérie Z/E",
+  "mots": [
+   "Z/E",
+   "isomères Z"
+  ],
+  "def": "Stéréoisomérie due à la rotation bloquée d'une double liaison C=C dont chaque carbone porte deux groupes différents : Z (zusammen) si les deux groupes prioritaires (CIP) sont du même côté, E (entgegen) s'ils sont opposés.",
+  "place": "Z et E sont des diastéréoisomères aux propriétés différentes : fumarate (E) et maléate (Z) ; acides gras naturels cis (Z), coudés, et acides gras trans (E), droits et néfastes ; le rétinal passe de 11-cis à tout-trans sous la lumière.",
+  "piege": "cis / trans est l'ancienne notation ; seule Z/E est sans ambiguïté.",
+  "voir": [
+   "rotation-bloquee",
+   "regles-cip",
+   "diastereoisomere"
+  ],
+  "ch": "chim4",
+  "lecon": "Règles de priorité CIP et isomérie Z/E"
+ },
+ {
+  "id": "chiralite",
+  "mot": "Chiralité",
+  "mots": [
+   "chiralité",
+   "chirale",
+   "chirales",
+   "chiral",
+   "achirale"
+  ],
+  "def": "Propriété d'une molécule qui n'est pas superposable à son image dans un miroir ; sinon elle est achirale.",
+  "place": "Une molécule à un seul carbone asymétrique est chirale ; une molécule qui a un plan de symétrie est achirale (glycine, composés méso). Enzymes et récepteurs sont chiraux et distinguent les énantiomères.",
+  "voir": [
+   "carbone-asymetrique",
+   "enantiomere",
+   "plan-de-symetrie",
+   "compose-meso"
+  ],
+  "ch": "chim4",
+  "lecon": "Chiralité et configuration R/S"
+ },
+ {
+  "id": "plan-de-symetrie",
+  "mot": "Plan de symétrie",
+  "mots": [
+   "plan de symétrie"
+  ],
+  "def": "Plan qui coupe une molécule en deux moitiés images l'une de l'autre.",
+  "place": "Une molécule qui en possède un est achirale, même si elle a des carbones asymétriques (composé méso).",
+  "voir": [
+   "chiralite",
+   "compose-meso"
+  ],
+  "ch": "chim4",
+  "lecon": "Chiralité et configuration R/S"
+ },
+ {
+  "id": "configuration-r-s",
+  "mot": "Configuration R/S",
+  "mots": [
+   "R/S"
+  ],
+  "def": "Descripteur d'un carbone asymétrique : groupe 4 (le moins prioritaire, CIP) vers l'arrière, on parcourt 1 → 2 → 3 ; sens des aiguilles d'une montre = R (rectus), sens inverse = S (sinister).",
+  "place": "Si le groupe 4 est vers l'avant, on lit puis on inverse. Échanger deux groupes fait passer de R à S. Les acides aminés L des protéines sont (S), sauf la L-cystéine (R).",
+  "piege": "L ne veut pas dire S, et le signe (+) ou (−) ne se prévoit pas à partir de R/S : il se mesure.",
+  "voir": [
+   "regles-cip",
+   "carbone-asymetrique",
+   "serie-d-l"
+  ],
+  "ch": "chim4",
+  "lecon": "Chiralité et configuration R/S"
+ },
+ {
+  "id": "compose-meso",
+  "mot": "Composé méso",
+  "mots": [
+   "méso",
+   "composé méso"
+  ],
+  "def": "Composé qui a des carbones asymétriques mais aussi un plan de symétrie interne : il est achiral, superposable à son image.",
+  "place": "Il faut deux C* qui portent les mêmes quatre groupes, de configurations opposées. L'acide tartrique a 2 C* mais 3 stéréoisomères seulement : (2R, 3R), (2S, 3S) et le méso, sans effet sur la lumière polarisée.",
+  "piege": "Un méso et un racémique ont tous deux α = 0, mais le racémique est un mélange de deux molécules, séparable.",
+  "voir": [
+   "plan-de-symetrie",
+   "diastereoisomere",
+   "melange-racemique"
+  ],
+  "ch": "chim4",
+  "lecon": "Plusieurs centres : diastéréoisomères et composés méso"
+ },
+ {
+  "id": "melange-racemique",
+  "mot": "Mélange racémique",
+  "mots": [
+   "racémique",
+   "mélange racémique",
+   "racémisation"
+  ],
+  "def": "Mélange à parts égales des deux énantiomères d'une molécule chirale, noté (±) : les rotations se compensent, α = 0.",
+  "place": "Beaucoup de médicaments sont vendus en racémique (ibuprofène, citalopram) : deux molécules dans le même comprimé, l'une active, l'autre inactive ou nocive (thalidomide). Pasteur sépara en 1848 les cristaux d'un sel de l'acide racémique. La racémisation est la transformation qui conduit à ce mélange : SN1 (attaque du carbocation plan par les deux faces), thalidomide dans l'organisme.",
+  "voir": [
+   "enantiomere",
+   "activite-optique"
+  ],
+  "ch": "chim4",
+  "lecon": "Activité optique ; les énantiomères en santé"
+ },
+ {
+  "id": "activite-optique",
+  "mot": "Activité optique",
+  "mots": [
+   "activité optique",
+   "lumière polarisée",
+   "dextrogyre",
+   "lévogyre",
+   "polarimètre",
+   "pouvoir rotatoire spécifique",
+   "loi de Biot"
+  ],
+  "def": "Propriété d'une solution de molécules chirales de faire tourner le plan de la lumière polarisée d'un angle α : vers la droite (dextrogyre, +) ou vers la gauche (lévogyre, −).",
+  "place": "Loi de Biot : α est proportionnel à la concentration et à la longueur traversée ; le coefficient [α], pouvoir rotatoire spécifique, est propre à chaque molécule (mesuré à 589 nm). Deux énantiomères ont des [α] opposés. Le saccharose est dextrogyre (+66,5°), le fructose très lévogyre (−92°) : le sucre inverti tourne à gauche.",
+  "piege": "D/L, R/S et (+)/(−) sont trois notations indépendantes : D-fructose est (−).",
+  "voir": [
+   "enantiomere",
+   "melange-racemique"
+  ],
+  "ch": "chim4",
+  "lecon": "Activité optique ; les énantiomères en santé"
+ },
+ {
+  "id": "stereospecificite",
+  "mot": "Stéréospécificité",
+  "mots": [
+   "stéréospécificité",
+   "modèle des trois points"
+  ],
+  "def": "Capacité d'une enzyme ou d'un récepteur, chiral, à ne reconnaître qu'un seul stéréoisomère.",
+  "place": "Modèle des trois points : un énantiomère se fixe par trois groupes à trois sites ; son image ne peut en placer que deux à la fois. La fumarase ne donne que le (S)-malate ; la vancomycine cible le motif D-Ala–D-Ala des bactéries.",
+  "voir": [
+   "enantiomere",
+   "chiralite",
+   "site-actif"
+  ],
+  "ch": "chim4",
+  "lecon": "Activité optique ; les énantiomères en santé"
+ },
+ {
+  "id": "nucleophile",
+  "mot": "Nucléophile",
+  "mots": [
+   "nucléophile",
+   "nucléophiles"
+  ],
+  "def": "Espèce riche en électrons qui donne un doublet à un atome qui en manque (base de Lewis) : doublet non liant, liaison π ou charge −.",
+  "place": "HO⁻, CN⁻, RS⁻, I⁻, les amines, l'eau ; dans le vivant, le OH de la sérine d'une enzyme, le SH de la cystéine, l'azote 7 de la guanine. Il attaque le carbone δ+ d'un C=O ou d'un C–X.",
+  "voir": [
+   "electrophile",
+   "fleche-courbe",
+   "substitution-nucleophile",
+   "acide-de-lewis"
+  ],
+  "ch": "chim5",
+  "lecon": "Polarité des liaisons et flèches courbes"
+ },
+ {
+  "id": "electrophile",
+  "mot": "Électrophile",
+  "mots": [
+   "électrophile",
+   "électrophiles"
+  ],
+  "def": "Espèce pauvre en électrons qui accepte un doublet (acide de Lewis) : carbone δ+, carbocation, H⁺.",
+  "place": "Le carbone d'un C=O ou d'un C–X est électrophile. Beaucoup de toxiques et d'anticancéreux sont des électrophiles qui se fixent sur les nucléophiles de l'ADN et des protéines.",
+  "voir": [
+   "nucleophile",
+   "carbocation",
+   "acide-de-lewis"
+  ],
+  "ch": "chim5",
+  "lecon": "Polarité des liaisons et flèches courbes"
+ },
+ {
+  "id": "fleche-courbe",
+  "mot": "Flèche courbe",
+  "mots": [
+   "flèche courbe",
+   "demi-flèche"
+  ],
+  "def": "Flèche qui montre le déplacement d'un doublet (deux électrons), d'un site donneur vers un site accepteur ; une demi-flèche (« hameçon ») déplace un seul électron.",
+  "place": "Départ : un doublet non liant, une liaison σ ou π, ou un atome chargé − par son doublet ; arrivée : un atome ou l'espace entre deux atomes (nouvelle liaison). La charge totale se conserve et C, N, O ne dépassent jamais 8 électrons.",
+  "piege": "La flèche suit les électrons, jamais les atomes : elle ne part jamais d'un H⁺ ni d'une charge +.",
+  "voir": [
+   "nucleophile",
+   "electrophile",
+   "forme-limite"
+  ],
+  "ch": "chim5",
+  "lecon": "Polarité des liaisons et flèches courbes"
+ },
+ {
+  "id": "effet-inductif",
+  "mot": "Effet inductif (±I)",
+  "mots": [
+   "effet inductif"
+  ],
+  "def": "Polarisation transmise de proche en proche le long des liaisons σ par un atome ou un groupe plus électronégatif (−I, attracteur) ou moins électronégatif (+I, donneur) que le carbone.",
+  "place": "−I : halogènes, –OH, –NO₂, –NH₃⁺, C=O ; +I : alkyles, –COO⁻, –O⁻. Il s'atténue vite (négligeable au-delà de 3 à 4 liaisons) et s'additionne : l'acide trichloroacétique (pKa 0,7) est bien plus fort que l'acide acétique (4,8).",
+  "piege": "Il ne déplace pas de doublet : c'est une simple polarisation, à la différence de l'effet mésomère.",
+  "voir": [
+   "effet-mesomere",
+   "electronegativite",
+   "base-conjuguee",
+   "groupe-alkyle"
+  ],
+  "ch": "chim5",
+  "lecon": "L'effet inductif"
+ },
+ {
+  "id": "effet-mesomere",
+  "mot": "Effet mésomère (±M)",
+  "mots": [
+   "effet mésomère"
+  ],
+  "def": "Effet électronique dû à la délocalisation d'électrons π ou de doublets : un groupe donneur (+M) apporte un doublet voisin d'une liaison π ; un groupe attracteur (−M) tire les électrons π vers un atome électronégatif.",
+  "place": "+M : –OH, –OR, –NH₂, –O⁻, halogènes (faiblement) ; −M : C=O, –NO₂, –C≡N. Il explique la planéité et la faible basicité des amides, et l'acidité des phénols.",
+  "piege": "Un même groupe peut avoir deux effets opposés : –OH est −I mais +M ; sur un cycle aromatique, l'effet mésomère l'emporte, sauf pour les halogènes.",
+  "voir": [
+   "effet-inductif",
+   "mesomerie",
+   "delocalisation"
+  ],
+  "ch": "chim5",
+  "lecon": "L'effet mésomère"
+ },
+ {
+  "id": "base-conjuguee",
+  "mot": "Base conjuguée",
+  "mots": [
+   "base conjuguée"
+  ],
+  "def": "Espèce A⁻ obtenue quand un acide AH cède son H⁺.",
+  "place": "Un acide est d'autant plus fort que sa base conjuguée est stable : charge délocalisée (carboxylate) ou dispersée par des groupes −I (acide trichloroacétique). Des groupes +I la déstabilisent et affaiblissent l'acide.",
+  "voir": [
+   "effet-inductif",
+   "carboxylate",
+   "pka"
+  ],
+  "ch": "chim5",
+  "lecon": "L'effet inductif"
+ },
+ {
+  "id": "intermediaire-reactionnel",
+  "mot": "Intermédiaire réactionnel",
+  "mots": [
+   "intermédiaire réactionnel"
+  ],
+  "def": "Espèce formée puis consommée au cours d'une réaction, qui n'apparaît pas dans le bilan et ne vit qu'un instant.",
+  "place": "Carbocation (3 liaisons, 6 électrons, plan, électrophile), carbanion (3 liaisons + 1 doublet, nucléophile) et radical (1 électron célibataire). Un état de transition, lui, n'est pas un intermédiaire.",
+  "voir": [
+   "carbocation",
+   "radical",
+   "etat-de-transition"
+  ],
+  "ch": "chim5",
+  "lecon": "Intermédiaires réactionnels et substitutions nucléophiles"
+ },
+ {
+  "id": "carbocation",
+  "mot": "Carbocation",
+  "mots": [
+   "carbocation",
+   "carbocations"
+  ],
+  "def": "Carbone qui ne porte que 3 liaisons et 6 électrons : charge +, géométrie plane (120°), case vide ; c'est un électrophile.",
+  "place": "Stabilité : méthyle < primaire < secondaire < tertiaire, grâce aux alkyles donneurs (+I). Intermédiaire des SN1, des E1 et des additions sur les alcènes (règle de Markovnikov).",
+  "voir": [
+   "intermediaire-reactionnel",
+   "sn1",
+   "regle-de-markovnikov",
+   "lacune-electronique"
+  ],
+  "ch": "chim5",
+  "lecon": "Intermédiaires réactionnels et substitutions nucléophiles"
+ },
+ {
+  "id": "substitution-nucleophile",
+  "mot": "Substitution nucléophile",
+  "mots": [
+   "substitution nucléophile"
+  ],
+  "def": "Réaction où un nucléophile remplace un groupe partant sur un carbone : Nu⁻ + R–X → R–Nu + X⁻.",
+  "place": "Elle suit deux mécanismes : SN2 (une étape, inversion) ou SN1 (deux étapes, carbocation, racémisation). Sur le carbone d'un C=O (esters), elle passe par un intermédiaire tétraédrique.",
+  "voir": [
+   "sn2",
+   "sn1",
+   "groupe-partant",
+   "nucleophile"
+  ],
+  "ch": "chim5",
+  "lecon": "Intermédiaires réactionnels et substitutions nucléophiles"
+ },
+ {
+  "id": "groupe-partant",
+  "mot": "Groupe partant",
+  "mots": [
+   "groupe partant"
+  ],
+  "def": "Groupe qui quitte le carbone en emportant le doublet de la liaison, dans une substitution ou une élimination.",
+  "place": "Le plus souvent un halogène : I⁻ > Br⁻ > Cl⁻ ; HO⁻ part mal, mais protoné (–OH₂⁺) il part sous forme d'eau.",
+  "voir": [
+   "substitution-nucleophile",
+   "halogenure",
+   "deshydratation-alcools"
+  ],
+  "ch": "chim5",
+  "lecon": "Intermédiaires réactionnels et substitutions nucléophiles"
+ },
+ {
+  "id": "sn2",
+  "mot": "SN2",
+  "mots": [
+   "SN2",
+   "attaque dorsale",
+   "inversion de Walden"
+  ],
+  "def": "Substitution nucléophile en une seule étape (concertée) : le nucléophile arrive à l'opposé du groupe partant (attaque dorsale) pendant que celui-ci part ; v = k [RX] [Nu], ordre 2.",
+  "place": "Favorisée sur un carbone peu encombré (méthyle > primaire > secondaire, quasi impossible sur un tertiaire) et par un nucléophile fort. Sur un carbone asymétrique, elle inverse la configuration (inversion de Walden), à cause de l'attaque dorsale. La SAM méthyle l'ADN par SN2.",
+  "voir": [
+   "sn1",
+   "etat-de-transition"
+  ],
+  "ch": "chim5",
+  "lecon": "Intermédiaires réactionnels et substitutions nucléophiles"
+ },
+ {
+  "id": "sn1",
+  "mot": "SN1",
+  "mots": [
+   "SN1"
+  ],
+  "def": "Substitution nucléophile en deux étapes : R–X se rompt seul en carbocation (étape lente, v = k [RX], ordre 1), puis le nucléophile attaque le carbocation plan par l'une ou l'autre face.",
+  "place": "Favorisée par un carbocation stable (tertiaire, allylique, benzylique), un solvant polaire protique et un nucléophile faible. Sur un carbone asymétrique, elle donne une racémisation.",
+  "voir": [
+   "sn2",
+   "carbocation"
+  ],
+  "ch": "chim5",
+  "lecon": "Intermédiaires réactionnels et substitutions nucléophiles"
+ },
+ {
+  "id": "etat-de-transition",
+  "mot": "État de transition",
+  "mots": [
+   "état de transition"
+  ],
+  "def": "Arrangement d'énergie maximale entre réactifs et produits, au sommet de la barrière : il ne vit pas et ne s'isole pas.",
+  "place": "La SN2 n'en a qu'un, où la liaison C–Nu se forme pendant que C–X se rompt. Une enzyme accélère une réaction en stabilisant l'état de transition.",
+  "piege": "Un intermédiaire réactionnel est un creux d'énergie, l'état de transition un sommet.",
+  "voir": [
+   "sn2",
+   "intermediaire-reactionnel",
+   "energie-activation"
+  ],
+  "ch": "chim5",
+  "lecon": "Intermédiaires réactionnels et substitutions nucléophiles"
+ },
+ {
+  "id": "regle-de-zaitsev",
+  "mot": "Règle de Zaïtsev (élimination)",
+  "mots": [
+   "Zaïtsev"
+  ],
+  "def": "Lors d'une élimination (départ de H et X portés par deux carbones voisins, qui crée une C=C), l'alcène majoritaire est le plus substitué, car c'est le plus stable.",
+  "place": "E2 : une étape, base forte, H et X en position anti ; E1 : deux étapes, par un carbocation. La chaleur et une base forte et encombrée favorisent l'élimination plutôt que la substitution.",
+  "voir": [
+   "deshydratation-alcools",
+   "alcene",
+   "regle-de-markovnikov"
+  ],
+  "ch": "chim5",
+  "lecon": "Éliminations et additions sur la double liaison"
+ },
+ {
+  "id": "deshydratation-alcools",
+  "mot": "Déshydratation des alcools",
+  "mots": [
+   "déshydratation des alcools"
+  ],
+  "def": "Élimination d'eau d'un alcool, en milieu acide et à chaud, qui donne un alcène.",
+  "place": "L'OH, protoné en –OH₂⁺, part sous forme d'eau ; la règle de Zaïtsev donne l'alcène majoritaire. L'aconitase fait une élimination d'eau puis une addition : citrate → cis-aconitate → isocitrate.",
+  "voir": [
+   "regle-de-zaitsev",
+   "groupe-partant",
+   "alcene"
+  ],
+  "ch": "chim5",
+  "lecon": "Éliminations et additions sur la double liaison"
+ },
+ {
+  "id": "regle-de-markovnikov",
+  "mot": "Règle de Markovnikov",
+  "mots": [
+   "Markovnikov"
+  ],
+  "def": "Lors de l'addition de HX sur un alcène dissymétrique, H se fixe sur le carbone le plus hydrogéné et X sur l'autre, en passant par le carbocation le plus stable.",
+  "place": "Mécanisme : la liaison π, nucléophile, capte H⁺ (étape lente, carbocation), puis le nucléophile se fixe. L'hydratation du propène donne surtout du propan-2-ol.",
+  "voir": [
+   "alcene",
+   "carbocation",
+   "regle-de-zaitsev"
+  ],
+  "ch": "chim5",
+  "lecon": "Éliminations et additions sur la double liaison"
+ },
+ {
+  "id": "addition-nucleophile",
+  "mot": "Hémiacétal, acétal (addition sur le C=O)",
+  "mots": [
+   "hémiacétal",
+   "acétal"
+  ],
+  "def": "Un nucléophile attaque le carbone δ+ d'un C=O, dont les électrons π passent sur l'oxygène ; un alcool ajouté à un aldéhyde donne un hémiacétal R–CH(OH)–OR′, puis, avec un second alcool et perte d'eau, un acétal stable.",
+  "place": "Le carbone passe de plan à tétraédrique. Le glucose se referme en hémiacétal cyclique (pyranose) ; la liaison osidique est un acétal. Un aldéhyde réagit mieux qu'une cétone (moins encombré, moins de +I).",
+  "voir": [
+   "carbonyle",
+   "pyranose-furanose",
+   "liaison-osidique",
+   "imine"
+  ],
+  "ch": "chim5",
+  "lecon": "Le carbonyle : additions et oxydations"
+ },
+ {
+  "id": "imine",
+  "mot": "Imine (base de Schiff)",
+  "mots": [
+   "imine",
+   "base de Schiff",
+   "hémiaminal"
+  ],
+  "def": "Groupe C=N formé par une amine primaire et un aldéhyde ou une cétone, avec perte d'eau, via un hémiaminal ; réaction réversible.",
+  "place": "Le rétinal se fixe par une imine sur une lysine de l'opsine (rhodopsine) ; la vitamine B6 se lie ainsi aux acides aminés dans les transaminases ; le glucose se fixe d'abord par une imine sur l'hémoglobine (HbA1c).",
+  "voir": [
+   "addition-nucleophile",
+   "amine",
+   "hba1c",
+   "transamination"
+  ],
+  "ch": "chim5",
+  "lecon": "Le carbonyle : additions et oxydations"
+ },
+ {
+  "id": "intermediaire-tetraedrique",
+  "mot": "Intermédiaire tétraédrique",
+  "mots": [
+   "intermédiaire tétraédrique"
+  ],
+  "def": "Espèce formée quand un nucléophile s'additionne sur le C=O d'un ester (ou d'un autre dérivé d'acide) : le carbone devient tétraédrique.",
+  "place": "Le C=O se reforme ensuite en chassant le groupe partant : c'est une substitution nucléophile sur le carbonyle (addition puis élimination), différente de la SN2.",
+  "voir": [
+   "ester",
+   "substitution-nucleophile"
+  ],
+  "ch": "chim5",
+  "lecon": "Esters : formation et hydrolyse"
+ },
+ {
+  "id": "saponification-esters",
+  "mot": "Saponification",
+  "mots": [
+   "saponification"
+  ],
+  "def": "Hydrolyse d'un ester par la soude (HO⁻) : elle donne un carboxylate et un alcool, et elle est totale.",
+  "place": "L'acide formé est aussitôt déprotoné en carboxylate, stabilisé par mésomérie et non électrophile : la réaction ne revient pas en arrière. Les savons sont obtenus par saponification des graisses.",
+  "voir": [
+   "ester",
+   "hydrolyse",
+   "carboxylate",
+   "saponification"
+  ],
+  "ch": "chim5",
+  "lecon": "Esters : formation et hydrolyse"
+ },
+ {
+  "id": "promedicament",
+  "mot": "Promédicament",
+  "mots": [
+   "promédicaments"
+  ],
+  "def": "Molécule inactive que l'organisme transforme en molécule active ; souvent un ester qui masque un groupe polaire.",
+  "place": "L'ester franchit mieux les membranes, puis les estérases libèrent la molécule active : énalapril → énalaprilate ; oseltamivir.",
+  "voir": [
+   "ester",
+   "hydrolyse"
+  ],
+  "ch": "chim5",
+  "lecon": "Esters : formation et hydrolyse"
+ },
+ {
+  "id": "acetylcholinesterase",
+  "mot": "Acétylcholinestérase",
+  "mots": [
+   "acétylcholinestérase"
+  ],
+  "def": "Enzyme qui hydrolyse l'acétylcholine, neurotransmetteur ester, en quelques millisecondes.",
+  "place": "Des médicaments de la maladie d'Alzheimer et des toxiques (gaz sarin, insecticides organophosphorés) la bloquent.",
+  "voir": [
+   "ester",
+   "hydrolyse",
+   "hydrolase"
+  ],
+  "ch": "chim5",
+  "lecon": "Esters : formation et hydrolyse"
+ }
+]

@@ -1,13 +1,14 @@
-const CACHE = 'pc-v53';
+const CACHE = 'pc-v76';
+const PREFIXE = 'pc-';   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
 /* Les animations (anim/*.html) sont des pages à part : elles ont leur propre
    entrée de cache, pour ne jamais écraser la page d'accueil. */
-const ANIMS = ['photon', 'photoelec', 'cellule', 'acidebase', 'beerlambert', 'conductivite', 'titrage', 'lunette', 'diffraction', 'interferences'];
-const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png',
+const ANIMS = ['photon', 'photoelec', 'cellule', 'acidebase', 'beerlambert', 'conductivite', 'titrage', 'lunette', 'diffraction', 'interferences', 'sonore', 'doppler'];
+const ASSETS = [/* compte */ '../commun/compte/compte.js?v=3fbfdd52', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', './index.html', './manifest.json', './icon-192.png', './icon-512.png',
   './anim/moteur.css?v=4', './anim/moteur.js?v=4', './elements.css?v=2', './elements.js?v=2', './lumiere.css?v=1',
   './polices/plex-sans-400.woff2', './polices/plex-sans-400i.woff2', './polices/plex-sans-600.woff2', './polices/plex-sans-700.woff2',
   './polices/plex-cond-500.woff2', './polices/plex-cond-700.woff2', './polices/plex-mono-400.woff2', './polices/plex-mono-600.woff2',
   './polices/instrument-serif.woff2', './polices/instrument-serif-i.woff2', './polices/space-grotesk-400.woff2', './polices/space-grotesk-500.woff2',
-  './polices/space-grotesk-700.woff2', './polices/jb-mono-400.woff2', './polices/jb-mono-600.woff2', './serie/fonts/stixtwotext-400-latin.woff2', './serie/fonts/stixtwotext-400-greek.woff2', './serie/fonts/stixtwotext-400-it-latin.woff2', './serie/fonts/stixtwotext-400-it-greek.woff2'].concat(ANIMS.map(function (a) { return './anim/' + a + '.html'; }));
+  './polices/space-grotesk-700.woff2', './polices/jb-mono-400.woff2', './polices/jb-mono-600.woff2', './serie/fonts/stixtwotext-400-latin.woff2', './serie/fonts/stixtwotext-400-greek.woff2', './serie/fonts/stixtwotext-400-it-latin.woff2', './serie/fonts/stixtwotext-400-it-greek.woff2', /* par-coeur */ './par-coeur.js?v=b4c5ae3b', './par-coeur-data.js?v=164b99c1'].concat(ANIMS.map(function (a) { return './anim/' + a + '.html'; }));
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
@@ -18,13 +19,14 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+      return Promise.all(keys.filter(function (k) { return k !== CACHE && k.indexOf(PREFIXE) === 0; }).map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
 });
 
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
+  if (/(^|\.)(googleapis|firebaseapp|google)\.com$/.test(new URL(e.request.url).hostname)) return;   /* compte : services Google, jamais en cache */
   var url = new URL(e.request.url);
   // Vidéos de cours (serie/) : le son est lu par plages, le service worker le laisse passer
   if (url.pathname.endsWith('.mp3')) return;

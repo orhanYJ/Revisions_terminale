@@ -1,0 +1,281 @@
+/* Par cœur — identité de la HLP : « le livre ancien » d'Ex libris.
+   Papier vergé (vergeures et pontuseaux de la variable --papier du site), encre ferro-gallique, rubrication
+   rouge (--cuivre) et or (--or), filets doubles d'imprimerie, lettrine rubriquée en tête de chaque question,
+   manicule ☞ dans les marges, culs-de-lampe et fleurons gravés ; le mode sombre du site devient la lecture
+   « à la chandelle » (halo chaud de --lueur). Les cartes sont des feuillets imprimés (double cadre, folio),
+   les paquets des feuillets numérotés en losange, la mascotte une chandelle, Lumignon.
+   Aucune ombre pleine ni contour épais : rien du style « autocollant » de base. */
+
+.voile{background-color:var(--fond2);background-image:var(--lueur,none),var(--papier,none);background-size:auto;font-size:17px;line-height:1.5;
+  font-feature-settings:"kern","liga","onum"}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.muted{font-style:italic}
+
+/* ---------- barre du haut : le titre courant d'une page imprimée ---------- */
+.barre{gap:12px;background:var(--fond);border-bottom:0;box-shadow:0 1px 0 var(--trait),0 4px 0 -1px var(--fond),0 4px 0 0 var(--trait)}
+.rond{width:38px;height:38px;border:1px solid var(--trait);background:var(--fond);color:var(--encre);box-shadow:inset 0 0 0 2px var(--fond),inset 0 0 0 3px var(--filet,transparent);border-radius:50%}
+.rond:hover{border-color:var(--acc);color:var(--acc)}
+.rond:active{transform:scale(.95);box-shadow:none}
+.b-titre b{font-family:var(--f-titre);font-weight:400;font-size:1.3rem;letter-spacing:.01em}
+.b-titre span{font-variant:small-caps;text-transform:lowercase;letter-spacing:.1em;font-size:.86rem;color:var(--acc-fonce)}
+.pastille{border:1px solid var(--trait);border-radius:2px;background:var(--fond);font-weight:600;font-size:.92rem;padding:3px 8px;font-variant-numeric:oldstyle-nums}
+.pastille svg{color:var(--or,var(--acc))}
+.pastille.niv{background:var(--fond);color:var(--acc-fonce);border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--fond),inset 0 0 0 3px color-mix(in srgb,var(--acc) 40%,transparent);font-variant:small-caps}
+.prog{height:7px;border:1px solid var(--trait);border-radius:0;background:var(--fond)}
+.prog i{border-radius:0;background:repeating-linear-gradient(90deg,var(--acc) 0 10px,color-mix(in srgb,var(--acc) 80%,var(--fond)) 10px 11px)}
+.combo{color:var(--acc-fonce);font-style:italic;font-weight:600}
+.combo svg{color:var(--or,var(--acc))}
+
+/* ---------- boutons : étiquettes à double filet, petites capitales ---------- */
+.btn{min-height:48px;border:1px solid var(--trait);border-radius:2px;background:var(--fond);color:var(--encre);font-weight:500;font-size:1.06rem;
+  font-variant:small-caps;letter-spacing:.06em;box-shadow:inset 0 0 0 3px var(--fond),inset 0 0 0 4px var(--filet,transparent);transition:border-color .15s,background .15s,transform .1s}
+.btn:hover:not(:disabled){border-color:var(--acc)}
+.btn:active:not(:disabled){transform:translateY(1px);box-shadow:inset 0 0 0 3px var(--fond),inset 0 0 0 4px var(--acc)}
+.btn.acc{background:var(--acc);color:var(--sur-acc);border-color:var(--acc);box-shadow:inset 0 0 0 3px var(--acc),inset 0 0 0 4px color-mix(in srgb,var(--sur-acc) 45%,transparent)}
+.btn.acc:active:not(:disabled){box-shadow:inset 0 0 0 3px var(--acc),inset 0 0 0 4px var(--sur-acc)}
+.btn.ok{background:var(--vert);color:var(--fond);border-color:var(--vert);box-shadow:inset 0 0 0 3px var(--vert),inset 0 0 0 4px color-mix(in srgb,var(--fond) 40%,transparent)}
+.btn.ko{background:var(--fond);color:var(--rouge);border-color:color-mix(in srgb,var(--rouge) 60%,var(--trait))}
+.btn.petit{min-height:40px;font-size:.96rem}
+.btn.grand{min-height:68px;padding:10px 16px;gap:14px;font-variant:normal;letter-spacing:0;font-family:var(--f-titre);font-weight:400;font-size:1.28rem}
+.btn.grand svg{width:40px;height:40px;padding:9px;border-radius:50%;border:1px solid var(--acc);color:var(--acc-fonce);box-shadow:inset 0 0 0 2px var(--fond),inset 0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
+.btn.grand.acc svg{color:var(--sur-acc);border-color:var(--sur-acc);box-shadow:inset 0 0 0 2px var(--acc),inset 0 0 0 3px color-mix(in srgb,var(--sur-acc) 45%,transparent)}
+.btn.grand small{font-family:var(--f-texte);font-style:italic;font-size:.82rem;font-weight:400;opacity:.9;margin-top:2px}
+
+/* ---------- accueil ---------- */
+.tete{align-items:center;gap:12px;margin:6px auto 22px}
+.tete .bristol{position:relative}
+.tete .bristol::before{content:"";position:absolute;left:8%;right:8%;top:2%;bottom:30%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--or,#c9973a) 26%,transparent),transparent);pointer-events:none}
+.tete .bristol svg{position:relative}
+/* la bulle : une note en marge, appelée par une manicule */
+.bulle{margin-bottom:0;border:0;border-left:1px solid var(--trait);border-radius:0;background:transparent;box-shadow:none;
+  font-style:italic;font-weight:400;font-size:1.08rem;line-height:1.45;padding:6px 4px 6px 34px}
+.bulle::before{content:"☞";left:4px;top:4px;bottom:auto;width:auto;height:auto;background:none;border:0;transform:none;color:var(--acc);font-style:normal;font-size:1.35rem;line-height:1}
+.actions{gap:10px}
+.ailleurs b{font-variant:small-caps;text-transform:lowercase;letter-spacing:.1em;font-weight:500;color:var(--acc-fonce)}
+.ailleurs a{border:1px solid var(--trait);border-radius:2px;font-weight:500;background:var(--fond);font-style:italic}
+.stats{gap:8px}
+.stats div{position:relative;border:1px solid var(--trait);border-radius:0;box-shadow:inset 0 0 0 3px var(--fond),inset 0 0 0 4px var(--filet,transparent);background:var(--fond);padding:10px 6px 9px}
+.stats b{font-family:var(--f-titre);font-weight:400;font-size:1.8rem;font-variant-numeric:oldstyle-nums;color:var(--acc-fonce)}
+.stats span{font-variant:small-caps;text-transform:lowercase;letter-spacing:.08em;font-size:.86rem;font-weight:500}
+/* titre de section : petites capitales entre deux filets, fleuron rubriqué */
+.sec{display:flex;align-items:center;justify-content:center;gap:12px;font-family:var(--f-titre);font-weight:400;font-size:1.45rem;margin:34px auto 14px;text-align:center}
+.sec::before,.sec::after{content:"";flex:1;max-width:90px;height:4px;border-top:1px solid var(--trait);border-bottom:1px solid var(--trait)}
+
+/* ---------- le parcours : chapitres d'un livre, feuillets en losange ---------- */
+.unite{border:1px solid var(--trait);border-radius:0;background:var(--fond);background-image:var(--papier,none);box-shadow:inset 0 0 0 4px var(--fond),inset 0 0 0 5px var(--filet,transparent),0 8px 18px -16px color-mix(in srgb,var(--encre) 70%,transparent);margin-bottom:12px;counter-reset:feuillet}
+.u-tete{padding:14px 16px;gap:12px}
+.u-t b{font-family:var(--f-titre);font-weight:400;font-size:1.22rem;line-height:1.2}
+.u-t b::first-letter{color:var(--acc);font-size:1.3em}
+.u-t small{font-style:italic;font-weight:400;font-size:.86rem}
+.u-jauge{width:48px;height:5px;border:1px solid var(--trait);border-radius:0;background:var(--fond)}
+.u-jauge i{background:color-mix(in srgb,var(--acc) 45%,var(--fond))}
+.u-jauge i.a{background:var(--acc)}
+.chev{color:var(--acc-fonce)}
+.noeuds{position:relative;padding:4px 16px 18px}
+.noeuds::before{content:"";position:absolute;left:41px;top:16px;bottom:30px;border-left:1px dotted var(--acc)}
+.noeuds li{transform:none!important;margin:10px 0;gap:16px;counter-increment:feuillet}
+.noeud{position:relative;width:52px;height:52px;border:0;border-radius:0;background:none;box-shadow:none;font-family:var(--f-titre);font-weight:400;font-size:1.15rem;color:var(--encre2)}
+.noeud::before{content:"";position:absolute;inset:8px;transform:rotate(45deg);border:1px solid var(--trait);background:var(--fond);box-shadow:inset 0 0 0 2px var(--fond),inset 0 0 0 3px var(--filet,transparent)}
+.noeud.fait,.noeud.acq,.noeud.prochain{background:none;box-shadow:none;border:0}
+.noeud>*{position:relative}
+.noeud span{font-size:0}
+.noeud span::after{content:counter(feuillet);font-size:1.12rem;font-variant-numeric:oldstyle-nums}
+.noeud svg{width:20px;height:20px}
+.noeud:active{transform:scale(.95);box-shadow:none}
+.noeud.fait{color:var(--acc-fonce)}
+.noeud.fait::before{background:color-mix(in srgb,var(--acc) 12%,var(--fond));border-color:color-mix(in srgb,var(--acc) 60%,var(--trait))}
+.noeud.acq{color:var(--sur-acc)}
+.noeud.acq::before{background:var(--or,var(--acc));border-color:var(--or,var(--acc));box-shadow:inset 0 0 0 2px var(--or,var(--acc)),inset 0 0 0 3px color-mix(in srgb,var(--sur-acc) 50%,transparent)}
+.noeud.prochain{color:var(--sur-acc)}
+.noeud.prochain::before{background:var(--acc);border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc),inset 0 0 0 3px color-mix(in srgb,var(--sur-acc) 50%,transparent)}
+.n-t{font-size:1.02rem;font-weight:500}
+.n-t small{font-style:italic;font-weight:400;font-size:.86rem}
+
+/* ---------- profil ---------- */
+.profil{border:1px solid var(--trait);border-radius:0;box-shadow:inset 0 0 0 4px var(--fond),inset 0 0 0 5px var(--filet,transparent)}
+.p-niv b{font-family:var(--f-titre);font-weight:400;font-size:1.2rem}
+.p-niv small{font-style:italic;font-weight:400}
+.jauge{height:6px;border:1px solid var(--trait);border-radius:0;background:var(--fond)}
+.jauge i{background:var(--acc)}
+.ligne{font-weight:500}
+details summary{font-weight:500;font-variant:small-caps;letter-spacing:.06em;font-size:1.05rem}
+.compte-pq{border-top:1px dotted var(--trait)}
+.cpt-titre{font-family:var(--f-titre);font-weight:400;font-size:1.12rem}
+.cpt-avatar{border:1px solid var(--acc);background:var(--acc);color:var(--sur-acc);font-family:var(--f-titre);font-weight:400}
+.cpt-champ{font-weight:500}
+.cpt-champ input{border:0;border-bottom:1px solid var(--trait);border-radius:0;background:transparent}
+.cpt-btn{border:1px solid var(--trait);border-radius:2px;box-shadow:none;font-weight:500;font-variant:small-caps;letter-spacing:.05em;font-size:1rem}
+.cpt-btn:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.cpt-prim{background:var(--acc);color:var(--sur-acc);border-color:var(--acc)}
+
+/* ---------- la séance : feuillets imprimés ---------- */
+.etape{font-variant:small-caps;text-transform:lowercase;font-size:.95rem;font-weight:500;letter-spacing:.12em;color:var(--acc-fonce);text-align:center}
+.etape::before,.etape::after{content:"";display:inline-block;width:18px;height:1px;vertical-align:middle;margin:0 .55em;background:var(--trait)}
+@media (max-width:400px){.etape::before,.etape::after{display:none}}
+.carte{position:relative;border:1px solid var(--trait);border-radius:0;background:var(--fond);background-image:var(--papier,none);padding:20px 20px 36px;
+  box-shadow:inset 0 0 0 5px var(--fond),inset 0 0 0 6px var(--filet,transparent),0 14px 26px -22px color-mix(in srgb,var(--encre) 80%,transparent)}
+/* cul-de-lampe en bas du feuillet */
+.carte::after{content:"❧";position:absolute;left:0;right:0;bottom:8px;text-align:center;color:var(--acc);font-size:1.05rem;line-height:1;opacity:.85}
+.ctx{font-variant:small-caps;text-transform:lowercase;font-size:.9rem;font-weight:500;letter-spacing:.08em;color:var(--acc-fonce);text-align:center;
+  padding-bottom:8px;margin-bottom:14px;border-bottom:1px solid var(--trait);box-shadow:0 3px 0 -2px var(--trait)}
+.q{font-family:var(--f-titre);font-weight:400;font-size:1.48rem;line-height:1.25}
+/* lettrine rubriquée */
+.q::first-letter{color:var(--acc);font-size:1.32em;line-height:.9}
+.qq{font-style:italic;font-weight:400;font-size:1.04rem}
+/* carte posée à l'envers : la définition en romain, pas en titrage */
+.flash.inv .q{font-family:var(--f-texte);font-weight:400;font-size:1.2rem;line-height:1.45}
+.r{font-size:1.08rem;line-height:1.55}
+.decouvre .r{border-top:1px dotted var(--trait);padding-top:12px}
+.x{font-size:.98rem;color:var(--encre2);line-height:1.5}
+.x p{margin:.45em 0}
+.x-pli summary,.fr-pli summary{font-variant:small-caps;letter-spacing:.08em;font-weight:500;color:var(--acc-fonce)}
+.astuce{font-style:italic;font-size:1rem}
+.astuce::before{content:"☞ ";color:var(--acc);font-style:normal}
+/* contenu propre aux cartes de la HLP */
+.pq-nom{display:block;font-size:1.55rem}
+.pq-date{display:block;margin-top:4px;font-family:var(--f-texte);font-size:1rem;font-variant-numeric:oldstyle-nums;color:var(--encre2)}
+.pq-date::before{content:"(";}.pq-date::after{content:")"}
+.pq-idee{display:block;font-family:var(--f-texte);font-style:italic;font-size:1.12rem;line-height:1.35;color:var(--encre2);margin-bottom:6px}
+.pq-oeuvre{display:block}
+.pq-ref{display:block;margin-top:6px;font-family:var(--f-texte);font-size:.95rem;font-style:italic;color:var(--encre2)}
+.pq-citq{display:block;font-family:var(--f-texte);font-style:italic;font-size:1.3rem;line-height:1.4}
+.pq-src{font-variant:small-caps;letter-spacing:.04em;color:var(--acc-fonce)}
+.decouvre .cit + .r{font-family:var(--f-titre);font-size:1.2rem;text-align:right;margin-top:8px;border-top:0;padding-top:0}
+.decouvre .cit + .r::before{content:"— "}
+.retour .r{font-family:var(--f-titre);font-size:1.15rem}
+/* citation : italique, guillemets rubriqués */
+.cit{position:relative;margin:16px 0 0;padding:4px 8px 4px 30px;border:0;border-radius:0;background:none;font-family:var(--f-texte);font-style:italic;font-size:1.2rem;line-height:1.75;color:var(--encre)}
+.cit::before{content:"«";position:absolute;left:2px;top:-2px;font-size:2.2rem;line-height:1;color:var(--acc);font-style:normal}
+.cit.trous{font-style:italic}
+.trou{min-width:3.8em;border:0;border-bottom:1px solid var(--acc);border-radius:0;background:color-mix(in srgb,var(--acc) 7%,transparent);font-family:var(--f-texte);font-style:normal;font-weight:600}
+.trou.plein{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.trou.juste{border-color:var(--vert);background:color-mix(in srgb,var(--vert) 14%,transparent)}
+.trou.faux{border-color:var(--rouge);background:color-mix(in srgb,var(--rouge) 12%,transparent)}
+.corr{font-style:normal}
+.tuiles{gap:8px}
+.tuile{border:1px solid var(--trait);border-radius:2px;background:var(--fond);box-shadow:inset 0 0 0 2px var(--fond),inset 0 0 0 3px var(--filet,transparent);font-style:italic;font-weight:500;font-size:1.08rem;padding:7px 12px}
+.tuile:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.tuile:disabled{opacity:.25}
+.pts li{margin:7px 0}
+.pts li::marker{color:var(--acc)}
+.pts.coche label{border:1px solid var(--trait);border-radius:0;background:var(--fond)}
+.pts.coche input{accent-color:var(--vert)}
+/* réponses : lettre rubriquée en capitale de titrage */
+.opts{gap:9px}
+.opt{min-height:56px;border:1px solid var(--trait);border-radius:0;background:var(--fond);box-shadow:inset 0 0 0 3px var(--fond),inset 0 0 0 4px var(--filet,transparent);font-size:1.08rem}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:active:not(:disabled){transform:translateY(1px)}
+.opt .lettre{width:30px;height:30px;border:0;border-right:1px solid var(--trait);border-radius:0;font-family:var(--f-titre);font-weight:400;font-size:1.35rem;color:var(--acc)}
+.opt.bien{background:color-mix(in srgb,var(--vert) 11%,var(--fond));border-color:var(--vert);box-shadow:inset 4px 0 0 var(--vert)}
+.opt.bien .lettre{background:none;color:var(--vert);border-color:var(--vert)}
+.opt.faux{background:color-mix(in srgb,var(--rouge) 9%,var(--fond));border-color:var(--rouge);box-shadow:inset 4px 0 0 var(--rouge);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--rouge) 70%,transparent)}
+.opt.faux .lettre{background:none;color:var(--rouge);border-color:var(--rouge)}
+.ordre-el{border:1px solid var(--trait);border-radius:0;box-shadow:inset 0 0 0 3px var(--fond),inset 0 0 0 4px var(--filet,transparent);font-weight:500;font-size:1.04rem}
+.ordre-el .rang{border:1px dotted var(--acc);font-family:var(--f-titre);font-weight:400;color:var(--acc-fonce)}
+.ordre-el.choisi .rang{border-style:solid;background:var(--acc);color:var(--sur-acc)}
+.rel{border:1px solid var(--trait);border-radius:0;box-shadow:none;font-weight:500;font-size:.98rem;background:var(--fond)}
+.relier .col:first-child .rel{font-style:italic}
+.relier .col:last-child .rel{font-family:var(--f-titre);font-weight:400;font-size:1.05rem}
+.rel.sel{background:color-mix(in srgb,var(--acc) 12%,var(--fond));border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+.rel.paire{--c:hsl(calc(25 + var(--n,0) * 70) 45% 40%);box-shadow:inset 3px 0 0 var(--c);border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,var(--fond));opacity:.92}
+/* bas de séance : le pied de page */
+.pied{background:var(--fond);border-top:0;box-shadow:0 -1px 0 var(--trait),0 -4px 0 -1px var(--fond),0 -4px 0 0 var(--trait),0 -14px 24px -18px color-mix(in srgb,var(--encre) 60%,transparent)}
+.pied.ok{background:color-mix(in srgb,var(--vert) 10%,var(--fond))}
+.pied.ko{background:color-mix(in srgb,var(--rouge) 8%,var(--fond))}
+.r-tete b{font-family:var(--f-titre);font-weight:400;font-size:1.35rem}
+
+/* ---------- bilan, niveau ---------- */
+.bilan h1{font-family:var(--f-titre);font-weight:400;font-size:2.1rem}
+.bilan h1::after{content:"❦";display:block;margin-top:2px;font-size:1.1rem;color:var(--acc)}
+.gains{gap:8px}
+.gain{border:1px solid var(--trait);border-radius:0;box-shadow:inset 0 0 0 3px var(--fond),inset 0 0 0 4px var(--filet,transparent)}
+.gain>span{font-variant:small-caps;text-transform:lowercase;font-weight:500;letter-spacing:.1em;font-size:.86rem;background:transparent!important;color:var(--acc-fonce)!important;border-bottom:1px solid var(--trait)}
+.gain b{font-family:var(--f-titre);font-weight:400;font-size:1.55rem;font-variant-numeric:oldstyle-nums}
+.gain b svg{color:var(--or,var(--acc))!important}
+.niv-l span{font-style:italic;font-weight:400}
+.niveau-up{background:color-mix(in srgb,#120c06 60%,transparent)}
+.nu-carte{border:1px solid var(--trait);border-radius:0;background:var(--fond);background-image:var(--papier,none);box-shadow:inset 0 0 0 6px var(--fond),inset 0 0 0 7px var(--acc),0 24px 50px -20px rgba(0,0,0,.6);padding:28px 22px}
+.nu-carte::before{content:"Ex libris";display:block;font-variant:small-caps;text-transform:lowercase;letter-spacing:.24em;font-size:.95rem;color:var(--acc-fonce);margin-bottom:2px}
+.nu-n{font-family:var(--f-titre);font-weight:400;color:var(--acc);font-variant-numeric:oldstyle-nums}
+.nu-t{font-style:italic;font-weight:400;font-size:1.2rem}
+.confettis i{width:8px;height:8px;border-radius:0!important;background:var(--or,#c9973a)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,#fff 35%,transparent)}
+.confettis i:nth-child(3n+1){background:var(--acc)!important;width:6px;height:10px}
+.confettis i:nth-child(3n+2){background:color-mix(in srgb,var(--or,#c9973a) 60%,#fff8d8)!important;transform:rotate(45deg)}
+.xp-vol{color:var(--acc-fonce);font-style:italic;font-size:1.2rem;text-shadow:0 1px 0 var(--fond)}
+
+/* ---------- réponse tapée : une ligne d'écriture ---------- */
+.saisie{min-height:50px;border:0;border-bottom:1px solid var(--trait);border-radius:0;background:transparent;box-shadow:0 3px 0 -2px var(--trait);
+  font-family:var(--f-texte);font-style:italic;font-size:1.3rem;font-weight:500;color:var(--encre);padding:8px 6px}
+.saisie::placeholder{font-weight:400}
+.saisie:focus{outline:0;border-color:var(--acc);box-shadow:0 3px 0 -2px var(--acc)}
+.saisie.juste{border-color:var(--vert);background:color-mix(in srgb,var(--vert) 9%,transparent);box-shadow:0 3px 0 -2px var(--vert)}
+.saisie.presque{border-color:var(--vert);border-bottom-style:dashed;background:color-mix(in srgb,var(--vert) 6%,transparent)}
+.saisie.faux{border-color:var(--rouge);background:color-mix(in srgb,var(--rouge) 8%,transparent);box-shadow:0 3px 0 -2px var(--rouge)}
+
+/* ---------- Lumignon, la chandelle ---------- */
+.bristol .m-ombre{fill:color-mix(in srgb,var(--encre) 16%,transparent)}
+.bristol .m-anse{fill:none;stroke:#8a6420;stroke-width:4;stroke-linecap:round}
+.bristol .m-plateau2{fill:#a77a26;stroke:#5b3f10;stroke-width:1.6;stroke-linejoin:round}
+.bristol .m-plateau{fill:#d6a943;stroke:#5b3f10;stroke-width:1.6}
+.bristol .m-bobeche{fill:#c99636;stroke:#5b3f10;stroke-width:1.6;stroke-linejoin:round}
+.bristol .m-reflet-or{fill:none;stroke:#f4dc95;stroke-width:1.8;stroke-linecap:round}
+.bristol .m-cire{fill:#f5e8c8;stroke:#3a2616;stroke-width:2;stroke-linejoin:round}
+.bristol .m-cire-ombre{fill:#e4cf9f}
+.bristol .m-dessus{fill:#fbf2da;stroke:#3a2616;stroke-width:1.4}
+.bristol .m-coulure{fill:#fbf2da;stroke:#3a2616;stroke-width:1.4;stroke-linejoin:round}
+.bristol .m-meche{fill:none;stroke:#2a1a0e;stroke-width:2.2;stroke-linecap:round}
+.bristol .m-joue{fill:#c8553f;opacity:.32}
+.bristol .m-oeil{fill:#2a1a0e}
+.bristol .m-reflet{fill:#fff}
+.bristol .b-yeux-joie,.bristol .b-yeux-dort{fill:none;stroke:#2a1a0e;stroke-width:2.4;stroke-linecap:round}
+.bristol .m-bouche{fill:none;stroke:#2a1a0e;stroke-width:2.2;stroke-linecap:round}
+.bristol .b-ouverte{fill:#8c2a1c;stroke:#2a1a0e;stroke-width:1.6;stroke-linejoin:round}
+.bristol .m-sourcil{fill:none;stroke:#2a1a0e;stroke-width:1.8;stroke-linecap:round}
+.bristol .m-bras{fill:none;stroke:#3a2616;stroke-width:2.6;stroke-linecap:round}
+.bristol .m-halo{fill:#ffc561;opacity:.22}
+.bristol .m-flamme-ext{fill:#f0a22e;stroke:#a3520f;stroke-width:1.2;stroke-linejoin:round}
+.bristol .m-flamme-int{fill:#fff0b8}
+.bristol .m-rayon{fill:none;stroke:var(--or,#c9973a);stroke-width:2.2;stroke-linecap:round}
+.bristol .m-etoile{fill:var(--acc)}
+.bristol .b-zzz text{font:italic 600 15px/1 var(--f-texte);fill:var(--encre2)}
+.b-fete{display:none}
+.bristol.fete .b-fete,.tete .bristol .b-fete{display:inline}
+/* humeurs : la flamme baisse quand Lumignon s'endort, vacille quand c'est raté */
+.bristol.dort .m-flamme{transform-box:view-box;transform-origin:60px 46px;transform:scale(.55,.5)}
+.bristol.dort .m-halo{opacity:.08}
+.bristol.triste .m-flamme{transform-box:view-box;transform-origin:60px 46px;transform:rotate(-14deg) scale(.85)}
+.vide .bristol{margin:0 auto 14px}
+
+/* ---------- mouvement (seulement si l'appareil ne demande pas de le réduire) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .voile.entre{animation:pq-feuillette .42s cubic-bezier(.2,.8,.2,1)}
+  @keyframes pq-feuillette{from{opacity:0;transform:perspective(900px) rotateY(-6deg) translateX(18px)}}
+  .flotte svg{animation:none}
+  .m-flamme{transform-box:view-box;transform-origin:60px 46px;animation:pq-vacille 2.6s ease-in-out infinite}
+  @keyframes pq-vacille{0%,100%{transform:rotate(0) scale(1,1)}22%{transform:rotate(-3deg) scale(.97,1.04)}48%{transform:rotate(2.5deg) scale(1.02,.96)}74%{transform:rotate(-1.5deg) scale(.99,1.03)}}
+  .m-halo{transform-box:fill-box;transform-origin:center;animation:pq-halo 2.6s ease-in-out infinite}
+  @keyframes pq-halo{50%{transform:scale(1.14);opacity:.3}}
+  .bristol.dort .m-flamme{animation:none}
+  .bristol.triste .m-flamme{animation:none}
+  .b-yeux{animation:pq-cligne 5.2s infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes pq-cligne{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+  .bristol.fete .m-gloire,.tete .bristol .m-gloire{transform-box:view-box;transform-origin:60px 30px;animation:pq-gloire 9s linear infinite}
+  @keyframes pq-gloire{to{transform:rotate(360deg)}}
+  .bristol.fete .m-bras,.bristol.saute .m-bras{animation:pq-bras .32s ease-in-out 4 alternate}
+  @keyframes pq-bras{to{transform:translateY(-4px)}}
+  .noeud.prochain{animation:none}
+  .noeud.prochain::before{animation:pq-sceau 2.4s ease-in-out infinite}
+  @keyframes pq-sceau{50%{box-shadow:inset 0 0 0 2px var(--acc),inset 0 0 0 3px color-mix(in srgb,var(--sur-acc) 50%,transparent),0 0 0 6px color-mix(in srgb,var(--acc) 18%,transparent)}}
+  .carte{animation:pq-page .42s cubic-bezier(.2,.8,.25,1) both;transform-origin:0 50%}
+  @keyframes pq-page{from{opacity:0;transform:perspective(900px) rotateY(-9deg)}}
+  .carte.flash.tourne{animation:pq-tourne .5s cubic-bezier(.2,.8,.25,1)}
+  @keyframes pq-tourne{0%{transform:perspective(900px) rotateY(0)}45%{transform:perspective(900px) rotateY(-14deg);opacity:.75}100%{transform:none}}
+  .opts .opt,.retour,.ordre-el{animation:pq-encre .34s both}
+  @keyframes pq-encre{from{opacity:0;filter:blur(1.5px)}}
+  .ouverte .noeuds li{animation:pq-encre .3s both}
+  .sec::before,.sec::after{animation:pq-filet .7s ease-out both}
+  @keyframes pq-filet{from{transform:scaleX(0)}}
+  .bilan h1::after{animation:pq-fleuron 1s .15s ease-out both}
+  @keyframes pq-fleuron{from{opacity:0;transform:rotate(-90deg) scale(.4)}}
+  .confettis i{animation-timing-function:cubic-bezier(.3,.5,.5,1)}
+}

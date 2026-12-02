@@ -467,8 +467,8 @@ def scenes():
         arrows=[F((146.5, 43.0), (201.6, 21.8), JAP, -0.18, w=3.4, id="pearl", dur=3.0)], lent=1.15)
     add("I.2", 15, [-30, 42, 1.12], L("11 décembre 1941", "11 December 1941"),
         L("La guerre devient mondiale", "The war goes global"),
-        L("L'Allemagne et l'Italie déclarent la guerre aux États-Unis. Le même jour, Hitler définit devant le Reichstag le « nouvel ordre » : l'élimination des Juifs et la suprématie du peuple allemand. La guerre se mène désormais sur tous les océans et tous les continents : le Royaume-Uni n'est plus seul.",
-          "Germany and Italy declared war on the United States. The same day, Hitler defined the “new order” before the Reichstag: the elimination of the Jews and the supremacy of the German people. From then on the war was fought on every ocean and continent: Britain was no longer alone."),
+        L("L'Allemagne et l'Italie déclarent la guerre aux États-Unis. Hitler l'annonce au Reichstag dans un discours qui rejette la faute sur Roosevelt et les Juifs. La guerre se mène désormais sur tous les océans et tous les continents : le Royaume-Uni n'est plus seul.",
+          "Germany and Italy declared war on the United States. Hitler announced it to the Reichstag in a speech that blamed Roosevelt and the Jews. From then on the war was fought on every ocean and continent: Britain was no longer alone."),
         front="F41", labels=["l_usa", "l_urss_m", "l_atl", "washington", "berlin"], cles=["usa", "uk", "urss", "reich", "occ", "allie"],
         arrows=[F((13.0, 52.3), (-76.0, 39.5), ROUGE, 0.12, w=2.4, dash=True, id="decl", dur=2.6)])
 

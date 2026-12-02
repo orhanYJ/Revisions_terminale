@@ -1,0 +1,253 @@
+/* Par cœur — identité SVT : « carnet de terrain ».
+   Une page de carnet quadrillée, marge rouge, posée sur la table ; les cartes sont des étiquettes de spécimen
+   épinglées (épingle entomologique, papier, ombre douce), les mots clés passés au surligneur citron, les
+   annotations à la main (Caveat). Pas de contours épais ni d'ombres pleines décalées : des traits fins et
+   des ombres de papier. Les nœuds du parcours sont des feuilles ; la mascotte, Mélano, une drosophile.
+   Couleurs : celles du site (forêt, vert, citron, papier crème), mode sombre suivi par ses variables. */
+
+:host{
+  --main:"PQ Caveat","Segoe Print","Bradley Hand",cursive;
+  --filet:color-mix(in srgb,var(--encre) 14%,transparent);
+  --filet2:color-mix(in srgb,var(--encre) 24%,transparent);
+  --citron:var(--lime,#B7D94C);
+  --surligne:color-mix(in srgb,var(--lime,#B7D94C) 55%,transparent);
+  --ombre:var(--pq-ombre,rgba(40,52,30,.16));
+  --papier-ombre:0 1px 2px var(--ombre),0 12px 26px -16px var(--ombre);
+  --epingle:var(--pq-epingle,#B8452E);
+  --scotch:var(--pq-scotch,rgba(212,222,150,.62));
+}
+
+/* ---------- la page du carnet ---------- */
+.voile{
+  background-color:var(--fond2);
+  background-image:
+    linear-gradient(90deg,transparent 30px,color-mix(in srgb,var(--rouge) 32%,transparent) 30px,color-mix(in srgb,var(--rouge) 32%,transparent) 31.5px,transparent 31.5px),
+    linear-gradient(color-mix(in srgb,var(--acc) 9%,transparent) 1px,transparent 1px),
+    linear-gradient(90deg,color-mix(in srgb,var(--acc) 9%,transparent) 1px,transparent 1px);
+  background-size:100% 100%,24px 24px,24px 24px;
+  background-position:0 0,-1px -1px,-1px -1px;
+  font-size:16px;
+}
+:focus-visible{outline:2.5px solid var(--acc);outline-offset:3px;border-radius:6px}
+
+/* ---------- barre du haut : un bandeau de papier ---------- */
+.barre{background:var(--fond);border-bottom:1px solid var(--filet);box-shadow:0 8px 18px -16px var(--ombre);gap:10px}
+.rond{width:40px;height:40px;border:1px solid var(--filet2);background:var(--fond);box-shadow:0 1px 2px var(--ombre);color:var(--acc-fonce)}
+.rond:active{transform:scale(.94);box-shadow:none}
+.b-titre b{font-family:var(--main);font-weight:700;font-size:1.65rem;line-height:.9;color:var(--acc-fonce);letter-spacing:.01em}
+.b-titre span{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.pastille{border:1px solid var(--filet2);border-radius:5px 12px 12px 5px;background:var(--fond);font-weight:700;padding:3px 10px 3px 9px;box-shadow:0 1px 1px var(--ombre)}
+.pastille svg{color:var(--rouge)}
+.pastille.niv{background:var(--citron);color:#17281E;border-color:transparent}
+.prog{height:10px;border:0;background:color-mix(in srgb,var(--acc) 14%,var(--fond));border-radius:6px;box-shadow:inset 0 1px 2px var(--ombre)}
+.prog i{background:linear-gradient(90deg,var(--acc),var(--citron));border-radius:6px}
+.combo{color:var(--rouge);font-family:var(--main);font-size:1.3rem}
+
+/* ---------- boutons : étiquettes de papier ---------- */
+.btn{border:1px solid var(--filet2);border-radius:12px;background:var(--fond);color:var(--encre);font-weight:700;
+  box-shadow:var(--papier-ombre);transition:transform .15s,box-shadow .15s,background-color .15s}
+.btn:active:not(:disabled){transform:scale(.97);box-shadow:0 1px 2px var(--ombre)}
+.btn.acc{background:var(--acc);color:var(--sur-acc);border-color:transparent}
+.btn.ok{background:var(--vert);color:var(--fond);border-color:transparent}
+.btn.ko{background:var(--fond);color:var(--rouge);border-color:color-mix(in srgb,var(--rouge) 45%,transparent)}
+.btn.petit{box-shadow:0 1px 2px var(--ombre)}
+.btn.grand{position:relative;border-radius:6px 16px 16px 6px;padding-left:20px;min-height:66px}
+.btn.grand::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 3px 3px 0;background:var(--citron)}
+.btn.grand.acc::before{background:color-mix(in srgb,var(--sur-acc) 70%,transparent)}
+.btn.grand svg{color:currentColor}
+.btn.grand small{font-weight:500}
+@media (hover:hover){.btn:hover:not(:disabled){box-shadow:0 2px 4px var(--ombre),0 16px 28px -16px var(--ombre);transform:translateY(-1px)}}
+
+/* ---------- accueil : Mélano et sa note scotchée ---------- */
+.tete{gap:8px;align-items:center}
+.bulle{position:relative;border:1px solid var(--filet);border-radius:3px;background:var(--fond);box-shadow:var(--papier-ombre);
+  font-family:var(--main);font-weight:500;font-size:1.28rem;line-height:1.25;padding:16px 16px 12px;margin-bottom:6px;transform:rotate(-.8deg);color:var(--encre)}
+.bulle::before{content:"";position:absolute;left:auto;right:22px;top:-9px;bottom:auto;width:64px;height:18px;border:0;transform:rotate(4deg);
+  background:var(--scotch);box-shadow:0 1px 1px var(--ombre)}
+.ailleurs a{border:1px solid var(--filet2);border-radius:4px 10px 10px 4px;background:var(--fond);font-weight:700;box-shadow:0 1px 1px var(--ombre)}
+.stats{gap:12px}
+.stats div{border:1px dashed var(--filet2);border-radius:50%;min-height:78px;display:flex;flex-direction:column;justify-content:center;
+  background:radial-gradient(circle at 50% 40%,var(--fond) 55%,color-mix(in srgb,var(--acc) 7%,var(--fond)));box-shadow:none;padding:6px}
+.stats b{font-family:var(--main);font-size:2rem;font-weight:700;color:var(--acc-fonce)}
+.stats span{font-size:.7rem;line-height:1.2}
+.sec{font-family:var(--main);font-weight:700;font-size:1.95rem;color:var(--acc-fonce);margin:30px auto 10px;line-height:1}
+.sec::after{content:"";display:block;width:84px;height:7px;margin-top:2px;border-radius:4px;background:var(--surligne);transform:rotate(-1.5deg)}
+
+/* ---------- parcours : une planche d'herbier par page ---------- */
+.unite{position:relative;border:1px solid var(--filet);border-radius:4px;background:var(--fond);box-shadow:var(--papier-ombre);margin-bottom:16px;overflow:visible}
+.unite::before{content:"";position:absolute;left:18px;top:-7px;width:52px;height:15px;background:var(--scotch);transform:rotate(-5deg);box-shadow:0 1px 1px var(--ombre)}
+.u-tete{padding:15px 14px 13px}
+.u-t b{font-family:var(--f-titre);font-size:1.04rem}
+.u-jauge{width:58px;height:6px;border:0;border-radius:4px;background:color-mix(in srgb,var(--acc) 14%,var(--fond))}
+.u-jauge i{background:color-mix(in srgb,var(--acc) 45%,var(--fond));border-radius:4px}
+.u-jauge i.a{background:var(--acc)}
+.chev{color:var(--acc-fonce)}
+.noeuds{padding:4px 14px 20px}
+.noeud{width:56px;height:56px;border:1.5px solid color-mix(in srgb,var(--acc) 55%,transparent);border-radius:58% 8% 58% 8%;
+  background:var(--fond);box-shadow:0 1px 2px var(--ombre),0 8px 16px -10px var(--ombre);font-family:var(--main);font-size:1.55rem;font-weight:700;color:var(--acc-fonce)}
+.noeud:active{transform:scale(.94);box-shadow:0 1px 2px var(--ombre)}
+.noeud.fait{background:color-mix(in srgb,var(--acc) 20%,var(--fond));border-color:var(--acc)}
+.noeud.acq{background:var(--citron);color:#17281E;border-color:color-mix(in srgb,#17281E 30%,transparent)}
+.noeud.prochain{background:var(--acc);color:var(--sur-acc);border-color:transparent}
+.n-t{font-weight:600}
+
+/* ---------- profil ---------- */
+.profil{border:1px solid var(--filet);border-radius:4px;background:var(--fond);box-shadow:var(--papier-ombre)}
+.jauge{height:9px;border:0;border-radius:5px;background:color-mix(in srgb,var(--acc) 14%,var(--fond));box-shadow:inset 0 1px 2px var(--ombre)}
+.jauge i{background:linear-gradient(90deg,var(--acc),var(--citron));border-radius:5px}
+.compte-pq{border-top:1px dashed var(--filet2)}
+.cpt-avatar{border:1px solid var(--filet2);background:var(--acc)}
+.cpt-btn,.cpt-champ input{border:1px solid var(--filet2);box-shadow:0 1px 2px var(--ombre);border-radius:10px}
+.cpt-btn:active:not(:disabled){transform:scale(.97);box-shadow:none}
+
+/* ---------- séance : l'étiquette de spécimen épinglée ---------- */
+.etape{font-family:var(--main);font-size:1.15rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--acc-fonce)}
+.carte{position:relative;border:1px solid var(--filet);border-radius:3px;background:var(--fond);box-shadow:var(--papier-ombre);padding:20px 18px 18px;
+  background-image:linear-gradient(transparent 31px,color-mix(in srgb,var(--rouge) 22%,transparent) 31px,color-mix(in srgb,var(--rouge) 22%,transparent) 32px,transparent 32px);background-repeat:no-repeat}
+.carte::before{content:"";position:absolute;left:50%;top:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;
+  background:radial-gradient(circle at 35% 32%,rgba(255,255,255,.75) 0 16%,var(--epingle) 24%,color-mix(in srgb,var(--epingle) 70%,#000) 100%);box-shadow:0 2px 3px var(--ombre)}
+.ctx{font-family:var(--main);font-size:1.15rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--acc-fonce);margin:-6px 0 12px;line-height:1.1}
+.q{font-family:var(--f-titre);font-size:1.28rem;font-weight:600;line-height:1.32}
+.qq{font-style:italic}
+.r{padding-left:12px;border-left:3px solid var(--citron)}
+.r b,.pts b,.x b{background:linear-gradient(transparent 58%,var(--surligne) 58%);font-weight:700;padding:0 1px}
+.x{color:var(--encre2)}
+.pq-ctx{font-size:.88rem}
+.x-pli summary,.fr-pli summary{font-family:var(--main);font-size:1.1rem;color:var(--acc-fonce)}
+.astuce{font-style:italic}
+.opts{gap:11px}
+.opt{border:1px solid var(--filet2);border-radius:6px 14px 14px 6px;background:var(--fond);box-shadow:var(--papier-ombre);min-height:54px;line-height:1.35;font-size:.95rem}
+.opt:active:not(:disabled){transform:scale(.985);box-shadow:0 1px 2px var(--ombre)}
+.opt .lettre{border:1px solid var(--filet2);border-radius:50%;font-family:var(--main);font-size:1.15rem;font-weight:700;color:var(--acc-fonce);background:var(--fond2)}
+.opt.bien{background:color-mix(in srgb,var(--acc) 14%,var(--fond));border-color:var(--acc)}
+.opt.bien .lettre{background:var(--acc);color:var(--sur-acc);border-color:transparent}
+.opt.faux{background:color-mix(in srgb,var(--rouge) 10%,var(--fond));border-color:var(--rouge)}
+.opt.faux .lettre{background:var(--rouge);color:var(--fond);border-color:transparent}
+.pied{background:var(--fond);border-top:1px solid var(--filet);box-shadow:0 -10px 24px -18px var(--ombre)}
+.pied.ok{background:color-mix(in srgb,var(--acc) 12%,var(--fond))}
+.pied.ko{background:color-mix(in srgb,var(--rouge) 9%,var(--fond))}
+.r-tete b{font-family:var(--main);font-size:1.6rem;font-weight:700;line-height:1}
+.retour.ok b{color:var(--acc-fonce)}
+.retour .r b{color:inherit;font-family:inherit;font-size:inherit}
+
+/* points clés : une liste de relevé de terrain */
+.pts{padding-left:0;list-style:none;counter-reset:pt}
+.pts>li{position:relative;padding-left:26px;margin:7px 0}
+.pts>li::before{counter-increment:pt;content:counter(pt);position:absolute;left:0;top:1px;width:19px;height:19px;border-radius:50% 10% 50% 10%;
+  background:color-mix(in srgb,var(--acc) 18%,var(--fond));color:var(--acc-fonce);font:700 .95rem/19px var(--main);text-align:center}
+.pts.coche>li{padding-left:0}
+.pts.coche>li::before{display:none}
+.pts.coche label{border:1px solid var(--filet);border-radius:6px;background:var(--fond);gap:11px}
+.pts.coche input{accent-color:var(--acc)}
+.pts.coche label:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--citron) 22%,var(--fond))}
+
+/* citation à trous, tuiles, ordre, relier */
+.cit{border-left:3px solid var(--citron);background:color-mix(in srgb,var(--citron) 9%,var(--fond));border-radius:0 6px 6px 0;font-family:var(--f-titre)}
+.trou{border:0;border-bottom:2px dashed var(--acc);border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--acc) 8%,var(--fond))}
+.trou.plein{background:var(--surligne);border-bottom-style:solid}
+.trou.juste{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--fond))}
+.trou.faux{border-color:var(--rouge);background:color-mix(in srgb,var(--rouge) 12%,var(--fond))}
+.corr{color:var(--acc-fonce)}
+.tuile{border:1px solid var(--filet2);border-radius:4px;background:var(--fond);box-shadow:0 1px 2px var(--ombre),0 6px 12px -8px var(--ombre);font-weight:700}
+.tuile:nth-child(odd){transform:rotate(-1.2deg)}.tuile:nth-child(even){transform:rotate(1deg)}
+.tuile:active:not(:disabled){transform:scale(.95);box-shadow:none}
+.ordre-el{border:1px solid var(--filet2);border-radius:6px;box-shadow:var(--papier-ombre)}
+.ordre-el .rang{border:1px dashed var(--filet2);font-family:var(--main);font-size:1.15rem}
+.ordre-el.choisi .rang{background:var(--acc);color:var(--sur-acc);border-color:transparent}
+.rel{border:1px solid var(--filet2);border-radius:6px;background:var(--fond);box-shadow:var(--papier-ombre);font-weight:600}
+.rel.sel{background:var(--surligne);border-color:var(--acc)}
+.rel.paire{--c:hsl(calc(95 + var(--n,0) * 48) 45% 40%);box-shadow:none}
+.rel.non{border-color:var(--rouge)}
+
+/* ---------- bilan, niveau ---------- */
+.bilan h1{font-family:var(--main);font-weight:700;font-size:2.5rem;line-height:1;color:var(--acc-fonce);margin:10px 0 4px}
+.gain{border:1px solid var(--filet);border-radius:4px;box-shadow:var(--papier-ombre)}
+.gain>span{font-family:var(--main);font-size:1rem;font-weight:700;letter-spacing:0;text-transform:none;padding:3px 2px}
+.gain b{font-family:var(--main);font-size:1.75rem}
+.g1>span{background:var(--citron);color:#17281E}.g1 b svg{color:var(--acc)}
+.g2>span{background:var(--acc);color:var(--sur-acc)}
+.g3>span{background:var(--rouge);color:var(--fond)}.g3 b svg{color:var(--rouge)}
+.niv-l b{font-family:var(--f-titre)}
+.carte.revient{transform:rotate(.4deg)}
+.niveau-up{background:color-mix(in srgb,var(--fond2) 55%,transparent);backdrop-filter:blur(3px)}
+.nu-carte{position:relative;border:1px solid var(--filet);border-radius:4px;box-shadow:0 2px 6px var(--ombre),0 26px 50px -20px var(--ombre)}
+.nu-carte::before{content:"";position:absolute;left:50%;top:-9px;width:70px;height:18px;margin-left:-35px;background:var(--scotch);transform:rotate(-3deg)}
+.nu-n{font-family:var(--main);font-size:4.6rem;font-weight:700;color:var(--acc)}
+.xp-vol{color:var(--acc-fonce);font-family:var(--main);font-size:1.4rem;text-shadow:0 1px 0 var(--fond)}
+
+/* les confettis deviennent des feuilles et des pétales */
+.confettis i{width:10px;height:15px;border-radius:0 80% 0 80% !important}
+.confettis i:nth-child(5n+1){background:#2F7D52 !important}
+.confettis i:nth-child(5n+2){background:#B7D94C !important}
+.confettis i:nth-child(5n+3){background:#8FBF7C !important}
+.confettis i:nth-child(5n+4){background:#C97A52 !important;border-radius:50% 50% 50% 0 !important}
+.confettis i:nth-child(5n){background:#5D9AA8 !important;width:7px;height:7px;border-radius:50% !important}
+
+/* contenu du site dans les cartes */
+.r sup,.pts sup,.x sup,.q sup{font-size:.7em;line-height:0}
+
+/* ---------- Mélano, la drosophile ---------- */
+.bristol svg{overflow:visible}
+.m-ombre{fill:color-mix(in srgb,var(--encre) 15%,transparent)}
+.m-pattes path{fill:none;stroke:#4A3218;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.m-aile{fill:rgba(214,234,240,.62);stroke:rgba(70,96,108,.7);stroke-width:1.3;stroke-linejoin:round}
+.m-nervure{fill:none;stroke:rgba(70,96,108,.45);stroke-width:1;stroke-linecap:round}
+.m-abdomen{fill:#E2B46E;stroke:#4A3218;stroke-width:2.2}
+.m-bande{fill:none;stroke:#5B3A1C;stroke-width:4.2;stroke-linecap:round}
+.m-thorax{fill:#C98E48;stroke:#4A3218;stroke-width:2.2}
+.m-antennes path{fill:none;stroke:#4A3218;stroke-width:2.2;stroke-linecap:round}
+.m-antennes .m-soie{stroke-width:1.4}
+.m-tete{fill:#DDA75E;stroke:#4A3218;stroke-width:2.2}
+.m-oeil{fill:#C62F28;stroke:#6E1712;stroke-width:1.6}
+.m-pupille{fill:#3A0F0C}
+.m-reflet{fill:#FFF4E8}
+.m-joue{fill:#F08A7A;opacity:.5}
+.b-bouche{stroke:#4A3218;stroke-width:2.4}
+.b-ouverte{fill:#7A2230;stroke:#4A3218}
+.b-yeux-joie,.b-yeux-dort{stroke:#3A0F0C;stroke-width:3}
+.b-yeux{transform-origin:60px 50px}
+.b-fete{display:none}
+.bristol.fete .b-fete,.tete .bristol .b-fete{display:inline}
+.m-manche{fill:none;stroke:#6B4A2A;stroke-width:4.5;stroke-linecap:round}
+.m-verre{fill:color-mix(in srgb,#D6EAF0 55%,transparent);stroke:#6B4A2A;stroke-width:2.6}
+.m-eclat{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;opacity:.85}
+.m-tient{fill:none;stroke:#4A3218;stroke-width:2.4;stroke-linecap:round}
+.b-zzz text{font:700 15px/1 var(--main);fill:var(--encre2)}
+
+/* ---------- mouvement ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .voile.entre{animation:pq-pose .38s cubic-bezier(.2,.8,.3,1)}
+  @keyframes pq-pose{from{opacity:0;transform:translateY(18px) rotate(.6deg)}}
+  .m-aile-g{transform-origin:50px 76px;animation:pq-aile-g 3.4s ease-in-out infinite}
+  .m-aile-d{transform-origin:70px 76px;animation:pq-aile-d 3.4s ease-in-out infinite}
+  @keyframes pq-aile-g{0%,86%,100%{transform:rotate(0)}90%,96%{transform:rotate(-9deg)}93%{transform:rotate(4deg)}}
+  @keyframes pq-aile-d{0%,86%,100%{transform:rotate(0)}90%,96%{transform:rotate(9deg)}93%{transform:rotate(-4deg)}}
+  .bristol.joie .m-aile-g,.bristol.fete .m-aile-g{animation:pq-bzz-g .12s linear infinite}
+  .bristol.joie .m-aile-d,.bristol.fete .m-aile-d{animation:pq-bzz-d .12s linear infinite}
+  @keyframes pq-bzz-g{50%{transform:rotate(-14deg) scaleY(.8)}}
+  @keyframes pq-bzz-d{50%{transform:rotate(14deg) scaleY(.8)}}
+  .m-antennes{transform-origin:60px 30px;animation:pq-antenne 4.8s ease-in-out infinite}
+  @keyframes pq-antenne{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-5deg)}84%{transform:rotate(4deg)}}
+  .bristol.dort .m-ailes *,.bristol.dort .m-antennes{animation:none}
+  .flotte svg{animation:pq-vole 3.6s ease-in-out infinite}
+  @keyframes pq-vole{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+  .noeud.prochain{animation:pq-bourgeon 2s ease-in-out infinite}
+  @keyframes pq-bourgeon{50%{box-shadow:0 1px 2px var(--ombre),0 0 0 8px color-mix(in srgb,var(--citron) 40%,transparent)}}
+  .carte{animation:pq-epingle .34s cubic-bezier(.2,.9,.3,1.15) both}
+  @keyframes pq-epingle{from{opacity:0;transform:translateY(-10px) rotate(-1.2deg)}}
+  .bulle{animation:pq-note .45s cubic-bezier(.2,.9,.3,1.2) both}
+  @keyframes pq-note{from{opacity:0;transform:rotate(-4deg) scale(.96)}}
+  .unite,.profil{transition:box-shadow .2s}
+  .r b,.pts b{background-size:100% 100%;animation:pq-surligne .6s .15s ease-out both}
+  @keyframes pq-surligne{from{background-size:0 100%}}
+  .r b,.pts b{background-repeat:no-repeat}
+}
+
+/* ---------- réponse tapée : une étiquette de spécimen à remplir, écrite à la main ---------- */
+.saisie{min-height:50px;border:1px solid var(--filet2);border-radius:6px 14px 14px 6px;background:var(--fond);box-shadow:var(--papier-ombre);
+  font-family:var(--main);font-size:1.55rem;font-weight:600;line-height:1.1;color:var(--encre);padding:6px 14px}
+.saisie::placeholder{font-family:var(--f-texte);font-size:.95rem;font-weight:500}
+.saisie:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--citron) 45%,transparent)}
+.saisie.juste{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--fond));box-shadow:none}
+.saisie.presque{border-color:var(--acc);border-style:dashed;background:color-mix(in srgb,var(--citron) 14%,var(--fond));box-shadow:none}
+.saisie.faux{border-color:var(--rouge);background:color-mix(in srgb,var(--rouge) 8%,var(--fond));box-shadow:none}

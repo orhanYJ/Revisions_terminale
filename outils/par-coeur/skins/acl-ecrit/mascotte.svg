@@ -1,0 +1,44 @@
+<!-- Quarto, le ver de bibliothèque : il sort de la reliure d'un livre ouvert (toile bleu marine,
+     pages crème, signet bordeaux), lunettes rondes, corps doré annelé. Fête : une plume d'oie
+     glissée derrière la branche des lunettes. Couleurs par variables (suivent le site). -->
+<svg viewBox="0 0 120 132" aria-hidden="true">
+  <ellipse class="m-ombre" cx="60" cy="127" rx="46" ry="4"/>
+  <!-- le livre ouvert -->
+  <path class="m-plat" d="M6 104 L60 112 L114 104 L114 120 L60 126 L6 120 Z"/>
+  <path class="m-page" d="M10 98 Q34 92 60 102 L60 118 Q34 110 10 115 Z"/>
+  <path class="m-page" d="M110 98 Q86 92 60 102 L60 118 Q86 110 110 115 Z"/>
+  <path class="m-ligne" d="M17 101 Q34 97 52 103 M17 106 Q34 102 52 108 M68 103 Q86 97 103 101 M68 108 Q86 102 103 106"/>
+  <path class="m-signet" d="M63 116 L63 131 L66.5 127.5 L70 131 L70 115 Z"/>
+  <g class="m-ver">
+    <!-- le corps annelé qui sort du pli -->
+    <circle class="m-corps" cx="58" cy="98" r="11"/>
+    <circle class="m-corps" cx="51" cy="86" r="12.5"/>
+    <circle class="m-corps" cx="54" cy="72" r="14"/>
+    <path class="m-anneau" d="M49 95 q9 5 18 0 M41 83 q10 6 21 0 M43 68 q11 6 23 0"/>
+    <!-- la tête -->
+    <circle class="m-tete" cx="67" cy="50" r="22"/>
+    <ellipse class="m-joue" cx="52" cy="61" rx="4.5" ry="2.6"/>
+    <ellipse class="m-joue" cx="84" cy="61" rx="4.5" ry="2.6"/>
+    <g class="b-yeux">
+      <circle class="m-pup" cx="60" cy="51" r="3.6"/><circle class="m-pup" cx="77" cy="51" r="3.6"/>
+      <circle class="m-reflet" cx="61.3" cy="49.6" r="1.2"/><circle class="m-reflet" cx="78.3" cy="49.6" r="1.2"/>
+    </g>
+    <path class="b-yeux-joie" d="M54.5 53 q5.5 -6.5 11 0 M71.5 53 q5.5 -6.5 11 0"/>
+    <path class="b-yeux-dort" d="M54.5 51 q5.5 4.5 11 0 M71.5 51 q5.5 4.5 11 0"/>
+    <!-- les lunettes rondes -->
+    <g class="m-lunettes">
+      <circle cx="60" cy="51" r="8.2"/><circle cx="77" cy="51" r="8.2"/>
+      <path d="M68.2 50 q0.3 -2 0.6 0 M51.8 50 L46 47.5 M85.2 50 L88.5 47"/>
+    </g>
+    <path class="b-bouche b-sourire" d="M63 62 q5 4.5 10 0"/>
+    <path class="b-bouche b-ouverte" d="M62 60.5 q6 10 12 0 z"/>
+    <path class="b-bouche b-moue" d="M63 65 q5 -4 10 0"/>
+    <!-- fête : la plume d'oie derrière la branche des lunettes -->
+    <g class="b-fete">
+      <path class="m-plume" d="M86 46 C90 30 100 16 114 6 C111 20 104 34 90 47 Z"/>
+      <path class="m-tige" d="M84 50 L108 13"/>
+      <path class="m-barbe" d="M94 34 l5 -1 M98 28 l5 -1.5 M102 22 l4.5 -1.5"/>
+    </g>
+  </g>
+  <g class="b-zzz"><text x="32" y="36">z</text><text x="23" y="25">z</text><text x="14" y="14">z</text></g>
+</svg>

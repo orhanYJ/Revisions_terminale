@@ -18,7 +18,7 @@ import voix  # noqa: E402
 
 RACINE = os.path.abspath(os.path.join(ICI, "..", ".."))
 SORTIE = os.path.join(RACINE, "dnl", "cartes")
-V = 15
+V = 16
 
 PAGE = """<!doctype html>
 <html lang="fr">

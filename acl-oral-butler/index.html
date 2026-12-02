@@ -66,9 +66,9 @@
   .tagsoon{font-family:'JetBrains Mono';font-size:8.5px;letter-spacing:.1em;border:1px solid var(--line);
     border-radius:3px;padding:1px 4px;color:var(--ash-dim);margin-left:auto}
 
-  main{flex:1;max-width:940px;margin:0 auto;padding:0 0 140px}
-  .pad{padding:0 60px}
-  @media(max-width:960px){.pad{padding:0 30px}}
+  main{flex:1;min-width:0;max-width:940px;margin:0 auto;padding:0 0 140px}
+  .pad,.body{padding:0 60px}
+  @media(max-width:960px){.pad,.body{padding:0 30px}}
 
   section{display:none;animation:rise .5s ease}
   section.on{display:block}
@@ -103,9 +103,9 @@
   .lead{font-size:20px;color:var(--ash);margin:22px 0 10px;font-family:'Cormorant Garamond';font-weight:500;font-style:italic;line-height:1.5}
   strong,b{color:var(--ember-glow);font-weight:600}
   em{color:var(--ash)}
-  .pad ul,.pad ol{margin:0 0 18px 24px}
-  .pad li{margin-bottom:9px}
-  .pad li::marker{color:var(--ember)}
+  .pad ul,.pad ol,.body ul,.body ol{margin:0 0 18px 24px}
+  .pad li,.body li{margin-bottom:9px}
+  .pad li::marker,.body li::marker{color:var(--ember)}
 
   /* ---------------- Poem ---------------- */
   .poem{background:linear-gradient(180deg,#171310,#120f0d);border:1px solid var(--line);
@@ -353,14 +353,28 @@
   .panel h5,.ki h5,.kimap h5{font-family:'Spectral',serif;font-style:italic;letter-spacing:0;text-transform:none;font-size:15.5px}
   .ki .rank{font-family:'Cormorant Garamond',serif}
   h3 + .rubric,.rubric{font-family:'Spectral',serif;font-style:italic;letter-spacing:0;text-transform:none;font-size:14px}
+  /* téléphone : rien ne déborde de l'écran (tableaux resserrés, étiquettes qui passent à la ligne) */
+  .qhead .qref{max-width:100%}
+  @media(max-width:600px){
+    table,.compare{font-size:13.5px}
+    th,td,.compare th,.compare td{padding:10px 6px}
+    .compare tbody th{white-space:normal}
+  }
 </style>
 <!-- mouvement:debut — couche maintenue à part (motion.css, motion.js) ; à conserver lors des mises à jour -->
 <link rel="stylesheet" href="motion.css?v=1">
 <script src="motion.js?v=1" defer></script>
 <!-- mouvement:fin -->
+<!-- compte:debut — connexion et synchronisation (../commun/compte/ ; outils/compte/build.py) ; à conserver lors des mises à jour -->
+<script src="../commun/compte/compte.js?v=3fbfdd52"></script>
+<!-- compte:fin -->
+<!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
+<script src="par-coeur.js?v=a9abd3ca" defer></script>
+<!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=10" defer></script>
 <!-- assistant:fin -->
+<!-- retour:debut --><script src="../commun/retour.js?v=f1dfd506" data-dans="#hub .hero" data-ou="debut" defer></script><!-- retour:fin -->
 </head>
 <body>
 <button class="mtoggle" onclick="document.querySelector('nav.rail').classList.toggle('open')">☰</button>
@@ -462,8 +476,12 @@
         </table>
 
         <!-- 3 CHAPITRES -->
-        <h3>3 · <span data-lang="fr">Chapitres 1 à 6, résumé et analyse</span><span data-lang="en">Chapters 1 to 6, summary and analysis</span></h3>
-        <div class="rubric"><span data-lang="fr">Deux citations par chapitre, chacune rattachée à une key issue</span><span data-lang="en">Two quotations per chapter, each tied to a key issue</span></div>
+        <h3>3 · <span data-lang="fr">Les 25 chapitres, résumé et analyse</span><span data-lang="en">The 25 chapters, summary and analysis</span></h3>
+        <div class="rubric"><span data-lang="fr">Un onglet par chapitre, dans le menu : les scènes, puis les citations vérifiées, rattachées aux key issues</span><span data-lang="en">One tab per chapter, in the menu: the scenes, then the verified quotations, tied to the key issues</span></div>
+        <div class="chapnav">
+          <span></span>
+          <button onclick="goTab('ch1')"><span data-lang="fr">Commencer au chapitre 1</span><span data-lang="en">Start with chapter 1</span> <span class="ar">→</span></button>
+        </div>
 
               </div>
     </section>

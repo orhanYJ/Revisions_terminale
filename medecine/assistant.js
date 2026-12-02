@@ -15,14 +15,14 @@
   "use strict";
 
   /* ---------- CONFIG (propre à chaque site) ---------- */
-  var NOM = "Protocole Santé";
+  var NOM = "Pouls";
   var LANGUE = "fr";   /* langue du panneau : "fr" ou "en" */
   var COTE = "gauche";   /* bouton en bas à "gauche" ou à "droite" */
-  var CONSIGNE = "Je me prépare à la licence portail santé (première année des études de santé, niveau début de PASS ou LAS). Réponds précisément : définitions exactes, mécanismes, valeurs normales avec les unités. Si tu n'es pas sûr d'un point, dis-le clairement.";
+  var CONSIGNE = "Je suis en Terminale et je prends de l'avance sur la première année des études de santé (biologie cellulaire, biochimie, anatomie et physiologie). Réponds précisément et simplement : définitions exactes, mécanismes, valeurs normales avec les unités. Si tu n'es pas sûr d'un point, dis-le clairement.";
   var COULEURS = {
-    fond: "var(--carte, #FFFFFF)", fond2: "var(--papier, #F4F3EE)",
-    encre: "var(--encre, #18232C)", encre2: "var(--doux, #5B6770)", ligne: "var(--trait, #DAD8CF)",
-    accent: "var(--accent, #16707A)", surAccent: "var(--carte, #FFFFFF)"
+    fond: "var(--surface, #FFFFFF)", fond2: "var(--fond, #EFF8F6)",
+    encre: "var(--texte, #14303A)", encre2: "var(--texte2, #557079)", ligne: "var(--ligne, #CFE5E0)",
+    accent: "var(--pri, #0E8F87)", surAccent: "var(--sur-pri, #FFFFFF)"
   };
   var EVITER = "nav.bas";   /* élément fixé en bas d'écran à ne pas recouvrir */
   /* ---------- fin CONFIG ---------- */

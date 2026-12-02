@@ -1,0 +1,2040 @@
+[
+ {
+  "id": "theorie-cellulaire",
+  "mot": "Théorie cellulaire",
+  "mots": [
+   "théorie cellulaire"
+  ],
+  "def": "Théorie qui pose trois principes : tout être vivant est fait d'une ou de plusieurs cellules ; la cellule est l'unité de structure et de fonctionnement du vivant ; toute cellule provient d'une cellule préexistante.",
+  "place": "Elle s'est construite de Hooke (1665) à Schleiden, Schwann et Virchow (1855, « omnis cellula e cellula »). Virchow en a tiré la pathologie cellulaire : une maladie est d'abord un dérèglement de cellules.",
+  "piege": "Hooke n'a vu que des logettes vides de liège : il a donné le mot « cellule », pas la théorie.",
+  "voir": [
+   "eucaryote",
+   "rapport-surface-volume"
+  ],
+  "ch": "bc1",
+  "lecon": "La cellule : unité, diversité et taille"
+ },
+ {
+  "id": "rapport-surface-volume",
+  "mot": "Rapport surface/volume",
+  "mots": [
+   "rapport surface/volume",
+   "rapport S/V"
+  ],
+  "def": "Rapport entre la surface d'une cellule, par laquelle elle échange, et son volume, qui fixe ses besoins ; pour une sphère de rayon r, il vaut 3/r et diminue quand la cellule grossit.",
+  "place": "C'est la contrainte qui limite la taille des cellules. Elles y répondent en augmentant leur surface (microvillosités des entérocytes), en s'allongeant plutôt qu'en grossissant (axone) ou en se compartimentant.",
+  "piege": "Le volume grandit plus vite que la surface : une grosse cellule a trop peu de membrane pour ses besoins, pas trop.",
+  "voir": [
+   "microvillosites",
+   "eucaryote",
+   "membrane-plasmique"
+  ],
+  "ch": "bc1",
+  "lecon": "La cellule : unité, diversité et taille"
+ },
+ {
+  "id": "eucaryote",
+  "mot": "Eucaryote",
+  "mots": [
+   "eucaryotes",
+   "eucaryote"
+  ],
+  "def": "Cellule (ou être vivant) qui possède des compartiments internes limités par des membranes, dont un noyau entouré d'une enveloppe à deux membranes.",
+  "place": "Cellules animales, végétales et de champignons, de 10 à 100 µm : ADN en plusieurs chromosomes linéaires associés à des histones, ribosomes 80S, organites nombreux et cytosquelette développé. La compartimentation fait coexister des réactions aux conditions incompatibles (pH acide du lysosome, pH presque neutre du cytosol).",
+  "voir": [
+   "procaryote",
+   "ribosomes-70s-80s",
+   "enveloppe-nucleaire"
+  ],
+  "ch": "bc1",
+  "lecon": "Deux plans d'organisation"
+ },
+ {
+  "id": "procaryote",
+  "mot": "Procaryote",
+  "mots": [
+   "procaryotes"
+  ],
+  "def": "Cellule sans noyau ni organites membranaires : les bactéries. Leur ADN, en général un chromosome circulaire, baigne dans le cytoplasme (nucléoïde).",
+  "place": "Les bactéries mesurent 1 à 5 µm, ont des ribosomes 70S et, pour la plupart, une paroi de peptidoglycane. Les antibiotiques visent ce que la bactérie est seule à avoir (paroi, ribosome 70S).",
+  "piege": "Les mitochondries, anciennes bactéries, ont gardé des ribosomes de type bactérien : certains antibiotiques peuvent aussi les toucher.",
+  "voir": [
+   "eucaryote",
+   "ribosomes-70s-80s",
+   "theorie-endosymbiotique"
+  ],
+  "ch": "bc1",
+  "lecon": "Deux plans d'organisation"
+ },
+ {
+  "id": "ribosomes-70s-80s",
+  "mot": "Ribosomes 70S et 80S",
+  "mots": [
+   "ribosome 70S",
+   "80S"
+  ],
+  "def": "Les deux types de ribosomes, nommés d'après leur vitesse de sédimentation : 70S chez les bactéries (et dans les mitochondries), 80S dans le cytosol des cellules eucaryotes.",
+  "place": "Les aminosides (gentamicine) et les macrolides (érythromycine) bloquent le ribosome 70S en épargnant le 80S. Les ribosomes mitochondriaux, de type bactérien, expliquent en partie la toxicité de certains aminosides pour l'oreille interne.",
+  "piege": "Les unités S ne s'additionnent pas : le ribosome eucaryote fait 60S + 40S, et pourtant 80S.",
+  "voir": [
+   "procaryote",
+   "eucaryote",
+   "adn-mitochondrial"
+  ],
+  "ch": "bc1",
+  "lecon": "Deux plans d'organisation"
+ },
+ {
+  "id": "cytosol",
+  "mot": "Cytosol",
+  "mots": [
+   "cytosol"
+  ],
+  "def": "Gel aqueux riche en protéines qui remplit la cellule autour des organites ; il est le siège de nombreuses réactions du métabolisme, dont la glycolyse, et de la synthèse des protéines sur les ribosomes libres.",
+  "place": "C'est le plus grand compartiment (environ 54 % du volume d'un hépatocyte) ; son pH est voisin de 7,2. Au fractionnement cellulaire, il correspond au dernier surnageant.",
+  "piege": "Le cytosol n'est pas le cytoplasme : le cytoplasme comprend le cytosol et les organites.",
+  "voir": [
+   "glycolyse",
+   "fractionnement-cellulaire",
+   "lysosome"
+  ],
+  "ch": "bc1",
+  "lecon": "Visite des compartiments"
+ },
+ {
+  "id": "enveloppe-nucleaire",
+  "mot": "Enveloppe nucléaire",
+  "mots": [
+   "enveloppe nucléaire"
+  ],
+  "def": "Double membrane qui limite le noyau des cellules eucaryotes, percée de pores ; sa membrane externe est en continuité avec le RE rugueux.",
+  "place": "Elle sépare l'ADN et la transcription du cytosol et fait partie du système endomembranaire. Sous sa membrane interne, la lamina nucléaire est faite de lamines, des filaments intermédiaires dont la phosphorylation au début de la mitose fait se désassembler l'enveloppe.",
+  "piege": "La membrane externe de l'enveloppe, en continuité avec le RER, peut elle aussi porter des ribosomes.",
+  "voir": [
+   "re-rugueux",
+   "nucleole",
+   "filament-intermediaire"
+  ],
+  "ch": "bc1",
+  "lecon": "Visite des compartiments"
+ },
+ {
+  "id": "nucleole",
+  "mot": "Nucléole",
+  "mots": [
+   "nucléole",
+   "Nucléole"
+  ],
+  "def": "Région du noyau qui fabrique les ARN ribosomiques et assemble les sous-unités des ribosomes.",
+  "place": "Il se voit bien au microscope optique dans les noyaux colorés en HES. Les sous-unités ribosomiques qu'il produit gagnent le cytosol par les pores de l'enveloppe nucléaire.",
+  "voir": [
+   "enveloppe-nucleaire",
+   "ribosomes-70s-80s"
+  ],
+  "ch": "bc1",
+  "lecon": "Visite des compartiments"
+ },
+ {
+  "id": "pouvoir-de-resolution",
+  "mot": "Pouvoir de résolution",
+  "mots": [
+   "pouvoir de résolution"
+  ],
+  "def": "Plus petite distance qui sépare deux points encore vus distincts ; plus elle est petite, plus l'image est détaillée.",
+  "place": "Environ 0,1 à 0,2 mm à l'œil nu, 0,2 µm au microscope optique (limité par la longueur d'onde de la lumière : d = 0,61 λ / ON), de l'ordre du nanomètre au microscope électronique, grâce à la longueur d'onde très courte des électrons.",
+  "piege": "Ne pas confondre résolution et grossissement : agrandir une image floue n'apporte aucun détail (au-delà d'environ × 1 000 au microscope optique).",
+  "voir": [
+   "microscope-optique",
+   "microscope-electronique-transmission"
+  ],
+  "ch": "bc1",
+  "lecon": "Voir la cellule : les microscopes"
+ },
+ {
+  "id": "microscope-optique",
+  "mot": "Microscope optique",
+  "mots": [
+   "microscope optique",
+   "Microscope optique",
+   "microscope optique ordinaire"
+  ],
+  "def": "Microscope qui forme l'image avec la lumière visible traversant une coupe fine ; sa résolution est d'environ 0,2 µm.",
+  "place": "Il montre cellules, noyaux et grosses structures. La préparation classique : fixation au formol, inclusion en paraffine, coupe d'environ 5 µm au microtome, coloration (HES le plus souvent), car les cellules sont presque transparentes.",
+  "voir": [
+   "pouvoir-de-resolution",
+   "coloration-hes",
+   "microscope-electronique-transmission"
+  ],
+  "ch": "bc1",
+  "lecon": "Voir la cellule : les microscopes"
+ },
+ {
+  "id": "microscope-electronique-transmission",
+  "mot": "Microscope électronique à transmission (MET)",
+  "mots": [
+   "microscope électronique à transmission",
+   "Microscope électronique à transmission"
+  ],
+  "def": "Microscope où un faisceau d'électrons traverse une coupe ultrafine (50 à 100 nm) ; sa résolution, de l'ordre du nanomètre, montre l'ultrastructure : organites et membranes, vus en coupe.",
+  "place": "L'échantillon, mort, est fixé au glutaraldéhyde et au tétroxyde d'osmium, inclus en résine et contrasté par des sels de métaux lourds ; les zones qui les fixent paraissent sombres. La membrane y apparaît trilamellaire (sombre-clair-sombre).",
+  "piege": "Au MET on voit l'intérieur, en coupe ; au microscope électronique à balayage (MEB), le faisceau balaie la surface, recouverte de métal, et donne une image en relief sans montrer l'intérieur.",
+  "voir": [
+   "pouvoir-de-resolution",
+   "microscope-optique",
+   "bicouche-lipidique"
+  ],
+  "ch": "bc1",
+  "lecon": "Voir la cellule : les microscopes"
+ },
+ {
+  "id": "coloration-hes",
+  "mot": "Coloration HES",
+  "mots": [
+   "HES"
+  ],
+  "def": "Coloration la plus courante en histologie : hématoxyline (colorant basique, violet-bleu), éosine (colorant acide, rose) et safran (jaune).",
+  "place": "L'hématoxyline colore les structures acides (noyau, RER riche en ARN), l'éosine la plupart des protéines du cytoplasme, le safran le collagène. C'est sur une biopsie colorée en HES que le pathologiste affirme un cancer.",
+  "voir": [
+   "basophile",
+   "microscope-optique",
+   "immunocytochimie"
+  ],
+  "ch": "bc1",
+  "lecon": "Voir la cellule : les microscopes"
+ },
+ {
+  "id": "basophile",
+  "mot": "Basophile",
+  "mots": [
+   "basophile",
+   "basophiles"
+  ],
+  "def": "Se dit d'une structure qui fixe un colorant basique, comme l'hématoxyline (violet-bleu) : elle est donc acide. Le noyau (ADN) et le RE rugueux (ARN) sont basophiles.",
+  "place": "À l'inverse, une structure acidophile (ou éosinophile) fixe l'éosine, colorant acide : elle est basique, comme la plupart des protéines du cytoplasme. Un plasmocyte, rempli de RE rugueux, est très basophile.",
+  "piege": "« Basophile » veut dire « qui aime le colorant basique » : une structure basophile n'est pas basique, elle est acide.",
+  "voir": [
+   "coloration-hes",
+   "re-rugueux"
+  ],
+  "ch": "bc1",
+  "lecon": "Voir la cellule : les microscopes"
+ },
+ {
+  "id": "immunofluorescence",
+  "mot": "Immunofluorescence",
+  "mots": [
+   "immunofluorescence",
+   "Immunofluorescence"
+  ],
+  "def": "Technique qui localise une protéine précise grâce à un anticorps qui la reconnaît, couplé à un fluorochrome (molécule qui absorbe une lumière et en réémet une de plus grande longueur d'onde).",
+  "place": "L'anticorps apporte la précision, le fluorochrome la lumière ; le microscope ne garde que la lumière réémise. Le microscope confocal en tire des coupes optiques nettes. La GFP, fusionnée à une protéine, permet de la suivre dans une cellule vivante.",
+  "voir": [
+   "immunocytochimie",
+   "microscope-optique"
+  ],
+  "ch": "bc1",
+  "lecon": "Voir la cellule : les microscopes"
+ },
+ {
+  "id": "immunocytochimie",
+  "mot": "Immunocytochimie",
+  "mots": [
+   "immunocytochimie",
+   "Immunocytochimie",
+   "Immunohistochimie"
+  ],
+  "def": "Même principe que l'immunofluorescence, mais l'anticorps porte une enzyme (souvent une peroxydase) qui forme un précipité brun visible au microscope optique ordinaire ; sur un tissu, on parle d'immunohistochimie.",
+  "place": "En cancérologie, elle montre par exemple la surexpression du récepteur HER2 (membranes brunes), qui oriente vers le trastuzumab, ou le type de filament intermédiaire d'une tumeur.",
+  "voir": [
+   "immunofluorescence",
+   "filament-intermediaire",
+   "coloration-hes"
+  ],
+  "ch": "bc1",
+  "lecon": "Repérer les molécules, cultiver et compter les cellules"
+ },
+ {
+  "id": "autoradiographie",
+  "mot": "Autoradiographie",
+  "mots": [
+   "autoradiographie",
+   "Autoradiographie"
+  ],
+  "def": "Technique qui localise des molécules marquées par un précurseur radioactif (souvent au tritium) : une émulsion photographique posée sur la coupe se couvre de grains d'argent noirs au-dessus des structures marquées.",
+  "place": "La ³H-thymidine marque l'ADN (cellules en phase S), la ³H-uridine l'ARN, un acide aminé marqué les protéines. En impulsion puis chasse, elle a révélé le trajet des protéines sécrétées (expérience de Palade).",
+  "voir": [
+   "experience-de-palade",
+   "immunocytochimie"
+  ],
+  "ch": "bc1",
+  "lecon": "Repérer les molécules, cultiver et compter les cellules"
+ },
+ {
+  "id": "cytometrie-en-flux",
+  "mot": "Cytométrie en flux",
+  "mots": [
+   "cytométrie en flux"
+  ],
+  "def": "Technique où des cellules en suspension défilent une à une devant un laser ; pour chacune, on mesure la lumière diffusée (taille, granularité) et la fluorescence d'anticorps fixés sur ses protéines de surface.",
+  "place": "Elle compte des populations précises dans un mélange, des milliers de cellules par seconde. Exemple : le suivi des lymphocytes T CD4 dans l'infection par le VIH (stade sida sous 200 par mm³).",
+  "voir": [
+   "immunofluorescence"
+  ],
+  "ch": "bc1",
+  "lecon": "Repérer les molécules, cultiver et compter les cellules"
+ },
+ {
+  "id": "fractionnement-cellulaire",
+  "mot": "Fractionnement cellulaire",
+  "mots": [
+   "fractionnement"
+  ],
+  "def": "Méthode qui isole les organites : broyage des cellules en milieu isotonique au froid, puis centrifugations à des accélérations croissantes, chaque culot recueillant des éléments plus petits.",
+  "place": "Vers 1 000 g les noyaux, vers 20 000 g mitochondries, lysosomes et peroxysomes, vers 100 000 g les microsomes (fragments de RE), au-delà les ribosomes ; le dernier surnageant est le cytosol. Un gradient de densité sépare plus finement ; la pureté se contrôle par des enzymes marqueurs.",
+  "voir": [
+   "enzyme-marqueur",
+   "lysosome",
+   "cytosol"
+  ],
+  "ch": "bc1",
+  "lecon": "Séparer les organites : le fractionnement cellulaire"
+ },
+ {
+  "id": "enzyme-marqueur",
+  "mot": "Enzyme marqueur",
+  "mots": [
+   "enzyme marqueur",
+   "enzymes marqueurs"
+  ],
+  "def": "Enzyme propre à un compartiment, dosée dans une fraction pour vérifier quels organites elle contient et à quel point elle est pure.",
+  "place": "Succinate déshydrogénase pour la mitochondrie, phosphatase acide pour le lysosome, catalase pour le peroxysome, glucose-6-phosphatase pour le RE, 5'-nucléotidase pour la membrane plasmique, lactate déshydrogénase pour le cytosol. C'est en suivant la phosphatase acide que de Duve a découvert le lysosome (1955).",
+  "voir": [
+   "fractionnement-cellulaire",
+   "lysosome",
+   "peroxysome"
+  ],
+  "ch": "bc1",
+  "lecon": "Séparer les organites : le fractionnement cellulaire"
+ },
+ {
+  "id": "membrane-plasmique",
+  "mot": "Membrane plasmique",
+  "mots": [
+   "membrane plasmique",
+   "Membrane plasmique"
+  ],
+  "def": "Membrane qui limite la cellule : une bicouche lipidique d'environ 7,5 nm portant des protéines, avec un glycocalyx sur sa face externe ; elle contrôle les échanges et assure la reconnaissance entre cellules.",
+  "place": "En masse, elle compte en moyenne autant de lipides que de protéines, plus quelques pour cent de glucides. Elle est asymétrique et fluide (modèle de la mosaïque fluide) ; ses protéines transportent, reçoivent des signaux, catalysent, font adhérer et ancrent le cytosquelette.",
+  "voir": [
+   "bicouche-lipidique",
+   "mosaique-fluide",
+   "glycocalyx"
+  ],
+  "ch": "bc1",
+  "lecon": "Visite des compartiments"
+ },
+ {
+  "id": "bicouche-lipidique",
+  "mot": "Bicouche lipidique",
+  "mots": [
+   "bicouche lipidique",
+   "bicouche"
+  ],
+  "def": "Double couche de lipides amphiphiles qui s'assemble spontanément dans l'eau : têtes polaires tournées vers l'eau des deux côtés, queues hydrophobes cachées au centre.",
+  "place": "Son cœur hydrophobe est une barrière pour tout ce qui est chargé ou très polaire : seules les petites molécules, surtout apolaires, la traversent seules. Phospholipides, cholestérol et glycolipides (feuillet externe) la composent ; au MET, elle paraît trilamellaire.",
+  "piege": "Les ions, même minuscules (Na⁺, K⁺), ne traversent pas la bicouche seule : il leur faut une protéine de transport.",
+  "voir": [
+   "membrane-plasmique",
+   "diffusion-simple",
+   "mosaique-fluide"
+  ],
+  "ch": "bc2",
+  "lecon": "La composition : les lipides de la membrane"
+ },
+ {
+  "id": "flippase",
+  "mot": "Flippase",
+  "mots": [
+   "flippases",
+   "Flippases",
+   "flippase"
+  ],
+  "def": "Enzyme membranaire qui consomme de l'ATP pour faire passer certains lipides, comme la phosphatidylsérine, d'un feuillet à l'autre, vers le côté cytosolique.",
+  "place": "La bascule spontanée d'un lipide d'un feuillet à l'autre (flip-flop) est très rare, car sa tête polaire devrait traverser le cœur hydrophobe : les flippases entretiennent ainsi l'asymétrie de la membrane. En apoptose, la phosphatidylsérine passe sur le feuillet externe et sert de signal « mange-moi » aux macrophages.",
+  "voir": [
+   "bicouche-lipidique",
+   "mosaique-fluide",
+   "apoptose"
+  ],
+  "ch": "bc2",
+  "lecon": "Asymétrie, protéines et glycocalyx"
+ },
+ {
+  "id": "proteine-transmembranaire",
+  "mot": "Protéine transmembranaire",
+  "mots": [
+   "transmembranaires",
+   "transmembranaire",
+   "Intrinsèques"
+  ],
+  "def": "Protéine intrinsèque qui traverse la bicouche, souvent par une ou plusieurs hélices α d'environ 20 acides aminés hydrophobes ; il faut un détergent pour l'extraire.",
+  "place": "Exemples : la pompe Na⁺/K⁺, les récepteurs couplés aux protéines G (7 passages). Les protéines extrinsèques, elles, sont accrochées par des liaisons faibles (spectrine sous la membrane de l'hématie) ; d'autres sont ancrées à un lipide (ancre GPI). Dans le RE, une séquence d'arrêt de transfert devient l'hélice transmembranaire.",
+  "voir": [
+   "membrane-plasmique",
+   "translocon",
+   "pompe-na-k"
+  ],
+  "ch": "bc2",
+  "lecon": "Asymétrie, protéines et glycocalyx"
+ },
+ {
+  "id": "glycocalyx",
+  "mot": "Glycocalyx",
+  "mots": [
+   "glycocalyx"
+  ],
+  "def": "Revêtement formé par les chaînes de sucres des glycolipides et des glycoprotéines, présent uniquement sur la face externe de la membrane plasmique.",
+  "place": "Il sert à la reconnaissance entre cellules : groupes sanguins ABO, accrochage des leucocytes par les sélectines de l'endothélium lors de l'inflammation. Ses sucres sont ajoutés dans la lumière du RE et du Golgi, qui équivaut à l'extérieur de la cellule.",
+  "voir": [
+   "membrane-plasmique",
+   "appareil-de-golgi",
+   "n-glycosylation"
+  ],
+  "ch": "bc2",
+  "lecon": "Asymétrie, protéines et glycocalyx"
+ },
+ {
+  "id": "mosaique-fluide",
+  "mot": "Mosaïque fluide",
+  "mots": [
+   "mosaïque fluide"
+  ],
+  "def": "Modèle de Singer et Nicolson (1972) : la membrane est une bicouche lipidique fluide où les protéines sont insérées et peuvent se déplacer latéralement.",
+  "place": "Les lipides diffusent vite dans leur feuillet, tournent sur eux-mêmes, mais basculent rarement d'un feuillet à l'autre. L'expérience de Frye et Edidin (1970) a montré la diffusion des protéines. La fluidité augmente avec les acides gras insaturés, les chaînes courtes et la chaleur ; le cholestérol la tamponne.",
+  "voir": [
+   "bicouche-lipidique",
+   "radeaux-lipidiques",
+   "flippase"
+  ],
+  "ch": "bc2",
+  "lecon": "Une mosaïque fluide"
+ },
+ {
+  "id": "radeaux-lipidiques",
+  "mot": "Radeaux lipidiques",
+  "mots": [
+   "Radeaux lipidiques",
+   "radeaux",
+   "Radeaux",
+   "radeau"
+  ],
+  "def": "Microdomaines du feuillet externe, plus épais et moins fluides, où se regroupent le cholestérol et les sphingolipides à longues chaînes saturées.",
+  "place": "Ils concentrent certaines protéines (à ancre GPI, récepteurs de signalisation) et serviraient de plates-formes de signalisation. Leur taille (environ 10 à 200 nm) et leur durée de vie, très brève, sont encore discutées.",
+  "voir": [
+   "mosaique-fluide",
+   "bicouche-lipidique"
+  ],
+  "ch": "bc2",
+  "lecon": "Une mosaïque fluide"
+ },
+ {
+  "id": "diffusion-simple",
+  "mot": "Diffusion simple",
+  "mots": [
+   "diffusion simple"
+  ],
+  "def": "Passage d'une molécule à travers la bicouche, sans protéine, du côté le plus concentré vers le moins concentré, sans dépense d'énergie ; le flux est proportionnel au gradient, sans saturation.",
+  "place": "Passent facilement les petites molécules apolaires (O₂, CO₂) et liposolubles (hormones stéroïdes), lentement les petites molécules polaires non chargées (eau, urée). Selon la loi de Fick, le flux croît avec la surface et la différence de concentration et baisse avec l'épaisseur (fibrose pulmonaire).",
+  "voir": [
+   "diffusion-facilitee",
+   "bicouche-lipidique",
+   "gradient-electrochimique"
+  ],
+  "ch": "bc2",
+  "lecon": "Traverser la bicouche : diffusion et canaux"
+ },
+ {
+  "id": "diffusion-facilitee",
+  "mot": "Diffusion facilitée",
+  "mots": [
+   "diffusion facilitée"
+  ],
+  "def": "Passage d'un soluté dans le sens de son gradient grâce à une protéine, canal ou transporteur, sans dépense d'énergie.",
+  "place": "Les canaux ouvrent un pore aqueux sélectif, très rapide (jusqu'à des millions d'ions par seconde). Les transporteurs fixent leur soluté puis changent de forme ; ils sont spécifiques et saturables, comme une enzyme (GLUT pour le glucose ; GLUT4 placé dans la membrane du muscle en présence d'insuline).",
+  "piege": "La diffusion facilitée utilise une protéine mais reste passive.",
+  "voir": [
+   "diffusion-simple",
+   "canal-voltage-dependant",
+   "transport-actif-secondaire"
+  ],
+  "ch": "bc2",
+  "lecon": "Traverser la bicouche : diffusion et canaux"
+ },
+ {
+  "id": "canal-voltage-dependant",
+  "mot": "Canal voltage-dépendant",
+  "mots": [
+   "voltage-dépendants",
+   "Voltage-dépendant"
+  ],
+  "def": "Canal ionique qui s'ouvre lors d'une variation du potentiel de membrane.",
+  "place": "Les canaux Na⁺ voltage-dépendants s'ouvrent à la dépolarisation, déclenchent le potentiel d'action, puis s'inactivent d'eux-mêmes en une milliseconde environ ; les anesthésiques locaux (lidocaïne) les bloquent. Les canaux Ca²⁺ du cœur et des artères sont la cible des inhibiteurs calciques.",
+  "voir": [
+   "canal-ligand-dependant",
+   "potentiel-de-repos",
+   "diffusion-facilitee"
+  ],
+  "ch": "bc2",
+  "lecon": "Traverser la bicouche : diffusion et canaux"
+ },
+ {
+  "id": "canal-ligand-dependant",
+  "mot": "Canal ligand-dépendant",
+  "mots": [
+   "ligand-dépendants",
+   "ligand-dépendant",
+   "Ligand-dépendant"
+  ],
+  "def": "Canal ionique qui s'ouvre quand une molécule, souvent un neurotransmetteur, se fixe sur lui.",
+  "place": "Exemples : le récepteur nicotinique de l'acétylcholine à la jonction neuromusculaire, le récepteur GABA-A (canal à Cl⁻). Il transforme un signal chimique en signal électrique.",
+  "voir": [
+   "recepteur-nicotinique",
+   "canal-voltage-dependant"
+  ],
+  "ch": "bc2",
+  "lecon": "Traverser la bicouche : diffusion et canaux"
+ },
+ {
+  "id": "recepteur-nicotinique",
+  "mot": "Récepteur nicotinique",
+  "mots": [
+   "récepteur nicotinique"
+  ],
+  "def": "Canal ligand-dépendant du muscle, fait de 5 sous-unités, qui s'ouvre quand deux acétylcholines s'y fixent : le Na⁺ entre, la fibre se dépolarise et se contracte.",
+  "place": "Il fait passer le signal du nerf au muscle à la jonction neuromusculaire. Les curares le bloquent (relâchement musculaire pendant une anesthésie, patient ventilé) ; dans la myasthénie, maladie auto-immune, des anticorps le visent (faiblesse aggravée par l'effort).",
+  "voir": [
+   "canal-ligand-dependant",
+   "toxine-botulique"
+  ],
+  "ch": "bc2",
+  "lecon": "Traverser la bicouche : diffusion et canaux"
+ },
+ {
+  "id": "gradient-electrochimique",
+  "mot": "Gradient électrochimique",
+  "mots": [
+   "gradient électrochimique"
+  ],
+  "def": "Force qui pousse un ion à traverser une membrane, somme de deux composantes : la différence de concentration (force chimique) et la différence de charge électrique (force électrique).",
+  "place": "Un soluté passe passivement dans le sens de ce gradient (canaux, transporteurs) et ne le remonte qu'avec de l'énergie (pompes, cotransports). Dans la mitochondrie, le gradient électrochimique de protons stocke l'énergie que récupère l'ATP synthase.",
+  "voir": [
+   "potentiel-d-equilibre",
+   "diffusion-facilitee",
+   "phosphorylation-oxydative"
+  ],
+  "ch": "bc2",
+  "lecon": "Le gradient électrochimique et le potentiel de membrane"
+ },
+ {
+  "id": "potentiel-d-equilibre",
+  "mot": "Potentiel d'équilibre",
+  "mots": [
+   "potentiel d'équilibre",
+   "équation de Nernst"
+  ],
+  "def": "Potentiel de membrane où la force électrique compense exactement la force chimique d'un ion : son flux net est nul, même si ses canaux sont ouverts. Il se calcule par l'équation de Nernst.",
+  "place": "À 37 °C, chaque facteur 10 entre les concentrations vaut environ 60 mV pour un ion à une charge (30 mV pour Ca²⁺) : E_K ≈ −90 mV (K⁺ 30 fois plus concentré dedans), E_Na ≈ +60 mV, E_Ca ≈ +120 mV.",
+  "piege": "Au potentiel d'équilibre, les ions traversent encore : c'est le flux net qui est nul.",
+  "voir": [
+   "potentiel-de-repos",
+   "gradient-electrochimique",
+   "hyperkaliemie"
+  ],
+  "ch": "bc2",
+  "lecon": "Le gradient électrochimique et le potentiel de membrane"
+ },
+ {
+  "id": "potentiel-de-repos",
+  "mot": "Potentiel de repos",
+  "mots": [
+   "potentiel de repos"
+  ],
+  "def": "Différence de potentiel d'une cellule au repos, face cytosolique négative : environ −70 mV dans un neurone, −90 mV dans une fibre musculaire. Il vient surtout de la fuite de K⁺ par les canaux de fuite.",
+  "place": "Il est proche de E_K sans l'atteindre, car un peu de Na⁺ entre ; il suffit de très peu d'ions pour l'établir. Le Na⁺, loin de son équilibre, entre en force dès que ses canaux s'ouvrent : c'est la dépolarisation.",
+  "piege": "Le potentiel de repos ne vient pas surtout de la pompe Na⁺/K⁺ (quelques mV seulement) : elle entretient les gradients, la fuite de K⁺ crée le potentiel.",
+  "voir": [
+   "potentiel-d-equilibre",
+   "pompe-na-k",
+   "hyperkaliemie"
+  ],
+  "ch": "bc2",
+  "lecon": "Le gradient électrochimique et le potentiel de membrane"
+ },
+ {
+  "id": "hyperkaliemie",
+  "mot": "Hyperkaliémie",
+  "mots": [
+   "hyperkaliémie",
+   "kaliémie"
+  ],
+  "def": "Excès de potassium dans le plasma (kaliémie normale : 3,5 à 5 mmol/L ; urgence au-delà de 6 à 6,5 mmol/L).",
+  "place": "L'écart de concentration du K⁺ diminue, E_K devient moins négatif et les cellules se dépolarisent. Le danger est cardiaque : ondes T pointues à l'électrocardiogramme, troubles du rythme, voire arrêt. Cause classique : l'insuffisance rénale.",
+  "piege": "Le chlorure de potassium ne s'injecte jamais vite dans une veine : il provoquerait une hyperkaliémie brutale.",
+  "voir": [
+   "potentiel-de-repos",
+   "potentiel-d-equilibre"
+  ],
+  "ch": "bc2",
+  "lecon": "Le gradient électrochimique et le potentiel de membrane"
+ },
+ {
+  "id": "pompe-na-k",
+  "mot": "Pompe Na⁺/K⁺-ATPase",
+  "mots": [
+   "pompe Na"
+  ],
+  "def": "Pompe membranaire (ATPase de type P) qui, pour chaque ATP hydrolysé, fait sortir 3 Na⁺ et entrer 2 K⁺ contre leurs gradients : c'est un transport actif primaire.",
+  "place": "Elle entretient les gradients de Na⁺ et de K⁺, indispensables à l'influx nerveux et aux cotransports, et consomme environ un tiers de l'ATP d'une cellule au repos. Elle est électrogène. L'ouabaïne et la digoxine (insuffisance cardiaque) la bloquent.",
+  "voir": [
+   "transport-actif-secondaire",
+   "potentiel-de-repos",
+   "transporteurs-abc"
+  ],
+  "ch": "bc2",
+  "lecon": "Le transport actif : contre le gradient"
+ },
+ {
+  "id": "transport-actif-secondaire",
+  "mot": "Transport actif secondaire",
+  "mots": [
+   "transport actif secondaire",
+   "cotransporteurs",
+   "Symport",
+   "Antiport"
+  ],
+  "def": "Transport d'un soluté contre son gradient qui utilise, au lieu de l'ATP, l'énergie de l'entrée du Na⁺ dans le sens de son gradient (créé par la pompe Na⁺/K⁺).",
+  "place": "En symport, les deux solutés vont dans le même sens (SGLT1 fait entrer 2 Na⁺ avec 1 glucose dans l'entérocyte) ; en antiport, en sens opposés (l'échangeur Na⁺/Ca²⁺ du muscle cardiaque fait entrer 3 Na⁺ et sortir 1 Ca²⁺).",
+  "piege": "Il ne consomme pas d'ATP directement, mais en dépend indirectement, via la pompe.",
+  "voir": [
+   "pompe-na-k",
+   "diffusion-facilitee",
+   "gradient-electrochimique"
+  ],
+  "ch": "bc2",
+  "lecon": "Le transport actif : contre le gradient"
+ },
+ {
+  "id": "transporteurs-abc",
+  "mot": "Transporteurs ABC",
+  "mots": [
+   "ABC",
+   "glycoprotéine P"
+  ],
+  "def": "Plus grande famille de pompes à ATP (ATP-binding cassette) ; elles transportent de nombreuses molécules à travers les membranes.",
+  "place": "La glycoprotéine P (gène MDR1), fabriquée en excès par certaines tumeurs, expulse de nombreux anticancéreux hydrophobes : c'est la résistance multiple à la chimiothérapie. CFTR, la protéine de la mucoviscidose, est de la même famille, mais c'est un canal à chlorure. ABCD1, dans la membrane du peroxysome, fait entrer les acides gras à très longue chaîne.",
+  "voir": [
+   "pompe-na-k",
+   "mucoviscidose",
+   "adrenoleucodystrophie"
+  ],
+  "ch": "bc2",
+  "lecon": "Le transport actif : contre le gradient"
+ },
+ {
+  "id": "osmose",
+  "mot": "Osmose",
+  "mots": [
+   "osmose"
+  ],
+  "def": "Passage de l'eau à travers une membrane, du compartiment le moins concentré en solutés vers le plus concentré.",
+  "place": "L'eau suit les solutés qui ne traversent pas la membrane. C'est ce qui règle le volume des cellules selon la tonicité du milieu, et ce qui impose des solutions isotoniques pour les perfusions.",
+  "voir": [
+   "osmolarite",
+   "tonicite",
+   "isotonique"
+  ],
+  "ch": "bc2",
+  "lecon": "L'osmose"
+ },
+ {
+  "id": "osmolarite",
+  "mot": "Osmolarité",
+  "mots": [
+   "osmolarité"
+  ],
+  "def": "Concentration totale des particules dissoutes, en osmoles par litre ; celle du plasma est d'environ 290 mOsm/L.",
+  "place": "Elle compte les particules : une mole de glucose donne une osmole, une mole de NaCl, dissociée en Na⁺ et Cl⁻, environ deux. Elle compte tous les solutés, y compris ceux qui traversent la membrane, contrairement à la tonicité.",
+  "voir": [
+   "tonicite",
+   "osmose",
+   "isotonique"
+  ],
+  "ch": "bc2",
+  "lecon": "L'osmose"
+ },
+ {
+  "id": "tonicite",
+  "mot": "Tonicité",
+  "mots": [
+   "tonicité",
+   "hypotonique",
+   "hypertonique"
+  ],
+  "def": "Effet d'une solution sur le volume d'une cellule ; elle ne compte que les solutés qui ne traversent pas la membrane, les seuls à retenir l'eau de leur côté.",
+  "place": "En milieu hypotonique (eau pure), l'eau entre, l'hématie gonfle puis éclate : c'est l'hémolyse. En milieu hypertonique, l'eau sort et l'hématie se ratatine (aspect crénelé).",
+  "piege": "Une solution d'urée à 290 mOsm/L est iso-osmotique au plasma mais hypotonique : l'urée entre dans l'hématie, l'eau la suit, l'hématie éclate.",
+  "voir": [
+   "osmolarite",
+   "isotonique",
+   "osmose"
+  ],
+  "ch": "bc2",
+  "lecon": "L'osmose"
+ },
+ {
+  "id": "isotonique",
+  "mot": "Isotonique",
+  "mots": [
+   "isotonique",
+   "isotoniques"
+  ],
+  "def": "Se dit d'une solution qui ne change pas le volume des cellules : les solutés qui ne traversent pas la membrane y ont la même concentration que dans la cellule. Le sérum physiologique (NaCl à 9 g/L) est isotonique au plasma.",
+  "place": "On l'utilise pour les perfusions. Le fractionnement cellulaire broie aussi les cellules dans un milieu isotonique (souvent du saccharose) pour que les organites ne gonflent pas.",
+  "piege": "Iso-osmotique ne veut pas dire isotonique : un soluté qui traverse la membrane (urée) ne retient pas l'eau.",
+  "voir": [
+   "tonicite",
+   "osmolarite",
+   "fractionnement-cellulaire"
+  ],
+  "ch": "bc2",
+  "lecon": "L'osmose"
+ },
+ {
+  "id": "systeme-endomembranaire",
+  "mot": "Système endomembranaire",
+  "mots": [
+   "système endomembranaire",
+   "Système endomembranaire"
+  ],
+  "def": "Ensemble de compartiments reliés par des vésicules : enveloppe nucléaire, réticulum endoplasmique, appareil de Golgi, endosomes, lysosomes et vésicules qui circulent entre eux.",
+  "place": "Il est parcouru dans deux sens : la voie de sécrétion (RE → Golgi → membrane, extérieur ou lysosomes) et la voie d'endocytose (membrane → endosomes → lysosomes). Leur lumière équivaut à l'extérieur de la cellule.",
+  "piege": "Mitochondries et peroxysomes n'en font pas partie.",
+  "voir": [
+   "re-rugueux",
+   "appareil-de-golgi",
+   "lysosome"
+  ],
+  "ch": "bc3",
+  "lecon": "Vue d'ensemble : deux voies opposées"
+ },
+ {
+  "id": "experience-de-palade",
+  "mot": "Expérience de Palade",
+  "mots": [
+   "Expérience de Palade",
+   "Palade"
+  ],
+  "def": "Expérience d'impulsion-chasse (années 1960, prix Nobel 1974) sur des cellules du pancréas exocrine : une brève impulsion d'acide aminé radioactif, puis un acide aminé normal ; l'autoradiographie au microscope électronique suit les protéines marquées.",
+  "place": "La vague de protéines marquées avance dans un ordre fixe : RE rugueux, Golgi, grains de sécrétion, puis extérieur. Elle a établi le trajet de la voie de sécrétion.",
+  "voir": [
+   "autoradiographie",
+   "re-rugueux",
+   "exocytose-regulee"
+  ],
+  "ch": "bc3",
+  "lecon": "Vue d'ensemble : deux voies opposées"
+ },
+ {
+  "id": "re-rugueux",
+  "mot": "Réticulum endoplasmique rugueux (RER)",
+  "mots": [
+   "RE rugueux",
+   "RER"
+  ],
+  "def": "Sacs aplatis couverts de ribosomes sur leur face cytosolique, en continuité avec l'enveloppe nucléaire ; il synthétise les protéines sécrétées, insérées dans les membranes ou envoyées aux lysosomes.",
+  "place": "La protéine y entre pendant sa traduction grâce à son peptide signal ; dans la lumière, elle est N-glycosylée, repliée par des chaperons et contrôlée. Très développé dans les cellules sécrétrices (plasmocyte, pancréas exocrine), d'où leur basophilie.",
+  "voir": [
+   "peptide-signal",
+   "n-glycosylation",
+   "controle-qualite"
+  ],
+  "ch": "bc3",
+  "lecon": "Le réticulum endoplasmique rugueux et lisse"
+ },
+ {
+  "id": "re-lisse",
+  "mot": "Réticulum endoplasmique lisse (REL)",
+  "mots": [
+   "RE lisse",
+   "REL",
+   "réticulum sarcoplasmique"
+  ],
+  "def": "Réseau de tubules sans ribosomes, en continuité avec le RE rugueux ; il synthétise les lipides membranaires, détoxifie et stocke le calcium.",
+  "place": "Très développé dans les cellules qui fabriquent des hormones stéroïdes (corticosurrénale, cellules de Leydig) et dans l'hépatocyte (cytochromes P450). Dans le muscle, il s'appelle réticulum sarcoplasmique : la libération de son Ca²⁺ déclenche la contraction.",
+  "piege": "Le RE lisse ne porte pas de ribosomes : c'est ce qui le distingue du RE rugueux.",
+  "voir": [
+   "re-rugueux",
+   "cytochromes-p450"
+  ],
+  "ch": "bc3",
+  "lecon": "Le réticulum endoplasmique rugueux et lisse"
+ },
+ {
+  "id": "peptide-signal",
+  "mot": "Peptide signal",
+  "mots": [
+   "peptide signal"
+  ],
+  "def": "Courte séquence (souvent 15 à 30 acides aminés), en général à l'extrémité N-terminale, organisée autour d'un cœur hydrophobe : c'est l'« adresse » du RE.",
+  "place": "Reconnu par la SRP dès sa sortie du ribosome, il fait arrimer le ribosome au translocon ; la chaîne entre dans la lumière pendant sa traduction, puis la signal peptidase coupe le peptide signal. C'est l'« hypothèse du signal » de Blobel (prix Nobel 1999).",
+  "piege": "Ce n'est pas le ribosome qui choisit sa destination : ribosomes libres et ribosomes du RE sont identiques ; c'est la protéine, par son peptide signal.",
+  "voir": [
+   "srp",
+   "translocon",
+   "re-rugueux"
+  ],
+  "ch": "bc3",
+  "lecon": "Le réticulum endoplasmique rugueux et lisse"
+ },
+ {
+  "id": "srp",
+  "mot": "SRP (particule de reconnaissance du signal)",
+  "mots": [
+   "SRP"
+  ],
+  "def": "Complexe d'ARN et de protéines qui reconnaît le peptide signal dès sa sortie du ribosome, freine la traduction et conduit le complexe ribosome-ARNm vers son récepteur dans la membrane du RE.",
+  "place": "Elle confie le ribosome au translocon, puis est libérée pour resservir ; la traduction reprend et la chaîne passe dans la lumière du RE.",
+  "voir": [
+   "peptide-signal",
+   "translocon"
+  ],
+  "ch": "bc3",
+  "lecon": "Le réticulum endoplasmique rugueux et lisse"
+ },
+ {
+  "id": "translocon",
+  "mot": "Translocon",
+  "mots": [
+   "translocon"
+  ],
+  "def": "Canal de la membrane du RE par lequel la chaîne protéique passe dans la lumière au fur et à mesure de sa fabrication.",
+  "place": "Pour une protéine transmembranaire, un segment hydrophobe interne (séquence d'arrêt de transfert) bloque le passage et sort latéralement du translocon dans la bicouche, où il devient une hélice transmembranaire.",
+  "voir": [
+   "srp",
+   "peptide-signal",
+   "proteine-transmembranaire"
+  ],
+  "ch": "bc3",
+  "lecon": "Le réticulum endoplasmique rugueux et lisse"
+ },
+ {
+  "id": "n-glycosylation",
+  "mot": "N-glycosylation",
+  "mots": [
+   "N-glycosylée",
+   "N-glycanes"
+  ],
+  "def": "Ajout, dans la lumière du RE, d'un oligosaccharide préfabriqué de 14 sucres sur l'azote d'une asparagine (séquence Asn-X-Ser ou Asn-X-Thr, X différent de la proline).",
+  "place": "Le bloc est assemblé sur le dolichol phosphate puis transféré en bloc par l'oligosaccharyltransférase ; il est raccourci dans le RE et remanié dans le Golgi. Ses glucoses servent au contrôle qualité (calnexine) ; ses mannoses peuvent recevoir l'étiquette mannose-6-phosphate.",
+  "piege": "La O-glycosylation est différente : sucres ajoutés un par un, sur l'oxygène d'une sérine ou d'une thréonine, essentiellement dans le Golgi.",
+  "voir": [
+   "re-rugueux",
+   "controle-qualite",
+   "mannose-6-phosphate"
+  ],
+  "ch": "bc3",
+  "lecon": "Le réticulum endoplasmique rugueux et lisse"
+ },
+ {
+  "id": "controle-qualite",
+  "mot": "Contrôle qualité du RE",
+  "mots": [
+   "contrôle qualité"
+  ],
+  "def": "Ensemble des mécanismes du RE qui retiennent les protéines tant qu'elles ne sont pas bien repliées et détruisent celles qui n'y arrivent pas.",
+  "place": "Chaperons (BiP), calnexine et calréticuline (glycoprotéines portant encore un glucose), PDI (ponts disulfures) aident le repliement. Une protéine qui échoue est renvoyée vers le cytosol, marquée par l'ubiquitine et détruite par le protéasome. Il explique la mucoviscidose ΔF508 et certaines hypercholestérolémies familiales.",
+  "voir": [
+   "re-rugueux",
+   "mucoviscidose",
+   "recepteur-des-ldl"
+  ],
+  "ch": "bc3",
+  "lecon": "Le réticulum endoplasmique rugueux et lisse"
+ },
+ {
+  "id": "mucoviscidose",
+  "mot": "Mucoviscidose",
+  "mots": [
+   "mucoviscidose",
+   "CFTR"
+  ],
+  "def": "Maladie génétique due à des mutations du gène CFTR, qui code un canal à chlorure de la famille ABC ; la plus fréquente, ΔF508, perte d'une phénylalanine, donne un canal mal replié.",
+  "place": "Le contrôle qualité retient ce canal dans le RE et le fait dégrader ; il n'atteint presque jamais la membrane, alors qu'il garderait une partie de son activité. Les sécrétions des bronches et du pancréas s'épaississent. Des « correcteurs » (élexacaftor, tézacaftor) l'aident à se replier et à quitter le RE.",
+  "voir": [
+   "controle-qualite",
+   "transporteurs-abc"
+  ],
+  "ch": "bc3",
+  "lecon": "Le réticulum endoplasmique rugueux et lisse"
+ },
+ {
+  "id": "cytochromes-p450",
+  "mot": "Cytochromes P450",
+  "mots": [
+   "cytochromes P450"
+  ],
+  "def": "Enzymes du RE lisse de l'hépatocyte qui rendent médicaments et toxiques plus solubles, pour faciliter leur élimination.",
+  "place": "Un inducteur pris au long cours (rifampicine, certains antiépileptiques) fait fabriquer davantage de RE lisse et de P450 : c'est l'induction enzymatique. Les autres médicaments sont alors dégradés plus vite (une pilule contraceptive peut perdre son efficacité).",
+  "voir": [
+   "re-lisse"
+  ],
+  "ch": "bc3",
+  "lecon": "Le réticulum endoplasmique rugueux et lisse"
+ },
+ {
+  "id": "appareil-de-golgi",
+  "mot": "Appareil de Golgi",
+  "mots": [
+   "appareil de Golgi",
+   "Golgi",
+   "dictyosome"
+  ],
+  "def": "Empilement polarisé de saccules aplatis (dictyosome), souvent près du noyau, qui reçoit les protéines du RE, les modifie dans un ordre précis, puis les trie et les expédie.",
+  "place": "La face cis, tournée vers le RE, reçoit les vésicules COPII ; la face trans, prolongée par le réseau trans-golgien, expédie vers la membrane, l'extérieur ou les lysosomes. Il remanie les N-glycanes, fait la O-glycosylation et fabrique les chaînes de sucres des protéoglycanes.",
+  "voir": [
+   "reseau-trans-golgien",
+   "copii",
+   "n-glycosylation"
+  ],
+  "ch": "bc3",
+  "lecon": "L'appareil de Golgi : modifier, trier, expédier"
+ },
+ {
+  "id": "reseau-trans-golgien",
+  "mot": "Réseau trans-golgien (TGN)",
+  "mots": [
+   "réseau trans-golgien",
+   "TGN"
+  ],
+  "def": "Réseau qui prolonge la face trans du Golgi ; il trie les protéines et les expédie vers la membrane plasmique, les grains de sécrétion ou les endosomes puis les lysosomes.",
+  "place": "Les récepteurs du mannose-6-phosphate y concentrent les hydrolases lysosomales dans des vésicules à clathrine. Des précurseurs y sont aussi coupés, comme la proinsuline, qui donne insuline et peptide C en quantités égales.",
+  "voir": [
+   "appareil-de-golgi",
+   "mannose-6-phosphate",
+   "exocytose-regulee"
+  ],
+  "ch": "bc3",
+  "lecon": "L'appareil de Golgi : modifier, trier, expédier"
+ },
+ {
+  "id": "mannose-6-phosphate",
+  "mot": "Mannose-6-phosphate (M6P)",
+  "mots": [
+   "mannose-6-phosphate",
+   "M6P"
+  ],
+  "def": "Étiquette posée dans le Golgi cis sur les N-glycanes des hydrolases lysosomales : un phosphate greffé sur le carbone 6 de mannoses, qui les adresse aux lysosomes.",
+  "place": "Dans le TGN, des récepteurs du M6P concentrent ces enzymes dans des vésicules à clathrine ; le pH plus acide de l'endosome les détache, et les récepteurs retournent au Golgi. Sans étiquette, les hydrolases partent par défaut vers l'extérieur (maladie des inclusions cellulaires).",
+  "voir": [
+   "maladie-des-inclusions",
+   "reseau-trans-golgien",
+   "lysosome"
+  ],
+  "ch": "bc3",
+  "lecon": "L'appareil de Golgi : modifier, trier, expédier"
+ },
+ {
+  "id": "maladie-des-inclusions",
+  "mot": "Maladie des inclusions cellulaires",
+  "mots": [
+   "maladie des inclusions cellulaires",
+   "mucolipidose de type II"
+  ],
+  "def": "Maladie héréditaire rare (mucolipidose de type II) où l'enzyme qui pose l'étiquette mannose-6-phosphate est absente.",
+  "place": "Les hydrolases, fabriquées normalement mais sans étiquette, partent vers la sécrétion et se retrouvent en excès dans le sang ; les lysosomes en manquent et se remplissent de déchets non digérés, les « inclusions ». Une seule étiquette manquante prive la cellule de dizaines d'enzymes.",
+  "voir": [
+   "mannose-6-phosphate",
+   "maladie-lysosomale"
+  ],
+  "ch": "bc3",
+  "lecon": "L'appareil de Golgi : modifier, trier, expédier"
+ },
+ {
+  "id": "copii",
+  "mot": "COPII",
+  "mots": [
+   "COPII"
+  ],
+  "def": "Manteau des vésicules qui vont du RE au Golgi (trajet aller) ; il exporte les protéines bien repliées.",
+  "place": "Comme tout manteau, il courbe la membrane, sélectionne la cargaison et se détache peu après le bourgeonnement.",
+  "piege": "Les numéros sont trompeurs : COPII part du RE vers le Golgi, COPI revient vers le RE.",
+  "voir": [
+   "copi",
+   "clathrine",
+   "appareil-de-golgi"
+  ],
+  "ch": "bc3",
+  "lecon": "Les vésicules, leurs manteaux et l'exocytose"
+ },
+ {
+  "id": "copi",
+  "mot": "COPI",
+  "mots": [
+   "COPI"
+  ],
+  "def": "Manteau des vésicules qui reviennent du Golgi vers le RE, ou circulent entre saccules du Golgi ; il récupère les protéines du RE parties par erreur.",
+  "place": "Les protéines résidentes du RE (BiP, PDI) portent le signal KDEL à leur extrémité C-terminale : un récepteur du KDEL les capture dans le Golgi et les renvoie au RE par des vésicules COPI.",
+  "voir": [
+   "copii",
+   "appareil-de-golgi"
+  ],
+  "ch": "bc3",
+  "lecon": "Les vésicules, leurs manteaux et l'exocytose"
+ },
+ {
+  "id": "clathrine",
+  "mot": "Clathrine",
+  "mots": [
+   "clathrine"
+  ],
+  "def": "Protéine de manteau qui forme un panier de triskèles autour des vésicules allant de la membrane plasmique aux endosomes (endocytose) ou du TGN aux endosomes.",
+  "place": "La dynamine étrangle le col de la vésicule. Dans l'endocytose par récepteurs, les complexes ligand-récepteur se regroupent dans des puits recouverts de clathrine.",
+  "piege": "La clathrine n'intervient pas entre le RE et le Golgi (c'est COPII et COPI).",
+  "voir": [
+   "endocytose-par-recepteurs",
+   "copii",
+   "mannose-6-phosphate"
+  ],
+  "ch": "bc3",
+  "lecon": "Les vésicules, leurs manteaux et l'exocytose"
+ },
+ {
+  "id": "snare",
+  "mot": "SNARE",
+  "mots": [
+   "SNARE",
+   "v-SNARE",
+   "t-SNARE"
+  ],
+  "def": "Protéines qui font fusionner une vésicule avec sa membrane cible : une v-SNARE de la vésicule s'enroule avec des t-SNARE de la membrane cible, ce qui rapproche les deux bicouches jusqu'à leur fusion.",
+  "place": "Les petites protéines G Rab aident la vésicule à reconnaître la bonne cible. Les toxines botuliques coupent les SNARE des terminaisons nerveuses motrices.",
+  "voir": [
+   "toxine-botulique",
+   "exocytose-regulee"
+  ],
+  "ch": "bc3",
+  "lecon": "Les vésicules, leurs manteaux et l'exocytose"
+ },
+ {
+  "id": "toxine-botulique",
+  "mot": "Toxine botulique",
+  "mots": [
+   "toxine botulique",
+   "neurotoxines botuliques",
+   "Botulisme"
+  ],
+  "def": "Neurotoxine qui est une enzyme coupant les SNARE des terminaisons nerveuses motrices : les vésicules d'acétylcholine ne fusionnent plus et le muscle ne reçoit plus d'ordre.",
+  "place": "Le botulisme provoque une paralysie flasque. Injectée à très faible dose dans un muscle, la même toxine traite des contractures (et, en esthétique, les rides).",
+  "voir": [
+   "snare",
+   "recepteur-nicotinique"
+  ],
+  "ch": "bc3",
+  "lecon": "Les vésicules, leurs manteaux et l'exocytose"
+ },
+ {
+  "id": "exocytose-regulee",
+  "mot": "Exocytose régulée",
+  "mots": [
+   "Exocytose régulée",
+   "grains de sécrétion",
+   "Exocytose constitutive"
+  ],
+  "def": "Exocytose des cellules spécialisées : les produits sont stockés dans des grains de sécrétion et libérés sur signal, le plus souvent une hausse du Ca²⁺ cytosolique.",
+  "place": "Exemples : l'insuline des cellules β après un repas, les neurotransmetteurs, les enzymes du pancréas exocrine, l'histamine des mastocytes. L'exocytose constitutive, elle, est continue, sans signal, dans toutes les cellules (renouvellement de la membrane, albumine, anticorps des plasmocytes) : c'est la voie par défaut.",
+  "voir": [
+   "snare",
+   "reseau-trans-golgien",
+   "experience-de-palade"
+  ],
+  "ch": "bc3",
+  "lecon": "Les vésicules, leurs manteaux et l'exocytose"
+ },
+ {
+  "id": "phagocytose",
+  "mot": "Phagocytose",
+  "mots": [
+   "phagocytose",
+   "Phagocytose"
+  ],
+  "def": "Forme d'endocytose qui engloutit de grosses particules (bactéries, débris, cellules mortes) grâce à des pseudopodes ; le phagosome formé fusionne ensuite avec un lysosome.",
+  "place": "Elle est le fait de cellules spécialisées, macrophages et polynucléaires neutrophiles. La pinocytose, elle, fait entrer du liquide extracellulaire sans sélection ; l'endocytose par récepteurs est sélective.",
+  "voir": [
+   "endocytose-par-recepteurs",
+   "lysosome",
+   "apoptose"
+  ],
+  "ch": "bc3",
+  "lecon": "L'endocytose et les lysosomes"
+ },
+ {
+  "id": "endocytose-par-recepteurs",
+  "mot": "Endocytose par récepteurs",
+  "mots": [
+   "endocytose par récepteurs"
+  ],
+  "def": "Endocytose sélective : le ligand se fixe à son récepteur, les complexes se regroupent dans des puits recouverts de clathrine qui deviennent des vésicules et fusionnent avec un endosome précoce.",
+  "place": "Le pH d'environ 6 de l'endosome sépare le ligand du récepteur : le récepteur est recyclé vers la membrane, le ligand continue vers les endosomes tardifs puis les lysosomes. Exemple type : l'entrée des LDL.",
+  "voir": [
+   "clathrine",
+   "recepteur-des-ldl",
+   "lysosome"
+  ],
+  "ch": "bc3",
+  "lecon": "L'endocytose et les lysosomes"
+ },
+ {
+  "id": "recepteur-des-ldl",
+  "mot": "Récepteur des LDL",
+  "mots": [
+   "récepteur des LDL",
+   "récepteurs des LDL",
+   "récepteur aux LDL",
+   "récepteurs aux LDL"
+  ],
+  "def": "Récepteur de la membrane qui reconnaît les LDL grâce à leur apolipoprotéine B-100 et les fait entrer par endocytose par récepteurs ; il fait des centaines d'allers-retours.",
+  "place": "Dans le lysosome, le cholestérol des LDL est libéré pour la cellule, qui freine alors sa propre synthèse. Son déficit (transmission autosomique dominante, travaux de Brown et Goldstein, Nobel 1985) laisse les LDL dans le sang : athérosclérose et infarctus précoce. Les statines poussent les hépatocytes à fabriquer plus de récepteurs.",
+  "piege": "Les statines sont efficaces chez les hétérozygotes, qui gardent un allèle normal, beaucoup moins chez les homozygotes sans récepteur fonctionnel.",
+  "voir": [
+   "endocytose-par-recepteurs",
+   "controle-qualite",
+   "lysosome"
+  ],
+  "ch": "bc3",
+  "lecon": "L'endocytose et les lysosomes"
+ },
+ {
+  "id": "lysosome",
+  "mot": "Lysosome",
+  "mots": [
+   "lysosome",
+   "lysosomes",
+   "hydrolases acides"
+  ],
+  "def": "Vésicule à une membrane, à pH acide (environ 4,5 à 5), où une soixantaine d'hydrolases acides assurent la digestion intracellulaire.",
+  "place": "Une pompe à protons (ATPase de type V) maintient l'acidité ; sa membrane, très glycosylée, est protégée de la digestion. Il reçoit la matière par endocytose, phagocytose et autophagie (la cellule entoure ses organites usés d'une double membrane, l'autophagosome, qui fusionne avec un lysosome) ; les produits repartent vers le cytosol par des transporteurs. Découvert par de Duve (1955) ; enzyme marqueur : phosphatase acide.",
+  "piege": "Ne pas le confondre avec le peroxysome, autre vésicule à une membrane : le lysosome digère (hydrolases acides), le peroxysome oxyde (oxydases, catalase).",
+  "voir": [
+   "maladie-lysosomale",
+   "endocytose-par-recepteurs",
+   "peroxysome"
+  ],
+  "ch": "bc3",
+  "lecon": "L'endocytose et les lysosomes"
+ },
+ {
+  "id": "maladie-lysosomale",
+  "mot": "Maladie lysosomale",
+  "mots": [
+   "maladie lysosomale",
+   "maladie de surcharge"
+  ],
+  "def": "Maladie due au déficit d'une enzyme lysosomale ou de son adressage : le substrat non dégradé s'accumule dans les lysosomes, qui gonflent et perturbent la cellule.",
+  "place": "On en connaît environ 70, transmises pour la plupart sur le mode autosomique récessif. Exemples : la maladie de Gaucher, la maladie des inclusions cellulaires.",
+  "voir": [
+   "maladie-de-gaucher",
+   "maladie-des-inclusions",
+   "lysosome"
+  ],
+  "ch": "bc3",
+  "lecon": "L'endocytose et les lysosomes"
+ },
+ {
+  "id": "maladie-de-gaucher",
+  "mot": "Maladie de Gaucher",
+  "mots": [
+   "maladie de Gaucher",
+   "cellules de Gaucher"
+  ],
+  "def": "Maladie lysosomale par déficit en glucocérébrosidase : le glucocérébroside s'accumule surtout dans les macrophages, qui deviennent de grosses « cellules de Gaucher ».",
+  "place": "Rate, foie et moelle osseuse sont envahis : grosse rate, gros foie, anémie, baisse des plaquettes, atteinte osseuse. C'est l'une des premières maladies traitées par enzymothérapie substitutive : une enzyme dont les sucres ont été modifiés pour être captée par les macrophages.",
+  "voir": [
+   "maladie-lysosomale",
+   "lysosome"
+  ],
+  "ch": "bc3",
+  "lecon": "L'endocytose et les lysosomes"
+ },
+ {
+  "id": "cytosquelette",
+  "mot": "Cytosquelette",
+  "mots": [
+   "cytosquelette",
+   "Cytosquelette"
+  ],
+  "def": "Réseau de filaments protéiques qui donne sa forme à la cellule, la fait bouger et sert au transport intracellulaire ; il comprend trois familles : microfilaments d'actine (≈ 7 nm), filaments intermédiaires (≈ 10 nm) et microtubules (≈ 25 nm).",
+  "place": "Actine et microtubules sont des polymères dynamiques et polarisés, rails pour des moteurs ; les filaments intermédiaires sont stables, non polarisés, sans moteur, et assurent la résistance mécanique. Les jonctions le relient d'une cellule à l'autre.",
+  "voir": [
+   "microfilament-actine",
+   "microtubule",
+   "filament-intermediaire"
+  ],
+  "ch": "bc4",
+  "lecon": "Trois familles de filaments ; les microfilaments d'actine"
+ },
+ {
+  "id": "microfilament-actine",
+  "mot": "Microfilament d'actine",
+  "mots": [
+   "microfilaments",
+   "microfilament",
+   "actine"
+  ],
+  "def": "Le plus fin des filaments du cytosquelette (≈ 7 nm) : deux brins d'actine enroulés en hélice (actine F), faits de monomères d'actine G qui fixent l'ATP ; il est polarisé, l'extrémité (+) s'allongeant plus vite que la (−).",
+  "place": "Il forme le cortex sous la membrane, les faisceaux des microvillosités, les fibres de stress, les lamellipodes de la migration et l'anneau contractile de la cytocinèse ; les myosines s'y déplacent. À l'état stationnaire, ajouts en (+) et départs en (−) s'équilibrent (tapis roulant). La phalloïdine le stabilise, les cytochalasines bloquent son allongement.",
+  "voir": [
+   "myosine",
+   "microvillosites",
+   "cytocinese"
+  ],
+  "ch": "bc4",
+  "lecon": "Trois familles de filaments ; les microfilaments d'actine"
+ },
+ {
+  "id": "myosine",
+  "mot": "Myosine",
+  "mots": [
+   "myosine",
+   "myosines"
+  ],
+  "def": "Protéine motrice dont la tête se fixe à l'actine et hydrolyse l'ATP pour avancer le long du filament, presque toujours vers l'extrémité (+).",
+  "place": "La myosine II forme les filaments épais du sarcomère, qui font glisser les filaments d'actine lors de la contraction, et l'anneau contractile de la cytocinèse ; la myosine V transporte des vésicules sur de courtes distances. Une mutation de la myosine cardiaque cause souvent la cardiomyopathie hypertrophique.",
+  "piege": "Pendant la contraction, le sarcomère raccourcit mais ni l'actine ni la myosine : elles glissent les unes sur les autres.",
+  "voir": [
+   "microfilament-actine",
+   "cytocinese",
+   "kinesine"
+  ],
+  "ch": "bc4",
+  "lecon": "Trois familles de filaments ; les microfilaments d'actine"
+ },
+ {
+  "id": "microvillosites",
+  "mot": "Microvillosités",
+  "mots": [
+   "microvillosités",
+   "bordure en brosse"
+  ],
+  "def": "Fines expansions de la membrane, chacune tenue par un faisceau rigide de 20 à 30 filaments d'actine parallèles, extrémité (+) au sommet, reliés par la villine et la fimbrine.",
+  "place": "Sur les entérocytes de l'intestin grêle, elles forment la bordure en brosse et multiplient la surface d'absorption par 20 environ : une réponse à la contrainte du rapport surface/volume.",
+  "piege": "Microvillosités : de l'actine ; cils : des microtubules.",
+  "voir": [
+   "microfilament-actine",
+   "rapport-surface-volume",
+   "axoneme"
+  ],
+  "ch": "bc4",
+  "lecon": "Trois familles de filaments ; les microfilaments d'actine"
+ },
+ {
+  "id": "cytocinese",
+  "mot": "Cytocinèse",
+  "mots": [
+   "cytocinèse",
+   "Anneau contractile"
+  ],
+  "def": "Dernière étape de la division : un anneau contractile d'actine et de myosine II se forme sous la membrane à l'équateur et se resserre comme un cordon de bourse, séparant les deux cellules filles.",
+  "place": "Les cytochalasines, qui bloquent l'allongement de l'actine, la font échouer.",
+  "voir": [
+   "microfilament-actine",
+   "myosine",
+   "fuseau-mitotique"
+  ],
+  "ch": "bc4",
+  "lecon": "Trois familles de filaments ; les microfilaments d'actine"
+ },
+ {
+  "id": "microtubule",
+  "mot": "Microtubule",
+  "mots": [
+   "microtubules",
+   "microtubule",
+   "tubuline"
+  ],
+  "def": "Tube creux d'environ 25 nm formé de 13 protofilaments d'hétérodimères de tubulines α et β liées au GTP ; il est polarisé, tubuline β à l'extrémité (+), qui s'allonge vite.",
+  "place": "Ses extrémités (−) sont ancrées au centrosome, ses (+) rayonnent vers la périphérie ; il est soumis à l'instabilité dynamique. Il sert de rail aux kinésines et aux dynéines, forme le fuseau mitotique et l'axonème des cils, place les organites. Des MAP, comme la protéine tau des axones, le stabilisent ; dans la maladie d'Alzheimer, tau anormalement phosphorylée s'en détache et s'agrège.",
+  "voir": [
+   "instabilite-dynamique",
+   "centrosome",
+   "kinesine"
+  ],
+  "ch": "bc4",
+  "lecon": "Les microtubules : structure, dynamique et transport"
+ },
+ {
+  "id": "centrosome",
+  "mot": "Centrosome",
+  "mots": [
+   "centrosome",
+   "Centrioles",
+   "centriole",
+   "Centriole"
+  ],
+  "def": "Centre organisateur des microtubules, près du noyau : deux centrioles à angle droit (chacun un cylindre de 9 triplets de microtubules) entourés de matériel péricentriolaire riche en tubuline γ, qui amorce les microtubules.",
+  "place": "Les extrémités (−) des microtubules y sont ancrées. Dupliqué au début de la mitose, il forme les deux pôles du fuseau. Le corps basal des cils a la même structure qu'un centriole.",
+  "piege": "Centriole et corps basal : 9 triplets ; axonème : 9 doublets + 2.",
+  "voir": [
+   "microtubule",
+   "fuseau-mitotique",
+   "axoneme"
+  ],
+  "ch": "bc4",
+  "lecon": "Les microtubules : structure, dynamique et transport"
+ },
+ {
+  "id": "instabilite-dynamique",
+  "mot": "Instabilité dynamique",
+  "mots": [
+   "instabilité dynamique",
+   "catastrophe"
+  ],
+  "def": "Alternance, pour chaque microtubule, de phases de croissance lente et de raccourcissement rapide (catastrophe).",
+  "place": "Tant que l'extrémité (+) porte une coiffe de tubuline-GTP, le microtubule s'allonge ; quand l'hydrolyse du GTP en GDP la rattrape, les protofilaments s'écartent et il se raccourcit très vite, puis peut repartir (sauvetage). Les microtubules explorent ainsi le cytoplasme et se stabilisent sur une cible, comme un chromosome en mitose.",
+  "voir": [
+   "microtubule",
+   "fuseau-mitotique"
+  ],
+  "ch": "bc4",
+  "lecon": "Les microtubules : structure, dynamique et transport"
+ },
+ {
+  "id": "kinesine",
+  "mot": "Kinésine",
+  "mots": [
+   "kinésines",
+   "Kinésines"
+  ],
+  "def": "Protéine motrice qui hydrolyse l'ATP pour transporter vésicules et organites le long des microtubules, le plus souvent vers l'extrémité (+), donc du centre vers la périphérie.",
+  "place": "Dans l'axone, dont tous les microtubules ont leur (+) vers la terminaison, les kinésines assurent le transport antérograde des protéines vers la synapse.",
+  "voir": [
+   "dyneine",
+   "transport-axonal",
+   "microtubule"
+  ],
+  "ch": "bc4",
+  "lecon": "Les microtubules : structure, dynamique et transport"
+ },
+ {
+  "id": "dyneine",
+  "mot": "Dynéine",
+  "mots": [
+   "dynéines",
+   "dynéine"
+  ],
+  "def": "Protéine motrice qui hydrolyse l'ATP pour se déplacer le long des microtubules vers l'extrémité (−), donc de la périphérie vers le centrosome.",
+  "place": "Elle assure le transport rétrograde dans l'axone, que détournent le virus de la rage et celui de l'herpès. Ses bras, fixés sur les doublets de l'axonème, font battre cils et flagelles.",
+  "voir": [
+   "kinesine",
+   "axoneme",
+   "transport-axonal"
+  ],
+  "ch": "bc4",
+  "lecon": "Les microtubules : structure, dynamique et transport"
+ },
+ {
+  "id": "transport-axonal",
+  "mot": "Transport axonal",
+  "mots": [
+   "transport axonal",
+   "Transport antérograde",
+   "Transport rétrograde",
+   "transport rétrograde"
+  ],
+  "def": "Transport de vésicules et d'organites le long des microtubules de l'axone : antérograde vers la synapse par les kinésines, rétrograde vers le corps cellulaire par les dynéines.",
+  "place": "Il est indispensable car l'axone peut mesurer près d'un mètre. Le virus de la rage remonte les axones par transport rétrograde jusqu'au système nerveux central ; les anticancéreux qui visent les microtubules (vinca-alcaloïdes, taxanes) le perturbent aussi, d'où des neuropathies périphériques.",
+  "voir": [
+   "kinesine",
+   "dyneine",
+   "microtubule"
+  ],
+  "ch": "bc4",
+  "lecon": "Les microtubules : structure, dynamique et transport"
+ },
+ {
+  "id": "axoneme",
+  "mot": "Axonème",
+  "mots": [
+   "axonème",
+   "Axonème"
+  ],
+  "def": "Armature des cils et flagelles mobiles : 9 doublets de microtubules en périphérie et 2 microtubules isolés au centre (« 9 + 2 »), avec des bras de dynéine.",
+  "place": "Les bras de dynéine tirent sur le doublet voisin ; les doublets étant reliés entre eux et fixés à la base, ce glissement devient une courbure : le cil bat. L'axonème part d'un corps basal à 9 triplets ; les cils des voies respiratoires font remonter le mucus, le flagelle propulse le spermatozoïde. Le cil primaire, porté par la plupart des cellules, est immobile et sans paire centrale (« 9 + 0 ») : c'est une antenne sensorielle.",
+  "voir": [
+   "dyneine",
+   "centrosome",
+   "syndrome-de-kartagener"
+  ],
+  "ch": "bc4",
+  "lecon": "Cils et flagelles"
+ },
+ {
+  "id": "syndrome-de-kartagener",
+  "mot": "Syndrome de Kartagener",
+  "mots": [
+   "syndrome de Kartagener"
+  ],
+  "def": "Association d'une maladie génétique des cils, où les bras de dynéine manquent ou fonctionnent mal, et d'une inversion des organes en miroir (situs inversus).",
+  "place": "Les cils ne battent plus : le mucus stagne dans les bronches et les sinus (infections à répétition) et les hommes sont souvent stériles (spermatozoïdes immobiles). Chez environ la moitié des malades atteints de cette maladie des cils, les organes sont inversés, car des cils de l'embryon fixent la gauche et la droite.",
+  "voir": [
+   "axoneme",
+   "dyneine"
+  ],
+  "ch": "bc4",
+  "lecon": "Cils et flagelles"
+ },
+ {
+  "id": "fuseau-mitotique",
+  "mot": "Fuseau mitotique",
+  "mots": [
+   "fuseau mitotique",
+   "fuseau"
+  ],
+  "def": "Ensemble de microtubules partant des deux pôles formés par le centrosome dupliqué ; certains s'accrochent aux chromosomes par leurs kinétochores, d'autres se chevauchent entre les pôles.",
+  "place": "À l'anaphase, les microtubules kinétochoriens raccourcissent et tirent les chromatides sœurs vers les pôles. Il ne fonctionne que si ses microtubules peuvent à la fois s'allonger et se raccourcir : d'où l'effet des poisons du fuseau (colchicine, vinca-alcaloïdes, taxanes), qui bloquent en métaphase.",
+  "voir": [
+   "colchicine",
+   "taxanes",
+   "instabilite-dynamique"
+  ],
+  "ch": "bc4",
+  "lecon": "Le fuseau mitotique et ses poisons"
+ },
+ {
+  "id": "colchicine",
+  "mot": "Colchicine",
+  "mots": [
+   "colchicine",
+   "Vinca-alcaloïdes",
+   "vinca-alcaloïdes"
+  ],
+  "def": "Poison du fuseau, tiré du colchique, qui se fixe à la tubuline libre et empêche la polymérisation des microtubules ; les vinca-alcaloïdes (vincristine, vinblastine) agissent de la même façon.",
+  "place": "La colchicine traite la crise de goutte et la péricardite ; au laboratoire, elle bloque les cellules en métaphase pour établir un caryotype. Les vinca-alcaloïdes sont des chimiothérapies (leucémies, lymphomes).",
+  "piege": "Colchicine et taxol bloquent tous deux la mitose, mais en sens opposés : la colchicine empêche l'assemblage, le taxol le désassemblage.",
+  "voir": [
+   "taxanes",
+   "fuseau-mitotique",
+   "microtubule"
+  ],
+  "ch": "bc4",
+  "lecon": "Le fuseau mitotique et ses poisons"
+ },
+ {
+  "id": "taxanes",
+  "mot": "Taxanes",
+  "mots": [
+   "taxanes",
+   "taxol",
+   "paclitaxel"
+  ],
+  "def": "Poisons du fuseau tirés de l'if (taxol ou paclitaxel, docétaxel) qui stabilisent les microtubules et empêchent leur dépolymérisation, bloquant la mitose.",
+  "place": "Chimiothérapies des cancers du sein, de l'ovaire et du poumon. Comme les vinca-alcaloïdes, ils frappent aussi la moelle osseuse (baisse des globules blancs) et le transport axonal (neuropathies périphériques).",
+  "voir": [
+   "colchicine",
+   "fuseau-mitotique",
+   "transport-axonal"
+  ],
+  "ch": "bc4",
+  "lecon": "Le fuseau mitotique et ses poisons"
+ },
+ {
+  "id": "filament-intermediaire",
+  "mot": "Filament intermédiaire",
+  "mots": [
+   "filaments intermédiaires",
+   "filament intermédiaire"
+  ],
+  "def": "Filament du cytosquelette d'environ 10 nm, fait de protéines fibreuses assemblées en dimères puis en tétramères antiparallèles ; il n'a pas de polarité, pas de moteur, et son assemblage ne consomme ni ATP ni GTP.",
+  "place": "Il résiste à l'étirement ; relié aux desmosomes et aux hémidesmosomes, il répartit les forces dans le tissu. Sa protéine dépend du tissu : kératines (épithéliums), vimentine (cellules mésenchymateuses), desmine (muscle), GFAP (astrocytes), neurofilaments (neurones), lamines (noyau). Une tumeur garde celle de son tissu d'origine, ce qui oriente le diagnostic.",
+  "voir": [
+   "desmosome",
+   "epidermolyse-bulleuse",
+   "immunocytochimie"
+  ],
+  "ch": "bc4",
+  "lecon": "Les filaments intermédiaires et le tableau de synthèse"
+ },
+ {
+  "id": "epidermolyse-bulleuse",
+  "mot": "Épidermolyse bulleuse simple",
+  "mots": [
+   "épidermolyse bulleuse"
+  ],
+  "def": "Maladie génétique due à une mutation des kératines 5 ou 14, propres aux cellules de la couche basale de l'épiderme.",
+  "place": "Les filaments intermédiaires défectueux ne résistent plus aux contraintes : au moindre frottement, les cellules basales se rompent et la peau forme des bulles. Elle montre directement le rôle mécanique de ces filaments.",
+  "voir": [
+   "filament-intermediaire",
+   "pemphigus"
+  ],
+  "ch": "bc4",
+  "lecon": "Les filaments intermédiaires et le tableau de synthèse"
+ },
+ {
+  "id": "jonction-serree",
+  "mot": "Jonction serrée",
+  "mots": [
+   "jonctions serrées"
+  ],
+  "def": "Jonction en ceinture continue au pôle apical des cellules épithéliales, faite de claudines et d'occludine reliées à l'actine, qui soude les membranes voisines.",
+  "place": "Elle bloque la voie paracellulaire (rien ne passe entre les cellules : il faut traverser la cellule par ses transporteurs) et empêche les protéines membranaires de diffuser de la face apicale à la face basolatérale, ce qui maintient la polarité. Très étanches dans les capillaires du cerveau, elles forment la barrière hémato-encéphalique.",
+  "voir": [
+   "jonction-adherente",
+   "desmosome",
+   "jonction-communicante"
+  ],
+  "ch": "bc4",
+  "lecon": "Les jonctions entre cellules voisines : serrées, adhérentes, desmosomes"
+ },
+ {
+  "id": "jonction-adherente",
+  "mot": "Jonction adhérente",
+  "mots": [
+   "jonctions adhérentes",
+   "jonction adhérente",
+   "ceinture d'adhérence"
+  ],
+  "def": "Jonction en ceinture, juste sous les jonctions serrées, où des cadhérines relient deux cellules voisines ; côté cytosol, les caténines les rattachent à un faisceau d'actine.",
+  "place": "Elle assure l'adhérence entre cellules épithéliales. La perte de la E-cadhérine est une étape clé de l'invasion tumorale.",
+  "piege": "Jonctions adhérentes et contacts focaux tiennent l'actine ; desmosomes et hémidesmosomes, les filaments intermédiaires.",
+  "voir": [
+   "cadherine",
+   "desmosome",
+   "jonction-serree"
+  ],
+  "ch": "bc4",
+  "lecon": "Les jonctions entre cellules voisines : serrées, adhérentes, desmosomes"
+ },
+ {
+  "id": "cadherine",
+  "mot": "Cadhérine",
+  "mots": [
+   "cadhérines",
+   "cadhérine",
+   "E-cadhérine"
+  ],
+  "def": "Protéine transmembranaire d'adhérence entre cellules : la cadhérine d'une cellule se lie à la même cadhérine de la cellule voisine, en présence de Ca²⁺ (« calcium-dependent adhesion »).",
+  "place": "Elle forme les jonctions adhérentes (avec l'actine) ; des cadhérines particulières, desmogléines et desmocollines, forment les desmosomes. La E-cadhérine maintient les cellules épithéliales : les cellules de carcinome qui la perdent se détachent et migrent (métastases).",
+  "piege": "Cadhérines : cellule-cellule, et elles exigent du Ca²⁺ ; intégrines : cellule-matrice.",
+  "voir": [
+   "jonction-adherente",
+   "desmosome",
+   "integrine"
+  ],
+  "ch": "bc4",
+  "lecon": "Les jonctions entre cellules voisines : serrées, adhérentes, desmosomes"
+ },
+ {
+  "id": "desmosome",
+  "mot": "Desmosome",
+  "mots": [
+   "desmosomes",
+   "Desmosomes",
+   "desmosome",
+   "Desmosome"
+  ],
+  "def": "Point d'ancrage très solide entre deux cellules, comme un bouton-pression : des desmogléines et desmocollines (cadhérines) sont reliées par une plaque dense (desmoplakine) aux filaments intermédiaires.",
+  "place": "Il abonde là où les contraintes sont fortes : épiderme (kératines) et myocarde (desmine). Dans le pemphigus, des anticorps contre les desmogléines détachent les cellules de l'épiderme les unes des autres.",
+  "voir": [
+   "filament-intermediaire",
+   "hemidesmosome",
+   "pemphigus"
+  ],
+  "ch": "bc4",
+  "lecon": "Les jonctions entre cellules voisines : serrées, adhérentes, desmosomes"
+ },
+ {
+  "id": "integrine",
+  "mot": "Intégrine",
+  "mots": [
+   "intégrines",
+   "intégrine"
+  ],
+  "def": "Protéine transmembranaire qui attache la cellule à la matrice extracellulaire en se liant à des protéines de la matrice, comme la laminine de la lame basale.",
+  "place": "Reliée aux filaments intermédiaires, elle forme les hémidesmosomes ; reliée à l'actine des fibres de stress, les contacts focaux, qui servent à la migration. Les intégrines arrêtent aussi fermement les leucocytes avant leur sortie du sang.",
+  "voir": [
+   "hemidesmosome",
+   "cadherine"
+  ],
+  "ch": "bc4",
+  "lecon": "Hémidesmosomes, contacts focaux et jonctions communicantes"
+ },
+ {
+  "id": "hemidesmosome",
+  "mot": "Hémidesmosome",
+  "mots": [
+   "hémidesmosomes",
+   "Hémidesmosome"
+  ],
+  "def": "Jonction qui attache la cellule épithéliale à la lame basale : des intégrines reliées aux filaments intermédiaires (kératines).",
+  "place": "Dans la pemphigoïde, des anticorps contre des protéines des hémidesmosomes décollent l'épiderme entier du derme (bulles sous l'épiderme, tendues et solides). Les contacts focaux utilisent aussi des intégrines, mais reliées à l'actine.",
+  "piege": "Malgré son nom, l'hémidesmosome n'utilise pas de cadhérines mais des intégrines, et relie la cellule à la matrice, pas à une autre cellule.",
+  "voir": [
+   "integrine",
+   "desmosome",
+   "pemphigus"
+  ],
+  "ch": "bc4",
+  "lecon": "Hémidesmosomes, contacts focaux et jonctions communicantes"
+ },
+ {
+  "id": "pemphigus",
+  "mot": "Pemphigus",
+  "mots": [
+   "pemphigus",
+   "pemphigoïde"
+  ],
+  "def": "Maladie auto-immune où des anticorps visent les desmogléines des desmosomes : les cellules de l'épiderme se détachent les unes des autres, d'où des bulles dans l'épiderme, fragiles, vite rompues en érosions, qui atteignent aussi la bouche.",
+  "place": "Il s'oppose à la pemphigoïde, plus fréquente chez le sujet âgé, où les anticorps visent les hémidesmosomes : l'épiderme entier se décolle du derme, avec des bulles sous l'épiderme, tendues et solides.",
+  "piege": "Pemphigus : bulle dans l'épiderme (desmosomes) ; pemphigoïde : bulle sous l'épiderme (hémidesmosomes).",
+  "voir": [
+   "desmosome",
+   "hemidesmosome"
+  ],
+  "ch": "bc4",
+  "lecon": "Hémidesmosomes, contacts focaux et jonctions communicantes"
+ },
+ {
+  "id": "jonction-communicante",
+  "mot": "Jonction communicante",
+  "mots": [
+   "jonctions communicantes",
+   "connexons",
+   "Connexon",
+   "connexines"
+  ],
+  "def": "Jonction formée de deux connexons alignés (chacun fait de six connexines), qui ouvrent un canal d'environ 1,5 nm reliant directement deux cytoplasmes.",
+  "place": "Passent les ions et les petites molécules jusqu'à environ 1 000 Da (glucose, AMPc), pas les protéines. Elles propagent la dépolarisation dans le myocarde, qui se contracte d'un bloc, et synchronisent l'utérus à l'accouchement ; une mutation de la connexine 26 est la cause la plus fréquente des surdités héréditaires isolées de l'enfant.",
+  "piege": "Les jonctions communicantes ne font pas adhérer les cellules et ne sont reliées à aucun filament.",
+  "voir": [
+   "jonction-serree",
+   "desmosome"
+  ],
+  "ch": "bc4",
+  "lecon": "Hémidesmosomes, contacts focaux et jonctions communicantes"
+ },
+ {
+  "id": "mitochondrie",
+  "mot": "Mitochondrie",
+  "mots": [
+   "mitochondrie",
+   "mitochondries"
+  ],
+  "def": "Organite à deux membranes, de la taille d'une bactérie (0,5 à 1 µm de diamètre), qui produit l'essentiel de l'ATP de la cellule par la respiration cellulaire ; elle possède son propre ADN.",
+  "place": "Membrane externe perméable (porines), espace intermembranaire, membrane interne repliée en crêtes et imperméable aux ions, matrice (cycle de Krebs, ADN mitochondrial, ribosomes). Plus une cellule dépense d'énergie, plus elle en a (25 à 35 % du volume d'une cellule cardiaque) ; l'hématie mature n'en a aucune.",
+  "voir": [
+   "cretes-mitochondriales",
+   "chaine-respiratoire",
+   "adn-mitochondrial"
+  ],
+  "ch": "bc5",
+  "lecon": "La structure de la mitochondrie"
+ },
+ {
+  "id": "cretes-mitochondriales",
+  "mot": "Crêtes mitochondriales",
+  "mots": [
+   "crêtes"
+  ],
+  "def": "Replis de la membrane interne de la mitochondrie qui multiplient sa surface ; cette membrane, très riche en protéines (≈ 75 % de sa masse) et en cardiolipine, porte la chaîne respiratoire et l'ATP synthase.",
+  "place": "Plus une cellule a besoin d'ATP, plus ses mitochondries sont riches en crêtes. Dans les cellules qui fabriquent des stéroïdes (corticosurrénale, gonades), elles sont tubulaires.",
+  "piege": "C'est la membrane interne, et non l'externe, qui est imperméable aux ions et porte la chaîne respiratoire ; l'externe, grâce à ses porines, laisse passer les petites molécules.",
+  "voir": [
+   "mitochondrie",
+   "chaine-respiratoire",
+   "espace-intermembranaire"
+  ],
+  "ch": "bc5",
+  "lecon": "La structure de la mitochondrie"
+ },
+ {
+  "id": "espace-intermembranaire",
+  "mot": "Espace intermembranaire",
+  "mots": [
+   "espace intermembranaire"
+  ],
+  "def": "Espace étroit entre les deux membranes de la mitochondrie ; pour les petites molécules, sa composition est proche de celle du cytosol, car la membrane externe est percée de porines.",
+  "place": "Les complexes de la chaîne respiratoire y pompent des protons, créant le gradient qu'utilise l'ATP synthase. Il contient le cytochrome c, qui déclenche l'apoptose s'il s'en échappe.",
+  "voir": [
+   "cretes-mitochondriales",
+   "cytochrome-c",
+   "phosphorylation-oxydative"
+  ],
+  "ch": "bc5",
+  "lecon": "La structure de la mitochondrie"
+ },
+ {
+  "id": "adn-mitochondrial",
+  "mot": "ADN mitochondrial (ADNmt)",
+  "mots": [
+   "ADN mitochondrial",
+   "ADNmt"
+  ],
+  "def": "Génome propre de la mitochondrie : circulaire, double brin, sans histones ni introns, d'environ 16,6 kb, présent en plusieurs copies par mitochondrie ; ses 37 gènes codent 13 protéines de la chaîne respiratoire et de l'ATP synthase, 22 ARN de transfert et 2 ARN ribosomiques.",
+  "place": "Les autres protéines de la mitochondrie, plus d'un millier, sont codées par le noyau, fabriquées dans le cytosol puis importées. Il se transmet par la mère seule.",
+  "piege": "Toutes les protéines de la mitochondrie ne sont pas codées par l'ADNmt : seulement 13.",
+  "voir": [
+   "heredite-maternelle",
+   "heteroplasmie",
+   "theorie-endosymbiotique"
+  ],
+  "ch": "bc5",
+  "lecon": "L'ADN mitochondrial, héritage d'une bactérie"
+ },
+ {
+  "id": "heredite-maternelle",
+  "mot": "Hérédité maternelle",
+  "mots": [
+   "Hérédité maternelle"
+  ],
+  "def": "Transmission de l'ADN mitochondrial par la mère seule : l'ovocyte apporte des centaines de milliers de copies d'ADNmt, tandis que les mitochondries du spermatozoïde sont détruites peu après la fécondation.",
+  "place": "Une mère porteuse d'une mutation de l'ADNmt peut la transmettre à tous ses enfants, filles et garçons, mais seules les filles la transmettent ensuite ; un père porteur ne la transmet à aucun.",
+  "piege": "Une maladie mitochondriale ne se transmet pas toujours par la mère : si le gène en cause est nucléaire, la transmission est mendélienne classique.",
+  "voir": [
+   "adn-mitochondrial",
+   "heteroplasmie"
+  ],
+  "ch": "bc5",
+  "lecon": "L'ADN mitochondrial, héritage d'une bactérie"
+ },
+ {
+  "id": "heteroplasmie",
+  "mot": "Hétéroplasmie",
+  "mots": [
+   "Hétéroplasmie",
+   "effet de seuil",
+   "Effet de seuil"
+  ],
+  "def": "Présence, dans une même cellule, d'un mélange d'ADN mitochondrial normal et muté.",
+  "place": "Les symptômes n'apparaissent qu'au-delà d'une certaine proportion de copies mutées (effet de seuil) : la gravité varie donc beaucoup entre enfants d'une même famille. Les organes les plus gourmands en énergie sont touchés : cerveau, muscles, cœur, rétine, oreille interne.",
+  "voir": [
+   "adn-mitochondrial",
+   "heredite-maternelle",
+   "neuropathie-optique-de-leber"
+  ],
+  "ch": "bc5",
+  "lecon": "L'ADN mitochondrial, héritage d'une bactérie"
+ },
+ {
+  "id": "neuropathie-optique-de-leber",
+  "mot": "Neuropathie optique de Leber",
+  "mots": [
+   "neuropathie optique de Leber"
+  ],
+  "def": "Maladie mitochondriale due à une mutation ponctuelle de l'ADNmt dans un gène d'une sous-unité du complexe I de la chaîne respiratoire : perte brutale de la vision centrale, chez l'adolescent ou l'adulte jeune, plus souvent chez l'homme.",
+  "place": "Les cellules du nerf optique, très consommatrices d'ATP, meurent les premières. Elle se transmet par la mère, mais tous les porteurs ne tombent pas malades. Autre exemple de maladie de l'ADNmt : le syndrome MELAS.",
+  "voir": [
+   "adn-mitochondrial",
+   "heteroplasmie",
+   "chaine-respiratoire"
+  ],
+  "ch": "bc5",
+  "lecon": "L'ADN mitochondrial, héritage d'une bactérie"
+ },
+ {
+  "id": "theorie-endosymbiotique",
+  "mot": "Théorie endosymbiotique",
+  "mots": [
+   "théorie endosymbiotique",
+   "endosymbiose"
+  ],
+  "def": "Théorie selon laquelle la mitochondrie descend d'une bactérie (une α-protéobactérie) englobée par une cellule hôte il y a environ 1,5 à 2 milliards d'années.",
+  "place": "Arguments : double membrane ; membrane interne riche en cardiolipine, comme celle des bactéries ; ADN circulaire sans histones ; ribosomes proches de ceux des bactéries ; division par scission. Au fil de l'évolution, la plupart des gènes de la bactérie sont passés dans le noyau.",
+  "voir": [
+   "mitochondrie",
+   "adn-mitochondrial",
+   "ribosomes-70s-80s"
+  ],
+  "ch": "bc5",
+  "lecon": "L'ADN mitochondrial, héritage d'une bactérie"
+ },
+ {
+  "id": "respiration-cellulaire",
+  "mot": "Respiration cellulaire",
+  "mots": [
+   "Respiration cellulaire"
+  ],
+  "def": "Oxydation complète des nutriments, par exemple du glucose (C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + énergie), dont l'énergie est récupérée sous forme d'ATP.",
+  "place": "Elle enchaîne la glycolyse (cytosol), l'oxydation du pyruvate et le cycle de Krebs (matrice), puis la phosphorylation oxydative (membrane interne) ; elle fournit environ 30 à 32 ATP par glucose. Les électrons arrachés aux nutriments sont confiés au NADH et au FADH₂.",
+  "voir": [
+   "glycolyse",
+   "cycle-de-krebs",
+   "phosphorylation-oxydative"
+  ],
+  "ch": "bc5",
+  "lecon": "La respiration cellulaire : de la glycolyse au cycle de Krebs"
+ },
+ {
+  "id": "glycolyse",
+  "mot": "Glycolyse",
+  "mots": [
+   "glycolyse"
+  ],
+  "def": "Voie du cytosol qui coupe un glucose (6 carbones) en 2 pyruvates (3 carbones), avec un bilan net de 2 ATP et 2 NADH, sans consommer d'oxygène.",
+  "place": "C'est la seule voie qui reste quand l'O₂ manque, à condition que la fermentation lactique régénère le NAD⁺. L'hématie, sans mitochondries, vit de la glycolyse.",
+  "piege": "La glycolyse se déroule dans le cytosol, pas dans la mitochondrie.",
+  "voir": [
+   "fermentation-lactique",
+   "pyruvate-deshydrogenase",
+   "respiration-cellulaire"
+  ],
+  "ch": "bc5",
+  "lecon": "La respiration cellulaire : de la glycolyse au cycle de Krebs"
+ },
+ {
+  "id": "pyruvate-deshydrogenase",
+  "mot": "Pyruvate déshydrogénase",
+  "mots": [
+   "pyruvate déshydrogénase"
+  ],
+  "def": "Complexe enzymatique de la matrice qui transforme le pyruvate en acétyl-CoA (2 carbones), en libérant 1 CO₂ et 1 NADH.",
+  "place": "Il fait le lien entre la glycolyse et le cycle de Krebs ; il a besoin d'un coenzyme dérivé de la vitamine B1. Avec le cycle de Krebs, il produit tout le CO₂ de la respiration.",
+  "voir": [
+   "glycolyse",
+   "cycle-de-krebs"
+  ],
+  "ch": "bc5",
+  "lecon": "La respiration cellulaire : de la glycolyse au cycle de Krebs"
+ },
+ {
+  "id": "cycle-de-krebs",
+  "mot": "Cycle de Krebs",
+  "mots": [
+   "cycle de Krebs"
+  ],
+  "def": "Cycle de réactions de la matrice mitochondriale où l'acétyl-CoA se combine à l'oxaloacétate pour former du citrate, oxydé pas à pas jusqu'à régénérer l'oxaloacétate.",
+  "place": "Par tour : 2 CO₂, 3 NADH, 1 FADH₂ et 1 GTP ; deux tours par glucose. Son vrai produit, ce sont les coenzymes réduits que la chaîne respiratoire convertit en ATP. C'est un carrefour : acides gras et une partie des acides aminés y aboutissent.",
+  "piege": "Seule enzyme du cycle à ne pas être libre dans la matrice : la succinate déshydrogénase, enchâssée dans la membrane interne (c'est le complexe II).",
+  "voir": [
+   "pyruvate-deshydrogenase",
+   "chaine-respiratoire",
+   "respiration-cellulaire"
+  ],
+  "ch": "bc5",
+  "lecon": "La respiration cellulaire : de la glycolyse au cycle de Krebs"
+ },
+ {
+  "id": "chaine-respiratoire",
+  "mot": "Chaîne respiratoire",
+  "mots": [
+   "chaîne respiratoire"
+  ],
+  "def": "Suite de quatre complexes protéiques de la membrane interne mitochondriale qui reçoivent les électrons du NADH (complexe I) et du FADH₂ (complexe II) et les transfèrent jusqu'à l'O₂, réduit en eau au complexe IV.",
+  "place": "L'ubiquinone (coenzyme Q) et le cytochrome c font la navette entre les complexes. Les complexes I, III et IV utilisent l'énergie libérée pour pomper des protons vers l'espace intermembranaire ; le II n'en pompe pas. Le cyanure la bloque au complexe IV.",
+  "piege": "La chaîne respiratoire ne produit pas de CO₂ : il vient de la pyruvate déshydrogénase et du cycle de Krebs ; l'O₂ consommé finit dans l'eau.",
+  "voir": [
+   "phosphorylation-oxydative",
+   "cytochrome-c-oxydase",
+   "atp-synthase"
+  ],
+  "ch": "bc5",
+  "lecon": "La chaîne respiratoire et le bilan énergétique"
+ },
+ {
+  "id": "cytochrome-c",
+  "mot": "Cytochrome c",
+  "mots": [
+   "cytochrome c"
+  ],
+  "def": "Petite protéine de l'espace intermembranaire qui transporte les électrons du complexe III au complexe IV de la chaîne respiratoire.",
+  "place": "Il change de rôle en changeant de place : si la membrane externe est percée (voie mitochondriale de l'apoptose), il passe dans le cytosol, s'associe à Apaf-1 pour former l'apoptosome et déclenche la mort de la cellule.",
+  "voir": [
+   "chaine-respiratoire",
+   "apoptose",
+   "espace-intermembranaire"
+  ],
+  "ch": "bc5",
+  "lecon": "La chaîne respiratoire et le bilan énergétique"
+ },
+ {
+  "id": "cytochrome-c-oxydase",
+  "mot": "Cytochrome c oxydase (complexe IV)",
+  "mots": [
+   "cytochrome c oxydase"
+  ],
+  "def": "Dernier complexe de la chaîne respiratoire (complexe IV), qui transfère les électrons à l'O₂, accepteur final, réduit en eau ; il pompe aussi des protons.",
+  "place": "Le cyanure se fixe sur son fer : les électrons ne passent plus à l'O₂ et la cellule est privée d'ATP. Le monoxyde de carbone l'inhibe aussi, en plus de bloquer l'hémoglobine.",
+  "voir": [
+   "chaine-respiratoire",
+   "cyanure"
+  ],
+  "ch": "bc5",
+  "lecon": "La chaîne respiratoire et le bilan énergétique"
+ },
+ {
+  "id": "atp-synthase",
+  "mot": "ATP synthase",
+  "mots": [
+   "ATP synthase"
+  ],
+  "def": "Enzyme de la membrane interne mitochondriale que traversent les protons pour revenir dans la matrice ; ce flux fait tourner une partie de l'enzyme, et cette rotation assemble l'ATP à partir d'ADP et de phosphate.",
+  "place": "C'est la « turbine » du barrage de protons créé par la chaîne respiratoire. Elle fait partie des ATPases de type F, qui fonctionnent « à l'envers » en fabriquant de l'ATP.",
+  "voir": [
+   "phosphorylation-oxydative",
+   "chaine-respiratoire",
+   "pompe-na-k"
+  ],
+  "ch": "bc5",
+  "lecon": "La chaîne respiratoire et le bilan énergétique"
+ },
+ {
+  "id": "phosphorylation-oxydative",
+  "mot": "Phosphorylation oxydative",
+  "mots": [
+   "phosphorylation oxydative",
+   "couplage chimiosmotique"
+  ],
+  "def": "Synthèse d'ATP couplée au transfert d'électrons vers l'O₂, par l'intermédiaire d'un gradient de protons à travers la membrane interne mitochondriale (couplage chimiosmotique, Peter Mitchell, 1961).",
+  "place": "Elle fournit près de 90 % de l'ATP de la respiration : environ 2,5 ATP par NADH et 1,5 par FADH₂, soit 30 à 32 ATP par glucose. Les anciens manuels donnaient 36 à 38 ATP, valeurs révisées à la baisse.",
+  "voir": [
+   "chaine-respiratoire",
+   "atp-synthase",
+   "gradient-electrochimique"
+  ],
+  "ch": "bc5",
+  "lecon": "La chaîne respiratoire et le bilan énergétique"
+ },
+ {
+  "id": "fermentation-lactique",
+  "mot": "Fermentation lactique",
+  "mots": [
+   "fermentation lactique",
+   "fermentation"
+  ],
+  "def": "Réduction du pyruvate en lactate par la lactate déshydrogénase (LDH), qui régénère le NAD⁺ et permet à la glycolyse de continuer quand l'O₂ manque.",
+  "place": "Elle ne fournit que les 2 ATP de la glycolyse par glucose, environ 15 fois moins que la respiration. Elle sert au muscle à l'effort intense et bref et à l'hématie ; le lactate n'est pas un déchet : le foie le reconvertit en glucose (cycle de Cori) et le cœur le brûle.",
+  "piege": "Les courbatures du lendemain ne viennent pas du lactate, éliminé dans l'heure, mais de petites lésions des fibres musculaires.",
+  "voir": [
+   "glycolyse",
+   "acidose-lactique"
+  ],
+  "ch": "bc5",
+  "lecon": "Fermentation, poisons de la chaîne respiratoire et apoptose"
+ },
+ {
+  "id": "acidose-lactique",
+  "mot": "Acidose lactique",
+  "mots": [
+   "acidose lactique",
+   "Acidose lactique",
+   "lactatémie",
+   "Lactatémie"
+  ],
+  "def": "Accumulation de lactate dans le sang, signe que des tissus se sont rabattus sur la fermentation faute d'oxygène ou de chaîne respiratoire fonctionnelle.",
+  "place": "En réanimation, une lactatémie élevée (normale inférieure à environ 2 mmol/L) signale un manque d'oxygène des tissus, par exemple au cours d'un état de choc. On la retrouve dans l'intoxication au cyanure et dans le syndrome MELAS.",
+  "voir": [
+   "fermentation-lactique",
+   "cyanure"
+  ],
+  "ch": "bc5",
+  "lecon": "Fermentation, poisons de la chaîne respiratoire et apoptose"
+ },
+ {
+  "id": "cyanure",
+  "mot": "Cyanure",
+  "mots": [
+   "cyanure"
+  ],
+  "def": "Poison qui se fixe sur le fer de la cytochrome c oxydase (complexe IV) : les électrons ne passent plus à l'O₂ et les cellules sont privées d'ATP, le cœur et le cerveau d'abord.",
+  "place": "On le rencontre dans les fumées d'incendie (plastiques, laine), l'industrie, les amandes de noyaux d'abricot. Le sang reste bien oxygéné (sang veineux rouge vif) et une acidose lactique apparaît. Antidote : l'hydroxocobalamine, une forme de vitamine B12 qui capte le cyanure.",
+  "voir": [
+   "cytochrome-c-oxydase",
+   "acidose-lactique",
+   "chaine-respiratoire"
+  ],
+  "ch": "bc5",
+  "lecon": "Fermentation, poisons de la chaîne respiratoire et apoptose"
+ },
+ {
+  "id": "apoptose",
+  "mot": "Apoptose",
+  "mots": [
+   "apoptose"
+  ],
+  "def": "Mort cellulaire programmée, propre et sans inflammation, dont la mitochondrie décide le plus souvent (voie mitochondriale, ou intrinsèque).",
+  "place": "Un stress grave active Bax et Bak, qui percent la membrane externe ; le cytochrome c passe dans le cytosol, forme l'apoptosome avec Apaf-1, qui active les caspases 9 puis 3. La phosphatidylsérine exposée sur le feuillet externe fait reconnaître la cellule par les macrophages.",
+  "piege": "Bcl-2 lui-même protège la cellule : ce sont Bax et Bak, de la même famille, qui percent la membrane externe.",
+  "voir": [
+   "bcl-2",
+   "cytochrome-c",
+   "flippase"
+  ],
+  "ch": "bc5",
+  "lecon": "Fermentation, poisons de la chaîne respiratoire et apoptose"
+ },
+ {
+  "id": "bcl-2",
+  "mot": "Bcl-2",
+  "mots": [
+   "Bcl-2"
+  ],
+  "def": "Famille de protéines qui contrôlent la voie mitochondriale de l'apoptose : Bax et Bak percent la membrane externe, tandis que Bcl-2 lui-même empêche la fuite du cytochrome c et protège la cellule.",
+  "place": "Certains cancers du sang fabriquent trop de Bcl-2 : leurs cellules ne meurent plus quand elles le devraient. Le vénétoclax bloque Bcl-2 et leur rend la capacité d'entrer en apoptose (leucémie lymphoïde chronique).",
+  "voir": [
+   "apoptose",
+   "cytochrome-c"
+  ],
+  "ch": "bc5",
+  "lecon": "Fermentation, poisons de la chaîne respiratoire et apoptose"
+ },
+ {
+  "id": "peroxysome",
+  "mot": "Peroxysome",
+  "mots": [
+   "peroxysome",
+   "peroxysomes",
+   "catalase"
+  ],
+  "def": "Petite vésicule à une seule membrane, sans ADN ni ribosomes, dont les oxydases utilisent l'O₂ pour oxyder divers substrats en produisant de l'eau oxygénée (H₂O₂), aussitôt détruite par la catalase, son enzyme marqueur.",
+  "place": "Toutes ses protéines sont importées du cytosol grâce à un signal d'adressage. Nombreux dans le foie et le rein, il oxyde une partie de l'alcool, commence la β-oxydation des acides gras à très longue chaîne et synthétise les plasmalogènes de la myéline ; ses oxydations ne fabriquent pas d'ATP.",
+  "piege": "Ne pas le confondre avec le lysosome : le peroxysome oxyde (oxydases, catalase), le lysosome digère (hydrolases acides). Il ne bourgeonne pas du Golgi.",
+  "voir": [
+   "beta-oxydation",
+   "lysosome",
+   "adrenoleucodystrophie"
+  ],
+  "ch": "bc5",
+  "lecon": "Les peroxysomes"
+ },
+ {
+  "id": "beta-oxydation",
+  "mot": "β-oxydation",
+  "mots": [
+   "β-oxydation"
+  ],
+  "def": "Dégradation des acides gras, qui se déroule dans la matrice mitochondriale ; pour les acides gras à très longue chaîne (22 carbones et plus), elle commence obligatoirement dans le peroxysome, qui les raccourcit.",
+  "place": "Les chaînes raccourcies par le peroxysome sont achevées dans la mitochondrie ; les acides gras plus courts y sont oxydés directement. Un défaut d'entrée dans le peroxysome donne l'adrénoleucodystrophie liée à l'X.",
+  "voir": [
+   "peroxysome",
+   "adrenoleucodystrophie",
+   "mitochondrie"
+  ],
+  "ch": "bc5",
+  "lecon": "Les peroxysomes"
+ },
+ {
+  "id": "adrenoleucodystrophie",
+  "mot": "Adrénoleucodystrophie liée à l'X",
+  "mots": [
+   "adrénoleucodystrophie"
+  ],
+  "def": "Maladie due à une mutation du gène ABCD1, porté par le chromosome X, qui code le transporteur faisant entrer les acides gras à très longue chaîne dans le peroxysome : ces acides gras s'accumulent dans le sang et les tissus.",
+  "place": "Chez le garçon, la forme cérébrale détruit la myéline du cerveau, souvent entre 4 et 10 ans, avec une insuffisance surrénale. On dose ces acides gras dans le plasma ; une greffe de cellules souches hématopoïétiques faite tôt peut stopper l'évolution. Plus grave, le syndrome de Zellweger empêche la formation de peroxysomes fonctionnels.",
+  "voir": [
+   "peroxysome",
+   "beta-oxydation",
+   "transporteurs-abc"
+  ],
+  "ch": "bc5",
+  "lecon": "Les peroxysomes"
+ }
+]
