@@ -950,7 +950,13 @@ document.addEventListener("keydown", function (ev) {
   if (t && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); glOuvrir(t.getAttribute("data-g"), t); }
   if (ev.key === "Escape") glFermer();
 });
-document.addEventListener("scroll", function () { glFermer(); }, true);
+document.addEventListener("scroll", function (ev) {
+  /* Défiler dans la bulle ne la ferme pas ; défiler la page la fait suivre son mot,
+     et ne la ferme que si le mot sort de l'écran. */
+  if (!glAncre || (ev.target.closest && ev.target.closest("#glpop"))) return;
+  var r = glAncre.getBoundingClientRect();
+  if (r.bottom < 60 || r.top > window.innerHeight - 60) glFermer(); else glPlacer();
+}, true);
 window.addEventListener("resize", glPlacer);
 
 /* ============================================================
