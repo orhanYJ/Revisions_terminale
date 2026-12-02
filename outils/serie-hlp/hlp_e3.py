@@ -14,7 +14,8 @@ Usage : PYTHONPATH=outils/serie-hlp python3 outils/serie-philo/verifier.py hlp_e
         python3 outils/serie-philo/chevauchements.py hlp-e3 ; python3 outils/serie-philo/fermer.py hlp_e3
 
 POINTS À FAIRE VÉRIFIER PAR LE CONTRÔLEUR (repris du site) :
-- Augustin, Confessions, IV, 4 : « Je suis devenu pour moi-même une énigme » (formule citée par le programme).
+- Augustin, Confessions, IV, 4 : « Je suis devenu pour moi-même une énigme » (traduction libre de « factus eram ipse mihi
+  magna quaestio » ; contrôle : présentée comme « formule souvent citée », le texte du programme n'ayant pas pu être relu).
 - Pascal, Pensées (1670) : « Le moi est haïssable » ; « Qu'est-ce que le moi ? » (la fenêtre, la petite vérole).
 - Montaigne : avis « Au lecteur » (1580) ; III, 2 « Du repentir » (livre III : 1588) ; « branloire pérenne » ;
   II, 18 « Du démentir » ; « chaque homme porte la forme entière de l'humaine condition » (III, 2).
@@ -106,7 +107,7 @@ SCENES = [
         "{-quat}{d_pers}Un détail étonnant. En latin, persona désignait le masque de l'acteur. "
         "La personne a donc d'abord été… un {!rôle}rôle. Garde ça en tête : le masque reviendra.",
         "{-d_pers}{tab_aug}La question n'est pas neuve. Vers l'an quatre cent, saint Augustin écrit ses Confessions. "
-        "Le programme cite une formule qui résume son trouble.",
+        "Une formule, souvent citée, résume son trouble.",
         ("C", "Je suis devenu pour moi-même une énigme", "c_aug"),
         "{-tab_aug}{-c_aug}{pas}Au dix-septième siècle, Pascal va plus loin. Dans les Pensées, publiées en mille six cent soixante-dix, il écrit :",
         ("C", "Le moi est haïssable", "c_has"),
@@ -127,7 +128,7 @@ SCENES = [
                        t="En latin, le masque de l'acteur : la personne a d'abord été un rôle.", x=190, y=230, w=900),
         "tab_aug": dict(type="tableau", img="e3-augustin", fond=True, sombre=True, de=[1.0, .5, .3], a=[1.25, .6, .3],
                         legende="Sandro Botticelli, *Saint Augustin dans son cabinet de travail*, 1480, détail (église d'Ognissanti, Florence)"),
-        "c_aug": dict(type="cit", a="Saint Augustin", o="Confessions", ref="IV, 4 (formule citée par le programme)", x=200, y=220, w=880),
+        "c_aug": dict(type="cit", a="Saint Augustin", o="Confessions", ref="IV, 4 · traduction libre de « factus eram ipse mihi magna quaestio »", x=200, y=220, w=880),
         "pas": dict(type="portrait", annee=1623, img="pascal", nom="Blaise Pascal", dates="1623 – 1662",
                     legende="*Pensées* (publiées en 1670)"),
         "c_has": dict(type="cit", a="Pascal", o="Pensées", x=640, y=250, w=520),
@@ -221,7 +222,7 @@ SCENES = [
     dict(id="rousseau", chap="Rousseau : se montrer tout entier", fond="livre", humeur="lumiere",
          retenir="Rousseau, *Confessions* (1782-1789) : l'autobiographie moderne, fondée sur la singularité et la sincérité. Mais la sincérité n'est pas la vérité : on peut être sincère et se tromper sur soi.",
          beats=[
-        "{rou}Fin du dix-huitième siècle. Jean-Jacques Rousseau, attaqué de toutes parts, veut répondre à ses ennemis en se montrant tel qu'il est. "
+        "{rou}Au dix-huitième siècle, Jean-Jacques Rousseau, attaqué de toutes parts, veut répondre à ses ennemis en se montrant tel qu'il est. "
         "Ce sont les Confessions. Elles paraissent après sa mort : les six premiers livres en mille sept cent quatre-vingt-deux, les six derniers en mille sept cent quatre-vingt-neuf. "
         "Écoute l'ouverture.",
         "{-rou}",
@@ -232,7 +233,7 @@ SCENES = [
         "{ana_r.2}Le mot décisif est retardé, « ce sera moi », puis relancé par une phrase nominale : « Moi seul ». "
         "{ana_r.3}L'anaphore du « je ». {ana_r.4}Et une chute paradoxale : au moins je suis autre. La singularité devient une valeur.",
         "{-ana_r}{deux}Rousseau fonde ainsi l'{!autobiographie}autobiographie moderne sur deux idées. "
-        "{deux.g}La singularité : la nature, dit-il, a brisé le moule après l'avoir fait. "
+        "{deux.g}La singularité : la nature, dit-il, a brisé le moule dans lequel elle l'a jeté. "
         "{deux.d}Et la sincérité : « J'ai dit le bien et le mal avec la même franchise ».",
         "{-deux}{rub}Un épisode le montre. {rub.1}Au livre deux, Rousseau, jeune laquais, vole un ruban. "
         "{rub.2}Il accuse une servante, Marion. {rub.3}Elle est renvoyée. {rub.4}Il dit n'avoir jamais pu se pardonner ce mensonge. "
@@ -248,7 +249,7 @@ SCENES = [
         "ana_r": dict(type="liste", titre="Comment c'est écrit", items=[
             "Les hyperboles : « jamais d'exemple », « point d'imitateur »", "Le mot retardé, puis relancé : « Moi seul. »",
             "L'anaphore du « je »", "La chute : « au moins je suis autre »"], marques=["I", "II", "III", "☞"], x=170, y=150, w=960),
-        "deux": dict(type="cols", g="Singularité", gq="la nature a « brisé le moule »", d="Sincérité",
+        "deux": dict(type="cols", g="Singularité", gq="la nature a brisé « le moule dans lequel elle m'a jeté »", d="Sincérité",
                      dq="« le bien et le mal avec la même franchise »", vs="et", repere="L'autobiographie moderne"),
         "rub": dict(type="liste", titre="Le ruban volé (livre II)", items=[
             "Jeune laquais, Rousseau vole un ruban", "Il accuse une servante, Marion", "Elle est renvoyée",
@@ -319,7 +320,7 @@ SCENES = [
         "{-ana_n}{-tab_dur2}{bau}Baudelaire, lui, se dit à la fois bourreau et victime. Le titre de son poème est grec : « L'Héautontimorouménos ». "
         "Le bourreau de soi-même.",
         ("C", "Je suis la plaie et le couteau !", "c_bau"),
-        "{-c_bau}{-bau}{stev}Et en mille huit cent quatre-vingt-six, Stevenson publie L'Étrange Cas du docteur Jekyll et de M. Hyde. "
+        "{-c_bau}{-bau}{stev}Et en mille huit cent quatre-vingt-six, Stevenson publie L'Étrange Cas du docteur Jekyll et de monsieur Hyde. "
         "Une potion sépare chimiquement les deux faces d'un même homme.",
         "{-stev}{tab_cha}{mau}Un an plus tard, Maupassant publie la version définitive du Horla. Il a fréquenté les cours du neurologue Charcot sur l'hypnose et l'hystérie. "
         "Le narrateur tient son journal. Il se sent possédé par un être invisible. Le quatorze août, il écrit :",
@@ -364,7 +365,7 @@ SCENES = [
          beats=[
         "{rim}Mai mille huit cent soixante et onze. Arthur Rimbaud a seize ans. Il vit à Charleville, pendant la Commune de Paris. "
         "Il écrit deux lettres, qu'on appelle les lettres du voyant.",
-        "{-rim}{lettres}{lettres.1}Le treize mai, à son professeur, Georges Izambard. {lettres.2}Le quinze mai, à Paul Demeny, un poète ami d'Izambard. "
+        "{-rim}{lettres}{lettres.1}Le treize mai, à son ancien professeur, Georges Izambard. {lettres.2}Le quinze mai, à Paul Demeny, un poète ami d'Izambard. "
         "{lettres.3}Ce sont des lettres. Pas des poèmes. La seconde ne sera publiée qu'en mille neuf cent douze.",
         "{-lettres}Dans la première, il écrit :",
         ("C", "C'est faux de dire : Je pense. On devrait dire : On me pense.", "c_on"),
@@ -386,7 +387,7 @@ SCENES = [
         "rim": dict(type="portrait", annee=1854, img="rimbaud", nom="Arthur Rimbaud", dates="1854 – 1891",
                     legende="Lettres « du voyant » (13 et 15 mai 1871)"),
         "lettres": dict(type="cartes", items=[
-            dict(ic="plume", t="13 mai 1871", q="à Georges Izambard, son professeur"),
+            dict(ic="plume", t="13 mai 1871", q="à Georges Izambard, son ancien professeur"),
             dict(ic="plume", t="15 mai 1871", q="à Paul Demeny, poète ami d'Izambard"),
             dict(ic="livre", t="Des lettres", q="pas des poèmes ; publiée en 1912")]),
         "c_on": dict(type="cit", a="Rimbaud", o="Lettre à Georges Izambard", ref="13 mai 1871", x=210, y=220, w=860, hl="On me pense"),
@@ -772,7 +773,7 @@ SCENES = [
             dict(t="Stable", items=["Descartes : une chose qui pense", "Locke : conscience, mémoire", "Rousseau : « Moi seul »"]),
             dict(t="Mouvant", items=["Montaigne : le passage", "Hume : un faisceau", "Proust : des moi successifs"]),
             dict(t="Divisé", items=["Nerval, Baudelaire", "Maupassant, Stevenson", "Rimbaud : « Je est un autre »"]),
-            dict(t="Construit", items=["Les autres : Musset, Sartre", "Le récit : Montaigne, Ricœur", "Soi : « deviens celui que tu es »"])]),
+            dict(t="Construit", items=["Les autres : Musset, Sartre", "Le récit : Montaigne, Ricœur", "Soi : Nietzsche, « devenir celui que tu es »"])]),
         "pb_f": dict(type="def", terme="Le problème en une phrase", cles=["tâche"],
                      t="Le moi se croit transparent et unifié ; il est mouvant, divisé, en partie inconnu de lui-même : se connaître est une tâche, souvent une écriture.",
                      x=190, y=210, w=900),
@@ -811,7 +812,7 @@ CREDITS = [
     "Textes cités d'après les éditions du domaine public (Wikisource), orthographe modernisée quand elle est ancienne ; "
     "Nietzsche dans la traduction d'Henri Albert. Sartre (œuvre protégée) : thèses résumées et une réplique courte.",
     "Portraits : Montaigne (portrait anonyme, musée Condé) ; Descartes (d'après Frans Hals) ; Pascal (copie d'après François II Quesnel) ; "
-    "Rousseau (Maurice Quentin de La Tour, 1753) ; Victor Hugo (photographie d'Étienne Carjat, 1876) ; Arthur Rimbaud (photographie d'Étienne Carjat, 1872) ; "
+    "Rousseau (Maurice Quentin de La Tour, 1753) ; Alfred de Musset (Charles Landelle, musée d'Orsay) ; Charles Baudelaire (photographie d'Étienne Carjat, vers 1862) ; Victor Hugo (photographie d'Étienne Carjat, 1876) ; Arthur Rimbaud (photographie d'Étienne Carjat, 1872) ; "
     "Guy de Maupassant (photographie de Nadar, vers 1888) ; Nietzsche (Gustav Schultze, 1882) ; Freud (Max Halberstadt, vers 1921) ; "
     "Bergson (photographie Henri Manuel) : domaine public, Wikimedia Commons.",
     "Planches : Botticelli, Saint Augustin dans son cabinet de travail (1480, Florence) ; Rembrandt, Autoportrait (vers 1628, Rijksmuseum) et "
