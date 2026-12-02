@@ -1,6 +1,6 @@
-var CACHE = 'hggsp-v13';
+var CACHE = 'hggsp-v16';
 var PREFIXE = 'hggsp-';   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
-var ASSETS = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assistant.js?v=10'];
+var ASSETS = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assistant.js?v=10', /* par-coeur */ './par-coeur.js?v=ae980961', './par-coeur-data.js?v=78bb793f'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
