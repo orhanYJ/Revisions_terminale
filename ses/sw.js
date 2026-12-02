@@ -1,6 +1,6 @@
-var CACHE = 'ses-v15';
+var CACHE = 'ses-v20';
 var PREFIXE = 'ses-';   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
-var ASSETS = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assistant.js?v=10'];
+var ASSETS = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assistant.js?v=10', /* par-coeur */ './par-coeur.js?v=00755161', './par-coeur-data.js?v=c131801c'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
