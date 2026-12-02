@@ -439,7 +439,8 @@ def extraire(html):
                     q += '<span class="pq-idee">' + amorce + " « … »</span>"
                 elif cc["_idee"]:
                     q += '<span class="pq-idee">' + cc["_idee"] + "</span>"
-                q += '<span class="pq-oeuvre">' + (o or "Citation") + "</span>"
+                o_q = re.sub(r"\s*\((?![^()]*\d)[^()]*\)", "", o).strip()   # « (orthographe modernisée) » : dans le détail seulement
+                q += '<span class="pq-oeuvre">' + (o_q or "Citation") + "</span>"
                 carte = {"k": k, "t": t, "q": q, "qq": "Qui l'a écrit — et avec quels mots ?", "cit": cit, "r": a, "rc": a, "g": "auteur"}
                 if x:
                     carte["x"] = x
