@@ -125,3 +125,40 @@ réponse et chaque proposition reste justifiée par la nouvelle leçon. `retenir
 **Contrôle visuel obligatoire** : `python3 outils/medecine/build.py && node outils/medecine/apercu.js <id>` produit
 une capture par leçon en clair et en sombre (390 px) ; regarder chacune (schémas lisibles, légendes à leur place,
 rien qui déborde, couleurs justes dans les deux thèmes).
+
+## Nouveau chapitre écrit de zéro (chimie, 02/12/2026)
+
+Mêmes règles que ci-dessus (format version 2, au moins deux illustrations par leçon), avec en plus :
+- `id` = `<mat><n>` (`chim1`…), `mat` = la matière (`chim`), `titre`, `intro` (`<p class="lead">` de deux phrases au plus).
+- 6 à 8 leçons de 4 à 8 minutes, du plus simple au plus précis, chacune avec `titre`, `html`, `retenir`,
+  `cartes` (8 à 14), `qcm` (2 ou 3) ; `examen` de 12 QCM sur tout le chapitre ; `prerequis` (4 à 6, `site`
+  vaut `"pc"` ou `"svt"` quand le rappel est dans le programme de Terminale ou de Première de ces matières).
+- Niveau : début de première année de santé (licence portail santé, ex-PASS / LAS), contenu commun à toutes les
+  facultés ; **aucune maths au-delà de la Seconde** (l'élève n'en fait plus) : pas de calcul de logarithme ni
+  d'exponentielle à faire, les ordres de grandeur suffisent. Ce qui dépasse le niveau attendu est marqué
+  « Pour aller plus loin ».
+- Chaque notion abstraite reçoit un **exemple du vivant ou de la médecine** (molécule du corps, médicament,
+  examen) : c'est ce qui rend la chimie utile à un futur soignant.
+- Contenu original, rédigé à partir des connaissances de référence (Atkins, Clayden, Arnaud, Vollhardt) ;
+  rien de recopié. `signalements` : ce qui est simplifié, ce qui varie selon les facultés, les points délicats.
+
+## Lexique (mots surlignés et index, 02/12/2026)
+
+Demande d'Orhan : « comme en SVT, un index avec la définition des mots surlignés ». Un fichier par matière,
+`outils/medecine/lexique/<mat>.json` : une liste d'entrées
+
+```json
+{ "id": "mitochondrie", "mot": "Mitochondrie", "mots": ["mitochondrie", "mitochondries"],
+  "def": "Organite à deux membranes qui produit l'essentiel de l'ATP par la respiration cellulaire.",
+  "place": "Où ça intervient : 1 à 3 phrases qui situent la notion et la relient aux autres.",
+  "piege": "Facultatif : la confusion classique, en une phrase.",
+  "voir": ["atp", "chaine-respiratoire"], "ch": "bc5", "lecon": "La structure de la mitochondrie" }
+```
+
+- `id` : minuscules, sans accent, tirets ; unique dans **tous** les fichiers (`verifier.py` contrôle).
+- `mots` : les formes exactes à repérer dans le texte des leçons (singulier, pluriel, sigle) ; jamais un mot
+  courant ou ambigu (« cellule » seul, « eau », « base ») ni une forme de moins de trois lettres.
+- `def` : une ou deux phrases, juste et autosuffisante ; `place` : 1 à 3 phrases ; `voir` : 1 à 4 `id`
+  existants ; `ch` : le chapitre où la notion est expliquée ; `lecon` : le titre exact de la leçon.
+- Seulement des notions qui figurent réellement dans les leçons ; chaque fait est justifié par le cours.
+- Repérage dans l'appli : les deux premières occurrences de chaque mot par leçon, hors titres, schémas, mots-clés.

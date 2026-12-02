@@ -1,0 +1,2368 @@
+[
+ {
+  "id": "position-anatomique",
+  "mot": "Position anatomique",
+  "mots": [
+   "position anatomique"
+  ],
+  "def": "Position de référence de toute description : debout, face à l'observateur, regard horizontal, membres supérieurs le long du corps paumes tournées vers l'avant, membres inférieurs joints.",
+  "place": "Tous les termes de direction et de mouvement s'y rapportent, quelle que soit la position réelle du patient : couché sur le dos, son sternum reste « antérieur ».",
+  "piege": "Droite et gauche sont toujours celles du sujet : sur une vue de face, la droite du patient est à gauche de l'image.",
+  "voir": [
+   "plan-sagittal",
+   "medial-lateral",
+   "pronation-supination"
+  ],
+  "ch": "ana1",
+  "lecon": "La position anatomique, les plans et les axes"
+ },
+ {
+  "id": "plan-sagittal",
+  "mot": "Plan sagittal",
+  "mots": [
+   "plan sagittal",
+   "plan sagittal médian"
+  ],
+  "def": "Plan vertical orienté d'avant en arrière, qui sépare une partie droite et une partie gauche ; le plan sagittal médian passe par le milieu du corps et le coupe en deux moitiés symétriques.",
+  "place": "Les mouvements qui s'y font (flexion, extension) tournent autour d'un axe transversal ; en imagerie, la coupe sagittale montre le corps de profil.",
+  "piege": "Plan et axe de même nom ne vont jamais ensemble : un mouvement dans le plan sagittal tourne autour d'un axe transversal.",
+  "voir": [
+   "plan-frontal",
+   "plan-transversal",
+   "flexion",
+   "medial-lateral"
+  ],
+  "ch": "ana1",
+  "lecon": "La position anatomique, les plans et les axes"
+ },
+ {
+  "id": "plan-frontal",
+  "mot": "Plan frontal (coronal)",
+  "mots": [
+   "plan frontal",
+   "coupes coronales"
+  ],
+  "def": "Plan vertical parallèle au front, dit aussi coronal, qui sépare une partie antérieure et une partie postérieure.",
+  "place": "Les mouvements qui s'y font (abduction, adduction) tournent autour d'un axe sagittal ; en imagerie, on parle de coupes coronales.",
+  "piege": "Une coupe « coronale » est frontale, pas transversale.",
+  "voir": [
+   "plan-sagittal",
+   "plan-transversal",
+   "abduction-adduction"
+  ],
+  "ch": "ana1",
+  "lecon": "La position anatomique, les plans et les axes"
+ },
+ {
+  "id": "plan-transversal",
+  "mot": "Plan transversal (axial)",
+  "mots": [
+   "coupe axiale",
+   "coupes axiales"
+  ],
+  "def": "Plan perpendiculaire au grand axe du corps, dit aussi horizontal ou axial, qui sépare une partie supérieure et une partie inférieure.",
+  "place": "Les rotations s'y font, autour de l'axe vertical. Le scanner calcule d'abord des coupes axiales, regardées depuis les pieds du patient couché sur le dos, l'avant en haut.",
+  "piege": "Sur une coupe axiale, la droite du patient est à gauche de l'image, comme sur une radiographie de face.",
+  "voir": [
+   "plan-sagittal",
+   "plan-frontal",
+   "hyperdense"
+  ],
+  "ch": "ana1",
+  "lecon": "Les plans en imagerie"
+ },
+ {
+  "id": "radio-opaque",
+  "mot": "Radio-opaque / radio-transparent",
+  "mots": [
+   "radio-opaque",
+   "radio-transparent"
+  ],
+  "def": "En radiographie, une structure radio-opaque arrête les rayons X et apparaît blanche (l'os) ; une structure radio-transparente les laisse passer et apparaît noire (l'air).",
+  "place": "La radiographie est une projection où toutes les épaisseurs se superposent : on fait deux incidences perpendiculaires, face et profil. Elle suffit le plus souvent pour une fracture.",
+  "piege": "Chaque examen a ses mots : radio-opaque en radiographie, hyperdense au scanner, hypersignal en IRM, hyperéchogène en échographie.",
+  "voir": [
+   "hyperdense",
+   "hypersignal",
+   "anechogene"
+  ],
+  "ch": "ana1",
+  "lecon": "Les plans en imagerie"
+ },
+ {
+  "id": "hyperdense",
+  "mot": "Hyperdense / hypodense",
+  "mots": [
+   "hyperdense",
+   "hypodense"
+  ],
+  "def": "Au scanner (tomodensitométrie), une zone hyperdense apparaît plus claire et une zone hypodense plus sombre : plus un tissu est dense, plus il est clair.",
+  "place": "Le scanner fait tourner des rayons X autour du patient et calcule des coupes axiales ; les densités se mesurent en unités Hounsfield (eau 0, air −1 000, os de plusieurs centaines à plus de 1 000).",
+  "piege": "« Hyperdense » ne s'emploie qu'au scanner ; en IRM, on dit hypersignal.",
+  "voir": [
+   "radio-opaque",
+   "hypersignal",
+   "plan-transversal"
+  ],
+  "ch": "ana1",
+  "lecon": "Les plans en imagerie"
+ },
+ {
+  "id": "hypersignal",
+  "mot": "Hypersignal / hyposignal",
+  "mots": [
+   "hypersignal",
+   "hyposignal"
+  ],
+  "def": "En IRM, une zone en hypersignal apparaît claire, une zone en hyposignal apparaît sombre.",
+  "place": "L'IRM, sans rayons X, fait résonner les noyaux d'hydrogène dans un champ magnétique intense : c'est le meilleur examen des tissus mous (cerveau, moelle épinière, ligaments, ménisques). Les liquides sont sombres en T1, clairs en T2.",
+  "piege": "« Hypersignal » ne s'emploie qu'en IRM. Certains implants métalliques contre-indiquent l'examen.",
+  "voir": [
+   "hyperdense",
+   "anechogene",
+   "ligament"
+  ],
+  "ch": "ana1",
+  "lecon": "Les plans en imagerie"
+ },
+ {
+  "id": "anechogene",
+  "mot": "Anéchogène / hyperéchogène",
+  "mots": [
+   "anéchogène",
+   "anéchogènes",
+   "hyperéchogène",
+   "hypoéchogène"
+  ],
+  "def": "En échographie, une structure anéchogène ne renvoie aucun écho et apparaît noire (un liquide) ; une structure hyperéchogène renvoie beaucoup d'échos et apparaît blanche (un calcul, avec un cône d'ombre derrière lui).",
+  "place": "L'échographie, par ultrasons, se fait en temps réel et sans rayonnement : examen de la grossesse, de la vésicule biliaire, ou de l'appendicite chez l'enfant et la femme jeune.",
+  "voir": [
+   "radio-opaque",
+   "hyperdense",
+   "hypersignal"
+  ],
+  "ch": "ana1",
+  "lecon": "Les plans en imagerie"
+ },
+ {
+  "id": "medial-lateral",
+  "mot": "Médial / latéral",
+  "mots": [
+   "médial",
+   "médiale",
+   "médiaux",
+   "latéral",
+   "latérale"
+  ],
+  "def": "Médial : plus près du plan sagittal médian ; latéral : plus loin de ce plan.",
+  "place": "En position anatomique, le pouce est latéral et l'auriculaire médial ; le sternum est médial par rapport aux poumons. Au membre supérieur, on dit aussi radial (latéral) et ulnaire (médial).",
+  "piege": "Dans l'ancienne nomenclature, « interne » et « externe » voulaient dire médial et latéral ; aujourd'hui, ils sont réservés aux cavités et aux organes creux.",
+  "voir": [
+   "plan-sagittal",
+   "radial-ulnaire",
+   "proximal-distal"
+  ],
+  "ch": "ana1",
+  "lecon": "Les termes de direction"
+ },
+ {
+  "id": "proximal-distal",
+  "mot": "Proximal / distal",
+  "mots": [
+   "proximal",
+   "proximale",
+   "distal",
+   "distale"
+  ],
+  "def": "Le long d'un membre, proximal signifie plus près de sa racine, distal plus loin de sa racine.",
+  "place": "Le coude est proximal par rapport au poignet. Ces termes servent aussi à nommer les extrémités d'un os et à lire le valgus et le varus, qui se jugent sur le segment distal.",
+  "voir": [
+   "medial-lateral",
+   "valgus-varus",
+   "epiphyse"
+  ],
+  "ch": "ana1",
+  "lecon": "Les termes de direction"
+ },
+ {
+  "id": "radial-ulnaire",
+  "mot": "Radial / ulnaire, tibial / fibulaire",
+  "mots": [
+   "radial",
+   "ulnaire",
+   "tibial",
+   "fibulaire"
+  ],
+  "def": "Termes de direction propres aux membres : à l'avant-bras et à la main, radial = latéral (côté du pouce et du radius) et ulnaire = médial (côté de l'auriculaire et de l'ulna) ; à la jambe et au pied, tibial = médial et fibulaire = latéral.",
+  "place": "Ils évitent toute ambiguïté liée à la position de la main ; on les retrouve dans les inclinaisons radiale et ulnaire du poignet.",
+  "piege": "Ulna et fibula sont les noms actuels du cubitus et du péroné.",
+  "voir": [
+   "medial-lateral",
+   "pronation-supination"
+  ],
+  "ch": "ana1",
+  "lecon": "Les termes de direction"
+ },
+ {
+  "id": "valgus-varus",
+  "mot": "Valgus / varus",
+  "mots": [
+   "valgus",
+   "varus",
+   "genu valgum",
+   "genu varum"
+  ],
+  "def": "Déviations d'un segment de membre : dans le valgus, le segment distal s'écarte de l'axe du corps ; dans le varus, il s'en rapproche.",
+  "place": "Genu valgum : genoux qui se touchent, chevilles écartées (« genoux en X ») ; genu varum : jambes arquées ; hallux valgus : gros orteil dévié vers les autres orteils, avec une saillie en dedans (l'« oignon »).",
+  "piege": "On regarde toujours le segment distal : dans le genu valgum, c'est la jambe qui part en dehors.",
+  "voir": [
+   "proximal-distal",
+   "medial-lateral"
+  ],
+  "ch": "ana1",
+  "lecon": "Les termes de direction"
+ },
+ {
+  "id": "flexion",
+  "mot": "Flexion / extension",
+  "mots": [
+   "flexion"
+  ],
+  "def": "Mouvements du plan sagittal, autour d'un axe transversal : la flexion plie l'articulation et rapproche en général les segments par l'avant ; l'extension la déplie.",
+  "place": "À l'épaule, la flexion s'appelle aussi antépulsion et l'extension rétropulsion ; à la cheville, on parle de flexion dorsale (le dos du pied vers la jambe) et de flexion plantaire (pointer le pied).",
+  "piege": "Au genou, la flexion rapproche les faces postérieures (le mollet vient contre la cuisse) : la règle « par l'avant » s'inverse.",
+  "voir": [
+   "plan-sagittal",
+   "abduction-adduction",
+   "agoniste-antagoniste"
+  ],
+  "ch": "ana1",
+  "lecon": "Les mouvements"
+ },
+ {
+  "id": "abduction-adduction",
+  "mot": "Abduction / adduction",
+  "mots": [
+   "abduction",
+   "adduction"
+  ],
+  "def": "Mouvements du plan frontal, autour d'un axe sagittal : l'abduction éloigne le membre du plan médian, l'adduction l'en rapproche.",
+  "place": "Au poignet, l'inclinaison radiale est une abduction et l'inclinaison ulnaire une adduction. L'abduction complète de l'épaule (≈ 180°) exige que la scapula tourne aussi.",
+  "voir": [
+   "plan-frontal",
+   "flexion",
+   "articulation-spheroide"
+  ],
+  "ch": "ana1",
+  "lecon": "Les mouvements"
+ },
+ {
+  "id": "pronation-supination",
+  "mot": "Pronation / supination",
+  "mots": [
+   "pronation",
+   "supination"
+  ],
+  "def": "Mouvements de l'avant-bras : en pronation, la paume regarde en arrière (ou vers le bas, coude fléchi) ; en supination, elle regarde en avant, comme en position anatomique.",
+  "place": "Le radius tourne autour de l'ulna : en pronation, son extrémité distale passe en dedans en croisant l'ulna, et le pouce passe du côté médial. Le pivot principal est l'articulation radio-ulnaire proximale.",
+  "voir": [
+   "position-anatomique",
+   "radial-ulnaire"
+  ],
+  "ch": "ana1",
+  "lecon": "Les mouvements"
+ },
+ {
+  "id": "mediastin",
+  "mot": "Médiastin",
+  "mots": [
+   "médiastin"
+  ],
+  "def": "Région médiane du thorax, entre les deux cavités pleurales ; il contient le cœur, l'œsophage, la trachée et les gros vaisseaux.",
+  "place": "Le cœur y est logé avec le sternum en avant, le diaphragme en dessous et l'œsophage en arrière ; la plèvre pariétale tapisse ses faces latérales.",
+  "voir": [
+   "pericarde",
+   "plevre",
+   "sereuse"
+  ],
+  "ch": "ana1",
+  "lecon": "Les régions et les cavités du corps"
+ },
+ {
+  "id": "sereuse",
+  "mot": "Séreuse",
+  "mots": [
+   "séreuse",
+   "séreuses"
+  ],
+  "def": "Membrane à deux feuillets qui enveloppe un organe : un feuillet pariétal tapisse la paroi, un feuillet viscéral est collé à l'organe ; entre eux, une cavité virtuelle contient un film de liquide qui permet le glissement.",
+  "place": "Trois séreuses : la plèvre autour des poumons, le péricarde séreux autour du cœur, le péritoine autour de la plupart des organes digestifs.",
+  "piege": "La cavité est normalement virtuelle ; elle devient réelle dans une maladie, par exemple quand de l'air entre les feuillets de la plèvre (pneumothorax).",
+  "voir": [
+   "plevre",
+   "pericarde",
+   "peritoine",
+   "pneumothorax"
+  ],
+  "ch": "ana1",
+  "lecon": "Les régions et les cavités du corps"
+ },
+ {
+  "id": "peritoine",
+  "mot": "Péritoine",
+  "mots": [
+   "péritoine"
+  ],
+  "def": "Séreuse de la cavité abdominale : son feuillet pariétal tapisse la paroi, son feuillet viscéral recouvre la plupart des organes digestifs.",
+  "place": "L'atteinte du péritoine pariétal donne une douleur précise, bien localisée : c'est ce qui fixe la douleur de l'appendicite dans la fosse iliaque droite.",
+  "voir": [
+   "sereuse",
+   "retroperitoneal",
+   "point-de-mcburney"
+  ],
+  "ch": "ana1",
+  "lecon": "Les régions et les cavités du corps"
+ },
+ {
+  "id": "retroperitoneal",
+  "mot": "Rétropéritonéal",
+  "mots": [
+   "rétropéritonéal",
+   "rétropéritonéaux"
+  ],
+  "def": "Situé en arrière du péritoine, contre la paroi postérieure de l'abdomen, hors de la cavité péritonéale.",
+  "place": "Les reins, le pancréas, l'aorte et les uretères sont rétropéritonéaux : on peut aborder le rein par le dos ou le flanc sans ouvrir le péritoine.",
+  "voir": [
+   "peritoine",
+   "uretere",
+   "sereuse"
+  ],
+  "ch": "ana1",
+  "lecon": "Les régions et les cavités du corps"
+ },
+ {
+  "id": "point-de-mcburney",
+  "mot": "Point de McBurney",
+  "mots": [
+   "point de McBurney"
+  ],
+  "def": "Repère de l'appendicite : à l'union du tiers latéral et des deux tiers médiaux de la ligne qui joint l'épine iliaque antéro-supérieure droite à l'ombilic.",
+  "place": "Il se projette dans la fosse iliaque droite, en regard du cæcum et de l'appendice. La douleur de l'appendicite, d'abord diffuse autour de l'ombilic, s'y fixe quand l'inflammation atteint le péritoine pariétal.",
+  "voir": [
+   "peritoine"
+  ],
+  "ch": "ana1",
+  "lecon": "L'abdomen et l'examen clinique"
+ },
+ {
+  "id": "angle-sternal",
+  "mot": "Angle sternal (angle de Louis)",
+  "mots": [
+   "angle sternal",
+   "angle de Louis"
+  ],
+  "def": "Saillie palpable entre le manubrium et le corps du sternum, au niveau du 2e cartilage costal.",
+  "place": "C'est le point de départ pour compter les côtes et les espaces intercostaux : on glisse latéralement sur le 2e cartilage costal, puis on compte vers le bas, par exemple jusqu'au 5e espace intercostal gauche du choc de pointe.",
+  "voir": [
+   "choc-de-pointe",
+   "ligne-de-tuffier"
+  ],
+  "ch": "ana1",
+  "lecon": "Les repères de surface et la nomenclature"
+ },
+ {
+  "id": "ligne-de-tuffier",
+  "mot": "Ligne de Tuffier",
+  "mots": [
+   "ligne de Tuffier"
+  ],
+  "def": "Ligne qui joint le sommet des deux crêtes iliaques ; elle croise la colonne au niveau de L4 ou de l'espace L4-L5.",
+  "place": "Elle repère l'endroit de la ponction lombaire : on pique en L4-L5 ou L3-L4, sous la fin de la moelle (vers L1-L2 chez l'adulte), là où l'aiguille ne rencontre que des racines nerveuses flottant dans le liquide cérébro-spinal.",
+  "voir": [
+   "angle-sternal"
+  ],
+  "ch": "ana1",
+  "lecon": "Les repères de surface et la nomenclature"
+ },
+ {
+  "id": "squelette-axial",
+  "mot": "Squelette axial / appendiculaire",
+  "mots": [
+   "squelette axial",
+   "squelette appendiculaire"
+  ],
+  "def": "Le squelette axial (80 os) comprend le crâne, la colonne vertébrale, les côtes et le sternum ; le squelette appendiculaire (126 os) comprend les ceintures et les membres.",
+  "place": "L'adulte compte environ 206 os. Chez lui, la moelle rouge persiste surtout dans le squelette axial et les ceintures, d'où les prélèvements au sternum ou à la crête iliaque.",
+  "piege": "Les ceintures (scapulaire : scapula et clavicule ; pelvienne : os coxaux) appartiennent au squelette appendiculaire.",
+  "voir": [
+   "moelle-rouge",
+   "os-compact"
+  ],
+  "ch": "ana2",
+  "lecon": "Le squelette, la forme des os et leurs reliefs"
+ },
+ {
+  "id": "tendon",
+  "mot": "Tendon",
+  "mots": [
+   "tendon",
+   "tendons"
+  ],
+  "def": "Cordon fibreux qui relie un muscle à un os.",
+  "place": "Le muscle tire sur l'os par ses tendons, insérés de part et d'autre d'au moins une articulation ; les tubercules et tubérosités des os sont des saillies où s'insèrent tendons et ligaments.",
+  "piege": "Le tendon relie un muscle à un os ; le ligament relie deux os.",
+  "voir": [
+   "ligament",
+   "agoniste-antagoniste"
+  ],
+  "ch": "ana2",
+  "lecon": "Le squelette, la forme des os et leurs reliefs"
+ },
+ {
+  "id": "ligament",
+  "mot": "Ligament",
+  "mots": [
+   "ligament",
+   "ligaments"
+  ],
+  "def": "Bande fibreuse qui relie deux os et renforce une articulation.",
+  "place": "Les ligaments renforcent la capsule des diarthroses ; leur lésion par un mouvement forcé est l'entorse. Au genou, un tiroir antérieur signe une rupture du ligament croisé antérieur.",
+  "piege": "Le ligament relie deux os ; le tendon relie un muscle à un os.",
+  "voir": [
+   "tendon",
+   "entorse",
+   "diarthrose"
+  ],
+  "ch": "ana2",
+  "lecon": "Le squelette, la forme des os et leurs reliefs"
+ },
+ {
+  "id": "diaphyse",
+  "mot": "Diaphyse",
+  "mots": [
+   "diaphyse",
+   "diaphyses"
+  ],
+  "def": "Corps d'un os long : un tube d'os compact autour de la cavité médullaire, qui contient de la moelle jaune (graisse) chez l'adulte.",
+  "place": "L'artère nourricière y pénètre par le trou nourricier. Entre diaphyse et épiphyse, la métaphyse porte chez l'enfant le cartilage de conjugaison.",
+  "voir": [
+   "epiphyse",
+   "os-compact",
+   "cartilage-de-conjugaison"
+  ],
+  "ch": "ana2",
+  "lecon": "L'anatomie d'un os long"
+ },
+ {
+  "id": "epiphyse",
+  "mot": "Épiphyse",
+  "mots": [
+   "épiphyse",
+   "épiphyses"
+  ],
+  "def": "Extrémité d'un os long : de l'os spongieux sous une fine coque d'os compact, avec des surfaces articulaires couvertes de cartilage articulaire.",
+  "place": "Chez l'enfant, le cartilage de conjugaison la sépare de la métaphyse ; les nouvelles cellules s'ajoutent côté épiphyse, qui est repoussée à mesure que l'os s'allonge.",
+  "voir": [
+   "diaphyse",
+   "os-spongieux",
+   "cartilage-de-conjugaison"
+  ],
+  "ch": "ana2",
+  "lecon": "L'anatomie d'un os long"
+ },
+ {
+  "id": "cartilage-de-conjugaison",
+  "mot": "Cartilage de conjugaison",
+  "mots": [
+   "cartilage de conjugaison",
+   "cartilages de conjugaison"
+  ],
+  "def": "Plaque de cartilage située dans la métaphyse d'un os long de l'enfant, qui fait grandir l'os en longueur (d'où son autre nom, cartilage de croissance).",
+  "place": "Ses chondrocytes se multiplient côté épiphyse et le cartilage est remplacé par de l'os côté diaphyse. À la fin de la puberté, sous l'effet des hormones sexuelles (surtout des œstrogènes, dans les deux sexes), il s'ossifie et la croissance s'arrête.",
+  "piege": "Invisible aux rayons X, il dessine chez l'enfant une ligne sombre entre épiphyse et métaphyse : ce n'est pas une fracture.",
+  "voir": [
+   "epiphyse",
+   "diaphyse",
+   "perioste"
+  ],
+  "ch": "ana2",
+  "lecon": "L'anatomie d'un os long"
+ },
+ {
+  "id": "perioste",
+  "mot": "Périoste",
+  "mots": [
+   "périoste"
+  ],
+  "def": "Membrane fibreuse, vascularisée et innervée, qui enveloppe l'os, sauf au niveau des surfaces articulaires.",
+  "place": "Il fait croître l'os en épaisseur et répare les fractures ; très innervé, c'est lui qui rend une fracture douloureuse. Chez l'enfant, épais et très actif, il explique la consolidation rapide et la fracture « en bois vert ».",
+  "piege": "Le périoste ne recouvre pas le cartilage articulaire ; la cavité médullaire est tapissée, elle, par l'endoste.",
+  "voir": [
+   "diaphyse",
+   "remodelage-osseux",
+   "capsule-articulaire"
+  ],
+  "ch": "ana2",
+  "lecon": "L'anatomie d'un os long"
+ },
+ {
+  "id": "moelle-rouge",
+  "mot": "Moelle rouge",
+  "mots": [
+   "moelle rouge"
+  ],
+  "def": "Moelle osseuse hématopoïétique, qui fabrique les cellules du sang ; elle se loge entre les travées de l'os spongieux.",
+  "place": "Chez le nouveau-né, presque toute la moelle est rouge ; elle est peu à peu remplacée par de la moelle jaune, graisseuse, dans les os des membres. Chez l'adulte, on la prélève au sternum (myélogramme) ou à la crête iliaque (biopsie).",
+  "piege": "La moelle rouge de l'adulte est surtout dans le squelette axial et les ceintures, pas dans les diaphyses, qui contiennent de la moelle jaune.",
+  "voir": [
+   "squelette-axial",
+   "os-spongieux",
+   "diaphyse"
+  ],
+  "ch": "ana2",
+  "lecon": "L'anatomie d'un os long"
+ },
+ {
+  "id": "os-compact",
+  "mot": "Os compact",
+  "mots": [
+   "os compact"
+  ],
+  "def": "Os dense, organisé en ostéons, qui forme la paroi de la diaphyse et la coque des épiphyses.",
+  "place": "Il est irrigué par l'artère nourricière et, pour sa couche externe, par les artères périostées ; dans l'os, le sang circule par les canaux de Havers et de Volkmann.",
+  "voir": [
+   "osteon",
+   "os-spongieux",
+   "diaphyse"
+  ],
+  "ch": "ana2",
+  "lecon": "L'anatomie d'un os long"
+ },
+ {
+  "id": "os-spongieux",
+  "mot": "Os spongieux",
+  "mots": [
+   "os spongieux"
+  ],
+  "def": "Os fait de travées, entre lesquelles se loge la moelle rouge ; il remplit les épiphyses.",
+  "place": "Il n'a pas d'ostéons. Dans l'ostéoporose, ses travées s'amincissent.",
+  "voir": [
+   "os-compact",
+   "moelle-rouge",
+   "osteoporose"
+  ],
+  "ch": "ana2",
+  "lecon": "L'anatomie d'un os long"
+ },
+ {
+  "id": "osteoblaste",
+  "mot": "Ostéoblaste",
+  "mots": [
+   "ostéoblastes"
+  ],
+  "def": "Cellule osseuse qui fabrique la matrice osseuse.",
+  "place": "Emmurés dans la matrice qu'ils ont produite, les ostéoblastes deviennent des ostéocytes. Dans le remodelage, ils comblent en quelques mois la cavité creusée par les ostéoclastes.",
+  "piege": "L'ostéoblaste construit, l'ostéoclaste détruit.",
+  "voir": [
+   "osteoclaste",
+   "remodelage-osseux"
+  ],
+  "ch": "ana2",
+  "lecon": "Le tissu osseux"
+ },
+ {
+  "id": "osteoclaste",
+  "mot": "Ostéoclaste",
+  "mots": [
+   "ostéoclastes"
+  ],
+  "def": "Grande cellule à plusieurs noyaux, issue de la lignée des monocytes, qui détruit (résorbe) l'os.",
+  "place": "Dans le remodelage, il creuse une cavité en quelques semaines. La PTH augmente la résorption osseuse ; la calcitonine et les bisphosphonates freinent les ostéoclastes.",
+  "piege": "L'ostéoclaste détruit, l'ostéoblaste construit.",
+  "voir": [
+   "osteoblaste",
+   "remodelage-osseux",
+   "osteoporose",
+   "pth"
+  ],
+  "ch": "ana2",
+  "lecon": "Le tissu osseux"
+ },
+ {
+  "id": "osteon",
+  "mot": "Ostéon (système de Havers)",
+  "mots": [
+   "ostéon",
+   "ostéons",
+   "système de Havers",
+   "canal de Havers",
+   "canaux de Havers"
+  ],
+  "def": "Unité de l'os compact : des lamelles concentriques disposées autour d'un canal de Havers, parallèle à l'axe de l'os, qui contient vaisseaux et nerfs.",
+  "place": "Les canaux de Volkmann, transversaux, relient les canaux de Havers entre eux.",
+  "piege": "L'os spongieux n'a pas d'ostéons.",
+  "voir": [
+   "os-compact",
+   "os-spongieux"
+  ],
+  "ch": "ana2",
+  "lecon": "Le tissu osseux"
+ },
+ {
+  "id": "remodelage-osseux",
+  "mot": "Remodelage osseux",
+  "mots": [
+   "remodelage",
+   "remodelé"
+  ],
+  "def": "Renouvellement permanent de l'os par de petites équipes de cellules : les ostéoclastes creusent une cavité, puis les ostéoblastes la comblent.",
+  "place": "Environ 10 % du squelette adulte est renouvelé chaque année : l'os répare ses microfissures, stocke ou libère du calcium et s'adapte aux contraintes (il se renforce là où il travaille, fond à l'alitement ou en apesanteur). Le remodelage est aussi la dernière étape de la consolidation d'une fracture.",
+  "voir": [
+   "osteoclaste",
+   "osteoblaste",
+   "osteoporose"
+  ],
+  "ch": "ana2",
+  "lecon": "Le tissu osseux"
+ },
+ {
+  "id": "osteoporose",
+  "mot": "Ostéoporose",
+  "mots": [
+   "ostéoporose"
+  ],
+  "def": "Perte de masse osseuse par excès durable de la résorption : l'os, normalement minéralisé mais moins abondant, casse pour un traumatisme minime.",
+  "place": "Fractures typiques : poignet, vertèbres (tassements), col du fémur. Le diagnostic se fait par ostéodensitométrie (T-score ≤ −2,5) ; la chute des œstrogènes à la ménopause accélère la résorption ; les bisphosphonates freinent les ostéoclastes.",
+  "piege": "Ostéoporose : moins d'os, mais normalement minéralisé ; ostéomalacie : os mal minéralisé.",
+  "voir": [
+   "osteomalacie",
+   "osteoclaste",
+   "remodelage-osseux"
+  ],
+  "ch": "ana2",
+  "lecon": "Le tissu osseux"
+ },
+ {
+  "id": "calcemie",
+  "mot": "Calcémie",
+  "mots": [
+   "calcémie"
+  ],
+  "def": "Concentration du calcium dans le sang, normalement entre 2,2 et 2,6 mmol/L, dont environ la moitié sous forme ionisée, active.",
+  "place": "Le calcium est indispensable aux muscles, aux nerfs et à la coagulation : l'os, qui contient 99 % du calcium du corps, sert de tampon sous le contrôle de la PTH, du calcitriol et de la calcitonine.",
+  "voir": [
+   "pth",
+   "calcitriol",
+   "calcitonine"
+  ],
+  "ch": "ana2",
+  "lecon": "L'os, réserve de calcium"
+ },
+ {
+  "id": "pth",
+  "mot": "PTH (parathormone)",
+  "mots": [
+   "PTH",
+   "parathormone"
+  ],
+  "def": "Hormone hypercalcémiante sécrétée par les parathyroïdes quand la calcémie baisse.",
+  "place": "Elle augmente la résorption osseuse, la réabsorption rénale du calcium et l'élimination urinaire du phosphate, et stimule l'activation de la vitamine D par le rein. Les parathyroïdes, en général quatre, collent à la face postérieure de la thyroïde : leur ablation accidentelle fait chuter la calcémie (fourmillements, crampes, voire tétanie).",
+  "piege": "La PTH est hypercalcémiante, la calcitonine hypocalcémiante.",
+  "voir": [
+   "calcemie",
+   "calcitriol",
+   "calcitonine",
+   "osteoclaste"
+  ],
+  "ch": "ana2",
+  "lecon": "L'os, réserve de calcium"
+ },
+ {
+  "id": "calcitriol",
+  "mot": "Calcitriol",
+  "mots": [
+   "calcitriol"
+  ],
+  "def": "Forme active de la vitamine D (1,25-dihydroxyvitamine D), qui augmente l'absorption intestinale du calcium et du phosphate et permet la minéralisation de l'os.",
+  "place": "La vitamine D vient de la peau (UVB) ou de l'alimentation ; elle est hydroxylée d'abord dans le foie, puis dans le rein (tubule proximal), sous l'effet de la PTH. L'insuffisance rénale chronique prive l'organisme de calcitriol.",
+  "piege": "Ordre à retenir : peau ou alimentation, puis foie, puis rein.",
+  "voir": [
+   "pth",
+   "osteomalacie",
+   "tubule-proximal"
+  ],
+  "ch": "ana2",
+  "lecon": "L'os, réserve de calcium"
+ },
+ {
+  "id": "calcitonine",
+  "mot": "Calcitonine",
+  "mots": [
+   "calcitonine"
+  ],
+  "def": "Hormone hypocalcémiante sécrétée par les cellules C de la thyroïde quand la calcémie monte ; elle freine les ostéoclastes.",
+  "place": "Son rôle est mineur chez l'humain, à côté de la PTH et du calcitriol.",
+  "voir": [
+   "pth",
+   "calcemie",
+   "osteoclaste"
+  ],
+  "ch": "ana2",
+  "lecon": "L'os, réserve de calcium"
+ },
+ {
+  "id": "osteomalacie",
+  "mot": "Ostéomalacie / rachitisme",
+  "mots": [
+   "ostéomalacie",
+   "rachitisme"
+  ],
+  "def": "Défaut de minéralisation de l'os par manque de vitamine D : l'os, mal minéralisé, se déforme ; on parle de rachitisme chez l'enfant (jambes arquées) et d'ostéomalacie chez l'adulte.",
+  "place": "D'où la supplémentation en vitamine D des nourrissons.",
+  "piege": "Ostéomalacie : os mal minéralisé ; ostéoporose : moins d'os, mais normalement minéralisé.",
+  "voir": [
+   "calcitriol",
+   "osteoporose"
+  ],
+  "ch": "ana2",
+  "lecon": "L'os, réserve de calcium"
+ },
+ {
+  "id": "diarthrose",
+  "mot": "Diarthrose (articulation synoviale)",
+  "mots": [
+   "diarthrose",
+   "diarthroses"
+  ],
+  "def": "Articulation mobile, dite synoviale : les surfaces articulaires, couvertes de cartilage hyalin, sont entourées d'une capsule qui délimite une cavité articulaire contenant la synovie.",
+  "place": "C'est l'une des trois classes d'articulations, avec les synarthroses (mobilité nulle ou presque, tissu fibreux : sutures du crâne) et les amphiarthroses (faible mobilité, cartilage : symphyse pubienne, disques intervertébraux). Les diarthroses se classent ensuite par la forme de leurs surfaces.",
+  "piege": "Plus une articulation est mobile, moins elle est stable.",
+  "voir": [
+   "capsule-articulaire",
+   "membrane-synoviale",
+   "articulation-spheroide"
+  ],
+  "ch": "ana2",
+  "lecon": "Les articulations"
+ },
+ {
+  "id": "capsule-articulaire",
+  "mot": "Capsule articulaire",
+  "mots": [
+   "capsule articulaire"
+  ],
+  "def": "Manchon fibreux qui entoure une diarthrose et ferme la cavité articulaire.",
+  "place": "Elle est renforcée par les ligaments et doublée à l'intérieur par la membrane synoviale. À l'épaule, une capsule distendue ou arrachée explique les luxations récidivantes du sujet jeune.",
+  "voir": [
+   "membrane-synoviale",
+   "ligament",
+   "luxation"
+  ],
+  "ch": "ana2",
+  "lecon": "Les articulations"
+ },
+ {
+  "id": "membrane-synoviale",
+  "mot": "Membrane synoviale",
+  "mots": [
+   "membrane synoviale"
+  ],
+  "def": "Membrane qui double la capsule d'une diarthrose à l'intérieur et sécrète la synovie, liquide visqueux qui lubrifie l'articulation et nourrit le cartilage.",
+  "place": "Son inflammation est l'arthrite (polyarthrite rhumatoïde, goutte, arthrite septique).",
+  "piege": "Elle ne recouvre pas le cartilage articulaire.",
+  "voir": [
+   "capsule-articulaire",
+   "arthrite",
+   "diarthrose"
+  ],
+  "ch": "ana2",
+  "lecon": "Les articulations"
+ },
+ {
+  "id": "articulation-spheroide",
+  "mot": "Articulation sphéroïde (énarthrose)",
+  "mots": [
+   "sphéroïde",
+   "sphéroïdes",
+   "énarthrose"
+  ],
+  "def": "Diarthrose où une tête sphérique s'emboîte dans une cavité ; elle permet des mouvements autour de trois axes.",
+  "place": "L'épaule (gléno-humérale) et la hanche (coxo-fémorale) sont sphéroïdes. L'épaule, à cavité plate et peu profonde, est la plus mobile et la plus souvent luxée ; à la hanche, l'acétabulum enveloppe profondément la tête du fémur : elle est très stable.",
+  "piege": "Même forme, mais pas le même emboîtement : mobilité de l'épaule contre stabilité de la hanche.",
+  "voir": [
+   "diarthrose",
+   "luxation",
+   "abduction-adduction"
+  ],
+  "ch": "ana2",
+  "lecon": "Les articulations"
+ },
+ {
+  "id": "agoniste-antagoniste",
+  "mot": "Agoniste / antagoniste",
+  "mots": [
+   "agoniste",
+   "agonistes",
+   "antagoniste"
+  ],
+  "def": "L'agoniste est le muscle moteur d'un mouvement ; l'antagoniste fait le mouvement inverse et doit se relâcher pendant que l'agoniste se contracte.",
+  "place": "Pour fléchir le coude, le biceps brachial et le brachial sont agonistes, le triceps brachial antagoniste ; des muscles synergistes aident l'agoniste. Un muscle ne peut que tirer : il rapproche ses deux insertions.",
+  "voir": [
+   "tendon",
+   "flexion"
+  ],
+  "ch": "ana2",
+  "lecon": "Muscles et leviers"
+ },
+ {
+  "id": "arthrose",
+  "mot": "Arthrose",
+  "mots": [
+   "arthrose"
+  ],
+  "def": "Usure du cartilage articulaire, avec une réaction de l'os voisin (ostéophytes).",
+  "place": "Douleur mécanique, à l'effort et calmée par le repos, raideur matinale brève ; l'interligne articulaire est pincé à la radiographie. Très fréquente après 60 ans (genou, hanche, mains). Sans vaisseaux, le cartilage cicatrise très mal.",
+  "piege": "Arthrose : usure (mécanique) ; arthrite : inflammation.",
+  "voir": [
+   "arthrite",
+   "diarthrose"
+  ],
+  "ch": "ana2",
+  "lecon": "Examiner une articulation ; atteintes fréquentes"
+ },
+ {
+  "id": "arthrite",
+  "mot": "Arthrite",
+  "mots": [
+   "arthrite"
+  ],
+  "def": "Inflammation de la membrane synoviale d'une articulation.",
+  "place": "Douleur inflammatoire, nocturne, raideur matinale de plus de 30 minutes, articulation chaude et gonflée. Causes : polyarthrite rhumatoïde, goutte, arthrite septique (urgence).",
+  "piege": "Arthrite : inflammation ; arthrose : usure (mécanique).",
+  "voir": [
+   "arthrose",
+   "membrane-synoviale"
+  ],
+  "ch": "ana2",
+  "lecon": "Examiner une articulation ; atteintes fréquentes"
+ },
+ {
+  "id": "entorse",
+  "mot": "Entorse",
+  "mots": [
+   "entorse"
+  ],
+  "def": "Lésion d'un ligament par un mouvement forcé ; les surfaces articulaires restent en contact.",
+  "place": "Sièges fréquents : la cheville (ligament collatéral latéral) et le genou.",
+  "piege": "Entorse : ligament lésé, surfaces en place ; luxation : surfaces qui ont perdu le contact.",
+  "voir": [
+   "ligament",
+   "luxation"
+  ],
+  "ch": "ana2",
+  "lecon": "Examiner une articulation ; atteintes fréquentes"
+ },
+ {
+  "id": "luxation",
+  "mot": "Luxation",
+  "mots": [
+   "luxation",
+   "luxations"
+  ],
+  "def": "Perte complète et permanente du contact entre les surfaces d'une articulation ; on parle de subluxation si la perte est partielle.",
+  "place": "L'épaule est la plus souvent luxée, le plus souvent en avant (chute bras écarté et tourné en dehors) ; avant de la réduire, on teste la sensibilité du moignon de l'épaule, territoire du nerf axillaire. Dans la luxation postérieure de la hanche, le membre est en flexion, adduction et rotation médiale.",
+  "piege": "Luxation : surfaces qui ont perdu le contact ; entorse : ligament lésé, surfaces en place.",
+  "voir": [
+   "entorse",
+   "articulation-spheroide",
+   "capsule-articulaire"
+  ],
+  "ch": "ana2",
+  "lecon": "Examiner une articulation ; atteintes fréquentes"
+ },
+ {
+  "id": "choc-de-pointe",
+  "mot": "Choc de pointe",
+  "mots": [
+   "choc de pointe"
+  ],
+  "def": "Battement de la pointe du cœur contre la paroi thoracique, perçu au 5e espace intercostal gauche, sur la ligne médioclaviculaire.",
+  "place": "La pointe (apex), formée par le ventricule gauche, est dirigée en avant, à gauche et en bas ; on la repère en comptant les espaces intercostaux depuis l'angle sternal.",
+  "voir": [
+   "angle-sternal",
+   "mediastin"
+  ],
+  "ch": "ana3",
+  "lecon": "Situation et enveloppes du cœur"
+ },
+ {
+  "id": "pericarde",
+  "mot": "Péricarde",
+  "mots": [
+   "péricarde",
+   "péricarde fibreux",
+   "péricarde séreux"
+  ],
+  "def": "Enveloppe du cœur : un péricarde fibreux, sac résistant et inextensible fixé au diaphragme et au sternum, doublé d'un péricarde séreux à deux feuillets, dont le viscéral (épicarde) recouvre le cœur.",
+  "place": "Entre les deux feuillets séreux, la cavité péricardique contient quelques dizaines de millilitres de liquide qui laissent le cœur glisser. Un épanchement rapide (péricardite, plaie du cœur) comprime les cavités, car le péricarde fibreux ne se dilate pas : le débit s'effondre, il faut évacuer le liquide par ponction.",
+  "voir": [
+   "sereuse",
+   "mediastin",
+   "debit-cardiaque"
+  ],
+  "ch": "ana3",
+  "lecon": "Situation et enveloppes du cœur"
+ },
+ {
+  "id": "atrium",
+  "mot": "Atrium (oreillette)",
+  "mots": [
+   "atrium",
+   "atriums",
+   "oreillettes"
+  ],
+  "def": "Chacune des deux cavités supérieures du cœur, qui reçoivent le sang (anciennement oreillettes) : l'atrium droit reçoit les veines caves et le sinus coronaire, l'atrium gauche les quatre veines pulmonaires.",
+  "place": "Le sang passe ensuite dans le ventricule du même côté par une valve atrio-ventriculaire (tricuspide à droite, mitrale à gauche). L'atrium droit contient le nœud sinusal ; l'atrium gauche, cavité la plus postérieure, est au contact de l'œsophage.",
+  "piege": "Chez l'adulte, cœur droit et cœur gauche ne communiquent pas : le septum interatrial sépare les deux atriums.",
+  "voir": [
+   "valve-tricuspide",
+   "valve-mitrale",
+   "noeud-sinusal",
+   "veines-pulmonaires"
+  ],
+  "ch": "ana3",
+  "lecon": "Les cavités et les valves"
+ },
+ {
+  "id": "valve-tricuspide",
+  "mot": "Valve tricuspide",
+  "mots": [
+   "tricuspide"
+  ],
+  "def": "Valve atrio-ventriculaire droite, entre atrium droit et ventricule droit, à trois cuspides retenues par des cordages tendineux attachés aux piliers.",
+  "place": "Elle se ferme au début de la systole, avec la mitrale : ces fermetures produisent le premier bruit du cœur (B1).",
+  "voir": [
+   "valve-mitrale",
+   "cordages-piliers",
+   "systole"
+  ],
+  "ch": "ana3",
+  "lecon": "Les cavités et les valves"
+ },
+ {
+  "id": "valve-mitrale",
+  "mot": "Valve mitrale",
+  "mots": [
+   "mitrale"
+  ],
+  "def": "Valve atrio-ventriculaire gauche, entre atrium gauche et ventricule gauche, à deux cuspides (bicuspide), retenue par des cordages et des piliers.",
+  "place": "Moyen mnémotechnique : comme la mitre d'un évêque, elle a deux pointes ; elle est à gauche. Sa fermeture, au début de la systole, participe au premier bruit (B1).",
+  "voir": [
+   "valve-tricuspide",
+   "valves-sigmoides",
+   "cordages-piliers"
+  ],
+  "ch": "ana3",
+  "lecon": "Les cavités et les valves"
+ },
+ {
+  "id": "valves-sigmoides",
+  "mot": "Valves sigmoïdes (semi-lunaires)",
+  "mots": [
+   "valves sigmoïdes",
+   "sigmoïdes",
+   "valvules semi-lunaires"
+  ],
+  "def": "Valves pulmonaire et aortique, à la sortie des ventricules : chacune faite de trois valvules semi-lunaires « en nid de pigeon », sans cordages.",
+  "place": "Elles s'ouvrent pendant l'éjection et se ferment au début de la diastole : leur fermeture produit le deuxième bruit (B2). Les artères coronaires naissent juste au-dessus de la valve aortique.",
+  "piege": "Les valves sont passives : elles s'ouvrent et se ferment sous l'effet des différences de pression, pas des muscles.",
+  "voir": [
+   "valve-mitrale",
+   "diastole",
+   "arteres-coronaires"
+  ],
+  "ch": "ana3",
+  "lecon": "Les cavités et les valves"
+ },
+ {
+  "id": "cordages-piliers",
+  "mot": "Cordages tendineux et piliers",
+  "mots": [
+   "cordages tendineux",
+   "cordages",
+   "muscles papillaires",
+   "piliers"
+  ],
+  "def": "Les cordages tendineux relient les cuspides des valves atrio-ventriculaires aux piliers (muscles papillaires), saillies musculaires de la paroi des ventricules.",
+  "place": "Les piliers se contractent avec les ventricules et tendent les cordages : en systole, ils empêchent la mitrale et la tricuspide de se retourner dans les atriums.",
+  "piege": "Ils ne servent pas à ouvrir les valves ; les valves sigmoïdes n'ont pas de cordages.",
+  "voir": [
+   "valve-mitrale",
+   "valve-tricuspide",
+   "systole"
+  ],
+  "ch": "ana3",
+  "lecon": "Les cavités et les valves"
+ },
+ {
+  "id": "squelette-fibreux",
+  "mot": "Squelette fibreux du cœur",
+  "mots": [
+   "squelette fibreux"
+  ],
+  "def": "Plan de tissu conjonctif dense situé entre atriums et ventricules, sur lequel les quatre valves sont fixées.",
+  "place": "Charpente du cœur, il est aussi un isolant électrique : le faisceau de His est la seule voie normale par laquelle l'excitation le traverse.",
+  "voir": [
+   "faisceau-de-his",
+   "valves-sigmoides",
+   "tissu-nodal"
+  ],
+  "ch": "ana3",
+  "lecon": "Les cavités et les valves"
+ },
+ {
+  "id": "artere-pulmonaire",
+  "mot": "Tronc et artères pulmonaires",
+  "mots": [
+   "tronc pulmonaire",
+   "artère pulmonaire",
+   "artères pulmonaires"
+  ],
+  "def": "Le tronc pulmonaire part du ventricule droit et se divise en artères pulmonaires droite et gauche, qui conduisent aux poumons un sang pauvre en O₂.",
+  "place": "Ils ouvrent la circulation pulmonaire, à basse pression (≈ 25/10 mmHg). Un caillot venu d'une veine profonde de la jambe s'y bloque : c'est l'embolie pulmonaire.",
+  "piege": "Une artère part du cœur, quel que soit son contenu en O₂ : l'artère pulmonaire transporte du sang pauvre en O₂.",
+  "voir": [
+   "veines-pulmonaires",
+   "hematose",
+   "hile"
+  ],
+  "ch": "ana3",
+  "lecon": "Les gros vaisseaux et les deux circulations"
+ },
+ {
+  "id": "veines-pulmonaires",
+  "mot": "Veines pulmonaires",
+  "mots": [
+   "veines pulmonaires",
+   "veine pulmonaire"
+  ],
+  "def": "Quatre veines, deux par poumon, qui ramènent à l'atrium gauche le sang oxygéné dans les poumons.",
+  "place": "Elles ferment la circulation pulmonaire ; le sang passe ensuite dans le ventricule gauche, puis dans l'aorte, pour la circulation systémique, à haute pression (≈ 120/80 mmHg).",
+  "piege": "Une veine revient au cœur, quel que soit son contenu en O₂ : les veines pulmonaires transportent du sang riche en O₂.",
+  "voir": [
+   "artere-pulmonaire",
+   "atrium",
+   "hematose"
+  ],
+  "ch": "ana3",
+  "lecon": "Les gros vaisseaux et les deux circulations"
+ },
+ {
+  "id": "hematose",
+  "mot": "Hématose",
+  "mots": [
+   "hématose"
+  ],
+  "def": "Enrichissement du sang en O₂ et élimination de son CO₂ dans les capillaires des poumons.",
+  "place": "C'est le rôle de la circulation pulmonaire ; elle se fait par diffusion à travers la barrière alvéolo-capillaire.",
+  "voir": [
+   "artere-pulmonaire",
+   "alveole",
+   "pression-partielle"
+  ],
+  "ch": "ana3",
+  "lecon": "Les gros vaisseaux et les deux circulations"
+ },
+ {
+  "id": "arteres-coronaires",
+  "mot": "Artères coronaires",
+  "mots": [
+   "artères coronaires",
+   "coronaire droite",
+   "coronaire gauche",
+   "coronaires"
+  ],
+  "def": "Artères propres du cœur, nées de l'aorte juste au-dessus de la valve aortique ; elles irriguent le myocarde.",
+  "place": "La coronaire gauche se divise en interventriculaire antérieure (IVA) et circonflexe et irrigue la plus grande partie du ventricule gauche et du septum ; la coronaire droite irrigue le cœur droit, une partie de la face inférieure et, chez la plupart des personnes, le nœud atrio-ventriculaire. Le sang y passe surtout en diastole.",
+  "piege": "Elles ont peu d'anastomoses efficaces : une branche bouchée prive de sang tout son territoire.",
+  "voir": [
+   "infarctus",
+   "diastole",
+   "noeud-atrio-ventriculaire"
+  ],
+  "ch": "ana3",
+  "lecon": "La vascularisation du cœur : les coronaires"
+ },
+ {
+  "id": "infarctus",
+  "mot": "Infarctus",
+  "mots": [
+   "infarctus",
+   "infarctus du myocarde",
+   "infarctus rénal"
+  ],
+  "def": "Mort (nécrose) d'un territoire d'organe privé de sang par l'occlusion de son artère, après une phase de souffrance (ischémie).",
+  "place": "Au cœur, une plaque d'athérome se rompt et un caillot bouche une coronaire : premières lésions irréversibles en 20 à 30 minutes, douleur en étau derrière le sternum, sus-décalage du segment ST, troponine élevée ; il faut déboucher l'artère au plus vite (angioplastie avec stent, ou thrombolytique). Le rein, dont les artères segmentaires sont terminales, peut faire de même un infarctus rénal.",
+  "piege": "La douleur d'un infarctus du myocarde peut être épigastrique : devant une « douleur d'estomac » chez un patient à risque, on fait un ECG.",
+  "voir": [
+   "arteres-coronaires",
+   "segment-st",
+   "ecg",
+   "arteres-segmentaires"
+  ],
+  "ch": "ana3",
+  "lecon": "La vascularisation du cœur : les coronaires"
+ },
+ {
+  "id": "tissu-nodal",
+  "mot": "Tissu nodal",
+  "mots": [
+   "tissu nodal"
+  ],
+  "def": "Ensemble de cellules musculaires cardiaques spécialisées qui se dépolarisent spontanément et propagent l'excitation : il rend le cœur automatique.",
+  "place": "Il comprend le nœud sinusal, le nœud atrio-ventriculaire, le faisceau de His et le réseau de Purkinje. Preuve de l'automatisme : un cœur greffé, dont les nerfs ont été coupés, continue de battre ; les nerfs ne font que régler la fréquence.",
+  "voir": [
+   "noeud-sinusal",
+   "noeud-atrio-ventriculaire",
+   "faisceau-de-his",
+   "reseau-de-purkinje"
+  ],
+  "ch": "ana3",
+  "lecon": "Le tissu nodal : le cœur bat tout seul"
+ },
+ {
+  "id": "noeud-sinusal",
+  "mot": "Nœud sinusal",
+  "mots": [
+   "nœud sinusal"
+  ],
+  "def": "Pacemaker naturel du cœur, situé dans la paroi de l'atrium droit près de l'abouchement de la veine cave supérieure ; il impose 60 à 100 battements par minute au repos.",
+  "place": "Étage le plus rapide du tissu nodal, il impose son rythme (rythme sinusal : chaque QRS précédé d'une onde P). Le nerf vague le freine au repos ; sans ce frein, il battrait vers 100/min. S'il fait défaut, un relais plus lent prend la main.",
+  "voir": [
+   "tissu-nodal",
+   "noeud-atrio-ventriculaire",
+   "onde-p"
+  ],
+  "ch": "ana3",
+  "lecon": "Le tissu nodal : le cœur bat tout seul"
+ },
+ {
+  "id": "noeud-atrio-ventriculaire",
+  "mot": "Nœud atrio-ventriculaire",
+  "mots": [
+   "nœud atrio-ventriculaire"
+  ],
+  "def": "Relais du tissu nodal situé dans la partie basse du septum interatrial ; il ralentit la conduction d'environ 0,1 s.",
+  "place": "Ce délai laisse aux atriums le temps de finir de remplir les ventricules ; il correspond surtout à l'intervalle PR de l'ECG. Irrigué le plus souvent par la coronaire droite, il peut souffrir dans un infarctus inférieur. Son rythme propre est d'environ 40 à 60/min.",
+  "voir": [
+   "noeud-sinusal",
+   "faisceau-de-his",
+   "bloc-atrio-ventriculaire",
+   "ecg"
+  ],
+  "ch": "ana3",
+  "lecon": "Le tissu nodal : le cœur bat tout seul"
+ },
+ {
+  "id": "faisceau-de-his",
+  "mot": "Faisceau de His",
+  "mots": [
+   "faisceau de His"
+  ],
+  "def": "Voie de conduction qui part du nœud atrio-ventriculaire, traverse le squelette fibreux et se divise dans le septum interventriculaire en branches droite et gauche.",
+  "place": "C'est la seule voie électrique normale entre atriums et ventricules ; il se prolonge par le réseau de Purkinje.",
+  "voir": [
+   "squelette-fibreux",
+   "reseau-de-purkinje",
+   "noeud-atrio-ventriculaire"
+  ],
+  "ch": "ana3",
+  "lecon": "Le tissu nodal : le cœur bat tout seul"
+ },
+ {
+  "id": "reseau-de-purkinje",
+  "mot": "Réseau de Purkinje",
+  "mots": [
+   "réseau de Purkinje"
+  ],
+  "def": "Ramifications terminales du tissu nodal, sous l'endocarde, qui distribuent très vite l'excitation à tout le myocarde ventriculaire, de la pointe vers la base.",
+  "place": "Les ventricules se contractent ainsi de la pointe vers la base et chassent le sang vers les orifices artériels, situés en haut. Sur l'ECG, la dépolarisation des ventricules donne le complexe QRS.",
+  "voir": [
+   "faisceau-de-his",
+   "complexe-qrs"
+  ],
+  "ch": "ana3",
+  "lecon": "Le tissu nodal : le cœur bat tout seul"
+ },
+ {
+  "id": "bloc-atrio-ventriculaire",
+  "mot": "Bloc atrio-ventriculaire",
+  "mots": [
+   "bloc atrio-ventriculaire"
+  ],
+  "def": "Interruption de la conduction entre atriums et ventricules ; complet, il prive les ventricules des ordres du nœud sinusal.",
+  "place": "Les ventricules battent alors à leur rythme d'échappement, lent (≈ 30 à 40/min) : débit cardiaque bas, malaises, voire perte de connaissance. Traitement : un stimulateur cardiaque (pacemaker artificiel).",
+  "voir": [
+   "noeud-atrio-ventriculaire",
+   "tissu-nodal",
+   "debit-cardiaque"
+  ],
+  "ch": "ana3",
+  "lecon": "Le tissu nodal : le cœur bat tout seul"
+ },
+ {
+  "id": "systole",
+  "mot": "Systole",
+  "mots": [
+   "systole"
+  ],
+  "def": "Phase de contraction des ventricules (≈ 0,3 s à 75 battements/min) : contraction isovolumétrique, toutes valves fermées, puis éjection quand la pression ventriculaire dépasse celle des artères.",
+  "place": "Elle commence par la fermeture des valves atrio-ventriculaires, qui donne le premier bruit (B1). En systole, le muscle contracté écrase les coronaires : le myocarde est surtout irrigué en diastole.",
+  "piege": "B1 marque le début de la systole ventriculaire, pas la contraction des atriums.",
+  "voir": [
+   "diastole",
+   "valve-mitrale",
+   "volume-ejection-systolique"
+  ],
+  "ch": "ana3",
+  "lecon": "Le cycle cardiaque et le débit"
+ },
+ {
+  "id": "diastole",
+  "mot": "Diastole",
+  "mots": [
+   "diastole"
+  ],
+  "def": "Phase de relâchement et de remplissage des ventricules (≈ 0,5 s à 75 battements/min).",
+  "place": "Elle commence par la fermeture des valves sigmoïdes (B2) et la relaxation isovolumétrique ; puis les valves atrio-ventriculaires s'ouvrent, et le remplissage, surtout passif (70 à 80 % du volume), est complété par la contraction des atriums. Quand le cœur accélère, c'est surtout la diastole qui raccourcit.",
+  "voir": [
+   "systole",
+   "valves-sigmoides",
+   "arteres-coronaires"
+  ],
+  "ch": "ana3",
+  "lecon": "Le cycle cardiaque et le débit"
+ },
+ {
+  "id": "volume-ejection-systolique",
+  "mot": "Volume d'éjection systolique (VES)",
+  "mots": [
+   "VES",
+   "volume d'éjection systolique"
+  ],
+  "def": "Volume de sang éjecté par un ventricule à chaque battement : VES = VTD − VTS, environ 70 mL au repos.",
+  "place": "Le volume télédiastolique (VTD, ≈ 120 à 130 mL) est le volume en fin de remplissage, le volume télésystolique (VTS, ≈ 50 à 60 mL) ce qui reste après l'éjection. Le VES dépend de la précharge, de la contractilité et de la postcharge ; multiplié par la fréquence cardiaque, il donne le débit cardiaque.",
+  "voir": [
+   "debit-cardiaque",
+   "fraction-d-ejection",
+   "precharge",
+   "postcharge"
+  ],
+  "ch": "ana3",
+  "lecon": "Le cycle cardiaque et le débit"
+ },
+ {
+  "id": "fraction-d-ejection",
+  "mot": "Fraction d'éjection",
+  "mots": [
+   "fraction d'éjection"
+  ],
+  "def": "Part du volume télédiastolique éjectée à chaque battement : VES ÷ VTD, normalement d'environ 55 à 70 %.",
+  "place": "Elle baisse dans l'insuffisance cardiaque.",
+  "voir": [
+   "volume-ejection-systolique",
+   "debit-cardiaque"
+  ],
+  "ch": "ana3",
+  "lecon": "Le cycle cardiaque et le débit"
+ },
+ {
+  "id": "debit-cardiaque",
+  "mot": "Débit cardiaque",
+  "mots": [
+   "débit cardiaque"
+  ],
+  "def": "Volume de sang éjecté par chaque ventricule en une minute : Qc = FC × VES, environ 5 L/min au repos.",
+  "place": "Il peut atteindre 20 à 25 L/min à l'effort, davantage chez un athlète d'endurance. Les deux ventricules, branchés en série, ont le même débit ; les reins en reçoivent 20 à 25 %.",
+  "piege": "Le ventricule gauche est plus épais, mais il n'éjecte pas plus de sang que le droit : même débit, pression bien plus forte.",
+  "voir": [
+   "volume-ejection-systolique",
+   "precharge",
+   "postcharge"
+  ],
+  "ch": "ana3",
+  "lecon": "Le cycle cardiaque et le débit"
+ },
+ {
+  "id": "precharge",
+  "mot": "Précharge",
+  "mots": [
+   "précharge"
+  ],
+  "def": "Remplissage du ventricule en fin de diastole, c'est-à-dire son étirement avant la contraction.",
+  "place": "Loi de Frank-Starling : plus le ventricule est étiré, plus il se contracte fort ; le cœur éjecte ce qu'il reçoit. Quand le retour veineux baisse, le VES baisse et le cœur accélère pour maintenir le débit.",
+  "voir": [
+   "postcharge",
+   "volume-ejection-systolique",
+   "debit-cardiaque"
+  ],
+  "ch": "ana3",
+  "lecon": "Le cycle cardiaque et le débit"
+ },
+ {
+  "id": "postcharge",
+  "mot": "Postcharge",
+  "mots": [
+   "postcharge"
+  ],
+  "def": "Résistance que le ventricule doit vaincre pour éjecter le sang : la pression artérielle, ou une valve aortique rétrécie.",
+  "place": "Plus elle est forte, plus l'éjection est difficile ; si elle augmente durablement (hypertension artérielle, rétrécissement aortique), le ventricule gauche s'épaissit : c'est l'hypertrophie ventriculaire gauche.",
+  "voir": [
+   "precharge",
+   "volume-ejection-systolique",
+   "valves-sigmoides"
+  ],
+  "ch": "ana3",
+  "lecon": "Le cycle cardiaque et le débit"
+ },
+ {
+  "id": "ecg",
+  "mot": "Électrocardiogramme (ECG)",
+  "mots": [
+   "ECG",
+   "électrocardiogramme"
+  ],
+  "def": "Enregistrement, par des électrodes posées sur la peau, de l'activité électrique du cœur, et non de sa contraction.",
+  "place": "Le papier défile à 25 mm/s : un petit carreau vaut 0,04 s, un grand 0,20 s ; FC ≈ 300 ÷ nombre de grands carreaux entre deux QRS. On y lit l'onde P, l'intervalle PR, le complexe QRS, le segment ST et l'onde T (repolarisation des ventricules).",
+  "piege": "Rythme normal entre 60 et 100/min : en dessous, bradycardie ; au-dessus, tachycardie.",
+  "voir": [
+   "onde-p",
+   "complexe-qrs",
+   "segment-st",
+   "noeud-sinusal"
+  ],
+  "ch": "ana3",
+  "lecon": "Initiation à l'électrocardiogramme"
+ },
+ {
+  "id": "onde-p",
+  "mot": "Onde P",
+  "mots": [
+   "onde P"
+  ],
+  "def": "Première onde de l'ECG : la dépolarisation des atriums (durée < 0,12 s).",
+  "place": "Elle précède de peu leur contraction. L'intervalle PR, du début de P au début du QRS (0,12 à 0,20 s), traduit surtout le délai du nœud atrio-ventriculaire. En rythme sinusal, chaque QRS est précédé d'une onde P.",
+  "piege": "L'onde P n'est pas la contraction des atriums, mais leur dépolarisation.",
+  "voir": [
+   "ecg",
+   "complexe-qrs",
+   "noeud-sinusal"
+  ],
+  "ch": "ana3",
+  "lecon": "Initiation à l'électrocardiogramme"
+ },
+ {
+  "id": "complexe-qrs",
+  "mot": "Complexe QRS",
+  "mots": [
+   "QRS",
+   "complexe QRS"
+  ],
+  "def": "Partie de l'ECG qui traduit la dépolarisation des ventricules (durée < 0,12 s).",
+  "place": "La repolarisation des atriums y est masquée ; la repolarisation des ventricules donne ensuite l'onde T.",
+  "voir": [
+   "onde-p",
+   "segment-st",
+   "reseau-de-purkinje"
+  ],
+  "ch": "ana3",
+  "lecon": "Initiation à l'électrocardiogramme"
+ },
+ {
+  "id": "segment-st",
+  "mot": "Segment ST",
+  "mots": [
+   "segment ST"
+  ],
+  "def": "Portion de l'ECG entre le QRS et l'onde T, pendant laquelle les ventricules sont entièrement dépolarisés : normalement plat (isoélectrique).",
+  "place": "Dans l'infarctus du myocarde, il est souvent sus-décalé.",
+  "voir": [
+   "complexe-qrs",
+   "infarctus",
+   "ecg"
+  ],
+  "ch": "ana3",
+  "lecon": "Initiation à l'électrocardiogramme"
+ },
+ {
+  "id": "embolie-pulmonaire",
+  "mot": "Embolie pulmonaire",
+  "mots": [
+   "embolie pulmonaire"
+  ],
+  "def": "Obstruction d'une artère pulmonaire par un caillot, le plus souvent venu d'une veine profonde de la jambe (phlébite).",
+  "place": "Le caillot remonte par la veine cave inférieure, traverse l'atrium et le ventricule droits, puis se bloque dans les artères pulmonaires, de plus en plus fines. Signes : essoufflement brutal, douleur thoracique.",
+  "voir": [
+   "artere-pulmonaire",
+   "hematose"
+  ],
+  "ch": "ana3",
+  "lecon": "Les gros vaisseaux et les deux circulations"
+ },
+ {
+  "id": "espace-mort",
+  "mot": "Espace mort anatomique",
+  "mots": [
+   "espace mort anatomique",
+   "espace mort"
+  ],
+  "def": "Volume des voies aériennes de conduction, du nez aux bronchioles terminales, où l'air ne participe à aucun échange : environ 150 mL.",
+  "place": "Sur les 500 mL d'une respiration calme, les 150 premiers millilitres restent dans l'espace mort : seuls ≈ 350 mL par cycle atteignent les alvéoles. La zone de conduction filtre, réchauffe et humidifie l'air ; les échanges commencent aux bronchioles respiratoires.",
+  "voir": [
+   "volume-courant",
+   "alveole",
+   "bronchiole"
+  ],
+  "ch": "ana4",
+  "lecon": "Le plan d'ensemble et les voies aériennes supérieures"
+ },
+ {
+  "id": "epithelium-cilie",
+  "mot": "Épithélium cilié",
+  "mots": [
+   "épithélium cilié",
+   "cellules caliciformes"
+  ],
+  "def": "Épithélium qui tapisse la trachée et les bronches : des cellules ciliées, entre lesquelles des cellules caliciformes sécrètent le mucus.",
+  "place": "Les poussières collent au mucus, que les cils font remonter vers le pharynx, où il est avalé ; le tabac ralentit cet escalator.",
+  "voir": [
+   "bronche-souche",
+   "bronchiole"
+  ],
+  "ch": "ana4",
+  "lecon": "La trachée et les bronches"
+ },
+ {
+  "id": "bronche-souche",
+  "mot": "Bronches souches",
+  "mots": [
+   "bronche souche",
+   "bronche droite"
+  ],
+  "def": "Les deux bronches nées de la bifurcation de la trachée (la carène, vers T4-T5), chacune entrant dans un poumon par son hile. La droite est courte (≈ 2,5 cm), large et presque verticale ; la gauche, longue (≈ 5 cm), plus étroite et plus horizontale, passe sous la crosse de l'aorte.",
+  "place": "La droite donne 3 bronches lobaires, la gauche 2 ; elles se divisent ensuite en bronches segmentaires, chacune pour un segment pulmonaire que le chirurgien peut retirer isolément.",
+  "piege": "Un corps étranger inhalé ou une sonde d'intubation enfoncée trop loin va le plus souvent dans la bronche droite.",
+  "voir": [
+   "epithelium-cilie",
+   "hile",
+   "bronchiole"
+  ],
+  "ch": "ana4",
+  "lecon": "La trachée et les bronches"
+ },
+ {
+  "id": "bronchiole",
+  "mot": "Bronchiole",
+  "mots": [
+   "bronchioles"
+  ],
+  "def": "Petite bronche de moins de 1 mm de diamètre, sans cartilage, dont la paroi est riche en muscle lisse.",
+  "place": "En descendant l'arbre bronchique, le cartilage disparaît et le muscle lisse augmente ; celui-ci est contracté par le parasympathique et relâché par l'adrénaline, via les récepteurs β2. Les bronchioles terminales finissent la zone de conduction ; les bronchioles respiratoires portent les premières alvéoles.",
+  "voir": [
+   "asthme",
+   "espace-mort",
+   "alveole"
+  ],
+  "ch": "ana4",
+  "lecon": "La trachée et les bronches"
+ },
+ {
+  "id": "asthme",
+  "mot": "Asthme",
+  "mots": [
+   "asthme"
+  ],
+  "def": "Maladie où, pendant la crise, le muscle lisse des petites bronches se contracte et la muqueuse enflammée gonfle : l'air passe mal, surtout à l'expiration (sifflements).",
+  "place": "C'est un trouble obstructif : le VEMS baisse. La crise se traite par un bronchodilatateur inhalé, le salbutamol, qui stimule les récepteurs β2 et relâche le muscle lisse.",
+  "voir": [
+   "bronchiole",
+   "vems",
+   "bpco"
+  ],
+  "ch": "ana4",
+  "lecon": "La trachée et les bronches"
+ },
+ {
+  "id": "hile",
+  "mot": "Hile",
+  "mots": [
+   "hile"
+  ],
+  "def": "Zone d'un organe par où entrent et sortent ses vaisseaux, ses nerfs et ses conduits.",
+  "place": "Le hile du poumon, sur sa face médiale, laisse passer la bronche souche, l'artère pulmonaire, les veines pulmonaires et les nerfs ; les deux feuillets de la plèvre s'y rejoignent. Le hile du rein, sur son bord médial concave, contient d'avant en arrière la veine rénale, l'artère rénale et le bassinet (« VAU »).",
+  "voir": [
+   "bronche-souche",
+   "plevre",
+   "bassinet"
+  ],
+  "ch": "ana4",
+  "lecon": "Les poumons et la plèvre"
+ },
+ {
+  "id": "plevre",
+  "mot": "Plèvre",
+  "mots": [
+   "plèvre",
+   "plèvre viscérale",
+   "plèvre pariétale"
+  ],
+  "def": "Séreuse du poumon : la plèvre viscérale, collée au poumon, s'enfonce dans les scissures ; la plèvre pariétale tapisse la paroi du thorax, le diaphragme et le médiastin.",
+  "place": "Les deux feuillets se rejoignent au hile et bordent la cavité pleurale.",
+  "voir": [
+   "cavite-pleurale",
+   "sereuse",
+   "pneumothorax"
+  ],
+  "ch": "ana4",
+  "lecon": "Les poumons et la plèvre"
+ },
+ {
+  "id": "cavite-pleurale",
+  "mot": "Cavité pleurale",
+  "mots": [
+   "cavité pleurale",
+   "cavités pleurales"
+  ],
+  "def": "Espace virtuel entre les deux feuillets de la plèvre, qui contient quelques millilitres de liquide ; sa pression est négative, environ 5 cmH₂O sous la pression atmosphérique au repos.",
+  "place": "Le poumon élastique tend à se rétracter vers le hile et la paroi tend à s'écarter : la pression devient négative, et le film liquide colle le poumon à la paroi, comme deux lames de verre mouillées. Quand le thorax s'agrandit, le poumon suit.",
+  "voir": [
+   "plevre",
+   "pneumothorax",
+   "diaphragme"
+  ],
+  "ch": "ana4",
+  "lecon": "Les poumons et la plèvre"
+ },
+ {
+  "id": "pneumothorax",
+  "mot": "Pneumothorax",
+  "mots": [
+   "pneumothorax"
+  ],
+  "def": "Présence d'air dans la cavité pleurale : la pression pleurale devient égale à la pression atmosphérique et le poumon se rétracte vers son hile.",
+  "place": "Il survient par rupture d'une petite bulle à la surface du poumon (pneumothorax spontané, typiquement chez un homme jeune, grand, mince et fumeur) ou par plaie du thorax ; il donne une douleur thoracique brutale et un essoufflement. Compressif, c'est une urgence : on évacue l'air par une aiguille ou un drain.",
+  "voir": [
+   "cavite-pleurale",
+   "plevre",
+   "sereuse"
+  ],
+  "ch": "ana4",
+  "lecon": "Les poumons et la plèvre"
+ },
+ {
+  "id": "alveole",
+  "mot": "Alvéole pulmonaire",
+  "mots": [
+   "alvéoles"
+  ],
+  "def": "Petit sac d'environ 0,2 mm où se font les échanges gazeux ; les deux poumons en comptent environ 300 à 500 millions, soit 70 à 100 m² de surface d'échange.",
+  "place": "Chaque alvéole est enveloppée d'un réseau serré de capillaires ; sa paroi est faite de pneumocytes de type I et II, et des macrophages alvéolaires y avalent poussières et microbes.",
+  "voir": [
+   "pneumocyte-1",
+   "pneumocyte-2",
+   "surfactant",
+   "loi-de-fick"
+  ],
+  "ch": "ana4",
+  "lecon": "Les alvéoles et la barrière alvéolo-capillaire"
+ },
+ {
+  "id": "pneumocyte-1",
+  "mot": "Pneumocyte de type I",
+  "mots": [
+   "pneumocyte de type I",
+   "pneumocytes I",
+   "pneumocyte I"
+  ],
+  "def": "Cellule très aplatie de la paroi alvéolaire, qui couvre environ 95 % de sa surface et laisse passer les gaz.",
+  "place": "Avec les lames basales (souvent fusionnées) et la cellule endothéliale du capillaire, il forme la barrière alvéolo-capillaire, épaisse d'environ 0,5 µm, que l'O₂ et le CO₂ traversent par diffusion passive. La fibrose pulmonaire l'épaissit ; l'emphysème détruit les parois et réduit la surface.",
+  "piege": "La barrière comprend le pneumocyte de type I, pas le type II.",
+  "voir": [
+   "pneumocyte-2",
+   "alveole",
+   "loi-de-fick"
+  ],
+  "ch": "ana4",
+  "lecon": "Les alvéoles et la barrière alvéolo-capillaire"
+ },
+ {
+  "id": "pneumocyte-2",
+  "mot": "Pneumocyte de type II",
+  "mots": [
+   "pneumocyte de type II"
+  ],
+  "def": "Cellule cubique de la paroi alvéolaire, qui sécrète le surfactant et peut remplacer les pneumocytes de type I.",
+  "place": "Peu étendue en surface, elle est indispensable : sans surfactant, les alvéoles s'affaissent.",
+  "voir": [
+   "surfactant",
+   "pneumocyte-1",
+   "alveole"
+  ],
+  "ch": "ana4",
+  "lecon": "Les alvéoles et la barrière alvéolo-capillaire"
+ },
+ {
+  "id": "surfactant",
+  "mot": "Surfactant",
+  "mots": [
+   "surfactant"
+  ],
+  "def": "Mélange de phospholipides et de protéines, sécrété par les pneumocytes de type II, qui abaisse la tension superficielle du film d'eau tapissant les alvéoles.",
+  "place": "Sans lui, les petites alvéoles s'affaisseraient à chaque expiration et l'inspiration demanderait un effort considérable. Il n'est suffisant qu'en fin de grossesse (vers 34-35 semaines) : chez le grand prématuré, son manque donne la maladie des membranes hyalines, prévenue par des corticoïdes donnés à la mère.",
+  "voir": [
+   "pneumocyte-2",
+   "alveole"
+  ],
+  "ch": "ana4",
+  "lecon": "Les alvéoles et la barrière alvéolo-capillaire"
+ },
+ {
+  "id": "diaphragme",
+  "mot": "Diaphragme",
+  "mots": [
+   "diaphragme"
+  ],
+  "def": "Cloison musculaire en double coupole entre thorax et abdomen, principal muscle inspiratoire.",
+  "place": "En se contractant, il s'abaisse et agrandit le thorax de haut en bas (1 à 2 cm au repos, jusqu'à une dizaine de centimètres en inspiration forcée). Il est commandé par le nerf phrénique (C3 à C5) et sépare la cavité thoracique de la cavité abdomino-pelvienne.",
+  "piege": "Le diaphragme s'abaisse quand il se contracte ; au repos, l'expiration est passive.",
+  "voir": [
+   "nerf-phrenique",
+   "cavite-pleurale",
+   "mediastin"
+  ],
+  "ch": "ana4",
+  "lecon": "Les muscles et la mécanique ventilatoire"
+ },
+ {
+  "id": "nerf-phrenique",
+  "mot": "Nerf phrénique",
+  "mots": [
+   "nerf phrénique"
+  ],
+  "def": "Nerf moteur du diaphragme, issu des racines cervicales C3, C4 et C5.",
+  "place": "Il naît haut dans le cou : une section de la moelle au-dessus de C3 paralyse le diaphragme (survie seulement sous ventilation artificielle) ; après une lésion sous C5, le patient tétraplégique respire seul, même si ses intercostaux sont paralysés.",
+  "voir": [
+   "diaphragme",
+   "bulbe-rachidien"
+  ],
+  "ch": "ana4",
+  "lecon": "Les muscles et la mécanique ventilatoire"
+ },
+ {
+  "id": "volume-courant",
+  "mot": "Volume courant",
+  "mots": [
+   "volume courant"
+  ],
+  "def": "Volume d'air mobilisé par une respiration calme, environ 0,5 L.",
+  "place": "Multiplié par la fréquence (12 à 16 cycles par minute), il donne une ventilation de 6 à 8 L/min ; les 150 premiers millilitres de chaque inspiration restent dans l'espace mort.",
+  "voir": [
+   "espace-mort",
+   "capacite-vitale",
+   "volume-residuel"
+  ],
+  "ch": "ana4",
+  "lecon": "Les volumes pulmonaires"
+ },
+ {
+  "id": "volume-residuel",
+  "mot": "Volume résiduel",
+  "mots": [
+   "volume résiduel"
+  ],
+  "def": "Volume d'air qui reste dans les poumons après une expiration forcée, environ 1,2 L ; il ne peut jamais être expiré.",
+  "place": "Un spiromètre simple ne le mesure pas, ni donc les capacités qui le contiennent : la capacité résiduelle fonctionnelle (CRF = VRE + VR, ≈ 2,4 L) et la capacité pulmonaire totale (CPT = CV + VR, ≈ 6 L).",
+  "voir": [
+   "capacite-vitale",
+   "volume-courant"
+  ],
+  "ch": "ana4",
+  "lecon": "Les volumes pulmonaires"
+ },
+ {
+  "id": "capacite-vitale",
+  "mot": "Capacité vitale",
+  "mots": [
+   "capacité vitale"
+  ],
+  "def": "Plus grand volume d'air mobilisable : volume courant + volume de réserve inspiratoire + volume de réserve expiratoire, environ 4 à 5 L chez un homme jeune.",
+  "place": "Elle se mesure par spirométrie et sert de référence au rapport VEMS/CV, normalement supérieur à 70 %.",
+  "voir": [
+   "vems",
+   "volume-residuel",
+   "volume-courant"
+  ],
+  "ch": "ana4",
+  "lecon": "Les volumes pulmonaires"
+ },
+ {
+  "id": "vems",
+  "mot": "VEMS",
+  "mots": [
+   "VEMS"
+  ],
+  "def": "Volume expiré pendant la première seconde d'une expiration forcée.",
+  "place": "Le rapport VEMS/CV dépasse normalement 70 % ; quand les bronches sont rétrécies (asthme, BPCO), l'air sort lentement, le VEMS s'effondre et le rapport passe sous 70 % : c'est un trouble obstructif.",
+  "voir": [
+   "capacite-vitale",
+   "bpco",
+   "asthme"
+  ],
+  "ch": "ana4",
+  "lecon": "Les volumes pulmonaires"
+ },
+ {
+  "id": "bpco",
+  "mot": "BPCO",
+  "mots": [
+   "BPCO",
+   "bronchopneumopathie chronique obstructive"
+  ],
+  "def": "Bronchopneumopathie chronique obstructive : maladie du fumeur où des bronches rétrécies freinent l'expiration.",
+  "place": "À la spirométrie, le VEMS s'effondre et VEMS/CV passe sous 70 % : trouble obstructif, comme dans l'asthme.",
+  "voir": [
+   "vems",
+   "asthme"
+  ],
+  "ch": "ana4",
+  "lecon": "Les volumes pulmonaires"
+ },
+ {
+  "id": "pression-partielle",
+  "mot": "Pression partielle",
+  "mots": [
+   "pression partielle",
+   "pressions partielles"
+  ],
+  "def": "Part de la pression totale d'un mélange due à l'un de ses gaz : pression totale × fraction de ce gaz.",
+  "place": "L'air contient 21 % d'O₂ : au niveau de la mer (760 mmHg), la PO₂ de l'air sec est d'environ 160 mmHg ; elle est d'environ 100 mmHg dans l'alvéole et 40 mmHg dans le sang veineux. Chaque gaz diffuse de la pression partielle la plus haute vers la plus basse.",
+  "piege": "En altitude, l'air contient toujours 21 % d'O₂ : c'est la pression totale qui baisse, donc la PO₂.",
+  "voir": [
+   "loi-de-fick",
+   "hematose",
+   "glomus"
+  ],
+  "ch": "ana4",
+  "lecon": "Les échanges gazeux"
+ },
+ {
+  "id": "loi-de-fick",
+  "mot": "Loi de Fick",
+  "mots": [
+   "loi de Fick"
+  ],
+  "def": "Loi de la diffusion : le débit d'un gaz à travers une paroi est d'autant plus grand que la surface est vaste, la paroi mince et la différence de pression partielle élevée.",
+  "place": "Elle explique la structure de la barrière alvéolo-capillaire (70 à 100 m² de surface, 0,5 µm d'épaisseur) et les maladies des échanges : la fibrose pulmonaire épaissit la paroi, l'emphysème réduit la surface.",
+  "voir": [
+   "alveole",
+   "pression-partielle",
+   "pneumocyte-1"
+  ],
+  "ch": "ana4",
+  "lecon": "Les échanges gazeux"
+ },
+ {
+  "id": "effet-bohr",
+  "mot": "Effet Bohr",
+  "mots": [
+   "effet Bohr"
+  ],
+  "def": "Baisse de l'affinité de l'hémoglobine pour l'O₂ quand l'acidité augmente : la courbe de fixation se déplace vers la droite et l'hémoglobine libère plus d'O₂ à la même PO₂.",
+  "place": "La hausse de la PCO₂, de la température et du 2,3-BPG a le même effet. Un muscle à l'effort réunit ces conditions et reçoit ainsi plus d'O₂.",
+  "voir": [
+   "pression-partielle",
+   "carboxyhemoglobine",
+   "acidose-respiratoire"
+  ],
+  "ch": "ana4",
+  "lecon": "Le transport des gaz dans le sang"
+ },
+ {
+  "id": "carboxyhemoglobine",
+  "mot": "Carboxyhémoglobine",
+  "mots": [
+   "carboxyhémoglobine"
+  ],
+  "def": "Hémoglobine liée au monoxyde de carbone (CO), qui se fixe sur les hèmes environ 200 fois plus fort que l'O₂ et ne les lâche presque plus.",
+  "place": "Dans l'intoxication (chauffage mal réglé), le sang ne transporte plus l'O₂, sans que la PO₂ baisse ; on traite par l'O₂ pur, parfois en caisson hyperbare.",
+  "piege": "Un oxymètre de pouls ordinaire confond les deux formes et affiche une saturation faussement normale.",
+  "voir": [
+   "effet-bohr",
+   "pression-partielle"
+  ],
+  "ch": "ana4",
+  "lecon": "Le transport des gaz dans le sang"
+ },
+ {
+  "id": "acidose-respiratoire",
+  "mot": "Acidose / alcalose respiratoire",
+  "mots": [
+   "acidose respiratoire",
+   "alcalose respiratoire"
+  ],
+  "def": "Déséquilibre acide-base d'origine respiratoire : quand le CO₂ s'accumule, le sang s'acidifie (acidose) ; quand le CO₂ baisse, il devient alcalin (alcalose).",
+  "place": "Le CO₂ fabrique de l'acide : sa transformation en bicarbonate, accélérée par l'anhydrase carbonique, libère des ions H⁺. Une crise d'angoisse, qui fait baisser le CO₂, donne une alcalose respiratoire avec fourmillements des doigts et des lèvres.",
+  "voir": [
+   "bulbe-rachidien",
+   "effet-bohr"
+  ],
+  "ch": "ana4",
+  "lecon": "Le transport des gaz dans le sang"
+ },
+ {
+  "id": "bulbe-rachidien",
+  "mot": "Bulbe rachidien",
+  "mots": [
+   "bulbe rachidien"
+  ],
+  "def": "Partie du tronc cérébral où des neurones produisent automatiquement le rythme respiratoire et commandent le diaphragme et les intercostaux.",
+  "place": "Le pont module ce rythme, et le cortex peut le modifier volontairement, pour un temps seulement. Des récepteurs du bulbe, sensibles à l'acidité du liquide cérébrospinal, donc à la PCO₂, règlent la ventilation en temps normal.",
+  "voir": [
+   "glomus",
+   "diaphragme",
+   "nerf-phrenique"
+  ],
+  "ch": "ana4",
+  "lecon": "La commande de la respiration"
+ },
+ {
+  "id": "glomus",
+  "mot": "Glomus carotidiens et aortiques",
+  "mots": [
+   "glomus carotidiens",
+   "glomus"
+  ],
+  "def": "Petits capteurs situés à la bifurcation de la carotide et sur la crosse de l'aorte, sensibles surtout à une forte baisse de la PO₂ (sous ≈ 60 mmHg).",
+  "place": "En temps normal, c'est le CO₂, capté dans le bulbe, qui règle la ventilation ; l'O₂ n'intervient que s'il chute fortement. D'où le danger de l'hyperventilation avant une apnée : l'alarme du CO₂ arrive trop tard et le plongeur peut perdre connaissance sous l'eau.",
+  "voir": [
+   "bulbe-rachidien",
+   "pression-partielle"
+  ],
+  "ch": "ana4",
+  "lecon": "La commande de la respiration"
+ },
+ {
+  "id": "pyramide-renale",
+  "mot": "Pyramides rénales",
+  "mots": [
+   "pyramides rénales",
+   "pyramides"
+  ],
+  "def": "Masses coniques et striées qui forment la médullaire du rein (8 à 18 par rein) : leur base regarde le cortex, leur sommet, la papille, regarde le centre du rein.",
+  "place": "Le cortex, zone externe granuleuse d'environ 1 cm, coiffe chaque pyramide et s'enfonce entre elles (colonnes rénales) ; une pyramide et le cortex qui la coiffe forment un lobe rénal. Les stries sont les anses de Henlé et les tubes collecteurs, qui convergent vers la papille.",
+  "piege": "Les pyramides appartiennent à la médullaire, les colonnes rénales au cortex ; tous les glomérules sont dans le cortex.",
+  "voir": [
+   "bassinet",
+   "glomerule",
+   "anse-de-henle"
+  ],
+  "ch": "ana5",
+  "lecon": "Configuration interne du rein"
+ },
+ {
+  "id": "bassinet",
+  "mot": "Bassinet (pelvis rénal)",
+  "mots": [
+   "bassinet",
+   "pelvis rénal"
+  ],
+  "def": "Entonnoir qui recueille l'urine des calices et se prolonge par l'uretère.",
+  "place": "L'urine sort par les orifices des papilles dans une dizaine de calices mineurs, réunis en 2 ou 3 calices majeurs qui forment le bassinet. Au hile, il est en arrière de l'artère et de la veine rénales.",
+  "voir": [
+   "pyramide-renale",
+   "uretere",
+   "hile"
+  ],
+  "ch": "ana5",
+  "lecon": "Configuration interne du rein"
+ },
+ {
+  "id": "arteres-segmentaires",
+  "mot": "Artères segmentaires du rein",
+  "mots": [
+   "artères segmentaires"
+  ],
+  "def": "Branches de l'artère rénale, terminales, sans anastomoses entre elles.",
+  "place": "L'artère rénale naît de l'aorte abdominale vers L1-L2. Les artères segmentaires se divisent en artères interlobaires (dans les colonnes), arquées (à la limite cortex-médullaire), interlobulaires (dans le cortex), puis en artérioles afférentes. Si l'une est bouchée, par exemple par un caillot venu du cœur, son territoire meurt : c'est l'infarctus rénal.",
+  "voir": [
+   "arteriole-afferente",
+   "infarctus"
+  ],
+  "ch": "ana5",
+  "lecon": "La vascularisation du rein"
+ },
+ {
+  "id": "arteriole-afferente",
+  "mot": "Artériole afférente",
+  "mots": [
+   "artériole afférente"
+  ],
+  "def": "Petite artère qui amène le sang à un glomérule.",
+  "place": "Des cellules de sa paroi forment l'appareil juxtaglomérulaire, qui libère la rénine. En resserrant l'artériole afférente ou l'efférente, le rein règle la pression dans le glomérule, donc la filtration.",
+  "voir": [
+   "glomerule",
+   "arteriole-efferente",
+   "appareil-juxtaglomerulaire"
+  ],
+  "ch": "ana5",
+  "lecon": "La vascularisation du rein"
+ },
+ {
+  "id": "arteriole-efferente",
+  "mot": "Artériole efférente",
+  "mots": [
+   "artériole efférente"
+  ],
+  "def": "Artériole qui repart du glomérule et se divise en un second réseau de capillaires, les capillaires péritubulaires.",
+  "place": "Le glomérule est ainsi placé entre deux artérioles, ce qui permet au rein de régler sa pression de filtration.",
+  "piege": "Le glomérule est un réseau de capillaires placé entre deux artérioles, et non entre une artériole et une veinule.",
+  "voir": [
+   "glomerule",
+   "capillaires-peritubulaires",
+   "arteriole-afferente"
+  ],
+  "ch": "ana5",
+  "lecon": "La vascularisation du rein"
+ },
+ {
+  "id": "glomerule",
+  "mot": "Glomérule",
+  "mots": [
+   "glomérule",
+   "glomérules"
+  ],
+  "def": "Peloton de capillaires, alimenté par une artériole afférente et drainé par une artériole efférente, où le plasma est filtré.",
+  "place": "Entouré par la capsule de Bowman, il forme le corpuscule rénal (de Malpighi), au début de chaque néphron. Tous les glomérules sont dans le cortex.",
+  "voir": [
+   "capsule-de-bowman",
+   "nephron",
+   "dfg",
+   "arteriole-efferente"
+  ],
+  "ch": "ana5",
+  "lecon": "La vascularisation du rein"
+ },
+ {
+  "id": "capillaires-peritubulaires",
+  "mot": "Capillaires péritubulaires",
+  "mots": [
+   "capillaires péritubulaires"
+  ],
+  "def": "Second réseau de capillaires du rein, issu de l'artériole efférente, qui entoure les tubules.",
+  "place": "Ils reprennent ce que le tubule réabsorbe et apportent ce qu'il sécrète ; pour les néphrons profonds, ce réseau comprend des vaisseaux droits qui descendent dans la médullaire.",
+  "voir": [
+   "arteriole-efferente",
+   "reabsorption"
+  ],
+  "ch": "ana5",
+  "lecon": "La vascularisation du rein"
+ },
+ {
+  "id": "nephron",
+  "mot": "Néphron",
+  "mots": [
+   "néphron",
+   "néphrons"
+  ],
+  "def": "Unité structurale et fonctionnelle du rein : un minuscule tube qui fabrique l'urine à partir du plasma.",
+  "place": "Environ 1 million par rein, nombre fixé à la naissance : un néphron détruit n'est pas remplacé. Il comprend le corpuscule rénal (glomérule et capsule de Bowman), le tubule contourné proximal, l'anse de Henlé et le tubule contourné distal, qui se déverse dans un tube collecteur. Environ 85 % sont corticaux, à anse courte ; les juxtamédullaires, à anse longue, permettent de concentrer l'urine.",
+  "voir": [
+   "glomerule",
+   "tubule-proximal",
+   "anse-de-henle",
+   "tube-collecteur"
+  ],
+  "ch": "ana5",
+  "lecon": "Le néphron, unité fonctionnelle"
+ },
+ {
+  "id": "capsule-de-bowman",
+  "mot": "Capsule de Bowman",
+  "mots": [
+   "capsule de Bowman"
+  ],
+  "def": "Coupe à double paroi qui entoure le glomérule et recueille le filtrat dans l'espace situé entre ses deux feuillets.",
+  "place": "Son feuillet interne est fait de podocytes ; avec le glomérule, elle forme le corpuscule rénal, dans le cortex. Le filtrat part ensuite au pôle urinaire vers le tubule proximal.",
+  "voir": [
+   "glomerule",
+   "podocyte",
+   "urine-primitive"
+  ],
+  "ch": "ana5",
+  "lecon": "Le néphron, unité fonctionnelle"
+ },
+ {
+  "id": "podocyte",
+  "mot": "Podocyte",
+  "mots": [
+   "podocytes"
+  ],
+  "def": "Cellule du feuillet interne de la capsule de Bowman, dont les prolongements enlacent les capillaires du glomérule.",
+  "place": "Les fentes entre ses prolongements forment la troisième couche de la barrière de filtration, après l'endothélium fenêtré des capillaires et la membrane basale.",
+  "voir": [
+   "capsule-de-bowman",
+   "dfg"
+  ],
+  "ch": "ana5",
+  "lecon": "Le néphron, unité fonctionnelle"
+ },
+ {
+  "id": "tubule-proximal",
+  "mot": "Tubule contourné proximal",
+  "mots": [
+   "tubule contourné proximal",
+   "tubule proximal"
+  ],
+  "def": "Première partie du tube du néphron, dans le cortex, dont les cellules portent une bordure en brosse (microvillosités) et sont riches en mitochondries.",
+  "place": "Il réabsorbe l'essentiel du filtrat par des transports actifs : environ deux tiers de l'eau et du sodium, et tout le glucose (cotransporteurs SGLT2). Il sécrète aussi des substances, comme la pénicilline, et c'est là que la vitamine D devient active (calcitriol).",
+  "voir": [
+   "reabsorption",
+   "glycosurie",
+   "nephron"
+  ],
+  "ch": "ana5",
+  "lecon": "Le néphron, unité fonctionnelle"
+ },
+ {
+  "id": "anse-de-henle",
+  "mot": "Anse de Henlé",
+  "mots": [
+   "anse de Henlé",
+   "anses de Henlé"
+  ],
+  "def": "Segment en épingle à cheveux du néphron : une branche descendante plonge dans la médullaire, une branche ascendante remonte vers le cortex.",
+  "place": "Les anses longues des néphrons juxtamédullaires descendent au fond de la médullaire et permettent de concentrer l'urine (mécanisme à contre-courant, hors programme). Les diurétiques de l'anse, comme le furosémide, bloquent un cotransporteur de la branche ascendante.",
+  "voir": [
+   "nephron",
+   "tube-collecteur",
+   "pyramide-renale"
+  ],
+  "ch": "ana5",
+  "lecon": "Le néphron, unité fonctionnelle"
+ },
+ {
+  "id": "tubule-distal",
+  "mot": "Tubule contourné distal",
+  "mots": [
+   "tubule contourné distal",
+   "tubule distal"
+  ],
+  "def": "Partie du néphron qui fait suite à l'anse de Henlé, dans le cortex, et se déverse dans un tube collecteur.",
+  "place": "Il revient au contact des artérioles de son propre glomérule, où il forme l'appareil juxtaglomérulaire. Sa partie finale est, avec le tube collecteur, la cible de l'aldostérone.",
+  "voir": [
+   "anse-de-henle",
+   "tube-collecteur",
+   "appareil-juxtaglomerulaire",
+   "aldosterone"
+  ],
+  "ch": "ana5",
+  "lecon": "Le néphron, unité fonctionnelle"
+ },
+ {
+  "id": "tube-collecteur",
+  "mot": "Tube collecteur",
+  "mots": [
+   "tube collecteur",
+   "tubes collecteurs"
+  ],
+  "def": "Tube commun à plusieurs néphrons, qui descend à travers la médullaire jusqu'à une papille.",
+  "place": "Il est la cible de l'ADH, qui y fait insérer des aquaporines pour réabsorber l'eau, et, avec la fin du tubule distal, de l'aldostérone.",
+  "voir": [
+   "adh",
+   "aldosterone",
+   "nephron"
+  ],
+  "ch": "ana5",
+  "lecon": "Le néphron, unité fonctionnelle"
+ },
+ {
+  "id": "appareil-juxtaglomerulaire",
+  "mot": "Appareil juxtaglomérulaire",
+  "mots": [
+   "appareil juxtaglomérulaire"
+  ],
+  "def": "Zone où le tubule contourné distal revient au contact des artérioles de son propre glomérule ; des cellules de la paroi de l'artériole afférente y libèrent la rénine.",
+  "place": "Il déclenche le système rénine-angiotensine-aldostérone quand la pression artérielle ou le volume sanguin baissent.",
+  "voir": [
+   "renine",
+   "arteriole-afferente"
+  ],
+  "ch": "ana5",
+  "lecon": "Les hormones du rein et celles qui règlent l'urine"
+ },
+ {
+  "id": "dfg",
+  "mot": "Débit de filtration glomérulaire (DFG)",
+  "mots": [
+   "DFG",
+   "débit de filtration glomérulaire"
+  ],
+  "def": "Volume de plasma filtré par l'ensemble des glomérules par unité de temps : environ 120 mL/min chez l'adulte jeune, soit 180 L par jour.",
+  "place": "La filtration est passive, poussée par la pression du sang à travers une barrière à trois couches qui trie selon la taille et la charge. On estime le DFG par la créatinine, déchet musculaire filtré et non réabsorbé : quand le DFG baisse, la créatininémie monte (formules comme CKD-EPI, qui tiennent compte de l'âge et du sexe).",
+  "piege": "Le DFG (≈ 180 L/j) n'est pas la diurèse (≈ 1,5 L/j) : la différence est réabsorbée.",
+  "voir": [
+   "urine-primitive",
+   "diurese",
+   "creatinine",
+   "podocyte"
+  ],
+  "ch": "ana5",
+  "lecon": "Les trois processus qui forment l'urine"
+ },
+ {
+  "id": "urine-primitive",
+  "mot": "Urine primitive",
+  "mots": [
+   "urine primitive"
+  ],
+  "def": "Filtrat glomérulaire recueilli dans la capsule de Bowman : la composition du plasma sans ses protéines.",
+  "place": "Eau, ions, glucose, acides aminés, urée et créatinine passent librement ; l'albumine, grosse et chargée négativement, est retenue, et les cellules du sang ne passent pas. Le tubule en réabsorbe ensuite plus de 99 % de l'eau.",
+  "voir": [
+   "dfg",
+   "reabsorption",
+   "capsule-de-bowman"
+  ],
+  "ch": "ana5",
+  "lecon": "Les trois processus qui forment l'urine"
+ },
+ {
+  "id": "reabsorption",
+  "mot": "Réabsorption tubulaire",
+  "mots": [
+   "réabsorption",
+   "réabsorbé",
+   "réabsorbée"
+  ],
+  "def": "Retour de substances filtrées du tubule vers le sang des capillaires péritubulaires.",
+  "place": "Elle reprend plus de 99 % de l'eau et du sodium et la totalité du glucose et des acides aminés, surtout dans le tubule proximal. La sécrétion fait l'inverse (du sang vers le tubule : H⁺, K⁺, médicaments) ; au total, excrété = filtré − réabsorbé + sécrété.",
+  "piege": "La filtration est passive ; la réabsorption du glucose et du sodium est active.",
+  "voir": [
+   "tubule-proximal",
+   "capillaires-peritubulaires",
+   "glycosurie"
+  ],
+  "ch": "ana5",
+  "lecon": "Les trois processus qui forment l'urine"
+ },
+ {
+  "id": "creatinine",
+  "mot": "Créatinine",
+  "mots": [
+   "créatinine",
+   "créatininémie"
+  ],
+  "def": "Déchet produit par les muscles à débit à peu près constant, filtré par le glomérule et non réabsorbé.",
+  "place": "Sa concentration dans le sang, la créatininémie, sert à estimer le DFG : quand le DFG baisse, elle monte. Dans l'insuffisance rénale chronique (DFG < 60 mL/min pendant plus de 3 mois), créatinine, urée et potassium s'accumulent ; au stade terminal (DFG < 15 mL/min), il faut une dialyse ou une greffe.",
+  "voir": [
+   "dfg",
+   "urine-primitive"
+  ],
+  "ch": "ana5",
+  "lecon": "Les trois processus qui forment l'urine"
+ },
+ {
+  "id": "glycosurie",
+  "mot": "Glycosurie",
+  "mots": [
+   "glycosurie"
+  ],
+  "def": "Présence de glucose dans l'urine.",
+  "place": "Normalement, tout le glucose filtré est réabsorbé dans le tubule proximal par les cotransporteurs SGLT2 ; au-delà d'une glycémie d'environ 1,8 g/L (10 mmol/L), ils sont saturés et l'excédent passe dans l'urine, comme dans le diabète mal équilibré. Les gliflozines bloquent volontairement SGLT2.",
+  "voir": [
+   "tubule-proximal",
+   "reabsorption"
+  ],
+  "ch": "ana5",
+  "lecon": "Les trois processus qui forment l'urine"
+ },
+ {
+  "id": "diurese",
+  "mot": "Diurèse",
+  "mots": [
+   "diurèse"
+  ],
+  "def": "Volume d'urine émis, environ 1,5 L par jour chez l'adulte, selon ce qu'il boit et ce qu'il perd par la sueur.",
+  "place": "Seuils : moins de 100 mL par jour, anurie ; moins de 500 mL, oligurie ; plus de 3 L, polyurie. L'urine normale ne contient ni glucose ni cellules sanguines, et presque pas de protéines.",
+  "piege": "La diurèse (≈ 1,5 L/j) n'est pas le DFG (≈ 180 L/j).",
+  "voir": [
+   "dfg",
+   "adh",
+   "diabete-insipide"
+  ],
+  "ch": "ana5",
+  "lecon": "Les trois processus qui forment l'urine"
+ },
+ {
+  "id": "renine",
+  "mot": "Rénine",
+  "mots": [
+   "rénine"
+  ],
+  "def": "Enzyme libérée par l'appareil juxtaglomérulaire quand la pression artérielle ou le volume sanguin baissent ; elle coupe l'angiotensinogène, fabriqué par le foie, en angiotensine I.",
+  "place": "Elle démarre la cascade rénine-angiotensine-aldostérone, qui fait remonter la pression.",
+  "piege": "La rénine n'est pas une hormone qui agit seule : c'est l'enzyme qui démarre la cascade.",
+  "voir": [
+   "angiotensine",
+   "aldosterone",
+   "appareil-juxtaglomerulaire"
+  ],
+  "ch": "ana5",
+  "lecon": "Les hormones du rein et celles qui règlent l'urine"
+ },
+ {
+  "id": "angiotensine",
+  "mot": "Angiotensine II",
+  "mots": [
+   "angiotensine II",
+   "angiotensine I"
+  ],
+  "def": "Hormone formée à partir de l'angiotensine I par l'enzyme de conversion ; elle resserre les artérioles et stimule la sécrétion d'aldostérone, ce qui fait remonter la pression.",
+  "place": "Médicaments très prescrits contre l'hypertension : les inhibiteurs de l'enzyme de conversion (IEC) empêchent sa formation, les sartans l'empêchent d'agir.",
+  "voir": [
+   "renine",
+   "aldosterone"
+  ],
+  "ch": "ana5",
+  "lecon": "Les hormones du rein et celles qui règlent l'urine"
+ },
+ {
+  "id": "aldosterone",
+  "mot": "Aldostérone",
+  "mots": [
+   "aldostérone"
+  ],
+  "def": "Hormone stéroïde de la corticosurrénale qui fait réabsorber le sodium (l'eau suit) et sécréter le potassium par la fin du tubule distal et le tube collecteur.",
+  "place": "Elle est stimulée surtout par l'angiotensine II et la hausse du potassium sanguin. La spironolactone bloque son récepteur : c'est un diurétique qui épargne le potassium.",
+  "piege": "L'ADH fait réabsorber l'eau, l'aldostérone le sodium.",
+  "voir": [
+   "angiotensine",
+   "adh",
+   "tube-collecteur"
+  ],
+  "ch": "ana5",
+  "lecon": "Les hormones du rein et celles qui règlent l'urine"
+ },
+ {
+  "id": "epo",
+  "mot": "EPO (érythropoïétine)",
+  "mots": [
+   "EPO"
+  ],
+  "def": "Hormone produite par des cellules du tissu situé entre les tubules du cortex rénal quand le sang apporte trop peu d'O₂ ; elle stimule la production des globules rouges par la moelle osseuse.",
+  "place": "Quand l'O₂ remonte, sa production baisse (boucle de régulation). Dans l'insuffisance rénale chronique, son manque donne une anémie, traitée par de l'EPO de synthèse.",
+  "voir": [
+   "moelle-rouge",
+   "calcitriol"
+  ],
+  "ch": "ana5",
+  "lecon": "Les hormones du rein et celles qui règlent l'urine"
+ },
+ {
+  "id": "adh",
+  "mot": "ADH (hormone antidiurétique)",
+  "mots": [
+   "ADH",
+   "hormone antidiurétique",
+   "vasopressine"
+  ],
+  "def": "Peptide de 9 acides aminés fabriqué par l'hypothalamus et libéré par la posthypophyse ; il fait insérer des aquaporines dans le tube collecteur : l'eau est réabsorbée, l'urine devient concentrée et peu abondante.",
+  "place": "Stimulus principal : la hausse de l'osmolarité du plasma (déshydratation), ou une forte baisse du volume sanguin. L'alcool freine sa sécrétion, d'où l'envie fréquente d'uriner après en avoir bu.",
+  "piege": "L'ADH fait réabsorber l'eau, l'aldostérone le sodium.",
+  "voir": [
+   "tube-collecteur",
+   "diabete-insipide",
+   "aldosterone"
+  ],
+  "ch": "ana5",
+  "lecon": "Les hormones du rein et celles qui règlent l'urine"
+ },
+ {
+  "id": "diabete-insipide",
+  "mot": "Diabète insipide",
+  "mots": [
+   "diabète insipide"
+  ],
+  "def": "Maladie où l'ADH manque (lésion de l'hypothalamus ou de l'hypophyse) ou n'agit plus sur le rein : le tube collecteur reste imperméable à l'eau.",
+  "place": "Le patient urine plusieurs litres par jour d'une urine très diluée et boit énormément.",
+  "voir": [
+   "adh",
+   "diurese"
+  ],
+  "ch": "ana5",
+  "lecon": "Les hormones du rein et celles qui règlent l'urine"
+ },
+ {
+  "id": "uretere",
+  "mot": "Uretère",
+  "mots": [
+   "uretère",
+   "uretères"
+  ],
+  "def": "Conduit musculaire d'environ 25 à 30 cm, rétropéritonéal, qui conduit l'urine du bassinet à la vessie.",
+  "place": "Il descend contre le psoas, croise les vaisseaux iliaques et pénètre obliquement dans la paroi de la vessie, ce qui empêche le reflux ; l'urine y progresse par péristaltisme. Ses trois rétrécissements (sortie du bassinet, croisement des vaisseaux iliaques, entrée dans la vessie) arrêtent les calculs.",
+  "piege": "L'uretère (un de chaque côté) va du rein à la vessie ; l'urètre (unique) va de la vessie à l'extérieur.",
+  "voir": [
+   "bassinet",
+   "uretre",
+   "colique-nephretique"
+  ],
+  "ch": "ana5",
+  "lecon": "Les voies urinaires"
+ },
+ {
+  "id": "uretre",
+  "mot": "Urètre",
+  "mots": [
+   "urètre"
+  ],
+  "def": "Conduit unique qui mène l'urine de la vessie à l'extérieur, contrôlé par un sphincter lisse involontaire, au col de la vessie, et un sphincter strié volontaire.",
+  "place": "Chez la femme, il est court (≈ 3 à 4 cm) et son orifice est proche de l'anus, d'où des infections urinaires bien plus fréquentes ; chez l'homme (≈ 16 à 20 cm), urinaire et génital, il traverse la prostate, le périnée puis la verge.",
+  "piege": "L'urètre (unique) va de la vessie à l'extérieur ; l'uretère (un de chaque côté) va du rein à la vessie.",
+  "voir": [
+   "uretere",
+   "pyelonephrite"
+  ],
+  "ch": "ana5",
+  "lecon": "Les voies urinaires"
+ },
+ {
+  "id": "colique-nephretique",
+  "mot": "Colique néphrétique",
+  "mots": [
+   "colique néphrétique"
+  ],
+  "def": "Douleur lombaire soudaine et très intense due à un calcul bloqué dans l'uretère, qui irradie vers l'aine et les organes génitaux.",
+  "place": "En amont du calcul, la pression monte brutalement et distend l'uretère et le bassinet ; sur la paroi de l'abdomen, la douleur siège dans le flanc.",
+  "voir": [
+   "uretere",
+   "bassinet"
+  ],
+  "ch": "ana5",
+  "lecon": "Les voies urinaires"
+ },
+ {
+  "id": "pyelonephrite",
+  "mot": "Pyélonéphrite",
+  "mots": [
+   "pyélonéphrite"
+  ],
+  "def": "Infection du rein par des bactéries remontées de la vessie par l'uretère ; elle donne de la fièvre et une douleur lombaire.",
+  "place": "Elle prolonge une cystite (infection de la vessie), bien plus fréquente chez la femme, dont l'urètre court laisse remonter les bactéries du tube digestif, surtout Escherichia coli ; chez l'homme âgé, l'augmentation de volume de la prostate favorise les infections.",
+  "voir": [
+   "uretre",
+   "uretere"
+  ],
+  "ch": "ana5",
+  "lecon": "Les voies urinaires"
+ }
+]

@@ -7,9 +7,10 @@
 var MAT = {
   bc:  { nom: "Biologie cellulaire", court: "Bio cell", coul: "#14968E", ic: "cellule" },
   bio: { nom: "Biochimie", court: "Biochimie", coul: "#7656E0", ic: "molecule" },
-  ana: { nom: "Anatomie et physiologie", court: "Anatomie", coul: "#E04F4F", ic: "coeur" }
+  ana: { nom: "Anatomie et physiologie", court: "Anatomie", coul: "#E04F4F", ic: "coeur" },
+  chim: { nom: "Chimie générale et organique", court: "Chimie", coul: "#D97706", ic: "molecule" }
 };
-var ORDRE_MAT = ["bc", "bio", "ana"];
+var ORDRE_MAT = ["bc", "bio", "ana", "chim"].filter(function (m) { return CHAPITRES.some(function (c) { return c.mat === m; }); });
 
 /* ---------- index ---------- */
 function h36(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
@@ -38,6 +39,111 @@ function chargerChapitre(c) {
   return chargements[c.id];
 }
 function minutesDe(l) { return Math.max(3, Math.round(texteDe(l).length / 1000 + l.cartes.length * 0.3 + l.qcm.length * 1.2)); }
+
+/* ============================================================
+   LEXIQUE — mots soulignés dans les leçons, bulle de définition,
+   index alphabétique (onglet Cours). Données LEXIQUE injectées par build.py
+   depuis outils/medecine/lexique/<mat>.json.
+   ============================================================ */
+var LEX = {}, LEX_FORMES = {}, LEX_RE = null;
+(typeof LEXIQUE !== "undefined" ? LEXIQUE : []).forEach(function (e) {
+  if (!CHAP[e.ch]) return;
+  e.mat = CHAP[e.ch].mat; LEX[e.id] = e;
+  (e.mots || []).forEach(function (m) { LEX_FORMES[m.toLowerCase()] = e.id; });
+});
+function lexRegex() {
+  var f = Object.keys(LEX_FORMES).sort(function (a, b) { return b.length - a.length; });
+  if (!f.length) return null;
+  var src = "(" + f.map(function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")";
+  try { return new RegExp("(?<![\\p{L}\\p{N}])" + src + "(?![\\p{L}\\p{N}])", "giu"); }
+  catch (e) { return new RegExp("\\b" + src + "\\b", "gi"); }
+}
+var LEX_SAUF = "h1,h2,h3,h4,summary,figure,svg,button,.cles,.gl,.puce,.f-ctx";
+function souligner(racines) {
+  if (LEX_RE === null) LEX_RE = lexRegex() || false;
+  if (!LEX_RE) return;
+  var compte = {};
+  racines.forEach(function (root) {
+    if (!root) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      return n.nodeValue.trim() && !n.parentElement.closest(LEX_SAUF) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
+    var noeuds = []; while (w.nextNode()) noeuds.push(w.currentNode);
+    noeuds.forEach(function (node) {
+      var txt = node.nodeValue, m, dernier = 0, frag = null;
+      LEX_RE.lastIndex = 0;
+      while ((m = LEX_RE.exec(txt)) !== null) {
+        var id = LEX_FORMES[m[1].toLowerCase()];
+        if (!id) continue;
+        compte[id] = (compte[id] || 0) + 1;
+        if (compte[id] > 2) continue;
+        frag = frag || document.createDocumentFragment();
+        if (m.index > dernier) frag.appendChild(document.createTextNode(txt.slice(dernier, m.index)));
+        var sp = document.createElement("span");
+        sp.className = "gl"; sp.setAttribute("data-g", id); sp.setAttribute("role", "button"); sp.tabIndex = 0;
+        sp.textContent = m[1];
+        frag.appendChild(sp);
+        dernier = m.index + m[1].length;
+      }
+      if (frag) { if (dernier < txt.length) frag.appendChild(document.createTextNode(txt.slice(dernier))); node.parentNode.replaceChild(frag, node); }
+    });
+  });
+}
+function lexLecon(e) { var c = CHAP[e.ch]; return c && c.lecons.filter(function (l) { return l.titre === e.lecon; })[0]; }
+function lexContenu(e) {
+  var l = lexLecon(e);
+  var h = '<button class="glclose" aria-label="Fermer">' + ic("croix") + '</button>' +
+    '<div class="glmot">' + esc(e.mot) + '</div><div class="gldef">' + esc(e.def) + '</div>';
+  if (e.place) h += '<div class="glsec"><span class="lbl">Où ça intervient</span>' + esc(e.place) + '</div>';
+  if (e.piege) h += '<div class="glsec glpiege"><span class="lbl">Attention</span>' + esc(e.piege) + '</div>';
+  var v = (e.voir || []).filter(function (x) { return LEX[x]; });
+  if (v.length) h += '<div class="glsec"><span class="lbl">Voir aussi</span><div class="glvoir">' + v.map(function (x) { return '<button data-v="' + x + '">' + esc(LEX[x].mot) + '</button>'; }).join("") + '</div></div>';
+  if (l) h += '<div class="glou">' + esc(MAT[e.mat].court) + ' · chap. ' + l.ch.num + ' · ' + esc(l.titre) + '</div>';
+  return h;
+}
+var glAncre = null;
+function glOuvrir(id, ancre) {
+  var e = LEX[id], pop = document.getElementById("glpop");
+  if (!e) return;
+  pop.innerHTML = lexContenu(e);
+  if (ancre) glAncre = ancre;
+  document.querySelectorAll(".gl.act").forEach(function (x) { x.classList.remove("act"); });
+  if (glAncre) glAncre.classList.add("act");
+  pop.classList.add("on");
+  glPlacer();
+  pop.querySelector(".glclose").onclick = glFermer;
+  pop.querySelectorAll(".glvoir button").forEach(function (b) { b.onclick = function (ev) { ev.stopPropagation(); glOuvrir(b.getAttribute("data-v")); }; });
+}
+function glPlacer() {
+  var pop = document.getElementById("glpop");
+  if (!glAncre || !pop.classList.contains("on")) return;
+  var r = glAncre.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
+  var haut = 70, bas = (document.getElementById("pied") || document.querySelector("nav.bas")) ? 100 : 16;
+  var dessous = (vh - r.bottom - bas) >= (r.top - haut);
+  pop.style.maxHeight = Math.max(160, Math.min(420, dessous ? vh - r.bottom - bas - 14 : r.top - haut - 14)) + "px";
+  var w = pop.offsetWidth, hg = pop.offsetHeight;
+  var left = Math.min(Math.max(10, r.left + r.width / 2 - w / 2), Math.max(10, vw - w - 10));
+  pop.style.left = left + "px";
+  pop.style.top = (dessous ? r.bottom + 10 : Math.max(haut, r.top - 10 - hg)) + "px";
+  pop.classList.toggle("dessous", dessous); pop.classList.toggle("dessus", !dessous);
+  pop.style.setProperty("--cx", Math.min(Math.max(16, r.left + r.width / 2 - left), w - 16) + "px");
+}
+function glFermer() {
+  glAncre = null;
+  var pop = document.getElementById("glpop"); if (pop) pop.classList.remove("on");
+  document.querySelectorAll(".gl.act").forEach(function (x) { x.classList.remove("act"); });
+}
+document.addEventListener("click", function (ev) {
+  var t = ev.target.closest(".gl");
+  if (t) { ev.stopPropagation(); if (glAncre === t) glFermer(); else glOuvrir(t.getAttribute("data-g"), t); return; }
+  if (!ev.target.closest("#glpop")) glFermer();
+});
+document.addEventListener("keydown", function (ev) {
+  var t = ev.target.closest && ev.target.closest(".gl");
+  if (t && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); glOuvrir(t.getAttribute("data-g"), t); }
+  if (ev.key === "Escape") glFermer();
+});
+document.addEventListener("scroll", function () { glFermer(); }, true);
+window.addEventListener("resize", glPlacer);
 
 /* ============================================================
    RÉPÉTITION ESPACÉE — boîtes de Leitner pour les cartes
@@ -472,20 +578,26 @@ function fmt(x) { return String(Math.round(x * 10) / 10).replace(".", ","); }
 /* ============================================================
    ONGLET COURS : tout relire, chercher
    ============================================================ */
-var filtre = "";
+var filtre = "", vueCours = "lecons";
 function rendreCours() {
   var v = document.getElementById("v-cours");
   if (!v.querySelector("#filtre")) {
     v.innerHTML = '<h2 id="t-cours" style="margin-top:6px">Le cours</h2>' +
-      '<label class="sr" for="filtre">Chercher dans le cours</label><input id="filtre" class="filtre" type="search" placeholder="Chercher (mitochondrie, ATP, valve…)" autocomplete="off" spellcheck="false">' +
+      (Object.keys(LEX).length ? '<div class="seg" role="group" aria-label="Affichage" style="margin-bottom:10px"><button data-vc="lecons">Leçons</button><button data-vc="lexique">Lexique</button></div>' : '') +
+      '<label class="sr" for="filtre">Chercher</label><input id="filtre" class="filtre" type="search" autocomplete="off" spellcheck="false">' +
       '<div id="biblio" class="biblio"></div>';
     var f = v.querySelector("#filtre");
     f.value = filtre;
     f.addEventListener("input", function () { filtre = f.value; rendreBiblio(); });
+    v.querySelectorAll("[data-vc]").forEach(function (b) { b.onclick = function () { vueCours = b.getAttribute("data-vc"); rendreBiblio(); }; });
   }
   rendreBiblio();
 }
 function rendreBiblio() {
+  var v = document.getElementById("v-cours");
+  v.querySelectorAll("[data-vc]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-vc") === vueCours); });
+  document.getElementById("filtre").placeholder = vueCours === "lexique" ? "Chercher un mot (ATP, néphron, chiral…)" : "Chercher (mitochondrie, ATP, valve…)";
+  if (vueCours === "lexique") return rendreLexique();
   var q = norm(filtre), h = "", el = document.getElementById("biblio");
   if (q.length >= 3) {
     var res = [];
@@ -515,6 +627,37 @@ function rendreBiblio() {
   el.innerHTML = h;
   el.querySelectorAll("[data-lire]").forEach(function (b) { b.onclick = function () { ouvrirLecture(LECON[b.getAttribute("data-lire")]); }; });
   el.querySelectorAll("[data-prereq]").forEach(function (b) { b.onclick = function () { ouvrirPrerequis(CHAP[b.getAttribute("data-prereq")]); }; });
+}
+/* index alphabétique du lexique */
+function cleTri(s) { return norm(s).replace(/^[^a-z0-9]+/, ""); }
+function rendreLexique(cible) {
+  var q = norm(filtre), el = document.getElementById("biblio");
+  var tous = Object.keys(LEX).map(function (id) { return LEX[id]; }).sort(function (a, b) { return cleTri(a.mot) < cleTri(b.mot) ? -1 : 1; });
+  var liste = q ? tous.filter(function (e) { return norm(e.mot + " " + (e.mots || []).join(" ") + " " + e.def).indexOf(q) >= 0; }) : tous;
+  var lettres = []; tous.forEach(function (e) { var L = cleTri(e.mot).charAt(0).toUpperCase(); if (lettres.indexOf(L) < 0) lettres.push(L); });
+  var h = '<p class="petit muted">' + pluriel(tous.length, "mot") + ' · les mots soulignés dans les leçons ouvrent leur définition d\'un appui.</p>';
+  if (!q) h += '<div class="lettres">' + lettres.map(function (L) { return '<a href="#lx-' + L + '">' + L + '</a>'; }).join("") + '</div>';
+  var lettre = "";
+  h += liste.length ? liste.map(function (e) {
+    var L = cleTri(e.mot).charAt(0).toUpperCase(), t = "";
+    if (!q && L !== lettre) { lettre = L; t = '<p class="lx-lettre" id="lx-' + L + '">' + L + '</p>'; }
+    var l = lexLecon(e), v = (e.voir || []).filter(function (x) { return LEX[x]; });
+    return t + '<details class="carte lx" id="lx-' + e.id + '" style="--mc:' + MAT[e.mat].coul + '"' + (cible === e.id ? ' open' : '') + '><summary><b>' + esc(e.mot) + '</b><span class="lx-mat">' + esc(MAT[e.mat].court) + '</span></summary>' +
+      '<p class="lx-def">' + esc(e.def) + '</p>' +
+      (e.place ? '<p class="lx-sec"><span class="lbl">Où ça intervient</span>' + esc(e.place) + '</p>' : '') +
+      (e.piege ? '<p class="lx-sec glpiege"><span class="lbl">Attention</span>' + esc(e.piege) + '</p>' : '') +
+      (v.length ? '<div class="lx-sec"><span class="lbl">Voir aussi</span><div class="glvoir">' + v.map(function (x) { return '<button data-lxv="' + x + '">' + esc(LEX[x].mot) + '</button>'; }).join("") + '</div></div>' : '') +
+      (l ? '<button class="lien" data-lire="' + l.id + '">Lire la leçon : ' + esc(l.titre) + ' →</button>' : '') + '</details>';
+  }).join("") : '<p class="muted">Aucun mot ne correspond.</p>';
+  el.innerHTML = h;
+  el.querySelectorAll("[data-lire]").forEach(function (b) { b.onclick = function () { ouvrirLecture(LECON[b.getAttribute("data-lire")]); }; });
+  el.querySelectorAll("[data-lxv]").forEach(function (b) { b.onclick = function () {
+    var id = b.getAttribute("data-lxv");
+    if (q) { filtre = ""; document.getElementById("filtre").value = ""; }
+    rendreLexique(id);
+    var d = document.getElementById("lx-" + id); if (d) d.scrollIntoView({ block: "center", behavior: mouvementOk() ? "smooth" : "auto" });
+  }; });
+  if (cible) { var d0 = document.getElementById("lx-" + cible); if (d0) d0.scrollIntoView({ block: "center" }); }
 }
 
 /* ============================================================
@@ -566,7 +709,7 @@ function rendreProfil() {
     '<li><b>Les révisions</b> : chaque carte revient après 1, 3, 7, 14, 30 puis 60 jours, juste avant que tu l\'oublies. Une erreur la fait revenir le lendemain. Pas besoin de venir tous les jours : les cartes attendent.</li>' +
     '<li><b>Les QCM</b> sont au format des concours de santé : cinq propositions, de une à cinq vraies, 1 point sans erreur, 0,5 avec une erreur, 0,2 avec deux, 0 au-delà.</li>' +
     '<li><b>L\'examen</b> de fin de chapitre : une dizaine de QCM sur tout le chapitre, noté en étoiles.</li>' +
-    '<li><b>Le contenu</b> : le début de la première année de santé, commun à toutes les facultés (biologie cellulaire, biochimie, anatomie et physiologie). Il ne remplace pas les cours de ta future faculté, il te les rendra familiers.</li></ol></details>' +
+    '<li><b>Le contenu</b> : le début de la première année de santé, commun à toutes les facultés (biologie cellulaire, biochimie, anatomie et physiologie, chimie générale et organique). Il ne remplace pas les cours de ta future faculté, il te les rendra familiers.</li></ol></details>' +
     '<details class="carte aide" style="margin-top:14px"><summary><h2>Changer de téléphone</h2></summary><p>Ta progression s\'enregistre toute seule sur cet appareil. Pour la retrouver ailleurs, exporte-la ici puis importe le fichier sur l\'autre téléphone.</p>' +
     '<div class="actions"><button class="btn sec" id="exporter">Exporter ma progression</button><button class="btn sec" id="charger">Importer un fichier</button></div>' +
     '<p class="petit muted" id="msg-imp" style="margin:10px 0 0" aria-live="polite"></p></details>';
@@ -741,6 +884,7 @@ function etLire() {
   surClic("suite", suivant);
   document.getElementById("suite").blur();
   document.body.classList.remove("sans-ia");
+  souligner([].slice.call(corps.querySelectorAll(".cours")));
 }
 function etRetenir() {
   var l = S.l;
@@ -752,6 +896,7 @@ function etRetenir() {
   surClic("suite", suivant);
   var f = document.getElementById("faire");
   if (f) f.onclick = function () { var x = S.l; quitter(); setTimeout(function () { demarrerLecon(x); }, 60); };
+  souligner([corps.querySelector(".essentiel")]);
 }
 
 /* ---------- carte mémoire ---------- */
