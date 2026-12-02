@@ -50,8 +50,11 @@ MATIERES = {
 }
 COULEUR_DEFAUT = "#8A84A0"
 # couleur de la médaille de chaque matière : l'accent de son site (couleurs.json, lu par mascottes.js), sauf quand deux
-# matières se ressembleraient trop (DNL et ACL écrit ont le même bleu marine, ACL oral et PC le même orange)
-COULEUR_MATIERE = {"dnl": "#2F5DB8", "acl-ecrit": "#A8832C", "acl-oral": "#4E4640"}
+# matières se ressembleraient trop (DNL et ACL écrit ont le même bleu marine, ACL oral et PC le même orange) ou quand
+# l'accent du site n'est pas une couleur simple (HGGSP : light-dark())
+COULEUR_MATIERE = {"dnl": "#2F5DB8", "acl-ecrit": "#A8832C", "acl-oral": "#4E4640",
+                   # spécialités (02/12/2026) : trois bleus (DNL, maths, NSI) et deux rouges (HGGSP, HLP) à séparer
+                   "maths": "#6D3FD0", "ses": "#0B7285", "hggsp": "#B3241B", "hlp": "#8A5A2B", "nsi": "#5C940D"}
 
 
 def donnees(site):
@@ -65,7 +68,7 @@ def donnees(site):
 def polices_sites(site, d):
     """@font-face des polices nommées par le CSS des cartes d'un site (ex. « PC Formules »), adresses réécrites vers le site."""
     css = d.get("css") or ""
-    noms = set(re.findall(r'font-family:\s*"([^"]+)"', css))
+    noms = set(n for decl in re.findall(r"font-family:([^;}]*)", css) for n in re.findall(r'\\?"([^"\\]+)\\?"', decl))
     if not noms:
         return []
     html = build.lire(os.path.join(RACINE, site, "index.html"))

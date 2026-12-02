@@ -29,3 +29,9 @@ sortie = os.path.join(RACINE, "hlp", "index.html")
 with open(sortie, "w", encoding="utf-8") as f:
     f.write(shell)
 print(sortie, len(shell.encode("utf-8")), "octets")
+
+# « Par cœur » et le compte : blocs posés dans la page par leurs propres outils (voir ../reposer.py)
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+import reposer  # noqa: E402
+reposer.reposer("hlp")

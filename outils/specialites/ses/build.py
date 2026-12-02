@@ -34,3 +34,9 @@ html = lire("shell.html").replace("/*STYLE*/", lire("style.css")).replace("/*DAT
 with open(SORTIE, "w", encoding="utf-8") as f:
     f.write(html)
 print("ses/index.html :", round(len(html.encode("utf-8")) / 1024), "Ko")
+
+# « Par cœur » et le compte : blocs posés dans la page par leurs propres outils (voir ../reposer.py)
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+import reposer  # noqa: E402
+reposer.reposer("ses")

@@ -16,6 +16,7 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(os.path.dirname(ICI))
 # Wordsmith, tous les sites qui ont « Par cœur », et l'appli à part « Par cœur »
 SITES = ["vocab", "pc", "dnl", "svt", "philo", "acl-ecrit", "acl-lughnasa", "acl-bricklane", "acl-oral", "acl-oral-1984", "acl-oral-butler",
+         "maths", "ses", "hggsp", "hlp", "nsi",
          "par-coeur"]   # l'appli à part « Par cœur » (outils/par-coeur/appli.py)
 
 

@@ -32,6 +32,7 @@
 @font-face{font-family:"PC Formules";font-style:normal;font-weight:400 700;font-display:swap;src:url(../pc/serie/fonts/stixtwotext-400-greek.woff2) format("woff2");unicode-range:U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF}
 @font-face{font-family:"PC Formules";font-style:italic;font-weight:400 700;font-display:swap;src:url(../pc/serie/fonts/stixtwotext-400-it-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:"PC Formules";font-style:italic;font-weight:400 700;font-display:swap;src:url(../pc/serie/fonts/stixtwotext-400-it-greek.woff2) format("woff2");unicode-range:U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF}
+@font-face{font-family:"Carnet Math";src:local("STIX Two Math"),url(../maths/carnet-math.woff2) format("woff2");font-display:swap}
 /* jetons de couleur de l'appli, repris par le calque (Shadow DOM) : clair, sombre, ou choix de l'élève */
 :root{
   --ap-fond:#F4F2F7;--ap-carte:#FFFFFF;--ap-encre:#1C1A2E;--ap-encre2:#5D5970;--ap-ligne:#E2DEEA;
@@ -62,7 +63,7 @@ html,body{margin:0;background:var(--ap-fond);color:var(--ap-encre);font-family:"
 <script src="../commun/compte/compte.js?v=3fbfdd52"></script>
 <!-- compte:fin -->
 <!-- par-coeur:debut — appli « Par cœur » (par-coeur.js ; outils/par-coeur/appli.py) ; à conserver lors des mises à jour -->
-<script src="par-coeur.js?v=9d820e81" defer></script>
+<script src="par-coeur.js?v=733b2583" defer></script>
 <!-- par-coeur:fin -->
 <script>
 /* service worker : hors ligne, et rappel quotidien (notifications, Chrome Android) */
