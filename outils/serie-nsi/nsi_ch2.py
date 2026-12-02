@@ -36,7 +36,7 @@ PRONONCIATION = {
     "None": "nonne", "True": "trou", "False": "folse", "print": "printe", "return": "riteurne", "assert": "assèrte",
     "Print": "Prinnte", "Return": "Riteurne", "else": "èlse", "len": "lène", "extend": "extènde", "append": "appennde",
     "LISP": "Lispe", "ALGOL": "Algol", "John McCarthy": "Djone Mac-Carthy", "Sierpinski": "Sierpinnski",
-    "turtle": "teurteule", "kayak": "kayak", "NSI": "N-S-I", "Python Tutor": "Païtonne-Tioutor",
+    "turtle": "teurteule", "sys": "sisse", "von Koch": "vonne Koke", "dicho": "dico", "kayak": "kayak", "NSI": "N-S-I", "Python Tutor": "Païtonne-Tioutor",
     "§g": "gé", "§d": "dé", "§m": "èmme", "§t": "té", "§x": "ixe", "§n": "ènne", "§f": "èffe", "§F": "èffe",
 }
 LIAISONS = "maths"   # jamais de liaison devant une lettre ou un nombre
@@ -632,7 +632,7 @@ SCENES = [
         "à une boucle qui accumule le résultat.",
         "{-cmp}{hist}Un mot d'histoire. {hist.1}En mille neuf cent cinquante-huit, John McCarthy conçoit LISP, "
         "un langage où la récursivité est l'outil central. "
-        "{hist.2}Et en mille neuf cent soixante, ALGOL 60 autorise les procédures récursives, qui s'appuient sur une pile d'exécution.",
+        "{hist.2}Et en mille neuf cent soixante, ALGOL soixante autorise les procédures récursives, qui s'appuient sur une pile d'exécution.",
         "{-hist}",
     ], vis={
         "it": dict(type="code", fichier="iteratif.py", x=110, y=100, w=1060, taille=24, lignes=ITER, sortie="120\nTrue"),
@@ -694,18 +694,18 @@ SCENES = [
         "{pn}Pour calculer a puissance n, la méthode naïve dit : a puissance n, c'est a fois a puissance n moins un. "
         "{pn.l1-4}C'est une fonction récursive toute simple, qui fait n plus un appels. "
         "{pn.l6}Deux puissance dix : {pn.s}mille vingt-quatre. {pn.l7}Mais deux puissance un million : {pn.e}RecursionError. Un million d'appels imbriqués, c'est beaucoup trop.",
-        "{-pn}{dec}Or il y a une astuce. {dec.1}a puissance dix, c'est a puissance cinq, au carré. "
-        "{dec.2}a puissance cinq, c'est a fois a puissance deux, au carré. {dec.3}a puissance deux, c'est a puissance un, au carré. "
-        "{dec.4}Et a puissance un, c'est a fois a puissance zéro, au carré. "
+        "{-pn}{dec}Or il y a une astuce. {dec.1}a puissance dix, c'est le carré de a puissance cinq. "
+        "{dec.2}a puissance cinq, c'est a, fois le carré de a puissance deux. {dec.3}a puissance deux, c'est le carré de a puissance un. "
+        "{dec.4}Et a puissance un, c'est a, fois le carré de a puissance zéro. "
         "En divisant l'exposant par deux à chaque étape, on ne fait que cinq appels, au lieu de onze.",
-        "{-dec}{pr}{pr.l4}En Python : on calcule m, a puissance n divisé par deux, division entière. "
+        "{-dec}{pr}{pr.l4}En Python : on calcule m, la puissance de a pour l'exposant n divisé par deux, en division entière. "
         "{pr.l5-6}Si n est pair, on renvoie m fois m. {pr.l7}S'il est impair, a fois m fois m.",
         "{pr.l9}On vérifie : {pr.s1}mille vingt-quatre, et trois puissance treize est juste. "
         "{pr.l10}Et deux puissance un million ? {pr.s2}Un nombre d'un million et un chiffres en binaire, obtenu en vingt et un appels seulement.",
         "{-pr}{tab}Comparons le nombre d'appels. {tab.1}Pour un exposant de dix : onze appels naïfs, contre cinq. "
         "{tab.2}Pour mille : mille un, contre onze. {tab.3}Pour un million : la méthode naïve échoue, la méthode rapide fait vingt et un appels.",
         "{tab.4}Le nombre d'appels de la version rapide est la partie entière de log en base deux de n, plus deux. "
-        "C'est un coût logarithmique. Le programme insiste sur ce passage de n à log de n. "
+        "C'est un coût logarithmique. Le programme officiel insiste sur ce passage de n à log de n. "
         "Et c'est un premier exemple de la méthode diviser pour régner.",
         "{-tab}",
     ], vis={
@@ -735,12 +735,12 @@ SCENES = [
         "{sl.l2-3}Si i atteint la longueur du tableau, il n'y a plus rien à ajouter : zéro. {sl.l4}Sinon, la case i, plus la somme à partir de i plus un.",
         "{sl.l6}Suivons-la sur la liste quatre, huit, quinze. {psl.1}Un cadre, avec i égal zéro. {psl.2}Puis i égal un. {psl.3}Puis deux. "
         "{psl.4}Et i égal trois : c'est la longueur de la liste, le cas de base renvoie zéro.",
-        "Regarde la flèche verte : chaque cadre a son propre i, mais tous partagent la même liste. Aucune copie n'est faite. "
+        "Regarde les liens verts : chaque cadre a son propre i, mais tous partagent la même liste. Aucune copie n'est faite. "
         "{psl.5}La remontée : quinze plus zéro, {psl.6}huit plus quinze, vingt-trois, {psl.7}et quatre plus vingt-trois, {psl.8}{sl.s}vingt-sept.",
         "{-sl}{-psl}{dc}C'est ainsi qu'on écrit la recherche dichotomique, vue en Première, en version récursive. "
-        "{dc.l4-5}Si la zone de recherche est vide, g plus grand que d, on renvoie moins un. "
-        "{dc.l6}Sinon, on regarde la case du milieu. {dc.l7-8}Si c'est x, on a trouvé. "
-        "{dc.l9-10}Si elle est plus petite que x, on cherche à droite, de m plus un à d. {dc.l11}Sinon, à gauche, de g à m moins un.",
+        "{dc.l3-4}Si la zone de recherche est vide, g plus grand que d, on renvoie moins un. "
+        "{dc.l5}Sinon, on regarde la case du milieu. {dc.l6-7}Si c'est x, on a trouvé. "
+        "{dc.l8-9}Si elle est plus petite que x, on cherche à droite, de m plus un à d. {dc.l10}Sinon, à gauche, de g à m moins un.",
         "{dc.l0}{dd}On cherche treize. {dd.1}Le milieu est la case quatre : onze, trop petit. On cherche à droite. "
         "{dd.2}Nouvelle zone, de cinq à huit. Le milieu est la case six : dix-sept, trop grand. On cherche à gauche. "
         "{dd.3}La zone se réduit à la case cinq : treize. Trouvé, à l'indice cinq.",
@@ -806,7 +806,7 @@ SCENES = [
         "{p1.x4}Ici, la somme est calculée… puis perdue. {p1.l6}On affiche somme de trois. "
         "{p1.e}TypeError ! Sans return, la fonction renvoie None. L'appel du dessus essaie alors d'ajouter un entier et None. "
         "Le cas récursif doit renvoyer la combinaison.",
-        "{-p1}{p2}Deuxième piège : un cas de base jamais atteint. {p2.x4}La fonction est pair enlève deux à chaque appel. "
+        "{-p1}{p2}Deuxième piège : un cas de base jamais atteint. {p2.x4}Cette fonction, qui teste si n est pair, enlève deux à chaque appel. "
         "{p2.l6}Avec trois : un, puis moins un, moins trois… On saute par-dessus zéro. {p2.e}RecursionError. "
         "Il faut un cas de base pour un, ou un test : n inférieur ou égal à un. Vérifie toujours que toutes les valeurs atteignent un cas de base.",
         "{-p2}{p3}Troisième piège : afficher au lieu de renvoyer. {p3.x3}Print montre une valeur à l'écran, mais la fonction renvoie None. "
@@ -984,7 +984,7 @@ SCENES = [
         "{sq.l4}Deux : le cas récursif, un appel sur un problème plus petit. {sq.l5}Trois : on combine, et on renvoie.",
         "{-sq}{couts}Et les coûts à connaître. {couts.1}Factorielle et somme : n plus un appels, linéaire. "
         "{couts.2}Fibonacci naïf : exponentiel. {couts.3}Puissance rapide et dichotomie : environ log de n, logarithmique. "
-        "{couts.4}Et Hanoï : deux puissance n moins un déplacements, exponentiel.",
+        "{couts.4}Et Hanoï : deux puissance n, moins un, déplacements : exponentiel.",
         "{-couts}{bac}Ce que le bac peut te demander, à cocher. {bac.1}Écrire une fonction récursive. "
         "{bac.2}Analyser un programme récursif : suivre les appels, prévoir la sortie, justifier qu'il se termine. "
         "{bac.3}Faire le lien avec la pile d'exécution. {bac.4}Comparer le coût de deux algorithmes. "
