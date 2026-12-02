@@ -251,3 +251,12 @@ details summary{font-family:var(--f-texte);font-weight:600}
   .tuile,.opt,.btn,.rel,.ordre-el{transition:transform .12s,background .2s,border-color .2s}
   .combo.pop{animation:pop .35s cubic-bezier(.3,1.7,.5,1)}
 }
+
+/* ---------- réponse tapée : un champ de régie, filet fin, lueur du projecteur au focus ---------- */
+.saisie{min-height:50px;border:1px solid var(--pq-filet2);border-radius:8px;background:color-mix(in srgb,var(--encre) 4%,transparent);box-shadow:none;
+  font-family:var(--f-titre);font-size:1.3rem;font-weight:600;color:var(--encre);padding:8px 14px}
+.saisie::placeholder{font-family:var(--pq-mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.saisie:focus{outline:0;border-color:var(--pq-lueur);box-shadow:0 0 0 3px color-mix(in srgb,var(--pq-lueur) 22%,transparent),0 0 24px -6px var(--pq-lueur)}
+.saisie.juste{border-color:var(--vert);background:color-mix(in srgb,var(--vert) 12%,transparent);box-shadow:none}
+.saisie.presque{border-color:var(--vert);border-style:dashed;background:color-mix(in srgb,var(--vert) 7%,transparent);box-shadow:none}
+.saisie.faux{border-color:var(--rouge);background:color-mix(in srgb,var(--rouge) 10%,transparent);box-shadow:none}

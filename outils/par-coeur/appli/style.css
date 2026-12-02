@@ -195,6 +195,66 @@
 .niveau-up{background:color-mix(in srgb,#0B0A14 55%,transparent);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .vide.attente p{font-weight:700;color:var(--encre)}
 
+/* réponse tapée */
+.saisie{border:1px solid var(--ligne);border-radius:14px;background:var(--fond2);box-shadow:inset 0 1px 3px color-mix(in srgb,var(--encre) 8%,transparent);font-family:var(--f-texte);font-weight:600}
+.saisie:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
+.saisie.juste,.saisie.presque{border-color:var(--vert);box-shadow:none}
+.saisie.faux{border-color:var(--rouge);box-shadow:none}
+
+/* « Ta semaine » */
+.semaine{margin-top:22px;background:var(--fond);border:1px solid var(--ligne);border-radius:22px;box-shadow:var(--ombre);overflow:hidden}
+.semaine>summary{display:flex;align-items:center;gap:12px;padding:14px 16px;list-style:none;cursor:pointer}
+.semaine>summary::-webkit-details-marker{display:none}
+.semaine>summary .chev{color:var(--encre2)}
+.semaine[open]>summary .chev{transform:rotate(180deg)}
+.sem-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sem-t b{font-family:var(--f-titre);font-weight:800;font-size:1.2rem;letter-spacing:-.01em}
+.sem-t small{color:var(--encre2);font-weight:700;font-size:.82rem}
+.sem-corps{padding:0 16px 16px;display:flex;flex-direction:column;gap:16px}
+.sem-tt{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.sem-tt b{font-family:var(--f-titre);font-weight:800;font-size:1rem}
+.sem-tt span{font-size:.78rem;font-weight:700;color:var(--encre2)}
+.sem-barres{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:112px;padding:4px 6px 0;border-radius:14px;background:color-mix(in srgb,var(--encre) 4%,transparent)}
+.sem-j{display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;min-width:0}
+.sem-v{font-size:.68rem;font-weight:800;color:var(--encre2);min-height:1em;line-height:1}
+.sem-col{flex:1;width:100%;max-width:26px;display:flex;align-items:flex-end}
+.sem-col i{display:block;width:100%;border-radius:7px 7px 3px 3px;background:color-mix(in srgb,var(--acc) 45%,var(--fond));transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.sem-j.auj .sem-col i{background:linear-gradient(180deg,var(--acc),color-mix(in srgb,var(--acc) 72%,#7A3CF0))}
+.sem-barres.prev .sem-col i{background:color-mix(in srgb,var(--ap-prusse) 45%,var(--fond))}
+.sem-barres.prev .sem-j.auj .sem-col i{background:var(--ap-prusse)}
+.sem-j small{font-size:.66rem;font-weight:800;color:var(--encre2);padding-bottom:5px;white-space:nowrap}
+.sem-j.auj small{color:var(--encre)}
+.sem-chiffres{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sem-chiffres div{background:color-mix(in srgb,var(--encre) 4%,transparent);border-radius:14px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;gap:2px;min-width:0}
+.sem-chiffres b{font-family:var(--f-titre);font-weight:800;font-size:1.25rem;line-height:1.1}
+.sem-chiffres span{font-size:.66rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--encre2)}
+.sem-mats,.sem-frag{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.sem-mats li{display:flex;align-items:center;gap:10px}
+.sem-mats .medaille{width:36px;height:36px}
+.sem-mats .medaille .bristol{margin-top:4px}
+.sem-mn{flex:1;min-width:0;display:flex;flex-direction:column}
+.sem-mn b{font-size:.92rem;line-height:1.2}
+.sem-mn small{font-size:.75rem;font-weight:600;color:var(--encre2)}
+.sem-jauge{flex:none;width:56px;height:8px;border-radius:999px;background:color-mix(in srgb,var(--encre) 9%,transparent);overflow:hidden}
+.sem-jauge i{display:block;height:100%;border-radius:999px;background:color-mix(in srgb,var(--m) var(--ap-m-pct),#fff)}
+.sem-frag{margin-bottom:10px}
+.sem-frag li{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--ligne);border-radius:14px}
+.sem-frag .ctx-m{width:30px;height:30px}
+.sem-fq{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.sem-q{font-weight:700;font-size:.88rem;line-height:1.3}
+.sem-fq small{font-size:.72rem;font-weight:700;color:var(--rouge)}
+.sem-bloc .btn.petit svg{width:18px;height:18px}
+.sem-act{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--ligne);padding-top:14px}
+.sem-copie{font-size:.82rem;font-weight:700;color:var(--vert)}
+
+/* rappel quotidien (profil) et proposition au bilan */
+.ap-rappel{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--ligne);padding-top:12px}
+.ap-r-t{font-family:var(--f-titre);font-weight:800;font-size:1.05rem}
+.ap-r-n{margin:0;font-size:.82rem;color:var(--encre2);font-weight:600}
+.champ input[type=time]{font:inherit;font-weight:700;padding:9px 12px;border:1px solid var(--ligne);border-radius:12px;background:var(--fond2);color:var(--encre);max-width:160px;color-scheme:light dark}
+.ap-r-propose{margin-top:14px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:14px 16px}
+.ap-r-propose p{margin:0;font-size:.88rem;color:var(--encre2)}
+
 /* mouvement : seulement si l'appareil ne demande pas moins d'animations */
 @media (prefers-reduced-motion:no-preference){
   .mg .flotte svg{animation-duration:3.6s}
@@ -212,5 +272,9 @@
   .btn.acc.go:not(:disabled){background-size:200% 100%;background-image:linear-gradient(110deg,var(--acc) 0%,color-mix(in srgb,var(--acc) 72%,#7A3CF0) 45%,var(--acc) 90%);animation:luit 5s ease-in-out infinite}
   @keyframes luit{50%{background-position:100% 0}}
   .ap-detail li{animation:monte .4s both}
+  .semaine[open] .sem-corps>*{animation:monte .35s both}
+  .semaine[open] .sem-corps>:nth-child(2){animation-delay:.05s}.semaine[open] .sem-corps>:nth-child(3){animation-delay:.1s}.semaine[open] .sem-corps>:nth-child(n+4){animation-delay:.15s}
+  .semaine[open] .sem-col i{animation:sem-pousse .7s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes sem-pousse{from{transform:scaleY(0);transform-origin:bottom}}
   .ap-detail li:nth-child(2){animation-delay:.08s}.ap-detail li:nth-child(3){animation-delay:.16s}.ap-detail li:nth-child(n+4){animation-delay:.24s}
 }

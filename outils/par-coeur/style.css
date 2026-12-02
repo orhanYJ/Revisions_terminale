@@ -206,10 +206,24 @@ details p{font-size:.9rem;color:var(--encre2)}
 .fr-pli summary{cursor:pointer;font-weight:800;color:var(--encre2)}
 .fr-pli .fr{margin-top:6px;color:var(--encre2)}
 .flash.inv .q{font-weight:600}
+/* réponse tapée : le champ, puis sa correction (juste, presque, faux) */
+.tape{margin:14px 0 0}
+.saisie{display:block;width:100%;min-height:52px;padding:10px 14px;border:2.5px solid var(--trait);border-radius:14px;background:var(--fond2);color:var(--encre);
+  font:inherit;font-size:1.12rem;font-weight:700;-webkit-appearance:none;appearance:none;box-shadow:inset 0 3px 0 color-mix(in srgb,var(--encre) 7%,transparent)}
+.saisie::placeholder{color:var(--encre2);opacity:.8;font-weight:600}
+.saisie:focus{outline:3px solid var(--acc);outline-offset:2px}
+.saisie[readonly]{outline:0}
+.saisie.juste{border-color:var(--vert);background:color-mix(in srgb,var(--vert) 14%,var(--fond))}
+.saisie.presque{border-color:var(--vert);border-style:dashed;background:color-mix(in srgb,var(--vert) 8%,var(--fond))}
+.saisie.faux{border-color:var(--rouge);background:color-mix(in srgb,var(--rouge) 9%,var(--fond));text-decoration:line-through;text-decoration-color:var(--rouge);text-decoration-thickness:2px}
+#rep>.pq-ctx{margin:12px 0 0}
+#rep>.pq-ctx+.r{margin-top:4px}
 @media (prefers-reduced-motion:no-preference){
   .rel.non{animation:secoueBtn .35s}
   @keyframes secoueBtn{25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
   .rel.paire,.trou.plein{animation:pop .3s}
+  .saisie.faux{animation:secoueBtn .35s}
+  .saisie.juste,.saisie.presque{animation:pop .3s}
 }
 
 /* bilan */

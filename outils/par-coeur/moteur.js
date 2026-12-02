@@ -53,9 +53,12 @@
     return etatNeuf();
   }
   var etat = lire(), stockageOk = true;
+  var apresEnregistrer = null;   /* appli à part : rappel quotidien (IndexedDB, pastille de l'icône) */
   function enregistrer() {
+    elaguer();
     try { localStorage.setItem(CLE, JSON.stringify(etat)); stockageOk = true; } catch (x) { stockageOk = false; }
     if (window.Compte) Compte.modifie(CLE);   /* synchronisation en ligne si un compte est connecté (commun/compte) */
+    if (apresEnregistrer) try { apresEnregistrer(); } catch (x) {}
   }
   var DECALAGE = parseInt(new URLSearchParams(location.search).get("decalage") || "0", 10) || 0;   /* tests : ?decalage=3 */
   function jourNum(d) { return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
@@ -136,6 +139,29 @@
     return null;
   }
   function dues() { var d = aujourdhui(); return CARTES.filter(function (k) { var s = etat.cartes[k.id]; return s && s.b > 0 && s.due <= d; }); }
+
+  /* Carte « difficile » : déjà ratée au moins 2 fois et pas encore surmontée, c'est-à-dire avec plus d'échecs que
+     de réussites, ou encore dans les petites boîtes (1 ou 2). Elle cesse de l'être quand elle remonte en boîte 3
+     avec au moins autant de réussites que d'échecs. Se lit sur l'état seul (s = etat.cartes[id]), sans les cartes. */
+  function difficile(s) { return !!s && (s.ko || 0) >= 2 && ((s.ko || 0) > (s.ok || 0) || (s.b || 0) <= 2); }
+  /* fragilité : plus elle est haute, plus la carte passe tôt (échecs, petite boîte) */
+  function fragilite(s) { return !s ? 0 : (s.ko || 0) * 2 - (s.ok || 0) + (7 - Math.max(1, s.b || 1)) * 1.2 + (difficile(s) ? 20 : 0); }
+  function cartesDifficiles(liste) {
+    return (liste || CARTES).filter(function (k) { return difficile(etat.cartes[k.id]); })
+      .sort(function (a, b) { return fragilite(etat.cartes[b.id]) - fragilite(etat.cartes[a.id]); });
+  }
+  /* Journal du jour, pour le bilan de la semaine de l'appli : etat.stats[jour][site] = { n: réponses, b: bonnes
+     réponses, v: cartes nouvelles, a: cartes devenues acquises (passées en boîte 4) }. Des objets à champs
+     numériques : la synchronisation les fusionne en maximum par champ, comme temps et derniers. 60 jours gardés. */
+  var JOURNAL_JOURS = 60;
+  function journal(site, champ) {
+    var d = aujourdhui(), st = etat.stats = etat.stats || {}, j = st[d] = st[d] || {}, x = j[site] = j[site] || {};
+    x[champ] = (x[champ] || 0) + 1;
+  }
+  function elaguer() {
+    var st = etat.stats, lim = aujourdhui() - JOURNAL_JOURS;
+    if (st) for (var d in st) if (+d < lim) delete st[d];
+  }
 
   /* ============================================================
      OUTILS
@@ -342,6 +368,8 @@
     if (nd) h += '<button class="btn grand acc" data-a="reviser">' + IC.boucle + '<span>Réviser <small>' + pluriel(Math.min(nd, PAQUET_REV), "carte") + (nd > PAQUET_REV ? ' sur ' + nd : '') + '</small></span></button>';
     if (pro) h += '<button class="btn grand ' + (nd ? '' : 'acc') + '" data-a="apprendre" data-u="' + pro.u.n + '" data-p="' + pro.n + '">' + IC.plus + '<span>Apprendre <small>' + esc(pro.u.court) + ' · ' + esc(pro.titre) + '</small></span></button>';
     if (nv >= 4) h += '<button class="btn grand" data-a="libre">' + IC.de + '<span>Entraînement libre <small>sans toucher aux boîtes</small></span></button>';
+    var ndif = cartesDifficiles().length;
+    if (ndif >= 3) h += '<button class="btn grand" data-a="difficiles">' + IC.cible + '<span>Mes cartes difficiles <small>' + pluriel(ndif, "carte ratée plusieurs fois", "cartes ratées plusieurs fois") + (ndif > LIBRE_N ? ' · ' + LIBRE_N + ' par séance' : '') + '</small></span></button>';
     h += '</div>';
     if (ailH) h += '<div class="ailleurs"><b>À revoir dans tes autres matières</b>' + ailH + '</div>';
     h += '<div class="stats"><div><b>' + nv + '</b><span>vues sur ' + CARTES.length + '</span></div><div><b>' + na + '</b><span>acquises</span></div><div><b>' + nd + '</b><span>à revoir</span></div></div>';
@@ -402,6 +430,7 @@
     if (a === "quitter") return quitterSeance();
     if (a === "reviser") return demarrer("revision");
     if (a === "libre") return demarrer("libre");
+    if (a === "difficiles") return demarrer("difficiles");
     if (a === "exporter") return exporter();
     if (a === "apprendre" || a === "paquet") {
       var p = UNITES[+b.getAttribute("data-u")].paquets[+b.getAttribute("data-p")];
@@ -468,6 +497,145 @@
   /* exercice principal d'une carte : citation à trous, réponse à points clés, ou carte de tête */
   function principal(k) { return k.cit ? "trous" : k.pts ? "points" : "rappel"; }
   function court(h, n) { var t = sansBalises(h); return t.length <= (n || 110) ? t : ""; }
+  /* ============================================================
+     RÉPONSE TAPÉE : pour les cartes dont la réponse est courte et précise (une date, un nom, un terme).
+     Règle, tirée des groupes g que posent les extracteurs (outils/par-coeur/sites/*.py) :
+     - sens direct (q → r) : g date (DNL : la date d'un événement), auteur (philo : l'auteur d'une idée, d'un
+       concept), qui (ACL : qui le dit ?), poeme (ACL oral : quel poème ?), oeuvre (ACL oral : l'auteur d'une
+       œuvre), issue (ACL oral : la key issue) ;
+     - sens inverse (r → q, cartes inv seulement) : définition → terme (g def, def1 à def4, definition, oral-def,
+       terme, concept), portrait → personne (personne, perso), auteur et date → titre (oeuvre) ;
+     - et la réponse attendue est du texte brut (au plus i, b, em, strong, q et les span pq-date / pq-nom) qui fait
+       30 caractères au plus, une fois ôtés les compléments entre parenthèses et ce qui suit « · ».
+     Jamais pour une carte à citation (cit) ou à points clés (pts), ni pour une formule ou une unité (HTML de PC).
+     Tolérance : casse, accents, ponctuation et article de tête ignorés ; une faute de frappe (une lettre en trop,
+     en moins, changée ou deux lettres inversées) dans un mot de plus de 4 lettres = « Presque », compté juste ;
+     un nom de personne : le nom de famille seul suffit (avec sa particule ou sans) ; plusieurs personnes : toutes,
+     dans n'importe quel ordre ; un personnage : un de ses noms ; une date : l'année suffit, mais un jour ou un mois
+     tapé en plus doit être juste (mois en anglais ou en français, ou 24/10/1929).
+     ============================================================ */
+  var TAPE_DIRECT = { date: "date", auteur: "nom", qui: "perso", poeme: "titre", oeuvre: "nom", issue: "terme" };
+  var TAPE_INVERSE = { def: "terme", def1: "terme", def2: "terme", def3: "terme", def4: "terme", definition: "terme", "oral-def": "terme",
+    terme: "terme", concept: "terme", personne: "nom", perso: "perso", oeuvre: "titre" };
+  var TAPE_PART = 2 / 3;   /* part des cartes concernées posées en réponse tapée plutôt que de tête */
+  function brut(h) {
+    var t = String(h).replace(/<\/?(?:i|b|em|strong|q)>/g, "").replace(/<span class="pq-(?:date|nom)">|<\/span>/g, "");
+    return /</.test(t) ? null : sansBalises(t);
+  }
+  function sansParentheses(t) { return t.replace(/\s*\([^)]*\)/g, "").trim(); }
+  function principale(t) { return sansParentheses(t.split(" · ")[0]); }
+  /* ce qu'il faut taper pour la carte k, posée à l'endroit ou à l'envers ; null si elle ne s'y prête pas */
+  function tapeInfo(k, inv) {
+    var memo = k.__tape || (k.__tape = {}), c = inv ? "i" : "d";
+    if (c in memo) return memo[c];
+    var info = null, genre = k.cit || k.pts || !k.g ? null : inv ? (k.inv && TAPE_INVERSE[k.g]) : TAPE_DIRECT[k.g];
+    var t = genre ? brut(inv ? k.q : k.r) : null;
+    if (t && genre === "date") { var d = lireDate(t); if (d.annees.length) info = { genre: genre, d: d }; }
+    else if (t) { var p = principale(t); if (p && p.length <= 30 && normT(p).length >= 2) info = { genre: genre, t: t, p: p }; }
+    return (memo[c] = info);
+  }
+  function sensTape(k) { var s = []; if (tapeInfo(k, false)) s.push(false); if (tapeInfo(k, true)) s.push(true); return s; }
+  /* texte comparable : minuscules, sans accents ni ponctuation, sans article de tête */
+  function normT(s) {
+    var t = " " + String(s).toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/&/g, " and ").replace(/[^\p{L}\p{N}]+/gu, " ") + " ";
+    return t.replace(/^ (?:the|a|an|le|la|les|l|un|une|des) (?=\S)/, " ").trim();
+  }
+  /* une seule faute de frappe : une lettre changée, en trop, en moins, ou deux lettres voisines inversées */
+  function unPres(a, b) {
+    if (a === b) return true;
+    var la = a.length, lb = b.length, i = 0;
+    if (Math.abs(la - lb) > 1) return false;
+    while (i < la && i < lb && a[i] === b[i]) i++;
+    if (la === lb) return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+    return la > lb ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+  }
+  function comparer(x, f) {   /* x tapé, f forme attendue, tous deux normalisés */
+    if (!x || !f) return null;
+    if (x === f) return "exact";
+    if (x.replace(/ /g, "") === f.replace(/ /g, "")) return "presque";
+    var a = x.split(" "), b = f.split(" "), diff = -1;
+    if (a.length !== b.length) return null;
+    for (var i = 0; i < b.length; i++) if (a[i] !== b[i]) { if (diff >= 0) return null; diff = i; }
+    return b[diff].length > 4 && unPres(a[diff], b[diff]) ? "presque" : null;
+  }
+  function meilleur(x, formes) {
+    var r = null;
+    formes.forEach(function (f) { var c = comparer(x, f); if (c === "exact" || (c && !r)) r = c; });
+    return r;
+  }
+  var PARTICULES = { von: 1, van: 1, de: 1, d: 1, du: 1, der: 1, den: 1, da: 1, di: 1, del: 1, della: 1, la: 1, le: 1, ten: 1, ter: 1, al: 1, el: 1, bin: 1, ibn: 1 };
+  function formesPersonne(n) {
+    var w = normT(sansParentheses(n)).split(" ").filter(Boolean), out = [w.join(" ")], j = w.length - 1;
+    if (w.length < 2) return out;
+    if (/^(?:i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii|xiv|xv|xvi|jr|sr)$/.test(w[j])) { out.push(w.slice(0, j).join(" ")); return out; }   /* Nicholas II, Victor Emmanuel III */
+    out.push(w[j]);
+    while (j > 0 && PARTICULES[w[j - 1]]) { j--; out.push(w.slice(j).join(" ")); }   /* de Gaulle, von Hindenburg */
+    return out;
+  }
+  var TITRES_PERSO = { mr: 1, mrs: 1, miss: 1, ms: 1, dr: 1, sir: 1, lady: 1, lord: 1, father: 1, mother: 1, uncle: 1, aunt: 1, sister: 1, brother: 1, the: 1 };
+  function formesPerso(t) {
+    var main = t.split(" · ")[0], sans = sansParentheses(main), out = [normT(sans)];
+    (main.match(/\(([^)]*)\)/g) || []).forEach(function (x) { out.push(normT(x.slice(1, -1))); });
+    sans.split(/\s*,\s*/).forEach(function (x) { out.push(normT(x)); });
+    sans.split(/\s+/).forEach(function (w) {
+      if (/^\p{Lu}/u.test(w) && !/['’]s$/.test(w) && !TITRES_PERSO[normT(w)] && normT(w).length >= 3) out.push(normT(w));
+    });
+    return out.filter(Boolean);
+  }
+  function formesTerme(t, p) {
+    var out = [normT(p), normT(t.split(" · ")[0])];
+    p.split(/\s+\/\s+/).forEach(function (x) { out.push(normT(x)); });   /* « stock market / stock exchange » : l'un ou l'autre */
+    return out.filter(Boolean);
+  }
+  /* dates : années, mois, jours d'un texte (« 24 Oct. 1929 », « 1918–19 », « 28–29 Oct. 1929 », « 1980s », « 24/10/1929 ») */
+  var MOIS = { jan: 1, january: 1, janv: 1, janvier: 1, feb: 2, february: 2, fev: 2, fevr: 2, fevrier: 2, mar: 3, march: 3, mars: 3, apr: 4, april: 4, avr: 4, avril: 4,
+    may: 5, mai: 5, jun: 6, june: 6, juin: 6, jul: 7, july: 7, juil: 7, juillet: 7, aug: 8, august: 8, aou: 8, aout: 8, sep: 9, sept: 9, september: 9, septembre: 9,
+    oct: 10, october: 10, octobre: 10, nov: 11, november: 11, novembre: 11, dec: 12, december: 12, decembre: 12 };
+  function lireDate(t) {
+    var s = " " + String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[–—‑]/g, "-") + " ", A = {}, M = {}, J = {};
+    function plage(o, a, b) { if (b >= a && b - a <= 40) for (var x = a; x <= b; x++) o[x] = 1; else { o[a] = 1; o[b] = 1; } }
+    s = s.replace(/\b(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})\b/g, function (_, d, m, y) { J[+d] = 1; M[+m] = 1; A[+y] = 1; return " "; })
+      .replace(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/g, function (_, y, m, d) { J[+d] = 1; M[+m] = 1; A[+y] = 1; return " "; })
+      .replace(/\b(\d{3})0s\b/g, function (_, x) { plage(A, +x * 10, +x * 10 + 9); return " "; })
+      .replace(/\b(\d{4})\s*-\s*(\d{4}|\d{2})\b/g, function (_, a, b) { a = +a; b = b.length === 2 ? Math.floor(a / 100) * 100 + +b : +b; plage(A, a, b); return " "; })
+      .replace(/\b(\d{4})\b/g, function (_, y) { A[+y] = 1; return " "; })
+      .replace(/\b(\d{1,2})\s*-\s*(\d{1,2})\b/g, function (_, a, b) { plage(J, +a, +b); return " "; });
+    s.replace(/\b(\d{1,2})(?:st|nd|rd|th|er|e)?\b/g, function (_, d) { if (+d >= 1 && +d <= 31) J[+d] = 1; return _; });
+    s.replace(/[a-z]+/g, function (w) { if (MOIS[w]) M[MOIS[w]] = 1; return w; });
+    function cles(o) { return Object.keys(o).map(Number); }
+    return { annees: cles(A), mois: cles(M), jours: cles(J) };
+  }
+  function dans(t, e) { return t.every(function (x) { return e.indexOf(x) >= 0; }); }
+  /* « exact », « presque » (une petite faute, compté juste) ou « faux » */
+  function verifierTape(info, saisie) {
+    var x = normT(saisie);
+    if (!x) return "faux";
+    if (info.genre === "date") {
+      var e = info.d, u = lireDate(saisie);
+      if (!u.annees.length || !dans(u.annees, e.annees)) return "faux";
+      if (u.mois.length && e.mois.length && !dans(u.mois, e.mois)) return "faux";
+      if (u.jours.length && e.jours.length && !dans(u.jours, e.jours)) return "faux";
+      return "exact";
+    }
+    if (info.genre === "nom") {
+      var pers = info.p.split(/\s+(?:and|et)\s+|\s*&\s*|\s*,\s*/).filter(Boolean).map(formesPersonne);
+      var parts = saisie.split(/\s+(?:and|et)\s+|\s*[&,\/+]\s*/i).map(normT).filter(Boolean);
+      if (pers.length === 1) return meilleur(x, pers[0]) || "faux";
+      if (parts.length !== pers.length) return "faux";
+      var res = "exact", pris = {};
+      for (var i = 0; i < pers.length; i++) {
+        var trouve = null;
+        for (var j = 0; j < parts.length; j++) { if (pris[j]) continue; var c = meilleur(parts[j], pers[i]); if (c) { trouve = c; pris[j] = 1; break; } }
+        if (!trouve) return "faux";
+        if (trouve === "presque") res = "presque";
+      }
+      return res;
+    }
+    var formes = info.genre === "perso" ? formesPerso(info.t) : info.genre === "titre" ? formesTerme(info.t, info.p).concat([normT(principale(info.t))]) : formesTerme(info.t, info.p);
+    return meilleur(x, formes) || "faux";
+  }
+
   /* exercices sur plusieurs cartes : remettre des dates dans l'ordre, relier deux colonnes */
   function exosGroupe(liste, reserve) {
     /* les cartes d'un exercice viennent toutes du même site (l'appli mêle plusieurs matières) */
@@ -499,34 +667,50 @@
     melange(neuves.filter(peutQCM)).forEach(function (k) { et.push({ k: "qcm", id: k.id, mode: "apprendre" }); });
     var gr = exosGroupe(neuves, vues(cartesU(p.u)));
     gr.filter(function (e) { return e.k === "relier"; }).forEach(function (e) { et.push(e); });
-    melange(neuves).forEach(function (k) { et.push({ k: principal(k), id: k.id, neuve: true, mode: "apprendre" }); });
+    melange(neuves).forEach(function (k) {   /* de tête, ou tapée pour une carte à réponse courte et précise */
+      var sens = sensTape(k);
+      et.push(sens.length && Math.random() < TAPE_PART ? { k: "tape", id: k.id, inv: sens[0], neuve: true, mode: "apprendre" } : { k: principal(k), id: k.id, neuve: true, mode: "apprendre" });
+    });
     gr.filter(function (e) { return e.k === "ordre"; }).forEach(function (e) { et.push(e); });
     return et;
   }
-  /* une étape par carte déjà vue (QCM en boîte 1, de tête ensuite) ; mode = revision, libre ou repasse */
+  /* une étape par carte déjà vue (QCM en boîte 1, de tête ou tapée ensuite) ; mode = revision, libre, repasse ou difficiles */
   function etapeRevue(k, mode) {
     var s = etat.cartes[k.id], b = s ? s.b : 1;
     if ((b <= 1 || (mode !== "revision" && Math.random() < .4)) && peutQCM(k)) return { k: "qcm", id: k.id, mode: mode };
+    var sens = sensTape(k);
+    if (sens.length && Math.random() < TAPE_PART) return { k: "tape", id: k.id, inv: pick(sens), mode: mode };
     if (k.inv && b >= 2 && !k.cit && !k.pts && Math.random() < .35) return { k: "rappel", id: k.id, inv: true, mode: mode };
     return { k: principal(k), id: k.id, mode: mode };
   }
-  function demarrer(type, p) {
+  /* carte difficile à retrouver de tête (ou à taper) : un QCM sur la même carte d'abord, s'il est possible ;
+     ce QCM d'aide ne fait pas bouger la boîte (c'est l'étape suivante qui compte) */
+  function etapesRevue(k, mode) {
+    var e = etapeRevue(k, mode);
+    if ((e.k === "rappel" || e.k === "tape") && difficile(etat.cartes[k.id]) && peutQCM(k)) return [{ k: "qcm", id: k.id, mode: mode, aide: true }, e];
+    return [e];
+  }
+  /* imposee : liste de cartes choisie ailleurs (cartes fragiles du bilan de la semaine de l'appli) */
+  function demarrer(type, p, imposee) {
     var et = [];
     if (type === "apprendre") et = etapesApprendre(p);
     else {
       var liste;
       if (type === "revision") liste = dues().sort(function (a, b) { return etat.cartes[a.id].due - etat.cartes[b.id].due; }).slice(0, PAQUET_REV);
       else if (type === "repasse") liste = p.cartes.slice();
+      else if (type === "difficiles") liste = (imposee || cartesDifficiles()).slice(0, LIBRE_N);   /* les plus fragiles d'abord */
       else liste = vues(CARTES).map(function (k) { var s = etat.cartes[k.id]; return { k: k, p: (7 - s.b) * 1.2 + Math.max(0, s.ko * 2 - s.ok) + Math.random() * 4 }; })
         .sort(function (a, b) { return b.p - a.p; }).slice(0, LIBRE_N).map(function (x) { return x.k; });
       if (!liste.length) return;
-      melange(liste).forEach(function (k) { et.push(etapeRevue(k, type)); });
-      inserer(et, exosGroupe(liste, vues(CARTES)));
+      (type === "difficiles" ? liste : melange(liste)).forEach(function (k) { et = et.concat(etapesRevue(k, type)); });
+      if (type !== "difficiles") inserer(et, exosGroupe(liste, vues(CARTES)));
     }
-    lancer(type, et, { p: p });
+    lancer(type, et, { p: p, imposee: !!imposee });
   }
   function lancer(type, et, extra) {
+    var premiere = !((etat.temps || {})[aujourdhui()] > 0);
     S = nouvelleS(type, et, extra);
+    S.premiere = premiere;   /* première séance du jour (le bilan de l'appli propose alors un rappel) */
     voile.classList.add("seance");
     history.pushState({ parCoeur: 2 }, "");
     majBarre(true);
@@ -544,17 +728,18 @@
     if (S.j >= S.etapes.length) return bilan();
     var it = S.etapes[S.j];
     S.site = siteDe(it.id || it.ids[0]);
-    ({ decouvre: etDecouvre, qcm: etQCM, rappel: etRappel, trous: etTrous, points: etPoints, ordre: etOrdre, relier: etRelier })[it.k](it);
+    ({ decouvre: etDecouvre, qcm: etQCM, rappel: etRappel, tape: etTape, trous: etTrous, points: etPoints, ordre: etOrdre, relier: etRelier })[it.k](it);
   }
   function suivant() { S.j++; etape(); }
-  function nomS() { return { apprendre: "Nouvelles cartes", revision: "Révisions", libre: "Entraînement libre", repasse: "Revoir le paquet", dose: "Dose du jour" }[S.type]; }
+  function nomS() { return { apprendre: "Nouvelles cartes", revision: "Révisions", libre: "Entraînement libre", repasse: "Revoir le paquet", dose: "Dose du jour", difficiles: S.imposee ? "Cartes fragiles" : "Cartes difficiles" }[S.type]; }
   function compte(k) {
     var n = 0, i = 0;
     S.etapes.forEach(function (e, j) { if (e.k === k) { n++; if (j <= S.j) i++; } });
     return i + " / " + n;
   }
-  function entete(it, label) { return '<div class="etape">' + (it.reprise ? "Encore une fois" : nomS()) + ' · ' + label + '</div>'; }
-  function frHTML(k) { return k.fr ? '<details class="fr-pli"><summary>En français</summary><div class="fr">' + k.fr + '</div></details>' : ''; }
+  function entete(it, label) { return '<div class="etape">' + (it.reprise ? "Encore une fois" : nomS()) + ' · ' + label + (it.aide ? ' · un indice d\'abord' : '') + '</div>'; }
+  function frHTML(k, ouvert) { return k.fr ? '<details class="fr-pli"' + (ouvert ? ' open' : '') + '><summary>En français</summary><div class="fr">' + k.fr + '</div></details>' : ''; }
+  function xHTML(k, ouvert) { return k.x ? '<details class="x-pli"' + (ouvert ? ' open' : '') + '><summary>Le détail</summary><div class="x">' + k.x + '</div></details>' : ''; }
   function ctx(k) { return '<div class="ctx">' + esc(k.u.court) + ' · ' + esc(k.t || "") + '</div>'; }
   function pied(btns) { return '<div class="pied" id="pied"><div id="retour"></div><div class="ligne-btn" id="btns">' + btns + '</div></div>'; }
   function bouton(id, txt, cls) { return '<button class="btn ' + (cls || "large acc") + '" id="' + id + '">' + txt + '</button>'; }
@@ -604,13 +789,80 @@
     surClic("voir", function () {
       son("tourne");
       var f = $("flash"); f.classList.remove("tourne"); void f.offsetWidth; f.classList.add("tourne");
-      $("rep").innerHTML = '<div class="r">' + r + '</div>' + (k.x ? '<details class="x-pli"><summary>Le détail</summary><div class="x">' + k.x + '</div></details>' : '') + frHTML(k);
+      $("rep").innerHTML = '<div class="r">' + r + '</div>' + xHTML(k) + frHTML(k);
       ecran.querySelector(".astuce").textContent = "Sois honnête : une carte « pas sue » revient plus vite, c'est fait pour.";
       $("btns").innerHTML = '<button class="btn large ko" id="non">Pas su</button><button class="btn large ok" id="oui">Je savais</button>';
       $("oui").onclick = function () { var g = noter(it, true, 6); son("ok"); vibre(12); plusXP(g, this); suivant(); };
-      $("non").onclick = function () { noter(it, false, 6); son("ko"); vibre([30, 40, 30]); suivant(); };
+      $("non").onclick = function () {
+        noter(it, false, 6); son("ko"); vibre([30, 40, 30]);
+        if (difficile(etat.cartes[it.id])) aideDifficile(k); else suivant();
+      };
       $("oui").focus({ preventScroll: true });
     });
+  }
+
+  /* après « Pas su » (ou une réponse tapée fausse) sur une carte difficile : on ne passe pas aussitôt à la suite ;
+     la réponse, son détail et le français restent ouverts, avec un bouton « Continuer » */
+  function aideDifficile(k) {
+    ecran.querySelectorAll(".carte details").forEach(function (d) { d.open = true; });
+    $("retour").innerHTML = retourHTML("ko", "Carte difficile", '<p class="pq-ctx">Prends le temps de relire la réponse' + (k.x || k.fr ? ' et le détail' : '') + ', redis-la dans ta tête : elle reviendra demain.</p>');
+    colorer(); animer(ecran.querySelector(".retour .bristol"), "secoue");
+    var a = ecran.querySelector(".astuce"); if (a) a.textContent = "Une carte ratée plusieurs fois : la relire maintenant, c'est ce qui la fait tenir.";
+    $("btns").innerHTML = bouton("cont", "Continuer");
+    surClic("cont", suivant);
+  }
+  /* la carte deviendrait-elle difficile si cette réponse était comptée fausse ? (même calcul que noter) */
+  function difficileSiRate(it) {
+    var s = etat.cartes[it.id];
+    if (!s || it.reprise || it.aide) return difficile(s);
+    var mode = it.mode || S.type, libre = mode === "libre" || mode === "repasse" || mode === "difficiles";
+    return difficile({ b: libre || mode === "apprendre" ? s.b : 1, ok: s.ok, ko: (s.ko || 0) + 1 });
+  }
+
+  /* ---- réponse tapée : champ de saisie, puis correction (exact, presque, pas tout à fait) ---- */
+  function etTape(it) {
+    var k = CARTE[it.id], info = tapeInfo(k, !!it.inv);
+    if (!info) { it.k = principal(k); return etape(); }
+    var q = it.inv ? k.r : k.q, r = it.inv ? k.q : k.r, qq = it.inv ? (k.qqi || "Quel est le mot ?") : (k.qq || "La réponse ?");
+    var aide = { date: "Tape l'année ; le jour et le mois si tu les sais.", nom: "Tape le nom : le nom de famille suffit.", perso: "Tape le nom du personnage.",
+      terme: "Tape le mot exact.", titre: "Tape le titre." }[info.genre];
+    ecran.innerHTML = entete(it, "écrire " + compte("tape")) +
+      '<div class="carte flash' + (it.inv ? ' inv' : '') + '" id="flash">' + ctx(k) + '<div class="q">' + q + '</div><p class="qq">' + esc(qq) + '</p>' +
+      '<form class="tape" id="tape" autocomplete="off" novalidate><input class="saisie" id="saisie" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" placeholder="Ta réponse" aria-label="Ta réponse"></form>' +
+      '<div id="rep"></div></div>' +
+      '<p class="astuce">' + esc(aide) + '</p>' + pied('<button class="btn" id="passe">Je ne sais pas</button>' + bouton("valider", "Valider"));
+    var champ = $("saisie");
+    function valider(passe) {
+      if (it.fait) return;
+      var x = passe ? "" : champ.value.trim();
+      if (!x && !passe) { champ.focus(); return; }
+      it.fait = true;
+      var res = passe ? "faux" : verifierTape(info, x), bon = res !== "faux", ouvrir = !bon && difficileSiRate(it);
+      champ.readOnly = true; champ.classList.add(res === "exact" ? "juste" : res);
+      if (passe) champ.placeholder = "—";
+      son("tourne");
+      $("rep").innerHTML = (res === "exact" ? '' : '<p class="pq-ctx">' + (bon ? "La réponse exacte :" : "La bonne réponse :") + '</p>') + '<div class="r">' + r + '</div>' + xHTML(k, ouvrir) + frHTML(k, ouvrir);
+      $("retour").innerHTML = retourHTML(bon ? "ok" : "ko", res === "exact" ? "Exact !" : res === "presque" ? "Presque (petite faute)" : passe ? "À retenir" : "Pas tout à fait",
+        res === "presque" ? '<p class="pq-ctx">Compté juste. Regarde l\'orthographe exacte sur la carte.</p>' :
+        ouvrir ? '<p class="pq-ctx">Carte difficile : relis la réponse et le détail, elle reviendra demain.</p>' : '');
+      colorer(); reagir(bon);
+      var a = ecran.querySelector(".astuce"); if (a) a.textContent = bon ? "Bien tapé." : passe ? "Lis la réponse, redis-la dans ta tête." : "Si ta réponse voulait dire la même chose, touche « J'avais bon ».";
+      if (bon) {
+        var g = noter(it, true, 8);
+        $("btns").innerHTML = bouton("cont", "Continuer");
+        surClic("cont", suivant);
+        if (g) plusXP(g, $("cont"));
+      } else {   /* compté seulement en continuant : « J'avais bon » corrige un refus injuste */
+        $("btns").innerHTML = (passe ? '' : '<button class="btn" id="javais">J\'avais bon</button>') + bouton("cont", "Continuer");
+        surClic("cont", function () { noter(it, false, 8); suivant(); });
+        var jb = $("javais");
+        if (jb) jb.onclick = function () { var g = noter(it, true, 8); son("ok"); plusXP(g, jb); suivant(); };
+      }
+    }
+    $("tape").onsubmit = function (e) { e.preventDefault(); valider(false); };
+    $("valider").onclick = function () { valider(false); };
+    $("passe").onclick = function () { valider(true); };
+    try { champ.focus({ preventScroll: true }); } catch (x) {}
   }
 
   /* ---- citation à trous : un mot au début et quelques mots à la fin, ou un mot fort au milieu ---- */
@@ -718,8 +970,9 @@
     var d = aujourdhui();
     S.total++; etat.jours[d] = (etat.jours[d] || 0) + 1;
     chrono(type); activite(S.site, bon);
+    journal(S.site, "n"); if (bon) journal(S.site, "b");
     var g = 0;
-    if (bon) { S.bons++; S.combo++; S.comboMax = Math.max(S.comboMax, S.combo); g = S.type === "libre" || S.type === "repasse" ? Math.ceil(base / 3) : base; }
+    if (bon) { S.bons++; S.combo++; S.comboMax = Math.max(S.comboMax, S.combo); g = S.type === "libre" || S.type === "repasse" || S.type === "difficiles" ? Math.ceil(base / 3) : base; }
     else S.combo = 0;
     majCombo();
     S.xp += g; etat.xp += g;
@@ -792,25 +1045,28 @@
   }
 
   function noter(it, bon, base) {
-    var d = aujourdhui(), s = etat.cartes[it.id] || { b: 0, due: 0, ok: 0, ko: 0 };
+    var d = aujourdhui(), s = etat.cartes[it.id] || { b: 0, due: 0, ok: 0, ko: 0 }, site = siteDe(it.id), avant = s.b || 0;
     S.total++; etat.jours[d] = (etat.jours[d] || 0) + 1;
     /* mode de la carte : celui de la séance, ou (dose du jour de l'appli) celui de l'étape : apprendre / revision */
-    var mode = it.mode || S.type, g = 0, libre = mode === "libre" || mode === "repasse";
-    chrono(it.k); activite(siteDe(it.id), bon);
-    if (bon) { S.bons++; S.combo++; S.comboMax = Math.max(S.comboMax, S.combo); g = libre || it.reprise ? Math.ceil(base / 3) : base; }
+    var mode = it.mode || S.type, g = 0, libre = mode === "libre" || mode === "repasse" || mode === "difficiles";
+    chrono(it.k); activite(site, bon);
+    journal(site, "n"); if (bon) journal(site, "b");
+    if (bon) { S.bons++; S.combo++; S.comboMax = Math.max(S.comboMax, S.combo); g = libre || it.reprise || it.aide ? Math.ceil(base / 3) : base; }
     else S.combo = 0;
     majCombo();
-    if (!it.reprise) {
+    if (!it.reprise && !it.aide) {   /* une reprise ou un QCM d'aide ne fait pas bouger la boîte */
       if (libre) { if (!bon && s.b) s.due = Math.min(s.due, d + 1); }
       else if (mode === "apprendre") { if (!s.b) { s.b = 1; s.due = d + 1; } }
       else if (bon) { s.b = Math.min(6, s.b + 1); s.due = d + INTERVALLES[s.b]; }
       else { s.b = 1; s.due = d + 1; }
       if (bon) s.ok++; else s.ko++;
+      if (!avant && s.b) journal(site, "v");
+      if (avant < MAITRISE && s.b >= MAITRISE) journal(site, "a");
     }
     if (!bon) {
       var k = CARTE[it.id];
       if (S.rates.indexOf(k) < 0) S.rates.push(k);
-      if (!S.reprises[it.id]) { S.reprises[it.id] = 1; S.etapes.push({ k: principal(k), id: it.id, reprise: true }); }
+      if (!S.reprises[it.id] && !it.aide) { S.reprises[it.id] = 1; S.etapes.push({ k: principal(k), id: it.id, reprise: true }); }
     }
     s.t = Date.now();   /* date de la dernière révision : la plus récente gagne quand deux appareils se synchronisent */
     etat.cartes[it.id] = s;
@@ -832,7 +1088,7 @@
   }
 
   function bilan() {
-    var bonus = { apprendre: 20, revision: 10, libre: 0, repasse: 0, dose: 20 }[S.type], titreB = "Séance terminée !", sous = "", suite = "";
+    var bonus = { apprendre: 20, revision: 10, libre: 0, repasse: 0, dose: 20, difficiles: 0 }[S.type], titreB = "Séance terminée !", sous = "", suite = "";
     chrono();
     if (S.type === "dose") {   /* appli : titre selon la dose du jour */
       var tt = APPLI_TITRE(S); titreB = tt[0]; sous = tt[1];
@@ -846,6 +1102,10 @@
       var reste = dues().length;
       sous = reste ? "Encore " + pluriel(reste, "carte à revoir", "cartes à revoir") + "." : "Toutes tes cartes de " + NOM.toLowerCase() + " sont à jour.";
       if (reste) suite = '<button class="btn large" id="b-encore">Encore ' + Math.min(PAQUET_REV, reste) + '</button>';
+    } else if (S.type === "difficiles") {
+      titreB = S.imposee ? "Cartes fragiles revues" : "Cartes difficiles revues";
+      sous = "Tes boîtes n'ont pas bougé ; une carte ratée revient dès demain. Une carte cesse d'être difficile quand tu la réussis au moins aussi souvent que tu la rates.";
+      if (!S.imposee && cartesDifficiles().length >= 3) suite = '<button class="btn large" id="b-diff">Encore un tour</button>';
     } else {
       titreB = "Entraînement terminé";
       sous = "Tes boîtes n'ont pas bougé ; les cartes ratées reviendront dès demain.";
@@ -875,6 +1135,8 @@
     if ((b = $("b-suite"))) b.onclick = function () { var x = S.suite; puis(function () { demarrer("apprendre", x); }); };
     if ((b = $("b-encore"))) b.onclick = function () { puis(function () { demarrer("revision"); }); };
     if ((b = $("b-libre"))) b.onclick = function () { puis(function () { demarrer("libre"); }); };
+    if ((b = $("b-diff"))) b.onclick = function () { puis(function () { demarrer("difficiles"); }); };
+    if ((b = $("b-rappel"))) b.onclick = function () { puis(function () { APPLI_RAPPEL(); }); };
     if ((b = $("b-dose"))) b.onclick = function () { puis(function () { APPLI_ENCORE(); }); };
     if (nAp > nAv) setTimeout(function () { montrerNiveau(nAp); }, 1400);
   }
@@ -908,7 +1170,7 @@
         majBouton();
         if (ouvert && !S) accueil();
       },
-      regles: { items: ["cartes"], jours: ["jours", "temps", "derniers"], compteurs: ["xp", "seances"], union: ["sites"] }
+      regles: { items: ["cartes"], jours: ["jours", "temps", "derniers", "stats"], compteurs: ["xp", "seances"], union: ["sites"] }
     });
     if (APPLI) {   /* appli à part : pas de bouton ni de liens, la page est l'appli */
       window.addEventListener("storage", function (e) { if (e.key === CLE && ouvert && !S) { etat = lire(); accueil(); } });
@@ -999,8 +1261,13 @@
     chevron: svg('<path d="M6 9l6 6 6-6"/>', ' class="chev"'),
     coche: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
     etoile: svg('<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 17l-5.2 2.6 1-5.8-4.3-4.1 5.9-.9z" fill="currentColor"/>'),
-    eclair: svg('<path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor" stroke="none"/>')
+    eclair: svg('<path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor" stroke="none"/>'),
+    cible: svg('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>')
   };
+
+  /* tests (?pqtest) : accès aux règles de la réponse tapée et des cartes difficiles */
+  if (/[?&]pqtest\b/.test(location.search)) window.__parCoeurTest = { tapeInfo: tapeInfo, sensTape: sensTape, verifierTape: verifierTape, lireDate: lireDate,
+    difficile: difficile, cartes: function () { return CARTES; }, lancer: function (type, et) { lancer(type, et); }, charger: function (f) { construire(); chargerSites(SOURCES.map(function (s) { return s.site; }), f); } };
 
   /*APPLI-CODE*/
 
