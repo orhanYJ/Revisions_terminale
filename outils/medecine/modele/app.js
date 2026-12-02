@@ -74,7 +74,7 @@ function lexRegex() {
   catch (e) { return new RegExp("\\b" + src + "\\b", "gi"); }
 }
 var LEX_SAUF = "h1,h2,h3,h4,summary,figure,svg,button,.cles,.gl,.puce,.f-ctx";
-function souligner(racines) {
+function souligner(racines, mat) {
   if (LEX_RE === null) LEX_RE = lexRegex() || false;
   if (!LEX_RE) return;
   var compte = {};
@@ -88,7 +88,7 @@ function souligner(racines) {
       LEX_RE.lastIndex = 0;
       while ((m = LEX_RE.exec(txt)) !== null) {
         var id = LEX_FORMES[m[1].toLowerCase()];
-        if (!id) continue;
+        if (!id || (mat && (LEX[id].hors || []).indexOf(mat) >= 0)) continue;
         compte[id] = (compte[id] || 0) + 1;
         if (compte[id] > 2) continue;
         frag = frag || document.createDocumentFragment();
@@ -911,7 +911,7 @@ function etLire() {
   document.getElementById("suite").blur();
   document.body.classList.remove("sans-ia");
   var s0 = S, j0 = S.j;
-  chargerLexique().then(function () { if (S === s0 && S.j === j0) souligner([].slice.call(corps.querySelectorAll(".cours"))); }, function () {});
+  chargerLexique().then(function () { if (S === s0 && S.j === j0) souligner([].slice.call(corps.querySelectorAll(".cours")), c.mat); }, function () {});
 }
 function etRetenir() {
   var l = S.l;
@@ -924,7 +924,7 @@ function etRetenir() {
   var f = document.getElementById("faire");
   if (f) f.onclick = function () { var x = S.l; quitter(); setTimeout(function () { demarrerLecon(x); }, 60); };
   var s0 = S, j0 = S.j;
-  chargerLexique().then(function () { if (S === s0 && S.j === j0) souligner([corps.querySelector(".essentiel")]); }, function () {});
+  chargerLexique().then(function () { if (S === s0 && S.j === j0) souligner([corps.querySelector(".essentiel")], l.ch.mat); }, function () {});
 }
 
 /* ---------- carte mémoire ---------- */

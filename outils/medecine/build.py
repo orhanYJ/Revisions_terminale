@@ -59,7 +59,7 @@ def main():
     dlx = os.path.join(ICI, "lexique")
     for f in sorted(os.listdir(dlx)) if os.path.isdir(dlx) else []:
         if f.endswith(".json"):
-            lex += [{k: e[k] for k in ("id", "mot", "mots", "def", "place", "piege", "voir", "ch", "lecon") if e.get(k)}
+            lex += [{k: e[k] for k in ("id", "mot", "mots", "def", "place", "piege", "voir", "ch", "lecon", "hors") if e.get(k)}
                     for e in json.load(open(os.path.join(dlx, f), encoding="utf-8"))]
     ids_ch = {c["id"] for c in chaps}
     lex = [e for e in lex if e.get("ch") in ids_ch]

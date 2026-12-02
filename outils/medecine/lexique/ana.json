@@ -2284,7 +2284,10 @@
    "aldosterone"
   ],
   "ch": "ana5",
-  "lecon": "Les hormones du rein et celles qui règlent l'urine"
+  "lecon": "Les hormones du rein et celles qui règlent l'urine",
+  "hors": [
+   "chim"
+  ]
  },
  {
   "id": "diabete-insipide",

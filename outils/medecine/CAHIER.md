@@ -162,3 +162,5 @@ Demande d'Orhan : « comme en SVT, un index avec la définition des mots surlign
   existants ; `ch` : le chapitre où la notion est expliquée ; `lecon` : le titre exact de la leçon.
 - Seulement des notions qui figurent réellement dans les leçons ; chaque fait est justifié par le cours.
 - Repérage dans l'appli : les deux premières occurrences de chaque mot par leçon, hors titres, schémas, mots-clés.
+- `hors` (facultatif) : matières où le mot n'est pas souligné parce qu'il y a un autre sens
+  (ex. `adh` : `"hors": ["chim"]`, en chimie ADH = alcool déshydrogénase).
