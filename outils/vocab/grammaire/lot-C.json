@@ -1,0 +1,1712 @@
+[
+ {
+  "id": "to-ing",
+  "titre": "Préposition + -ing (look forward to doing)",
+  "accroche": "Après une préposition, le verbe prend -ing. Et quand « to » est une préposition (look forward to), on met aussi -ing.",
+  "regle": [
+   "Après <b>toute préposition</b> (<i>before, after, without, instead of, by, in, about</i>…), le verbe se met en <b>-ing</b> : <i>before leaving, without saying a word, interested in joining</i>.",
+   "Là où le français met un infinitif (« sans dire », « avant de partir », « au lieu de te plaindre »), l'anglais met -ing.",
+   "Quand <i>to</i> est une <b>préposition</b>, il est suivi de -ing : <i>look forward to, be / get used to, object to, when it comes to, be committed to, contribute to, in addition to</i>.",
+   "<b>Test</b> : peut-on mettre un nom après <i>to</i> ? <i>I look forward to the holidays</i> → oui, donc <i>I look forward to seeing you</i>. <i>I want to the holidays</i> → non, donc <i>I want to see</i>."
+  ],
+  "exemples": [
+   {
+    "en": "She left [[without saying]] goodbye.",
+    "fr": "Elle est partie sans dire au revoir."
+   },
+   {
+    "en": "I'm really [[looking forward to meeting]] your parents.",
+    "fr": "J'ai vraiment hâte de rencontrer tes parents."
+   },
+   {
+    "en": "[[Instead of complaining]], why don't you help us?",
+    "fr": "Au lieu de te plaindre, pourquoi tu ne nous aides pas ?"
+   }
+  ],
+  "piege": {
+   "faux": "I look forward to hear from you.",
+   "vrai": "I look forward to hearing from you.",
+   "pourquoi": "Ici, to est une préposition (on peut dire look forward to your reply) : le verbe qui suit prend donc -ing."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "Brush your teeth before ___ to bed.",
+    "o": [
+     "go",
+     "to go",
+     "going",
+     "went"
+    ],
+    "r": 2,
+    "ex": "before est une préposition : le verbe qui suit prend -ing, alors que le français dit « avant d'aller »."
+   },
+   {
+    "t": "choix",
+    "q": "Many residents object to ___ for parking outside their own homes.",
+    "o": [
+     "paying",
+     "pay",
+     "to pay"
+    ],
+    "r": 0,
+    "ex": "Dans object to, to est une préposition (object to the new rules) : il est suivi de -ing."
+   },
+   {
+    "t": "choix",
+    "q": "I'm not used to ___ up so early.",
+    "o": [
+     "get",
+     "getting",
+     "got"
+    ],
+    "r": 1,
+    "ex": "be used to = être habitué à ; to est une préposition (used to the cold), donc -ing."
+   },
+   {
+    "t": "faute",
+    "q": "Thank you for {help} me with my homework.",
+    "c": "Thank you for helping me with my homework.",
+    "ex": "for est une préposition : le verbe qui suit se met en -ing."
+   },
+   {
+    "t": "faute",
+    "q": "In addition to {win} the league, the team reached the cup final.",
+    "c": "In addition to winning the league, the team reached the cup final.",
+    "ex": "in addition to : to est une préposition (in addition to the league), donc le verbe prend -ing."
+   },
+   {
+    "t": "forme",
+    "q": "She is committed to ___ (reduce) plastic waste at her school.",
+    "r": [
+     "reducing"
+    ],
+    "ex": "be committed to : to est une préposition (committed to the project), donc -ing."
+   },
+   {
+    "t": "forme",
+    "q": "When it comes to ___ (cook), my brother is hopeless.",
+    "r": [
+     "cooking"
+    ],
+    "ex": "when it comes to : to est une préposition (when it comes to food), donc -ing."
+   },
+   {
+    "t": "reecrire",
+    "q": "Ben didn't say sorry. He just walked out of the room.",
+    "consigne": "Une seule phrase, avec « without » suivi du verbe say.",
+    "debut": "Ben",
+    "r": [
+     "Ben walked out of the room without saying sorry.",
+     "Ben just walked out of the room without saying sorry.",
+     "Ben left the room without saying sorry."
+    ],
+    "ex": "without est une préposition : « sans dire » se traduit par without saying."
+   }
+  ]
+ },
+ {
+  "id": "questions",
+  "titre": "Poser une question : l'auxiliaire",
+  "accroche": "Pour poser une question, on place l'auxiliaire avant le sujet ; s'il n'y en a pas, on ajoute do, does ou did.",
+  "regle": [
+   "Avec <b>be</b>, un <b>auxiliaire</b> (<i>have</i> du present perfect, <i>be</i> du continu) ou un <b>modal</b> (<i>can, will, should</i>…), on inverse : <i>Are you ready? Has she left? Can you swim?</i>",
+   "Sinon, on ajoute <b>do / does / did</b> + base verbale (sans -s, sans -ed) : <i>Does he live here? Where did you go?</i>",
+   "Question <b>sur le sujet</b> (<i>who, what, which</i> = celui qui fait l'action) : pas de <i>do</i>, ordre normal → <i>Who called? What happened?</i> ≠ <i>Who did you call?</i>",
+   "La <b>préposition</b> se place en fin de question : <i>Who are you talking to? What is it about? Where are you from?</i>"
+  ],
+  "exemples": [
+   {
+    "en": "Where [[did you buy]] that jacket?",
+    "fr": "Où as-tu acheté cette veste ?"
+   },
+   {
+    "en": "[[Who told]] you about the party?",
+    "fr": "Qui t'a parlé de la fête ?"
+   },
+   {
+    "en": "What [[are]] you [[looking at]]?",
+    "fr": "Qu'est-ce que tu regardes ?"
+   }
+  ],
+  "piege": {
+   "faux": "What did she said?",
+   "vrai": "What did she say?",
+   "pourquoi": "Après did, le verbe reste à la base : le passé est déjà porté par l'auxiliaire."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "___ your brother play any sport?",
+    "o": [
+     "Does",
+     "Do",
+     "Is",
+     "Has"
+    ],
+    "r": 0,
+    "ex": "play n'a pas d'auxiliaire : on ajoute does, car le sujet (your brother) est à la 3e personne du singulier."
+   },
+   {
+    "t": "choix",
+    "q": "Who ___ the window last night?",
+    "o": [
+     "did opened",
+     "opened",
+     "has opened",
+     "open"
+    ],
+    "r": 1,
+    "ex": "Who est le sujet : pas de did, le verbe est au prétérit (last night exclut le present perfect)."
+   },
+   {
+    "t": "choix",
+    "q": "I missed the beginning. What ___ about?",
+    "o": [
+     "the film is",
+     "does the film",
+     "is the film"
+    ],
+    "r": 2,
+    "ex": "Avec be, on inverse : is + sujet ; la préposition about reste en fin de question."
+   },
+   {
+    "t": "faute",
+    "q": "Where did you {went} last weekend?",
+    "c": "Where did you go last weekend?",
+    "ex": "did porte déjà le passé : le verbe reste à la base (go)."
+   },
+   {
+    "t": "faute",
+    "q": "Why {you are} always late on Mondays?",
+    "c": "Why are you always late on Mondays?",
+    "ex": "Dans une question, be passe devant le sujet : Why are you…?"
+   },
+   {
+    "t": "forme",
+    "q": "How long ___ (it / take) you to get to school every morning?",
+    "r": [
+     "does it take"
+    ],
+    "ex": "Habitude au présent, take sans auxiliaire : does + sujet + base verbale."
+   },
+   {
+    "t": "forme",
+    "q": "Who ___ (write) Pride and Prejudice?",
+    "r": [
+     "wrote"
+    ],
+    "ex": "Who est le sujet de la question : pas de did. Fait passé et terminé (le roman date de 1813) : prétérit."
+   },
+   {
+    "t": "reecrire",
+    "q": "Tell me the name of the person you went to the cinema with.",
+    "consigne": "Pose la question directe à la personne : « Who did you… ? », avec la préposition à la fin.",
+    "debut": "Who did you",
+    "r": [
+     "Who did you go to the cinema with?"
+    ],
+    "ex": "Who est ici complément : did + sujet + base ; la préposition with se rejette en fin de question."
+   }
+  ]
+ },
+ {
+  "id": "questions-indirectes",
+  "titre": "Questions indirectes : l'ordre des mots",
+  "accroche": "Dans une question indirecte, on reprend l'ordre sujet + verbe : pas d'inversion, pas de do.",
+  "regle": [
+   "Après <i>Can you tell me…, Do you know…, I wonder…, I don't know…</i>, la question garde l'ordre <b>sujet + verbe</b> : <i>Where is the station?</i> → <i>Can you tell me where the station is?</i>",
+   "On supprime <b>do / does / did</b> et le verbe porte lui-même le temps : <i>What does she want?</i> → <i>I wonder what she wants.</i>",
+   "Question fermée (réponse oui / non) : <b>if</b> ou <b>whether</b> → <i>I don't know if / whether he'll come.</i>",
+   "Ponctuation : point d'interrogation seulement si la phrase entière est une question (<i>Do you know…?</i>) ; un simple point après <i>I wonder…</i> ou <i>I don't know…</i>"
+  ],
+  "exemples": [
+   {
+    "en": "Could you tell me [[what time the museum opens]]?",
+    "fr": "Pourriez-vous me dire à quelle heure ouvre le musée ?"
+   },
+   {
+    "en": "I wonder [[why she didn't call]].",
+    "fr": "Je me demande pourquoi elle n'a pas appelé."
+   },
+   {
+    "en": "Do you know [[whether the train is on time]]?",
+    "fr": "Sais-tu si le train est à l'heure ?"
+   }
+  ],
+  "piege": {
+   "faux": "Can you tell me where is the station?",
+   "vrai": "Can you tell me where the station is?",
+   "pourquoi": "La vraie question est Can you tell me ; la partie qui suit reprend l'ordre d'une affirmation, sujet puis verbe."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "Do you know where ___?",
+    "o": [
+     "is the library",
+     "the library is",
+     "does the library"
+    ],
+    "r": 1,
+    "ex": "Question indirecte après Do you know : ordre sujet + verbe, sans inversion."
+   },
+   {
+    "t": "choix",
+    "q": "I wonder what ___ for her birthday.",
+    "o": [
+     "she wants",
+     "does she want",
+     "she want"
+    ],
+    "r": 0,
+    "ex": "Pas de does dans une question indirecte : le verbe porte lui-même le -s de la 3e personne."
+   },
+   {
+    "t": "choix",
+    "q": "Ask the driver ___ this bus stops at the station.",
+    "o": [
+     "what",
+     "that",
+     "does",
+     "if"
+    ],
+    "r": 3,
+    "ex": "Question fermée (oui ou non ?) rapportée : if ou whether, puis sujet + verbe."
+   },
+   {
+    "t": "faute",
+    "q": "Can you tell me how much {does this jacket cost}?",
+    "c": "Can you tell me how much this jacket costs?",
+    "ex": "Après Can you tell me, pas de does : ordre sujet + verbe, et costs prend le -s."
+   },
+   {
+    "t": "faute",
+    "q": "I don't know where {did they go} on holiday.",
+    "c": "I don't know where they went on holiday.",
+    "ex": "Question indirecte : on supprime did et le verbe se met lui-même au prétérit (went)."
+   },
+   {
+    "t": "forme",
+    "q": "Do you know how ___ (the accident / happen)?",
+    "r": [
+     "the accident happened"
+    ],
+    "ex": "Question indirecte : sujet + verbe au prétérit, sans did."
+   },
+   {
+    "t": "forme",
+    "q": "I wonder ___ (whether / she / pass) her driving test last week.",
+    "r": [
+     "whether she passed"
+    ],
+    "ex": "whether introduit une question fermée ; ensuite sujet + verbe au prétérit (last week), sans did."
+   },
+   {
+    "t": "reecrire",
+    "q": "Where did Sam park the car?",
+    "consigne": "Transforme en question indirecte, après « I've no idea ».",
+    "debut": "I've no idea",
+    "r": [
+     "I've no idea where Sam parked the car."
+    ],
+    "ex": "On garde where, on supprime did, et le verbe passe au prétérit : where Sam parked."
+   }
+  ]
+ },
+ {
+  "id": "ger-inf",
+  "titre": "Verbe + -ing ou verbe + to ?",
+  "accroche": "Certains verbes veulent -ing (enjoy doing), d'autres to + base (decide to do) : il faut les apprendre par groupes.",
+  "regle": [
+   "<b>+ -ing</b> : <i>enjoy, avoid, finish, mind, suggest, consider, keep, can't stand, risk, admit, deny, miss, practise</i> → <i>I enjoy cooking. Keep trying!</i>",
+   "<b>+ to + base</b> : <i>want, decide, hope, plan, refuse, manage, afford, agree, promise, offer, expect, seem, learn</i> → <i>She decided to leave. We can't afford to buy it.</i>",
+   "<b>Les deux</b>, sans grand changement de sens : <i>like, love, hate, prefer</i> → <i>I like swimming / I like to swim.</i> Mais <i>would like, would love, would prefer</i> + <b>to</b>.",
+   "Négation : <i>not</i> devant <i>to</i> ou devant <i>-ing</i> → <i>She decided not to go. I regret not trying.</i>"
+  ],
+  "exemples": [
+   {
+    "en": "Would you [[mind closing]] the door?",
+    "fr": "Ça te dérangerait de fermer la porte ?"
+   },
+   {
+    "en": "They [[refused to answer]] my questions.",
+    "fr": "Ils ont refusé de répondre à mes questions."
+   },
+   {
+    "en": "Priya [[hates getting]] up early.",
+    "fr": "Priya déteste se lever tôt."
+   }
+  ],
+  "piege": {
+   "faux": "I suggest to take the train.",
+   "vrai": "I suggest taking the train.",
+   "pourquoi": "suggest n'est jamais suivi de to + base : on dit suggest doing (ou suggest that…), même si le français dit « suggérer de »."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "I really enjoy ___ in the sea in summer.",
+    "o": [
+     "to swim",
+     "swimming",
+     "swim"
+    ],
+    "r": 1,
+    "ex": "enjoy est toujours suivi de -ing."
+   },
+   {
+    "t": "choix",
+    "q": "We can't afford ___ a new car this year.",
+    "o": [
+     "to buy",
+     "buying",
+     "buy"
+    ],
+    "r": 0,
+    "ex": "afford se construit avec to + base : can't afford to buy."
+   },
+   {
+    "t": "choix",
+    "q": "Tom has finally finished ___ his essay on climate change.",
+    "o": [
+     "to write",
+     "write",
+     "writing",
+     "wrote"
+    ],
+    "r": 2,
+    "ex": "finish est toujours suivi de -ing : finish writing."
+   },
+   {
+    "t": "faute",
+    "q": "She managed {passing} her driving test at the first attempt.",
+    "c": "She managed to pass her driving test at the first attempt.",
+    "ex": "manage (réussir à) se construit avec to + base."
+   },
+   {
+    "t": "faute",
+    "q": "Have you considered {to study} abroad next year?",
+    "c": "Have you considered studying abroad next year?",
+    "ex": "consider (envisager de) est suivi de -ing, malgré « envisager de faire »."
+   },
+   {
+    "t": "forme",
+    "q": "The minister denied ___ (know) anything about the deal.",
+    "r": [
+     "knowing",
+     "having known"
+    ],
+    "ex": "deny (nier) est suivi de -ing ; having known insiste sur l'antériorité."
+   },
+   {
+    "t": "forme",
+    "q": "Aisha promised ___ (not / tell) anyone our secret.",
+    "r": [
+     "not to tell",
+     "to not tell"
+    ],
+    "ex": "promise se construit avec to + base ; la négation not se place devant to."
+   },
+   {
+    "t": "reecrire",
+    "q": "Priya doesn't take the motorway, because she hates heavy traffic.",
+    "consigne": "Même sens, avec « avoids » suivi de la bonne forme du verbe.",
+    "debut": "Priya avoids",
+    "r": [
+     "Priya avoids taking the motorway because she hates heavy traffic.",
+     "Priya avoids driving on the motorway because she hates heavy traffic.",
+     "Priya avoids using the motorway because she hates heavy traffic."
+    ],
+    "ex": "avoid (éviter de) est toujours suivi de -ing : avoids taking."
+   }
+  ]
+ },
+ {
+  "id": "verbe-objet",
+  "titre": "I want you to come : verbe + quelqu'un + to",
+  "accroche": "« Je veux que tu viennes » se dit I want you to come : verbe + personne + to + base, jamais want that.",
+  "regle": [
+   "<b>Verbe + quelqu'un + to + base</b> : <i>want, would like, expect, ask, tell, advise, allow, encourage</i> → <i>I want you to come. They asked us to wait.</i>",
+   "<b>help sb</b> + base, avec ou sans <i>to</i> : <i>She helped me (to) move the sofa.</i>",
+   "<b>make</b> (obliger) et <b>let</b> (laisser) : verbe + personne + base, <b>sans to</b> → <i>He made me laugh. Let me go.</i>",
+   "Jamais <i>want that</i> (faux : <i>I want that you come</i>). <b>suggest</b> n'a pas cette construction : <i>suggest that we leave</i> ou <i>suggest leaving</i>, jamais <i>suggest you to</i>."
+  ],
+  "exemples": [
+   {
+    "en": "My parents [[want me to study]] medicine.",
+    "fr": "Mes parents veulent que je fasse médecine."
+   },
+   {
+    "en": "The coach [[encouraged us to keep]] going.",
+    "fr": "L'entraîneur nous a encouragés à continuer."
+   },
+   {
+    "en": "Mum [[let me borrow]] her car.",
+    "fr": "Maman m'a laissé emprunter sa voiture."
+   }
+  ],
+  "piege": {
+   "faux": "I want that you come to my party.",
+   "vrai": "I want you to come to my party.",
+   "pourquoi": "Après want, pas de proposition en that : verbe + personne + to + base."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "My parents would like me ___ more time on my homework.",
+    "o": [
+     "spend",
+     "to spend",
+     "spending",
+     "that I spend"
+    ],
+    "r": 1,
+    "ex": "would like + personne + to + base : would like me to spend."
+   },
+   {
+    "t": "choix",
+    "q": "The film was so sad that it made everyone ___.",
+    "o": [
+     "cry",
+     "to cry",
+     "crying",
+     "cried"
+    ],
+    "r": 0,
+    "ex": "make (faire, provoquer) + personne + base verbale, sans to."
+   },
+   {
+    "t": "choix",
+    "q": "The doctor advised ___ more water.",
+    "o": [
+     "me drink",
+     "me drinking",
+     "me to drink"
+    ],
+    "r": 2,
+    "ex": "advise + personne + to + base : advised me to drink."
+   },
+   {
+    "t": "faute",
+    "q": "I want {that you tell} me the truth.",
+    "c": "I want you to tell me the truth.",
+    "ex": "want ne se construit jamais avec that : want + personne + to + base."
+   },
+   {
+    "t": "faute",
+    "q": "Their parents don't let them {to go} out on school nights.",
+    "c": "Their parents don't let them go out on school nights.",
+    "ex": "let + personne + base verbale, sans to."
+   },
+   {
+    "t": "forme",
+    "q": "The police officer told the drivers ___ (move) their cars.",
+    "r": [
+     "to move"
+    ],
+    "ex": "tell + personne + to + base pour un ordre : told the drivers to move."
+   },
+   {
+    "t": "forme",
+    "q": "Could you help me ___ (carry) these boxes upstairs?",
+    "r": [
+     "carry",
+     "to carry"
+    ],
+    "ex": "help + personne accepte la base verbale avec ou sans to."
+   },
+   {
+    "t": "reecrire",
+    "q": "'You can use my laptop,' Tom said to his sister.",
+    "consigne": "Même sens, avec « let », sans to.",
+    "debut": "Tom let",
+    "r": [
+     "Tom let his sister use his laptop."
+    ],
+    "ex": "let (laisser, permettre) + personne + base verbale, sans to."
+   }
+  ]
+ },
+ {
+  "id": "say-tell",
+  "titre": "say, tell, ask",
+  "accroche": "tell est suivi directement de la personne (tell me) ; say, non (say to me). Et jamais say me ni explain me.",
+  "regle": [
+   "<b>say</b> + ce qu'on dit, avec <i>to</i> devant la personne : <i>She said hello. He said (that) he was tired. What did you say to him?</i>",
+   "<b>tell</b> + la personne, sans <i>to</i> : <i>Tell me the truth. She told us (that) she was leaving.</i> Expressions : <i>tell a story, tell the truth, tell a lie, tell a joke</i>.",
+   "<b>ask</b> : <i>ask sb a question, ask sb to do sth, ask (sb) if / whether…</i> → <i>He asked me if I was OK.</i>",
+   "Jamais <i>say me</i> ni <i>explain me</i> : <b>explain sth to sb</b> → <i>Can you explain the rules to me?</i>"
+  ],
+  "exemples": [
+   {
+    "en": "She [[told me]] a funny story.",
+    "fr": "Elle m'a raconté une histoire drôle."
+   },
+   {
+    "en": "What did he [[say to you]]?",
+    "fr": "Qu'est-ce qu'il t'a dit ?"
+   },
+   {
+    "en": "Could you [[explain]] this word [[to me]]?",
+    "fr": "Tu pourrais m'expliquer ce mot ?"
+   }
+  ],
+  "piege": {
+   "faux": "He said me that he was busy.",
+   "vrai": "He told me that he was busy.",
+   "pourquoi": "say ne prend pas directement la personne : on dit told me, ou said to me."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "Don't believe him: he never ___ the truth.",
+    "o": [
+     "says",
+     "tells",
+     "talks"
+    ],
+    "r": 1,
+    "ex": "Expression figée : tell the truth (dire la vérité)."
+   },
+   {
+    "t": "choix",
+    "q": "She ___ that she would be late.",
+    "o": [
+     "said me",
+     "told",
+     "said",
+     "told to me"
+    ],
+    "r": 2,
+    "ex": "Sans personne après le verbe, on emploie say ; tell exige la personne (told me)."
+   },
+   {
+    "t": "choix",
+    "q": "Can I ___ you a question?",
+    "o": [
+     "ask",
+     "say",
+     "tell",
+     "demand"
+    ],
+    "r": 0,
+    "ex": "« Poser une question » : ask sb a question. demand = exiger."
+   },
+   {
+    "t": "faute",
+    "q": "Can you {explain me} how this app works?",
+    "c": "Can you explain to me how this app works?",
+    "ex": "explain ne prend pas directement la personne : explain sth to sb, ou explain to me how…"
+   },
+   {
+    "t": "faute",
+    "q": "Sam {said} his parents that he had passed.",
+    "c": "Sam told his parents that he had passed.",
+    "ex": "La personne suit directement le verbe : c'est tell (told his parents), pas say."
+   },
+   {
+    "t": "forme",
+    "q": "Last night Grandad ___ (tell / we) a story about the war.",
+    "r": [
+     "told us"
+    ],
+    "ex": "tell a story to sb = tell sb a story : told us, avec le pronom complément."
+   },
+   {
+    "t": "forme",
+    "q": "The nurse ___ (ask / I) to wait outside.",
+    "r": [
+     "asked me"
+    ],
+    "ex": "ask + personne + to + base pour une demande : asked me to wait."
+   },
+   {
+    "t": "reecrire",
+    "q": "'I'm moving to Leeds,' Aisha said to us.",
+    "consigne": "Rapporte la phrase avec « told ».",
+    "debut": "Aisha told us",
+    "r": [
+     "Aisha told us that she was moving to Leeds.",
+     "Aisha told us she was moving to Leeds.",
+     "Aisha told us that she is moving to Leeds.",
+     "Aisha told us she is moving to Leeds."
+    ],
+    "ex": "tell + personne directement (told us), puis that facultatif ; said to us devient told us."
+   }
+  ]
+ },
+ {
+  "id": "passif",
+  "titre": "La voix passive",
+  "accroche": "Le passif = be au bon temps + participe passé. On l'emploie quand l'auteur de l'action est inconnu ou sans importance.",
+  "regle": [
+   "<b>be</b> conjugué au temps voulu + <b>participe passé</b> : <i>is made, was built, has been sold, is being repaired, will be built, must be done</i>.",
+   "On l'emploie quand l'auteur est <b>inconnu, évident ou sans importance</b> : <i>My bike was stolen. English is spoken here.</i>",
+   "<b>by</b> + agent seulement si l'information compte : <i>The novel was written by a seventeen-year-old.</i>",
+   "Le « <b>on</b> » français se traduit souvent par un passif : <i>On m'a volé mon vélo</i> → <i>My bike was stolen</i> ; <i>On construit un pont</i> → <i>A bridge is being built.</i>"
+  ],
+  "exemples": [
+   {
+    "en": "The new stadium [[will be finished]] next year.",
+    "fr": "Le nouveau stade sera terminé l'année prochaine."
+   },
+   {
+    "en": "My phone [[has been stolen]]!",
+    "fr": "On m'a volé mon téléphone !"
+   },
+   {
+    "en": "The road [[is being repaired]], so we'll take the bus.",
+    "fr": "On répare la route, alors on prendra le bus."
+   }
+  ],
+  "piege": {
+   "faux": "This castle was build in the 12th century.",
+   "vrai": "This castle was built in the 12th century.",
+   "pourquoi": "Le passif se forme avec le participe passé (built), jamais avec la base verbale."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "Paper ___ from wood.",
+    "o": [
+     "is made",
+     "makes",
+     "is making",
+     "made"
+    ],
+    "r": 0,
+    "ex": "Le papier ne fabrique rien : il est fabriqué. Vérité générale → passif au présent : is made."
+   },
+   {
+    "t": "choix",
+    "q": "Look! A new shopping centre ___ next to the station.",
+    "o": [
+     "is building",
+     "is being built",
+     "is built",
+     "builds"
+    ],
+    "r": 1,
+    "ex": "Action en cours (Look!) subie par le sujet : passif continu, is being + participe passé."
+   },
+   {
+    "t": "choix",
+    "q": "This report ___ before Friday: it's urgent.",
+    "o": [
+     "must send",
+     "must sent",
+     "must be send",
+     "must be sent"
+    ],
+    "r": 3,
+    "ex": "Après un modal : be + participe passé. Le rapport ne s'envoie pas lui-même."
+   },
+   {
+    "t": "faute",
+    "q": "The thief {was arrest} by the police last night.",
+    "c": "The thief was arrested by the police last night.",
+    "ex": "Passif = be + participe passé : was arrested."
+   },
+   {
+    "t": "faute",
+    "q": "Two hundred people {have employed} by the factory since 2010.",
+    "c": "Two hundred people have been employed by the factory since 2010.",
+    "ex": "Les gens sont employés par l'usine : passif au present perfect, have been + participe passé."
+   },
+   {
+    "t": "forme",
+    "q": "The results ___ (will / announce) tomorrow morning.",
+    "r": [
+     "will be announced"
+    ],
+    "ex": "Passif au futur : will be + participe passé."
+   },
+   {
+    "t": "forme",
+    "q": "Over a million copies of the novel ___ (sell) so far.",
+    "r": [
+     "have been sold"
+    ],
+    "ex": "so far → present perfect ; les exemplaires sont vendus : have been sold."
+   },
+   {
+    "t": "reecrire",
+    "q": "They are repairing the bridge, so the road is closed.",
+    "consigne": "Mets la première partie au passif, sans complément d'agent.",
+    "debut": "The bridge",
+    "r": [
+     "The bridge is being repaired, so the road is closed."
+    ],
+    "ex": "Présent continu au passif : is being + participe passé ; they (on) disparaît."
+   }
+  ]
+ },
+ {
+  "id": "relatives",
+  "titre": "who, which, that, whose, where",
+  "accroche": "who pour les personnes, which pour les choses, that pour les deux ; whose = dont (possession) ; « ce que » = what.",
+  "regle": [
+   "<b>who</b> (personnes), <b>which</b> (choses), <b>that</b> (les deux, sans virgules) : <i>the girl who / that won, the bus which / that goes to town</i>.",
+   "<b>whose</b> = dont (possession) : <i>a boy whose father is a pilot</i>. <b>where</b> (lieu), <b>when</b> (moment) : <i>the town where I grew up, the day when we met</i>.",
+   "Pronom <b>complément</b> : on peut l'omettre → <i>the book (that) I read</i>. Pronom <b>sujet</b> : jamais → <i>the man who lives here</i>.",
+   "La <b>préposition</b> passe à la fin : <i>the person I talked to</i>. « <b>Ce que</b> », sans nom devant, se dit <b>what</b> : <i>I don't understand what you mean.</i>"
+  ],
+  "exemples": [
+   {
+    "en": "That's the woman [[who]] saved my dog.",
+    "fr": "C'est la femme qui a sauvé mon chien."
+   },
+   {
+    "en": "I've lost the ring [[my grandmother gave me]].",
+    "fr": "J'ai perdu la bague que ma grand-mère m'a donnée."
+   },
+   {
+    "en": "Tell me [[what]] you think.",
+    "fr": "Dis-moi ce que tu penses."
+   }
+  ],
+  "piege": {
+   "faux": "I don't understand that you mean.",
+   "vrai": "I don't understand what you mean.",
+   "pourquoi": "« Ce que » sans nom devant se dit what ; that et which reprennent toujours un nom."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "The man ___ lives next door is a firefighter.",
+    "o": [
+     "which",
+     "who",
+     "whose",
+     "what"
+    ],
+    "r": 1,
+    "ex": "Antécédent humain (the man), pronom sujet : who."
+   },
+   {
+    "t": "choix",
+    "q": "This is the café ___ we first met.",
+    "o": [
+     "which",
+     "that",
+     "what",
+     "where"
+    ],
+    "r": 3,
+    "ex": "Antécédent de lieu et pas de préposition dans la relative : where (= dans lequel)."
+   },
+   {
+    "t": "choix",
+    "q": "I have a friend ___ brother plays professional football.",
+    "o": [
+     "whose",
+     "who",
+     "who's",
+     "that"
+    ],
+    "r": 0,
+    "ex": "Possession (le frère de mon ami) : whose + nom, sans article. who's = who is."
+   },
+   {
+    "t": "faute",
+    "q": "Is this the bag {what} you bought yesterday?",
+    "c": "Is this the bag that you bought yesterday?",
+    "ex": "Après un nom (the bag), on emploie that ou which, ou rien ; what ne reprend jamais un nom."
+   },
+   {
+    "t": "faute",
+    "q": "The film I told you about {it} is on TV tonight.",
+    "c": "The film I told you about is on TV tonight.",
+    "ex": "La relative a déjà son complément (the film) : on ne le répète pas par it après la préposition."
+   },
+   {
+    "t": "forme",
+    "q": "I didn't understand ___ (she / mean) by that remark.",
+    "r": [
+     "what she meant"
+    ],
+    "ex": "« Ce qu'elle voulait dire », sans nom devant : what + sujet + verbe."
+   },
+   {
+    "t": "forme",
+    "q": "That's the singer ___ (song / win) the contest last year.",
+    "r": [
+     "whose song won"
+    ],
+    "ex": "Possession (la chanson de la chanteuse) : whose + nom, puis le verbe au prétérit."
+   },
+   {
+    "t": "reecrire",
+    "q": "I met a girl at the party. Her brother is a famous chef.",
+    "consigne": "Une seule phrase, avec « whose ».",
+    "debut": "At the party, I met",
+    "r": [
+     "At the party, I met a girl whose brother is a famous chef."
+    ],
+    "ex": "her brother (son frère à elle) devient whose brother, juste après a girl."
+   }
+  ]
+ },
+ {
+  "id": "discours-rapporte",
+  "titre": "Le discours rapporté : la concordance",
+  "accroche": "Quand on rapporte des paroles au passé (he said…), les temps reculent d'un cran et les repères de temps et de lieu changent.",
+  "regle": [
+   "Après un verbe au passé (<i>said, told, asked</i>), les temps <b>reculent</b> : <i>is → was, has done → had done, did → had done, will → would, can → could</i>.",
+   "Les <b>repères</b> changent : <i>tomorrow → the next day, yesterday → the day before, here → there, ago → before, this → that</i>.",
+   "<b>Question</b> rapportée : ordre sujet + verbe, sans <i>do</i> ; <b>if / whether</b> si la réponse est oui ou non → <i>She asked where I lived. He asked if I was ready.</i>",
+   "<b>Ordre</b> rapporté : <i>tell / ask sb (not) to do</i> → « <i>Sit down!</i> » → <i>She told me to sit down.</i>"
+  ],
+  "exemples": [
+   {
+    "en": "'I'm tired,' she said. She said she [[was]] tired.",
+    "fr": "« Je suis fatiguée », a-t-elle dit. Elle a dit qu'elle était fatiguée."
+   },
+   {
+    "en": "He asked me [[where I lived]].",
+    "fr": "Il m'a demandé où j'habitais."
+   },
+   {
+    "en": "The coach [[told us not to give up]].",
+    "fr": "L'entraîneur nous a dit de ne pas abandonner."
+   }
+  ],
+  "piege": {
+   "faux": "She asked me where did I live.",
+   "vrai": "She asked me where I lived.",
+   "pourquoi": "Une question rapportée n'est plus une vraie question : pas de did, ordre sujet + verbe."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "Last month, Tom said he ___ me the next day, but he never did.",
+    "o": [
+     "will call",
+     "would call",
+     "calls",
+     "has called"
+    ],
+    "r": 1,
+    "ex": "Paroles rapportées au passé : will recule en would (« je t'appellerai » → he would call)."
+   },
+   {
+    "t": "choix",
+    "q": "The police officer asked me where ___ the night before.",
+    "o": [
+     "I had been",
+     "was I",
+     "had I been",
+     "I have been"
+    ],
+    "r": 0,
+    "ex": "Question rapportée : ordre sujet + verbe ; « where were you? » recule en where I had been."
+   },
+   {
+    "t": "choix",
+    "q": "'Don't touch the paintings,' the guide said. The guide told us ___ the paintings.",
+    "o": [
+     "don't touch",
+     "not touch",
+     "not to touch",
+     "to don't touch"
+    ],
+    "r": 2,
+    "ex": "Ordre négatif rapporté : tell sb not to + base."
+   },
+   {
+    "t": "faute",
+    "q": "When I phoned her on Sunday, she said she {has} just got home.",
+    "c": "When I phoned her on Sunday, she said she had just got home.",
+    "ex": "Paroles rapportées au passé : has just got recule en had just got."
+   },
+   {
+    "t": "faute",
+    "q": "My mum told me {don't} forget my keys.",
+    "c": "My mum told me not to forget my keys.",
+    "ex": "Ordre rapporté : told me not to + base, jamais don't après told me."
+   },
+   {
+    "t": "forme",
+    "q": "'I'll finish it tomorrow,' he said last Monday. He said he would finish it ___ (tomorrow).",
+    "r": [
+     "the next day",
+     "the following day",
+     "the day after"
+    ],
+    "ex": "Le jour où on rapporte n'est plus le même : tomorrow devient the next day."
+   },
+   {
+    "t": "forme",
+    "q": "Yesterday Sam asked me ___ (I / can) help him with his project.",
+    "r": [
+     "if I could",
+     "whether I could"
+    ],
+    "ex": "Question fermée rapportée : if / whether, ordre sujet + verbe, et can recule en could."
+   },
+   {
+    "t": "reecrire",
+    "q": "'I have never been to Scotland,' Aisha said.",
+    "consigne": "Rapporte au discours indirect, en faisant reculer le temps.",
+    "debut": "Aisha said",
+    "r": [
+     "Aisha said that she had never been to Scotland.",
+     "Aisha said she had never been to Scotland."
+    ],
+    "ex": "I devient she, et le present perfect recule en past perfect : had never been."
+   }
+  ]
+ },
+ {
+  "id": "ger-inf-sens",
+  "titre": "stop, remember, try, forget, regret : le sens change",
+  "accroche": "Avec stop, remember, forget, try, regret et go on, choisir -ing ou to change le sens de la phrase.",
+  "regle": [
+   "<b>stop doing</b> = arrêter de faire (<i>He stopped smoking</i>) ; <b>stop to do</b> = s'arrêter pour faire (<i>He stopped to smoke</i>).",
+   "<b>remember / forget doing</b> = se souvenir / oublier une chose déjà faite (<i>I remember meeting her</i>) ; <b>remember / forget to do</b> = penser / oublier de faire (<i>Remember to lock the door</i>).",
+   "<b>try doing</b> = essayer pour voir si ça marche (<i>Try restarting it</i>) ; <b>try to do</b> = s'efforcer de (<i>I tried to lift it, but it was too heavy</i>).",
+   "<b>regret doing</b> = regretter d'avoir fait ; <b>regret to tell / inform</b> = avoir le regret d'annoncer. <b>go on doing</b> = continuer ; <b>go on to do</b> = passer ensuite à."
+  ],
+  "exemples": [
+   {
+    "en": "We [[stopped to buy]] some water on the way.",
+    "fr": "On s'est arrêtés pour acheter de l'eau en chemin."
+   },
+   {
+    "en": "I'll never [[forget seeing]] the sea for the first time.",
+    "fr": "Je n'oublierai jamais la première fois que j'ai vu la mer."
+   },
+   {
+    "en": "After university, she [[went on to become]] a judge.",
+    "fr": "Après l'université, elle est ensuite devenue juge."
+   }
+  ],
+  "piege": {
+   "faux": "Don't forget locking the door when you leave.",
+   "vrai": "Don't forget to lock the door when you leave.",
+   "pourquoi": "forget to do = oublier de faire une chose à venir ; forget doing renvoie au souvenir d'une chose déjà faite."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "My dad ___ last year, and he feels much better.",
+    "o": [
+     "stopped to smoke",
+     "stopped smoking",
+     "stopped smoke"
+    ],
+    "r": 1,
+    "ex": "Arrêter une habitude : stop + -ing. stop to smoke = s'arrêter pour fumer."
+   },
+   {
+    "t": "choix",
+    "q": "Please remember ___ the cat while I'm away.",
+    "o": [
+     "to feed",
+     "feeding",
+     "feed",
+     "fed"
+    ],
+    "r": 0,
+    "ex": "Penser à faire quelque chose (à venir) : remember to + base."
+   },
+   {
+    "t": "choix",
+    "q": "I still regret ___ my old guitar; it was a beautiful instrument.",
+    "o": [
+     "to sell",
+     "sell",
+     "selling"
+    ],
+    "r": 2,
+    "ex": "Regretter une chose déjà faite : regret + -ing. regret to = avoir le regret d'annoncer."
+   },
+   {
+    "t": "faute",
+    "q": "On the way home, we stopped {having} a coffee in a little café.",
+    "c": "On the way home, we stopped to have a coffee in a little café.",
+    "ex": "S'arrêter pour faire quelque chose : stop to + base (but de l'arrêt)."
+   },
+   {
+    "t": "faute",
+    "q": "We regret {informing} you that the 8.15 train has been cancelled.",
+    "c": "We regret to inform you that the 8.15 train has been cancelled.",
+    "ex": "Annonce d'une mauvaise nouvelle : regret to inform (avoir le regret de), pas regret doing."
+   },
+   {
+    "t": "forme",
+    "q": "I'll never forget ___ (meet) my favourite author at the book fair.",
+    "r": [
+     "meeting"
+    ],
+    "ex": "Souvenir d'une chose déjà vécue : forget + -ing."
+   },
+   {
+    "t": "forme",
+    "q": "After winning the semi-final, the team went on ___ (win) the whole tournament.",
+    "r": [
+     "to win"
+    ],
+    "ex": "Passer à l'étape suivante : go on to + base. go on doing = continuer la même chose."
+   },
+   {
+    "t": "reecrire",
+    "q": "Ben played video games every night, but he doesn't any more.",
+    "consigne": "Même sens, avec « stopped » suivi de la bonne forme du verbe.",
+    "debut": "Ben",
+    "r": [
+     "Ben has stopped playing video games every night.",
+     "Ben stopped playing video games every night.",
+     "Ben has stopped playing video games.",
+     "Ben stopped playing video games."
+    ],
+    "ex": "Arrêter une habitude : stop + -ing (stopped playing), pas stop to play."
+   }
+  ]
+ },
+ {
+  "id": "causatif",
+  "titre": "Le causatif : have sth done, make sb do",
+  "accroche": "Faire faire : have / get + objet + participe passé (I had my car repaired). Obliger : make sb do ; laisser : let sb do.",
+  "regle": [
+   "<b>have / get + objet + participe passé</b> : faire faire par quelqu'un d'autre → <i>I had my hair cut. We're getting the kitchen painted.</i>",
+   "Avec la personne qui agit : <b>have sb do</b> (sans to) ou <b>get sb to do</b> → <i>I'll have the porter carry your bags. I got my brother to help me.</i>",
+   "<b>make sb do</b> = obliger (sans to) ; <b>let sb do</b> = laisser, permettre (sans to) → <i>She made him apologise. They let us stay.</i>",
+   "Au passif, <i>make</i> reprend <b>to</b> : <i>He was made to apologise.</i> <i>let</i> n'a pas de passif : on dit <i>be allowed to</i>."
+  ],
+  "exemples": [
+   {
+    "en": "I need to [[get my phone repaired]].",
+    "fr": "Il faut que je fasse réparer mon téléphone."
+   },
+   {
+    "en": "Our parents [[made us tidy]] our rooms.",
+    "fr": "Nos parents nous ont obligés à ranger nos chambres."
+   },
+   {
+    "en": "The prisoners [[were made to work]] twelve hours a day.",
+    "fr": "Les prisonniers étaient obligés de travailler douze heures par jour."
+   }
+  ],
+  "piege": {
+   "faux": "I cut my hair at the hairdresser's yesterday.",
+   "vrai": "I had my hair cut at the hairdresser's yesterday.",
+   "pourquoi": "« Je me suis fait couper les cheveux » : c'est quelqu'un d'autre qui coupe, donc have + objet + participe passé."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "We're having our house ___ next week.",
+    "o": [
+     "paint",
+     "painted",
+     "painting",
+     "to paint"
+    ],
+    "r": 1,
+    "ex": "Faire faire par des professionnels : have + objet + participe passé (painted)."
+   },
+   {
+    "t": "choix",
+    "q": "The coach made us ___ ten laps of the pitch.",
+    "o": [
+     "run",
+     "to run",
+     "running",
+     "ran"
+    ],
+    "r": 0,
+    "ex": "make sb do (obliger) : base verbale, sans to, à la voix active."
+   },
+   {
+    "t": "choix",
+    "q": "I finally got my sister ___ me her notes.",
+    "o": [
+     "lend",
+     "lent",
+     "to lend",
+     "lending"
+    ],
+    "r": 2,
+    "ex": "get sb to do : convaincre quelqu'un de faire ; contrairement à have, get prend to."
+   },
+   {
+    "t": "faute",
+    "q": "I'm going to the dentist to {have checked my teeth}.",
+    "c": "I'm going to the dentist to have my teeth checked.",
+    "ex": "Ordre du causatif : have + objet + participe passé (have my teeth checked)."
+   },
+   {
+    "t": "faute",
+    "q": "The children were made {tidy} the whole garden.",
+    "c": "The children were made to tidy the whole garden.",
+    "ex": "Au passif, make reprend to : be made to + base."
+   },
+   {
+    "t": "forme",
+    "q": "I can't read the board, so I need to have my eyes ___ (test).",
+    "r": [
+     "tested"
+    ],
+    "ex": "Faire faire par l'opticien : have + objet + participe passé."
+   },
+   {
+    "t": "forme",
+    "q": "My boss ___ (let / I / leave) early yesterday because I was ill.",
+    "r": [
+     "let me leave"
+    ],
+    "ex": "let sb do (permettre) : pronom complément + base verbale, sans to ; let est identique au prétérit."
+   },
+   {
+    "t": "reecrire",
+    "q": "A mechanic is going to service my car tomorrow.",
+    "consigne": "Même sens, avec « have » + objet + participe passé (je fais faire).",
+    "debut": "I",
+    "r": [
+     "I am going to have my car serviced tomorrow.",
+     "I am having my car serviced tomorrow.",
+     "I will have my car serviced tomorrow."
+    ],
+    "ex": "Le mécanicien disparaît : have + objet (my car) + participe passé (serviced)."
+   }
+  ]
+ },
+ {
+  "id": "question-tags",
+  "titre": "Les question tags : isn't it?",
+  "accroche": "Le « n'est-ce pas ? » anglais reprend l'auxiliaire et le pronom, en inversant : phrase affirmative → tag négatif, et inversement.",
+  "regle": [
+   "<b>Auxiliaire + pronom</b>, polarité inversée : <i>It's cold, isn't it? You don't smoke, do you? She can swim, can't she?</i> Sans auxiliaire : <i>do / does / did</i> → <i>He left, didn't he?</i>",
+   "Cas particuliers : <i>I am…, <b>aren't I?</b></i> ; <i>Let's…, <b>shall we?</b></i> ; impératif → <b>will you?</b> (<i>Close the door, will you?</i>).",
+   "Les mots négatifs (<i>never, nobody, nothing, hardly</i>) rendent la phrase négative, donc le tag est positif : <i>She never calls, does she?</i>",
+   "<b>Reprises courtes</b> : « moi aussi » = <i>So do I / So can I</i> ; « moi non plus » = <i>Neither do I / Neither can I</i> (auxiliaire, puis sujet)."
+  ],
+  "exemples": [
+   {
+    "en": "You've met my sister, [[haven't you]]?",
+    "fr": "Tu as déjà rencontré ma sœur, non ?"
+   },
+   {
+    "en": "Let's order a pizza, [[shall we]]?",
+    "fr": "On commande une pizza ?"
+   },
+   {
+    "en": "'I can't stand horror films.' '[[Neither can I]].'",
+    "fr": "« Je ne supporte pas les films d'horreur. » « Moi non plus. »"
+   }
+  ],
+  "piege": {
+   "faux": "You like football, isn't it?",
+   "vrai": "You like football, don't you?",
+   "pourquoi": "isn't it ne traduit pas « n'est-ce pas » partout : le tag reprend l'auxiliaire de la phrase (ici do) et son sujet (you)."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "Your brother lives in Manchester, ___?",
+    "o": [
+     "isn't it",
+     "doesn't he",
+     "don't he",
+     "isn't he"
+    ],
+    "r": 1,
+    "ex": "lives n'a pas d'auxiliaire : on reprend does, au négatif, avec le pronom he."
+   },
+   {
+    "t": "choix",
+    "q": "I'm right about this, ___?",
+    "o": [
+     "aren't I",
+     "isn't it",
+     "don't I"
+    ],
+    "r": 0,
+    "ex": "Cas particulier : après I am, le tag négatif est aren't I."
+   },
+   {
+    "t": "choix",
+    "q": "'I love this song.' '___ I!'",
+    "o": [
+     "So am",
+     "Neither do",
+     "So do",
+     "Too do"
+    ],
+    "r": 2,
+    "ex": "« Moi aussi » après un verbe sans auxiliaire au présent : So do I."
+   },
+   {
+    "t": "faute",
+    "q": "She hasn't finished her essay yet, {hasn't she}?",
+    "c": "She hasn't finished her essay yet, has she?",
+    "ex": "Phrase négative → tag positif : has she?"
+   },
+   {
+    "t": "faute",
+    "q": "Pass me the salt, {do you}?",
+    "c": "Pass me the salt, will you?",
+    "ex": "Après un impératif, le tag est will you? (ou would you? / can you?), jamais do you?"
+   },
+   {
+    "t": "forme",
+    "q": "Nobody called while I was out, ___ (they)?",
+    "r": [
+     "did they"
+    ],
+    "ex": "nobody rend la phrase négative → tag positif ; called → did ; nobody est repris par they."
+   },
+   {
+    "t": "forme",
+    "q": "'I don't eat meat.' '___ (neither / I).'",
+    "r": [
+     "Neither do I",
+     "Nor do I",
+     "Me neither"
+    ],
+    "ex": "« Moi non plus » : Neither / Nor + auxiliaire (do) + sujet."
+   },
+   {
+    "t": "reecrire",
+    "q": "Tom never helps with the washing-up.",
+    "consigne": "Ajoute le question tag qui convient.",
+    "debut": "Tom never helps with the washing-up",
+    "r": [
+     "Tom never helps with the washing-up, does he?"
+    ],
+    "ex": "never rend la phrase négative → tag positif ; helps → does, Tom → he."
+   }
+  ]
+ },
+ {
+  "id": "passif-avance",
+  "titre": "Le passif avancé : He is said to…",
+  "accroche": "Pour rapporter une opinion sans citer de source : It is said that… ou He is said to… ; et la personne peut devenir sujet : I was given…",
+  "regle": [
+   "<b>It is said / believed / thought that</b> + proposition, ou <b>sujet + is said to</b> + base : <i>It is said that he is rich = He is said to be rich.</i>",
+   "Fait antérieur : <b>to have</b> + participe passé → <i>He is believed to have fled the country.</i>",
+   "Verbe à <b>deux objets</b> (<i>give, send, offer, tell, show</i>) : la personne devient souvent le sujet → <i>I was given a book. We were told to wait.</i>",
+   "<b>get</b> + participe passé (plus familier, souvent un événement subi) : <i>He got fired. They got stuck in traffic.</i>",
+   "Passif après un verbe ou un modal : <i>need to be done, want to be invited</i> ; action en cours : <i>The matter is being discussed.</i>"
+  ],
+  "exemples": [
+   {
+    "en": "[[It is thought that]] the fire started in the kitchen.",
+    "fr": "On pense que l'incendie a commencé dans la cuisine."
+   },
+   {
+    "en": "The painting [[is believed to have been]] stolen in 1990.",
+    "fr": "On pense que le tableau a été volé en 1990."
+   },
+   {
+    "en": "All the candidates [[were sent]] a confirmation email.",
+    "fr": "Tous les candidats ont reçu un e-mail de confirmation."
+   }
+  ],
+  "piege": {
+   "faux": "It is said him to be very rich.",
+   "vrai": "He is said to be very rich.",
+   "pourquoi": "Avec to + base, c'est la personne qui devient sujet ; It is said n'accepte qu'une proposition en that."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "The castle ___ to be haunted.",
+    "o": [
+     "says",
+     "is said",
+     "is saying",
+     "said"
+    ],
+    "r": 1,
+    "ex": "On dit que le château est hanté : sujet + is said to + base."
+   },
+   {
+    "t": "choix",
+    "q": "The suspect is believed ___ the country last week.",
+    "o": [
+     "to leave",
+     "leaving",
+     "to have left",
+     "having left"
+    ],
+    "r": 2,
+    "ex": "Fait passé (last week) après is believed : to have + participe passé."
+   },
+   {
+    "t": "choix",
+    "q": "Priya ___ the job on the spot, and she accepted immediately.",
+    "o": [
+     "was offered",
+     "offered",
+     "has offered"
+    ],
+    "r": 0,
+    "ex": "On lui a proposé le poste : offer a deux objets, la personne devient sujet (was offered the job)."
+   },
+   {
+    "t": "faute",
+    "q": "The windows need {to clean} before the guests arrive.",
+    "c": "The windows need to be cleaned before the guests arrive.",
+    "ex": "Les fenêtres ne nettoient rien : passif après need, need to be + participe passé."
+   },
+   {
+    "t": "faute",
+    "q": "I {was said} that the meeting had been cancelled.",
+    "c": "I was told that the meeting had been cancelled.",
+    "ex": "say ne prend pas la personne comme complément, donc pas de passif personnel : I was told."
+   },
+   {
+    "t": "forme",
+    "q": "The author ___ (think / be) working on a new novel at the moment.",
+    "r": [
+     "is thought to be"
+    ],
+    "ex": "On pense qu'il travaille en ce moment : is thought to be + -ing."
+   },
+   {
+    "t": "forme",
+    "q": "Ben ___ (get / sack) last month for being late every day.",
+    "r": [
+     "got sacked"
+    ],
+    "ex": "get + participe passé : passif familier pour un événement subi, au prétérit (last month)."
+   },
+   {
+    "t": "reecrire",
+    "q": "People believe that the ship sank in a storm.",
+    "consigne": "Même sens, avec « The ship » comme sujet et « is believed to ».",
+    "debut": "The ship",
+    "r": [
+     "The ship is believed to have sunk in a storm."
+    ],
+    "ex": "Le naufrage est passé par rapport à la croyance : is believed to have + participe passé (sunk)."
+   }
+  ]
+ },
+ {
+  "id": "reporting-verbs",
+  "titre": "Les verbes introducteurs : suggest, deny, accuse…",
+  "accroche": "Chaque verbe introducteur a sa construction : suggest doing, warn sb to do, deny doing, accuse sb of doing…",
+  "regle": [
+   "<b>Personne + to + base</b> : <i>advise, warn, urge, persuade</i> → <i>She urged us to vote.</i> <b>to + base</b> sans personne : <i>refuse, offer, threaten</i> → <i>He threatened to leave.</i>",
+   "<b>+ -ing</b> : <i>deny, admit</i> → <i>He denied taking the money.</i> <b>suggest</b> + -ing ou <i>that</i> → <i>She suggested going / that we go</i> (jamais <i>suggest sb to</i>).",
+   "<b>Préposition + -ing</b> : <i>accuse sb of, blame sb for, congratulate sb on, insist on, apologise for</i> → <i>They accused him of lying.</i>",
+   "<b>explain that</b> ou <b>explain sth to sb</b> → <i>She explained the problem to me</i> (jamais <i>explain me</i>)."
+  ],
+  "exemples": [
+   {
+    "en": "My friends [[persuaded me to enter]] the competition.",
+    "fr": "Mes amis m'ont persuadé de participer au concours."
+   },
+   {
+    "en": "She [[apologised for forgetting]] my birthday.",
+    "fr": "Elle s'est excusée d'avoir oublié mon anniversaire."
+   },
+   {
+    "en": "The player [[admitted breaking]] the rules.",
+    "fr": "Le joueur a reconnu avoir enfreint le règlement."
+   }
+  ],
+  "piege": {
+   "faux": "He suggested me to apply for the job.",
+   "vrai": "He suggested that I apply for the job.",
+   "pourquoi": "suggest ne se construit jamais avec personne + to : suggest that + sujet + verbe, ou suggest + -ing."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "The doctor warned him ___ so much sugar.",
+    "o": [
+     "not eating",
+     "not to eat",
+     "to don't eat",
+     "don't eat"
+    ],
+    "r": 1,
+    "ex": "warn sb (not) to do : mettre en garde quelqu'un ; la négation se place devant to."
+   },
+   {
+    "t": "choix",
+    "q": "They accused the company ___ the river.",
+    "o": [
+     "to pollute",
+     "for polluting",
+     "of polluting",
+     "of pollute"
+    ],
+    "r": 2,
+    "ex": "accuse sb of + -ing (comme « accuser de »), jamais for ni to."
+   },
+   {
+    "t": "choix",
+    "q": "My parents insisted ___ me to the station.",
+    "o": [
+     "on driving",
+     "to drive",
+     "on drive",
+     "driving"
+    ],
+    "r": 0,
+    "ex": "insist on + -ing : on est une préposition, donc le verbe prend -ing."
+   },
+   {
+    "t": "faute",
+    "q": "Everyone blamed the driver {of causing} the accident.",
+    "c": "Everyone blamed the driver for causing the accident.",
+    "ex": "blame sb for + -ing ; of va avec accuse, pas avec blame."
+   },
+   {
+    "t": "faute",
+    "q": "The suspect denied {to steal} the car.",
+    "c": "The suspect denied stealing the car.",
+    "ex": "deny (nier) est suivi de -ing, jamais de to + base."
+   },
+   {
+    "t": "forme",
+    "q": "She ___ (apologise / be) so rude to me.",
+    "r": [
+     "apologised for being",
+     "apologised for having been"
+    ],
+    "ex": "apologise for + -ing : s'excuser d'avoir été."
+   },
+   {
+    "t": "forme",
+    "q": "The coach congratulated us ___ (win) the final.",
+    "r": [
+     "on winning",
+     "on having won"
+    ],
+    "ex": "congratulate sb on + -ing (féliciter quelqu'un de)."
+   },
+   {
+    "t": "reecrire",
+    "q": "'Why don't we have a picnic by the river?' said Sam.",
+    "consigne": "Rapporte la phrase avec « suggested », sans to.",
+    "debut": "Sam suggested",
+    "r": [
+     "Sam suggested having a picnic by the river.",
+     "Sam suggested that we have a picnic by the river.",
+     "Sam suggested that we should have a picnic by the river.",
+     "Sam suggested we have a picnic by the river.",
+     "Sam suggested we should have a picnic by the river."
+    ],
+    "ex": "suggest + -ing, ou suggest that + sujet + base (ou should + base) ; jamais suggest to."
+   }
+  ]
+ },
+ {
+  "id": "relatives-c1",
+  "titre": "Relatives soutenues : appositives, whom, which",
+  "accroche": "Entre virgules, jamais that ; which peut reprendre toute une idée ; à l'écrit soutenu, la préposition se place devant whom ou which.",
+  "regle": [
+   "Relative <b>appositive</b> (information en plus, entre virgules) : <i>who</i> ou <i>which</i>, <b>jamais that</b>, et jamais d'omission → <i>My sister, who lives in York, is a nurse.</i>",
+   "<b>, which</b> peut reprendre <b>toute la proposition</b> (« ce qui ») : <i>He was late, which annoyed me.</i> Pas <i>what</i> : il ne reprend rien, il annonce (<i>What annoyed me was…</i>).",
+   "Registre soutenu : <b>préposition + whom / which</b> → <i>the person to whom I spoke, the house in which she was born</i>. Après une préposition, jamais <i>who</i> ni <i>that</i>.",
+   "<b>most / some / many / none of whom</b> (personnes), <b>of which</b> (choses) : <i>forty runners, most of whom finished</i>. <b>whereby</b> = par lequel : <i>a system whereby…</i>"
+  ],
+  "exemples": [
+   {
+    "en": "The Thames, [[which]] flows through London, is 346 km long.",
+    "fr": "La Tamise, qui traverse Londres, mesure 346 km."
+   },
+   {
+    "en": "She passed all her exams, [[which]] surprised everyone.",
+    "fr": "Elle a réussi tous ses examens, ce qui a surpris tout le monde."
+   },
+   {
+    "en": "The refugees, [[many of whom]] were children, waited for days.",
+    "fr": "Les réfugiés, dont beaucoup étaient des enfants, ont attendu des jours."
+   }
+  ],
+  "piege": {
+   "faux": "He missed the train, what made him late for work.",
+   "vrai": "He missed the train, which made him late for work.",
+   "pourquoi": "« Ce qui » reprenant une idée déjà exprimée se dit , which ; what ne reprend jamais ce qui précède."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "Shakespeare, ___ wrote Hamlet, was born in Stratford-upon-Avon.",
+    "o": [
+     "that",
+     "who",
+     "which",
+     "whom"
+    ],
+    "r": 1,
+    "ex": "Relative entre virgules sur une personne, pronom sujet : who. that est exclu entre virgules."
+   },
+   {
+    "t": "choix",
+    "q": "The train was cancelled, ___ meant we had to take a taxi.",
+    "o": [
+     "what",
+     "that",
+     "which",
+     "who"
+    ],
+    "r": 2,
+    "ex": ", which reprend toute la proposition précédente (l'annulation du train)."
+   },
+   {
+    "t": "choix",
+    "q": "The manager to ___ I sent the letter never replied.",
+    "o": [
+     "that",
+     "who",
+     "which",
+     "whom"
+    ],
+    "r": 3,
+    "ex": "Après une préposition, pour une personne : whom. Jamais to who ni to that."
+   },
+   {
+    "t": "faute",
+    "q": "The Amazon rainforest, {that} covers a vast area of South America, is under threat.",
+    "c": "The Amazon rainforest, which covers a vast area of South America, is under threat.",
+    "ex": "Relative appositive (entre virgules) : which pour une chose, jamais that."
+   },
+   {
+    "t": "faute",
+    "q": "The survey questioned 500 people, most of {them} said they felt lonely.",
+    "c": "The survey questioned 500 people, most of whom said they felt lonely.",
+    "ex": "Pour relier les deux propositions, most of + pronom relatif : most of whom (personnes)."
+   },
+   {
+    "t": "forme",
+    "q": "He wrote twelve novels, ___ (most / translate) into French during his lifetime.",
+    "r": [
+     "most of which were translated"
+    ],
+    "ex": "most of which reprend les romans (choses) ; ils ont été traduits : passif au prétérit."
+   },
+   {
+    "t": "forme",
+    "q": "Our flight was delayed by six hours, ___ (mean) we missed the wedding.",
+    "r": [
+     "which meant"
+    ],
+    "ex": ", which reprend tout le fait précédent (le retard) ; ni what ni that après la virgule."
+   },
+   {
+    "t": "reecrire",
+    "q": "I spoke to a woman. She was very helpful.",
+    "consigne": "Une seule phrase, au registre soutenu : préposition + whom.",
+    "debut": "The woman",
+    "r": [
+     "The woman to whom I spoke was very helpful."
+    ],
+    "ex": "spoke to → la préposition passe devant le relatif : to whom, registre soutenu."
+   }
+  ]
+ },
+ {
+  "id": "negation",
+  "titre": "La négation : une seule à la fois",
+  "accroche": "En anglais, une seule négation par proposition : I don't know anything ou I know nothing, jamais les deux.",
+  "regle": [
+   "<b>Une seule négation</b> : <i>I don't know anything = I know nothing</i> (jamais <i>I don't know nothing</i>). De même <i>not… anybody = nobody</i>, <i>not… any = no</i>.",
+   "<b>nobody / no one</b> (personne), <b>nothing</b> (rien), <b>none</b> (aucun, pronom ; <i>none of</i> + nom) : <i>None of my friends came.</i> <b>neither… nor</b> = ni… ni : <i>Neither Tom nor Ben was there.</i>",
+   "<b>hardly</b> est déjà négatif : <i>hardly any</i> (presque pas de), <i>hardly ever</i> (presque jamais) → <i>There's hardly any milk left.</i>",
+   "« Non plus » : <i>I don't either</i> ou <i>Neither do I</i>. « Ne… plus » : <b>no longer</b> (avant le verbe) ou <b>not… any more</b> (en fin de phrase)."
+  ],
+  "exemples": [
+   {
+    "en": "There's [[nothing]] in the fridge.",
+    "fr": "Il n'y a rien dans le frigo."
+   },
+   {
+    "en": "We [[hardly ever]] go out during the week.",
+    "fr": "On ne sort presque jamais en semaine."
+   },
+   {
+    "en": "She [[no longer]] works here.",
+    "fr": "Elle ne travaille plus ici."
+   }
+  ],
+  "piege": {
+   "faux": "I didn't see nobody at the station.",
+   "vrai": "I didn't see anybody at the station.",
+   "pourquoi": "« Ne… personne » contient deux mots négatifs en français ; l'anglais n'en garde qu'un : didn't + anybody, ou saw nobody."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "I looked everywhere, but I couldn't find ___.",
+    "o": [
+     "nothing",
+     "none",
+     "anything"
+    ],
+    "r": 2,
+    "ex": "couldn't est déjà négatif : on emploie anything, jamais une deuxième négation."
+   },
+   {
+    "t": "choix",
+    "q": "___ of the students passed the test; it was far too difficult.",
+    "o": [
+     "Nobody",
+     "None",
+     "No",
+     "Nothing"
+    ],
+    "r": 1,
+    "ex": "« Aucun d'entre eux » : none of + nom. Nobody of est impossible."
+   },
+   {
+    "t": "choix",
+    "q": "There's ___ any bread left; can you buy some?",
+    "o": [
+     "hardly",
+     "nearly",
+     "almost not",
+     "not hardly"
+    ],
+    "r": 0,
+    "ex": "« Presque pas de » : hardly any. hardly est déjà négatif, pas de not avec lui."
+   },
+   {
+    "t": "faute",
+    "q": "We {didn't learn nothing} in that workshop.",
+    "c": "We didn't learn anything in that workshop.",
+    "ex": "Une seule négation par proposition : didn't + anything (ou learnt nothing)."
+   },
+   {
+    "t": "faute",
+    "q": "Neither my brother {or} my sister likes fish.",
+    "c": "Neither my brother nor my sister likes fish.",
+    "ex": "« Ni… ni » : neither… nor ; or va avec either."
+   },
+   {
+    "t": "forme",
+    "q": "Tom has moved to Canada, so he ___ (no / long / live) next door.",
+    "r": [
+     "no longer lives"
+    ],
+    "ex": "« Ne… plus » : no longer, placé avant le verbe, qui garde son -s."
+   },
+   {
+    "t": "forme",
+    "q": "___ (none / my friends) could come to the party.",
+    "r": [
+     "None of my friends"
+    ],
+    "ex": "« Aucun de mes amis » : none of + déterminant + nom ; could reste affirmatif."
+   },
+   {
+    "t": "reecrire",
+    "q": "Sam can't swim, and Aisha can't swim either.",
+    "consigne": "Une seule phrase, avec « Neither… nor ».",
+    "debut": "Neither",
+    "r": [
+     "Neither Sam nor Aisha can swim."
+    ],
+    "ex": "neither… nor porte déjà la négation : le verbe est affirmatif (can swim)."
+   }
+  ]
+ }
+]

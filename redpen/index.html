@@ -2589,6 +2589,25 @@ function applyTheme(mode){
 themeToggle.addEventListener("click", function(){
   applyTheme(document.body.classList.contains("dark") ? "light" : "dark");
 });
+
+/* ============================== LIEN DIRECT : #id d'une fiche ==============================
+   Ex. redpen/#pp-preterit (liens de la grammaire de Wordsmith) : ouvre l'onglet, déplie la fiche. */
+function ouvrirAncre(){
+  var id = decodeURIComponent(location.hash.slice(1));
+  if(!id) return;
+  var c = document.getElementById(id);
+  if(!c || !c.classList.contains("card")) return;
+  var panel = c.closest(".panel");
+  if(!panel) return;
+  clearSearch();
+  tabbar.querySelectorAll("button").forEach(function(b){ b.classList.toggle("active", b.dataset.tab===panel.id); });
+  panels.forEach(function(p){ p.classList.toggle("active", p===panel); });
+  c.classList.remove("collapsed");
+  var hh = c.querySelector("h2"); if(hh) hh.setAttribute("aria-expanded","true");
+  setTimeout(function(){ c.scrollIntoView({block:"start"}); window.scrollBy(0, -70); }, 60);
+}
+window.addEventListener("hashchange", ouvrirAncre);
+ouvrirAncre();
 </script>
 </body>
 </html>
