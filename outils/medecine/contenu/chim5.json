@@ -114,9 +114,9 @@
        "L'oxygène, plus électronégatif, porte δ⁻ ; l'hydrogène porte δ⁺."
       ],
       [
-       "L'azote est plus électronégatif que le carbone.",
-       1,
-       "3,04 contre 2,55."
+       "Le carbone est plus électronégatif que l'oxygène.",
+       0,
+       "C'est l'inverse : O 3,44, C 2,55."
       ],
       [
        "La liaison C–H est fortement polarisée.",
@@ -291,9 +291,9 @@
        ""
       ],
       [
-       "Le pKa de l'acide acétique est voisin de 4,8.",
-       1,
-       ""
+       "Le pKa de l'acide acétique est voisin de 2,9.",
+       0,
+       "C'est celui de l'acide chloroacétique ; l'acide acétique est à 4,8."
       ],
       [
        "L'acide propanoïque est plus fort que l'acide acétique.",
@@ -584,9 +584,9 @@
        ""
       ],
       [
-       "L'éthanol est plus acide que l'acide acétique.",
-       0,
-       "C'est l'inverse : pKa 16 contre 4,8."
+       "L'acide acétique est plus acide que l'éthanol.",
+       1,
+       "pKa 4,8 contre 16."
       ],
       [
        "L'ion phénolate est stabilisé par mésomérie.",
@@ -953,9 +953,9 @@
        ""
       ],
       [
-       "L'aconitase transforme le citrate en isocitrate en passant par le cis-aconitate.",
-       1,
-       ""
+       "L'aconitase transforme directement le citrate en isocitrate, sans intermédiaire.",
+       0,
+       "Elle passe par le cis-aconitate : élimination puis addition d'eau."
       ],
       [
        "Le malate possède une double liaison C=C.",
@@ -968,9 +968,9 @@
        "Elles réalisent les mêmes bilans avec leurs propres mécanismes."
       ],
       [
-       "L'hydratation d'un alcène est une réaction d'addition.",
-       1,
-       ""
+       "L'hydratation d'un alcène est une élimination.",
+       0,
+       "C'est une addition : H et OH se fixent sur les deux carbones de la C=C."
       ]
      ]
     }
@@ -1331,32 +1331,32 @@
    ]
   },
   {
-   "q": "Sont des nucléophiles :",
+   "q": "Sont des électrophiles :",
    "p": [
     [
      "NH₃",
-     1,
-     "Doublet non liant de l'azote."
+     0,
+     "Son doublet non liant en fait un nucléophile."
     ],
     [
      "HO⁻",
-     1,
-     ""
+     0,
+     "Charge − et doublets : nucléophile."
     ],
     [
      "un carbocation",
-     0,
-     "Charge + et case vide : électrophile."
+     1,
+     "Charge + et case vide."
     ],
     [
      "H₂O",
-     1,
-     "Doublets non liants de l'oxygène."
+     0,
+     "Ses doublets en font un nucléophile (faible)."
     ],
     [
      "H⁺",
-     0,
-     "Aucun électron : électrophile."
+     1,
+     "Il accepte un doublet."
     ]
    ]
   },
@@ -1444,9 +1444,9 @@
      "La SN2 n'a pas d'intermédiaire, seulement un état de transition."
     ],
     [
-     "Ce sont des nucléophiles.",
-     0,
-     "Ce sont des électrophiles."
+     "Leur case vide en fait des électrophiles.",
+     1,
+     ""
     ]
    ]
   },
@@ -1464,9 +1464,9 @@
      "SN2 : un seul énantiomère, de configuration inversée."
     ],
     [
-     "Le carbone attaqué est secondaire.",
-     1,
-     ""
+     "Le carbone attaqué est tertiaire.",
+     0,
+     "Il est secondaire : lié à deux carbones."
     ],
     [
      "La vitesse dépend de la concentration en HO⁻.",
