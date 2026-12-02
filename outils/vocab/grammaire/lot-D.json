@@ -19,8 +19,8 @@
     "fr": "Nous avons discuté du problème pendant une heure."
    },
    {
-    "en": "Could you [[explain]] this word [[to]] me?",
-    "fr": "Tu pourrais m'expliquer ce mot ?"
+    "en": "She [[explained]] the rules [[to]] us before the game.",
+    "fr": "Elle nous a expliqué les règles avant le match."
    }
   ],
   "piege": {
@@ -65,9 +65,9 @@
    },
    {
     "t": "faute",
-    "q": "Can you {explain me} how this app works?",
-    "c": "Can you explain to me how this app works?",
-    "ex": "Explain n'a pas de complément de personne direct : explain sth to sb, ou explain to me how…"
+    "q": "Sorry I'm late! Have you been {waiting me} long?",
+    "c": "Sorry I'm late! Have you been waiting for me long?",
+    "ex": "« Attendre quelqu'un » : wait for sb. En anglais, wait ne prend pas directement son complément."
    },
    {
     "t": "faute",
@@ -79,7 +79,8 @@
     "t": "forme",
     "q": "It always ___ (depend + préposition) the weather.",
     "r": [
-     "depends on"
+     "depends on",
+     "depends upon"
     ],
     "ex": "« Dépendre de » : depend on. Always + présent simple, avec le -s de la 3e personne."
    },
@@ -111,7 +112,7 @@
    "Devant un <b>dénombrable pluriel</b> : <i>many, few, a few</i> (<i>a few friends, many books</i>). Devant un <b>indénombrable</b> : <i>much, little, a little</i> (<i>a little time, much money</i>).",
    "<b>a few / a little</b> = quelques-uns, un peu : sens positif, il y en a (<i>I have a few ideas</i>).",
    "<b>few / little</b> sans article = peu, presque pas : sens négatif, il en manque (<i>Few people came</i>).",
-   "<i>much</i> et <i>many</i> s'emploient surtout dans les phrases négatives et les questions ; à l'affirmative, on dit plutôt <i>a lot of</i> ou <i>lots of</i>."
+   "<i>much</i> s'emploie surtout dans les phrases négatives et les questions ; à l'affirmative, on dit plutôt <i>a lot of</i> ou <i>lots of</i> (<i>many</i> reste courant, surtout à l'écrit)."
   ],
   "exemples": [
    {
@@ -289,7 +290,8 @@
     "t": "forme",
     "q": "She gave me two ___ (advice) that really helped.",
     "r": [
-     "pieces of advice"
+     "pieces of advice",
+     "bits of advice"
     ],
     "ex": "Advice est indénombrable : pour compter, on dit pieces of advice."
    },
@@ -708,7 +710,7 @@
      "Most people",
      "Most of the people"
     ],
-    "ex": "« La plupart des gens » en général : most people, sans the ni of."
+    "ex": "« La plupart des gens » : most people, sans the ni of ; most of the people reste possible ici, car on précise (in my town)."
    },
    {
     "t": "forme",
@@ -1029,11 +1031,11 @@
    },
    {
     "t": "forme",
-    "q": "They are ___ (so / such) kind people that everyone loves them.",
+    "q": "They are ___ (kind / people) that everyone loves them.",
     "r": [
-     "such"
+     "such kind people"
     ],
-    "ex": "Devant adjectif + nom pluriel : such (sans a)."
+    "ex": "Devant adjectif + nom pluriel : such, sans a (such kind people) ; so irait seulement devant l'adjectif seul."
    },
    {
     "t": "reecrire",

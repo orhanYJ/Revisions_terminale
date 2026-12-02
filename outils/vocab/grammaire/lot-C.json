@@ -98,7 +98,8 @@
     "debut": "Ben",
     "r": [
      "Ben walked out of the room without saying sorry.",
-     "Ben just walked out of the room without saying sorry."
+     "Ben just walked out of the room without saying sorry.",
+     "Ben left the room without saying sorry."
     ],
     "ex": "without est une préposition : « sans dire » se traduit par without saying."
    }
@@ -195,7 +196,7 @@
     "r": [
      "wrote"
     ],
-    "ex": "Who est le sujet de la question : pas de did, simple prétérit (le roman est écrit depuis longtemps)."
+    "ex": "Who est le sujet de la question : pas de did. Fait passé et terminé (le roman date de 1813) : prétérit."
    },
    {
     "t": "reecrire",
@@ -414,7 +415,8 @@
     "debut": "Priya avoids",
     "r": [
      "Priya avoids taking the motorway because she hates heavy traffic.",
-     "Priya avoids driving on the motorway because she hates heavy traffic."
+     "Priya avoids driving on the motorway because she hates heavy traffic.",
+     "Priya avoids using the motorway because she hates heavy traffic."
     ],
     "ex": "avoid (éviter de) est toujours suivi de -ing : avoids taking."
    }
@@ -529,7 +531,7 @@
  {
   "id": "say-tell",
   "titre": "say, tell, ask",
-  "accroche": "tell est suivi directement de la personne (tell me) ; say, non (say to me). Et on n'« explique » jamais « me ».",
+  "accroche": "tell est suivi directement de la personne (tell me) ; say, non (say to me). Et jamais say me ni explain me.",
   "regle": [
    "<b>say</b> + ce qu'on dit, avec <i>to</i> devant la personne : <i>She said hello. He said (that) he was tired. What did you say to him?</i>",
    "<b>tell</b> + la personne, sans <i>to</i> : <i>Tell me the truth. She told us (that) she was leaving.</i> Expressions : <i>tell a story, tell the truth, tell a lie, tell a joke</i>.",

@@ -383,7 +383,7 @@
    },
    {
     "t": "choix",
-    "q": "We ___ the match if our goalkeeper hadn't been injured.",
+    "q": "We ___ last Saturday's match if our goalkeeper hadn't been injured.",
     "o": [
      "might win",
      "won",
@@ -391,7 +391,7 @@
      "had won"
     ],
     "r": 2,
-    "ex": "Condition passée irréelle → might have + participe (aurions peut-être gagné)."
+    "ex": "Match passé (last Saturday), condition passée irréelle → might have + participe (aurions peut-être gagné)."
    },
    {
     "t": "faute",
@@ -427,7 +427,8 @@
     "consigne": "Même sens : conditionnel 3 qui commence par « If we had », avec « could have » dans la principale.",
     "debut": "If we had",
     "r": [
-     "If we had booked in advance, we could have got a table."
+     "If we had booked in advance, we could have got a table.",
+     "If we had booked in advance, we could have gotten a table."
     ],
     "ex": "Passé réel inversé : if + past perfect (had booked), could have + participe (got)."
    }
@@ -1057,7 +1058,7 @@
    },
    {
     "t": "forme",
-    "q": "You ___ (had better / not / touch) that wire: it might be live.",
+    "q": "You ___ (touch / not / had better) that wire: it might be live.",
     "r": [
      "had better not touch"
     ],
@@ -1180,7 +1181,8 @@
     "debut": "It takes",
     "r": [
      "It takes me three hours to get to my grandparents' house by train.",
-     "It takes three hours to get to my grandparents' house by train."
+     "It takes three hours to get to my grandparents' house by train.",
+     "It takes me three hours by train to get to my grandparents' house."
     ],
     "ex": "Durée nécessaire : it takes (+ me) + durée + to + base verbale."
    }
@@ -1700,7 +1702,7 @@
    },
    {
     "t": "forme",
-    "q": "___ (strange / as / it / may / seem), some birds can sleep while flying.",
+    "q": "___ (it / may / strange / seem / as), some birds can sleep while flying.",
     "r": [
      "Strange as it may seem"
     ],

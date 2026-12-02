@@ -4108,11 +4108,12 @@ function piedG(verif) {
 }
 /* fin d'un exercice : explication, puis note ; une réponse écrite jugée fausse
    laisse le choix « J'avais bon » (formulation juste non prévue) */
+var ZUT_G = ["Pas tout à fait", "Pas grave, on la revoit", "Bien tenté", "On la retient pour la prochaine fois"];
 function finirGram(it, bon, corpsTxt, o) {
   o = o || {};
   var p = GPAR_ID[it.g], x = p.exos[it.x];
   document.getElementById("retour").innerHTML = retourHTML(bon ? "ok" : o.presque ? "presque" : "ko",
-    bon ? pick(BRAVO) : o.presque ? "Presque : vérifie l'orthographe" : pick(ZUT),
+    bon ? pick(BRAVO) : o.presque ? "Presque : vérifie l'orthographe" : pick(ZUT_G),
     corpsTxt + '<p>' + esc(x.ex) + '</p><p class="petit muted">' + ic("gram") + ' ' + esc(p.titre) + '</p>');
   corps.querySelectorAll(".retour .petit svg").forEach(function (s) { s.style.cssText = "width:15px;height:15px;vertical-align:-2px"; });
   annonce(bon ? "Exact." : "Pas tout à fait.");

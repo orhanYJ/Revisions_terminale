@@ -314,7 +314,9 @@
     "debut": "This summer, Ben",
     "r": [
      "This summer, Ben is working in a café.",
-     "This summer, Ben is working at a café."
+     "This summer, Ben is working at a café.",
+     "This summer, Ben is working in a cafe.",
+     "This summer, Ben is working at a cafe."
     ],
     "ex": "Situation temporaire (this summer) → présent continu : is working."
    }
@@ -420,7 +422,10 @@
     "debut": "I",
     "r": [
      "I am thinking of taking a gap year.",
-     "I am thinking about taking a gap year."
+     "I am thinking about taking a gap year.",
+     "I am thinking about a gap year.",
+     "I am thinking of doing a gap year.",
+     "I am thinking about doing a gap year."
     ],
     "ex": "Think au sens « envisager, réfléchir » est une activité → continu possible ; après of / about, le verbe prend -ing."
    }
@@ -462,7 +467,7 @@
     "q": "I haven't finished my essay ___.",
     "o": [
      "yet",
-     "still",
+     "just",
      "already",
      "ever"
     ],
@@ -721,7 +726,8 @@
     "t": "forme",
     "q": "I ___ (already / eat), so I didn't want any cake.",
     "r": [
-     "had already eaten"
+     "had already eaten",
+     "had eaten already"
     ],
     "ex": "Le repas précède le refus, lui-même passé → had already + participe passé."
    },
@@ -838,7 +844,8 @@
     "q": "After the film ___ (finish), we'll go for a pizza.",
     "r": [
      "finishes",
-     "has finished"
+     "has finished",
+     "is finished"
     ],
     "ex": "Après after, présent (finishes) ou present perfect (has finished), jamais will finish."
    },
@@ -996,10 +1003,10 @@
      "mustn't",
      "don't have to",
      "haven't to",
-     "shouldn't"
+     "needn't to"
     ],
     "r": 1,
-    "ex": "Ce n'est pas nécessaire (pas interdit) → don't have to. Mustn't voudrait dire « il est interdit »."
+    "ex": "Ce n'est pas nécessaire (pas interdit) → don't have to. Mustn't voudrait dire « il est interdit » ; needn't se construit sans to."
    },
    {
     "t": "choix",
@@ -1167,7 +1174,8 @@
     "debut": "I",
     "r": [
      "I have been working on this project since nine o'clock.",
-     "I have been working on this project since 9 o'clock."
+     "I have been working on this project since 9 o'clock.",
+     "I have been working on this project since nine."
     ],
     "ex": "Activité commencée à neuf heures et toujours en cours → have been + -ing ; since + point de départ."
    }
@@ -1361,7 +1369,8 @@
     "r": [
      "didn't use to like",
      "didn't like",
-     "never used to like"
+     "never used to like",
+     "used not to like"
     ],
     "ex": "Situation passée qui a changé → didn't use to + base (didn't like est aussi juste)."
    },
@@ -1381,7 +1390,8 @@
     "r": [
      "I am not used to living in a big city.",
      "I am still not used to living in a big city.",
-     "I am not used to living in a big city yet."
+     "I am not used to living in a big city yet.",
+     "I am not yet used to living in a big city."
     ],
     "ex": "Ne pas être habitué à → be not used to + -ing, car to est une préposition."
    }
