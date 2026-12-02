@@ -25,6 +25,7 @@
 @font-face{font-family:"H Garamond";src:url(hlp/polices/ebg.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"H Garamond";src:url(hlp/polices/ebg-it.woff2) format("woff2");font-style:italic;font-display:swap}
 @font-face{font-family:"H Titrage";src:url(hlp/polices/titrage.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"H Fraunces";src:url(medecine/polices/fraunces-700.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"H Bricolage";src:url(par-coeur/polices/bricolage-grotesque-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 
 
@@ -32,15 +33,15 @@
 @property --cb{syntax:"<color>";inherits:true;initial-value:#1E4A2C}
 @property --dim{syntax:"<number>";inherits:true;initial-value:0}
 :root{--sys:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --W:min(84vw,470px,calc((100svh - 230px) * .8));
-  transition:--ca 1.8s ease,--cb 1.8s ease}
+  --W:min(84vw,470px,calc((100svh - 230px) * .8));}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#0A0B0E;-webkit-text-size-adjust:100%}
 body{font-family:var(--sys);line-height:1.5;-webkit-font-smoothing:antialiased;color:#ECEAE4;background:#0A0B0E;overflow-x:hidden}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ================= fond vivant : lueurs qui dérivent, poussières qui montent ================= */
-#fond{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+/* le fondu de couleur ne touche que le fond : posé sur la racine, il recalculait toute la page à chaque image */
+#fond{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none;transition:--ca 1.8s ease,--cb 1.8s ease}
 .aur{position:absolute;left:50%;top:50%;border-radius:50%;will-change:transform}
 .a1{width:95vmax;height:95vmax;margin:-47.5vmax 0 0 -47.5vmax;background:radial-gradient(closest-side,var(--ca),transparent);opacity:.2;animation:derive1 38s ease-in-out infinite alternate}
 .a2{width:130vmax;height:130vmax;margin:-65vmax 0 0 -65vmax;background:radial-gradient(closest-side,var(--cb),transparent 80%);opacity:.75;animation:derive2 52s ease-in-out infinite alternate}
@@ -181,6 +182,7 @@ body{font-family:var(--sys);line-height:1.5;-webkit-font-smoothing:antialiased;c
 .f-acle .nom{font-family:"H Spectral",Georgia,serif;font-style:italic;font-weight:500}
 .f-aclo .nom{font-family:"H Grotesk",var(--sys);font-weight:700;letter-spacing:-.02em}
 .f-it .nom{font-family:"H Garamond",Georgia,serif;font-style:italic}
+.f-pouls .nom{font-family:"H Fraunces",Georgia,serif;font-weight:700;font-size:15cqw;letter-spacing:-.01em}
 .f-pq .nom{font-family:"H Bricolage","H Grotesk",var(--sys);font-weight:800;letter-spacing:-.025em}
 @keyframes cli{50%{opacity:0}}
 
@@ -266,6 +268,27 @@ body{font-family:var(--sys);line-height:1.5;-webkit-font-smoothing:antialiased;c
 footer{margin-top:22px;color:#6F747D;font-size:13px}
 
 
+/* ================= économie de calcul =================
+   .fige  : carte loin du centre, ses animations sont arrêtées (formes SMIL comprises, par le script)
+   .cache : carte invisible, ni dessinée ni composée
+   html.pause : vitrine hors de l'écran ou onglet masqué, tout s'arrête
+   html.leger : appareil modeste (tablette, vieux téléphone), décidé par le script ou ?anim=leger :
+                formes fixes, pas de poussières ni de lueurs mouvantes, pas de flous ni d'ombres portées,
+                seules la carte du centre et son animation bougent */
+.carte.fige *,.carte.fige *::before,.carte.fige *::after{animation-play-state:paused!important}
+.carte.cache{visibility:hidden;will-change:auto}
+.carte:not(.on) .dd svg *{animation-play-state:paused}
+html.pause .vitrine *,html.pause #fond *,html.pause .vitrine *::before{animation-play-state:paused!important}
+html.leger .aur{animation:none;will-change:auto}
+html.leger .gr{display:none}
+html.leger .carte{transition:transform .85s cubic-bezier(.22,.8,.25,1),opacity .7s ease}
+html.leger .dd svg *{animation:none!important}
+html.leger .carte:not(.on) *,html.leger .carte:not(.on) *::before{animation-play-state:paused!important}
+html.leger .carte .dd svg{filter:none!important}
+html.leger .liste,html.leger .fl{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(20,22,27,.88)}
+html.leger .piste.debut{filter:none}
+html.leger .dock button{transition:opacity .4s,transform .4s}
+
 @media (prefers-reduced-motion: reduce){
   .aur,.flot,.dd svg,.dd svg *,.carte.on .ico-w::before{animation:none!important}
   .gr{display:none}
@@ -328,6 +351,9 @@ footer{margin-top:22px;color:#6F747D;font-size:13px}
     <a href="redpen/" style="--p:#E2483D"><img src="redpen/icon-192.png" alt="">The Red Pen <small>Anglais</small></a>
     <a href="vocab/" style="--p:#E3A03A"><img src="vocab/icon-192.png" alt="">Wordsmith <small>Vocabulaire anglais</small></a>
     <a href="italien/" style="--p:#1F7A4D"><img src="italien/icon-192.png" alt="">La Grammatica <small>Italien</small></a>
+  </div></div>
+  <div class="groupe"><h3>Après le bac</h3><div class="puces">
+    <a href="medecine/" style="--p:#4FD1C5"><img src="medecine/icon-192.png" alt="">Pouls <small>Première année de santé</small></a>
   </div></div>
   <p class="astuce"><b>Sur le téléphone :</b> ouvre une matière, puis « Ajouter à l'écran d'accueil » dans le menu du navigateur. Elle s'ouvre alors comme une application ; la plupart des matières restent consultables sans connexion après une première visite.</p>
   <footer>Révisions Terminale · sites gratuits et sans publicité (compte facultatif, pour retrouver sa progression sur tous ses appareils), construits sur le programme officiel de Terminale.</footer>
@@ -451,6 +477,15 @@ footer{margin-top:22px;color:#6F747D;font-size:13px}
         '<rect x="170" y="236" width="88" height="8" rx="4" fill="currentColor" opacity=".35"/><rect x="170" y="252" width="60" height="8" rx="4" fill="currentColor" opacity=".35"/></g>'+
         '<g class="bat"><path d="M214 222c-17-11-27-20-27-31 0-8 6-14 13-14 6 0 11 3 14 8 3-5 8-8 14-8 7 0 13 6 13 14 0 11-10 20-27 31z" fill="currentColor"/></g>'+
         '<text x="200" y="384" text-anchor="middle" font-family="H Bricolage,H Grotesk,sans-serif" font-weight="800" font-size="26" fill="'+a.ink+'" letter-spacing="1">10 À 30 MIN PAR JOUR</text></svg>';
+    },
+    pouls:function(a){
+      var ecg='M16 250H118l18-44 22 98 28-168 26 140 16-26h140';
+      return '<svg viewBox="0 0 400 400" aria-hidden="true">'+
+        '<g class="bat"><path d="M200 168c-40-26-62-46-62-72 0-19 15-34 32-34 13 0 24 7 30 18 6-11 17-18 30-18 17 0 32 15 32 34 0 26-22 46-62 72z" fill="#E8473F"/>'+
+        '<path d="M176 84c-6 3-10 9-11 16" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/></g>'+
+        '<path d="'+ecg+'" fill="none" stroke="'+a.ink+'" stroke-opacity=".14" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>'+
+        '<path class="trace boucle" style="--l:700;--du:2.8s" d="'+ecg+'" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>'+
+        '<text x="200" y="376" text-anchor="middle" font-family="H Fraunces,Georgia,serif" font-weight="700" font-size="30" fill="'+a.ink+'">72 bpm</text></svg>';
     },
     ruban:function(a){
       var w='';[['#1F7A4D',150,0],['#FFFFFF',190,-.5],['#C8102E',230,-1]].forEach(function(r){w+='<path class="ruban" style="--de:'+r[2]+'s" d="M20 '+r[1]+' C90 '+(r[1]-40)+' 150 '+(r[1]+40)+' 210 '+r[1]+' S330 '+(r[1]-40)+' 390 '+r[1]+'" fill="none" stroke="'+r[0]+'" stroke-width="22" stroke-linecap="round"/>';});
@@ -632,6 +667,16 @@ footer{margin-top:22px;color:#6F747D;font-size:13px}
       '<rect class="f" x="8" y="8" width="48" height="50" rx="6"/><path class="a" d="M15 20l4 4 7-8M15 34l4 4 7-8" stroke-width="2.4"/><path d="M31 21h18M31 35h14M31 49h16" opacity=".6"/><rect x="14" y="44" width="10" height="10" rx="2" opacity=".6"/>',
       '<g class="retourne"><rect class="f" x="14" y="8" width="36" height="48" rx="6" stroke-width="2"/></g>'+tx(32,40,'?',20,'ta')
     ],
+    medecine:[
+      '<g class="p"><path class="f" d="M31 58C16 50 7 38 9 26c1-8 8-13 15-12 3-6 10-8 15-5 6-3 14 0 16 8 4 11-4 27-24 41z" stroke-width="1.8"/><path class="a" d="M21 31c4 6 10 10 18 10M33 22v17" stroke-width="1.6"/></g><path d="M25 14c0-6 2-10 6-12M36 9c1-5 4-7 8-7M44 12c4-3 8-3 12 0"/>',
+      '<ellipse class="af" cx="22" cy="22" rx="16" ry="12"/><ellipse class="ff" cx="22" cy="22" rx="7.5" ry="5" opacity=".22"/><circle class="ff" cx="17" cy="21" r="1.7"/><circle class="ff" cx="27" cy="21" r="1.7"/><path d="M18 27c2 2 6 2 8 0" stroke-width="1.4"/><ellipse class="af" cx="45" cy="40" rx="13" ry="9" transform="rotate(-25 45 40)" opacity=".8"/><ellipse class="ff" cx="45" cy="40" rx="6" ry="3.6" transform="rotate(-25 45 40)" opacity=".2"/><ellipse class="af" cx="20" cy="51" rx="10" ry="7" transform="rotate(15 20 51)" opacity=".6"/>',
+      '<circle class="f" cx="17" cy="20" r="8"/><circle class="ff" cx="17" cy="20" r="2.6"/><path d="M10 15L3 8M11 25L3 31M17 12V3M23 14l6-8M9 20H2"/><path class="a" d="M24 27L50 53" stroke-width="5.5" stroke-dasharray="6 3"/><path d="M50 53l7 2M50 53l2 7M50 53l8 8"/><circle class="af c" cx="58" cy="61" r="2"/>',
+      '<path d="M32 3v19M32 22l-7 8M32 22l7 8" stroke-width="2"/><g class="p lent"><path class="f" d="M27 25c-11-2-19 9-21 23s4 15 12 13 11-8 11-21zM37 25c11-2 19 9 21 23s-4 15-12 13-11-8-11-21z" stroke-width="1.8"/><path class="a" d="M24 34l-6 8M22 42l-5 10M40 34l6 8M42 42l5 10" stroke-width="1.4"/></g>',
+      '<path class="f" d="M12 6a6 6 0 0 1 9 5l23 31a6 6 0 0 1 9 7 6 6 0 0 1-9 5 6 6 0 0 1-7-9L14 14a6 6 0 0 1-7-7 6 6 0 0 1 5-1z" stroke-width="1.8"/><path class="a" d="M22 20l16 22" stroke-width="1.4" opacity=".7"/>',
+      '<path d="M14 4v12a10 10 0 0 0 20 0V4" stroke-width="2"/><path d="M24 26v14c0 10 8 16 18 16s14-8 14-16v-8" stroke-width="2"/><circle class="af p" cx="56" cy="27" r="6"/><circle class="ff" cx="14" cy="4" r="2.2"/><circle class="ff" cx="34" cy="4" r="2.2"/>',
+      '<path class="f" d="M32 32L57 19A28 28 0 1 0 57 45Z" stroke-width="1.8"/><circle class="ff" cx="22" cy="20" r="2"/><path class="af o" d="M48 26l12 6-12 6z"/>'+tx(22,44,'E',10)+tx(58,58,'S',8,'ta'),
+      '<rect class="f" x="4" y="10" width="56" height="40" rx="4"/><path class="a" d="M8 34h12l4-8 5 16 6-24 5 18 3-4h13" stroke-width="1.8"/>'+tx(50,22,'72',8,'ta')+'<circle class="af c" cx="12" cy="17" r="2"/><path d="M24 50l-4 8h24l-4-8"/>'
+    ],
     italien:[
       '<g transform="rotate(5 32 62)"><path class="f" d="M20 62V12h24v50"/><path d="M18 12h28M20 20h24M20 28h24M20 36h24M20 44h24M20 52h24"/><path d="M24 20v8M30 20v8M36 20v8M24 36v8M30 36v8M36 36v8" opacity=".6"/><path class="f" d="M24 12V6h16v6"/></g>',
       '<circle cx="14" cy="50" r="8" stroke-width="2.2"/><circle cx="50" cy="50" r="8" stroke-width="2.2"/><path class="f" d="M20 44c4-10 12-14 22-14h6l4 12c-6 0-10 4-10 8H24c0-3-2-5-4-6z"/><path class="af" d="M28 30h14l2-4H30z"/><path d="M48 30l-4-18M40 12h8" stroke-width="2"/><circle class="af c" cx="53" cy="24" r="2"/>',
@@ -660,12 +705,13 @@ footer{margin-top:22px;color:#6F747D;font-size:13px}
     {id:'acl-oral',f:'aclo',mat:'ACL oral · BFI',nom:'Dystopian Writing',desc:'Dystopia, read and linked for the oral',m:'ondes',c1:'#100E0C',c2:'#3A1E0E',ink:'#F6E9DC',acc:'#FF8A3D',glow:'#FF8A3D',fond:'#4A2410',forme:[7,2,.14],sous:[['1984','acl-oral-1984/'],['Parable of the Sower','acl-oral-butler/']]},
     {id:'redpen',f:'redpen',mat:'Anglais B1 → C1',nom:'The Red Pen',desc:'English grammar, corrected in red',m:'stylo',c1:'#0D1525',c2:'#1E2D4A',ink:'#EDE6D6',acc:'#E2483D',glow:'#FF5A4E',fond:'#1E2D4A',forme:[8,2.7,.1]},
     {id:'vocab',f:'vocab',mat:'Vocabulaire anglais',nom:'Wordsmith',desc:'Five words a day, for good',m:'stylo',c1:'#22142f',c2:'#3b2257',ink:'#F7F0E6',acc:'#E3A03A',glow:'#F0B453',fond:'#3b2257',forme:[7,2.3,.12]},
-    {id:'italien',f:'it',mat:'Italien LVB',nom:'La Grammatica',desc:'La grammaire de A2 à B2, en français',m:'ruban',c1:'#F7F2E5',c2:'#D3E4D2',ink:'#1E3A2B',acc:'#1F7A4D',glow:'#6FD39A',fond:'#12452E',forme:[9,2.2,.1]}
+    {id:'italien',f:'it',mat:'Italien LVB',nom:'La Grammatica',desc:'La grammaire de A2 à B2, en français',m:'ruban',c1:'#F7F2E5',c2:'#D3E4D2',ink:'#1E3A2B',acc:'#1F7A4D',glow:'#6FD39A',fond:'#12452E',forme:[9,2.2,.1]},
+    {id:'medecine',f:'pouls',mat:'Santé · après le bac',nom:'Pouls',desc:'Prendre de l’avance sur la première année de santé',m:'pouls',c1:'#EFF8F6',c2:'#C9E8E2',ink:'#14303A',acc:'#0E8F87',glow:'#4FD1C5',fond:'#0E4A46',forme:[9,2.1,.1]}
   ];
   var N=APPS.length;
   var reduit=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var piste=document.getElementById('piste'),scene=document.getElementById('scene'),dock=document.getElementById('dock'),
-      annonce=document.getElementById('annonce'),indice=document.getElementById('indice'),racine=document.documentElement;
+      annonce=document.getElementById('annonce'),indice=document.getElementById('indice'),racine=document.documentElement,fond=document.getElementById('fond');
   function texte(a){return (a.txt||a.nom).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&');}
 
   /* ---------- formes organiques : points en étoile autour d'une super-ellipse, lissés ---------- */
@@ -762,7 +808,7 @@ footer{margin-top:22px;color:#6F747D;font-size:13px}
       gr.appendChild(s);}}
 
   /* ---------- placement : position continue p, chaque carte à son écart circulaire ---------- */
-  var p=0,idx=-1,ignorer=false;
+  var p=0,idx=-1,ignorer=false,pause=false;
   function circ(d){d=((d%N)+N)%N;return d>N/2?d-N:d;}
   function mod(k){return ((k%N)+N)%N;}
   function rendre(){
@@ -776,8 +822,17 @@ footer{margin-top:22px;color:#6F747D;font-size:13px}
       c.style.transform='translate(-50%,-50%) translate3d('+x.toFixed(1)+'px,0,'+z.toFixed(0)+'px) rotateY('+rot.toFixed(2)+'deg) scale('+sc.toFixed(3)+')';
       c.style.opacity=op.toFixed(3);c.style.zIndex=100-Math.round(a*10);c.style.setProperty('--dim',Math.min(a,1).toFixed(3));
       c.style.pointerEvents=op>.05?'':'none';
+      etat(c,a>=1.5,op<=.01);
     });
   }
+  /* une carte loin du centre s'arrête ; invisible, elle n'est plus dessinée (après son fondu) */
+  function etat(c,fige,cache){
+    if(c._fige!==fige){c._fige=fige;c.classList.toggle('fige',fige);smil(c,!fige);}
+    if(c._cache!==cache){c._cache=cache;clearTimeout(c._tm);
+      if(cache)c._tm=setTimeout(function(){if(c._cache)c.classList.add('cache');},piste.classList.contains('glisse')?0:950);
+      else c.classList.remove('cache');}
+  }
+  function smil(c,marche){c.querySelectorAll('svg').forEach(function(s){try{if(marche&&!pause)s.unpauseAnimations();else s.pauseAnimations();}catch(e){}});}
   function aller(k,sans){
     var d=circ(k-p);p=Math.round(p+d);majIdx(sans);rendre();
   }
@@ -789,7 +844,7 @@ footer{margin-top:22px;color:#6F747D;font-size:13px}
     boutons.forEach(function(b,i){b.classList.toggle('on',i===k);b.setAttribute('aria-current',i===k?'true':'false');});
     var b=boutons[k],cible=b.offsetLeft-(dock.clientWidth-b.offsetWidth)/2;
     if(dock.scrollWidth>dock.clientWidth)dock.scrollTo({left:cible,behavior:sans||reduit?'auto':'smooth'});
-    racine.style.setProperty('--ca',a.glow);racine.style.setProperty('--cb',a.fond);
+    racine.style.setProperty('--ca',a.glow);racine.style.setProperty('--cb',a.fond);fond.style.setProperty('--ca',a.glow);fond.style.setProperty('--cb',a.fond);
     annonce.textContent=a.mat+' : '+texte(a);
     if(!sans){try{history.replaceState(null,'','#'+a.id);}catch(e){}indice.classList.add('vu');}
     /* l'animation centrale repart de zéro quand la carte arrive au centre */
@@ -838,6 +893,44 @@ footer{margin-top:22px;color:#6F747D;font-size:13px}
   piste.classList.add('glisse');rendre();void piste.offsetWidth;piste.classList.remove('glisse');
   requestAnimationFrame(function(){requestAnimationFrame(function(){piste.classList.remove('debut');});});
   if(reduit)document.querySelectorAll('.piste animate,.piste animateMotion').forEach(function(e){e.remove();});
+
+  /* ---------- appareils modestes : mode léger, décidé une fois pour toutes ----------
+     ?anim=leger ou ?anim=plein forcent le choix ; sinon peu de mémoire ou de cœurs, ou des images
+     trop lentes pendant les premières secondes (moins de 40 images par seconde) */
+  var leger=false,force=(location.search.match(/[?&]anim=(leger|plein)/)||[])[1];
+  function passerLeger(){
+    if(leger)return;leger=true;racine.classList.add('leger');
+    document.querySelectorAll('.piste svg.forme animate').forEach(function(e){e.remove();});
+    var g=document.getElementById('grains');if(g)g.innerHTML='';
+  }
+  function sonder(attente,duree){
+    if(leger||force||reduit)return;
+    setTimeout(function(){
+      if(leger||pause||document.hidden)return;
+      var n=0,lents=0,t0=0,avant=0;
+      function image(t){
+        var dt=t-avant;avant=t;n++;if(dt>34)lents++;
+        if(t-t0<duree){requestAnimationFrame(image);return;}
+        var moy=(t-t0)/Math.max(1,n);
+        if(n>3&&(moy>25||lents/n>.25))passerLeger();
+      }
+      requestAnimationFrame(function(t){t0=avant=t;requestAnimationFrame(image);});
+    },attente);
+  }
+  if(force==='leger')passerLeger();
+  else if(!force&&((navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)))passerLeger();
+  else{sonder(1900,1600);sonder(6000,1600);}
+  /* changer de matière est le moment le plus lourd : on le mesure aussi, deux fois */
+  var sondes=0;piste.addEventListener('transitionstart',function(e){if(e.target.classList&&e.target.classList.contains('on')&&e.propertyName==='transform'&&sondes<2){sondes++;sonder(0,900);}});
+
+  /* ---------- tout s'arrête quand la vitrine sort de l'écran ou que l'onglet est masqué ---------- */
+  function majPause(){
+    var p2=document.hidden||!vue;if(p2===pause)return;pause=p2;racine.classList.toggle('pause',pause);
+    cartes.forEach(function(c){smil(c,!c._fige);});
+  }
+  var vue=true;
+  if('IntersectionObserver' in window)new IntersectionObserver(function(en){vue=en[0].isIntersecting;majPause();}).observe(document.querySelector('.vitrine'));
+  document.addEventListener('visibilitychange',majPause);
   window.addEventListener('resize',rendre);
   window.addEventListener('hashchange',function(){var h=location.hash.slice(1);APPS.forEach(function(a,k){if(a.id===h&&k!==idx)aller(k);});});
 })();
