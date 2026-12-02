@@ -250,3 +250,7 @@ details.lx>summary b{font-family:var(--titre);font-weight:400;font-size:1.12rem;
 .lx-mat{font-size:.72rem;font-weight:900;color:#fff;background:var(--mc);border-radius:99px;padding:2px 8px}
 .lx-def{font-weight:800;margin:8px 0 0}
 @media (prefers-reduced-motion:no-preference){html.mo details.lx[open]>*:not(summary){animation:monte .3s cubic-bezier(.2,.8,.2,1) both}}
+/* titres de leçon du parcours : deux lignes sous un nœud central, trois sur les côtés (sinon ils chevauchent le nœud suivant) */
+.n-lib{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.noeud.gauche .n-lib,.noeud.droite .n-lib{-webkit-line-clamp:3}
+.noeud.palier .n-lib{-webkit-line-clamp:unset;display:block}
