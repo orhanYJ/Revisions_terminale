@@ -658,7 +658,12 @@ body:not(.sans-ia) #seance .pied{padding-bottom:calc(88px + env(safe-area-inset-
 .cours svg{max-width:100%;height:auto}
 .cours figure{max-width:100%;overflow:hidden}
 .cours .defile{max-width:100%}
-body:not(.sans-ia) #seance .pied{padding-left:88px}
+/* bas de l'écran en séance : le bandeau couvre toute la largeur, sans bande vide ;
+   le bouton IA (quand il est visible) se range à gauche du bouton principal */
+.s-corps>.pied{max-width:none}
+body:not(.sans-ia) #seance .pied{padding-left:88px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+body.en-seance .asr-btn{bottom:calc(20px + env(safe-area-inset-bottom)) !important}
+body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .bilan .etoiles svg{width:34px;height:34px}
 
 /* ---------- format synthétique des leçons (v2) ---------- */
@@ -1379,7 +1384,7 @@ var seanceEl = document.getElementById("seance"), corps = document.getElementByI
 function ouvrirSeance() {
   majCombo();
   seanceEl.classList.add("on");
-  document.body.classList.add("sans-ia");
+  document.body.classList.add("sans-ia", "en-seance");
   document.body.style.overflow = "hidden";
   history.pushState({ seance: 1 }, "");
   etape();
@@ -1731,7 +1736,7 @@ function quitter(retour) {
   if (!S) return;
   S = null;
   seanceEl.classList.remove("on");
-  document.body.classList.remove("sans-ia");
+  document.body.classList.remove("sans-ia", "en-seance");
   document.body.style.overflow = "";
   if (!retour) history.back();
   rendreTout();

@@ -176,7 +176,12 @@
 .cours svg{max-width:100%;height:auto}
 .cours figure{max-width:100%;overflow:hidden}
 .cours .defile{max-width:100%}
-body:not(.sans-ia) #seance .pied{padding-left:88px}
+/* bas de l'écran en séance : le bandeau couvre toute la largeur, sans bande vide ;
+   le bouton IA (quand il est visible) se range à gauche du bouton principal */
+.s-corps>.pied{max-width:none}
+body:not(.sans-ia) #seance .pied{padding-left:88px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+body.en-seance .asr-btn{bottom:calc(20px + env(safe-area-inset-bottom)) !important}
+body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .bilan .etoiles svg{width:34px;height:34px}
 
 /* ---------- format synthétique des leçons (v2) ---------- */

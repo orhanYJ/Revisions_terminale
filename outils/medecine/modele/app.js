@@ -625,7 +625,7 @@ var seanceEl = document.getElementById("seance"), corps = document.getElementByI
 function ouvrirSeance() {
   majCombo();
   seanceEl.classList.add("on");
-  document.body.classList.add("sans-ia");
+  document.body.classList.add("sans-ia", "en-seance");
   document.body.style.overflow = "hidden";
   history.pushState({ seance: 1 }, "");
   etape();
@@ -977,7 +977,7 @@ function quitter(retour) {
   if (!S) return;
   S = null;
   seanceEl.classList.remove("on");
-  document.body.classList.remove("sans-ia");
+  document.body.classList.remove("sans-ia", "en-seance");
   document.body.style.overflow = "";
   if (!retour) history.back();
   rendreTout();
