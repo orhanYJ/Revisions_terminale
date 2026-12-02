@@ -32,7 +32,9 @@ PRONONCIATION = {"Goethe": "Gueute", "Werther": "Vèrtèr", "Diderot": "Didro", 
                  "Wittgenstein": "Vitguènchtaïne", "Caspar David Friedrich": "Caspar David Fridrik", "Hugo": "Hugo",
                  "Héloïse": "Éloïze", "hexasyllabes": "ègzassilabe", "synesthésie": "synesthézie", "synesthésies": "synesthézies",
                  "épanorthose": "épanortose", "Ménécée": "Ménécé", "Épicure": "Épicure", "ataraxie": "ataraxie",
-                 "Montboissier": "Monboissié", "Saint-Pierre": "Saint-Pierre", "pati": "pati", "Orphée": "Orfé"}
+                 "Montboissier": "Monboissié", "Saint-Pierre": "Saint-Pierre", "pati": "pati", "Orphée": "Orfé",
+                 "Staël": "Stal", "93": "quatre-vingt-treize", "1814": "mille huit cent quatorze",   # nombres de la citation de Musset
+                 "§r": "erre", "§f": "èffe"}   # « allitérations en r et en f »
 
 PORTRAITS = "Portraits : "
 
@@ -86,7 +88,7 @@ SCENES = [
         "C'est un immense succès de librairie. Les lecteurs pleurent… et ils écrivent à l'auteur.",
         "{-tab_hel}{goe}Et en Allemagne, en mille sept cent soixante-quatorze, Goethe publie Les Souffrances du jeune Werther. "
         "Un héros que la passion conduit au suicide. Toute l'Europe le lit.",
-        "{-goe}{con}Un exemple que les correcteurs aiment bien, parce qu'un texte en est tombé au bac en deux mille vingt-cinq. "
+        "{-goe}{con}Un exemple à connaître, parce qu'un texte en est tombé au bac en deux mille vingt-cinq. "
         "Condorcet, dans ses Cinq mémoires sur l'instruction publique, en mille sept cent quatre-vingt-onze, veut qu'on exerce l'âme des enfants "
         "à la pitié pour l'homme et pour les animaux.",
         "{con.1}Pourquoi ? Parce qu'habituer un enfant à voir souffrir les animaux avec indifférence détruirait, dit-il, "
@@ -173,10 +175,11 @@ SCENES = [
         "elles sont placées dans la bouche de la femme aimée. {lac.2}Le poème cite une voix absente. C'est une {!polyphonie}polyphonie.",
         "{lac.3}Regarde aussi la forme. L'alternance d'alexandrins et d'hexasyllabes donne un rythme de vague : ample, puis bref. "
         "{lac.4}Et l'oxymore discret, rapides délices, dit tout le drame : le bonheur est menacé par sa vitesse même. "
-        "La conscience du temps qui fuit est au cœur de cette sensibilité.{-lac}",
+        "La conscience du temps qui fuit est au cœur de cette sensibilité. "
+        "Et c'est encore cette voix qui dit, un peu plus loin :{-lac}",
         ("C", "L'homme n'a point de port, le temps n'a point de rive", "c_rive"),
-        "{-c_rive}{fin_lac}Alors, à la fin, le poète demande à la nature de garder le souvenir : {fin_lac.1}que tout ce qu'on entend, ce qu'on voit, ce qu'on respire, "
-        "{fin_lac.2}« Tout dise : Ils ont aimé ! »",
+        "{-c_rive}{fin_lac}Alors, à la fin, le poète demande à la nature de garder le souvenir : {fin_lac.1}« que tout ce qu'on entend, l'on voit ou l'on respire, "
+        "{fin_lac.2}Tout dise : Ils ont aimé ! »",
         "{-fin_lac}{att_lac}Un détail de précision, pour tes copies. Dans l'édition originale de mille huit cent vingt, la strophe commence exactement par : "
         "Ô temps ! suspends ton vol ; et vous, heures propices. Beaucoup d'éditions modernes ponctuent autrement. Cite sans inventer de ponctuation.",
         "{-att_lac}{hug}Hugo va théoriser ce lyrisme. Dans la préface des Contemplations, en mille huit cent cinquante-six, il présente le recueil comme les Mémoires d'une âme.",
@@ -202,7 +205,7 @@ SCENES = [
             marques=["I", "II", "III", "IV"], x=170, y=150, w=960),
         "c_rive": dict(type="cit", a="Lamartine", o="Méditations poétiques", ref="« Le Lac »", x=200, y=220, w=880),
         "fin_lac": dict(type="liste", titre="La fin du « Lac » : la nature, mémoire", items=[
-            "Ce qu'on entend, ce qu'on voit, ce qu'on respire…", "« Tout dise : Ils ont aimé ! »"],
+            "« Que tout ce qu'on entend, l'on voit ou l'on respire, »", "« Tout dise : Ils ont aimé ! »"],
             marques=["I", "☞"], x=170, y=210, w=960),
         "att_lac": dict(type="note", titre="Attention",
                         t="Édition originale (1820) : « Ô temps ! suspends ton vol ; et vous, heures propices ». Cite sans inventer de ponctuation.",
@@ -225,10 +228,10 @@ SCENES = [
         ("C", "Levez-vous vite, orages désirés qui devez emporter René dans les espaces d'une autre vie !", "c_ren"),
         "{-c_ren}{pea}Dans René, la nature d'automne n'est pas décrite pour elle-même. {pea.1}Les oiseaux de passage, le vent, les landes : "
         "{pea.2}tout cela est l'image de l'âme inquiète. {pea.3}C'est le procédé du {!paysage état d'âme}paysage état d'âme.",
-        "{-pea}{mus2}Trente ans plus tard, Musset en donne l'analyse historique, dans La Confession d'un enfant du siècle, en mille huit cent trente-six. Écoute ce diagnostic.",
+        "{-pea}{mus2}Plus de trente ans plus tard, Musset en donne l'analyse historique, dans La Confession d'un enfant du siècle, en mille huit cent trente-six. Écoute ce diagnostic.",
         ("C", "Toute la maladie du siècle présent vient de deux causes ; le peuple qui a passé par 93 et par 1814 porte au cœur deux blessures.", "c_conf"),
         "{-c_conf}{-mus2}{bles}Quatre-vingt-treize, c'est la Terreur. Mille huit cent quatorze, c'est la chute de Napoléon. "
-        "{bles.g}Tout ce qui était n'est plus : l'Ancien Régime est mort. {bles.d}Tout ce qui sera n'est pas encore.",
+        "{bles.g}Tout ce qui était n'est plus : le monde d'avant s'est effondré. {bles.d}Tout ce qui sera n'est pas encore.",
         "{bles.1}Le vocabulaire est médical, maladie, blessures, pour une réalité historique. Et le chiasme temporel enferme toute une génération entre deux vides.",
         "{-bles}{n_mal}Retiens bien la leçon : la sensibilité n'est pas seulement individuelle. Elle porte la marque d'une époque. "
         "Une souffrance intime peut avoir des causes collectives : c'est un {!symptôme historique}symptôme historique.",
@@ -270,7 +273,7 @@ SCENES = [
         "{-c_par}{cor}Voilà l'autre sens des correspondances. {cor.1}Les couleurs, {cor.2}les sons, {cor.3}les parfums, {cor.4}le toucher : les sens se répondent entre eux. "
         "{cor.5}Des parfums frais comme des chairs d'enfants : l'odorat est décrit par le toucher. "
         "{cor.6}Doux comme les hautbois : l'odorat, par l'ouïe. Verts comme les prairies : par la vue.",
-        "{cor.7}Toutes ces sensations se confondent dans une ténébreuse et profonde unité. Ça s'appelle une {!synesthésie}synesthésie.",
+        "{cor.7}Et tout cela se confond, comme de longs échos, dans une ténébreuse et profonde unité. Ça s'appelle une {!synesthésie}synesthésie.",
         "{-cor}{d_syn}Le sonnet passe donc des correspondances verticales, entre la nature et l'esprit, {d_syn.1}aux synesthésies horizontales, entre les sens. "
         "Sentir, c'est déchiffrer. La sensibilité poétique devient une forme de connaissance, et le poète, l'interprète d'un sens caché.",
         "{-d_syn}{tab_tur}Baudelaire invente aussi une sensibilité de la ville, et du présent. En mille huit cent soixante-trois, dans Le Peintre de la vie moderne, il définit la modernité.{-tab_tur}",
@@ -357,7 +360,7 @@ SCENES = [
          retenir="Proust, *Du côté de chez Swann* (1913) : la madeleine, la mémoire involontaire, « cette essence n'était pas en moi, elle était moi ». *Le Temps retrouvé* (1927) : le style « est une question non de technique, mais de vision » ; « Par l'art seulement, nous pouvons sortir de nous ».",
          beats=[
         "{pro}Et nous voici à Proust. Du côté de chez Swann, en mille neuf cent treize. Un jour d'hiver, le narrateur adulte accepte un peu de thé, et une madeleine.",
-        "Il trempe un morceau de gâteau dans le thé. Il porte la cuillère à ses lèvres. Et là…",
+        "Il a laissé s'amollir un morceau de madeleine dans le thé. Il en porte une cuillerée à ses lèvres. Et là…",
         ("C", "Un plaisir délicieux m'avait envahi, isolé, sans la notion de sa cause.", "c_pla"),
         "{-c_pla}{-pro}{mad}Suis bien l'enchaînement. {mad.1}Une sensation, toute simple : le goût du thé et de la madeleine. "
         "{mad.2}Une joie inexplicable, d'où vient-elle ? Le narrateur mène l'enquête. Il boit une deuxième gorgée, une troisième, qui lui apportent de moins en moins. "
@@ -371,7 +374,6 @@ SCENES = [
         "{an_ess.3}La sensation la plus banale peut révéler une vérité sur le temps, et sur le moi.",
         "{-an_ess}{tr}Dans Le Temps retrouvé, publié en mille neuf cent vingt-sept, après sa mort, Proust en tire une théorie de l'art.",
         "{-tr}Pour lui, le style… ",
-        "{-tr}",
         ("C", "est une question non de technique, mais de vision.", "c_sty"),
         "{-c_sty}{sty}{sty.g}Le style n'est pas un ornement, un savoir-faire. {sty.d}C'est la manière unique dont un artiste voit le monde.",
         "Et c'est pour cela que l'art seul peut nous faire partager une sensibilité singulière.{-sty}",
@@ -512,7 +514,7 @@ SCENES = [
         "{-doc}{exo}Première question, d'interprétation littéraire : comment Rousseau fait-il éprouver au lecteur le plaisir de sentir son existence ? "
         "Et la seconde, d'essai philosophique : peut-on être heureux sans penser ? Commençons par la première.",
         "{-exo}{doc2}{pa1}À toi. Le mot clé, c'est éprouver : on attend les moyens d'écriture, pas un résumé. Repère les mouvements avec les lignes, et prépare ton brouillon et ton plan.{pa1.stop}",
-        "{-doc2}{-pa1}{brou}Correction. D'abord le brouillon, en tableau. {brou.1}Le bruit des vagues et l'agitation de l'eau, ligne deux : une répétition du mot agitation. "
+        "{-doc2}{-pa1}{brou}Correction. D'abord le brouillon, en tableau. {brou.1}Le bruit des vagues et l'agitation de l'eau, lignes deux et trois : une répétition du mot agitation. "
         "{brou.2}Le flux et reflux, ligne cinq : un rythme binaire, qui imite la vague. "
         "{brou.3}Qui me berçait, ligne onze : le promeneur redevient un enfant. {brou.g}Ensuite, on regroupe : trois idées, trois parties.",
         "{-brou}{exc}{intro}L'introduction. {intro.1}Le texte : une expérience singulière, au bord du lac de Bienne. "
@@ -737,7 +739,7 @@ CREDITS = [
     "Textes cités d'après les éditions du domaine public (Wikisource), orthographe modernisée pour Rousseau et Lamartine ; "
     "vers cités un par un.",
     "Portraits : Rousseau (Maurice Quentin de La Tour, 1753) ; Goethe (Joseph Karl Stieler, 1828) ; Lamartine (François Gérard) ; Chateaubriand (Anne-Louis Girodet) ; Musset (Charles Landelle, musée d'Orsay) ; "
-    "Baudelaire (photographie d'Étienne Carjat, vers 1862) ; Rimbaud (photographie d'Étienne Carjat, 1872) ; Flaubert (photographie de Nadar) ; Proust (photographie d'Otto Wegener, 1895) ; "
+    "Baudelaire (photographie d'Étienne Carjat, vers 1862) ; Rimbaud (photographie d'Étienne Carjat, vers 1871) ; Flaubert (photographie de Nadar) ; Proust (photographie d'Otto Wegener, 1895) ; "
     "Kant (portrait anonyme, XVIIIᵉ s.) ; Bergson : domaine public, Wikimedia Commons.",
     "Planches : Moreau le Jeune, illustration pour *Julie ou la Nouvelle Héloïse* (BnF) ; Gustave Courbet, *La Vague* (vers 1869) ; "
     "Camille Corot, *Souvenir de Mortefontaine* (1864, Louvre) ; William Turner, *Pluie, vapeur et vitesse* (1844, National Gallery) ; "
