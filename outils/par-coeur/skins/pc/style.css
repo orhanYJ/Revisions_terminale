@@ -267,3 +267,10 @@ details summary{font-weight:700}
   .carte.decouvre::before{animation:pq-puces .5s .1s both}
   @keyframes pq-puces{from{opacity:0;transform:translateY(-6px)}}
 }
+
+/* ---------- réponse tapée : champ arrondi du site, filet fin, liseré orange au focus ---------- */
+.saisie{min-height:50px;border:1.5px solid var(--pq-ligne);border-radius:12px;background:var(--fond);box-shadow:none;font-family:var(--f-texte);font-size:1.15rem;font-weight:600;color:var(--encre)}
+.saisie:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 20%,transparent)}
+.saisie.juste{border-color:var(--vert);background:color-mix(in srgb,var(--vert) 12%,var(--fond))}
+.saisie.presque{border-color:var(--vert);border-style:dashed;background:color-mix(in srgb,var(--vert) 7%,var(--fond))}
+.saisie.faux{border-color:var(--rouge);background:color-mix(in srgb,var(--rouge) 9%,var(--fond))}

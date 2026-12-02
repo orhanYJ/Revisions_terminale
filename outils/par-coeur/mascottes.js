@@ -14,7 +14,7 @@ const fs = require('fs'), path = require('path');
 const ICI = __dirname, SORTIE = path.join(ICI, 'appli', 'mascottes');
 const BASE = process.env.PQ_BASE || 'http://localhost:8765/';
 /* skin -> site où le lire */
-const SKINS = { pc: 'pc', dnl: 'dnl', svt: 'svt', philo: 'philo', 'acl-ecrit': 'acl-ecrit', 'acl-oral': 'acl-oral' };
+const SKINS = { pc: 'pc', dnl: 'dnl', svt: 'svt', philo: 'philo', 'acl-ecrit': 'acl-ecrit', 'acl-oral': 'acl-oral', maths: 'maths', ses: 'ses', hggsp: 'hggsp', hlp: 'hlp', nsi: 'nsi' };
 const REACT = ['/tmp/claude-0/fb/node_modules', path.join(ICI, '..', '..', 'node_modules'), '/opt/node-tools/node_modules']
   .map(d => [path.join(d, 'react/umd/react.production.min.js'), path.join(d, 'react-dom/umd/react-dom.production.min.js')])
   .find(([a, b]) => fs.existsSync(a) && fs.existsSync(b));

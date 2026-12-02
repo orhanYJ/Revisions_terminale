@@ -242,3 +242,12 @@
   @keyframes pq-surligne{from{background-size:0 100%}}
   .r b,.pts b{background-repeat:no-repeat}
 }
+
+/* ---------- réponse tapée : une étiquette de spécimen à remplir, écrite à la main ---------- */
+.saisie{min-height:50px;border:1px solid var(--filet2);border-radius:6px 14px 14px 6px;background:var(--fond);box-shadow:var(--papier-ombre);
+  font-family:var(--main);font-size:1.55rem;font-weight:600;line-height:1.1;color:var(--encre);padding:6px 14px}
+.saisie::placeholder{font-family:var(--f-texte);font-size:.95rem;font-weight:500}
+.saisie:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--citron) 45%,transparent)}
+.saisie.juste{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--fond));box-shadow:none}
+.saisie.presque{border-color:var(--acc);border-style:dashed;background:color-mix(in srgb,var(--citron) 14%,var(--fond));box-shadow:none}
+.saisie.faux{border-color:var(--rouge);background:color-mix(in srgb,var(--rouge) 8%,var(--fond));box-shadow:none}

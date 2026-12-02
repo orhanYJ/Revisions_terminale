@@ -1,0 +1,223 @@
+/* Par cœur — identité maths (CQFD) : « carnet à spirale ».
+   La page est un carnet quadrillé à petits carreaux bleus, marge rouge, spirale en haut ; les cartes sont des
+   fiches bristol lignées (filet rouge en tête) ; les réponses s'écrivent à l'encre bleue ; le stylo rouge corrige
+   (ce qui est faux), le surligneur jaune marque ce qui compte (prochaine leçon, niveau, titres). Les barres de
+   progression sont des règles graduées. Traits fins et ombres de papier, pas de contours épais.
+   Thème sombre du site : le tableau noir (ardoise verte, craie), par ses variables.
+   La mascotte, Radian, est un rapporteur. */
+
+:host{
+  --filet:color-mix(in srgb,var(--encre) 16%,transparent);
+  --filet2:color-mix(in srgb,var(--encre) 28%,transparent);
+  --ombre-p:0 1px 2px color-mix(in srgb,var(--encre) 10%,transparent),0 10px 22px -14px color-mix(in srgb,var(--encre) 28%,transparent);
+  --ligne-bleue:color-mix(in srgb,var(--acc) 15%,transparent);
+  --stylo:var(--rouge);
+  --fluo:var(--surligne2,#FFE24A);
+  --fluo-doux:var(--surligne,rgba(255,226,74,.55));
+  --sur-fluo:#1B2A5E;
+  --main-ecrite:var(--main,"Segoe Print","Bradley Hand","Chalkboard SE","Marker Felt","Comic Neue","Patrick Hand",cursive);
+  --main-trace:15px 18px 14px 17px/17px 14px 18px 15px;
+}
+
+/* ---------- la page du carnet ---------- */
+.voile{
+  background-color:var(--fond2);
+  background-image:
+    linear-gradient(90deg,transparent 26px,var(--marge,rgba(201,58,46,.32)) 26px,var(--marge,rgba(201,58,46,.32)) 27.5px,transparent 27.5px),
+    linear-gradient(var(--carreau,rgba(38,72,150,.075)) 1px,transparent 1px),
+    linear-gradient(90deg,var(--carreau,rgba(38,72,150,.075)) 1px,transparent 1px);
+  background-size:100% 100%,20px 20px,20px 20px;
+  background-position:0 0,-1px -1px,-1px -1px;
+}
+:focus-visible{outline:2.5px solid var(--acc);outline-offset:3px;border-radius:6px}
+
+/* ---------- barre du haut : la couverture, avec la spirale ---------- */
+.barre{position:relative;z-index:1;background:var(--fond);border-bottom:1px solid var(--filet);box-shadow:none;gap:10px;margin-bottom:10px}
+.barre::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:12px;pointer-events:none;
+  background:radial-gradient(circle at 50% 3px,var(--fond2) 0 3px,var(--filet2) 3.4px 4.4px,transparent 4.8px) 4px 0/20px 12px repeat-x,
+    repeating-linear-gradient(90deg,transparent 0 11px,color-mix(in srgb,var(--encre) 45%,transparent) 11px 12.5px,transparent 12.5px 20px) 4px 0/100% 9px no-repeat}
+.rond{width:40px;height:40px;border:1px solid var(--filet2);background:var(--fond);box-shadow:var(--ombre-p);color:var(--acc)}
+.rond:active{transform:scale(.94);box-shadow:none}
+.b-titre b{font-family:var(--f-titre);font-weight:700;font-size:1.18rem;letter-spacing:.04em;color:var(--encre)}
+.b-titre span{font-size:.76rem;color:var(--encre2)}
+.pastille{border:1px solid var(--filet2);border-radius:6px;background:var(--fond);font-weight:700;padding:3px 9px;box-shadow:none;font-variant-numeric:tabular-nums}
+.pastille svg{color:var(--stylo)}
+.pastille.niv{background:linear-gradient(100deg,transparent 2%,var(--fluo) 8%,var(--fluo) 92%,transparent 98%);color:var(--sur-fluo);border-color:transparent}
+/* la progression : une règle graduée */
+.prog,.jauge{height:12px;border:1px solid var(--filet2);border-radius:2px;background:
+  repeating-linear-gradient(90deg,var(--filet2) 0 1px,transparent 1px 10%) 0 0/100% 5px no-repeat,
+  repeating-linear-gradient(90deg,var(--filet) 0 1px,transparent 1px 2%) 0 0/100% 3px no-repeat,var(--fond);box-shadow:none}
+.prog i,.jauge i{border-radius:0;background:color-mix(in srgb,var(--acc) 55%,transparent);box-shadow:inset -2px 0 0 var(--acc)}
+.combo{color:var(--stylo);font-family:var(--main-ecrite);font-size:1.15rem}
+.combo svg{color:var(--stylo)}
+
+/* ---------- boutons : encre, papier, stylo rouge ---------- */
+.btn{border:1.5px solid var(--filet2);border-radius:var(--main-trace);background:var(--fond);color:var(--encre);font-weight:700;
+  box-shadow:var(--ombre-p);transition:transform .1s,box-shadow .1s,background .15s}
+.btn:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:var(--sur-acc)}
+.btn.ok{background:var(--vert);border-color:var(--vert);color:var(--fond)}
+.btn.ko{background:var(--fond);border-color:var(--stylo);color:var(--stylo)}
+.btn.petit{box-shadow:none}
+.btn.grand{border-radius:6px;border-left:4px solid var(--acc);padding-left:16px}
+.btn.grand.acc{border-left-color:var(--fluo)}
+.btn.grand svg{color:currentColor}
+
+/* ---------- accueil ---------- */
+.bulle{background:var(--fond);border:1px solid var(--filet2);border-radius:4px 14px 14px 14px;box-shadow:var(--ombre-p);font-weight:500;line-height:1.5}
+.bulle::before{left:-7px;bottom:18px;width:12px;height:12px;background:var(--fond);border-left:1px solid var(--filet2);border-bottom:1px solid var(--filet2)}
+.ailleurs a{border:1px solid var(--filet2);border-radius:5px;background:var(--fond);font-weight:700}
+.stats div{border:1px solid var(--filet);border-top:3px solid color-mix(in srgb,var(--stylo) 60%,transparent);border-radius:3px;box-shadow:var(--ombre-p)}
+.stats b{font-family:var(--f-titre);color:var(--acc-fonce);font-variant-numeric:tabular-nums}
+.sec{font-family:var(--f-titre);font-weight:700;letter-spacing:.01em;display:table;padding:0 .25em;
+  background:linear-gradient(100deg,transparent .1em,var(--fluo-doux) .3em,var(--fluo-doux) calc(100% - .2em),transparent) 0 62%/100% 48% no-repeat}
+
+/* ---------- parcours : chapitres en intercalaires, leçons en cercles tracés au compas ---------- */
+.unite{background:var(--fond);border:1px solid var(--filet);border-left:4px solid var(--acc);border-radius:3px 8px 8px 3px;box-shadow:var(--ombre-p)}
+.u-t b{font-family:var(--f-titre);font-size:1.02rem}
+.u-jauge{height:8px;border:1px solid var(--filet2);border-radius:1px;background:var(--fond2)}
+.u-jauge i{background:color-mix(in srgb,var(--acc) 30%,var(--fond))}
+.u-jauge i.a{background:var(--acc)}
+.noeuds{background-image:linear-gradient(var(--ligne-bleue) 1px,transparent 1px);background-size:100% 28px}
+.noeud{width:54px;height:54px;border:1.5px solid var(--encre2);background:var(--fond);box-shadow:none;font-family:var(--f-titre);font-weight:700;color:var(--encre);
+  border-radius:50% 48% 52% 50%/49% 52% 48% 51%}
+.noeud:active{transform:scale(.95);box-shadow:none}
+.noeud.fait{background:color-mix(in srgb,var(--acc) 14%,var(--fond));border-color:var(--acc);color:var(--acc-fonce)}
+/* acquis : le carré de fin de démonstration */
+.noeud.acq{background:var(--acc);border-color:var(--acc);color:var(--sur-acc);border-radius:5px}
+.noeud.prochain{background:var(--fluo);border-color:var(--sur-fluo);color:var(--sur-fluo);border-width:2px}
+.n-t{font-weight:600}
+
+/* ---------- profil ---------- */
+.profil{background:var(--fond);border:1px solid var(--filet);border-top:3px solid color-mix(in srgb,var(--stylo) 60%,transparent);border-radius:3px;box-shadow:var(--ombre-p)}
+.p-niv b{font-family:var(--f-titre)}
+.ligne input{accent-color:var(--acc)}
+.compte-pq{border-top:1px dashed var(--filet2)}
+.cpt-avatar{border:1.5px solid var(--acc);background:var(--acc);color:var(--sur-acc)}
+.cpt-btn{border:1.5px solid var(--filet2);border-radius:var(--main-trace);box-shadow:none;font-weight:700}
+.cpt-btn:active:not(:disabled){transform:translateY(1px)}
+.cpt-champ input{border:0;border-bottom:2px solid var(--acc);border-radius:0;background:transparent}
+.cpt-lien{color:var(--acc)}
+
+/* ---------- séance : la fiche bristol ---------- */
+.etape{font-family:var(--main-ecrite);font-size:.95rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--stylo)}
+.carte{position:relative;border:1px solid var(--filet);border-top:3px solid color-mix(in srgb,var(--stylo) 72%,transparent);border-radius:3px;
+  background:var(--fond) repeating-linear-gradient(transparent 0 27px,var(--ligne-bleue) 27px 28px) 0 44px/100% calc(100% - 44px) no-repeat;
+  box-shadow:var(--ombre-p);padding:16px 16px 18px}
+.ctx{font-family:var(--main-ecrite);font-size:.92rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--stylo)}
+.q{font-family:var(--f-titre);font-weight:700;font-size:1.28rem;color:var(--encre)}
+.qq{font-weight:500;font-style:italic}
+/* la réponse : à l'encre bleue */
+.r{color:var(--acc-fonce);font-size:1.04rem}
+.r b,.r strong{color:inherit}
+.flash.inv .q{font-family:var(--f-texte);font-size:1.06rem;font-weight:500;color:var(--acc-fonce)}
+.x{color:var(--encre)}
+.x-pli summary,.fr-pli summary{color:var(--acc);font-weight:700}
+.o-r .mb,.rel .mb{line-height:1.7;margin:.25em 0}
+
+/* QCM : des lignes du carnet, la lettre entourée au crayon */
+.opt{border:1px solid var(--filet2);border-radius:6px;background:var(--fond);box-shadow:none;min-height:54px;transition:border-color .15s,background .15s}
+.opt:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.opt .lettre{border:1.5px solid var(--encre2);border-radius:50% 46% 52% 48%/48% 52% 46% 50%;font-family:var(--f-titre);font-weight:700;color:var(--encre2);background:none}
+.opt.bien{background:color-mix(in srgb,var(--vert) 12%,var(--fond));border-color:var(--vert)}
+.opt.bien .lettre{background:var(--vert);border-color:var(--vert);color:var(--fond)}
+/* faux : barré au stylo rouge */
+.opt.faux{background:color-mix(in srgb,var(--stylo) 8%,var(--fond));border-color:var(--stylo)}
+.opt.faux .lettre{background:none;border-color:var(--stylo);color:var(--stylo);position:relative}
+.opt.faux .lettre::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:2px;background:var(--stylo);transform:rotate(-38deg);border-radius:2px}
+
+/* pied de séance : une bande de papier ; vert ou rouge selon la correction */
+.pied{background:var(--fond);border-top:1px solid var(--filet2);box-shadow:0 -10px 22px -18px color-mix(in srgb,var(--encre) 40%,transparent)}
+.pied.ok{background:color-mix(in srgb,var(--vert) 11%,var(--fond));border-top-color:var(--vert)}
+.pied.ko{background:color-mix(in srgb,var(--stylo) 9%,var(--fond));border-top-color:var(--stylo)}
+.r-tete b{font-family:var(--main-ecrite);font-size:1.25rem}
+
+/* trous, tuiles, points clés, ordre, relier */
+.cit{border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 5%,var(--fond));border-radius:0 6px 6px 0;font-style:normal}
+.trou{border-bottom:2px dotted var(--acc);border-radius:0;background:transparent;color:var(--acc-fonce)}
+.trou.plein{background:var(--fluo-doux)}
+.trou.juste{border-bottom-style:solid}
+.tuile{border:1px solid var(--filet2);border-radius:5px;box-shadow:var(--ombre-p);font-weight:700}
+.tuile:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.pts li{margin:6px 0}
+.pts li::marker{color:var(--acc)}
+.pts.coche label{border:1px solid var(--filet2);border-radius:5px;background:var(--fond)}
+.pts.coche label:has(input:checked){border-color:var(--vert);background:color-mix(in srgb,var(--vert) 9%,var(--fond))}
+.ordre-el{border:1px solid var(--filet2);border-radius:6px;box-shadow:none;font-weight:600}
+.ordre-el .rang{border:1.5px dashed var(--encre2);font-family:var(--f-titre)}
+.ordre-el.choisi .rang{background:var(--acc);border:1.5px solid var(--acc);color:var(--sur-acc)}
+.rel{border:1px solid var(--filet2);border-radius:5px;box-shadow:none;font-weight:600;background:var(--fond)}
+.rel.g{font-family:var(--f-titre)}
+.rel.d{color:var(--acc-fonce)}
+.rel.sel{background:var(--fluo-doux);border-color:var(--acc)}
+.rel.paire{box-shadow:none}
+.rel.non{border-color:var(--stylo)}
+
+/* réponse tapée : on écrit sur la ligne, à l'encre bleue */
+.saisie{border:0;border-bottom:2px solid var(--acc);border-radius:4px 4px 0 0;box-shadow:none;color:var(--acc-fonce);font-weight:600;
+  background:color-mix(in srgb,var(--acc) 5%,var(--fond))}
+.saisie.juste{border-bottom-color:var(--vert);background:color-mix(in srgb,var(--vert) 11%,var(--fond))}
+.saisie.presque{border-bottom-color:var(--vert);border-bottom-style:dashed}
+.saisie.faux{border-bottom-color:var(--stylo);background:color-mix(in srgb,var(--stylo) 7%,var(--fond));text-decoration-color:var(--stylo)}
+
+/* ---------- bilan, niveau ---------- */
+.bilan h1{font-family:var(--f-titre);display:inline-block;padding:0 .3em;
+  background:linear-gradient(100deg,transparent .1em,var(--fluo-doux) .3em,var(--fluo-doux) calc(100% - .2em),transparent) 0 64%/100% 46% no-repeat}
+.gain{border:1px solid var(--filet);border-radius:3px;box-shadow:var(--ombre-p)}
+.gain>span{font-family:var(--f-texte);letter-spacing:.06em}
+.g1>span{background:#8A6700}.g2>span{background:var(--vert)}.g3>span{background:var(--stylo);color:var(--fond)}
+.gain b{font-family:var(--f-titre);color:var(--encre)}
+.nu-carte{border:1px solid var(--filet);border-top:4px solid color-mix(in srgb,var(--stylo) 72%,transparent);border-radius:4px;box-shadow:var(--ombre-p)}
+.nu-n{font-family:var(--f-titre);color:var(--acc)}
+.nu-n::after{content:"∎";font-size:.35em;margin-left:.15em;vertical-align:.2em;color:var(--encre2)}
+.xp-vol{color:var(--acc);font-family:var(--main-ecrite);text-shadow:0 1px 0 var(--fond)}
+.confettis i:nth-child(3n){border-radius:50%}
+.confettis i:nth-child(3n+1){width:12px;height:3px}
+
+/* ---------- Radian, le rapporteur ---------- */
+.m-ombre{fill:color-mix(in srgb,var(--encre) 15%,transparent)}
+.m-disque{fill:color-mix(in srgb,var(--acc) 14%,var(--fond));stroke:var(--acc-fonce);stroke-width:2.4;stroke-linejoin:round}
+.m-fenetre{fill:none;stroke:color-mix(in srgb,var(--acc) 45%,transparent);stroke-width:1.2}
+.m-grad{fill:none;stroke:var(--acc);stroke-width:1.5;stroke-linecap:round}
+.m-grad-l{stroke-width:2.1}
+.m-regle{fill:color-mix(in srgb,var(--acc) 26%,var(--fond));stroke:var(--acc-fonce);stroke-width:2.4}
+.m-mm{stroke:var(--acc-fonce);stroke-width:1.3;fill:none}
+.m-centre{stroke:var(--stylo);stroke-width:1.6;fill:none;stroke-linecap:round}
+.m-sclere{fill:var(--fond);stroke:var(--acc-fonce);stroke-width:1.6}
+.m-pupille{fill:var(--acc-fonce)}
+.m-reflet{fill:var(--fond)}
+.m-joue{fill:var(--stylo);opacity:.28}
+.m-jambe,.m-bras{fill:none;stroke:var(--acc-fonce);stroke-width:3.4;stroke-linecap:round}
+.m-pied{fill:var(--acc-fonce)}
+.m-stylo-corps{fill:var(--stylo);stroke:var(--acc-fonce);stroke-width:1.2;stroke-linejoin:round}
+.m-stylo-pointe{fill:var(--acc-fonce)}
+.m-stylo-bague{stroke:var(--fond);stroke-width:1.6}
+.m-cqfd{fill:var(--acc-fonce)}
+.b-bouche{stroke:var(--acc-fonce);stroke-width:2.4}
+.b-ouverte{fill:var(--stylo);stroke:var(--acc-fonce);stroke-width:2}
+.b-yeux-joie,.b-yeux-dort{stroke:var(--acc-fonce);stroke-width:2.6}
+.b-zzz text{font-family:var(--f-titre);font-style:italic;fill:var(--acc)}
+/* à la fête, le bras droit se lève (celui qui tient le stylo) */
+.bristol.fete .m-bras-d,.tete .bristol .m-bras-d{display:none}
+
+/* ---------- mouvement ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .b-yeux{transform-origin:60px 75px}
+  .flotte svg{animation:balance 3.6s ease-in-out infinite;transform-origin:60px 110px}
+  @keyframes balance{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+  /* le stylo rouge coche dans le vide à la fête */
+  .bristol.fete .m-stylo,.tete .bristol .m-stylo{animation:coche 1.6s ease-in-out infinite;transform-origin:113px 74px;transform-box:view-box}
+  @keyframes coche{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-9deg)}82%{transform:rotate(5deg)}}
+  /* le surligneur passe sur les titres */
+  .sec,.bilan h1{animation:surligne .7s .15s cubic-bezier(.3,.7,.3,1) both}
+  @keyframes surligne{from{background-size:0 48%}}
+  /* la prochaine leçon : le cercle surligné respire */
+  .noeud.prochain{animation:respire 2s ease-in-out infinite}
+  @keyframes respire{50%{box-shadow:0 0 0 7px var(--fluo-doux)}}
+  /* la fiche se pose sur la page */
+  .carte{animation:pose .32s cubic-bezier(.2,.8,.3,1) both}
+  @keyframes pose{from{opacity:0;transform:translateY(10px) rotate(-.6deg)}}
+  .opt.faux .lettre::after{animation:barre .25s ease-out both;transform-origin:left center}
+  @keyframes barre{from{clip-path:inset(0 100% 0 0)}}
+  .prog i,.jauge i{transition-duration:.8s}
+}
