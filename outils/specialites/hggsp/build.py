@@ -123,3 +123,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # « Par cœur » et le compte : blocs posés dans la page par leurs propres outils (voir ../reposer.py)
+    import os as _os, sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+    import reposer
+    reposer.reposer("hggsp")

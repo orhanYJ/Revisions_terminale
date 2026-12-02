@@ -278,3 +278,20 @@
   @keyframes sem-pousse{from{transform:scaleY(0);transform-origin:bottom}}
   .ap-detail li:nth-child(2){animation-delay:.08s}.ap-detail li:nth-child(3){animation-delay:.16s}.ap-detail li:nth-child(n+4){animation-delay:.24s}
 }
+
+/* ---------- Mon parcours ---------- */
+.parcours{display:flex;flex-direction:column;gap:14px}
+.parcours.premiere{background:var(--fond);border:1px solid var(--ligne);border-radius:24px;padding:16px;box-shadow:var(--ombre);margin-bottom:14px}
+.parcours .pc-t{font-family:var(--f-titre);font-size:1.15rem}
+.parcours p{margin:-6px 0 0;color:var(--encre2);font-weight:600;font-size:.88rem}
+.pc-specs{display:flex;flex-wrap:wrap;gap:8px}
+.pc-spe{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;border-radius:999px;border:1px solid var(--ligne);background:var(--fond2);color:var(--encre);font:inherit;font-weight:700;font-size:.88rem;cursor:pointer}
+.pc-spe .medaille{width:30px;height:30px}
+.pc-spe.on{border-color:color-mix(in srgb,var(--m) 70%,var(--ligne));background:color-mix(in srgb,var(--m) 14%,var(--fond));box-shadow:0 0 0 2px color-mix(in srgb,var(--m) 40%,transparent)}
+.pc-sections{display:flex;flex-direction:column;gap:6px}
+.pc-sec{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:9px 12px;border-radius:14px;border:1px solid var(--ligne);background:var(--fond2);color:var(--encre);font:inherit;cursor:pointer}
+.pc-sec small{color:var(--encre2);font-weight:600;font-size:.76rem}
+.pc-sec.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--fond));box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
+.p-parcours>summary{cursor:pointer;display:flex;flex-direction:column;gap:2px;list-style:none}
+.p-parcours>summary::-webkit-details-marker{display:none}
+.p-parcours[open]>summary{margin-bottom:10px}

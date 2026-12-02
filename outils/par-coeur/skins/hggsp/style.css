@@ -1,0 +1,275 @@
+/* Par cœur — identité « salle de crise » de la HGGSP (site « Ligne rouge »).
+   Le calque est une table de salle de crise : papier kraft quadrillé, barre noire filetée de rouge sous laquelle
+   défile le bandeau CONFIDENTIEL, polices du site (titres étroits en capitales, texte sans empattement, télétype
+   pour les étiquettes, Charter pour le contenu des fiches). Les cartes sont des fiches de renseignement (onglet kraft,
+   bord supérieur à l'encre, cote au télétype), le contexte un tampon rouge penché, les trous des citations et le
+   détail se « décaviardent », le parcours est un fil rouge tendu entre des punaises, la progression une bande
+   de télex, l'ordre chronologique une frise sur fil rouge. Aucune ombre pleine, aucun contour épais.
+   Mascotte : Dring, le téléphone rouge (la ligne directe des crises). */
+
+:host{color-scheme:inherit;
+  --noir:light-dark(#1C1C1E,#05080B);--bord-noir:light-dark(#1C1C1E,#3C5263);--sur-noir:#F4EEE0;--kraft-c:var(--kraft,#D6C29A);--kraft-t:var(--kraft-f,#B99A63);
+  --filet:var(--ligne,#CDBB95);--filet2:var(--ligne2,#E1D4B6);--rouge-p:var(--rouge-pale,#F3DAD4);--acier-c:var(--acier,#2D5675);
+  --tele:var(--mono,ui-monospace,monospace);--lettre:var(--serif,Georgia,serif);
+  --ombre-f:0 1px 2px rgba(60,40,10,.12),0 8px 20px -10px rgba(60,40,10,.35)}
+
+/* le calque : table de travail, kraft et quadrillage de carte d'état-major */
+.voile{background-color:light-dark(#E9E0CB,#0A0F13);color:var(--encre);font-size:16px;
+  background-image:linear-gradient(light-dark(rgba(120,96,52,.07),rgba(121,168,207,.06)) 1px,transparent 1px),
+    linear-gradient(90deg,light-dark(rgba(120,96,52,.07),rgba(121,168,207,.06)) 1px,transparent 1px);
+  background-size:28px 28px}
+:focus-visible{outline:2px solid var(--acc-fonce);outline-offset:2px}
+small{font-size:.82em}
+
+/* barre du haut : la barre noire du site, filet rouge, bandeau CONFIDENTIEL dessous */
+.barre{position:relative;z-index:3;background:var(--noir);color:var(--sur-noir);border-bottom:0;gap:10px;box-shadow:0 2px 0 var(--acc-fonce)}
+.barre::after{content:"CONFIDENTIEL ◆ PAR CŒUR ◆ DIFFUSION RESTREINTE ◆ CONFIDENTIEL ◆ PAR CŒUR ◆ DIFFUSION RESTREINTE ◆ CONFIDENTIEL ◆ PAR CŒUR ◆ DIFFUSION RESTREINTE ◆";
+  position:absolute;left:0;right:0;top:calc(100% + 2px);height:17px;overflow:hidden;white-space:nowrap;pointer-events:none;
+  background:repeating-linear-gradient(-45deg,light-dark(#B3241B,#5A1712) 0 8px,light-dark(#8E1B14,#3A1A17) 8px 16px);
+  color:#FFF3EC;font:800 9.5px/17px var(--tele);letter-spacing:.24em;text-indent:12px}
+.ecran{padding-top:38px}
+.rond{width:38px;height:38px;border:1px solid rgba(255,255,255,.28);border-radius:8px;background:rgba(255,255,255,.06);color:var(--sur-noir);box-shadow:none}
+.rond:active{transform:scale(.94);box-shadow:none}
+.rond svg{width:18px;height:18px}
+.b-titre b{font-family:var(--f-titre);font-size:1.22rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-stretch:condensed;line-height:1}
+.b-titre span{color:#C9BFAE;font:500 .66rem/1.3 var(--tele);letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+.pastille{border:1px solid rgba(255,255,255,.26);border-radius:3px;background:rgba(255,255,255,.06);color:var(--sur-noir);
+  font:700 .76rem/1 var(--tele);letter-spacing:.04em;padding:5px 8px}
+.pastille svg{color:#FF6A57}
+.pastille.niv{background:light-dark(#B3241B,#FF5B49);color:light-dark(#FFF8F0,#14090A);border-color:transparent}
+/* bande de télex (progression de la séance) */
+.prog{height:12px;border:1px solid rgba(255,255,255,.4);border-radius:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 6px,transparent 6px 9px)}
+.prog i{border-radius:0;background:repeating-linear-gradient(90deg,#FF6A57 0 6px,transparent 6px 9px),#8E1B14}
+.combo{color:#FF8273;font-family:var(--tele);font-size:.95rem}
+
+/* boutons : touches de console, télétype ; le principal est noir à filet rouge, comme la barre du site */
+.btn{border:1px solid var(--filet);border-radius:4px;background:var(--fond);color:var(--encre);font-family:var(--f-texte);font-weight:700;font-size:.98rem;
+  box-shadow:var(--ombre-f)}
+.btn:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.btn.acc{background:var(--noir);color:var(--sur-noir);border-color:var(--bord-noir);box-shadow:inset 0 -3px 0 light-dark(#B3241B,#FF5B49),var(--ombre-f)}
+.btn.acc:active:not(:disabled){box-shadow:inset 0 -2px 0 light-dark(#B3241B,#FF5B49)}
+.btn.ok{background:var(--vert);color:light-dark(#FFFFFF,#0A0F13);border-color:var(--vert);box-shadow:var(--ombre-f)}
+.btn.ko{background:var(--fond);color:var(--rouge);border-color:var(--rouge)}
+.btn.petit{min-height:40px;box-shadow:none;font-size:.86rem}
+.btn.grand{min-height:62px;padding:10px 14px;gap:12px}
+.btn.grand svg{width:22px;height:22px;padding:7px;box-sizing:content-box;border-radius:3px;border:1.5px solid currentColor;transform:rotate(-4deg)}
+.btn.grand.acc svg{color:#FF6A57}
+.btn.grand small{font-family:var(--tele);font-weight:500;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+
+/* accueil : la mascotte et son télex */
+.tete{align-items:center;margin-bottom:20px}
+.bulle{border:1px solid var(--filet);border-radius:2px;background:var(--fond);box-shadow:var(--ombre-f);font-family:var(--tele);font-weight:500;font-size:.84rem;line-height:1.55;
+  margin:6px 4px 6px 10px;padding:12px 14px 12px 16px;
+  background-image:linear-gradient(90deg,transparent 7px,var(--filet2) 7px 8px,transparent 8px);background-size:100% 100%}
+.bulle::before{left:-8px;bottom:22px;width:13px;height:13px;border-left:1px solid var(--filet);border-bottom:1px solid var(--filet);background:var(--fond)}
+.ailleurs b{font:700 .7rem var(--tele);letter-spacing:.16em;text-transform:uppercase;color:var(--encre2)}
+.ailleurs a{border:1px solid var(--filet);border-radius:3px;font-weight:700;background:var(--fond)}
+.stats{gap:8px;margin-top:20px}
+.stats div{border:1px solid var(--filet);border-top:3px solid var(--bord-noir);border-radius:2px 2px 6px 6px;background:var(--fond);box-shadow:var(--ombre-f);padding:10px 4px 8px}
+.stats b{font-family:var(--tele);font-size:1.45rem;font-weight:700;color:var(--encre);letter-spacing:-.02em}
+.stats span{font:600 .62rem var(--tele);letter-spacing:.12em;text-transform:uppercase;color:var(--encre2)}
+.sec{display:flex;align-items:center;gap:10px;font-family:var(--f-titre);font-weight:800;font-size:1.3rem;letter-spacing:.06em;text-transform:uppercase;font-stretch:condensed}
+.sec::before{content:"◆";flex:none;font:700 .8rem var(--tele);color:var(--acc-fonce)}
+.sec::after{content:"";flex:1;height:2px;background:var(--acc-fonce);opacity:.85}
+
+/* parcours : chemises de dossier, fil rouge tendu entre des punaises */
+.unite{position:relative;border:1px solid var(--filet);border-top:4px solid var(--bord-noir);border-radius:2px 2px 10px 10px;background:var(--fond);box-shadow:var(--ombre-f);overflow:visible;margin-bottom:14px}
+.u-tete{position:relative;padding:13px 14px}
+.u-t b{font-family:var(--f-titre);font-size:1.08rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;font-stretch:condensed;line-height:1.2}
+.u-t small{font:500 .7rem/1.5 var(--tele);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.u-jauge{width:56px;height:8px;border:1px solid var(--encre);border-radius:0;background:var(--fond2)}
+.u-jauge i{background:color-mix(in srgb,var(--acc-fonce) 35%,var(--fond))}
+.u-jauge i.a{background:var(--acc-fonce)}
+.chev{color:var(--acc-fonce)}
+.noeuds{position:relative;padding:4px 16px 18px}
+.noeuds::before{content:"";position:absolute;left:44px;top:18px;bottom:34px;width:2px;background:var(--acc-fonce);opacity:.8;border-radius:1px}
+.noeuds li{transform:none;margin:8px 0;gap:14px}
+.noeud{position:relative;width:56px;height:56px;border:1px solid var(--filet);border-radius:50%;background:var(--fond);color:var(--encre);
+  box-shadow:inset 0 0 0 4px var(--fond),inset 0 0 0 5px var(--filet2),0 6px 12px -8px rgba(0,0,0,.6);font-family:var(--tele);font-size:1.1rem;font-weight:700}
+.noeud::after{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#FF9A8C,light-dark(#B3241B,#FF5B49) 60%,#5A1712);box-shadow:0 2px 2px rgba(0,0,0,.35)}
+.noeud:active{transform:scale(.95)}
+.noeud svg{width:22px;height:22px}
+.noeud.fait{background:color-mix(in srgb,var(--vert) 14%,var(--fond));color:var(--vert);box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--vert) 14%,var(--fond)),inset 0 0 0 5px var(--vert)}
+.noeud.acq{background:var(--noir);color:#F2C14E;border-color:var(--noir);box-shadow:inset 0 0 0 4px var(--noir),inset 0 0 0 5px #F2C14E}
+.noeud.prochain{background:light-dark(#B3241B,#FF5B49);color:light-dark(#FFF8F0,#14090A);border-color:transparent;box-shadow:0 0 0 4px color-mix(in srgb,var(--acc-fonce) 22%,transparent)}
+.n-t{font-weight:700;font-size:.88rem}
+.n-t small{font:500 .7rem/1.45 var(--tele);letter-spacing:.04em}
+
+/* profil */
+.profil{border:1px solid var(--filet);border-top:4px solid var(--bord-noir);border-radius:2px 2px 10px 10px;background:var(--fond);box-shadow:var(--ombre-f)}
+.p-niv b{font-family:var(--f-titre);font-size:1.15rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.p-niv small{font-family:var(--tele);font-size:.72rem}
+.jauge{height:10px;border:1px solid var(--encre);border-radius:0;background:repeating-linear-gradient(90deg,var(--fond2) 0 6px,var(--fond) 6px 9px)}
+.jauge i{background:light-dark(#B3241B,#FF5B49)}
+.ligne{font-weight:600}
+.ligne input{accent-color:var(--acc-fonce)}
+details summary{font-weight:700;color:var(--encre)}
+.compte-pq{border-top:1px dashed var(--filet)}
+.cpt-avatar{border:1px solid var(--bord-noir);background:var(--noir);color:#FF6A57;border-radius:4px}
+.cpt-champ input{border:1px solid var(--filet);border-radius:3px;font-family:var(--tele)}
+.cpt-btn{border:1px solid var(--filet);border-radius:4px;box-shadow:var(--ombre-f)}
+.cpt-btn:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.cpt-lien{color:var(--acier-c)}
+
+/* séance : la carte est une fiche de renseignement, onglet kraft et cote au télétype */
+.etape{display:flex;align-items:center;gap:8px;font:700 .68rem var(--tele);letter-spacing:.2em;color:var(--encre2)}
+.etape::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--acc-fonce)}
+.etape::after{content:"";flex:1;border-top:1px dashed var(--filet)}
+.carte{position:relative;margin-top:22px;border:1px solid var(--filet);border-top:4px solid var(--bord-noir);border-radius:2px 8px 8px 8px;padding:16px 16px 18px;
+  background:var(--fond);box-shadow:var(--ombre-f)}
+.carte::before{content:"FICHE";position:absolute;left:-1px;top:-24px;height:20px;padding:5px 12px 0;background:var(--kraft-c);border:1px solid var(--filet);border-bottom:0;border-radius:6px 6px 0 0;
+  font:800 9.5px/1 var(--tele);letter-spacing:.22em;color:light-dark(#1C1C1E,#C2A878)}
+.ctx{display:inline-block;margin:2px 0 12px;padding:4px 7px 3px;border:2px solid var(--acc-fonce);outline:1px solid var(--acc-fonce);outline-offset:2px;border-radius:2px;
+  color:var(--acc-fonce);font:800 .64rem/1.2 var(--tele);letter-spacing:.14em;transform:rotate(-2.5deg);transform-origin:0 50%;opacity:.92;max-width:calc(100% - 12px)}
+.q{font-family:var(--f-titre);font-size:1.38rem;line-height:1.22;font-weight:800;letter-spacing:.01em;font-stretch:condensed;color:var(--encre)}
+.q small.pq-ev,.r small.pq-ev,.o-r small.pq-ev{display:block;margin-top:6px;font:500 .95rem/1.45 var(--lettre);letter-spacing:0;font-stretch:normal;color:var(--encre2)}
+.flash.inv .q{font-family:var(--lettre);font-size:1.04rem;line-height:1.5;font-weight:500;font-stretch:normal}
+.qq{font:600 .74rem/1.4 var(--tele);letter-spacing:.1em;text-transform:uppercase;color:var(--encre2)}
+.r{font-family:var(--lettre);font-size:1.02rem;line-height:1.55}
+.flash .r,.decouvre .r{margin-top:14px;padding-top:12px;border-top:1px dashed var(--filet)}
+.x{font-family:var(--lettre);color:var(--encre2);font-size:.92rem}
+.x p{margin:6px 0 0}
+.x ul,.r ul{margin:6px 0 0;padding-left:1.1em}
+.x-pli summary,.fr-pli summary{font:700 .7rem var(--tele);letter-spacing:.12em;text-transform:uppercase;color:var(--encre2)}
+.astuce{font:500 .76rem/1.5 var(--tele);letter-spacing:.04em}
+
+/* QCM : lignes d'un rapport, lettres en cote */
+.opt{border:1px solid var(--filet);border-radius:3px;background:var(--fond);box-shadow:var(--ombre-f);min-height:54px;font-family:var(--lettre);font-size:.96rem;line-height:1.42;align-items:flex-start}
+.opt:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.opt .lettre{width:28px;height:28px;margin-top:1px;border:1px solid var(--encre);border-radius:2px;background:var(--noir);color:var(--sur-noir);font:700 .8rem var(--tele)}
+.opt.bien{background:color-mix(in srgb,var(--vert) 12%,var(--fond));border-color:var(--vert)}
+.opt.faux{background:color-mix(in srgb,var(--rouge) 9%,var(--fond));border-color:var(--rouge)}
+
+/* pied de séance : bande de télex */
+.pied{background:var(--fond);border-top:2px solid var(--bord-noir);box-shadow:0 -10px 24px -16px rgba(0,0,0,.5)}
+.pied.ok{background:color-mix(in srgb,var(--vert) 11%,var(--fond));border-top-color:var(--vert)}
+.pied.ko{background:color-mix(in srgb,var(--rouge) 8%,var(--fond));border-top-color:var(--rouge)}
+.r-tete b{font-family:var(--f-titre);font-size:1.25rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+
+/* dates, chiffres, noms : au télétype, en grand */
+.pq-date,.pq-chiffre{font-family:var(--tele);font-weight:700;font-size:1.4rem;line-height:1.15;letter-spacing:-.01em;color:var(--encre)}
+.pq-date{box-shadow:inset 0 -.32em 0 color-mix(in srgb,var(--acc-fonce) 22%,transparent)}
+.pq-chiffre{color:var(--acc-fonce)}
+.pq-nom{font-family:var(--f-titre);font-weight:800;font-size:1.3rem;text-transform:uppercase;letter-spacing:.04em;font-stretch:condensed}
+.o-r .pq-date,.o-r .pq-chiffre,.o-r .pq-nom{font-size:1.08rem}
+.q .pq-date,.q .pq-chiffre{font-size:1em}
+
+/* citation, trous caviardés, tuiles */
+.cit{border-left:3px solid var(--acc-fonce);border-radius:0;background:color-mix(in srgb,var(--acc-fonce) 5%,var(--fond));font-family:var(--lettre)}
+.trou{border:0;border-radius:1px;background:var(--noir);color:var(--sur-noir);min-width:4.5em}
+.trou.plein{background:color-mix(in srgb,var(--acc-fonce) 20%,var(--fond));color:var(--encre);border-bottom:2px solid var(--acc-fonce)}
+.trou.juste{background:color-mix(in srgb,var(--vert) 16%,var(--fond));color:var(--encre);border-bottom:2px solid var(--vert)}
+.trou.faux{background:color-mix(in srgb,var(--rouge) 14%,var(--fond));color:var(--encre);border-bottom:2px solid var(--rouge)}
+.tuile{border:1px solid var(--filet);border-radius:2px;background:var(--fond);box-shadow:var(--ombre-f);font:700 .9rem var(--tele)}
+.tuile:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+
+/* points clés : puces en losange rouge, cases à cocher comme sur un rapport */
+.pts{list-style:none;padding-left:0;font-family:var(--lettre)}
+.pts li{position:relative;padding-left:20px}
+.pts li::before{content:"◆";position:absolute;left:2px;top:.05em;font:700 .72rem/1.6 var(--tele);color:var(--acc-fonce)}
+.pts.coche li{padding-left:0}
+.pts.coche li::before{display:none}
+.pts.coche label{border:1px solid var(--filet);border-radius:2px;background:var(--fond);font-size:.95rem;line-height:1.45}
+.pts.coche input{accent-color:var(--vert)}
+
+/* remettre dans l'ordre : une frise sur fil rouge */
+.opts.ordre{position:relative;padding-left:4px}
+.opts.ordre::before{content:"";position:absolute;left:29px;top:18px;bottom:18px;width:2px;background:var(--acc-fonce);opacity:.8}
+.ordre-el{position:relative;border:1px solid var(--filet);border-radius:3px;background:var(--fond);box-shadow:var(--ombre-f);font-weight:700;min-height:52px}
+.ordre-el .rang{border:1px solid var(--encre);border-style:solid;border-radius:50%;background:var(--fond);font:700 .9rem var(--tele)}
+.ordre-el.choisi .rang{background:light-dark(#B3241B,#FF5B49);color:light-dark(#FFF8F0,#14090A);border-color:transparent}
+.ordre-corr{list-style:none;padding-left:0;border-left:2px solid var(--acc-fonce);margin-left:4px}
+.ordre-corr li{padding-left:10px}
+.ordre-corr b{font-family:var(--tele);font-size:.95rem}
+
+/* relier : deux colonnes de fiches, les paires reliées comme par un fil */
+.rel{border:1px solid var(--filet);border-radius:3px;background:var(--fond);box-shadow:var(--ombre-f);font-weight:700}
+.rel.sel{border-color:var(--encre);background:color-mix(in srgb,var(--encre) 8%,var(--fond));box-shadow:inset 0 0 0 1px var(--encre)}
+.rel.paire{box-shadow:none}
+
+/* bilan, gains, niveau supérieur : le dossier tamponné */
+.bilan h1{display:inline-block;font-family:var(--f-titre);font-size:1.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-stretch:condensed;
+  color:var(--acc-fonce);border:3px solid currentColor;outline:1px solid currentColor;outline-offset:3px;padding:4px 12px 2px;transform:rotate(-3deg);margin:14px 0 10px}
+.gains{gap:8px}
+.gain{border:1px solid var(--filet);border-radius:2px;box-shadow:var(--ombre-f)}
+.gain>span{font:700 .6rem var(--tele);letter-spacing:.12em}
+.gain b{font-family:var(--tele);font-size:1.3rem}
+.g1>span{background:#7A5A12}.g1 b svg{color:#B8860B}
+.g2>span{background:var(--vert);color:light-dark(#FFFFFF,#0A0F13)}
+.g3>span{background:#8E1B14}.g3 b svg{color:light-dark(#B3241B,#FF5B49)}
+.niv-l span{font-family:var(--tele);font-size:.8rem}
+.niveau-up{background:rgba(5,8,11,.66)}
+.nu-carte{border:1px solid var(--filet);border-top:5px solid var(--bord-noir);border-radius:2px 2px 10px 10px;background:var(--fond);box-shadow:0 24px 40px -20px rgba(0,0,0,.6)}
+.nu-n{font-family:var(--tele);font-weight:700;color:var(--acc-fonce)}
+.nu-t{font-family:var(--f-titre);font-size:1.15rem;text-transform:uppercase;letter-spacing:.06em}
+.xp-vol{color:light-dark(#8E1B14,#FF8273);font-family:var(--tele);font-size:1.05rem;text-shadow:0 1px 0 var(--fond)}
+
+/* réponse tapée : une ligne de télex */
+.saisie{min-height:50px;border:1px solid var(--filet);border-bottom:3px solid var(--bord-noir);border-radius:2px;background:var(--fond);box-shadow:none;
+  font-family:var(--tele);font-size:1.12rem;font-weight:700;color:var(--encre);padding:8px 14px;letter-spacing:.02em}
+.saisie::placeholder{font-family:var(--f-texte);font-size:.92rem;font-weight:500;letter-spacing:0}
+.saisie:focus{outline:0;border-bottom-color:var(--acc-fonce);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc-fonce) 18%,transparent)}
+.saisie.juste{border-color:var(--vert);background:color-mix(in srgb,var(--vert) 12%,var(--fond))}
+.saisie.presque{border-color:var(--vert);border-style:dashed;background:color-mix(in srgb,var(--vert) 7%,var(--fond))}
+.saisie.faux{border-color:var(--rouge);background:color-mix(in srgb,var(--rouge) 9%,var(--fond))}
+
+/* Dring, le téléphone rouge */
+.m-ombre{fill:color-mix(in srgb,var(--encre) 18%,transparent)}
+.m-base{fill:light-dark(#C62D22,#E8483A);stroke:var(--encre);stroke-width:2.2;stroke-linejoin:round}
+.m-lustre{fill:none;stroke:#FFFFFF;stroke-opacity:.38;stroke-width:3;stroke-linecap:round}
+.m-plaque{fill:color-mix(in srgb,#C62D22 78%,#000);opacity:.35}
+.m-combine{fill:light-dark(#A61F17,#C9362B);stroke:var(--encre);stroke-width:2.2;stroke-linejoin:round}
+.m-fourche{fill:none;stroke:var(--encre);stroke-width:3;stroke-linecap:round}
+.m-pied{fill:var(--encre)}
+.m-cordon{fill:none;stroke:light-dark(#B3241B,#FF5B49);stroke-width:2.6;stroke-linecap:round}
+.m-cadran{fill:light-dark(#F8F3E6,#E7E1D3);stroke:var(--encre);stroke-width:2}
+.m-trou{fill:light-dark(#1C1C1E,#1C1C1E);opacity:.78}
+.m-centre{fill:light-dark(#B3241B,#B3241B);stroke:#1C1C1E;stroke-width:1}
+.m-blanc{fill:#FFFDF7;stroke:#1C1C1E;stroke-width:1.8}
+.m-pup{fill:#1C1C1E}
+.m-reflet{fill:#fff}
+.m-joue{fill:#FF9A8C;opacity:.55}
+.m-bouche{fill:none;stroke:#2A0D0A;stroke-width:2.4;stroke-linecap:round}
+.bristol .b-yeux-joie,.bristol .b-yeux-dort{stroke:#1C1C1E;stroke-width:2.6}
+.bristol .b-ouverte{fill:#4A0E0A;stroke:#2A0D0A;stroke-width:2}
+.b-yeux{transform-origin:60px 69px}
+.m-sonne{fill:none;stroke:light-dark(#B3241B,#FF5B49);stroke-width:2.6;stroke-linecap:round}
+.b-fete{display:none}
+.bristol.fete .b-fete,.tete .bristol .b-fete,.nu-carte .bristol .b-fete{display:inline}
+.b-zzz text{font:700 14px var(--tele);fill:var(--encre2)}
+
+/* mouvement */
+@media (prefers-reduced-motion:no-preference){
+  .voile.entre{animation:dossier .4s cubic-bezier(.2,.8,.2,1)}
+  @keyframes dossier{from{opacity:0;transform:translateY(18px)}}
+  .barre::after{animation:defile 26s linear infinite}
+  @keyframes defile{from{text-indent:12px}to{text-indent:-560px}}
+  .flotte svg{animation:veille 3.6s ease-in-out infinite}
+  @keyframes veille{50%{transform:translateY(-4px)}}
+  .tete .m-combine,.fete .m-combine{animation:dring 1.8s ease-in-out infinite;transform-origin:60px 40px}
+  @keyframes dring{0%,62%,100%{transform:none}66%,74%,82%{transform:translateY(-2px) rotate(-4deg)}70%,78%,86%{transform:translateY(-2px) rotate(4deg)}}
+  .tete .m-sonne,.fete .m-sonne{animation:sonne 1.8s ease-out infinite}
+  @keyframes sonne{0%,60%{opacity:0}70%,86%{opacity:1}100%{opacity:0}}
+  .noeud.prochain{animation:radar 2.2s ease-out infinite}
+  @keyframes radar{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc-fonce) 45%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+  .ctx{animation:tampon .42s cubic-bezier(.3,1.6,.5,1) both}
+  @keyframes tampon{from{opacity:0;transform:rotate(-2.5deg) scale(1.6)}}
+  .bilan h1{animation:tampon2 .5s .15s cubic-bezier(.3,1.6,.5,1) both}
+  @keyframes tampon2{from{opacity:0;transform:rotate(-3deg) scale(1.7)}}
+  /* le détail et la réponse se décaviardent : la barre noire glisse (l'élément est visible sans le mouvement) */
+  .flash .r,.decouvre .r,.retour .r{position:relative}
+  .flash .r::after,.retour .r::after{content:"";position:absolute;inset:10px 0 0;background:var(--noir);transform-origin:100% 50%;transform:scaleX(0);
+    animation:decaviarde .5s cubic-bezier(.6,0,.2,1) both;pointer-events:none}
+  .retour .r::after{inset:0}
+  @keyframes decaviarde{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+  .flash.tourne{animation:feuillet .4s ease-out}
+  @keyframes feuillet{0%{transform:none}45%{transform:translateX(-8px) rotate(-1.2deg);opacity:.6}100%{transform:none}}
+  .carte,.opts .opt,.retour,.ordre-el{animation:monte .3s both}
+  .ordre-el:nth-child(2){animation-delay:.05s}.ordre-el:nth-child(3){animation-delay:.1s}.ordre-el:nth-child(4){animation-delay:.15s}.ordre-el:nth-child(5){animation-delay:.2s}
+  .sec::after{transform-origin:0 50%;animation:trace .7s ease-out both}
+  @keyframes trace{from{transform:scaleX(0)}}
+  .ouverte .noeuds::before{transform-origin:50% 0;animation:fil .6s ease-out both}
+  @keyframes fil{from{transform:scaleY(0)}}
+  .nu-carte{animation:entre .45s cubic-bezier(.3,1.5,.5,1)}
+}

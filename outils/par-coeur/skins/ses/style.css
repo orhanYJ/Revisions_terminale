@@ -1,0 +1,205 @@
+/* Par cœur — identité « magazine » des SES (Faits & Courbes).
+   Reprise de la maquette du site : papier crème, encre bleu nuit, canard, corail, moutarde ; titres en
+   capitales étroites (var(--titre)), chapô et citations en serif italique (var(--serif)).
+   Le calque est un numéro du magazine : barre-titre comme un bandeau de une (double filet), boutons comme
+   des rubriques, cartes comme des articles (filet épais en tête, surtitre en corail), bulle de la mascotte
+   en citation exergue, statistiques en bandeau « En chiffres » à grands chiffres, parcours en sommaire
+   numéroté, bilan en couverture. Trame d'imprimerie (points) dans un coin du fond. Pas d'ombre pleine,
+   pas de contour épais : filets fins, aplats.
+   Mascotte : Ceteris, un diagramme en anneau. */
+
+:host{--pq-corail:var(--corail,#E5533F);--pq-corail-t:var(--corail-t,#B9381F);--pq-sur-corail:var(--sur-corail,#fff);
+  --pq-moutarde:var(--moutarde,#D99A1E);--pq-moutarde-t:var(--moutarde-t,#946408);--pq-canard-c:var(--canard-c,#DCEBEC);
+  --pq-ligne:color-mix(in srgb,var(--encre) 16%,transparent);--pq-filet:color-mix(in srgb,var(--encre) 70%,transparent);
+  --pq-serif:var(--serif,Charter,Georgia,serif);--pq-ombre:0 1px 2px rgba(20,35,43,.06),0 8px 20px -10px rgba(20,35,43,.22)}
+
+/* le calque : papier, trame de points en haut à droite */
+.voile{background-color:var(--fond2);color:var(--encre);
+  background-image:radial-gradient(120% 90% at 100% 0,transparent 0 18%,var(--fond2) 44%),
+    radial-gradient(color-mix(in srgb,var(--pq-corail) 32%,transparent) 1.1px,transparent 1.6px);
+  background-size:100% 100%,9px 9px;background-repeat:no-repeat,repeat}
+:focus-visible{outline:2px solid var(--pq-corail-t);outline-offset:2px}
+
+/* barre-titre : le bandeau de une */
+.barre{background:var(--fond2);border-bottom:0;gap:10px;box-shadow:inset 0 -1px 0 var(--encre),inset 0 -4px 0 var(--fond2),inset 0 -5px 0 var(--encre)}
+.rond{width:40px;height:40px;border:1px solid var(--pq-filet);background:var(--fond);box-shadow:none;color:var(--encre)}
+.rond:active{transform:scale(.94);box-shadow:none}
+.rond svg{width:18px;height:18px}
+.b-titre b{font-family:var(--f-titre);font-stretch:condensed;font-weight:800;font-size:1.3rem;letter-spacing:.01em;text-transform:uppercase;color:var(--acc);line-height:1}
+.b-titre span{font-family:var(--pq-serif);font-style:italic;font-size:.82rem;color:var(--encre2);margin-top:2px}
+.pastille{border:1px solid var(--pq-filet);border-radius:2px;background:var(--fond);font-family:var(--f-titre);font-stretch:condensed;font-weight:800;font-size:.86rem;letter-spacing:.03em;padding:3px 8px}
+.pastille svg{color:var(--pq-corail)}
+.pastille.niv{background:var(--encre);color:var(--fond2);border-color:var(--encre)}
+/* barre de progression : une règle graduée */
+.prog{height:8px;border:0;border-radius:0;background:
+  repeating-linear-gradient(90deg,var(--pq-filet) 0 1px,transparent 1px 10%),color-mix(in srgb,var(--encre) 8%,var(--fond));box-shadow:inset 0 -1px 0 var(--encre)}
+.prog i{border-radius:0;background:var(--pq-corail)}
+.combo{color:var(--pq-corail-t);font-family:var(--f-titre);font-stretch:condensed;font-size:1.1rem}
+
+/* boutons : des rubriques */
+.btn{border:1px solid var(--pq-filet);border-radius:3px;background:var(--fond);color:var(--encre);box-shadow:var(--pq-ombre);
+  font-family:var(--f-titre);font-stretch:condensed;font-weight:800;font-size:1.02rem;letter-spacing:.02em;text-transform:uppercase;transition:transform .1s,background .2s}
+.btn:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.btn.acc{background:var(--acc);color:var(--sur-acc);border-color:var(--acc)}
+.btn.ok{background:var(--vert);color:var(--fond);border-color:var(--vert)}
+.btn.ko{background:var(--fond);color:var(--rouge);border-color:var(--rouge)}
+.btn.petit{min-height:40px;font-size:.88rem;box-shadow:none}
+.btn.grand{min-height:64px;padding:10px 14px 10px 12px;border-left:5px solid var(--pq-corail);text-transform:none;letter-spacing:0;font-size:1.12rem}
+.btn.grand.acc{border-left-color:var(--pq-moutarde)}
+.btn.grand svg{width:24px;height:24px}
+.btn.grand small{font-family:var(--f-texte);font-stretch:normal;font-weight:500;letter-spacing:0;text-transform:none;font-size:.8rem}
+
+/* accueil : la mascotte et sa citation exergue */
+.tete{align-items:center;margin-bottom:22px}
+.bulle{border:0;border-top:3px solid var(--encre);border-bottom:1px solid var(--encre);border-radius:0;background:none;box-shadow:none;
+  font-family:var(--pq-serif);font-style:italic;font-weight:500;font-size:1.02rem;line-height:1.4;padding:12px 4px 12px 30px;margin:0 0 0 6px}
+.bulle::before{content:"«";left:0;top:4px;bottom:auto;width:auto;height:auto;background:none;border:0;transform:none;
+  font-family:var(--pq-serif);font-style:normal;font-weight:700;font-size:2.4rem;line-height:1;color:var(--pq-corail)}
+.bulle b,.bulle strong{font-style:normal}
+.ailleurs b{font-family:var(--f-titre);font-stretch:condensed;text-transform:uppercase;letter-spacing:.06em;font-size:.82rem}
+.ailleurs a{border:1px solid var(--pq-filet);border-radius:2px;background:var(--fond);font-weight:700}
+/* « En chiffres » : le bandeau de grands chiffres du site */
+.stats{position:relative;gap:0;margin-top:30px;border-top:3px solid var(--encre);border-bottom:1px solid var(--encre);padding-top:4px}
+.stats::before{content:"En chiffres";position:absolute;left:0;top:-14px;padding:2px 8px;background:var(--pq-corail-t);color:var(--pq-sur-corail);
+  font-family:var(--f-titre);font-stretch:condensed;font-weight:800;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.stats div{border:0;border-radius:0;background:none;box-shadow:none;padding:12px 6px 10px;text-align:left}
+.stats div+div{border-left:1px solid var(--pq-ligne);padding-left:12px}
+.stats b{font-family:var(--f-titre);font-stretch:condensed;font-weight:800;font-size:2.3rem;line-height:1;color:var(--acc);font-variant-numeric:lining-nums tabular-nums}
+.stats div:nth-child(2) b{color:var(--pq-corail-t)}
+.stats div:nth-child(3) b{color:var(--pq-moutarde-t)}
+.stats span{font-family:var(--pq-serif);font-style:italic;font-size:.8rem;font-weight:400}
+.sec{display:flex;align-items:baseline;gap:10px;font-family:var(--f-titre);font-stretch:condensed;font-weight:800;font-size:1.45rem;text-transform:uppercase;letter-spacing:.01em;
+  border-top:3px double var(--encre);padding-top:8px}
+.sec::after{content:"";flex:1;align-self:center;height:1px;background:var(--pq-ligne)}
+
+/* parcours : le sommaire des dossiers */
+.unite{border:0;border-top:3px solid var(--encre);border-radius:0;background:var(--fond);box-shadow:var(--pq-ombre);margin-bottom:14px}
+.u-tete{padding:12px 14px}
+.u-t b{font-family:var(--f-titre);font-stretch:condensed;font-weight:800;font-size:1.15rem;text-transform:uppercase;letter-spacing:.01em}
+.u-t small{font-family:var(--pq-serif);font-style:italic;font-weight:400}
+.u-jauge{height:6px;border:0;border-radius:0;background:color-mix(in srgb,var(--encre) 10%,var(--fond))}
+.u-jauge i{background:color-mix(in srgb,var(--pq-corail) 45%,var(--fond))}
+.u-jauge i.a{background:var(--pq-corail)}
+.noeuds{padding:4px 14px 16px;border-top:1px solid var(--pq-ligne)}
+.noeuds li{transform:none!important;margin:0;padding:8px 0;border-bottom:1px dotted var(--pq-ligne)}
+.noeuds li:last-child{border-bottom:0}
+.noeud{width:46px;height:46px;border:1.5px solid var(--encre);border-radius:50%;background:var(--fond);box-shadow:none;
+  font-family:var(--f-titre);font-stretch:condensed;font-weight:800;font-size:1.3rem;color:var(--encre)}
+.noeud:active{transform:scale(.94);box-shadow:none}
+.noeud svg{width:22px;height:22px}
+.noeud.fait{background:var(--pq-canard-c);color:var(--acc);border-color:var(--acc)}
+.noeud.acq{background:var(--pq-moutarde);color:#2b1d00;border-color:var(--pq-moutarde)}
+.noeud.prochain{background:var(--pq-corail-t);color:var(--pq-sur-corail);border-color:var(--pq-corail-t)}
+.n-t{font-weight:700}
+.n-t small{font-family:var(--pq-serif);font-style:italic;font-weight:400}
+
+/* profil */
+.profil{border:0;border-top:3px solid var(--encre);border-radius:0;box-shadow:var(--pq-ombre)}
+.jauge{height:8px;border:0;border-radius:0;background:color-mix(in srgb,var(--encre) 10%,var(--fond))}
+.jauge i{background:var(--pq-corail)}
+.compte-pq{border-top:1px solid var(--pq-ligne)}
+.cpt-btn{border:1px solid var(--pq-filet);border-radius:3px;box-shadow:none;font-weight:700}
+.cpt-btn:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.cpt-champ input{border:1px solid var(--pq-filet);border-radius:3px}
+.cpt-avatar{border:1.5px solid var(--encre)}
+
+/* séance : la carte est un article */
+.etape{font-family:var(--f-titre);font-stretch:condensed;font-size:.82rem;letter-spacing:.12em;color:var(--encre2)}
+.carte{position:relative;border:0;border-top:4px solid var(--encre);border-radius:0;background:var(--fond);box-shadow:var(--pq-ombre);padding:14px 16px 18px}
+.ctx{display:inline-block;color:var(--pq-corail-t);font-family:var(--f-titre);font-stretch:condensed;font-weight:800;font-size:.78rem;letter-spacing:.1em;
+  border-bottom:2px solid var(--pq-corail);padding-bottom:2px;margin-bottom:10px}
+.q{font-family:var(--f-titre);font-stretch:condensed;font-weight:800;font-size:1.45rem;line-height:1.18;letter-spacing:-.005em}
+.q b{color:var(--acc)}
+.qq{font-family:var(--pq-serif);font-style:italic;font-weight:400;font-size:1rem}
+.r{font-size:1.02rem}
+.decouvre .r,.flash .r{padding-top:12px;border-top:1px solid var(--pq-ligne)}
+.x{font-size:.92rem;color:var(--encre2);border-left:3px solid var(--pq-moutarde);padding-left:10px}
+.x small{font-family:var(--pq-serif);font-style:italic}
+.opt{border:1px solid var(--pq-filet);border-radius:3px;box-shadow:none;background:var(--fond)}
+.opt:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.opt .lettre{border:0;border-radius:0;background:var(--encre);color:var(--fond2);font-family:var(--f-titre);font-stretch:condensed;font-size:.95rem;width:28px;height:28px}
+.opt.bien{background:color-mix(in srgb,var(--vert) 14%,var(--fond));border-color:var(--vert)}
+.opt.faux{background:color-mix(in srgb,var(--rouge) 11%,var(--fond));border-color:var(--rouge)}
+.pied{border-top:0;box-shadow:inset 0 1px 0 var(--encre),inset 0 4px 0 var(--fond),inset 0 5px 0 var(--encre);padding-top:16px}
+.pied.ok{background:color-mix(in srgb,var(--vert) 12%,var(--fond))}
+.pied.ko{background:color-mix(in srgb,var(--rouge) 9%,var(--fond))}
+.r-tete b{font-family:var(--f-titre);font-stretch:condensed;font-weight:800;font-size:1.35rem;text-transform:uppercase}
+
+/* exercices */
+.cit{border-left:0;border-top:1px solid var(--encre);border-bottom:1px solid var(--encre);border-radius:0;background:none;font-family:var(--pq-serif)}
+.trou{border-radius:0;border-bottom:2px solid var(--pq-corail);background:color-mix(in srgb,var(--pq-corail) 10%,var(--fond))}
+.tuile{border:1px solid var(--pq-filet);border-radius:2px;box-shadow:none}
+.tuile:active:not(:disabled){transform:translateY(1px)}
+/* points clés : les étapes d'une chaîne causale, reliées par un filet canard */
+.pts{list-style:none;padding:0;margin-top:12px;counter-reset:pt}
+.pts li{position:relative;counter-increment:pt;margin:0;padding:6px 0 8px 36px;border-left:0}
+.pts li::before{content:counter(pt);position:absolute;left:0;top:5px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;
+  background:var(--acc);color:var(--sur-acc);font-family:var(--f-titre);font-stretch:condensed;font-weight:800;font-size:.85rem}
+.pts li:not(:last-child)::after{content:"";position:absolute;left:11.5px;top:29px;bottom:-5px;width:1px;background:var(--acc)}
+.pts li i{color:var(--pq-corail-t);font-family:var(--pq-serif)}
+.pts.coche li{padding:0;counter-increment:none}
+.pts.coche li::before,.pts.coche li::after{content:none}
+.pts.coche label{border:1px solid var(--pq-ligne);border-radius:3px}
+.ordre-el{border:1px solid var(--pq-filet);border-radius:3px;box-shadow:none}
+.ordre-el .rang{border-radius:0}
+.rel{border:1px solid var(--pq-filet);border-radius:3px;box-shadow:none}
+.rel.sel{background:var(--pq-canard-c);border-color:var(--acc)}
+.saisie{border:0;border-bottom:2px solid var(--encre);border-radius:0;background:color-mix(in srgb,var(--encre) 4%,var(--fond));box-shadow:none;font-family:var(--f-titre);font-stretch:condensed;font-size:1.25rem}
+.saisie:focus{outline:0;border-bottom-color:var(--pq-corail);background:var(--fond)}
+.saisie.juste,.saisie.presque{border-bottom-color:var(--vert)}
+.saisie.faux{border-bottom-color:var(--rouge)}
+
+/* bilan : la couverture */
+.bilan h1{font-family:var(--f-titre);font-stretch:condensed;font-weight:800;font-size:2.4rem;text-transform:uppercase;line-height:1;letter-spacing:-.01em}
+.bilan>p{font-family:var(--pq-serif);font-style:italic}
+.gains{gap:0;border-top:3px solid var(--encre);border-bottom:1px solid var(--encre)}
+.gain{border:0;border-radius:0;box-shadow:none;background:none}
+.gain+.gain{border-left:1px solid var(--pq-ligne)}
+.gain>span{background:none!important;color:var(--encre2)!important;font-family:var(--f-titre);font-stretch:condensed;letter-spacing:.1em;text-transform:uppercase;font-size:.72rem}
+.gain b{font-size:2rem;font-stretch:condensed;font-weight:800}
+.g1 b{color:var(--pq-moutarde-t)}.g2 b{color:var(--vert)}.g3 b{color:var(--pq-corail-t)}
+.nu-carte{border:0;border-top:6px solid var(--encre);border-radius:0;box-shadow:0 18px 50px -20px rgba(0,0,0,.5);position:relative;padding-top:34px}
+.nu-carte::before{content:"Édition spéciale";position:absolute;left:0;right:0;top:0;padding:4px;background:var(--pq-corail-t);color:var(--pq-sur-corail);
+  font-family:var(--f-titre);font-stretch:condensed;font-weight:800;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase}
+.nu-n{font-family:var(--f-titre);font-stretch:condensed;font-weight:800;font-size:4.2rem;color:var(--pq-corail-t)}
+
+/* Ceteris : le diagramme en anneau */
+.m-ombre{fill:color-mix(in srgb,var(--encre) 16%,transparent)}
+.m-part{stroke:var(--encre);stroke-width:2;stroke-linejoin:round}
+.m-canard{fill:var(--acc)}
+.m-moutarde{fill:var(--pq-moutarde)}
+.m-corail{fill:var(--pq-corail)}
+.m-reflet{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:.35}
+.m-trou{fill:var(--fond);stroke:var(--encre);stroke-width:2}
+.m-membre{fill:none;stroke:var(--encre);stroke-width:3.2;stroke-linecap:round}
+.m-pied,.m-main{fill:var(--encre)}
+.m-pup{fill:var(--encre)}
+.m-eclat{fill:var(--fond)}
+.m-joue{fill:var(--pq-corail);opacity:.45}
+.m-trait,.b-moue{fill:none;stroke:var(--encre);stroke-width:2.4;stroke-linecap:round}
+.b-yeux-joie,.b-yeux-dort{stroke:var(--encre);stroke-width:2.4}
+.b-ouverte{fill:var(--pq-corail-t);stroke:var(--encre);stroke-width:2;stroke-linejoin:round}
+.m-journal{fill:var(--fond);stroke:var(--encre);stroke-width:1.8;stroke-linejoin:round}
+.m-lignes{stroke:var(--encre2);stroke-width:1.4;stroke-linecap:round;opacity:.8}
+.m-titre-j{stroke:var(--pq-corail);stroke-width:3;stroke-linecap:round}
+.bristol.fete .b-fete,.tete .bristol .b-fete,.vide .bristol .b-fete{display:inline}
+.b-yeux{transform-origin:60px 68px}
+/* humeurs : la part détachée remonte de joie, retombe de tristesse */
+.bristol.triste .m-detache{transform:translate(-3px,3px)}
+
+@media (prefers-reduced-motion:no-preference){
+  .m-detache{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+  .bristol.joie .m-detache,.bristol.fete .m-detache{transform:translate(3px,-4px)}
+  .flotte .m-detache{animation:respire 3.2s ease-in-out infinite}
+  @keyframes respire{50%{transform:translate(2px,-3px)}}
+  .tete .bristol .b-fete,.bristol.fete .b-fete{transform-origin:60px 34px;animation:chapeau 3.6s ease-in-out infinite}
+  @keyframes chapeau{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(3deg)}}
+  .carte,.unite{animation:monte .3s both}
+  .stats b{animation:monte .45s both}
+  .stats div:nth-child(2) b{animation-delay:.08s}.stats div:nth-child(3) b{animation-delay:.16s}
+  .noeud.prochain{animation:pulseS 1.8s ease-in-out infinite}
+  @keyframes pulseS{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--pq-corail) 22%,transparent)}}
+  .pts li{animation:monte .3s both}
+  .pts li:nth-child(2){animation-delay:.05s}.pts li:nth-child(3){animation-delay:.1s}.pts li:nth-child(4){animation-delay:.15s}
+  .pts li:nth-child(5){animation-delay:.2s}.pts li:nth-child(6){animation-delay:.25s}
+}

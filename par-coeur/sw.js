@@ -2,8 +2,8 @@
    Page : réseau d'abord (une nouvelle version arrive dès le prochain lancement), cache en secours.
    Le reste : cache d'abord. Les cartes de chaque matière (../<site>/par-coeur-data.js?v=…, adresse versionnée) et les
    polices des sites ne sont pas précachées : elles entrent dans le cache la première fois que la matière est choisie. */
-var CACHE = "par-coeur-v7";
-var ASSETS = [/* compte */ '../commun/compte/compte.js?v=3fbfdd52', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, "./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "par-coeur.js?v=e1cb0fa5", "polices/bricolage-grotesque-latin-600-normal.woff2", "polices/bricolage-grotesque-latin-800-normal.woff2", "polices/figtree-latin-400-italic.woff2", "polices/figtree-latin-400-normal.woff2", "polices/figtree-latin-600-normal.woff2", "polices/figtree-latin-800-normal.woff2"];
+var CACHE = "par-coeur-v11";
+var ASSETS = [/* compte */ '../commun/compte/compte.js?v=3fbfdd52', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, "./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "par-coeur.js?v=733b2583", "polices/bricolage-grotesque-latin-600-normal.woff2", "polices/bricolage-grotesque-latin-800-normal.woff2", "polices/figtree-latin-400-italic.woff2", "polices/figtree-latin-400-normal.woff2", "polices/figtree-latin-600-normal.woff2", "polices/figtree-latin-800-normal.woff2"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(
