@@ -8,7 +8,7 @@ import hashlib, html as htmlmod, json, os, re
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(os.path.dirname(ICI))
 M = os.path.join(ICI, "modele")
-ORDRE = ["bc", "bio", "ana"]
+ORDRE = ["bc", "bio", "ana", "chim"]
 
 def lire(n):
     return open(os.path.join(M, n), encoding="utf-8").read()
@@ -19,6 +19,8 @@ def chapitres():
         m = re.match(r"([a-z]+)(\d+)\.json", f)
         return (ORDRE.index(m.group(1)), int(m.group(2)))
     out = []
+    exclure = [m for m in os.environ.get("MEDECINE_EXCLURE", "").split(",") if m]   # ex. MEDECINE_EXCLURE=chim : matière pas prête
+    fs = [f for f in fs if re.match(r"([a-z]+)", f).group(1) not in exclure]
     for f in sorted(fs, key=cle):
         d = json.load(open(os.path.join(ICI, "contenu", f), encoding="utf-8"))
         out.append({k: d[k] for k in ("id", "mat", "titre", "intro", "prerequis", "lecons", "examen")})
@@ -51,6 +53,13 @@ def main():
     for f in os.listdir(dl):
         if f not in garder: os.remove(os.path.join(dl, f))
     data = json.dumps(chaps, ensure_ascii=False, separators=(",", ":"))
+    lex = []
+    dlx = os.path.join(ICI, "lexique")
+    for f in sorted(os.listdir(dlx)) if os.path.isdir(dlx) else []:
+        if f.endswith(".json"):
+            lex += [{k: e[k] for k in ("id", "mot", "mots", "def", "place", "piege", "voir", "ch", "lecon") if e.get(k)}
+                    for e in json.load(open(os.path.join(dlx, f), encoding="utf-8"))]
+    data += ";\nvar LEXIQUE = " + json.dumps(lex, ensure_ascii=False, separators=(",", ":"))
     data = data.replace("</", "<\\/")
     js = lire("app.js").replace("/*DONNEES*/", "var CHAPITRES = " + data + ";", 1)
     html = lire("tete.html").replace("/*CSS*/", css, 1).replace("/*JS*/", js, 1)

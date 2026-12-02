@@ -219,3 +219,34 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .cours figure.photo figcaption{padding:8px 10px;text-align:left}
 .cours figcaption small{display:block;font-size:.72rem;opacity:.85;margin-top:2px}
 .cours .def,.cours .cle,.cours .piege,.cours .hp,.cours .lienT{line-height:1.42}
+
+/* ---------- lexique : mots soulignés, bulle, index ---------- */
+.gl{cursor:pointer;border-bottom:2px dotted var(--pri);border-radius:3px;transition:background .15s}
+.gl:hover,.gl.act,.gl:focus-visible{background:var(--pri-l);outline:0}
+.glpop{position:fixed;z-index:60;width:max-content;max-width:min(340px,calc(100vw - 20px));overflow-y:auto;overscroll-behavior:contain;
+  background:var(--surface);color:var(--texte);border:var(--b) solid var(--trait);border-radius:16px;box-shadow:0 5px 0 var(--trait);
+  padding:12px 14px 12px;font-size:.94rem;line-height:1.45;opacity:0;visibility:hidden;transform:translateY(6px) scale(.97);
+  transition:opacity .15s,transform .2s cubic-bezier(.2,.8,.3,1),visibility .15s}
+.glpop.on{opacity:1;visibility:visible;transform:none}
+.glpop .glmot{font-family:var(--titre);font-size:1.2rem;margin:0 30px 4px 0;color:var(--pri-d)}
+[data-theme="garde"] .glpop .glmot{color:var(--pri)}
+.glpop .gldef{font-weight:800}
+.glpop .glclose{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;border:2px solid var(--ligne);background:var(--fond);display:grid;place-items:center;padding:0;color:var(--texte2)}
+.glpop .glclose svg{width:14px;height:14px}
+.glsec,.lx-sec{margin-top:8px}
+.glsec .lbl,.lx-sec .lbl{display:block;font-family:var(--titre);font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--texte2)}
+.glpiege .lbl{color:var(--ko-d)}
+[data-theme="garde"] .glpiege .lbl{color:var(--ko)}
+.glvoir{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.glvoir button{border:2px solid var(--pri);background:var(--pri-l);color:var(--texte);border-radius:99px;padding:2px 10px;font-weight:800;font-size:.84rem}
+.glou{margin-top:10px;padding-top:8px;border-top:1.5px dashed var(--ligne);font-size:.8rem;font-weight:800;color:var(--texte2)}
+.lettres{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 4px}
+.lettres a{display:grid;place-items:center;min-width:34px;height:34px;border-radius:10px;background:var(--surface);border:2px solid var(--ligne);font-family:var(--titre);text-decoration:none;color:var(--texte)}
+.lx-lettre{font-family:var(--titre);font-size:1.4rem;color:var(--texte2);margin:18px 0 4px;scroll-margin-top:70px}
+details.lx{padding:12px 14px;margin-top:8px;scroll-margin-top:70px}
+details.lx>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+details.lx>summary::-webkit-details-marker{display:none}
+details.lx>summary b{font-family:var(--titre);font-weight:400;font-size:1.12rem;flex:1}
+.lx-mat{font-size:.72rem;font-weight:900;color:#fff;background:var(--mc);border-radius:99px;padding:2px 8px}
+.lx-def{font-weight:800;margin:8px 0 0}
+@media (prefers-reduced-motion:no-preference){html.mo details.lx[open]>*:not(summary){animation:monte .3s cubic-bezier(.2,.8,.2,1) both}}

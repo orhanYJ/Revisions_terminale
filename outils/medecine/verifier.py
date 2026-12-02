@@ -71,6 +71,35 @@ def verifier(f):
         if m in txt.lower(): err.append("mention interdite : " + m)
     return d, err, av, nc
 
+def verifier_lexique():
+    """Lexique : id uniques, champs, renvois, leçons existantes, formes présentes dans le texte."""
+    import re as _re
+    err, av = [], []
+    chaps = {}
+    for f in glob.glob(os.path.join(ICI, "contenu", "*.json")):
+        d = json.load(open(f, encoding="utf-8")); chaps[d["id"]] = d
+    textes = {c: " ".join(_re.sub(r"<[^>]+>", " ", l["html"]) for l in d["lecons"]).lower() for c, d in chaps.items()}
+    tout = " ".join(textes.values())
+    ids, formes, entrees = {}, {}, []
+    for f in sorted(glob.glob(os.path.join(ICI, "lexique", "*.json"))):
+        for e in json.load(open(f, encoding="utf-8")):
+            entrees.append(e)
+            if e.get("id") in ids: err.append("lexique : id en double " + str(e.get("id")))
+            ids[e.get("id")] = os.path.basename(f)
+            for k in ("id", "mot", "mots", "def", "ch", "lecon"):
+                if not e.get(k): err.append("lexique %s : champ %s manquant" % (e.get("id"), k))
+            if e.get("ch") not in chaps: err.append("lexique %s : chapitre %s inconnu" % (e.get("id"), e.get("ch")))
+            elif e.get("lecon") not in [l["titre"] for l in chaps[e["ch"]]["lecons"]]: err.append("lexique %s : leçon introuvable" % e.get("id"))
+            for m in e.get("mots", []):
+                if len(m) < 3: err.append("lexique %s : forme trop courte « %s »" % (e.get("id"), m))
+                if m.lower() in formes and formes[m.lower()] != e.get("id"): err.append("lexique : forme « %s » dans %s et %s" % (m, formes[m.lower()], e.get("id")))
+                formes[m.lower()] = e.get("id")
+                if m.lower() not in tout: av.append("lexique %s : « %s » absent des leçons" % (e.get("id"), m))
+    for e in entrees:
+        for v in e.get("voir", []):
+            if v not in ids: err.append("lexique %s : renvoi inconnu %s" % (e.get("id"), v))
+    return len(entrees), err, av
+
 def main():
     ids = sys.argv[1:]
     fs = sorted(glob.glob(os.path.join(ICI, "contenu", "*.json")))
@@ -83,6 +112,12 @@ def main():
               "OK" if not err else "%d erreur(s)" % len(err)))
         for e in err[:40]: print("   ✗", e)
         for a in av[:20]: print("   ·", a)
+    if not ids:
+        n, err, av = verifier_lexique()
+        print("lexique : %d entrées  %s" % (n, "OK" if not err else "%d erreur(s)" % len(err)))
+        for e in err[:40]: print("   ✗", e)
+        for a in av[:20]: print("   ·", a)
+        total += len(err)
     sys.exit(1 if total else 0)
 
 if __name__ == "__main__":
