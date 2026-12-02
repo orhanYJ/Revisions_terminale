@@ -26,7 +26,15 @@ CHAPITRES.forEach(function (c) {
     l.qcm.forEach(function (q) { q.p.forEach(function (p) { l.vf.push({ t: p[0], v: p[1], e: p[2], q: q.q }); }); });
   });
 });
-function texteDe(l) { return l.t; }   /* texte brut de la leçon (sans les schémas), calculé par build.py */
+/* Texte brut des leçons (recherche) et lexique : fichiers à part, chargés au premier besoin et précachés.
+   FICHIERS = {recherche: "lecons/recherche.json?v=…", lexique: "lecons/lexique.json?v=…"}, posé par build.py. */
+var charges = {};
+function charger(nom) {
+  if (!charges[nom]) charges[nom] = fetch(FICHIERS[nom]).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .catch(function (e) { delete charges[nom]; throw e; });
+  return charges[nom];
+}
+function texteDe(l) { return l.t || ""; }
 /* Le HTML des leçons est chargé chapitre par chapitre (lecons/<id>.json), précaché par le service worker. */
 var chargements = {};
 function chargerChapitre(c) {
@@ -38,19 +46,26 @@ function chargerChapitre(c) {
     .catch(function (e) { delete chargements[c.id]; throw e; });
   return chargements[c.id];
 }
-function minutesDe(l) { return Math.max(3, Math.round(texteDe(l).length / 1000 + l.cartes.length * 0.3 + l.qcm.length * 1.2)); }
+function minutesDe(l) { return l.m; }   /* durée estimée, calculée par build.py */
 
 /* ============================================================
    LEXIQUE — mots soulignés dans les leçons, bulle de définition,
    index alphabétique (onglet Cours). Données LEXIQUE injectées par build.py
    depuis outils/medecine/lexique/<mat>.json.
    ============================================================ */
-var LEX = {}, LEX_FORMES = {}, LEX_RE = null;
-(typeof LEXIQUE !== "undefined" ? LEXIQUE : []).forEach(function (e) {
-  if (!CHAP[e.ch]) return;
-  e.mat = CHAP[e.ch].mat; LEX[e.id] = e;
-  (e.mots || []).forEach(function (m) { LEX_FORMES[m.toLowerCase()] = e.id; });
-});
+var LEX = {}, LEX_FORMES = {}, LEX_RE = null, lexPret = false;
+function chargerLexique() {
+  if (lexPret) return Promise.resolve();
+  return charger("lexique").then(function (liste) {
+    if (lexPret) return;
+    liste.forEach(function (e) {
+      if (!CHAP[e.ch]) return;
+      e.mat = CHAP[e.ch].mat; LEX[e.id] = e;
+      (e.mots || []).forEach(function (m) { LEX_FORMES[m.toLowerCase()] = e.id; });
+    });
+    lexPret = true;
+  });
+}
 function lexRegex() {
   var f = Object.keys(LEX_FORMES).sort(function (a, b) { return b.length - a.length; });
   if (!f.length) return null;
@@ -59,7 +74,7 @@ function lexRegex() {
   catch (e) { return new RegExp("\\b" + src + "\\b", "gi"); }
 }
 var LEX_SAUF = "h1,h2,h3,h4,summary,figure,svg,button,.cles,.gl,.puce,.f-ctx";
-function souligner(racines) {
+function souligner(racines, mat) {
   if (LEX_RE === null) LEX_RE = lexRegex() || false;
   if (!LEX_RE) return;
   var compte = {};
@@ -73,7 +88,7 @@ function souligner(racines) {
       LEX_RE.lastIndex = 0;
       while ((m = LEX_RE.exec(txt)) !== null) {
         var id = LEX_FORMES[m[1].toLowerCase()];
-        if (!id) continue;
+        if (!id || (mat && (LEX[id].hors || []).indexOf(mat) >= 0)) continue;
         compte[id] = (compte[id] || 0) + 1;
         if (compte[id] > 2) continue;
         frag = frag || document.createDocumentFragment();
@@ -583,7 +598,7 @@ function rendreCours() {
   var v = document.getElementById("v-cours");
   if (!v.querySelector("#filtre")) {
     v.innerHTML = '<h2 id="t-cours" style="margin-top:6px">Le cours</h2>' +
-      (Object.keys(LEX).length ? '<div class="seg" role="group" aria-label="Affichage" style="margin-bottom:10px"><button data-vc="lecons">Leçons</button><button data-vc="lexique">Lexique</button></div>' : '') +
+      (NB_LEXIQUE ? '<div class="seg" role="group" aria-label="Affichage" style="margin-bottom:10px"><button data-vc="lecons">Leçons</button><button data-vc="lexique">Lexique</button></div>' : '') +
       '<label class="sr" for="filtre">Chercher</label><input id="filtre" class="filtre" type="search" autocomplete="off" spellcheck="false">' +
       '<div id="biblio" class="biblio"></div>';
     var f = v.querySelector("#filtre");
@@ -597,8 +612,19 @@ function rendreBiblio() {
   var v = document.getElementById("v-cours");
   v.querySelectorAll("[data-vc]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-vc") === vueCours); });
   document.getElementById("filtre").placeholder = vueCours === "lexique" ? "Chercher un mot (ATP, néphron, chiral…)" : "Chercher (mitochondrie, ATP, valve…)";
-  if (vueCours === "lexique") return rendreLexique();
   var q = norm(filtre), h = "", el = document.getElementById("biblio");
+  if (vueCours === "lexique") {
+    if (lexPret) return rendreLexique();
+    el.innerHTML = '<p class="muted">Chargement du lexique…</p>';
+    return chargerLexique().then(function () { if (vueCours === "lexique") rendreLexique(); }, function () { el.innerHTML = '<p class="muted">Le lexique n\'a pas pu être chargé : il faut une connexion la première fois.</p>'; });
+  }
+  if (q.length >= 3 && !LECONS[0].t) {
+    el.innerHTML = '<p class="muted">Chargement de la recherche…</p>';
+    return charger("recherche").then(function (t) {
+      CHAPITRES.forEach(function (c) { c.lecons.forEach(function (l, i) { l.t = (t[c.id] || [])[i] || ""; }); });
+      rendreBiblio();
+    }, function () { el.innerHTML = '<p class="muted">La recherche n\'a pas pu être chargée : il faut une connexion la première fois.</p>'; });
+  }
   if (q.length >= 3) {
     var res = [];
     LECONS.forEach(function (l) {
@@ -884,7 +910,8 @@ function etLire() {
   surClic("suite", suivant);
   document.getElementById("suite").blur();
   document.body.classList.remove("sans-ia");
-  souligner([].slice.call(corps.querySelectorAll(".cours")));
+  var s0 = S, j0 = S.j;
+  chargerLexique().then(function () { if (S === s0 && S.j === j0) souligner([].slice.call(corps.querySelectorAll(".cours")), c.mat); }, function () {});
 }
 function etRetenir() {
   var l = S.l;
@@ -896,7 +923,8 @@ function etRetenir() {
   surClic("suite", suivant);
   var f = document.getElementById("faire");
   if (f) f.onclick = function () { var x = S.l; quitter(); setTimeout(function () { demarrerLecon(x); }, 60); };
-  souligner([corps.querySelector(".essentiel")]);
+  var s0 = S, j0 = S.j;
+  chargerLexique().then(function () { if (S === s0 && S.j === j0) souligner([corps.querySelector(".essentiel")], l.ch.mat); }, function () {});
 }
 
 /* ---------- carte mémoire ---------- */
