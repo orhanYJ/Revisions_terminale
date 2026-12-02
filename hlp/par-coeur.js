@@ -28,7 +28,7 @@
   /* ---------- CONFIG (propre à chaque site, écrit par outils/par-coeur/build.py) ---------- */
   var SITE = "hlp";
   var NOM = "HLP";
-  var DONNEES = "par-coeur-data.js?v=4f823fea";
+  var DONNEES = "par-coeur-data.js?v=df95de44";
   var COULEURS = {"fond": "var(--surface, #f7efdd)", "fond2": "var(--pq-hlp-fond, #f1e7d0)", "encre": "var(--pq-hlp-encre, #2b1c11)", "encre2": "var(--pq-hlp-encre2, #6a5440)", "trait": "var(--filet2, #b99e6c)", "acc": "var(--cuivre, #9c2a1b)", "acc-fonce": "var(--cuivre, #9c2a1b)", "sur-acc": "var(--surface, #f7efdd)", "vert": "var(--pq-vert, #4a6a25)", "rouge": "var(--cuivre2, #b8432e)"};
   var POLICES = {"texte": "var(--serif, 'Exlibris Texte', Georgia, serif)", "titre": "var(--titre, 'Exlibris Titrage', Georgia, serif)"};
   var BOUTON = {"avant": "#btn-cherche", "classe": "pq-hlp", "libelle": "Par cœur"};
