@@ -32,15 +32,21 @@ sys.path[:0] = [ICI, os.path.join(ICI, "sites")]
 import build  # noqa: E402  (mêmes outils : lire, ecrire, empreinte, js, sites)
 
 EPREUVE = "2027-06-25"   # « fin juin » par défaut ; réglable dans l'appli
-# une matière = une identité (skin) ; nom affiché, nom dans une phrase (« te conseille … »), étiquette des cartes ; ordre
-# une identité inconnue prend le nom de son site
+# une matière = une identité (skin) ; nom affiché, nom dans une phrase (« te conseille … »), étiquette des cartes, groupe
+# (« Mon parcours » : spe = spécialité, montrée si l'élève l'a choisie ; commun = tout le monde ; gb = section internationale
+# britannique) ; ordre. Une identité inconnue prend le nom de son site et compte comme commune.
 MATIERES = {
-    "pc": ("Physique-chimie", "la physique-chimie", "Physique-chimie"),
-    "dnl": ("Histoire-géo (DNL)", "l'histoire-géo", "Histoire-géo"),
-    "svt": ("SVT", "la SVT", "SVT"),
-    "philo": ("Philosophie", "la philo", "Philo"),
-    "acl-ecrit": ("ACL écrit", "l'ACL écrit", "ACL écrit"),
-    "acl-oral": ("ACL oral", "l'ACL oral", "ACL oral"),
+    "pc": ("Physique-chimie", "la physique-chimie", "Physique-chimie", "spe"),
+    "dnl": ("Histoire-géo (DNL)", "l'histoire-géo", "Histoire-géo", "gb"),
+    "svt": ("SVT", "la SVT", "SVT", "spe"),
+    "philo": ("Philosophie", "la philo", "Philo", "commun"),
+    "acl-ecrit": ("ACL écrit", "l'ACL écrit", "ACL écrit", "gb"),
+    "acl-oral": ("ACL oral", "l'ACL oral", "ACL oral", "gb"),
+    "maths": ("Mathématiques", "les maths", "Maths", "spe"),
+    "ses": ("SES", "les SES", "SES", "spe"),
+    "hggsp": ("HGGSP", "l'HGGSP", "HGGSP", "spe"),
+    "hlp": ("HLP", "la HLP", "HLP", "spe"),
+    "nsi": ("NSI", "la NSI", "NSI", "spe"),
 }
 COULEUR_DEFAUT = "#8A84A0"
 # couleur de la médaille de chaque matière : l'accent de son site (couleurs.json, lu par mascottes.js), sauf quand deux
@@ -86,8 +92,8 @@ def main():
         n = sum(len(p["cartes"]) for u in d["unites"] for p in u["paquets"])
         sources.append({"site": site, "url": "../" + site + "/par-coeur-data.js?v=" + build.empreinte(texte), "nom": d["nom"]})
         if skin not in mats:
-            nom, court, etiquette = MATIERES.get(skin, (d["nom"], d["nom"], d["nom"]))
-            mats[skin] = {"id": skin, "nom": nom, "court": court, "etiquette": etiquette, "sites": [], "url": "../" + skin + "/", "total": 0}
+            nom, court, etiquette, groupe = MATIERES.get(skin, (d["nom"], d["nom"], d["nom"], "commun"))
+            mats[skin] = {"id": skin, "nom": nom, "court": court, "etiquette": etiquette, "g": groupe, "sites": [], "url": "../" + skin + "/", "total": 0}
         m = mats[skin]
         m["sites"].append(site)
         m["total"] += n
