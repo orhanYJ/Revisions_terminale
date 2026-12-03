@@ -91,3 +91,23 @@ Pour chaque exercice, `ex` = l'explication en français, 30 mots au plus, qui di
 ## Contrôle
 
 Lancer `python3 outils/vocab/grammaire/integrer.py --verifier lot-X.json` : il contrôle le format (champs, nombre et ordre des exercices, `___`, accolades, indices, `debut`), puis signale les réponses visibles dans l'énoncé. Corriger jusqu'à « 0 erreur ».
+
+## Leçons (`lecons/<id>.json`)
+
+Une leçon par point, dans un fichier dont le nom est l'id du point. C'est ce que l'élève lit **avant** les exercices : elle doit lui permettre de trouver la règle seul. 3 à 8 écrans (`pages`), 1 à 6 blocs par écran, un titre court par écran. Ordre conseillé : l'idée (le sens, souvent avec une `frise`), la forme, les emplois un par un, les mots repères, le piège du francophone. La fiche du point (accroche, règle, exemples, piège) s'affiche après, comme écran « L'essentiel à retenir » : ne pas la recopier.
+
+```json
+{ "id": "for-since", "pages": [ { "titre": "L'idée", "blocs": [ { "t": "texte", "h": "…" } ] } ] }
+```
+
+Blocs (`t`) :
+- `texte` `{h}` : un paragraphe court (3 lignes au plus sur téléphone).
+- `puces` `{l: [...]}` : 2 à 5 puces.
+- `tableau` `{tetes: [...], lignes: [[...]]}` : si la première tête est vide, la première colonne devient l'en-tête des lignes. 2 ou 3 colonnes (le téléphone fait 360 px).
+- `exemples` `{l: [{en, fr}]}` : 2 ou 3 phrases, la forme étudiée entre `[[ ]]`.
+- `frise` `{l: [{sorte, de, a, txt, rep}]}` : schéma du temps ; `sorte` = `point` (action datée), `periode` (de `de` à `a`, `a` = 0 par défaut) ou `lien` (arc qui relie `de` à maintenant) ; échelle de −4 à 1, 0 = maintenant ; `rep` = étiquette courte sous l'axe ; `txt` = la phrase, au-dessus.
+- `compare` `{fr, faux, vrai, pourquoi}` : le calque du français et la bonne phrase.
+- `astuce` `{h}`, `attention` `{h}` : encadrés d'une ou deux phrases.
+- `verifie` `{q, o: [2 à 4], r, ex}` : question « À toi » ; `q` contient 1 ou 2 `___` ; `r` = indice de la bonne option ; `ex` = pourquoi. **Au moins deux par leçon**, sans reprendre les phrases des exercices.
+
+Balises permises : `<b>`, `<i>`, `<sup>` ; `[[ ]]` surligne. Mêmes règles de qualité et d'anonymat que les exercices. Contrôle : `python3 outils/vocab/grammaire/integrer.py` (refuse une leçon mal formée).

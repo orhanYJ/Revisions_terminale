@@ -1,0 +1,67 @@
+{
+  "id": "for-since",
+  "pages": [
+    {
+      "titre": "L'idée",
+      "blocs": [
+        {"t": "texte", "h": "« J'habite ici depuis 2019 » : en français, le verbe est au présent. En anglais, l'action a commencé dans le passé et dure encore : c'est un pont entre le passé et maintenant, donc le <b>present perfect</b>."},
+        {"t": "frise", "l": [
+          {"sorte": "periode", "de": -3, "a": 0, "txt": "I [[have lived]] here [[since]] 2019 / [[for]] seven years.", "rep": "2019"}
+        ]},
+        {"t": "puces", "l": [
+          "Présent français + « depuis » → <b>present perfect</b> en anglais.",
+          "Pour une action en cours qui dure (apprendre, attendre, travailler), on emploie souvent le <b>present perfect continu</b> : <i>I've been waiting for an hour</i>. Il a son propre point, plus loin.",
+          "<i>I live here since 2019</i> est la faute la plus fréquente : le présent simple ne va jamais avec <i>for</i> ou <i>since</i> au sens de « depuis »."
+        ]}
+      ]
+    },
+    {
+      "titre": "For ou since ?",
+      "blocs": [
+        {"t": "tableau", "tetes": ["", "For", "Since"], "lignes": [
+          ["Sens", "une <b>durée</b> : combien de temps", "un <b>point de départ</b> : depuis quand"],
+          ["Exemples", "for ten years · for two weeks · for ages · for a long time", "since 2019 · since Monday · since last summer · since I was ten"]
+        ]},
+        {"t": "astuce", "h": "Le test : si tu peux compter (dix ans, trois heures, deux semaines) → <b>for</b>. Si c'est une date, un jour, un moment ou un événement → <b>since</b>."},
+        {"t": "verifie", "q": "She has worked here ___ March.", "o": ["for", "since"], "r": 1, "ex": "<i>March</i> est un point de départ : <i>since</i>."},
+        {"t": "verifie", "q": "They have known each other ___ twenty years.", "o": ["for", "since"], "r": 0, "ex": "Vingt ans se comptent : c'est une durée, donc <i>for</i>."}
+      ]
+    },
+    {
+      "titre": "Questions et tournures utiles",
+      "blocs": [
+        {"t": "puces", "l": [
+          "Pour demander la durée : <b>How long have you…?</b> On évite <i>Since when do you…?</i>, qui est fautif au présent et sonne souvent agacé.",
+          "<b>Since</b> peut être suivi d'une proposition au prétérit, qui donne le point de départ : <i>since I moved here, since she was born</i>.",
+          "<b>It's been</b> + durée + <b>since</b> + prétérit = « ça fait… que » : <i>It's been two years since I last saw him</i>."
+        ]},
+        {"t": "exemples", "l": [
+          {"en": "How long [[have]] you [[lived]] here?", "fr": "Depuis combien de temps habites-tu ici ?"},
+          {"en": "I [[have known]] her since we [[were]] at primary school.", "fr": "Je la connais depuis l'école primaire."},
+          {"en": "[[It's been]] ages since we [[went]] to the cinema.", "fr": "Ça fait une éternité qu'on n'est pas allés au cinéma."}
+        ]}
+      ]
+    },
+    {
+      "titre": "For, ago, during",
+      "blocs": [
+        {"t": "tableau", "tetes": ["Mot", "Sens", "Exemple"], "lignes": [
+          ["for + present perfect", "durée qui continue", "I [[have lived]] here for two years (j'y vis toujours)."],
+          ["for + prétérit", "durée terminée", "I [[lived]] in Spain for two years (je n'y vis plus)."],
+          ["ago + prétérit", "il y a", "I [[moved]] here two years ago."],
+          ["during + nom", "pendant (un événement, une période nommée)", "during the war · during the summer"]
+        ]},
+        {"t": "attention", "h": "<i>During</i> ne se met jamais devant une durée chiffrée : <i>during two years</i> est faux, on dit <i>for two years</i>."},
+        {"t": "verifie", "q": "I moved here three years ___.", "o": ["for", "since", "ago"], "r": 2, "ex": "« Il y a trois ans », avec un prétérit : <i>ago</i>."}
+      ]
+    },
+    {
+      "titre": "Le piège du francophone",
+      "blocs": [
+        {"t": "compare", "fr": "J'apprends l'anglais depuis six ans.", "faux": "I learn English since six years.", "vrai": "I've been learning English for six years.", "pourquoi": "Deux fautes : le présent au lieu du present perfect, et <i>since</i> devant une durée. <i>I've learnt English for six years</i> est juste aussi."},
+        {"t": "compare", "fr": "Je ne l'ai pas vu depuis des mois.", "faux": "I don't see him since months.", "vrai": "I haven't seen him for months.", "pourquoi": "Même chose à la forme négative. On peut aussi dire <i>It's been months since I last saw him</i>."},
+        {"t": "astuce", "h": "Dès que tu penses « depuis », vérifie deux choses : le verbe est au present perfect, et le mot est <b>for</b> (une durée) ou <b>since</b> (un départ)."}
+      ]
+    }
+  ]
+}
