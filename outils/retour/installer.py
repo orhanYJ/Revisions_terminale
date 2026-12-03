@@ -1,8 +1,8 @@
 """Pose le lien « Toutes les matières » (retour à la page d'accueil commune) sur la page d'accueil de chaque site.
 
-Copie outils/retour/retour.js dans commun/retour.js, puis écrit dans chaque page (et dans les gabarits des
+Copie outils/retour/retour.js dans commun/retour.js (habillage propre à chaque site : table STYLES du script), puis écrit dans chaque page (et dans les gabarits des
 sites générés, pour qu'une reconstruction le garde) le bloc :
-    <!-- retour:debut --><script src="../commun/retour.js?v=N" data-dans="…" data-ou="…" defer></script><!-- retour:fin -->
+    <!-- retour:debut --><script src="../commun/retour.js?v=N" data-site="…" data-dans="…" data-ou="…" defer></script><!-- retour:fin -->
 juste avant </head>. Rejouable : le bloc est remplacé s'il existe. N = empreinte du fichier, donc un changement
 de retour.js est servi tout de suite malgré le cache des service workers.
 
@@ -42,10 +42,10 @@ SITES = {
 BLOC = re.compile(r"<!-- retour:debut -->.*?<!-- retour:fin -->\n?", re.S)
 
 
-def poser(chemin, sel, ou, v):
+def poser(chemin, site, sel, ou, v):
     t = open(chemin, encoding="utf-8").read()
-    bloc = ('<!-- retour:debut --><script src="../commun/retour.js?v=%s" data-dans="%s" data-ou="%s" defer></script>'
-            '<!-- retour:fin -->\n' % (v, sel.replace('"', "&quot;").replace(">", "&gt;"), ou))
+    bloc = ('<!-- retour:debut --><script src="../commun/retour.js?v=%s" data-site="%s" data-dans="%s" data-ou="%s" defer></script>'
+            '<!-- retour:fin -->\n' % (v, site, sel.replace('"', "&quot;").replace(">", "&gt;"), ou))
     t2 = BLOC.sub("", t)
     assert t2.count("</head>") == 1, chemin
     t2 = t2.replace("</head>", bloc + "</head>", 1)
@@ -62,7 +62,7 @@ def main():
     open(os.path.join(RACINE, "commun/retour.js"), "w", encoding="utf-8").write(src)
     for site, (sel, ou, gabarit) in SITES.items():
         for chemin in [os.path.join(site, "index.html")] + ([gabarit] if gabarit else []):
-            ch = poser(os.path.join(RACINE, chemin), sel, ou, v)
+            ch = poser(os.path.join(RACINE, chemin), site, sel, ou, v)
             print("%-48s %s" % (chemin, "posé" if ch else "inchangé"))
     print("retour.js v=%s" % v)
 
