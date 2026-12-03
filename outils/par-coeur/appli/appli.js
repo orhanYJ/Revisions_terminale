@@ -25,7 +25,7 @@
     return true;
   }
   function VIS() { return MATS.filter(visible); }
-  var brouillon = null, pcTouche = false;   /* choix en cours dans l'éditeur du parcours, avant « Enregistrer » */
+  var brouillon = null;   /* choix en cours dans l'éditeur du parcours, avant « Enregistrer » */
   function parcoursDevine() {   /* première fois : les spécialités et la section déjà travaillées */
     var sp = MATS.filter(function (m) { return m.g === "spe" && stats(m).vues; }).sort(function (a, b) { return stats(b).vues - stats(a).vues; }).slice(0, 2).map(function (m) { return m.id; });
     var gb = MATS.some(function (m) { return m.g === "gb" && stats(m).vues; });
@@ -35,7 +35,7 @@
     var b = brouillon || (brouillon = parcours() ? { specs: parcours().specs.slice(), section: parcours().section } : parcoursDevine());
     var ok = b.section && b.specs.length <= 2;
     return '<div class="parcours' + (premiere ? ' premiere' : '') + '">' +
-      (premiere ? '<b class="pc-t">Ton parcours</b><p>Choisis tes deux spécialités et ta section : l\'appli ne te proposera que tes matières. Tu pourras changer dans le profil.</p>' : '') +
+      (premiere ? '<p>Choisis tes deux spécialités et ta section : l\'appli ne te proposera que tes matières. Tu pourras changer quand tu veux.</p>' : '') +
       '<div class="champ">Mes spécialités<small>Deux au plus. La tienne n\'est pas dans la liste ? Coche seulement celle qui y est.</small><div class="pc-specs">' +
       MATS.filter(function (m) { return m.g === "spe"; }).map(function (m) {
         var on = b.specs.indexOf(m.id) >= 0;
@@ -258,6 +258,26 @@
       '<div class="an-t"><b>' + minutes(fait) + '</b><span>/ ' + minutes(but) + ' min</span></div>';
   }
   var gardeScroll = false;
+  /* trois onglets en bas : « Aujourd'hui » (la dose et les matières), « Semaine » (le bilan), « Profil » (parcours, compte, réglages).
+     Un onglet autre qu'« Aujourd'hui » pose une entrée d'historique : le bouton retour du téléphone y ramène. */
+  var onglet = "jour", ONGLETS = [["jour", "Aujourd'hui"], ["semaine", "Semaine"], ["profil", "Profil"]];
+  function changerOnglet(o) {
+    if (o === onglet) { ecran.scrollTop = 0; return; }
+    var dansHist = history.state && history.state.apOnglet;
+    if (o === "jour") { if (dansHist) { history.back(); return; } }
+    else if (dansHist) history.replaceState({ apOnglet: 1 }, "");
+    else history.pushState({ apOnglet: 1 }, "");
+    onglet = o; brouillon = null; accueil();
+  }
+  window.addEventListener("popstate", function () {
+    if (!S && onglet !== "jour" && !(history.state && history.state.apOnglet)) { onglet = "jour"; accueil(); }
+  });
+  function navHTML() {
+    return '<nav class="ap-nav" aria-label="Sections de l\'appli">' + ONGLETS.map(function (o) {
+      var on = o[0] === onglet;
+      return '<button class="ap-on' + (on ? ' on' : '') + '" data-a="onglet" data-v="' + o[0] + '"' + (on ? ' aria-current="page"' : '') + '>' + IC["o-" + o[0]] + '<span>' + o[1] + '</span></button>';
+    }).join("") + '</nav>';
+  }
   accueil = function () {
     S = null;
     voile.classList.remove("seance");
@@ -274,9 +294,13 @@
     else if (restant <= 60) bulle = salut() + " Ta dose du jour est faite : " + minutes(fait) + " min. Tu peux t'arrêter là, ou faire encore cinq minutes.";
     else if (premier && premier.score > 0) bulle = salut() + " " + nomMasc(premier.m) + " te conseille " + premier.m.court + " en premier : " + premier.raison + ".";
     else bulle = salut() + " Tout est à jour. Un entraînement libre pour garder la main ?";
-    var h = '<div class="ap-tete">' + menagerie(L.filter(function (x) { return x.conseil; }).map(function (x) { return x.m.id; }), "") +
+    var h = '';
+    if (onglet === "semaine") h = semaineHTML(true);
+    else if (onglet === "profil") h = profilHTML(premier);
+    else {
+    h += '<div class="ap-tete">' + menagerie(L.filter(function (x) { return x.conseil; }).map(function (x) { return x.m.id; }), "") +
       '<div class="ap-bulle"><span class="ap-qui" data-s="' + esc(premier ? premier.m.sites[0] : "") + '">' + (premier ? bristol("joie", 34, "mini", premier.m.sites[0]) : "") + '</span><p>' + esc(bulle) + '</p></div></div>';
-    if (!parcours()) h += parcoursHTML(true);
+    if (!parcours()) h += '<button class="ap-pc" data-a="onglet" data-v="profil"><span class="pc-t">Choisis ton parcours</span><small>Tes deux spécialités et ta section : l\'appli ne te proposera que tes matières.</small>' + IC.fleche + '</button>';
     /* la dose */
     h += '<section class="dose" aria-label="Dose du jour"><div class="dose-l"><div class="an">' + anneau(fait, d) + '</div><div class="dose-t"><b>Ta dose du jour</b>' +
       '<span>' + (restant <= 60 ? "Faite ! " + minutes(fait) + " min aujourd'hui" : minutes(fait) ? minutes(fait) + " min faites, encore " + minutes(restant) + " min" : "Pas encore commencée aujourd'hui") + '</span></div></div>' +
@@ -305,28 +329,11 @@
     if (nv >= 4) h += '<button class="btn grand ap-libre" data-a="libre-ap">' + IC.de + '<span>Entraînement libre <small>12 cartes déjà vues, sans toucher aux boîtes</small></span></button>';
     var dif = choixDifficiles();
     if (dif.n >= 3) h += '<button class="btn grand ap-libre" data-a="difficiles-ap">' + IC.cible + '<span>Mes cartes difficiles <small>' + pluriel(dif.n, "carte ratée plusieurs fois", "cartes ratées plusieurs fois") + ' · ' + Math.min(dif.n, LIBRE_N) + ' par séance</small></span></button>';
-    h += semaineHTML();
     h += '<div class="ap-go">' +
       '<button class="btn grand acc go" data-a="commencer"' + (peut ? '' : ' disabled') + '>' + IC.eclair + '<span>' +
       (restant <= 60 ? 'Encore 5 minutes' : 'Commencer') + ' <small>' + (peut ? '≈ ' + Math.max(1, minutes(Math.min(restant <= 60 ? 300 : budget, estime))) + ' min · ' + pluriel(ids.length, "matière") : ids.length ? "rien à revoir ni à découvrir" : "coche au moins une matière") + '</small></span></button></div>';
-    /* profil */
-    var n = niveau(etat.xp), bas = seuil(n), haut = seuil(n + 1), th = etat.theme || "auto";
-    h += '<h2 class="sec">Profil</h2><div class="profil">' +
-      '<div class="p-niv">' + masc(premier ? premier.m : MATS[0], "joie", 60) + '<div><b>Niveau ' + n + ' · ' + esc(titre(n)) + '</b><div class="jauge"><i style="width:' + Math.round((etat.xp - bas) / (haut - bas) * 100) + '%"></i></div><small>' + (etat.xp - bas) + ' / ' + (haut - bas) + ' XP · série de ' + pluriel(serie(), "semaine") + '</small></div></div>' +
-      '<p class="p-commun">Niveau, série et cartes sont les mêmes que dans « Par cœur » de chaque site.</p>' +
-      (parcours() ? '<details class="champ p-parcours"' + (pcTouche ? ' open' : '') + '><summary>Mon parcours<small>' + esc(resumeParcours()) + '</small></summary>' + parcoursHTML(false) + '</details>' : '') +
-      '<label class="champ">Date des épreuves<input type="date" data-a="epreuve" value="' + esc(dateEpreuve()) + '"><small>Fin juin par défaut : toutes les épreuves tombent fin juin ou début juillet. Elle sert à répartir les cartes nouvelles jusque-là.</small></label>' +
-      '<div class="champ">Affichage<div class="seg" role="radiogroup" aria-label="Affichage">' + [["auto", "Auto"], ["clair", "Clair"], ["sombre", "Sombre"]].map(function (t) {
-        return '<button role="radio" aria-checked="' + (th === t[0]) + '" class="' + (th === t[0] ? 'on' : '') + '" data-a="theme" data-v="' + t[0] + '">' + t[1] + '</button>';
-      }).join("") + '</div></div>' +
-      '<label class="ligne"><input type="checkbox" data-a="son"' + (etat.son !== false ? ' checked' : '') + '> Sons et vibrations</label>' +
-      rappelHTML() +
-      (window.Compte ? '<div class="compte-pq"></div>' : '') +
-      '<details><summary>Comment ça marche</summary><p>Chaque jour, une dose de 10 à 30 minutes. La séance commence par les cartes à revoir des matières cochées, les plus en retard d\'abord, en passant d\'une matière à l\'autre ; s\'il reste du temps, elle ajoute des cartes nouvelles. Une carte sue revient à 1, 3, 7, 14, 30 puis 60 jours ; une carte ratée revient le lendemain.</p>' +
-      '<p><b>Les conseils</b> viennent de ta progression : les cartes à revoir (et leur retard), le temps depuis la dernière révision de la matière, ta réussite quand elle passe sous 80 %, et les cartes qu\'il reste à découvrir, rapportées aux jours avant les épreuves. La raison la plus forte est écrite sous la matière. Sont conseillées les trois matières les plus urgentes, et toute matière où 5 cartes ou plus attendent d\'être revues. Tu peux toujours cocher ou décocher.</p>' +
-      '<p>Les cartes viennent des sites de chaque matière ; chacun garde aussi son bouton « Par cœur ». Pour retrouver ta progression sur un autre appareil, connecte-toi avec Google (carte « Compte ») ; sans compte, enregistre-la dans un fichier.</p>' +
-      '<div class="ligne-btn"><button class="btn petit" data-a="exporter">Enregistrer ma progression</button><label class="btn petit">Reprendre une progression<input type="file" accept=".json,application/json" data-a="importer" hidden></label></div></details>' +
-      (stockageOk ? '' : '<p class="alerte">Ce navigateur refuse l\'enregistrement : ta progression sera perdue en fermant la page.</p>') + '</div>';
+    }
+    h += '<div class="ap-cale"></div>' + navHTML();
     var y = ecran.scrollTop;
     ecran.innerHTML = h;
     ecran.scrollTop = gardeScroll ? y : 0;
@@ -344,6 +351,26 @@
       };
     });
   };
+  function profilHTML(premier) {
+    var n = niveau(etat.xp), bas = seuil(n), haut = seuil(n + 1), th = etat.theme || "auto";
+    return '<h2 class="sec">Profil</h2><div class="profil">' +
+      '<div class="p-niv">' + masc(premier ? premier.m : MATS[0], "joie", 60) + '<div><b>Niveau ' + n + ' · ' + esc(titre(n)) + '</b><div class="jauge"><i style="width:' + Math.round((etat.xp - bas) / (haut - bas) * 100) + '%"></i></div><small>' + (etat.xp - bas) + ' / ' + (haut - bas) + ' XP · série de ' + pluriel(serie(), "semaine") + '</small></div></div>' +
+      '<p class="p-commun">Niveau, série et cartes sont les mêmes que dans « Par cœur » de chaque site.</p></div>' +
+      '<h2 class="sec">Mon parcours' + (parcours() ? ' <small>' + esc(resumeParcours()) + '</small>' : '') + '</h2><div class="profil">' + parcoursHTML(!parcours()) + '</div>' +
+      (window.Compte ? '<h2 class="sec">Compte</h2><div class="profil compte-pq"></div>' : '') +
+      '<h2 class="sec">Réglages</h2><div class="profil">' +
+      '<label class="champ">Date des épreuves<input type="date" data-a="epreuve" value="' + esc(dateEpreuve()) + '"><small>Fin juin par défaut : toutes les épreuves tombent fin juin ou début juillet. Elle sert à répartir les cartes nouvelles jusque-là.</small></label>' +
+      '<div class="champ">Affichage<div class="seg" role="radiogroup" aria-label="Affichage">' + [["auto", "Auto"], ["clair", "Clair"], ["sombre", "Sombre"]].map(function (t) {
+        return '<button role="radio" aria-checked="' + (th === t[0]) + '" class="' + (th === t[0] ? 'on' : '') + '" data-a="theme" data-v="' + t[0] + '">' + t[1] + '</button>';
+      }).join("") + '</div></div>' +
+      '<label class="ligne"><input type="checkbox" data-a="son"' + (etat.son !== false ? ' checked' : '') + '> Sons et vibrations</label>' +
+      rappelHTML() +
+      '<details><summary>Comment ça marche</summary><p>Chaque jour, une dose de 10 à 30 minutes. La séance commence par les cartes à revoir des matières cochées, les plus en retard d\'abord, en passant d\'une matière à l\'autre ; s\'il reste du temps, elle ajoute des cartes nouvelles. Une carte sue revient à 1, 3, 7, 14, 30 puis 60 jours ; une carte ratée revient le lendemain.</p>' +
+      '<p><b>Les conseils</b> viennent de ta progression : les cartes à revoir (et leur retard), le temps depuis la dernière révision de la matière, ta réussite quand elle passe sous 80 %, et les cartes qu\'il reste à découvrir, rapportées aux jours avant les épreuves. La raison la plus forte est écrite sous la matière. Sont conseillées les trois matières les plus urgentes, et toute matière où 5 cartes ou plus attendent d\'être revues. Tu peux toujours cocher ou décocher.</p>' +
+      '<p>Les cartes viennent des sites de chaque matière ; chacun garde aussi son bouton « Par cœur ». Pour retrouver ta progression sur un autre appareil, connecte-toi avec Google (carte « Compte ») ; sans compte, enregistre-la dans un fichier.</p>' +
+      '<div class="ligne-btn"><button class="btn petit" data-a="exporter">Enregistrer ma progression</button><label class="btn petit">Reprendre une progression<input type="file" accept=".json,application/json" data-a="importer" hidden></label></div></details>' +
+      (stockageOk ? '' : '<p class="alerte">Ce navigateur refuse l\'enregistrement : ta progression sera perdue en fermant la page.</p>') + '</div>';
+  }
   function resumeParcours() {
     var p = parcours(); if (!p) return "";
     var s = p.specs.map(function (id) { return MATI[id] ? MATI[id].nom : id; });
@@ -358,7 +385,8 @@
     var b = e.target.closest("[data-a]");
     if (!b || S) return;
     var a = b.getAttribute("data-a");
-    if (a === "dose") { etat.dose = +b.getAttribute("data-v"); enregistrer(); rafraichir(); }
+    if (a === "onglet") changerOnglet(b.getAttribute("data-v"));
+    else if (a === "dose") { etat.dose = +b.getAttribute("data-v"); enregistrer(); rafraichir(); }
     else if (a === "theme") { etat.theme = b.getAttribute("data-v"); enregistrer(); appliquerTheme(); rafraichir(); }
     else if (a === "commencer") { var r = dose() * 60 - faitSec(); commencer(r > 60 ? Math.max(r, 240) : 300); }
     else if (a === "libre-ap") libre();
@@ -370,12 +398,14 @@
     else if (a === "pc-spe") {
       var id = b.getAttribute("data-m"), sp = brouillon.specs, i = sp.indexOf(id);
       if (i >= 0) sp.splice(i, 1); else { sp.push(id); if (sp.length > 2) sp.shift(); }
-      pcTouche = true; rafraichir();
+      rafraichir();
     }
-    else if (a === "pc-sec") { brouillon.section = b.getAttribute("data-v"); pcTouche = true; rafraichir(); }
+    else if (a === "pc-sec") { brouillon.section = b.getAttribute("data-v"); rafraichir(); }
     else if (a === "pc-ok" && brouillon && brouillon.section) {
+      var avant = parcours();
       etat.parcours = { specs: brouillon.specs.slice(0, 2), section: brouillon.section };
-      brouillon = null; pcTouche = false; enregistrer(); rafraichir(); annonce("Parcours enregistré : " + resumeParcours() + ".");
+      brouillon = null; enregistrer(); annonce("Parcours enregistré : " + resumeParcours() + ".");
+      if (avant) rafraichir(); else changerOnglet("jour");   /* premier choix : retour à la séance, qui ne montre plus que ses matières */
     }
   }
 
@@ -414,6 +444,10 @@
     appliquerTheme();
     accueil();
   };
+  IC["o-jour"] = svg('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>');
+  IC["o-semaine"] = svg('<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>');
+  IC["o-profil"] = svg('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>');
+  IC.fleche = svg('<path d="M9 6l6 6-6 6"/>', ' class="chev"');
   IC.sortie = svg('<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>');
 
   /* ---------- « Ta semaine » : temps, réponses, cartes nouvelles et acquises, révisions à venir, cartes fragiles ----------
@@ -455,10 +489,11 @@
       return '<div class="sem-j' + (x.auj ? ' auj' : '') + '"><span class="sem-v">' + esc(x.txt) + '</span><span class="sem-col"><i style="height:' + (x.v ? Math.max(8, Math.round(x.v / max * 100)) : 0) + '%"></i></span><small>' + esc(x.l) + '</small></div>';
     }).join("") + '</div>';
   }
-  function semaineHTML() {
+  function semaineHTML(plein) {
     var w = semaine(), taux = w.tot.n ? pct(w.tot.b, w.tot.n) : null;
     var resume = [hm(w.sec), pluriel(w.tot.n, "réponse")].concat(taux === null ? [] : [taux + " % justes"]).join(" · ");
-    var h = '<details class="semaine"' + (semaineOuverte ? ' open' : '') + '><summary><span class="sem-t"><b>Ta semaine</b><small>' + esc(resume) + '</small></span>' + IC.chevron + '</summary><div class="sem-corps">';
+    var h = plein ? '<section class="semaine plein"><div class="sem-tete"><span class="sem-t"><b>Ta semaine</b><small>' + esc(resume) + '</small></span></div><div class="sem-corps">'
+      : '<details class="semaine"' + (semaineOuverte ? ' open' : '') + '><summary><span class="sem-t"><b>Ta semaine</b><small>' + esc(resume) + '</small></span>' + IC.chevron + '</summary><div class="sem-corps">';
     h += '<div class="sem-bloc"><div class="sem-tt"><b>Temps</b><span>' + hm(w.sec) + ' sur 7 jours</span></div>' +
       barres(w.jours.map(function (j, i) { var m = Math.round(j.s / 60); return { v: j.s, txt: j.s ? (m ? m : "<1") : "", l: JOURS_L[jourSem(j.j)], auj: i === 6 }; }), "temps",
         "Minutes par jour : " + w.jours.map(function (j) { return JOURS_C[jourSem(j.j)] + " " + Math.round(j.s / 60) + " min"; }).join(", ")) + '</div>';
@@ -479,9 +514,10 @@
         pluriel(s.ko || 0, "échec") + ' · ' + pluriel(s.ok || 0, "réussite") + '</small></span></li>';
     }).join("") + '</ol><button class="btn petit" data-a="fragiles">' + IC.cible + '<span>Revoir ' + (fr.length > 1 ? 'ces ' + fr.length + ' cartes' : 'cette carte') + '</span></button></div>';
     h += '<div class="sem-act"><button class="btn petit" data-a="copier-semaine">Copier le bilan</button><span class="sem-copie" aria-live="polite"></span></div>';
-    return h + '</div></details>';
+    return h + (plein ? '</div></section>' : '</div></details>');
   }
   function brancherSemaine() {
+    if (ecran.querySelector(".semaine.plein")) return remplirFragiles();
     var d = ecran.querySelector("details.semaine");
     if (!d) return;
     d.addEventListener("toggle", function () { semaineOuverte = d.open; if (d.open) remplirFragiles(); });
