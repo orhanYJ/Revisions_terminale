@@ -90,7 +90,7 @@ SCENES = [
     ], vis={
         "ph0": dict(type="tableau", img="g1-e6-charles-de-gaulle", de=[1.0, .5, .5], a=[1.25, .5, .45],
                     legende="The nuclear-powered aircraft carrier Charles de Gaulle, 2024 · photo Matgrt, CC BY 4.0 (Wikimedia Commons)"),
-        "m0": dict(type="tableau", img="g1-carte-monde-en", de=[1.15, .5, .37], a=[1.22, .5, .37], legende=CARTE_MONDE),
+        "m0": dict(type="tableau", img="g1-carte-monde-en", de=[1.25, .5, .36], a=[1.32, .5, .36], legende=CARTE_MONDE),
         "q1": dict(type="question", t="Is France really a great maritime power?"),
         "plan": dict(type="liste", titre="Episode 6 · the plan", items=[
             "V.1 · The aspects: overseas territories, navy, CMA CGM, shipyards, fish, ports",
@@ -127,7 +127,7 @@ SCENES = [
         "m1": dict(type="tableau", img="g1-carte-monde-en", de=[1.8, .34, .2], a=[2.6, .34, .27], legende=CARTE_MONDE),
         "m2": dict(type="tableau", img="g1-carte-monde-en", de=[2.2, .14, .42], a=[2.6, .12, .5], legende=CARTE_MONDE),
         "m3": dict(type="tableau", img="g1-carte-monde-en", de=[2.2, .84, .5], a=[2.6, .88, .52], legende=CARTE_MONDE),
-        "m4": dict(type="tableau", img="g1-carte-monde-en", de=[2.0, .6, .52], a=[2.3, .6, .56], legende=CARTE_MONDE),
+        "m4": dict(type="tableau", img="g1-carte-monde-en", de=[2.1, .6, .46], a=[2.4, .6, .47], legende=CARTE_MONDE),
         "lien1": dict(type="note", terme="This shows that…", cles=["overseas", "every ocean"],
                       t="Its overseas territories make France present on every ocean.",
                       etape="Réunion, Mayotte, the Scattered Islands, the French Southern Lands: the Indian Ocean", x=170, y=200, w=940),
@@ -279,8 +279,8 @@ SCENES = [
         "{ge.15}Oil, twenty-nine thousand. {ge.16}Maritime transport, twenty-two thousand.",
         "And the activities of the future? {ge.17}Marine renewable energies: only eight hundred. {ge.18}Marine minerals: seven hundred. "
         "They still weigh very little.",
-        "{-ge}{imp}The example. France is the third European country for fishing. {imp.1}The French eat thirty-four kilos of seafood "
-        "per person per year. {imp.g}But seafood imports reach six billion euros, {imp.d}against one point six billion of exports.",
+        "{-ge}{imp}The example. France is the third European country for fishing. The French eat thirty-four kilos of seafood "
+        "per person per year. But seafood imports reach six billion euros, {imp.d}against one point six billion of exports.",
         "{-imp}{lien7}This shows that the sea feeds the French economy, {!but France depends on others}but that France depends on other countries for its seafood.",
         ("P", 0.5),
         "{-lien7}",
@@ -407,7 +407,7 @@ SCENES = [
         "mod": dict(type="liste", titre="Idea 4 · modernising the ports", cles=["competitive", "cruise", "military"], items=[
             "Projects financed by the State and local authorities: stay competitive in globalisation",
             "Diversify activities: cruise tourism", "Maintain naval military-industrial complexes"], x=150, y=150, w=980),
-        "p4": dict(type="tableau", img="g1-carte-metro-en", de=[2.0, .58, .6], a=[2.6, .58, .62], legende=CARTE_METRO),
+        "p4": dict(type="tableau", img="g1-carte-metro-en", de=[2.2, .58, .6], a=[3.0, .58, .63], legende=CARTE_METRO),
         "lien11": dict(type="note", terme="This shows that…", cles=["public investment", "competition"],
                        t="Public investment tries to keep French ports in the competition.",
                        etape="Marseille-Fos: the Fos 4XL project extends the container terminals", x=170, y=200, w=940),
@@ -451,7 +451,7 @@ SCENES = [
                        etape="Scandola, Corse-du-Sud", x=170, y=200, w=940),
         "ga": dict(type="graphe", titre="Share of French waters in marine protected areas (Ministry for the Ecological Transition, July 2019)",
                    x=140, y=120, w=1000, h=540, marges=[96, 40, 40, 74],
-                   ax=dict(x=[2005, 2020.5], y=[0, 28], gx=[2006, 2009, 2013, 2014, 2019], gy=[10, 20], lx="", ly="% of French waters"),
+                   ax=dict(x=[2005, 2020.5], y=[0, 28], gx=[2006, 2009, 2014, 2019], gy=[10, 20], lx="", ly="% of French waters"),
                    el=courbe_amp()),
         "om": dict(type="liste", titre="Why mostly overseas?", cles=["second", "97%"], items=[
             "France: the 2nd maritime space in the world, over 10 million km²", "97% of it lies overseas"], x=330, y=170, w=620),
@@ -483,7 +483,7 @@ SCENES = [
         ("P", 0.5),
         "{-lien14}",
     ], vis={
-        "s0": dict(type="tableau", img="g1-carte-synth-en", de=[1.08, .5, .38], a=[1.13, .5, .38], legende=CARTE_SYNTH),
+        "s0": dict(type="tableau", img="g1-carte-synth-en", de=[1.22, .5, .37], a=[1.28, .5, .37], legende=CARTE_SYNTH),
         "tri": dict(type="liste", titre="Idea 3 · maritime areas in globalisation", cles=["circulation", "economic", "strategic"], items=[
             "A space of circulation: highways between the three centres, secondary routes, Arctic routes, façades",
             "Economic stakes: fishing grounds, offshore oil and gas, major ports, the largest maritime domains",

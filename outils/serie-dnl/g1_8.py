@@ -267,7 +267,7 @@ SCENES = [
             dict(nom="UNCLOS", d=1982, q="EEZs created"), dict(nom="Shanghai", d=2010, q="first port"),
             dict(nom="Piracy", d=2011, q="668 incidents"), dict(nom="Ruling", d=2016, q="12 July"),
             dict(nom="Ever Given", d=2021, q="23 March"), dict(nom="Israel–Lebanon", d=2022, q="sea border"),
-            dict(nom="Houthis", d=2023, q="late 2023"), dict(nom="Shanghai · Chancay", d=2024, q="50 M TEUs · new port"),
+            dict(nom="Houthis", d=2023, q="late 2023"), dict(nom="Chancay", d=2024, q="port opens"),
         ]),
     }),
 

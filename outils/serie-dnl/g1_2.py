@@ -20,7 +20,8 @@ PRONONCIATION = {"Huizhou": "Hway-joe", "CNOOC": "C-nook", "Øresund": "Ur-uh-su
                  "Clarion": "Clair-ee-un", "Clipperton": "Clip-per-tun", "Hein": "Hine", "Papua": "Pah-poo-ah",
                  "Waterworth": "Water-worth", "Nassau": "Nass-saw", "Bermuda": "Ber-mew-da", "CLIA": "C L I A",
                  "Gibraltar": "Ji-brawl-ter", "Tunisia": "Tew-nee-zee-ah", "Malta": "Mol-ta", "bycatch": "by-catch",
-                 "Indonesia": "In-doe-nee-zha", "Mandeb": "Man-deb"}
+                 "Indonesia": "In-doe-nee-zha", "Mandeb": "Man-deb", "el-Mandeb": "el Man-deb",
+                 "Clarion-Clipperton": "Clair-ee-un Clip-per-tun"}
 
 MAP_SYNTH = "Map: the sea, a space of stakes · Natural Earth data"
 MAP_CHOKE = "Map: oil and the choke points · Natural Earth data"
@@ -78,9 +79,7 @@ SCENES = [
          beats=[
         "{syn1}Look at this map. It sums up the whole theme, and today we read its middle column: the economic stakes. "
         "{syn1.1}In green, the major fishing grounds: off Peru, off West Africa, in the North Atlantic, around Indonesia and in the seas of East Asia. "
-        "{syn1.2}And the purple dots: offshore oil and gas fields. The Gulf of Mexico, the Gulf of Guinea, the North Sea, the Persian Gulf…",
-        "{syn1.3}And in orange, the top five states by fishing volume on this map: China, Indonesia, Russia, Peru and the United States. "
-        "Asia again, as with the ports… but not only Asia.",
+        "{syn1.2}And the purple dots: offshore oil and gas fields. The Gulf of Mexico, the Gulf of Guinea, the Persian Gulf…",
         ("P", 0.8),
         "{-syn1}{mres}So the sea is a {!reservoir}reservoir. Fish, oil and gas, minerals, energy. Each one is a source of food, of power or of money "
         "for the states and the companies that exploit it… and each one has a cost. Let's take them one by one.",
@@ -99,14 +98,14 @@ SCENES = [
         "And overfishing means fishing faster than the stocks can renew themselves. That is the concern today: fish stocks are being depleted. "
         "And if the stocks collapse, what happens to the millions of people who live on fish? That is why the fishing sector is a real stake.",
         "{-def1}{gf}So what can be done? Farm the fish instead of catching them. Aquaculture is a solution, to limit wild captures. And look who dominates both: Asia. "
-        "Here are the biggest harvests of 2022, in million tonnes. In blue, wild capture. In green, aquaculture. "
-        "{gf.1}{gf.2}{gf.3}{gf.4}China, far ahead. {gf.5}{gf.6}Then Indonesia, twenty-two million tonnes. {gf.7}{gf.8}India, fifteen point eight. "
+        "Here are the biggest harvests of 2022, in million tonnes. {gf.1}In blue, wild capture. {gf.2}In green, aquaculture. "
+        "{gf.3}{gf.4}China, far ahead. {gf.5}{gf.6}Then Indonesia, twenty-two million tonnes. {gf.7}{gf.8}India, fifteen point eight. "
         "{gf.9}{gf.10}Vietnam, eight point eight. {gf.11}{gf.12}Peru, five point five, {gf.13}{gf.14}and Russia, five point three.",
         ("P", 0.8),
         "{-gf}{def2}But some fishing methods do real damage. Take {!bottom trawling}bottom trawling: a net dragged along the seabed. "
         "{def2.1}It can destroy coral reefs and seabed life, and it raises plumes of sediment so big that they are visible from space.",
-        "{-def2}{byc}And there is the bycatch: the unwanted fish and marine life caught in the net. It can make up forty to ninety per cent "
-        "of the catch… and it is thrown back into the sea.",
+        "{-def2}{byc}And there is the bycatch. Unwanted fish and marine life can make up forty to ninety per cent "
+        "of the bycatch… and it is thrown back into the sea.",
     ], vis={
         "q3": dict(type="question", t="Can the sea feed us without running out of fish?"),
         "def1": dict(type="def", cles=["wild", "farms"], terme="Capture fisheries / aquaculture",
@@ -119,21 +118,20 @@ SCENES = [
         "def2": dict(type="def", cles=["seabed", "space"], terme="Bottom trawling",
                      t="Dragging a net along the seabed, which destroys it.",
                      etape="Coral reefs and seabed life destroyed; sediment plumes visible from space.", x=170, y=200, w=940),
-        "byc": dict(type="mot", t="40–90%", g="of the catch can be bycatch, thrown back into the sea", y=230, taille=140),
+        "byc": dict(type="mot", t="40–90%", g="of the bycatch can be unwanted fish and marine life, thrown back into the sea", y=230, taille=140),
     }),
 
     # ================================================================ I.2.1 l'exemple : la Chine (et le Pérou)
     dict(id="chine", chap="China's fish farms", fond="nuit", humeur="calme",
          retenir="Example: China harvested 88.6 million tonnes in 2022, 75.4 million of them from aquaculture. Also: Peru, 5.5 million tonnes, almost all wild capture.",
          beats=[
-        "{syn2}Now the example. China. {chn}In 2022, it harvested eighty-eight point six million tonnes of fish and seafood. "
+        "{syn2}Now the example. China. {chn}In 2022, it harvested eighty-eight point six million tonnes. "
         "{chn.1}And seventy-five point four million of them came from aquaculture: far more than from wild capture.",
-        "{-chn}Think about it: in China, more than four fish out of five now come from a farm, not from the wild. "
+        "{-chn}Think about it: in China, more than four tonnes out of five now come from a farm, not from the wild. "
         "This shows that aquaculture now outweighs wild capture, especially in Asia, where both dominate.",
         ("P", 0.8),
         "{-syn2}{syn3}Now cross the Pacific. Off Peru, one of the great fishing grounds of the world. {pe}Peru harvested five point five "
-        "million tonnes in 2022… almost all of it from wild capture. The opposite model. "
-        "So two ways of using the sea: farming it, as China does, or fishing its wild stocks, as Peru does. And wild stocks are exactly the ones threatened by overfishing.",
+        "million tonnes in 2022… almost all of it from wild capture. The opposite model.",
     ], vis={
         "syn2": dict(type="tableau", img="g1-carte-synth-en", de=[1.3, .7, .38], a=[2.2, .75, .36], legende=MAP_SYNTH),
         "chn": dict(type="note", terme="China · 2022", cles=["88.6", "75.4"],
@@ -153,10 +151,10 @@ SCENES = [
         "{-m30}{off}Where? {off.1}The Gulf of Mexico, California, Venezuela, south-east Brazil. {off.2}The Gulf of Guinea, the North Sea, "
         "the Caspian Sea and the Persian Gulf. {off.3}And the Arctic, a potential resource for tomorrow.",
         "So the oil and gas of the sea lie off the Americas, Africa, Europe and Asia. "
-        "{-off}{syn5}Find them on the map: the purple dots, from the Gulf of Mexico to the Persian Gulf. Some lie in shallow seas, others far out in deep water. "
+        "{-off}{syn5}Find them on the map: the purple dots, from the Gulf of Mexico to the Persian Gulf. "
         "{-syn5}{dw}And exploration goes on, to find new deposits. But production moves into deep water: more than one hundred metres. That is technically difficult… and risky. "
         "{dw.1}Remember one name: Deepwater Horizon. We will come back to it.",
-        "{-dw}{q4}So why take the risk? Why drill under hundreds of metres of water? Because offshore fields help states reduce their dependence on imports. "
+        "{-dw}{q4}So why take the risk? Why drill in deep water? Because offshore fields help states reduce their dependence on imports. "
         "A barrel produced in your own waters is a barrel you do not have to buy abroad.",
         "{-q4}{scs1}Here is the example, in the South China Sea. {hz}In March 2025, the China National Offshore Oil Corporation, CNOOC, "
         "discovered Huizhou nineteen-six: an oilfield of one hundred million tons, {hz.1}inside China's own exclusive economic zone.",
@@ -186,7 +184,7 @@ SCENES = [
         "{-q5}{hist}And it is not new. {hist.1}Humans have mined the ocean floor since the nineteen-fifties: diamonds, gold, gravel. "
         "{hist.2}Then, from the nineteen-sixties, manganese nodules, which contain nickel, copper and cobalt. "
         "{hist.3}Today, the target is the polymetallic nodules of the deep ocean, on the abyssal plains. They also hold titanium and rare earth elements.",
-        "{-hist}{nod}Here they are: lumps of metal lying on the deep seabed. Why the rush? Because high technology and the green-energy "
+        "{-hist}{nod}Here they are: lumps like these lie on the deep seabed. Why the rush? Because high technology and the green-energy "
         "economy need critical metals. High technology, green energy: both need these metals, and the deep sea has them. "
         "But scientists are cautious. In the journal Nature, in February 2020, they wrote this.",
         "{-nod}",
@@ -227,7 +225,7 @@ SCENES = [
         "{-q9}{emr}Four kinds. {emr.1}Ocean thermal energy, in thermal energy conversion plants. {emr.2}Offshore wind: turbines on fixed foundations, "
         "or floating. {emr.3}Tidal energy, with tidal turbines. {emr.4}And wave energy, with wave energy converters.",
         "{-emr}{pot}Why do we say a potential? Because these energies are still to be developed. The wind, the tides, the waves: "
-        "the resource is there, all around the coasts, but most of it is still waiting to be used.",
+        "the resource is there, but it is still waiting to be developed.",
         "{-pot}{ore}The example is the Øresund, the strait between Denmark and Sweden. Offshore wind turbines stand in its shallow waters… "
         "right next to the cruise ships sailing to and from the Baltic.",
         "{ore2}This shows that the sea already produces renewable energy, here in a shallow strait close to big cities.",
@@ -263,7 +261,7 @@ SCENES = [
             "Extraction: overfishing; dredging for nodules and diamonds; oil spills",
             "Destruction of marine and coastal habitats and landscapes"], x=130, y=140, w=1020),
         "dwh": dict(type="tableau", img="g1-e2-deepwater", de=[1.0, .5, .5], a=[1.25, .5, .42],
-                    legende="The Deepwater Horizon fire, 21 April 2010 (photo: US Coast Guard, Wikimedia Commons, public domain)"),
+                    legende="The Deepwater Horizon rig on fire, Gulf of Mexico, 2010 (photo: US Coast Guard, Wikimedia Commons, public domain)"),
         "dwh2": dict(type="note", terme="Deepwater Horizon · 20 April 2010", cles=["11", "largest"],
                      t="The rig explodes: 11 workers killed, the largest accidental marine oil spill in the world.", x=40, y=440, w=620, bande=True),
         "syn4": dict(type="tableau", img="g1-carte-synth-en", de=[1.3, .3, .35], a=[2.4, .25, .28], legende=MAP_SYNTH),
@@ -315,8 +313,7 @@ SCENES = [
         "On this map, the red area: the attacks on ships, since late 2023, right at the strait of Bab el-Mandeb. "
         "Exactly the kind of dangerous sea a cable must avoid.",
         "{-rs}{scs2}…and the contested South China Sea.",
-        "{-scs2}{wwl}So the cable goes round both. This shows that cable routes avoid dangerous seas. "
-        "The Internet looks invisible… but it has a geography, and it follows the risks of the sea.",
+        "{-scs2}{wwl}So the cable goes round both. This shows that cable routes avoid dangerous seas.",
     ], vis={
         "q6": dict(type="question", t="How does the Internet cross the ocean?"),
         "cab": dict(type="liste", titre="Submarine cables", cles=["fastest", "vulnerable"], items=[
@@ -340,14 +337,14 @@ SCENES = [
          beats=[
         "{q7}The sea is also a space of leisure. The idea: cruise tourism, hit by Covid-19 in 2020, has rebounded and keeps growing fast.",
         "{-q7}{cr}In 2020, the pandemic hit the cruise industry badly. But, fuelled by heavy consumer demand and industry innovation, "
-        "cruising rebounded faster than international tourism. Faster than tourism as a whole: that is the surprise.  {cr.1}Two million more people went on cruises in 2023 than in 2019. "
+        "cruising rebounded faster than international tourism. Faster than tourism as a whole: that is the surprise. {cr.1}Two million more people went on cruises in 2023 than in 2019. "
         "{cr.2}Demand was predicted to top thirty-five million passengers in 2024. {cr.3}And world cruise capacity is forecast to grow "
         "by at least ten per cent from 2024 to 2028.",
         "{-cr}{gcr}So where do the passengers go? Here are the regions of 2023. {gcr.1}First, by far: the Caribbean, the Bahamas and Bermuda. "
         "{gcr.2}Then the Mediterranean. {gcr.3}The rest of Europe, {gcr.4}Alaska, {gcr.5}the west coast of North America, {gcr.6}Asia and China.",
         "{-gcr}{nas}The example: the Caribbean, the Bahamas and Bermuda, the first cruise region in the world: forty-four point two per cent "
         "of cruise passengers in 2023, far ahead of the Mediterranean, eighteen point five. More than twice its share. "
-        "Here, in Nassau, in the Bahamas, several giant cruise ships can stand side by side in one harbour. "
+        "Here, in the Bahamas: giant cruise ships side by side in one harbour. "
         "{nas2}This shows that the sea has become a major space of leisure, concentrated in a few warm regions.",
     ], vis={
         "q7": dict(type="question", t="A space of leisure?"),
@@ -372,12 +369,11 @@ SCENES = [
          retenir="The seas are also routes for migrants and refugees, and dangerous ones. In the Mediterranean: western, central and eastern routes. Example: the central route, from Libya and Tunisia to Italy and Malta.",
          beats=[
         "{q8}Last idea. The sea carries people as well as goods. For refugees and migrants, it is a route… and a dangerous one.",
-        "{-q8}{med}It is the same sea as the cruise ships and the container ships… but not the same journey. Why dangerous? Because the boats cross the open sea, between two coasts, far from any port. Look at the Mediterranean: between Africa, the Middle East and the European Union. Several migration routes cross it. "
+        "{-q8}{med}It is the same sea as the cruise ships and the container ships… but not the same journey. Why dangerous? Because the boats cross the open sea. Look at the Mediterranean: between Africa, the Middle East and the European Union. Several migration routes cross it. "
         "{mr}{mr.1}The western route: from Morocco and Algeria to Spain, through the Strait of Gibraltar. "
         "{mr.2}The central route. {mr.3}The eastern route. {mr.4}And they are fed by an East African route.",
         "{-mr}{cmr}The example: the central Mediterranean route, from Libya and Tunisia to Italy and Malta. "
-        "{cmr.1}Migrants, many of them coming by an East African route, {cmr.2}cross the open sea to reach the southern edge of the European Union. "
-        "For them, the sea is not a highway. It is a danger.",
+        "{cmr.1}Migrants, many of them coming by an East African route, {cmr.2}cross the open sea to reach the southern edge of the European Union.",
         "{-cmr}{-med}{mig}This shows that the sea is a route for people as well as goods. "
         "{mig.1}And the eastern route is another case: from Turkey to Greece and Cyprus.",
     ], vis={
@@ -464,7 +460,7 @@ SCENES = [
 ]
 
 QUIZ = [
-    dict(q="In 2022, where did most of China's 88.6 million tonnes of fish and seafood come from?",
+    dict(q="In 2022, where did most of China's harvest of 88.6 million tonnes come from?",
          r=["Aquaculture (75.4 million tonnes)", "Wild capture in the Pacific", "Imports from Peru", "Bottom trawling in the high seas"],
          ok=0, voir="chn", ex="Aquaculture now outweighs wild capture, especially in Asia."),
     dict(q="What share of world oil and gas is produced offshore?",

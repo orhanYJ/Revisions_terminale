@@ -25,7 +25,10 @@ PRONONCIATION = {"Bab el-Mandeb": "Bab el-Man-deb", "Houthi": "Hoo-thee", "Houth
                  "Kra": "Krah", "Wei-Yu": "Way-yoo", "Fadhil": "Fah-deel", "beriberi": "berry-berry",
                  "UNCLOS": "Un-kloss", "BBNJ": "B, B, N, J", "Djibouti": "Ji-boo-tee", "Nasser": "Nah-ser",
                  "Montego Bay": "Mon-tee-go Bay", "Alphaliner": "Alfa-liner",
-                 "Fau": "Foe", "Colombo": "Co-lom-bo", "Polynesia": "Polly-nee-zha"}
+                 "Fau": "Foe", "Colombo": "Co-lom-bo", "Polynesia": "Polly-nee-zha",
+                 "Nice": "Neess", "CMA": "C M A", "CGM": "C G M", "EEZ": "E E Z", "EEZs": "E E Zs", "TEUs": "T E Us",
+                 "MPAs": "M P As", "MPA": "M P A", "CO2": "C O two", "HMS": "H M S", "X-Press": "Express", "FAL": "F A L",
+                 "COP15": "Cop fifteen", "Gibraltar": "Ji-brawl-ter"}
 
 CARTE_LEG = "Map: {} · Natural Earth data"
 
@@ -207,12 +210,11 @@ SCENES = [
          beats=[
         "{def3}Idea four. Beyond the EEZs, the high seas belong to {!no state}no state. "
         "International waters, beyond national jurisdiction. {def3.1}Here, freedom of navigation reigns. "
-        "But the other side of that freedom is weak control: illegal fishing, abuses on board, pollution.",
+        "But the other side of that freedom is weak control: illegal fishing, abuses on board, pollution. That is why protecting the high seas has become a diplomatic issue: we will come back to it at the end of this episode.",
         "The example is a ship, the Wei-Yu 18: a Chinese squid-fishing ship, working in the South Atlantic and off Peru. "
         "{-def3}{wei}{wei.1}On board, Fadhil, a young deckhand. He spent a year, from 2018 to 2019, far from any port. "
         "{wei.2}He died of beriberi, a disease of malnutrition, on the twenty-sixth of September 2019, and he was buried at sea.",
-        "{-wei}{li3}This shows that abuses on board go unchecked on the high seas. "
-        "That is why protecting the high seas has become a diplomatic issue: we will come back to it at the end of this episode.",
+        "{-wei}{li3}This shows that abuses on board go unchecked on the high seas.",
     ], vis={
         "def3": dict(type="def", cles=["no", "freedom", "weak"], terme="The high seas (international waters)",
                      t="Beyond national jurisdiction: no state owns them. Freedom of navigation reigns…",
@@ -288,7 +290,7 @@ SCENES = [
          retenir="1956: Nasser nationalises the Suez Canal → the Suez Crisis, closed for a year. 1967–1975: closed for eight years after the 1967 war.",
          beats=[
         "{fz}{fz.1}And because a canal is so vital, it is fought over. The example: the Suez Canal again. "
-        "In 1869, it opens. {fz.2}In 1956, the Egyptian president Gamal Abdel Nasser nationalises it. "
+        "In 1869, it opens. {fz.2}In 1956, Nasser nationalises it. "
         "That sparks the Suez Crisis, and the canal is closed for a year. "
         "{fz.3}Then the 1967 war closes it for eight years, until 1975. {fz.4}And in 2021, the Ever Given, for six days.",
         "{-fz}{li5}This shows that a canal is so vital to world trade that its control is fought over.",
@@ -301,12 +303,12 @@ SCENES = [
 
     # ================================================================ II.2.3 : Malacca, trois échelles
     dict(id="malacca", chap="II.2 · Malacca at three scales", fond="nuit", humeur="lumiere",
-         retenir="Malacca: 940 km long, about 3 km wide at its narrowest. World scale (one third of world trade; 55,957 transits in 2000 → 84,456 in 2017) · regional (80% of China's and Japan's oil imports) · national (about 60% of China's oil).",
+         retenir="Malacca: 940 km long, about 3 km wide at its narrowest. World scale (a quarter to a third of world trade; 55,957 transits in 2000 → 84,456 in 2017) · regional (80% of China's and Japan's oil imports) · national (about 60% of China's oil).",
          beats=[
         "{mk}Idea three. A strait such as Malacca is a choke point at several scales at once. Look: between the Indian Ocean and the Pacific. "
         "About nine hundred and forty kilometres long, and only about three kilometres wide at its narrowest: a mile and a half. "
         "It is the shortest shipping channel between the two oceans, linking the Middle East to China, Japan and South Korea.",
-        "{-mk}{ech}So, three scales. {ech.1}The world scale: one third of world trade. Vessel transits rose from fifty-five thousand nine hundred and fifty-seven in 2000, "
+        "{-mk}{ech}So, three scales. {ech.1}The world scale: between a quarter and a third of world trade, depending on the source. Vessel transits rose from fifty-five thousand nine hundred and fifty-seven in 2000, "
         "to eighty-four thousand four hundred and fifty-six in 2017. "
         "{ech.2}The regional scale, East Asia: China and Japan rely on it for eighty per cent of their oil imports. "
         "{ech.3}And the national scale: China's oil. China calls this dependence its main geopolitical choke-point challenge.",
@@ -320,7 +322,7 @@ SCENES = [
         "mk": dict(type="tableau", img="g1-carte-choke-en", de=[1.3, .7, .45], a=[2.4, .72, .45],
                    legende=CARTE_LEG.format("oil and the choke points · the Strait of Malacca")),
         "ech": dict(type="liste", titre="Malacca at three scales", cles=["World", "Regional", "National"], items=[
-            "World: one third of world trade · transits 55,957 (2000) → 84,456 (2017)",
+            "World: a quarter to a third of world trade · transits 55,957 (2000) → 84,456 (2017)",
             "Regional: China and Japan rely on it for 80% of their oil imports",
             "National: China's oil, its main geopolitical choke-point challenge"], x=150, y=160, w=980),
         "sg": dict(type="tableau", img="g1-e3-singapore", de=[1.0, .5, .5], a=[1.15, .55, .55],
@@ -366,7 +368,7 @@ SCENES = [
         "{def6.1}And one crisis can divert the world's ships {!for years}for years.",
         "{-def6}{bm}The example: Bab el-Mandeb. In late 2023, Yemen's Houthi rebels begin attacking "
         "merchant ships near the strait. And the Suez route is largely abandoned… for the Cape of Good Hope.",
-        "{-bm}{cap}Look at the detour: round the whole of Africa. Also on the map: Djibouti, at the mouth of the Red Sea, "
+        "{-bm}{cap}Look at the detour: round the whole of Africa. And Djibouti, at the mouth of the Red Sea, "
         "which hosts foreign military bases.",
         "{-cap}{dt}{dt.1}{dt.2}{dt.3}{dt.4}{dt.5}The Houthi detour, in figures: oil in transit, 2023 against 2025. Suez: from eight point eight to four point nine. "
         "{dt.6}{dt.7}{dt.8}Bab el-Mandeb: from eight point six to four point two. They lost about half their oil. "
@@ -395,7 +397,7 @@ SCENES = [
     dict(id="riverains", chap="II.2 · One strait, two views", fond="nuit", humeur="calme",
          retenir="Users (China, Japan, the USA) see a strategic axis: free movement, safety. Neighbours see a fragile inland sea and fear outside navies. Malacca: Malaysia, Indonesia and Singapore cooperate (piracy, pollution, haze).",
          beats=[
-        "{uvq}Idea six. User states and neighbouring states do not see a strait in the same way. The geographer Nathalie Fau has shown it for Malacca. "
+        "{uvq}Idea six. User states and neighbouring states do not see a strait in the same way. Nathalie Fau showed it for Malacca, in 2016. "
         "{-uvq}{uv}The users, China, Japan, the USA, see a strategic axis of the world economy. They care about free movement, "
         "and the safety of their ships against piracy and terrorism. In a war between the USA and China, control of the Strait of Malacca would be vital.",
         "{uv.d}The neighbouring states see something else: an inland sea, fragile, where populations living off the sea are concentrated. "
@@ -409,7 +411,7 @@ SCENES = [
         "uvq": dict(type="question", t="Two ways of seeing a strait"),
         "uv": dict(type="cols", g="User states", gq="China, Japan, the USA: a strategic axis of the world economy; free movement, safety against piracy and terrorism",
                    d="Neighbouring states", dq="an inland sea, fragile, full of people living off the sea; fear of outside navies, as off Somalia",
-                   vs="≠", repere="Nathalie Fau, geographer: two views of Malacca"),
+                   vs="≠", repere="After Nathalie Fau (2016): two views of Malacca"),
         "coop": dict(type="liste", titre="The Strait of Malacca: three neighbours", items=[
             "Malaysia, Indonesia, Singapore share the strait", "… and its problems: piracy, pollution, the haze from forest fires",
             "→ the states along a strait must cooperate to secure it"], marques=["1", "2", "→"], x=150, y=170, w=980),
@@ -464,7 +466,7 @@ SCENES = [
         "{amel.3}Develop new green fuels, green methanol, hydrogen. {amel.4}And recycle ships.",
         "{-amel}{xp}{xp.1}The example: Colombo, in Sri Lanka, June 2021. The container ship X-Press Pearl catches fire and sinks offshore, "
         "{xp.2}spilling chemicals and plastic pellets on the coast. {xp.3}This shows that a single ship can still cause serious pollution.",
-        "{-xp}{lng}Also: the CMA CGM Notre Dame, in service in 2026, runs on liquefied natural gas, less polluting than heavy fuel oil.",
+        "{-xp}{lng}Also: the CMA CGM Notre Dame, built in 2026, runs on liquefied natural gas, less polluting than heavy fuel oil.",
     ], vis={
         "pc": dict(type="mot", t="3%", g="shipping's share of greenhouse-gas emissions · far less CO2 per kg than any other transport", y=230, taille=170),
         "amel": dict(type="liste", titre="Four ways to make shipping cleaner", items=[
@@ -520,7 +522,7 @@ SCENES = [
     ], vis={
         "def9": dict(type="def", cles=["BBNJ", "outside"], terme="BBNJ · the high seas treaty (2023)",
                      t="Biodiversity Beyond National Jurisdiction: an agreement that allows marine protected areas outside the EEZs.",
-                     etape="Because the high seas belong to no one, only treaties can protect them", x=170, y=200, w=940),
+                     etape="Because the high seas belong to no one, states negotiate treaties to protect them", x=170, y=200, w=940),
         "tr": dict(type="frise", items=[
             dict(nom="COP15", d=2022, q="30% by 2030"), dict(nom="BBNJ adopted", d=2023, q="the high seas treaty"),
             dict(nom="60 ratifications", d=2025, q="September"), dict(nom="In force", d=2026, q="January")]),
@@ -542,7 +544,7 @@ SCENES = [
         ("P", 2.0),
         "{-pa2}{mod}Here is a model paragraph. {mod.1}Choke points are only partly a source of conflict, because the risks they concentrate also force states to cooperate. "
         "{mod.2}On the one hand, their narrowness makes them targets: since late 2023, Houthi attacks near Bab el-Mandeb have pushed ships round the Cape of Good Hope, "
-        "and Iran threatens from time to time to close the Strait of Hormuz, through which a fifth of the world's oil passes.",
+        "and Iran threatens from time to time to close the Strait of Hormuz, through which about a fifth of the world's oil passes.",
         "{mod.3}On the other hand, the same dangers bring neighbours together: Malaysia, Indonesia and Singapore must cooperate to secure the Strait of Malacca "
         "against piracy, pollution and haze; and naval patrols helped piracy fall from a peak of six hundred and sixty-eight incidents in 2011 to three hundred and seventy-five in 2020. "
         "{mod.4}So choke points concentrate conflict, and for that very reason they make cooperation necessary.",
@@ -562,7 +564,7 @@ SCENES = [
     dict(id="recap", chap="Recap", fond="nuit", humeur="calme", beats=[
         "{carte}Let's sum up. {carte.1}The EEZs: two hundred nautical miles of resources for the coastal state, since UNCLOS in 1982; "
         "France has the second largest, ten point seven million square kilometres. "
-        "{carte.2}The choke points: Suez, twelve per cent of world trade; Malacca, at three scales; Hormuz, a fifth of the world's oil; "
+        "{carte.2}The choke points: Suez, about twelve per cent of world trade; Malacca, at three scales; Hormuz, a fifth of the world's oil; "
         "and Bab el-Mandeb, where the Houthi attacks sent ships round the Cape. "
         "{carte.3}The high seas: free, but badly controlled. {carte.4}And sustainability: MPAs at about eleven per cent, far from thirty, "
         "and the high seas treaty, in force since January 2026.",

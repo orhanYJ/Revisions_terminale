@@ -24,7 +24,9 @@ PRONONCIATION = {"TEUs": "tee-ee-yous", "TEU": "tee-ee-you", "CMA": "C M A", "CG
                  "Yantian": "Yahn-tyen", "Tianjin": "Tyen-jin", "Xi": "Shee", "Jinping": "Jin-ping", "Houthis": "Hoo-theez",
                  "Mandeb": "Man-deb", "Tanger": "Tahn-jay", "Gdansk": "Guh-dansk", "Dunkerque": "Dun-kerk",
                  "Havre": "Ahv-ruh", "Valemax": "Vah-lay-max", "Hedland": "Hed-land", "Maersk": "Mairsk",
-                 "COSCO": "Cosco", "Klang": "Klahng", "Irina": "Ee-ree-na", "Barbie": "Bar-bee"}
+                 "COSCO": "Cosco", "Klang": "Klahng", "Irina": "Ee-ree-na", "Barbie": "Bar-bee",
+                 "Ki-moon": "Kee-moon", "Ningbo-Zhoushan": "Ning-bo Joe-shahn", "el-Mandeb": "el Man-deb",
+                 "Hapag-Lloyd": "Hah-pahg Loyd", "HMM": "H M M", "Rodolphe": "Roh-dolf", "Jacques": "Zhahk"}
 
 MAP_ROUTES = "Map: shipping routes · Natural Earth data"
 
@@ -120,7 +122,7 @@ SCENES = [
         "according to UNCTAD. Nearly twice as much. {gr1.3}With only two dips: the crisis of 2009, and the Covid-19 pandemic, in 2020.",
         "{-gr1}{map1}And where do these ships sail? Mostly between the three centres of the global economy. "
         "On this map, in beige: North America, Western Europe… and Eastern Asia. The giant ships connect them, "
-        "and the thickest line of all is the route between Asia and Europe.",
+        "and the main route of all is the one between Asia and Europe.",
         "{-map1}{vm}Now, one ship shows why the sea has no rival. The Valemax ore carriers. Each of them carries about four hundred thousand tonnes "
         "of iron ore, from Brazilian ports to Chinese steel mills, across the Atlantic and the Indian Oceans. "
         "{vm.1}This shows that only ships can move such huge loads over such long distances.",
@@ -147,7 +149,7 @@ SCENES = [
         "{gf.2}Dry bulk, iron ore, grain, coal: up from twenty-seven to forty-three per cent. "
         "{gf.3}General cargo collapses, from seventeen to four. {gf.4}And container ships: from a tiny share… to fourteen per cent.",
         "The rise of the container ship is the great change since 1980. But in tonnage, raw materials still dominate.",
-        "{-gf}{ph2}Here is where the bulk comes from. Port Hedland, in Western Australia: the largest bulk export port in the world. "
+        "{-gf}{ph2}Here is where the bulk comes from: an iron-ore train at Port Hedland, in Western Australia, the largest bulk export port in the world. "
         "It ships more than five hundred million tonnes a year, almost all of it iron ore, loaded onto bulk carriers bound for Asia.",
         "This shows that raw materials carried in bulk weigh most in sea trade.",
     ], vis={
@@ -217,7 +219,7 @@ SCENES = [
         "m24": dict(type="mot", t="24,000 TEUs", g="the capacity of the biggest container ships", y=240, taille=120),
         "top": dict(type="note", terme="The ten biggest ship classes · 2025 ranking", cles=["23,000", "Irina"],
                     t="All between 23,000 and 24,346 TEUs. The record: the MSC Irina.",
-                    etape="A ceiling: the giants need ports able to handle them.", x=170, y=200, w=940),
+                    etape="Ships keep growing to cut the cost of each container.", x=170, y=200, w=940),
         "gig": dict(type="liste", titre="One giant container ship", items=[
             "Longer than 4 football fields, or 5 Airbus A380s", "Bigger than the Empire State Building or the Eiffel Tower",
             "A propeller more than 10 m across", "An LNG tank that could hold the Statue of Liberty",
@@ -267,7 +269,7 @@ SCENES = [
     dict(id="ports", chap="The ports move to Asia", fond="nuit", humeur="lumiere",
          retenir="Container ports have moved to East Asia: in 2018, Shanghai 42 million TEUs, Singapore 36.6; Rotterdam, the first European port, only 11th. Shanghai: 50 million TEUs in 2024, a world first.",
          beats=[
-        "{map3}Now the ports. Where are the great container ports of the world? Look at this map: most of them are in East Asia.",
+        "{map3}Now the ports. Where are the great container ports of the world? Look at this map: the biggest are in East Asia.",
         "{-map3}{hist}It did not happen by chance. {hist.1}From the 1980s, export-oriented industrialisation policies in Hong Kong, "
         "Taiwan and South Korea sustained the growth of container traffic. "
         "{hist.2}China followed in the late 1980s: first in the Pearl River Delta, then in the Yangtze Delta, around Shanghai. "
@@ -324,7 +326,7 @@ SCENES = [
                       dq="the overseas markets it connects to", vs="⇄"),
         "lit": dict(type="liste", titre="How ports reshape the coasts", cles=["maritimisation"], items=[
             "New deep-water ports built offshore", "Automated “smart ports”", "Linked to river ports inland",
-            "Maritimisation: people and activities move to the coasts (and degrade them)"], x=170, y=140, w=940),
+            "Maritimisation: people and activities concentrate on the coasts (environmental degradation)"], x=170, y=140, w=940),
         "st": dict(type="liste", titre="Shanghai: a port that moves out to sea", items=[
             "The city centre", "The estuary: Waigaoqiao", "Offshore: the reclaimed islands of Yangshan (draft up to ≈ 16 m)"],
             x=170, y=170, w=940),
@@ -396,7 +398,7 @@ SCENES = [
         "a power whose strength rests on the sea. {bri.1}China integrates its ports into the Belt and Road Initiative, with new routes to foreign ports. "
         "{bri.2}The goal: to secure its supplies of raw materials and food. "
         "{bri.3}In South America, for instance, the new lines bring iron ore from Peru, lithium from Bolivia, Chile and Argentina… and Peruvian fruit.",
-        "{-bri}{map5}And the symbol of this strategy is here, on the Pacific coast of Peru: the port of Chancay. "
+        "{-bri}{map5}And the symbol of this strategy is here, in Peru: the port of Chancay. "
         "{chy}{chy.1}It is sixty per cent owned by the Chinese company COSCO. {chy.2}It was inaugurated in November 2024, in the presence of Xi Jinping. "
         "{chy.3}And its direct lines to Shanghai and Ningbo-Zhoushan cut sailing times and costs by twenty per cent, compared with routes calling in Mexico.",
         "This shows that China designs new routes to secure its supplies.",

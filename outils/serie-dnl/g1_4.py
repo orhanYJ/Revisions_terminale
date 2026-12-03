@@ -50,7 +50,7 @@ BRISE_GLACE = [("Russia: at least 50", 50, "ca"), ("Russia, able to work in the 
 SCENES = [
     # ================================================================ ouverture
     dict(id="ouverture", chap="Opening", fond="aube", humeur="mystere", carton=False, beats=[
-        "{ph1}August 2017. A Russian tanker loaded with liquefied natural gas leaves Norway for South Korea. "
+        "{ph1}August 2017. A Russian tanker built for liquefied natural gas sails from Norway for South Korea. "
         "Its name: the Christophe de Margerie. And it goes north. Over the top of Russia.",
         "{q1}No icebreaker in front of it. Six and a half days to cross the Arctic route: a record.",
         "{-q1}{q2}So, is the ice opening the route of the future? And who will control it?",
@@ -80,7 +80,7 @@ SCENES = [
         "{syn}Look first at the map of the whole theme. The great highways of the sea, in thick blue, go south: through Suez, through Panama. "
         "And right at the top, a thin dotted line: the Arctic routes. Still a thin line. But it is the one everyone watches.",
         "Remember the last episode: these southern routes depend on a few choke points, Suez, Bab el-Mandeb, Malacca. "
-        "Close one, and ships sail thousands of extra miles round the Cape of Good Hope. So a route over the top of the world is tempting.",
+        "Close Suez or Bab el-Mandeb, and ships sail thousands of extra miles round the Cape of Good Hope. So a route over the top of the world is tempting.",
         "{-syn}{arc}Now turn the globe and look from above, from the North Pole. "
         "In the middle, the Arctic Ocean. All around it: Russia, Norway, Iceland, Greenland, which belongs to Denmark, Canada and Alaska, in the USA.",
         "Seen from here, you understand the stake at once: Europe, Asia and North America are all gathered around the same ocean. "
@@ -108,8 +108,8 @@ SCENES = [
         "from the Bering Strait, between Russia and Alaska, all the way to the Russian bases of Murmansk.",
         "{-nsr}{nwp}The second one, in blue: the Northwest Passage. It goes through the Canadian Arctic archipelago, "
         "a maze of islands north of Canada, towards Greenland.",
-        "{-nwp}{tps}And the third one, in green dots: the Transpolar Sea Route, straight across the North Pole. "
-        "That one is still in the future: the ice there has not gone yet.",
+        "{-nwp}{tps}And the third one, in green dashes: the Transpolar Sea Route, straight across the North Pole. "
+        "That one is still in the future.",
         "{-tps}{rai}{rai.1}A region once considered impassable now attracts renewed interest. Why? Gabriella Gricius, writing in 2021, gives the list. "
         "Shorter transit times. {rai.2}Resource extraction. {rai.3}Military activity. "
         "{rai.4}And regional shipping, fishing and tourism. {rai.5}Russia, for its part, builds and refurbishes ports along its coast. "
@@ -228,16 +228,14 @@ SCENES = [
         "{inq.2}Transnational crime: unknown ships may bring illegal fishing, or trafficking. So the Arctic states, especially Canada and Russia, "
         "must control their northern borders… and that means more military presence. "
         "{inq.3}And the third concern: the relationship between Russia and China.",
-        "So the danger is not the new routes themselves. It is what states do to control them: more patrols, more soldiers, more suspicion.",
-        "{-inq}{nsr2}The example: the Northern Sea Route, along Russia. Here, China provides funding and technology, and Russia provides access. "
+        "{-inq}Is conflict inevitable, then? Not necessarily: new lanes and ports do not mean more tension in themselves; their consequences may. "
+        "And as Gricius puts it:",
+        ("C", "There is still time to prepare.", "c_tim"),
+        "{-c_tim}{nsr2}The example: the Northern Sea Route, along Russia. Here, China provides funding and technology, and Russia provides access. "
         "A potential alliance… that worries the United States.",
         "{-nsr2}And the USA may build up its military strength in the Arctic,",
         ("C", "just in case", "c_jic"),
-        "{-c_jic}{li4}This shows that Arctic routes are becoming a field of great-power rivalry. "
-        "Is conflict inevitable, then? No: new lanes and ports do not mean more tension in themselves, their consequences may. And as Gricius puts it:",
-        "{-li4}",
-        ("C", "There is still time to prepare.", "c_tim"),
-        "{-c_tim}",
+        "{-c_jic}{li4}This shows that Arctic routes are becoming a field of great-power rivalry.",
     ], vis={
         "def3": dict(type="def", cles=["cooperation", "competition"], terme="The Arctic, a changing region",
                      t="Traditionally a region of cooperation and low tensions…",
@@ -261,20 +259,19 @@ SCENES = [
         "{def4.1}from shipping routes, to search and rescue, to minerals. So icebreakers have become a new front in the competition between the great powers. "
         "Why? Remember the constraint: the routes are open only in late summer, and icebreakers must clear the way. "
         "So whoever has the icebreakers decides who gets through, and when. In the Arctic, the icebreaker is the key to the door.",
-        "{-def4}{bg}The figures, reported by The Guardian, on the thirtieth of January 2025. "
-        "{bg.1}Russia has at least fifty icebreakers. {bg.2}At least thirteen of them can operate in the Arctic, "
-        "{bg.3}and seven are nuclear. {bg.4}China has four icebreakers suited to the Arctic. "
-        "{bg.5}And Denmark? None since 2010.",
-        "{-bg}{ark}So Russia dominates. Here is one of its nuclear icebreakers, ploughing through the ice. "
-        "{ark.1}And Russia has more: a network of ports and military bases.",
-        "{-ark}{mu}Look at the map: the military bases near Murmansk, at the western end of the Northern Sea Route. "
-        "This shows that icebreakers give Russia a lead in controlling access to the Arctic.",
-        "{-mu}{grc}Now the target: Greenland. {grc.1}It lies on the route of the Northwest Passage. "
+        "{-def4}{grc}So the race is on, and it has a target: Greenland. {grc.1}It lies on the route of the Northwest Passage. "
         "{grc.2}Denmark is responsible for its defence… but has had no icebreaker since 2010. "
         "{grc.3}And Donald Trump has not ruled out using military force to get it.",
         "{-grc}And at the Arctic Centre, this warning:",
         ("C", "the world order will actually start to evolve from the Arctic", "c_ord"),
-        "{-c_ord}",
+        "{-c_ord}{bg}Now the example: Russia. The figures, reported by The Guardian, on the thirtieth of January 2025. "
+        "{bg.1}Russia has at least fifty icebreakers. {bg.2}At least thirteen of them can operate in the Arctic, "
+        "{bg.3}and seven are nuclear. {bg.4}China has four icebreakers suited to the Arctic. "
+        "{bg.5}And Denmark, as we saw: none.",
+        "{-bg}{ark}So Russia dominates. Here is one of its nuclear icebreakers, in the ice. "
+        "{ark.1}And Russia has more: a network of ports and military bases.",
+        "{-ark}{mu}Look at the map: the military bases near Murmansk, at the western end of the Northern Sea Route. "
+        "This shows that icebreakers give Russia a lead in controlling access to the Arctic.",
     ], vis={
         "def4": dict(type="def", cles=["access", "front"], terme="Icebreakers, a new front of power",
                      t="Owning icebreakers commands access to everything in the Arctic.",
@@ -300,7 +297,7 @@ SCENES = [
         "{-def5}{ris}What is at risk? {ris.1}A fragile polar ecosystem. {ris.2}Indigenous communities, which could suffer serious disruption. "
         "{ris.3}And an oil spill in the ice would be a huge risk. "
         "Now remember the promise of the Arctic: ores and fuels. That is the paradox. The more the ice melts, the more resources can be reached… "
-        "and the more ships and drilling threaten the very environment that is melting.",
+        "and the greater the risk of an oil spill in the ice.",
         "{-ris}{vil}The example: the rural communities of Greenland. {vil.1}Melting ice and unpredictable weather already affect hunting and fishing. "
         "{vil.2}Vittus Qujaukitsoq heads Greenland's association of professional fishers and hunters. "
         "For him, icebreakers would help some small fishing boats out to sea. {vil.3}But others think they…",
@@ -397,7 +394,7 @@ SCENES = [
         "the development of remote regions, with ports and jobs; and massive reserves of ores and fuels for Canada, Russia, Norway and the USA.",
         "{mod.3}Part two, reasons to disagree: no markets and no ports of call, as Greenland, without roads or trains, shows; "
         "open only in late summer, with icebreakers that Denmark does not even have; contested sovereignty, with Canada's claim, and Trump and Greenland; "
-        "a gold rush that could raise tensions, with Russia's fifty icebreakers and its bases near Murmansk; "
+        "a gold rush that could raise tensions, with Russia's icebreakers, at least fifty, and its bases near Murmansk; "
         "and fragile ecosystems and indigenous communities.",
         "{mod.4}Conclusion: the view is only partly valid. The benefits are mostly future and uncertain, while the constraints are present. "
         "And notice the order: the constraints come second, because they carry the judgement. You end on the side you think is stronger.",
