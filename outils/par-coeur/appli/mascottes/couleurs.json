@@ -28,5 +28,30 @@
   "acc": "#d5642a",
   "acc_fonce": "#e89a5c",
   "trait": "#332c25"
+ },
+ "maths": {
+  "acc": "#2343A8",
+  "acc_fonce": "#1A3285",
+  "trait": "#D2C9AF"
+ },
+ "ses": {
+  "acc": "#0B5563",
+  "acc_fonce": "#073E49",
+  "trait": "#DDD5C7"
+ },
+ "hggsp": {
+  "acc": "light-dark(#1C1C1E, #DCE3E8)",
+  "acc_fonce": "light-dark(#B3241B, #FF5B49)",
+  "trait": "#CDBB95"
+ },
+ "hlp": {
+  "acc": "#9c2a1b",
+  "acc_fonce": "#9c2a1b",
+  "trait": "#b99e6c"
+ },
+ "nsi": {
+  "acc": "#1F3A9E",
+  "acc_fonce": "#9A2F12",
+  "trait": "#C7C2AC"
  }
 }

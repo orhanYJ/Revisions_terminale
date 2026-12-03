@@ -379,6 +379,40 @@ textarea:focus{outline:0;border-color:var(--pri)}
 #modale .fiche .tete{margin-top:-14px}
 
 /* ---------- navigation du bas ---------- */
+/* ---------- grammaire ---------- */
+.fiche.gram .tete{display:block}
+.g-titre{font:400 1.65rem/1.12 var(--titre);margin:8px 0 6px;color:var(--texte)}
+.g-acc{margin:0;font-weight:800;line-height:1.4}
+.g-regle{margin:0;padding-left:20px;display:grid;gap:9px;line-height:1.45}
+.g-regle li::marker{color:var(--pri)}
+.g-regle i,.g-ex i{font-family:var(--mot)}
+.g-ex li{margin-bottom:8px}
+.g-fr{display:block;font:700 .86rem/1.35 var(--sans);color:var(--texte2);margin-top:2px}
+.g-faux,.g-vrai{display:flex;gap:7px;align-items:flex-start;margin:7px 0;font:600 1.02rem/1.4 var(--mot)}
+.g-faux svg,.g-vrai svg{width:16px;height:16px;flex:none;margin-top:4px}
+.g-faux{color:var(--ko-d)}
+.g-faux span{text-decoration:line-through;text-decoration-thickness:2px}
+.g-vrai{color:var(--ok-d)}
+[data-theme="minuit"] .g-faux{color:var(--ko)}
+[data-theme="minuit"] .g-vrai{color:var(--ok)}
+.lien-cours{display:inline-block;margin-top:14px;font-weight:900;color:var(--pri);text-decoration:underline;text-underline-offset:3px}
+.lien-cours::after{content:" \2192"}
+.trou{display:inline-block;min-width:4.5ch;border-bottom:3px solid var(--pri);margin:0 3px;height:1.1em;vertical-align:-.2em}
+.base{color:var(--texte2);font-style:italic;font-weight:600}
+.g-faute{font-size:1.15rem;line-height:2.2}
+.mt{font:inherit;color:var(--texte);background:var(--fond);border:2px solid var(--ligne);border-radius:10px;padding:0 6px;margin:2px 0;line-height:1.5;box-shadow:0 3px 0 var(--ligne);position:relative;top:0;cursor:pointer}
+.mt:not(:disabled):active{top:3px;box-shadow:none}
+.mt:disabled{cursor:default;color:var(--texte)}
+.mt.errone{background:var(--ko-l);border-color:var(--ko);box-shadow:0 3px 0 var(--ko);text-decoration:line-through;text-decoration-thickness:2px}
+.mt.faux{border-style:dashed;box-shadow:none;opacity:.75}
+.mt.juste{background:var(--ok-l);border-color:var(--ok);box-shadow:0 3px 0 var(--ok)}
+.mt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.retour .phrase-ok svg{width:15px;height:15px;color:var(--ok-d);vertical-align:-2px}
+textarea.g-ta{min-height:96px}
+.g-actions{margin-top:16px}
+.g-intro p{margin:0 0 10px}
+.g-faibles{display:grid;gap:8px}
+nav.bas button{font-size:.78rem}
 nav.bas{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:var(--b) solid var(--ligne);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:20}
 nav.bas div{display:flex;max-width:600px;width:100%;padding:6px 10px}
 nav.bas button{flex:1;border:var(--b) solid transparent;background:transparent;border-radius:14px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--titre);font-size:.82rem;letter-spacing:.03em;color:var(--texte2);min-height:60px}
@@ -507,6 +541,7 @@ body:not(.sans-ia) #seance .pied{padding-bottom:calc(88px + env(safe-area-inset-
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=10" defer></script>
 <!-- assistant:fin -->
+<!-- retour:debut --><script src="../commun/retour.js?v=f1dfd506" data-dans="#v-jour" data-ou="debut" defer></script><!-- retour:fin -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -523,6 +558,7 @@ body:not(.sans-ia) #seance .pied{padding-bottom:calc(88px + env(safe-area-inset-
   <symbol id="i-son" viewBox="0 0 32 32"><path d="M5 12h5l7-6v20l-7-6H5z" fill="currentColor" stroke="var(--trait)" stroke-width="2.2" stroke-linejoin="round"/><path d="M21 11.5a6.5 6.5 0 0 1 0 9M24.5 8a11 11 0 0 1 0 16" fill="none" stroke="var(--trait)" stroke-width="2.6" stroke-linecap="round"/></symbol>
   <symbol id="i-croix" viewBox="0 0 32 32"><path d="m8 8 16 16M24 8 8 24" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
   <symbol id="i-attention" viewBox="0 0 32 32"><path d="M16 3.5 29 27H3z" fill="currentColor" stroke="var(--trait)" stroke-width="2" stroke-linejoin="round"/><path d="M16 12v7" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><circle cx="16" cy="23" r="1.9" fill="#fff"/></symbol>
+  <symbol id="i-gram" viewBox="0 0 32 32"><path d="M6.5 25.5 8.6 18 21.2 5.4a3 3 0 0 1 4.2 0l1.2 1.2a3 3 0 0 1 0 4.2L14 23.4z" fill="currentColor" stroke="var(--trait)" stroke-width="2.2" stroke-linejoin="round"/><path d="m6.5 25.5 2.1-7.5 5.4 5.4z" fill="var(--surface)" stroke="var(--trait)" stroke-width="2" stroke-linejoin="round"/><path d="m18.6 8 5.4 5.4" stroke="var(--trait)" stroke-width="2.2"/><path d="M4 29h12" stroke="var(--trait)" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="i-cible" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12.5" fill="var(--ko)" stroke="var(--trait)" stroke-width="2.2"/><circle cx="16" cy="16" r="8" fill="#fff" stroke="var(--trait)" stroke-width="2"/><circle cx="16" cy="16" r="3.6" fill="var(--ko)"/></symbol>
 </svg>
 
@@ -538,6 +574,7 @@ body:not(.sans-ia) #seance .pied{padding-bottom:calc(88px + env(safe-area-inset-
 <main class="wrap">
   <section class="vue on" id="v-jour" aria-labelledby="t-jour"></section>
   <section class="vue" id="v-mots" aria-labelledby="t-mots"></section>
+  <section class="vue" id="v-gram" aria-labelledby="t-gram"></section>
   <section class="vue" id="v-progres" aria-labelledby="t-progres"></section>
 </main>
 
@@ -545,6 +582,7 @@ body:not(.sans-ia) #seance .pied{padding-bottom:calc(88px + env(safe-area-inset-
   <div>
     <button data-vue="jour" aria-current="page"><svg aria-hidden="true"><use href="#i-maison"/></svg>Apprendre</button>
     <button data-vue="mots"><svg aria-hidden="true"><use href="#i-livre"/></svg>Mots</button>
+    <button data-vue="gram"><svg aria-hidden="true"><use href="#i-gram"/></svg>Grammaire</button>
     <button data-vue="progres"><svg aria-hidden="true"><use href="#i-profil"/></svg>Profil</button>
   </div>
 </nav>
@@ -558,6 +596,7 @@ body:not(.sans-ia) #seance .pied{padding-bottom:calc(88px + env(safe-area-inset-
 <input type="file" id="f-import" accept="application/json,.json" class="sr" aria-hidden="true" tabindex="-1">
 <div class="sr" aria-live="polite" id="annonce"></div>
 
+<script src="grammaire.js?v=1"></script>
 <script>
 /* ============================================================
    DONNÉES — listes de mots
@@ -2991,7 +3030,7 @@ var Stockage = {
   },
   valider: function (e) {
     if (!e || e.app !== "wordsmith" || typeof e.mots !== "object") throw new Error("format");
-    e.jours = e.jours || {}; e.off = e.off || {}; e.parJour = e.parJour || 5;
+    e.jours = e.jours || {}; e.off = e.off || {}; e.parJour = e.parJour || 5; e.gram = e.gram || {};
     return e;
   },
   exporter: function (etat) {
@@ -3011,11 +3050,11 @@ function dateISO(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).pa
 function jourNum(d) { return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
 function aujourdhui() { return jourNum(new Date()) + DECALAGE; }
 
-function etatNeuf() { return { app: "wordsmith", v: 2, parJour: 5, mots: {}, jours: {}, off: {}, xp: 0, seances: 0, badges: {} }; }
+function etatNeuf() { return { app: "wordsmith", v: 2, parJour: 5, mots: {}, gram: {}, jours: {}, off: {}, xp: 0, seances: 0, badges: {} }; }
 var etat = Stockage.lire() || etatNeuf();
 var stockageOk = true;
 function enregistrer() { stockageOk = Stockage.ecrire(etat); synchroRappel(); if (window.Compte) Compte.modifie(CLE); }
-/* compte Google (commun/compte) : progression synchronisée entre appareils ; la révision la plus récente de chaque mot gagne */
+/* compte Google (commun/compte) : progression synchronisée entre appareils ; la révision la plus récente de chaque mot et de chaque point de grammaire gagne */
 if (window.Compte) Compte.brancher(CLE, {
   lire: function () { return etat; },
   appliquer: function (e) {
@@ -3023,7 +3062,7 @@ if (window.Compte) Compte.brancher(CLE, {
     stockageOk = Stockage.ecrire(etat); synchroRappel(); appliquerTheme();
     if (!S) rendreTout();
   },
-  regles: { items: ["mots"], jours: ["jours"], compteurs: ["xp", "seances", "phrases", "tour"], max: ["record"], union: ["badges"] }
+  regles: { items: ["mots", "gram"], jours: ["jours"], compteurs: ["xp", "seances", "phrases", "tour"], max: ["record"], union: ["badges"] }
 });
 
 var ACTIVES = LISTES.filter(function (l) { return l.dispo; });
@@ -3031,6 +3070,61 @@ var MOTS = []; ACTIVES.forEach(function (l) { l.mots.forEach(function (m) { m.li
 var PAR_ID = {}; MOTS.forEach(function (m) { PAR_ID[m.id] = m; });
 var LISTE_DE = {}; LISTES.forEach(function (l) { LISTE_DE[l.id] = l; });
 function suivi(id) { return etat.mots[id] || { b: 0, due: 0, ok: 0, ko: 0 }; }
+
+/* ============================================================
+   GRAMMAIRE — données dans grammaire.js (généré par
+   outils/vocab/grammaire/integrer.py). Un point nouveau par jour
+   (fiche, puis trois exercices : choisir, trouver la faute, écrire
+   la forme ; c'est ce dernier qui décide de la boîte), puis des
+   révisions espacées, un exercice tiré parmi les huit du point.
+   ============================================================ */
+var GRAM = typeof GRAMMAIRE !== "undefined" ? GRAMMAIRE : [];
+var GRAM_THEMES = typeof GRAMMAIRE_THEMES !== "undefined" ? GRAMMAIRE_THEMES : {};
+var GPAR_ID = {}; GRAM.forEach(function (p) { GPAR_ID[p.id] = p; });
+var NOM_EXO = { choix: "choisir", faute: "trouver la faute", forme: "écrire la forme", reecrire: "réécrire" };
+function gsuivi(id) { return (etat.gram && etat.gram[id]) || { b: 0, due: 0, ok: 0, ko: 0 }; }
+function gramParJour() { return etat.gramJour == null ? 1 : etat.gramJour; }
+function grammaireDuJour() {
+  var d = aujourdhui(), deja = (etat.jours[d] && etat.jours[d].gnv) || 0;
+  var reste = Math.max(0, gramParJour() - deja);
+  return GRAM.filter(function (p) { return !(gsuivi(p.id).b > 0); }).slice(0, reste);
+}
+function revisionsGrammaire() {
+  var d = aujourdhui();
+  return GRAM.filter(function (p) { var s = gsuivi(p.id); return s.b > 0 && s.due <= d; });
+}
+function gramVus() { return GRAM.filter(function (p) { return gsuivi(p.id).b > 0; }); }
+function exoDeType(p, t) { var idx = []; p.exos.forEach(function (e, i) { if (e.t === t) idx.push(i); }); return idx.length ? pick(idx) : 0; }
+/* révision : un autre exercice que la dernière fois ; à partir de la boîte 3, plus de QCM */
+function choisirExo(p) {
+  var s = gsuivi(p.id), idx = [];
+  p.exos.forEach(function (e, i) { if (i !== s.x && (s.b < 3 || e.t !== "choix")) idx.push(i); });
+  return idx.length ? pick(idx) : 0;
+}
+/* Comparer une réponse écrite : casse, ponctuation, espaces et contractions ignorées
+   (hasn't = has not ; I'd = I had / I would ; it's = it is / it has). */
+function gnorm(s) {
+  s = " " + String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/[‐‑–—-]/g, " ").replace(/[.,;:!?"()…«»]/g, " ").replace(/\s+/g, " ").trim() + " ";
+  s = s.replace(/ won't /g, " will not ").replace(/ can't /g, " can not ").replace(/ cannot /g, " can not ").replace(/ shan't /g, " shall not ").replace(/ let's /g, " let us ");
+  s = s.replace(/n't /g, " not ").replace(/'m /g, " am ").replace(/'re /g, " are ").replace(/'ve /g, " have ").replace(/'ll /g, " will ");
+  return s.replace(/\s+/g, " ").trim();
+}
+var AMBIG = [[/\b(i|you|he|she|it|we|they|who|there|that)'d\b/, ["had", "would"]],
+             [/\b(it|he|she|that|there|what|who|where|here|how|this|everyone|everybody|nobody|someone|somebody)'s\b/, ["is", "has"]]];
+function formesG(s) {
+  var res = [gnorm(s)], sortie = [];
+  for (var n = 0; n < res.length && n < 40; n++) {
+    var x = res[n], m = null, k;
+    for (k = 0; k < AMBIG.length && !m; k++) m = AMBIG[k][0].exec(x);
+    if (!m) { sortie.push(x); continue; }
+    AMBIG[k - 1][1].forEach(function (r) { res.push(x.slice(0, m.index) + m[1] + " " + r + x.slice(m.index + m[0].length)); });
+  }
+  return sortie;
+}
+function egalG(v, liste) {
+  var a = formesG(v);
+  return liste.some(function (r) { var b = formesG(r); return a.some(function (x) { return b.indexOf(x) >= 0; }); });
+}
 
 /* Mots nouveaux du jour : pris à tour de rôle dans chaque liste active,
    dans l'ordre de chaque liste (les plus utiles d'abord). */
@@ -3231,7 +3325,7 @@ function compter(el, de, a, ms) {
 }
 
 /* ---------- ce que dit Blot sur l'accueil ---------- */
-function messageBlot(nv, rv, fini) {
+function messageBlot(nv, rv, fini, gn) {
   var h = new Date().getHours(), s = serie(), xp = etat.xp || 0, n = niveau(xp), reste = seuil(n + 1) - xp;
   var pr = window.Compte && Compte.profil() ? Compte.profil().nom : "";
   var salut = h < 5 ? "Encore debout" + (pr ? ", " + pr : "") + " ?" : (h < 12 ? "Bonjour" : h < 18 ? "Salut" : "Bonsoir") + (pr ? " " + pr : "") + " !";
@@ -3242,6 +3336,7 @@ function messageBlot(nv, rv, fini) {
   if (rv.length >= 8) m.push(salut + " " + rv.length + " mots t'attendent pour une révision. Ils comptent sur toi.");
   if (reste <= 120) m.push("Plus que " + reste + " XP avant le niveau " + (n + 1) + " !");
   if (nv.length) m.push(salut + " " + nv.length + " mots nouveaux t'attendent. Ready?");
+  if (gn && gn.length) m.push(salut + " Grammaire du jour : « " + gn[0].titre + " ». On s'y met ?");
   m.push(salut + " Quelques minutes, et ton anglais monte d'un cran.");
   return pick(m);
 }
@@ -3310,28 +3405,34 @@ function badgeHTML(b, on, neuf) {
 /* ---------- accueil ---------- */
 function rendreJour() {
   var nv = nouveauxDuJour(), rv = revisionsDuJour(), d = aujourdhui();
-  var fini = !!(etat.jours[d] && etat.jours[d].fini && !nv.length && !rv.length);
+  var gn = grammaireDuJour(), grv = revisionsGrammaire(), nrv = rv.length + grv.length;
+  var fini = !!(etat.jours[d] && etat.jours[d].fini && !nv.length && !rv.length && !gn.length && !grv.length);
   var restants = MOTS.length - nbVus();
-  var minutes = Math.max(2, Math.round(nv.length * 2 + rv.length * 0.6));
+  var minutes = Math.max(2, Math.round(nv.length * 2 + rv.length * 0.6 + gn.length * 3 + grv.length * 0.8));
+  var quoi = [];
+  if (nv.length) quoi.push("tes " + pluriel(nv.length, "mot nouveau", "mots nouveaux"));
+  if (gn.length) quoi.push(gn.length > 1 ? gn.length + " points de grammaire" : "un point de grammaire");
+  var programme = quoi.length ? "D'abord " + quoi.join(" et ") + (nrv ? ", puis " + pluriel(nrv, "révision") : "") + "." : (nrv ? "Au programme : " + pluriel(nrv, "révision") + "." : "");
   var h = '<div class="heros">' + blot(fini ? "dort" : "", 104, "accueil") +
-    '<div class="bulle" role="status">' + esc(messageBlot(nv, rv, fini)) + '</div></div>' +
+    '<div class="bulle" role="status">' + esc(messageBlot(nv, rv, fini, gn)) + '</div></div>' +
     '<div class="jour">' +
     '<h1 id="t-jour">' + (fini ? "C'est bouclé pour aujourd'hui !" : "Ta séance du jour") + '</h1>' +
-    '<p>' + (fini ? "Tes mots reviendront juste avant que tu les oublies." : (nv.length ? 'D\'abord tes ' + pluriel(nv.length, "mot nouveau", "mots nouveaux") : '') + (nv.length && rv.length ? ', puis ' : (rv.length ? 'Au programme : ' : '')) + (rv.length ? pluriel(rv.length, "révision") : '') + (nv.length || rv.length ? '.' : '')) + '</p>' +
+    '<p>' + (fini ? "Tes mots reviendront juste avant que tu les oublies." : esc(programme)) + '</p>' +
     '<div class="compteurs">' +
-    '<div><b>' + nv.length + '</b><span>nouveaux</span></div>' +
-    '<div><b>' + rv.length + '</b><span>à revoir</span></div>' +
-    '<div><b>' + (nv.length || rv.length ? minutes : 0) + '</b><span>minutes</span></div></div>' +
-    (nv.length || rv.length ? '<button class="btn large" data-go>C\'est parti !</button>'
+    '<div><b>' + nv.length + '</b><span>' + (GRAM.length ? 'mots' : 'nouveaux') + '</span></div>' +
+    (GRAM.length ? '<div><b>' + gn.length + '</b><span>grammaire</span></div>' : '') +
+    '<div><b>' + nrv + '</b><span>à revoir</span></div>' +
+    '<div><b>' + (nv.length || nrv || gn.length ? minutes : 0) + '</b><span>minutes</span></div></div>' +
+    (nv.length || nrv || gn.length ? '<button class="btn large" data-go>C\'est parti !</button>'
       : (fini ? '<div class="fait">✓ Reviens demain pour continuer ta série.</div>' : (!restants ? '<div class="fait">Tous les mots ont été vus : continue les révisions chaque jour.</div>' : ''))) +
     (!stockageOk ? '<div class="alerte" role="status">Ce navigateur refuse l\'enregistrement (navigation privée ?) : ta progression sera perdue à la fermeture.</div>' : '') +
-    '</div>' + (vusLibres().length >= 4 ? '<div class="carte libre">' + ic("cible") + '<div class="l-txt"><b>Entraînement libre</b><span>Quelques minutes devant toi ? Revois 10 mots déjà vus, sans toucher à ta séance du jour.</span></div><button class="btn sec" data-libre>Réviser</button></div>' : '') +
+    '</div>' + (vusLibres().length >= 4 || gramVus().length >= 2 ? '<div class="carte libre">' + ic("cible") + '<div class="l-txt"><b>Entraînement libre</b><span>Quelques minutes devant toi ? Revois ' + (gramVus().length ? 'des mots et de la grammaire déjà vus' : '10 mots déjà vus') + ', sans toucher à ta séance du jour.</span></div><button class="btn sec" data-libre>Réviser</button></div>' : '') +
     cheminHTML(fini);
   document.getElementById("v-jour").innerHTML = h;
   document.querySelectorAll("#v-jour [data-go]").forEach(function (b) { b.onclick = demarrer; });
   document.querySelectorAll("#v-jour [data-libre]").forEach(function (b) { b.onclick = demarrerLibre; });
   var b = document.querySelector("#v-jour .heros .blot");
-  if (b) b.onclick = function () { animerBlot(b, "saute"); son("ok"); var bu = document.querySelector("#v-jour .bulle"); if (bu) bu.textContent = messageBlot(nv, rv, fini); };
+  if (b) b.onclick = function () { animerBlot(b, "saute"); son("ok"); var bu = document.querySelector("#v-jour .bulle"); if (bu) bu.textContent = messageBlot(nv, rv, fini, gn); };
   majBarre();
 }
 
@@ -3540,6 +3641,18 @@ function brancherRappel() {
   if (n) n.onchange = function () { activerNotif(n); };
 }
 
+function gramProfil() {
+  if (!GRAM.length) return '';
+  var vus = gramVus().length, acquis = GRAM.filter(function (p) { return gsuivi(p.id).b >= MAITRISE; }).length;
+  var faibles = GRAM.filter(function (p) { return (gsuivi(p.id).e || 0) > 0; })
+    .sort(function (a, b) { return (gsuivi(b.id).e || 0) - (gsuivi(a.id).e || 0); }).slice(0, 4);
+  return '<h2>Grammaire</h2><div class="carte"><ul class="par-liste">' +
+    '<li><span><span>Points vus</span><span>' + vus + ' / ' + GRAM.length + '</span></span><div class="jauge"><i style="width:' + Math.round(vus / GRAM.length * 100) + '%"></i></div></li>' +
+    '<li><span><span>Points acquis</span><span>' + acquis + ' / ' + GRAM.length + '</span></span><div class="jauge"><i style="width:' + Math.round(acquis / GRAM.length * 100) + '%"></i></div></li></ul>' +
+    (faibles.length ? '<p style="margin:14px 0 8px"><b>À retravailler</b></p><div class="g-faibles">' + faibles.map(function (p) {
+      return '<button class="mot-li" data-gf="' + p.id + '"><b>' + esc(p.titre) + '</b><span class="fr">' + pluriel(gsuivi(p.id).e, "erreur") + '</span></button>';
+    }).join("") + '</div>' : '') + '</div>';
+}
 function rendreProgres() {
   var xp = etat.xp || 0, n = niveau(xp), bas = seuil(n), haut = seuil(n + 1);
   var compte = [0, 0, 0, 0, 0, 0];
@@ -3569,6 +3682,7 @@ function rendreProgres() {
     '<p class="petit muted" style="margin:12px 0 0">Un mot est acquis à partir de la boîte 4. ' + pluriel(nbAcquis(), "mot acquis", "mots acquis") + ' sur ' + MOTS.length + '.</p></div>' +
     '<h2>Badges</h2><div class="carte"><div class="badges">' + BADGES.map(function (b) { return badgeHTML(b, etat.badges && etat.badges[b.id]); }).join("") + '</div></div>' +
     '<h2>Mots acquis par liste</h2><div class="carte"><ul class="par-liste">' + parListe + '</ul></div>' +
+    gramProfil() +
     '<h2>Thème</h2><div class="themes" role="group" aria-label="Choisir un thème">' + THEMES.map(function (t) {
       var reel = t.id === "auto" ? null : t;
       var ap = reel ? 'background:' + reel.fond + ';--blot:' + reel.pri + ';--blot-d:' + reel.pri : 'background:linear-gradient(135deg,#FFF6E9 50%,#15153A 50%)';
@@ -3578,7 +3692,9 @@ function rendreProgres() {
     }).join("") + '</div>' +
     '<h2>Réglages</h2><div class="carte reglage"><label class="titre-r" id="l-rythme">Mots nouveaux par jour</label><div class="seg" role="group" aria-labelledby="l-rythme">' +
     [3, 5, 8].map(function (k) { return '<button data-par="' + k + '" aria-pressed="' + (etat.parJour === k) + '">' + k + '</button>'; }).join("") +
-    '</div><p class="petit muted" style="margin:8px 0 0">' + MOTS.length + ' mots en tout : à 5 par jour, de quoi tenir ' + Math.round(MOTS.length / 5 / 30) + ' mois. Compte 10 à 15 minutes par jour.</p>' +
+    '</div>' + (GRAM.length ? '<label class="titre-r" id="l-gram" style="display:block;margin-top:14px">Points de grammaire par jour</label><div class="seg" role="group" aria-labelledby="l-gram">' +
+    [0, 1, 2].map(function (k) { return '<button data-gpar="' + k + '" aria-pressed="' + (gramParJour() === k) + '">' + k + '</button>'; }).join("") + '</div>' : '') +
+    '<p class="petit muted" style="margin:8px 0 0">' + MOTS.length + ' mots en tout : à 5 par jour, de quoi tenir ' + Math.round(MOTS.length / 5 / 30) + ' mois. Compte 10 à 15 minutes par jour.</p>' +
     '<label class="actif"><input type="checkbox" id="son"' + (etat.son === false ? '' : ' checked') + '> Sons et vibrations</label></div>' +
     rappelHTML() +
     '<details class="carte aide" style="margin-top:14px"><summary><h2>Comment ça marche</h2></summary><ol class="methode">' +
@@ -3587,6 +3703,7 @@ function rendreProgres() {
     '<li><b>Retrouver</b> : écrire le mot dans une phrase à trous. Le produire soi-même fixe bien mieux que le reconnaître.</li>' +
     '<li><b>Revoir</b> : après les mots du jour, les anciens reviennent après 1, 3, 7, 14 puis 30 jours. Une erreur fait revenir le mot le lendemain.</li>' +
     '<li><b>L\'employer</b> : au bout de quelques révisions, tu écris ta propre phrase.</li>' +
+    '<li><b>La grammaire</b> : chaque jour, un point après tes mots (la règle, le piège, puis trois exercices : choisir, trouver la faute, écrire). Il revient ensuite en révision, comme un mot.</li>' +
     '<li><b>Progresser</b> : chaque bonne réponse rapporte des XP ; les niveaux habillent Blot, les badges récompensent la régularité.</li></ol></details>' +
     (window.Compte ? '<div class="carte compte-ws" id="compte-ws" style="margin-top:14px"></div>' : '') +
     '<details class="carte aide" style="margin-top:14px"><summary><h2>Changer de téléphone sans compte</h2></summary><p>Ta progression s\'enregistre toute seule sur cet appareil. Sans compte, tu peux aussi l\'exporter ici puis importer le fichier sur l\'autre téléphone.</p>' +
@@ -3599,6 +3716,10 @@ function rendreProgres() {
   document.querySelectorAll("[data-par]").forEach(function (b) {
     b.onclick = function () { etat.parJour = +b.getAttribute("data-par"); enregistrer(); rendreProgres(); rendreJour(); };
   });
+  document.querySelectorAll("[data-gpar]").forEach(function (b) {
+    b.onclick = function () { etat.gramJour = +b.getAttribute("data-gpar"); enregistrer(); rendreProgres(); rendreJour(); };
+  });
+  document.querySelectorAll("[data-gf]").forEach(function (b) { b.onclick = function () { ouvrirFicheG(b.getAttribute("data-gf")); }; });
   brancherRappel();
   document.getElementById("son").onchange = function () { etat.son = this.checked; enregistrer(); if (this.checked) son("ok"); };
   document.querySelectorAll("[data-theme-choix]").forEach(function (b) {
@@ -3688,13 +3809,13 @@ document.getElementById("f-import").addEventListener("change", function (e) {
   r.readAsText(f);
 });
 
-function rendreTout() { rendreJour(); rendreMots(); rendreProgres(); majBarre(); }
+function rendreTout() { rendreJour(); rendreMots(); rendreGram(); rendreProgres(); majBarre(); }
 function montrer(v) {
   document.querySelectorAll(".vue").forEach(function (s) { s.classList.toggle("on", s.id === "v-" + v); });
   document.querySelectorAll("nav.bas button").forEach(function (b) {
     if (b.getAttribute("data-vue") === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
-  if (v === "jour") rendreJour(); else if (v === "mots") rendreMots(); else rendreProgres();
+  if (v === "jour") rendreJour(); else if (v === "mots") rendreMots(); else if (v === "gram") rendreGram(); else rendreProgres();
   window.scrollTo(0, 0);
 }
 document.querySelectorAll("nav.bas button").forEach(function (b) { b.onclick = function () { montrer(b.getAttribute("data-vue")); }; });
@@ -3730,13 +3851,21 @@ function typeRevision(m) {
   return "trou";
 }
 function demarrer() {
-  var nv = nouveauxDuJour(), rv = revisionsDuJour();
+  var nv = nouveauxDuJour(), rv = revisionsDuJour(), gn = grammaireDuJour(), grv = revisionsGrammaire();
   var aSens = melange(nv).map(function (m) { return { id: m.id, type: "sens", nouveau: true }; });
   var aTrou = melange(nv).map(function (m) { return { id: m.id, type: "trou", k: 0, nouveau: true }; });
-  var rev = melange(rv).map(function (m) { var t = typeRevision(m); return { id: m.id, type: t, k: Math.floor(Math.random() * m.trous.length), nouveau: false }; });
+  var gNouv = [];
+  gn.forEach(function (p) {
+    gNouv.push({ g: p.id, type: "regle", nouveau: true },
+      { g: p.id, type: "g", x: exoDeType(p, "choix"), nouveau: true },
+      { g: p.id, type: "g", x: exoDeType(p, "faute"), nouveau: true },
+      { g: p.id, type: "g", x: exoDeType(p, "forme"), nouveau: true, decide: true });
+  });
+  var rev = melange(rv.map(function (m) { var t = typeRevision(m); return { id: m.id, type: t, k: Math.floor(Math.random() * m.trous.length), nouveau: false }; })
+    .concat(grv.map(function (p) { return { g: p.id, type: "g", x: choisirExo(p), nouveau: false }; })));
   S = { decouvrir: nv.map(function (m) { return m.id; }), i: 0, phase: nv.length ? "decouvrir" : "exo",
-        file: aSens.concat(aTrou, rev), finNouveaux: aSens.length + aTrou.length, j: 0, reprises: {}, bons: 0, total: 0, rates: [], transition: !!(nv.length && rv.length),
-        xp: 0, combo: 0, comboMax: 0, xpAvant: etat.xp || 0 };
+        file: aSens.concat(aTrou, gNouv, rev), finNouveaux: aSens.length + aTrou.length + gNouv.length, j: 0, reprises: {}, bons: 0, total: 0, rates: [], transition: !!((nv.length || gn.length) && rev.length),
+        nNv: nv.length, nGn: gn.length, xp: 0, combo: 0, comboMax: 0, xpAvant: etat.xp || 0 };
   majCombo();
   seanceEl.classList.add("on");
   document.body.classList.add("sans-ia");
@@ -3757,11 +3886,32 @@ function fileLibre() {
   var choisis = pool.map(function (m) {
     var s = suivi(m.id);
     return { m: m, p: (6 - s.b) * 1.2 + Math.max(0, s.ko * 2 - s.ok) + Math.random() * 4 };
-  }).sort(function (a, b) { return b.p - a.p; }).slice(0, LIBRE_N).map(function (x) { return x.m; });
-  return melange(choisis).map(function (m) {
+  });
+  var gv = gramVus().filter(function (p) { return fini || gsuivi(p.id).due > d; });
+  if (gv.length < 2) gv = gramVus();
+  var gch = gv.map(function (p) { var s = gsuivi(p.id); return { p: p, sc: (6 - s.b) * 1.2 + (s.e || 0) + Math.random() * 3 }; })
+    .sort(function (a, b) { return b.sc - a.sc; }).slice(0, 3).map(function (x) { return x.p; });
+  choisis = choisis.sort(function (a, b) { return b.p - a.p; }).slice(0, LIBRE_N - gch.length).map(function (x) { return x.m; });
+  return melange(choisis.map(function (m) {
     var t = suivi(m.id).b <= 1 && Math.random() < 0.5 ? "sens" : (Math.random() < 0.3 ? "sens" : "trou");
     return { id: m.id, type: t, k: Math.floor(Math.random() * m.trous.length), nouveau: false };
-  });
+  }).concat(gch.map(function (p) { return { g: p.id, type: "g", x: choisirExo(p), nouveau: false }; })));
+}
+/* s'entraîner sur un seul point de grammaire (depuis sa fiche) : ses huit exercices, hors calendrier */
+function seancePoint(id) {
+  var p = GPAR_ID[id];
+  return { libre: true, point: id, decouvrir: [], i: 0, phase: "exo", file: p.exos.map(function (e, i) { return { g: id, type: "g", x: i, nouveau: false }; }),
+           finNouveaux: 0, j: 0, reprises: {}, bons: 0, total: 0, rates: [], transition: false, xp: 0, combo: 0, comboMax: 0, xpAvant: etat.xp || 0 };
+}
+function demarrerPoint(id) {
+  modale.classList.remove("on");
+  S = seancePoint(id);
+  majCombo();
+  seanceEl.classList.add("on");
+  document.body.classList.add("sans-ia");
+  document.body.style.overflow = "hidden";
+  history.replaceState({ seance: 1 }, "");
+  etape();
 }
 function seanceLibre() {
   return { libre: true, decouvrir: [], i: 0, phase: "exo", file: fileLibre(), finNouveaux: 0, j: 0, reprises: {}, bons: 0, total: 0, rates: [], transition: false,
@@ -3800,8 +3950,8 @@ function etape() {
   if (S.transition && S.j === S.finNouveaux) {
     S.transition = false;
     var n = S.file.length - S.finNouveaux;
-    corps.innerHTML = '<div class="bilan">' + blot("joie", 130, "fete") + '<h1>Mots du jour : faits !</h1>' +
-      '<p class="muted">Place aux révisions : ' + pluriel(n, "exercice") + ' sur les mots des jours précédents.</p></div>' +
+    corps.innerHTML = '<div class="bilan">' + blot("joie", 130, "fete") + '<h1>' + (S.nGn && !S.nNv ? "Grammaire du jour : faite !" : S.nGn ? "Mots et grammaire du jour : faits !" : "Mots du jour : faits !") + '</h1>' +
+      '<p class="muted">Place aux révisions : ' + pluriel(n, "exercice") + ' sur ce que tu as vu les jours précédents.</p></div>' +
       '<div class="pied"><button class="btn large" id="suite">Commencer les révisions</button></div>';
     son("badge");
     document.getElementById("suite").onclick = etape;
@@ -3809,12 +3959,14 @@ function etape() {
     return;
   }
   var it = S.file[S.j];
+  if (it.type === "regle") return etapeRegle(it);
+  if (it.g) return exoGram(it);
   if (it.type === "phrase") exoPhrase(it); else if (it.type === "sens") exoSens(it); else exoTrou(it);
 }
 function entete(it, nom) {
   var dansNv = S.j < S.finNouveaux;
   var pos = dansNv ? (S.j + 1) + ' / ' + S.finNouveaux : (S.j - S.finNouveaux + 1) + ' / ' + (S.file.length - S.finNouveaux);
-  return '<div class="etape">' + (it.reprise ? "Encore une fois" : S.libre ? "Entraînement libre" : (dansNv ? "Mots du jour" : "Révisions")) + ' · ' + nom + ' · ' + pos + '</div>';
+  return '<div class="etape">' + (it.reprise ? "Encore une fois" : S.point ? "Entraînement" : S.libre ? "Entraînement libre" : (dansNv ? (it.g ? "Grammaire du jour" : "Mots du jour") : "Révisions")) + ' · ' + nom + ' · ' + pos + '</div>';
 }
 
 var BRAVO = ["Exact !", "Bien vu !", "Parfait !", "Nickel !", "Yes!", "Spot on!", "Bravo !", "Well done!"];
@@ -3950,6 +4102,217 @@ function exoPhrase(it) {
   };
 }
 
+/* ============================================================
+   GRAMMAIRE EN SÉANCE
+   ============================================================ */
+function ficheGram(p) {
+  var s = gsuivi(p.id);
+  return '<div class="fiche gram">' +
+    '<div class="tete"><div class="puces"><span class="puce">' + esc(p.niv) + '</span><span class="puce">' + esc(GRAM_THEMES[p.theme] || "") + '</span></div>' +
+    '<p class="g-titre">' + esc(p.titre) + '</p><p class="g-acc">' + esc(p.accroche) + '</p></div>' +
+    '<ul class="g-regle">' + p.regle.map(function (r) { return '<li>' + r + '</li>'; }).join("") + '</ul>' +
+    '<div class="bloc"><h4>Examples</h4><ul class="ex g-ex">' + p.exemples.map(function (e) { return '<li>' + surligne(esc(e.en)) + '<span class="g-fr">' + esc(e.fr) + '</span></li>'; }).join("") + '</ul></div>' +
+    '<div class="bloc piege"><div class="p-t">' + ic("attention") + 'Le piège</div>' +
+    '<p class="g-faux">' + ic("croix") + '<span>' + esc(p.piege.faux) + '</span></p>' +
+    '<p class="g-vrai">' + ic("check") + '<span>' + esc(p.piege.vrai) + '</span></p>' +
+    '<p style="margin:4px 0 0">' + esc(p.piege.pourquoi) + '</p></div>' +
+    (p.redpen ? '<a class="lien-cours" href="../redpen/#' + esc(p.redpen) + '" target="_blank" rel="noopener">Le cours complet dans The Red Pen</a>' : '') +
+    (s.b > 0 ? '<p class="petit muted bloc">Boîte ' + s.b + ' sur 5 · ' + pluriel(s.ok, "bonne réponse", "bonnes réponses") + ', ' + pluriel(s.ko, "erreur") + '</p>' : '') +
+    '</div>';
+}
+function etapeRegle(it) {
+  var p = GPAR_ID[it.g];
+  corps.innerHTML = '<div class="etape">Grammaire du jour · le point</div><div class="carte">' + ficheGram(p) + '</div>' +
+    '<div class="pied"><button class="btn large" id="suite">À toi de jouer !</button></div>';
+  son("badge");
+  document.getElementById("suite").onclick = suivant;
+  document.getElementById("suite").focus({ preventScroll: true });
+}
+function jetons(q) {
+  var m = /\{([^}]*)\}/.exec(q);
+  var parts = m ? [[q.slice(0, m.index), false], [m[1], true], [q.slice(m.index + m[0].length), false]] : [[q, false]];
+  var t = [];
+  parts.forEach(function (pt) {
+    pt[0].split(/\s+/).forEach(function (w) {
+      if (!w) return;
+      if (!/[A-Za-z0-9]/.test(w) && t.length) t[t.length - 1].t += w;   /* ponctuation seule : collée au mot d'avant */
+      else t.push({ t: w, f: pt[1] });
+    });
+  });
+  return t;
+}
+function sansBase(q) { return q.replace(/(___[^(]*?)\s*\([^)]*\)/, "$1"); }
+function xpG(it) {
+  var t = GPAR_ID[it.g].exos[it.x].t;
+  if (S.libre) return it.reprise ? 1 : t === "choix" ? 2 : 3;
+  return it.reprise ? 3 : t === "choix" ? 5 : t === "faute" ? 8 : t === "forme" ? 10 : 15;
+}
+function piedG(verif) {
+  return '<div class="pied" id="pied"><div id="retour"></div><div class="ligne-btn" id="btns">' + (verif ? '<button class="btn large" id="valider">Vérifier</button>' : '') + '</div></div>';
+}
+/* fin d'un exercice : explication, puis note ; une réponse écrite jugée fausse
+   laisse le choix « J'avais bon » (formulation juste non prévue) */
+var ZUT_G = ["Pas tout à fait", "Pas grave, on la revoit", "Bien tenté", "On la retient pour la prochaine fois"];
+function finirGram(it, bon, corpsTxt, o) {
+  o = o || {};
+  var p = GPAR_ID[it.g], x = p.exos[it.x];
+  document.getElementById("retour").innerHTML = retourHTML(bon ? "ok" : o.presque ? "presque" : "ko",
+    bon ? pick(BRAVO) : o.presque ? "Presque : vérifie l'orthographe" : pick(ZUT_G),
+    corpsTxt + '<p>' + esc(x.ex) + '</p><p class="petit muted">' + ic("gram") + ' ' + esc(p.titre) + '</p>');
+  corps.querySelectorAll(".retour .petit svg").forEach(function (s) { s.style.cssText = "width:15px;height:15px;vertical-align:-2px"; });
+  annonce(bon ? "Exact." : "Pas tout à fait.");
+  reagir(bon);
+  var btns = document.getElementById("btns");
+  if (bon || !o.discutable) {
+    noterG(it, bon);
+    btns.innerHTML = '<button class="btn large" id="cont">Continuer</button>';
+    document.getElementById("cont").onclick = suivant;
+    if (bon) plusXP(xpG(it), document.getElementById("cont"));
+  } else {
+    btns.innerHTML = '<button class="btn sec" id="jav">J\'avais bon</button><button class="btn" id="cont">Continuer</button>';
+    document.getElementById("jav").onclick = function () { noterG(it, true); suivant(); };
+    document.getElementById("cont").onclick = function () { noterG(it, false); suivant(); };
+  }
+  document.getElementById("cont").focus({ preventScroll: true });
+}
+function exoGram(it) {
+  var p = GPAR_ID[it.g], x = p.exos[it.x];
+  var tete = entete(it, NOM_EXO[x.t]);
+  if (x.t === "choix") {
+    var ordre = melange(x.o.map(function (o, i) { return i; }));
+    corps.innerHTML = tete + '<p class="consigne">Choisis la bonne forme.</p>' +
+      '<p class="phrase">' + esc(x.q).replace("___", '<span class="trou" role="img" aria-label="blanc"></span>') + '</p>' +
+      '<div class="qcm" role="group" aria-label="Choisis la bonne forme">' + ordre.map(function (i) { return '<button class="opt" data-i="' + i + '">' + esc(x.o[i]) + '</button>'; }).join("") + '</div>' + piedG(false);
+    corps.querySelectorAll(".opt").forEach(function (b) {
+      b.onclick = function () {
+        var bon = +b.getAttribute("data-i") === x.r;
+        corps.querySelectorAll(".opt").forEach(function (o) { o.disabled = true; if (+o.getAttribute("data-i") === x.r) o.classList.add("juste"); });
+        if (!bon) b.classList.add("faux");
+        corps.querySelector(".phrase").innerHTML = surligne(esc(x.q).replace("___", "[[" + esc(x.o[x.r]) + "]]"));
+        finirGram(it, bon, '');
+      };
+    });
+  } else if (x.t === "faute") {
+    var toks = jetons(x.q);
+    corps.innerHTML = tete + '<p class="consigne">Touche la faute.</p>' +
+      '<p class="phrase g-faute">' + toks.map(function (t, i) { return '<button class="mt" data-k="' + i + '">' + esc(t.t) + '</button>'; }).join(" ") + '</p>' + piedG(false);
+    corps.querySelectorAll(".mt").forEach(function (b) {
+      b.onclick = function () {
+        var bon = toks[+b.getAttribute("data-k")].f;
+        corps.querySelectorAll(".mt").forEach(function (o, i) { o.disabled = true; if (toks[i].f) o.classList.add("errone"); });
+        b.classList.add(bon ? "juste" : "faux");
+        finirGram(it, bon, '<p class="phrase-ok">' + ic("check") + ' ' + esc(x.c) + '</p>');
+      };
+    });
+  } else if (x.t === "forme") {
+    var larg = Math.max.apply(null, x.r.map(function (a) { return a.length; }).concat([9])) + 1;
+    var ph = esc(x.q).replace(/\(([^)]*)\)/, '<span class="base">($1)</span>')
+      .replace("___", '<input id="rep" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Forme à écrire" style="width:' + larg + 'ch">');
+    corps.innerHTML = tete + '<p class="consigne">Écris la bonne forme.</p><p class="phrase">' + ph + '</p>' + piedG(true);
+    var rep = document.getElementById("rep");
+    setTimeout(function () { rep.focus({ preventScroll: true }); }, 60);
+    var verifier = function () {
+      var v = rep.value.trim();
+      if (!v || rep.readOnly) { rep.focus(); return; }
+      rep.readOnly = true;
+      var bon = egalG(v, x.r);
+      var presque = !bon && x.r.some(function (a) { return gnorm(a).length > 5 && distance(gnorm(v), gnorm(a)) === 1; });
+      corps.querySelector(".phrase").innerHTML = surligne(esc(sansBase(x.q)).replace("___", "[[" + esc(x.r[0]) + "]]"));
+      finirGram(it, bon, bon ? '' : '<p>Ta réponse : « ' + esc(v) + ' ». ' + (x.r.length > 1 ? 'Réponses justes' : 'La réponse') + ' : <b>' + x.r.map(esc).join(" / ") + '</b></p>', { presque: presque, discutable: true });
+    };
+    rep.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); verifier(); } });
+    document.getElementById("valider").onclick = verifier;
+  } else {
+    corps.innerHTML = tete + '<p class="consigne">' + esc(x.consigne) + '</p><p class="phrase">' + esc(x.q) + '</p>' +
+      '<label class="sr" for="ta">Ta phrase</label><textarea id="ta" class="g-ta" autocapitalize="sentences" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Ta phrase en anglais…"></textarea>' + piedG(true);
+    var ta = document.getElementById("ta");
+    if (x.debut) ta.value = x.debut + " ";
+    setTimeout(function () { ta.focus({ preventScroll: true }); ta.setSelectionRange(ta.value.length, ta.value.length); }, 60);
+    document.getElementById("valider").onclick = function () {
+      var v = ta.value.trim();
+      if (v.split(/\s+/).length < 3 || ta.readOnly) { ta.focus(); return; }
+      ta.readOnly = true;
+      var bon = egalG(v, x.r);
+      var presque = !bon && x.r.some(function (a) { return distance(gnorm(v), gnorm(a)) === 1; });
+      finirGram(it, bon, bon ? '' : '<p class="phrase-ok">' + ic("check") + ' ' + esc(x.r[0]) + '</p>' +
+        (x.r.length > 1 ? '<p class="petit muted">Aussi accepté : ' + x.r.slice(1).map(esc).join(" · ") + '</p>' : ''), { presque: presque, discutable: true });
+    };
+  }
+}
+/* Résultat d'un exercice de grammaire. Pour un point nouveau, seul l'exercice
+   « écrire la forme » décide de la boîte ; e / n comptent toutes les erreurs
+   (y compris en entraînement libre) pour repérer les points faibles. */
+function noterG(it, bon) {
+  var p = GPAR_ID[it.g], d = aujourdhui();
+  etat.gram = etat.gram || {};
+  var s = etat.gram[it.g] || { b: 0, due: 0, ok: 0, ko: 0 };
+  S.total++;
+  if (bon) { S.bons++; S.combo++; S.comboMax = Math.max(S.comboMax, S.combo); var g = xpG(it); S.xp += g; etat.xp = (etat.xp || 0) + g; }
+  else { S.combo = 0; s.e = (s.e || 0) + 1; }
+  s.n = (s.n || 0) + 1;
+  s.t = Date.now();   /* comme pour les mots : la révision la plus récente gagne entre deux appareils */
+  majCombo();
+  var compte = !S.libre && !it.reprise && (!it.nouveau || it.decide);
+  if (S.libre && !bon && !it.reprise && s.b > 0) {
+    s.due = Math.min(s.due || d + 1, d + 1);
+    if (S.rates.indexOf(p.titre) < 0) S.rates.push(p.titre);
+  }
+  if (compte) {
+    var j = etat.jours[d] || (etat.jours[d] = { nv: 0, rv: 0 });
+    if (it.nouveau) j.gnv = (j.gnv || 0) + 1; else j.grv = (j.grv || 0) + 1;
+    if (bon) { s.ok++; s.b = Math.min(5, s.b + 1); s.due = d + INTERVALLES[s.b]; }
+    else { s.ko++; s.b = 1; s.due = d + 1; if (S.rates.indexOf(p.titre) < 0) S.rates.push(p.titre); }
+  }
+  s.x = it.x;
+  etat.gram[it.g] = s;
+  if (!bon && !S.point && !S.reprises["g:" + it.g]) {
+    S.reprises["g:" + it.g] = 1;
+    var t = p.exos[it.x].t === "reecrire" ? "forme" : p.exos[it.x].t, idx = [];
+    p.exos.forEach(function (e, i) { if (e.t === t && i !== it.x) idx.push(i); });
+    var r = { g: it.g, type: "g", x: idx.length ? pick(idx) : it.x, nouveau: it.nouveau, reprise: true };
+    if (S.j < S.finNouveaux) { S.file.splice(S.finNouveaux, 0, r); S.finNouveaux++; }
+    else S.file.push(r);
+  }
+  enregistrer();
+}
+
+/* ---------- vue Grammaire ---------- */
+function rendreGram() {
+  var v = document.getElementById("v-gram");
+  if (!GRAM.length) { v.innerHTML = '<h2 id="t-gram" style="margin-top:6px">La grammaire</h2><p class="muted">La grammaire n\'a pas pu être chargée. Ouvre l\'appli une fois avec Internet.</p>'; return; }
+  var vus = gramVus().length, acquis = GRAM.filter(function (p) { return gsuivi(p.id).b >= MAITRISE; }).length;
+  var prochain = GRAM.filter(function (p) { return !(gsuivi(p.id).b > 0); })[0];
+  var ouverts = {};
+  v.querySelectorAll("details[data-th]").forEach(function (d) { if (d.open) ouverts[d.getAttribute("data-th")] = 1; });
+  var h = '<h2 id="t-gram" style="margin-top:6px">La grammaire</h2>' +
+    '<div class="carte g-intro"><p>Chaque jour, un point nouveau dans ta séance : la règle, le piège, puis trois exercices. Il revient ensuite en révision, comme les mots.</p>' +
+    '<div class="jauge"><i style="width:' + Math.round(vus / GRAM.length * 100) + '%"></i></div>' +
+    '<p class="petit muted" style="margin:8px 0 0">' + vus + ' / ' + GRAM.length + ' points vus · ' + acquis + ' acquis' + (prochain ? ' · prochain : ' + esc(prochain.titre) : '') + '</p></div>';
+  Object.keys(GRAM_THEMES).forEach(function (th) {
+    var pts = GRAM.filter(function (p) { return p.theme === th; });
+    if (!pts.length) return;
+    var n = pts.filter(function (p) { return gsuivi(p.id).b > 0; }).length;
+    h += '<details class="carte liste" data-th="' + th + '"' + (ouverts[th] ? ' open' : '') + '><summary><div class="liste-t"><b>' + esc(GRAM_THEMES[th]) + '</b><small>' + n + ' / ' + pts.length + ' vus</small></div></summary><ul class="mots">' +
+      pts.map(function (p) {
+        var b = gsuivi(p.id).b, pp = "";
+        for (var i = 1; i <= 5; i++) pp += '<i class="' + (i <= b ? "on" : "") + '"></i>';
+        return '<li><button class="mot-li" data-g="' + p.id + '"><span class="pastilles" aria-label="boîte ' + b + ' sur 5">' + pp + '</span><b>' + esc(p.titre) + '</b><span class="fr">' + esc(p.niv) + '</span></button></li>';
+      }).join("") + '</ul></details>';
+  });
+  h += '<p class="petit muted">Touche un point pour relire sa fiche ou t\'entraîner dessus, même s\'il n\'est pas encore arrivé dans tes séances.</p>';
+  v.innerHTML = h;
+  v.querySelectorAll("[data-g]").forEach(function (b) { b.onclick = function () { ouvrirFicheG(b.getAttribute("data-g")); }; });
+}
+function ouvrirFicheG(id) {
+  document.getElementById("m-corps").innerHTML = ficheGram(GPAR_ID[id]) +
+    '<div class="actions g-actions"><button class="btn" id="g-entr">S\'entraîner sur ce point</button></div>';
+  modale.classList.add("on");
+  document.body.classList.add("sans-ia");
+  history.pushState({ fiche: 1 }, "");
+  document.getElementById("g-entr").onclick = function () { demarrerPoint(id); };
+  modale.querySelector(".fermer").focus();
+}
+
 /* XP rapportés par une bonne réponse */
 function gainXP(it) { return it.reprise ? 3 : it.type === "sens" ? 5 : it.type === "phrase" ? 15 : 10; }
 
@@ -3997,11 +4360,11 @@ function bilanLibre() {
     '<div class="gain g2"><span>RÉUSSITE</span><b>' + taux + ' %</b></div>' +
     '<div class="gain g3"><span>MEILLEURE SÉRIE</span><b>' + ic("feu") + S.comboMax + '</b></div></div>' +
     (S.rates.length ? '<div class="carte revient"><b>À revoir dès demain :</b> ' + S.rates.map(esc).join(", ") + '</div>' : '') +
-    '</div><div class="pied"><div class="ligne-btn"><button class="btn sec" id="b-encore">Encore 10 mots</button><button class="btn safran" id="b-fin">Terminer</button></div></div>';
+    '</div><div class="pied"><div class="ligne-btn"><button class="btn sec" id="b-encore">' + (S.point ? 'Recommencer' : 'Encore une série') + '</button><button class="btn safran" id="b-fin">Terminer</button></div></div>';
   compter(document.getElementById("g-xp"), 0, S.xp, 900);
   son("fin"); if (taux >= 80) confettis(40);
   document.getElementById("b-fin").onclick = function () { quitter(); };
-  document.getElementById("b-encore").onclick = function () { S = seanceLibre(); majCombo(); etape(); };
+  document.getElementById("b-encore").onclick = function () { S = S.point ? seancePoint(S.point) : seanceLibre(); majCombo(); etape(); };
   document.getElementById("b-fin").focus({ preventScroll: true });
   if (nApres > nAvant) setTimeout(function () { montrerNiveau(nApres, acc); }, 1200);
 }

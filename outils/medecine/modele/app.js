@@ -359,7 +359,7 @@ function mouvementOk() { return document.documentElement.classList.contains("mo"
 function confettis(n) {
   if (!mouvementOk()) return;
   var box = document.createElement("div"); box.className = "confettis"; box.setAttribute("aria-hidden", "true");
-  var couleurs = ["#E8473F", "#0E8F87", "#FF8A5B", "#7656E0", "#2FA968", "#F0C24A"];
+  var couleurs = ["#E8473F", "#0067B1", "#00A88E", "#7656E0", "#F07D1A", "#F0C24A"];
   for (var i = 0; i < (n || 70); i++) {
     var s = document.createElement("i");
     s.style.setProperty("--x", (Math.random() * 100) + "vw");
@@ -411,10 +411,10 @@ function messageGlobule(dues, pro) {
 /* ---------- thèmes (préférence gardée avec la progression) ---------- */
 var THEMES = [
   { id: "auto", nom: "Auto" },
-  { id: "clinique", nom: "Clinique", fond: "#EFF8F6", pri: "#0E8F87", acc: "#FF8A5B" },
-  { id: "garde", nom: "Garde", fond: "#0F1D2B", pri: "#3CC6BA", acc: "#FFB25B" },
+  { id: "clinique", nom: "Clinique", fond: "#F2F5F8", pri: "#0067B1", acc: "#00A88E" },
+  { id: "garde", nom: "Garde", fond: "#0C1620", pri: "#4BA3E6", acc: "#2CC5A8" },
   { id: "menthe", nom: "Menthe", fond: "#EAFBF1", pri: "#17A46C", acc: "#FF8A3D" },
-  { id: "ocean", nom: "Océan", fond: "#EBF5FF", pri: "#1F7BE0", acc: "#FFC23D" },
+  { id: "ocean", nom: "Océan", fond: "#EAF6F8", pri: "#0A7E9E", acc: "#F2A23A" },
   { id: "lavande", nom: "Lavande", fond: "#F5F1FF", pri: "#7B4FD6", acc: "#FFB547" },
   { id: "sable", nom: "Sable", fond: "#FBF4E8", pri: "#C0562F", acc: "#2C9C8F" }
 ];
@@ -449,10 +449,10 @@ var GLYPHE = {
   chapitre: '<path d="M24 18h22v6a11 11 0 0 1-22 0zM24 21h-5a5 5 0 0 0 6 7M46 21h5a5 5 0 0 1-6 7M35 35v6M28 46h14" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>',
   trois: '<circle cx="26" cy="30" r="7" fill="#fff"/><circle cx="44" cy="30" r="7" fill="#fff" opacity=".85"/><circle cx="35" cy="44" r="7" fill="#fff" opacity=".7"/>',
   examen: '<path d="m35 16 5 10.3 11.3 1.6-8.2 8 2 11.2-10.1-5.3-10.1 5.3 2-11.2-8.2-8 11.3-1.6z" fill="#fff"/>',
-  cartes100: '<rect x="19" y="22" width="22" height="26" rx="3" fill="#fff" opacity=".7" transform="rotate(-10 30 35)"/><rect x="29" y="19" width="22" height="26" rx="3" fill="#fff"/><text x="40" y="37" text-anchor="middle" font-family="Lilita,sans-serif" font-size="11" fill="#1F7BE0">100</text>',
+  cartes100: '<rect x="19" y="22" width="22" height="26" rx="3" fill="#fff" opacity=".7" transform="rotate(-10 30 35)"/><rect x="29" y="19" width="22" height="26" rx="3" fill="#fff"/><text x="40" y="37" text-anchor="middle" font-family="Archivo P,sans-serif" font-weight="800" font-size="11" fill="#1F7BE0">100</text>',
   acquis50: '<path d="M22 46h26M24 42h22M26 26h18v16H26zM22 26l13-8 13 8z" fill="#fff"/><path d="M30 28v12M35 28v12M40 28v12" stroke="#17A46C" stroke-width="2.5"/>',
-  semaines4: '<path d="M35 14c1.5 6 7.5 9 10 14 3 6-.5 15-10 17-9.5-2-13-11-10-17 1.3-2.4 3-3.8 4-6.3 1 2.4.8 4.2 0 6.3 3-2 5.3-6.3 6-14z" fill="#fff"/><text x="35" y="40" text-anchor="middle" font-family="Lilita,sans-serif" font-size="13" fill="#FF7A2E">4</text>',
-  parfait: '<text x="35" y="42" text-anchor="middle" font-family="Lilita,sans-serif" font-size="19" fill="#fff">100</text>',
+  semaines4: '<path d="M35 14c1.5 6 7.5 9 10 14 3 6-.5 15-10 17-9.5-2-13-11-10-17 1.3-2.4 3-3.8 4-6.3 1 2.4.8 4.2 0 6.3 3-2 5.3-6.3 6-14z" fill="#fff"/><text x="35" y="40" text-anchor="middle" font-family="Archivo P,sans-serif" font-weight="800" font-size="13" fill="#FF7A2E">4</text>',
+  parfait: '<text x="35" y="42" text-anchor="middle" font-family="Archivo P,sans-serif" font-weight="800" font-size="19" fill="#fff">100</text>',
   niv10: '<path d="M14 36h10l5-11 7 22 6-15 3 4h11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'
 };
 function medaille(id) {
@@ -729,7 +729,7 @@ function rendreProfil() {
     '<h2>Badges</h2><div class="carte"><div class="badges">' + BADGES.map(function (b) { return badgeHTML(b, etat.badges[b.id]); }).join("") + '</div></div>' +
     '<h2>Thème</h2><div class="themes" role="group" aria-label="Choisir un thème">' + THEMES.map(function (t) {
       var reel = t.id === "auto" ? null : t;
-      var ap = reel ? 'background:' + reel.fond : 'background:linear-gradient(135deg,#EFF8F6 50%,#0F1D2B 50%)';
+      var ap = reel ? 'background:' + reel.fond : 'background:linear-gradient(135deg,#F2F5F8 50%,#0C1620 50%)';
       return '<button class="theme" data-theme-choix="' + t.id + '" aria-pressed="' + ((etat.theme || "auto") === t.id) + '"><span class="apercu" style="' + ap + '">' +
         (reel ? '<span style="position:absolute;left:8px;top:8px;width:16px;height:16px;border-radius:5px;background:' + reel.pri + ';border:2px solid rgba(0,0,0,.6)"></span><span style="position:absolute;left:28px;top:8px;width:16px;height:16px;border-radius:5px;background:' + reel.acc + ';border:2px solid rgba(0,0,0,.6)"></span>' : '') +
         blot("", 44) + '</span>' + esc(t.nom) + '</button>';

@@ -1,0 +1,1733 @@
+[
+ {
+  "id": "cond-1",
+  "titre": "If + présent : les conditionnels 0 et 1",
+  "accroche": "Condition réelle : if + présent. Vérité générale → présent dans les deux parties ; conséquence future → will.",
+  "regle": [
+   "<b>Conditionnel 0</b> (vérité générale, réaction automatique) : <i>if</i> + présent, présent — <i>If you heat ice, it melts.</i>",
+   "<b>Conditionnel 1</b> (situation future possible) : <i>if</i> + présent, <i>will</i> + base — <i>If it rains, we'll stay inside.</i>",
+   "Jamais <i>will</i> dans la proposition en <i>if</i> : <i>If you come</i>, pas <i>If you will come</i>, même pour parler du futur.",
+   "<i>if</i> = si (ce n'est pas sûr) ; <i>when</i> = quand (ça arrivera, c'est certain).",
+   "La principale peut être un impératif : <i>If you see Tom, tell him to call me.</i>"
+  ],
+  "exemples": [
+   {
+    "en": "If you [[mix]] blue and yellow, you [[get]] green.",
+    "fr": "Si on mélange du bleu et du jaune, on obtient du vert."
+   },
+   {
+    "en": "If the train [[is]] late, I [[will miss]] my interview.",
+    "fr": "Si le train est en retard, je vais rater mon entretien."
+   },
+   {
+    "en": "If you [[need]] help, [[call]] me.",
+    "fr": "Si tu as besoin d'aide, appelle-moi."
+   }
+  ],
+  "piege": {
+   "faux": "If it will rain tomorrow, we will cancel the match.",
+   "vrai": "If it rains tomorrow, we will cancel the match.",
+   "pourquoi": "Comme en français (« s'il pleut demain »), la condition reste au présent même pour le futur : will ne va que dans la principale."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "If you ___ water to 100°C, it boils.",
+    "o": [
+     "will heat",
+     "heat",
+     "heated",
+     "would heat"
+    ],
+    "r": 1,
+    "ex": "Vérité scientifique → conditionnel 0 : présent dans la condition comme dans la principale (it boils)."
+   },
+   {
+    "t": "choix",
+    "q": "If Priya ___ the exam, her parents will be thrilled.",
+    "o": [
+     "will pass",
+     "would pass",
+     "passes",
+     "pass"
+    ],
+    "r": 2,
+    "ex": "Conditionnel 1 : if + présent (avec le -s de la 3e personne), will dans la principale. Jamais will ni would après if."
+   },
+   {
+    "t": "choix",
+    "q": "My sister is seventeen. ___ she turns eighteen next March, she will learn to drive.",
+    "o": [
+     "If",
+     "When",
+     "Unless"
+    ],
+    "r": 1,
+    "ex": "Avoir dix-huit ans en mars est certain : when (quand). If (si) présenterait l'événement comme incertain."
+   },
+   {
+    "t": "faute",
+    "q": "If Ben {will finish} his homework early, he can come to the cinema with us.",
+    "c": "If Ben finishes his homework early, he can come to the cinema with us.",
+    "ex": "Jamais will après if : la condition se met au présent, même quand elle porte sur le futur."
+   },
+   {
+    "t": "faute",
+    "q": "If plants don't get enough light, they {would turn} yellow.",
+    "c": "If plants don't get enough light, they turn yellow.",
+    "ex": "Vérité générale (conditionnel 0) : présent dans les deux propositions. Would irait avec une condition imaginaire au prétérit."
+   },
+   {
+    "t": "forme",
+    "q": "If it ___ (snow) tonight, the roads will be dangerous tomorrow.",
+    "r": [
+     "snows"
+    ],
+    "ex": "Conditionnel 1 : if + présent (snows, avec -s), même si la neige est attendue cette nuit ; will est dans la principale."
+   },
+   {
+    "t": "forme",
+    "q": "If you ___ (feel) dizzy, sit down and drink some water.",
+    "r": [
+     "feel",
+     "are feeling"
+    ],
+    "ex": "Condition réelle : if + présent ; la principale est un impératif (sit down)."
+   },
+   {
+    "t": "reecrire",
+    "q": "Leave now or you'll miss the last train.",
+    "consigne": "Même sens, avec une condition qui commence par « If you don't ».",
+    "debut": "If you don't",
+    "r": [
+     "If you don't leave now, you will miss the last train.",
+     "If you don't leave now, you are going to miss the last train."
+    ],
+    "ex": "Condition réelle sur l'avenir : if + présent (don't leave), will dans la principale."
+   }
+  ]
+ },
+ {
+  "id": "inversion",
+  "titre": "L'inversion emphatique : Never have I…",
+  "accroche": "Un adverbe négatif ou restrictif en tête de phrase → ordre de la question (auxiliaire + sujet) : Never have I seen…",
+  "regle": [
+   "Après <i>Never, Rarely, Seldom, Little, Under no circumstances</i> en tête : auxiliaire + sujet — <i>Rarely <b>have</b> we <b>seen</b> such courage.</i>",
+   "Pas d'auxiliaire dans la phrase ? On ajoute <i>do / does / did</i> + base : <i>Little <b>did</b> I <b>know</b>…</i>",
+   "<i>Not only</i> + inversion…, <i>but</i> + sujet + <i>also</i> ; <i>Hardly / Scarcely</i> + past perfect… <i>when</i> ; <i>No sooner</i> + past perfect… <i>than</i>.",
+   "<i>Only then, Only when…, Only after…, Not until…</i> : l'inversion porte sur la <b>principale</b> — <i>Only when he left did I understand.</i>",
+   "Registre soutenu : parfait pour une accroche ou une conclusion d'essay, à doser."
+  ],
+  "exemples": [
+   {
+    "en": "[[Never have I read]] such a moving account of the war.",
+    "fr": "Jamais je n'ai lu un récit aussi émouvant de la guerre."
+   },
+   {
+    "en": "[[No sooner had]] the law been passed [[than]] protests broke out.",
+    "fr": "À peine la loi avait-elle été votée que des manifestations ont éclaté."
+   },
+   {
+    "en": "[[Only after]] the war [[did]] the truth come out.",
+    "fr": "Ce n'est qu'après la guerre que la vérité a été révélée."
+   }
+  ],
+  "piege": {
+   "faux": "Never I have seen such a beautiful place.",
+   "vrai": "Never have I seen such a beautiful place.",
+   "pourquoi": "Le français garde l'ordre sujet-verbe (« jamais je n'ai vu ») ; en anglais, l'adverbe négatif en tête impose l'ordre de la question."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "Rarely ___ such a talented young writer.",
+    "o": [
+     "we have met",
+     "have we met",
+     "we met",
+     "met we"
+    ],
+    "r": 1,
+    "ex": "Rarely en tête de phrase → inversion : auxiliaire (have) + sujet (we) + participe."
+   },
+   {
+    "t": "choix",
+    "q": "Little ___ that her novel would one day be translated into forty languages.",
+    "o": [
+     "she knew",
+     "knew she",
+     "did she know",
+     "she did know"
+    ],
+    "r": 2,
+    "ex": "Little en tête → inversion. Pas d'auxiliaire au prétérit simple : on ajoute did + sujet + base (know)."
+   },
+   {
+    "t": "choix",
+    "q": "Not only ___ the prices, but they also reduced the portions.",
+    "o": [
+     "did they raise",
+     "they raised",
+     "they did raise",
+     "raised they"
+    ],
+    "r": 0,
+    "ex": "Not only en tête → inversion avec did + sujet + base ; la seconde partie (but they also…) garde l'ordre normal."
+   },
+   {
+    "t": "faute",
+    "q": "Under no circumstances {you should} leave the laboratory without washing your hands.",
+    "c": "Under no circumstances should you leave the laboratory without washing your hands.",
+    "ex": "Under no circumstances en tête → inversion : le modal passe avant le sujet (should you)."
+   },
+   {
+    "t": "faute",
+    "q": "Hardly had the match started {than} it began to pour with rain.",
+    "c": "Hardly had the match started when it began to pour with rain.",
+    "ex": "Hardly va avec when (ou before) ; than va avec No sooner."
+   },
+   {
+    "t": "forme",
+    "q": "Seldom ___ (my grandmother / leave) the village nowadays: she is ninety-two.",
+    "r": [
+     "does my grandmother leave"
+    ],
+    "ex": "Seldom en tête → inversion. Présent simple sans auxiliaire : does + sujet + base (leave, sans -s)."
+   },
+   {
+    "t": "forme",
+    "q": "Only when the results came out ___ (we / realise) how serious the problem was.",
+    "r": [
+     "did we realise",
+     "did we realize"
+    ],
+    "ex": "Only when… : l'inversion porte sur la principale. Prétérit → did + sujet + base."
+   },
+   {
+    "t": "reecrire",
+    "q": "I had no idea that this decision would change my life.",
+    "consigne": "Même sens, avec « Little » en tête et l'inversion.",
+    "debut": "Little",
+    "r": [
+     "Little did I know that this decision would change my life.",
+     "Little did I know this decision would change my life.",
+     "Little did I realise that this decision would change my life.",
+     "Little did I realise this decision would change my life."
+    ],
+    "ex": "Little en tête (= je ne me doutais pas) → did + I + base verbale."
+   }
+  ]
+ },
+ {
+  "id": "cond-2",
+  "titre": "If I were… : le conditionnel 2",
+  "accroche": "Situation imaginaire ou peu probable : if + prétérit, would + base. Ici, le prétérit ne parle pas du passé.",
+  "regle": [
+   "<i>If</i> + prétérit, <i>would</i> + base : <i>If I had more time, I would learn Japanese</i> (en réalité, je n'ai pas le temps).",
+   "Avec <i>be</i>, l'écrit soigné emploie <i>were</i> à toutes les personnes (<i>was</i> est familier) : <i>If she were here…</i> Pour conseiller : <i>If I were you, I'd…</i>",
+   "<i>could</i> (= pourrait) et <i>might</i> (= peut-être) remplacent <i>would</i> pour nuancer.",
+   "Jamais <i>would</i> dans la proposition en <i>if</i> : <i>If I knew</i>, pas <i>If I would know</i>."
+  ],
+  "exemples": [
+   {
+    "en": "If I [[had]] a car, I [[would drive]] to the coast every weekend.",
+    "fr": "Si j'avais une voiture, j'irais sur la côte tous les week-ends."
+   },
+   {
+    "en": "If I [[were]] you, I [[would apologise]].",
+    "fr": "À ta place, je m'excuserais."
+   },
+   {
+    "en": "If we [[lived]] closer, we [[could see]] each other more often.",
+    "fr": "Si on habitait plus près, on pourrait se voir plus souvent."
+   }
+  ],
+  "piege": {
+   "faux": "If I would have more money, I would travel more.",
+   "vrai": "If I had more money, I would travel more.",
+   "pourquoi": "On ne dit pas « si j'aurais » en français : de même, en anglais, prétérit après if et would seulement dans la principale."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "If I ___ the answer, I would tell you.",
+    "o": [
+     "know",
+     "would know",
+     "knew",
+     "known"
+    ],
+    "r": 2,
+    "ex": "Situation imaginaire (je ne sais pas) : if + prétérit (knew), would dans la principale."
+   },
+   {
+    "t": "choix",
+    "q": "If Tom ___ less time on his phone, he would sleep better.",
+    "o": [
+     "spent",
+     "would spend",
+     "spends",
+     "has spent"
+    ],
+    "r": 0,
+    "ex": "Would sleep dans la principale → conditionnel 2 : if + prétérit (spent). Jamais would après if."
+   },
+   {
+    "t": "choix",
+    "q": "If I ___ you, I would accept the offer.",
+    "o": [
+     "am",
+     "were",
+     "would be",
+     "be"
+    ],
+    "r": 1,
+    "ex": "Formule du conseil : If I were you. Were s'emploie à toutes les personnes dans une condition imaginaire."
+   },
+   {
+    "t": "faute",
+    "q": "If people {would recycle} more, there would be less waste in the oceans.",
+    "c": "If people recycled more, there would be less waste in the oceans.",
+    "ex": "Pas de would dans la proposition en if : condition imaginaire → prétérit (recycled)."
+   },
+   {
+    "t": "faute",
+    "q": "If I won the lottery, I {will} buy a house by the sea.",
+    "c": "If I won the lottery, I would buy a house by the sea.",
+    "ex": "Condition imaginaire au prétérit (won) → would dans la principale, pas will."
+   },
+   {
+    "t": "forme",
+    "q": "If Aisha ___ (live) in London, she could visit the British Museum every week.",
+    "r": [
+     "lived",
+     "were living"
+    ],
+    "ex": "Situation imaginaire (elle n'habite pas à Londres) : if + prétérit ; could dans la principale."
+   },
+   {
+    "t": "forme",
+    "q": "If I ___ (not / have) so much homework, I would come to the party.",
+    "r": [
+     "did not have",
+     "had not got"
+    ],
+    "ex": "J'ai beaucoup de devoirs en réalité : condition imaginaire au prétérit (didn't have), would dans la principale."
+   },
+   {
+    "t": "reecrire",
+    "q": "I don't have enough money, so I can't buy a new bike.",
+    "consigne": "Même sens : conditionnel 2 qui commence par « If I had », avec « could » dans la principale.",
+    "debut": "If I had",
+    "r": [
+     "If I had enough money, I could buy a new bike.",
+     "If I had more money, I could buy a new bike."
+    ],
+    "ex": "Réalité présente inversée : if + prétérit (had), could + base (= je pourrais)."
+   }
+  ]
+ },
+ {
+  "id": "cond-3",
+  "titre": "If I had known… : le conditionnel 3",
+  "accroche": "Pour refaire le passé en imagination : if + past perfect, would have + participe passé.",
+  "regle": [
+   "<i>If</i> + past perfect (<i>had</i> + participe), <i>would have</i> + participe : <i>If I had left earlier, I would have caught the train</i> (je ne suis pas parti tôt).",
+   "<i>could have</i> (aurait pu) et <i>might have</i> (aurait peut-être) nuancent : <i>We might have won if…</i>",
+   "Attention à <i>'d</i> : <i>If I<b>'d</b> known</i> = <i>I had</i> ; <i>I<b>'d</b> have come</i> = <i>I would</i>.",
+   "Jamais <i>would have</i> dans la proposition en <i>if</i> : <i>If I had known</i>, pas <i>If I would have known</i>."
+  ],
+  "exemples": [
+   {
+    "en": "If she [[had revised]], she [[would have passed]].",
+    "fr": "Si elle avait révisé, elle aurait réussi."
+   },
+   {
+    "en": "If we [[hadn't stopped]] for coffee, we [[could have caught]] the earlier ferry.",
+    "fr": "Si on ne s'était pas arrêtés pour un café, on aurait pu prendre le ferry précédent."
+   },
+   {
+    "en": "If you [[had told]] me, I [[would have helped]] you.",
+    "fr": "Si tu me l'avais dit, je t'aurais aidé."
+   }
+  ],
+  "piege": {
+   "faux": "If I would have known, I would have come.",
+   "vrai": "If I had known, I would have come.",
+   "pourquoi": "« Si j'avais su » est un plus-que-parfait : had + participe après if ; would have reste dans la principale."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "If the referee ___ the foul, our team would have won.",
+    "o": [
+     "would have seen",
+     "saw",
+     "has seen",
+     "had seen"
+    ],
+    "r": 3,
+    "ex": "Passé irréel (l'arbitre n'a pas vu) : if + past perfect (had seen), would have dans la principale."
+   },
+   {
+    "t": "choix",
+    "q": "If I had known about the strike, I ___ my bike to school yesterday.",
+    "o": [
+     "would take",
+     "would have taken",
+     "had taken",
+     "will take"
+    ],
+    "r": 1,
+    "ex": "Conséquence passée (yesterday) d'une condition passée : would have + participe (would have taken)."
+   },
+   {
+    "t": "choix",
+    "q": "We ___ last Saturday's match if our goalkeeper hadn't been injured.",
+    "o": [
+     "might win",
+     "won",
+     "might have won",
+     "had won"
+    ],
+    "r": 2,
+    "ex": "Match passé (last Saturday), condition passée irréelle → might have + participe (aurions peut-être gagné)."
+   },
+   {
+    "t": "faute",
+    "q": "If the scientists {would have tested} the vaccine properly, the side effects would have been detected.",
+    "c": "If the scientists had tested the vaccine properly, the side effects would have been detected.",
+    "ex": "Jamais would have après if : la condition passée se met au past perfect (had tested)."
+   },
+   {
+    "t": "faute",
+    "q": "If Sam had set his alarm, he {wouldn't miss} the start of yesterday's exam.",
+    "c": "If Sam had set his alarm, he wouldn't have missed the start of yesterday's exam.",
+    "ex": "L'examen d'hier est passé : la conséquence irréelle se met à would have + participe (wouldn't have missed)."
+   },
+   {
+    "t": "forme",
+    "q": "If they ___ (not / cut) down the forest, the village would not have flooded.",
+    "r": [
+     "had not cut"
+    ],
+    "ex": "Condition passée irréelle : past perfect (hadn't cut ; cut est irrégulier, participe cut)."
+   },
+   {
+    "t": "forme",
+    "q": "If you had warned me, I ___ (can / avoid) the mistake.",
+    "r": [
+     "could have avoided"
+    ],
+    "ex": "Conséquence passée irréelle avec une idée de capacité : could have + participe (j'aurais pu éviter)."
+   },
+   {
+    "t": "reecrire",
+    "q": "We didn't book in advance, so we couldn't get a table.",
+    "consigne": "Même sens : conditionnel 3 qui commence par « If we had », avec « could have » dans la principale.",
+    "debut": "If we had",
+    "r": [
+     "If we had booked in advance, we could have got a table.",
+     "If we had booked in advance, we could have gotten a table."
+    ],
+    "ex": "Passé réel inversé : if + past perfect (had booked), could have + participe (got)."
+   }
+  ]
+ },
+ {
+  "id": "cond-inverses",
+  "titre": "Had I known… : la condition sans if",
+  "accroche": "À l'écrit soutenu, on supprime if et on inverse : Had I known = If I had known ; Should you need = If you need.",
+  "regle": [
+   "<i>Had</i> + sujet + participe = <i>If</i> + past perfect : <i>Had we left earlier, we would have arrived on time.</i>",
+   "<i>Should</i> + sujet + base = <i>If</i> + présent, avec une idée d'éventualité (si jamais) : <i>Should you need help, call this number.</i>",
+   "<i>Were</i> + sujet + <i>to</i> + base = <i>If</i> + prétérit : <i>Were she to resign…</i> ; <i>Were it not for</i> / <i>Had it not been for</i> = sans.",
+   "Négation : <i>Had I <b>not</b> known</i>, <i>Should you <b>not</b> wish</i> — jamais <i>Hadn't I known</i>.",
+   "Registre formel : lettres officielles, essays, discours."
+  ],
+  "exemples": [
+   {
+    "en": "[[Had I known]] about the delay, I would have taken a taxi.",
+    "fr": "Si j'avais su qu'il y aurait du retard, j'aurais pris un taxi."
+   },
+   {
+    "en": "[[Should you have]] any questions, please contact the reception desk.",
+    "fr": "Si vous avez des questions, adressez-vous à l'accueil."
+   },
+   {
+    "en": "[[Were it not for]] the volunteers, the festival could not take place.",
+    "fr": "Sans les bénévoles, le festival ne pourrait pas avoir lieu."
+   }
+  ],
+  "piege": {
+   "faux": "Hadn't the war broken out, they would have married.",
+   "vrai": "Had the war not broken out, they would have married.",
+   "pourquoi": "Dans une condition inversée, la négation ne se contracte pas avec had : not se place après le sujet."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "___ I known how expensive the hotel was, I would have stayed somewhere else.",
+    "o": [
+     "Had",
+     "If",
+     "Have",
+     "Would"
+    ],
+    "r": 0,
+    "ex": "Had I known = If I had known : sans if, had passe devant le sujet."
+   },
+   {
+    "t": "choix",
+    "q": "___ you require further information, do not hesitate to contact us.",
+    "o": [
+     "Would",
+     "Should",
+     "Had",
+     "Were"
+    ],
+    "r": 1,
+    "ex": "Should + sujet + base = If you require : éventualité, style de lettre formelle."
+   },
+   {
+    "t": "choix",
+    "q": "___ it not for the internet, many small businesses would not survive.",
+    "o": [
+     "Had",
+     "Is",
+     "Were",
+     "Should"
+    ],
+    "r": 2,
+    "ex": "Were it not for = sans (situation présente imaginaire, would + base). Had it not been for irait avec un passé."
+   },
+   {
+    "t": "faute",
+    "q": "{Hadn't she} missed the train, she would never have met her future husband.",
+    "c": "Had she not missed the train, she would never have met her future husband.",
+    "ex": "Négation d'une condition inversée : Had + sujet + not ; jamais Hadn't en tête."
+   },
+   {
+    "t": "faute",
+    "q": "Should you {will need} a taxi, the reception desk can book one for you.",
+    "c": "Should you need a taxi, the reception desk can book one for you.",
+    "ex": "Should + sujet + base verbale (need) : pas de will, pas plus qu'après if."
+   },
+   {
+    "t": "forme",
+    "q": "___ (we / know) about the risks, we would never have invested in the project.",
+    "r": [
+     "Had we known"
+    ],
+    "ex": "Would have dans la principale → condition passée : Had + sujet + participe (= If we had known)."
+   },
+   {
+    "t": "forme",
+    "q": "___ (the government / raise) taxes again, there would be riots in the streets.",
+    "r": [
+     "Were the government to raise",
+     "Should the government raise"
+    ],
+    "ex": "Hypothèse sans if : Were + sujet + to + base (= If the government raised), ou Should + sujet + base."
+   },
+   {
+    "t": "reecrire",
+    "q": "If it had not been for her help, I would have failed.",
+    "consigne": "Même sens, sans if : commence par « Had it ».",
+    "debut": "Had it",
+    "r": [
+     "Had it not been for her help, I would have failed."
+    ],
+    "ex": "If it had not been for = Had it not been for (sans son aide) ; not reste après le sujet."
+   }
+  ]
+ },
+ {
+  "id": "wish",
+  "titre": "wish, if only",
+  "accroche": "wish et if only expriment un regret : on recule d'un temps, comme après if dans les conditionnels.",
+  "regle": [
+   "Regret sur le présent : <i>wish</i> + prétérit — <i>I wish I had more time</i> (je n'en ai pas). Avec <i>be</i> : <i>I wish I were taller.</i>",
+   "Regret sur le passé : <i>wish</i> + past perfect — <i>I wish I had listened.</i>",
+   "Agacement, envie qu'une autre personne change : <i>wish</i> + <i>would</i> — <i>I wish you would stop interrupting.</i> Pas de <i>I wish I would</i>.",
+   "Capacité qui manque : <i>wish</i> + <i>could</i> — <i>I wish I could swim.</i> <i>If only</i> a le même sens que <i>I wish</i>, en plus fort."
+  ],
+  "exemples": [
+   {
+    "en": "I wish I [[knew]] how to fix it.",
+    "fr": "J'aimerais savoir le réparer."
+   },
+   {
+    "en": "If only we [[had left]] earlier!",
+    "fr": "Si seulement nous étions partis plus tôt !"
+   },
+   {
+    "en": "I wish my neighbours [[would turn]] the music down.",
+    "fr": "J'aimerais bien que mes voisins baissent la musique."
+   }
+  ],
+  "piege": {
+   "faux": "I wish I can speak Spanish.",
+   "vrai": "I wish I could speak Spanish.",
+   "pourquoi": "Après wish, on recule d'un temps : can devient could, comme « j'aimerais pouvoir »."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "I wish I ___ a bigger bedroom: mine is tiny.",
+    "o": [
+     "have",
+     "had",
+     "will have",
+     "would have"
+    ],
+    "r": 1,
+    "ex": "Regret sur le présent : wish + prétérit (had)."
+   },
+   {
+    "t": "choix",
+    "q": "Ben failed his driving test. He wishes he ___ more lessons.",
+    "o": [
+     "took",
+     "takes",
+     "would take",
+     "had taken"
+    ],
+    "r": 3,
+    "ex": "Regret sur un fait passé (avant l'examen) : wish + past perfect (had taken)."
+   },
+   {
+    "t": "choix",
+    "q": "I wish you ___ leaving your wet towels on the floor!",
+    "o": [
+     "stopped",
+     "will stop",
+     "would stop",
+     "had stopped"
+    ],
+    "r": 2,
+    "ex": "Agacement face à une habitude de quelqu'un d'autre : wish + would + base."
+   },
+   {
+    "t": "faute",
+    "q": "I wish I {would be} taller so I could play basketball.",
+    "c": "I wish I were taller so I could play basketball.",
+    "ex": "Souhait sur soi-même au présent : wish + prétérit (were). On ne dit jamais I wish I would."
+   },
+   {
+    "t": "faute",
+    "q": "If only I {didn't eat} that seafood last night — I feel terrible now.",
+    "c": "If only I hadn't eaten that seafood last night — I feel terrible now.",
+    "ex": "Regret sur le passé (last night) : if only + past perfect (hadn't eaten)."
+   },
+   {
+    "t": "forme",
+    "q": "My grandparents live in Australia. I wish I ___ (can / visit) them more often.",
+    "r": [
+     "could visit"
+    ],
+    "ex": "Capacité qui manque au présent : wish + could + base."
+   },
+   {
+    "t": "forme",
+    "q": "I wish I ___ (not / say) that to her yesterday.",
+    "r": [
+     "had not said"
+    ],
+    "ex": "Regret sur le passé (yesterday) : wish + past perfect (hadn't said)."
+   },
+   {
+    "t": "reecrire",
+    "q": "I regret not studying German at school.",
+    "consigne": "Même sens, avec « I wish ».",
+    "debut": "I wish",
+    "r": [
+     "I wish I had studied German at school."
+    ],
+    "ex": "Regret sur un fait passé : wish + past perfect (had studied)."
+   }
+  ]
+ },
+ {
+  "id": "modaux-passe",
+  "titre": "should have, must have, can't have, needn't have",
+  "accroche": "Modal + have + participe passé : pour juger ou déduire après coup ce qui s'est passé.",
+  "regle": [
+   "<i>should have</i> + participe : reproche ou regret — <i>You should have told me</i> (tu aurais dû).",
+   "Déduction sur le passé : <i>must have</i> (sûrement), <i>can't / couldn't have</i> (impossible), <i>might / may / could have</i> (peut-être). En anglais britannique, l'impossibilité se dit <i>can't have</i>, pas <i>mustn't have</i>.",
+   "<i>needn't have</i> + participe : on l'a fait, mais c'était inutile. <i>didn't need to</i> + base : ce n'était pas nécessaire (souvent, on ne l'a pas fait).",
+   "Le modal ne change pas : c'est <i>have</i> + participe qui porte le passé (<i>should have gone</i>, jamais <i>should had gone</i>)."
+  ],
+  "exemples": [
+   {
+    "en": "You [[should have called]] me — I was worried.",
+    "fr": "Tu aurais dû m'appeler — je m'inquiétais."
+   },
+   {
+    "en": "The streets are wet: it [[must have rained]] in the night.",
+    "fr": "Les rues sont mouillées : il a dû pleuvoir dans la nuit."
+   },
+   {
+    "en": "We [[needn't have taken]] umbrellas: it was sunny all day.",
+    "fr": "Ce n'était pas la peine de prendre des parapluies : il a fait beau toute la journée."
+   }
+  ],
+  "piege": {
+   "faux": "You should come to the party yesterday.",
+   "vrai": "You should have come to the party yesterday.",
+   "pourquoi": "« Tu aurais dû venir » : should n'a pas de passé ; le passé se marque avec have + participe passé."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "You look exhausted. You ___ to bed earlier last night.",
+    "o": [
+     "should go",
+     "should have gone",
+     "should had gone",
+     "must go"
+    ],
+    "r": 1,
+    "ex": "Reproche sur le passé (last night) : should have + participe passé (gone)."
+   },
+   {
+    "t": "choix",
+    "q": "Mia's light is off and her car isn't here. She ___ out.",
+    "o": [
+     "must have gone",
+     "can't have gone",
+     "needn't have gone"
+    ],
+    "r": 0,
+    "ex": "Indices présents (lumière éteinte, pas de voiture) → déduction quasi certaine sur le passé : must have gone."
+   },
+   {
+    "t": "choix",
+    "q": "I ___ so much food: only four guests came, and there were loads of leftovers.",
+    "o": [
+     "needn't have cooked",
+     "mustn't have cooked",
+     "can't have cooked",
+     "needn't cook"
+    ],
+    "r": 0,
+    "ex": "J'ai cuisiné, mais c'était inutile : needn't have + participe passé."
+   },
+   {
+    "t": "faute",
+    "q": "Tom isn't answering his phone. He {might has forgotten} it at home.",
+    "c": "Tom isn't answering his phone. He might have forgotten it at home.",
+    "ex": "Après un modal, have reste invariable : might have + participe (peut-être), jamais might has."
+   },
+   {
+    "t": "faute",
+    "q": "Look, the window's broken. Someone {must break} in during the night.",
+    "c": "Look, the window's broken. Someone must have broken in during the night.",
+    "ex": "Déduction sur un fait passé (during the night) : must have + participe passé (broken)."
+   },
+   {
+    "t": "forme",
+    "q": "The museum was closed when we arrived. We ___ (should / check) the opening hours.",
+    "r": [
+     "should have checked"
+    ],
+    "ex": "Regret sur le passé : should have + participe (nous aurions dû vérifier)."
+   },
+   {
+    "t": "forme",
+    "q": "I'm not sure why Priya is late. She ___ (may / miss) the bus.",
+    "r": [
+     "may have missed"
+    ],
+    "ex": "Hypothèse incertaine sur le passé : may have + participe passé (elle a peut-être raté)."
+   },
+   {
+    "t": "reecrire",
+    "q": "It is impossible that Sam wrote this essay alone.",
+    "consigne": "Même sens, avec « can't have ».",
+    "debut": "Sam",
+    "r": [
+     "Sam can't have written this essay alone.",
+     "Sam couldn't have written this essay alone."
+    ],
+    "ex": "Impossibilité sur le passé : can't (ou couldn't) have + participe passé (written)."
+   }
+  ]
+ },
+ {
+  "id": "concession",
+  "titre": "although, despite, however, whereas",
+  "accroche": "although + sujet et verbe ; despite + nom ou -ing ; however relie deux phrases ; whereas oppose deux faits.",
+  "regle": [
+   "<i>although / though / even though</i> (plus fort) + sujet + verbe : <i>Although it was raining, we went out.</i>",
+   "<i>despite / in spite of</i> + nom ou -ing : <i>Despite the rain…, Despite being tired…</i> Jamais <i>despite of</i> ni <i>despite it was</i> ; mais <i>despite the fact that</i> + proposition.",
+   "<i>However,</i> ouvre une nouvelle phrase (ou suit un point-virgule), suivi d'une virgule : <i>It was cheap. However, it broke.</i>",
+   "<i>whereas / while</i> opposent deux faits ; <i>even if</i> = même si (hypothèse), à distinguer de <i>even though</i> = bien que (fait réel)."
+  ],
+  "exemples": [
+   {
+    "en": "[[Although]] the film is long, it never gets boring.",
+    "fr": "Bien que le film soit long, il n'est jamais ennuyeux."
+   },
+   {
+    "en": "[[Despite losing]] the first set, she won the match.",
+    "fr": "Bien qu'elle ait perdu le premier set, elle a gagné le match."
+   },
+   {
+    "en": "Some cities invest in cycling, [[whereas]] others still build motorways.",
+    "fr": "Certaines villes investissent dans le vélo, alors que d'autres construisent encore des autoroutes."
+   }
+  ],
+  "piege": {
+   "faux": "Despite of the cold, we went swimming.",
+   "vrai": "Despite the cold, we went swimming.",
+   "pourquoi": "« En dépit de » pousse à ajouter of, mais despite s'emploie seul ; c'est in spite of qui prend of."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "___ the heavy traffic, we arrived on time.",
+    "o": [
+     "Although",
+     "However",
+     "Despite of",
+     "Despite"
+    ],
+    "r": 3,
+    "ex": "Suivi d'un nom (the heavy traffic) → despite. Although exige sujet + verbe ; despite of n'existe pas."
+   },
+   {
+    "t": "choix",
+    "q": "___ she had studied hard, she found the exam very difficult.",
+    "o": [
+     "Despite",
+     "In spite of",
+     "Even though",
+     "However"
+    ],
+    "r": 2,
+    "ex": "Suivi de sujet + verbe (she had studied) → even though. Despite et in spite of n'acceptent qu'un nom ou un -ing."
+   },
+   {
+    "t": "choix",
+    "q": "Electric cars produce no exhaust fumes. ___, their batteries require metals such as lithium and cobalt.",
+    "o": [
+     "Although",
+     "However",
+     "Despite",
+     "Whereas"
+    ],
+    "r": 1,
+    "ex": "Mot de liaison en tête de phrase, suivi d'une virgule, pour opposer deux phrases → However."
+   },
+   {
+    "t": "faute",
+    "q": "{Despite} the government promised to cut taxes, prices kept rising.",
+    "c": "Although the government promised to cut taxes, prices kept rising.",
+    "ex": "Sujet + verbe (the government promised) → although, ou despite the fact that. Despite seul exige un nom ou un -ing."
+   },
+   {
+    "t": "faute",
+    "q": "In Britain people drive on the left, {even if} in France they drive on the right.",
+    "c": "In Britain people drive on the left, whereas in France they drive on the right.",
+    "ex": "Pour opposer deux faits réels → whereas (ou while). Even if = même si, pour une hypothèse."
+   },
+   {
+    "t": "forme",
+    "q": "___ (despite / be) injured, the striker played until the final whistle.",
+    "r": [
+     "Despite being"
+    ],
+    "ex": "Despite + -ing : despite being injured (bien qu'il soit blessé). Jamais despite + sujet + verbe."
+   },
+   {
+    "t": "forme",
+    "q": "She went to school ___ (fact / that / despite / the) she had a fever.",
+    "r": [
+     "despite the fact that"
+    ],
+    "ex": "Despite ne peut pas être suivi directement d'une proposition : despite the fact that + sujet + verbe."
+   },
+   {
+    "t": "reecrire",
+    "q": "She has lived in Spain for years, but she still doesn't speak Spanish.",
+    "consigne": "Même sens, avec « Despite » + forme en -ing.",
+    "debut": "Despite",
+    "r": [
+     "Despite having lived in Spain for years, she still doesn't speak Spanish.",
+     "Despite living in Spain for years, she still doesn't speak Spanish."
+    ],
+    "ex": "Despite + -ing (having lived ou living) ; le sujet de la principale (she) est le même."
+   }
+  ]
+ },
+ {
+  "id": "unless",
+  "titre": "unless, as long as, provided that, in case",
+  "accroche": "D'autres mots que if pour poser une condition : unless (sauf si), as long as (à condition que), in case (au cas où)…",
+  "regle": [
+   "<i>unless</i> = <i>if… not</i> : <i>We'll go unless it rains.</i> Le verbe qui suit <i>unless</i> reste affirmatif.",
+   "<i>as long as, provided (that), providing</i> = à condition que : <i>You can borrow it as long as you bring it back.</i>",
+   "<i>in case</i> = au cas où, par précaution : <i>Take a coat in case it gets cold</i> (≠ <i>if it gets cold</i> : seulement s'il fait froid).",
+   "<i>otherwise</i> = sinon ; <i>even if</i> = même si ; <i>whether… or not</i> = que… ou non.",
+   "Comme après <i>if</i>, présent pour parler du futur : <i>unless it rains</i>, jamais <i>unless it will rain</i>."
+  ],
+  "exemples": [
+   {
+    "en": "I won't go to the party [[unless]] you come with me.",
+    "fr": "Je n'irai pas à la fête sauf si tu viens avec moi."
+   },
+   {
+    "en": "You can stay out late [[as long as]] you text me.",
+    "fr": "Tu peux rentrer tard à condition de m'envoyer un message."
+   },
+   {
+    "en": "Write down the address [[in case]] your phone dies.",
+    "fr": "Note l'adresse au cas où ton téléphone n'aurait plus de batterie."
+   }
+  ],
+  "piege": {
+   "faux": "Unless you don't hurry, you'll miss the bus.",
+   "vrai": "Unless you hurry, you'll miss the bus.",
+   "pourquoi": "Unless contient déjà la négation (= if not) : ajouter don't crée une double négation."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "You won't improve ___ you practise every day.",
+    "o": [
+     "if",
+     "unless",
+     "in case",
+     "as long as"
+    ],
+    "r": 1,
+    "ex": "Tu ne progresseras pas si tu ne t'entraînes pas : unless = if… not."
+   },
+   {
+    "t": "choix",
+    "q": "Pack some snacks ___ the journey takes longer than expected.",
+    "o": [
+     "in case",
+     "unless",
+     "provided that",
+     "as long as"
+    ],
+    "r": 0,
+    "ex": "Précaution prise à l'avance (au cas où) → in case."
+   },
+   {
+    "t": "choix",
+    "q": "You can use my laptop, ___ you don't download anything.",
+    "o": [
+     "unless",
+     "otherwise",
+     "provided that",
+     "in case"
+    ],
+    "r": 2,
+    "ex": "Condition posée (à condition que) → provided that. Unless + don't ferait une double négation."
+   },
+   {
+    "t": "faute",
+    "q": "I'll lend you the money as long as you {will pay} me back next week.",
+    "c": "I'll lend you the money as long as you pay me back next week.",
+    "ex": "Après as long as, comme après if, le présent exprime le futur : pas de will."
+   },
+   {
+    "t": "faute",
+    "q": "Call me {unless} you need anything — I'll be at home all evening.",
+    "c": "Call me if you need anything — I'll be at home all evening.",
+    "ex": "Le sens est « si tu as besoin de quelque chose » → if. Unless voudrait dire « sauf si »."
+   },
+   {
+    "t": "forme",
+    "q": "The match will be played ___ (whether / it / snow) or not.",
+    "r": [
+     "whether it snows"
+    ],
+    "ex": "Whether… or not = que… ou non ; présent (snows) pour un événement futur."
+   },
+   {
+    "t": "forme",
+    "q": "Keep the receipt in case the shoes ___ (not / fit).",
+    "r": [
+     "do not fit"
+    ],
+    "ex": "In case + présent pour une éventualité future : in case they don't fit."
+   },
+   {
+    "t": "reecrire",
+    "q": "If you don't wear a helmet, you can't ride the scooter.",
+    "consigne": "Même sens, avec « unless ».",
+    "debut": "You can't ride the scooter",
+    "r": [
+     "You can't ride the scooter unless you wear a helmet.",
+     "You can't ride the scooter unless you are wearing a helmet."
+    ],
+    "ex": "Unless = if… not : le verbe qui suit redevient affirmatif (unless you wear)."
+   }
+  ]
+ },
+ {
+  "id": "would-rather",
+  "titre": "would rather, had better, it's time",
+  "accroche": "Trois tournures au temps inattendu : I'd rather stay, I'd rather you stayed, you'd better go, it's time we left.",
+  "regle": [
+   "<i>would rather</i> + base sans <i>to</i> : préférence — <i>I'd rather walk than take the bus.</i> <i>prefer</i> se construit avec <i>to</i> : <i>I prefer walking to driving.</i>",
+   "Préférence sur ce que fait une autre personne : <i>would rather</i> + sujet + prétérit — <i>I'd rather you didn't tell her.</i>",
+   "<i>had better</i> + base : conseil fort, avertissement — <i>You'd better hurry.</i> Négation : <i>You'd better not…</i>",
+   "<i>It's (high) time</i> + sujet + prétérit : il est (grand) temps que — <i>It's time we left.</i>"
+  ],
+  "exemples": [
+   {
+    "en": "I [[would rather stay]] in tonight.",
+    "fr": "Je préfère rester à la maison ce soir."
+   },
+   {
+    "en": "You [[had better not]] be late again.",
+    "fr": "Tu as intérêt à ne pas être encore en retard."
+   },
+   {
+    "en": "It's high time the council [[repaired]] this road.",
+    "fr": "Il est grand temps que la mairie répare cette route."
+   }
+  ],
+  "piege": {
+   "faux": "I would rather to stay at home.",
+   "vrai": "I would rather stay at home.",
+   "pourquoi": "« Je préférerais rester » pousse à mettre to, mais would rather se construit comme un modal : base verbale seule."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "I'd rather ___ by train than by plane.",
+    "o": [
+     "to travel",
+     "travelling",
+     "travel",
+     "travelled"
+    ],
+    "r": 2,
+    "ex": "Would rather + base verbale sans to : I'd rather travel."
+   },
+   {
+    "t": "choix",
+    "q": "You'd better ___ your phone: the battery is at 2%.",
+    "o": [
+     "charge",
+     "to charge",
+     "charging",
+     "charged"
+    ],
+    "r": 0,
+    "ex": "Had better + base verbale sans to : you'd better charge."
+   },
+   {
+    "t": "choix",
+    "q": "It's high time the government ___ something about air pollution.",
+    "o": [
+     "does",
+     "did",
+     "will do",
+     "has done"
+    ],
+    "r": 1,
+    "ex": "It's high time + sujet + prétérit (did) : le prétérit exprime ce qui devrait déjà être fait."
+   },
+   {
+    "t": "faute",
+    "q": "You {had better to} leave before it gets dark.",
+    "c": "You had better leave before it gets dark.",
+    "ex": "Had better se construit comme un modal : base verbale sans to."
+   },
+   {
+    "t": "faute",
+    "q": "I prefer tea {than} coffee.",
+    "c": "I prefer tea to coffee.",
+    "ex": "Prefer A to B (préférer A à B). Than va avec would rather : I'd rather have tea than coffee."
+   },
+   {
+    "t": "forme",
+    "q": "My parents would rather I ___ (not / go) to the festival alone.",
+    "r": [
+     "did not go",
+     "not go"
+    ],
+    "ex": "Préférence sur ce que fait une autre personne : would rather + sujet + prétérit (didn't go)."
+   },
+   {
+    "t": "forme",
+    "q": "You ___ (touch / not / had better) that wire: it might be live.",
+    "r": [
+     "had better not touch"
+    ],
+    "ex": "Négation de had better : not se place après better, puis base verbale (you'd better not touch)."
+   },
+   {
+    "t": "reecrire",
+    "q": "You really should start revising for your exams now.",
+    "consigne": "Même sens, avec « It's high time you ».",
+    "debut": "It's high time you",
+    "r": [
+     "It's high time you started revising for your exams.",
+     "It's high time you began revising for your exams.",
+     "It's high time you started to revise for your exams.",
+     "It's high time you began to revise for your exams."
+    ],
+    "ex": "It's high time + sujet + prétérit (started, began), même si l'action est à faire maintenant."
+   }
+  ]
+ },
+ {
+  "id": "it-there",
+  "titre": "it ou there ? Le it d'anticipation",
+  "accroche": "« Il y a » = there is / there are ; « c'est, il fait, il est » = it is. Et it peut annoncer un sujet placé plus loin.",
+  "regle": [
+   "<i>there is / there are</i> pour dire que quelque chose existe : <i>There are two problems.</i> Jamais <i>It has</i> ni <i>It is</i> pour « il y a ».",
+   "<i>it is</i> pour la météo, l'heure, la distance, une description : <i>It's cold. It's ten miles to the coast.</i>",
+   "<i>it</i> annonce le vrai sujet : <i>It is important to vote. It is said that…</i> ; durée nécessaire : <i>It takes an hour to get there.</i>",
+   "Après <i>find, make, consider</i> : <i>it</i> + adjectif + <i>to</i> — <i>I find it hard to concentrate.</i> On ne supprime pas <i>it</i>."
+  ],
+  "exemples": [
+   {
+    "en": "[[There are]] fewer bees in our gardens than twenty years ago.",
+    "fr": "Il y a moins d'abeilles dans nos jardins qu'il y a vingt ans."
+   },
+   {
+    "en": "[[It is]] essential [[to]] reduce plastic waste.",
+    "fr": "Il est essentiel de réduire les déchets plastiques."
+   },
+   {
+    "en": "Social media makes [[it]] easy [[to]] spread rumours.",
+    "fr": "Les réseaux sociaux facilitent la propagation des rumeurs."
+   }
+  ],
+  "piege": {
+   "faux": "It has many tourists in Paris in summer.",
+   "vrai": "There are many tourists in Paris in summer.",
+   "pourquoi": "« Il y a » ne se calque pas sur « it has » : pour dire qu'une chose existe, l'anglais emploie there is / there are."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "___ a lot of traffic on the ring road this morning.",
+    "o": [
+     "It has",
+     "It was",
+     "It had",
+     "There was"
+    ],
+    "r": 3,
+    "ex": "Existence (il y avait beaucoup de circulation) → there was. It has / it had sont des calques de « il y a »."
+   },
+   {
+    "t": "choix",
+    "q": "___ about twenty minutes to walk to the station.",
+    "o": [
+     "It takes",
+     "There takes",
+     "It makes",
+     "It has"
+    ],
+    "r": 0,
+    "ex": "Durée nécessaire pour faire quelque chose : it takes + durée + to."
+   },
+   {
+    "t": "choix",
+    "q": "I find ___ to concentrate when my phone is on the desk.",
+    "o": [
+     "difficult",
+     "it difficult",
+     "that difficult",
+     "difficult it"
+    ],
+    "r": 1,
+    "ex": "Find + it + adjectif + to : it annonce le vrai complément (to concentrate) ; on ne peut pas le supprimer."
+   },
+   {
+    "t": "faute",
+    "q": "{It has} more and more electric scooters in big cities.",
+    "c": "There are more and more electric scooters in big cities.",
+    "ex": "Pour dire qu'une chose existe (il y a), there is / there are, au pluriel ici (scooters)."
+   },
+   {
+    "t": "faute",
+    "q": "The new tram line has {made easier} for students to get to the campus.",
+    "c": "The new tram line has made it easier for students to get to the campus.",
+    "ex": "Make + it + adjectif + to : it annonce l'infinitif qui suit (to get to the campus)."
+   },
+   {
+    "t": "forme",
+    "q": "___ (it / say) that the castle is haunted.",
+    "r": [
+     "It is said",
+     "It has been said"
+    ],
+    "ex": "It d'anticipation + passif : it is said that… (on dit que…)."
+   },
+   {
+    "t": "forme",
+    "q": "___ (it or there / be) a long queue outside the bakery, so I gave up.",
+    "r": [
+     "There was"
+    ],
+    "ex": "Existence (il y avait une longue file) → there, au prétérit comme gave up."
+   },
+   {
+    "t": "reecrire",
+    "q": "I need three hours to get to my grandparents' house by train.",
+    "consigne": "Même sens, avec « It takes ».",
+    "debut": "It takes",
+    "r": [
+     "It takes me three hours to get to my grandparents' house by train.",
+     "It takes three hours to get to my grandparents' house by train.",
+     "It takes me three hours by train to get to my grandparents' house."
+    ],
+    "ex": "Durée nécessaire : it takes (+ me) + durée + to + base verbale."
+   }
+  ]
+ },
+ {
+  "id": "cond-mixtes",
+  "titre": "Les conditionnels mixtes",
+  "accroche": "Quand la condition et la conséquence ne sont pas à la même époque, on mélange les conditionnels 2 et 3.",
+  "regle": [
+   "Condition passée → conséquence présente : <i>If</i> + past perfect, <i>would</i> + base — <i>If I had taken the job, I would live in Paris now.</i>",
+   "Condition présente (trait permanent) → conséquence passée : <i>If</i> + prétérit, <i>would have</i> + participe — <i>If he were more careful, he wouldn't have crashed.</i>",
+   "Les repères de temps décident : <i>now, today, still</i> → <i>would</i> + base ; <i>yesterday, last year</i> → <i>would have</i> + participe."
+  ],
+  "exemples": [
+   {
+    "en": "If the treaty [[had been signed]], the region [[would be]] at peace today.",
+    "fr": "Si le traité avait été signé, la région serait en paix aujourd'hui."
+   },
+   {
+    "en": "If I [[spoke]] Italian, I [[would have understood]] the guide.",
+    "fr": "Si je parlais italien, j'aurais compris le guide."
+   },
+   {
+    "en": "If you [[hadn't stayed]] up so late, you [[wouldn't be]] so tired now.",
+    "fr": "Si tu ne t'étais pas couché si tard, tu ne serais pas si fatigué maintenant."
+   }
+  ],
+  "piege": {
+   "faux": "If I had studied medicine, I would have been a doctor now.",
+   "vrai": "If I had studied medicine, I would be a doctor now.",
+   "pourquoi": "Now place la conséquence dans le présent : would + base, même si la condition est passée."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "If Ben had saved his money, he ___ a car now.",
+    "o": [
+     "would have had",
+     "will have",
+     "would have",
+     "had"
+    ],
+    "r": 2,
+    "ex": "Condition passée, conséquence présente (now) : would + base (would have = aurait, posséder)."
+   },
+   {
+    "t": "choix",
+    "q": "If I weren't so shy, I ___ to her at the party last night.",
+    "o": [
+     "would speak",
+     "would have spoken",
+     "had spoken",
+     "spoke"
+    ],
+    "r": 1,
+    "ex": "Trait permanent (je suis timide), conséquence passée (last night) : would have + participe."
+   },
+   {
+    "t": "choix",
+    "q": "If the dinosaurs hadn't died out, humans probably ___ today.",
+    "o": [
+     "wouldn't exist",
+     "didn't exist",
+     "won't exist",
+     "wouldn't have existed"
+    ],
+    "r": 0,
+    "ex": "Condition passée, conséquence présente (today) : would + base (wouldn't exist)."
+   },
+   {
+    "t": "faute",
+    "q": "If I had taken the earlier flight, I {would have been} in Rome right now.",
+    "c": "If I had taken the earlier flight, I would be in Rome right now.",
+    "ex": "Right now : la conséquence est présente → would + base, même après une condition passée."
+   },
+   {
+    "t": "faute",
+    "q": "If we {didn't miss} the bus this morning, we would be at the beach now.",
+    "c": "If we hadn't missed the bus this morning, we would be at the beach now.",
+    "ex": "Le bus raté ce matin est un fait passé : la condition se met au past perfect (hadn't missed)."
+   },
+   {
+    "t": "forme",
+    "q": "If you ___ (follow) the map, we wouldn't be lost now.",
+    "r": [
+     "had followed"
+    ],
+    "ex": "Condition passée (tu n'as pas suivi la carte), conséquence présente (now) : if + past perfect."
+   },
+   {
+    "t": "forme",
+    "q": "If I were taller, I ___ (would / be) chosen for the team last year.",
+    "r": [
+     "would have been"
+    ],
+    "ex": "Condition présente (je ne suis pas grand), conséquence passée (last year) : would have + participe."
+   },
+   {
+    "t": "reecrire",
+    "q": "I didn't take the job in London, so I don't live there now.",
+    "consigne": "Même sens : conditionnel mixte qui commence par « If I had ».",
+    "debut": "If I had",
+    "r": [
+     "If I had taken the job in London, I would live there now.",
+     "If I had taken the job in London, I would be living there now.",
+     "If I had taken the job in London, I would live in London now.",
+     "If I had taken the job in London, I would be living in London now."
+    ],
+    "ex": "Condition passée (had taken), conséquence présente (now) : would + base."
+   }
+  ]
+ },
+ {
+  "id": "participiales",
+  "titre": "Les propositions participiales",
+  "accroche": "Un participe peut remplacer toute une proposition, à condition que son sujet soit celui de la phrase.",
+  "regle": [
+   "<i>-ing</i> : action simultanée ou cause — <i>Walking home, I met Ben. Not knowing the way, we asked a farmer.</i>",
+   "<i>Having</i> + participe passé : action antérieure — <i>Having finished the essay, she went to bed.</i>",
+   "Participe passé seul : sens passif — <i>Born in 1903, Orwell…</i> ; <i>Written in a hurry, the letter was full of mistakes.</i>",
+   "Le sujet sous-entendu doit être celui de la principale ; sinon, le participe est « en l'air » et la phrase est fautive.",
+   "<i>with</i> + nom + <i>-ing</i> ajoute une circonstance : <i>With prices rising, families are cutting back.</i>"
+  ],
+  "exemples": [
+   {
+    "en": "[[Having lost]] his job, he moved back in with his parents.",
+    "fr": "Ayant perdu son emploi, il est retourné vivre chez ses parents."
+   },
+   {
+    "en": "[[Not wanting]] to wake the baby, Aisha tiptoed out of the room.",
+    "fr": "Ne voulant pas réveiller le bébé, Aisha est sortie de la pièce sur la pointe des pieds."
+   },
+   {
+    "en": "[[Built]] in 1889, the Eiffel Tower was meant to be temporary.",
+    "fr": "Construite en 1889, la tour Eiffel ne devait être que temporaire."
+   }
+  ],
+  "piege": {
+   "faux": "Walking down the street, a car nearly hit me.",
+   "vrai": "Walking down the street, I was nearly hit by a car.",
+   "pourquoi": "Le participe se rapporte au sujet de la principale : ici, ce n'est pas la voiture qui marchait dans la rue."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "___ the instructions carefully, Tom assembled the bookcase in an hour.",
+    "o": [
+     "Had read",
+     "Being read",
+     "Read",
+     "Having read"
+    ],
+    "r": 3,
+    "ex": "Action antérieure faite par le sujet (Tom) : having + participe passé."
+   },
+   {
+    "t": "choix",
+    "q": "___ in 1605, Don Quixote is often called the first modern novel.",
+    "o": [
+     "Publishing",
+     "Having published",
+     "Published",
+     "Publish"
+    ],
+    "r": 2,
+    "ex": "Le roman a été publié (sens passif) : participe passé seul en tête."
+   },
+   {
+    "t": "choix",
+    "q": "Having missed the last train, ___.",
+    "o": [
+     "a taxi took us home",
+     "we took a taxi home",
+     "the taxi was our only option"
+    ],
+    "r": 1,
+    "ex": "Le sujet de la principale doit être celui qui a raté le train : we. Sinon, le participe est « en l'air »."
+   },
+   {
+    "t": "faute",
+    "q": "{Having finishing} her shift, the nurse drove home.",
+    "c": "Having finished her shift, the nurse drove home.",
+    "ex": "Action antérieure : having + participe passé (finished), pas -ing."
+   },
+   {
+    "t": "faute",
+    "q": "{Publishing} in 1949, Nineteen Eighty-Four describes a world of constant surveillance.",
+    "c": "Published in 1949, Nineteen Eighty-Four describes a world of constant surveillance.",
+    "ex": "Le roman a été publié (sens passif) : participe passé (published), pas -ing."
+   },
+   {
+    "t": "forme",
+    "q": "___ (not / have) a car, Sam cycles everywhere.",
+    "r": [
+     "Not having"
+    ],
+    "ex": "Cause : not + -ing en tête (comme il n'a pas de voiture) ; not se place avant le participe."
+   },
+   {
+    "t": "forme",
+    "q": "With unemployment ___ (rise), the government is under pressure to act.",
+    "r": [
+     "rising"
+    ],
+    "ex": "With + nom + -ing : circonstance qui accompagne la principale (avec le chômage qui augmente)."
+   },
+   {
+    "t": "reecrire",
+    "q": "After she had finished her degree, she moved to Canada.",
+    "consigne": "Même sens, avec une proposition participiale en « Having ».",
+    "debut": "Having",
+    "r": [
+     "Having finished her degree, she moved to Canada."
+    ],
+    "ex": "Action antérieure, même sujet (she) : having + participe passé."
+   }
+  ]
+ },
+ {
+  "id": "clivees",
+  "titre": "Mettre en relief : It is… that, What… is",
+  "accroche": "Pour insister sur un élément : It is… that, What… is, All… is, ou le do d'insistance.",
+  "regle": [
+   "<i>It is / It was</i> + élément mis en relief + <i>that</i> (ou <i>who</i> pour une personne) : <i>It was in 1945 that the war ended. It was Priya who called.</i>",
+   "<i>It was not until</i> + moment + <i>that</i> = ce n'est qu'à… que : <i>It was not until 1928 that British women could vote on equal terms with men.</i>",
+   "<i>What</i> + sujet + verbe + <i>is / was</i> : <i>What I need is a break. What happened was a misunderstanding.</i> <i>All I want is…</i> = tout ce que je veux, c'est…",
+   "<i>do / does / did</i> + base pour insister sur le verbe : <i>I do agree. She did warn us.</i>"
+  ],
+  "exemples": [
+   {
+    "en": "[[It was]] the cost, not the risk, [[that]] worried them.",
+    "fr": "C'était le coût, et non le risque, qui les inquiétait."
+   },
+   {
+    "en": "[[What]] surprised me [[was]] how calm everyone stayed.",
+    "fr": "Ce qui m'a surpris, c'est le calme de tout le monde."
+   },
+   {
+    "en": "I [[do]] understand your point, but I disagree.",
+    "fr": "Je comprends bien ton point de vue, mais je ne suis pas d'accord."
+   }
+  ],
+  "piege": {
+   "faux": "What I need it is a long holiday.",
+   "vrai": "What I need is a long holiday.",
+   "pourquoi": "Le français dit « ce dont j'ai besoin, c'est » ; en anglais, pas de « c'est » repris : What I need est le sujet de is."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "It was my grandmother ___ taught me how to cook.",
+    "o": [
+     "which",
+     "who",
+     "what",
+     "whose"
+    ],
+    "r": 1,
+    "ex": "Mise en relief d'une personne : It was… who (ou that). Which est réservé aux choses."
+   },
+   {
+    "t": "choix",
+    "q": "___ I really need right now is a cup of tea.",
+    "o": [
+     "That",
+     "Which",
+     "What",
+     "It"
+    ],
+    "r": 2,
+    "ex": "What = ce que : What I need is… (ce dont j'ai besoin, c'est…)."
+   },
+   {
+    "t": "choix",
+    "q": "It wasn't until I moved abroad ___ I realised how much I missed my family.",
+    "o": [
+     "when",
+     "that",
+     "than",
+     "so"
+    ],
+    "r": 1,
+    "ex": "It was not until… that : ce n'est qu'en… que. La structure se ferme toujours par that."
+   },
+   {
+    "t": "faute",
+    "q": "I {did told} him about the meeting, but he forgot.",
+    "c": "I did tell him about the meeting, but he forgot.",
+    "ex": "Do d'insistance : did porte le passé, le verbe reste à la base (did tell)."
+   },
+   {
+    "t": "faute",
+    "q": "{What} was in 1969 that humans first walked on the Moon.",
+    "c": "It was in 1969 that humans first walked on the Moon.",
+    "ex": "Pour mettre une date en relief : It was + élément + that. What… is sert à une autre structure."
+   },
+   {
+    "t": "forme",
+    "q": "Sam may seem cold, but he ___ (care, avec insistance) about his friends.",
+    "r": [
+     "does care"
+    ],
+    "ex": "Insistance sur le verbe : do / does + base verbale (he does care = il tient vraiment à eux)."
+   },
+   {
+    "t": "forme",
+    "q": "___ (happen) was that the power went off during the match.",
+    "r": [
+     "What happened"
+    ],
+    "ex": "What + verbe + was : ce qui s'est passé, c'est que… (What happened est le sujet de was)."
+   },
+   {
+    "t": "reecrire",
+    "q": "The noise kept me awake, not the heat.",
+    "consigne": "Mets « the noise » en relief avec « It was… that ».",
+    "debut": "It was the noise",
+    "r": [
+     "It was the noise that kept me awake, not the heat.",
+     "It was the noise, not the heat, that kept me awake.",
+     "It was the noise which kept me awake, not the heat.",
+     "It was the noise, not the heat, which kept me awake."
+    ],
+    "ex": "It was + élément mis en relief + that + reste de la phrase."
+   }
+  ]
+ },
+ {
+  "id": "subjonctif",
+  "titre": "Le subjonctif : It is essential that he be…",
+  "accroche": "Après les verbes et adjectifs d'exigence (insist, recommend, essential…), la base verbale : that he be, that she leave.",
+  "regle": [
+   "<i>suggest, recommend, insist, demand, propose</i> + <i>that</i> + sujet + <b>base verbale</b> : pas de -s, <i>be</i> à toutes les personnes, <i>not</i> + base — <i>They insisted that he leave. We recommend that she not drive.</i>",
+   "Même chose après <i>It is essential / vital / important / crucial that</i> : <i>It is vital that every child have access to clean water.</i>",
+   "Variante très britannique : <i>should</i> + base — <i>They insisted that he should leave.</i> Jamais <i>suggest sb to do</i>.",
+   "Restes figés : <i>If I were you, So be it, Long live…</i>"
+  ],
+  "exemples": [
+   {
+    "en": "The doctor recommended that he [[stay]] in bed for a week.",
+    "fr": "Le médecin a recommandé qu'il reste au lit pendant une semaine."
+   },
+   {
+    "en": "It is essential that the report [[be]] finished by Friday.",
+    "fr": "Il est essentiel que le rapport soit terminé d'ici vendredi."
+   },
+   {
+    "en": "The committee proposed that the fee [[not be]] increased.",
+    "fr": "Le comité a proposé que les frais ne soient pas augmentés."
+   }
+  ],
+  "piege": {
+   "faux": "The coach suggested us to train harder.",
+   "vrai": "The coach suggested that we train harder.",
+   "pourquoi": "« Suggérer à quelqu'un de » se calque mal : suggest n'accepte pas quelqu'un + to ; on dit suggest that + sujet + base verbale."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "The doctor insisted that my father ___ smoking immediately.",
+    "o": [
+     "to stop",
+     "stopping",
+     "will stop",
+     "stop"
+    ],
+    "r": 3,
+    "ex": "Insist that + sujet + base verbale (stop), sans to ni -s."
+   },
+   {
+    "t": "choix",
+    "q": "It is vital that every citizen ___ informed about the risks.",
+    "o": [
+     "being",
+     "to be",
+     "be",
+     "been"
+    ],
+    "r": 2,
+    "ex": "It is vital that + sujet + base verbale : be, à toutes les personnes."
+   },
+   {
+    "t": "choix",
+    "q": "The committee suggested ___ the opening hours.",
+    "o": [
+     "the library to extend",
+     "that the library extend",
+     "to the library to extend"
+    ],
+    "r": 1,
+    "ex": "Suggest n'accepte pas quelqu'un + to : suggest that + sujet + base verbale (extend)."
+   },
+   {
+    "t": "faute",
+    "q": "The judge demanded that the witness {answers} the question.",
+    "c": "The judge demanded that the witness answer the question.",
+    "ex": "Demand that + sujet + base verbale : answer, sans -s."
+   },
+   {
+    "t": "faute",
+    "q": "My parents suggested {me to} apply for a summer job abroad.",
+    "c": "My parents suggested that I apply for a summer job abroad.",
+    "ex": "Suggest ne se construit pas avec quelqu'un + to : suggest that + sujet + base (ou suggest + -ing)."
+   },
+   {
+    "t": "forme",
+    "q": "The union demanded that the factory ___ (not / close).",
+    "r": [
+     "not close",
+     "should not close",
+     "not be closed",
+     "should not be closed"
+    ],
+    "ex": "Demand that + sujet + not + base verbale, sans do (ou should not + base)."
+   },
+   {
+    "t": "forme",
+    "q": "The committee insisted that the decision ___ (be) postponed until spring.",
+    "r": [
+     "be",
+     "should be"
+    ],
+    "ex": "Insist that + sujet + base verbale : be (ou should be), même après un verbe au passé."
+   },
+   {
+    "t": "reecrire",
+    "q": "The doctor told Mia that she should rest for a few days.",
+    "consigne": "Même sens, avec « recommended that » et le subjonctif, sans should.",
+    "debut": "The doctor recommended that",
+    "r": [
+     "The doctor recommended that Mia rest for a few days.",
+     "The doctor recommended that she rest for a few days."
+    ],
+    "ex": "Recommend that + sujet + base verbale (rest, sans -s), même au passé."
+   }
+  ]
+ },
+ {
+  "id": "concession-c1",
+  "titre": "However hard…, Much as…, Whatever…",
+  "accroche": "Pour dire « avoir beau », « quoi que », « aussi… que » avec élégance : However hard you try, Whatever happens, Tired as she was…",
+  "regle": [
+   "<i>However</i> + adjectif ou adverbe + sujet + verbe : <i>However hard I try, I can't sleep</i> (j'ai beau essayer).",
+   "<i>whatever, whoever, wherever, whenever</i> = <i>no matter what / who / where / when</i> : <i>Whatever you decide, I'll support you.</i>",
+   "<i>Much as</i> + sujet + verbe = bien que, malgré tout le… : <i>Much as I admire her, I disagree.</i>",
+   "Adjectif + <i>as</i> + sujet + verbe : <i>Tired as she was, she kept going</i> (si fatiguée qu'elle fût). Tournure figée : <i>Try as I might</i> (j'ai eu beau essayer).",
+   "Pour le futur, présent : <i>Whatever happens</i>, pas <i>whatever will happen</i>."
+  ],
+  "exemples": [
+   {
+    "en": "[[However carefully]] you plan, something always goes wrong.",
+    "fr": "On a beau tout prévoir, il y a toujours un imprévu."
+   },
+   {
+    "en": "[[Much as]] I love my city, I could never afford to buy a flat there.",
+    "fr": "J'ai beau adorer ma ville, je ne pourrais jamais m'y offrir un appartement."
+   },
+   {
+    "en": "[[Strange as]] it may seem, the island has no cars.",
+    "fr": "Aussi étrange que cela puisse paraître, l'île n'a pas de voitures."
+   }
+  ],
+  "piege": {
+   "faux": "However I try hard, I can't understand this poem.",
+   "vrai": "However hard I try, I can't understand this poem.",
+   "pourquoi": "« J'ai beau essayer » : l'adjectif ou l'adverbe se colle à however, en tête, avant le sujet."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "___ you go in London, you'll find a café nearby.",
+    "o": [
+     "Whatever",
+     "No matter",
+     "Wherever",
+     "Whoever"
+    ],
+    "r": 2,
+    "ex": "Wherever = où que (no matter where) : il s'agit d'un lieu."
+   },
+   {
+    "t": "choix",
+    "q": "___ hard she trained, she never managed to beat her sister.",
+    "o": [
+     "Whatever",
+     "However",
+     "Much as",
+     "No matter"
+    ],
+    "r": 1,
+    "ex": "However + adverbe (hard) + sujet + verbe : elle avait beau s'entraîner. No matter exigerait how."
+   },
+   {
+    "t": "choix",
+    "q": "___ I enjoy city life, I sometimes long for the countryside.",
+    "o": [
+     "Much as",
+     "Despite",
+     "Whatever",
+     "Try as"
+    ],
+    "r": 0,
+    "ex": "Much as + sujet + verbe = bien que, malgré tout le plaisir que… Despite n'accepte pas de proposition."
+   },
+   {
+    "t": "faute",
+    "q": "Whatever {will happen} tomorrow, I'll be proud of you.",
+    "c": "Whatever happens tomorrow, I'll be proud of you.",
+    "ex": "Après whatever, le présent exprime le futur, comme après if : pas de will."
+   },
+   {
+    "t": "faute",
+    "q": "{No matter} you say, I won't change my mind.",
+    "c": "No matter what you say, I won't change my mind.",
+    "ex": "No matter est toujours suivi d'un mot interrogatif : no matter what (= whatever)."
+   },
+   {
+    "t": "forme",
+    "q": "___ (it / may / strange / seem / as), some birds can sleep while flying.",
+    "r": [
+     "Strange as it may seem"
+    ],
+    "ex": "Adjectif + as + sujet + verbe : aussi étrange que cela puisse paraître."
+   },
+   {
+    "t": "forme",
+    "q": "___ (whoever / call), tell them I'm in a meeting.",
+    "r": [
+     "Whoever calls",
+     "Whoever is calling"
+    ],
+    "ex": "Whoever = qui que ce soit qui ; présent pour un événement futur (calls)."
+   },
+   {
+    "t": "reecrire",
+    "q": "Although she was exhausted, she kept on working.",
+    "consigne": "Même sens, avec la tournure adjectif + as (« Exhausted as… »).",
+    "debut": "Exhausted as",
+    "r": [
+     "Exhausted as she was, she kept on working.",
+     "Exhausted as she was, she kept working."
+    ],
+    "ex": "Adjectif + as + sujet + verbe (exhausted as she was) remplace although + proposition."
+   }
+  ]
+ }
+]

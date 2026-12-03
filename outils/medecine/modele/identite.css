@@ -1,0 +1,114 @@
+/* ---------- Identité « Clinique » de Pouls (02/12/2026) ----------
+   Signalétique d'hôpital : aplats sans contour d'encre, ombres douces, grandes capitales en Archivo,
+   chiffres en Plex Mono, une couleur-repère par matière (bandeau de gauche, comme les étages d'un hôpital).
+   Chargée après base.css, themes.css et ajouts.css : elle ne change que l'habillage. */
+:root{
+  --titre:"Archivo P",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --sans:"Archivo P",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mot:"Archivo P",system-ui,sans-serif;
+  --chiffre:"Plex Mono P",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r:14px;--b:1.5px;
+  --ombre:0 1px 2px rgba(11,42,60,.06),0 6px 18px rgba(11,42,60,.07);
+  --ombre-f:0 1px 2px rgba(11,42,60,.08);
+}
+[data-theme="garde"]{--ombre:0 1px 0 rgba(255,255,255,.03),0 6px 18px rgba(0,0,0,.28);--ombre-f:none}
+body{background-image:none;font-weight:450;letter-spacing:-.003em}
+b,strong{font-weight:700}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em}
+h2{text-transform:uppercase;font-size:.92rem;letter-spacing:.09em;color:var(--texte2)}
+
+/* ---------- Graisse des titres : l'ancienne police de titre n'avait qu'une graisse (400) ---------- */
+h1,h2,h3,.logo,.btn,.niv-t,.unite .u-n,.unite b,.bulle-go,.seg button,.libre .l-txt b,.champ-heure,.profil .p-t,.liste-t b,.bloc h4,.piege .p-t,.combo,.etape,.retour .titre,.gain span,.gain b,nav.bas button,.nu-n,.nu-t,.xp-vol,.jour .lecon-s b,.revoir .l-txt b,.chap .c-n,.chap .c-t,.chap .c-ic,.depart .d-tag,.cours h3,.cours .def>b:first-child,.cours .cle>b:first-child,.cours .piege>b:first-child,.cours .hp>b:first-child,.cours .lienT>b:first-child,.prereq b,.prop .p-etat,.resultat b,.mat-t,.cours .duo h4,.cours .chiffres b,.glpop .glmot,.glsec .lbl,.lx-sec .lbl,.lettres a,.lx-lettre,details.lx>summary b{font-weight:800}
+.etape,.mat-t,.lx-lettre{text-transform:uppercase;letter-spacing:.07em}
+
+/* ---------- Surfaces : plus de contour d'encre ni d'ombre décalée ---------- */
+.carte,.bulle,.unite,.chap,.tuile,.opt,.prop,.affirm,.prereq li,.essentiel li,.flash,.resultat,.theme,.gain,.nu-carte,.champ-heure,.boite .barre,.jauge,.son,.depart .d-tag,.bulle-go{
+  border:var(--b) solid var(--ligne)!important;box-shadow:var(--ombre)!important}
+.carte+.carte{margin-top:14px}
+.tuile,.essentiel li,.prereq li,.resultat,.affirm,.opt,.prop{box-shadow:var(--ombre-f)!important}
+.jauge,.boite .barre{box-shadow:none!important}
+.jauge{background:var(--fond2)}
+.jauge i,.prog i{box-shadow:none!important}
+
+/* ---------- Boutons : aplats, capitales espacées ---------- */
+.btn{border:0!important;box-shadow:none!important;border-radius:12px;text-transform:uppercase;letter-spacing:.07em;font-weight:800;font-size:1rem;min-height:54px;top:0!important}
+.btn:active{transform:scale(.98)}
+.btn.sec{background:var(--pri-l);color:var(--pri-d)}
+[data-theme="garde"] .btn.sec{color:var(--texte)}
+.btn:disabled{opacity:.45}
+.btn:focus-visible,.opt:focus-visible,.prop:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+
+/* ---------- En-tête et barre du bas ---------- */
+.barre-haut{background:var(--surface);border-bottom:0;box-shadow:0 1px 0 var(--ligne)}
+.logo{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:1.2rem}
+.stat{font-family:var(--chiffre);font-weight:600;font-size:.95rem}
+nav.bas{background:var(--surface);border-top:0;box-shadow:0 -1px 0 var(--ligne)}
+nav.bas button{font-weight:700;letter-spacing:.02em}
+nav.bas button[aria-current="page"]{background:var(--pri-l);border:0!important;color:var(--pri-d);border-radius:14px}
+[data-theme="garde"] nav.bas button[aria-current="page"]{color:var(--texte)}
+
+/* ---------- Accueil ---------- */
+.bulle{background:var(--surface);border-radius:16px}
+.bulle::before{border-right-color:var(--ligne)!important}
+.bulle::after{border-right-color:var(--surface)!important}
+/* « Nouvelle leçon » : panneau de signalétique dans la couleur de la matière, bandeau vert à gauche */
+.jour{border:0!important;box-shadow:var(--ombre)!important;border-radius:18px;position:relative;overflow:hidden;padding-left:30px}
+.jour::after{display:none}
+.jour::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:rgba(255,255,255,.55)}
+.jour h1{text-transform:uppercase;letter-spacing:.01em;font-size:1.55rem}
+.compteurs div{background:rgba(255,255,255,.14)!important;border:0!important;border-radius:10px;box-shadow:none!important}
+.compteurs b{font-family:var(--chiffre);font-weight:600}
+.compteurs span{text-transform:uppercase;letter-spacing:.06em;font-size:.72rem}
+.jour .btn{background:#fff;color:var(--pri)}
+.seg{background:var(--fond2);border:0!important;border-radius:12px;padding:4px;box-shadow:none}
+.seg button{font-weight:700;font-size:1rem;letter-spacing:0}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--texte);box-shadow:var(--ombre-f)!important;border:0!important}
+/* chapitres : bandeau-repère de la matière, comme une signalétique d'étage */
+.chap{border-left:9px solid var(--mc,var(--pri))!important;border-radius:var(--r)}
+.chap.ouvert{background:var(--mc,var(--pri));border-color:transparent!important;border-left-color:rgba(0,0,0,.22)!important;box-shadow:var(--ombre)!important}
+.noeud .n-btn,.noeud.dispo .n-btn,.noeud.n-fait .n-btn,.noeud.courant .n-btn,.noeud.verrou .n-btn{border:0!important;box-shadow:var(--ombre)!important;top:0!important}
+.noeud.dispo .n-btn{background:var(--surface);box-shadow:inset 0 0 0 3px var(--mc,var(--pri)),var(--ombre)!important}
+.noeud.verrou .n-btn{background:var(--fond2);box-shadow:none!important}
+.noeud.courant::before{border-width:3px}
+.n-num{font-family:var(--chiffre)}
+.bulle-go{border-radius:10px}
+.bulle-go::after{border-top-color:var(--surface)!important}
+
+/* ---------- Séance ---------- */
+.s-haut>button{border:0!important;box-shadow:none!important}
+.prog{border:0!important;background:var(--fond2)!important;box-shadow:none!important}
+.consigne{font-weight:750;letter-spacing:-.015em}
+.flash{border-radius:18px;border-top:6px solid var(--pri)!important}
+.opt,.prop{border-radius:12px}
+.prop[aria-pressed="true"]{border-color:var(--pri)!important;box-shadow:inset 0 0 0 1.5px var(--pri)!important;background:var(--pri-l)}
+.prop.p-bien,.opt.juste{border-color:var(--ok)!important;box-shadow:inset 0 0 0 1.5px var(--ok)!important}
+.prop.p-erreur,.opt.faux{border-color:var(--ko)!important;box-shadow:inset 0 0 0 1.5px var(--ko)!important}
+.prop .lettre{border:0!important;font-family:var(--chiffre)}
+.pied{background:var(--surface);border-top:0!important;box-shadow:0 -1px 0 var(--ligne)}
+.pied.ok{background:var(--ok-l)}.pied.ko{background:var(--ko-l)}
+.essentiel li::before{border:0!important;font-family:var(--chiffre)}
+.gain{border-radius:14px}
+.gain b{font-family:var(--chiffre)}
+
+/* ---------- Cours ---------- */
+.cours h3{text-transform:uppercase;letter-spacing:.07em;font-size:.92rem;font-weight:800}
+.cours .cles span{border:0!important;border-radius:6px!important;background:var(--pri-l)!important;color:var(--pri-d)!important;font-weight:700}
+[data-theme="garde"] .cours .cles span{color:var(--texte)!important}
+.cours ol.etapes>li::before{border:0!important;font-family:var(--chiffre)}
+.sous-lecon{text-transform:uppercase;letter-spacing:.05em;font-size:.76rem;font-weight:700}
+
+/* ---------- Profil ---------- */
+.tuile b,.boite b,.boites-l,.niv-xp{font-family:var(--chiffre);font-weight:600}
+.tuile span{text-transform:uppercase;letter-spacing:.05em;font-size:.7rem}
+.theme{border-radius:14px}
+.theme[aria-pressed="true"]{border-color:var(--pri)!important;box-shadow:inset 0 0 0 2px var(--pri)!important}
+.badge .medaille{filter:none}
+
+/* ---------- Mascotte : trait plus fin, comme le reste ---------- */
+.blot-svg [stroke-width]{stroke-width:2px}
+.blot .b-bras,.blot .g-corps-disque{stroke-width:2.2px}
+/* le panneau « nouvelle leçon » est toujours sur la couleur de la matière : texte blanc, même en thème sombre */
+.jour,.jour h1,.jour p,.jour .lecon-s b,.compteurs b,.compteurs span{color:#fff}
+.chap.ouvert,.chap.ouvert *{color:#fff}
+.btn.safran{background:var(--acc);color:#fff}
+[data-theme="garde"] .btn.safran,[data-theme="ocean"] .btn.safran{color:#0B1A24}

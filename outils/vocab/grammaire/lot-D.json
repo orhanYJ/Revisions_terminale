@@ -1,0 +1,1784 @@
+[
+ {
+  "id": "prep-verbes",
+  "titre": "Verbes + préposition : les calques du français",
+  "accroche": "Les verbes anglais ne prennent pas la préposition du français : depend on, listen to, wait for… et discuss, enter, answer sans rien.",
+  "regle": [
+   "<b>Préposition fixe, souvent différente du français</b> : <i>depend on</i>, <i>rely on</i>, <i>consist of</i>, <i>agree with</i> sb, <i>apologise for</i>, <i>belong to</i>, <i>be/get married to</i> (marié avec).",
+   "<b>Préposition en anglais, pas en français</b> : <i>listen to</i>, <i>wait for</i>, <i>look at</i> (regarder), <i>look for</i> (chercher), <i>ask for</i> (demander qqch), <i>pay for</i> (payer qqch), <i>think of/about</i>.",
+   "<b>Aucune préposition en anglais</b> : <i>discuss</i> sth, <i>enter</i> a room, <i>answer</i> a question, <i>attend</i> a meeting, <i>lack</i>, <i>reach</i>, <i>approach</i>, <i>marry</i> sb, <i>remember</i> sth, <i>phone</i> sb.",
+   "On explique quelque chose <b>à</b> quelqu'un : <i>explain sth to sb</i> ou <i>explain to sb what…</i>, jamais <i>explain me</i>."
+  ],
+  "exemples": [
+   {
+    "en": "It all [[depends on]] the weather.",
+    "fr": "Tout dépend du temps."
+   },
+   {
+    "en": "We [[discussed]] the problem for an hour.",
+    "fr": "Nous avons discuté du problème pendant une heure."
+   },
+   {
+    "en": "She [[explained]] the rules [[to]] us before the game.",
+    "fr": "Elle nous a expliqué les règles avant le match."
+   }
+  ],
+  "piege": {
+   "faux": "We need to discuss about the plan.",
+   "vrai": "We need to discuss the plan.",
+   "pourquoi": "« Discuter de » se dit discuss, sans préposition : on discute directement quelque chose."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "Are you listening ___ me?",
+    "o": [
+     "of",
+     "to",
+     "at",
+     "on"
+    ],
+    "r": 1,
+    "ex": "« Écouter quelqu'un » : listen to. Sans to, ou avec une autre préposition, la phrase est fausse."
+   },
+   {
+    "t": "choix",
+    "q": "Priya couldn't ___ the meeting because she was ill.",
+    "o": [
+     "assist to",
+     "attend at",
+     "attend"
+    ],
+    "r": 2,
+    "ex": "« Assister à » une réunion se dit attend, sans préposition. Assist veut dire « aider »."
+   },
+   {
+    "t": "choix",
+    "q": "She has been married ___ Tom for ten years.",
+    "o": [
+     "to",
+     "with",
+     "at"
+    ],
+    "r": 0,
+    "ex": "« Marié avec » se dit married to en anglais."
+   },
+   {
+    "t": "faute",
+    "q": "Sorry I'm late! Have you been {waiting me} long?",
+    "c": "Sorry I'm late! Have you been waiting for me long?",
+    "ex": "« Attendre quelqu'un » : wait for sb. En anglais, wait ne prend pas directement son complément."
+   },
+   {
+    "t": "faute",
+    "q": "He phoned {to} his grandmother on her birthday.",
+    "c": "He phoned his grandmother on her birthday.",
+    "ex": "Phone (téléphoner à) se construit sans préposition : phone sb."
+   },
+   {
+    "t": "forme",
+    "q": "It always ___ (depend + préposition) the weather.",
+    "r": [
+     "depends on",
+     "depends upon"
+    ],
+    "ex": "« Dépendre de » : depend on. Always + présent simple, avec le -s de la 3e personne."
+   },
+   {
+    "t": "forme",
+    "q": "I've been ___ (look + préposition) my keys all morning: where are they?",
+    "r": [
+     "looking for"
+    ],
+    "ex": "« Chercher » se dit look for ; look at veut dire « regarder »."
+   },
+   {
+    "t": "reecrire",
+    "q": "We talked about the new timetable at the meeting.",
+    "consigne": "Même sens, avec le verbe « discuss » au prétérit.",
+    "debut": "We",
+    "r": [
+     "We discussed the new timetable at the meeting."
+    ],
+    "ex": "Discuss se construit directement avec son complément : discussed the new timetable, sans about."
+   }
+  ]
+ },
+ {
+  "id": "few-little",
+  "titre": "few / a few, little / a little, much / many",
+  "accroche": "a few / a little = quelques-uns, un peu (positif) ; few / little = peu, presque pas (négatif).",
+  "regle": [
+   "Devant un <b>dénombrable pluriel</b> : <i>many, few, a few</i> (<i>a few friends, many books</i>). Devant un <b>indénombrable</b> : <i>much, little, a little</i> (<i>a little time, much money</i>).",
+   "<b>a few / a little</b> = quelques-uns, un peu : sens positif, il y en a (<i>I have a few ideas</i>).",
+   "<b>few / little</b> sans article = peu, presque pas : sens négatif, il en manque (<i>Few people came</i>).",
+   "<i>much</i> s'emploie surtout dans les phrases négatives et les questions ; à l'affirmative, on dit plutôt <i>a lot of</i> ou <i>lots of</i> (<i>many</i> reste courant, surtout à l'écrit)."
+  ],
+  "exemples": [
+   {
+    "en": "I've got [[a few]] friends in London, so I won't be alone.",
+    "fr": "J'ai quelques amis à Londres, donc je ne serai pas seul."
+   },
+   {
+    "en": "There is [[little]] hope of finding survivors now.",
+    "fr": "Il y a peu d'espoir de retrouver des survivants maintenant."
+   },
+   {
+    "en": "How [[much]] sugar do you take in your coffee?",
+    "fr": "Tu prends combien de sucre dans ton café ?"
+   }
+  ],
+  "piege": {
+   "faux": "I don't have much friends.",
+   "vrai": "I don't have many friends.",
+   "pourquoi": "Friends est un dénombrable pluriel : « beaucoup de » se dit many, pas much."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "How ___ countries have you visited?",
+    "o": [
+     "much",
+     "many",
+     "lot of"
+    ],
+    "r": 1,
+    "ex": "Countries est un dénombrable pluriel : how many. How much va avec un indénombrable."
+   },
+   {
+    "t": "choix",
+    "q": "The talk was so boring that very ___ people stayed until the end.",
+    "o": [
+     "a few",
+     "little",
+     "few"
+    ],
+    "r": 2,
+    "ex": "Sens négatif (presque personne) devant un pluriel : very few. Little va avec un indénombrable."
+   },
+   {
+    "t": "choix",
+    "q": "Don't worry, we still have ___ time before the train leaves: let's get a coffee.",
+    "o": [
+     "a little",
+     "a few",
+     "little",
+     "few"
+    ],
+    "r": 0,
+    "ex": "Time est indénombrable, et le sens est positif (on a le temps) : a little. Little seul voudrait dire « presque pas »."
+   },
+   {
+    "t": "faute",
+    "q": "Could you give me {a little} minutes to finish this email?",
+    "c": "Could you give me a few minutes to finish this email?",
+    "ex": "Minutes est un dénombrable pluriel : a few. A little va avec un indénombrable."
+   },
+   {
+    "t": "faute",
+    "q": "There isn't {many} milk left in the fridge.",
+    "c": "There isn't much milk left in the fridge.",
+    "ex": "Milk est indénombrable : much, pas many."
+   },
+   {
+    "t": "forme",
+    "q": "She speaks ___ (little) Spanish, enough to order in a restaurant.",
+    "r": [
+     "a little"
+    ],
+    "ex": "Sens positif (assez pour commander) : a little. Little seul voudrait dire « presque pas »."
+   },
+   {
+    "t": "forme",
+    "q": "Very ___ (peu de) students failed the exam: almost everyone passed.",
+    "r": [
+     "few"
+    ],
+    "ex": "Students est un pluriel et le sens est négatif (presque aucun) : very few."
+   },
+   {
+    "t": "reecrire",
+    "q": "There aren't many tourists in the village in winter.",
+    "consigne": "Même sens, avec « few » dans une phrase affirmative.",
+    "debut": "There are",
+    "r": [
+     "There are few tourists in the village in winter.",
+     "There are very few tourists in the village in winter.",
+     "There are few tourists in winter in the village."
+    ],
+    "ex": "Few sans article = peu, presque pas : il remplace not many dans une phrase affirmative."
+   }
+  ]
+ },
+ {
+  "id": "indenombrables",
+  "titre": "Les indénombrables : information, advice, news…",
+  "accroche": "information, advice, news, furniture… ne prennent jamais de -s ni de a/an en anglais, et le verbe reste au singulier.",
+  "regle": [
+   "Ces noms sont <b>indénombrables</b> : <i>information, advice, news, furniture, luggage, equipment, progress, research, homework, knowledge, evidence, behaviour, accommodation, travel, work</i>.",
+   "Jamais de <b>-s</b>, jamais de <b>a/an</b> : <i>some information, much advice, a lot of homework</i>.",
+   "Pour compter : <i>a piece of advice, two pieces of information, a piece of news</i>.",
+   "Verbe au <b>singulier</b> : <i>The news is good. This information is useful.</i>",
+   "<i>work</i> = le travail, <i>a job</i> = un emploi ; <i>travel</i> = le fait de voyager, <i>a trip</i> ou <i>a journey</i> = un voyage."
+  ],
+  "exemples": [
+   {
+    "en": "Can you give me [[some information]] about the hotel?",
+    "fr": "Tu peux me donner des informations sur l'hôtel ?"
+   },
+   {
+    "en": "Let me give you [[a piece of advice]].",
+    "fr": "Laisse-moi te donner un conseil."
+   },
+   {
+    "en": "The news [[is]] not very good, I'm afraid.",
+    "fr": "Les nouvelles ne sont pas très bonnes, j'en ai peur."
+   }
+  ],
+  "piege": {
+   "faux": "She gave me a good advice.",
+   "vrai": "She gave me some good advice.",
+   "pourquoi": "Advice est indénombrable : pas de a ; « un conseil » se dit a piece of advice."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "We need more ___ before we can make a decision.",
+    "o": [
+     "informations",
+     "an information",
+     "information"
+    ],
+    "r": 2,
+    "ex": "Information est indénombrable en anglais : jamais de -s, jamais de an."
+   },
+   {
+    "t": "choix",
+    "q": "How much ___ did you bring for the weekend?",
+    "o": [
+     "luggage",
+     "luggages",
+     "baggages"
+    ],
+    "r": 0,
+    "ex": "Luggage (les bagages) est indénombrable : pas de -s, et how much."
+   },
+   {
+    "t": "choix",
+    "q": "The latest news about the election ___ surprising.",
+    "o": [
+     "are",
+     "were",
+     "is"
+    ],
+    "r": 2,
+    "ex": "News est indénombrable malgré son -s : verbe au singulier, the news is."
+   },
+   {
+    "t": "faute",
+    "q": "Scientists have made {progresses} in the fight against malaria.",
+    "c": "Scientists have made progress in the fight against malaria.",
+    "ex": "Progress est indénombrable : jamais de -s, même si « des progrès » est au pluriel en français."
+   },
+   {
+    "t": "faute",
+    "q": "They sold all their {furnitures} before moving to Spain.",
+    "c": "They sold all their furniture before moving to Spain.",
+    "ex": "Furniture (les meubles) est indénombrable : jamais de -s. Un meuble = a piece of furniture."
+   },
+   {
+    "t": "forme",
+    "q": "She gave me two ___ (advice) that really helped.",
+    "r": [
+     "pieces of advice",
+     "bits of advice"
+    ],
+    "ex": "Advice est indénombrable : pour compter, on dit pieces of advice."
+   },
+   {
+    "t": "forme",
+    "q": "At the moment, there ___ (be) very little evidence against the suspect.",
+    "r": [
+     "is"
+    ],
+    "ex": "Evidence (les preuves) est indénombrable : verbe au singulier, there is."
+   },
+   {
+    "t": "reecrire",
+    "q": "These facts are very useful for my essay.",
+    "consigne": "Même sens, avec le nom « information » au singulier comme sujet.",
+    "debut": "This",
+    "r": [
+     "This information is very useful for my essay."
+    ],
+    "ex": "Information est indénombrable : this information (pas these), et le verbe au singulier : is."
+   }
+  ]
+ },
+ {
+  "id": "articles-zero",
+  "titre": "Pas d'article pour parler en général",
+  "accroche": "Pour parler en général, l'anglais n'emploie pas d'article : Life is short, People are kind, I love music.",
+  "regle": [
+   "Pour une <b>généralité</b>, pas d'article devant un pluriel ou un indénombrable : <i>Life is short. People are curious. I like music. Technology changes fast.</i>",
+   "<b>the</b> = une chose précise, déjà identifiée : <i>the life of my grandfather, the people next door, the music in this film</i>.",
+   "Piège : le français met « le, la, les » devant les généralités (« la vie, les gens, la musique ») ; l'anglais met <i>the</i> seulement quand on précise de quoi on parle."
+  ],
+  "exemples": [
+   {
+    "en": "[[Money]] can't buy [[happiness]].",
+    "fr": "L'argent ne fait pas le bonheur."
+   },
+   {
+    "en": "[[Young people]] spend a lot of time online.",
+    "fr": "Les jeunes passent beaucoup de temps en ligne."
+   },
+   {
+    "en": "[[The]] people I met in Dublin were very friendly.",
+    "fr": "Les gens que j'ai rencontrés à Dublin étaient très sympathiques."
+   }
+  ],
+  "piege": {
+   "faux": "The life is too short to worry about everything.",
+   "vrai": "Life is too short to worry about everything.",
+   "pourquoi": "On parle de la vie en général : pas d'article en anglais, malgré « la vie »."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "In general, ___ are more honest than adults.",
+    "o": [
+     "the children",
+     "children",
+     "a children"
+    ],
+    "r": 1,
+    "ex": "Généralité sur les enfants (comparés aux adultes en général) : pluriel sans article."
+   },
+   {
+    "t": "choix",
+    "q": "She thinks ___ is the most important thing in life.",
+    "o": [
+     "the friendship",
+     "a friendship",
+     "friendship"
+    ],
+    "r": 2,
+    "ex": "L'amitié en général : nom indénombrable sans article."
+   },
+   {
+    "t": "choix",
+    "q": "___ in this river is too polluted to swim in.",
+    "o": [
+     "Water",
+     "The water",
+     "A water"
+    ],
+    "r": 1,
+    "ex": "On parle d'une eau précise, celle de cette rivière : the water."
+   },
+   {
+    "t": "faute",
+    "q": "{The} nature is beautiful in autumn.",
+    "c": "Nature is beautiful in autumn.",
+    "ex": "La nature en général : pas d'article en anglais."
+   },
+   {
+    "t": "faute",
+    "q": "My grandfather says that {the} technology makes people lazy.",
+    "c": "My grandfather says that technology makes people lazy.",
+    "ex": "La technologie en général : nom indénombrable sans article."
+   },
+   {
+    "t": "forme",
+    "q": "At school, I've always preferred ___ (article si nécessaire + English) to maths.",
+    "r": [
+     "English"
+    ],
+    "ex": "Les matières (et les langues) en général s'emploient sans article : English, maths, history."
+   },
+   {
+    "t": "forme",
+    "q": "___ (article si nécessaire + food) in that restaurant was terrible.",
+    "r": [
+     "The food"
+    ],
+    "ex": "On parle d'une nourriture précise, celle de ce restaurant : the food."
+   },
+   {
+    "t": "reecrire",
+    "q": "Most people think that the happiness matters more than the money.",
+    "consigne": "Corrige la phrase : deux articles sont en trop (on parle en général).",
+    "debut": "Most people",
+    "r": [
+     "Most people think that happiness matters more than money.",
+     "Most people think happiness matters more than money."
+    ],
+    "ex": "Le bonheur et l'argent en général : noms indénombrables sans article."
+   }
+  ]
+ },
+ {
+  "id": "adj-adv",
+  "titre": "Adjectif ou adverbe ? Et où le placer ?",
+  "accroche": "L'adverbe (souvent en -ly) modifie un verbe ; après be, look, seem, on garde l'adjectif ; et rien ne sépare le verbe de son complément.",
+  "regle": [
+   "L'<b>adverbe</b> (souvent en <i>-ly</i>) modifie un verbe : <i>she speaks fluently, drive carefully</i>. L'adverbe de <i>good</i> est <i>well</i>.",
+   "Attention : <i>hard</i> = dur, durement ; <i>hardly</i> = à peine. <i>late</i> = tard ; <i>lately</i> = ces derniers temps.",
+   "Après les verbes d'état (<i>be, look, seem, feel, sound, taste, smell</i>), on met l'<b>adjectif</b> : <i>it looks good, you sound tired</i>.",
+   "Adverbe de fréquence <b>avant</b> le verbe, mais <b>après</b> be : <i>I often read ; she is always late</i>.",
+   "Jamais d'adverbe entre le verbe et son complément : <i>I like football very much</i>, pas <i>I like very much football</i>."
+  ],
+  "exemples": [
+   {
+    "en": "Aisha plays the violin [[beautifully]].",
+    "fr": "Aisha joue merveilleusement bien du violon."
+   },
+   {
+    "en": "This soup smells [[delicious]].",
+    "fr": "Cette soupe sent très bon."
+   },
+   {
+    "en": "I [[hardly]] slept last night.",
+    "fr": "J'ai à peine dormi la nuit dernière."
+   }
+  ],
+  "piege": {
+   "faux": "I like very much this song.",
+   "vrai": "I like this song very much.",
+   "pourquoi": "L'anglais ne sépare pas le verbe de son complément : very much se place après this song."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "Tom did really ___ in his exams.",
+    "o": [
+     "well",
+     "good",
+     "goodly"
+    ],
+    "r": 0,
+    "ex": "On modifie le verbe did : il faut l'adverbe, et l'adverbe de good est well."
+   },
+   {
+    "t": "choix",
+    "q": "You sound ___ on the phone: is everything all right?",
+    "o": [
+     "worriedly",
+     "worry",
+     "worried"
+    ],
+    "r": 2,
+    "ex": "Sound est un verbe d'état : il est suivi d'un adjectif (worried), pas d'un adverbe."
+   },
+   {
+    "t": "choix",
+    "q": "She has worked very ___ to get into medical school.",
+    "o": [
+     "hardly",
+     "hard",
+     "harshly"
+    ],
+    "r": 1,
+    "ex": "« Travailler dur » : work hard. Hardly veut dire « à peine »."
+   },
+   {
+    "t": "faute",
+    "q": "My little brother {always is} late for school.",
+    "c": "My little brother is always late for school.",
+    "ex": "L'adverbe de fréquence se place après be : is always late."
+   },
+   {
+    "t": "faute",
+    "q": "Priya reads {every evening} the newspaper.",
+    "c": "Priya reads the newspaper every evening.",
+    "ex": "On ne sépare pas le verbe de son complément : reads the newspaper, puis every evening."
+   },
+   {
+    "t": "forme",
+    "q": "He drives very ___ (careful): he's never had an accident.",
+    "r": [
+     "carefully"
+    ],
+    "ex": "On modifie le verbe drives : adverbe en -ly, carefully."
+   },
+   {
+    "t": "forme",
+    "q": "I ___ (hard / know) him: we've only met once.",
+    "r": [
+     "hardly know"
+    ],
+    "ex": "Hardly = à peine, placé avant le verbe : I hardly know him (je le connais à peine)."
+   },
+   {
+    "t": "reecrire",
+    "q": "He is a fluent speaker of Japanese.",
+    "consigne": "Même sens, avec le verbe « speak » et un adverbe.",
+    "debut": "He",
+    "r": [
+     "He speaks Japanese fluently."
+    ],
+    "ex": "L'adjectif fluent devient l'adverbe fluently, placé après le complément Japanese."
+   }
+  ]
+ },
+ {
+  "id": "comparatifs",
+  "titre": "Comparatif et superlatif",
+  "accroche": "Adjectif court : -er / the -est ; adjectif long : more / the most ; « que » = than ; jamais de double comparatif.",
+  "regle": [
+   "Adjectifs courts (une syllabe, ou deux en <i>-y</i>) : <i>-er</i> et <i>the -est</i> (<i>cheaper, the cheapest ; easier, the easiest</i>). Adjectifs longs : <i>more</i> et <i>the most</i> (<i>more difficult, the most difficult</i>).",
+   "Irréguliers : <i>good → better → the best</i> ; <i>bad → worse → the worst</i> ; <i>far → further → the furthest</i>.",
+   "« que » = <b>than</b>. Égalité : <i>as… as</i>. Infériorité : <i>not as/so… as</i>, ou <i>less… than</i>.",
+   "Jamais de double comparatif (<i>more easier</i>). Après un superlatif, <i>in</i> + lieu ou groupe : <i>the tallest in the world, the best in the team</i>."
+  ],
+  "exemples": [
+   {
+    "en": "Trains are [[more comfortable than]] buses.",
+    "fr": "Les trains sont plus confortables que les bus."
+   },
+   {
+    "en": "This is [[the worst]] film I've ever seen.",
+    "fr": "C'est le pire film que j'aie jamais vu."
+   },
+   {
+    "en": "My sister is [[as tall as]] my father.",
+    "fr": "Ma sœur est aussi grande que mon père."
+   }
+  ],
+  "piege": {
+   "faux": "It's the biggest city of the world.",
+   "vrai": "It's the biggest city in the world.",
+   "pourquoi": "Après un superlatif, « du monde » se dit in the world : in devant un lieu."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "This exercise is ___ than the last one.",
+    "o": [
+     "more easy",
+     "more easier",
+     "easier",
+     "easiest"
+    ],
+    "r": 2,
+    "ex": "Easy (deux syllabes en -y) : comparatif en -er, easier. Jamais more easier."
+   },
+   {
+    "t": "choix",
+    "q": "My cold is ___ today than yesterday: I'm staying in bed.",
+    "o": [
+     "worse",
+     "badder",
+     "more bad",
+     "worst"
+    ],
+    "r": 0,
+    "ex": "Bad est irrégulier : worse (comparatif), the worst (superlatif)."
+   },
+   {
+    "t": "choix",
+    "q": "Lake Baikal is the deepest lake ___ the world.",
+    "o": [
+     "of",
+     "from",
+     "in"
+    ],
+    "r": 2,
+    "ex": "Après un superlatif, devant un lieu : in the world."
+   },
+   {
+    "t": "faute",
+    "q": "The new phone is {more cheaper} than the old one.",
+    "c": "The new phone is cheaper than the old one.",
+    "ex": "Cheap est court : cheaper suffit. More + -er fait un double comparatif."
+   },
+   {
+    "t": "faute",
+    "q": "Cycling is not as fast {than} driving, but it's healthier.",
+    "c": "Cycling is not as fast as driving, but it's healthier.",
+    "ex": "Avec as… as, le second mot est as, jamais than."
+   },
+   {
+    "t": "forme",
+    "q": "It was ___ (good) day of my life.",
+    "r": [
+     "the best"
+    ],
+    "ex": "Superlatif de good, irrégulier : the best."
+   },
+   {
+    "t": "forme",
+    "q": "Living in London is much ___ (expensive) than living in a small town: rents are twice as high.",
+    "r": [
+     "more expensive"
+    ],
+    "ex": "Expensive est long : comparatif avec more, suivi de than."
+   },
+   {
+    "t": "reecrire",
+    "q": "The train is faster than the bus.",
+    "consigne": "Même sens, avec « not as… as », en commençant par le bus.",
+    "debut": "The bus",
+    "r": [
+     "The bus is not as fast as the train.",
+     "The bus is not so fast as the train."
+    ],
+    "ex": "Infériorité : not as (ou so) + adjectif + as."
+   }
+  ]
+ },
+ {
+  "id": "quantifieurs-2",
+  "titre": "some, any, no ; each, every, all ; both, either, neither",
+  "accroche": "some à l'affirmative, any dans les questions et négations ; each et every + singulier ; both, either, neither pour deux.",
+  "regle": [
+   "<b>some</b> : phrases affirmatives et offres (<i>Would you like some tea?</i>). <b>any</b> : négatives, questions, et « n'importe quel ». <b>no</b> + nom = pas de (<i>There's no milk</i>) ; <b>none</b> s'emploie seul ou avec <i>of</i>.",
+   "<b>each</b> (chacun pris à part) et <b>every</b> (tous, sans exception) + nom <b>singulier</b> : <i>every day, each player</i>. <b>all</b> + pluriel : <i>all the students, all of them</i>.",
+   "Pour deux : <b>both</b> (les deux, + pluriel), <b>either</b> (l'un ou l'autre), <b>neither</b> (ni l'un ni l'autre) + nom singulier.",
+   "« La plupart des gens » : <i>most people</i> ; <i>most of</i> devant <i>the, my, these</i>… Jamais <i>the most of</i>."
+  ],
+  "exemples": [
+   {
+    "en": "Is there [[any]] bread left?",
+    "fr": "Il reste du pain ?"
+   },
+   {
+    "en": "[[Every]] room has a view of the sea.",
+    "fr": "Chaque chambre a vue sur la mer."
+   },
+   {
+    "en": "[[Neither]] answer is correct.",
+    "fr": "Aucune des deux réponses n'est correcte."
+   }
+  ],
+  "piege": {
+   "faux": "The most of people use a smartphone.",
+   "vrai": "Most people use a smartphone.",
+   "pourquoi": "« La plupart des gens » : most + nom, sans the ni of."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "We don't have ___ eggs, so I can't make a cake.",
+    "o": [
+     "some",
+     "no",
+     "any"
+    ],
+    "r": 2,
+    "ex": "Phrase négative : any. No ferait une double négation avec don't."
+   },
+   {
+    "t": "choix",
+    "q": "___ student in the school has to wear a uniform.",
+    "o": [
+     "All",
+     "Every",
+     "Both"
+    ],
+    "r": 1,
+    "ex": "Student est au singulier : every (tous, sans exception). All et both demandent un pluriel."
+   },
+   {
+    "t": "choix",
+    "q": "I've got two umbrellas; you can take ___ one, I don't mind which.",
+    "o": [
+     "either",
+     "both",
+     "neither"
+    ],
+    "r": 0,
+    "ex": "Pour deux, « l'un ou l'autre » : either + singulier."
+   },
+   {
+    "t": "faute",
+    "q": "Each of the players {have} a different role.",
+    "c": "Each of the players has a different role.",
+    "ex": "Each of + pluriel garde un verbe au singulier : chacun pris à part, each has."
+   },
+   {
+    "t": "faute",
+    "q": "I tried two shops, but {either} of them had the size I wanted.",
+    "c": "I tried two shops, but neither of them had the size I wanted.",
+    "ex": "Aucun des deux n'avait la taille : neither (ni l'un ni l'autre), avec un verbe affirmatif."
+   },
+   {
+    "t": "forme",
+    "q": "___ (la plupart + people) in my town work in the city centre.",
+    "r": [
+     "Most people",
+     "Most of the people"
+    ],
+    "ex": "« La plupart des gens » : most people, sans the ni of ; most of the people reste possible ici, car on précise (in my town)."
+   },
+   {
+    "t": "forme",
+    "q": "There were ___ (pas de) tickets left, so we went home.",
+    "r": [
+     "no",
+     "not any"
+    ],
+    "ex": "Verbe affirmatif + no + nom = pas de (ou not any)."
+   },
+   {
+    "t": "reecrire",
+    "q": "There isn't any coffee in the cupboard.",
+    "consigne": "Même sens, avec « no ».",
+    "debut": "There",
+    "r": [
+     "There is no coffee in the cupboard."
+    ],
+    "ex": "No remplace not any : le verbe redevient affirmatif, there is no coffee."
+   }
+  ]
+ },
+ {
+  "id": "prep-temps",
+  "titre": "in, on, at ; for, during, while ; by, until",
+  "accroche": "at une heure, on un jour, in un mois ou une année ; for une durée, during + nom, while + verbe ; by = au plus tard, until = jusqu'à.",
+  "regle": [
+   "<b>at</b> + heure, moment précis : <i>at 6 o'clock, at night, at the weekend</i>. <b>on</b> + jour, date : <i>on Monday, on 3 May</i>. <b>in</b> + mois, année, partie de journée : <i>in May, in 2019, in the morning</i>.",
+   "<b>for</b> + durée (<i>for two hours</i>) ; <b>during</b> + nom (<i>during the film</i>) ; <b>while</b> + sujet + verbe (<i>while I was eating</i>).",
+   "<b>by</b> = au plus tard (<i>by Friday</i>) ; <b>until</b> = jusqu'à, sans interruption (<i>I'll wait until six</i>).",
+   "<b>in</b> + durée = dans (futur) : <i>in two days</i> = dans deux jours."
+  ],
+  "exemples": [
+   {
+    "en": "The shop opens [[at]] nine [[on]] Sundays.",
+    "fr": "Le magasin ouvre à neuf heures le dimanche."
+   },
+   {
+    "en": "My phone rang [[during]] the concert.",
+    "fr": "Mon téléphone a sonné pendant le concert."
+   },
+   {
+    "en": "Please send me your answer [[by]] Thursday.",
+    "fr": "Merci de m'envoyer ta réponse d'ici jeudi."
+   }
+  ],
+  "piege": {
+   "faux": "My phone rang during I was driving.",
+   "vrai": "My phone rang while I was driving.",
+   "pourquoi": "« Pendant que » + sujet et verbe se dit while ; during n'est suivi que d'un nom."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "Our flight leaves ___ Friday morning.",
+    "o": [
+     "in",
+     "at",
+     "on"
+    ],
+    "r": 2,
+    "ex": "Un jour précis, même avec morning : on Friday morning."
+   },
+   {
+    "t": "choix",
+    "q": "I lived in Spain ___ three years when I was a child.",
+    "o": [
+     "for",
+     "during",
+     "since",
+     "while"
+    ],
+    "r": 0,
+    "ex": "Une durée chiffrée : for three years. During se met devant un nom comme the holidays."
+   },
+   {
+    "t": "choix",
+    "q": "You must hand in the form ___ 15 March at the latest.",
+    "o": [
+     "until",
+     "by",
+     "since"
+    ],
+    "r": 1,
+    "ex": "Une date limite (au plus tard) : by. Until marque une action qui dure jusqu'à ce moment."
+   },
+   {
+    "t": "faute",
+    "q": "The museum is closed {in} Christmas Day.",
+    "c": "The museum is closed on Christmas Day.",
+    "ex": "Un jour précis (Christmas Day) : on. In Christmas ne va pas."
+   },
+   {
+    "t": "faute",
+    "q": "I'll stay at the office {by} eight tonight.",
+    "c": "I'll stay at the office until eight tonight.",
+    "ex": "Rester jusqu'à huit heures, sans interruption : until. By veut dire « au plus tard »."
+   },
+   {
+    "t": "forme",
+    "q": "I'll call you back ___ (dans) five minutes.",
+    "r": [
+     "in",
+     "within"
+    ],
+    "ex": "« Dans » + durée, au futur : in five minutes."
+   },
+   {
+    "t": "forme",
+    "q": "We waited ___ (jusqu'à) midnight, but she never came.",
+    "r": [
+     "until",
+     "till",
+     "up until"
+    ],
+    "ex": "L'attente dure sans interruption jusqu'à minuit : until."
+   },
+   {
+    "t": "reecrire",
+    "q": "During my stay in Rome, I visited the Colosseum.",
+    "consigne": "Même sens, avec « while » et le verbe « stay » au prétérit continu.",
+    "debut": "While",
+    "r": [
+     "While I was staying in Rome, I visited the Colosseum."
+    ],
+    "ex": "While est suivi d'un sujet et d'un verbe : while I was staying ; during, seulement d'un nom."
+   }
+  ]
+ },
+ {
+  "id": "accord",
+  "titre": "L'accord sujet-verbe : les pièges",
+  "accroche": "everybody, nobody, each, the news → singulier ; people, the police → pluriel ; et le verbe s'accorde avec le vrai sujet.",
+  "regle": [
+   "<i>everybody, everyone, nobody, somebody, each (of)</i> + verbe au <b>singulier</b> : <i>Everyone is here. Each of the rooms has a TV.</i>",
+   "Pièges : <i>the news is</i> (singulier) ; <i>the police are, people are</i> (pluriel).",
+   "<i>one of the</i> + pluriel + verbe <b>singulier</b> (<i>One of my friends lives in Leeds</i>). <i>a number of</i> (beaucoup de) + pluriel ; <i>the number of</i> (le nombre de) + singulier.",
+   "Sujet long : le verbe s'accorde avec le nom principal (<i>The cost of these books <b>is</b>…</i>). <i>there is</i> + singulier, <i>there are</i> + pluriel."
+  ],
+  "exemples": [
+   {
+    "en": "[[Nobody knows]] the answer.",
+    "fr": "Personne ne connaît la réponse."
+   },
+   {
+    "en": "[[The police are]] looking for two men.",
+    "fr": "La police recherche deux hommes."
+   },
+   {
+    "en": "[[The number of]] cyclists in Paris [[has]] doubled.",
+    "fr": "Le nombre de cyclistes à Paris a doublé."
+   }
+  ],
+  "piege": {
+   "faux": "People is very friendly in Scotland.",
+   "vrai": "People are very friendly in Scotland.",
+   "pourquoi": "People n'a pas de -s, mais c'est un pluriel : les gens sont → people are."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "Everybody in my family ___ football.",
+    "o": [
+     "love",
+     "loves",
+     "are loving"
+    ],
+    "r": 1,
+    "ex": "Everybody se construit avec un verbe au singulier : everybody loves."
+   },
+   {
+    "t": "choix",
+    "q": "One of my cousins ___ in Canada.",
+    "o": [
+     "lives",
+     "live",
+     "are living"
+    ],
+    "r": 0,
+    "ex": "Le sujet est one (un seul cousin) : verbe au singulier, lives."
+   },
+   {
+    "t": "choix",
+    "q": "A large number of students ___ absent yesterday.",
+    "o": [
+     "was",
+     "has been",
+     "were"
+    ],
+    "r": 2,
+    "ex": "A number of = beaucoup de : verbe au pluriel. Yesterday demande le prétérit : were."
+   },
+   {
+    "t": "faute",
+    "q": "The cost of these trainers {are} ridiculous.",
+    "c": "The cost of these trainers is ridiculous.",
+    "ex": "Le sujet est the cost (singulier), pas these trainers : is."
+   },
+   {
+    "t": "faute",
+    "q": "There {is} three reasons why I disagree.",
+    "c": "There are three reasons why I disagree.",
+    "ex": "Three reasons est pluriel : there are."
+   },
+   {
+    "t": "forme",
+    "q": "Right now, the police ___ (be) questioning two witnesses.",
+    "r": [
+     "are"
+    ],
+    "ex": "The police est toujours suivi d'un verbe au pluriel : the police are."
+   },
+   {
+    "t": "forme",
+    "q": "The number of tourists in Venice ___ (increase) every year.",
+    "r": [
+     "increases",
+     "is increasing"
+    ],
+    "ex": "The number of = le nombre de : verbe au singulier."
+   },
+   {
+    "t": "reecrire",
+    "q": "All the students have a locker.",
+    "consigne": "Même sens, avec « Each student ».",
+    "debut": "Each student",
+    "r": [
+     "Each student has a locker.",
+     "Each student has got a locker."
+    ],
+    "ex": "Each + nom singulier, et verbe au singulier : each student has."
+   }
+  ]
+ },
+ {
+  "id": "so-such",
+  "titre": "so, such, too, enough",
+  "accroche": "so + adjectif, such (a) + nom ; too = trop ; enough se place après l'adjectif mais avant le nom.",
+  "regle": [
+   "<b>so</b> + adjectif ou adverbe : <i>so tired, so quickly</i>. <b>such (a)</b> + (adjectif +) nom : <i>such a nice day, such good friends, such weather</i>.",
+   "Conséquence : <i>so… that</i> et <i>such… that</i> (<i>It was so cold that we stayed in</i>).",
+   "<b>too</b> + adjectif = trop (sens négatif, souvent + <i>to</i>) : <i>too young to vote</i>. <b>too much</b> + indénombrable, <b>too many</b> + pluriel.",
+   "<b>enough</b> se place <b>après</b> l'adjectif (<i>old enough</i>) mais <b>avant</b> le nom (<i>enough money</i>)."
+  ],
+  "exemples": [
+   {
+    "en": "It was [[such a]] beautiful day that we went to the beach.",
+    "fr": "Il faisait si beau que nous sommes allés à la plage."
+   },
+   {
+    "en": "This coffee is [[too]] hot to drink.",
+    "fr": "Ce café est trop chaud pour être bu."
+   },
+   {
+    "en": "Are you [[old enough]] to drive?",
+    "fr": "Tu as l'âge de conduire ?"
+   }
+  ],
+  "piege": {
+   "faux": "He isn't enough old to vote.",
+   "vrai": "He isn't old enough to vote.",
+   "pourquoi": "Enough se place après l'adjectif, alors que « assez » se place avant en français."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "It was ___ good film that I watched it twice.",
+    "o": [
+     "so",
+     "such",
+     "such a",
+     "so a"
+    ],
+    "r": 2,
+    "ex": "Devant adjectif + nom singulier : such a (such a good film)."
+   },
+   {
+    "t": "choix",
+    "q": "There are ___ people on this bus: I can't breathe!",
+    "o": [
+     "too many",
+     "too much",
+     "enough"
+    ],
+    "r": 0,
+    "ex": "People est un pluriel : too many. Too much va avec un indénombrable."
+   },
+   {
+    "t": "choix",
+    "q": "The box was ___ to carry, so we left it.",
+    "o": [
+     "enough heavy",
+     "too heavy",
+     "so heavy"
+    ],
+    "r": 1,
+    "ex": "Trop lourde pour être portée : too + adjectif + to."
+   },
+   {
+    "t": "faute",
+    "q": "We don't have {money enough} to go on holiday this year.",
+    "c": "We don't have enough money to go on holiday this year.",
+    "ex": "Devant un nom, enough se place avant : enough money."
+   },
+   {
+    "t": "faute",
+    "q": "It was {so} awful weather that we stayed at home.",
+    "c": "It was such awful weather that we stayed at home.",
+    "ex": "Devant un nom (awful weather), il faut such, pas so."
+   },
+   {
+    "t": "forme",
+    "q": "The test was ___ (easy / enough) for everyone to finish in time.",
+    "r": [
+     "easy enough"
+    ],
+    "ex": "Enough se place après l'adjectif : easy enough."
+   },
+   {
+    "t": "forme",
+    "q": "They are ___ (kind / people) that everyone loves them.",
+    "r": [
+     "such kind people"
+    ],
+    "ex": "Devant adjectif + nom pluriel : such, sans a (such kind people) ; so irait seulement devant l'adjectif seul."
+   },
+   {
+    "t": "reecrire",
+    "q": "The tea was very hot. I couldn't drink it.",
+    "consigne": "Une seule phrase, avec « too… to ».",
+    "debut": "The tea",
+    "r": [
+     "The tea was too hot to drink.",
+     "The tea was too hot for me to drink."
+    ],
+    "ex": "Too + adjectif + to + verbe : trop chaud pour être bu."
+   }
+  ]
+ },
+ {
+  "id": "as-like",
+  "titre": "as ou like : les deux « comme »",
+  "accroche": "like = ressemblance (comme, pareil à) ; as = fonction réelle (en tant que) ou « comme » suivi d'un verbe.",
+  "regle": [
+   "<b>like</b> + nom ou pronom = comme, pareil à (ressemblance) : <i>She looks like her mother. He swims like a fish.</i>",
+   "<b>as</b> + nom = en tant que (fonction réelle) : <i>He works as a waiter. I'm speaking as your friend.</i>",
+   "<b>as</b> + sujet + verbe = comme, de la même façon que : <i>as I said, as you know</i>. <b>as if / as though</b> = comme si.",
+   "<b>such as</b> = comme, par exemple : <i>sports such as rugby and cricket</i>."
+  ],
+  "exemples": [
+   {
+    "en": "My brother eats [[like]] a horse.",
+    "fr": "Mon frère mange comme quatre."
+   },
+   {
+    "en": "She worked [[as]] a nurse for ten years.",
+    "fr": "Elle a travaillé comme infirmière pendant dix ans."
+   },
+   {
+    "en": "He talks [[as if]] he knew everything.",
+    "fr": "Il parle comme s'il savait tout."
+   }
+  ],
+  "piege": {
+   "faux": "I work like a waiter in the summer.",
+   "vrai": "I work as a waiter in the summer.",
+   "pourquoi": "C'est un vrai métier, une fonction réelle : as. Like voudrait dire « à la manière d'un serveur »."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "Ben looks just ___ his father.",
+    "o": [
+     "as",
+     "like",
+     "as if"
+    ],
+    "r": 1,
+    "ex": "Ressemblance avec une personne (look like + nom) : like."
+   },
+   {
+    "t": "choix",
+    "q": "Before university, she worked ___ a tour guide in Rome.",
+    "o": [
+     "as",
+     "like",
+     "such as"
+    ],
+    "r": 0,
+    "ex": "C'était vraiment son travail (fonction réelle) : as a tour guide."
+   },
+   {
+    "t": "choix",
+    "q": "Cities ___ London and Paris are very expensive.",
+    "o": [
+     "as",
+     "so as",
+     "such as"
+    ],
+    "r": 2,
+    "ex": "Pour donner des exemples (« comme, par exemple ») : such as."
+   },
+   {
+    "t": "faute",
+    "q": "{Like} a teenager, I find this law unfair.",
+    "c": "As a teenager, I find this law unfair.",
+    "ex": "Je suis vraiment adolescent (ma fonction, mon statut) : as. Like voudrait dire « à la manière d'un adolescent »."
+   },
+   {
+    "t": "faute",
+    "q": "It smells {as} a hospital in here.",
+    "c": "It smells like a hospital in here.",
+    "ex": "Ressemblance devant un nom (ça sent comme un hôpital) : like."
+   },
+   {
+    "t": "forme",
+    "q": "She sings ___ (comme) an angel.",
+    "r": [
+     "like"
+    ],
+    "ex": "Comparaison avec un nom (elle n'est pas un ange) : like."
+   },
+   {
+    "t": "forme",
+    "q": "He behaved ___ (comme si) nothing had happened.",
+    "r": [
+     "as if",
+     "as though"
+    ],
+    "ex": "« Comme si » + proposition : as if ou as though."
+   },
+   {
+    "t": "reecrire",
+    "q": "Tom's job is in a restaurant: he's a cook.",
+    "consigne": "Une seule phrase, avec le verbe « work » et « as ».",
+    "debut": "Tom",
+    "r": [
+     "Tom works as a cook in a restaurant.",
+     "Tom works in a restaurant as a cook."
+    ],
+    "ex": "Métier réel : work as + nom (travailler comme cuisinier)."
+   }
+  ]
+ },
+ {
+  "id": "ed-ing",
+  "titre": "bored ou boring ? Les adjectifs en -ed et -ing",
+  "accroche": "-ed = ce que l'on ressent (I'm bored) ; -ing = ce qui provoque le sentiment (a boring film).",
+  "regle": [
+   "<b>-ed</b> = ce que l'on ressent : <i>I'm bored, interested, tired, confused, excited</i>.",
+   "<b>-ing</b> = ce qui provoque ce sentiment : <i>a boring film, an interesting book, a tiring day, a confusing question</i>.",
+   "Une personne peut être les deux : <i>He's boring</i> (il ennuie les autres) ≠ <i>He's bored</i> (il s'ennuie). De même : <i>embarrassed / embarrassing, excited / exciting</i>."
+  ],
+  "exemples": [
+   {
+    "en": "I was really [[bored]] during the match.",
+    "fr": "Je me suis vraiment ennuyé pendant le match."
+   },
+   {
+    "en": "It was a really [[boring]] match.",
+    "fr": "C'était un match vraiment ennuyeux."
+   },
+   {
+    "en": "The instructions were [[confusing]], so everyone was [[confused]].",
+    "fr": "Les instructions n'étaient pas claires, donc tout le monde était perdu."
+   }
+  ],
+  "piege": {
+   "faux": "I'm very interesting in history.",
+   "vrai": "I'm very interested in history.",
+   "pourquoi": "C'est ce que je ressens : interested. I'm interesting voudrait dire « je suis intéressant »."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "The last episode was really ___: I couldn't stop watching.",
+    "o": [
+     "excited",
+     "excite",
+     "exciting"
+    ],
+    "r": 2,
+    "ex": "C'est l'épisode qui provoque l'excitation : exciting."
+   },
+   {
+    "t": "choix",
+    "q": "I'm so ___ after this long walk.",
+    "o": [
+     "tired",
+     "tiring",
+     "tire"
+    ],
+    "r": 0,
+    "ex": "C'est ce que je ressens : tired. La marche, elle, est tiring."
+   },
+   {
+    "t": "choix",
+    "q": "Falling over in front of everyone was so ___!",
+    "o": [
+     "embarrassed",
+     "embarrassing",
+     "embarrass"
+    ],
+    "r": 1,
+    "ex": "C'est la chute qui provoque la gêne : embarrassing."
+   },
+   {
+    "t": "faute",
+    "q": "Aisha was {surprising} to see her old friend at the station.",
+    "c": "Aisha was surprised to see her old friend at the station.",
+    "ex": "Aisha ressent la surprise : surprised. Surprising décrit ce qui étonne."
+   },
+   {
+    "t": "faute",
+    "q": "The end of the novel is very {disappointed}.",
+    "c": "The end of the novel is very disappointing.",
+    "ex": "C'est la fin du roman qui déçoit le lecteur : disappointing."
+   },
+   {
+    "t": "forme",
+    "q": "Are you ___ (interest) in joining the drama club?",
+    "r": [
+     "interested"
+    ],
+    "ex": "C'est ce que la personne ressent : interested (in)."
+   },
+   {
+    "t": "forme",
+    "q": "This maths problem is really ___ (confuse).",
+    "r": [
+     "confusing"
+    ],
+    "ex": "C'est le problème qui embrouille : confusing."
+   },
+   {
+    "t": "reecrire",
+    "q": "This documentary about the ocean really fascinated me.",
+    "consigne": "Même sens, avec « I was » et un adjectif en -ed.",
+    "debut": "I was",
+    "r": [
+     "I was really fascinated by this documentary about the ocean.",
+     "I was fascinated by this documentary about the ocean.",
+     "I was really fascinated with this documentary about the ocean."
+    ],
+    "ex": "Je ressens la fascination : fascinated (by), adjectif en -ed."
+   }
+  ]
+ },
+ {
+  "id": "possession",
+  "titre": "Le génitif : 's, of, a friend of mine",
+  "accroche": "'s pour les personnes, les animaux, les pays et le temps ; of pour les choses ; un de mes amis = a friend of mine.",
+  "regle": [
+   "<b>'s</b> pour les personnes, les animaux, les pays : <i>Sam's bike, the dog's bed, Britain's economy</i>. Le possesseur vient en premier.",
+   "Pluriel en <i>-s</i> : l'apostrophe seule (<i>my parents' house</i>). Pluriel irrégulier : <i>'s</i> (<i>the children's room</i>).",
+   "<b>of</b> pour les choses : <i>the end of the film, the top of the page</i>. Mais <i>'s</i> pour le temps : <i>today's news, two weeks' holiday</i>.",
+   "<b>Génitif double</b> : <i>a friend of mine, a cousin of Tom's</i> (un de mes amis). <b>whose</b> = à qui ? : <i>Whose bag is this?</i>"
+  ],
+  "exemples": [
+   {
+    "en": "This is [[my sister's]] room.",
+    "fr": "C'est la chambre de ma sœur."
+   },
+   {
+    "en": "We met at [[the end of]] the concert.",
+    "fr": "Nous nous sommes retrouvés à la fin du concert."
+   },
+   {
+    "en": "Aisha is [[a friend of mine]].",
+    "fr": "Aisha est une amie à moi."
+   }
+  ],
+  "piege": {
+   "faux": "The car of my father is red.",
+   "vrai": "My father's car is red.",
+   "pourquoi": "Pour une personne, l'anglais emploie 's, et le possesseur vient avant l'objet."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "That's ___ bike, not mine.",
+    "o": [
+     "my brother",
+     "my brother's",
+     "the my brother's"
+    ],
+    "r": 1,
+    "ex": "Possession par une personne : my brother's bike, sans the."
+   },
+   {
+    "t": "choix",
+    "q": "We're going to stay at my ___ house for Christmas.",
+    "o": [
+     "grandparents's",
+     "grandparents of",
+     "grandparents'"
+    ],
+    "r": 2,
+    "ex": "Grandparents est un pluriel en -s : on ajoute seulement l'apostrophe."
+   },
+   {
+    "t": "choix",
+    "q": "I read about it in ___ newspaper.",
+    "o": [
+     "today's",
+     "the today's",
+     "today"
+    ],
+    "r": 0,
+    "ex": "Génitif de temps : today's newspaper, sans the."
+   },
+   {
+    "t": "faute",
+    "q": "Tom is a friend of {me} from school.",
+    "c": "Tom is a friend of mine from school.",
+    "ex": "Génitif double : a friend of mine (un de mes amis), jamais of me."
+   },
+   {
+    "t": "faute",
+    "q": "The {children} toys are all over the floor.",
+    "c": "The children's toys are all over the floor.",
+    "ex": "Children est un pluriel irrégulier sans -s : on ajoute 's."
+   },
+   {
+    "t": "forme",
+    "q": "Do you know ___ (who) phone this is?",
+    "r": [
+     "whose"
+    ],
+    "ex": "« À qui » (possession) : whose."
+   },
+   {
+    "t": "forme",
+    "q": "After ___ (two weeks / holiday) in Greece, I felt great.",
+    "r": [
+     "two weeks' holiday",
+     "a two-week holiday"
+    ],
+    "ex": "Génitif de temps avec un pluriel en -s : two weeks' holiday (apostrophe seule)."
+   },
+   {
+    "t": "reecrire",
+    "q": "The bedroom of my parents is upstairs.",
+    "consigne": "Même sens, avec le génitif 's (attention au pluriel).",
+    "debut": "My",
+    "r": [
+     "My parents' bedroom is upstairs."
+    ],
+    "ex": "Personnes : génitif. Parents est un pluriel en -s : apostrophe seule, my parents'."
+   }
+  ]
+ },
+ {
+  "id": "pronoms",
+  "titre": "Réfléchis, each other et le « on » français",
+  "accroche": "myself, themselves… seulement quand on agit sur soi ; each other pour la réciprocité ; et « on » se dit you, people, we ou passif.",
+  "regle": [
+   "Réfléchis (<i>myself, yourself, himself, herself, itself, ourselves, yourselves, themselves</i>) : le sujet agit sur lui-même (<i>She hurt herself</i>).",
+   "<b>each other</b> = l'un l'autre : <i>They love each other</i> ≠ <i>They love themselves</i> (chacun s'aime soi-même).",
+   "Beaucoup de verbes pronominaux français ne le sont pas en anglais : <i>relax, wake up, feel, meet, remember, worry, get up, sit down</i>.",
+   "« On » : <i>you</i> (tout le monde), <i>people</i> ou <i>they</i>, <i>we</i>, <i>someone</i>, ou le passif (<i>English is spoken here</i>). <b>one / ones</b> remplace un nom : <i>the red one</i>."
+  ],
+  "exemples": [
+   {
+    "en": "Did you enjoy [[yourselves]] at the party?",
+    "fr": "Vous vous êtes bien amusés à la fête ?"
+   },
+   {
+    "en": "Ben and Priya help [[each other]] with their homework.",
+    "fr": "Ben et Priya s'entraident pour leurs devoirs."
+   },
+   {
+    "en": "[[You]] never know.",
+    "fr": "On ne sait jamais."
+   }
+  ],
+  "piege": {
+   "faux": "Relax yourself, everything is fine.",
+   "vrai": "Relax, everything is fine.",
+   "pourquoi": "« Se détendre » n'est pas réfléchi en anglais : relax s'emploie seul."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "I don't need any help: I can do it ___.",
+    "o": [
+     "me",
+     "by me",
+     "myself"
+    ],
+    "r": 2,
+    "ex": "« Moi-même », tout seul : myself."
+   },
+   {
+    "t": "choix",
+    "q": "Sam and Aisha have known ___ since primary school.",
+    "o": [
+     "themselves",
+     "each other",
+     "one other"
+    ],
+    "r": 1,
+    "ex": "Ils se connaissent l'un l'autre (réciprocité) : each other. Themselves = chacun soi-même."
+   },
+   {
+    "t": "choix",
+    "q": "I always ___ before an exam.",
+    "o": [
+     "worry",
+     "worry myself",
+     "worry me"
+    ],
+    "r": 0,
+    "ex": "« S'inquiéter » se dit worry, sans pronom réfléchi."
+   },
+   {
+    "t": "faute",
+    "q": "We met {us} at the station at six.",
+    "c": "We met at the station at six.",
+    "ex": "« Se retrouver » : meet, sans pronom en anglais."
+   },
+   {
+    "t": "faute",
+    "q": "I don't like these trainers; I prefer the white {one}.",
+    "c": "I don't like these trainers; I prefer the white ones.",
+    "ex": "Trainers est un pluriel : on le reprend par ones."
+   },
+   {
+    "t": "forme",
+    "q": "English ___ (speak, passif) in many countries.",
+    "r": [
+     "is spoken"
+    ],
+    "ex": "« On parle anglais » : l'anglais emploie souvent le passif, is spoken."
+   },
+   {
+    "t": "forme",
+    "q": "The children really enjoyed ___ (them) at the zoo.",
+    "r": [
+     "themselves"
+    ],
+    "ex": "Enjoy oneself (bien s'amuser) : le sujet est the children, donc themselves."
+   },
+   {
+    "t": "reecrire",
+    "q": "Somebody stole my bike outside the station yesterday.",
+    "consigne": "Même sens, au passif (comme le « on » français).",
+    "debut": "My bike",
+    "r": [
+     "My bike was stolen outside the station yesterday.",
+     "My bike was stolen yesterday outside the station."
+    ],
+    "ex": "« On m'a volé mon vélo » : passif au prétérit, was stolen."
+   }
+  ]
+ },
+ {
+  "id": "articles-the",
+  "titre": "the, a, ou rien : les cas particuliers",
+  "accroche": "go to school sans the, the UK avec the, a devant un métier, rien devant les repas, les langues et les matières.",
+  "regle": [
+   "Lieux d'institution sans <i>the</i> quand on y va pour leur fonction : <i>go to school, be in hospital, go to church, at university</i>. Avec <i>the</i>, on parle du bâtiment.",
+   "Pays : sans article (<i>France, Italy</i>), sauf noms pluriels ou avec <i>Kingdom, States, Republic</i> : <i>the UK, the USA, the Netherlands</i>.",
+   "<i>the</i> devant les instruments (<i>play the piano</i>). <b>a/an</b> devant un métier (<i>She's a doctor</i>) et dans l'exclamation <i>What a…!</i>",
+   "Sans article : repas (<i>have lunch</i>), langues (<i>speak Spanish</i>), matières (<i>I like history</i>)."
+  ],
+  "exemples": [
+   {
+    "en": "My little sister started [[school]] last September.",
+    "fr": "Ma petite sœur est entrée à l'école en septembre dernier."
+   },
+   {
+    "en": "My mother is [[an]] engineer.",
+    "fr": "Ma mère est ingénieure."
+   },
+   {
+    "en": "[[What a]] beautiful view!",
+    "fr": "Quelle belle vue !"
+   }
+  ],
+  "piege": {
+   "faux": "My sister is nurse.",
+   "vrai": "My sister is a nurse.",
+   "pourquoi": "Devant un métier, l'anglais met a/an, contrairement au français « elle est infirmière »."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "We spent two weeks in ___ last summer.",
+    "o": [
+     "Netherlands",
+     "the Netherlands",
+     "the Holland"
+    ],
+    "r": 1,
+    "ex": "Nom de pays au pluriel : the Netherlands."
+   },
+   {
+    "t": "choix",
+    "q": "She wants to be ___ architect when she grows up.",
+    "o": [
+     "a",
+     "an",
+     "the"
+    ],
+    "r": 1,
+    "ex": "Métier : article a/an, et an devant un son voyelle (architect)."
+   },
+   {
+    "t": "choix",
+    "q": "We usually have ___ at about seven.",
+    "o": [
+     "the dinner",
+     "a dinner",
+     "dinner"
+    ],
+    "r": 2,
+    "ex": "Les repas s'emploient sans article : have dinner, have lunch."
+   },
+   {
+    "t": "faute",
+    "q": "My uncle is a doctor and my aunt is {lawyer}.",
+    "c": "My uncle is a doctor and my aunt is a lawyer.",
+    "ex": "Devant un métier, il faut a/an : a lawyer."
+   },
+   {
+    "t": "faute",
+    "q": "Children in Britain start {the} school at the age of four or five.",
+    "c": "Children in Britain start school at the age of four or five.",
+    "ex": "L'école comme institution (on y va pour apprendre) : school, sans the."
+   },
+   {
+    "t": "forme",
+    "q": "Have you ever been to ___ (article si nécessaire + United States)?",
+    "r": [
+     "the United States"
+    ],
+    "ex": "Nom de pays avec States : the United States."
+   },
+   {
+    "t": "forme",
+    "q": "___ (what + article si nécessaire) amazing idea!",
+    "r": [
+     "What an"
+    ],
+    "ex": "Exclamation devant un nom singulier dénombrable : what a/an ; an devant un son voyelle (amazing)."
+   },
+   {
+    "t": "reecrire",
+    "q": "She teaches maths in a secondary school.",
+    "consigne": "Même sens, avec « She is » et le nom du métier.",
+    "debut": "She is",
+    "r": [
+     "She is a maths teacher in a secondary school.",
+     "She is a maths teacher at a secondary school.",
+     "She is a secondary school maths teacher."
+    ],
+    "ex": "Devant un métier, l'anglais met a/an : she is a maths teacher."
+   }
+  ]
+ },
+ {
+  "id": "prep-adj",
+  "titre": "Adjectifs et noms + préposition",
+  "accroche": "good at, interested in, proud of, the reason for, an increase in : la préposition ne se traduit pas mot à mot.",
+  "regle": [
+   "Adjectif + préposition : <i>interested in, good at, afraid of, proud of, responsible for, famous for, keen on, aware of, different from (ou to), similar to, married to</i>.",
+   "<i>angry <b>with</b></i> quelqu'un, <i>angry <b>about</b></i> quelque chose.",
+   "Nom + préposition : <i>the reason for, an increase in, the cause of, a solution to, an effect on, the key to</i>.",
+   "Pas de traduction mot à mot : « bon <b>en</b> » → <i>good at</i>, « fier <b>de</b> » → <i>proud of</i>, « une hausse <b>des</b> prix » → <i>an increase in prices</i>."
+  ],
+  "exemples": [
+   {
+    "en": "Tom is really [[good at]] chess.",
+    "fr": "Tom est vraiment bon aux échecs."
+   },
+   {
+    "en": "Bordeaux is [[famous for]] its wine.",
+    "fr": "Bordeaux est célèbre pour son vin."
+   },
+   {
+    "en": "There has been [[an increase in]] unemployment.",
+    "fr": "Il y a eu une hausse du chômage."
+   }
+  ],
+  "piege": {
+   "faux": "She is very good in maths.",
+   "vrai": "She is very good at maths.",
+   "pourquoi": "« Bon en » une matière ou une activité se dit good at, pas in."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "Are you afraid ___ spiders?",
+    "o": [
+     "by",
+     "of",
+     "from"
+    ],
+    "r": 1,
+    "ex": "« Avoir peur de » : be afraid of."
+   },
+   {
+    "t": "choix",
+    "q": "The main cause ___ the fire was a cigarette.",
+    "o": [
+     "of",
+     "for",
+     "from"
+    ],
+    "r": 0,
+    "ex": "« La cause de » : the cause of."
+   },
+   {
+    "t": "choix",
+    "q": "My parents are very proud ___ my results.",
+    "o": [
+     "about",
+     "for",
+     "of"
+    ],
+    "r": 2,
+    "ex": "« Fier de » : proud of."
+   },
+   {
+    "t": "faute",
+    "q": "Drivers are responsible {of} their passengers' safety.",
+    "c": "Drivers are responsible for their passengers' safety.",
+    "ex": "« Responsable de » : responsible for."
+   },
+   {
+    "t": "faute",
+    "q": "Many people are not aware {about} the dangers of sugar.",
+    "c": "Many people are not aware of the dangers of sugar.",
+    "ex": "« Conscient de » : aware of."
+   },
+   {
+    "t": "forme",
+    "q": "Climate change has a huge effect ___ (préposition) farming.",
+    "r": [
+     "on",
+     "upon"
+    ],
+    "ex": "« Un effet sur » : an effect on."
+   },
+   {
+    "t": "forme",
+    "q": "Is Sam still keen ___ (préposition) football?",
+    "r": [
+     "on"
+    ],
+    "ex": "« Être passionné de, aimer » : be keen on."
+   },
+   {
+    "t": "reecrire",
+    "q": "Prices have increased sharply this year.",
+    "consigne": "Même sens, avec le nom « increase », en commençant par « There has been ».",
+    "debut": "There has been",
+    "r": [
+     "There has been a sharp increase in prices this year.",
+     "There has been a sharp price increase this year."
+    ],
+    "ex": "Le nom increase se construit avec in : an increase in prices."
+   }
+  ]
+ },
+ {
+  "id": "comparatifs-avances",
+  "titre": "The more…, the better : la comparaison avancée",
+  "accroche": "Plus…, plus… = the + comparatif, the + comparatif ; de plus en plus = comparatif and comparatif ; much, far, twice as… as pour nuancer.",
+  "regle": [
+   "<b>the + comparatif…, the + comparatif</b> = plus…, plus… : <i>The more you practise, the better you get.</i>",
+   "Progression : comparatif <b>and</b> comparatif : <i>harder and harder, more and more expensive</i>.",
+   "Mesurer l'écart : <i>much, far, a lot, slightly, a bit</i> + comparatif (<i>far better, slightly cheaper</i>) ; <i>by far the best</i>. Jamais <i>very</i> + comparatif.",
+   "Multiplier : <i>twice / three times as… as</i>. Identité : <i>the same as</i>, jamais <i>the same than</i>."
+  ],
+  "exemples": [
+   {
+    "en": "[[The sooner]] we leave, [[the less]] traffic there will be.",
+    "fr": "Plus tôt nous partons, moins il y aura de circulation."
+   },
+   {
+    "en": "Flights are getting [[more and more]] expensive.",
+    "fr": "Les billets d'avion sont de plus en plus chers."
+   },
+   {
+    "en": "This flat is [[twice as big as]] my old one.",
+    "fr": "Cet appartement est deux fois plus grand que mon ancien."
+   }
+  ],
+  "piege": {
+   "faux": "It's getting more and more hard to find a flat.",
+   "vrai": "It's getting harder and harder to find a flat.",
+   "pourquoi": "« De plus en plus » + adjectif court : on répète le comparatif en -er."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "The ___ you sleep, the more tired you feel.",
+    "o": [
+     "less",
+     "fewer",
+     "least"
+    ],
+    "r": 0,
+    "ex": "Moins…, plus… : the less (comparatif de little, ici avec un verbe), the more."
+   },
+   {
+    "t": "choix",
+    "q": "Her new job is ___ better paid than the old one.",
+    "o": [
+     "very",
+     "more",
+     "much"
+    ],
+    "r": 2,
+    "ex": "Pour renforcer un comparatif : much, far, a lot. Jamais very + comparatif."
+   },
+   {
+    "t": "choix",
+    "q": "Your phone is exactly the same ___ mine.",
+    "o": [
+     "than",
+     "as",
+     "that",
+     "like"
+    ],
+    "r": 1,
+    "ex": "« Le même que » : the same as."
+   },
+   {
+    "t": "faute",
+    "q": "The more you exercise, {more} energy you have.",
+    "c": "The more you exercise, the more energy you have.",
+    "ex": "Plus…, plus… : the + comparatif dans les deux parties de la phrase."
+   },
+   {
+    "t": "faute",
+    "q": "Train tickets are getting {expensiver and expensiver}.",
+    "c": "Train tickets are getting more and more expensive.",
+    "ex": "Expensive est long : « de plus en plus cher » se dit more and more expensive."
+   },
+   {
+    "t": "forme",
+    "q": "The ___ (old) I get, the more I appreciate my parents.",
+    "r": [
+     "older"
+    ],
+    "ex": "Plus…, plus… : the + comparatif ; old est court, older."
+   },
+   {
+    "t": "forme",
+    "q": "Our new house is ___ (big / twice) our old flat.",
+    "r": [
+     "twice as big as"
+    ],
+    "ex": "Multiplier : twice + as + adjectif + as."
+   },
+   {
+    "t": "reecrire",
+    "q": "When you practise more, you play better.",
+    "consigne": "Même sens, avec « The more…, the better… ».",
+    "debut": "The more",
+    "r": [
+     "The more you practise, the better you play."
+    ],
+    "ex": "Plus…, plus… : the more + sujet + verbe, the better + sujet + verbe."
+   }
+  ]
+ }
+]

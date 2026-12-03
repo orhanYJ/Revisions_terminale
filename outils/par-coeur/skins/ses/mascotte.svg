@@ -1,0 +1,50 @@
+<!-- Ceteris, la mascotte de « Par cœur » en SES : un diagramme en anneau (le graphique de répartition
+     des pages de magazine) en trois parts, canard, moutarde et corail, la part corail un peu détachée ;
+     le visage est dans le trou de l'anneau. Accessoire des fêtes : un chapeau plié dans une page de journal.
+     Son nom vient de « ceteris paribus » (toutes choses égales par ailleurs).
+     Couleurs : variables du site (posées par skins/ses/style.css), donc mode sombre suivi. -->
+<svg viewBox="0 0 120 132" aria-hidden="true">
+  <ellipse class="m-ombre" cx="60" cy="127" rx="34" ry="3.5"/>
+  <g class="b-corps">
+    <!-- jambes et pieds -->
+    <path class="m-membre" d="M50 112 L47 123 M70 112 L73 123"/>
+    <ellipse class="m-pied" cx="44.5" cy="124.5" rx="6" ry="3.2"/>
+    <ellipse class="m-pied" cx="75.5" cy="124.5" rx="6" ry="3.2"/>
+    <!-- bras -->
+    <path class="m-membre m-bras-g" d="M18 76 C12 80 9 85 8 90"/>
+    <path class="m-membre m-bras-d" d="M102 80 C108 84 111 88 112 93"/>
+    <circle class="m-main" cx="8" cy="91" r="3.8"/>
+    <circle class="m-main" cx="112" cy="94" r="3.8"/>
+    <!-- l'anneau : trois parts -->
+    <path class="m-part m-canard" d="M53.9 115.6 A44 44 0 0 1 60 28 L60 45 A27 27 0 0 0 56.2 98.7 Z"/>
+    <path class="m-part m-moutarde" d="M103 62.9 A44 44 0 0 1 53.9 115.6 L56.2 98.7 A27 27 0 0 0 86.4 66.4 Z"/>
+    <g class="m-detache">
+      <path class="m-part m-corail" d="M63.2 24.2 A44 44 0 0 1 106.2 59 L89.6 62.6 A27 27 0 0 0 63.2 41.2 Z"/>
+      <path class="m-reflet" d="M70 31 A36 36 0 0 1 92 44"/>
+    </g>
+    <path class="m-reflet" d="M28 54 A36 36 0 0 1 40 40"/>
+    <!-- le trou de l'anneau, et le visage -->
+    <circle class="m-trou" cx="60" cy="72" r="25.5"/>
+    <g class="b-yeux">
+      <ellipse class="m-pup" cx="51" cy="68" rx="3.6" ry="4.3"/>
+      <ellipse class="m-pup" cx="69" cy="68" rx="3.6" ry="4.3"/>
+      <circle class="m-eclat" cx="52.3" cy="66.4" r="1.3"/>
+      <circle class="m-eclat" cx="70.3" cy="66.4" r="1.3"/>
+    </g>
+    <path class="b-yeux-joie" d="M46 69 q5 -6 10 0M64 69 q5 -6 10 0"/>
+    <path class="b-yeux-dort" d="M46 68 q5 4 10 0M64 68 q5 4 10 0"/>
+    <ellipse class="m-joue" cx="44.5" cy="77" rx="3.6" ry="2.2"/>
+    <ellipse class="m-joue" cx="75.5" cy="77" rx="3.6" ry="2.2"/>
+    <path class="m-trait b-sourire" d="M53 78 q7 6 14 0"/>
+    <path class="b-ouverte" d="M52 77 q8 11 16 0 z"/>
+    <path class="m-trait b-moue" d="M54 82 q6 -4 12 0"/>
+    <!-- chapeau plié dans une page de journal (accueil, fêtes) -->
+    <g class="b-fete">
+      <path class="m-journal" d="M36 34 L58 4 L84 34 Z"/>
+      <path class="m-lignes" d="M50 22 h14 M47 26 h22 M44 30 h10 M58 30 h14"/>
+      <rect class="m-journal" x="33" y="31" width="54" height="7" rx="1"/>
+      <path class="m-titre-j" d="M52 12 h8"/>
+    </g>
+  </g>
+  <g class="b-zzz"><text x="94" y="22">z</text><text x="102" y="13">z</text><text x="109" y="5">z</text></g>
+</svg>

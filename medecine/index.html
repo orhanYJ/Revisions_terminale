@@ -5,14 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pouls — Première année de santé</title>
 <meta name="description" content="Prendre de l'avance sur la première année de santé : biologie cellulaire, biochimie, anatomie et physiologie, en leçons courtes, cartes à réviser et QCM type concours.">
-<meta name="theme-color" content="#EFF8F6">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Santé">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preload" href="polices/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="polices/nunito-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 /* thème choisi, appliqué avant l'affichage (pas de flash) */
 (function () {
@@ -24,29 +23,25 @@
 })();
 </script>
 <style>
-@font-face{font-family:"Lilita";src:url(polices/lilita-one.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Nunito W";src:url(polices/nunito-600.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Nunito W";src:url(polices/nunito-800.woff2) format("woff2");font-weight:800;font-display:swap}
-@font-face{font-family:"Nunito W";src:url(polices/nunito-900.woff2) format("woff2");font-weight:900;font-display:swap}
-@font-face{font-family:"Fraunces W";src:url(polices/fraunces-600.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Fraunces W";src:url(polices/fraunces-700.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"Fraunces W";src:url(polices/fraunces-600-italic.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:"Archivo P";src:url(polices/archivo-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo P";src:url(polices/archivo-latin-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Plex Mono P";src:url(polices/plex-mono-600.woff2) format("woff2");font-weight:600;font-display:swap}
 
 /* ---------- Thèmes : chacun redéfinit toute la palette ---------- */
 :root,[data-theme="clinique"]{
-  --fond:#EFF8F6;--fond2:#D9EEEA;--surface:#FFFFFF;--trait:#14303A;--texte:#14303A;--texte2:#557079;--ligne:#CFE5E0;
-  --pri:#0E8F87;--pri-d:#0A6A64;--pri-l:#D8F2EE;--sur-pri:#FFFFFF;
-  --acc:#FF8A5B;--acc-d:#D9602F;--acc-l:#FFE8DD;
-  --ok:#2FA968;--ok-d:#1F7F4C;--ok-l:#E0F5E9;--ko:#E5484D;--ko-d:#BC2F34;--ko-l:#FFE5E5;
-  --flamme:#FF7A2E;--masc:#E8473F;--masc-d:#A8282A;--masc-c:#F2766C;--masc-reflet:rgba(255,255,255,.35);
+  --fond:#F2F5F8;--fond2:#E4EAEF;--surface:#FFFFFF;--trait:#0B2A3C;--texte:#0B2A3C;--texte2:#566E7D;--ligne:#DCE4EA;
+  --pri:#0067B1;--pri-d:#004E87;--pri-l:#E2EEF8;--sur-pri:#FFFFFF;
+  --acc:#00A88E;--acc-d:#007D69;--acc-l:#DDF4EF;
+  --ok:#1E9E5A;--ok-d:#167A45;--ok-l:#E2F5EA;--ko:#D93A3F;--ko-d:#B02A2F;--ko-l:#FDE6E6;
+  --flamme:#F07D1A;--masc:#E8473F;--masc-d:#A8282A;--masc-c:#F2766C;--masc-reflet:rgba(255,255,255,.35);
   --svg-m2:#B4740C;--svg-m3:#6A4BA6;--svg-m4:#C2414F;--svg-m5:#23805E;--svg-or:#A8741A;
   color-scheme:light;
 }
 [data-theme="garde"]{
-  --fond:#0F1D2B;--fond2:#152739;--surface:#1B3045;--trait:#050C14;--texte:#ECF4F8;--texte2:#9DB4C4;--ligne:#2B4660;
-  --pri:#3CC6BA;--pri-d:#1F9C91;--pri-l:#1B3F4A;--sur-pri:#06201E;
-  --acc:#FFB25B;--acc-d:#E08A1F;--acc-l:#3A3530;
-  --ok:#4BD58A;--ok-d:#25A35E;--ok-l:#173D33;--ko:#FF6B6E;--ko-d:#D64A4E;--ko-l:#45242E;
+  --fond:#0C1620;--fond2:#14212D;--surface:#17283A;--trait:#04090F;--texte:#E9F0F5;--texte2:#9BB0BF;--ligne:#26394B;
+  --pri:#4BA3E6;--pri-d:#2C84C7;--pri-l:#1B3550;--sur-pri:#04121F;
+  --acc:#2CC5A8;--acc-d:#1C9D85;--acc-l:#163A37;
+  --ok:#43CF85;--ok-d:#28A564;--ok-l:#163A2C;--ko:#FF6B6E;--ko-d:#D64A4E;--ko-l:#44232C;
   --flamme:#FFA43A;--masc:#F0534A;--masc-d:#A8282A;--masc-c:#FF8A80;--masc-reflet:rgba(255,255,255,.28);
   --svg-m2:#E2A447;--svg-m3:#A68AE8;--svg-m4:#F07A86;--svg-m5:#5CCB9E;--svg-or:#E2B35A;
   color-scheme:dark;
@@ -61,10 +56,10 @@
   color-scheme:light;
 }
 [data-theme="ocean"]{
-  --fond:#EBF5FF;--fond2:#D2E8FF;--surface:#FFFFFF;--trait:#0E2A47;--texte:#0E2A47;--texte2:#4E6A88;--ligne:#CBE0F5;
-  --pri:#1F7BE0;--pri-d:#1459A9;--pri-l:#DAEAFF;--sur-pri:#FFFFFF;
-  --acc:#FFC23D;--acc-d:#D59B12;--acc-l:#FFF1D1;
-  --ok:#2DB36E;--ok-d:#1E874F;--ok-l:#E0F6EA;--ko:#F25555;--ko-d:#C23535;--ko-l:#FFE6E4;
+  --fond:#EAF6F8;--fond2:#D3EBEF;--surface:#FFFFFF;--trait:#0A3440;--texte:#0A3440;--texte2:#4D7380;--ligne:#CDE5EA;
+  --pri:#0A7E9E;--pri-d:#065F78;--pri-l:#D9EFF4;--sur-pri:#FFFFFF;
+  --acc:#F2A23A;--acc-d:#C97B14;--acc-l:#FDEFD9;
+  --ok:#2DB36E;--ok-d:#1E874F;--ok-l:#E0F6EA;--ko:#E5484D;--ko-d:#BC2F34;--ko-l:#FFE5E5;
   --flamme:#FF8A1F;--masc:#E8473F;--masc-d:#A8282A;--masc-c:#F2766C;--masc-reflet:rgba(255,255,255,.35);
   --svg-m2:#B4740C;--svg-m3:#6A4BA6;--svg-m4:#C2414F;--svg-m5:#23805E;--svg-or:#A8741A;
   color-scheme:light;
@@ -732,11 +727,131 @@ details.lx>summary b{font-family:var(--titre);font-weight:400;font-size:1.12rem;
 .lx-mat{font-size:.72rem;font-weight:900;color:#fff;background:var(--mc);border-radius:99px;padding:2px 8px}
 .lx-def{font-weight:800;margin:8px 0 0}
 @media (prefers-reduced-motion:no-preference){html.mo details.lx[open]>*:not(summary){animation:monte .3s cubic-bezier(.2,.8,.2,1) both}}
+/* titres de leçon du parcours : deux lignes sous un nœud central, trois sur les côtés (sinon ils chevauchent le nœud suivant) */
+.n-lib{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.noeud.gauche .n-lib,.noeud.droite .n-lib{-webkit-line-clamp:3}
+.noeud.palier .n-lib{-webkit-line-clamp:unset;display:block}
+
+/* ---------- Identité « Clinique » de Pouls (02/12/2026) ----------
+   Signalétique d'hôpital : aplats sans contour d'encre, ombres douces, grandes capitales en Archivo,
+   chiffres en Plex Mono, une couleur-repère par matière (bandeau de gauche, comme les étages d'un hôpital).
+   Chargée après base.css, themes.css et ajouts.css : elle ne change que l'habillage. */
+:root{
+  --titre:"Archivo P",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --sans:"Archivo P",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mot:"Archivo P",system-ui,sans-serif;
+  --chiffre:"Plex Mono P",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r:14px;--b:1.5px;
+  --ombre:0 1px 2px rgba(11,42,60,.06),0 6px 18px rgba(11,42,60,.07);
+  --ombre-f:0 1px 2px rgba(11,42,60,.08);
+}
+[data-theme="garde"]{--ombre:0 1px 0 rgba(255,255,255,.03),0 6px 18px rgba(0,0,0,.28);--ombre-f:none}
+body{background-image:none;font-weight:450;letter-spacing:-.003em}
+b,strong{font-weight:700}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em}
+h2{text-transform:uppercase;font-size:.92rem;letter-spacing:.09em;color:var(--texte2)}
+
+/* ---------- Graisse des titres : l'ancienne police de titre n'avait qu'une graisse (400) ---------- */
+h1,h2,h3,.logo,.btn,.niv-t,.unite .u-n,.unite b,.bulle-go,.seg button,.libre .l-txt b,.champ-heure,.profil .p-t,.liste-t b,.bloc h4,.piege .p-t,.combo,.etape,.retour .titre,.gain span,.gain b,nav.bas button,.nu-n,.nu-t,.xp-vol,.jour .lecon-s b,.revoir .l-txt b,.chap .c-n,.chap .c-t,.chap .c-ic,.depart .d-tag,.cours h3,.cours .def>b:first-child,.cours .cle>b:first-child,.cours .piege>b:first-child,.cours .hp>b:first-child,.cours .lienT>b:first-child,.prereq b,.prop .p-etat,.resultat b,.mat-t,.cours .duo h4,.cours .chiffres b,.glpop .glmot,.glsec .lbl,.lx-sec .lbl,.lettres a,.lx-lettre,details.lx>summary b{font-weight:800}
+.etape,.mat-t,.lx-lettre{text-transform:uppercase;letter-spacing:.07em}
+
+/* ---------- Surfaces : plus de contour d'encre ni d'ombre décalée ---------- */
+.carte,.bulle,.unite,.chap,.tuile,.opt,.prop,.affirm,.prereq li,.essentiel li,.flash,.resultat,.theme,.gain,.nu-carte,.champ-heure,.boite .barre,.jauge,.son,.depart .d-tag,.bulle-go{
+  border:var(--b) solid var(--ligne)!important;box-shadow:var(--ombre)!important}
+.carte+.carte{margin-top:14px}
+.tuile,.essentiel li,.prereq li,.resultat,.affirm,.opt,.prop{box-shadow:var(--ombre-f)!important}
+.jauge,.boite .barre{box-shadow:none!important}
+.jauge{background:var(--fond2)}
+.jauge i,.prog i{box-shadow:none!important}
+
+/* ---------- Boutons : aplats, capitales espacées ---------- */
+.btn{border:0!important;box-shadow:none!important;border-radius:12px;text-transform:uppercase;letter-spacing:.07em;font-weight:800;font-size:1rem;min-height:54px;top:0!important}
+.btn:active{transform:scale(.98)}
+.btn.sec{background:var(--pri-l);color:var(--pri-d)}
+[data-theme="garde"] .btn.sec{color:var(--texte)}
+.btn:disabled{opacity:.45}
+.btn:focus-visible,.opt:focus-visible,.prop:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+
+/* ---------- En-tête et barre du bas ---------- */
+.barre-haut{background:var(--surface);border-bottom:0;box-shadow:0 1px 0 var(--ligne)}
+.logo{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:1.2rem}
+.stat{font-family:var(--chiffre);font-weight:600;font-size:.95rem}
+nav.bas{background:var(--surface);border-top:0;box-shadow:0 -1px 0 var(--ligne)}
+nav.bas button{font-weight:700;letter-spacing:.02em}
+nav.bas button[aria-current="page"]{background:var(--pri-l);border:0!important;color:var(--pri-d);border-radius:14px}
+[data-theme="garde"] nav.bas button[aria-current="page"]{color:var(--texte)}
+
+/* ---------- Accueil ---------- */
+.bulle{background:var(--surface);border-radius:16px}
+.bulle::before{border-right-color:var(--ligne)!important}
+.bulle::after{border-right-color:var(--surface)!important}
+/* « Nouvelle leçon » : panneau de signalétique dans la couleur de la matière, bandeau vert à gauche */
+.jour{border:0!important;box-shadow:var(--ombre)!important;border-radius:18px;position:relative;overflow:hidden;padding-left:30px}
+.jour::after{display:none}
+.jour::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:rgba(255,255,255,.55)}
+.jour h1{text-transform:uppercase;letter-spacing:.01em;font-size:1.55rem}
+.compteurs div{background:rgba(255,255,255,.14)!important;border:0!important;border-radius:10px;box-shadow:none!important}
+.compteurs b{font-family:var(--chiffre);font-weight:600}
+.compteurs span{text-transform:uppercase;letter-spacing:.06em;font-size:.72rem}
+.jour .btn{background:#fff;color:var(--pri)}
+.seg{background:var(--fond2);border:0!important;border-radius:12px;padding:4px;box-shadow:none}
+.seg button{font-weight:700;font-size:1rem;letter-spacing:0}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--texte);box-shadow:var(--ombre-f)!important;border:0!important}
+/* chapitres : bandeau-repère de la matière, comme une signalétique d'étage */
+.chap{border-left:9px solid var(--mc,var(--pri))!important;border-radius:var(--r)}
+.chap.ouvert{background:var(--mc,var(--pri));border-color:transparent!important;border-left-color:rgba(0,0,0,.22)!important;box-shadow:var(--ombre)!important}
+.noeud .n-btn,.noeud.dispo .n-btn,.noeud.n-fait .n-btn,.noeud.courant .n-btn,.noeud.verrou .n-btn{border:0!important;box-shadow:var(--ombre)!important;top:0!important}
+.noeud.dispo .n-btn{background:var(--surface);box-shadow:inset 0 0 0 3px var(--mc,var(--pri)),var(--ombre)!important}
+.noeud.verrou .n-btn{background:var(--fond2);box-shadow:none!important}
+.noeud.courant::before{border-width:3px}
+.n-num{font-family:var(--chiffre)}
+.bulle-go{border-radius:10px}
+.bulle-go::after{border-top-color:var(--surface)!important}
+
+/* ---------- Séance ---------- */
+.s-haut>button{border:0!important;box-shadow:none!important}
+.prog{border:0!important;background:var(--fond2)!important;box-shadow:none!important}
+.consigne{font-weight:750;letter-spacing:-.015em}
+.flash{border-radius:18px;border-top:6px solid var(--pri)!important}
+.opt,.prop{border-radius:12px}
+.prop[aria-pressed="true"]{border-color:var(--pri)!important;box-shadow:inset 0 0 0 1.5px var(--pri)!important;background:var(--pri-l)}
+.prop.p-bien,.opt.juste{border-color:var(--ok)!important;box-shadow:inset 0 0 0 1.5px var(--ok)!important}
+.prop.p-erreur,.opt.faux{border-color:var(--ko)!important;box-shadow:inset 0 0 0 1.5px var(--ko)!important}
+.prop .lettre{border:0!important;font-family:var(--chiffre)}
+.pied{background:var(--surface);border-top:0!important;box-shadow:0 -1px 0 var(--ligne)}
+.pied.ok{background:var(--ok-l)}.pied.ko{background:var(--ko-l)}
+.essentiel li::before{border:0!important;font-family:var(--chiffre)}
+.gain{border-radius:14px}
+.gain b{font-family:var(--chiffre)}
+
+/* ---------- Cours ---------- */
+.cours h3{text-transform:uppercase;letter-spacing:.07em;font-size:.92rem;font-weight:800}
+.cours .cles span{border:0!important;border-radius:6px!important;background:var(--pri-l)!important;color:var(--pri-d)!important;font-weight:700}
+[data-theme="garde"] .cours .cles span{color:var(--texte)!important}
+.cours ol.etapes>li::before{border:0!important;font-family:var(--chiffre)}
+.sous-lecon{text-transform:uppercase;letter-spacing:.05em;font-size:.76rem;font-weight:700}
+
+/* ---------- Profil ---------- */
+.tuile b,.boite b,.boites-l,.niv-xp{font-family:var(--chiffre);font-weight:600}
+.tuile span{text-transform:uppercase;letter-spacing:.05em;font-size:.7rem}
+.theme{border-radius:14px}
+.theme[aria-pressed="true"]{border-color:var(--pri)!important;box-shadow:inset 0 0 0 2px var(--pri)!important}
+.badge .medaille{filter:none}
+
+/* ---------- Mascotte : trait plus fin, comme le reste ---------- */
+.blot-svg [stroke-width]{stroke-width:2px}
+.blot .b-bras,.blot .g-corps-disque{stroke-width:2.2px}
+/* le panneau « nouvelle leçon » est toujours sur la couleur de la matière : texte blanc, même en thème sombre */
+.jour,.jour h1,.jour p,.jour .lecon-s b,.compteurs b,.compteurs span{color:#fff}
+.chap.ouvert,.chap.ouvert *{color:#fff}
+.btn.safran{background:var(--acc);color:#fff}
+[data-theme="garde"] .btn.safran,[data-theme="ocean"] .btn.safran{color:#0B1A24}
 
 </style>
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=11" defer></script>
 <!-- assistant:fin -->
+<!-- retour:debut --><script src="../commun/retour.js?v=f1dfd506" data-dans="#v-accueil" data-ou="debut" defer></script><!-- retour:fin -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1152,7 +1267,7 @@ function mouvementOk() { return document.documentElement.classList.contains("mo"
 function confettis(n) {
   if (!mouvementOk()) return;
   var box = document.createElement("div"); box.className = "confettis"; box.setAttribute("aria-hidden", "true");
-  var couleurs = ["#E8473F", "#0E8F87", "#FF8A5B", "#7656E0", "#2FA968", "#F0C24A"];
+  var couleurs = ["#E8473F", "#0067B1", "#00A88E", "#7656E0", "#F07D1A", "#F0C24A"];
   for (var i = 0; i < (n || 70); i++) {
     var s = document.createElement("i");
     s.style.setProperty("--x", (Math.random() * 100) + "vw");
@@ -1204,10 +1319,10 @@ function messageGlobule(dues, pro) {
 /* ---------- thèmes (préférence gardée avec la progression) ---------- */
 var THEMES = [
   { id: "auto", nom: "Auto" },
-  { id: "clinique", nom: "Clinique", fond: "#EFF8F6", pri: "#0E8F87", acc: "#FF8A5B" },
-  { id: "garde", nom: "Garde", fond: "#0F1D2B", pri: "#3CC6BA", acc: "#FFB25B" },
+  { id: "clinique", nom: "Clinique", fond: "#F2F5F8", pri: "#0067B1", acc: "#00A88E" },
+  { id: "garde", nom: "Garde", fond: "#0C1620", pri: "#4BA3E6", acc: "#2CC5A8" },
   { id: "menthe", nom: "Menthe", fond: "#EAFBF1", pri: "#17A46C", acc: "#FF8A3D" },
-  { id: "ocean", nom: "Océan", fond: "#EBF5FF", pri: "#1F7BE0", acc: "#FFC23D" },
+  { id: "ocean", nom: "Océan", fond: "#EAF6F8", pri: "#0A7E9E", acc: "#F2A23A" },
   { id: "lavande", nom: "Lavande", fond: "#F5F1FF", pri: "#7B4FD6", acc: "#FFB547" },
   { id: "sable", nom: "Sable", fond: "#FBF4E8", pri: "#C0562F", acc: "#2C9C8F" }
 ];
@@ -1242,10 +1357,10 @@ var GLYPHE = {
   chapitre: '<path d="M24 18h22v6a11 11 0 0 1-22 0zM24 21h-5a5 5 0 0 0 6 7M46 21h5a5 5 0 0 1-6 7M35 35v6M28 46h14" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>',
   trois: '<circle cx="26" cy="30" r="7" fill="#fff"/><circle cx="44" cy="30" r="7" fill="#fff" opacity=".85"/><circle cx="35" cy="44" r="7" fill="#fff" opacity=".7"/>',
   examen: '<path d="m35 16 5 10.3 11.3 1.6-8.2 8 2 11.2-10.1-5.3-10.1 5.3 2-11.2-8.2-8 11.3-1.6z" fill="#fff"/>',
-  cartes100: '<rect x="19" y="22" width="22" height="26" rx="3" fill="#fff" opacity=".7" transform="rotate(-10 30 35)"/><rect x="29" y="19" width="22" height="26" rx="3" fill="#fff"/><text x="40" y="37" text-anchor="middle" font-family="Lilita,sans-serif" font-size="11" fill="#1F7BE0">100</text>',
+  cartes100: '<rect x="19" y="22" width="22" height="26" rx="3" fill="#fff" opacity=".7" transform="rotate(-10 30 35)"/><rect x="29" y="19" width="22" height="26" rx="3" fill="#fff"/><text x="40" y="37" text-anchor="middle" font-family="Archivo P,sans-serif" font-weight="800" font-size="11" fill="#1F7BE0">100</text>',
   acquis50: '<path d="M22 46h26M24 42h22M26 26h18v16H26zM22 26l13-8 13 8z" fill="#fff"/><path d="M30 28v12M35 28v12M40 28v12" stroke="#17A46C" stroke-width="2.5"/>',
-  semaines4: '<path d="M35 14c1.5 6 7.5 9 10 14 3 6-.5 15-10 17-9.5-2-13-11-10-17 1.3-2.4 3-3.8 4-6.3 1 2.4.8 4.2 0 6.3 3-2 5.3-6.3 6-14z" fill="#fff"/><text x="35" y="40" text-anchor="middle" font-family="Lilita,sans-serif" font-size="13" fill="#FF7A2E">4</text>',
-  parfait: '<text x="35" y="42" text-anchor="middle" font-family="Lilita,sans-serif" font-size="19" fill="#fff">100</text>',
+  semaines4: '<path d="M35 14c1.5 6 7.5 9 10 14 3 6-.5 15-10 17-9.5-2-13-11-10-17 1.3-2.4 3-3.8 4-6.3 1 2.4.8 4.2 0 6.3 3-2 5.3-6.3 6-14z" fill="#fff"/><text x="35" y="40" text-anchor="middle" font-family="Archivo P,sans-serif" font-weight="800" font-size="13" fill="#FF7A2E">4</text>',
+  parfait: '<text x="35" y="42" text-anchor="middle" font-family="Archivo P,sans-serif" font-weight="800" font-size="19" fill="#fff">100</text>',
   niv10: '<path d="M14 36h10l5-11 7 22 6-15 3 4h11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'
 };
 function medaille(id) {
@@ -1522,7 +1637,7 @@ function rendreProfil() {
     '<h2>Badges</h2><div class="carte"><div class="badges">' + BADGES.map(function (b) { return badgeHTML(b, etat.badges[b.id]); }).join("") + '</div></div>' +
     '<h2>Thème</h2><div class="themes" role="group" aria-label="Choisir un thème">' + THEMES.map(function (t) {
       var reel = t.id === "auto" ? null : t;
-      var ap = reel ? 'background:' + reel.fond : 'background:linear-gradient(135deg,#EFF8F6 50%,#0F1D2B 50%)';
+      var ap = reel ? 'background:' + reel.fond : 'background:linear-gradient(135deg,#F2F5F8 50%,#0C1620 50%)';
       return '<button class="theme" data-theme-choix="' + t.id + '" aria-pressed="' + ((etat.theme || "auto") === t.id) + '"><span class="apercu" style="' + ap + '">' +
         (reel ? '<span style="position:absolute;left:8px;top:8px;width:16px;height:16px;border-radius:5px;background:' + reel.pri + ';border:2px solid rgba(0,0,0,.6)"></span><span style="position:absolute;left:28px;top:8px;width:16px;height:16px;border-radius:5px;background:' + reel.acc + ';border:2px solid rgba(0,0,0,.6)"></span>' : '') +
         blot("", 44) + '</span>' + esc(t.nom) + '</button>';

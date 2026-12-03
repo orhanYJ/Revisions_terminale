@@ -25,13 +25,12 @@
 @font-face{font-family:"H Garamond";src:url(hlp/polices/ebg.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"H Garamond";src:url(hlp/polices/ebg-it.woff2) format("woff2");font-style:italic;font-display:swap}
 @font-face{font-family:"H Titrage";src:url(hlp/polices/titrage.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"H Fraunces";src:url(medecine/polices/fraunces-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"H Archivo";src:url(medecine/polices/archivo-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"H Bricolage";src:url(par-coeur/polices/bricolage-grotesque-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 
 
 @property --ca{syntax:"<color>";inherits:true;initial-value:#B7D94C}
 @property --cb{syntax:"<color>";inherits:true;initial-value:#1E4A2C}
-@property --dim{syntax:"<number>";inherits:true;initial-value:0}
 :root{--sys:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --W:min(84vw,470px,calc((100svh - 230px) * .8));}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -42,6 +41,7 @@ body{font-family:var(--sys);line-height:1.5;-webkit-font-smoothing:antialiased;c
 /* ================= fond vivant : lueurs qui dérivent, poussières qui montent ================= */
 /* le fondu de couleur ne touche que le fond : posé sur la racine, il recalculait toute la page à chaque image */
 #fond{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none;transition:--ca 1.8s ease,--cb 1.8s ease}
+html.leger #fond{transition-duration:.8s}
 .aur{position:absolute;left:50%;top:50%;border-radius:50%;will-change:transform}
 .a1{width:95vmax;height:95vmax;margin:-47.5vmax 0 0 -47.5vmax;background:radial-gradient(closest-side,var(--ca),transparent);opacity:.2;animation:derive1 38s ease-in-out infinite alternate}
 .a2{width:130vmax;height:130vmax;margin:-65vmax 0 0 -65vmax;background:radial-gradient(closest-side,var(--cb),transparent 80%);opacity:.75;animation:derive2 52s ease-in-out infinite alternate}
@@ -51,6 +51,10 @@ body{font-family:var(--sys);line-height:1.5;-webkit-font-smoothing:antialiased;c
 @keyframes derive3{from{transform:translate(30vw,26vh) scale(.8)}to{transform:translate(-26vw,30vh) scale(1.2)}}
 .gr{position:absolute;bottom:-12px;border-radius:50%;background:radial-gradient(closest-side,var(--ca),transparent);opacity:0;animation:monte var(--d) linear infinite var(--de)}
 @keyframes monte{0%{transform:translate(0,0);opacity:0}12%{opacity:var(--o)}85%{opacity:calc(var(--o) * .6)}100%{transform:translate(var(--dx),-108vh);opacity:0}}
+/* les lueurs sont peintes dans une toile de quelques dizaines de pixels que le navigateur agrandit :
+   avant, quatre calques géants (jusqu'à 130vmax, soit plus de 3 000 px de côté sur un téléphone) saturaient la mémoire graphique */
+#ciel{position:absolute;inset:0;width:100%;height:100%;display:block}
+.a0{position:absolute;left:50%;top:47%;width:min(96vw,760px);height:min(118vw,900px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,var(--ca),transparent);opacity:.26}
 .voile{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 46%,transparent 40%,rgba(6,7,9,.75))}
 
 /* ================= vitrine ================= */
@@ -69,16 +73,18 @@ body{font-family:var(--sys);line-height:1.5;-webkit-font-smoothing:antialiased;c
 
 /* ---------- les cartes organiques ---------- */
 .carte{position:absolute;left:50%;top:50%;width:var(--W);height:calc(var(--W) * 1.25);container-type:size;perspective:1000px;
-  transition:transform 1.05s cubic-bezier(.22,.8,.25,1),opacity .9s ease,--dim 1.05s ease;will-change:transform;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  transition:transform 1.05s cubic-bezier(.22,.8,.25,1),opacity .9s ease;will-change:transform;contain:layout style;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .piste.glisse .carte{transition:none}
 .tilt{position:absolute;inset:0;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .flot{position:absolute;inset:0;animation:flot 9s ease-in-out infinite var(--fl,0s)}
 @keyframes flot{50%{transform:translateY(-1.6cqh) rotate(-.6deg)}}
-.halo{position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent 75%);opacity:calc(.42 * (1 - var(--dim)));pointer-events:none}
+/* calques dont le script règle l'opacité selon l'écart au centre ; la transition suit celle de la carte */
+.dim{transition:opacity 1.05s ease}
+.piste.glisse .dim,.piste.glisse .dd{transition:none}
+.dds{position:absolute;inset:0;pointer-events:none}
+.ombre{opacity:0}
 .forme{position:absolute;left:-5%;top:-4%;width:110%;height:108%;overflow:visible;pointer-events:none}
-.forme .ombre{opacity:calc(var(--dim) * .62)}
-.carte.on .forme .ombre{opacity:0}
-.contenu{position:absolute;inset:0;color:var(--ink);opacity:calc(1 - var(--dim) * .35)}
+.contenu{position:absolute;inset:0;color:var(--ink)}
 .ico-w{position:absolute;left:50%;top:7.5%;width:18cqw;aspect-ratio:1;transform:translateX(-50%)}
 .ico-w::before{content:"";position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);opacity:.0;transition:opacity 1.2s}
 .carte.on .ico-w::before{opacity:.55;animation:pouls 4.5s ease-in-out infinite}
@@ -96,23 +102,22 @@ body{font-family:var(--sys);line-height:1.5;-webkit-font-smoothing:antialiased;c
 .sous{display:flex;flex-wrap:wrap;justify-content:center;gap:1.6cqw;margin-top:2.6cqw}
 .sous a{font-size:3.3cqw;color:var(--ink);text-decoration:none;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);border-radius:99px;padding:.8cqw 2.8cqw;transition:background .3s}
 .sous a:hover,.sous a:focus-visible{background:color-mix(in srgb,var(--ink) 16%,transparent);outline:none}
-.ouvrir{position:absolute;left:50%;bottom:-2.5%;transform:translate(-50%,0) scale(calc(1 - var(--dim) * .3));display:inline-flex;align-items:center;gap:2cqw;
+.ouvrir{position:absolute;left:50%;bottom:-2.5%;transform:translate(-50%,0);display:inline-flex;align-items:center;gap:2cqw;
   background:var(--ink);color:var(--c1);text-decoration:none;font-weight:800;font-size:4.2cqw;padding:2.6cqw 6cqw;border-radius:99px;white-space:nowrap;
-  box-shadow:0 2cqw 6cqw rgba(0,0,0,.45),0 0 7cqw color-mix(in srgb,var(--glow) 45%,transparent);opacity:max(0,calc(1 - var(--dim) * 1.8));pointer-events:none}
+  box-shadow:0 2cqw 6cqw rgba(0,0,0,.45),0 0 7cqw color-mix(in srgb,var(--glow) 45%,transparent);opacity:0;pointer-events:none}
 .carte.on .ouvrir{pointer-events:auto}
 .ouvrir b{display:inline-block;transition:transform .4s}
 .ouvrir:hover b,.ouvrir:focus-visible b{transform:translateX(1.2cqw)}
 .ouvrir:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
 
 /* ---------- petits dessins autour : certains s'échappent de la carte ---------- */
-.dd{position:absolute;width:calc(var(--s) * 1cqw);aspect-ratio:1;translate:-50% -50%;pointer-events:none}
+.dd{transition:opacity 1.05s ease;position:absolute;width:calc(var(--s) * 1cqw);aspect-ratio:1;translate:-50% -50%;pointer-events:none}
 .dd svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;rotate:var(--r);
   animation:vole var(--fd) ease-in-out infinite var(--fde)}
 @keyframes vole{33%{transform:translate(var(--dx),var(--dy)) rotate(7deg)}66%{transform:translate(calc(var(--dx) * -.6),calc(var(--dy) * .4)) rotate(-5deg)}}
-.dd.dans{color:var(--ink);--x:var(--acc);opacity:calc(.5 * (1 - var(--dim) * .4))}
-.dd.bord{color:var(--glow);--x:color-mix(in srgb,var(--glow) 40%,#fff);opacity:calc(.88 * (1 - var(--dim) * .55))}
-.dd.hors{color:var(--glow);--x:color-mix(in srgb,var(--glow) 40%,#fff);opacity:calc(.96 * (1 - var(--dim) * .6))}
-.carte.on .dd.hors svg,.carte.on .dd.bord svg{filter:drop-shadow(0 0 1.2cqw color-mix(in srgb,var(--glow) 60%,transparent))}
+.dd.dans{color:var(--ink);--x:var(--acc);opacity:.5}
+.dd.bord{color:var(--glow);--x:color-mix(in srgb,var(--glow) 40%,#fff);opacity:.88}
+.dd.hors{color:var(--glow);--x:color-mix(in srgb,var(--glow) 40%,#fff);opacity:.96}
 .dd .f{fill:currentColor;fill-opacity:.16}
 .dd .ff{fill:currentColor;stroke:none}
 .dd .a{stroke:var(--x)}
@@ -182,7 +187,7 @@ body{font-family:var(--sys);line-height:1.5;-webkit-font-smoothing:antialiased;c
 .f-acle .nom{font-family:"H Spectral",Georgia,serif;font-style:italic;font-weight:500}
 .f-aclo .nom{font-family:"H Grotesk",var(--sys);font-weight:700;letter-spacing:-.02em}
 .f-it .nom{font-family:"H Garamond",Georgia,serif;font-style:italic}
-.f-pouls .nom{font-family:"H Fraunces",Georgia,serif;font-weight:700;font-size:15cqw;letter-spacing:-.01em}
+.f-pouls .nom{font-family:"H Archivo",system-ui,sans-serif;font-weight:800;font-size:14cqw;letter-spacing:.02em;text-transform:uppercase}
 .f-pq .nom{font-family:"H Bricolage","H Grotesk",var(--sys);font-weight:800;letter-spacing:-.025em}
 @keyframes cli{50%{opacity:0}}
 
@@ -278,13 +283,16 @@ footer{margin-top:22px;color:#6F747D;font-size:13px}
 .carte.fige *,.carte.fige *::before,.carte.fige *::after{animation-play-state:paused!important}
 .carte.cache{visibility:hidden;will-change:auto}
 .carte:not(.on) .dd svg *{animation-play-state:paused}
+.carte:not(.on) .dd svg{animation-play-state:paused}
 html.pause .vitrine *,html.pause #fond *,html.pause .vitrine *::before{animation-play-state:paused!important}
 html.leger .aur{animation:none;will-change:auto}
+html.leger .carte{will-change:auto}
 html.leger .gr{display:none}
 html.leger .carte{transition:transform .85s cubic-bezier(.22,.8,.25,1),opacity .7s ease}
+html.leger .dim{transition-duration:.7s}
+html.leger .dd{transition:none}
 html.leger .dd svg *{animation:none!important}
 html.leger .carte:not(.on) *,html.leger .carte:not(.on) *::before{animation-play-state:paused!important}
-html.leger .carte .dd svg{filter:none!important}
 html.leger .liste,html.leger .fl{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(20,22,27,.88)}
 html.leger .piste.debut{filter:none}
 html.leger .dock button{transition:opacity .4s,transform .4s}
@@ -292,7 +300,8 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
 @media (prefers-reduced-motion: reduce){
   .aur,.flot,.dd svg,.dd svg *,.carte.on .ico-w::before{animation:none!important}
   .gr{display:none}
-  .carte{transition:opacity .3s ease,--dim .3s ease}
+  .carte{transition:opacity .3s ease}
+  .dim{transition:opacity .3s ease}
   .piste,.tilt{transition:opacity .4s}
   .piste.debut{transform:none;filter:none}
   .motif *,.f-nsi .nom::after{animation:none!important}
@@ -303,7 +312,7 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
 </head>
 <body>
 
-<div id="fond" aria-hidden="true"><div class="aur a2"></div><div class="aur a1"></div><div class="aur a3"></div><div id="grains"></div><div class="voile"></div></div>
+<div id="fond" aria-hidden="true"><canvas id="ciel"></canvas><div id="grains"></div><div class="voile"></div></div>
 
 <main class="vitrine">
   <header class="barre">
@@ -485,7 +494,7 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
         '<path d="M176 84c-6 3-10 9-11 16" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/></g>'+
         '<path d="'+ecg+'" fill="none" stroke="'+a.ink+'" stroke-opacity=".14" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>'+
         '<path class="trace boucle" style="--l:700;--du:2.8s" d="'+ecg+'" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>'+
-        '<text x="200" y="376" text-anchor="middle" font-family="H Fraunces,Georgia,serif" font-weight="700" font-size="30" fill="'+a.ink+'">72 bpm</text></svg>';
+        '<text x="200" y="376" text-anchor="middle" font-family="H Archivo,system-ui,sans-serif" font-weight="800" font-size="30" fill="'+a.ink+'">72 bpm</text></svg>';
     },
     ruban:function(a){
       var w='';[['#1F7A4D',150,0],['#FFFFFF',190,-.5],['#C8102E',230,-1]].forEach(function(r){w+='<path class="ruban" style="--de:'+r[2]+'s" d="M20 '+r[1]+' C90 '+(r[1]-40)+' 150 '+(r[1]+40)+' 210 '+r[1]+' S330 '+(r[1]-40)+' 390 '+r[1]+'" fill="none" stroke="'+r[0]+'" stroke-width="22" stroke-linecap="round"/>';});
@@ -706,7 +715,7 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
     {id:'redpen',f:'redpen',mat:'Anglais B1 → C1',nom:'The Red Pen',desc:'English grammar, corrected in red',m:'stylo',c1:'#0D1525',c2:'#1E2D4A',ink:'#EDE6D6',acc:'#E2483D',glow:'#FF5A4E',fond:'#1E2D4A',forme:[8,2.7,.1]},
     {id:'vocab',f:'vocab',mat:'Vocabulaire anglais',nom:'Wordsmith',desc:'Five words a day, for good',m:'stylo',c1:'#22142f',c2:'#3b2257',ink:'#F7F0E6',acc:'#E3A03A',glow:'#F0B453',fond:'#3b2257',forme:[7,2.3,.12]},
     {id:'italien',f:'it',mat:'Italien LVB',nom:'La Grammatica',desc:'La grammaire de A2 à B2, en français',m:'ruban',c1:'#F7F2E5',c2:'#D3E4D2',ink:'#1E3A2B',acc:'#1F7A4D',glow:'#6FD39A',fond:'#12452E',forme:[9,2.2,.1]},
-    {id:'medecine',f:'pouls',mat:'Santé · après le bac',nom:'Pouls',desc:'Prendre de l’avance sur la première année de santé',m:'pouls',c1:'#EFF8F6',c2:'#C9E8E2',ink:'#14303A',acc:'#0E8F87',glow:'#4FD1C5',fond:'#0E4A46',forme:[9,2.1,.1]}
+    {id:'medecine',f:'pouls',mat:'Santé · après le bac',nom:'Pouls',desc:'Prendre de l’avance sur la première année de santé',m:'pouls',c1:'#F2F5F8',c2:'#D7E6F2',ink:'#0B2A3C',acc:'#0067B1',glow:'#5AB0F0',fond:'#0B3558',forme:[9,2.1,.1]}
   ];
   var N=APPS.length;
   var reduit=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -757,7 +766,7 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
       '<path id="'+id+'" d="'+dA+'">'+anim+'</path></defs>'+
       '<use href="#'+id+'" fill="url(#g-'+a.id+')"/><use href="#'+id+'" fill="url(#h-'+a.id+')"/>'+
       '<use href="#'+id+'" fill="none" stroke="'+a.ink+'" stroke-opacity=".16" stroke-width="2" transform="translate(10 12.5) scale(.95)"/>'+
-      '<use href="#'+id+'" class="ombre" fill="#05060A"/></svg>'};
+      '</svg>',voile:'<svg class="forme ombre dim" viewBox="-20 -20 440 540" aria-hidden="true"><use href="#'+id+'" fill="#05060A" fill-opacity=".58"/></svg>'};
   }
 
   /* ---------- dessins posés le long des deux bords ; un sur trois environ dépasse ---------- */
@@ -785,11 +794,11 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
     el.setAttribute('role','group');el.setAttribute('aria-roledescription','matière');el.setAttribute('aria-label',a.mat+' : '+texte(a));
     ['c1','c2','ink','acc','glow'].forEach(function(v){el.style.setProperty('--'+v,a[v]);});
     var sous=a.sous?'<span class="sous">'+a.sous.map(function(s){return '<a href="'+s[1]+'">'+s[0]+'</a>';}).join('')+'</span>':'';
-    el.innerHTML='<div class="tilt"><div class="flot" style="--fl:-'+(k*1.3).toFixed(1)+'s"><div class="halo"></div>'+fo.svg+dessins(a,fo.r)+
+    el.innerHTML='<div class="tilt"><div class="flot" style="--fl:-'+(k*1.3).toFixed(1)+'s">'+fo.svg+'<div class="dds">'+dessins(a,fo.r)+'</div>'+
       '<div class="contenu"><span class="ico-w"><img class="ico" src="'+href+'icon-192.png" alt="" draggable="false"></span>'+
       '<div class="motif" aria-hidden="true">'+MOTIFS[a.m](a)+'</div>'+
       '<div class="bas"><span class="mat">'+a.mat+'</span><h2 class="nom">'+a.nom+'</h2><p class="desc">'+a.desc+'</p>'+sous+'</div></div>'+
-      '<a class="ouvrir" href="'+href+'">Ouvrir<span class="sr"> '+texte(a)+'</span> <b aria-hidden="true">›</b></a></div></div>';
+      fo.voile+'<a class="ouvrir dim" href="'+href+'">Ouvrir<span class="sr"> '+texte(a)+'</span> <b aria-hidden="true">›</b></a></div></div>';
     el.addEventListener('click',function(e){
       if(ignorer)return;
       if(k!==idx){e.preventDefault();aller(k);return;}
@@ -800,6 +809,50 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
     b.innerHTML='<img src="'+href+'icon-192.png" alt="">';b.addEventListener('click',function(){aller(k);});
     dock.appendChild(b);boutons.push(b);
   });
+
+  /* ---------- le ciel : lueurs qui dérivent, couleur qui glisse d'une matière à l'autre ---------- */
+  var ciel=(function(){
+    var cv=document.getElementById('ciel'),cx=cv.getContext('2d',{alpha:false}),W=0,H=0,s=1,vw=1,vh=1;
+    var de={a:[0,0,0],b:[0,0,0]},vers={a:[0,0,0],b:[0,0,0]},t0=0,duree=1800,cour={a:[0,0,0],b:[0,0,0]},dessine=0,premiere=true;
+    function rgb(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+    function taille(){vw=innerWidth;vh=innerHeight;W=Math.max(48,Math.min(140,Math.round(vw/8)));H=Math.max(48,Math.round(W*vh/vw));cv.width=W;cv.height=H;s=W/vw;dessine=0;}
+    function va(u){u=u%2;if(u>1)u=2-u;return (1-Math.cos(Math.PI*u))/2;}
+    function lueur(x,y,r,c,al,fin,ry){
+      var g=cx.createRadialGradient(0,0,0,0,0,r);
+      g.addColorStop(0,'rgba('+c[0]+','+c[1]+','+c[2]+','+al+')');g.addColorStop(fin,'rgba('+c[0]+','+c[1]+','+c[2]+',0)');
+      cx.save();cx.translate(x,y);if(ry)cx.scale(1,ry);cx.fillStyle=g;cx.beginPath();cx.arc(0,0,r,0,7);cx.fill();cx.restore();
+    }
+    function peindre(t){
+      var k=Math.min(1,(t-t0)/duree),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,i;
+      for(i=0;i<3;i++){cour.a[i]=Math.round(de.a[i]+(vers.a[i]-de.a[i])*e);cour.b[i]=Math.round(de.b[i]+(vers.b[i]-de.b[i])*e);}
+      var vm=Math.max(vw,vh)*s,mouv=!(reduit||leger),
+          u1=mouv?va(t/38000):.5,u2=mouv?va(t/52000):.5,u3=mouv?va(t/29000):.5;
+      cx.fillStyle='#0A0B0E';cx.fillRect(0,0,W,H);
+      lueur(W/2+(14-26*u2)*W/100,H/2+(12-20*u2)*H/100,.65*vm,cour.b,.75,.8);
+      lueur(W/2+(-22+40*u1)*W/100,H/2+(-18+28*u1)*H/100,.475*vm*(1+.15*u1),cour.a,.2,1);
+      var rx=Math.min(.48*vw,380)*s;lueur(W/2,H*.47,rx,cour.a,.26,1,Math.min(.59*vw,450)/Math.min(.48*vw,380));
+      lueur(W/2+(30-56*u3)*W/100,H/2+(26+4*u3)*H/100,.275*vm*(.8+.4*u3),cour.a,.13,1);
+      return k<1;
+    }
+    function boucle(t){
+      requestAnimationFrame(boucle);
+      if(pause)return;
+      var change=t-t0<duree+50;
+      /* la dérive est lente : 15 images par seconde suffisent ; le glissement de couleur, lui, à chaque image */
+      if(!change&&(reduit||leger||t-dessine<66)&&dessine)return;
+      dessine=t;peindre(t);
+    }
+    taille();addEventListener('resize',taille);
+    return {
+      couleur:function(ca,cb,sans){
+        var t=performance.now();
+        de={a:cour.a.slice(),b:cour.b.slice()};vers={a:rgb(ca),b:rgb(cb)};t0=t;duree=leger?800:1800;
+        if(sans||premiere){de=vers;premiere=false;cour={a:vers.a.slice(),b:vers.b.slice()};}
+        dessine=0;
+      },
+      lancer:function(){requestAnimationFrame(boucle);}
+    };
+  })();
 
   /* poussières de lumière */
   if(!reduit){var gr=document.getElementById('grains'),rg=hasard(7);
@@ -820,14 +873,24 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
           rot=-s*Math.min(a,1.4)*24,z=-Math.min(a,3)*150,
           op=a<2.15?1:Math.max(0,1-(a-2.15)/.45);
       c.style.transform='translate(-50%,-50%) translate3d('+x.toFixed(1)+'px,0,'+z.toFixed(0)+'px) rotateY('+rot.toFixed(2)+'deg) scale('+sc.toFixed(3)+')';
-      c.style.opacity=op.toFixed(3);c.style.zIndex=100-Math.round(a*10);c.style.setProperty('--dim',Math.min(a,1).toFixed(3));
+      c.style.opacity=op.toFixed(3);c.style.zIndex=100-Math.round(a*10);assombrir(c,Math.min(a,1));
       c.style.pointerEvents=op>.05?'':'none';
-      etat(c,a>=1.5,op<=.01);
+      etat(c,a>=1.5,op<=.01,a<.5);
     });
   }
   /* une carte loin du centre s'arrête ; invisible, elle n'est plus dessinée (après son fondu) */
-  function etat(c,fige,cache){
-    if(c._fige!==fige){c._fige=fige;c.classList.toggle('fige',fige);smil(c,!fige);}
+  /* d = 0 au centre, 1 sur le côté : quatre calques, opacité seulement (le compositeur s'en charge) */
+  function assombrir(c,d){
+    d=Math.round(d*50)/50;if(c._d===d)return;c._d=d;
+    var r=c._r||(c._r={v:c.querySelector('.ombre'),o:c.querySelector('.ouvrir'),
+      dd:[].slice.call(c.querySelectorAll('.dd.bord,.dd.hors')).map(function(e){return [e,e.classList.contains('hors')?.96:.88];})});
+    r.v.style.opacity=d.toFixed(3);r.o.style.opacity=Math.max(0,1-1.8*d).toFixed(3);
+    r.dd.forEach(function(x){x[0].style.opacity=(x[1]*(1-.55*d)).toFixed(3);});
+  }
+  /* la forme ne respire que sur la carte du centre ; loin du centre, plus rien ne bouge */
+  function etat(c,fige,cache,anime){
+    if(c._anime!==anime){c._anime=anime;smil(c,anime);}
+    if(c._fige!==fige){c._fige=fige;c.classList.toggle('fige',fige);}
     if(c._cache!==cache){c._cache=cache;clearTimeout(c._tm);
       if(cache)c._tm=setTimeout(function(){if(c._cache)c.classList.add('cache');},piste.classList.contains('glisse')?0:950);
       else c.classList.remove('cache');}
@@ -844,7 +907,7 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
     boutons.forEach(function(b,i){b.classList.toggle('on',i===k);b.setAttribute('aria-current',i===k?'true':'false');});
     var b=boutons[k],cible=b.offsetLeft-(dock.clientWidth-b.offsetWidth)/2;
     if(dock.scrollWidth>dock.clientWidth)dock.scrollTo({left:cible,behavior:sans||reduit?'auto':'smooth'});
-    racine.style.setProperty('--ca',a.glow);racine.style.setProperty('--cb',a.fond);fond.style.setProperty('--ca',a.glow);fond.style.setProperty('--cb',a.fond);
+    racine.style.setProperty('--ca',a.glow);racine.style.setProperty('--cb',a.fond);fond.style.setProperty('--ca',a.glow);ciel.couleur(a.glow,a.fond,sans);
     annonce.textContent=a.mat+' : '+texte(a);
     if(!sans){try{history.replaceState(null,'','#'+a.id);}catch(e){}indice.classList.add('vu');}
     /* l'animation centrale repart de zéro quand la carte arrive au centre */
@@ -903,6 +966,7 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
     document.querySelectorAll('.piste svg.forme animate').forEach(function(e){e.remove();});
     var g=document.getElementById('grains');if(g)g.innerHTML='';
   }
+  var coups=0;
   function sonder(attente,duree){
     if(leger||force||reduit)return;
     setTimeout(function(){
@@ -912,7 +976,9 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
         var dt=t-avant;avant=t;n++;if(dt>34)lents++;
         if(t-t0<duree){requestAnimationFrame(image);return;}
         var moy=(t-t0)/Math.max(1,n);
-        if(n>3&&(moy>25||lents/n>.25))passerLeger();
+        if(n>3&&(moy>40||lents/n>.4))passerLeger();
+        else if(n>3&&(moy>22||lents/n>.2)){if(++coups>=2)passerLeger();}
+        else coups=0;
       }
       requestAnimationFrame(function(t){t0=avant=t;requestAnimationFrame(image);});
     },attente);
@@ -921,16 +987,17 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
   else if(!force&&((navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)))passerLeger();
   else{sonder(1900,1600);sonder(6000,1600);}
   /* changer de matière est le moment le plus lourd : on le mesure aussi, deux fois */
-  var sondes=0;piste.addEventListener('transitionstart',function(e){if(e.target.classList&&e.target.classList.contains('on')&&e.propertyName==='transform'&&sondes<2){sondes++;sonder(0,900);}});
+  var enCours=false;piste.addEventListener('transitionstart',function(e){if(!enCours&&e.target.classList&&e.target.classList.contains('on')&&e.propertyName==='transform'){enCours=true;sonder(0,900);setTimeout(function(){enCours=false;},1000);}});
 
   /* ---------- tout s'arrête quand la vitrine sort de l'écran ou que l'onglet est masqué ---------- */
   function majPause(){
     var p2=document.hidden||!vue;if(p2===pause)return;pause=p2;racine.classList.toggle('pause',pause);
-    cartes.forEach(function(c){smil(c,!c._fige);});
+    cartes.forEach(function(c){smil(c,!!c._anime);});
   }
   var vue=true;
   if('IntersectionObserver' in window)new IntersectionObserver(function(en){vue=en[0].isIntersecting;majPause();}).observe(document.querySelector('.vitrine'));
   document.addEventListener('visibilitychange',majPause);
+  ciel.lancer();
   window.addEventListener('resize',rendre);
   window.addEventListener('hashchange',function(){var h=location.hash.slice(1);APPS.forEach(function(a,k){if(a.id===h&&k!==idx)aller(k);});});
 })();

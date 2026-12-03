@@ -1,0 +1,1720 @@
+[
+ {
+  "id": "pp-preterit",
+  "titre": "Present perfect ou prétérit ?",
+  "accroche": "Un moment passé et terminé → prétérit. Un lien avec maintenant → present perfect.",
+  "regle": [
+   "<b>Prétérit</b> (<i>I lost, she went</i>) : l'action est datée dans un passé terminé — <i>yesterday, last week, two days ago, in 2019, when I was young</i>.",
+   "<b>Present perfect</b> (<i>have/has + participe passé</i>) : pas de moment précis, mais un lien avec le présent — expérience (<i>I've been to London</i>), résultat visible (<i>I've lost my keys</i> : je ne les ai pas).",
+   "Période pas encore finie : present perfect — <i>today, this week, so far</i>. De même après <i>It's the first time…</i> : <i>It's the first time I've seen snow</i>.",
+   "Une question en <i>When…?</i> ou <i>What time…?</i> appelle toujours le prétérit."
+  ],
+  "exemples": [
+   {
+    "en": "I [[lost]] my keys yesterday.",
+    "fr": "J'ai perdu mes clés hier."
+   },
+   {
+    "en": "I [[have lost]] my keys: I can't get in.",
+    "fr": "J'ai perdu mes clés : je ne peux pas rentrer."
+   },
+   {
+    "en": "[[Have]] you ever [[been]] to Scotland?",
+    "fr": "Tu es déjà allé en Écosse ?"
+   }
+  ],
+  "piege": {
+   "faux": "Yesterday I have lost my keys.",
+   "vrai": "Yesterday I lost my keys.",
+   "pourquoi": "Le passé composé français (« j'ai perdu ») se traduit par un prétérit dès que le moment est passé et précisé."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "We ___ to Edinburgh two years ago.",
+    "o": [
+     "have gone",
+     "have been",
+     "went",
+     "go"
+    ],
+    "r": 2,
+    "ex": "Ago date l'action dans un passé terminé → prétérit, jamais le present perfect."
+   },
+   {
+    "t": "choix",
+    "q": "So far this month, Priya ___ three short stories.",
+    "o": [
+     "has written",
+     "wrote",
+     "writes",
+     "was writing"
+    ],
+    "r": 0,
+    "ex": "So far this month : la période n'est pas finie → present perfect."
+   },
+   {
+    "t": "choix",
+    "q": "When ___ your driving test?",
+    "o": [
+     "have you passed",
+     "you have passed",
+     "you passed",
+     "did you pass"
+    ],
+    "r": 3,
+    "ex": "Une question en When…? porte sur un moment passé précis → prétérit, avec did + sujet + base."
+   },
+   {
+    "t": "faute",
+    "q": "I {have seen} that film last Saturday.",
+    "c": "I saw that film last Saturday.",
+    "ex": "Last Saturday situe l'action dans un passé terminé → prétérit."
+   },
+   {
+    "t": "faute",
+    "q": "It's the first time she {visited} London, so she's very excited.",
+    "c": "It's the first time she has visited London, so she's very excited.",
+    "ex": "Après It's the first time…, on parle d'une expérience jusqu'à maintenant → present perfect."
+   },
+   {
+    "t": "forme",
+    "q": "Sam ___ (break) his leg skiing last winter.",
+    "r": [
+     "broke"
+    ],
+    "ex": "Last winter : moment passé et terminé → prétérit (break, broke, broken)."
+   },
+   {
+    "t": "forme",
+    "q": "I ___ (never / be) to Ireland, but I'd love to go one day.",
+    "r": [
+     "have never been"
+    ],
+    "ex": "Expérience de toute une vie, jusqu'à maintenant, sans date → present perfect, never avant le participe."
+   },
+   {
+    "t": "reecrire",
+    "q": "I haven't seen my cousin since 2023.",
+    "consigne": "Même sens, avec « The last time » et le prétérit.",
+    "debut": "The last time",
+    "r": [
+     "The last time I saw my cousin was in 2023."
+    ],
+    "ex": "The last time + prétérit : on date l'action (in 2023), donc saw et was, pas le present perfect."
+   }
+  ]
+ },
+ {
+  "id": "for-since",
+  "titre": "« Depuis » : for, since et le present perfect",
+  "accroche": "« Depuis » + une situation qui dure encore → present perfect, avec for (une durée) ou since (un point de départ).",
+  "regle": [
+   "Une situation commencée dans le passé et qui dure encore se dit au <b>present perfect</b> (simple ou continu), jamais au présent : <i>I have lived here for ten years</i>.",
+   "<b>for</b> + durée (<i>for ten years, for a week, for ages</i>) ; <b>since</b> + point de départ (<i>since 2019, since Monday, since I was ten</i>).",
+   "Pour demander : <i>How long have you…?</i> Pour dire « ça fait… que » : <i>It's been two years since I last saw him</i> (<i>since</i> + prétérit).",
+   "Ne confonds pas <b>for</b> (pendant, depuis) et <b>ago</b> (il y a), qui date une action terminée au prétérit : <i>I moved here ten years ago</i>."
+  ],
+  "exemples": [
+   {
+    "en": "I [[have known]] Aisha [[for]] ages.",
+    "fr": "Je connais Aisha depuis une éternité."
+   },
+   {
+    "en": "[[How long have]] you [[been learning]] the guitar?",
+    "fr": "Depuis combien de temps tu apprends la guitare ?"
+   },
+   {
+    "en": "[[It's been]] two years [[since]] we moved to Bristol.",
+    "fr": "Ça fait deux ans que nous avons emménagé à Bristol."
+   }
+  ],
+  "piege": {
+   "faux": "I live in Lyon since 2018.",
+   "vrai": "I have lived in Lyon since 2018.",
+   "pourquoi": "Le français dit « j'habite… depuis » au présent ; l'anglais relie le passé au présent avec le present perfect."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "My brother has worked at the hospital ___ 2021.",
+    "o": [
+     "for",
+     "since",
+     "during",
+     "ago"
+    ],
+    "r": 1,
+    "ex": "2021 est un point de départ → since. For se met devant une durée (for three years)."
+   },
+   {
+    "t": "choix",
+    "q": "We ___ each other for more than ten years, and we still meet every week.",
+    "o": [
+     "have known",
+     "are knowing",
+     "know",
+     "knew"
+    ],
+    "r": 0,
+    "ex": "La relation dure encore (still) → present perfect. Know est un verbe d'état : pas de forme en -ing."
+   },
+   {
+    "t": "choix",
+    "q": "She moved to Canada three years ___.",
+    "o": [
+     "since",
+     "for",
+     "ago",
+     "during"
+    ],
+    "r": 2,
+    "ex": "« Il y a trois ans » date une action terminée au prétérit (moved) → ago."
+   },
+   {
+    "t": "faute",
+    "q": "I {am waiting} for the bus since half past seven.",
+    "c": "I have been waiting for the bus since half past seven.",
+    "ex": "Depuis + point de départ (since half past seven) → present perfect continu, jamais le présent."
+   },
+   {
+    "t": "faute",
+    "q": "Priya has been a nurse {since} six years.",
+    "c": "Priya has been a nurse for six years.",
+    "ex": "Six years est une durée → for. Since se met devant un point de départ (since 2020)."
+   },
+   {
+    "t": "forme",
+    "q": "You still play the violin? How long ___ (you / play) it?",
+    "r": [
+     "have you played",
+     "have you been playing"
+    ],
+    "ex": "How long + situation qui dure encore → present perfect (simple ou continu), avec l'auxiliaire have avant le sujet."
+   },
+   {
+    "t": "forme",
+    "q": "It ___ (be) ages since I last went to the cinema.",
+    "r": [
+     "has been",
+     "is"
+    ],
+    "ex": "« Ça fait longtemps que » : It's been… since (ou, en britannique, It's ages since), avec since + prétérit."
+   },
+   {
+    "t": "reecrire",
+    "q": "I started learning Spanish four years ago.",
+    "consigne": "Même sens, avec « for » et le present perfect continu.",
+    "debut": "I",
+    "r": [
+     "I have been learning Spanish for four years."
+    ],
+    "ex": "L'apprentissage dure encore → have been + -ing, et for devant la durée (four years). Ago disparaît."
+   }
+  ]
+ },
+ {
+  "id": "pres-simple-cont",
+  "titre": "Présent simple ou présent continu ?",
+  "accroche": "Ce qu'on fait d'habitude → présent simple. Ce qui se passe en ce moment ou pour un temps → présent continu.",
+  "regle": [
+   "<b>Présent simple</b> : habitude, vérité générale, horaire ou programme — <i>She usually walks to school. Water boils at 100 °C. The train leaves at 8.</i>",
+   "<b>Présent continu</b> (<i>am/is/are + -ing</i>) : action en cours (<i>now, at the moment</i>), situation temporaire (<i>this week, these days</i>), changement en cours (<i>The climate is getting warmer</i>).",
+   "Marqueurs : <i>usually, often, every day, never</i> → simple ; <i>now, at the moment, currently, these days</i> → continu.",
+   "Au présent simple, la 3e personne du singulier prend un <b>-s</b> (<i>he works, she goes</i>) ; à la négation et en question, il passe sur <i>does</i> (<i>he doesn't work</i>)."
+  ],
+  "exemples": [
+   {
+    "en": "Tom [[plays]] football every Saturday.",
+    "fr": "Tom joue au foot tous les samedis."
+   },
+   {
+    "en": "Be quiet, the baby [[is sleeping]].",
+    "fr": "Silence, le bébé dort."
+   },
+   {
+    "en": "More and more people [[are working]] from home these days.",
+    "fr": "De plus en plus de gens travaillent de chez eux en ce moment."
+   }
+  ],
+  "piege": {
+   "faux": "Look, it rains again!",
+   "vrai": "Look, it's raining again!",
+   "pourquoi": "Le présent français sert aux deux ; une action en train de se passer sous nos yeux demande le présent continu."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "My dad ___ coffee every morning before work.",
+    "o": [
+     "drink",
+     "drinks",
+     "is drinking",
+     "drinking"
+    ],
+    "r": 1,
+    "ex": "Every morning = habitude → présent simple, avec le -s de la 3e personne (my dad = he)."
+   },
+   {
+    "t": "choix",
+    "q": "Can you call back later? I ___ dinner right now.",
+    "o": [
+     "cook",
+     "have cooked",
+     "cooks",
+     "am cooking"
+    ],
+    "r": 3,
+    "ex": "Right now : l'action est en cours → présent continu (am + -ing)."
+   },
+   {
+    "t": "choix",
+    "q": "Water ___ at 0 °C.",
+    "o": [
+     "is freezing",
+     "freeze",
+     "freezes",
+     "freezing"
+    ],
+    "r": 2,
+    "ex": "Vérité générale → présent simple, avec -s car water = it."
+   },
+   {
+    "t": "faute",
+    "q": "Sam usually {is taking} the bus, but today he's cycling.",
+    "c": "Sam usually takes the bus, but today he's cycling.",
+    "ex": "Usually indique une habitude → présent simple (takes). Today, exception en cours, reste au continu."
+   },
+   {
+    "t": "faute",
+    "q": "Prices {rise} very fast at the moment, so people are buying less.",
+    "c": "Prices are rising very fast at the moment, so people are buying less.",
+    "ex": "At the moment : changement en cours → présent continu (are rising)."
+   },
+   {
+    "t": "forme",
+    "q": "Aisha ___ (not / eat) meat: she's been a vegetarian for years.",
+    "r": [
+     "doesn't eat"
+    ],
+    "ex": "Habitude durable → présent simple ; à la négation, le -s passe sur does : doesn't eat."
+   },
+   {
+    "t": "forme",
+    "q": "Look outside: it ___ (snow)!",
+    "r": [
+     "is snowing"
+    ],
+    "ex": "Look! : on voit l'action en train de se passer → présent continu."
+   },
+   {
+    "t": "reecrire",
+    "q": "Ben has a temporary job in a café this summer.",
+    "consigne": "Même sens : remplace « has a temporary job » par le verbe « work » au présent continu.",
+    "debut": "This summer, Ben",
+    "r": [
+     "This summer, Ben is working in a café.",
+     "This summer, Ben is working at a café.",
+     "This summer, Ben is working in a cafe.",
+     "This summer, Ben is working at a cafe."
+    ],
+    "ex": "Situation temporaire (this summer) → présent continu : is working."
+   }
+  ]
+ },
+ {
+  "id": "verbes-etat",
+  "titre": "Les verbes d'état n'aiment pas -ing",
+  "accroche": "Penser, savoir, aimer, vouloir, posséder : ce sont des états, pas des actions, donc pas de forme en -ing.",
+  "regle": [
+   "Les <b>verbes d'état</b> expriment une pensée, un sentiment, une possession ou une apparence : <i>know, believe, understand, remember, want, need, like, love, prefer, belong, own, seem, mean</i>.",
+   "Ils restent au <b>présent simple</b> même pour « en ce moment » : <i>I understand now</i>, pas <i>I'm understanding</i>.",
+   "Certains changent de sens : <i>I think so</i> (avis) / <i>I'm thinking about it</i> (réflexion) ; <i>I have a car</i> / <i>I'm having lunch</i> ; <i>I see</i> (je comprends) / <i>I'm seeing the dentist</i>.",
+   "De même <i>taste</i> : <i>The soup tastes good</i> (elle a bon goût) / <i>She's tasting the soup</i> (elle la goûte)."
+  ],
+  "exemples": [
+   {
+    "en": "I [[don't understand]] this question.",
+    "fr": "Je ne comprends pas cette question."
+   },
+   {
+    "en": "This laptop [[belongs]] to my brother.",
+    "fr": "Cet ordinateur appartient à mon frère."
+   },
+   {
+    "en": "We [[are thinking]] of moving to Wales.",
+    "fr": "Nous pensons déménager au pays de Galles."
+   }
+  ],
+  "piege": {
+   "faux": "I am wanting a new phone.",
+   "vrai": "I want a new phone.",
+   "pourquoi": "Want est un verbe d'état : jamais de -ing, même si l'envie est actuelle."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "Sorry, I ___ what this word means.",
+    "o": [
+     "don't know",
+     "am not knowing",
+     "not know",
+     "am not know"
+    ],
+    "r": 0,
+    "ex": "Know est un verbe d'état → présent simple, avec don't à la négation."
+   },
+   {
+    "t": "choix",
+    "q": "This old bike ___ to my grandfather.",
+    "o": [
+     "belongs",
+     "belong",
+     "is belonging"
+    ],
+    "r": 0,
+    "ex": "Belong est un verbe d'état → présent simple, avec -s (this old bike = it)."
+   },
+   {
+    "t": "choix",
+    "q": "I can't come to the phone: I ___ a shower.",
+    "o": [
+     "have",
+     "am having",
+     "has",
+     "had"
+    ],
+    "r": 1,
+    "ex": "Have a shower est une action, pas une possession → présent continu possible : I'm having a shower (en ce moment)."
+   },
+   {
+    "t": "faute",
+    "q": "Priya {is preferring} tea to coffee.",
+    "c": "Priya prefers tea to coffee.",
+    "ex": "Prefer est un verbe d'état → présent simple, jamais -ing."
+   },
+   {
+    "t": "faute",
+    "q": "Be quiet, please: I {think} about my answer.",
+    "c": "Be quiet, please: I'm thinking about my answer.",
+    "ex": "Think about = réfléchir, une activité en cours → présent continu. I think so (avis) reste au simple."
+   },
+   {
+    "t": "forme",
+    "q": "Try it: this soup ___ (taste) a bit too salty.",
+    "r": [
+     "tastes"
+    ],
+    "ex": "Taste au sens « avoir un goût » est un état → présent simple, avec -s."
+   },
+   {
+    "t": "forme",
+    "q": "My aunt ___ (own) two flats in Manchester, and she rents them out.",
+    "r": [
+     "owns"
+    ],
+    "ex": "Own (posséder) est un verbe d'état → présent simple avec -s, jamais is owning."
+   },
+   {
+    "t": "reecrire",
+    "q": "I'm considering a gap year.",
+    "consigne": "Même sens, avec le verbe « think » (réflexion en cours) suivi de « of » ou « about ».",
+    "debut": "I",
+    "r": [
+     "I am thinking of taking a gap year.",
+     "I am thinking about taking a gap year.",
+     "I am thinking about a gap year.",
+     "I am thinking of doing a gap year.",
+     "I am thinking about doing a gap year."
+    ],
+    "ex": "Think au sens « envisager, réfléchir » est une activité → continu possible ; après of / about, le verbe prend -ing."
+   }
+  ]
+ },
+ {
+  "id": "deja-encore",
+  "titre": "already, yet, still, just, ever, never",
+  "accroche": "Déjà, pas encore, toujours, venir de, jamais : six petits mots, chacun avec sa place, souvent avec le present perfect.",
+  "regle": [
+   "<b>already</b> (déjà) : phrase affirmative, entre l'auxiliaire et le participe — <i>I've already done it</i>.",
+   "<b>yet</b> : négation (« pas encore ») ou question (« déjà ? »), en fin de phrase — <i>I haven't finished yet. Have you eaten yet?</i>",
+   "<b>still</b> (toujours, encore) : la situation continue — <i>She still lives with her parents. He's still asleep. I still haven't called him.</i>",
+   "<b>just</b> (venir de) : <i>I've just eaten</i>. <b>ever</b> (déjà, dans une question) et <b>never</b> (jamais) : l'expérience — <i>Have you ever…? I've never…</i>",
+   "En anglais britannique, ces mots se construisent avec le <b>present perfect</b> quand il s'agit d'une action passée."
+  ],
+  "exemples": [
+   {
+    "en": "The film [[has already started]].",
+    "fr": "Le film a déjà commencé."
+   },
+   {
+    "en": "I [[haven't]] told my parents [[yet]].",
+    "fr": "Je ne l'ai pas encore dit à mes parents."
+   },
+   {
+    "en": "Tom [[has just]] left the house.",
+    "fr": "Tom vient de partir de la maison."
+   }
+  ],
+  "piege": {
+   "faux": "Is it yet raining?",
+   "vrai": "Is it still raining?",
+   "pourquoi": "« Encore » au sens de « toujours » se dit still ; yet veut dire « pas encore » (négation) ou « déjà » (question)."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "I haven't finished my essay ___.",
+    "o": [
+     "yet",
+     "just",
+     "already",
+     "ever"
+    ],
+    "r": 0,
+    "ex": "« Pas encore » : négation + yet, en fin de phrase."
+   },
+   {
+    "t": "choix",
+    "q": "Do you ___ live in the same flat, or have you moved?",
+    "o": [
+     "yet",
+     "already",
+     "still",
+     "ever"
+    ],
+    "r": 2,
+    "ex": "La situation continue (toujours au même endroit ?) → still, placé avant le verbe."
+   },
+   {
+    "t": "choix",
+    "q": "I've ___ seen such a beautiful sunset.",
+    "o": [
+     "ever",
+     "never",
+     "yet",
+     "still"
+    ],
+    "r": 1,
+    "ex": "Phrase affirmative sur l'expérience (« je n'ai jamais vu ») → never. Ever s'emploie dans les questions."
+   },
+   {
+    "t": "faute",
+    "q": "Don't worry, I've {yet} booked the tickets.",
+    "c": "Don't worry, I've already booked the tickets.",
+    "ex": "Dans une phrase affirmative, « déjà » se dit already, entre l'auxiliaire et le participe."
+   },
+   {
+    "t": "faute",
+    "q": "My parents {haven't still} replied to my message.",
+    "c": "My parents still haven't replied to my message.",
+    "ex": "Still se place avant l'auxiliaire négatif : still haven't (« toujours pas »)."
+   },
+   {
+    "t": "forme",
+    "q": "I ___ (just / finish) my homework, so I can come out now.",
+    "r": [
+     "have just finished"
+    ],
+    "ex": "« Je viens de finir » → have just + participe passé en anglais britannique."
+   },
+   {
+    "t": "forme",
+    "q": "___ (you / ever / try) surfing?",
+    "r": [
+     "Have you ever tried"
+    ],
+    "ex": "Question sur l'expérience → Have + sujet + ever + participe passé."
+   },
+   {
+    "t": "reecrire",
+    "q": "Sam finished his lunch a moment ago.",
+    "consigne": "Même sens, avec « just » et le present perfect.",
+    "debut": "Sam",
+    "r": [
+     "Sam has just finished his lunch."
+    ],
+    "ex": "Action toute récente (a moment ago) → has just + participe passé ; ago disparaît avec le present perfect."
+   }
+  ]
+ },
+ {
+  "id": "preterit-continu",
+  "titre": "Prétérit simple ou prétérit continu ?",
+  "accroche": "Une action en cours dans le passé → was/were + -ing. Une action brève, ou une suite d'actions → prétérit simple.",
+  "regle": [
+   "<b>Prétérit continu</b> (<i>was/were + -ing</i>) : action en cours à un moment du passé, souvent interrompue — <i>I was cooking when the phone rang</i>.",
+   "<b>while</b> introduit souvent l'action longue (au continu) ; <b>when</b> l'action brève (au prétérit simple) : <i>While I was cooking, the phone rang</i>.",
+   "Des actions qui se suivent sont au prétérit simple : <i>She got up, had a shower and left</i>.",
+   "L'imparfait français n'est pas toujours <i>was + -ing</i> : habitude passée → prétérit simple ou <i>used to</i> (<i>I played / used to play tennis</i>) ; état → prétérit simple (<i>she was tired</i>)."
+  ],
+  "exemples": [
+   {
+    "en": "We [[were watching]] TV when the lights went out.",
+    "fr": "Nous regardions la télé quand l'électricité a été coupée."
+   },
+   {
+    "en": "[[While]] Aisha [[was jogging]], she saw a fox.",
+    "fr": "Pendant qu'Aisha faisait son jogging, elle a vu un renard."
+   },
+   {
+    "en": "He [[opened]] the door, [[looked]] around and [[went]] in.",
+    "fr": "Il a ouvert la porte, a regardé autour de lui et est entré."
+   }
+  ],
+  "piege": {
+   "faux": "When I was a child, I was going to school by bike.",
+   "vrai": "When I was a child, I went to school by bike.",
+   "pourquoi": "L'imparfait d'habitude se traduit par le prétérit simple (ou used to), pas par was + -ing."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "I ___ a shower when someone knocked at the door.",
+    "o": [
+     "had",
+     "am having",
+     "have",
+     "was having"
+    ],
+    "r": 3,
+    "ex": "La douche était en cours quand une action brève l'a interrompue → was + -ing."
+   },
+   {
+    "t": "choix",
+    "q": "Tom was playing rugby when he ___ his arm.",
+    "o": [
+     "was breaking",
+     "breaks",
+     "broke",
+     "has broken"
+    ],
+    "r": 2,
+    "ex": "L'action brève qui interrompt l'action en cours → prétérit simple (break, broke)."
+   },
+   {
+    "t": "choix",
+    "q": "Yesterday evening I ___ my homework, ate dinner and went to bed.",
+    "o": [
+     "finished",
+     "was finishing",
+     "have finished",
+     "finish"
+    ],
+    "r": 0,
+    "ex": "Actions qui se suivent dans un passé daté → prétérit simple pour chacune."
+   },
+   {
+    "t": "faute",
+    "q": "I {was seeing} an accident on my way home yesterday.",
+    "c": "I saw an accident on my way home yesterday.",
+    "ex": "Voir un accident est un fait bref et complet → prétérit simple. See n'est pas une action qui dure."
+   },
+   {
+    "t": "faute",
+    "q": "When I was younger, I {was visiting} my grandparents every summer.",
+    "c": "When I was younger, I visited my grandparents every summer.",
+    "ex": "Every summer : habitude passée → prétérit simple (ou used to visit), pas was + -ing."
+   },
+   {
+    "t": "forme",
+    "q": "At 7 p.m. yesterday, I ___ (wait) for the train.",
+    "r": [
+     "was waiting"
+    ],
+    "ex": "À un moment précis du passé, l'action était en cours → was + -ing."
+   },
+   {
+    "t": "forme",
+    "q": "The children ___ (play) in the garden when their mother called them in for dinner.",
+    "r": [
+     "were playing"
+    ],
+    "ex": "Le jeu était en cours quand l'appel l'a interrompu → were + -ing (the children = they)."
+   },
+   {
+    "t": "reecrire",
+    "q": "The phone rang during my bath.",
+    "consigne": "Même sens, avec « while » et le prétérit continu de « have a bath ».",
+    "debut": "The phone rang while",
+    "r": [
+     "The phone rang while I was having a bath.",
+     "The phone rang while I was having my bath."
+    ],
+    "ex": "While introduit l'action longue en cours → was having ; l'action brève (rang) reste au prétérit simple."
+   }
+  ]
+ },
+ {
+  "id": "past-perfect",
+  "titre": "Past perfect : ce qui s'était passé avant",
+  "accroche": "Pour une action antérieure à un autre moment du passé : had + participe passé, comme le plus-que-parfait.",
+  "regle": [
+   "<b>Past perfect</b> (<i>had + participe passé</i>) : action antérieure à un autre moment du passé — c'est le plus-que-parfait (« j'avais fini »).",
+   "Marqueurs fréquents : <i>by the time, already, before, after, never… before</i>.",
+   "Le sens change : <i>When we arrived, the film <b>had started</b></i> (il avait commencé avant) ≠ <i>When we arrived, the film <b>started</b></i> (il a commencé à ce moment-là).",
+   "Inutile quand les actions se suivent dans l'ordre du récit : <i>I finished my work and went out</i>."
+  ],
+  "exemples": [
+   {
+    "en": "By the time I got to the station, the train [[had left]].",
+    "fr": "Quand je suis arrivé à la gare, le train était parti."
+   },
+   {
+    "en": "She [[had never seen]] the sea before that trip.",
+    "fr": "Elle n'avait jamais vu la mer avant ce voyage."
+   },
+   {
+    "en": "I was hungry because I [[hadn't eaten]] all day.",
+    "fr": "J'avais faim parce que je n'avais rien mangé de la journée."
+   }
+  ],
+  "piege": {
+   "faux": "When I got home, my sister already went to bed.",
+   "vrai": "When I got home, my sister had already gone to bed.",
+   "pourquoi": "Une action antérieure à un autre moment passé (plus-que-parfait français) se dit had + participe passé."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "When I reached the cinema, the film ___, so I missed the beginning.",
+    "o": [
+     "had started",
+     "started",
+     "has started"
+    ],
+    "r": 0,
+    "ex": "Le film avait commencé avant mon arrivée (j'ai raté le début) → had + participe passé."
+   },
+   {
+    "t": "choix",
+    "q": "By the time the firefighters arrived, the fire ___ half the building.",
+    "o": [
+     "destroyed",
+     "had destroyed",
+     "has destroyed",
+     "destroys"
+    ],
+    "r": 1,
+    "ex": "By the time + passé : ce qui était déjà accompli à ce moment → past perfect."
+   },
+   {
+    "t": "choix",
+    "q": "Ben was nervous because he ___ on a plane before.",
+    "o": [
+     "had never been",
+     "has never been",
+     "never was",
+     "was never"
+    ],
+    "r": 0,
+    "ex": "Expérience jusqu'à un moment passé (never… before) → had never been."
+   },
+   {
+    "t": "faute",
+    "q": "When the police arrived, the thieves {have escaped} through the window.",
+    "c": "When the police arrived, the thieves had escaped through the window.",
+    "ex": "La fuite a eu lieu avant l'arrivée de la police, dans le passé → had escaped, pas le present perfect."
+   },
+   {
+    "t": "faute",
+    "q": "By the time we got to the party, most of the guests {left}.",
+    "c": "By the time we got to the party, most of the guests had left.",
+    "ex": "By the time : les invités étaient partis avant notre arrivée → had left."
+   },
+   {
+    "t": "forme",
+    "q": "I ___ (already / eat), so I didn't want any cake.",
+    "r": [
+     "had already eaten",
+     "had eaten already"
+    ],
+    "ex": "Le repas précède le refus, lui-même passé → had already + participe passé."
+   },
+   {
+    "t": "forme",
+    "q": "Until last year, Priya ___ (never / travel) abroad.",
+    "r": [
+     "had never travelled",
+     "had never traveled"
+    ],
+    "ex": "Expérience jusqu'à un repère passé (until last year) → had never + participe passé."
+   },
+   {
+    "t": "reecrire",
+    "q": "I finished my homework, and then my friends arrived.",
+    "consigne": "En une phrase, avec « By the time » et le past perfect.",
+    "debut": "By the time my friends arrived",
+    "r": [
+     "By the time my friends arrived, I had finished my homework.",
+     "By the time my friends arrived, I had already finished my homework."
+    ],
+    "ex": "Le devoir était fini avant l'arrivée des amis → by the time + prétérit, puis had finished."
+   }
+  ]
+ },
+ {
+  "id": "quand-futur",
+  "titre": "Quand j'arriverai : when + présent",
+  "accroche": "Après when, as soon as, until… on parle du futur au présent : When I arrive, I'll call you.",
+  "regle": [
+   "Après <b>when, as soon as, before, after, until, once, while</b>, une action future se met au <b>présent</b>, jamais avec <i>will</i> : <i>When I arrive, I'll call you</i>.",
+   "Pour insister sur l'action terminée, <b>present perfect</b> : <i>As soon as I've finished, I'll help you</i> (= dès que j'aurai fini).",
+   "Le futur (<i>will</i>, impératif…) reste dans l'autre partie de la phrase : <i>I'll wait until you come back</i>.",
+   "Piège : le français met le futur après « quand », « dès que » (« quand j'arriverai »)."
+  ],
+  "exemples": [
+   {
+    "en": "I'll text you [[when]] I [[get]] home.",
+    "fr": "Je t'enverrai un texto quand je rentrerai."
+   },
+   {
+    "en": "[[As soon as]] the results [[come]] out, we'll know.",
+    "fr": "Dès que les résultats sortiront, nous saurons."
+   },
+   {
+    "en": "You can't go out [[until]] you [[have tidied]] your room.",
+    "fr": "Tu ne sortiras pas tant que tu n'auras pas rangé ta chambre."
+   }
+  ],
+  "piege": {
+   "faux": "When I will be eighteen, I will learn to drive.",
+   "vrai": "When I am eighteen, I will learn to drive.",
+   "pourquoi": "Après when à valeur future, l'anglais met le présent, là où le français met le futur."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "Call me as soon as you ___ at the airport.",
+    "o": [
+     "will arrive",
+     "arrived",
+     "arrive",
+     "would arrive"
+    ],
+    "r": 2,
+    "ex": "Après as soon as, une action future se met au présent, jamais avec will."
+   },
+   {
+    "t": "choix",
+    "q": "We'll start the meeting when everyone ___.",
+    "o": [
+     "will be here",
+     "is here",
+     "was here",
+     "be here"
+    ],
+    "r": 1,
+    "ex": "When à valeur future + présent : is here, même si le sens est futur."
+   },
+   {
+    "t": "choix",
+    "q": "I'll wait here until the rain ___.",
+    "o": [
+     "would stop",
+     "will stop",
+     "stop",
+     "stops"
+    ],
+    "r": 3,
+    "ex": "Après until, présent pour le futur, avec le -s de la 3e personne (the rain = it)."
+   },
+   {
+    "t": "faute",
+    "q": "Before you {will leave}, please switch off the lights.",
+    "c": "Before you leave, please switch off the lights.",
+    "ex": "Après before, une action future se met au présent : before you leave."
+   },
+   {
+    "t": "faute",
+    "q": "Once Sam {will have saved} enough money, he'll buy a car.",
+    "c": "Once Sam has saved enough money, he'll buy a car.",
+    "ex": "Après once, pas de will : present perfect pour l'action terminée (« quand il aura économisé »)."
+   },
+   {
+    "t": "forme",
+    "q": "I'll tell you everything when I ___ (see) you tomorrow.",
+    "r": [
+     "see"
+    ],
+    "ex": "When à valeur future → présent, même avec tomorrow."
+   },
+   {
+    "t": "forme",
+    "q": "After the film ___ (finish), we'll go for a pizza.",
+    "r": [
+     "finishes",
+     "has finished",
+     "is finished"
+    ],
+    "ex": "Après after, présent (finishes) ou present perfect (has finished), jamais will finish."
+   },
+   {
+    "t": "reecrire",
+    "q": "I will finish this chapter and then I will go to bed.",
+    "consigne": "Même sens, avec « as soon as » et le present perfect.",
+    "debut": "I will go to bed as soon as",
+    "r": [
+     "I will go to bed as soon as I have finished this chapter."
+    ],
+    "ex": "Après as soon as, pas de will : present perfect pour l'action terminée (« dès que j'aurai fini »)."
+   }
+  ]
+ },
+ {
+  "id": "futurs",
+  "titre": "will, be going to ou présent continu ?",
+  "accroche": "Décidé sur le moment → will. Déjà prévu → be going to. Rendez-vous fixé → présent continu. Horaire → présent simple.",
+  "regle": [
+   "<b>will</b> : décision prise sur le moment (<i>I'll get it!</i>), promesse ou offre (<i>I'll help you</i>), prédiction d'opinion (<i>I think it will rain</i>).",
+   "<b>be going to</b> : intention déjà décidée (<i>I'm going to study medicine</i>) ; prédiction fondée sur un indice visible (<i>Look at those clouds: it's going to rain</i>).",
+   "<b>Présent continu</b> : rendez-vous ou projet organisé, avec un moment précis (<i>I'm meeting Sam at six</i>).",
+   "<b>Présent simple</b> : horaires et programmes officiels (<i>The train leaves at 9.15</i>)."
+  ],
+  "exemples": [
+   {
+    "en": "Don't worry, I [[will help]] you with your essay.",
+    "fr": "Ne t'inquiète pas, je t'aiderai pour ta dissertation."
+   },
+   {
+    "en": "Watch out! You [[are going to fall]]!",
+    "fr": "Attention ! Tu vas tomber !"
+   },
+   {
+    "en": "We [[are flying]] to Dublin on Friday.",
+    "fr": "Nous prenons l'avion pour Dublin vendredi."
+   }
+  ],
+  "piege": {
+   "faux": "I go to visit my aunt tomorrow.",
+   "vrai": "I'm going to visit my aunt tomorrow.",
+   "pourquoi": "« Je vais + infinitif » se traduit par be going to (ou le présent continu), jamais par le présent simple de go."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "Why am I buying all this paint? I ___ redecorate my bedroom.",
+    "o": [
+     "go to",
+     "am going",
+     "am going to"
+    ],
+    "r": 2,
+    "ex": "Intention déjà décidée (la peinture est achetée) → be going to + base. « Je vais » ne se traduit pas par go to."
+   },
+   {
+    "t": "choix",
+    "q": "There's someone at the door. Don't move, I ___ get it.",
+    "o": [
+     "will",
+     "go to",
+     "am"
+    ],
+    "r": 0,
+    "ex": "Décision prise sur le moment, offre de service → will + base."
+   },
+   {
+    "t": "choix",
+    "q": "I can't come on Saturday: I ___ my aunt in Brighton. We booked the tickets last week.",
+    "o": [
+     "visit",
+     "visits",
+     "visiting",
+     "am visiting"
+    ],
+    "r": 3,
+    "ex": "Projet organisé (billets réservés) → présent continu, avec l'auxiliaire am."
+   },
+   {
+    "t": "faute",
+    "q": "Your bag looks heavy. Give it to me: I {carry} it for you.",
+    "c": "Your bag looks heavy. Give it to me: I'll carry it for you.",
+    "ex": "Une offre faite sur le moment se dit avec will, pas au présent simple."
+   },
+   {
+    "t": "faute",
+    "q": "Look at those black clouds: it {rains} soon.",
+    "c": "Look at those black clouds: it's going to rain soon.",
+    "ex": "Prédiction fondée sur un indice visible (les nuages) → be going to, pas le présent."
+   },
+   {
+    "t": "forme",
+    "q": "You look exhausted. Sit down and I ___ (make) you a cup of tea.",
+    "r": [
+     "will make"
+    ],
+    "ex": "Offre décidée sur le moment → will + base."
+   },
+   {
+    "t": "forme",
+    "q": "Be careful! You ___ (spill) your coffee!",
+    "r": [
+     "are going to spill",
+     "will spill"
+    ],
+    "ex": "Prédiction d'après ce qu'on voit → be going to (will est aussi possible), jamais le présent."
+   },
+   {
+    "t": "reecrire",
+    "q": "I have decided to take a gap year after my exams.",
+    "consigne": "Même sens, avec « be going to » (intention déjà décidée).",
+    "debut": "I",
+    "r": [
+     "I am going to take a gap year after my exams."
+    ],
+    "ex": "Une décision déjà prise s'exprime avec be going to + base verbale."
+   }
+  ]
+ },
+ {
+  "id": "modaux-obligation",
+  "titre": "must, have to, mustn't, don't have to, should",
+  "accroche": "mustn't = interdit ; don't have to = pas obligé ; should = conseil ; au passé, must devient had to.",
+  "regle": [
+   "<b>must</b> : obligation ressentie par celui qui parle, ou règle écrite (<i>I must call my mum</i>) ; <b>have to</b> : obligation qui vient de l'extérieur (<i>I have to wear a uniform</i>).",
+   "<b>mustn't</b> = interdiction (« il ne faut pas ») ≠ <b>don't have to</b> / <b>needn't</b> = pas nécessaire (« pas besoin »).",
+   "<b>should</b> / <b>ought to</b> + base : conseil (<i>You should rest. You ought to rest.</i>).",
+   "Au passé, <i>must</i> n'existe pas pour l'obligation : <b>had to</b> (<i>I had to leave early</i>)."
+  ],
+  "exemples": [
+   {
+    "en": "You [[mustn't]] use your phone during the exam.",
+    "fr": "Il est interdit d'utiliser ton téléphone pendant l'examen."
+   },
+   {
+    "en": "It's Saturday: I [[don't have to]] get up early.",
+    "fr": "C'est samedi : je n'ai pas besoin de me lever tôt."
+   },
+   {
+    "en": "We [[had to]] walk home because the buses were on strike.",
+    "fr": "Nous avons dû rentrer à pied parce que les bus étaient en grève."
+   }
+  ],
+  "piege": {
+   "faux": "You mustn't come if you're busy.",
+   "vrai": "You don't have to come if you're busy.",
+   "pourquoi": "Mustn't interdit ; pour dire « tu n'es pas obligé », c'est don't have to (ou needn't)."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "Tomorrow is a holiday, so we ___ go to school.",
+    "o": [
+     "mustn't",
+     "don't have to",
+     "haven't to",
+     "needn't to"
+    ],
+    "r": 1,
+    "ex": "Ce n'est pas nécessaire (pas interdit) → don't have to. Mustn't voudrait dire « il est interdit » ; needn't se construit sans to."
+   },
+   {
+    "t": "choix",
+    "q": "You ___ touch that wire: it's dangerous!",
+    "o": [
+     "mustn't",
+     "needn't",
+     "don't have to",
+     "haven't to"
+    ],
+    "r": 0,
+    "ex": "Interdiction → mustn't. Don't have to et needn't veulent seulement dire « pas besoin »."
+   },
+   {
+    "t": "choix",
+    "q": "Last year, my brother ___ wear a uniform at his school.",
+    "o": [
+     "must",
+     "has to",
+     "had to",
+     "musted"
+    ],
+    "r": 2,
+    "ex": "Must n'a pas de passé pour l'obligation → had to."
+   },
+   {
+    "t": "faute",
+    "q": "I {must} work late yesterday, so I missed the match.",
+    "c": "I had to work late yesterday, so I missed the match.",
+    "ex": "Obligation passée (yesterday) → had to ; must ne s'emploie pas au passé."
+   },
+   {
+    "t": "faute",
+    "q": "You look tired. You {should to} go to bed earlier.",
+    "c": "You look tired. You should go to bed earlier.",
+    "ex": "Should est un modal : il est suivi de la base verbale, sans to (contrairement à ought to)."
+   },
+   {
+    "t": "forme",
+    "q": "You ___ (not / have to) bring food: lunch is provided.",
+    "r": [
+     "don't have to"
+    ],
+    "ex": "Pas nécessaire (le repas est fourni) → don't have to, au présent avec l'auxiliaire do."
+   },
+   {
+    "t": "forme",
+    "q": "When she was a child, my grandmother ___ (have to) walk five kilometres to school.",
+    "r": [
+     "had to",
+     "used to have to"
+    ],
+    "ex": "Obligation dans le passé → had to (must n'a pas de passé)."
+   },
+   {
+    "t": "reecrire",
+    "q": "It isn't necessary for you to print the document before the meeting.",
+    "consigne": "Même sens, avec « needn't ».",
+    "debut": "You",
+    "r": [
+     "You needn't print the document before the meeting."
+    ],
+    "ex": "Needn't + base verbale (sans to) = ce n'est pas nécessaire, comme don't have to."
+   }
+  ]
+ },
+ {
+  "id": "pp-continu",
+  "titre": "Present perfect continu : I've been waiting",
+  "accroche": "have/has been + -ing : une activité qui dure jusqu'à maintenant, ou dont on voit encore la trace.",
+  "regle": [
+   "<b>have/has been + -ing</b> : activité commencée dans le passé qui dure jusqu'à maintenant, souvent avec <i>for, since, all day, How long…?</i>",
+   "Activité récente dont on voit la trace : <i>You're out of breath: have you been running?</i>",
+   "<b>Simple</b> = résultat ou quantité (<i>I've written three emails</i>) ; <b>continu</b> = l'activité et sa durée (<i>I've been writing emails all morning</i>).",
+   "Pas de continu avec les verbes d'état : <i>I've known her for years</i>, pas <i>I've been knowing</i>."
+  ],
+  "exemples": [
+   {
+    "en": "It [[has been raining]] since this morning.",
+    "fr": "Il pleut depuis ce matin."
+   },
+   {
+    "en": "Your eyes are red. [[Have]] you [[been crying]]?",
+    "fr": "Tu as les yeux rouges. Tu as pleuré ?"
+   },
+   {
+    "en": "Tom [[has been revising]] all afternoon, but he [[has]] only [[finished]] one chapter.",
+    "fr": "Tom a révisé tout l'après-midi, mais il n'a fini qu'un chapitre."
+   }
+  ],
+  "piege": {
+   "faux": "I've been reading three books this month.",
+   "vrai": "I've read three books this month.",
+   "pourquoi": "Une quantité accomplie (combien ?) demande le present perfect simple, pas le continu."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "We ___ for the bus for forty minutes, and it still hasn't come!",
+    "o": [
+     "are waiting",
+     "have been waiting",
+     "wait",
+     "waited"
+    ],
+    "r": 1,
+    "ex": "Attente commencée il y a quarante minutes et pas finie → have been + -ing, jamais le présent avec for."
+   },
+   {
+    "t": "choix",
+    "q": "So far, I ___ this novel three times, and I still love it.",
+    "o": [
+     "have been reading",
+     "read",
+     "am reading",
+     "have read"
+    ],
+    "r": 3,
+    "ex": "Un nombre de fois (three times) = une quantité accomplie → present perfect simple."
+   },
+   {
+    "t": "choix",
+    "q": "I ___ Sam since primary school.",
+    "o": [
+     "have been knowing",
+     "know",
+     "have known",
+     "am knowing"
+    ],
+    "r": 2,
+    "ex": "Know est un verbe d'état : pas de continu → present perfect simple avec since."
+   },
+   {
+    "t": "faute",
+    "q": "She {has been writing} four chapters of her novel so far.",
+    "c": "She has written four chapters of her novel so far.",
+    "ex": "Quatre chapitres = un résultat chiffré → present perfect simple, pas le continu."
+   },
+   {
+    "t": "faute",
+    "q": "How long {are you learning} English?",
+    "c": "How long have you been learning English?",
+    "ex": "How long + activité qui dure jusqu'à maintenant → have been + -ing, pas le présent continu."
+   },
+   {
+    "t": "forme",
+    "q": "You smell of smoke: ___ (you / smoke)?",
+    "r": [
+     "have you been smoking"
+    ],
+    "ex": "Trace visible d'une activité récente (l'odeur) → have + sujet + been + -ing."
+   },
+   {
+    "t": "forme",
+    "q": "So far this morning, I ___ (send) twelve emails.",
+    "r": [
+     "have sent"
+    ],
+    "ex": "Une quantité accomplie (twelve emails) → present perfect simple, pas le continu."
+   },
+   {
+    "t": "reecrire",
+    "q": "I started working on this project at nine o'clock, and I'm still working on it.",
+    "consigne": "Même sens, avec le present perfect continu et « since ».",
+    "debut": "I",
+    "r": [
+     "I have been working on this project since nine o'clock.",
+     "I have been working on this project since 9 o'clock.",
+     "I have been working on this project since nine."
+    ],
+    "ex": "Activité commencée à neuf heures et toujours en cours → have been + -ing ; since + point de départ."
+   }
+  ]
+ },
+ {
+  "id": "modaux-deduction",
+  "titre": "Déduire : must, can't, might",
+  "accroche": "Sûr que oui → must. Sûr que non → can't. Peut-être → may, might, could.",
+  "regle": [
+   "<b>must</b> + base : déduction presque certaine (« il doit être… ») — <i>She must be tired after that journey.</i>",
+   "<b>can't</b> + base : impossibilité logique (« ça ne peut pas être… ») — <i>That can't be Tom: he's in Spain.</i> Jamais <i>mustn't</i> pour une déduction.",
+   "<b>may / might / could</b> + base : simple possibilité (« il se peut que… ») — <i>She might be at the library.</i>",
+   "Pour une action en cours : <b>must / might / can't be + -ing</b> — <i>He must be sleeping.</i>"
+  ],
+  "exemples": [
+   {
+    "en": "You've been travelling all day: you [[must be]] exhausted.",
+    "fr": "Tu as voyagé toute la journée : tu dois être épuisé."
+   },
+   {
+    "en": "That [[can't be]] the right answer: it's negative.",
+    "fr": "Ça ne peut pas être la bonne réponse : elle est négative."
+   },
+   {
+    "en": "I'm not sure where Aisha is. She [[might be working]] late.",
+    "fr": "Je ne sais pas où est Aisha. Elle travaille peut-être tard."
+   }
+  ],
+  "piege": {
+   "faux": "He mustn't be at home: his car isn't there.",
+   "vrai": "He can't be at home: his car isn't there.",
+   "pourquoi": "Mustn't exprime l'interdiction ; la déduction négative (« ce n'est pas possible ») se dit can't."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "The lights are on, so somebody ___ be at home.",
+    "o": [
+     "must",
+     "can't",
+     "mustn't",
+     "has"
+    ],
+    "r": 0,
+    "ex": "Un indice clair (les lumières) → déduction presque certaine : must + base."
+   },
+   {
+    "t": "choix",
+    "q": "That ___ be Ben's bag: his is blue, and this one is red.",
+    "o": [
+     "must",
+     "mustn't",
+     "has to",
+     "can't"
+    ],
+    "r": 3,
+    "ex": "Impossibilité logique (les couleurs ne correspondent pas) → can't, jamais mustn't."
+   },
+   {
+    "t": "choix",
+    "q": "I don't know where my keys are. They ___ be in the car, or maybe in my coat.",
+    "o": [
+     "must",
+     "might",
+     "can't",
+     "mustn't"
+    ],
+    "r": 1,
+    "ex": "On hésite entre deux possibilités → might (simple possibilité), pas must (certitude)."
+   },
+   {
+    "t": "faute",
+    "q": "She {mustn't} be French: she doesn't understand a word of it.",
+    "c": "She can't be French: she doesn't understand a word of it.",
+    "ex": "Déduction négative → can't. Mustn't exprime une interdiction."
+   },
+   {
+    "t": "faute",
+    "q": "Listen! Someone {must play} the piano next door.",
+    "c": "Listen! Someone must be playing the piano next door.",
+    "ex": "Déduction sur une action en cours (Listen!) → must be + -ing."
+   },
+   {
+    "t": "forme",
+    "q": "The baby is very quiet: she must ___ (sleep).",
+    "r": [
+     "be sleeping"
+    ],
+    "ex": "Déduction sur ce qui se passe en ce moment → must be + -ing. Must sleep serait une obligation."
+   },
+   {
+    "t": "forme",
+    "q": "Tom ___ (must ou can't / be) hungry already: he had a huge breakfast an hour ago.",
+    "r": [
+     "can't be"
+    ],
+    "ex": "Il a beaucoup mangé il y a une heure : avoir faim semble impossible → can't be."
+   },
+   {
+    "t": "reecrire",
+    "q": "It's impossible that this is Sam's phone; his is much older.",
+    "consigne": "Même sens, avec « can't ».",
+    "debut": "This",
+    "r": [
+     "This can't be Sam's phone; his is much older."
+    ],
+    "ex": "Déduction négative presque certaine → can't + be."
+   }
+  ]
+ },
+ {
+  "id": "used-to",
+  "titre": "used to, would, be used to, get used to",
+  "accroche": "used to + base = « avant, je… » ; be used to + -ing = être habitué à ; get used to + -ing = s'habituer à.",
+  "regle": [
+   "<b>used to + base verbale</b> : habitude ou état du passé qui n'existe plus — <i>I used to play the piano. There used to be a cinema here.</i>",
+   "Négation et question : <i>didn't <b>use</b> to</i>, <i>Did you <b>use</b> to…?</i> (sans -d, car <i>did</i> porte le passé).",
+   "<b>would + base</b> : habitude passée, surtout dans un récit (<i>Every summer we would go to the beach</i>) ; jamais pour un état (pas <i>I would have long hair</i>).",
+   "<b>be used to + -ing</b> : être habitué à ; <b>get used to + -ing</b> : s'habituer à. Ici, <i>to</i> est une préposition."
+  ],
+  "exemples": [
+   {
+    "en": "My grandfather [[used to work]] in a coal mine.",
+    "fr": "Mon grand-père travaillait dans une mine de charbon."
+   },
+   {
+    "en": "On Sundays, my mum [[would make]] pancakes for everyone.",
+    "fr": "Le dimanche, ma mère faisait des crêpes pour tout le monde."
+   },
+   {
+    "en": "I [[am]] not [[used to driving]] on the left.",
+    "fr": "Je n'ai pas l'habitude de conduire à gauche."
+   }
+  ],
+  "piege": {
+   "faux": "I am used to get up at six.",
+   "vrai": "I am used to getting up at six.",
+   "pourquoi": "Dans be used to, to est une préposition : il est suivi d'un nom ou d'un verbe en -ing."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "When I was little, I ___ be afraid of the dark.",
+    "o": [
+     "used to",
+     "use to",
+     "was used to",
+     "would"
+    ],
+    "r": 0,
+    "ex": "État passé qui n'existe plus → used to + base. Would ne s'emploie pas pour un état."
+   },
+   {
+    "t": "choix",
+    "q": "Did you ___ live in the countryside?",
+    "o": [
+     "used to",
+     "using to",
+     "use to"
+    ],
+    "r": 2,
+    "ex": "En question, did porte le passé → use to, sans -d."
+   },
+   {
+    "t": "choix",
+    "q": "Aisha soon got used to ___ in a cold climate.",
+    "o": [
+     "live",
+     "living",
+     "lived"
+    ],
+    "r": 1,
+    "ex": "Get used to = s'habituer à ; to est une préposition → verbe en -ing."
+   },
+   {
+    "t": "faute",
+    "q": "I {use to} play the violin, but I gave up when I was twelve.",
+    "c": "I used to play the violin, but I gave up when I was twelve.",
+    "ex": "Habitude passée révolue, phrase affirmative → used to, avec -d."
+   },
+   {
+    "t": "faute",
+    "q": "There {would be} a bakery on this corner when I was a child.",
+    "c": "There used to be a bakery on this corner when I was a child.",
+    "ex": "Un état passé (il y avait) → used to. Would ne décrit que des actions répétées."
+   },
+   {
+    "t": "forme",
+    "q": "My dad ___ (not / like) vegetables, but now he loves them.",
+    "r": [
+     "didn't use to like",
+     "didn't like",
+     "never used to like",
+     "used not to like"
+    ],
+    "ex": "Situation passée qui a changé → didn't use to + base (didn't like est aussi juste)."
+   },
+   {
+    "t": "forme",
+    "q": "Ben works nights, so he ___ (be used to / sleep) during the day.",
+    "r": [
+     "is used to sleeping"
+    ],
+    "ex": "Être habitué à, au présent → is used to + -ing."
+   },
+   {
+    "t": "reecrire",
+    "q": "Living in a big city is still new and difficult for me.",
+    "consigne": "Même sens, avec « not used to » et un verbe en -ing.",
+    "debut": "I",
+    "r": [
+     "I am not used to living in a big city.",
+     "I am still not used to living in a big city.",
+     "I am not used to living in a big city yet.",
+     "I am not yet used to living in a big city."
+    ],
+    "ex": "Ne pas être habitué à → be not used to + -ing, car to est une préposition."
+   }
+  ]
+ },
+ {
+  "id": "capacite",
+  "titre": "can, could, be able to, manage to",
+  "accroche": "can et could pour savoir faire ; be able to pour les autres temps ; managed to pour une réussite ponctuelle au passé.",
+  "regle": [
+   "<b>can</b> (présent) / <b>could</b> (passé) : capacité générale — <i>She can swim. I could read when I was four.</i>",
+   "Aux autres temps et après un autre verbe, <b>be able to</b> : <i>I'll be able to help you tomorrow. I haven't been able to sleep. I'd like to be able to…</i>",
+   "Réussite ponctuelle au passé, malgré une difficulté : <b>was able to</b> ou <b>managed to</b>, pas <i>could</i> — <i>The fire spread fast, but everyone managed to get out.</i>",
+   "Au négatif, <b>couldn't</b> convient dans tous les cas : <i>I couldn't open the door.</i>"
+  ],
+  "exemples": [
+   {
+    "en": "My little brother [[can]] already [[count]] to a hundred.",
+    "fr": "Mon petit frère sait déjà compter jusqu'à cent."
+   },
+   {
+    "en": "One day, robots [[will be able to]] drive us everywhere.",
+    "fr": "Un jour, les robots pourront nous conduire partout."
+   },
+   {
+    "en": "The exam was hard, but I [[managed to]] finish on time.",
+    "fr": "L'examen était difficile, mais j'ai réussi à finir à temps."
+   }
+  ],
+  "piege": {
+   "faux": "I will can come tomorrow.",
+   "vrai": "I will be able to come tomorrow.",
+   "pourquoi": "Can n'a ni futur ni infinitif : on passe par be able to (ou on dit simplement I can come tomorrow)."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "I'm sorry, I ___ come to your party next Saturday.",
+    "o": [
+     "won't can",
+     "can't not",
+     "don't can",
+     "won't be able to"
+    ],
+    "r": 3,
+    "ex": "Can n'a pas de futur → won't be able to (ou simplement can't)."
+   },
+   {
+    "t": "choix",
+    "q": "I ___ ride a bike since I was five.",
+    "o": [
+     "can",
+     "could",
+     "have been able to",
+     "am able"
+    ],
+    "r": 2,
+    "ex": "Since demande le present perfect ; can n'a pas cette forme → have been able to."
+   },
+   {
+    "t": "choix",
+    "q": "The door was locked, but we ___ get in through the window.",
+    "o": [
+     "managed to",
+     "could",
+     "can",
+     "were able"
+    ],
+    "r": 0,
+    "ex": "Réussite ponctuelle au passé, malgré une difficulté → managed to (ou were able to), pas could."
+   },
+   {
+    "t": "faute",
+    "q": "After three hours of searching, the climbers {could} reach the summit.",
+    "c": "After three hours of searching, the climbers managed to reach the summit.",
+    "ex": "Une réussite précise, obtenue avec effort → managed to ou were able to, pas could."
+   },
+   {
+    "t": "faute",
+    "q": "I'd love {to can} speak Chinese fluently.",
+    "c": "I'd love to be able to speak Chinese fluently.",
+    "ex": "Can n'a pas d'infinitif : après I'd love, on emploie to be able to."
+   },
+   {
+    "t": "forme",
+    "q": "Sorry, I ___ (not / be able to) finish the report yet.",
+    "r": [
+     "haven't been able to"
+    ],
+    "ex": "Yet : période qui dure jusqu'à maintenant → present perfect de be able to."
+   },
+   {
+    "t": "forme",
+    "q": "When she was ten, my sister ___ (can) already play three instruments.",
+    "r": [
+     "could",
+     "was able to"
+    ],
+    "ex": "Capacité générale dans le passé → could (ou was able to)."
+   },
+   {
+    "t": "reecrire",
+    "q": "Despite the traffic, we succeeded in catching the last train.",
+    "consigne": "Même sens, avec « manage to ».",
+    "debut": "Despite the traffic, we",
+    "r": [
+     "Despite the traffic, we managed to catch the last train."
+    ],
+    "ex": "Réussir à, au passé → managed to + base verbale."
+   }
+  ]
+ },
+ {
+  "id": "past-perfect-cont",
+  "titre": "Past perfect continu : I had been waiting",
+  "accroche": "had been + -ing : une activité qui durait jusqu'à un moment du passé (« j'attendais depuis une heure »).",
+  "regle": [
+   "<b>had been + -ing</b> : activité qui durait jusqu'à un moment du passé — <i>When I arrived, she had been waiting for an hour.</i>",
+   "Avec <b>for</b> (durée) ou <b>since</b> (point de départ) : <i>He had been living in Paris since 2010 when he met her.</i>",
+   "Trace visible dans le passé : <i>The road was wet: it had been raining.</i>",
+   "<b>Past perfect simple</b> = résultat, quantité (<i>She had written ten pages</i>) ; <b>continu</b> = l'activité et sa durée (<i>She had been writing all night</i>)."
+  ],
+  "exemples": [
+   {
+    "en": "We [[had been walking]] for hours when we finally found the hotel.",
+    "fr": "Nous marchions depuis des heures quand nous avons enfin trouvé l'hôtel."
+   },
+   {
+    "en": "Her eyes were red because she [[had been crying]].",
+    "fr": "Elle avait les yeux rouges parce qu'elle avait pleuré."
+   },
+   {
+    "en": "By 2020, the company [[had been losing]] money for years.",
+    "fr": "En 2020, l'entreprise perdait de l'argent depuis des années."
+   }
+  ],
+  "piege": {
+   "faux": "When he called, I was waiting for two hours.",
+   "vrai": "When he called, I had been waiting for two hours.",
+   "pourquoi": "« J'attendais depuis deux heures » : durée jusqu'à un moment passé → had been + -ing, pas was + -ing."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "When the bus finally arrived, we ___ for forty minutes.",
+    "o": [
+     "were waiting",
+     "waited",
+     "have been waiting",
+     "had been waiting"
+    ],
+    "r": 3,
+    "ex": "Durée d'une attente jusqu'à un moment passé (l'arrivée du bus) → had been + -ing."
+   },
+   {
+    "t": "choix",
+    "q": "The ground was wet because it ___ all night.",
+    "o": [
+     "has been raining",
+     "had been raining",
+     "is raining",
+     "has rained"
+    ],
+    "r": 1,
+    "ex": "Trace visible dans le passé (le sol était mouillé) → had been + -ing."
+   },
+   {
+    "t": "choix",
+    "q": "By the end of the day, Sam ___ twenty pages of his dissertation.",
+    "o": [
+     "had written",
+     "had been writing",
+     "has written",
+     "was writing"
+    ],
+    "r": 0,
+    "ex": "Une quantité accomplie (twenty pages) avant un moment passé → past perfect simple."
+   },
+   {
+    "t": "faute",
+    "q": "Tom was exhausted because he {has been working} since dawn.",
+    "c": "Tom was exhausted because he had been working since dawn.",
+    "ex": "Le repère est passé (was exhausted) → had been + -ing, pas has been."
+   },
+   {
+    "t": "faute",
+    "q": "She {had been reading} the whole book by midnight.",
+    "c": "She had read the whole book by midnight.",
+    "ex": "Le livre entier, lu avant minuit = un résultat accompli → past perfect simple."
+   },
+   {
+    "t": "forme",
+    "q": "They ___ (live) in Spain for ten years when they decided to move back to England.",
+    "r": [
+     "had been living",
+     "had lived"
+    ],
+    "ex": "Durée jusqu'à un moment passé (la décision) → had been living (ou had lived)."
+   },
+   {
+    "t": "forme",
+    "q": "By the time she retired, she ___ (teach) over three thousand pupils.",
+    "r": [
+     "had taught"
+    ],
+    "ex": "Un nombre accompli avant un moment passé → past perfect simple, pas le continu."
+   },
+   {
+    "t": "reecrire",
+    "q": "Priya started working at the hospital in 2015. She was still working there when she got married in 2022.",
+    "consigne": "En une phrase, avec le past perfect continu et « for ».",
+    "debut": "When Priya got married in 2022, she",
+    "r": [
+     "When Priya got married in 2022, she had been working at the hospital for seven years.",
+     "When Priya got married in 2022, she had been working at the hospital for 7 years."
+    ],
+    "ex": "Activité qui durait depuis 2015 jusqu'au mariage (repère passé) → had been + -ing, for + durée."
+   }
+  ]
+ },
+ {
+  "id": "futur-continu-parfait",
+  "titre": "Future continuous et future perfect",
+  "accroche": "will be + -ing : en cours à un moment futur. will have + participe : déjà fini à un moment futur.",
+  "regle": [
+   "<b>will be + -ing</b> (future continuous) : action en cours à un moment précis du futur — <i>This time tomorrow, I'll be flying to Rome.</i>",
+   "<b>will have + participe passé</b> (future perfect) : action terminée avant un moment futur — <i>By 2030, I'll have finished my studies.</i>",
+   "<b>by</b> + date = d'ici, au plus tard ; <b>by the time</b> + présent (jamais <i>will</i>) : <i>By the time you arrive, we'll have eaten.</i>"
+  ],
+  "exemples": [
+   {
+    "en": "At eight tonight, I [[will be watching]] the final.",
+    "fr": "Ce soir à huit heures, je serai en train de regarder la finale."
+   },
+   {
+    "en": "By the end of the year, they [[will have built]] the new bridge.",
+    "fr": "D'ici la fin de l'année, ils auront construit le nouveau pont."
+   },
+   {
+    "en": "Don't call at nine: we [[will be having]] dinner.",
+    "fr": "N'appelle pas à neuf heures : nous serons en train de dîner."
+   }
+  ],
+  "piege": {
+   "faux": "By the time you will arrive, I will have left.",
+   "vrai": "By the time you arrive, I will have left.",
+   "pourquoi": "Après by the time (comme après when), l'action future se met au présent ; will reste dans l'autre partie."
+  },
+  "exos": [
+   {
+    "t": "choix",
+    "q": "Don't phone me at 10 tomorrow: I ___ my driving test.",
+    "o": [
+     "will taking",
+     "take",
+     "will be taking",
+     "will have taken"
+    ],
+    "r": 2,
+    "ex": "Action en cours à un moment précis du futur (à 10 h demain) → will be + -ing."
+   },
+   {
+    "t": "choix",
+    "q": "By 2040, scientists ___ a cure for this disease, I hope.",
+    "o": [
+     "have found",
+     "will have found",
+     "will be finding",
+     "found"
+    ],
+    "r": 1,
+    "ex": "By 2040 : action terminée avant un moment futur → will have + participe passé."
+   },
+   {
+    "t": "choix",
+    "q": "By the time we ___ at the stadium, the match will have started.",
+    "o": [
+     "will arrive",
+     "arrived",
+     "will have arrived",
+     "arrive"
+    ],
+    "r": 3,
+    "ex": "Après by the time, une action future se met au présent, sans will."
+   },
+   {
+    "t": "faute",
+    "q": "By the end of this week, I {will be reading} the whole novel.",
+    "c": "By the end of this week, I will have read the whole novel.",
+    "ex": "Le roman entier, fini avant la fin de la semaine → will have + participe passé."
+   },
+   {
+    "t": "faute",
+    "q": "This time next week, we {will lie} on a beach in Greece.",
+    "c": "This time next week, we will be lying on a beach in Greece.",
+    "ex": "This time next week : action en cours à ce moment-là → will be + -ing."
+   },
+   {
+    "t": "forme",
+    "q": "Hurry up! By the time we get there, the film ___ (start).",
+    "r": [
+     "will have started"
+    ],
+    "ex": "Le film aura commencé avant notre arrivée → will have + participe passé."
+   },
+   {
+    "t": "forme",
+    "q": "At midnight tonight, most people in the town ___ (sleep).",
+    "r": [
+     "will be sleeping"
+    ],
+    "ex": "En cours à un moment précis du futur (minuit) → will be + -ing."
+   },
+   {
+    "t": "reecrire",
+    "q": "I'll finish my thesis before the end of May.",
+    "consigne": "Même sens, avec « By the end of May » et le future perfect.",
+    "debut": "By the end of May",
+    "r": [
+     "By the end of May, I will have finished my thesis."
+    ],
+    "ex": "Action terminée avant un moment futur → will have + participe passé, avec by + date."
+   }
+  ]
+ }
+]
