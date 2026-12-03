@@ -176,7 +176,7 @@ SCENES = [
     dict(id="cmacgm", chap="V.1 · CMA CGM and the flag", fond="aube", humeur="lumiere",
          retenir="CMA CGM, 3rd container shipping company in the world, headquarters in Marseille: French by its headquarters more than by its ships. Example: the CMA CGM Notre Dame, built in China; many ships sail under other flags.",
          beats=[
-        "{cma}Idea three. France has a world-class shipping company: CMA CGM. {cma.1}Jacques Saadé created it in 1978. "
+        "{cma}Idea three. France has a shipping company of world rank: CMA CGM. {cma.1}Jacques Saadé created it in 1978. "
         "Today it is the third container shipping company in the world, and its headquarters is in Marseille.",
         "{-cma}{ph2}Here is the example. In Marseille, the CMA CGM tower dominates the port.",
         "{-ph2}{pav}But look at the ships. The CMA CGM Notre Dame, one of the biggest container ships in the world, was built in China. "
@@ -503,7 +503,7 @@ SCENES = [
          beats=[
         "{vq}Idea four, the verdict. Is France a great maritime power?",
         "{-vq}{bal}{bal.g}Yes: through its EEZ, the second in the world, its presence on every ocean, its navy, "
-        "with a nuclear carrier and submarines, and its world-class companies and shipyards. "
+        "with a nuclear carrier and submarines, and its companies and shipyards of world rank. "
         "{bal.d}But: its ports are middle-ranking, its shipbuilding has declined, its equipment is costly to renew, "
         "and its maritime space is mostly made of distant territories.",
         "{-bal}{dec}So France stands {!between power and fear of decline}\"between power and fear of decline\".",
