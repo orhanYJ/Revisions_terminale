@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Révisions Terminale — Toutes les matières</title>
-<meta name="description" content="Sites de révision gratuits pour la Terminale : spécialités, philosophie, section internationale BFI, langues. Cours, animations, QCM, sujets corrigés. Une matière, un clic.">
+<meta name="description" content="Sites de révision gratuits pour la Terminale : spécialités, philosophie, section internationale BFI, langues. Cours, animations, QCM, sujets corrigés.">
 <meta name="apple-mobile-web-app-title" content="Révisions">
 <meta name="theme-color" content="#0A0B0E">
 <link rel="manifest" href="manifest.json">
@@ -98,7 +98,6 @@ html.leger #fond{transition-duration:.8s}
 .bas{position:absolute;left:18%;right:18%;bottom:12.5%;text-align:center}
 .mat{display:block;font-size:3.3cqw;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:1.6cqw}
 .nom{font-size:11.5cqw;line-height:.98;font-weight:700;letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
-.desc{font-size:3.4cqw;line-height:1.35;margin-top:2.4cqw;opacity:.82;text-wrap:balance}
 .sous{display:flex;flex-wrap:wrap;justify-content:center;gap:1.6cqw;margin-top:2.6cqw}
 .sous a{font-size:3.3cqw;color:var(--ink);text-decoration:none;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);border-radius:99px;padding:.8cqw 2.8cqw;transition:background .3s}
 .sous a:hover,.sous a:focus-visible{background:color-mix(in srgb,var(--ink) 16%,transparent);outline:none}
@@ -176,7 +175,6 @@ html.leger #fond{transition-duration:.8s}
 .f-hggsp .nom{font-family:"H PlexCond","Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
 .f-hggsp .mat,.f-hggsp .points li{font-family:"H JBMono",ui-monospace,monospace}
 .f-hlp .nom{font-family:"H Titrage","H Garamond",Georgia,serif;font-weight:400}
-.f-hlp .desc{font-family:"H Garamond",Georgia,serif;font-size:1.08em}
 .f-nsi .nom,.f-nsi .mat,.f-nsi .points li{font-family:"H JBMono",ui-monospace,Menlo,monospace}
 .f-nsi .nom{font-weight:600;font-size:clamp(1.8rem,7.6vw,3.2rem)}
 .f-nsi .nom::after{content:"_";color:var(--acc);animation:cli 1s steps(1) infinite}
@@ -271,6 +269,7 @@ html.leger #fond{transition-duration:.8s}
 .astuce{margin-top:30px;padding:15px 17px;border:1px dashed #2E333C;border-radius:14px;color:#A9ADB5;font-size:14px}
 .astuce b{color:#ECEAE4}
 footer{margin-top:22px;color:#6F747D;font-size:13px}
+footer a{color:inherit}
 
 
 /* ================= économie de calcul =================
@@ -316,7 +315,7 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
 
 <main class="vitrine">
   <header class="barre">
-    <a class="marque" href="./"><img src="icon-192.png" alt=""><span>Révisions Terminale<small>Une matière à la fois</small></span></a>
+    <a class="marque" href="./"><img src="icon-192.png" alt=""><span>Révisions Terminale</span></a>
     <a class="liste" href="#direct">Toutes les matières ↓</a>
   </header>
   <section class="scene" id="scene" aria-roledescription="carrousel" aria-label="Les matières">
@@ -331,9 +330,8 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
 
 <section class="direct" id="direct">
   <h2>Accès direct</h2>
-  <p>Toutes les matières, en un clic.</p>
   <div class="groupe"><h3>Toutes les matières</h3><div class="puces">
-    <a href="par-coeur/" style="--p:#FF6FA3"><img src="par-coeur/icon-192.png" alt="">Par cœur <small>La dose du jour : physique-chimie, histoire-géo, SVT, philo, ACL</small></a>
+    <a href="par-coeur/" style="--p:#FF6FA3"><img src="par-coeur/icon-192.png" alt="">Par cœur <small>Cartes de révision</small></a>
   </div></div>
   <div class="groupe"><h3>Spécialités</h3><div class="puces">
     <a href="svt/" style="--p:#B7D94C"><img src="svt/icon-192.png" alt="">Le Vif du sujet <small>SVT</small></a>
@@ -364,8 +362,8 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
   <div class="groupe"><h3>Après le bac</h3><div class="puces">
     <a href="medecine/" style="--p:#4FD1C5"><img src="medecine/icon-192.png" alt="">Pouls <small>Première année de santé</small></a>
   </div></div>
-  <p class="astuce"><b>Sur le téléphone :</b> ouvre une matière, puis « Ajouter à l'écran d'accueil » dans le menu du navigateur. Elle s'ouvre alors comme une application ; la plupart des matières restent consultables sans connexion après une première visite.</p>
-  <footer>Révisions Terminale · sites gratuits et sans publicité (compte facultatif, pour retrouver sa progression sur tous ses appareils), construits sur le programme officiel de Terminale.</footer>
+  <p class="astuce"><b>Sur le téléphone :</b> menu du navigateur, « Ajouter à l'écran d'accueil ».</p>
+  <footer>Révisions Terminale · gratuit, sans publicité · <a href="confidentialite.html">Confidentialité</a></footer>
 </section>
 
 <script>
@@ -700,22 +698,22 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
 
   /* ---------- les matières ---------- */
   var APPS=[
-    {id:'par-coeur',f:'pq',mat:'Toutes les matières',nom:'Par cœur',desc:'Une dose par jour, toutes les matières réunies',m:'paquet',c1:'#25101F',c2:'#4E1B45',ink:'#FCEFF5',acc:'#FF6FA3',glow:'#FF6FA3',fond:'#4E1B45',forme:[8,2.4,.11]},
-    {id:'svt',f:'svt',mat:'SVT',nom:'Le Vif <em>du sujet</em>',txt:'Le Vif du sujet',desc:'Génétique et évolution, unité par unité',m:'feuilles',c1:'#0F2218',c2:'#2F5E3A',ink:'#F7F4EC',acc:'#B7D94C',glow:'#B7D94C',fond:'#1E4A2C',forme:[9,2,.12]},
-    {id:'pc',f:'pc',mat:'Physique-Chimie',nom:'Liaisons',desc:'Comprendre chaque formule, pas la réciter',m:'molecule',c1:'#141317',c2:'#3A2618',ink:'#F4EFE9',acc:'#F26B1D',glow:'#FF7A2E',fond:'#4A2410',forme:[7,2.3,.08]},
-    {id:'maths',f:'maths',mat:'Mathématiques',nom:'CQFD',desc:'Tout le programme, démontré et entraîné',m:'carnet',c1:'#FBF8EF',c2:'#E2DBC4',ink:'#1F3A93',acc:'#D7263D',glow:'#6E92FF',fond:'#1A2A6B',forme:[8,3.3,.05]},
-    {id:'ses',f:'ses',mat:'SES',nom:'Faits &amp; Courbes',desc:'Les mécanismes, et les chiffres qui les prouvent',m:'courbes',c1:'#0B5563',c2:'#062F37',ink:'#FFFFFF',acc:'#FF8A5B',glow:'#FF8A5B',fond:'#0B4D58',forme:[8,2.6,.1]},
-    {id:'hggsp',f:'hggsp',mat:'HGGSP',nom:'Ligne rouge',desc:'Le dossier complet, déclassifié',m:'radar',c1:'#18181A',c2:'#33261F',ink:'#EFE9DF',acc:'#FF2A1A',glow:'#FF3B2E',fond:'#4A0E0A',forme:[6,2.9,.1]},
-    {id:'hlp',f:'hlp',mat:'HLP',nom:'Ex libris',desc:'Les grands textes, lus de près',m:'lettrine',c1:'#F3E9D2',c2:'#DCC69A',ink:'#2B1D12',acc:'#9E2B1E',glow:'#E2B45C',fond:'#4A3517',forme:[8,2.4,.07]},
-    {id:'nsi',f:'nsi',mat:'NSI',nom:'import bac',desc:'Du code Python qui tourne vraiment',m:'terminal',c1:'#060E11',c2:'#0D2A22',ink:'#D8F5E3',acc:'#39FF88',glow:'#39FF88',fond:'#08382A',forme:[7,3.7,.06]},
-    {id:'philo',f:'philo',mat:'Philosophie',nom:'L’Index raisonné',desc:'Penser une copie plutôt que réciter',m:'losange',c1:'#121A2B',c2:'#2A3452',ink:'#F2EBDD',acc:'#D4A24C',glow:'#D4A24C',fond:'#2A3452',forme:[9,2,.09]},
-    {id:'dnl',f:'dnl',mat:'DNL Histoire-Géo',nom:'Revision Atlas',desc:'History &amp; Geography, in English',m:'globe',c1:'#0E1830',c2:'#1F3B73',ink:'#F3EBD8',acc:'#D9B25F',glow:'#E9C46A',fond:'#1F3B73',forme:[10,2.1,.06]},
-    {id:'acl-ecrit',f:'acle',mat:'ACL écrit · BFI',nom:'British Literature',desc:'Commentary, essay, and the works',m:'livre',c1:'#111A30',c2:'#3A2440',ink:'#F5EFE2',acc:'#C9A54E',glow:'#E3C79A',fond:'#3A2440',forme:[8,2.5,.1],sous:[['Dancing at Lughnasa','acl-lughnasa/'],['Brick Lane','acl-bricklane/']]},
-    {id:'acl-oral',f:'aclo',mat:'ACL oral · BFI',nom:'Dystopian Writing',desc:'Dystopia, read and linked for the oral',m:'ondes',c1:'#100E0C',c2:'#3A1E0E',ink:'#F6E9DC',acc:'#FF8A3D',glow:'#FF8A3D',fond:'#4A2410',forme:[7,2,.14],sous:[['1984','acl-oral-1984/'],['Parable of the Sower','acl-oral-butler/']]},
-    {id:'redpen',f:'redpen',mat:'Anglais B1 → C1',nom:'The Red Pen',desc:'English grammar, corrected in red',m:'stylo',c1:'#0D1525',c2:'#1E2D4A',ink:'#EDE6D6',acc:'#E2483D',glow:'#FF5A4E',fond:'#1E2D4A',forme:[8,2.7,.1]},
-    {id:'vocab',f:'vocab',mat:'Vocabulaire anglais',nom:'Wordsmith',desc:'Five words a day, for good',m:'stylo',c1:'#22142f',c2:'#3b2257',ink:'#F7F0E6',acc:'#E3A03A',glow:'#F0B453',fond:'#3b2257',forme:[7,2.3,.12]},
-    {id:'italien',f:'it',mat:'Italien LVB',nom:'La Grammatica',desc:'La grammaire de A2 à B2, en français',m:'ruban',c1:'#F7F2E5',c2:'#D3E4D2',ink:'#1E3A2B',acc:'#1F7A4D',glow:'#6FD39A',fond:'#12452E',forme:[9,2.2,.1]},
-    {id:'medecine',f:'pouls',mat:'Santé · après le bac',nom:'Pouls',desc:'Prendre de l’avance sur la première année de santé',m:'pouls',c1:'#F2F5F8',c2:'#D7E6F2',ink:'#0B2A3C',acc:'#0067B1',glow:'#5AB0F0',fond:'#0B3558',forme:[9,2.1,.1]}
+    {id:'par-coeur',f:'pq',mat:'Toutes les matières',nom:'Par cœur',m:'paquet',c1:'#25101F',c2:'#4E1B45',ink:'#FCEFF5',acc:'#FF6FA3',glow:'#FF6FA3',fond:'#4E1B45',forme:[8,2.4,.11]},
+    {id:'svt',f:'svt',mat:'SVT',nom:'Le Vif <em>du sujet</em>',txt:'Le Vif du sujet',m:'feuilles',c1:'#0F2218',c2:'#2F5E3A',ink:'#F7F4EC',acc:'#B7D94C',glow:'#B7D94C',fond:'#1E4A2C',forme:[9,2,.12]},
+    {id:'pc',f:'pc',mat:'Physique-Chimie',nom:'Liaisons',m:'molecule',c1:'#141317',c2:'#3A2618',ink:'#F4EFE9',acc:'#F26B1D',glow:'#FF7A2E',fond:'#4A2410',forme:[7,2.3,.08]},
+    {id:'maths',f:'maths',mat:'Mathématiques',nom:'CQFD',m:'carnet',c1:'#FBF8EF',c2:'#E2DBC4',ink:'#1F3A93',acc:'#D7263D',glow:'#6E92FF',fond:'#1A2A6B',forme:[8,3.3,.05]},
+    {id:'ses',f:'ses',mat:'SES',nom:'Faits &amp; Courbes',m:'courbes',c1:'#0B5563',c2:'#062F37',ink:'#FFFFFF',acc:'#FF8A5B',glow:'#FF8A5B',fond:'#0B4D58',forme:[8,2.6,.1]},
+    {id:'hggsp',f:'hggsp',mat:'HGGSP',nom:'Ligne rouge',m:'radar',c1:'#18181A',c2:'#33261F',ink:'#EFE9DF',acc:'#FF2A1A',glow:'#FF3B2E',fond:'#4A0E0A',forme:[6,2.9,.1]},
+    {id:'hlp',f:'hlp',mat:'HLP',nom:'Ex libris',m:'lettrine',c1:'#F3E9D2',c2:'#DCC69A',ink:'#2B1D12',acc:'#9E2B1E',glow:'#E2B45C',fond:'#4A3517',forme:[8,2.4,.07]},
+    {id:'nsi',f:'nsi',mat:'NSI',nom:'import bac',m:'terminal',c1:'#060E11',c2:'#0D2A22',ink:'#D8F5E3',acc:'#39FF88',glow:'#39FF88',fond:'#08382A',forme:[7,3.7,.06]},
+    {id:'philo',f:'philo',mat:'Philosophie',nom:'L’Index raisonné',m:'losange',c1:'#121A2B',c2:'#2A3452',ink:'#F2EBDD',acc:'#D4A24C',glow:'#D4A24C',fond:'#2A3452',forme:[9,2,.09]},
+    {id:'dnl',f:'dnl',mat:'DNL Histoire-Géo',nom:'Revision Atlas',m:'globe',c1:'#0E1830',c2:'#1F3B73',ink:'#F3EBD8',acc:'#D9B25F',glow:'#E9C46A',fond:'#1F3B73',forme:[10,2.1,.06]},
+    {id:'acl-ecrit',f:'acle',mat:'ACL écrit · BFI',nom:'British Literature',m:'livre',c1:'#111A30',c2:'#3A2440',ink:'#F5EFE2',acc:'#C9A54E',glow:'#E3C79A',fond:'#3A2440',forme:[8,2.5,.1],sous:[['Dancing at Lughnasa','acl-lughnasa/'],['Brick Lane','acl-bricklane/']]},
+    {id:'acl-oral',f:'aclo',mat:'ACL oral · BFI',nom:'Dystopian Writing',m:'ondes',c1:'#100E0C',c2:'#3A1E0E',ink:'#F6E9DC',acc:'#FF8A3D',glow:'#FF8A3D',fond:'#4A2410',forme:[7,2,.14],sous:[['1984','acl-oral-1984/'],['Parable of the Sower','acl-oral-butler/']]},
+    {id:'redpen',f:'redpen',mat:'Anglais B1 → C1',nom:'The Red Pen',m:'stylo',c1:'#0D1525',c2:'#1E2D4A',ink:'#EDE6D6',acc:'#E2483D',glow:'#FF5A4E',fond:'#1E2D4A',forme:[8,2.7,.1]},
+    {id:'vocab',f:'vocab',mat:'Vocabulaire anglais',nom:'Wordsmith',m:'stylo',c1:'#22142f',c2:'#3b2257',ink:'#F7F0E6',acc:'#E3A03A',glow:'#F0B453',fond:'#3b2257',forme:[7,2.3,.12]},
+    {id:'italien',f:'it',mat:'Italien LVB',nom:'La Grammatica',m:'ruban',c1:'#F7F2E5',c2:'#D3E4D2',ink:'#1E3A2B',acc:'#1F7A4D',glow:'#6FD39A',fond:'#12452E',forme:[9,2.2,.1]},
+    {id:'medecine',f:'pouls',mat:'Santé · après le bac',nom:'Pouls',m:'pouls',c1:'#F2F5F8',c2:'#D7E6F2',ink:'#0B2A3C',acc:'#0067B1',glow:'#5AB0F0',fond:'#0B3558',forme:[9,2.1,.1]}
   ];
   var N=APPS.length;
   var reduit=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -797,7 +795,7 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
     el.innerHTML='<div class="tilt"><div class="flot" style="--fl:-'+(k*1.3).toFixed(1)+'s">'+fo.svg+'<div class="dds">'+dessins(a,fo.r)+'</div>'+
       '<div class="contenu"><span class="ico-w"><img class="ico" src="'+href+'icon-192.png" alt="" draggable="false"></span>'+
       '<div class="motif" aria-hidden="true">'+MOTIFS[a.m](a)+'</div>'+
-      '<div class="bas"><span class="mat">'+a.mat+'</span><h2 class="nom">'+a.nom+'</h2><p class="desc">'+a.desc+'</p>'+sous+'</div></div>'+
+      '<div class="bas"><span class="mat">'+a.mat+'</span><h2 class="nom">'+a.nom+'</h2>'+sous+'</div></div>'+
       fo.voile+'<a class="ouvrir dim" href="'+href+'">Ouvrir<span class="sr"> '+texte(a)+'</span> <b aria-hidden="true">›</b></a></div></div>';
     el.addEventListener('click',function(e){
       if(ignorer)return;
