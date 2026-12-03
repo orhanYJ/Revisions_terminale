@@ -2,5 +2,6 @@
    Une ligne par entrée. L'onglet « ▶ Vidéo » et le bandeau du cours n'apparaissent que si dispo est vrai :
    passer dispo à true (et donner min, la durée en minutes) une fois la vidéo publiée, puis relancer build.py. */
 HLP.VIDEOS = {
-  e1: { code: "hlp-e1", dispo: true, min: 29 }
+  e1: { code: "hlp-e1", dispo: true, min: 29 },
+  e2: { code: "hlp-e2", dispo: true, min: 29 }
 };

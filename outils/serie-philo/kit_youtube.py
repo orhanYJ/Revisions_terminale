@@ -185,6 +185,22 @@ META = {
         tags=["HLP", "HLP terminale", "spécialité HLP", "bac HLP", "humanités littérature philosophie",
               "éducation transmission émancipation", "Montaigne", "Rousseau", "Émile", "Kant", "Condorcet",
               "Jules Ferry", "Vallès", "roman d'apprentissage", "Flaubert", "Arendt", "interprétation", "essai HLP"]),
+    "hlp-e2": dict(
+        titre_yt="Les expressions de la sensibilité · Cours complet + sujets corrigés | HLP Terminale",
+        sous="Rousseau · Baudelaire · Proust", img="e2-voyageur.jpg", gros="Sentir",
+        accroche="De la pitié de Rousseau à la madeleine de Proust, comment la littérature a-t-elle appris à dire ce "
+                 "qu'on ressent ? Toute la deuxième entrée du programme de HLP, avec deux sujets corrigés pas à pas.",
+        pill2="+ 2 sujets corrigés",
+        exos_txt="deux sujets type bac corrigés : une interprétation littéraire sur la Cinquième Promenade des "
+                 "Rêveries de Rousseau, puis un essai philosophique",
+        exos=["Interprétation littéraire : un extrait de la Cinquième Promenade des Rêveries du promeneur solitaire "
+              "de Rousseau (brouillon, introduction, trois parties, conclusion) (sujet d'entraînement)",
+              "Essai philosophique : « Peut-on être heureux sans penser ? » — Rousseau, Pascal, Épicure, Kant, "
+              "Bergson (sujet d'entraînement)"],
+        tags=["HLP", "HLP terminale", "humanités littérature philosophie", "bac HLP", "expressions de la sensibilité",
+              "Rousseau", "Rêveries du promeneur solitaire", "Baudelaire", "Correspondances", "romantisme",
+              "mal du siècle", "Proust madeleine", "Lamartine Le Lac", "Bergson", "interprétation littéraire",
+              "essai philosophique", "révisions bac 2027"]),
     "nsi-ch1": dict(
         titre_yt="Programmation orientée objet · Cours complet + exercices corrigés | NSI Terminale",
         sous="classe · objet · self · méthodes", img="nsi-ch1-memoire.jpg", gros="Les objets",
