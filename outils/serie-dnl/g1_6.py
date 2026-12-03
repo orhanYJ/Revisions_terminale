@@ -21,7 +21,7 @@ NUM = 6
 TITRE = "France, a great maritime power"
 SUIVANT = "Episode 7 · Geography at the exam"
 RYTHME = "vivant"
-PRONONCIATION = {"Réunion": "Ray-oo-nyon", "Mayotte": "My-ot", "Kerguelen": "Ker-geh-len", "Crozet": "Cro-zay",
+PRONONCIATION = {"Réunion": "Ray-oo-nyon", "Guadeloupe": "Gwad-loop", "Mayotte": "My-ot", "Kerguelen": "Ker-geh-len", "Crozet": "Cro-zay",
                  "Saint-Pierre-and-Miquelon": "San Pyair and Meek-lon", "Wallis-and-Futuna": "Wallis and Foo-too-na",
                  "Clipperton": "Clipper-ton", "Martinique": "Mar-ti-neek", "Djibouti": "Ji-boo-tee", "Abu Dhabi": "Abu Dah-bee",
                  "Toulon": "Too-lon", "Cherbourg": "Sher-boorg", "Lorient": "Lor-yon", "Boulogne-sur-Mer": "Boo-lon-sur-Mair",
@@ -107,7 +107,8 @@ SCENES = [
          retenir="France is present on every ocean, through its overseas territories and its power projection. Example: Réunion and Mayotte, in the Indian Ocean, thousands of kilometres from Paris. Also: bases abroad in Djibouti and Abu Dhabi.",
          beats=[
         "{def1}Idea one. What makes a maritime power? First, presence on every ocean. "
-        "{def1.1}France has it in two ways: through its overseas territories, and through power projection.",
+        "{def1.1}France has it in two ways: through its overseas territories, and through power projection: "
+        "naval bases abroad, and an aircraft carrier able to sail anywhere.",
         "{-def1}{m1}Let's travel. In the Atlantic: Saint-Pierre-and-Miquelon. "
         "{m1.1}Further south, the Antilles: Guadeloupe and Martinique. And French Guiana.",
         "{-m1}{m2}In the Pacific: French Polynesia, in the South Pacific. And Clipperton.",
@@ -117,8 +118,7 @@ SCENES = [
         "These French territories place France on an ocean thousands of kilometres from Paris.",
         "{-m4}{lien1}This shows that its overseas territories make France {!present on every ocean}present on every ocean.",
         ("P", 0.5),
-        "{-lien1}{m5}And power projection? Look at these two points: Djibouti and Abu Dhabi. "
-        "There, France has naval bases abroad. Add an aircraft carrier able to sail anywhere, and you have a power that reaches far from home.",
+        "{-lien1}{m5}Also: look at these two points, Djibouti and Abu Dhabi, where France has naval bases abroad.",
         "{-m5}",
     ], vis={
         "def1": dict(type="def", cles=["every ocean", "overseas", "projection"], terme="Idea 1 · presence on every ocean",
@@ -140,7 +140,7 @@ SCENES = [
          beats=[
         "{nav}Idea two. France has a navy of the first rank. {nav.1}It is the only power, with the United States, "
         "to have a nuclear-powered aircraft carrier. {nav.2}It has four ballistic missile submarines, which carry nuclear deterrence. "
-        "Only the United States, Russia, the United Kingdom, China and India have them too. "
+        "Like the United States, Russia, the United Kingdom, China and India. "
         "{nav.3}And it has five attack submarines. The nuclear attack submarine Suffren is the first of a new generation.",
         "{-nav}{vocab}Two words for your essays. {vocab.1}An SSBN is a ballistic missile submarine: it carries nuclear deterrence. "
         "{vocab.2}And nuclear deterrence means preventing an attack by the threat of nuclear retaliation.",
@@ -150,7 +150,7 @@ SCENES = [
         "{ph1.1}It was used in Libya in 2011: its aircraft struck land targets from the sea.",
         "{-ph1}{lien2}This shows that France belongs to {!the small club}the small club of navies able to project power far from home.",
         ("P", 0.5),
-        "{-lien2}{suf}And the submarines? They come from Cherbourg, a shipyard specialised in military vessels. "
+        "{-lien2}{suf}Also: Cherbourg, a shipyard specialised in military vessels. "
         "{suf.1}It built the Suffren, inaugurated in July 2019 and tested at sea from April 2020.",
         "{-suf}",
     ], vis={
@@ -210,7 +210,7 @@ SCENES = [
         "{chx.2}But it survives in niches of excellence: very large cruise ships, and military vessels.",
         "{-chx}{ph3}The example: Saint-Nazaire. Here are the Chantiers de l'Atlantique, "
         "one of the world's largest shipyards. {ph3.1}More than three thousand employees build the biggest cruise ships in the world. "
-        "Look at the size of the ship in the dock.",
+        "Look at the size of the cruise ship being built.",
         "{-ph3}{lien4}This shows that French shipbuilding survives through {!niches of excellence}niches of excellence.",
         ("P", 0.4),
         "{-lien4}{also4}Also: Cherbourg, which builds submarines such as the Suffren.",
@@ -407,7 +407,7 @@ SCENES = [
         "mod": dict(type="liste", titre="Idea 4 · modernising the ports", cles=["competitive", "cruise", "military"], items=[
             "Projects financed by the State and local authorities: stay competitive in globalisation",
             "Diversify activities: cruise tourism", "Maintain naval military-industrial complexes"], x=150, y=150, w=980),
-        "p4": dict(type="tableau", img="g1-carte-metro-en", de=[2.2, .58, .6], a=[3.0, .58, .63], legende=CARTE_METRO),
+        "p4": dict(type="tableau", img="g1-carte-metro-en", de=[2.2, .57, .6], a=[3.0, .56, .63], legende=CARTE_METRO),
         "lien11": dict(type="note", terme="This shows that…", cles=["public investment", "competition"],
                        t="Public investment tries to keep French ports in the competition.",
                        etape="Marseille-Fos: the Fos 4XL project extends the container terminals", x=170, y=200, w=940),
@@ -539,7 +539,7 @@ SCENES = [
         "square kilometres, France has the second EEZ in the world, and the EXTRAPLAC programme seeks to extend its continental shelf. "
         "{mod1.4}Third, they shape trade: CMA CGM, based in Marseille, is the third container shipping company in the world. "
         "{mod1.5}Yet this power has limits: Marseille is only the fifty-third port in the world, shipbuilding has declined, and equipment is costly to renew. "
-        "{mod1.6}So maritime powers organise maritime space, but a great power like France depends on distant territories and alliances: "
+        "{mod1.6}So maritime powers organise maritime space, but a great power like France depends on distant territories and costly equipment: "
         "it stands between power and fear of decline.",
     ], vis={
         "ex1": dict(type="exo", niveau="essay",
@@ -553,7 +553,7 @@ SCENES = [
             "Appropriate: the 2nd EEZ in the world, 10.7 million km² · EXTRAPLAC",
             "Shape trade: CMA CGM, Marseille, 3rd container shipping company",
             "Limits: Marseille only 53rd · shipbuilding declined · costly equipment",
-            "Assessment: they organise maritime space, but France depends on distant territories and alliances"],
+            "Assessment: they organise maritime space, but France depends on distant territories and costly equipment"],
             x=130, y=100, w=1020),
     }),
 

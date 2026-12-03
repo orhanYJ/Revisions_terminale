@@ -6,7 +6,7 @@ g1-carte-bases-en.jpg, type tableau, travelling d'un cadrage à l'autre).
 Contenu : chapitre G1 tel qu'il est publié, parties IV.1 (5 idées) et IV.2 (3 idées), vocabulaire « Conflict and power at
 sea », tableau des marines (composant G2Navy). Chaque idée : une phrase, l'explication, un exemple situé, une phrase de lien.
 L'essay (key issue « conflict rather than cooperation ») et le DBQ sur la carte des revendications sont écrits pour la vidéo.
-Photos : Wikimedia Commons (Fiery Cross Reef, SkySat, CC BY 2.0 ; USS Nimitz, U.S. Naval Forces Central Command/U.S. Fifth
+Photos : Wikimedia Commons (Fiery Cross Reef, SkySat, CC BY 2.0 ; porte-avions de l'US Navy, U.S. Naval Forces Central Command/U.S. Fifth
 Fleet, CC BY 2.0 ; USS Ronald Reagan à Yokosuka, Josephus37, CC BY-SA 4.0).
 Plan de la série G1 : 1 A maritime world · 2 Riches of the sea · 3 EEZs, choke points and the high seas · 4 The Arctic ·
 5 Claims and sea power · 6 France, a great maritime power · 7 Geography at the exam · 8 Recap.
@@ -20,7 +20,7 @@ NUM = 5
 TITRE = "Claims and sea power"
 SUIVANT = "Episode 6 · France, a great maritime power"
 RYTHME = "vivant"
-PRONONCIATION = {"Spratly": "Sprat-lee", "Paracel": "Para-sell", "Senkaku": "Sen-kah-koo", "Diaoyu": "Dyow-yoo",
+PRONONCIATION = {"Spratly": "Sprat-lee", "Hainan": "Hi-nan", "Paracel": "Para-sell", "Senkaku": "Sen-kah-koo", "Diaoyu": "Dyow-yoo",
                  "Huizhou": "Hway-joe", "Palawan": "Pa-lah-wan", "Luzon": "Loo-zon", "Sunda": "Soon-da",
                  "Malacca": "Ma-lacka", "Hormuz": "Hor-mooz", "Brunei": "Broo-nye", "Karish": "Ka-reesh", "Qana": "Ka-nah",
                  "Novatek": "No-va-tek", "Eni": "Eh-nee", "Sakamoto Shigeki": "Sa-ka-mo-to Shi-geh-kee",
@@ -110,13 +110,14 @@ SCENES = [
         "{portes}Five maritime entries lead into the South China Sea and East Asia. {portes.1}The Taiwan Strait. {portes.2}The Luzon Strait. "
         "{portes.3}The passages through the Philippines. {portes.4}The Strait of Malacca. {portes.5}And the Sunda Strait. "
         "Whoever controls this sea controls the approaches to China.",
-        "{-portes}{ph1}Now the example. This is Fiery Cross Reef, in the Spratly Islands, seen from space. "
-        "On this reef, China has built an artificial island, and it has militarised it. Look at the long straight strip: a runway, "
+        "{-portes}{barbie}And even maps are contested. In 2023, Vietnam banned the film Barbie, "
+        "because one of its maps seemed to show the nine-dash line. {barbie.1}A map in a film… and it becomes a geopolitical stake.",
+        "{-barbie}{ph1}Now the example. This is Fiery Cross Reef, in the Spratly Islands, seen from space. "
+        "On this reef, China has built an artificial island, and it has militarised it. Look at the long straight strip: an airstrip, "
         "in the middle of an archipelago that its neighbours also claim.",
         "{-ph1}{lien1}This shows that China turns the nine-dash line into {!facts on the ground}facts on the ground.",
         ("P", 0.5),
-        "{-lien1}{barbie}And even maps are contested. In 2023, Vietnam banned the film Barbie, "
-        "because one of its maps seemed to show the nine-dash line. {barbie.1}A cartoon map… and it becomes a geopolitical stake.",
+        "{-lien1}",
     ], vis={
         "def1": dict(type="def", cles=["historical", "nine-dash"], terme="Key word · the nine-dash line",
                      t="China's claim, in the name of historical rights, over most of the South China Sea.",
@@ -191,7 +192,7 @@ SCENES = [
         "the South China Sea will be governed by the rule of force, rather than the rule of law.",
         "{-loi}{m5}Now the example, back on the map. Whitsun Reef, in the Spratly Islands. "
         "The twenty-first of March 2021: about two hundred and twenty Chinese fishing vessels moor in military formation "
-        "in the Philippines' EEZ, about a hundred and seventy-five nautical miles west of the island of Palawan.",
+        "in the Philippines' EEZ, about a hundred and seventy-five nautical miles west of Palawan.",
         "{-m5}{mil}These boats are China's {!maritime militia}maritime militia: fishing boats used as a paramilitary force. "
         "{mil.1}The Philippines protested. But they could not remove them.",
         "{-mil}{lien3}This shows that, here, {!force decides}force, not law, decides at sea.",
@@ -318,7 +319,7 @@ SCENES = [
             "340,000 active personnel", "$244 billion: base budget of the Navy and Marines, 2023 (Council on Foreign Relations)"],
             x=170, y=180, w=940),
         "ph2": dict(type="tableau", img="g1-e5-carrier", de=[1.0, .5, .5], a=[1.25, .4, .5],
-                    legende="USS Nimitz, an aircraft carrier of the US Navy, at sea · U.S. Naval Forces Central Command/U.S. Fifth Fleet, CC BY 2.0 (Wikimedia Commons)"),
+                    legende="An aircraft carrier of the US Navy at sea, beside a supply ship · U.S. Naval Forces Central Command/U.S. Fifth Fleet, CC BY 2.0 (Wikimedia Commons)"),
         "flotte": dict(type="liste", titre="Example · the fleet of the US Navy", items=[
             "11 aircraft carriers", "66 submarines", "73 destroyers"], x=330, y=150, w=620),
         "lien6": dict(type="note", terme="This shows that…", cles=["carriers", "submarines", "core"],
@@ -337,7 +338,7 @@ SCENES = [
         "it has {!command of the sea}command of the sea. "
         "{cos.2}And sending forces far away, with carriers and overseas bases, is called power projection.",
         "{-cos}{b1}Overseas bases let a navy be present on every ocean. Look at the US Navy's forward deployed bases: they ring the world. "
-        "{-b1}{b2}In the Mediterranean: Rota, in Spain. Naples and Sigonella, in Italy. Souda Bay, in Greece.",
+        "{-b1}{b2}Around the Mediterranean: Rota, in Spain. Naples and Sigonella, in Italy. Souda Bay, in Greece.",
         "{-b2}{b3}Around the Indian Ocean: Bahrain. Djibouti. Diego Garcia. And Singapore.",
         "{-b3}{b4}In the Pacific: Guam. Okinawa, Sasebo and Yokosuka, in Japan. Chinhae, in South Korea. "
         "{-b4}{b5}And closer to home: Pearl Harbor, and Guantanamo Bay.",
@@ -533,7 +534,7 @@ QUIZ = [
 
 CREDITS = [
     "Maps: “Territorial claims in the South China Sea” and “American sea power: US Navy forward deployed bases”, drawn from Natural Earth data (public domain); nine-dash line approximate.",
-    "Photos (Wikimedia Commons): Fiery Cross Reef, 2020, SkySat, CC BY 2.0 · USS Nimitz at sea, U.S. Naval Forces Central Command/U.S. Fifth Fleet, CC BY 2.0 · USS Ronald Reagan at Yokosuka, Josephus37, CC BY-SA 4.0.",
+    "Photos (Wikimedia Commons): Fiery Cross Reef, 2020, SkySat, CC BY 2.0 · a US Navy aircraft carrier at sea, U.S. Naval Forces Central Command/U.S. Fifth Fleet, CC BY 2.0 · USS Ronald Reagan at Yokosuka, Josephus37, CC BY-SA 4.0.",
     "Navy tonnages: Council on Foreign Relations (IISS, US Department of Defense). Essay and DBQ model answers written for this video.",
     "Music: original. Voice: synthetic.",
 ]
