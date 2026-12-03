@@ -214,14 +214,22 @@
     apps[cle] = def;
     if (user) planifier(cle, 300);
   }
+  /* Une appli signale chaque enregistrement ; la synchronisation part au plus tard 2 minutes après la première
+     modification non envoyée (pas à chaque réponse : quota d'écritures de la base), et tout de suite quand on quitte
+     la page ou l'appli (visibilitychange). Le profil, modifié rarement, part après 5 s. */
+  var DELAI = 120000;
   function modifie(cle) {
     ecrireLS("compte-modif:" + cle, Date.now());
-    if (user && apps[cle]) planifier(cle, 5000);
+    var a = apps[cle];
+    if (!user || !a) return;
+    var ms = cle === "profil" ? 5000 : DELAI;
+    if (!a.attend || (a.prevue && a.prevue > Date.now() + ms)) planifier(cle, ms);
   }
   function planifier(cle, ms) {
     var a = apps[cle];
     clearTimeout(a.minuteur);
     a.attend = true;
+    a.prevue = Date.now() + ms;
     a.minuteur = setTimeout(function () { synchroUne(cle); }, ms);
   }
   function synchroUne(cle) {
