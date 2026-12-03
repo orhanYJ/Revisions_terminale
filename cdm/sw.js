@@ -1,7 +1,7 @@
 /* Service worker — CDM Terminale
    Stratégie : réseau d'abord pour la page (mises à jour immédiates),
    repli cache hors ligne. Assets : cache d'abord. */
-const CACHE = "cdm-v10";
+const CACHE = "cdm-v11";
 const PREFIXE = "cdm-";   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
 const ASSETS = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png"];
 
