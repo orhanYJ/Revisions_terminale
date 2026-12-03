@@ -1,4 +1,4 @@
-var CACHE = 'hlp-v21';
+var CACHE = 'hlp-v24';
 var PREFIXE = 'hlp-';   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
 var ASSETS = [/* compte */ '../commun/compte/compte.js?v=3fbfdd52', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assistant.js?v=10', 'polices/ebg.woff2', 'polices/ebg-it.woff2', 'polices/titrage.woff2', /* par-coeur */ './par-coeur.js?v=a0798d13', './par-coeur-data.js?v=8f286e23'];
 
