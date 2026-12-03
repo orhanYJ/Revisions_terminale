@@ -77,7 +77,7 @@ CARTON = 2.9                          # durée d'un carton de chapitre
 DEBUT = 1.6                           # musique seule avant la première phrase
 ROMAINS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV"]
 V_MOTEUR = 12                          # à incrémenter quand moteur.js ou moteur.css change (et le cache de philo/sw.js)
-V_MOTEUR_SITE = {"philo": V_MOTEUR, "pc": 5, "acl-lughnasa": 2, "dnl": 4, "svt": 9,
+V_MOTEUR_SITE = {"philo": V_MOTEUR, "pc": 5, "acl-lughnasa": 2, "dnl": 5, "svt": 9,
                  "maths": 5, "ses": 4, "hggsp": 3, "hlp": 1, "nsi": 1}   # pc/serie/moteur.* (et le cache de pc/sw.js) ; acl-lughnasa/serie/moteur.*
 TEINTE = {"philo": "#0b111e", "pc": "#120c07", "acl-lughnasa": "#0e1729", "dnl": "#0e1729", "svt": "#0b120e",
           "maths": "#1b2422", "ses": "#0d1f24", "hggsp": "#141414",
@@ -323,7 +323,7 @@ def generer(nom_module):
     for sc in ep.SCENES:
         t0 = t
         hu = sc.get("humeur", HUMEUR_DEFAUT)
-        if site == "dnl":       # vidéos d'histoire : leur propre musique (salon, archives, marche)
+        if site == "dnl" and not ep.CODE.startswith("g"):   # vidéos d'histoire : leur propre musique (salon, archives, marche)
             hu = musique.humeur_dnl(hu, sc.get("fond", "nuit"), ep.CODE)
         humeurs.append((t0 if humeurs else 0.0, hu))
         mots_sc = []          # (instant, mot) dits par le narrateur dans la scène
@@ -474,7 +474,7 @@ def generer(nom_module):
         # thèmes qui tournent, DNL salon / archives / marche) : une humeur par chapitre, fondu enchaîné de 2,5 s
         mus = np.zeros(n)
         poids_total = np.zeros(n)
-        if site == "svt":
+        if site == "svt" or (site == "dnl" and ep.CODE.startswith("g")):     # géographie DNL (G1, 03/12/2026) : les thèmes lo-fi aussi
             # SVT (10/11/2026) : musique lo-fi, cinq thèmes originaux qui tournent d'une partie à l'autre
             # (musique.lofi), chacun bouclé sur la durée de sa partie seulement
             boucles = {}

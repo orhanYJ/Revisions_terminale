@@ -11,7 +11,8 @@ const D = __dirname, RACINE = path.join(D, "..", "..");
 const SORTIE = path.join(RACINE, "dnl", "fiches", "oral");
 const seul = process.argv[2] || null;
 
-const THEMES = { "h-t1": ["History · Theme 1: The fragilisation of democracy, totalitarianism and WWII (1929–1945)", "Histoire · Thème 1 : La fragilisation des démocraties, les totalitarismes et la Seconde Guerre mondiale (1929-1945)"] };
+const THEMES = { "h-t1": ["History · Theme 1: The fragilisation of democracy, totalitarianism and WWII (1929–1945)", "Histoire · Thème 1 : La fragilisation des démocraties, les totalitarismes et la Seconde Guerre mondiale (1929-1945)"],
+  "g-t1": ["Geography · Theme 1: Maritime Areas and Geopolitics at the Heart of a Globalised World", "Géographie · Thème 1 : Les espaces maritimes et la géopolitique au cœur d'un monde mondialisé"] };
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const mmss = t => Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
 const duree = d => d < 60 ? d + " s" : Math.floor(d / 60) + " min" + (d % 60 ? " " + String(d % 60).padStart(2, "0") : "");
