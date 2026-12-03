@@ -982,7 +982,7 @@ SCENES = [
         "{-pg4}{pg5}Encore deux pièges. {pg5.1}Dans une file chaînée, enfiler doit faire deux choses : relier l'ancien dernier maillon au nouveau, "
         "et déplacer la référence queue. Et quand la file devient vide, la tête et la queue doivent toutes les deux valoir None.",
         "{pg5.2}Enfin : si l'énoncé donne une interface, empiler, dépiler, est vide, utilise-la. "
-        "N'écris pas p point contenu crochet moins un : tu supposerais une implémentation particulière, et la réponse serait comptée fausse.",
+        "Ne va pas lire directement le dernier élément de p point contenu : tu supposerais une implémentation particulière, et la réponse serait comptée fausse.",
         "{-pg5}",
     ], vis={
         "pg1": dict(type="cols", g="Pile · LIFO", gq="`p.append(x)` puis `p.pop()` : le dernier ajouté",
@@ -1131,7 +1131,7 @@ SCENES = [
         "{nu.l9-10}Deux fois avancer : le premier ramène à d, le second ne fait rien, il n'y a plus de page suivante. {nu.s2}On est sur d.",
         "{-nu}{ex3c.q5}{r5}Question cinq. {r5.1}Après une nouvelle visite, les anciennes pages suivantes appartiennent à un autre chemin de navigation. "
         "Les proposer avec Avancer n'aurait aucun sens. C'est d'ailleurs le comportement des vrais navigateurs.",
-        "{-r5}{ex3c.q6}{r6}Question six. {r6.1}Chaque méthode fait au plus un empilement et un dépilement. "
+        "{-r5}{ex3c.q6}{r6}Question six. {r6.1}Chaque méthode fait, au maximum, un empilement et un dépilement. "
         "Avec une liste Python, ils se font à la fin de la liste : append et pop. Le coût est constant.",
         "{-r6}{-ex3c}{meth}Pour finir, la méthode pour ce genre d'exercice. {meth.1}Dessine l'état des structures après chaque instruction, "
         "en repérant bien le sommet. {meth.2}Respecte l'interface donnée. {meth.3}Et justifie le choix d'une pile ou d'une file par l'ordre de sortie.",
