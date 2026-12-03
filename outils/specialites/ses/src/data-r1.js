@@ -60,7 +60,7 @@ CHAINES["r1-pervers"] = { t: "Le risque d’effets pervers (désincitations)", e
 
 CH.r1 = {
   horsEcrit: "elle fournit les outils de mesure des inégalités (Gini, rapport interdécile, top 1 %) utiles dans toutes les copies sur la structure sociale, la mobilité ou la croissance, et elle nourrit très bien un Grand oral",
-  chapo: "Faut-il que tout le monde ait le même revenu ? Ou seulement les mêmes chances au départ ? Ou simplement les mêmes droits ? Ce chapitre retrace un siècle d’inégalités, apprend à les mesurer (rapports inter-quantiles, courbe de Lorenz, coefficient de Gini, top 1 %, corrélation parents-enfants), présente quatre grandes conceptions de la justice sociale et examine ce que font les pouvoirs publics, sous contrainte de financement.",
+  chapo: "Faut-il que tout le monde ait le même revenu ? Ou seulement les mêmes chances au départ ? Ou simplement les mêmes droits ?",
   essentiel: [
     "Depuis le début du XX<sup>e</sup> siècle, les inégalités économiques dessinent un <b>U</b> : très fortes avant 1914, elles baissent jusqu’au début des années 1980, puis remontent par le haut de la distribution. Elles sont <b>multiformes</b> (revenu, patrimoine, santé, école, logement) et <b>cumulatives</b>.",
     "On les mesure par des outils <b>statiques</b> (rapport D9/D1 : 3,48 en 2024 ; courbe de Lorenz et coefficient de Gini : 0,302 ; part du top 1 %) et <b>dynamiques</b> (corrélation des revenus parents-enfants : 0,30 en France).",

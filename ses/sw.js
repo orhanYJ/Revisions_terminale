@@ -1,6 +1,6 @@
-var CACHE = 'ses-v24';
+var CACHE = 'ses-v26';
 var PREFIXE = 'ses-';   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
-var ASSETS = [/* compte */ '../commun/compte/compte.js?v=749b491d', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assistant.js?v=10', /* par-coeur */ './par-coeur.js?v=b356e660', './par-coeur-data.js?v=7971d589'];
+var ASSETS = [/* compte */ '../commun/compte/compte.js?v=749b491d', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assistant.js?v=10', /* par-coeur */ './par-coeur.js?v=c80b9b41', './par-coeur-data.js?v=7971d589'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(

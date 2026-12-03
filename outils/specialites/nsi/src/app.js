@@ -292,7 +292,6 @@
       ['<span class="pr">&gt;&gt;&gt;</span> <span class="curseur"></span>', 6]
     ].map(function (l) { return '<span class="ligne" style="animation-delay:' + (0.2 + l[1] * 0.3).toFixed(2) + 's">' + l[0] + "</span>"; }).join("\n");
     var h = '<div class="heros"><div>' + invite("", "python3 -m bac --nsi") + '<h1><span class="kw">import</span> <span class="bac">bac</span></h1>' +
-      '<p class="acc">Le terminal de révision de la spécialité <b>NSI en Terminale</b> : cours rédigés à fond, code Python testé ligne à ligne, schémas qui s’animent, QCM, cartes mémoire et exercices type bac.</p>' +
       '<div class="rangee"><a class="btn prim" href="#' + CH[0].id + '">' + ic("lecture") + "Commencer le chapitre 1</a>" +
       '<a class="btn" href="#entrainement">' + ic("cible") + "S’entraîner</a></div></div>" +
       '<div class="terminal" aria-label="Exemple de session Python"><div class="tete"><i></i><i></i><i></i><span>bac : python3</span></div><pre>' + term + "</pre></div></div>";
@@ -305,7 +304,7 @@
       });
       h += "</div>";
     });
-    h += "<h2>Carte du programme</h2><p class=\"muet\">Les six rubriques officielles du programme de Terminale" + (toutRedige() ? ", toutes rédigées sur le site." : ". Ce qui n’est pas encore rédigé est marqué « bientôt », avec ce que le programme demande.") + "</p>";
+    h += "<h2>Carte du programme</h2><p class=\"muet\">Les six rubriques officielles du programme de Terminale" + (toutRedige() ? "." : ". Ce qui n’est pas encore rédigé est marqué « bientôt », avec ce que le programme demande.") + "</p>";
     PROG.forEach(function (r) {
       h += '<div class="rubrique"><div class="tete"><span class="n">' + r.n + "</span>" + esc(r.t) + "</div>";
       r.items.forEach(function (it) {
@@ -327,7 +326,7 @@
   function sousDe(c) { return video(c) ? [SOUS[0], ["video", "vidéo"]].concat(SOUS.slice(1)) : SOUS; }
   function videoHTML(c) {
     var v = video(c);
-    return '<p class="muet no-print">Tout le chapitre en vidéo' + (v.min ? " (environ " + v.min + " min)" : "") + " : le cours, les programmes exécutés pas à pas, les pièges et des exercices corrigés, avec un arrêt « À toi » avant chaque correction. Le quiz est sous la vidéo.</p>" +
+    return '<p class="muet no-print">' + (v.min ? "Environ " + v.min + " min. " : "") + "La vidéo s’arrête avant chaque correction (« À toi »). Le quiz est sous la vidéo.</p>" +
       '<div class="video-c no-print"><iframe src="serie/' + v.code + '.html?embed=1" title="Chapitre ' + c.n + " — " + esc(c.titre) + ' : le cours en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + v.code + '"></iframe></div>';
   }
   function pageChapitre(c, r) {
@@ -490,11 +489,11 @@
     });
     return h + pied();
   }
-  function pageTexte(P, dir, cmd) { return invite("", cmd) + "<h1>" + P.titre + '</h1><p class="soustitre">' + P.sous + "</p>" + fill(P.html) + pied(); }
+  function pageTexte(P, dir, cmd) { return invite("", cmd) + "<h1>" + P.titre + '</h1>' + (P.sous ? '<p class="soustitre">' + P.sous + "</p>" : "") + fill(P.html) + pied(); }
 
   /* ---------- entraînement ---------- */
   function pageEntrainement(r) {
-    var h = invite("", "python3 entrainement.py") + "<h1>Entraînement</h1><p class=\"soustitre\">Tout le site mélangé : un QCM de 15 questions tirées au hasard dans les " + CH.length + " chapitres, puis toutes les cartes mémoire.</p>";
+    var h = invite("", "python3 entrainement.py") + "<h1>Entraînement</h1><p class=\"soustitre\">QCM de 15 questions tirées au hasard dans les " + CH.length + " chapitres, et toutes les cartes mémoire.</p>";
     h += '<nav class="onglets"><a href="#entrainement" class="' + (r.sous !== "cartes" ? "on" : "") + '"><span class="x">▸</span>qcm mélangé</a><a href="#entrainement/cartes" class="' + (r.sous === "cartes" ? "on" : "") + '"><span class="x">·</span>toutes les cartes</a></nav>';
     if (r.sous === "cartes") h += '<div data-fc="tout"></div>';
     else {

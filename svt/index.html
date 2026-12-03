@@ -6632,7 +6632,7 @@ function pageVoc(num){
   return `<div class="pagehead" style="--c:${c.theme.color}">${bot(c.theme.motif, "pagebot")}
       <div class="crumb"><a href="#${v.unites[0]}">${v.titre}</a> › <span>Vocabulaire</span></div>
       <h1 class="page">Le vocabulaire du chapitre</h1>
-      <p class="lede">Ne pas relire : se tester. Pour chaque carte, dis la définition à voix haute ou écris-la, puis vérifie.</p>
+      <p class="lede">Pour chaque carte, dis la définition à voix haute ou écris-la, puis vérifie.</p>
     </div>
     <div id="voczone"></div>`;
 }
@@ -6899,6 +6899,31 @@ function buildSide(){
 function tog(b){ b.parentNode.classList.toggle("open"); }
 
 /* ---------- pages ---------- */
+/* ligne d'avancement de l'accueil, calculée depuis TERMINALE */
+function avancement(){
+  const fait = [], afaire = [];
+  TERMINALE.forEach(th => {
+    const nt = th.n.replace(/^Thème /, "");
+    const etat = th.parts.map(pa => {
+      const n = pa.chapters.filter(c => c.html).length;
+      return n === 0 ? 0 : (n === pa.chapters.length ? 2 : 1);
+    });
+    if(etat.every(e => e === 0)){ afaire.push(nt); return; }
+    th.parts.forEach((pa, k) => {
+      const lettre = pa.title.charAt(0), nom = pa.title.replace(/^[A-C]\. /, "");
+      if(etat[k] === 2) fait.push("thème " + nt + ", partie " + lettre + " (" + nom + ")");
+      else if(etat[k] === 1) fait.push("thème " + nt + ", partie " + lettre + " en partie");
+      else afaire.push(nt + lettre);
+    });
+  });
+  const lst = a => a.length > 1 ? a.slice(0, -1).join(", ") + " et " + a[a.length - 1] : a.join("");
+  const parts = afaire.filter(x => /[A-C]$/.test(x)).map(x => "thème " + x.slice(0, -1) + ", partie " + x.slice(-1));
+  const themes = afaire.filter(x => !/[A-C]$/.test(x));
+  const venir = parts.concat(themes.length ? [(themes.length > 1 ? "thèmes " : "thème ") + lst(themes)] : []);
+  return "<b>Rédigé :</b> " + (fait.length ? fait.join(" ; ") : "rien pour l'instant") + "." +
+    (venir.length ? " <b>À venir :</b> " + venir.join(" ; ") + "." : "") +
+    " Les rappels de Première sont complets.";
+}
 function pageAccueil(){
   const nT = ORDER.t.length, nP = ORDER.p.length;
   let h = `<div class="hero">
@@ -6911,8 +6936,8 @@ function pageAccueil(){
       <path d="M18 96C30 58 56 32 92 18" stroke="rgba(183,217,76,.45)" stroke-width="2.6" stroke-linecap="round"/>
       <path d="M56 62c8-10 18-18 30-24M40 78c4-10 10-19 17-27" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-linecap="round"/>
     </svg>
-    <h1>Réviser la SVT,<br><em>chapitre après chapitre</em></h1>
-    <p>Le cours de Terminale se remplit unité par unité, au fil du programme. Les <b>rappels de Première</b> sont déjà rédigés en entier, et chaque unité renvoie vers les bases dont elle a besoin.</p>
+    <h1>SVT, spécialité de Terminale</h1>
+    <p>${avancement()}</p>
     <div class="chips"><span class="chip">${nT} chapitres de Terminale</span><span class="chip">${nP} fiches de rappel</span><span class="chip">${Object.keys(ANIMS).length} animations</span><span class="chip">Hors ligne</span></div>
   </div>`;
   h += '<h2 class="sec">'+SPRIG+'Programme de Terminale</h2><div class="grid">';
@@ -6929,7 +6954,7 @@ function pageAccueil(){
     </button>`;
   });
   h += '</div>';
-  h += '<h2 class="sec">'+SPRIG+'Rappels de Première : prêts à réviser</h2><div class="grid">';
+  h += '<h2 class="sec">'+SPRIG+'Rappels de Première</h2><div class="grid">';
   PREMIERE.forEach(th => {
     const n = th.parts.reduce((a,p)=>a+p.chapters.length,0);
     h += `<button class="card withspec" style="--c:${th.color}" onclick="go('${th.id}')">
@@ -6942,7 +6967,7 @@ function pageAccueil(){
   });
   h += '</div>';
   h += '<h2 class="sec">'+SPRIG+"Comment s'en servir</h2>"+
-  `<div class="box def"><h4>Mode d'emploi</h4>
+  `<div class="box def">
   <ul>
     <li><b>Les rappels de Première</b> sont complets : cours, animations, pièges classiques et encadrés « Vers la Terminale ».</li>
     <li><b>Les chapitres de Terminale</b> suivent un découpage en chapitres, puis en unités. Ceux qui sont rédigés portent la mention « Cours complet » ; les autres affichent leurs objectifs et un bouton <b>Rappels de 1ère</b> vers les fiches utiles.</li>
@@ -6961,7 +6986,7 @@ function pageListe(kind, seul){
   const sous = seul
     ? seul.parts.map(p=>p.title.replace(/^[A-C]\. /,"")).join(" · ")
     : (kind==="t"
-      ? "Le découpage va du chapitre aux unités. Le cours arrive unité par unité ; partout ailleurs, les objectifs et les rappels de Première sont déjà en place."
+      ? ORDER.t.filter(id => CH[id].html).length + " unités rédigées sur " + ORDER.t.length + ". Les autres affichent leurs objectifs et les rappels de Première utiles."
       : "Quinze fiches complètes couvrant tout le programme de spécialité de Première.");
   let h = `<div class="pagehead" style="--c:${tree[0].color}">${bot(tree[0].motif,"pagebot")}
     ${seul ? `<div class="crumb"><a href="#${racine}">${nomRacine}</a> › <span>${seul.n}</span></div>` : ""}
@@ -7026,7 +7051,7 @@ function rappelBlock(c){
     <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="var(--bark)" stroke-width="1.9" stroke-linejoin="round"><path d="M4 5.6A2.6 2.6 0 016.6 3H19v15.4H6.6A2.6 2.6 0 004 21z"/><path d="M4 18.4h15"/></svg></div>
     <div style="flex:1">
       <div class="t">Rappels de 1ère</div>
-      <div class="d">Avant d'attaquer ce chapitre, assure-toi que ces bases sont solides :</div>
+      <div class="d">Prérequis de ce chapitre :</div>
       <div class="links">${c.rappels.map(r=>'<button class="rlink" onclick="go(\''+r[0]+'\')">'+r[1]+' →</button>').join("")}</div>
     </div></div>`;
 }
@@ -7048,8 +7073,8 @@ function pageChapitre(c){
     const br = window.CARTE_MENTALE && CARTE_MENTALE.PAGES[c.id];
     if(br){
       const cc = br.slice(0, 2);
-      if(videoDe(cc)) h += `<button class="vidbanner" onclick="go('video-${cc}')"><span style="font-size:1.5rem">▶</span><div><b>Le chapitre ${cc.slice(1)} en vidéo</b><br><span>Tout le chapitre expliqué, avec ses schémas et ses exemples.</span></div></button>`;
-      h += `<details class="cmini"><summary>Où tu en es : la carte mentale du thème 1.A</summary><div class="cm" data-cm="${br}" data-page="${c.id}"></div></details>`;
+      if(videoDe(cc)) h += `<button class="vidbanner" onclick="go('video-${cc}')"><span style="font-size:1.5rem">▶</span><div><b>Le chapitre ${cc.slice(1)} en vidéo</b></div></button>`;
+      h += `<details class="cmini"><summary>Carte mentale du thème 1.A</summary><div class="cm" data-cm="${br}" data-page="${c.id}"></div></details>`;
     }
     h += rappelBlock(c);
     h += `<div class="box def"><h4>Ce que tu dois savoir faire</h4><ul>${c.objectifs.map(o=>"<li>"+o+"</li>").join("")}</ul></div>`;
@@ -7077,7 +7102,7 @@ function pageChapitre(c){
     } else {
       h += `<div class="soon">
       ${spec("seedling")}
-      <b>Cours en préparation</b>Ce chapitre sera rempli avec le cours complet, les schémas et les exercices. Pour l'instant, révise les rappels de Première ci-dessus : ce sont les prérequis exacts de ce chapitre.</div>`;
+      <b>À venir</b>Les rappels de Première ci-dessus sont les prérequis de ce chapitre.</div>`;
     }
   } else {
     if(c.notions) h += '<div class="notions">'+c.notions.map(n=>'<span class="notion">'+n+'</span>').join("")+'</div>';
@@ -7764,7 +7789,6 @@ if(typeof window.pageAccueil === "function"){
       const ids = ORDER.t, fait = ids.filter(id => CH[id] && CH[id].html).length, tot = ids.length;
       h = h.replace(/<svg class="blob"[\s\S]*?<\/svg>\s*/g, "");
       h = h.replace('<div class="hero">', '<div class="hero mo-hero">' + plante(fait, tot));
-      h = h.replace(/<h1>[\s\S]*?<\/h1>/, "<h1>Réviser la SVT, une unité après l’autre</h1>");
       h = h.replace(/<span class="chip">\d+ chapitres de Terminale<\/span>/, "");
       h = h.replace('<div class="chips">', `<div class="chips"><span class="chip">${fait} unité${fait > 1 ? "s" : ""} rédigée${fait > 1 ? "s" : ""} sur ${tot}</span>`);
     }catch(e){}

@@ -69,7 +69,7 @@ CHAINES["e2-protect"] = { t: "Les effets d’un droit de douane", e: [
 ] };
 
 CH.e2 = {
-  chapo: "Pourquoi la France achète-t-elle des voitures allemandes tout en en vendant à l’Allemagne ? Pourquoi un smartphone « made in China » est-il surtout fabriqué ailleurs ? Ce chapitre explique sur quoi repose le commerce mondial, qui y gagne, qui y perd, et ce que valent les droits de douane.",
+  chapo: "Pourquoi la France achète-t-elle des voitures allemandes tout en en vendant à l’Allemagne ? Pourquoi un smartphone « made in China » est-il surtout fabriqué ailleurs ?",
   essentiel: [
     "Les pays se spécialisent selon leurs <b>avantages comparatifs</b> : technologiques (Ricardo, 1817) ou issus de leurs <b>dotations factorielles</b> (modèle HOS). L’échange profite à tous les partenaires, même au moins productif.",
     "Une grande part du commerce se fait <b>entre pays comparables</b> et dans une même branche : différenciation des produits (variété, qualité), économies d’échelle (Krugman) et fragmentation de la chaîne de valeur.",

@@ -11,16 +11,14 @@
   var ID = {
     liaisons: {
       nom: "Liaisons", marque: 'Liai<b>sons</b>', side: 'Liai<em>sons</em>', mode: "clair",
-      titre: 'Tout le programme, <em>liaison</em> par liaison.',
-      lead: "Chaque chapitre est un atome de la chaîne : il s'allume quand il est en ligne. Cours, TP corrigés, exercices, schémas interactifs, vidéo et fiche mémo. L'objectif n'est pas de réciter : c'est de comprendre pourquoi chaque formule dit ce qu'elle dit.",
+      titre: 'Physique-<em>chimie</em>',
       logo: '<svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M9 29 L20 11 L31 29" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="11" r="6.2" fill="#EA580C"/><circle cx="9" cy="29" r="5" fill="currentColor"/><circle cx="31" cy="29" r="5" fill="currentColor"/></svg>',
       apercu: "radial-gradient(circle at 30% 35%,#FFA066 0 9%,#EA580C 10% 15%,transparent 16%),radial-gradient(circle at 70% 65%,#F4F1F7 0 8%,transparent 9%),#1B1A1E",
       desc: "La molécule · orange sur graphite"
     },
     lumiere: {
       nom: "Pleine lumière", marque: 'Pleine <b>lumière</b>', side: 'Pleine <em>lumière</em>', mode: "sombre",
-      titre: 'La physique-chimie, <em>en pleine lumière.</em>',
-      lead: "Chaque chapitre est une raie du spectre : elle s'allume quand le chapitre est en ligne. Cours, TP corrigés, exercices, schémas interactifs, vidéo et fiche mémo, pour comprendre pourquoi chaque formule dit ce qu'elle dit.",
+      titre: 'Physique-<em>chimie</em>',
       logo: '<svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 21 L15 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 7 L30 31 L10 31 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 19 L39 13" stroke="#7C5CFF" stroke-width="2.2" stroke-linecap="round"/><path d="M25 21 L39 20" stroke="#3AD16B" stroke-width="2.2" stroke-linecap="round"/><path d="M26 23 L39 27" stroke="#FF8A3D" stroke-width="2.2" stroke-linecap="round"/></svg>',
       apercu: "linear-gradient(90deg,transparent 0 18%,#7C5CFF 18% 21%,transparent 21% 36%,#2F8BFF 36% 39%,transparent 39% 54%,#3AD16B 54% 57%,transparent 57% 72%,#FF8A3D 72% 75%,transparent 75%),#07080F",
       desc: "L'observatoire · le spectre de la lumière"
@@ -86,7 +84,7 @@
     var ouverts = document.querySelectorAll("#page-accueil .chap-list li.actif").length;
     var total = document.querySelectorAll("#page-accueil .chap-list li").length;
     var videos = document.querySelectorAll('section.part[id$="-video"]').length;
-    var s = '<span><b>' + ouverts + '</b>chapitres ouverts</span><span><b>' + total + '</b>au programme</span>';
+    var s = '<span><b>' + ouverts + '</b>chapitres rédigés</span><span><b>' + total + '</b>au programme</span>';
     if (videos) s += '<span><b>' + videos + '</b>vidéos de cours</span>';
     box.innerHTML = s;
   }
@@ -151,7 +149,6 @@
     var side = document.querySelector(".el-side");
     if (side) { side.querySelector(".el-logo-svg").innerHTML = I.logo; side.querySelector(".el-logo b").innerHTML = I.side; }
     var h1 = document.querySelector("#page-accueil .hero h1"); if (h1) h1.innerHTML = I.titre;
-    var lead = document.querySelector("#page-accueil .hero .lead"); if (lead) lead.textContent = I.lead;
     document.title = I.nom + " — Physique-Chimie Terminale";
     var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute("content", identite() === "lumiere" ? "#07080F" : "#1B1A1E");
     var b = document.getElementById("btnIdent"); if (b) b.setAttribute("aria-label", "Changer de thème (actuel : " + I.nom + ")");

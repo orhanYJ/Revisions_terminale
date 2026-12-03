@@ -54,12 +54,12 @@
   function onglets(c) { return (video(c) ? [["video", "▶ Vidéo"]] : []).concat(ONGLETS); }
   function pageVideo(c) {
     var v = video(c);
-    return '<p class="no-print">Tout le chapitre en vidéo' + (v.min ? " (environ " + v.min + " min)" : "") + ' : le cours, les démonstrations, les pièges et des exercices corrigés, avec un arrêt « À toi » avant chaque correction. Le quiz est sous la vidéo.</p>' +
+    return '<p class="no-print">' + (v.min ? "Environ " + v.min + " min. " : "") + 'La vidéo s\'arrête avant chaque correction (« À toi »). Le quiz est sous la vidéo.</p>' +
       '<div class="video-c"><iframe src="serie/' + v.code + '.html?embed=1" title="Chapitre ' + c.num + " — " + esc(c.titre) + ' : le cours en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + v.code + '"></iframe></div>';
   }
   function enteteCh(c, onglet) {
     var h = '<div class="fil"><a href="#accueil">Accueil</a> › ' + esc(c.partie) + "</div>";
-    h += '<div class="titre-ch"><span class="gros">' + c.num + '</span><div><h1>' + esc(c.titre) + "</h1><p>" + F(c.sous || "") + "</p></div></div>";
+    h += '<div class="titre-ch"><span class="gros">' + c.num + '</span><div><h1>' + esc(c.titre) + "</h1></div></div>";
     if (c.statut === "ok") {
       h += '<nav class="onglets" aria-label="Parties du chapitre">';
       onglets(c).forEach(function (o) { h += '<a href="#' + c.id + "/" + o[0] + '"' + (o[0] === onglet ? ' class="on" aria-current="page"' : "") + ">" + o[1] + "</a>"; });
@@ -91,7 +91,7 @@
     return h;
   }
   function pagePython(c) {
-    var h = "<p>Le programme demande d'écrire et de comprendre des algorithmes en <b>Python</b> (ou en langage naturel, avec <code>←</code> pour l'affectation). Ceux marqués <span class=\"tag bo\">BO</span> sont cités par le programme. Les sorties affichées ont été obtenues en exécutant réellement le code.</p>";
+    var h = "<p>Le programme demande d'écrire et de comprendre des algorithmes en <b>Python</b> (ou en langage naturel, avec <code>←</code> pour l'affectation). Ceux marqués <span class=\"tag bo\">BO</span> sont cités par le programme.</p>";
     c.algos.forEach(function (a) {
       h += "<h3>" + F(a.t) + (a.bo ? ' <span class="tag bo">BO</span>' : "") + "</h3>" + riche(a.avant || "") + codeHTML(a) + riche(a.apres || "");
     });
@@ -139,8 +139,8 @@
     return '<a class="ch-carte' + (ok ? "" : " bientot") + (c.partie === "Probabilités" ? " pro" : c.partie === "Analyse" ? "" : " alg") + '" href="#' + c.id + '"><span class="num">' + c.num + '</span><span><b>' + esc(c.titre) + "</b><small>" + F(c.resume || c.sous || "") + '</small></span><span class="etat ' + (ok ? "ok" : "bt") + '">' + (ok ? "Rédigé" : "Bientôt") + "</span></a>";
   }
   function pageAccueil() {
-    var h = '<div class="hero"><div class="formule" aria-hidden="true">' + TeX.math("\\lim_{n\\to+\\infty}\\left(1+\\frac{1}{n}\\right)^n=\\e") + '</div>' + COMPAS + '<h1><span>CQFD</span></h1><span class="devise">ce qu\'il fallait démontrer</span><p style="font-family:var(--serif);font-size:1.15rem;color:var(--encre);margin:.3em 0">Le carnet de maths de Terminale, spécialité.</p><p>Cours rédigés à fond, démonstrations exigibles, programmes Python, méthodes, exercices corrigés en trois niveaux, vrais sujets du bac, QCM et flashcards. Hors ligne, gratuit, sans compte.</p><div class="actions"><a class="btn plein" href="#' + REDIGES[0].id + '">Commencer : ' + esc(REDIGES[0].court) + '</a><a class="btn" href="#entrainement">' + ic("cible") + ' S\'entraîner</a><a class="btn" href="#epreuve">' + ic("copie") + " L'épreuve</a></div></div>";
-    h += REDIGES.length === CH.length ? '<h2>Tout le programme</h2><p>Les ' + CH.length + " chapitres du programme officiel de Terminale sont rédigés, chacun avec son animation explicative.</p>" : '<h2>Où en est le site</h2><p>' + REDIGES.length + " chapitres sur " + CH.length + " sont rédigés. Les autres apparaissent avec le contenu exact du programme officiel, en attendant leur rédaction.</p>";
+    var h = '<div class="hero"><div class="formule" aria-hidden="true">' + TeX.math("\\lim_{n\\to+\\infty}\\left(1+\\frac{1}{n}\\right)^n=\\e") + '</div>' + COMPAS + '<h1><span>CQFD</span></h1><span class="devise">ce qu\'il fallait démontrer</span><div class="actions"><a class="btn plein" href="#' + REDIGES[0].id + '">Commencer : ' + esc(REDIGES[0].court) + '</a><a class="btn" href="#entrainement">' + ic("cible") + ' S\'entraîner</a><a class="btn" href="#epreuve">' + ic("copie") + " L'épreuve</a></div></div>";
+    h += REDIGES.length === CH.length ? '<h2>Tout le programme</h2><p>Les ' + CH.length + " chapitres du programme officiel de Terminale sont rédigés.</p>" : '<h2>Où en est le site</h2><p>' + REDIGES.length + " chapitres sur " + CH.length + " sont rédigés. Les autres apparaissent avec le contenu exact du programme officiel, en attendant leur rédaction.</p>";
     var parties = [];
     CH.forEach(function (c) { if (parties.indexOf(c.partie) < 0) parties.push(c.partie); });
     parties.forEach(function (p) {
@@ -155,7 +155,7 @@
   var PARTIE_IC = { "Analyse": "courbe", "Algèbre et géométrie": "cube", "Probabilités": "de" };
 
   function pageEntrainement(sous) {
-    var h = '<div class="fil"><a href="#accueil">Accueil</a></div><h1>Entraînement</h1><p>Toutes les questions et toutes les cartes des chapitres rédigés, mélangées. Choisis un chapitre pour cibler.</p>';
+    var h = '<div class="fil"><a href="#accueil">Accueil</a></div><h1>Entraînement</h1><p>Questions et cartes de tous les chapitres, mélangées. Choisis un chapitre pour cibler.</p>';
     h += '<nav class="onglets"><a href="#entrainement"' + (sous !== "cartes" ? ' class="on"' : "") + '>QCM mélangé</a><a href="#entrainement/cartes"' + (sous === "cartes" ? ' class="on"' : "") + ">Flashcards</a></nav>";
     h += '<div class="filtres" data-filtre><button type="button" class="on" data-f="tout">Tous</button>' + REDIGES.map(function (c) { return '<button type="button" data-f="' + c.id + '">' + c.num + ". " + esc(c.court) + "</button>"; }).join("") + "</div>";
     h += sous === "cartes" ? '<div data-cartes="tout"></div>' : '<div data-qcm="tout"></div>';

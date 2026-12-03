@@ -152,7 +152,7 @@ ANIMS["e3-appariement"] = {
 };
 
 CH.e3 = {
-  chapo: "En 2025, 2,5 millions de personnes sont au chômage en France, et presque autant tournent autour. Pourtant, des entreprises peinent à recruter. Ce chapitre explique comment on mesure le chômage, pourquoi une partie persiste même quand l’activité va bien, et ce que valent les politiques pour le combattre.",
+  chapo: "En 2025, 2,5 millions de personnes sont au chômage en France, et presque autant tournent autour. Pourtant, des entreprises peinent à recruter.",
   essentiel: [
     "Un <b>chômeur au sens du BIT</b> est sans emploi, disponible et en recherche active. En 2025, le <b>taux de chômage</b> est de 7,7 % ; le <b>taux d’emploi</b> des 15-64 ans de 69,3 % (Insee). Le <b>sous-emploi</b> et le <b>halo</b> du chômage complètent le tableau.",
     "Le <b>chômage structurel</b> persiste quelle que soit la conjoncture : problèmes d’<b>appariement</b> (frictions, inadéquations spatiales et de qualifications) et <b>asymétries d’information</b> (salaire d’efficience).",

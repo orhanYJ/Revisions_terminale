@@ -396,15 +396,14 @@ function compter(el, de, a, ms) {
 /* ---------- ce que dit Globule sur l'accueil ---------- */
 function messageGlobule(dues, pro) {
   var h = new Date().getHours(), s = serie(), xp = etat.xp || 0, n = niveau(xp), reste = seuil(n + 1) - xp;
-  var salut = h < 5 ? "Encore debout ?" : h < 12 ? "Bonjour !" : h < 18 ? "Salut !" : "Bonsoir !";
-  if (!nbLecons()) return "Salut, moi c'est Globule ! Une leçon, ses cartes, deux ou trois QCM : on prend de l'avance sur la première année, à ton rythme.";
+  var salut = h >= 5 && h < 18 ? "Bonjour." : "Bonsoir.";
+  if (!nbLecons()) return "Moi, c'est Globule. Une leçon : le cours, ses cartes et deux ou trois QCM. Pas de séance imposée, les cartes attendent.";
   var m = [];
-  if (dues.length >= 10) m.push(salut + " " + dues.length + " cartes ont besoin d'un coup d'œil avant de s'effacer.");
-  if (dues.length && dues.length < 10) m.push(salut + " Quelques cartes à revoir, et ta mémoire tient bon.");
-  if (s >= 2) m.push(s + " semaines d'affilée ! Pas besoin de venir tous les jours, juste de revenir.");
-  if (reste <= 120) m.push("Plus que " + reste + " XP avant le niveau " + (n + 1) + " !");
+  if (dues.length) m.push(salut + " " + pluriel(dues.length, "carte à revoir", "cartes à revoir") + ".");
+  if (s >= 2) m.push("Série : " + s + " semaines d'affilée.");
+  if (reste <= 120) m.push(reste + " XP avant le niveau " + (n + 1) + ".");
   if (pro) m.push(salut + " Prochaine leçon : « " + pro.titre + " ». Environ " + minutesDe(pro) + " minutes.");
-  m.push(salut + " Ce que tu apprends maintenant, tu n'auras qu'à le revoir l'an prochain.");
+  if (!m.length) m.push(salut + " Rien à revoir pour l'instant.");
   return pick(m);
 }
 
@@ -475,7 +474,7 @@ function rendreAccueil() {
   if (pro) {
     var c = pro.ch;
     h += '<div class="jour" style="--pri:' + MAT[c.mat].coul + '">' +
-      '<h1 id="t-accueil">' + (etat.lecons[pro.id] ? "Leçon suivante" : (leconsChap(c) ? "On continue ?" : "Nouvelle leçon")) + '</h1>' +
+      '<h1 id="t-accueil">' + (etat.lecons[pro.id] ? "Leçon suivante" : (leconsChap(c) ? "Leçon suivante" : "Nouvelle leçon")) + '</h1>' +
       '<p class="lecon-s">' + esc(MAT[c.mat].nom) + ' · Chap. ' + c.num + ', leçon ' + (pro.n + 1) + ' / ' + c.lecons.length + '<b>' + esc(pro.titre) + '</b></p>' +
       '<div class="compteurs">' +
       '<div><b>' + minutesDe(pro) + '</b><span>minutes</span></div>' +
@@ -485,12 +484,12 @@ function rendreAccueil() {
       (!stockageOk ? '<div class="alerte" role="status">Ce navigateur refuse l\'enregistrement (navigation privée ?) : ta progression sera perdue à la fermeture.</div>' : '') +
       '</div>';
   } else {
-    h += '<div class="jour"><h1 id="t-accueil">Tout le programme est vu !</h1><p>Il reste à garder tout ça en mémoire : révisions et examens de chapitre.</p></div>';
+    h += '<div class="jour"><h1 id="t-accueil">Toutes les leçons sont vues</h1><p>Restent les révisions et les examens de chapitre.</p></div>';
   }
   if (dues.length) {
-    h += '<div class="carte revoir">' + ic("cerveau") + '<div class="l-txt"><b>' + pluriel(dues.length, "carte à revoir", "cartes à revoir") + '</b><span>Les cartes reviennent juste avant que tu les oublies. ' + (dues.length > 20 ? 'Par paquets de 20.' : 'Quelques minutes.') + '</span></div><button class="btn safran" data-reviser>Réviser</button></div>';
+    h += '<div class="carte revoir">' + ic("cerveau") + '<div class="l-txt"><b>' + pluriel(dues.length, "carte à revoir", "cartes à revoir") + '</b><span>' + (dues.length > 20 ? 'Par paquets de 20.' : 'Quelques minutes.') + '</span></div><button class="btn safran" data-reviser>Réviser</button></div>';
   } else if (vues.length >= 4) {
-    h += '<div class="carte revoir">' + ic("cible") + '<div class="l-txt"><b>Rien à revoir pour l\'instant</b><span>Un peu de temps devant toi ? Entraîne-toi sur tes cartes et des vrai / faux, sans toucher à tes boîtes.</span></div><button class="btn sec" data-libre>S\'entraîner</button></div>';
+    h += '<div class="carte revoir">' + ic("cible") + '<div class="l-txt"><b>Rien à revoir pour l\'instant</b><span>Cartes et vrai / faux, sans toucher à tes boîtes.</span></div><button class="btn sec" data-libre>S\'entraîner</button></div>';
   }
   h += '<div class="seg mats" role="group" aria-label="Matière">' + ORDRE_MAT.map(function (m) {
     return '<button data-mat="' + m + '" aria-pressed="' + ((etat.mat || "bc") === m) + '">' + esc(MAT[m].court) + '</button>';
@@ -741,7 +740,7 @@ function rendreProfil() {
     '<li><b>Les révisions</b> : chaque carte revient après 1, 3, 7, 14, 30 puis 60 jours, juste avant que tu l\'oublies. Une erreur la fait revenir le lendemain. Pas besoin de venir tous les jours : les cartes attendent.</li>' +
     '<li><b>Les QCM</b> sont au format des concours de santé : cinq propositions, de une à cinq vraies, 1 point sans erreur, 0,5 avec une erreur, 0,2 avec deux, 0 au-delà.</li>' +
     '<li><b>L\'examen</b> de fin de chapitre : une dizaine de QCM sur tout le chapitre, noté en étoiles.</li>' +
-    '<li><b>Le contenu</b> : le début de la première année de santé, commun à toutes les facultés (biologie cellulaire, biochimie, anatomie et physiologie, chimie générale et organique). Il ne remplace pas les cours de ta future faculté, il te les rendra familiers.</li></ol></details>' +
+    '<li><b>Le contenu</b> : le début de la première année de santé, commun à toutes les facultés (biologie cellulaire, biochimie, anatomie et physiologie, chimie générale et organique). Il ne remplace pas les cours de faculté.</li></ol></details>' +
     '<details class="carte aide" style="margin-top:14px"><summary><h2>Changer de téléphone</h2></summary><p>Ta progression s\'enregistre toute seule sur cet appareil. Pour la retrouver ailleurs, exporte-la ici puis importe le fichier sur l\'autre téléphone.</p>' +
     '<div class="actions"><button class="btn sec" id="exporter">Exporter ma progression</button><button class="btn sec" id="charger">Importer un fichier</button></div>' +
     '<p class="petit muted" id="msg-imp" style="margin:10px 0 0" aria-live="polite"></p></details>';
@@ -893,7 +892,7 @@ function etPrerequis() {
     '<ul class="prereq">' + c.prerequis.map(function (p) {
       return '<li><b>' + esc(p.t) + '</b>' + esc(p.x) + (p.site ? '<br><a href="../' + p.site + '/" target="_blank" rel="noopener">Revoir sur le site ' + (p.site === "svt" ? "SVT" : "de physique-chimie") + ' ↗</a>' : '') + '</li>';
     }).join("") + '</ul>' +
-    pied(bouton("suite", S.seulPrereq ? "Fermer" : "C'est bon, au cours !"));
+    pied(bouton("suite", S.seulPrereq ? "Fermer" : "Lire le cours"));
   surClic("suite", suivant);
 }
 function etLire() {
@@ -1057,7 +1056,7 @@ function etVF(it) {
 }
 
 /* ---------- retours ---------- */
-var BRAVO = ["Exact !", "Bien vu !", "Parfait !", "Nickel !", "Bravo !", "Sans faute !", "Impeccable !"];
+var BRAVO = ["Exact", "Juste", "Bonne réponse"];
 function retourHTML(classe, titreTxt, corpsTxt) {
   var humeur = classe === "ok" ? "joie" : (classe === "ko" ? "triste" : "");
   return '<div class="retour ' + classe + '" role="status"><div class="r-tete">' + blot(humeur, 46, "mini") + '<b class="titre">' + titreTxt + '</b></div>' + corpsTxt + '</div>';
@@ -1081,12 +1080,12 @@ function majCombo() {
 
 /* ---------- bilan ---------- */
 function bilan() {
-  var titreB = "Séance terminée !", sous = "", bonus = 0, extraHTML = "", btnSuite = "";
+  var titreB = "Séance terminée", sous = "", bonus = 0, extraHTML = "", btnSuite = "";
   if (S.type === "lecon") {
     var l = S.l, deja = !!etat.lecons[l.id];
     etat.lecons[l.id] = { d: aujourdhui(), n: (deja ? etat.lecons[l.id].n : 0) + 1 };
     bonus = deja ? 5 : 20;
-    titreB = deja ? "Leçon refaite !" : "Leçon terminée !";
+    titreB = deja ? "Leçon refaite" : "Leçon terminée";
     sous = "« " + l.titre + " » : ses cartes reviendront demain, puis de plus en plus espacées.";
     var nx = prochaineLecon();
     if (nx) btnSuite = '<button class="btn sec" id="b-suite">Leçon suivante</button>';
@@ -1098,7 +1097,7 @@ function bilan() {
     e.best = Math.max(e.best, S.points); e.et = Math.max(e.et, et); e.n++;
     etat.examens[c.id] = e;
     bonus = 10 + et * 10;
-    titreB = et >= 2 ? "Examen réussi !" : "Examen terminé";
+    titreB = et >= 2 ? "Examen réussi" : "Examen terminé";
     sous = "Note : " + fmt(S.points) + " / " + sur + " points" + (record && e.n > 1 ? " · nouveau record" : "") + ".";
     extraHTML = '<div style="font-size:2rem;margin:6px 0">' + etoiles(et) + '</div>' + (et < 2 ? '<p class="petit muted">Deux étoiles à partir de 65 %, trois à partir de 85 %. Relis les leçons où tu as hésité, puis repasse-le dans quelques jours.</p>' : '');
   } else if (S.type === "revision") {
@@ -1145,8 +1144,8 @@ function bilan() {
 function montrerNiveau(n, acc) {
   var o = document.createElement("div");
   o.className = "niveau-up"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Niveau supérieur");
-  o.innerHTML = '<div class="nu-carte">' + blot("joie", 140, "fete") + '<div class="etape">Niveau supérieur !</div><div class="nu-n">' + n + '</div><p class="nu-t">' + esc(titre(n)) + '</p>' +
-    (acc ? '<p>Globule gagne ' + esc(acc.nom) + ' !</p>' : '') + '<button class="btn large safran">Continuer</button></div>';
+  o.innerHTML = '<div class="nu-carte">' + blot("joie", 140, "fete") + '<div class="etape">Niveau supérieur</div><div class="nu-n">' + n + '</div><p class="nu-t">' + esc(titre(n)) + '</p>' +
+    (acc ? '<p>Globule gagne ' + esc(acc.nom) + '.</p>' : '') + '<button class="btn large safran">Continuer</button></div>';
   document.body.appendChild(o);
   son("niveau"); confettis(120); vibre([20, 60, 20]);
   var b = o.querySelector("button"); b.focus();

@@ -20,7 +20,7 @@ print(nb_pairs([4, 7, 2, 9, 6]), nb_pairs([]))`, { fichier: "copie.py", out: "3 
 
 var PAGE_EPREUVE = {
   titre: "L’épreuve de NSI",
-  sous: "Format officiel pour la session 2027, méthode pas à pas pour l’écrit et la partie pratique, copie commentée, Grand oral.",
+  sous: "",
   html: `
 <div class="chiffres"><div><b>3 h 30</b><span>partie écrite, sur 20, coefficient 0,75</span></div><div><b>1 h</b><span>partie pratique sur ordinateur, sur 20, coefficient 0,25</span></div><div><b>16</b><span>coefficient de la spécialité dans le bac</span></div><div><b>2 / 20</b><span>maîtrise de la langue à l’écrit (nouveau en 2027)</span></div></div>
 
@@ -91,7 +91,7 @@ var PAGE_EPREUVE = {
 
 var PAGE_RESSOURCES = {
   titre: "Ressources",
-  sous: "Liens vérifiés en novembre 2026. Les liens s’ouvrent dans un nouvel onglet.",
+  sous: "Les liens s’ouvrent dans un nouvel onglet.",
   html: `
 <h2>Textes officiels</h2>
 <ul class="liens">
