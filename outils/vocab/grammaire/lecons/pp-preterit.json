@@ -1,0 +1,90 @@
+{
+  "id": "pp-preterit",
+  "pages": [
+    {
+      "titre": "L'idée",
+      "blocs": [
+        {"t": "texte", "h": "En français, « j'ai perdu » sert pour tout le passé. L'anglais a deux temps et choisit selon une seule question : <b>l'action est-elle rangée dans un moment passé et terminé, ou est-elle reliée à maintenant ?</b>"},
+        {"t": "frise", "l": [
+          {"sorte": "point", "de": -3, "txt": "<b>Prétérit</b> : I [[lost]] my keys yesterday.", "rep": "yesterday"},
+          {"sorte": "lien", "de": -2, "a": 0, "txt": "<b>Present perfect</b> : I [[have lost]] my keys (je ne les ai toujours pas).", "rep": "?"}
+        ]},
+        {"t": "puces", "l": [
+          "<b>Prétérit</b> = une case fermée dans le passé. On sait quand, ou on pourrait le dire.",
+          "<b>Present perfect</b> = un pont entre le passé et maintenant. Ce qui compte, c'est la situation d'aujourd'hui, pas la date."
+        ]}
+      ]
+    },
+    {
+      "titre": "La forme",
+      "blocs": [
+        {"t": "tableau", "tetes": ["", "Prétérit", "Present perfect"], "lignes": [
+          ["Affirmation", "I [[worked]] · I [[went]]", "I [[have worked]] · she [[has gone]]"],
+          ["Négation", "I [[didn't work]]", "I [[haven't worked]]"],
+          ["Question", "[[Did]] you [[work]]?", "[[Have]] you [[worked]]?"],
+          ["Contractions", "—", "I've · she's · we haven't"]
+        ]},
+        {"t": "astuce", "h": "Verbes irréguliers : le prétérit est la 2<sup>e</sup> colonne de la liste (<i>went, saw, took</i>), le participe passé la 3<sup>e</sup> (<i>gone, seen, taken</i>). <i>I have went</i> est faux."},
+        {"t": "attention", "h": "<i>She's</i> peut vouloir dire <i>she is</i> ou <i>she has</i>. C'est le mot suivant qui tranche : <i>she's gone</i> = she has gone ; <i>she's tired</i> = she is tired."}
+      ]
+    },
+    {
+      "titre": "Quand employer le prétérit",
+      "blocs": [
+        {"t": "puces", "l": [
+          "Un <b>moment passé précis</b> est donné ou connu : <i>yesterday, last week, two days ago, in 2019, on Monday, at eight, when I was ten</i>.",
+          "Un <b>récit</b> : une suite d'actions passées, les unes après les autres.",
+          "Une <b>période terminée</b> ou une personne qui n'est plus là : <i>Shakespeare wrote 39 plays.</i>",
+          "Les questions en <i>When…?</i>, <i>What time…?</i>, <i>How long ago…?</i>"
+        ]},
+        {"t": "exemples", "l": [
+          {"en": "I [[saw]] her two days ago.", "fr": "Je l'ai vue il y a deux jours."},
+          {"en": "She [[got]] up, [[had]] breakfast and [[left]].", "fr": "Elle s'est levée, a pris son petit-déjeuner et est partie."},
+          {"en": "When [[did]] you [[arrive]]?", "fr": "Quand es-tu arrivé ?"}
+        ]},
+        {"t": "verifie", "q": "We ___ to Rome last summer.", "o": ["have gone", "went", "have been"], "r": 1, "ex": "<i>Last summer</i> est un moment passé et terminé : prétérit."}
+      ]
+    },
+    {
+      "titre": "Quand employer le present perfect",
+      "blocs": [
+        {"t": "puces", "l": [
+          "Une <b>expérience</b>, sans dire quand : <i>ever, never, before, once, twice, three times</i>.",
+          "Un <b>résultat visible maintenant</b> : <i>I've broken my arm</i> (il est cassé).",
+          "Une <b>période pas encore finie</b> : <i>today, this week, this year, so far</i>.",
+          "Une <b>nouvelle récente</b> : <i>just, already, yet</i>.",
+          "Une <b>durée qui continue jusqu'à maintenant</b>, avec <i>for</i> et <i>since</i> : c'est le point suivant."
+        ]},
+        {"t": "exemples", "l": [
+          {"en": "I [[have never eaten]] sushi.", "fr": "Je n'ai jamais mangé de sushis."},
+          {"en": "I [[have drunk]] three coffees today.", "fr": "J'ai bu trois cafés aujourd'hui (la journée n'est pas finie)."},
+          {"en": "She [[has just left]].", "fr": "Elle vient de partir."}
+        ]},
+        {"t": "verifie", "q": "___ you ever ___ a horse?", "o": ["Did / ride", "Have / ridden", "Have / rode"], "r": 1, "ex": "<i>Ever</i> : une expérience, sans date. Present perfect, avec le participe passé <i>ridden</i>."}
+      ]
+    },
+    {
+      "titre": "Les mots repères",
+      "blocs": [
+        {"t": "tableau", "tetes": ["Prétérit", "Present perfect"], "lignes": [
+          ["yesterday", "ever · never"],
+          ["last week, last year…", "already · yet · just"],
+          ["… ago", "so far · recently · lately"],
+          ["in 2019 · on Monday", "for · since (jusqu'à maintenant)"],
+          ["When…? · What time…?", "It's the first time…"]
+        ]},
+        {"t": "attention", "h": "<i>Today, this morning, this week</i> dépendent de l'heure. Il est 10 h : <i>I've had two coffees this morning</i> (la matinée continue). Il est 16 h : <i>I had two coffees this morning</i> (la matinée est finie)."},
+        {"t": "verifie", "q": "It's the first time I ___ snow.", "o": ["see", "saw", "have seen"], "r": 2, "ex": "Après <i>It's the first time…</i>, toujours le present perfect."}
+      ]
+    },
+    {
+      "titre": "Le piège du francophone",
+      "blocs": [
+        {"t": "compare", "fr": "Hier, j'ai vu Paul.", "faux": "Yesterday I have seen Paul.", "vrai": "Yesterday I saw Paul.", "pourquoi": "« J'ai vu » ressemble à « have seen », mais <i>yesterday</i> date l'action : prétérit."},
+        {"t": "compare", "fr": "Je suis allé trois fois à Londres.", "faux": "I went three times to London.", "vrai": "I've been to London three times.", "pourquoi": "Une expérience sans date : present perfect. <i>Been</i> = allé et revenu ; <i>she's gone to London</i> = elle y est encore."},
+        {"t": "astuce", "h": "Deux questions, dans l'ordre. <b>1.</b> Y a-t-il un moment passé et terminé, dans la phrase ou dans le contexte ? → prétérit. <b>2.</b> Sinon, la phrase parle-t-elle de maintenant (expérience, résultat, période en cours) ? → present perfect."},
+        {"t": "verifie", "q": "I ___ my homework, so now I can go out.", "o": ["finished", "have finished"], "r": 1, "ex": "<i>So now</i> : le résultat compte maintenant. Present perfect."}
+      ]
+    }
+  ]
+}

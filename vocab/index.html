@@ -375,6 +375,7 @@ textarea:focus{outline:0;border-color:var(--pri)}
 #modale{position:fixed;inset:0;z-index:40;display:none;align-items:flex-end;justify-content:center;background:rgba(10,6,20,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 #modale.on{display:flex}
 #modale>.carte{width:100%;max-width:600px;max-height:90vh;overflow-y:auto;border-radius:24px 24px 0 0;border-color:var(--trait);box-shadow:none;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+#modale.sur-seance{z-index:60}
 #modale .fermer{display:block;margin:-8px auto 10px;width:48px;height:6px;border-radius:99px;background:var(--ligne);border:0;padding:0;position:relative;z-index:1}
 #modale .fiche .tete{margin-top:-14px}
 
@@ -412,6 +413,60 @@ textarea.g-ta{min-height:96px}
 .g-actions{margin-top:16px}
 .g-intro p{margin:0 0 10px}
 .g-faibles{display:grid;gap:8px}
+/* ---------- leçon de grammaire ---------- */
+.l-pts{display:flex;gap:6px;justify-content:center;margin:-4px 0 10px}
+.l-pts i{width:9px;height:9px;border-radius:50%;background:var(--ligne)}
+.l-pts i.fait{background:var(--pri-l);box-shadow:inset 0 0 0 2px var(--pri)}
+.l-pts i.ici{background:var(--pri);width:24px;border-radius:6px}
+.l-titre{font:400 1.3rem/1.15 var(--titre);color:var(--pri-d);margin:14px 0 10px}
+[data-theme="minuit"] .l-titre{color:var(--pri)}
+.fiche.gram .l-titre:first-child{margin-top:4px}
+.l-sec{font:400 1.45rem/1.15 var(--titre);margin:26px 0 4px;padding-top:16px;border-top:var(--b) dashed var(--ligne)}
+.l-txt{margin:0 0 12px;line-height:1.5}
+.l-txt i,.l-tab i,.l-astuce i,.l-att i,.l-cmp i,.g-fx i{font-family:var(--mot)}
+.l-corps>*+*{margin-top:12px}
+.l-corps .g-regle{margin:0 0 4px}
+.l-corps mark{border-radius:5px;padding:0 2px}
+.l-tab{overflow-x:auto;border:var(--b) solid var(--ligne);border-radius:14px}
+.l-tab table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.35}
+.l-tab th,.l-tab td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1.5px solid var(--ligne)}
+.l-tab tr:last-child th,.l-tab tr:last-child td{border-bottom:0}
+.l-tab thead th{background:var(--pri-l);font-family:var(--titre);font-weight:400;font-size:.98rem;letter-spacing:.02em;color:var(--texte)}
+.l-tab tbody th{font-weight:800;color:var(--texte2);font-size:.86rem}
+.l-tab td{font-family:var(--mot);font-weight:600}
+.l-astuce,.l-att{border-radius:14px;padding:10px 12px;line-height:1.45;font-size:.95rem;border:var(--b) solid}
+.l-astuce{background:var(--ok-l);border-color:var(--ok)}
+.l-att{background:var(--acc-l);border-color:var(--acc)}
+.l-astuce>b:first-child,.l-att>b:first-child{display:block;font-family:var(--titre);font-weight:400;font-size:1rem;letter-spacing:.02em}
+.l-astuce>b:first-child{color:var(--ok-d)}
+.l-att>b:first-child{color:var(--acc-d)}
+[data-theme="minuit"] .l-astuce>b:first-child{color:var(--ok)}
+[data-theme="minuit"] .l-att>b:first-child{color:var(--acc)}
+.l-cmp .p-t{font-family:var(--sans);font-weight:800;color:var(--texte);font-size:.95rem}
+.l-cmp .p-t svg{color:var(--ko-d)}
+.g-frise{display:grid;gap:10px;background:var(--fond);border:var(--b) solid var(--ligne);border-radius:14px;padding:10px 12px 4px}
+.g-fx p{margin:0;line-height:1.4;font-size:.95rem}
+.g-fx svg{display:block;width:100%;max-width:420px;height:auto;overflow:visible}
+.g-fx .fx-axe{stroke:var(--texte2);stroke-width:2;stroke-linecap:round}
+.g-fx .fx-now{stroke:var(--ko);stroke-width:2.5;stroke-dasharray:4 3}
+.g-fx .fx-pt{fill:var(--pri);stroke:var(--trait);stroke-width:2}
+.g-fx .fx-per{fill:var(--pri);stroke:var(--trait);stroke-width:2}
+.g-fx .fx-lien{fill:none;stroke:var(--pri);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.g-fx text{font:700 12px var(--sans);fill:var(--texte2);text-anchor:middle}
+.g-fx .fx-maint{fill:var(--ko-d)}
+[data-theme="minuit"] .g-fx .fx-maint{fill:var(--ko)}
+.g-verif{border:var(--b) dashed var(--pri);border-radius:16px;padding:10px 12px 4px;background:var(--surface)}
+.g-verif .v-t{margin:0 0 2px;font-family:var(--titre);font-size:1rem;letter-spacing:.02em;color:var(--pri-d)}
+[data-theme="minuit"] .g-verif .v-t{color:var(--pri)}
+.g-verif .phrase{margin:4px 0 10px;font-size:1.08rem}
+.g-verif .opt{min-height:46px;padding:10px 13px}
+.g-verif .v-ex{margin:2px 0 10px;line-height:1.45;font-size:.95rem}
+.g-verif .v-ex b:first-child{font-family:var(--titre);font-weight:400}
+.g-revoir{display:inline-flex;align-items:center;gap:6px;border:var(--b) solid var(--ligne);background:var(--surface);color:var(--pri-d);border-radius:999px;padding:5px 12px;font-weight:900;font-size:.88rem;margin:0 0 10px;box-shadow:0 3px 0 var(--ligne);position:relative;top:0;cursor:pointer}
+.g-revoir:active{top:3px;box-shadow:none}
+.g-revoir svg{width:17px;height:17px}
+[data-theme="minuit"] .g-revoir{color:var(--pri)}
+.retour .g-revoir{margin:6px 0 0}
 nav.bas button{font-size:.78rem}
 nav.bas{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:var(--b) solid var(--ligne);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:20}
 nav.bas div{display:flex;max-width:600px;width:100%;padding:6px 10px}
@@ -596,7 +651,7 @@ body:not(.sans-ia) #seance .pied{padding-bottom:calc(88px + env(safe-area-inset-
 <input type="file" id="f-import" accept="application/json,.json" class="sr" aria-hidden="true" tabindex="-1">
 <div class="sr" aria-live="polite" id="annonce"></div>
 
-<script src="grammaire.js?v=1"></script>
+<script src="grammaire.js?v=2"></script>
 <script>
 /* ============================================================
    DONNÉES — listes de mots
@@ -3829,7 +3884,15 @@ function ouvrirFiche(id) {
   history.pushState({ fiche: 1 }, "");
   modale.querySelector(".fermer").focus();
 }
-function fermerFiche(retour) { if (!modale.classList.contains("on")) return; modale.classList.remove("on"); document.body.classList.remove("sans-ia"); if (!retour) history.back(); }
+function fermerFiche(retour) {
+  if (!modale.classList.contains("on")) return;
+  modale.classList.remove("on");
+  if (modale.getAttribute("data-garde") !== "1") document.body.classList.remove("sans-ia");   /* en séance, le bouton IA reste caché */
+  modale.setAttribute("data-garde", "");
+  modale.classList.remove("sur-seance");
+  if (!retour) { retourFiche = true; history.back(); }   /* ce retour ne doit pas quitter la séance */
+}
+var retourFiche = false;
 modale.addEventListener("click", function (e) { if (e.target === modale || e.target.classList.contains("fermer")) fermerFiche(); });
 
 /* ============================================================
@@ -4120,13 +4183,99 @@ function ficheGram(p) {
     (s.b > 0 ? '<p class="petit muted bloc">Boîte ' + s.b + ' sur 5 · ' + pluriel(s.ok, "bonne réponse", "bonnes réponses") + ', ' + pluriel(s.ko, "erreur") + '</p>' : '') +
     '</div>';
 }
+/* ---------- la leçon : écrans (champ lecon de grammaire.js), puis « L'essentiel » ---------- */
+function friseHTML(l) {
+  var X = function (v) { return 26 + (v + 4) * 52; };   /* -4 … +1 ; maintenant = 0 */
+  return '<div class="g-frise">' + l.map(function (e) {
+    var a = e.a == null ? 0 : e.a;
+    var g = '<line x1="8" y1="18" x2="300" y2="18" class="fx-axe"/><path d="M293 13 L301 18 L293 23" class="fx-lien" style="stroke:var(--texte2);stroke-width:2"/>' +
+      '<line x1="' + X(0) + '" y1="4" x2="' + X(0) + '" y2="30" class="fx-now"/>';
+    if (e.sorte === "point") g += '<circle cx="' + X(e.de) + '" cy="18" r="7" class="fx-pt"/>';
+    else if (e.sorte === "periode") g += '<rect x="' + X(e.de) + '" y="12" width="' + (X(a) - X(e.de)) + '" height="12" rx="6" class="fx-per"/>';
+    else g += '<path d="M' + X(e.de) + ' 18 Q' + ((X(e.de) + X(a)) / 2) + ' -6 ' + (X(a) - 3) + ' 14" class="fx-lien"/>' +
+      '<path d="M' + (X(a) - 13) + ' 9 L' + (X(a) - 3) + ' 14 L' + (X(a) - 12) + ' 20" class="fx-lien"/><circle cx="' + X(e.de) + '" cy="18" r="6" class="fx-pt"/>';
+    if (e.rep) g += '<text x="' + X(e.de) + '" y="44">' + esc(e.rep) + '</text>';
+    return '<div class="g-fx"><p>' + surligne(e.txt) + '</p><svg viewBox="0 0 320 50" role="img" aria-label="Frise : passé à gauche, maintenant en pointillé">' + g +
+      '<text x="' + X(0) + '" y="44" class="fx-maint">maintenant</text></svg></div>';
+  }).join("") + '</div>';
+}
+function blocLecon(b) {
+  switch (b.t) {
+    case "texte": return '<p class="l-txt">' + surligne(b.h) + '</p>';
+    case "puces": return '<ul class="g-regle">' + b.l.map(function (x) { return '<li>' + surligne(x) + '</li>'; }).join("") + '</ul>';
+    case "tableau":
+      var rang = b.tetes[0] === "";
+      return '<div class="l-tab"><table><thead><tr>' + b.tetes.map(function (h) { return '<th scope="col">' + surligne(h) + '</th>'; }).join("") + '</tr></thead><tbody>' +
+        b.lignes.map(function (r) { return '<tr>' + r.map(function (c, i) { return rang && i === 0 ? '<th scope="row">' + surligne(c) + '</th>' : '<td>' + surligne(c) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>';
+    case "exemples": return '<ul class="ex g-ex">' + b.l.map(function (e) { return '<li>' + surligne(esc(e.en)) + '<span class="g-fr">' + esc(e.fr) + '</span></li>'; }).join("") + '</ul>';
+    case "frise": return friseHTML(b.l);
+    case "compare": return '<div class="piege l-cmp"><div class="p-t">' + ic("attention") + 'En français : « ' + esc(b.fr) + ' »</div>' +
+      '<p class="g-faux">' + ic("croix") + '<span>' + esc(b.faux) + '</span></p><p class="g-vrai">' + ic("check") + '<span>' + esc(b.vrai) + '</span></p>' +
+      '<p style="margin:4px 0 0">' + b.pourquoi + '</p></div>';
+    case "astuce": return '<div class="l-astuce"><b>Astuce</b>' + b.h + '</div>';
+    case "attention": return '<div class="l-att"><b>Attention</b>' + b.h + '</div>';
+    case "verifie": return '<div class="g-verif" data-r="' + b.r + '"><p class="v-t">À toi</p><p class="phrase">' +
+      esc(b.q).replace(/___/g, '<span class="trou" role="img" aria-label="blanc"></span>') + '</p><div class="qcm" role="group" aria-label="Choisis">' +
+      b.o.map(function (o, i) { return '<button class="opt v-opt" type="button" data-i="' + i + '">' + esc(o) + '</button>'; }).join("") +
+      '</div><p class="v-ex" hidden>' + b.ex + '</p></div>';
+  }
+  return "";
+}
+function blocsLecon(pg) { return '<div class="l-corps">' + pg.blocs.map(blocLecon).join("") + '</div>'; }
+function teteLecon(p) {
+  return '<div class="tete"><div class="puces"><span class="puce">' + esc(p.niv) + '</span><span class="puce">' + esc(GRAM_THEMES[p.theme] || "") + '</span></div>' +
+    '<p class="g-titre">' + esc(p.titre) + '</p><p class="g-acc">' + esc(p.accroche) + '</p></div>';
+}
+function leconEntiere(p) {
+  return p.lecon ? '<h3 class="l-sec">La leçon complète</h3>' + p.lecon.map(function (pg, k) {
+    return '<section><h3 class="l-titre">' + (k + 1) + '. ' + esc(pg.titre) + '</h3>' + blocsLecon(pg) + '</section>';
+  }).join("") : "";
+}
+/* question « À toi » d'une leçon : sans effet sur la progression */
+document.addEventListener("click", function (e) {
+  var o = e.target.closest && e.target.closest(".v-opt");
+  if (o) {
+    var box = o.closest(".g-verif");
+    if (box.classList.contains("fait")) return;
+    box.classList.add("fait");
+    var r = +box.getAttribute("data-r"), bon = +o.getAttribute("data-i") === r;
+    box.querySelectorAll(".v-opt").forEach(function (b) { b.disabled = true; if (+b.getAttribute("data-i") === r) b.classList.add("juste"); });
+    if (!bon) o.classList.add("faux");
+    var ex = box.querySelector(".v-ex");
+    ex.innerHTML = '<b>' + (bon ? "Exact." : "Pas tout à fait.") + '</b> ' + ex.innerHTML;
+    ex.hidden = false;
+    son(bon ? "ok" : "ko");
+    return;
+  }
+  var rv = e.target.closest && e.target.closest(".g-revoir");
+  if (rv) ouvrirFicheG(rv.getAttribute("data-g"), { seance: true });
+});
 function etapeRegle(it) {
   var p = GPAR_ID[it.g];
-  corps.innerHTML = '<div class="etape">Grammaire du jour · le point</div><div class="carte">' + ficheGram(p) + '</div>' +
-    '<div class="pied"><button class="btn large" id="suite">À toi de jouer !</button></div>';
-  son("badge");
-  document.getElementById("suite").onclick = suivant;
+  if (!p.lecon) {
+    corps.innerHTML = '<div class="etape">Grammaire du jour · le point</div><div class="carte">' + ficheGram(p) + '</div>' +
+      '<div class="pied"><button class="btn large" id="suite">À toi de jouer !</button></div>';
+    son("badge");
+    document.getElementById("suite").onclick = suivant;
+    document.getElementById("suite").focus({ preventScroll: true });
+    return;
+  }
+  var n = p.lecon.length, k = it.pg || 0, der = k === n, pts = "";
+  for (var i = 0; i <= n; i++) pts += '<i class="' + (i < k ? "fait" : i === k ? "ici" : "") + '"></i>';
+  corps.innerHTML = '<div class="etape">Grammaire du jour · la leçon · ' + (k + 1) + ' / ' + (n + 1) + '</div>' +
+    '<div class="l-pts" aria-hidden="true">' + pts + '</div>' +
+    '<div class="carte">' + (der ? '<h3 class="l-titre">L\'essentiel à retenir</h3>' + ficheGram(p) :
+      (k === 0 ? '<div class="fiche gram">' + teteLecon(p) + '</div>' : '') + '<h3 class="l-titre">' + (k + 1) + '. ' + esc(p.lecon[k].titre) + '</h3>' + blocsLecon(p.lecon[k])) + '</div>' +
+    '<div class="pied"><div class="ligne-btn">' + (k > 0 ? '<button class="btn sec" id="prec">Retour</button>' : '') +
+    '<button class="btn large" id="suite">' + (der ? "À toi de jouer !" : "Suivant") + '</button></div></div>';
+  if (k === 0) son("badge");
+  var aller = function (j) { it.pg = j; etapeRegle(it); window.scrollTo(0, 0); seanceEl.scrollTop = 0; corps.scrollTop = 0; };
+  document.getElementById("suite").onclick = der ? suivant : function () { aller(k + 1); };
+  if (k > 0) document.getElementById("prec").onclick = function () { aller(k - 1); };
   document.getElementById("suite").focus({ preventScroll: true });
+}
+function revoirHTML(p) {
+  return '<button type="button" class="g-revoir" data-g="' + esc(p.id) + '">' + ic("livre") + (p.lecon ? "Revoir la leçon" : "Revoir la règle") + '</button>';
 }
 function jetons(q) {
   var m = /\{([^}]*)\}/.exec(q);
@@ -4158,7 +4307,7 @@ function finirGram(it, bon, corpsTxt, o) {
   var p = GPAR_ID[it.g], x = p.exos[it.x];
   document.getElementById("retour").innerHTML = retourHTML(bon ? "ok" : o.presque ? "presque" : "ko",
     bon ? pick(BRAVO) : o.presque ? "Presque : vérifie l'orthographe" : pick(ZUT_G),
-    corpsTxt + '<p>' + esc(x.ex) + '</p><p class="petit muted">' + ic("gram") + ' ' + esc(p.titre) + '</p>');
+    corpsTxt + '<p>' + esc(x.ex) + '</p>' + (bon ? '<p class="petit muted">' + ic("gram") + ' ' + esc(p.titre) + '</p>' : revoirHTML(p)));
   corps.querySelectorAll(".retour .petit svg").forEach(function (s) { s.style.cssText = "width:15px;height:15px;vertical-align:-2px"; });
   annonce(bon ? "Exact." : "Pas tout à fait.");
   reagir(bon);
@@ -4177,7 +4326,7 @@ function finirGram(it, bon, corpsTxt, o) {
 }
 function exoGram(it) {
   var p = GPAR_ID[it.g], x = p.exos[it.x];
-  var tete = entete(it, NOM_EXO[x.t]);
+  var tete = entete(it, NOM_EXO[x.t]) + revoirHTML(p);
   if (x.t === "choix") {
     var ordre = melange(x.o.map(function (o, i) { return i; }));
     corps.innerHTML = tete + '<p class="consigne">Choisis la bonne forme.</p>' +
@@ -4303,13 +4452,21 @@ function rendreGram() {
   v.innerHTML = h;
   v.querySelectorAll("[data-g]").forEach(function (b) { b.onclick = function () { ouvrirFicheG(b.getAttribute("data-g")); }; });
 }
-function ouvrirFicheG(id) {
-  document.getElementById("m-corps").innerHTML = ficheGram(GPAR_ID[id]) +
-    '<div class="actions g-actions"><button class="btn" id="g-entr">S\'entraîner sur ce point</button></div>';
+function ouvrirFicheG(id, o) {
+  o = o || {};
+  var p = GPAR_ID[id];
+  if (!p) return;
+  document.getElementById("m-corps").innerHTML = (o.seance ? '<h3 class="l-titre">L\'essentiel à retenir</h3>' : '') + ficheGram(p) + leconEntiere(p) +
+    (o.seance ? '<div class="actions g-actions"><button class="btn" id="g-retour">Revenir à l\'exercice</button></div>' :
+      '<div class="actions g-actions"><button class="btn" id="g-entr">S\'entraîner sur ce point</button></div>');
+  modale.setAttribute("data-garde", document.body.classList.contains("sans-ia") ? "1" : "");
+  modale.classList.toggle("sur-seance", !!o.seance);   /* au-dessus de l'écran de séance */
   modale.classList.add("on");
   document.body.classList.add("sans-ia");
   history.pushState({ fiche: 1 }, "");
-  document.getElementById("g-entr").onclick = function () { demarrerPoint(id); };
+  modale.querySelector(".carte").scrollTop = 0;
+  if (o.seance) document.getElementById("g-retour").onclick = function () { fermerFiche(); };
+  else document.getElementById("g-entr").onclick = function () { demarrerPoint(id); };
   modale.querySelector(".fermer").focus();
 }
 
@@ -4430,6 +4587,7 @@ document.getElementById("s-quitter").onclick = function () {
   quitter();
 };
 window.addEventListener("popstate", function () {
+  if (retourFiche) { retourFiche = false; return; }
   if (modale.classList.contains("on")) fermerFiche(true);
   else if (S) quitter(true);
 });
