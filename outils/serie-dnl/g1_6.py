@@ -206,7 +206,7 @@ SCENES = [
     dict(id="chantiers", chap="V.1 · Shipyards", fond="aube", humeur="calme",
          retenir="French shipbuilding has declined to the benefit of Asian shipyards (South Korea, then China), but survives in niches of excellence. Example: Saint-Nazaire, Chantiers de l'Atlantique, more than 3,000 employees, the biggest cruise ships in the world.",
          beats=[
-        "{chx}Idea four. French shipbuilding has declined, to the benefit of Asian shipyards: {chx.1}first South Korea, then China. "
+        "Idea four. {chx}{chx.1}French shipbuilding has declined, to the benefit of Asian shipyards: first South Korea, then China. "
         "{chx.2}But it survives in niches of excellence: very large cruise ships, and military vessels.",
         "{-chx}{ph3}The example: Saint-Nazaire. Here are the Chantiers de l'Atlantique, "
         "one of the world's largest shipyards. {ph3.1}More than three thousand employees build the biggest cruise ships in the world. "
@@ -231,8 +231,8 @@ SCENES = [
     dict(id="ports", chap="V.1 · Fish and ports", fond="aube", humeur="lumiere",
          retenir="Fishing more than offshore energy: Boulogne-sur-Mer (Channel) and Lorient (Atlantic). 66 ports, but Marseille and Le Havre are only 53rd and 68th in the world by tonnage, far from the Northern Range (Antwerp, Rotterdam).",
          beats=[
-        "{peche}Idea five. French maritime power also rests on the resources of the sea: fishing, energy and minerals. "
-        "{peche.1}France has major fishing ports on the Channel and the Atlantic, {peche.2}but few offshore fossil-fuel reserves.",
+        "Idea five. {peche}{peche.1}French maritime power also rests on the resources of the sea: fishing, energy and minerals. "
+        "{peche.2}France has major fishing ports on the Channel and the Atlantic, {peche.3}but few offshore fossil-fuel reserves.",
         "{-peche}{p1}Let's zoom in on mainland France. This map shows its ports, naval bases and shipyards.",
         "{-p1}{p2}The example: here, on the Channel, Boulogne-sur-Mer. {p2.1}And here, on the Atlantic coast of Brittany, Lorient. "
         "They are among the leading French fishing ports.",
@@ -249,7 +249,7 @@ SCENES = [
         "{-lien6}",
     ], vis={
         "peche": dict(type="liste", titre="Idea 5 · the resources of the sea", cles=["fishing", "few"], items=[
-            "Major fishing ports on the Channel and the Atlantic", "Few offshore fossil-fuel reserves"], x=170, y=180, w=940),
+            "The resources of the sea: fishing, energy, minerals", "Major fishing ports on the Channel and the Atlantic", "Few offshore fossil-fuel reserves"], x=170, y=180, w=940),
         "p1": dict(type="tableau", img="g1-carte-metro-en", de=[1.2, .5, .43], a=[1.25, .5, .43], legende=CARTE_METRO),
         "p2": dict(type="tableau", img="g1-carte-metro-en", de=[1.6, .45, .25], a=[2.3, .4, .22], legende=CARTE_METRO),
         "lien5": dict(type="note", terme="This shows that…", cles=["fishing", "unlike"],
@@ -335,8 +335,8 @@ SCENES = [
     dict(id="bases", chap="V.2 · Bases on every ocean", fond="guerre", humeur="tension",
          retenir="Naval bases overseas (Martinique, French Guiana, Réunion, New Caledonia, French Polynesia), in the mainland (Toulon, Brest, Cherbourg) and abroad (Djibouti, Abu Dhabi): control, secure, appropriate. Example: Toulon, home port of the Charles de Gaulle and the SSNs. Also: Operation Atalanta.",
          beats=[
-        "{bs}Idea two. France controls and secures its maritime space with naval bases on every ocean. "
-        "{bs.1}Overseas: Martinique, French Guiana, Réunion, New Caledonia, French Polynesia. "
+        "{bsi}Idea two. France controls and secures its maritime space with naval bases on every ocean.",
+        "{-bsi}{bs}{bs.1}Overseas: Martinique, French Guiana, Réunion, New Caledonia, French Polynesia. "
         "{bs.2}In the mainland: Toulon, Brest and Cherbourg. {bs.3}And abroad: Djibouti and Abu Dhabi.",
         "{-bs}{log}The logic is threefold. {log.1}Control the world's maritime space: the bases, and the submarines on patrol. "
         "{log.2}Secure it: the world shipping route, the routes between French territories, and the raw material supply areas "
@@ -353,7 +353,9 @@ SCENES = [
         "{-lien9}{m8}Also: the Gulf of Aden, off Somalia. Here, France takes part in Operation Atalanta, a European naval operation against piracy.",
         "{-m8}",
     ], vis={
-        "bs": dict(type="liste", titre="Idea 2 · French naval bases", cles=["Overseas", "mainland", "abroad"], items=[
+        "bsi": dict(type="def", cles=["controls", "secures", "every ocean"], terme="Idea 2 · naval bases",
+                    t="France controls and secures its maritime space with naval bases on every ocean.", x=170, y=200, w=940),
+        "bs": dict(type="liste", titre="French naval bases", cles=["Overseas", "mainland", "abroad"], items=[
             "Overseas: Martinique, French Guiana, Réunion, New Caledonia, French Polynesia",
             "In the mainland: Toulon, Brest, Cherbourg", "Abroad: Djibouti, Abu Dhabi"], x=150, y=150, w=980),
         "log": dict(type="liste", titre="A threefold logic", cles=["Control", "Secure", "Appropriate"], items=[
