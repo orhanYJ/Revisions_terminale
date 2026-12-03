@@ -54,7 +54,7 @@ def extraire(html):
 
     # --- l'intrigue : trois parties, huit passages localisés
     rangs = soup.select("#p2 table.tbl tr")[1:]
-    pts = ["<b>" + en(r.find_all("td")[0]) + " — " + e(en(r.find_all("td")[1])) + ".</b> " + e(phrases(en(r.find_all("td")[2]), 1, 160))
+    pts = ["<b>" + en(r.find_all("td")[0]) + ": " + e(en(r.find_all("td")[1])) + ".</b> " + e(phrases(en(r.find_all("td")[2]), 1, 160))
            for r in rangs]
     intrigue = [{
         "k": "p2|structure", "t": "Structure",
@@ -106,7 +106,7 @@ def extraire(html):
     concepts = []
     for nom, p in zip(CONCEPTS, sec["p3"].select(".panel")):
         h = en(p.find("h5"))
-        role = h.split(" — ")[0]
+        role = re.split(r" — |\u00a0?: ", h)[0]
         concepts.append({
             "k": "p3|" + nom, "t": "Mécanisme",
             "q": e(nom), "qq": "What does it do?", "r": e(role), "inv": True, "qqi": "Which mechanism of the novel?",

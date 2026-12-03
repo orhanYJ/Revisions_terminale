@@ -97,7 +97,7 @@ CH.e1 = {
   sections: [
     { id: "e1-1", t: "Mesurer la croissance", h:
       '<p class="lede">La croissance économique est l’<b>augmentation durable de la production</b> de biens et de services d’un pays. On la mesure par le taux de variation du <b>produit intérieur brut (PIB) en volume</b>.</p>' +
-      '<div class="def"><b>PIB</b> — somme des valeurs ajoutées produites sur le territoire pendant un an (plus les impôts sur les produits, moins les subventions). <b>En volume</b>, il est corrigé de la hausse des prix : on mesure les quantités produites, pas l’inflation.</div>' +
+      '<div class="def"><b>PIB</b>, somme des valeurs ajoutées produites sur le territoire pendant un an (plus les impôts sur les produits, moins les subventions). <b>En volume</b>, il est corrigé de la hausse des prix : on mesure les quantités produites, pas l’inflation.</div>' +
       '<p>Rappel de Première : un PIB qui augmente <b>en valeur</b> peut stagner en volume si seuls les prix montent. C’est donc toujours le PIB en volume qui mesure la croissance.</p>' +
       '<div data-graph="e1-pib"></div>' +
       '<p>Le graphique montre trois âges de la croissance française. Pendant les « Trente Glorieuses », la croissance est forte et régulière (5,2 % par an en moyenne de 1950 à 1973). Après les chocs pétroliers (1975 : −0,9 %), elle ralentit nettement. Depuis 2008, elle dépasse rarement 2 %, avec deux récessions : 2009 (−2,8 %, crise financière) et 2020 (−7,4 %, Covid), suivie d’un rattrapage en 2021 (+6,9 %).</p>' +
@@ -108,8 +108,8 @@ CH.e1 = {
 
     { id: "e1-2", t: "Les sources : des facteurs plus nombreux et mieux combinés", h:
       '<p class="lede">Pour produire plus, il n’y a que deux moyens : utiliser <b>plus de facteurs de production</b>, ou les utiliser <b>plus efficacement</b>.</p>' +
-      '<div class="def"><b>Croissance extensive</b> — croissance due à l’augmentation des quantités de facteurs : plus de travailleurs ou d’heures travaillées, plus de capital (machines, bâtiments, logiciels).</div>' +
-      '<div class="def"><b>Croissance intensive</b> — croissance due à la hausse de la productivité : on obtient plus de production avec les mêmes quantités de facteurs.</div>' +
+      '<div class="def"><b>Croissance extensive</b>, croissance due à l’augmentation des quantités de facteurs : plus de travailleurs ou d’heures travaillées, plus de capital (machines, bâtiments, logiciels).</div>' +
+      '<div class="def"><b>Croissance intensive</b>, croissance due à la hausse de la productivité : on obtient plus de production avec les mêmes quantités de facteurs.</div>' +
       '<p>Il faut distinguer deux mesures de la productivité :</p>' +
       '<ul><li>la <b>productivité (apparente) du travail</b> = production ÷ quantité de travail (par emploi ou par heure). Elle augmente aussi quand chaque travailleur dispose de plus de capital ;</li><li>la <b>productivité globale des facteurs (PGF)</b> mesure l’efficacité de la <b>combinaison</b> du travail et du capital. C’est la part de la croissance que l’augmentation des quantités de facteurs n’explique pas.</li></ul>' +
       '<div class="aut"><span class="mono">RS</span><span class="an">Robert Solow<small>1924-2023 · Nobel 1987</small></span><span class="ad">Dans son modèle (1956), l’accumulation du capital seule s’essouffle : chaque machine supplémentaire rapporte moins que la précédente (rendements décroissants). Seul le progrès technique permet une croissance durable. En 1957, il mesure qu’aux États-Unis, de 1909 à 1949, environ 87,5 % de la hausse de la production par heure de travail vient du progrès technique et non du capital. Ce « <b>résidu</b> » est la PGF.</span></div>' +
@@ -121,7 +121,7 @@ CH.e1 = {
 
     { id: "e1-3", t: "Le progrès technique est endogène", h:
       '<p class="lede">Chez Solow, le progrès technique est <b>exogène</b> : il vient de l’extérieur du modèle, comme une « manne tombée du ciel ». Les théories de la <b>croissance endogène</b>, à partir des années 1980, expliquent au contraire qu’il est <b>produit par des décisions économiques</b>.</p>' +
-      '<div class="def"><b>Innovation</b> — application économique d’une invention : nouveau produit, nouveau procédé de production, nouvelle organisation, nouveau débouché. L’<b>invention</b> est la découverte ; l’innovation est sa mise sur le marché.</div>' +
+      '<div class="def"><b>Innovation</b>, application économique d’une invention : nouveau produit, nouveau procédé de production, nouvelle organisation, nouveau débouché. L’<b>invention</b> est la découverte ; l’innovation est sa mise sur le marché.</div>' +
       '<p>Trois sources d’innovation sont mises en avant par les économistes :</p>' +
       '<div class="aut"><span class="mono">PR</span><span class="an">Paul Romer<small>né en 1955 · Nobel 2018</small></span><span class="ad">L’investissement en <b>recherche et développement</b> produit des connaissances. Or une connaissance est <b>non rivale</b> : l’utiliser n’empêche pas les autres de l’utiliser. Elle se diffuse et profite à d’autres entreprises : ce sont des <b>externalités positives</b>, qui rendent les rendements croissants.</span></div>' +
       '<div class="aut"><span class="mono">RL</span><span class="an">Robert Lucas<small>1937-2023 · Nobel 1995</small></span><span class="ad">Le <b>capital humain</b> (connaissances et compétences acquises par la formation et l’expérience) rend chacun plus productif, et rend aussi plus productifs ceux qui travaillent avec lui.</span></div>' +
@@ -132,7 +132,7 @@ CH.e1 = {
       '<p>Conséquence importante : si la croissance dépend de l’investissement en connaissances, l’<b>État a un rôle</b> à jouer, parce que le marché seul sous-investit dans les activités dont les bénéfices profitent aussi aux autres (externalités) : financement de la recherche fondamentale, de l’éducation, crédit d’impôt recherche.</p>' },
 
     { id: "e1-4", t: "Les institutions et la destruction créatrice", h:
-      '<div class="def"><b>Institutions</b> — ensemble des règles qui encadrent les comportements dans une société : règles formelles (Constitution, lois, droits de propriété, contrats) et informelles (normes, coutumes). Douglass North (Nobel 1993) les appelle les « <b>règles du jeu</b> ».</div>' +
+      '<div class="def"><b>Institutions</b>, ensemble des règles qui encadrent les comportements dans une société : règles formelles (Constitution, lois, droits de propriété, contrats) et informelles (normes, coutumes). Douglass North (Nobel 1993) les appelle les « <b>règles du jeu</b> ».</div>' +
       '<p>Pourquoi investir ou innover si le fruit de l’effort peut être confisqué, copié sans contrepartie ou détruit par l’arbitraire ? Les <b>droits de propriété</b> (droit d’utiliser un bien, d’en tirer un revenu et de le céder) garantis par un <b>État de droit</b> sécurisent les gains futurs. Le <b>brevet</b> donne à l’innovateur un monopole d’exploitation temporaire (au plus vingt ans) en échange de la publication de son invention.</p>' +
       '<div data-chain="e1-inst"></div>' +
       '<div class="aut"><span class="mono">AR</span><span class="an">Daron Acemoglu et James Robinson<small>Nobel 2024 avec Simon Johnson</small></span><span class="ad">Des institutions <b>inclusives</b> (droits de propriété pour tous, concurrence, pouvoir politique partagé) favorisent la croissance ; des institutions <b>extractives</b>, qui permettent à une élite de capter les richesses, la bloquent.</span></div>' +
@@ -159,8 +159,8 @@ CH.e1 = {
       '<div class="plus"><p>Ces inégalités ne sont pas une fatalité : leur ampleur dépend de l’éducation (la « course » de Goldin et Katz), de la formation continue, de la fiscalité et de la concurrence (qui limite la durée des rentes). Philippe Aghion souligne que les inégalités nées de l’innovation s’accompagnent souvent de davantage de mobilité sociale que les rentes héritées.</p></div>' },
 
     { id: "e1-6", t: "Les limites écologiques de la croissance", h:
-      '<div class="def"><b>Croissance soutenable</b> — croissance qui répond aux besoins du présent sans compromettre la capacité des générations futures à répondre aux leurs. Elle suppose de préserver un stock de capital (physique, humain, naturel, institutionnel) transmissible.</div>' +
-      '<div class="def"><b>Capital naturel</b> — ensemble des ressources naturelles (sols, eau, forêts, énergies fossiles, minerais, biodiversité, climat stable) qui rendent des services à l’économie.</div>' +
+      '<div class="def"><b>Croissance soutenable</b>, croissance qui répond aux besoins du présent sans compromettre la capacité des générations futures à répondre aux leurs. Elle suppose de préserver un stock de capital (physique, humain, naturel, institutionnel) transmissible.</div>' +
+      '<div class="def"><b>Capital naturel</b>, ensemble des ressources naturelles (sols, eau, forêts, énergies fossiles, minerais, biodiversité, climat stable) qui rendent des services à l’économie.</div>' +
       '<p>Produire, c’est prélever des ressources et rejeter des déchets. La croissance se heurte donc à trois limites, que le programme cite explicitement :</p>' +
       '<ul><li>l’<b>épuisement des ressources</b> non renouvelables (pétrole, gaz, minerais) et la surexploitation des ressources renouvelables (forêts, poissons, nappes d’eau) ;</li><li>la <b>pollution</b> de l’air, de l’eau et des sols ;</li><li>le <b>réchauffement climatique</b>, dû aux émissions de gaz à effet de serre.</li></ul>' +
       '<div data-chain="e1-limites"></div>' +

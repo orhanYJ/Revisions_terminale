@@ -136,7 +136,7 @@ var PAGE_RESSOURCES = {
 </ul>
 <h2>Vidéos</h2>
 <ul class="liens">
-<li><a href="https://www.youtube.com/watch?v=pg5YeSsOLZU" target="_blank" rel="noopener">Récursivité — NSI Terminale</a> · Les Bons Profs (7 min)</li>
+<li><a href="https://www.youtube.com/watch?v=pg5YeSsOLZU" target="_blank" rel="noopener">Récursivité : NSI Terminale</a> · Les Bons Profs (7 min)</li>
 <li><a href="https://www.youtube.com/watch?v=Ft2yeWCPCQY" target="_blank" rel="noopener">Récursivité, calcul de puissance, appels visualisés avec Thonny</a> · Cédric Gerland (10 min)</li>
 <li><a href="https://www.youtube.com/watch?v=0r-pSf3PwVQ" target="_blank" rel="noopener">Les structures de données : pile, file et liste</a> · NovelClass (5 min)</li>
 <li><a href="https://www.youtube.com/watch?v=e6HTG-mXFg8" target="_blank" rel="noopener">Le vocabulaire de la programmation orientée objet</a> · École Hexagone (6 min)</li>

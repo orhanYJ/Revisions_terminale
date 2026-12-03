@@ -75,8 +75,8 @@ h1 { margin: 3px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-we
 .pied { font-size: 7pt; color: var(--muted); display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 3px; margin-top: 4px; flex: 0 0 auto; }
 </style></head><body>
 <div class="page" id="recto">${tete(false)}<div class="corps">
-  <div class="lab">${FR ? "Les notes — à développer à voix haute" : "Your notes — to develop out loud"}</div>${secs}
-  <div class="jury"><div class="lab">${FR ? "Questions possibles du jury — réponses courtes" : "Possible questions from the jury — short answers"}</div>${jury}</div>
+  <div class="lab">${FR ? "Les notes : à développer à voix haute" : "Your notes: to develop out loud"}</div>${secs}
+  <div class="jury"><div class="lab">${FR ? "Questions possibles du jury : réponses courtes" : "Possible questions from the jury: short answers"}</div>${jury}</div>
 </div><div class="pied"><span>${FR ? "Atlas de révision · Oral" : "Revision Atlas · Oral"}</span><span>${FR ? "Recto · les notes" : "Front · the notes"}</span></div></div>
 <div class="page" id="verso">${tete(true)}<div class="corps">
   <div class="lab">${FR ? "Le discours rédigé (≈ 4 min 30 à voix haute)" : "The written speech (≈ 4 min 30 out loud)"}</div>${disc}

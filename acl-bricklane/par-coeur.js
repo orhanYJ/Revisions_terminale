@@ -28,7 +28,7 @@
   /* ---------- CONFIG (propre à chaque site, écrit par outils/par-coeur/build.py) ---------- */
   var SITE = "acl-bricklane";
   var NOM = "Brick Lane";
-  var DONNEES = "par-coeur-data.js?v=82686d71";
+  var DONNEES = "par-coeur-data.js?v=ac7007ae";
   var COULEURS = {"fond": "var(--page, #FBF9F3)", "fond2": "var(--page-2, #F2EEE3)", "encre": "var(--ink, #1E2330)", "encre2": "var(--ink-2, #5B6272)", "trait": "var(--cloth, #16233F)", "acc": "var(--cloth, #16233F)", "acc-fonce": "#7A5B1C", "sur-acc": "var(--gilt-2, #E6CB8B)", "vert": "#2F6A4F", "rouge": "var(--ribbon, #8E2436)"};
   var POLICES = {"texte": "var(--body, 'Spectral', Georgia, serif)", "titre": "var(--display, 'EB Garamond', Georgia, serif)"};
   var BOUTON = {"avant": "#btn-search", "classe": "", "libelle": "Par cœur"};

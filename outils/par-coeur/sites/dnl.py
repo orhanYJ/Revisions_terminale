@@ -114,11 +114,11 @@ def nettoyer(t):
     t = re.sub(r"(^|(?<=[.;:] ))(?:Document study|Étude de documents)(?: (?:on|sur) (?:la |le |les |l')?[\w\-éè]+)?(?:, (?:[Ss]ource|[Dd]ocument) [\w\d]+)?\s*:\s*", r"\1" + M, t)
     t = re.sub(r"(^|(?<=[.;] ))(?:[Ss]ource \d+|[Dd]ocument [A-Z])\s*:\s*", r"\1" + M, t)
     t = re.sub(r":? see “Points to watch”| : voir « Points de vigilance »", "", t)
-    t = re.sub(r" — (?:the animation below follows those steps to 1939|l'animation ci-dessous suit ces marches jusqu'en 1939)", "", t)
+    t = re.sub(r"(?: —|\u00a0?:) (?:the animation below follows those steps to 1939|l'animation ci-dessous suit ces marches jusqu'en 1939)", "", t)
     t = re.sub(r"\s*(?:The three questions and the site's answers are in the panel below\.|Les trois questions et les réponses du site sont dans le panneau ci-dessous\.)", "", t)
     # renvois à la structure du site (« key term », « case study », « le chapitre »)
     t = re.sub(r"\s*\((?:key term|case study #?\d+)\)", "", t)
-    t = re.sub(r"\s*—\s*(?:the chapter's Key Term|le Key Term du chapitre)(?=[.,])", "", t)
+    t = re.sub(r"\s*[—:]\s*(?:the chapter's Key Term|le Key Term du chapitre)(?=[.,])", "", t)
     t = re.sub(r"\s*(?:Key Term of the chapter|Key Term du chapitre)\.", "", t)
     t = re.sub(r"^(?:Case study|Étude de cas) #?\d+\s*(?:—|:)\s*", M, t)
     t = re.sub(r"^The chapter opens with a photograph of ", "A photograph shows ", t)
@@ -220,7 +220,7 @@ def cartes_dates(code, C):
         if a:
             c["_iv"] = a   # intervalle couvert ; la date triable est posée par dates_triables()
         if evf:
-            c["fr"] = "<b>" + e(df) + "</b> — " + e(nettoyer(evf))
+            c["fr"] = "<b>" + e(df) + "</b> : " + e(nettoyer(evf))
         out.append((a[0] if a else 0, i, c))
     out.sort(key=lambda x: (x[0], x[1]))
     return [c for _, _, c in out]
@@ -283,7 +283,7 @@ def cartes_idees(code, C):
             fr = idea.get("fr") or {}
             if fr.get("title") and fr.get("ex"):
                 exf, detf = couper_exemple(fr["ex"])
-                c["fr"] = "<b>" + e(nettoyer(fr["title"])) + "</b><br>Ex. — " + e(exf) + (detf.replace("<p>", " ").replace("</p>", "") if detf else "")
+                c["fr"] = "<b>" + e(nettoyer(fr["title"])) + "</b><br>Ex. : " + e(exf) + (detf.replace("<p>", " ").replace("</p>", "") if detf else "")
             cs.append(c)
         titre = s["num"] + " · " + nettoyer(s["title"])
         groupes.append((titre, cs))
@@ -319,7 +319,7 @@ def cartes_chiffres(code, C):
              "inv": True, "qqi": "What does this figure measure?"}
         f = kff.get("numbers", [])
         if i < len(f):
-            c["fr"] = "<b>" + e(f[i][0]) + "</b> — " + e(nettoyer(f[i][1]))
+            c["fr"] = "<b>" + e(f[i][0]) + "</b> : " + e(nettoyer(f[i][1]))
         nums.append(c)
     for i, (n, m) in enumerate(kf.get("people", [])):
         k = code + "|pers|" + n
@@ -331,7 +331,7 @@ def cartes_chiffres(code, C):
              "inv": True, "qqi": "Who is it?"}
         f = kff.get("people", [])
         if i < len(f):
-            c["fr"] = "<b>" + e(f[i][0]) + "</b> — " + e(nettoyer(re.sub(r";[^;]*\b(?:source \d|étude de documents)[^;]*$", "", f[i][1])))
+            c["fr"] = "<b>" + e(f[i][0]) + "</b> : " + e(nettoyer(re.sub(r";[^;]*\b(?:source \d|étude de documents)[^;]*$", "", f[i][1])))
         pers.append(c)
     return nums, pers
 
@@ -360,7 +360,7 @@ def chapitre(code, C, court):
     p_chiffres = paquets([("Key figures", nums)]) + paquets([("Key people", pers)])
     return {
         "id": code.lower(),
-        "titre": code + " — " + C["title"],
+        "titre": code + " · " + C["title"],
         "court": code + " · " + court,
         "paquets": entrelacer([p_idees, p_dates, p_vocab, p_chiffres]),
     }
@@ -424,7 +424,7 @@ def oral(th, D):
         }]
         cs += jury(base, en, fr, "Jury · " + it["q"])
         paq.append(("Key term · " + it["q"], cs))
-    titre = "Oral — " + sujet + ", " + th["theme"][0].replace("Theme " + n + ": ", "Theme " + n + " · ")
+    titre = "Oral · " + sujet + ", " + th["theme"][0].replace("Theme " + n + ": ", "Theme " + n + " · ")
     return {"id": "oral-" + th["id"], "titre": titre, "court": "Oral · " + sujet + " T" + n, "paquets": paquets(paq)}
 
 
@@ -467,7 +467,7 @@ def extraire(html):
                               "texte": "Apprendre ce chapitre par cœur",
                               "sous": "Dates, définitions, chiffres, exemples : des cartes qui reviennent"})
             # l'oral du thème, après ses chapitres
-            th = next((t for t in syl if t.get("fait") and t["subject"] == subj and t["theme"][0].split(":")[0] == theme["name"].split(" —")[0]), None)
+            th = next((t for t in syl if t.get("fait") and t["subject"] == subj and t["theme"][0].split(":")[0] == re.split(r" —|:", theme["name"])[0]), None)
             D = th and ORAL.get(th["id"])
             if D and (D.get("issues") or D.get("terms")):
                 u = oral(th, D)

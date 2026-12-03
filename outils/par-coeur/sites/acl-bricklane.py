@@ -109,7 +109,7 @@ def citations(soup):
         x = ("<p><b>The words.</b> " + mots + "</p>" if mots else "") + \
             ("<p><b>In an essay.</b> <em>" + copie + "</em></p>" if copie else "") + \
             "<p>" + phrases(an_en, 2) + "</p>"
-        fr = "<p><b>" + t_fr + "</b> — " + loc_fr + "</p><p>" + phrases(an_fr, 1) + "</p>"
+        fr = "<p><b>" + t_fr + "</b> : " + loc_fr + "</p><p>" + phrases(an_fr, 1) + "</p>"
         lieu_court = loc_en.split(";")[0].rstrip(".")
         carte = {"k": "cit|" + num + "|" + t_en, "t": "Quotation", "q": t_en, "x": x, "fr": fr}
         if num in SANS_CIT:
@@ -147,7 +147,7 @@ def extraire(html):
         c = cit.get(ch, {"cit": [], "qui": []})
         unites.append({
             "id": "ch%d" % ch,
-            "titre": "Brick Lane — Chapter %d" % ch,
+            "titre": "Brick Lane: Chapter %d" % ch,
             "court": "Chapter %d" % ch,
             "paquets": paquets([
                 ("Quotations", c["cit"]),

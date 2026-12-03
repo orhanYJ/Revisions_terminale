@@ -170,7 +170,7 @@ CHAPS["t2-a1"] = { th: "t2", code: "T2 · AXE 1", t: "La dimension politique de 
 CHAPS["t2-a2"] = { th: "t2", code: "T2 · AXE 2", t: "Le défi de la construction de la paix",
   ess: [
     "Les traités de Westphalie (24 octobre 1648) mettent fin à la guerre de Trente Ans au terme du premier grand congrès diplomatique européen.",
-    "Ils fondent un ordre dit « westphalien » : des États souverains, égaux en droit, qui négocient et cherchent l'équilibre — même si cette lecture est en partie un mythe construit après coup.",
+    "Ils fondent un ordre dit « westphalien » : des États souverains, égaux en droit, qui négocient et cherchent l'équilibre, même si cette lecture est en partie un mythe construit après coup.",
     "Au XXe siècle, la paix doit aussi reposer sur la sécurité collective : l'ONU (1945) interdit le recours à la force, sauf légitime défense ou autorisation du Conseil de sécurité.",
     "Kofi Annan, secrétaire général de 1997 à 2006, multiplie les opérations de paix, tire les leçons des échecs du Rwanda et de Srebrenica et promeut la « responsabilité de protéger ».",
     "Mais l'ONU dépend des grandes puissances : la guerre d'Irak de 2003, lancée sans son accord, montre les limites de la sécurité collective."
@@ -243,7 +243,7 @@ CHAPS["t2-a2"] = { th: "t2", code: "T2 · AXE 2", t: "Le défi de la constructio
     ["Consolidation de la paix", "Reconstruire l'État, la justice et l'économie pour éviter la reprise du conflit."],
     ["Veto", "Droit des cinq membres permanents du Conseil de sécurité de bloquer une résolution."]
   ],
-  bac: { s: "Construire la paix depuis le XVIIe siècle", type: "Sujet tombé au bac en juin 2025 (jour 2) ; plan proposé par le site — corrigé complet dans le dossier du thème 2", h: "<p><b>Problématique possible :</b> comment les sociétés ont-elles tenté de construire une paix durable, des traités entre souverains à la sécurité collective, et pourquoi cette paix reste-t-elle fragile ?</p><p><b>I. Faire la paix par les traités entre États (1648-1815).</b> Westphalie (24 octobre 1648) ; équilibre (Utrecht 1713) ; Vienne (1815).</p><p><b>II. Faire la paix par la sécurité collective (XXe siècle).</b> SDN (1920), échec ; ONU (1945) ; Kofi Annan : Timor, rapport Brahimi, responsabilité de protéger.</p><p><b>III. Une paix toujours fragile.</b> Rwanda (1994), Irak (2003), veto ; conflits gelés ; échecs au Moyen-Orient (Oslo).</p>" }
+  bac: { s: "Construire la paix depuis le XVIIe siècle", type: "Sujet tombé au bac en juin 2025 (jour 2) ; plan proposé par le site, corrigé complet dans le dossier du thème 2", h: "<p><b>Problématique possible :</b> comment les sociétés ont-elles tenté de construire une paix durable, des traités entre souverains à la sécurité collective, et pourquoi cette paix reste-t-elle fragile ?</p><p><b>I. Faire la paix par les traités entre États (1648-1815).</b> Westphalie (24 octobre 1648) ; équilibre (Utrecht 1713) ; Vienne (1815).</p><p><b>II. Faire la paix par la sécurité collective (XXe siècle).</b> SDN (1920), échec ; ONU (1945) ; Kofi Annan : Timor, rapport Brahimi, responsabilité de protéger.</p><p><b>III. Une paix toujours fragile.</b> Rwanda (1994), Irak (2003), veto ; conflits gelés ; échecs au Moyen-Orient (Oslo).</p>" }
 };
 
 /* ======================= THÈME 2 — OBJET DE TRAVAIL CONCLUSIF ======================= */

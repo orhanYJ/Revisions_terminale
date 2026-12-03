@@ -921,7 +921,7 @@ def extraire(html):
                 liste = [("Les mots à savoir", defs)] + [(p, groupes[p]) for p in ordre]
                 if not any(c for _, c in liste):
                     continue
-                titre = "Chapitre " + num + " — " + ch["title"]
+                titre = "Chapitre " + num + " : " + ch["title"]
                 unites.append({
                     "id": u,
                     "titre": titre,

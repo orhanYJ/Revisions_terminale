@@ -438,7 +438,7 @@ WIDGETS_EXT["algo-frise"] = function (z, opt, O) {
         '<div style="font-family:var(--mono);font-size:.78rem;font-weight:700;color:var(--encre2)">' + e.t + '</div><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:3px">' +
         e.ev.map(function (v) { var c = COUL[v[2]]; return '<span style="font-family:var(--mono);font-size:.76rem;border:1.5px solid ' + c[0] + ';background:' + c[1] + ';border-radius:7px;padding:2px 7px"><b>' + v[0] + "</b> " + O.esc(v[1]) + "</span>"; }).join("") + "</div></div>";
     });
-    h += '</div><div class="jauge" style="margin-top:8px">part du matériel (bleu) et du logiciel (vert) dans l’effort et la valeur — ordre de grandeur illustratif<div style="display:flex;height:14px;border-radius:7px;overflow:hidden;border:1px solid var(--ligne2);margin-top:4px"><div id="jm" class="jg" style="background:var(--bleu)"></div><div style="flex:1;background:var(--vert)"></div></div></div>';
+    h += '</div><div class="jauge" style="margin-top:8px">part du matériel (bleu) et du logiciel (vert) dans l’effort et la valeur, ordre de grandeur illustratif<div style="display:flex;height:14px;border-radius:7px;overflow:hidden;border:1px solid var(--ligne2);margin-top:4px"><div id="jm" class="jg" style="background:var(--bleu)"></div><div style="flex:1;background:var(--vert)"></div></div></div>';
     h += '<div class="legende">' + ["m", "l", "i", "r"].map(function (k) { return '<span><i style="background:' + COUL[k][1] + ";border-color:" + COUL[k][0] + '"></i>' + COUL[k][2] + "</span>"; }).join("") + "</div></div>";
     sc.innerHTML = h;
   }

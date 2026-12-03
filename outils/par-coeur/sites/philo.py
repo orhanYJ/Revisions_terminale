@@ -248,7 +248,7 @@ def extraire(html):
                         a = AUT.get(m.get("aut")) or auteur_de(m["citRef"].split(",")[0])
                         cartes.append({"k": "cit|" + cle_texte(m["cit"])[:80], "t": "Citation",
                                        "q": '<span class="pq-idee">La question de la liberté de la volonté</span>',
-                                       "qq": "Qui l'a dit — et avec quels mots ?", "cit": m["cit"],
+                                       "qq": "Qui l'a dit, et avec quels mots ?", "cit": m["cit"],
                                        "r": a["nom"], "rc": a["nom"],
                                        "x": '<p class="pq-src">' + esc(m["citRef"]) + "</p>", "g": "auteur"})
                 if s.get("prose"):
@@ -261,7 +261,7 @@ def extraire(html):
                                    "r": esc(nu(s.get("chapo", ""))), "pts": pts})
                 groupes.append((s["n"] + " " + s["nom"], cartes))
         if groupes:
-            unites.append({"id": "cours", "titre": "Le cours · " + ch["n"] + ". " + ch["titre"] + " — " + ch["question"],
+            unites.append({"id": "cours", "titre": "Le cours · " + ch["n"] + ". " + ch["titre"] + " : " + ch["question"],
                            "court": "Le cours : " + ch["titre"].lower(), "paquets": paquets(groupes),
                            "ancre": ".inner > .chap-cross", "lien": "Apprendre ce chapitre par cœur"})
 
@@ -371,7 +371,7 @@ def extraire(html):
             x += "<p>" + expl + "</p>"
         if litteral:
             carte = {"k": k, "t": "Citation", "q": '<span class="pq-idee">' + esc(gloss) + "</span>",
-                     "qq": "Qui l'a dit — et avec quels mots ?", "cit": c["texte"], "r": esc(nom), "x": x,
+                     "qq": "Qui l'a dit, et avec quels mots ?", "cit": c["texte"], "r": esc(nom), "x": x,
                      "g": "auteur", "rc": nom}
             if len(c["texte"]) <= 110:
                 carte["qc"] = "« " + c["texte"] + " »"
@@ -464,7 +464,7 @@ def extraire(html):
                  "qq": "Quelle est sa thèse ?", "date": annee(a["dates"]), "dl": a["dates"], "ev": a["nom"]}
             th = a.get("theses") or []
             if len(th) >= 2:
-                c["r"] = esc(a["courant"]) + " — " + esc(a["predilection"])
+                c["r"] = esc(a["courant"]) + " : " + esc(a["predilection"])
                 c["pts"] = ["<b>" + esc(t["sujet"]) + ".</b> " + esc(phrases(t["texte"])[0]) for t in th]
                 c["x"] = "<p>" + a["these"] + "</p>" + x
             else:

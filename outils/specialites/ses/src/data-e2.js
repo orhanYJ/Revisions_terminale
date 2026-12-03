@@ -95,7 +95,7 @@ CH.e2 = {
       '<p class="lede">Le commerce international est l’échange de biens et de services entre pays. Une <b>exportation</b> est une vente à un non-résident ; une <b>importation</b>, un achat à un non-résident.</p>' +
       '<div data-graph="e2-monde"></div>' +
       '<p>En 2024, selon l’OMC, les exportations mondiales de marchandises atteignent 24 430 milliards de dollars (+2 %) et celles de services commerciaux 8 690 milliards (+9 %). La Chine est le premier exportateur de marchandises (3 580 milliards de dollars, soit environ 15 % du total) ; les États-Unis sont le premier importateur.</p>' +
-      '<div class="def"><b>Solde commercial</b> — exportations moins importations de biens. Négatif : déficit ; positif : excédent. Le <b>taux de couverture</b> = exportations ÷ importations × 100.</div>' +
+      '<div class="def"><b>Solde commercial</b>, exportations moins importations de biens. Négatif : déficit ; positif : excédent. Le <b>taux de couverture</b> = exportations ÷ importations × 100.</div>' +
       '<div data-graph="e2-france"></div>' +
       '<p>La France affiche un déficit des échanges de biens : −69,2 milliards d’euros en 2025, contre environ −79 milliards en 2024, d’après la Douane. L’amélioration vient surtout des matériels de transport (aéronautique, automobile), des produits pharmaceutiques (solde record) et d’une facture énergétique plus faible. Un déficit n’est pas en soi une « perte » : il traduit aussi le fait que le pays consomme et investit plus qu’il ne produit, et achète des biens intermédiaires utiles à ses entreprises.</p>' +
       '<div class="plus"><p>Exportations et importations ne se mesurent pas tout à fait de la même façon : FAB (« franco à bord », valeur à la frontière du pays exportateur) ou CAF (« coût, assurance, fret », valeur à l’arrivée). Pour calculer un solde rigoureux, il faut les deux sur la même base, d’où le solde « FAB/FAB » publié par la Douane.</p></div>' },
@@ -111,7 +111,7 @@ CH.e2 = {
       '<details class="pli"><summary>Le calcul du gain à l’échange</summary><div><p>Sans échange, chaque pays produit une unité de chaque bien : 2 draps et 2 unités de vin, avec 220 heures en Angleterre et 170 au Portugal. Si l’Angleterre consacre ses 220 heures au drap, elle en produit 2,2 ; si le Portugal consacre ses 170 heures au vin, il en produit 2,125. Avec les mêmes heures, le monde dispose de 0,2 drap et de 0,125 unité de vin en plus : c’est le gain de la spécialisation, à partager par l’échange.</p></div></details>' +
       '<div data-anim="e2-ricardo"></div>' +
       '<div data-chain="e2-ricardo"></div>' +
-      '<div class="def"><b>Dotations factorielles</b> — quantités de facteurs de production (travail plus ou moins qualifié, capital, terres, ressources naturelles) dont dispose un pays.</div>' +
+      '<div class="def"><b>Dotations factorielles</b>, quantités de facteurs de production (travail plus ou moins qualifié, capital, terres, ressources naturelles) dont dispose un pays.</div>' +
       '<div class="aut"><span class="mono">HOS</span><span class="an">Heckscher, Ohlin et Samuelson<small>1919, 1933, années 1940</small></span><span class="ad">Le modèle <b>HOS</b> explique les avantages comparatifs par les dotations : un pays se spécialise dans les biens qui utilisent intensément le facteur dont il est <b>relativement abondant</b>, donc relativement bon marché.</span></div>' +
       '<div data-chain="e2-hos"></div>' +
       '<div class="ex"><p>Le Bangladesh, où le travail peu qualifié est abondant, est devenu l’un des premiers exportateurs mondiaux de vêtements. L’Australie, abondante en terres et en minerais, exporte surtout des matières premières (minerai de fer, charbon) et des produits agricoles.</p></div>' +
@@ -120,7 +120,7 @@ CH.e2 = {
 
     { id: "e2-3", t: "Le commerce entre pays comparables", h:
       '<p class="lede">Ricardo et HOS expliquent bien les échanges entre pays <b>différents</b> (des vêtements contre des avions). Mais une grande partie du commerce mondial se fait entre pays riches et semblables, qui échangent des produits semblables.</p>' +
-      '<div class="def"><b>Commerce intra-branche</b> — échange de produits d’une même branche entre deux pays (la France exporte des voitures en Allemagne et en importe). Le commerce <b>inter-branche</b> échange des produits de branches différentes.</div>' +
+      '<div class="def"><b>Commerce intra-branche</b>, échange de produits d’une même branche entre deux pays (la France exporte des voitures en Allemagne et en importe). Le commerce <b>inter-branche</b> échange des produits de branches différentes.</div>' +
       '<p>Trois raisons, citées par le programme, l’expliquent :</p>' +
       '<ul><li><b>La différenciation des produits</b> : les consommateurs aiment la variété. Différenciation <b>horizontale</b> : des produits de même qualité mais de caractéristiques différentes (marques, styles, modèles). </li><li><b>La qualité des produits</b> : différenciation <b>verticale</b>, des gammes de qualité et de prix différents. Un même pays importe des produits d’entrée de gamme et exporte du haut de gamme.</li><li><b>La fragmentation de la chaîne de valeur</b> : les pays échangent des pièces et des composants d’un même produit (voir plus bas).</li></ul>' +
       '<div class="aut"><span class="mono">PK</span><span class="an">Paul Krugman<small>né en 1953 · Nobel 2008</small></span><span class="ad">La <b>nouvelle théorie du commerce international</b> (1979-1980) explique le commerce intra-branche par les <b>économies d’échelle</b> (rendements croissants) et le <b>goût pour la variété</b>. Chaque pays se spécialise dans certaines variétés produites en grande série.</span></div>' +
@@ -129,7 +129,7 @@ CH.e2 = {
       '<p>Le marché unique européen, en supprimant les obstacles aux échanges entre pays proches, a fortement développé ce commerce intra-branche (question <a href="#e5">É5</a>).</p>' },
 
     { id: "e2-4", t: "Productivité des firmes et compétitivité du pays", h:
-      '<div class="def"><b>Compétitivité</b> — aptitude d’une entreprise ou d’un pays à vendre ses produits face à la concurrence ; pour un pays, son <b>aptitude à exporter</b> (gagner ou garder des parts de marché).</div>' +
+      '<div class="def"><b>Compétitivité</b>, aptitude d’une entreprise ou d’un pays à vendre ses produits face à la concurrence ; pour un pays, son <b>aptitude à exporter</b> (gagner ou garder des parts de marché).</div>' +
       '<ul><li><b>Compétitivité-prix</b> : vendre moins cher que les concurrents, à qualité égale. Elle dépend du coût unitaire de production (salaires, productivité), des marges et du taux de change.</li><li><b>Compétitivité hors-prix</b> : vendre grâce à autre chose que le prix : qualité, innovation, image de marque, design, service après-vente, délais.</li></ul>' +
       '<div data-chain="e2-compet"></div>' +
       '<p>Le coût salarial ne suffit pas à juger la compétitivité : un salaire plus élevé n’augmente pas le coût unitaire si la productivité augmente autant. C’est le <b>coût salarial unitaire</b> (coût du travail par unité produite) qui compte.</p>' +
@@ -139,8 +139,8 @@ CH.e2 = {
       '<div class="ex"><p>Ce mécanisme était le sujet de la partie 3 de l’épreuve composée du bac 2026 (jour 1) : « montrez que la productivité des firmes sous-tend la compétitivité d’un pays, c’est-à-dire son aptitude à exporter ». Voir l’onglet <a href="#e2/bac">Sujets bac</a>.</p></div>' },
 
     { id: "e2-5", t: "L’internationalisation de la chaîne de valeur", h:
-      '<div class="def"><b>Chaîne de valeur</b> — ensemble des étapes qui ajoutent de la valeur à un produit : conception, recherche, fabrication des composants, assemblage, logistique, marketing, vente, services.</div>' +
-      '<div class="def"><b>Firme multinationale (FMN)</b> — entreprise qui possède au moins une filiale de production à l’étranger, créée ou rachetée par un <b>investissement direct à l’étranger</b> (IDE), c’est-à-dire une prise de contrôle durable (au moins 10 % du capital par convention).</div>' +
+      '<div class="def"><b>Chaîne de valeur</b>, ensemble des étapes qui ajoutent de la valeur à un produit : conception, recherche, fabrication des composants, assemblage, logistique, marketing, vente, services.</div>' +
+      '<div class="def"><b>Firme multinationale (FMN)</b>, entreprise qui possède au moins une filiale de production à l’étranger, créée ou rachetée par un <b>investissement direct à l’étranger</b> (IDE), c’est-à-dire une prise de contrôle durable (au moins 10 % du capital par convention).</div>' +
       '<div data-chain="e2-cvm"></div>' +
       '<p>On parle de <b>décomposition internationale des processus productifs</b>. Les firmes y recourent pour réduire leurs coûts (main-d’œuvre, impôts), accéder à des compétences, se rapprocher de leurs marchés ou contourner des barrières douanières. Selon l’OCDE, environ <b>70 % du commerce international</b> fait intervenir des chaînes de valeur mondiales : services, matières premières, pièces et composants franchissent plusieurs frontières.</p>' +
       '<div data-anim="e2-iphone"></div>' +
@@ -162,7 +162,7 @@ CH.e2 = {
       '<p>Ces effets se cumulent avec ceux du progrès technique biaisé (<a href="#e1:e1-5">É1</a>) : il est difficile de séparer ce qui vient du commerce et ce qui vient de l’automatisation.</p>' },
 
     { id: "e2-7", t: "Libre-échange ou protectionnisme ?", h:
-      '<div class="def"><b>Libre-échange</b> — politique qui supprime les obstacles aux échanges internationaux. <b>Protectionnisme</b> — politique qui protège la production nationale de la concurrence étrangère.</div>' +
+      '<div class="def"><b>Libre-échange</b>, politique qui supprime les obstacles aux échanges internationaux. <b>Protectionnisme</b>, politique qui protège la production nationale de la concurrence étrangère.</div>' +
       '<p>Instruments du protectionnisme : <b>droits de douane</b> (taxes sur les importations), <b>quotas</b> (quantités maximales importées), <b>barrières non tarifaires</b> (normes techniques ou sanitaires, procédures), <b>subventions</b> aux producteurs nationaux.</p>' +
       '<div class="tbl"><table><thead><tr><th>Arguments du libre-échange</th><th>Arguments du protectionnisme</th></tr></thead><tbody>' +
       '<tr><td>Gains de la spécialisation (Ricardo, HOS), baisse des prix, variété.</td><td>Protéger les <b>industries naissantes</b> le temps qu’elles deviennent compétitives (List, 1841 : protectionnisme <b>éducateur</b>).</td></tr>' +

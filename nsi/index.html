@@ -1195,7 +1195,7 @@ WIDGETS_EXT["algo-frise"] = function (z, opt, O) {
         '<div style="font-family:var(--mono);font-size:.78rem;font-weight:700;color:var(--encre2)">' + e.t + '</div><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:3px">' +
         e.ev.map(function (v) { var c = COUL[v[2]]; return '<span style="font-family:var(--mono);font-size:.76rem;border:1.5px solid ' + c[0] + ';background:' + c[1] + ';border-radius:7px;padding:2px 7px"><b>' + v[0] + "</b> " + O.esc(v[1]) + "</span>"; }).join("") + "</div></div>";
     });
-    h += '</div><div class="jauge" style="margin-top:8px">part du matériel (bleu) et du logiciel (vert) dans l’effort et la valeur — ordre de grandeur illustratif<div style="display:flex;height:14px;border-radius:7px;overflow:hidden;border:1px solid var(--ligne2);margin-top:4px"><div id="jm" class="jg" style="background:var(--bleu)"></div><div style="flex:1;background:var(--vert)"></div></div></div>';
+    h += '</div><div class="jauge" style="margin-top:8px">part du matériel (bleu) et du logiciel (vert) dans l’effort et la valeur, ordre de grandeur illustratif<div style="display:flex;height:14px;border-radius:7px;overflow:hidden;border:1px solid var(--ligne2);margin-top:4px"><div id="jm" class="jg" style="background:var(--bleu)"></div><div style="flex:1;background:var(--vert)"></div></div></div>';
     h += '<div class="legende">' + ["m", "l", "i", "r"].map(function (k) { return '<span><i style="background:' + COUL[k][1] + ";border-color:" + COUL[k][0] + '"></i>' + COUL[k][2] + "</span>"; }).join("") + "</div></div>";
     sc.innerHTML = h;
   }
@@ -1871,7 +1871,7 @@ Un <b>attribut</b> est une variable attachée à un objet ; une <b>méthode</b> 
 <p>La programmation objet sert ainsi à <b>implémenter des structures de données</b> : pile, file, arbre, graphe. C’est pour cela qu’elle est rangée dans la rubrique « Structures de données » du programme.</p>` },
 
     { id: "i8", t: "Méthodes spéciales et attributs de classe", h: `
-<div class="boite hp"><div class="lab"># pour aller plus loin — non exigible, mais fréquent dans les sujets</div>
+<div class="boite hp"><div class="lab"># pour aller plus loin, non exigible, mais fréquent dans les sujets</div>
 <p>Les méthodes dont le nom est entouré de deux tirets bas sont appelées par Python dans des situations précises : <code>__init__</code> à la création, <code>__str__</code> par <code>print</code>, <code>__eq__</code> par <code>==</code>, <code>__add__</code> par <code>+</code>, <code>__len__</code> par <code>len()</code>, <code>__lt__</code> par <code>&lt;</code>.</p></div>
 [[c1-speciales]]
 <p>Un attribut défini directement dans la classe (hors de toute méthode) est un <b>attribut de classe</b> : il est partagé par tous les objets. À ne pas confondre avec les attributs d’instance créés par <code>self.x = …</code>.</p>
@@ -12174,7 +12174,7 @@ var PAGE_RESSOURCES = {
 </ul>
 <h2>Vidéos</h2>
 <ul class="liens">
-<li><a href="https://www.youtube.com/watch?v=pg5YeSsOLZU" target="_blank" rel="noopener">Récursivité — NSI Terminale</a> · Les Bons Profs (7 min)</li>
+<li><a href="https://www.youtube.com/watch?v=pg5YeSsOLZU" target="_blank" rel="noopener">Récursivité : NSI Terminale</a> · Les Bons Profs (7 min)</li>
 <li><a href="https://www.youtube.com/watch?v=Ft2yeWCPCQY" target="_blank" rel="noopener">Récursivité, calcul de puissance, appels visualisés avec Thonny</a> · Cédric Gerland (10 min)</li>
 <li><a href="https://www.youtube.com/watch?v=0r-pSf3PwVQ" target="_blank" rel="noopener">Les structures de données : pile, file et liste</a> · NovelClass (5 min)</li>
 <li><a href="https://www.youtube.com/watch?v=e6HTG-mXFg8" target="_blank" rel="noopener">Le vocabulaire de la programmation orientée objet</a> · École Hexagone (6 min)</li>
@@ -12492,7 +12492,7 @@ var TRACES = {"c1-tr-self": {"etapes": [{"l": 1, "p": [{"f": "programme principa
       '<p class="acc">Le terminal de révision de la spécialité <b>NSI en Terminale</b> : cours rédigés à fond, code Python testé ligne à ligne, schémas qui s’animent, QCM, cartes mémoire et exercices type bac.</p>' +
       '<div class="rangee"><a class="btn prim" href="#' + CH[0].id + '">' + ic("lecture") + "Commencer le chapitre 1</a>" +
       '<a class="btn" href="#entrainement">' + ic("cible") + "S’entraîner</a></div></div>" +
-      '<div class="terminal" aria-label="Exemple de session Python"><div class="tete"><i></i><i></i><i></i><span>bac — python3</span></div><pre>' + term + "</pre></div></div>";
+      '<div class="terminal" aria-label="Exemple de session Python"><div class="tete"><i></i><i></i><i></i><span>bac : python3</span></div><pre>' + term + "</pre></div></div>";
     h += '<div class="chiffres"><div><b>' + CH.length + '</b><span>chapitres rédigés</span></div><div><b>' + nbQ + '</b><span>questions de QCM</span></div><div><b>' + nbC + '</b><span>cartes mémoire</span></div><div><b>' + Object.keys(CODE).filter(function (k) { return CODE[k].run !== false; }).length + '</b><span>extraits de code exécutés et vérifiés</span></div></div>';
     h += "<h2>Les chapitres</h2><p class=\"muet\">Rangés par rubrique du programme. Chaque chapitre se lit seul : suis l’ordre de ton professeur.</p>";
     groupes().forEach(function (g) {

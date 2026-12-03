@@ -26,7 +26,7 @@ const OralChrono = ({ FR, t, on, basculer, remettre }) => {
     React.createElement("div", { className: "or-chr-bar" },
       React.createElement("i", { style: { width: (t / ORAL_MAX * 100) + "%" } }),
       React.createElement("b", { className: "or-chr-cible", title: "4:30" })),
-    React.createElement("span", { className: "or-chr-t" }, fini ? (FR ? "5:00 — temps écoulé" : "5:00 — time's up") : oralMmss(t) + " / 4:30"),
+    React.createElement("span", { className: "or-chr-t" }, fini ? (FR ? "5:00, temps écoulé" : "5:00, time's up") : oralMmss(t) + " / 4:30"),
     React.createElement("button", { onClick: basculer }, on ? "⏸ Pause" : fini ? (FR ? "↺ Recommencer" : "↺ Start again") : t === 0 ? (FR ? "▶ S'entraîner (4 min 30)" : "▶ Practise (4 min 30)") : (FR ? "▶ Reprendre" : "▶ Resume")),
     t > 0 && !fini && React.createElement("button", { className: "ghost", onClick: remettre, "aria-label": FR ? "Remettre à zéro" : "Reset" }, "↺"));
 };
@@ -102,8 +102,8 @@ function OralTab({ code, themeId, lang }) {
       React.createElement("h2", null, FR ? th.theme[1] : th.theme[0]),
       React.createElement("p", { className: "or-chap" }, FR ? "Toutes les key issues et tous les key terms du thème, d'après la liste officielle. Les pastilles indiquent les chapitres à mobiliser." : "All the key issues and key terms of the theme, from the official list. The badges show which chapters to draw on."),
       React.createElement("p", null, FR
-        ? "À l'oral (coefficient 10) : 20 minutes de préparation, puis 5 minutes d'exposé sur une key issue tirée au sort, 5 minutes de questions, et 5 minutes sur un key term — le tirage croise l'histoire et la géographie. Chaque réponse ci-dessous est un jeu de notes à puces, à développer en anglais en 4 min 30 (5 minutes au maximum), avec un temps conseillé par partie."
-        : "At the oral (coefficient 10): 20 minutes of preparation, then a 5-minute presentation on a key issue drawn at random, 5 minutes of questions, and 5 minutes on a key term — the draw crosses history and geography. Each answer below is a set of bullet-point notes, to develop in English in 4 min 30 (5 minutes at most), with a suggested time for each part."),
+        ? "À l'oral (coefficient 10) : 20 minutes de préparation, puis 5 minutes d'exposé sur une key issue tirée au sort, 5 minutes de questions, et 5 minutes sur un key term ; le tirage croise l'histoire et la géographie. Chaque réponse ci-dessous est un jeu de notes à puces, à développer en anglais en 4 min 30 (5 minutes au maximum), avec un temps conseillé par partie."
+        : "At the oral (coefficient 10): 20 minutes of preparation, then a 5-minute presentation on a key issue drawn at random, 5 minutes of questions, and 5 minutes on a key term; the draw crosses history and geography. Each answer below is a set of bullet-point notes, to develop in English in 4 min 30 (5 minutes at most), with a suggested time for each part."),
       React.createElement("button", { className: "or-tirer", onClick: tirer }, FR ? "🎲 Tirer un sujet au sort" : "🎲 Draw a topic at random"),
       tirage && React.createElement("div", { className: "or-tirage" },
         tirage.map((it, i) => React.createElement("div", { key: i },

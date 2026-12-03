@@ -89,7 +89,7 @@ def scene(c, cid, n):
 def etiquette(ref, n):
     """« Ch. 2 · the rule for going out » / « Ch. 23 · Quotation 1 — the epigraph » -> « The rule for going out »."""
     t = re.sub(r"^Ch\. ?\d+\s*[·,]\s*", "", ref)
-    t = re.sub(r"^Quotation \d+\s*—\s*", "", t)
+    t = re.sub(r"^Quotation \d+\s*[—:]\s*", "", t)
     return t[:1].upper() + t[1:]
 
 
@@ -114,7 +114,7 @@ def extraire(html):
             noms.append(t)
             moments.append({
                 "k": cid + "|m|s%d" % sn, "t": "Moment clé",
-                "q": e(t), "qq": "What happens — and why does it matter?",
+                "q": e(t), "qq": "What happens, and why does it matter?",
                 "r": e(bref), "x": "<p>" + e(phrases(plein, 2, 400)) + "</p>",
                 "fr": "<p><b>" + e(t_fr) + ".</b> " + e(bref_fr) + "</p>",
                 "g": "moment", "date": round(date + sn / 1e6, 6), "dl": "Ch. %d" % n, "ev": t if len(t) <= 70 else t[:68] + "…",
@@ -145,13 +145,13 @@ def extraire(html):
         arc.append((n, {
             "k": "arc|" + cid, "t": "Chapitre",
             "q": "Chapter %d · %s" % (n, e(dates)), "qq": "What is this chapter called?",
-            "r": "<b>" + e(titre) + "</b>", "inv": True, "qqi": "Which chapter — and when?",
+            "r": "<b>" + e(titre) + "</b>", "inv": True, "qqi": "Which chapter, and when?",
             "x": "<p>Key moments: " + " · ".join(e(x) for x in noms) + ".</p>",
             "fr": "<p>" + e(titre_fr) + "</p>",
             "g": "chapitre", "date": date, "dl": "Ch. %d" % n, "ev": titre, "qc": "Chapter %d" % n, "rc": titre,
         }))
         chapitres.append({
-            "id": cid, "titre": "Chapter %d — %s" % (n, titre), "court": court_t,
+            "id": cid, "titre": "Chapter %d: %s" % (n, titre), "court": court_t,
             "ancre": "#%s .body > :first-child" % cid, "lien": "Apprendre ce chapitre par cœur",
             "paquets": paquets([("Key moments", moments), ("Quotations", cits)]),
         })
@@ -166,14 +166,14 @@ def extraire(html):
         }] + [k for (n, k) in arc if a <= n <= b]
         groupes.append(("%s · chapters %d–%d" % (an, a, b), cartes))
     unites = [{
-        "id": "arc", "titre": "The arc of the novel — 25 chapters, 2024–2027", "court": "L’arc du roman",
+        "id": "arc", "titre": "The arc of the novel: 25 chapters, 2024–2027", "court": "L’arc du roman",
         "ancre": "#hub .body > :first-child", "lien": "Apprendre l’arc du roman par cœur",
         "paquets": paquets(groupes),
     }] + chapitres
     qui_l = [qui_cartes[k] for k in QUI if k in qui_cartes]
     assert len(qui_l) == len(QUI), "Qui le dit ? : fiche introuvable"
     unites.append({
-        "id": "qui", "titre": "Who says it? — the other voices of the novel", "court": "Qui le dit ?",
+        "id": "qui", "titre": "Who says it? The other voices of the novel", "court": "Qui le dit ?",
         "paquets": paquets([("Lauren’s father", [q for q in qui_l if q["rc"] == "Lauren’s father"]),
                             ("Cory, Keith, Joanne", [q for q in qui_l if q["rc"] in ("Cory", "Keith", "Joanne")]),
                             ("Other voices", [q for q in qui_l if q["rc"] not in ("Lauren’s father", "Cory", "Keith", "Joanne", "Lauren") and not q["rc"].startswith("An Earthseed")]),
