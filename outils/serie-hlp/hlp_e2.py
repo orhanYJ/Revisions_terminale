@@ -85,7 +85,7 @@ SCENES = [
         "{-sens}{rou}Le grand nom, ici, c'est Rousseau. En mille sept cent cinquante-cinq, dans son Discours sur l'origine de l'inégalité, "
         "il fait de la {!pitié}pitié un sentiment naturel, antérieur à la raison. Avant de raisonner, on souffre de voir souffrir.",
         "{-rou}{tab_hel}Six ans plus tard, en mille sept cent soixante et un, il publie un roman par lettres : Julie, ou la Nouvelle Héloïse. "
-        "C'est un immense succès de librairie. Les lecteurs pleurent… et ils écrivent à l'auteur.",
+        "C'est un immense succès de librairie. Les lecteurs pleurent. Et ils écrivent à l'auteur !",
         "{-tab_hel}{goe}Et en Allemagne, en mille sept cent soixante-quatorze, Goethe publie Les Souffrances du jeune Werther. "
         "Un héros que la passion conduit au suicide. Toute l'Europe le lit.",
         "{-goe}{con}Un exemple à connaître, parce qu'un texte en est tombé au bac en deux mille vingt-cinq. "
@@ -276,7 +276,7 @@ SCENES = [
         "{cor.7}Et tout cela se confond, comme de longs échos, dans une ténébreuse et profonde unité. Ça s'appelle une {!synesthésie}synesthésie.",
         "{-cor}{d_syn}Le sonnet passe donc des correspondances verticales, entre la nature et l'esprit, {d_syn.1}aux synesthésies horizontales, entre les sens. "
         "Sentir, c'est déchiffrer. La sensibilité poétique devient une forme de connaissance, et le poète, l'interprète d'un sens caché.",
-        "{-d_syn}{tab_tur}Baudelaire invente aussi une sensibilité de la ville, et du présent. En mille huit cent soixante-trois, dans Le Peintre de la vie moderne, il définit la modernité.{-tab_tur}",
+        "{-d_syn}{tab_tur}Mais Baudelaire invente aussi une sensibilité de la ville, et du présent. ", "En mille huit cent soixante-trois, dans Le Peintre de la vie moderne, il définit ce qu'il appelle la modernité.{-tab_tur}",
         ("C", "La modernité, c'est le transitoire, le fugitif, le contingent, la moitié de l'art, dont l'autre moitié est l'éternel et l'immuable.", "c_mod"),
         "{-c_mod}{spl}Retiens bien : la modernité n'est que la moitié de l'art. L'autre moitié, c'est l'éternel.",
         "{spl.1}Et le {!spleen}spleen ? C'est un ennui profond, oppressant, une angoisse du temps. Il succède au mal du siècle, et il s'oppose à l'Idéal.",
