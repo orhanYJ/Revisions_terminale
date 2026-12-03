@@ -201,6 +201,22 @@ META = {
               "Rousseau", "Rêveries du promeneur solitaire", "Baudelaire", "Correspondances", "romantisme",
               "mal du siècle", "Proust madeleine", "Lamartine Le Lac", "Bergson", "interprétation littéraire",
               "essai philosophique", "révisions bac 2027"]),
+    "hlp-e3": dict(
+        titre_yt="Les métamorphoses du moi · Cours complet + sujet corrigé | HLP Terminale",
+        sous="Montaigne · Rousseau · Rimbaud · Freud", img="e3-narcisse.jpg", gros="Je est un autre",
+        accroche="Quand tu dis « moi », de quoi parles-tu vraiment ? De Montaigne à Sartre, tout ce qu'il faut savoir "
+                 "sur la troisième entrée du programme de HLP, avec un sujet corrigé pas à pas.",
+        pill2="+ 1 sujet corrigé",
+        exos_txt="un sujet type bac corrigé sur la préface des Contemplations de Hugo (1856) : "
+                 "l'interprétation littéraire puis l'essai philosophique",
+        exos=["Interprétation littéraire : « Comment Hugo fait-il de l'histoire de son âme un “miroir” pour le lecteur ? » "
+              "— introduction et plan en trois mouvements (sujet d'entraînement)",
+              "Essai philosophique : « Parler de soi, est-ce toujours parler des autres ? » — plan en trois parties "
+              "(sujet d'entraînement)"],
+        tags=["HLP", "HLP terminale", "bac HLP", "humanités littérature philosophie", "métamorphoses du moi", "le moi",
+              "Montaigne", "Descartes", "Rousseau Confessions", "Rimbaud je est un autre", "Freud", "Nietzsche",
+              "écriture de soi", "autobiographie", "Hugo Contemplations", "interprétation littéraire",
+              "essai philosophique", "révisions bac 2027"]),
     "nsi-ch1": dict(
         titre_yt="Programmation orientée objet · Cours complet + exercices corrigés | NSI Terminale",
         sous="classe · objet · self · méthodes", img="nsi-ch1-memoire.jpg", gros="Les objets",
