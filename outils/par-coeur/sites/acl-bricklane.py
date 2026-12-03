@@ -1,0 +1,165 @@
+"""Cartes « Par cœur » de Brick Lane (Monica Ali), tirées de acl-bricklane/index.html.
+
+Une unité par chapitre rédigé sur le site (chapitres 1 à 10), chacune avec (dans cet ordre de paquets) :
+- les moments clés (après les citations) : une carte par scène du chapitre (le titre de la scène -> ce qu'elle montre,
+  c'est-à-dire la phrase en gras du site ; détail = la scène entière), numérotée pour l'exercice
+  « remettre dans l'ordre » (chapitre + scène / 100) ;
+- les citations : une carte par fiche de la banque (citation courte à compléter, localisation par
+  la scène ; détail = les mots à retenir, la phrase modèle, le début de l'analyse) ;
+- « Who says it? » : la citation -> le personnage, pour les répliques et lettres des personnages
+  (pas pour les phrases du narrateur, ni pour celles qui contiennent « thought Nazneen »).
+Contenu en anglais (langue de l'épreuve), traduction du site dans le volet « En français ».
+Les citations sont celles du site, déjà courtes (choix expliqué dans la banque).
+"""
+import re
+from commun import html_de, paquets
+from _acl import txt, config, soupe, net, sans_guillemets, phrases, sans_prefixe, lang, court, verifier_cit
+
+NOM = "Brick Lane"
+SOURCE = "acl-bricklane/index.html"
+CONFIG = config()
+
+# qui parle (numéro de fiche -> personnage), d'après le localisateur et l'analyse de chaque fiche
+QUI = {
+    "01": "Banesa, the midwife", "02": "Amma (Rupban)", "05": "Nazneen", "07": "Chanu", "08": "Nazneen",
+    "09": "Chanu", "13": "Mumtaz", "18": "Mrs Islam", "19": "Chanu", "20": "Hasina (letter)",
+    "21": "Amma (Rupban)", "22": "Nazneen", "26": "Mrs Azad", "30": "Nazneen", "31": "Nazneen",
+    "32": "Amma, as reported by Mumtaz", "34": "Hasina (letter)", "35": "Hasina (letter)", "36": "Hasina (letter)",
+    "37": "Renu (in Hasina's letter)", "38": "Shahana", "40": "Mrs Islam", "41": "Chanu", "44": "Karim",
+    "46": "Amma (Rupban), in a dream",
+}
+# fiche 14 : la « citation » est un tiret (la réponse de Nazneen est imprimée comme un tiret) :
+# carte de tête, pas de citation à compléter
+SANS_CIT = {"14": ("How is Nazneen's reply printed?", "As a dash: neither husband nor wife says “pregnant”.")}
+
+
+def cle_scene(pe, fortes):
+    """Ce que montre la scène : la phrase entière qui porte le plus long passage en gras après le
+    titre (la dernière phrase s'il n'y en a pas) ; une phrase très courte est précédée de la phrase
+    d'avant, qui dit ce qui se passe."""
+    corps = net(pe.get_text())
+    corps = corps[len(net(pe.select_one(".vref").get_text())):].strip()
+    corps = corps[len(net(fortes[0].get_text())):].strip()
+    ph = re.split(r"(?<=[.!?])\s+(?=[A-Z“\"])", corps)
+    autres = sorted((net(f.get_text()).rstrip(".:;, ") for f in fortes[1:]), key=lambda t: -len(t.split()))
+    i = len(ph) - 1
+    if autres:
+        i = next(j for j, x in enumerate(ph) if autres[0] in x)
+    cle = ph[i]
+    if len(cle.split()) < 9 and i > 0:
+        cle = ph[i - 1] + " " + cle
+    return cle.rstrip(" :;,") if cle.rstrip()[-1] in ".!?" else cle.rstrip(" :;,") + "."
+
+
+def scenes(pane, ch):
+    cartes = []
+    en = pane.select("p.scene[data-lang=en]")
+    fr = pane.select("p.scene[data-lang=fr]")
+    assert len(en) == len(fr), pane["id"]
+    for i, (pe, pf) in enumerate(zip(en, fr), 1):
+        fortes = pe.find_all("strong")
+        titre = net(fortes[0].get_text()).rstrip(".")
+        cle = cle_scene(pe, fortes)
+        # la scène sans son numéro ni son titre
+        corps = str(pe)
+        corps = re.sub(r'^<p[^>]*>\s*<span class="vref">.*?</span>\s*<strong>.*?</strong>\s*', "", corps, flags=re.S)
+        corps = re.sub(r"</p>\s*$", "", corps).strip()
+        vref_fr = txt(pf.select_one(".vref"))
+        corps_fr = re.sub(r'^<p[^>]*>\s*<span class="vref">.*?</span>\s*', "", str(pf), flags=re.S)
+        corps_fr = re.sub(r"</p>\s*$", "", corps_fr).strip()
+        ou = "Ch. %d, scene %d" % (ch, i)
+        cartes.append({
+            "k": "ch%d|scene|%s" % (ch, titre),
+            "t": "Key moment · scene %d" % i,
+            "q": titre,
+            "qq": "What does this moment show?",
+            "r": cle,
+            "x": "<p>" + corps + "</p>",
+            "g": "scene",
+            "fr": "<p><b>" + vref_fr + "</b> " + corps_fr + "</p>",
+            "date": ch + i / 100,
+            "dl": ou,
+            "ev": court(titre, 70),
+        })
+    return cartes
+
+
+def citations(soup):
+    par_ch = {}
+    banque = soup.select_one("#citations-banque")
+    ch = 0
+    for el in banque.find_all(["h3", "div"], recursive=False):
+        if el.name == "h3" and el.get("data-lang") == "en":
+            ch = int(re.search(r"\d+", el.get_text()).group())
+            continue
+        if el.name != "div" or "cit-entry" not in el.get("class", []):
+            continue
+        num = txt(el.select_one(".cit-num"))
+        t_en = txt(el.select_one(".cit-head b[data-lang=en]"))
+        t_fr = txt(el.select_one(".cit-head b[data-lang=fr]"))
+        bq = sans_guillemets(el.select_one(".bq").get_text(" "))
+        loc_en = txt(el.select_one(".locator[data-lang=en]"))
+        loc_fr = txt(el.select_one(".locator[data-lang=fr]"))
+        assert loc_en.startswith("Ch. %d" % ch), (num, loc_en)
+        micros = el.select("p.micro")
+        mots = net(micros[0].select_one(".w").get_text(" ")) if micros and micros[0].select_one(".w") else ""
+        copie = html_de(micros[1].select_one("em")) if len(micros) > 1 and micros[1].select_one("em") else ""
+        an_en = sans_prefixe(txt(el.select_one(".analyse p[data-lang=en]")), "Analysis.")
+        an_fr = sans_prefixe(txt(el.select_one(".analyse p[data-lang=fr]")), "Analyse.")
+        x = ("<p><b>The words.</b> " + mots + "</p>" if mots else "") + \
+            ("<p><b>In an essay.</b> <em>" + copie + "</em></p>" if copie else "") + \
+            "<p>" + phrases(an_en, 2) + "</p>"
+        fr = "<p><b>" + t_fr + "</b> — " + loc_fr + "</p><p>" + phrases(an_fr, 1) + "</p>"
+        lieu_court = loc_en.split(";")[0].rstrip(".")
+        carte = {"k": "cit|" + num + "|" + t_en, "t": "Quotation", "q": t_en, "x": x, "fr": fr}
+        if num in SANS_CIT:
+            carte.update({"qq": SANS_CIT[num][0], "r": SANS_CIT[num][1],
+                          "x": '<p class="pq-ctx">' + loc_en + "</p>" + x})
+        else:
+            verifier_cit(bq, bq)
+            carte.update({"cit": bq, "r": loc_en, "g": "cit-lieu", "qc": t_en, "rc": court(lieu_court)})
+        d = par_ch.setdefault(ch, {"cit": [], "qui": []})
+        d["cit"].append(carte)
+        if num in QUI:
+            cq = "“" + bq + "”"
+            d["qui"].append({
+                "k": "qui|" + num + "|" + t_en,
+                "t": "Who says it?",
+                "q": '<span class="pq-citq">' + cq + "</span>",
+                "qq": "Who says it?",
+                "r": QUI[num],
+                "x": '<p class="pq-ctx">' + t_en + " · " + loc_en + "</p>",
+                "g": "qui",
+                "qc": court(cq),
+                "rc": QUI[num],
+            })
+    return par_ch
+
+
+def extraire(html):
+    soup = soupe(html)
+    cit = citations(soup)
+    unites, liens = [], []
+    for pane in soup.select("div.pane[id^=chapitres-ch]"):
+        ch = int(pane["id"].rsplit("ch", 1)[1])
+        if not pane.select("p.scene[data-lang=en]"):
+            continue   # chapitre pas encore rédigé
+        c = cit.get(ch, {"cit": [], "qui": []})
+        unites.append({
+            "id": "ch%d" % ch,
+            "titre": "Brick Lane — Chapter %d" % ch,
+            "court": "Chapter %d" % ch,
+            "paquets": paquets([
+                ("Quotations", c["cit"]),
+                ("Who says it?", c["qui"]),
+                ("Key moments", scenes(pane, ch)),
+            ]),
+        })
+        liens.append({"ancre": "#%s > h2[data-lang=en]" % pane["id"], "unite": "ch%d" % ch,
+                      "texte": "Learn this chapter by heart",
+                      "sous": "Apprendre par cœur : moments clés, citations, qui parle"})
+    vus = {u["id"] for u in unites}
+    assert set("ch%d" % c for c in cit) <= vus, "citations d'un chapitre sans scènes"
+    liens.append({"ancre": "#citations-banque > h2[data-lang=en]", "unite": "ch1", "texte": "Learn these quotations by heart",
+                  "sous": "Apprendre par cœur : des cartes qui reviennent jusqu'à ce que tu les saches"})
+    return {"nom": NOM, "liens": liens, "unites": unites}

@@ -1,0 +1,33 @@
+<!-- Écho : un micro de scène à l'ancienne, sous un projecteur. Mascotte de l'appli « Par cœur » des sites d'ACL oral.
+     Couleurs par variables (fond charbon, encre cendre, braise) ; humeurs par les classes b-* du moteur. -->
+<svg viewBox="0 0 120 132" aria-hidden="true">
+  <ellipse class="b-ombre" cx="60" cy="127" rx="30" ry="3.5"/>
+  <g class="m-halo"><circle cx="60" cy="52" r="52"/><circle cx="60" cy="52" r="40"/></g>
+  <g class="b-fete m-ondes">
+    <path d="M20 38 q-9 15 0 30"/><path d="M11 31 q-14 22 0 44"/>
+    <path d="M100 38 q9 15 0 30"/><path d="M109 31 q14 22 0 44"/>
+    <path class="m-etincelle" d="M100 12 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/>
+  </g>
+  <g class="m-corps">
+    <path class="m-socle" d="M38 124 q0 -6 8 -6 h28 q8 0 8 6z"/>
+    <rect class="m-tige" x="57" y="96" width="6" height="23" rx="2"/>
+    <path class="m-etrier" d="M27 50 v20 q0 27 33 27 q33 0 33 -27 v-20"/>
+    <circle class="m-vis" cx="27" cy="50" r="4.5"/><circle class="m-vis" cx="93" cy="50" r="4.5"/>
+    <rect class="m-col" x="52" y="84" width="16" height="9" rx="2"/>
+    <path class="m-capsule" d="M32 38 A28 28 0 0 1 88 38 V77 Q88 86 79 86 H41 Q32 86 32 77 Z"/>
+    <path class="m-grille" d="M40 18 h40 M35 25 h50 M33 32 h54"/>
+    <rect class="m-bague" x="32" y="67" width="56" height="8"/>
+    <path class="m-reflet" d="M38 30 q2 -12 12 -16"/>
+    <ellipse class="m-joue" cx="42" cy="56" rx="4.5" ry="2.6"/><ellipse class="m-joue" cx="78" cy="56" rx="4.5" ry="2.6"/>
+    <g class="b-yeux">
+      <ellipse class="m-oeil" cx="49" cy="46" rx="4.4" ry="5.4"/><ellipse class="m-oeil" cx="71" cy="46" rx="4.4" ry="5.4"/>
+      <circle class="m-lueur" cx="50.6" cy="44" r="1.5"/><circle class="m-lueur" cx="72.6" cy="44" r="1.5"/>
+    </g>
+    <path class="b-yeux-joie" d="M44 48 q5 -8 10 0M66 48 q5 -8 10 0"/>
+    <path class="b-yeux-dort" d="M44 46 q5 5 10 0M66 46 q5 5 10 0"/>
+    <path class="m-bouche b-sourire" d="M54 57 q6 6 12 0"/>
+    <path class="m-bouche b-ouverte" d="M53 55 q7 12 14 0z"/>
+    <path class="m-bouche b-moue" d="M54 60 q6 -5 12 0"/>
+  </g>
+  <g class="b-zzz"><text x="94" y="24">z</text><text x="102" y="14">z</text><text x="109" y="6">z</text></g>
+</svg>

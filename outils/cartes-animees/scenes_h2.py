@@ -211,20 +211,20 @@ def scenes():
         labels=["l_alsace", "l_danzig", "l_sarre", "l_rhen"], cles=["weimar", "perdu", "sdn", "rhen"])
     add("I.1", 14, [11.6, 48.6, 7.5], L("Novembre 1923", "November 1923"),
         L("Le putsch manqué de Munich ; Mein Kampf", "The failed Munich putsch; Mein Kampf"),
-        L("En 1923, Hitler tente de prendre le pouvoir par la force à Munich et échoue : il en tire la leçon qu'il faut conquérir le pouvoir par les institutions. En prison, il écrit Mein Kampf (1924-1925), où il expose déjà ses idées racistes. La guerre a créé les rancœurs ; la crise des années 1930 en fera des voix.",
-          "In 1923 Hitler tried to seize power by force in Munich and failed: he drew the lesson that power had to be won through the institutions. In prison he wrote Mein Kampf (1924–1925), already setting out his racist views. The war created the grievances; the crisis of the 1930s would turn them into votes."), pins=["munich"], cles=["weimar"])
+        L("En 1923, Hitler tente de prendre le pouvoir par la force à Munich et échoue : il en tire la leçon qu'il faut conquérir le pouvoir par les institutions. En prison, il écrit Mein Kampf (1924 ; publié en 1925 et 1926), où il expose déjà ses idées racistes. La guerre a créé les rancœurs ; la crise des années 1930 en fera des voix.",
+          "In 1923 Hitler tried to seize power by force in Munich and failed: he drew the lesson that power had to be won through the institutions. In prison he wrote Mein Kampf (1924; published in 1925 and 1926), already setting out his racist views. The war created the grievances; the crisis of the 1930s would turn them into votes."), pins=["munich"], cles=["weimar"])
 
     # ---------------- I.2 la prise du pouvoir
     add("I.2", 15, [12.6, 42.4, 7.0], L("22-30 octobre 1922", "22–30 October 1922"),
         L("La marche sur Rome", "The March on Rome"),
-        L("Les Chemises noires marchent sur Rome : environ 20 000 selon la classe, bien moins qu'espéré, non violents pendant la marche, mais chacun sait qu'ils peuvent l'être. La menace suffit : le roi Victor-Emmanuel III refuse l'état de siège et nomme Mussolini président du Conseil le 30 octobre. Une intimidation, pas un coup d'État.",
-          "The Blackshirts marched on Rome: about 20,000 according to the class, far fewer than hoped — not violent during the march, but everyone knew they could be. The threat was enough: King Victor Emmanuel III refused martial law and appointed Mussolini prime minister on 30 October. Intimidation, not a coup."), pins=["rome_p"], cles=["fasc"],
+        L("Les Chemises noires marchent sur Rome : environ 20 000 selon les estimations retenues, bien moins qu'espéré, non violents pendant la marche, mais chacun sait qu'ils peuvent l'être. La menace suffit : le roi Victor-Emmanuel III refuse l'état de siège et nomme Mussolini président du Conseil le 30 octobre. Une intimidation, pas un coup d'État.",
+          "The Blackshirts marched on Rome: about 20,000 by common estimates, far fewer than hoped — not violent during the march, but everyone knew they could be. The threat was enough: King Victor Emmanuel III refused martial law and appointed Mussolini prime minister on 30 October. Intimidation, not a coup."), pins=["rome_p"], cles=["fasc"],
         arrows=[F((12.4, 43.3), (12.45, 42.05), ROUGE, 0.12, w=3, id="mr1"), F((11.6, 42.4), (12.35, 41.95), ROUGE, -0.2, w=3, id="mr2"),
                 F((13.4, 42.4), (12.6, 41.95), ROUGE, 0.2, w=3, id="mr3")])
     add("I.2", 15, [10.5, 51.5, 5.2], L("1928-1932", "1928–1932"),
         L("La crise fait des nazis le premier parti", "The crisis makes the Nazis the largest party"),
-        L("Chômage et vote nazi montent ensemble : 5,6 millions de chômeurs en 1932 ; le NSDAP passe de 2,6 % (1928) à 18,3 % (1930) et 37,4 % (juillet 1932), puis recule à 33,1 % (novembre 1932). Les SA, force de masse, et les SS, élite, conquièrent la rue. Mais les nazis n'ont jamais la majorité.",
-          "Unemployment and the Nazi vote rose together: 5.6 million unemployed in 1932; the NSDAP went from 2.6% (1928) to 18.3% (1930) and 37.4% (July 1932), then fell back to 33.1% (November 1932). The SA, a mass force, and the SS, an elite, conquered the street. But the Nazis never won a majority."),
+        L("Chômage et vote nazi montent ensemble : 5,6 millions de chômeurs en 1932 ; le NSDAP passe de 2,6 % (1928) à 18,3 % (1930) et 37,3 % (juillet 1932), puis recule à 33,1 % (novembre 1932). Les SA, force de masse, et les SS, élite, conquièrent la rue. Mais les nazis n'ont jamais la majorité.",
+          "Unemployment and the Nazi vote rose together: 5.6 million unemployed in 1932; the NSDAP went from 2.6% (1928) to 18.3% (1930) and 37.3% (July 1932), then fell back to 33.1% (November 1932). The SA, a mass force, and the SS, an elite, conquered the street. But the Nazis never won a majority."),
         pins=["hanovre"], labels=["berlin"], cles=["weimar"])
     add("I.2", 15, [13.2, 52.45, 9.0], L("30 janvier 1933", "30 January 1933"),
         L("Hindenburg nomme Hitler chancelier", "Hindenburg appoints Hitler chancellor"),

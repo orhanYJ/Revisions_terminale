@@ -1,0 +1,244 @@
+/* Par cœur — identité « reliure » des trois sites d'ACL écrit (hub, Lughnasa, Brick Lane).
+   Le calque est un livre relié : barre en toile bleu marine à filets dorés, pages crème, cartes
+   en feuillets à double filet doré et signet bordeaux, parcours en table des matières, chapitres
+   en dos de livre à nerfs dorés, petites capitales, EB Garamond pour les titres, Spectral pour
+   le texte. Ni contours épais ni ombres pleines : filets fins, ombres douces de papier.
+   Mascotte : Quarto, ver de bibliothèque à lunettes qui sort d'un livre ouvert.
+   Variables du site héritées : --cloth, --cloth-2, --gilt, --gilt-2, --gilt-dim, --rule, --page,
+   --page-2, --ribbon (valeurs de secours données à chaque fois). */
+
+:host{
+  --rel-toile:var(--cloth,#16233F);
+  --rel-toile2:var(--cloth-2,#0E1729);
+  --rel-or:var(--gilt,#C4A052);
+  --rel-or2:var(--gilt-2,#E6CB8B);
+  --rel-or-pale:var(--gilt-dim,rgba(196,160,82,.34));
+  --rel-filet:var(--rule,#DCD5C4);
+  --rel-signet:var(--ribbon,#8E2436);
+  --rel-feuille:#FFFEFA;
+  --rel-ombre:0 1px 2px rgba(22,35,63,.08),0 10px 24px -18px rgba(22,35,63,.45);
+  --rel-grain:radial-gradient(circle at 1px 1px,rgba(255,255,255,.035) 1px,transparent 0);
+}
+
+/* ---------- le calque : une page crème, la gouttière à gauche ---------- */
+.voile{background-color:var(--fond2);
+  background-image:linear-gradient(90deg,rgba(22,35,63,.07),transparent 22px),
+    radial-gradient(ellipse at 50% 0,rgba(255,255,255,.7),transparent 70%);
+  background-size:auto;font-size:16.5px;line-height:1.6}
+:focus-visible{outline:2px solid var(--rel-or);outline-offset:2px}
+.annonce{clip:rect(0 0 0 0)}
+
+/* ---------- la barre : toile de reliure, double filet doré ---------- */
+.barre{background:var(--rel-toile);background-image:var(--rel-grain);background-size:4px 4px;color:var(--fond);
+  border-bottom:1px solid var(--rel-or);box-shadow:inset 0 -3px 0 var(--rel-toile),inset 0 -4px 0 var(--rel-or-pale),0 2px 8px -4px rgba(14,23,41,.5)}
+.rond{border:1px solid var(--rel-or-pale);background:transparent;color:var(--rel-or2);box-shadow:none;width:40px;height:40px}
+.rond:hover{border-color:var(--rel-or)}
+.rond:active{transform:scale(.94);box-shadow:none}
+.b-titre b{font-family:var(--f-titre);font-weight:500;font-size:1.22rem;color:var(--rel-or2);letter-spacing:.01em}
+.b-titre span{color:rgba(251,249,243,.7);font-style:italic;font-size:.82rem}
+.pastille{border:1px solid var(--rel-or-pale);background:transparent;color:var(--rel-or2);font-family:var(--f-titre);font-weight:600;font-size:.92rem;padding:3px 10px;border-radius:2px}
+.pastille svg{color:var(--rel-or)}
+.pastille.niv{background:var(--rel-or);border-color:var(--rel-or);color:var(--rel-toile2)}
+.prog{height:6px;border:0;border-radius:0;background:rgba(251,249,243,.14)}
+.prog i{border-radius:0;background:linear-gradient(90deg,var(--rel-or),var(--rel-or2))}
+.combo{color:var(--rel-or2);font-family:var(--f-titre);font-weight:600}
+
+/* ---------- boutons : étiquettes de dos, filet doré pour l'action principale ---------- */
+.btn{border:1px solid var(--rel-toile);border-radius:3px;background:var(--rel-feuille);color:var(--rel-toile);
+  font-family:var(--f-titre);font-weight:600;font-size:1.08rem;letter-spacing:.01em;box-shadow:0 1px 2px rgba(22,35,63,.12)}
+.btn:hover:not(:disabled){border-color:var(--rel-or)}
+.btn:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.btn.acc{background:var(--rel-toile);background-image:var(--rel-grain);background-size:4px 4px;color:var(--rel-or2);
+  border-color:var(--rel-toile);box-shadow:inset 0 0 0 3px var(--rel-toile),inset 0 0 0 4px var(--rel-or-pale),0 2px 6px -2px rgba(14,23,41,.45)}
+.btn.acc:hover:not(:disabled){box-shadow:inset 0 0 0 3px var(--rel-toile),inset 0 0 0 4px var(--rel-or),0 2px 6px -2px rgba(14,23,41,.45)}
+.btn.ok{background:var(--vert);border-color:var(--vert);color:#FBF9F3}
+.btn.ko{background:var(--rel-feuille);color:var(--rouge);border-color:var(--rouge)}
+.btn.petit{font-size:.95rem;box-shadow:none}
+.btn.grand{min-height:62px;font-size:1.15rem}
+.btn.grand small{font-family:var(--f-texte);font-style:italic;font-weight:400;font-size:.84rem;opacity:.85}
+.btn.grand.acc small{color:rgba(251,249,243,.8)}
+
+/* ---------- accueil : Quarto et sa note en marge ---------- */
+.bulle{background:var(--rel-feuille);border:1px solid var(--rel-filet);border-left:2px solid var(--rel-or);border-radius:2px;
+  box-shadow:var(--rel-ombre);font-weight:400;font-style:italic;font-size:1rem;line-height:1.5;padding:12px 16px}
+.bulle::before{left:-7px;bottom:18px;width:12px;height:12px;background:var(--rel-feuille);border:0;border-left:2px solid var(--rel-or);border-bottom:1px solid var(--rel-filet)}
+.ailleurs b{font-family:var(--f-titre);font-style:italic;font-weight:500}
+.ailleurs a{border:1px solid var(--rel-filet);border-radius:2px;background:var(--rel-feuille);color:var(--rel-toile);font-weight:600}
+.stats div{background:var(--rel-feuille);border:1px solid var(--rel-filet);border-top:2px solid var(--rel-or);border-radius:2px;box-shadow:none}
+.stats b{font-weight:500;color:var(--rel-toile);font-size:1.7rem}
+.stats span{font-variant:small-caps;letter-spacing:.05em;font-size:.82rem;font-weight:400}
+.sec{display:flex;align-items:center;gap:10px;font-weight:500;font-size:1.4rem;color:var(--rel-toile)}
+.sec::before{content:"❧";color:var(--rel-or);font-size:1.1rem}
+.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--rel-or),transparent)}
+
+/* ---------- le parcours : des livres sur un rayon, des tables des matières ---------- */
+.unite{position:relative;background:var(--rel-feuille);border:1px solid var(--rel-filet);border-radius:2px 3px 3px 2px;box-shadow:var(--rel-ombre);padding-left:14px}
+.unite::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;
+  background:linear-gradient(180deg,transparent 12px,var(--rel-or) 12px 13.5px,transparent 13.5px 16px,var(--rel-or) 16px 17px,transparent 17px),
+    linear-gradient(0deg,transparent 12px,var(--rel-or) 12px 13.5px,transparent 13.5px 16px,var(--rel-or) 16px 17px,transparent 17px),var(--rel-toile)}
+.u-t b{font-family:var(--f-titre);font-weight:600;font-size:1.12rem;color:var(--rel-toile)}
+.u-t small{font-style:italic;font-weight:400}
+.u-jauge{height:4px;border:0;border-radius:0;background:var(--rel-filet)}
+.u-jauge i{background:var(--rel-or-pale)}
+.u-jauge i.a{background:var(--rel-or)}
+.chev{color:var(--encre2)}
+.noeuds{padding:2px 16px 14px 14px;counter-reset:none}
+.noeuds li{transform:none;margin:0;padding:8px 0;border-top:1px dotted var(--rel-filet);gap:14px}
+.noeuds li:first-child{border-top:1px solid var(--rel-or-pale)}
+.noeud{width:40px;height:40px;border:1px solid var(--rel-toile);background:var(--rel-feuille);color:var(--rel-toile);box-shadow:none;font-weight:500;font-size:1.15rem}
+.noeud:active{transform:scale(.95);box-shadow:none}
+.noeud svg{width:20px;height:20px}
+.noeud.fait{background:var(--fond2);border-color:var(--rel-or);color:#7A5B1C}
+.noeud.acq{background:var(--rel-toile);border-color:var(--rel-toile);color:var(--rel-or2);box-shadow:inset 0 0 0 2px var(--rel-toile),inset 0 0 0 3px var(--rel-or-pale)}
+.noeud.prochain{background:var(--rel-toile);border-color:var(--rel-toile);color:var(--rel-or2)}
+.n-t{font-family:var(--f-titre);font-weight:500;font-size:1.02rem}
+.n-t small{font-family:var(--f-texte);font-style:italic;font-weight:400;font-size:.8rem}
+
+/* ---------- profil ---------- */
+.profil{background:var(--rel-feuille);border:1px solid var(--rel-filet);border-top:2px solid var(--rel-or);border-radius:2px;box-shadow:var(--rel-ombre)}
+.p-niv b{font-family:var(--f-titre);font-weight:600;font-size:1.1rem;color:var(--rel-toile)}
+.jauge{height:6px;border:0;border-radius:0;background:var(--rel-filet)}
+.jauge i{background:linear-gradient(90deg,var(--rel-or),var(--rel-or2))}
+details summary{font-family:var(--f-titre);font-weight:600;font-size:1.05rem;color:var(--rel-toile)}
+.compte-pq{border-top:1px solid var(--rel-filet)}
+.cpt-btn{border:1px solid var(--rel-toile);border-radius:3px;box-shadow:none;font-family:var(--f-titre);font-weight:600}
+.cpt-btn:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.cpt-avatar{border:1px solid var(--rel-or);background:var(--rel-toile);color:var(--rel-or2)}
+.cpt-champ input{border:1px solid var(--rel-filet);border-radius:2px;background:var(--rel-feuille)}
+
+/* ---------- séance : des feuillets à double filet doré, un signet ---------- */
+.etape{font-family:var(--f-texte);font-variant:small-caps;text-transform:none;letter-spacing:.09em;font-size:.86rem;font-weight:600;color:#7A5B1C;display:flex;align-items:center;gap:10px}
+.etape::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--rel-or-pale),transparent)}
+.carte{position:relative;background:var(--rel-feuille);border:1px solid var(--rel-filet);border-radius:2px;padding:20px 22px 18px;
+  box-shadow:inset 0 0 0 6px var(--rel-feuille),inset 0 0 0 7px var(--rel-or-pale),var(--rel-ombre)}
+.carte::before{content:"";position:absolute;top:-1px;right:22px;width:13px;height:30px;background:var(--rel-signet);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);transform-origin:50% 0}
+.revient::before,.bilan .carte::before{display:none}
+.ctx{font-family:var(--f-texte);font-variant:small-caps;text-transform:none;letter-spacing:.07em;font-size:.86rem;font-weight:600;color:#7A5B1C;padding-right:30px}
+.q{font-weight:500;font-size:1.42rem;line-height:1.28;color:var(--encre)}
+.qq{font-style:italic;font-weight:400}
+.r{font-size:1.02rem}
+.x{font-size:.95rem;color:var(--encre)}
+.x p{margin:0 0 8px}
+.x p:last-child{margin-bottom:0}
+.x-pli summary,.fr-pli summary{font-family:var(--f-titre);font-style:italic;font-weight:500;font-size:1rem;color:#7A5B1C}
+.fr-pli .fr p{margin:0 0 6px}
+.astuce{font-style:italic}
+.pq-citq{font-family:var(--f-titre);font-style:italic;font-weight:500}
+.pq-ex{display:block;margin-top:4px;font-family:var(--f-texte);font-size:.95rem;font-style:italic;font-weight:400;color:var(--encre2)}
+.pq-ctx{font-style:italic}
+.cit{position:relative;margin:14px 0 0;padding:12px 16px 12px 34px;border-left:2px solid var(--rel-or);border-radius:0;background:var(--fond2);
+  font-family:var(--f-titre);font-size:1.16rem;line-height:1.95}
+.cit::before{content:"“";position:absolute;left:8px;top:-2px;font-family:var(--f-titre);font-size:2.6rem;line-height:1;color:var(--rel-or);font-style:normal}
+.trou{min-width:4em;border-bottom:2px solid var(--rel-or);border-radius:0;background:rgba(196,160,82,.12);font-family:var(--f-titre);font-weight:600;color:var(--rel-toile)}
+.trou.plein{background:rgba(196,160,82,.22)}
+.trou.juste{border-color:var(--vert);background:rgba(47,106,79,.12)}
+.trou.faux{border-color:var(--rouge);background:rgba(142,36,54,.09)}
+.corr{color:var(--vert);font-family:var(--f-titre)}
+.tuile{border:1px solid var(--rel-toile);border-radius:2px;background:var(--rel-feuille);color:var(--rel-toile);font-family:var(--f-titre);font-weight:600;font-size:1.05rem;
+  box-shadow:0 1px 0 var(--rel-or-pale),0 2px 4px -2px rgba(22,35,63,.3)}
+.tuile:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.tuile:disabled{opacity:.28;box-shadow:none}
+.opt,.ordre-el{border:1px solid var(--rel-filet);border-radius:2px;background:var(--rel-feuille);box-shadow:0 1px 2px rgba(22,35,63,.07)}
+.opt:hover:not(:disabled),.ordre-el:hover:not(:disabled){border-color:var(--rel-or)}
+.opt:active:not(:disabled),.ordre-el:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.opt .lettre{border:1px solid var(--rel-toile);border-radius:50%;font-family:var(--f-titre);font-style:italic;font-weight:600;font-size:1rem;color:var(--rel-toile)}
+.opt.bien{background:rgba(47,106,79,.08);border-color:var(--vert);box-shadow:inset 3px 0 0 var(--vert)}
+.opt.bien .lettre{background:var(--vert);border-color:var(--vert);color:#FBF9F3}
+.opt.faux{background:rgba(142,36,54,.06);border-color:var(--rouge);box-shadow:inset 3px 0 0 var(--rouge)}
+.opt.faux .lettre{background:var(--rouge);border-color:var(--rouge);color:#FBF9F3}
+.ordre-el{font-family:var(--f-titre);font-weight:500;font-size:1.05rem}
+.ordre-el .rang{border:1px dashed var(--rel-toile);font-family:var(--f-titre);font-weight:600}
+.ordre-el.choisi .rang{border-style:solid;background:var(--rel-toile);color:var(--rel-or2)}
+.ordre-corr b{font-family:var(--f-titre);color:var(--rel-toile)}
+.rel{border:1px solid var(--rel-filet);border-radius:2px;background:var(--rel-feuille);box-shadow:0 1px 2px rgba(22,35,63,.07);font-weight:500;font-size:.9rem}
+.rel.g{font-family:var(--f-titre);font-size:1rem}
+.rel.sel{border-color:var(--rel-or);background:rgba(196,160,82,.16);box-shadow:inset 0 0 0 1px var(--rel-or)}
+.rel.paire{--c:hsl(calc(205 + var(--n,0) * 47) 38% 40%);box-shadow:inset 3px 0 0 var(--c)}
+.rel.non{border-color:var(--rouge)}
+.pts.coche label{border:1px solid var(--rel-filet);border-radius:2px;background:var(--rel-feuille)}
+.pts li{margin:6px 0}
+.pied{background:var(--fond2);border-top:1px solid var(--rel-or);box-shadow:0 -3px 0 -2px var(--rel-or-pale),0 -8px 18px -14px rgba(22,35,63,.5)}
+.pied.ok{background:#EEF2E8}
+.pied.ko{background:#F6EBE8}
+.r-tete b{font-weight:600;font-size:1.25rem}
+.retour .x b,.retour .r b,.retour .fr b{color:var(--encre)}
+.retour .ordre-corr b{color:var(--rel-toile)}
+
+/* ---------- bilan, niveau ---------- */
+.bilan h1{font-weight:500;font-size:2rem;color:var(--rel-toile)}
+.gain{border:1px solid var(--rel-filet);border-radius:2px;box-shadow:none;background:var(--rel-feuille)}
+.gain>span{font-family:var(--f-texte);font-variant:small-caps;letter-spacing:.08em;font-size:.72rem;font-weight:600}
+.g1>span,.g2>span,.g3>span{background:var(--rel-toile);color:var(--rel-or2)}
+.g1 b svg,.g3 b svg{color:var(--rel-or)}
+.gain b{font-weight:500;color:var(--rel-toile)}
+.niveau-up{background:rgba(14,23,41,.6)}
+.nu-carte{background:var(--rel-feuille);border:1px solid var(--rel-or);border-radius:2px;box-shadow:inset 0 0 0 6px var(--rel-feuille),inset 0 0 0 7px var(--rel-or-pale),0 20px 40px -20px rgba(0,0,0,.6)}
+.nu-n{font-weight:500;color:var(--rel-toile)}
+.nu-t{font-family:var(--f-titre);font-style:italic;font-weight:500;font-size:1.15rem}
+/* les confettis deviennent des paillettes de feuille d'or */
+.confettis i{background:var(--rel-or)!important;border-radius:1px!important;width:7px;height:11px}
+.confettis i:nth-child(3n){background:var(--rel-or2)!important}
+.confettis i:nth-child(5n){background:var(--rel-signet)!important}
+.confettis i:nth-child(7n){background:#FFF3D2!important}
+.xp-vol{color:#7A5B1C;font-family:var(--f-titre);font-style:italic;font-weight:600;text-shadow:0 1px 0 var(--fond)}
+
+/* ---------- Quarto, le ver de bibliothèque ---------- */
+.m-ombre{fill:rgba(22,35,63,.14)}
+.m-plat{fill:var(--rel-toile);stroke:var(--rel-toile);stroke-width:2;stroke-linejoin:round}
+.m-page{fill:var(--rel-feuille);stroke:var(--rel-toile);stroke-width:2;stroke-linejoin:round}
+.m-ligne{fill:none;stroke:var(--rel-or);stroke-width:1.6;stroke-linecap:round;opacity:.75}
+.m-signet{fill:var(--rel-signet)}
+.m-corps,.m-tete{fill:var(--rel-or2);stroke:var(--rel-toile);stroke-width:2.4}
+.m-anneau{fill:none;stroke:#A9873F;stroke-width:1.8;stroke-linecap:round}
+.m-joue{fill:var(--rel-signet);opacity:.25}
+.m-pup{fill:var(--rel-toile)}
+.m-reflet{fill:#fff}
+.m-lunettes circle{fill:rgba(255,255,255,.35);stroke:var(--rel-toile);stroke-width:2.2}
+.m-lunettes path{fill:none;stroke:var(--rel-toile);stroke-width:2.2;stroke-linecap:round}
+.b-bouche{stroke:var(--rel-toile);stroke-width:2.4}
+.b-ouverte{fill:var(--rel-signet);stroke:var(--rel-toile);stroke-width:2}
+.b-yeux-joie,.b-yeux-dort{stroke:var(--rel-toile);stroke-width:2.6}
+.m-plume{fill:#FBF6E8;stroke:var(--rel-toile);stroke-width:1.8;stroke-linejoin:round}
+.m-tige{fill:none;stroke:var(--rel-toile);stroke-width:1.8;stroke-linecap:round}
+.m-barbe{fill:none;stroke:#A9873F;stroke-width:1.3;stroke-linecap:round}
+.b-zzz text{font:italic 600 15px/1 var(--f-titre);fill:#7A5B1C}
+/* l'accessoire de fête : caché, sauf à l'accueil et aux fêtes (la base le fait pour .b-crayon) */
+.b-fete{display:none}
+.bristol.fete .b-fete,.tete .bristol .b-fete,.nu-carte .bristol .b-fete{display:inline}
+.bristol.mini .b-fete{display:none}
+.b-yeux{transform-origin:68px 51px}
+
+/* ---------- mouvement : la reliure s'ouvre, la page tourne, la dorure prend la lumière ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .voile.entre{animation:rel-ouvre .42s cubic-bezier(.2,.8,.25,1);transform-origin:0 50%}
+  @keyframes rel-ouvre{from{opacity:0;transform:perspective(1600px) rotateY(-9deg) translateX(-10px)}}
+  .flash{transform-origin:0 50%}
+  @keyframes tourne{0%{transform:perspective(1100px) rotateY(0)}45%{transform:perspective(1100px) rotateY(-62deg);box-shadow:var(--rel-ombre),18px 0 30px -18px rgba(22,35,63,.5)}100%{transform:perspective(1100px) rotateY(0)}}
+  .flash.tourne{animation:tourne .5s cubic-bezier(.4,0,.2,1)}
+  .carte::before{animation:rel-signet 1.1s cubic-bezier(.3,1.4,.5,1) both}
+  @keyframes rel-signet{0%{transform:scaleY(.2)}60%{transform:scaleY(1.06) rotate(2deg)}100%{transform:none}}
+  .btn.acc{background-image:linear-gradient(105deg,transparent 35%,rgba(255,243,210,.28) 50%,transparent 65%),var(--rel-grain);
+    background-size:250% 100%,4px 4px;background-position:120% 0,0 0;background-repeat:no-repeat,repeat;animation:rel-dorure 1.6s .25s ease-out both}
+  .btn.acc:hover:not(:disabled){animation:rel-dorure 1.1s ease-out}
+  @keyframes rel-dorure{from{background-position:-40% 0,0 0}to{background-position:140% 0,0 0}}
+  .noeud.prochain{animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(196,160,82,.28)}}
+  .sec::after{animation:rel-filet .9s .1s ease-out both;transform-origin:0 50%}
+  @keyframes rel-filet{from{transform:scaleX(0)}}
+  .m-ver{transform-origin:58px 110px;animation:rel-ver 4.2s ease-in-out infinite}
+  @keyframes rel-ver{50%{transform:rotate(-3deg) translateY(-1.5px)}}
+  .flotte svg{animation:none}
+  .b-fete{transform-origin:86px 48px;animation:rel-plume 3s ease-in-out infinite}
+  @keyframes rel-plume{50%{transform:rotate(4deg)}}
+  .confettis i{animation-timing-function:cubic-bezier(.3,.5,.4,1)}
+}
+
+/* ---------- réponse tapée : une ligne d'écriture sur le feuillet, filet doré ---------- */
+.saisie{min-height:50px;border:1px solid var(--rel-filet);border-bottom:2px solid var(--rel-or);border-radius:2px;background:var(--rel-feuille);box-shadow:none;
+  font-family:var(--f-titre);font-size:1.25rem;font-weight:500;color:var(--encre);padding:8px 14px}
+.saisie::placeholder{font-style:italic;font-weight:400}
+.saisie:focus{outline:0;border-color:var(--rel-or);box-shadow:0 0 0 3px rgba(196,160,82,.22)}
+.saisie.juste{border-color:var(--vert);background:rgba(47,106,79,.08);box-shadow:inset 3px 0 0 var(--vert)}
+.saisie.presque{border-color:var(--vert);border-style:dashed;background:rgba(47,106,79,.05)}
+.saisie.faux{border-color:var(--rouge);background:rgba(128,32,40,.06);box-shadow:inset 3px 0 0 var(--rouge)}

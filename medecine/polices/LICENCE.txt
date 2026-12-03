@@ -1,0 +1,4 @@
+Polices sous licence SIL Open Font License 1.1 (https://openfontlicense.org) :
+- Archivo (The Archivo Project Authors, https://github.com/Omnibus-Type/Archivo), police variable, sous-ensembles latin et latin étendu
+- IBM Plex Mono (IBM Corp.), graisse 600
+Fichiers woff2 tirés des paquets @fontsource.

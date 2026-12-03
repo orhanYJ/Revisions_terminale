@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1A120B">
+<title>Intensité sonore, décibels et atténuation</title>
+<link rel="stylesheet" href="moteur.css?v=4">
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <p><a href="../#anim-sonore">← Retour au cours</a> · Chapitre 7 : intensité sonore, niveau d'intensité sonore, atténuation géométrique et par absorption</p>
+    <h1>Intensité sonore, décibels et atténuation</h1>
+  </header>
+  <div class="player">
+    <figure class="stage">
+      <svg id="scene" viewBox="0 0 400 430" role="img" aria-label="Animation : une source ponctuelle dont la puissance se répartit sur des sphères de plus en plus grandes ; intensité divisée par 4 quand la distance double ; échelle des intensités et échelle des niveaux en décibels avec des sons repères ; deux puis dix sources identiques ; −6 dB quand la distance double ; atténuation par une porte ; absorption plus forte des aigus que des graves">
+        <defs>
+          <radialGradient id="field" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#1E1A2E"/><stop offset=".7" stop-color="#110E1A"/><stop offset="1" stop-color="#08070D"/></radialGradient>
+          <radialGradient id="cyto" gradientUnits="userSpaceOnUse" cx="200" cy="190" r="240"><stop offset="0" stop-color="#1A2E52"/><stop offset="1" stop-color="#0F1B33"/></radialGradient>
+          <radialGradient id="halo"><stop offset="0" stop-color="#FF8B3E" stop-opacity=".65"/><stop offset="1" stop-color="#FF8B3E" stop-opacity="0"/></radialGradient>
+          <radialGradient id="flash"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset=".4" stop-color="#FFE3C4" stop-opacity=".6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+          <linearGradient id="arcenciel" x1="0" x2="1"><stop offset="0" stop-color="#7A3CFF"/><stop offset=".17" stop-color="#3B6CFF"/><stop offset=".33" stop-color="#22B0C8"/><stop offset=".5" stop-color="#3CC23C"/><stop offset=".67" stop-color="#F2D22B"/><stop offset=".83" stop-color="#FF8A1F"/><stop offset="1" stop-color="#E3261B"/></linearGradient>
+          <filter id="glow" filterUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="530">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <clipPath id="cellClip"><path id="clipP" d="M0 0Z"/></clipPath>
+        </defs>
+        <rect width="400" height="430" fill="url(#field)"/>
+        <g id="world">
+          <g id="cells"></g>
+          <g id="ves" clip-path="url(#cellClip)"></g>
+          <g id="nucleus"></g>
+          <g id="spindle"></g>
+          <g id="chromo" filter="url(#glow)"></g>
+          <g id="letters" font-family="system-ui, sans-serif" font-weight="700" font-size="10.5" fill="#0A1222" text-anchor="middle"></g>
+          <g id="fx"></g>
+          <g id="callouts" font-family="system-ui, sans-serif" text-anchor="middle"></g>
+          <g id="labels" font-family="system-ui, sans-serif" text-anchor="middle"></g>
+        </g>
+      </svg>
+      <button class="bigplay" id="bigplay" type="button">
+        <span class="ic" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M2 1.5v15l13-7.5z" fill="currentColor"/></svg></span>
+        <span id="bigplayLabel">Lancer l'animation</span>
+      </button>
+    </figure>
+    <section class="panel" aria-label="Explications et commandes">
+      <ul class="legend">
+        <li><span class="sw" style="background:#7FD3FF"></span>fronts d'onde sonore</li>
+        <li><span class="sw" style="background:#FFD24A"></span>énergie transportée, intensité I</li>
+        <li><span class="sw" style="background:#FF8B3E"></span>niveau d'intensité sonore L (dB)</li>
+        <li><span class="sw" style="background:#7CE08A"></span>relation à retenir</li>
+      </ul>
+      <div class="cap" id="cap" aria-live="polite">
+        <p class="stepno" id="stepNo"></p>
+        <h2 id="capTitle"></h2>
+        <p class="txt" id="capText"></p>
+        <p class="state"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="7" r="2" fill="currentColor"/></svg><span id="capState"></span></p>
+        <div class="capact">
+          <button class="btn" id="optBtn" type="button" hidden></button>
+          <a class="btn primary" id="toQuiz" href="#quiz" hidden>Passer au quiz</a>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="scrub">
+          <input type="range" id="scrub" min="0" max="600" step="1" value="0" aria-label="Position dans l'animation">
+          <div class="ticks" id="ticks"></div>
+        </div>
+        <div class="bar">
+          <div class="side"><span class="time" id="time">0:00</span></div>
+          <button class="ctl" id="prev" type="button" aria-label="Étape précédente"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3v12M15 3 6 9l9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <button class="ctl play" id="play" type="button" aria-label="Lecture"><svg id="playIc" width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"></svg></button>
+          <button class="ctl" id="next" type="button" aria-label="Étape suivante"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15 3v12M3 3l9 6-9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <div class="side r"><button class="ctl" id="mute" type="button" aria-label="Couper le son" aria-pressed="false"><svg id="muteIc" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"></svg></button></div>
+        </div>
+        <label class="switch"><input type="checkbox" id="stepMode"><span class="tr"></span>Pause après chaque étape</label>
+      </div>
+    </section>
+  </div>
+  <p class="note">Dessin qualitatif. Les valeurs affichées sont calculées avec I = P/(4πd²) et L = 10 log(I/I₀), I₀ = 1,0 × 10⁻¹² W·m⁻² ; les niveaux des sons repères sont des ordres de grandeur. Le carré « à la distance d » de l'étape 2 est vu en perspective. À l'étape 6, la baisse d'amplitude n'est pas à l'échelle : une atténuation de 25 dB divise l'intensité par environ 320 (l'amplitude par environ 18). À l'étape 7, l'écart entre graves et aigus est qualitatif.</p>
+  <section class="quiz" id="quiz" aria-labelledby="quizTitle">
+    <h2 id="quizTitle">Vérifie que tu as compris</h2>
+    <div class="qcard" id="qcard">
+      <div id="qMain">
+        <div class="qhead"><span id="qNum"></span><span class="dots" id="qDots"></span></div>
+        <p class="qtext" id="qText"></p>
+        <div class="opts" id="qOpts"></div>
+        <p class="qex" id="qEx" hidden></p>
+        <button class="btn primary" id="qNext" type="button" hidden></button>
+      </div>
+      <div class="qend" id="qEnd" hidden>
+        <p class="big" id="qScore"></p>
+        <p id="qMsg"></p>
+        <button class="btn" id="qAgain" type="button">Recommencer le quiz</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="moteur.js?v=4"></script>
+<script>
+(() => {
+const {clamp, ease, lerp, f, op} = ANIM.H;
+const BLANC = '#F2F5FA', GRIS = '#9C93AE', OR = '#FFD24A', VERT = '#7CE08A', KO = '#FF6B5B', EAU = '#7FD3FF', ORANGE = '#FF8B3E', BOIS = '#B98A5E';
+const kAt = (tt,a,b) => ease(clamp((tt-a)/(b-a),0,1));
+const virg = (x,n=1) => x.toFixed(n).replace('.', ',');
+const SUP = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+const sup = s => String(s).split('').map(c => SUP[c] || c).join('');
+/* écriture scientifique : 7,96e-5 → « 8,0 × 10⁻⁵ » */
+function sci(x, n=1){
+  let e = Math.floor(Math.log10(x)), m = x/Math.pow(10, e);
+  if(+m.toFixed(n) >= 10){ m /= 10; e++; }
+  return `${virg(m, n)} × 10${sup(e)}`;
+}
+/* indice et exposant dans un texte SVG (l'espace fine porte le retour à la ligne de base) */
+const sb = s => `<tspan dy="2.6" font-size="0.72em">${s}</tspan><tspan dy="-2.6"> </tspan>`;
+const sp_ = s => `<tspan dy="-4.2" font-size="0.72em">${s}</tspan><tspan dy="4.2"> </tspan>`;
+/* étiquette en pastille ; la largeur est calculée sur le texte sans balises */
+function pill(x, y, txt, col=BLANC, size=11, o=1){
+  if(o <= 0) return '';
+  const n = txt.replace(/<[^>]+>/g, '').length, w = n*size*.52 + 18;
+  return `<g opacity="${op(o)}"><rect x="${f(x - w/2)}" y="${f(y - size)}" width="${f(w)}" height="${f(size*2)}" rx="${f(size)}" fill="#0A1222" fill-opacity=".85"/><text x="${f(x)}" y="${f(y)}" dy=".36em" font-size="${size}" font-weight="700" fill="${col}" text-anchor="middle">${txt}</text></g>`;
+}
+function txt(x, y, s, col, size, o, anchor='middle', w=700){
+  if(o <= 0) return '';
+  return `<text x="${f(x)}" y="${f(y)}" dy=".35em" font-size="${size}" font-weight="${w}" fill="${col}" text-anchor="${anchor}" opacity="${op(o)}">${s}</text>`;
+}
+function cote(x1, y1, x2, y2, s, col, o, dx=0, dy=0, taille=10){
+  if(o <= 0) return '';
+  const n = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1)/n, uy = (y2 - y1)/n, px = -uy, py = ux;
+  let r = `<g opacity="${op(o)}" stroke="${col}" stroke-width="1.3" fill="none"><line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}"/>`;
+  r += `<path d="M${f(x1 + 6*ux + 3.5*px)} ${f(y1 + 6*uy + 3.5*py)} L${f(x1)} ${f(y1)} L${f(x1 + 6*ux - 3.5*px)} ${f(y1 + 6*uy - 3.5*py)} M${f(x2 - 6*ux + 3.5*px)} ${f(y2 - 6*uy + 3.5*py)} L${f(x2)} ${f(y2)} L${f(x2 - 6*ux - 3.5*px)} ${f(y2 - 6*uy - 3.5*py)}"/></g>`;
+  return r + txt((x1 + x2)/2 + dx, (y1 + y2)/2 + dy, s, col, taille, o);
+}
+/* arc de cercle de centre (cx, cy), du rayon r, entre les angles a0 et a1 (sens horaire à l'écran) */
+function arcD(cx, cy, r, a0, a1){
+  const x0 = cx + r*Math.cos(a0), y0 = cy + r*Math.sin(a0), x1 = cx + r*Math.cos(a1), y1 = cy + r*Math.sin(a1);
+  return `M${f(x0)} ${f(y0)} A${f(r)} ${f(r)} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${f(x1)} ${f(y1)}`;
+}
+/* haut-parleur tourné vers la droite ; bouche en (x + 6s, y) */
+function hp(x, y, s, o, actif=1){
+  if(o <= 0) return '';
+  return `<g opacity="${op(o)}" transform="translate(${f(x)} ${f(y)}) scale(${s})"><rect x="-14" y="-8" width="9" height="16" rx="1.5" fill="#2A2733" stroke="${GRIS}" stroke-width="1.2"/><path d="M-5 -8 L6 -16 L6 16 L-5 8 Z" fill="#3A3545" stroke="${actif ? ORANGE : GRIS}" stroke-width="1.3" stroke-linejoin="round"/></g>`;
+}
+/* sonomètre : micro à gauche (x − 33), affichage au centre */
+function sono(x, y, lecture, o){
+  if(o <= 0) return '';
+  return `<g opacity="${op(o)}"><line x1="${x - 30}" y1="${y}" x2="${x - 26}" y2="${y}" stroke="${GRIS}" stroke-width="2"/><circle cx="${x - 33}" cy="${y}" r="4" fill="#5B5670" stroke="${GRIS}"/>` +
+    `<rect x="${x - 26}" y="${y - 17}" width="62" height="34" rx="5" fill="#1C2130" stroke="${GRIS}" stroke-width="1.2"/><rect x="${x - 21}" y="${y - 12}" width="52" height="18" rx="3" fill="#0B1A12"/>` +
+    `<text x="${x + 5}" y="${y - 3}" dy=".35em" font-size="10" font-weight="700" fill="#9BF0A8" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">${lecture}</text>` +
+    `<text x="${x + 5}" y="${y + 11}" dy=".35em" font-size="5.4" letter-spacing=".5" fill="${GRIS}" text-anchor="middle">SONOMÈTRE</text></g>`;
+}
+/* sinusoïde de x0 à x1 ; Af(x) = amplitude locale ; l'onde avance vers la droite */
+function sinus(x0, x1, yc, lam, dec, Af){
+  let d = '';
+  for(let x = x0; x <= x1 + .01; x += 1.5){ const y = yc + Af(x)*Math.sin(2*Math.PI*(x - dec)/lam); d += (d ? ' L' : 'M') + f(x) + ' ' + f(y); }
+  return d;
+}
+const hasard = i => { const s = Math.sin(i*12.9898 + 4.1)*43758.5453; return s - Math.floor(s); };
+
+/* ---------- les sons repères (niveaux usuels, ordres de grandeur) ---------- */
+const REPERES = [
+  {L:0, nom:"seuil d'audibilité", col:VERT},
+  {L:30, nom:"chuchotement", col:VERT},
+  {L:60, nom:"conversation", col:VERT},
+  {L:85, nom:"seuil de danger", col:OR},
+  {L:105, nom:"concert amplifié", col:KO},
+  {L:120, nom:"seuil de douleur", col:KO}
+];
+
+function draw(c){
+  const {t, k} = c;
+  const st = {};
+  let cells = '', nuc = '', sp = '', chr = '', fx = '', lab = '';
+
+  /* ===== étape 1 : la source ponctuelle et les sphères ===== */
+  const oA = 1 - k(11.8, 12.6);
+  if(oA > 0){
+    const SX = 200, SY = 152, V = 30, LAM = 26, RMAX = 116;
+    /* fronts d'onde : leur opacité baisse avec la distance (l'énergie se dilue) */
+    const s = (t*V) % LAM;
+    for(let r = s; r < RMAX; r += LAM){
+      if(r < 3) continue;
+      const o = oA*clamp(16/r, 0, 1)*clamp((RMAX - r)/14, 0, 1)*k(.2, 1);
+      chr += `<circle cx="${SX}" cy="${SY}" r="${f(r)}" fill="none" stroke="${EAU}" stroke-width="1.8" opacity="${op(o)}"/>`;
+    }
+    /* paquets d'énergie partis dans toutes les directions : ils s'écartent les uns des autres */
+    const oP = oA*k(1.6, 2.6);
+    if(oP > 0){
+      for(let i = 0; i < 28; i++){
+        const a = i/28*2*Math.PI + .06;
+        for(let j = 0; j < 3; j++){
+          const r = ((t - 1.6)*34 + j*RMAX/3 + hasard(i)*12) % RMAX;
+          if(r < 6) continue;
+          chr += `<circle cx="${f(SX + r*Math.cos(a))}" cy="${f(SY + r*Math.sin(a))}" r="1.7" fill="${OR}" opacity="${op(oP*clamp((RMAX - r)/16, 0, 1))}"/>`;
+        }
+      }
+    }
+    /* la source */
+    nuc += `<circle cx="${SX}" cy="${SY}" r="14" fill="url(#halo)" opacity="${op(oA)}"/><circle cx="${SX}" cy="${SY}" r="4.5" fill="${ORANGE}" opacity="${op(oA)}"/>`;
+    /* sphères de rayon d puis 2d (vues en perspective : cercle et équateur) */
+    const sph = (r, o, col) => o <= 0 ? '' :
+      `<g opacity="${op(o)}"><circle cx="${SX}" cy="${SY}" r="${r}" fill="${col}" fill-opacity=".07" stroke="${col}" stroke-width="1.5"/><path d="M${SX - r} ${SY} A${r} ${f(r*.28)} 0 0 0 ${SX + r} ${SY}" fill="none" stroke="${col}" stroke-width="1.1"/><path d="M${SX - r} ${SY} A${r} ${f(r*.28)} 0 0 1 ${SX + r} ${SY}" fill="none" stroke="${col}" stroke-width="1" stroke-dasharray="3 3"/></g>`;
+    const o1 = oA*k(3.6, 4.4), o2 = oA*k(8.6, 9.4);
+    sp += sph(48, o1, OR) + sph(96, o2, OR);
+    const a1 = -2.3, a2 = -.55;
+    lab += cote(SX, SY, SX + 48*Math.cos(a1), SY + 48*Math.sin(a1), 'd', OR, o1, 9, -6, 11);
+    lab += cote(SX, SY, SX + 96*Math.cos(a2), SY + 96*Math.sin(a2), '2d', OR, o2, 4, -10, 11);
+    lab += pill(SX - 92, SY + 70, 'S = 4πd²', OR, 10, o1*(1 - k(8.4, 9)));
+    lab += pill(SX + 112, SY + 92, 'S × 4', OR, 10, o2);
+    lab += txt(20, 32, 'source sonore ponctuelle, coupe dans un plan', GRIS, 9, oA, 'start', 400);
+    /* textes */
+    lab += pill(200, 292, 'puissance P = 1,0 mW émise dans toutes les directions', BLANC, 8.8, oA*k(1, 1.8));
+    lab += pill(200, 318, 'à la distance d : sphère de surface S = 4πd²', OR, 9.4, oA*k(4, 4.8));
+    lab += pill(200, 344, 'intensité sonore : I = P / S   (en W·m⁻²)', VERT, 11, oA*k(6, 6.8));
+    lab += pill(200, 372, `d = 1,0 m : S = 12,6 m² → I = ${sci(1e-3/(4*Math.PI))} W·m⁻²`, BLANC, 8.6, oA*k(7.6, 8.4));
+    lab += pill(200, 398, `d = 2,0 m : S = 50,3 m² → I = ${sci(1e-3/(16*Math.PI))} W·m⁻²`, BLANC, 8.6, oA*k(9.4, 10.2));
+  }
+
+  /* ===== étape 2 : la pyramide, distance doublée, surface × 4 ===== */
+  const oB = k(12.4, 13.2)*(1 - k(24, 24.8));
+  if(oB > 0){
+    const X0 = 36, YC = 160, KX = .62, KY = .34, HH = .2;
+    const P3 = (x, y, z) => [X0 + x + KX*z, YC - y - KY*z];
+    const pt = p => `${f(p[0])} ${f(p[1])}`;
+    const DIST = [100, 200, 300], APP = [14, 16, 18];
+    /* arêtes de la pyramide jusqu'au carré à 3d */
+    const pE = kAt(t, 12.8, 14.2), h3 = HH*300;
+    for(const [y, z] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
+      const e = P3(300*pE, y*h3*pE, z*h3*pE);
+      sp += `<line x1="${X0}" y1="${YC}" x2="${f(e[0])}" y2="${f(e[1])}" stroke="${GRIS}" stroke-width="1" stroke-dasharray="4 4" opacity="${op(oB)}"/>`;
+    }
+    /* les trois carrés, quadrillés en carreaux de même taille que le premier */
+    DIST.forEach((x, n) => {
+      const o = oB*k(APP[n], APP[n] + .8); if(o <= 0) return;
+      const h = HH*x, m = n + 1;
+      const c = [P3(x,-h,-h), P3(x,h,-h), P3(x,h,h), P3(x,-h,h)];
+      cells += `<path d="M${pt(c[0])} L${pt(c[1])} L${pt(c[2])} L${pt(c[3])} Z" fill="${EAU}" fill-opacity=".10" stroke="${EAU}" stroke-width="1.4" opacity="${op(o)}"/>`;
+      for(let i = 1; i < m; i++){
+        const u = -h + 2*h*i/m;
+        cells += `<line x1="${f(P3(x,u,-h)[0])}" y1="${f(P3(x,u,-h)[1])}" x2="${f(P3(x,u,h)[0])}" y2="${f(P3(x,u,h)[1])}" stroke="${EAU}" stroke-width="1" opacity="${op(o*.8)}"/>`;
+        cells += `<line x1="${f(P3(x,-h,u)[0])}" y1="${f(P3(x,-h,u)[1])}" x2="${f(P3(x,h,u)[0])}" y2="${f(P3(x,h,u)[1])}" stroke="${EAU}" stroke-width="1" opacity="${op(o*.8)}"/>`;
+      }
+      /* points d'impact des 36 rayons : 36 dans le carreau à d, 9 par carreau à 2d, 4 par carreau à 3d */
+      const oi = oB*k(APP[n] + .4, APP[n] + 1.2);
+      for(let i = 0; i < 6; i++) for(let j = 0; j < 6; j++){
+        const q = P3(x, ((i + .5)/6*2 - 1)*h, ((j + .5)/6*2 - 1)*h);
+        fx += `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="${n ? 1.7 : 1.4}" fill="${OR}" opacity="${op(oi)}"/>`;
+      }
+      const yb = YC + h + KY*h + 12;
+      lab += txt(X0 + x, yb, ['à d','à 2d','à 3d'][n], OR, 10.5, o);
+      lab += txt(X0 + x, yb + 14, ['36 par carreau','9 par carreau','4 par carreau'][n], BLANC, 8.4, oi, 'middle', 600);
+    });
+    /* paquets d'énergie qui filent le long des 36 rayons */
+    const oP = oB*k(13.4, 14.2);
+    if(oP > 0) for(let i = 0; i < 6; i++) for(let j = 0; j < 6; j++){
+      const u = (i + .5)/6*2 - 1, v = (j + .5)/6*2 - 1;
+      for(let r = 0; r < 2; r++){
+        const x = ((t - 13)*62 + hasard(i*6 + j)*310 + r*155) % 310;
+        if(x < 8 || x > 300) continue;
+        const q = P3(x, u*HH*x, v*HH*x);
+        chr += `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="1.5" fill="${OR}" opacity="${op(oP*.75*clamp((300 - x)/20, 0, 1))}"/>`;
+      }
+    }
+    nuc += `<circle cx="${X0}" cy="${YC}" r="12" fill="url(#halo)" opacity="${op(oB)}"/><circle cx="${X0}" cy="${YC}" r="4.5" fill="${ORANGE}" opacity="${op(oB)}"/>`;
+    lab += txt(20, 32, "l'énergie émise dans un cône, vue en perspective", GRIS, 9, oB, 'start', 400);
+    lab += pill(200, 292, 'la même énergie par seconde traverse les trois carrés', BLANC, 8.8, k(15, 15.8)*oB);
+    lab += pill(200, 318, 'distance × 2 : surface × 4 → I ÷ 4', OR, 10, k(17, 17.8)*oB);
+    lab += pill(200, 344, 'distance × 3 : surface × 9 → I ÷ 9', OR, 10, k(19, 19.8)*oB);
+    lab += pill(200, 372, 'I = P / (4πd²) : I est inversement proportionnelle à d²', VERT, 9, k(20.6, 21.4)*oB);
+    lab += pill(200, 398, "c'est l'atténuation géométrique (dilution sphérique)", GRIS, 8.6, k(21.8, 22.6)*oB);
+  }
+
+  /* ===== étape 3 : échelle des intensités et échelle des niveaux ===== */
+  const oC = k(24.8, 25.6)*(1 - k(37.6, 38.4));
+  if(oC > 0){
+    const AX = 150, Y0 = 262, H = 210;
+    const yLog = L => Y0 - H*L/130;
+    const yLin = I => Y0 - (Y0 - yLog(120))*I;          /* linéaire : 0 en bas, 1 W·m⁻² au seuil de douleur */
+    const u = kAt(t, 29.8, 32.2);                         /* passage de l'échelle linéaire à l'échelle logarithmique */
+    /* axe */
+    sp += `<line x1="${AX}" y1="${Y0 + 6}" x2="${AX}" y2="${Y0 - H - 8}" stroke="${BLANC}" stroke-width="1.6" opacity="${op(oC)}"/><path d="M${AX - 4} ${Y0 - H - 3} L${AX} ${Y0 - H - 11} L${AX + 4} ${Y0 - H - 3}" fill="none" stroke="${BLANC}" stroke-width="1.6" opacity="${op(oC)}"/>`;
+    lab += txt(AX - 8, 34, 'I (W·m⁻²)', EAU, 9.5, oC, 'end');
+    /* graduations linéaires */
+    const oLin = oC*(1 - k(29.4, 30.2));
+    [0, .25, .5, .75, 1].forEach(I => {
+      const y = yLin(I);
+      sp += `<line x1="${AX - 5}" y1="${f(y)}" x2="${AX}" y2="${f(y)}" stroke="${EAU}" stroke-width="1.2" opacity="${op(oLin)}"/>`;
+      lab += txt(AX - 9, y, virg(I, I % 1 ? 2 : 0).replace(/,00$/, ''), EAU, 8.4, oLin, 'end', 600);
+    });
+    lab += txt(AX - 70, yLin(.5), 'échelle', GRIS, 8.4, oLin, 'middle', 400) + txt(AX - 70, yLin(.5) + 12, 'linéaire', GRIS, 8.4, oLin, 'middle', 400);
+    /* graduations logarithmiques : une par puissance de 10 */
+    const oDec = oC*k(30.6, 31.8);
+    for(let e = -12; e <= 1; e++){
+      const y = yLog(10*(e + 12));
+      sp += `<line x1="${AX - 5}" y1="${f(y)}" x2="${AX + 5}" y2="${f(y)}" stroke="${BLANC}" stroke-width="1" opacity="${op(oDec)}"/>`;
+      lab += txt(AX - 9, y, e === 0 ? '1' : e === 1 ? '10' : '10' + sup(e), EAU, 7.8, oDec, 'end', 600);
+    }
+    /* niveaux en décibels, en face */
+    const odB = oC*k(32.8, 33.6);
+    lab += txt(AX + 8, 34, 'L (dB)', ORANGE, 9.5, odB, 'start');
+    for(let L = 0; L <= 130; L += 10) lab += txt(AX + 9, yLog(L), String(L), ORANGE, 7.8, odB, 'start', 600);
+    /* les sons repères : collés à 0 en échelle linéaire, étalés en échelle logarithmique */
+    REPERES.forEach((R, i) => {
+      const I = 1e-12*Math.pow(10, R.L/10), y = lerp(yLin(I), yLog(R.L), u);
+      const od = oC*k(25.6 + .25*i, 26.2 + .25*i);
+      nuc += `<circle cx="${AX}" cy="${f(y)}" r="3.6" fill="${R.col}" stroke="#0A1222" stroke-width="1" opacity="${op(od)}"/>`;
+      const on = oC*k(33.8 + .45*i, 34.4 + .45*i);
+      if(on > 0){
+        sp += `<line x1="${AX + 26}" y1="${f(y)}" x2="214" y2="${f(y)}" stroke="${R.col}" stroke-width="1" stroke-dasharray="2 3" opacity="${op(on)}"/>`;
+        lab += txt(220, y, `${R.nom} · ${R.L} dB`, R.col, 8.8, on, 'start');
+      }
+    });
+    const oDel = oC*k(36.4, 37);
+    lab += txt(220, yLog(131), 'au-delà : lésion immédiate', KO, 8.4, oDel, 'start', 600);
+    /* en échelle linéaire : tout est écrasé en bas */
+    const oEc = oC*k(26.6, 27.4)*(1 - k(29.2, 29.8));
+    if(oEc > 0){
+      sp += `<path d="M232 ${Y0 - 22} Q200 ${Y0 - 20} ${AX + 8} ${Y0 - 2}" fill="none" stroke="${BLANC}" stroke-width="1.2" opacity="${op(oEc)}"/>`;
+      lab += pill(282, Y0 - 34, "chuchotement, conversation,", BLANC, 8.4, oEc);
+      lab += pill(282, Y0 - 14, "danger, concert… tous ici", BLANC, 8.4, oEc);
+      lab += pill(270, yLin(1), 'seuil de douleur (1 W·m⁻²)', KO, 8.4, oEc);
+    }
+    /* textes */
+    lab += pill(200, 292, 'échelle linéaire : presque tous les sons sont écrasés près de 0', BLANC, 8.4, oC*k(26.2, 27)*(1 - k(29.2, 29.8)));
+    lab += pill(200, 318, 'de 10⁻¹² à 1 W·m⁻² : un facteur mille milliards', OR, 9, oC*k(27.6, 28.4)*(1 - k(29.2, 29.8)));
+    lab += pill(200, 292, 'échelle logarithmique : chaque graduation = intensité × 10', BLANC, 8.4, oC*k(32, 32.8));
+    lab += pill(200, 318, `L = 10 log(I / I${sb('0')})   avec   I${sb('0')} = 1,0 × 10⁻¹² W·m⁻²`, VERT, 9.6, oC*k(33, 33.8));
+    lab += pill(200, 344, 'intensité × 10 → niveau + 10 dB', OR, 9.6, oC*k(34.6, 35.4));
+    lab += pill(200, 370, "l'oreille perçoit le niveau L, pas l'intensité I", BLANC, 8.6, oC*k(35.6, 36.4));
+    lab += pill(200, 396, `I = I${sb('0')} → L = 10 log 1 = 0 dB`, GRIS, 8.4, oC*k(36.6, 37.2));
+  }
+
+  /* ===== étape 4 : deux sources, puis dix ===== */
+  const oD = k(38.4, 39.2)*(1 - k(51.2, 52));
+  if(oD > 0){
+    const SLOTS = [[50,150],[50,110],[50,190],[50,70],[50,230],[96,150],[96,110],[96,190],[96,70],[96,230]];
+    const allume = i => i === 0 ? k(38.6, 39.4) : i === 1 ? k(41, 41.8) : k(46.6 + .18*(i - 2), 47.2 + .18*(i - 2));
+    const u = 1 + kAt(t, 41.4, 42.6) + 8*kAt(t, 46.8, 48.6);   /* intensité, en 10⁻⁶ W·m⁻² */
+    const L = 60 + 10*Math.log10(u);
+    SLOTS.forEach((p, i) => {
+      const a = allume(i)*oD; if(a <= 0) return;
+      const s = i < 2 && t < 46.6 ? 1.05 : .82;
+      cells += hp(p[0], p[1], s, a);
+      /* fronts d'onde qui partent vers la droite */
+      const x0 = p[0] + 6*s, ph = (t*30 + i*7) % 28;
+      for(let r = ph; r < 210; r += 28){
+        if(r < 6) continue;
+        const am = Math.min(.62, Math.asin(Math.min(1, (p[1] - 34)/r)), Math.asin(Math.min(1, (262 - p[1])/r)));
+        chr += `<path d="${arcD(x0, p[1], r, -am, am)}" fill="none" stroke="${EAU}" stroke-width="1.4" opacity="${op(a*clamp(14/r, 0, .9)*clamp((210 - r)/24, 0, 1))}"/>`;
+      }
+    });
+    nuc += sono(300, 150, `${virg(L, 1)} dB`, oD*k(38.8, 39.6));
+    /* barre d'intensité (échelle linéaire) */
+    const ob = oD*k(39.6, 40.4), BX = 222, BY = 226, BW = 150;
+    if(ob > 0){
+      cells += `<rect x="${BX}" y="${BY - 6}" width="${BW}" height="12" rx="3" fill="#1C2130" stroke="${GRIS}" stroke-width="1" opacity="${op(ob)}"/>`;
+      cells += `<rect x="${BX}" y="${BY - 6}" width="${f(BW*u/10)}" height="12" rx="3" fill="${OR}" opacity="${op(ob*.9)}"/>`;
+      for(let i = 1; i < 10; i++) cells += `<line x1="${f(BX + BW*i/10)}" y1="${BY - 6}" x2="${f(BX + BW*i/10)}" y2="${BY + 6}" stroke="#0A1222" stroke-width="1" opacity="${op(ob*.7)}"/>`;
+      lab += txt(BX + BW/2, BY - 18, `I = ${sci(u*1e-6)} W·m⁻²`, OR, 9.4, ob);
+      lab += txt(BX + BW/2, BY + 16, 'intensité au sonomètre', GRIS, 8, ob, 'middle', 400);
+    }
+    const o2 = 1 - k(46, 46.5);
+    lab += pill(200, 292, 'un haut-parleur : I = 1,0 × 10⁻⁶ W·m⁻² → L = 60,0 dB', BLANC, 8.6, oD*k(39.6, 40.4)*o2);
+    lab += pill(200, 318, "deux haut-parleurs identiques : les intensités s'ajoutent", BLANC, 8.6, oD*k(42, 42.8)*o2);
+    lab += pill(200, 344, 'I = 2,0 × 10⁻⁶ W·m⁻² → L = 60 + 10 log 2 = 63,0 dB', OR, 9, oD*k(43, 43.8)*o2);
+    lab += pill(200, 372, '60 dB + 60 dB ≠ 120 dB : les niveaux ne s\'ajoutent pas', KO, 9, oD*k(44, 44.8)*o2);
+    lab += pill(200, 292, 'dix haut-parleurs identiques : intensité × 10', BLANC, 9, oD*k(47, 47.8));
+    lab += pill(200, 318, 'I = 1,0 × 10⁻⁵ W·m⁻² → L = 60 + 10 log 10 = 70,0 dB', OR, 9, oD*k(48.6, 49.4));
+    lab += pill(200, 344, 'intensité × 2 : + 3 dB   ·   intensité × 10 : + 10 dB', VERT, 9.4, oD*k(49.6, 50.4));
+  }
+
+  /* ===== étape 5 : on s'éloigne, −6 dB par doublement de la distance ===== */
+  const oE = k(52.2, 53)*(1 - k(63.2, 64));
+  if(oE > 0){
+    const SX = 40, SY = 140, ECH = 66, YA = 236;
+    const d = 1 + kAt(t, 55.2, 56.6) + 2*kAt(t, 58.6, 60.2);
+    const L = 10*Math.log10(1e-3/(4*Math.PI*d*d)/1e-12);
+    const xm = SX + 2 + ECH*d + 33;                          /* le micro est à la distance d */
+    cells += hp(SX - 4, SY, 1.05, oE);
+    /* fronts d'onde, de plus en plus pâles */
+    const ph = (t*34) % 30;
+    for(let r = ph; r < 335; r += 30){
+      if(r < 8) continue;
+      const am = Math.min(1.25, Math.asin(Math.min(1, 80/r)));
+      chr += `<path d="${arcD(SX + 2, SY, r, -am, am)}" fill="none" stroke="${EAU}" stroke-width="1.5" opacity="${op(oE*clamp(24/r, 0, .95)*clamp((335 - r)/25, 0, 1))}"/>`;
+    }
+    /* règle des distances */
+    sp += `<line x1="${SX + 2}" y1="${YA}" x2="${SX + 2 + ECH*4.3}" y2="${YA}" stroke="${GRIS}" stroke-width="1.2" opacity="${op(oE)}"/>`;
+    for(let m = 0; m <= 4; m++){
+      const x = SX + 2 + ECH*m;
+      sp += `<line x1="${x}" y1="${YA - 4}" x2="${x}" y2="${YA + 4}" stroke="${GRIS}" stroke-width="1.2" opacity="${op(oE)}"/>`;
+      lab += txt(x, YA + 13, m ? `${m} m` : '0', GRIS, 8.4, oE, 'middle', 600);
+    }
+    nuc += sono(xm, SY, `${virg(L, 1)} dB`, oE*k(52.8, 53.6));
+    sp += `<line x1="${f(xm - 33)}" y1="${SY + 6}" x2="${f(xm - 33)}" y2="${YA - 6}" stroke="${GRIS}" stroke-width="1" stroke-dasharray="2 3" opacity="${op(oE*k(53, 53.8))}"/>`;
+    st.micro = [xm - 33, SY];
+    /* relevés laissés à chaque position */
+    const rel = [[1, 79.0, 55], [2, 73.0, 56.8], [4, 67.0, 60.4]];
+    rel.forEach(([dd, LL, ta]) => {
+      lab += pill(SX + 2 + ECH*dd, 88, `${virg(LL, 1)} dB`, ORANGE, 9.4, oE*k(ta, ta + .6));
+    });
+    lab += pill((SX + 2 + ECH*1.5), 62, '− 6,0 dB', KO, 9, oE*k(57.2, 57.8));
+    lab += pill((SX + 2 + ECH*3), 62, '− 6,0 dB', KO, 9, oE*k(60.8, 61.4));
+    lab += txt(20, 32, 'même source, sonomètre de plus en plus loin', GRIS, 9, oE, 'start', 400);
+    lab += pill(200, 292, 'P = 1,0 mW  ·  à 1,0 m : I = 8,0 × 10⁻⁵ W·m⁻²  →  L = 79,0 dB', BLANC, 8.4, oE*k(53.4, 54.2));
+    lab += pill(200, 318, 'd × 2 → I ÷ 4 → L − 10 log 4 = L − 6,0 dB', OR, 9.6, oE*k(57, 57.8));
+    lab += pill(200, 344, '1,0 m : 79,0 dB  ·  2,0 m : 73,0 dB  ·  4,0 m : 67,0 dB', BLANC, 8.8, oE*k(60.6, 61.4));
+    lab += pill(200, 370, 'chaque doublement de la distance retire 6 dB, quel que soit le niveau', GRIS, 8.2, oE*k(61.6, 62.4));
+  }
+
+  /* ===== étape 6 : atténuation par absorption (une porte) ===== */
+  const oF = k(64.2, 65)*(1 - k(75.2, 76));
+  if(oF > 0){
+    const YC = 150, XP = 190, EP = 24, LAM = 36, V = 40, A0 = 34, A1 = 7;
+    const Af = x => x < XP ? A0 : x > XP + EP ? A1 : A0*Math.exp(Math.log(A1/A0)*(x - XP)/EP);
+    const dec = t*V;
+    cells += hp(30, YC, 1.05, oF);
+    /* fronts d'onde (crêtes) dont l'éclat suit l'amplitude */
+    for(let x = ((dec % LAM) + LAM) % LAM + LAM/4; x < 385; x += LAM){
+      if(x < 46) continue;
+      chr += `<line x1="${f(x)}" y1="${YC - 62}" x2="${f(x)}" y2="${YC + 62}" stroke="${EAU}" stroke-width="1.3" opacity="${op(oF*.55*Af(x)/A0)}"/>`;
+    }
+    chr += `<path d="${sinus(46, 385, YC, LAM, dec, Af)}" fill="none" stroke="${EAU}" stroke-width="2.2" opacity="${op(oF*k(64.6, 65.4))}"/>`;
+    /* la porte, qui reçoit de l'énergie */
+    const chauffe = k(66.6, 71);
+    nuc += `<g opacity="${op(oF)}"><rect x="${XP}" y="70" width="${EP}" height="160" rx="2" fill="${BOIS}"/>` +
+      [0, 1, 2, 3].map(i => `<path d="M${XP + 4 + 5*i} 74 q3 40 0 76 q-3 40 0 76" fill="none" stroke="#8C6440" stroke-width="1"/>`).join('') +
+      `<rect x="${XP}" y="70" width="${EP}" height="160" rx="2" fill="${ORANGE}" opacity="${op(.45*chauffe)}"/><circle cx="${XP + 19}" cy="152" r="2.2" fill="#E8C9A0"/></g>`;
+    /* paquets d'énergie cédés au milieu : ils s'arrêtent dans la porte et s'élèvent en chaleur */
+    if(chauffe > 0) for(let i = 0; i < 9; i++){
+      const p = ((t - 66.6)*.35 + hasard(i + 40)) % 1;
+      const x = XP + 3 + hasard(i + 60)*(EP - 6) + 3*Math.sin(t*3 + i), y = 222 - p*150;
+      fx += `<circle cx="${f(x)}" cy="${f(y)}" r="1.8" fill="${ORANGE}" opacity="${op(oF*chauffe*.9*Math.sin(Math.PI*p))}"/>`;
+    }
+    /* niveaux mesurés de part et d'autre */
+    const om = oF*k(67.4, 68.2);
+    sp += `<line x1="120" y1="64" x2="120" y2="${YC - 40}" stroke="${GRIS}" stroke-width="1" stroke-dasharray="2 3" opacity="${op(om)}"/><line x1="300" y1="64" x2="300" y2="${YC - 14}" stroke="${GRIS}" stroke-width="1" stroke-dasharray="2 3" opacity="${op(om)}"/>`;
+    lab += pill(120, 54, `L${sb('entrée')} = 73 dB`, ORANGE, 9.4, om);
+    lab += pill(300, 54, `L${sb('sortie')} = 48 dB`, ORANGE, 9.4, om);
+    lab += txt(20, 32, 'onde sonore qui traverse une porte', GRIS, 9, oF, 'start', 400);
+    lab += pill(200, 292, "une partie de l'énergie de l'onde est cédée au milieu traversé", BLANC, 8.4, oF*k(66, 66.8));
+    lab += pill(200, 318, `A = L${sb('sortie')} − L${sb('entrée')} = 48 − 73 = −25 dB`, OR, 10, oF*k(69, 69.8));
+    lab += pill(200, 344, "il ne passe qu'environ 0,3 % de l'intensité (I divisée par 320)", BLANC, 8.6, oF*k(70.8, 71.6));
+    lab += pill(200, 370, 'certains énoncés écrivent A = L entrée − L sortie = + 25 dB', GRIS, 8.2, oF*k(72.2, 73));
+    lab += pill(200, 396, 'absorption : porte, mur, laine de verre, eau…', VERT, 9, oF*k(73.2, 74));
+  }
+
+  /* ===== étape 7 : les aigus sont plus absorbés que les graves ===== */
+  const oG = k(76.2, 77)*(1 - k(86.2, 87));
+  if(oG > 0){
+    const XP = 190, EP = 24, V = 46, dec = t*V;
+    const voies = [
+      {yc:104, lam:84, A1:20, nom:'son grave (≈ 100 Hz)', res:'peu atténué', col:VERT},
+      {yc:206, lam:15, A1:3, nom:'son aigu (≈ 4 000 Hz)', res:'très atténué', col:KO}
+    ];
+    nuc += `<g opacity="${op(oG)}"><rect x="${XP}" y="58" width="${EP}" height="196" rx="2" fill="#8E8A99"/>` +
+      [0, 1, 2, 3, 4, 5, 6].map(i => `<line x1="${XP}" y1="${86 + 28*i}" x2="${XP + EP}" y2="${86 + 28*i}" stroke="#6E6A7A" stroke-width="1.2"/>`).join('') + '</g>';
+    voies.forEach((W, i) => {
+      const A0 = 26, Af = x => x < XP ? A0 : x > XP + EP ? W.A1 : A0*Math.exp(Math.log(W.A1/A0)*(x - XP)/EP);
+      cells += hp(28, W.yc, .95, oG);
+      chr += `<path d="${sinus(44, 385, W.yc, W.lam, dec, Af)}" fill="none" stroke="${EAU}" stroke-width="${i ? 1.6 : 2.2}" opacity="${op(oG*k(76.6, 77.4))}"/>`;
+      lab += txt(20, W.yc - 40, W.nom, EAU, 9, oG*k(77, 77.8), 'start');
+      lab += pill(310, W.yc - 40, W.res, W.col, 9, oG*k(78.4 + 1.2*i, 79.2 + 1.2*i));
+    });
+    lab += txt(XP + EP/2, 266, 'mur', GRIS, 8.4, oG, 'middle', 600);
+    lab += pill(200, 292, "même mur, deux sons de même niveau à l'entrée", BLANC, 8.8, oG*k(77.4, 78.2));
+    lab += pill(200, 318, "plus la fréquence est élevée, plus l'absorption est forte", OR, 9.4, oG*k(80.8, 81.6));
+    lab += pill(200, 344, 'à travers une cloison : on entend les basses du voisin, pas les paroles', BLANC, 8.2, oG*k(82.4, 83.2));
+    lab += pill(200, 370, "dans l'air aussi : un orage lointain ne fait plus que gronder", GRIS, 8.4, oG*k(83.8, 84.6));
+  }
+
+  /* ===== étape 8 : bilan ===== */
+  const oH = k(87.2, 88);
+  if(oH > 0){
+    const lignes = [
+      ['I = P / S   ·   source ponctuelle : S = 4πd²', VERT, 11.5],
+      [`L = 10 log(I / I${sb('0')})   ·   I${sb('0')} = 1,0 × 10⁻¹² W·m⁻²`, VERT, 11],
+      [`I = I${sb('0')} × 10${sp_('L/10')}`, VERT, 13],
+      ['intensité × 2 : + 3 dB   ·   intensité × 10 : + 10 dB', OR, 10],
+      ["les intensités s'ajoutent, pas les niveaux", BLANC, 10],
+      ['distance × 2 : I ÷ 4, soit L − 6 dB', OR, 10],
+      [`A = L${sb('sortie')} − L${sb('entrée')}  (négative : le son est atténué)`, BLANC, 9.4],
+      [`exemple : 85 dB → I = 10⁻¹² × 10${sp_('8,5')} = 3,2 × 10⁻⁴ W·m⁻²`, GRIS, 9.4]
+    ];
+    lignes.forEach(([s, col, size], i) => { lab += pill(200, 50 + 46*i, s, col, size, k(87.6 + .8*i, 88.4 + .8*i)); });
+  }
+  return {cells, nuc, sp, chr, fx, lab, st};
+}
+
+const SCENES = [
+ {t:0, e:12.4, title:"1. Une source ponctuelle : la puissance se dilue",
+  text:"Une source sonore ponctuelle émet une <strong>puissance</strong> P (en watts) dans toutes les directions. À la distance d, cette puissance se répartit sur une sphère de surface <strong>S = 4πd²</strong>. L'<strong>intensité sonore</strong> est la puissance reçue par unité de surface : <strong>I = P / S</strong>, en W·m<sup>−2</sup>. Plus on s'éloigne, plus la même puissance est étalée : c'est la <strong>dilution sphérique</strong>.",
+  state:"I = P / S, avec S = 4πd² (I en W·m⁻²)"},
+ {t:12.4, e:24.6, title:"2. Distance doublée : intensité divisée par 4",
+  text:"Suis l'énergie émise dans un cône. À la distance d, elle traverse un carré ; à 2d, le carré a des côtés deux fois plus grands, donc une surface <strong>4 fois</strong> plus grande ; à 3d, 9 fois. La même énergie par seconde se partage : un carreau de même taille en reçoit 4 fois moins à 2d et 9 fois moins à 3d. <strong>I est inversement proportionnelle à d²</strong> : c'est l'<strong>atténuation géométrique</strong>.",
+  state:"d × 2 → S × 4 → I ÷ 4"},
+ {t:24.6, e:38.4, title:"3. Du watt par mètre carré au décibel",
+  text:"L'oreille perçoit des intensités de 10<sup>−12</sup> W·m<sup>−2</sup> (seuil d'audibilité) à environ 1 W·m<sup>−2</sup> (seuil de douleur) : un facteur mille milliards. Sur une échelle linéaire, presque tous les sons seraient écrasés près de zéro, et une intensité deux fois plus grande ne paraît pas deux fois plus forte. On utilise le <strong>niveau d'intensité sonore</strong> <strong>L = 10 log(I / I<sub>0</sub>)</strong>, en décibels (dB), avec I<sub>0</sub> = 1,0 × 10<sup>−12</sup> W·m<sup>−2</sup> : chaque fois que l'intensité est multipliée par 10, le niveau augmente de 10 dB.",
+  state:"0 dB au seuil d'audibilité, ≈ 60 dB pour une conversation, ≈ 85 dB seuil de danger, ≈ 120 dB seuil de douleur"},
+ {t:38.4, e:52, title:"4. Deux sources : on ajoute les intensités",
+  text:"Un haut-parleur donne 60,0 dB au sonomètre (I = 1,0 × 10<sup>−6</sup> W·m<sup>−2</sup>). On allume un second haut-parleur identique : les <strong>intensités s'ajoutent</strong>, I = 2,0 × 10<sup>−6</sup> W·m<sup>−2</sup>, et L = 60 + 10 log 2 = <strong>63,0 dB</strong>, pas 120 dB. Avec dix haut-parleurs identiques, l'intensité est multipliée par 10 : <strong>70,0 dB</strong>. Les niveaux en décibels ne s'additionnent jamais directement.",
+  state:"Intensité × 2 → + 3 dB ; intensité × 10 → + 10 dB"},
+ {t:52, e:64, title:"5. Distance doublée : − 6 dB",
+  text:"La même source (P = 1,0 mW) et un sonomètre qu'on éloigne. À 1,0 m : I = 8,0 × 10<sup>−5</sup> W·m<sup>−2</sup>, soit L = 79,0 dB. À 2,0 m, l'intensité est divisée par 4 : L = 79,0 − 10 log 4 = <strong>73,0 dB</strong>. À 4,0 m : 67,0 dB. Pour une source ponctuelle, <strong>chaque doublement de la distance retire 6 dB</strong> (10 log 4 ≈ 6,0), quel que soit le niveau de départ.",
+  state:"d × 2 → I ÷ 4 → L − 6 dB"},
+ {t:64, e:76, title:"6. L'atténuation par absorption",
+  text:"En traversant un milieu (porte, mur, laine de verre, eau…), l'onde lui cède une partie de son énergie : l'intensité diminue entre l'entrée et la sortie. On mesure cette perte par l'<strong>atténuation</strong> <strong>A = L<sub>sortie</sub> − L<sub>entrée</sub></strong> = 10 log(I<sub>sortie</sub> / I<sub>entrée</sub>), en dB, négative quand le son est atténué. Exemple : 73 dB devant une porte, 48 dB derrière : <strong>A = −25 dB</strong> ; il ne passe qu'environ 0,3 % de l'intensité.",
+  state:"A = L sortie − L entrée (dB) ; beaucoup d'énoncés prennent l'opposé, A > 0 : suis la convention du sujet"},
+ {t:76, e:87, title:"7. Les aigus sont plus absorbés que les graves",
+  text:"L'absorption dépend de la <strong>fréquence</strong> : à travers un même mur, un son grave perd peu d'intensité, un son aigu en perd beaucoup. C'est pourquoi on entend les basses de la musique du voisin mais pas les paroles. Dans l'air aussi, les aigus s'atténuent plus vite avec la distance : un orage lointain ne fait plus que gronder.",
+  state:"Fréquence élevée → absorption plus forte"},
+ {t:87, e:98, title:"8. Bilan",
+  text:"<strong>I = P / S</strong> (S = 4πd² pour une source ponctuelle) ; <strong>L = 10 log(I / I<sub>0</sub>)</strong> et sa réciproque <strong>I = I<sub>0</sub> × 10<sup>L/10</sup></strong>. Les intensités s'ajoutent, pas les niveaux : intensité doublée, + 3 dB ; distance doublée, − 6 dB. Exemple : L = 85 dB donne I = 10<sup>−12</sup> × 10<sup>8,5</sup> = 3,2 × 10<sup>−4</sup> W·m<sup>−2</sup>. Mets I et I<sub>0</sub> dans la même unité, et ne confonds pas log (logarithme décimal) et ln.",
+  state:"Atténuation géométrique (la distance) et par absorption (le milieu)"}
+];
+
+const CALL = [
+  {a:1.2, b:6.2, text:"source ponctuelle", lab:[96,70], anc:()=>[[200, 152]]},
+  {a:53.2, b:55, text:"micro du sonomètre", lab:[240,72], anc:st=>st.micro ? [st.micro] : []},
+  {a:65, b:68.6, text:"porte (milieu absorbant)", lab:[296,250], anc:()=>[[208, 222]], col:ORANGE}
+];
+
+const CUES = [[.2,'step'],[1.2,'pop'],[4,'pop'],[12.6,'step'],[14.4,'spark'],[16.4,'pop'],[18.4,'pop'],[24.8,'step'],[29.9,'whoosh'],[33.2,'good'],[38.6,'step'],[41,'pop'],[44,'bad'],[46.7,'whoosh'],[48.6,'good'],[52.2,'step'],[55.3,'whoosh'],[58.7,'whoosh'],[64.2,'step'],[69.2,'good'],[76.2,'step'],[80.8,'pop'],[87.2,'step'],[93.6,'final']];
+
+const QUIZ = [
+ {q:"Une source sonore ponctuelle. On se place deux fois plus loin. L'intensité sonore reçue…",
+  o:["est divisée par 2","est divisée par 4","ne change pas"], a:1,
+  ex:"I = P/(4πd²) : la même puissance se répartit sur une sphère dont la surface est multipliée par 2² = 4. L'intensité est divisée par 4, et le niveau baisse de 10 log 4 ≈ 6 dB."},
+ {q:"Un sonomètre affiche 60 dB devant un haut-parleur. On allume un second haut-parleur identique. Il affiche…",
+  o:["120 dB","63 dB","60 dB"], a:1,
+  ex:"Ce sont les intensités qui s'ajoutent : I double, donc L = 60 + 10 log 2 ≈ 63 dB. Les niveaux en décibels ne s'additionnent pas."},
+ {q:"Le niveau d'intensité sonore vaut L = 85 dB. L'intensité sonore vaut…",
+  o:["8,5 × 10⁻¹² W·m⁻²","3,2 × 10⁻⁴ W·m⁻²","85 W·m⁻²"], a:1,
+  ex:"Réciproque : I = I₀ × 10^(L/10) = 1,0 × 10⁻¹² × 10^8,5 ≈ 3,2 × 10⁻⁴ W·m⁻²."},
+ {q:"73 dB devant une porte, 48 dB derrière. Avec A = L sortie − L entrée, l'atténuation vaut…",
+  o:["−25 dB","+25 dB","−121 dB"], a:0,
+  ex:"A = 48 − 73 = −25 dB : négative, car le son est atténué. Si un énoncé définit A = L entrée − L sortie, on trouve +25 dB : toujours suivre la convention donnée."}
+];
+
+ANIM.lancer({id:'sonore', END:98, SCENES, CALL, CUES, QUIZ, draw, graine:7});
+})();
+</script>
+</body>
+</html>

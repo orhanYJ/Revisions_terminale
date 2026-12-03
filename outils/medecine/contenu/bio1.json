@@ -1,0 +1,1507 @@
+{
+ "id": "bio1",
+ "mat": "bio",
+ "titre": "Les acides aminés",
+ "intro": "<p class=\"lead\">Les protéines sont des chaînes d'acides aminés. Avant d'étudier les protéines, il faut connaître ces briques : leur structure commune, ce qui les distingue, leur comportement selon le pH (très souvent interrogé au concours), et ce que l'organisme en fait.</p>",
+ "prerequis": [
+  {
+   "t": "Acides, bases et pH",
+   "x": "Un acide cède un ion H⁺ ; une base le capte. pH = −log[H₃O⁺] : plus il est bas, plus le milieu est acide ; à 25 °C, pH 7 est neutre.",
+   "site": "pc"
+  },
+  {
+   "t": "Le pKa et la forme qui domine",
+   "x": "Chaque couple acide/base a un pKa. Si pH < pKa, la forme acide (qui porte le H⁺) domine ; si pH > pKa, la forme basique domine ; à pH = pKa, les deux sont à égalité.",
+   "site": "pc"
+  },
+  {
+   "t": "Groupes caractéristiques",
+   "x": "Amine –NH₂, acide carboxylique –COOH, alcool –OH, amide –CO–NH– : ces groupes font la réactivité d'une molécule. Un –COOH peut perdre son H⁺ (–COO⁻) ; une amine peut en capter un (–NH₃⁺).",
+   "site": "pc"
+  },
+  {
+   "t": "Carbone asymétrique",
+   "x": "Un carbone qui porte quatre groupes différents est asymétrique : la molécule n'est pas superposable à son image dans un miroir, comme une main droite et une main gauche. Les deux formes sont des énantiomères.",
+   "site": null
+  },
+  {
+   "t": "Du gène à la protéine",
+   "x": "L'ADN est transcrit en ARN messager, puis traduit par les ribosomes : chaque codon de trois nucléotides désigne un acide aminé, et les acides aminés sont reliés en chaîne pour former une protéine.",
+   "site": "svt"
+  },
+  {
+   "t": "Absorbance",
+   "x": "Une espèce qui absorbe la lumière (visible ou UV) a une absorbance A proportionnelle à sa concentration (loi de Beer-Lambert, A = ε × l × c) : mesurer A permet de la doser.",
+   "site": "pc"
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "Structure commune et chiralité",
+   "html": "<p class=\"accroche\">La brique de toutes les protéines : un carbone central et quatre groupements, dont un seul change.</p>\n<div class=\"cles\"><span>carbone α</span><span>chaîne latérale R</span><span>résidu</span><span>chiralité</span><span>série L</span><span>Fischer</span><span>glycine</span></div>\n<div class=\"def\"><b>Définition</b>Un <strong>acide aminé</strong> (α-aminé) porte sur un même carbone, le <strong>carbone α</strong> : une <strong>amine</strong> (–NH<sub>2</sub>), un <strong>acide carboxylique</strong> (–COOH), un <strong>hydrogène</strong> et une <strong>chaîne latérale R</strong>.</div>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 230\" role=\"img\" aria-label=\"Formule générale d'un acide aminé : sur le carbone α, une amine, un acide carboxylique, un hydrogène et la chaîne latérale R\"><g font-family=\"inherit\" fill=\"currentColor\"><rect x=\"140\" y=\"14\" width=\"60\" height=\"44\" rx=\"10\" fill=\"var(--m2)\" stroke=\"var(--m2)\" stroke-width=\"1.4\" fill-opacity=\".16\"/><rect x=\"74\" y=\"72\" width=\"224\" height=\"98\" rx=\"12\" fill=\"none\" stroke=\"var(--doux)\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><path d=\"M170 106.5L170 46.6\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M170 124.6L170 146.5\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M162.1 116L120.4 116\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M177.9 116L218.1 116\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M235.1 111.5L247.5 101.8\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M232.5 108.2L244.9 98.5\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M233.8 122.1L245.8 131.5\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"170\" y=\"121.4\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">C</text><text x=\"170\" y=\"43.4\" font-size=\"15\" text-anchor=\"middle\" fill=\"var(--m2)\" font-weight=\"700\">R</text><text x=\"170\" y=\"161.4\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\">H</text><text x=\"117.4\" y=\"121.4\" font-size=\"15\" text-anchor=\"end\" fill=\"var(--accent)\">H₂N</text><text x=\"226\" y=\"121.4\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\">C</text><text x=\"254\" y=\"99.4\" font-size=\"15\" text-anchor=\"middle\" fill=\"var(--m4)\">O</text><text x=\"248.6\" y=\"143.4\" font-size=\"15\" fill=\"var(--m4)\">OH</text><text x=\"181\" y=\"108\" font-size=\"11\" fill=\"var(--accent)\" font-weight=\"700\">α</text><text x=\"208\" y=\"28\" font-size=\"11\" fill=\"var(--m2)\" font-weight=\"700\">chaîne latérale R :</text><text x=\"208\" y=\"41\" font-size=\"11\" fill=\"var(--doux)\">propre à chaque</text><text x=\"208\" y=\"53\" font-size=\"11\" fill=\"var(--doux)\">acide aminé</text><text x=\"36\" y=\"112\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--accent)\">fonction</text><text x=\"36\" y=\"124\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">amine</text><text x=\"296\" y=\"186\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--m4)\">fonction acide</text><text x=\"296\" y=\"198\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--m4)\" font-weight=\"700\">carboxylique</text><path d=\"M282 148L282 176\" stroke=\"var(--m4)\" stroke-width=\"0.8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M140 186L164 124\" stroke=\"var(--doux)\" stroke-width=\"0.8\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"8\" y=\"198\" font-size=\"11\" fill=\"var(--accent)\">carbone α : 4 groupements</text><text x=\"8\" y=\"210\" font-size=\"11\" fill=\"var(--doux)\">différents (asymétrique,</text><text x=\"8\" y=\"221\" font-size=\"11\" fill=\"var(--doux)\">sauf la glycine)</text><text x=\"292\" y=\"86\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--doux)\">partie commune</text></g></svg><figcaption>Forme non ionisée, telle qu'on l'écrit pour la définir. Tout l'encadré pointillé est commun aux 20 acides aminés ; seule R change.</figcaption></figure>\n<ul class=\"pts\">\n<li><b>Ce qui change</b> : seulement la <strong>chaîne R</strong>, propre à chaque acide aminé.</li>\n<li><b>20 acides aminés standard</b> : ceux du code génétique.</li>\n<li><b>Trois noms</b> pour chacun : le nom, un code à trois lettres, un code à une lettre (Gly / G pour la glycine, Trp / W pour le tryptophane…).</li>\n<li><b>Résidu</b> : un acide aminé engagé dans une protéine ; environ <strong>110 Da</strong> en moyenne.</li>\n</ul>\n<div class=\"chiffres\"><div><b>20</b><span>acides aminés standard</span></div><div><b>110 Da</b><span>masse moyenne d'un résidu</span></div><div><b>≈ 500</b><span>résidus dans une protéine de 55 kDa (55 000 / 110)</span></div></div>\n<h3>Chiralité : la série L</h3>\n<ul class=\"pts\">\n<li><b>Carbone α asymétrique</b> (chiral) : il porte quatre groupements différents.</li>\n<li><b>Deux formes</b>, images l'une de l'autre dans un miroir : <strong>D</strong> et <strong>L</strong>.</li>\n<li><b>Protéines humaines</b> : uniquement la forme <strong>L</strong>.</li>\n<li><b>Fischer</b> (COOH en haut, chaîne R en bas) : la forme L porte l'amine à <strong>gauche</strong>, par analogie avec le L-glycéraldéhyde.</li>\n</ul>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 186\" role=\"img\" aria-label=\"Projections de Fischer : L-glycéraldéhyde, L-alanine et son image dans un miroir, la D-alanine\"><g font-family=\"inherit\" fill=\"currentColor\"><rect x=\"4\" y=\"22\" width=\"104\" height=\"140\" rx=\"10\" fill=\"var(--carte)\" stroke=\"var(--doux)\" stroke-width=\"1\" stroke-opacity=\".5\"/><text x=\"56\" y=\"15\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">la référence</text><path d=\"M56 74L56 47.6\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M56 74L56 99.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M56 74L33.7 74\" stroke=\"currentColor\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M56 74L78.3 74\" stroke=\"currentColor\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"56\" y=\"44.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\">CHO</text><text x=\"56\" y=\"112.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\">CH₂OH</text><text x=\"30.7\" y=\"78.7\" font-size=\"13\" text-anchor=\"end\" fill=\"var(--m4)\">HO</text><text x=\"81.3\" y=\"78.7\" font-size=\"13\" fill=\"currentColor\">H</text><text x=\"56\" y=\"140\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">L-glycéraldéhyde</text><text x=\"56\" y=\"153\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">OH à gauche</text><path d=\"M172 74L172 47.6\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M172 74L172 99.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M172 74L149.7 74\" stroke=\"currentColor\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M172 74L194.3 74\" stroke=\"currentColor\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"172\" y=\"44.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\">COOH</text><text x=\"172\" y=\"112.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\">CH₃</text><text x=\"146.7\" y=\"78.7\" font-size=\"13\" text-anchor=\"end\" fill=\"var(--accent)\">H₂N</text><text x=\"197.3\" y=\"78.7\" font-size=\"13\" fill=\"currentColor\">H</text><text x=\"172\" y=\"140\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">L-alanine</text><text x=\"172\" y=\"153\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">NH₂ à gauche</text><path d=\"M230 18L230 160\" stroke=\"var(--doux)\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-dasharray=\"4 4\"/><text x=\"230\" y=\"14\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">miroir</text><path d=\"M284 74L284 47.6\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M284 74L284 99.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M284 74L261.7 74\" stroke=\"currentColor\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M284 74L306.3 74\" stroke=\"currentColor\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"284\" y=\"44.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\">COOH</text><text x=\"284\" y=\"112.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\">CH₃</text><text x=\"258.7\" y=\"78.7\" font-size=\"13\" text-anchor=\"end\" fill=\"currentColor\">H</text><text x=\"309.3\" y=\"78.7\" font-size=\"13\" fill=\"var(--accent)\">NH₂</text><text x=\"284\" y=\"140\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">D-alanine</text><text x=\"284\" y=\"153\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">NH₂ à droite</text><text x=\"170\" y=\"182\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">trait épais = liaison dirigée vers l'observateur</text></g></svg><figcaption>En Fischer, COOH en haut et R en bas : la forme L porte l'amine à gauche, comme le L-glycéraldéhyde porte son OH à gauche. Les protéines humaines n'utilisent que la forme L.</figcaption></figure>\n<ul class=\"pts\">\n<li><b>Glycine</b> : seule exception ; sa chaîne est un H, son carbone α porte deux H et <strong>n'est pas asymétrique</strong>.</li>\n<li><b>Isoleucine et thréonine</b> : un second carbone asymétrique dans la chaîne ; <strong>quatre stéréo-isomères</strong>, dont un seul entre dans les protéines.</li>\n</ul>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 190\" role=\"img\" aria-label=\"Glycine, sans carbone asymétrique, et thréonine, avec deux carbones asymétriques\"><g font-family=\"inherit\" fill=\"currentColor\"><path d=\"M74.5 92L47.9 92\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M89.5 92L116.1 92\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M82 83.4L82 59.8\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M82 99.8L82 123.4\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"82\" y=\"96.9\" font-size=\"13.5\" text-anchor=\"middle\" fill=\"currentColor\">C</text><text x=\"44.9\" y=\"96.9\" font-size=\"13.5\" text-anchor=\"end\" fill=\"var(--accent)\">H₂N</text><text x=\"119.1\" y=\"96.9\" font-size=\"13.5\" fill=\"currentColor\">COOH</text><text x=\"82\" y=\"56.9\" font-size=\"13.5\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">H</text><text x=\"82\" y=\"136.9\" font-size=\"13.5\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">H</text><text x=\"82\" y=\"160\" font-size=\"11.5\" text-anchor=\"middle\" font-weight=\"700\">Glycine</text><text x=\"82\" y=\"174\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">R = H : deux H sur le Cα</text><text x=\"82\" y=\"186\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">→ pas chirale</text><path d=\"M242.5 56L215.9 56\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M257.5 56L284.1 56\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M250 47.4L250 29.8\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M250 63.8L250 91.4\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M242.5 100L219.5 100\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M257.5 100L282.1 100\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M250 107.8L250 129.4\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"250\" y=\"60.9\" font-size=\"13.5\" text-anchor=\"middle\" fill=\"currentColor\">C</text><text x=\"212.9\" y=\"60.9\" font-size=\"13.5\" text-anchor=\"end\" fill=\"var(--accent)\">H₂N</text><text x=\"287.1\" y=\"60.9\" font-size=\"13.5\" fill=\"currentColor\">COOH</text><text x=\"250\" y=\"26.9\" font-size=\"13.5\" text-anchor=\"middle\" fill=\"currentColor\">H</text><text x=\"250\" y=\"104.9\" font-size=\"13.5\" text-anchor=\"middle\" fill=\"currentColor\">C</text><text x=\"212\" y=\"104.9\" font-size=\"13.5\" text-anchor=\"middle\" fill=\"currentColor\">H</text><text x=\"285.1\" y=\"104.9\" font-size=\"13.5\" fill=\"var(--m4)\">OH</text><text x=\"250\" y=\"142.9\" font-size=\"13.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₃</text><text x=\"262\" y=\"48\" font-size=\"15\" fill=\"var(--m4)\" font-weight=\"700\">*</text><text x=\"262\" y=\"92\" font-size=\"15\" fill=\"var(--m4)\" font-weight=\"700\">*</text><text x=\"250\" y=\"160\" font-size=\"11.5\" text-anchor=\"middle\" font-weight=\"700\">Thréonine</text><text x=\"250\" y=\"174\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">deux C asymétriques (*)</text><text x=\"250\" y=\"186\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">→ 4 stéréo-isomères</text><path d=\"M170 14L170 180\" stroke=\"var(--doux)\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-dasharray=\"2 4\"/></g></svg><figcaption>Un carbone asymétrique porte quatre groupements différents. L'isoleucine a, comme la thréonine, un second carbone asymétrique dans sa chaîne ; un seul de ses quatre isomères entre dans les protéines.</figcaption></figure>\n<div class=\"piege\"><b>Piège de concours</b>D/L n'est ni R/S ni le sens de rotation de la lumière. Presque tous les acides aminés L sont S, mais la <strong>L-cystéine est R</strong> (le soufre est prioritaire) ; la <strong>L-alanine est dextrogyre</strong>.</div>\n<h3>Les acides aminés D existent</h3>\n<ul class=\"pts\">\n<li><b>Dans la nature</b> : oui, mais pas dans nos protéines.</li>\n<li><b>Paroi des bactéries</b> (peptidoglycane) : contient de la <strong>D-alanine</strong>.</li>\n<li><b>Vancomycine</b> : antibiotique utilisé contre les staphylocoques résistants ; se fixe sur l'extrémité <strong>D-Ala-D-Ala</strong> des précurseurs de la paroi et bloque leur assemblage.</li>\n</ul>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 140\" role=\"img\" aria-label=\"La vancomycine se fixe sur l'extrémité D-Ala-D-Ala des précurseurs de la paroi bactérienne\"><g font-family=\"inherit\" fill=\"currentColor\"><defs><marker id=\"bio1-fv\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--doux)\"/></marker></defs><text x=\"8\" y=\"18\" font-size=\"11\" fill=\"var(--doux)\">précurseur du peptidoglycane (paroi bactérienne)</text><text x=\"14\" y=\"62\" font-size=\"14\" text-anchor=\"middle\" fill=\"var(--doux)\">…</text><path d=\"M35 58L35 58\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"35\" y=\"46\" width=\"42\" height=\"24\" rx=\"12\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.4\" fill-opacity=\".14\"/><text x=\"56\" y=\"62\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">L-Ala</text><path d=\"M77 58L85 58\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"85\" y=\"46\" width=\"42\" height=\"24\" rx=\"12\" fill=\"var(--m2)\" stroke=\"var(--m2)\" stroke-width=\"1.4\" fill-opacity=\".14\"/><text x=\"106\" y=\"62\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m2)\" font-weight=\"700\">D-Glu</text><path d=\"M127 58L135 58\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"135\" y=\"46\" width=\"42\" height=\"24\" rx=\"12\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.4\" fill-opacity=\".14\"/><text x=\"156\" y=\"62\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">L-Lys</text><path d=\"M177 58L185 58\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"185\" y=\"46\" width=\"42\" height=\"24\" rx=\"12\" fill=\"var(--m2)\" stroke=\"var(--m2)\" stroke-width=\"1.4\" fill-opacity=\".14\"/><text x=\"206\" y=\"62\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m2)\" font-weight=\"700\">D-Ala</text><path d=\"M227 58L235 58\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"235\" y=\"46\" width=\"42\" height=\"24\" rx=\"12\" fill=\"var(--m2)\" stroke=\"var(--m2)\" stroke-width=\"1.4\" fill-opacity=\".14\"/><text x=\"256\" y=\"62\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m2)\" font-weight=\"700\">D-Ala</text><path d=\"M182 34Q232 22 282 34L282 42Q232 32 182 42Z\" stroke=\"var(--m3)\" fill=\"var(--m3)\" stroke-width=\"1\" fill-opacity=\".25\"/><path d=\"M182 82Q232 94 282 82L282 74Q232 84 182 74Z\" stroke=\"var(--m3)\" fill=\"var(--m3)\" stroke-width=\"1\" fill-opacity=\".25\"/><path d=\"M282 38Q300 58 282 78\" stroke=\"var(--m3)\" fill=\"none\" stroke-width=\"3\"/><text x=\"200\" y=\"112\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m3)\" font-weight=\"700\">vancomycine : « pince » sur D-Ala-D-Ala</text><text x=\"200\" y=\"126\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">→ assemblage de la paroi bloqué</text><text x=\"8\" y=\"96\" font-size=\"11\" fill=\"var(--m2)\">D = ocre</text></g></svg><figcaption>La paroi des bactéries contient des acides aminés D, absents de nos protéines. La vancomycine (contre les staphylocoques résistants) coiffe l'extrémité D-Ala-D-Ala et empêche son assemblage.</figcaption></figure>",
+   "retenir": [
+    "Un acide aminé porte sur son carbone α une amine (–NH₂), un acide carboxylique (–COOH), un H et une chaîne latérale R propre à chacun.",
+    "Le code génétique utilise 20 acides aminés standard ; un résidu pèse en moyenne 110 Da (55 kDa ≈ 500 résidus).",
+    "Le carbone α est asymétrique ; les protéines humaines n'utilisent que la forme L (amine à gauche en Fischer).",
+    "La glycine (R = H) n'est pas chirale ; l'isoleucine et la thréonine ont deux carbones asymétriques.",
+    "D/L n'est ni R/S ni le sens de rotation de la lumière : la L-cystéine est R, la L-alanine est dextrogyre."
+   ],
+   "cartes": [
+    {
+     "q": "Quels sont les quatre groupements portés par le carbone α d'un acide aminé ?",
+     "r": "Une amine (–NH₂), un acide carboxylique (–COOH), un atome d'hydrogène et la chaîne latérale R."
+    },
+    {
+     "q": "Quelle partie change d'un acide aminé à l'autre ?",
+     "r": "La chaîne latérale R ; le reste de la formule est commun."
+    },
+    {
+     "q": "Combien d'acides aminés standard le code génétique utilise-t-il ?",
+     "r": "20."
+    },
+    {
+     "q": "Comment appelle-t-on un acide aminé engagé dans une protéine, et quelle est sa masse moyenne ?",
+     "r": "Un résidu ; environ 110 Da."
+    },
+    {
+     "q": "Combien de résidus compte environ une protéine de 55 kDa ?",
+     "r": "Environ 500 (55 000 / 110)."
+    },
+    {
+     "q": "Quelle forme, D ou L, les protéines humaines utilisent-elles ?",
+     "r": "Uniquement la forme L."
+    },
+    {
+     "q": "En représentation de Fischer (COOH en haut, R en bas), où est l'amine d'un acide aminé L ?",
+     "r": "À gauche, par analogie avec le L-glycéraldéhyde."
+    },
+    {
+     "q": "Quel acide aminé standard n'est pas chiral, et pourquoi ?",
+     "r": "La glycine : sa chaîne latérale est un H, donc son carbone α porte deux H."
+    },
+    {
+     "q": "Quels acides aminés ont un second carbone asymétrique dans leur chaîne ?",
+     "r": "L'isoleucine et la thréonine (quatre stéréo-isomères, un seul entre dans les protéines)."
+    },
+    {
+     "q": "Tous les acides aminés L sont-ils de configuration S ?",
+     "r": "Non : presque tous, mais la L-cystéine est R, à cause de l'atome de soufre, prioritaire."
+    },
+    {
+     "q": "Un acide aminé L est-il forcément lévogyre ?",
+     "r": "Non : L désigne une configuration ; la L-alanine est dextrogyre."
+    },
+    {
+     "q": "Comment agit la vancomycine ?",
+     "r": "Elle se fixe sur l'extrémité D-Ala-D-Ala des précurseurs du peptidoglycane et bloque l'assemblage de la paroi bactérienne."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos de la structure générale des acides aminés :",
+     "p": [
+      [
+       "Le carbone α porte une fonction amine et une fonction acide carboxylique.",
+       1,
+       ""
+      ],
+      [
+       "La chaîne latérale R est identique pour tous les acides aminés standard.",
+       0,
+       "Elle est propre à chaque acide aminé : c'est la seule partie qui change."
+      ],
+      [
+       "Un résidu d'acide aminé pèse en moyenne environ 110 Da.",
+       1,
+       ""
+      ],
+      [
+       "Une protéine de 55 kDa compte environ 5 000 résidus.",
+       0,
+       "Environ 500 : 55 000 / 110."
+      ],
+      [
+       "Le code génétique utilise 20 acides aminés standard.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos de la chiralité des acides aminés :",
+     "p": [
+      [
+       "Le carbone α de la glycine n'est pas asymétrique.",
+       1,
+       "Il porte deux atomes d'hydrogène."
+      ],
+      [
+       "En représentation de Fischer, la forme L porte l'amine à droite.",
+       0,
+       "À gauche (COOH en haut, chaîne R en bas)."
+      ],
+      [
+       "La thréonine possède quatre stéréo-isomères.",
+       1,
+       "Elle a deux carbones asymétriques ; un seul isomère entre dans les protéines."
+      ],
+      [
+       "La L-cystéine est de configuration R.",
+       1,
+       "Le soufre est prioritaire dans la nomenclature R/S."
+      ],
+      [
+       "Les protéines humaines contiennent un mélange de formes D et L.",
+       0,
+       "Elles n'utilisent que la forme L."
+      ]
+     ]
+    },
+    {
+     "q": "À propos des acides aminés de la série D :",
+     "p": [
+      [
+       "Le peptidoglycane de la paroi bactérienne ne contient que des acides aminés L.",
+       0,
+       "Il contient de la D-alanine."
+      ],
+      [
+       "La vancomycine se fixe sur l'extrémité L-Ala-L-Ala des précurseurs de la paroi.",
+       0,
+       "Elle se fixe sur l'extrémité D-Ala-D-Ala."
+      ],
+      [
+       "Les acides aminés D n'existent pas dans la nature.",
+       0,
+       "Ils existent, par exemple dans la paroi des bactéries, mais pas dans nos protéines."
+      ],
+      [
+       "La vancomycine est utilisée contre les staphylocoques résistants.",
+       1,
+       ""
+      ],
+      [
+       "La lettre D indique que la molécule dévie la lumière polarisée vers la droite.",
+       0,
+       "D/L désigne une configuration, pas le pouvoir rotatoire : la L-alanine, par exemple, est dextrogyre."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Classer les acides aminés ; les essentiels",
+   "html": "<p class=\"accroche\">La chaîne R donne à chaque acide aminé son caractère, et à la protéine sa forme.</p>\n<div class=\"cles\"><span>apolaire</span><span>aromatique</span><span>polaire</span><span>basique</span><span>acide</span><span>pont disulfure</span><span>essentiel</span><span>acide aminé limitant</span></div>\n<ul class=\"pts\">\n<li><b>Chaînes apolaires</b> : se cachent à <strong>l'intérieur</strong> de la protéine, loin de l'eau.</li>\n<li><b>Chaînes polaires et chargées</b> : restent en <strong>surface</strong>.</li>\n</ul>\n<div class=\"cle\"><b>La logique du classement</b>Chaîne carbonée = <strong>hydrophobe</strong> ; –OH, –SH ou amide = <strong>polaire</strong> ; fonction ionisée à pH 7 = <strong>chargée</strong>. Les auteurs ne classent pas tous de la même façon : retenir la logique.</div>\n<h3>Les cinq familles</h3>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 336\" role=\"img\" aria-label=\"Chaînes latérales des acides aminés apolaires aliphatiques : glycine, alanine, valine, leucine, isoleucine, méthionine, proline\"><g font-family=\"inherit\" fill=\"currentColor\"><text x=\"8\" y=\"16\" font-size=\"12.5\" fill=\"var(--m2)\" font-weight=\"700\">Apolaires aliphatiques</text><text x=\"332\" y=\"16\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--m2)\">● indispensable</text><rect x=\"3\" y=\"24\" width=\"79\" height=\"132\" rx=\"9\" fill=\"var(--carte)\" stroke=\"var(--m2)\" stroke-width=\"1\" stroke-opacity=\".35\"/><rect x=\"88\" y=\"24\" width=\"79\" height=\"132\" rx=\"9\" fill=\"var(--carte)\" stroke=\"var(--m2)\" stroke-width=\"1\" stroke-opacity=\".35\"/><rect x=\"173\" y=\"24\" width=\"79\" height=\"132\" rx=\"9\" fill=\"var(--carte)\" stroke=\"var(--m2)\" stroke-width=\"1\" stroke-opacity=\".35\"/><rect x=\"258\" y=\"24\" width=\"79\" height=\"132\" rx=\"9\" fill=\"var(--carte)\" stroke=\"var(--m2)\" stroke-width=\"1\" stroke-opacity=\".35\"/><path d=\"M42.5 43.3L42.5 55\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"42.5\" y=\"40.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"42.5\" y=\"67.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">H</text><text x=\"42.5\" y=\"136\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Glycine</text><text x=\"42.5\" y=\"149\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">Gly · <tspan fill=\"var(--accent)\" font-weight=\"700\">G</tspan></text><path d=\"M127.5 43.3L127.5 55\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"127.5\" y=\"40.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"127.5\" y=\"67.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₃</text><text x=\"127.5\" y=\"136\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Alanine</text><text x=\"127.5\" y=\"149\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">Ala · <tspan fill=\"var(--accent)\" font-weight=\"700\">A</tspan></text><path d=\"M212.5 43.3L212.5 55\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M206.4 70.1L200.3 77.1\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M218.6 70.1L224.7 77.1\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"212.5\" y=\"40.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"212.5\" y=\"67.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH</text><text x=\"198\" y=\"89.5\" font-size=\"12.5\" text-anchor=\"end\" fill=\"currentColor\">H₃C</text><text x=\"227\" y=\"89.5\" font-size=\"12.5\" fill=\"currentColor\">CH₃</text><text x=\"212.5\" y=\"136\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Valine</text><text x=\"212.5\" y=\"149\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">Val · <tspan fill=\"var(--accent)\" font-weight=\"700\">V</tspan></text><circle cx=\"244\" cy=\"34\" r=\"3.6\" fill=\"var(--m2)\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M297.5 43.3L297.5 55\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M297.5 70.3L297.5 82\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M291.4 97.1L285.3 104.1\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M303.6 97.1L309.7 104.1\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"297.5\" y=\"40.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"297.5\" y=\"67.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"297.5\" y=\"94.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH</text><text x=\"283\" y=\"116.5\" font-size=\"12.5\" text-anchor=\"end\" fill=\"currentColor\">H₃C</text><text x=\"312\" y=\"116.5\" font-size=\"12.5\" fill=\"currentColor\">CH₃</text><text x=\"297.5\" y=\"136\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Leucine</text><text x=\"297.5\" y=\"149\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">Leu · <tspan fill=\"var(--accent)\" font-weight=\"700\">L</tspan></text><circle cx=\"329\" cy=\"34\" r=\"3.6\" fill=\"var(--m2)\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"3\" y=\"162\" width=\"107.3\" height=\"164\" rx=\"9\" fill=\"var(--carte)\" stroke=\"var(--m2)\" stroke-width=\"1\" stroke-opacity=\".35\"/><rect x=\"116.3\" y=\"162\" width=\"107.3\" height=\"164\" rx=\"9\" fill=\"var(--carte)\" stroke=\"var(--m2)\" stroke-width=\"1\" stroke-opacity=\".35\"/><rect x=\"229.7\" y=\"162\" width=\"107.3\" height=\"164\" rx=\"9\" fill=\"var(--carte)\" stroke=\"var(--m2)\" stroke-width=\"1\" stroke-opacity=\".35\"/><path d=\"M56.7 181.3L56.7 192.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M56.7 208.3L56.7 219.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M56.7 235.3L56.7 246.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M67.9 201L79.2 201\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"56.7\" y=\"178.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"56.7\" y=\"205.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH</text><text x=\"56.7\" y=\"232.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"56.7\" y=\"259.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₃</text><text x=\"82.2\" y=\"205.5\" font-size=\"12.5\" fill=\"currentColor\">CH₃</text><text x=\"56.7\" y=\"306\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Isoleucine</text><text x=\"56.7\" y=\"319\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">Ile · <tspan fill=\"var(--accent)\" font-weight=\"700\">I</tspan></text><circle cx=\"102.3\" cy=\"172\" r=\"3.6\" fill=\"var(--m2)\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M170 181.3L170 192.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M170 208.3L170 219.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M170 235.3L170 246.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M170 262.3L170 273.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"170\" y=\"178.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"170\" y=\"205.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"170\" y=\"232.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"170\" y=\"259.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--or)\">S</text><text x=\"170\" y=\"286.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₃</text><text x=\"170\" y=\"306\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Méthionine</text><text x=\"170\" y=\"319\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">Met · <tspan fill=\"var(--accent)\" font-weight=\"700\">M</tspan></text><circle cx=\"215.7\" cy=\"172\" r=\"3.6\" fill=\"var(--m2)\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M283.9 184.2L299.3 184.2\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M299.3 184.2L307.3 208.8\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M307.3 208.8L286.3 224\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M286.3 224L275 215.8\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M268 200.8L271 191.5\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"273.4\" y=\"188.7\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"265.4\" y=\"213.3\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--accent)\">HN</text><text x=\"283.3\" y=\"306\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Proline</text><text x=\"283.3\" y=\"319\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">Pro · <tspan fill=\"var(--accent)\" font-weight=\"700\">P</tspan></text></g></svg><figcaption>Chaînes carbonées : hydrophobes. La méthionine porte un soufre ; la proline referme un cycle sur sa propre amine (amine secondaire). Sommets des cycles = carbones.</figcaption></figure><figure class=\"schema\"><svg viewBox=\"0 0 340 185\" role=\"img\" aria-label=\"Chaînes latérales des acides aminés aromatiques : phénylalanine, tyrosine, tryptophane\"><g font-family=\"inherit\" fill=\"currentColor\"><text x=\"8\" y=\"16\" font-size=\"12.5\" fill=\"var(--m3)\" font-weight=\"700\">Aromatiques (cycle)</text><text x=\"332\" y=\"16\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--m2)\">● indispensable</text><rect x=\"3\" y=\"24\" width=\"107.3\" height=\"151.9\" rx=\"9\" fill=\"var(--carte)\" stroke=\"var(--m3)\" stroke-width=\"1\" stroke-opacity=\".35\"/><rect x=\"116.3\" y=\"24\" width=\"107.3\" height=\"151.9\" rx=\"9\" fill=\"var(--carte)\" stroke=\"var(--m3)\" stroke-width=\"1\" stroke-opacity=\".35\"/><rect x=\"229.7\" y=\"24\" width=\"107.3\" height=\"151.9\" rx=\"9\" fill=\"var(--carte)\" stroke=\"var(--m3)\" stroke-width=\"1\" stroke-opacity=\".35\"/><path d=\"M56.7 43.3L56.7 55\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M56.7 81L68.8 88\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M56.8 85.2L65.1 90\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M68.8 88L68.8 102\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M68.8 102L56.7 109\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M65.1 100L56.8 104.8\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M56.7 109L44.5 102\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M44.5 102L44.5 88\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M48.1 99.8L48.1 90.2\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M44.5 88L56.7 81\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M56.7 70.3L56.7 81\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"56.7\" y=\"40.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"56.7\" y=\"67.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"56.7\" y=\"155.9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Phénylalanine</text><text x=\"56.7\" y=\"168.9\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">Phe · <tspan fill=\"var(--accent)\" font-weight=\"700\">F</tspan></text><circle cx=\"102.3\" cy=\"34\" r=\"3.6\" fill=\"var(--m2)\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M170 43.3L170 55\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M170 81L182.1 88\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M170.1 85.2L178.4 90\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M182.1 88L182.1 102\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M182.1 102L170 109\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M178.4 100L170.1 104.8\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M170 109L157.9 102\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M157.9 102L157.9 88\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M161.5 99.8L161.5 90.2\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M157.9 88L170 81\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M170 70.3L170 81\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M170 109L170 123\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"170\" y=\"40.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"170\" y=\"67.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"170\" y=\"135.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--m4)\">OH</text><text x=\"170\" y=\"155.9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Tyrosine</text><text x=\"170\" y=\"168.9\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">Tyr · <tspan fill=\"var(--accent)\" font-weight=\"700\">Y</tspan></text><path d=\"M283.3 43.3L283.3 55\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M267.2 111.7L263.6 117.6\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M281.7 70.3L279.3 81\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M267 90L279.3 81\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M271.1 91.5L279.5 85.3\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M279.3 81L291.7 90\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M287 104.5L278.8 104.5\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M269.1 96.5L267 90\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M291.7 90L287 104.5\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M294.4 93.4L291.2 103.3\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M287 104.5L297.2 115.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M297.2 115.9L312.1 112.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M298.8 111.8L309 109.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M312.1 112.7L316.9 98.2\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M316.9 98.2L306.6 86.8\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M312.6 98.8L305.6 91\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M306.6 86.8L291.7 90\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"283.3\" y=\"40.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"283.3\" y=\"67.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"271.7\" y=\"109\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--accent)\">N</text><text x=\"258.7\" y=\"130\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">H</text><text x=\"283.3\" y=\"155.9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Tryptophane</text><text x=\"283.3\" y=\"168.9\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">Trp · <tspan fill=\"var(--accent)\" font-weight=\"700\">W</tspan></text><circle cx=\"329\" cy=\"34\" r=\"3.6\" fill=\"var(--m2)\" stroke=\"none\" stroke-width=\"0\"/></g></svg><figcaption>Cycle benzénique ; la tyrosine y ajoute un –OH (phénol) ; le tryptophane porte un noyau indole (deux cycles accolés, avec un N).</figcaption></figure><figure class=\"schema\"><svg viewBox=\"0 0 340 309\" role=\"img\" aria-label=\"Chaînes latérales des acides aminés polaires non chargés : sérine, thréonine, cystéine, asparagine, glutamine\"><g font-family=\"inherit\" fill=\"currentColor\"><text x=\"8\" y=\"16\" font-size=\"12.5\" fill=\"var(--m5)\" font-weight=\"700\">Polaires non chargés</text><text x=\"332\" y=\"16\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--m2)\">● indispensable</text><rect x=\"3\" y=\"24\" width=\"107.3\" height=\"110\" rx=\"9\" fill=\"var(--carte)\" stroke=\"var(--m5)\" stroke-width=\"1\" stroke-opacity=\".35\"/><rect x=\"116.3\" y=\"24\" width=\"107.3\" height=\"110\" rx=\"9\" fill=\"var(--carte)\" stroke=\"var(--m5)\" stroke-width=\"1\" stroke-opacity=\".35\"/><rect x=\"229.7\" y=\"24\" width=\"107.3\" height=\"110\" rx=\"9\" fill=\"var(--carte)\" stroke=\"var(--m5)\" stroke-width=\"1\" stroke-opacity=\".35\"/><path d=\"M56.7 43.3L56.7 55\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M56.7 70.3L56.7 82\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"56.7\" y=\"40.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"56.7\" y=\"67.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"56.7\" y=\"94.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--m4)\">OH</text><text x=\"56.7\" y=\"114\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Sérine</text><text x=\"56.7\" y=\"127\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">Ser · <tspan fill=\"var(--accent)\" font-weight=\"700\">S</tspan></text><path d=\"M170 43.3L170 55\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M170 70.3L170 82\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M181.2 63L192.5 63\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"170\" y=\"40.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"170\" y=\"67.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH</text><text x=\"170\" y=\"94.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₃</text><text x=\"195.5\" y=\"67.5\" font-size=\"12.5\" fill=\"var(--m4)\">OH</text><text x=\"170\" y=\"114\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Thréonine</text><text x=\"170\" y=\"127\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">Thr · <tspan fill=\"var(--accent)\" font-weight=\"700\">T</tspan></text><circle cx=\"215.7\" cy=\"34\" r=\"3.6\" fill=\"var(--m2)\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M283.3 43.3L283.3 55\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M283.3 70.3L283.3 82\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"283.3\" y=\"40.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"283.3\" y=\"67.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"283.3\" y=\"94.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--or)\">SH</text><text x=\"283.3\" y=\"114\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Cystéine</text><text x=\"283.3\" y=\"127\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">Cys · <tspan fill=\"var(--accent)\" font-weight=\"700\">C</tspan></text><rect x=\"59.7\" y=\"140\" width=\"107.3\" height=\"159\" rx=\"9\" fill=\"var(--carte)\" stroke=\"var(--m5)\" stroke-width=\"1\" stroke-opacity=\".35\"/><rect x=\"173\" y=\"140\" width=\"107.3\" height=\"159\" rx=\"9\" fill=\"var(--carte)\" stroke=\"var(--m5)\" stroke-width=\"1\" stroke-opacity=\".35\"/><path d=\"M113.3 159.3L113.3 170.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M113.3 186.3L113.3 197.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M105.6 211.7L99.5 218.8\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M108.8 214.5L102.7 221.5\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M119.5 213.1L125.5 220.1\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"113.3\" y=\"156.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"113.3\" y=\"183.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"113.3\" y=\"210.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">C</text><text x=\"94.3\" y=\"232.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--m4)\">O</text><text x=\"127.8\" y=\"232.5\" font-size=\"12.5\" fill=\"var(--accent)\">NH₂</text><text x=\"113.3\" y=\"279\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Asparagine</text><text x=\"113.3\" y=\"292\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">Asn · <tspan fill=\"var(--accent)\" font-weight=\"700\">N</tspan></text><path d=\"M226.7 159.3L226.7 170.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M226.7 186.3L226.7 197.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M226.7 213.3L226.7 224.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M218.9 238.7L212.9 245.8\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M222.1 241.5L216 248.5\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M232.8 240.1L238.9 247.1\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"226.7\" y=\"156.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"226.7\" y=\"183.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"226.7\" y=\"210.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"226.7\" y=\"237.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">C</text><text x=\"207.7\" y=\"259.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--m4)\">O</text><text x=\"241.2\" y=\"259.5\" font-size=\"12.5\" fill=\"var(--accent)\">NH₂</text><text x=\"226.7\" y=\"279\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Glutamine</text><text x=\"226.7\" y=\"292\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">Gln · <tspan fill=\"var(--accent)\" font-weight=\"700\">Q</tspan></text></g></svg><figcaption>Sérine et thréonine : alcool (–OH) ; cystéine : thiol (–SH) ; asparagine et glutamine : amide (–CO–NH₂).</figcaption></figure><figure class=\"schema\"><svg viewBox=\"0 0 340 440\" role=\"img\" aria-label=\"Chaînes latérales des acides aminés chargés : lysine, arginine, histidine (basiques) ; aspartate, glutamate (acides)\"><g font-family=\"inherit\" fill=\"currentColor\"><text x=\"8\" y=\"16\" font-size=\"12.5\" fill=\"var(--m4)\" font-weight=\"700\">Chargés à pH 7</text><text x=\"332\" y=\"16\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--m2)\">● indispensable</text><text x=\"170\" y=\"32\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">+ basiques : la chaîne capte un H⁺</text><rect x=\"3\" y=\"38\" width=\"107.3\" height=\"213\" rx=\"9\" fill=\"var(--carte)\" stroke=\"var(--m4)\" stroke-width=\"1\" stroke-opacity=\".35\"/><rect x=\"116.3\" y=\"38\" width=\"107.3\" height=\"213\" rx=\"9\" fill=\"var(--carte)\" stroke=\"var(--m4)\" stroke-width=\"1\" stroke-opacity=\".35\"/><rect x=\"229.7\" y=\"38\" width=\"107.3\" height=\"213\" rx=\"9\" fill=\"var(--carte)\" stroke=\"var(--m4)\" stroke-width=\"1\" stroke-opacity=\".35\"/><path d=\"M56.7 57.3L56.7 69\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M56.7 84.3L56.7 96\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M56.7 111.3L56.7 123\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M56.7 138.3L56.7 149.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M56.7 165.3L56.7 176.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"56.7\" y=\"54.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"56.7\" y=\"81.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"56.7\" y=\"108.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"56.7\" y=\"135.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"56.7\" y=\"162.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"56.7\" y=\"189.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--accent)\">NH₃⁺</text><text x=\"56.7\" y=\"231\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Lysine</text><text x=\"56.7\" y=\"244\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">Lys · <tspan fill=\"var(--accent)\" font-weight=\"700\">K</tspan></text><circle cx=\"102.3\" cy=\"48\" r=\"3.6\" fill=\"var(--m2)\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M170 57.3L170 69\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M170 84.3L170 96\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M170 111.3L170 123\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M170 138.3L170 149.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M170 165.3L170 176.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M163.9 192.1L157.8 199.1\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M174.5 193.5L180.6 200.5\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M177.7 190.7L183.8 197.8\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"170\" y=\"54.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"170\" y=\"81.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"170\" y=\"108.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"170\" y=\"135.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"170\" y=\"162.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--accent)\">NH</text><text x=\"170\" y=\"189.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">C</text><text x=\"155.5\" y=\"211.5\" font-size=\"12.5\" text-anchor=\"end\" fill=\"var(--accent)\">H₂N</text><text x=\"184.5\" y=\"211.5\" font-size=\"12.5\" fill=\"var(--accent)\">NH₂⁺</text><text x=\"170\" y=\"231\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Arginine</text><text x=\"170\" y=\"244\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">Arg · <tspan fill=\"var(--accent)\" font-weight=\"700\">R</tspan></text><path d=\"M283.3 57.3L283.3 69\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M297.4 131.1L300.6 136\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M283.3 84.3L283.3 95\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M283.3 95L298.6 106.1\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M287.9 93.9L298.2 101.4\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M298.6 106.1L295.3 115.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M285.6 123.9L273.9 123.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M273.9 123.9L270.5 113.3\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M270 123.4L267.6 116.1\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M275.1 101L283.3 95\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"283.3\" y=\"54.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"283.3\" y=\"81.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"292.7\" y=\"128.4\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--accent)\">N</text><text x=\"268.1\" y=\"110.6\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--accent)\">N</text><text x=\"305.7\" y=\"148.4\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">H</text><text x=\"283.3\" y=\"231\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Histidine</text><text x=\"283.3\" y=\"244\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">His · <tspan fill=\"var(--accent)\" font-weight=\"700\">H</tspan></text><circle cx=\"329\" cy=\"48\" r=\"3.6\" fill=\"var(--m2)\" stroke=\"none\" stroke-width=\"0\"/><text x=\"170\" y=\"265\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">− acides : une 2ᵉ fonction acide carboxylique</text><rect x=\"59.7\" y=\"271\" width=\"107.3\" height=\"159\" rx=\"9\" fill=\"var(--carte)\" stroke=\"var(--m4)\" stroke-width=\"1\" stroke-opacity=\".35\"/><rect x=\"173\" y=\"271\" width=\"107.3\" height=\"159\" rx=\"9\" fill=\"var(--carte)\" stroke=\"var(--m4)\" stroke-width=\"1\" stroke-opacity=\".35\"/><path d=\"M113.3 290.3L113.3 301.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M113.3 317.3L113.3 328.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M105.6 342.7L99.5 349.8\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M108.8 345.5L102.7 352.5\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M119.5 344.1L125.5 351.1\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"113.3\" y=\"287.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"113.3\" y=\"314.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"113.3\" y=\"341.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">C</text><text x=\"94.3\" y=\"363.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--m4)\">O</text><text x=\"127.8\" y=\"363.5\" font-size=\"12.5\" fill=\"var(--m4)\">O⁻</text><text x=\"113.3\" y=\"410\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Aspartate</text><text x=\"113.3\" y=\"423\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">Asp · <tspan fill=\"var(--accent)\" font-weight=\"700\">D</tspan></text><path d=\"M226.7 290.3L226.7 301.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M226.7 317.3L226.7 328.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M226.7 344.3L226.7 355.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M218.9 369.7L212.9 376.8\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M222.1 372.5L216 379.5\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M232.8 371.1L238.9 378.1\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"226.7\" y=\"287.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"226.7\" y=\"314.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"226.7\" y=\"341.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"226.7\" y=\"368.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">C</text><text x=\"207.7\" y=\"390.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--m4)\">O</text><text x=\"241.2\" y=\"390.5\" font-size=\"12.5\" fill=\"var(--m4)\">O⁻</text><text x=\"226.7\" y=\"410\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Glutamate</text><text x=\"226.7\" y=\"423\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">Glu · <tspan fill=\"var(--accent)\" font-weight=\"700\">E</tspan></text></g></svg><figcaption>Lysine et arginine sont chargées + à pH 7. L'histidine (pKa ≈ 6) capte un H⁺ sur l'azote libre de son cycle : à pH 7,4, une petite partie seulement est chargée +.</figcaption></figure>\n<ul class=\"pts\">\n<li><b>Apolaires aliphatiques</b> : glycine (G), alanine (A), valine (V), leucine (L), isoleucine (I), méthionine (M), proline (P) ; chaînes carbonées ; la méthionine porte un soufre ; la proline forme un cycle avec sa propre amine (amine secondaire).</li>\n<li><b>Aromatiques</b> : phénylalanine (F), tyrosine (Y), tryptophane (W) ; cycle benzénique ; la tyrosine porte un phénol (–OH), le tryptophane un noyau indole.</li>\n<li><b>Polaires non chargés</b> : sérine (S), thréonine (T), cystéine (C), asparagine (N), glutamine (Q) ; Ser et Thr : alcool ; Cys : thiol (–SH) ; Asn et Gln : amide.</li>\n<li><b>Chargés + (basiques)</b> : lysine (K), arginine (R), histidine (H) ; chaîne avec une fonction amine (ou apparentée) qui capte un proton.</li>\n<li><b>Chargés − (acides)</b> : aspartate (D), glutamate (E) ; chaîne avec une deuxième fonction acide carboxylique.</li>\n</ul>\n<div class=\"piege\"><b>Piège de concours</b>Codes à une lettre qui ne sont pas l'initiale : <strong>K</strong> lysine, <strong>R</strong> arginine, <strong>D</strong> aspartate, <strong>E</strong> glutamate, <strong>N</strong> asparagine, <strong>Q</strong> glutamine, <strong>F</strong> phénylalanine, <strong>Y</strong> tyrosine, <strong>W</strong> tryptophane.</div>\n<ul class=\"pts\">\n<li><b>Segments transmembranaires</b> : riches en résidus apolaires (<strong>leucine, isoleucine, valine</strong>).</li>\n<li><b>Pont disulfure</b> (–S–S–) : <strong>oxydation</strong> des thiols de deux cystéines ; stabilise la forme de nombreuses protéines. Le dimère formé s'appelle la <strong>cystine</strong>.</li>\n</ul>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 150\" role=\"img\" aria-label=\"Deux cystéines oxydées forment un pont disulfure\"><g font-family=\"inherit\" fill=\"currentColor\"><defs><marker id=\"bio1-fd\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs><path d=\"M40 35.6L40 49.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M40 65.6L40 81.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M104 35.6L104 49.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M104 65.6L104 81.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"40\" y=\"32.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"40\" y=\"62.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"40\" y=\"94.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--or)\">SH</text><text x=\"104\" y=\"32.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"104\" y=\"62.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"104\" y=\"94.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--or)\">SH</text><text x=\"72\" y=\"124\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">2 cystéines</text><path d=\"M140 70L200 70\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fd)\"/><text x=\"170\" y=\"60\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--or)\" font-weight=\"700\">oxydation</text><text x=\"170\" y=\"88\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">− 2 H</text><path d=\"M236 35.6L236 49.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M236 65.6L236 83.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M300 35.6L300 49.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M300 65.6L300 83.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M243.3 92L292.7 92\" stroke=\"var(--or)\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"236\" y=\"32.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"236\" y=\"62.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"236\" y=\"96.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--or)\">S</text><text x=\"300\" y=\"32.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"300\" y=\"62.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"300\" y=\"96.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--or)\">S</text><text x=\"268\" y=\"124\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--or)\" font-weight=\"700\">pont disulfure –S–S–</text><text x=\"268\" y=\"138\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">(le dimère = cystine)</text></g></svg><figcaption>Liaison covalente entre deux chaînes de cystéine : elle stabilise la forme de nombreuses protéines. Un réducteur la défait.</figcaption></figure>\n<h3>Une seule chaîne peut tout changer : la drépanocytose</h3>\n<ol class=\"etapes\">\n<li><b>Mutation</b> : le 6<sup>e</sup> acide aminé de la chaîne β de l'hémoglobine, un <strong>glutamate</strong> (chargé, en surface), devient une <strong>valine</strong> (apolaire).</li>\n<li><b>Sans O<sub>2</sub></b> : quand l'hémoglobine a cédé son O<sub>2</sub>, la valine hydrophobe colle à une autre molécule.</li>\n<li><b>Fibres</b> : l'hémoglobine forme de longues fibres qui déforment l'hématie <strong>en faucille</strong>.</li>\n<li><b>Conséquences</b> : hématies rigides qui bouchent les petits vaisseaux (<strong>crises douloureuses</strong>) et sont détruites (<strong>anémie</strong>).</li>\n</ol>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 214\" role=\"img\" aria-label=\"Drépanocytose : la valine 6 de la chaîne bêta, apolaire, fait coller les hémoglobines entre elles en fibres qui déforment l'hématie\"><g font-family=\"inherit\" fill=\"currentColor\"><text x=\"84\" y=\"16\" font-size=\"11.5\" text-anchor=\"middle\" font-weight=\"700\">hémoglobine A</text><text x=\"256\" y=\"16\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">hémoglobine S, sans O₂</text><circle cx=\"40\" cy=\"52\" r=\"17\" fill=\"var(--accent)\" stroke=\"var(--accent)\" stroke-width=\"1.2\" fill-opacity=\".16\"/><circle cx=\"52\" cy=\"40\" r=\"4.5\" fill=\"var(--m4)\" stroke=\"none\" stroke-width=\"0\"/><circle cx=\"112\" cy=\"44\" r=\"17\" fill=\"var(--accent)\" stroke=\"var(--accent)\" stroke-width=\"1.2\" fill-opacity=\".16\"/><circle cx=\"124\" cy=\"32\" r=\"4.5\" fill=\"var(--m4)\" stroke=\"none\" stroke-width=\"0\"/><circle cx=\"78\" cy=\"96\" r=\"17\" fill=\"var(--accent)\" stroke=\"var(--accent)\" stroke-width=\"1.2\" fill-opacity=\".16\"/><circle cx=\"90\" cy=\"84\" r=\"4.5\" fill=\"var(--m4)\" stroke=\"none\" stroke-width=\"0\"/><text x=\"84\" y=\"128\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">Glu 6 chargé en surface :</text><text x=\"84\" y=\"141\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">les molécules restent libres</text><path d=\"M170 24L170 188\" stroke=\"var(--doux)\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-dasharray=\"2 4\"/><circle cx=\"196\" cy=\"106\" r=\"15\" fill=\"var(--accent)\" stroke=\"var(--accent)\" stroke-width=\"1.2\" fill-opacity=\".16\"/><circle cx=\"222\" cy=\"88\" r=\"15\" fill=\"var(--accent)\" stroke=\"var(--accent)\" stroke-width=\"1.2\" fill-opacity=\".16\"/><circle cx=\"248\" cy=\"70\" r=\"15\" fill=\"var(--accent)\" stroke=\"var(--accent)\" stroke-width=\"1.2\" fill-opacity=\".16\"/><circle cx=\"274\" cy=\"52\" r=\"15\" fill=\"var(--accent)\" stroke=\"var(--accent)\" stroke-width=\"1.2\" fill-opacity=\".16\"/><circle cx=\"300\" cy=\"34\" r=\"15\" fill=\"var(--accent)\" stroke=\"var(--accent)\" stroke-width=\"1.2\" fill-opacity=\".16\"/><circle cx=\"209\" cy=\"97\" r=\"4.5\" fill=\"var(--m2)\" stroke=\"none\" stroke-width=\"0\"/><circle cx=\"235\" cy=\"79\" r=\"4.5\" fill=\"var(--m2)\" stroke=\"none\" stroke-width=\"0\"/><circle cx=\"261\" cy=\"61\" r=\"4.5\" fill=\"var(--m2)\" stroke=\"none\" stroke-width=\"0\"/><circle cx=\"287\" cy=\"43\" r=\"4.5\" fill=\"var(--m2)\" stroke=\"none\" stroke-width=\"0\"/><text x=\"256\" y=\"136\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m2)\" font-weight=\"700\">Val 6 (ocre) colle à la voisine</text><text x=\"256\" y=\"149\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">→ longues fibres</text><ellipse cx=\"84\" cy=\"180\" rx=\"30\" ry=\"13\" fill=\"var(--m4)\" fill-opacity=\".3\" stroke=\"var(--m4)\" stroke-width=\"1.4\"/><ellipse cx=\"84\" cy=\"180\" rx=\"13\" ry=\"5\" fill=\"var(--m4)\" fill-opacity=\".25\"/><path d=\"M214 190Q256 158 300 188Q256 174 214 190Z\" stroke=\"var(--m4)\" fill=\"var(--m4)\" stroke-width=\"1.4\" fill-opacity=\".3\"/><text x=\"256\" y=\"208\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">hématie en faucille</text><text x=\"84\" y=\"208\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">hématie normale</text></g></svg><figcaption>Un seul acide aminé change : en β6, Glu (chargé) → Val (apolaire). Quand l'hémoglobine a cédé son O₂, la valine s'accroche à une autre molécule et les hémoglobines s'alignent en fibres.</figcaption></figure><figure class=\"photo\"><img src=\"img/bio1-drepanocytes.webp\" alt=\"Frottis sanguin : nombreuses hématies allongées en faucille parmi des hématies rondes\" loading=\"lazy\" width=\"853\" height=\"640\"><figcaption>Frottis de sang d'un patient drépanocytaire : hématies en faucille (flèche) au milieu d'hématies normales, rondes ; au centre, un globule blanc.<small>Paulo Henrique Orlandi Mourao, CC BY-SA 4.0, Wikimedia Commons</small></figcaption></figure>\n<h3>Les acides aminés essentiels</h3>\n<div class=\"def\"><b>Définition</b>Un acide aminé <strong>essentiel</strong> (indispensable) est un acide aminé que l'organisme ne sait pas fabriquer, ou pas assez : il doit venir de l'alimentation.</div>\n<ul class=\"pts\">\n<li><b>Neuf chez l'humain</b> : leucine, thréonine, lysine, tryptophane, phénylalanine, valine, méthionine, isoleucine, <strong>histidine</strong> (pastilles ocre des schémas).</li>\n<li><b>Moyen mnémotechnique</b> (les huit premiers) : « <strong>Le Très Lyrique Tristan Fait Vachement Méditer Iseult</strong> » (Leu, Thr, Lys, Trp, Phe, Val, Met, Ile), plus l'histidine.</li>\n<li><b>Conditionnellement indispensables</b> : apportés si le précurseur manque ou si l'enzyme est déficiente.\n<ul><li><strong>tyrosine</strong> : fabriquée à partir de la phénylalanine ;</li><li><strong>cystéine</strong> : à partir du soufre de la méthionine.</li></ul></li>\n</ul>\n<div class=\"duo\"><div><h4>Protéines animales</h4><ul><li>viande, œufs, lait</li><li>apportent <strong>tous</strong> les indispensables</li></ul></div><div><h4>Protéines végétales</h4><ul><li>manquent souvent d'un acide aminé <strong>limitant</strong></li><li>céréales : <strong>lysine</strong></li><li>légumineuses : <strong>méthionine</strong></li></ul></div></div>\n<div class=\"cle\"><b>Associer</b>Céréales + légumineuses (riz et lentilles, semoule et pois chiches) : chacune comble le manque de l'autre et couvre les besoins.</div>",
+   "retenir": [
+    "Chaîne carbonée = apolaire, cachée au cœur de la protéine ; –OH, –SH ou amide = polaire ; fonction ionisée à pH 7 = chargée.",
+    "Basiques (+) : lysine K, arginine R, histidine H ; acides (−) : aspartate D, glutamate E ; aromatiques : phénylalanine F, tyrosine Y, tryptophane W.",
+    "Codes à une lettre qui ne sont pas l'initiale : K, R, D, E, N, Q, F, Y, W.",
+    "Deux cystéines oxydées forment un pont disulfure ; dans la drépanocytose, le glutamate 6 de la chaîne β de l'hémoglobine est remplacé par une valine.",
+    "Neuf acides aminés essentiels (Leu, Thr, Lys, Trp, Phe, Val, Met, Ile, His) ; lysine limitante dans les céréales, méthionine dans les légumineuses."
+   ],
+   "cartes": [
+    {
+     "q": "Quels sont les acides aminés apolaires aliphatiques ?",
+     "r": "Glycine, alanine, valine, leucine, isoleucine, méthionine, proline (G, A, V, L, I, M, P)."
+    },
+    {
+     "q": "Quels sont les trois acides aminés aromatiques ?",
+     "r": "Phénylalanine (F), tyrosine (Y), tryptophane (W)."
+    },
+    {
+     "q": "Quels sont les cinq acides aminés polaires non chargés ?",
+     "r": "Sérine (S), thréonine (T), cystéine (C), asparagine (N), glutamine (Q)."
+    },
+    {
+     "q": "Quels sont les trois acides aminés basiques (chaîne chargée +) ?",
+     "r": "Lysine (K), arginine (R), histidine (H)."
+    },
+    {
+     "q": "Quels sont les deux acides aminés acides (chaîne chargée −) ?",
+     "r": "Aspartate (D) et glutamate (E) : leur chaîne porte une deuxième fonction acide carboxylique."
+    },
+    {
+     "q": "Quel acide aminé a pour code à une lettre G ?",
+     "r": "La glycine (apolaire aliphatique)."
+    },
+    {
+     "q": "Quel acide aminé a pour code à une lettre A ?",
+     "r": "L'alanine (apolaire aliphatique)."
+    },
+    {
+     "q": "Quel acide aminé a pour code à une lettre V ?",
+     "r": "La valine (apolaire aliphatique)."
+    },
+    {
+     "q": "Quel acide aminé a pour code à une lettre L ?",
+     "r": "La leucine (apolaire aliphatique)."
+    },
+    {
+     "q": "Quel acide aminé a pour code à une lettre I ?",
+     "r": "L'isoleucine (apolaire aliphatique)."
+    },
+    {
+     "q": "Quel acide aminé a pour code à une lettre M ?",
+     "r": "La méthionine (apolaire, porte un soufre)."
+    },
+    {
+     "q": "Quel acide aminé a pour code à une lettre P ?",
+     "r": "La proline (apolaire, amine secondaire)."
+    },
+    {
+     "q": "Quel acide aminé a pour code à une lettre F ?",
+     "r": "La phénylalanine (aromatique)."
+    },
+    {
+     "q": "Quel acide aminé a pour code à une lettre Y ?",
+     "r": "La tyrosine (aromatique, porte un phénol)."
+    },
+    {
+     "q": "Quel acide aminé a pour code à une lettre W ?",
+     "r": "Le tryptophane (aromatique, noyau indole)."
+    },
+    {
+     "q": "Quel acide aminé a pour code à une lettre S ?",
+     "r": "La sérine (polaire non chargée, fonction alcool)."
+    },
+    {
+     "q": "Quel acide aminé a pour code à une lettre T ?",
+     "r": "La thréonine (polaire non chargée, fonction alcool)."
+    },
+    {
+     "q": "Quel acide aminé a pour code à une lettre C ?",
+     "r": "La cystéine (polaire non chargée, fonction thiol)."
+    },
+    {
+     "q": "Quel acide aminé a pour code à une lettre N ?",
+     "r": "L'asparagine (polaire non chargée, fonction amide)."
+    },
+    {
+     "q": "Quel acide aminé a pour code à une lettre Q ?",
+     "r": "La glutamine (polaire non chargée, fonction amide)."
+    },
+    {
+     "q": "Quel acide aminé a pour code à une lettre K ?",
+     "r": "La lysine (basique, chargée +)."
+    },
+    {
+     "q": "Quel acide aminé a pour code à une lettre R ?",
+     "r": "L'arginine (basique, chargée +)."
+    },
+    {
+     "q": "Quel acide aminé a pour code à une lettre H ?",
+     "r": "L'histidine (basique)."
+    },
+    {
+     "q": "Quel acide aminé a pour code à une lettre D ?",
+     "r": "L'aspartate (acide, chargé −)."
+    },
+    {
+     "q": "Quel acide aminé a pour code à une lettre E ?",
+     "r": "Le glutamate (acide, chargé −)."
+    },
+    {
+     "q": "Quels codes à une lettre ne sont pas l'initiale de l'acide aminé ?",
+     "r": "K lysine, R arginine, D aspartate, E glutamate, N asparagine, Q glutamine, F phénylalanine, Y tyrosine, W tryptophane."
+    },
+    {
+     "q": "Quelle fonction porte la chaîne de la sérine et de la thréonine ?",
+     "r": "Une fonction alcool (–OH)."
+    },
+    {
+     "q": "Quelle fonction porte la chaîne de l'asparagine et de la glutamine ?",
+     "r": "Une fonction amide."
+    },
+    {
+     "q": "Quelle particularité a la chaîne de la proline ?",
+     "r": "Elle forme un cycle avec la propre amine de l'acide aminé (amine secondaire)."
+    },
+    {
+     "q": "Selon quelle logique classe-t-on une chaîne latérale ?",
+     "r": "Chaîne carbonée = hydrophobe ; –OH, –SH ou amide = polaire ; fonction ionisée à pH 7 = chargée."
+    },
+    {
+     "q": "Où se placent les chaînes apolaires dans une protéine ?",
+     "r": "À l'intérieur, loin de l'eau ; les chaînes polaires et chargées restent en surface."
+    },
+    {
+     "q": "Quels résidus abondent dans les segments qui traversent une membrane ?",
+     "r": "Les résidus apolaires : leucine, isoleucine, valine."
+    },
+    {
+     "q": "Qu'est-ce qu'un pont disulfure ?",
+     "r": "Une liaison –S–S– formée par oxydation des fonctions thiol de deux cystéines ; elle stabilise la forme de la protéine (le dimère s'appelle cystine)."
+    },
+    {
+     "q": "Quelle substitution provoque la drépanocytose ?",
+     "r": "Le glutamate (chargé) en 6e position de la chaîne β de l'hémoglobine est remplacé par une valine (apolaire)."
+    },
+    {
+     "q": "Pourquoi les hématies prennent-elles une forme de faucille dans la drépanocytose ?",
+     "r": "Après avoir cédé son O₂, l'hémoglobine colle à une autre par la valine hydrophobe : elle forme de longues fibres qui déforment l'hématie."
+    },
+    {
+     "q": "Qu'est-ce qu'un acide aminé essentiel ?",
+     "r": "Un acide aminé que l'organisme ne sait pas fabriquer, ou pas assez : il doit être apporté par l'alimentation."
+    },
+    {
+     "q": "Quels sont les neuf acides aminés essentiels chez l'humain ?",
+     "r": "Leucine, thréonine, lysine, tryptophane, phénylalanine, valine, méthionine, isoleucine et histidine."
+    },
+    {
+     "q": "Quel moyen mnémotechnique donne huit des acides aminés essentiels ?",
+     "r": "« Le Très Lyrique Tristan Fait Vachement Méditer Iseult » : Leu, Thr, Lys, Trp, Phe, Val, Met, Ile (plus l'histidine)."
+    },
+    {
+     "q": "Quels acides aminés sont conditionnellement indispensables, et à partir de quoi sont-ils fabriqués ?",
+     "r": "La tyrosine, à partir de la phénylalanine ; la cystéine, à partir du soufre de la méthionine."
+    },
+    {
+     "q": "Quel est l'acide aminé limitant des céréales ?",
+     "r": "La lysine."
+    },
+    {
+     "q": "Quel est l'acide aminé limitant des légumineuses ?",
+     "r": "La méthionine."
+    },
+    {
+     "q": "Pourquoi associer riz et lentilles ?",
+     "r": "Les céréales manquent de lysine et les légumineuses de méthionine : ensemble, elles couvrent les besoins."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos de la classification des acides aminés selon leur chaîne latérale :",
+     "p": [
+      [
+       "La tyrosine est un acide aminé aromatique dont la chaîne porte une fonction phénol.",
+       1,
+       ""
+      ],
+      [
+       "La méthionine est un acide aminé apolaire dont la chaîne porte un atome de soufre.",
+       1,
+       ""
+      ],
+      [
+       "L'asparagine porte une chaîne chargée négativement à pH 7.",
+       0,
+       "Elle est polaire non chargée (fonction amide) ; ce sont l'aspartate et le glutamate qui sont chargés −."
+      ],
+      [
+       "L'histidine est classée parmi les acides aminés basiques.",
+       1,
+       ""
+      ],
+      [
+       "La sérine est un acide aminé apolaire aliphatique.",
+       0,
+       "Elle est polaire non chargée : sa chaîne porte une fonction alcool."
+      ]
+     ]
+    },
+    {
+     "q": "À propos des codes à une lettre :",
+     "p": [
+      [
+       "E désigne le glutamate.",
+       1,
+       ""
+      ],
+      [
+       "N désigne l'asparagine.",
+       1,
+       ""
+      ],
+      [
+       "F désigne le tryptophane.",
+       0,
+       "F est la phénylalanine ; le tryptophane est W."
+      ],
+      [
+       "D désigne l'asparagine.",
+       0,
+       "D est l'aspartate ; l'asparagine est N."
+      ],
+      [
+       "K désigne la leucine.",
+       0,
+       "K est la lysine ; la leucine est L."
+      ]
+     ]
+    },
+    {
+     "q": "À propos des acides aminés indispensables :",
+     "p": [
+      [
+       "Ils sont au nombre de neuf chez l'humain.",
+       1,
+       ""
+      ],
+      [
+       "La tyrosine doit être apportée si la phénylalanine manque ou si l'enzyme qui la transforme est déficiente.",
+       1,
+       ""
+      ],
+      [
+       "La cystéine est fabriquée à partir du soufre de la méthionine.",
+       1,
+       ""
+      ],
+      [
+       "La lysine est l'acide aminé limitant des légumineuses.",
+       0,
+       "C'est celui des céréales ; celui des légumineuses est la méthionine."
+      ],
+      [
+       "Les protéines végétales apportent, chacune seule, tous les acides aminés indispensables.",
+       0,
+       "Elles manquent souvent d'un acide aminé limitant ; ce sont les protéines animales qui les apportent tous."
+      ]
+     ]
+    },
+    {
+     "q": "À propos des chaînes latérales et de la forme des protéines :",
+     "p": [
+      [
+       "Les chaînes apolaires se placent surtout à l'intérieur de la protéine.",
+       1,
+       ""
+      ],
+      [
+       "Un pont disulfure se forme par réduction des fonctions thiol de deux cystéines.",
+       0,
+       "Il se forme par oxydation."
+      ],
+      [
+       "Les segments qui traversent une membrane sont riches en leucine, isoleucine et valine.",
+       1,
+       ""
+      ],
+      [
+       "Dans la drépanocytose, le 6e acide aminé de la chaîne β de l'hémoglobine est une valine au lieu d'un glutamate.",
+       1,
+       ""
+      ],
+      [
+       "La chaîne de la proline forme un cycle avec la propre amine de l'acide aminé.",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Charge et pH : Henderson-Hasselbalch et titrage",
+   "html": "<p class=\"accroche\">La partie la plus interrogée : selon le pH, les fonctions acide et amine captent ou libèrent un proton (H<sup>+</sup>).</p>\n<div class=\"cles\"><span>pKa</span><span>zwitterion</span><span>Henderson-Hasselbalch</span><span>titrage</span><span>palier</span><span>zone tampon</span><span>pHi</span></div>\n<div class=\"chiffres\"><div><b>≈ 2</b><span>pKa de l'α-COOH</span></div><div><b>9 à 10</b><span>pKa de l'α-NH<sub>3</sub><sup>+</sup></span></div><div><b>7,4</b><span>pH du sang : zwitterion</span></div></div>\n<ul class=\"pts\">\n<li><b>α-COOH</b> (pKa ≈ 2) : au-dessus de pH 2, surtout sous forme <strong>COO<sup>−</sup></strong>.</li>\n<li><b>α-NH<sub>3</sub><sup>+</sup></b> (pKa ≈ 9 à 10) : en dessous, surtout sous forme <strong>NH<sub>3</sub><sup>+</sup></strong>.</li>\n</ul>\n<div class=\"cle\"><b>L'idée à retenir</b>À pH physiologique (≈ 7,4), un acide aminé porte une charge + (NH<sub>3</sub><sup>+</sup>) et une charge − (COO<sup>−</sup>) : c'est un <strong>zwitterion</strong> (ion mixte), de charge nette nulle si sa chaîne n'est pas ionisable.</div>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 178\" role=\"img\" aria-label=\"Les trois formes de la glycine selon le pH : cation, zwitterion, anion\"><g font-family=\"inherit\" fill=\"currentColor\"><rect x=\"4\" y=\"6\" width=\"108\" height=\"70\" rx=\"10\" fill=\"var(--accent)\" stroke=\"var(--accent)\" stroke-width=\"1.2\" fill-opacity=\".1\"/><text x=\"58\" y=\"24\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">cation</text><text x=\"58\" y=\"46\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">⁺H₃N–CH₂–COOH</text><text x=\"58\" y=\"66\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--accent)\">charge +1</text><text x=\"58\" y=\"94\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">pH < 2,3</text><rect x=\"116\" y=\"6\" width=\"108\" height=\"70\" rx=\"10\" fill=\"var(--m5)\" stroke=\"var(--m5)\" stroke-width=\"1.2\" fill-opacity=\".1\"/><text x=\"170\" y=\"24\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"var(--m5)\" font-weight=\"700\">zwitterion</text><text x=\"170\" y=\"46\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">⁺H₃N–CH₂–COO⁻</text><text x=\"170\" y=\"66\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m5)\">charge 0</text><text x=\"170\" y=\"94\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">entre 2,3 et 9,6</text><rect x=\"228\" y=\"6\" width=\"108\" height=\"70\" rx=\"10\" fill=\"var(--m4)\" stroke=\"var(--m4)\" stroke-width=\"1.2\" fill-opacity=\".1\"/><text x=\"282\" y=\"24\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">anion</text><text x=\"282\" y=\"46\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">H₂N–CH₂–COO⁻</text><text x=\"282\" y=\"66\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\">charge −1</text><text x=\"282\" y=\"94\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">pH > 9,6</text><rect x=\"20\" y=\"122\" width=\"49.3\" height=\"16\" rx=\"0\" fill=\"var(--accent)\" stroke=\"none\" stroke-width=\"0\" fill-opacity=\".3\"/><rect x=\"69.3\" y=\"122\" width=\"156.4\" height=\"16\" rx=\"0\" fill=\"var(--m5)\" stroke=\"none\" stroke-width=\"0\" fill-opacity=\".3\"/><rect x=\"225.7\" y=\"122\" width=\"94.3\" height=\"16\" rx=\"0\" fill=\"var(--m4)\" stroke=\"none\" stroke-width=\"0\" fill-opacity=\".3\"/><rect x=\"20\" y=\"122\" width=\"300\" height=\"16\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"20\" y=\"152\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">0</text><text x=\"62.9\" y=\"152\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">2</text><text x=\"105.7\" y=\"152\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">4</text><text x=\"148.6\" y=\"152\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">6</text><text x=\"191.4\" y=\"152\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">8</text><text x=\"234.3\" y=\"152\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">10</text><text x=\"277.1\" y=\"152\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">12</text><text x=\"320\" y=\"152\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">14</text><path d=\"M69.3 118L69.3 140\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M225.7 118L225.7 140\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M178.6 120L178.6 138\" stroke=\"var(--m4)\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"178.6\" y=\"168\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">sang 7,4</text><path d=\"M148.6 120L148.6 138\" stroke=\"var(--m5)\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-dasharray=\"2 2\"/><text x=\"148.6\" y=\"114\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m5)\" font-weight=\"700\">pHi 6,0</text><text x=\"69.3\" y=\"114\" font-size=\"11\" text-anchor=\"middle\">pKa₁</text><text x=\"225.7\" y=\"114\" font-size=\"11\" text-anchor=\"middle\">pKa₂</text><text x=\"334\" y=\"168\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--doux)\">pH</text></g></svg><figcaption>Chaque fonction perd son H⁺ quand le pH dépasse son pKa. Entre 2,3 et 9,6, la glycine est un zwitterion : NH₃⁺ et COO⁻ à la fois.</figcaption></figure>\n<h3>L'équation d'Henderson-Hasselbalch</h3>\n<div class=\"def\"><b>Définition</b>Pour un couple acide/base : <strong>pH = pK<sub>a</sub> + log ([base] / [acide])</strong>. « Base » = la forme qui a <strong>perdu</strong> le proton (COO<sup>−</sup>, NH<sub>2</sub>) ; « acide » = celle qui le <strong>porte</strong> (COOH, NH<sub>3</sub><sup>+</sup>).</div>\n<ul class=\"pts\">\n<li><b>pH = pKa</b> : les deux formes à égalité (50 / 50).</li>\n<li><b>pH = pKa + 1</b> : dix fois plus de base (≈ 91 %).</li>\n<li><b>pH = pKa + 2</b> : cent fois plus de base (≈ 99 %).</li>\n<li><b>pH = pKa − 1</b> : dix fois plus d'acide.</li>\n<li><b>Exemple, l'histidine</b> (chaîne de pKa ≈ 6) au pH du sang (7,4) : [base]/[acide] = 10<sup>1,4</sup> ≈ 25, donc environ <strong>4 %</strong> seulement des chaînes sont protonées (chargées +).</li>\n</ul>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 216\" role=\"img\" aria-label=\"Pourcentage de forme basique en fonction du pH pour un couple de pKa 6, comme la chaîne de l'histidine\"><g font-family=\"inherit\" fill=\"currentColor\"><path d=\"M46 18V176H320\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.3\"/><text x=\"41\" y=\"180\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--doux)\">0</text><text x=\"41\" y=\"103\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--doux)\">50</text><path d=\"M46 99L316 99\" stroke=\"var(--doux)\" stroke-width=\"0.6\" fill=\"none\" stroke-linecap=\"round\" stroke-dasharray=\"2 4\"/><text x=\"41\" y=\"26\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--doux)\">100</text><path d=\"M46 22L316 22\" stroke=\"var(--doux)\" stroke-width=\"0.6\" fill=\"none\" stroke-linecap=\"round\" stroke-dasharray=\"2 4\"/><path d=\"M46 176L46 180\" stroke=\"currentColor\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"46\" y=\"192\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">3</text><path d=\"M84.6 176L84.6 180\" stroke=\"currentColor\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"84.6\" y=\"192\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">4</text><path d=\"M123.1 176L123.1 180\" stroke=\"currentColor\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"123.1\" y=\"192\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">5</text><path d=\"M161.7 176L161.7 180\" stroke=\"currentColor\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"161.7\" y=\"192\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">6</text><path d=\"M200.3 176L200.3 180\" stroke=\"currentColor\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"200.3\" y=\"192\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">7</text><path d=\"M238.9 176L238.9 180\" stroke=\"currentColor\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"238.9\" y=\"192\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">8</text><path d=\"M277.4 176L277.4 180\" stroke=\"currentColor\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"277.4\" y=\"192\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">9</text><path d=\"M316 176L316 180\" stroke=\"currentColor\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"316\" y=\"192\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">10</text><text x=\"8\" y=\"14\" font-size=\"11\" fill=\"var(--doux)\">% forme basique (sans H⁺)</text><text x=\"181\" y=\"208\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">pH</text><path d=\"M46 175.8L47.9 175.8L49.9 175.8L51.8 175.8L53.7 175.8L55.6 175.7L57.6 175.7L59.5 175.7L61.4 175.6L63.4 175.6L65.3 175.5L67.2 175.5L69.1 175.4L71.1 175.3L73 175.2L74.9 175.1L76.9 175L78.8 174.9L80.7 174.8L82.6 174.6L84.6 174.5L86.5 174.3L88.4 174.1L90.4 173.9L92.3 173.6L94.2 173.3L96.1 173L98.1 172.6L100 172.2L101.9 171.8L103.9 171.3L105.8 170.7L107.7 170.1L109.6 169.4L111.6 168.7L113.5 167.8L115.4 166.9L117.4 165.8L119.3 164.7L121.2 163.4L123.1 162L125.1 160.5L127 158.8L128.9 156.9L130.9 154.9L132.8 152.7L134.7 150.4L136.6 147.8L138.6 145.1L140.5 142.1L142.4 139L144.4 135.7L146.3 132.1L148.2 128.5L150.1 124.6L152.1 120.6L154 116.4L155.9 112.2L157.9 107.8L159.8 103.4L161.7 99L163.6 94.6L165.6 90.2L167.5 85.8L169.4 81.6L171.4 77.4L173.3 73.4L175.2 69.5L177.1 65.9L179.1 62.3L181 59L182.9 55.9L184.9 52.9L186.8 50.2L188.7 47.6L190.6 45.3L192.6 43.1L194.5 41.1L196.4 39.2L198.4 37.5L200.3 36L202.2 34.6L204.1 33.3L206.1 32.2L208 31.1L209.9 30.2L211.9 29.3L213.8 28.6L215.7 27.9L217.6 27.3L219.6 26.7L221.5 26.2L223.4 25.8L225.4 25.4L227.3 25L229.2 24.7L231.1 24.4L233.1 24.1L235 23.9L236.9 23.7L238.9 23.5L240.8 23.4L242.7 23.2L244.6 23.1L246.6 23L248.5 22.9L250.4 22.8L252.4 22.7L254.3 22.6L256.2 22.5L258.1 22.5L260.1 22.4L262 22.4L263.9 22.3L265.9 22.3L267.8 22.3L269.7 22.2L271.6 22.2L273.6 22.2L275.5 22.2L277.4 22.2L279.4 22.1L281.3 22.1L283.2 22.1L285.1 22.1L287.1 22.1L289 22.1L290.9 22.1L292.9 22.1L294.8 22.1L296.7 22L298.6 22L300.6 22L302.5 22L304.4 22L306.4 22L308.3 22L310.2 22L312.1 22L314.1 22L316 22\" stroke=\"var(--accent)\" fill=\"none\" stroke-width=\"2.4\"/><circle cx=\"123.1\" cy=\"162\" r=\"3.4\" fill=\"var(--m4)\" stroke=\"none\" stroke-width=\"0\"/><text x=\"117.1\" y=\"156\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--m4)\" font-weight=\"700\">9 %</text><circle cx=\"161.7\" cy=\"99\" r=\"3.4\" fill=\"var(--m4)\" stroke=\"none\" stroke-width=\"0\"/><text x=\"155.7\" y=\"95\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--m4)\" font-weight=\"700\">50 %</text><circle cx=\"200.3\" cy=\"36\" r=\"3.4\" fill=\"var(--m4)\" stroke=\"none\" stroke-width=\"0\"/><text x=\"193.3\" y=\"31\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--m4)\" font-weight=\"700\">91 %</text><circle cx=\"238.9\" cy=\"23.5\" r=\"3.4\" fill=\"var(--m4)\" stroke=\"none\" stroke-width=\"0\"/><text x=\"238.9\" y=\"14.5\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">99 %</text><path d=\"M215.7 27.9L215.7 176\" stroke=\"var(--or)\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-dasharray=\"3 3\"/><circle cx=\"215.7\" cy=\"27.9\" r=\"3.4\" fill=\"var(--or)\" stroke=\"none\" stroke-width=\"0\"/><text x=\"221.7\" y=\"120.6\" font-size=\"11\" fill=\"var(--or)\">sang 7,4 :</text><text x=\"221.7\" y=\"133.6\" font-size=\"11\" fill=\"var(--or)\">96 % basique</text><text x=\"221.7\" y=\"146.6\" font-size=\"11\" fill=\"var(--or)\" font-weight=\"700\">≈ 4 % protoné</text><text x=\"165.7\" y=\"170\" font-size=\"11\" fill=\"var(--doux)\">pKa</text></g></svg><figcaption>pH = pKa + log([base]/[acide]). À pH = pKa : 50/50 ; un pH de plus : ×10 de base (91 %) ; deux de plus : ×100 (99 %). Exemple : la chaîne de l'histidine (pKa ≈ 6) dans le sang.</figcaption></figure>\n<h3>La courbe de titrage de la glycine</h3>\n<p>Départ : glycine en milieu très acide (forme cationique) ; on ajoute peu à peu de la soude.</p>\n<ol class=\"etapes\">\n<li><b>0,5 équivalent</b> : premier palier, pH = pK<sub>a1</sub> ≈ 2,3 ; la moitié des COOH ont cédé leur proton.</li>\n<li><b>1 équivalent</b> : <strong>saut brusque</strong> du pH ; toute la glycine est zwitterion : c'est le <strong>pHi</strong>.</li>\n<li><b>1,5 équivalent</b> : second palier, pH = pK<sub>a2</sub> ≈ 9,6 ; les NH<sub>3</sub><sup>+</sup> cèdent leur proton.</li>\n<li><b>2 équivalents</b> : toute la glycine est <strong>anionique</strong> (H<sub>2</sub>N–CH<sub>2</sub>–COO<sup>−</sup>).</li>\n</ol>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 262\" role=\"img\" aria-label=\"Courbe de titrage de la glycine par la soude : paliers à pKa 2,3 et 9,6, saut au pHi 6,0\"><g font-family=\"inherit\" fill=\"currentColor\"><rect x=\"44\" y=\"174.9\" width=\"200\" height=\"28.6\" rx=\"0\" fill=\"var(--m5)\" stroke=\"none\" stroke-width=\"0\" fill-opacity=\".14\"/><rect x=\"44\" y=\"70.6\" width=\"200\" height=\"28.6\" rx=\"0\" fill=\"var(--m5)\" stroke=\"none\" stroke-width=\"0\" fill-opacity=\".14\"/><path d=\"M44 18V222H248\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.3\"/><path d=\"M40 222L44 222\" stroke=\"currentColor\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"37\" y=\"226\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--doux)\">0</text><path d=\"M40 193.4L44 193.4\" stroke=\"currentColor\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"37\" y=\"197.4\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--doux)\">2</text><path d=\"M40 164.9L44 164.9\" stroke=\"currentColor\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"37\" y=\"168.9\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--doux)\">4</text><path d=\"M40 136.3L44 136.3\" stroke=\"currentColor\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"37\" y=\"140.3\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--doux)\">6</text><path d=\"M40 107.7L44 107.7\" stroke=\"currentColor\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"37\" y=\"111.7\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--doux)\">8</text><path d=\"M40 79.1L44 79.1\" stroke=\"currentColor\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"37\" y=\"83.1\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--doux)\">10</text><path d=\"M40 50.6L44 50.6\" stroke=\"currentColor\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"37\" y=\"54.6\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--doux)\">12</text><path d=\"M40 22L44 22\" stroke=\"currentColor\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"37\" y=\"26\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--doux)\">14</text><path d=\"M44 222L44 226\" stroke=\"currentColor\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"44\" y=\"237\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">0</text><path d=\"M94 222L94 226\" stroke=\"currentColor\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"94\" y=\"237\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">0,5</text><path d=\"M144 222L144 226\" stroke=\"currentColor\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"144\" y=\"237\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">1</text><path d=\"M194 222L194 226\" stroke=\"currentColor\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"194\" y=\"237\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">1,5</text><path d=\"M244 222L244 226\" stroke=\"currentColor\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"244\" y=\"237\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">2</text><text x=\"10\" y=\"14\" font-size=\"11\" fill=\"var(--doux)\">pH</text><text x=\"144\" y=\"254\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">équivalents de soude ajoutés</text><path d=\"M51.4 204.9L52.2 204.1L53.1 203.4L54.1 202.7L55.2 202L56.4 201.3L57.7 200.6L59.1 199.9L60.6 199.1L62.3 198.4L64.1 197.7L66 197L68 196.3L70.2 195.6L72.5 194.9L74.9 194.1L77.4 193.4L80 192.7L82.7 192L85.5 191.3L88.3 190.6L91.1 189.9L94 189.1L96.9 188.4L99.7 187.7L102.5 187L105.3 186.3L108 185.6L110.6 184.9L113.1 184.1L115.5 183.4L117.8 182.7L120 182L122 181.3L123.9 180.6L125.7 179.9L127.4 179.1L128.9 178.4L130.3 177.7L131.6 177L132.8 176.3L133.9 175.6L134.9 174.9L135.8 174.1L136.6 173.4L137.4 172.7L138.1 172L138.7 171.3L139.2 170.6L139.7 169.9L140.2 169.1L140.6 168.4L140.9 167.7L141.3 167L141.5 166.3L141.8 165.6L142 164.9L142.3 164.1L142.4 163.4L142.6 162.7L142.8 162L142.9 161.3L143 160.6L143.1 159.9L143.2 159.1L143.3 158.4L143.4 157.7L143.4 157L143.5 156.3L143.6 155.6L143.6 154.9L143.6 154.1L143.7 153.4L143.7 152.7L143.8 152L143.8 151.3L143.8 150.6L143.8 149.9L143.8 149.1L143.9 148.4L143.9 147.7L143.9 147L143.9 146.3L143.9 145.6L143.9 144.9L143.9 144.1L143.9 143.4L144 142.7L144 142L144 141.3L144 140.6L144 139.9L144 139.1L144 138.4L144 137.7L144 137L144 136.3L144 135.6L144 134.9L144 134.1L144 133.4L144 132.7L144 132L144 131.3L144.1 130.6L144.1 129.9L144.1 129.1L144.1 128.4L144.1 127.7L144.1 127L144.1 126.3L144.1 125.6L144.2 124.9L144.2 124.1L144.2 123.4L144.2 122.7L144.2 122L144.3 121.3L144.3 120.6L144.4 119.9L144.4 119.1L144.4 118.4L144.5 117.7L144.6 117L144.6 116.3L144.7 115.6L144.8 114.9L144.9 114.1L145 113.4L145.1 112.7L145.2 112L145.4 111.3L145.6 110.6L145.7 109.9L146 109.1L146.2 108.4L146.5 107.7L146.7 107L147.1 106.3L147.4 105.6L147.8 104.9L148.3 104.1L148.8 103.4L149.3 102.7L149.9 102L150.6 101.3L151.4 100.6L152.2 99.9L153.1 99.1L154.1 98.4L155.2 97.7L156.4 97L157.7 96.3L159.1 95.6L160.6 94.9L162.3 94.1L164.1 93.4L166 92.7L168 92L170.2 91.3L172.5 90.6L174.9 89.9L177.4 89.1L180 88.4L182.7 87.7L185.5 87L188.3 86.3L191.1 85.6L194 84.9L196.9 84.1L199.7 83.4L202.5 82.7L205.3 82L208 81.3L210.6 80.6L213.1 79.9L215.5 79.1L217.8 78.4L220 77.7L222 77L223.9 76.3L225.7 75.6L227.4 74.9L228.9 74.1L230.3 73.4L231.6 72.7L232.8 72L233.9 71.3L234.9 70.6L235.8 69.9L236.6 69.1L237.4 68.4L238.1 67.7L238.7 67L239.2 66.3L239.7 65.6L240.2 64.9L240.6 64.1L240.9 63.4L241.3 62.7L241.5 62L241.8 61.3L242 60.6L242.3 59.9L242.4 59.1L242.6 58.4L242.8 57.7L242.9 57L243 56.3L243.1 55.6L243.2 54.9L243.3 54.1L243.4 53.4L243.4 52.7L243.5 52L243.6 51.3L243.6 50.6L243.6 49.9L243.7 49.1L243.7 48.4L243.7 47.7L243.8 47L243.8 46.3L243.8 45.6L243.8 44.9L243.9 44.1L243.9 43.4L243.9 42.7\" stroke=\"var(--accent)\" fill=\"none\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><circle cx=\"94\" cy=\"189.1\" r=\"3.4\" fill=\"var(--m4)\" stroke=\"none\" stroke-width=\"0\"/><text x=\"252\" y=\"193.1\" font-size=\"11\" fill=\"var(--m4)\" font-weight=\"700\">pKa₁ = 2,3</text><circle cx=\"144\" cy=\"137\" r=\"3.4\" fill=\"var(--m5)\" stroke=\"none\" stroke-width=\"0\"/><text x=\"252\" y=\"141\" font-size=\"11\" fill=\"var(--m5)\" font-weight=\"700\">pHi ≈ 6,0</text><circle cx=\"194\" cy=\"84.9\" r=\"3.4\" fill=\"var(--m4)\" stroke=\"none\" stroke-width=\"0\"/><text x=\"252\" y=\"88.9\" font-size=\"11\" fill=\"var(--m4)\" font-weight=\"700\">pKa₂ = 9,6</text><text x=\"252\" y=\"101.9\" font-size=\"11\" fill=\"var(--doux)\">zone tampon</text><text x=\"252\" y=\"206.1\" font-size=\"11\" fill=\"var(--doux)\">zone tampon</text><text x=\"252\" y=\"154\" font-size=\"11\" fill=\"var(--doux)\">saut de pH</text><text x=\"50\" y=\"44\" font-size=\"11\" fill=\"var(--m4)\">H₂N–CH₂–COO⁻</text><text x=\"152\" y=\"124.9\" font-size=\"11\" fill=\"var(--m5)\">⁺H₃N–CH₂–COO⁻</text><text x=\"152\" y=\"139.1\" font-size=\"11\" fill=\"var(--doux)\">zwitterion</text><text x=\"152\" y=\"203.4\" font-size=\"11\" fill=\"var(--accent)\">⁺H₃N–CH₂–COOH</text><text x=\"152\" y=\"217.7\" font-size=\"11\" fill=\"var(--doux)\">départ : cation</text></g></svg><figcaption>On part de la forme cationique (bas à gauche). Les paliers verts (pKa ± 1) sont les zones tampons ; à 1 équivalent, toute la glycine est zwitterion et le pH saute : c'est le pHi.</figcaption></figure>\n<ul class=\"pts\">\n<li><b>Zones tampons</b> : les paliers, où le pH varie peu malgré l'ajout de base (pK<sub>a</sub> ± 1).</li>\n<li><b>Chaîne ionisable</b> : un troisième pK<sub>a</sub>, donc <strong>trois paliers</strong>.</li>\n</ul>",
+   "retenir": [
+    "α-COOH : pKa ≈ 2 ; α-NH₃⁺ : pKa ≈ 9 à 10 ; à pH 7,4, un acide aminé est un zwitterion (NH₃⁺ et COO⁻).",
+    "Henderson-Hasselbalch : pH = pKa + log ([base]/[acide]) ; la « base » est la forme qui a perdu le proton.",
+    "À pH = pKa, 50/50 ; à pKa + 1, dix fois plus de base (≈ 91 %) ; à pKa + 2, cent fois plus (≈ 99 %).",
+    "Titrage de la glycine : paliers à pKa₁ ≈ 2,3 (0,5 équivalent) et pKa₂ ≈ 9,6 (1,5 équivalent) ; saut de pH au pHi (1 équivalent).",
+    "Les paliers sont les zones tampons (pKa ± 1) ; une chaîne ionisable ajoute un troisième pKa, donc un troisième palier."
+   ],
+   "cartes": [
+    {
+     "q": "Quel est le pKa de la fonction α-COOH d'un acide aminé ?",
+     "r": "Environ 2."
+    },
+    {
+     "q": "Quel est le pKa de la fonction α-NH₃⁺ d'un acide aminé ?",
+     "r": "Environ 9 à 10."
+    },
+    {
+     "q": "Qu'est-ce qu'un zwitterion ?",
+     "r": "Un ion mixte, qui porte à la fois une charge + (NH₃⁺) et une charge − (COO⁻) : la forme d'un acide aminé à pH 7,4."
+    },
+    {
+     "q": "Écrire l'équation d'Henderson-Hasselbalch.",
+     "r": "pH = pKa + log ([base] / [acide])."
+    },
+    {
+     "q": "Dans l'équation d'Henderson-Hasselbalch, quelle forme est la « base » ?",
+     "r": "Celle qui a perdu le proton (COO⁻, NH₂)."
+    },
+    {
+     "q": "À pH = pKa + 1, que vaut le rapport [base]/[acide] ?",
+     "r": "10 : environ 91 % de forme basique."
+    },
+    {
+     "q": "Quelle part des chaînes d'histidine (pKa ≈ 6) est protonée au pH du sang ?",
+     "r": "Environ 4 % : [base]/[acide] = 10^1,4 ≈ 25."
+    },
+    {
+     "q": "Titrage de la glycine par la soude : que vaut le pH après 0,5 équivalent ?",
+     "r": "pKa₁ ≈ 2,3 : la moitié des COOH ont cédé leur proton."
+    },
+    {
+     "q": "Titrage de la glycine : que se passe-t-il à 1 équivalent de soude ?",
+     "r": "Saut brusque du pH : toute la glycine est sous forme de zwitterion ; c'est le pHi."
+    },
+    {
+     "q": "Sous quelle forme est la glycine après 2 équivalents de soude ?",
+     "r": "Anionique : H₂N–CH₂–COO⁻."
+    },
+    {
+     "q": "Qu'est-ce qu'une zone tampon sur une courbe de titrage ?",
+     "r": "Un palier où le pH varie peu malgré l'ajout de base, centré sur un pKa (pKa ± 1)."
+    },
+    {
+     "q": "Combien de paliers donne le titrage d'un acide aminé à chaîne ionisable ?",
+     "r": "Trois, un par pKa."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos de l'ionisation d'un acide aminé dont la chaîne n'est pas ionisable :",
+     "p": [
+      [
+       "Au-dessus de pH 2, sa fonction α-carboxyle est surtout sous forme COO⁻.",
+       1,
+       ""
+      ],
+      [
+       "En dessous de pH 9, sa fonction α-amine a surtout perdu son proton.",
+       0,
+       "En dessous de son pKa (≈ 9 à 10), elle est surtout sous forme NH₃⁺."
+      ],
+      [
+       "À pH 7,4, sa charge nette est nulle.",
+       1,
+       "Une charge + (NH₃⁺) et une charge − (COO⁻) : c'est un zwitterion."
+      ],
+      [
+       "À pH 7,4, sa fonction α-amine est surtout sous forme NH₂.",
+       0,
+       "pH < pKa (≈ 9 à 10) : surtout NH₃⁺."
+      ],
+      [
+       "Un zwitterion est un ion qui porte deux charges négatives.",
+       0,
+       "C'est un ion mixte : une charge + et une charge −."
+      ]
+     ]
+    },
+    {
+     "q": "Pour un couple acide/base de pKa 6, d'après l'équation d'Henderson-Hasselbalch :",
+     "p": [
+      [
+       "À pH 6, les formes acide et basique sont à égalité.",
+       1,
+       ""
+      ],
+      [
+       "À pH 7, la forme basique est environ dix fois plus abondante que la forme acide.",
+       1,
+       ""
+      ],
+      [
+       "À pH 8, la forme basique représente environ 99 % du total.",
+       1,
+       "pH = pKa + 2 : cent fois plus de base."
+      ],
+      [
+       "À pH 5, la forme basique est dix fois plus abondante que la forme acide.",
+       0,
+       "À pH = pKa − 1, c'est la forme acide qui est dix fois plus abondante."
+      ],
+      [
+       "La forme basique est celle qui porte le proton.",
+       0,
+       "C'est celle qui l'a perdu (COO⁻, NH₂)."
+      ]
+     ]
+    },
+    {
+     "q": "On titre par la soude la glycine (pKa₁ 2,3 ; pKa₂ 9,6), partie de sa forme cationique :",
+     "p": [
+      [
+       "Après 0,5 équivalent de base, le pH vaut environ 2,3.",
+       1,
+       ""
+      ],
+      [
+       "À 1 équivalent, le pH varie brusquement et la glycine est sous forme de zwitterion.",
+       1,
+       ""
+      ],
+      [
+       "Après 1,5 équivalent, la moitié des NH₃⁺ ont cédé leur proton.",
+       1,
+       ""
+      ],
+      [
+       "Après 2 équivalents, la glycine est entièrement cationique.",
+       0,
+       "Elle est entièrement anionique (H₂N–CH₂–COO⁻)."
+      ],
+      [
+       "Les zones tampons correspondent au saut de pH.",
+       0,
+       "Ce sont les paliers, centrés sur les pKa (pKa ± 1) ; le saut se produit au pHi."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Point isoélectrique, pouvoir tampon et propriétés physiques",
+   "html": "<p class=\"accroche\">Le pH où l'acide aminé n'a plus de charge nette, et ce qu'on en tire : migration, tampon, propriétés physiques.</p>\n<div class=\"cles\"><span>pHi</span><span>cathode</span><span>anode</span><span>électrophorèse</span><span>pouvoir tampon</span><span>histidine</span><span>280 nm</span></div>\n<h3>Le point isoélectrique (pHi)</h3>\n<div class=\"def\"><b>Définition</b>Le <strong>pHi</strong> est le pH auquel la charge nette moyenne de l'acide aminé est nulle : il <strong>ne migre pas</strong> dans un champ électrique.</div>\n<div class=\"defile\"><table>\n<tr><th>Acide aminé</th><th>Calcul du pHi</th><th>Valeur</th></tr>\n<tr><td>chaîne non ionisable</td><td>(pK<sub>a1</sub> + pK<sub>a2</sub>) / 2</td><td>glycine (2,3 et 9,6) : <strong>≈ 6,0</strong></td></tr>\n<tr><td>acide (Asp, Glu)</td><td>moyenne des <strong>deux pK<sub>a</sub> les plus bas</strong></td><td>vers <strong>3</strong></td></tr>\n<tr><td>basique (Lys, Arg)</td><td>moyenne des <strong>deux pK<sub>a</sub> les plus élevés</strong></td><td>vers <strong>10</strong></td></tr>\n</table></div>\n<div class=\"duo\"><div><h4>pH &lt; pHi</h4><ul><li>molécule chargée <strong>+</strong></li><li>migre vers la <strong>cathode</strong> (pôle −)</li></ul></div><div><h4>pH &gt; pHi</h4><ul><li>molécule chargée <strong>−</strong></li><li>migre vers l'<strong>anode</strong> (pôle +)</li></ul></div></div>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 176\" role=\"img\" aria-label=\"Électrophorèse à pH 6 d'un mélange aspartate, glycine, lysine\"><g font-family=\"inherit\" fill=\"currentColor\"><defs><marker id=\"bio1-fe\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs><rect x=\"30\" y=\"52\" width=\"280\" height=\"40\" rx=\"6\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"16\" y=\"78\" font-size=\"20\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">−</text><text x=\"326\" y=\"78\" font-size=\"18\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">+</text><text x=\"30\" y=\"112\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">cathode</text><text x=\"310\" y=\"112\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">anode</text><path d=\"M170 46L170 98\" stroke=\"var(--doux)\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-dasharray=\"3 3\"/><text x=\"170\" y=\"40\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">dépôt</text><ellipse cx=\"70\" cy=\"72\" rx=\"13\" ry=\"9\" fill=\"var(--accent)\" fill-opacity=\".45\" stroke=\"var(--accent)\"/><text x=\"70\" y=\"76\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">+</text><text x=\"70\" y=\"134\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">Lys</text><text x=\"70\" y=\"147\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">pHi 9,7</text><ellipse cx=\"170\" cy=\"72\" rx=\"13\" ry=\"9\" fill=\"var(--m5)\" fill-opacity=\".45\" stroke=\"var(--m5)\"/><text x=\"170\" y=\"76\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">0</text><text x=\"170\" y=\"134\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m5)\" font-weight=\"700\">Gly</text><text x=\"170\" y=\"147\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">pHi 6,0</text><ellipse cx=\"268\" cy=\"72\" rx=\"13\" ry=\"9\" fill=\"var(--m4)\" fill-opacity=\".45\" stroke=\"var(--m4)\"/><text x=\"268\" y=\"76\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">−</text><text x=\"268\" y=\"134\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">Asp</text><text x=\"268\" y=\"147\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">pHi ≈ 3</text><path d=\"M150 26L92 26\" stroke=\"var(--accent)\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fe)\"/><path d=\"M190 26L248 26\" stroke=\"var(--m4)\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fe)\"/><text x=\"120\" y=\"18\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--accent)\">pH < pHi</text><text x=\"220\" y=\"18\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\">pH > pHi</text><text x=\"170\" y=\"166\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">tampon à pH 6</text></g></svg><figcaption>À pH 6, la lysine (pHi 9,7) est chargée + et file vers la cathode ; l'aspartate (pHi ≈ 3) est chargé − et file vers l'anode ; la glycine, à son pHi, ne bouge pas.</figcaption></figure>\n<details><summary>Méthode : la charge d'un acide aminé à un pH donné</summary>\n<ol class=\"etapes\">\n<li><b>Chaque fonction</b> : comparer le pH à son pK<sub>a</sub>.</li>\n<li><b>pH &lt; pK<sub>a</sub></b> : forme protonée (COOH neutre, NH<sub>3</sub><sup>+</sup> chargé +).</li>\n<li><b>pH &gt; pK<sub>a</sub></b> : forme déprotonée (COO<sup>−</sup> chargé −, NH<sub>2</sub> neutre).</li>\n<li><b>Additionner</b> les charges.</li>\n</ol>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 180\" role=\"img\" aria-label=\"Calcul de la charge nette de la lysine à pH 7\"><g font-family=\"inherit\" fill=\"currentColor\"><path d=\"M82.7 54L53.7 54\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M97.3 54L124.3 54\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M90 45.7L90 29.6\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M90 61.6L90 89.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M90 105.6L90 131.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"90\" y=\"58.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\">C</text><text x=\"50.7\" y=\"58.7\" font-size=\"13\" text-anchor=\"end\" fill=\"var(--accent)\">⁺H₃N</text><text x=\"127.3\" y=\"58.7\" font-size=\"13\" fill=\"currentColor\">COO⁻</text><text x=\"90\" y=\"26.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\">H</text><text x=\"90\" y=\"102.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\">(CH₂)₄</text><text x=\"90\" y=\"144.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--accent)\">NH₃⁺</text><text x=\"196\" y=\"40\" font-size=\"11\" fill=\"var(--doux)\">α-COOH</text><text x=\"196\" y=\"53\" font-size=\"11\">pKa 2,2 < 7</text><text x=\"330\" y=\"46\" font-size=\"13\" text-anchor=\"end\" fill=\"var(--m4)\" font-weight=\"700\">−1</text><text x=\"196\" y=\"76\" font-size=\"11\" fill=\"var(--doux)\">α-NH₃⁺</text><text x=\"196\" y=\"89\" font-size=\"11\">pKa 9,0 > 7</text><text x=\"330\" y=\"82\" font-size=\"13\" text-anchor=\"end\" fill=\"var(--accent)\" font-weight=\"700\">+1</text><text x=\"196\" y=\"112\" font-size=\"11\" fill=\"var(--doux)\">chaîne</text><text x=\"196\" y=\"125\" font-size=\"11\">pKa 10,5 > 7</text><text x=\"330\" y=\"118\" font-size=\"13\" text-anchor=\"end\" fill=\"var(--accent)\" font-weight=\"700\">+1</text><path d=\"M196 138L330 138\" stroke=\"currentColor\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"196\" y=\"154\" font-size=\"11\" font-weight=\"700\">charge nette</text><text x=\"330\" y=\"155\" font-size=\"14\" text-anchor=\"end\" fill=\"var(--accent)\" font-weight=\"700\">+1</text><text x=\"90\" y=\"172\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">lysine à pH 7</text></g></svg><figcaption>Méthode : comparer le pH à chaque pKa. pH < pKa : forme protonée (COOH neutre, NH₃⁺ chargé +) ; pH > pKa : forme déprotonée (COO⁻ chargé −, NH₂ neutre). Puis additionner.</figcaption></figure>\n<p>Lysine (pK<sub>a</sub> 2,2 ; 9,0 ; 10,5) à pH 7 : charge nette ≈ <strong>+1</strong>, elle migre vers la cathode.</p>\n<p>Électrophorèse à pH 6 d'aspartate (pHi ≈ 3), glycine (pHi ≈ 6) et lysine (pHi ≈ 9,7) : l'aspartate (−) va vers l'anode, la glycine reste au dépôt, la lysine (+) va vers la cathode.</p>\n</details>\n<h3>Les pKa des chaînes et le pouvoir tampon</h3>\n<ul class=\"pts\">\n<li><b>pK<sub>a</sub> des chaînes</b> (approximatifs) : aspartate ≈ 3,9 ; glutamate ≈ 4,1 ; <strong>histidine ≈ 6</strong> ; cystéine ≈ 8,3 ; tyrosine ≈ 10 ; lysine ≈ 10,5 ; arginine ≈ 12,5.</li>\n<li><b>Histidine</b> : seule chaîne de pK<sub>a</sub> proche du pH physiologique ; elle capte ou cède un proton dans la cellule, d'où sa présence fréquente dans les <strong>sites actifs</strong> d'enzymes.</li>\n</ul>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 176\" role=\"img\" aria-label=\"Les pKa des chaînes latérales sur une échelle de pH ; seule l'histidine est proche du pH du sang\"><g font-family=\"inherit\" fill=\"currentColor\"><rect x=\"20\" y=\"85\" width=\"300\" height=\"14\" rx=\"3\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1\"/><rect x=\"177.5\" y=\"79\" width=\"4.1\" height=\"26\" rx=\"1\" fill=\"var(--m4)\" stroke=\"none\" stroke-width=\"0\" fill-opacity=\".55\"/><text x=\"20\" y=\"96\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">0</text><text x=\"62.9\" y=\"96\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">2</text><text x=\"105.7\" y=\"96\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">4</text><text x=\"148.6\" y=\"96\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">6</text><text x=\"191.4\" y=\"96\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">8</text><text x=\"234.3\" y=\"96\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">10</text><text x=\"277.1\" y=\"96\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">12</text><text x=\"320\" y=\"96\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">14</text><path d=\"M103.6 84L103.6 62\" stroke=\"var(--m4)\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"103.6\" y=\"46\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">Asp</text><text x=\"103.6\" y=\"58\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\">3,9</text><path d=\"M148.6 84L148.6 62\" stroke=\"var(--m5)\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"148.6\" y=\"46\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m5)\" font-weight=\"700\">His</text><text x=\"148.6\" y=\"58\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m5)\">≈ 6</text><path d=\"M197.9 84L197.9 62\" stroke=\"var(--or)\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"197.9\" y=\"46\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--or)\" font-weight=\"700\">Cys</text><text x=\"197.9\" y=\"58\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--or)\">8,3</text><path d=\"M245 84L245 62\" stroke=\"var(--accent)\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"245\" y=\"46\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">Lys</text><text x=\"245\" y=\"58\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--accent)\">10,5</text><path d=\"M107.9 100L107.9 118\" stroke=\"var(--m4)\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"107.9\" y=\"130\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\">4,1</text><text x=\"107.9\" y=\"142\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">Glu</text><path d=\"M234.3 100L234.3 118\" stroke=\"var(--m3)\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"234.3\" y=\"130\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m3)\">≈ 10</text><text x=\"234.3\" y=\"142\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m3)\" font-weight=\"700\">Tyr</text><path d=\"M287.9 100L287.9 118\" stroke=\"var(--accent)\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"287.9\" y=\"130\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--accent)\">12,5</text><text x=\"287.9\" y=\"142\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">Arg</text><text x=\"178.6\" y=\"158\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">sang : 7,35 – 7,45</text><text x=\"62.9\" y=\"18\" font-size=\"11\" fill=\"var(--doux)\">fonctions α : COOH ≈ 2 ; NH₃⁺ ≈ 9 à 10</text><text x=\"170\" y=\"170\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">valeurs arrondies</text></g></svg><figcaption>pKa approximatifs des chaînes ionisables. Pour tamponner, un pKa doit être proche du pH à défendre : seule la chaîne de l'histidine convient au sang.</figcaption></figure>\n<div class=\"piege\"><b>Piège de concours</b>Le pouvoir tampon est <strong>minimal au pHi</strong> (là où le pH saute) et <strong>maximal à chaque pK<sub>a</sub></strong>. Un acide aminé tamponne autour de ses pK<sub>a</sub>, pas de son pHi.</div>\n<ul class=\"pts\">\n<li><b>pH du sang</b> : <strong>7,35 à 7,45</strong> ; en dessous, <strong>acidose</strong> ; au-dessus, <strong>alcalose</strong>.</li>\n<li><b>Tampon efficace</b> : pK<sub>a</sub> proche du pH à défendre. Les fonctions α (≈ 2 et ≈ 9,6) en sont loin ; seule la chaîne de l'histidine convient.</li>\n</ul>\n<div class=\"cle\"><b>L'hémoglobine, tampon du sang</b>38 histidines par molécule. Dans l'hématie, elles captent une grande partie des protons libérés quand le CO<sub>2</sub> des tissus devient du bicarbonate : l'acidification du sang veineux est limitée. Le <strong>principal tampon du plasma</strong> reste le couple <strong>CO<sub>2</sub>/bicarbonate</strong>.</div>\n<h3>Propriétés physiques</h3>\n<ul class=\"pts\">\n<li><b>Solides cristallins</b> : sous forme de zwitterions, ils forment des cristaux tenus par des liaisons ioniques, comme un sel ; ils fondent en se décomposant <strong>au-dessus de 200 °C</strong>.</li>\n<li><b>Solubilité</b> : bonne dans l'eau, mauvaise dans les solvants apolaires.</li>\n<li><b>Absorption à 280 nm</b> : les cycles aromatiques du <strong>tryptophane</strong> et de la <strong>tyrosine</strong> absorbent les UV. Absorbance proportionnelle à la concentration (Beer-Lambert, A = ε × l × c) : on s'en sert pour <strong>doser les protéines</strong>.</li>\n</ul>\n<figure class=\"photo\"><img src=\"img/bio1-cristal-glycine.webp\" alt=\"Modèle compact d'un cristal de glycine : molécules empilées en rangées régulières\" loading=\"lazy\" width=\"800\" height=\"587\"><figcaption>Cristal de glycine, modèle compact : les zwitterions s'empilent tête-bêche, NH<sub>3</sub><sup>+</sup> (bleu) contre COO<sup>−</sup> (rouge), comme les ions d'un sel.<small>Ben Mills, domaine public, Wikimedia Commons</small></figcaption></figure>",
+   "retenir": [
+    "pHi : pH où la charge nette moyenne est nulle, sans migration ; chaîne non ionisable : (pKa₁ + pKa₂)/2, soit ≈ 6,0 pour la glycine.",
+    "Asp, Glu : moyenne des deux pKa les plus bas (pHi ≈ 3) ; Lys, Arg : des deux plus élevés (pHi ≈ 10).",
+    "pH < pHi : chargé +, migration vers la cathode ; pH > pHi : chargé −, migration vers l'anode.",
+    "Pouvoir tampon maximal aux pKa, minimal au pHi ; seule la chaîne de l'histidine (pKa ≈ 6) tamponne au pH du sang (7,35 à 7,45).",
+    "Zwitterions : solides cristallins, solubles dans l'eau ; tryptophane et tyrosine absorbent à 280 nm, ce qui sert à doser les protéines."
+   ],
+   "cartes": [
+    {
+     "q": "Qu'est-ce que le pHi d'un acide aminé ?",
+     "r": "Le pH auquel sa charge nette moyenne est nulle : il ne migre pas dans un champ électrique."
+    },
+    {
+     "q": "Comment calcule-t-on le pHi d'un acide aminé à chaîne non ionisable ?",
+     "r": "(pKa₁ + pKa₂) / 2 ; pour la glycine, (2,3 + 9,6) / 2 ≈ 6,0."
+    },
+    {
+     "q": "Comment calcule-t-on le pHi de l'aspartate ou du glutamate ?",
+     "r": "Moyenne des deux pKa les plus bas : pHi vers 3."
+    },
+    {
+     "q": "Comment calcule-t-on le pHi de la lysine ou de l'arginine ?",
+     "r": "Moyenne des deux pKa les plus élevés : pHi vers 10."
+    },
+    {
+     "q": "Dans un milieu de pH inférieur à son pHi, vers quel pôle migre un acide aminé ?",
+     "r": "Chargé +, il migre vers la cathode (pôle −)."
+    },
+    {
+     "q": "Dans un milieu de pH supérieur à son pHi, vers quel pôle migre un acide aminé ?",
+     "r": "Chargé −, il migre vers l'anode (pôle +)."
+    },
+    {
+     "q": "Quelle est la charge nette de la lysine (pKa 2,2 ; 9,0 ; 10,5) à pH 7 ?",
+     "r": "Environ +1 : COO⁻ (−1), α-NH₃⁺ (+1), chaîne NH₃⁺ (+1)."
+    },
+    {
+     "q": "Où le pouvoir tampon d'un acide aminé est-il maximal ? minimal ?",
+     "r": "Maximal à chaque pKa ; minimal au pHi, là où le pH saute."
+    },
+    {
+     "q": "Quelle est la seule chaîne latérale dont le pKa est proche du pH physiologique ?",
+     "r": "Celle de l'histidine (pKa ≈ 6) : elle capte ou cède un proton dans la cellule, d'où sa fréquence dans les sites actifs."
+    },
+    {
+     "q": "Comment l'hémoglobine participe-t-elle au tampon du sang ?",
+     "r": "Ses 38 histidines captent une grande partie des protons libérés quand le CO₂ devient du bicarbonate."
+    },
+    {
+     "q": "Pourquoi les acides aminés sont-ils des solides cristallins solubles dans l'eau ?",
+     "r": "Sous forme de zwitterions, ils forment des cristaux tenus par des liaisons ioniques, comme un sel."
+    },
+    {
+     "q": "Quels acides aminés absorbent vers 280 nm, et à quoi cela sert-il ?",
+     "r": "Le tryptophane et la tyrosine ; à doser les protéines en solution (loi de Beer-Lambert)."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos du point isoélectrique :",
+     "p": [
+      [
+       "À son pHi, un acide aminé ne migre pas dans un champ électrique.",
+       1,
+       ""
+      ],
+      [
+       "Le pHi de la glycine est d'environ 6,0.",
+       1,
+       ""
+      ],
+      [
+       "Le pHi du glutamate se calcule avec ses deux pKa les plus élevés.",
+       0,
+       "Avec ses deux pKa les plus bas, d'où un pHi vers 3."
+      ],
+      [
+       "Le pHi de l'arginine est voisin de 10.",
+       1,
+       "Moyenne de ses deux pKa les plus élevés."
+      ],
+      [
+       "À un pH inférieur à son pHi, un acide aminé est chargé négativement.",
+       0,
+       "Il est chargé + et migre vers la cathode."
+      ]
+     ]
+    },
+    {
+     "q": "À propos du pouvoir tampon :",
+     "p": [
+      [
+       "Le pouvoir tampon d'un acide aminé est maximal à chacun de ses pKa.",
+       1,
+       ""
+      ],
+      [
+       "En dessous de pH 7,35, on parle d'alcalose.",
+       0,
+       "D'acidose ; au-dessus de 7,45, d'alcalose."
+      ],
+      [
+       "Les fonctions α-carboxyle et α-amine tamponnent efficacement le sang.",
+       0,
+       "Leurs pKa (≈ 2 et ≈ 9,6) sont loin de 7,4 ; seule la chaîne de l'histidine convient."
+      ],
+      [
+       "Les histidines de l'hémoglobine captent une partie des protons libérés quand le CO₂ devient du bicarbonate.",
+       1,
+       ""
+      ],
+      [
+       "Le principal tampon du plasma est l'hémoglobine.",
+       0,
+       "C'est le couple CO₂/bicarbonate ; l'hémoglobine se trouve dans l'hématie."
+      ]
+     ]
+    },
+    {
+     "q": "À propos de la charge et des propriétés physiques des acides aminés :",
+     "p": [
+      [
+       "La lysine (pKa 2,2 ; 9,0 ; 10,5) a une charge nette d'environ +1 à pH 7.",
+       1,
+       ""
+      ],
+      [
+       "Une fonction de pKa 10 placée à pH 7 est surtout sous sa forme protonée.",
+       1,
+       "pH < pKa : la forme qui porte le proton domine."
+      ],
+      [
+       "Les acides aminés se dissolvent bien dans les solvants apolaires.",
+       0,
+       "Ils se dissolvent bien dans l'eau, mal dans les solvants apolaires."
+      ],
+      [
+       "Le tryptophane et la tyrosine absorbent les ultraviolets vers 280 nm.",
+       1,
+       ""
+      ],
+      [
+       "Les acides aminés fondent sans se décomposer vers 50 °C.",
+       0,
+       "Ils fondent en se décomposant au-dessus de 200 °C."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Résidus modifiés et précurseurs de molécules actives",
+   "html": "<p class=\"accroche\">Une fois la protéine fabriquée, des enzymes modifient certains résidus ; et des acides aminés libres deviennent hormones ou neurotransmetteurs.</p>\n<div class=\"cles\"><span>modification post-traductionnelle</span><span>phosphorylation</span><span>kinase</span><span>γ-carboxylation</span><span>vitamine C</span><span>vitamine K</span><span>décarboxylation</span><span>L-DOPA</span></div>\n<div class=\"def\"><b>Définition</b>Les <strong>modifications post-traductionnelles</strong> sont des changements chimiques de résidus faits par des enzymes après la traduction ; elles élargissent beaucoup le répertoire chimique des protéines.</div>\n<div class=\"defile\"><table>\n<tr><th>Modification</th><th>Résidu</th><th>Exemple</th></tr>\n<tr><td>Hydroxylation</td><td>proline → hydroxyproline ; lysine → hydroxylysine</td><td>collagène (enzyme qui exige la vitamine C)</td></tr>\n<tr><td>Phosphorylation</td><td>sérine, thréonine, tyrosine (sur leur –OH)</td><td>activation ou inhibition d'enzymes et de récepteurs</td></tr>\n<tr><td>γ-carboxylation</td><td>glutamate</td><td>facteurs de coagulation II, VII, IX, X (vitamine K)</td></tr>\n<tr><td>Glycosylation</td><td>asparagine, sérine, thréonine</td><td>protéines sécrétées et membranaires</td></tr>\n<tr><td>Méthylation, acétylation</td><td>lysine (les deux), arginine (méthylation)</td><td>histones : contrôle de l'expression des gènes</td></tr>\n</table></div>\n<h3>Phosphorylation : un interrupteur</h3>\n<ul class=\"pts\">\n<li><b>Un phosphate</b> = <strong>deux charges négatives</strong> : la protéine change de forme et d'activité.</li>\n<li><b>Kinases</b> : posent les phosphates. <b>Phosphatases</b> : les retirent.</li>\n</ul>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 196\" role=\"img\" aria-label=\"Phosphorylation d'une sérine par une kinase et déphosphorylation par une phosphatase\"><g font-family=\"inherit\" fill=\"currentColor\"><defs><marker id=\"bio1-fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs><path d=\"M56 37.6L56 53.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M56 69.6L56 87.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"56\" y=\"34.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"56\" y=\"66.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"56\" y=\"100.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--m4)\">OH</text><text x=\"56\" y=\"128\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">sérine</text><text x=\"56\" y=\"141\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">(ou Thr, Tyr : –OH)</text><path d=\"M262 37.6L262 53.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M262 69.6L262 85.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M262 101.6L262 117.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M254.7 126L235.7 126\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M269.3 126L288.3 126\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M259.9 133.6L259.9 147.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M264.1 133.6L264.1 147.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"262\" y=\"34.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"262\" y=\"66.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"262\" y=\"98.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--m4)\">O</text><text x=\"262\" y=\"130.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--m2)\">P</text><text x=\"232.7\" y=\"130.7\" font-size=\"13\" text-anchor=\"end\" fill=\"var(--m4)\">⁻O</text><text x=\"291.3\" y=\"130.7\" font-size=\"13\" fill=\"var(--m4)\">O⁻</text><text x=\"262\" y=\"160.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--m4)\">O</text><rect x=\"212\" y=\"112\" width=\"100\" height=\"56\" rx=\"10\" fill=\"var(--m4)\" stroke=\"var(--m4)\" stroke-width=\"1\" fill-opacity=\".08\"/><text x=\"262\" y=\"190\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">2 charges −</text><path d=\"M100 52Q160 22 214 52\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.6\" marker-end=\"url(#bio1-fp)\"/><text x=\"158\" y=\"22\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">kinase</text><text x=\"158\" y=\"50\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">+ ATP → ADP</text><path d=\"M214 92Q160 122 100 92\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.6\" marker-end=\"url(#bio1-fp)\"/><text x=\"158\" y=\"128\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--or)\" font-weight=\"700\">phosphatase</text><text x=\"158\" y=\"141\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">libère le phosphate</text></g></svg><figcaption>Le phosphate se fixe sur le –OH de Ser, Thr ou Tyr et apporte deux charges négatives : la protéine change de forme et d'activité. Un interrupteur réversible.</figcaption></figure>\n<div class=\"cle\"><b>Une kinase, cible de médicament</b>Leucémie myéloïde chronique : une kinase anormale, <strong>BCR-ABL</strong>, phosphoryle en permanence des tyrosines et fait proliférer les cellules. L'<strong>imatinib</strong> la bloque : il a transformé le pronostic de cette leucémie.</div>\n<h3>Deux vitamines, deux maladies</h3>\n<div class=\"duo\"><div><h4>Vitamine C</h4><ul><li>nécessaire à l'enzyme qui hydroxyle la <strong>proline</strong> du collagène</li><li>sans hydroxyproline : collagène instable = <strong>scorbut</strong></li></ul></div><div><h4>Vitamine K</h4><ul><li>nécessaire à la <strong>γ-carboxylation</strong> du glutamate</li><li>facteurs II, VII, IX, X : fixent alors le calcium</li></ul></div></div>\n<ul class=\"pts\">\n<li><b>Scorbut</b> : gencives qui saignent, dents qui se déchaussent, hématomes, plaies qui cicatrisent mal. Maladie des marins privés de fruits frais ; on la revoit chez des personnes très dénutries.</li>\n<li><b>Antivitamines K</b> (warfarine) : empêchent la γ-carboxylation ; les facteurs de coagulation sont <strong>fabriqués</strong> mais ne fixent plus le calcium et restent <strong>inactifs</strong>. C'est le principe de ces anticoagulants.</li>\n</ul>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 182\" role=\"img\" aria-label=\"γ-carboxylation d'un glutamate des facteurs de coagulation, dépendante de la vitamine K, qui permet de fixer le calcium\"><g font-family=\"inherit\" fill=\"currentColor\"><defs><marker id=\"bio1-fc\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs><path d=\"M56 31.6L56 45.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M56 61.6L56 77.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M56 93.6L56 109.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"56\" y=\"28.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"56\" y=\"58.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"56\" y=\"90.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"56\" y=\"122.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\">COO⁻</text><text x=\"80\" y=\"90\" font-size=\"11\" fill=\"var(--accent)\" font-weight=\"700\">γ</text><text x=\"56\" y=\"150\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">glutamate</text><path d=\"M110 80L186 80\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fc)\"/><text x=\"148\" y=\"70\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">+ CO₂</text><text x=\"148\" y=\"98\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m5)\" font-weight=\"700\">vitamine K</text><path d=\"M124 112L172 112\" stroke=\"var(--m4)\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M124 106L172 118\" stroke=\"var(--m4)\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"148\" y=\"132\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\">bloqué par les</text><text x=\"148\" y=\"144\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">antivitamines K</text><path d=\"M256 31.6L256 45.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M256 61.6L256 77.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M248.2 93.3L229.5 111\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M263.8 93.3L282.5 111\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"256\" y=\"28.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--doux)\">Cα</text><text x=\"256\" y=\"58.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\">CH₂</text><text x=\"256\" y=\"90.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\">CH</text><text x=\"226.7\" y=\"122.7\" font-size=\"13\" text-anchor=\"end\" fill=\"currentColor\">⁻OOC</text><text x=\"285.3\" y=\"122.7\" font-size=\"13\" fill=\"currentColor\">COO⁻</text><circle cx=\"256\" cy=\"152\" r=\"11\" fill=\"var(--or)\" stroke=\"var(--or)\" stroke-width=\"1.2\" fill-opacity=\".3\"/><text x=\"256\" y=\"156\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Ca²⁺</text><path d=\"M232 126L248 143\" stroke=\"var(--or)\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-dasharray=\"2 2\"/><path d=\"M282 126L264 143\" stroke=\"var(--or)\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-dasharray=\"2 2\"/><text x=\"256\" y=\"178\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--or)\" font-weight=\"700\">deux COO⁻ : fixent le Ca²⁺</text></g></svg><figcaption>Dans le foie, des glutamates des facteurs II, VII, IX et X reçoivent un second carboxyle sur leur carbone γ. Sans vitamine K (ou sous warfarine), les facteurs sont fabriqués mais ne fixent pas le calcium : inactifs.</figcaption></figure>\n<h3>Les précurseurs de molécules actives</h3>\n<ul class=\"pts\">\n<li><b>Tryptophane</b> → <strong>sérotonine</strong> (neurotransmetteur) et <strong>mélatonine</strong> (rythme veille-sommeil).</li>\n<li><b>Tyrosine</b> → <strong>dopamine, noradrénaline, adrénaline</strong> (neurotransmetteurs, hormones) ; <strong>hormones thyroïdiennes</strong> ; <strong>mélanine</strong> (pigment).</li>\n<li><b>Histidine</b> → <strong>histamine</strong> : allergie, sécrétion acide de l'estomac.</li>\n<li><b>Glutamate</b> → <strong>GABA</strong> : principal neurotransmetteur inhibiteur du cerveau.</li>\n<li><b>Arginine</b> → <strong>monoxyde d'azote (NO)</strong> : dilatation des vaisseaux.</li>\n<li><b>Glycine</b> → <strong>hème</strong> de l'hémoglobine.</li>\n</ul>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 306\" role=\"img\" aria-label=\"Molécules actives produites à partir des acides aminés\"><g font-family=\"inherit\" fill=\"currentColor\"><defs><marker id=\"bio1-fr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--doux)\"/></marker></defs><rect x=\"6\" y=\"10\" width=\"72\" height=\"22\" rx=\"11\" fill=\"var(--m2)\" stroke=\"var(--m2)\" stroke-width=\"1.2\" fill-opacity=\".14\"/><text x=\"42\" y=\"25\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Tyrosine</text><path d=\"M78 22L108 22\" stroke=\"var(--doux)\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fr)\"/><rect x=\"110\" y=\"10\" width=\"60\" height=\"22\" rx=\"11\" fill=\"var(--m2)\" stroke=\"var(--m2)\" stroke-width=\"1.2\" fill-opacity=\".14\"/><text x=\"140\" y=\"25\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">L-DOPA</text><path d=\"M170 22L196 22\" stroke=\"var(--doux)\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fr)\"/><text x=\"183\" y=\"13\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\">−CO₂</text><rect x=\"198\" y=\"10\" width=\"72\" height=\"22\" rx=\"11\" fill=\"var(--m2)\" stroke=\"var(--m2)\" stroke-width=\"1.2\" fill-opacity=\".14\"/><text x=\"234\" y=\"25\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">dopamine</text><path d=\"M234 34L234 50\" stroke=\"var(--doux)\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fr)\"/><rect x=\"186\" y=\"50\" width=\"96\" height=\"22\" rx=\"11\" fill=\"var(--m2)\" stroke=\"var(--m2)\" stroke-width=\"1.2\" fill-opacity=\".14\"/><text x=\"234\" y=\"65\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">noradrénaline</text><path d=\"M234 74L234 90\" stroke=\"var(--doux)\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fr)\"/><rect x=\"194\" y=\"90\" width=\"80\" height=\"22\" rx=\"11\" fill=\"var(--m2)\" stroke=\"var(--m2)\" stroke-width=\"1.2\" fill-opacity=\".14\"/><text x=\"234\" y=\"105\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">adrénaline</text><path d=\"M42 34L42 50\" stroke=\"var(--doux)\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fr)\"/><rect x=\"2\" y=\"50\" width=\"144\" height=\"22\" rx=\"11\" fill=\"var(--m2)\" stroke=\"var(--m2)\" stroke-width=\"1.2\" fill-opacity=\".14\"/><text x=\"74\" y=\"65\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">hormones thyroïdiennes</text><path d=\"M140 34L140 90\" stroke=\"var(--doux)\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fr)\"/><rect x=\"107\" y=\"90\" width=\"66\" height=\"22\" rx=\"11\" fill=\"var(--m2)\" stroke=\"var(--m2)\" stroke-width=\"1.2\" fill-opacity=\".14\"/><text x=\"140\" y=\"105\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">mélanine</text><text x=\"42\" y=\"136\" font-size=\"11\" fill=\"var(--doux)\">catécholamines : dopamine, noradrénaline, adrénaline</text><rect x=\"5\" y=\"152\" width=\"86\" height=\"22\" rx=\"11\" fill=\"var(--m3)\" stroke=\"var(--m3)\" stroke-width=\"1.2\" fill-opacity=\".14\"/><text x=\"48\" y=\"167\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Tryptophane</text><path d=\"M92 164L124 164\" stroke=\"var(--doux)\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fr)\"/><text x=\"130\" y=\"164\" font-size=\"11\" fill=\"var(--m3)\" font-weight=\"700\">sérotonine, mélatonine</text><text x=\"130\" y=\"176\" font-size=\"11\" fill=\"var(--doux)\">neurotransmetteur ; sommeil</text><rect x=\"5\" y=\"181\" width=\"86\" height=\"22\" rx=\"11\" fill=\"var(--accent)\" stroke=\"var(--accent)\" stroke-width=\"1.2\" fill-opacity=\".14\"/><text x=\"48\" y=\"196\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Histidine</text><path d=\"M92 193L124 193\" stroke=\"var(--doux)\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fr)\"/><text x=\"108\" y=\"188\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\">−CO₂</text><text x=\"130\" y=\"193\" font-size=\"11\" fill=\"var(--accent)\" font-weight=\"700\">histamine</text><text x=\"130\" y=\"205\" font-size=\"11\" fill=\"var(--doux)\">allergie, acidité gastrique</text><rect x=\"5\" y=\"210\" width=\"86\" height=\"22\" rx=\"11\" fill=\"var(--m4)\" stroke=\"var(--m4)\" stroke-width=\"1.2\" fill-opacity=\".14\"/><text x=\"48\" y=\"225\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Glutamate</text><path d=\"M92 222L124 222\" stroke=\"var(--doux)\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fr)\"/><text x=\"108\" y=\"217\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\">−CO₂</text><text x=\"130\" y=\"222\" font-size=\"11\" fill=\"var(--m4)\" font-weight=\"700\">GABA</text><text x=\"130\" y=\"234\" font-size=\"11\" fill=\"var(--doux)\">principal inhibiteur du cerveau</text><rect x=\"5\" y=\"239\" width=\"86\" height=\"22\" rx=\"11\" fill=\"var(--accent)\" stroke=\"var(--accent)\" stroke-width=\"1.2\" fill-opacity=\".14\"/><text x=\"48\" y=\"254\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Arginine</text><path d=\"M92 251L124 251\" stroke=\"var(--doux)\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fr)\"/><text x=\"130\" y=\"251\" font-size=\"11\" fill=\"var(--accent)\" font-weight=\"700\">monoxyde d'azote (NO)</text><text x=\"130\" y=\"263\" font-size=\"11\" fill=\"var(--doux)\">dilatation des vaisseaux</text><rect x=\"5\" y=\"268\" width=\"86\" height=\"22\" rx=\"11\" fill=\"var(--doux)\" stroke=\"var(--doux)\" stroke-width=\"1.2\" fill-opacity=\".14\"/><text x=\"48\" y=\"283\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">Glycine</text><path d=\"M92 280L124 280\" stroke=\"var(--doux)\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fr)\"/><text x=\"130\" y=\"280\" font-size=\"11\" fill=\"var(--doux)\" font-weight=\"700\">hème</text><text x=\"130\" y=\"292\" font-size=\"11\" fill=\"var(--doux)\">de l'hémoglobine</text></g></svg><figcaption>Une flèche « −CO₂ » marque une décarboxylation : l'acide aminé perd son COOH sous forme de CO₂ et devient une amine (histidine → histamine, glutamate → GABA).</figcaption></figure>\n<div class=\"def\"><b>Décarboxylation</b>Perte du COOH sous forme de CO<sub>2</sub> : l'acide aminé devient une amine (histidine → histamine, glutamate → GABA). Beaucoup de ces conversions passent par elle.</div>\n<h3>La L-DOPA dans la maladie de Parkinson</h3>\n<ol class=\"etapes\">\n<li><b>La maladie</b> détruit les neurones qui libèrent la <strong>dopamine</strong>.</li>\n<li><b>Donner de la dopamine</b> ne sert à rien : elle ne passe pas du sang au cerveau.</li>\n<li><b>On donne la L-DOPA</b>, acide aminé dérivé de la tyrosine : elle entre grâce à un <strong>transporteur des acides aminés</strong>, puis est <strong>décarboxylée</strong> en dopamine dans le cerveau.</li>\n<li><b>On l'associe</b> à un inhibiteur de la décarboxylase qui ne pénètre pas dans le cerveau (<strong>carbidopa</strong>, <strong>bensérazide</strong>) : elle n'est pas convertie trop tôt.</li>\n</ol>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 196\" role=\"img\" aria-label=\"La L-DOPA franchit la barrière entre le sang et le cerveau ; la dopamine ne passe pas\"><g font-family=\"inherit\" fill=\"currentColor\"><defs><marker id=\"bio1-fl\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs><rect x=\"4\" y=\"26\" width=\"150\" height=\"164\" rx=\"10\" fill=\"var(--m4)\" stroke=\"none\" stroke-width=\"0\" fill-opacity=\".07\"/><rect x=\"186\" y=\"26\" width=\"150\" height=\"164\" rx=\"10\" fill=\"var(--m3)\" stroke=\"none\" stroke-width=\"0\" fill-opacity=\".07\"/><text x=\"79\" y=\"18\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">sang</text><text x=\"261\" y=\"18\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"var(--m3)\" font-weight=\"700\">cerveau</text><rect x=\"160\" y=\"22\" width=\"20\" height=\"172\" rx=\"4\" fill=\"var(--doux)\" stroke=\"var(--doux)\" stroke-width=\"1\" fill-opacity=\".25\"/><text x=\"170\" y=\"160\" font-size=\"10\" text-anchor=\"middle\" fill=\"var(--doux)\" transform=\"rotate(-90 170 160)\">barrière</text><text x=\"60\" y=\"52\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">dopamine</text><path d=\"M104 48L150 48\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M146 40L156 56\" stroke=\"var(--m4)\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M156 40L146 56\" stroke=\"var(--m4)\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"60\" y=\"66\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\">ne passe pas</text><text x=\"50\" y=\"104\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m2)\" font-weight=\"700\">L-DOPA</text><path d=\"M82 100L218 100\" stroke=\"var(--m2)\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fl)\"/><circle cx=\"170\" cy=\"100\" r=\"8\" fill=\"var(--m2)\" stroke=\"var(--m2)\" stroke-width=\"1.2\" fill-opacity=\".3\"/><text x=\"170\" y=\"84\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m2)\" font-weight=\"700\">transporteur</text><text x=\"258\" y=\"104\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m2)\" font-weight=\"700\">L-DOPA</text><path d=\"M258 112L258 138\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fl)\"/><text x=\"264\" y=\"128\" font-size=\"11\" fill=\"var(--doux)\">décarboxylase</text><text x=\"258\" y=\"154\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m5)\" font-weight=\"700\">dopamine</text><text x=\"258\" y=\"168\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">dans le cerveau</text><text x=\"70\" y=\"146\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">carbidopa</text><text x=\"70\" y=\"160\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">bloque la décarboxylase</text><text x=\"70\" y=\"173\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">du sang, reste dehors</text><path d=\"M110 140L150 118\" stroke=\"var(--accent)\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-dasharray=\"3 3\"/></g></svg><figcaption>Maladie de Parkinson : on donne la L-DOPA, qui entre par un transporteur des acides aminés puis devient dopamine dans le cerveau. La carbidopa (ou le bensérazide), qui n'entre pas, évite sa conversion trop tôt.</figcaption></figure>",
+   "retenir": [
+    "Modifications post-traductionnelles : hydroxylation (Pro, Lys ; vitamine C), phosphorylation (Ser, Thr, Tyr), γ-carboxylation (Glu ; vitamine K), glycosylation (Asn, Ser, Thr), méthylation et acétylation (histones).",
+    "Les kinases posent les phosphates, les phosphatases les retirent ; l'imatinib bloque la kinase BCR-ABL de la leucémie myéloïde chronique.",
+    "Sans vitamine C, pas d'hydroxyproline : collagène instable, scorbut ; les antivitamines K empêchent la γ-carboxylation des facteurs II, VII, IX, X.",
+    "Trp → sérotonine, mélatonine ; Tyr → dopamine, noradrénaline, adrénaline, hormones thyroïdiennes, mélanine ; His → histamine ; Glu → GABA ; Arg → NO ; Gly → hème.",
+    "Parkinson : on donne la L-DOPA, qui entre dans le cerveau, avec un inhibiteur de la décarboxylase qui, lui, n'y entre pas."
+   ],
+   "cartes": [
+    {
+     "q": "Quels résidus peuvent être phosphorylés ?",
+     "r": "La sérine, la thréonine et la tyrosine, sur leur –OH."
+    },
+    {
+     "q": "Quelle vitamine faut-il pour hydroxyler la proline du collagène ?",
+     "r": "La vitamine C."
+    },
+    {
+     "q": "Quels sont les signes du scorbut ?",
+     "r": "Gencives qui saignent, dents qui se déchaussent, hématomes, plaies qui cicatrisent mal."
+    },
+    {
+     "q": "Quel résidu des facteurs de coagulation II, VII, IX et X est γ-carboxylé ?",
+     "r": "Le glutamate (réaction qui exige la vitamine K)."
+    },
+    {
+     "q": "Comment agissent les antivitamines K (warfarine) ?",
+     "r": "Elles empêchent la γ-carboxylation : les facteurs de coagulation, fabriqués mais incapables de fixer le calcium, restent inactifs."
+    },
+    {
+     "q": "Que fait l'imatinib ?",
+     "r": "Il bloque BCR-ABL, la kinase anormale de la leucémie myéloïde chronique, qui phosphoryle en permanence des tyrosines."
+    },
+    {
+     "q": "De quel acide aminé dérivent la sérotonine et la mélatonine ?",
+     "r": "Du tryptophane."
+    },
+    {
+     "q": "Quelles molécules dérivent de la tyrosine ?",
+     "r": "Dopamine, noradrénaline, adrénaline ; hormones thyroïdiennes ; mélanine."
+    },
+    {
+     "q": "De quel acide aminé dérive le GABA, et quel est son rôle ?",
+     "r": "Du glutamate ; c'est le principal neurotransmetteur inhibiteur du cerveau."
+    },
+    {
+     "q": "Qu'est-ce qu'une décarboxylation ?",
+     "r": "La perte du COOH sous forme de CO₂, qui transforme l'acide aminé en amine (histidine → histamine)."
+    },
+    {
+     "q": "Pourquoi traite-t-on la maladie de Parkinson par la L-DOPA plutôt que par la dopamine ?",
+     "r": "La dopamine ne passe pas du sang au cerveau ; la L-DOPA y entre par un transporteur des acides aminés, puis y est décarboxylée en dopamine."
+    },
+    {
+     "q": "Pourquoi associe-t-on la carbidopa ou le bensérazide à la L-DOPA ?",
+     "r": "Ces inhibiteurs de la décarboxylase ne pénètrent pas dans le cerveau : la L-DOPA n'est pas convertie trop tôt, hors du cerveau."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos des modifications post-traductionnelles :",
+     "p": [
+      [
+       "La phosphorylation se fait sur la fonction –OH de la sérine, de la thréonine ou de la tyrosine.",
+       1,
+       ""
+      ],
+      [
+       "L'hydroxylation de la proline du collagène nécessite de la vitamine K.",
+       0,
+       "De la vitamine C ; la vitamine K sert à la γ-carboxylation du glutamate."
+      ],
+      [
+       "Les kinases retirent les groupements phosphate.",
+       0,
+       "Elles les posent ; les phosphatases les retirent."
+      ],
+      [
+       "La méthylation et l'acétylation des histones participent au contrôle de l'expression des gènes.",
+       1,
+       ""
+      ],
+      [
+       "L'ajout d'un phosphate apporte une charge positive.",
+       0,
+       "Il apporte deux charges négatives, qui changent la forme et l'activité de la protéine."
+      ]
+     ]
+    },
+    {
+     "q": "À propos des conséquences médicales de ces modifications :",
+     "p": [
+      [
+       "Le scorbut est dû à un collagène instable, faute d'hydroxyproline.",
+       1,
+       ""
+      ],
+      [
+       "Sous antivitamine K, les facteurs de coagulation ne sont plus fabriqués du tout.",
+       0,
+       "Ils sont fabriqués, mais non γ-carboxylés : ils ne fixent plus le calcium et restent inactifs."
+      ],
+      [
+       "Dans la leucémie myéloïde chronique, la kinase BCR-ABL phosphoryle en permanence des tyrosines.",
+       1,
+       ""
+      ],
+      [
+       "L'imatinib active la kinase BCR-ABL.",
+       0,
+       "Il la bloque, ce qui a transformé le pronostic de cette leucémie."
+      ],
+      [
+       "Les facteurs de coagulation γ-carboxylés sont les facteurs II, VII, IX et X.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos des acides aminés précurseurs :",
+     "p": [
+      [
+       "La mélatonine dérive du tryptophane.",
+       1,
+       ""
+      ],
+      [
+       "Les hormones thyroïdiennes dérivent de la tyrosine.",
+       1,
+       ""
+      ],
+      [
+       "Le GABA dérive de l'histidine.",
+       0,
+       "Il dérive du glutamate ; l'histidine donne l'histamine."
+      ],
+      [
+       "Le monoxyde d'azote (NO) dérive de l'arginine.",
+       1,
+       ""
+      ],
+      [
+       "L'hème est fabriqué à partir de la glycine.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos du traitement de la maladie de Parkinson :",
+     "p": [
+      [
+       "La maladie détruit les neurones qui libèrent la dopamine.",
+       1,
+       ""
+      ],
+      [
+       "La L-DOPA est un acide aminé dérivé de la tyrosine.",
+       1,
+       ""
+      ],
+      [
+       "La L-DOPA est transformée en dopamine par une décarboxylation.",
+       1,
+       ""
+      ],
+      [
+       "La carbidopa empêche la conversion de la L-DOPA en dopamine à l'intérieur du cerveau.",
+       0,
+       "Elle ne pénètre pas dans le cerveau : elle empêche la conversion trop précoce, hors du cerveau."
+      ],
+      [
+       "La dopamine injectée dans le sang passe facilement dans le cerveau.",
+       0,
+       "Elle ne passe pas du sang au cerveau, d'où l'emploi de son précurseur."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Le devenir des acides aminés",
+   "html": "<p class=\"accroche\">L'organisme ne stocke pas les acides aminés : l'excédent est dégradé, surtout dans le foie, en deux parties.</p>\n<div class=\"cles\"><span>transamination</span><span>aminotransférase</span><span>vitamine B6</span><span>urée</span><span>glucoformateur</span><span>cétoformateur</span><span>ALAT / ASAT</span><span>phénylcétonurie</span></div>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 262\" role=\"img\" aria-label=\"Devenir d'un acide aminé dégradé dans le foie : l'azote donne l'urée, le squelette carboné du glucose ou des corps cétoniques\"><g font-family=\"inherit\" fill=\"currentColor\"><defs><marker id=\"bio1-fo\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--doux)\"/></marker></defs><rect x=\"110\" y=\"8\" width=\"120\" height=\"30\" rx=\"15\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"170\" y=\"27\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">acide aminé en excès</text><path d=\"M140 40L76 66\" stroke=\"var(--doux)\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fo)\"/><path d=\"M200 40L262 66\" stroke=\"var(--doux)\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fo)\"/><text x=\"76\" y=\"82\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">groupement amine</text><text x=\"262\" y=\"82\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m2)\" font-weight=\"700\">squelette carboné</text><path d=\"M76 88L76 100\" stroke=\"var(--doux)\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fo)\"/><text x=\"76\" y=\"116\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">transamination</text><text x=\"76\" y=\"129\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">→ glutamate</text><path d=\"M76 134L76 150\" stroke=\"var(--doux)\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fo)\"/><text x=\"76\" y=\"166\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">NH₄⁺ (ammoniac)</text><text x=\"76\" y=\"179\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">toxique pour le cerveau</text><path d=\"M76 184L76 200\" stroke=\"var(--doux)\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fo)\"/><text x=\"76\" y=\"216\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">urée (foie)</text><text x=\"76\" y=\"229\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">→ urines</text><path d=\"M240 90L210 116\" stroke=\"var(--doux)\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fo)\"/><path d=\"M284 90L310 116\" stroke=\"var(--doux)\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fo)\"/><text x=\"204\" y=\"132\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m5)\" font-weight=\"700\">glucose</text><text x=\"204\" y=\"145\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">glucoformateurs</text><text x=\"204\" y=\"158\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">(ex. alanine)</text><text x=\"300\" y=\"132\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m3)\" font-weight=\"700\">corps</text><text x=\"300\" y=\"145\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m3)\" font-weight=\"700\">cétoniques</text><text x=\"300\" y=\"158\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">cétoformateurs</text><text x=\"262\" y=\"196\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">exclusivement cétoformateurs :</text><text x=\"262\" y=\"210\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m3)\" font-weight=\"700\">leucine, lysine</text><text x=\"170\" y=\"254\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">pas de stockage des acides aminés</text></g></svg><figcaption>Ce qui ne sert pas à fabriquer protéines ou dérivés est dégradé, surtout dans le foie, en deux parties.</figcaption></figure>\n<h3>Le groupement amine</h3>\n<ol class=\"etapes\">\n<li><b>Transamination</b> : l'amine est transférée sur l'<strong>α-cétoglutarate</strong>, qui devient du <strong>glutamate</strong>. Enzymes : <strong>aminotransférases</strong> (transaminases), dont la coenzyme dérive de la <strong>vitamine B6</strong>.</li>\n<li><b>Ammoniac</b> : le glutamate libère l'azote en NH<sub>4</sub><sup>+</sup>, <strong>toxique pour le cerveau</strong>.</li>\n<li><b>Urée</b> : le <strong>foie</strong> transforme l'ammoniac en urée, éliminée dans les <strong>urines</strong>.</li>\n</ol>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 196\" role=\"img\" aria-label=\"Transamination : le groupement amine passe d'un acide aminé à l'alpha-cétoglutarate, qui devient du glutamate\"><g font-family=\"inherit\" fill=\"currentColor\"><defs><marker id=\"bio1-ft\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs><path d=\"M58.9 50L39.5 50\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M66 57.3L66 70\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M66 42L66 27.3\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M73.1 50L94.5 50\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"66\" y=\"54.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">C</text><text x=\"66\" y=\"24.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">R</text><text x=\"97.5\" y=\"54.5\" font-size=\"12.5\" fill=\"currentColor\">COO⁻</text><text x=\"36.5\" y=\"54.5\" font-size=\"12.5\" text-anchor=\"end\" fill=\"var(--accent)\">⁺H₃N</text><text x=\"66\" y=\"82.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">H</text><text x=\"74\" y=\"102\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">acide aminé</text><path d=\"M235.8 52.9L219.8 63.6\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M238.2 56.4L222.2 67.1\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M244 42L244 27.3\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M251.1 50L272.5 50\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"244\" y=\"54.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">C</text><text x=\"244\" y=\"24.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"currentColor\">R</text><text x=\"275.5\" y=\"54.5\" font-size=\"12.5\" fill=\"currentColor\">COO⁻</text><text x=\"214\" y=\"74.5\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--m4)\">O</text><text x=\"252\" y=\"102\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\">α-cétoacide</text><text x=\"252\" y=\"114\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">(son squelette)</text><path d=\"M140 54L198 54\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-ft)\"/><text x=\"169\" y=\"28\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">aminotransférase</text><text x=\"169\" y=\"44\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">coenzyme : vit. B6</text><path d=\"M10 128L330 128\" stroke=\"var(--doux)\" stroke-width=\"0.6\" fill=\"none\" stroke-linecap=\"round\" stroke-dasharray=\"2 4\"/><text x=\"60\" y=\"150\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m2)\" font-weight=\"700\">α-cétoglutarate</text><text x=\"60\" y=\"164\" font-size=\"11\" text-anchor=\"middle\">⁻OOC–(CH₂)₂–CO–COO⁻</text><path d=\"M122 154L176 154\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-ft)\"/><text x=\"149\" y=\"146\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">+ amine</text><text x=\"258\" y=\"150\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">glutamate</text><text x=\"258\" y=\"164\" font-size=\"11\" text-anchor=\"middle\">⁻OOC–(CH₂)₂–CH(NH₃⁺)–COO⁻</text><text x=\"258\" y=\"182\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">libère ensuite NH₄⁺</text></g></svg><figcaption>La même enzyme fait les deux transferts : l'acide aminé perd son amine (en haut), l'α-cétoglutarate la gagne (en bas). ALAT et ASAT sont des aminotransférases.</figcaption></figure>\n<h3>Le squelette carboné</h3>\n<ul class=\"pts\">\n<li><b>Glucoformateurs</b> : le squelette donne du <strong>glucose</strong> (exemple : l'alanine).</li>\n<li><b>Cétoformateurs</b> : il donne des <strong>corps cétoniques</strong> ; la <strong>leucine</strong> et la <strong>lysine</strong> sont les seuls à l'être exclusivement.</li>\n</ul>\n<div class=\"lienT\"><b>En clinique</b>Les transaminases <strong>ALAT</strong> et <strong>ASAT</strong>, abondantes dans les hépatocytes, passent dans le sang quand ces cellules meurent : leur dosage est le marqueur classique d'une <strong>hépatite</strong>.</div>\n<h3>La phénylcétonurie</h3>\n<ul class=\"pts\">\n<li><b>Transmission</b> : <strong>autosomique récessive</strong> ; environ une naissance sur 10 000 à 20 000 selon les pays.</li>\n<li><b>Cause</b> : l'enzyme qui transforme la <strong>phénylalanine en tyrosine</strong> est déficiente.</li>\n<li><b>Danger</b> : la phénylalanine s'accumule et, sans traitement, abîme le <strong>cerveau en développement</strong>.</li>\n<li><b>Dépistage</b> : en France, chez tous les nouveau-nés <strong>depuis 1972</strong>, sur une goutte de sang prélevée <strong>au talon</strong> vers le <strong>3<sup>e</sup> jour</strong>.</li>\n<li><b>Traitement</b> : régime <strong>pauvre en phénylalanine</strong>, commencé dans les premières semaines : développement normal. La <strong>tyrosine devient indispensable</strong>.</li>\n<li><b>Aspartame</b> : d'où la mention « contient une source de phénylalanine » sur les produits qui en contiennent.</li>\n</ul>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 160\" role=\"img\" aria-label=\"Phénylcétonurie : l'enzyme qui transforme la phénylalanine en tyrosine est déficiente\"><g font-family=\"inherit\" fill=\"currentColor\"><defs><marker id=\"bio1-fk\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs><rect x=\"14\" y=\"26\" width=\"110\" height=\"36\" rx=\"18\" fill=\"var(--m4)\" stroke=\"var(--m4)\" stroke-width=\"1.4\" fill-opacity=\".14\"/><text x=\"69\" y=\"49\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">phénylalanine</text><rect x=\"216\" y=\"26\" width=\"110\" height=\"36\" rx=\"18\" fill=\"var(--m2)\" stroke=\"var(--m2)\" stroke-width=\"1.4\" fill-opacity=\".14\"/><text x=\"271\" y=\"49\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"var(--m2)\" font-weight=\"700\">tyrosine</text><path d=\"M128 44L210 44\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fk)\"/><path d=\"M160 32L178 56\" stroke=\"var(--m4)\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M178 32L160 56\" stroke=\"var(--m4)\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"169\" y=\"20\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">enzyme déficiente</text><text x=\"169\" y=\"76\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">(phénylalanine hydroxylase)</text><path d=\"M69 66L69 92\" stroke=\"var(--m4)\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fk)\"/><text x=\"69\" y=\"108\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">s'accumule</text><text x=\"69\" y=\"122\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">abîme le cerveau</text><text x=\"69\" y=\"135\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">en développement</text><path d=\"M271 66L271 92\" stroke=\"var(--m2)\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" marker-end=\"url(#bio1-fk)\"/><text x=\"271\" y=\"108\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m2)\" font-weight=\"700\">manque</text><text x=\"271\" y=\"122\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">devient indispensable</text><text x=\"271\" y=\"135\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--doux)\">(apport alimentaire)</text><text x=\"170\" y=\"156\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--m5)\" font-weight=\"700\">traitement : régime pauvre en phénylalanine</text></g></svg><figcaption>Maladie autosomique récessive. Dépistée chez tous les nouveau-nés en France depuis 1972 (goutte de sang au talon, vers le 3ᵉ jour).</figcaption></figure>\n<h3>Bilan du chapitre</h3>\n<ul class=\"pts\">\n<li><b>20 acides aminés standard</b> : série L, tous chiraux sauf la glycine, classés par leur chaîne latérale ; 9 indispensables.</li>\n<li><b>Charge</b> : zwitterions à pH 7,4 ; la charge dépend du pH (Henderson-Hasselbalch, titrage) et fixe la migration par rapport au pHi.</li>\n<li><b>Devenir</b> : résidus modifiables ; précurseurs de molécules actives ; dégradés en urée et en squelettes carbonés.</li>\n</ul>\n<details><summary>Hors programme : révéler et séparer les acides aminés</summary>\n<div class=\"hp\"><b>Hors programme</b>La <strong>ninhydrine</strong> réagit à chaud avec l'amine α libre : violet pour tous les acides aminés, jaune pour la proline (amine secondaire). Elle les révèle après une chromatographie. À l'hôpital, la chromatographie des acides aminés du plasma diagnostique et suit les maladies héréditaires de leur métabolisme.</div>\n</details>\n<details><summary>Hors programme : les 21<sup>e</sup> et 22<sup>e</sup> acides aminés</summary>\n<div class=\"hp\"><b>Hors programme</b>La <strong>sélénocystéine</strong> (le soufre de la cystéine remplacé par du sélénium) entre dans quelques protéines humaines grâce à un codon UGA détourné. La <strong>pyrrolysine</strong> n'existe que chez certains microorganismes.</div>\n</details>\n<p class=\"src\">Fiche originale rédigée pour ce site, niveau début de première année, vérifiée sur les ouvrages de référence (Lehninger, <em>Principes de biochimie</em> ; valeurs de pK<sub>a</sub> arrondies). Elle ne remplace pas le cours de la faculté.</p>",
+   "retenir": [
+    "L'organisme ne stocke pas les acides aminés : l'excédent est dégradé, surtout dans le foie.",
+    "Transamination : l'amine passe sur l'α-cétoglutarate, qui devient du glutamate (aminotransférases, coenzyme dérivé de la vitamine B6).",
+    "L'azote donne de l'ammoniac (NH₄⁺), toxique pour le cerveau, que le foie transforme en urée ; le squelette carboné donne du glucose ou des corps cétoniques (leucine et lysine : exclusivement cétoformatrices).",
+    "ALAT et ASAT, abondantes dans les hépatocytes, montent dans le sang quand ces cellules meurent : marqueur classique d'une hépatite.",
+    "Phénylcétonurie : déficit de l'enzyme phénylalanine → tyrosine ; dépistage néonatal en France depuis 1972 ; régime pauvre en phénylalanine, la tyrosine devenant indispensable."
+   ],
+   "cartes": [
+    {
+     "q": "L'organisme stocke-t-il les acides aminés en excès ?",
+     "r": "Non : ceux qui ne servent pas à fabriquer protéines ou dérivés sont dégradés, surtout dans le foie."
+    },
+    {
+     "q": "Qu'est-ce que la transamination ?",
+     "r": "Le transfert du groupement amine d'un acide aminé sur l'α-cétoglutarate, qui devient du glutamate."
+    },
+    {
+     "q": "De quelle vitamine dérive le coenzyme des aminotransférases ?",
+     "r": "De la vitamine B6."
+    },
+    {
+     "q": "Que devient l'azote des acides aminés dégradés ?",
+     "r": "Le glutamate le libère en ammoniac (NH₄⁺), toxique pour le cerveau, que le foie transforme en urée, éliminée dans les urines."
+    },
+    {
+     "q": "Acide aminé glucoformateur ou cétoformateur : quelle différence ?",
+     "r": "Le squelette carboné du premier donne du glucose (alanine) ; celui du second, des corps cétoniques."
+    },
+    {
+     "q": "Quels acides aminés sont exclusivement cétoformateurs ?",
+     "r": "La leucine et la lysine."
+    },
+    {
+     "q": "Pourquoi l'ALAT et l'ASAT montent-elles dans le sang au cours d'une hépatite ?",
+     "r": "Abondantes dans les hépatocytes, elles passent dans le sang quand ces cellules meurent."
+    },
+    {
+     "q": "Quelle enzyme est déficiente dans la phénylcétonurie ?",
+     "r": "Celle qui transforme la phénylalanine en tyrosine."
+    },
+    {
+     "q": "Quel est le mode de transmission de la phénylcétonurie ?",
+     "r": "Autosomique récessif (environ une naissance sur 10 000 à 20 000 selon les pays)."
+    },
+    {
+     "q": "Comment dépiste-t-on la phénylcétonurie en France ?",
+     "r": "Chez tous les nouveau-nés depuis 1972, par une goutte de sang prélevée au talon vers le 3e jour."
+    },
+    {
+     "q": "Quel est le traitement de la phénylcétonurie ?",
+     "r": "Un régime pauvre en phénylalanine, commencé dans les premières semaines ; la tyrosine devient alors indispensable."
+    },
+    {
+     "q": "Pourquoi les produits à l'aspartame portent-ils la mention « contient une source de phénylalanine » ?",
+     "r": "Pour les patients atteints de phénylcétonurie, qui doivent limiter la phénylalanine."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "À propos de la dégradation des acides aminés :",
+     "p": [
+      [
+       "La transamination transfère le groupement amine sur l'α-cétoglutarate.",
+       1,
+       ""
+      ],
+      [
+       "L'ammoniac est transformé en urée par le rein.",
+       0,
+       "Par le foie ; l'urée est ensuite éliminée dans les urines."
+      ],
+      [
+       "L'alanine est un acide aminé glucoformateur.",
+       1,
+       ""
+      ],
+      [
+       "Les aminotransférases ont un coenzyme dérivé de la vitamine B12.",
+       0,
+       "De la vitamine B6."
+      ],
+      [
+       "L'organisme stocke les acides aminés en excès sous forme de protéines de réserve.",
+       0,
+       "Il ne les stocke pas : l'excédent est dégradé."
+      ]
+     ]
+    },
+    {
+     "q": "À propos de la phénylcétonurie :",
+     "p": [
+      [
+       "C'est une maladie autosomique récessive.",
+       1,
+       ""
+      ],
+      [
+       "La phénylalanine s'accumule et, sans traitement, abîme le cerveau en développement.",
+       1,
+       ""
+      ],
+      [
+       "En France, le dépistage néonatal se fait sur une goutte de sang prélevée au talon.",
+       1,
+       ""
+      ],
+      [
+       "Le traitement repose sur un régime riche en phénylalanine.",
+       0,
+       "Sur un régime pauvre en phénylalanine."
+      ],
+      [
+       "Chez le patient traité, la tyrosine devient indispensable.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos des transaminases et des squelettes carbonés :",
+     "p": [
+      [
+       "L'ALAT et l'ASAT sont abondantes dans les hépatocytes.",
+       1,
+       ""
+      ],
+      [
+       "Leur hausse dans le sang traduit la mort de cellules du foie.",
+       1,
+       ""
+      ],
+      [
+       "Leur dosage est le marqueur classique d'une hépatite.",
+       1,
+       ""
+      ],
+      [
+       "Ce sont des enzymes de stockage du glycogène.",
+       0,
+       "Ce sont des aminotransférases, qui catalysent la transamination."
+      ],
+      [
+       "La leucine et la lysine sont exclusivement glucoformatrices.",
+       0,
+       "Elles sont exclusivement cétoformatrices."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "examen": [
+  {
+   "q": "À propos de la structure et de la chiralité des acides aminés :",
+   "p": [
+    [
+     "Tous les acides aminés standard possèdent un carbone asymétrique.",
+     0,
+     "Sauf la glycine (deux H sur le carbone α)."
+    ],
+    [
+     "Les acides aminés des protéines humaines sont de la série L.",
+     1,
+     ""
+    ],
+    [
+     "L'isoleucine et la thréonine possèdent deux carbones asymétriques.",
+     1,
+     ""
+    ],
+    [
+     "La L-alanine est lévogyre, comme tous les acides aminés de la série L.",
+     0,
+     "L désigne une configuration, pas le pouvoir rotatoire : la L-alanine est dextrogyre."
+    ],
+    [
+     "Tous les acides aminés L sont de configuration S.",
+     0,
+     "La L-cystéine est R."
+    ]
+   ]
+  },
+  {
+   "q": "À propos de la classification des acides aminés :",
+   "p": [
+    [
+     "Le tryptophane est un acide aminé aromatique.",
+     1,
+     ""
+    ],
+    [
+     "L'aspartate et le glutamate portent une chaîne chargée positivement à pH 7.",
+     0,
+     "Négativement : leur chaîne porte une deuxième fonction acide carboxylique."
+    ],
+    [
+     "La lysine est un acide aminé acide.",
+     0,
+     "Basique : sa chaîne porte une amine."
+    ],
+    [
+     "Le code à une lettre de la lysine est L.",
+     0,
+     "K. L est la leucine."
+    ],
+    [
+     "Dans la drépanocytose, un glutamate de la chaîne β de l'hémoglobine est remplacé par une valine, apolaire.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos des acides aminés indispensables :",
+   "p": [
+    [
+     "La leucine est un acide aminé essentiel.",
+     1,
+     ""
+    ],
+    [
+     "L'alanine est un acide aminé essentiel.",
+     0,
+     "Elle ne fait pas partie des neuf indispensables (Leu, Thr, Lys, Trp, Phe, Val, Met, Ile, His)."
+    ],
+    [
+     "Chez un patient atteint de phénylcétonurie, la tyrosine devient indispensable.",
+     1,
+     ""
+    ],
+    [
+     "Les céréales sont pauvres en méthionine et les légumineuses en lysine.",
+     0,
+     "C'est l'inverse : la lysine est limitante dans les céréales, la méthionine dans les légumineuses."
+    ],
+    [
+     "Le glutamate est un acide aminé essentiel.",
+     0,
+     "Il ne fait pas partie des neuf acides aminés indispensables."
+    ]
+   ]
+  },
+  {
+   "q": "La glycine a deux pKa : 2,3 et 9,6. À propos de la glycine :",
+   "p": [
+    [
+     "Son pHi vaut environ 6,0.",
+     1,
+     "(2,3 + 9,6) / 2 ≈ 5,95."
+    ],
+    [
+     "Sur sa courbe de titrage par la soude, le pH vaut pKa₁ après l'ajout de 0,5 équivalent de base.",
+     1,
+     ""
+    ],
+    [
+     "À pH 7, elle est majoritairement sous forme de zwitterion.",
+     1,
+     ""
+    ],
+    [
+     "À pH 11, elle migre vers la cathode en électrophorèse.",
+     0,
+     "À pH > pHi elle est chargée − : elle migre vers l'anode."
+    ],
+    [
+     "À son pHi, elle migre vers l'anode.",
+     0,
+     "À son pHi, la charge nette est nulle : pas de migration."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des chaînes ionisables et du pouvoir tampon :",
+   "p": [
+    [
+     "Le pHi de l'aspartate est la moyenne de ses deux pKa les plus élevés.",
+     0,
+     "Les deux plus bas, pour un acide aminé acide."
+    ],
+    [
+     "À pH = pKa + 1, la forme basique est environ dix fois plus abondante que la forme acide.",
+     1,
+     "Henderson-Hasselbalch : log ([base]/[acide]) = 1."
+    ],
+    [
+     "La chaîne de l'histidine a un pKa voisin de 6.",
+     1,
+     ""
+    ],
+    [
+     "Le pouvoir tampon d'un acide aminé est maximal à son pHi.",
+     0,
+     "Il est minimal au pHi, où le pH saute, et maximal à chaque pKa."
+    ],
+    [
+     "À pH physiologique, la chaîne de l'arginine est neutre.",
+     0,
+     "pKa ≈ 12,5 : elle est chargée +."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des propriétés, des modifications et des dérivés des acides aminés :",
+   "p": [
+    [
+     "Les protéines absorbent à 280 nm surtout grâce au tryptophane et à la tyrosine.",
+     1,
+     ""
+    ],
+    [
+     "L'hydroxylation de la proline du collagène nécessite de la vitamine C.",
+     1,
+     ""
+    ],
+    [
+     "La sérotonine dérive du tryptophane.",
+     1,
+     ""
+    ],
+    [
+     "Dans la maladie de Parkinson, on donne de la L-DOPA parce que la dopamine ne passe pas du sang au cerveau.",
+     1,
+     ""
+    ],
+    [
+     "La transamination transfère le groupement amine d'un acide aminé sur l'α-cétoglutarate, qui devient du glutamate.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos de la structure et de la classification des acides aminés :",
+   "p": [
+    [
+     "La méthionine est un acide aminé essentiel.",
+     1,
+     ""
+    ],
+    [
+     "Le code à une lettre W désigne le tryptophane.",
+     1,
+     ""
+    ],
+    [
+     "Un résidu d'acide aminé pèse en moyenne environ 110 Da.",
+     1,
+     ""
+    ],
+    [
+     "La cystéine est un acide aminé polaire non chargé à pH 7.",
+     1,
+     ""
+    ],
+    [
+     "La phénylalanine possède un noyau indole.",
+     0,
+     "Un cycle benzénique ; l'indole est celui du tryptophane."
+    ]
+   ]
+  },
+  {
+   "q": "L'alanine a deux pKa : 2,3 et 9,7. À propos de l'alanine et de l'électrophorèse :",
+   "p": [
+    [
+     "À pH 6,0, sa charge nette est nulle.",
+     1,
+     ""
+    ],
+    [
+     "À pH 1, elle est majoritairement sous forme cationique.",
+     1,
+     ""
+    ],
+    [
+     "Au pH sanguin (7,4), sa fonction α-COOH est surtout protonée.",
+     0,
+     "pH > pKa (2,3) : elle est surtout sous forme COO⁻."
+    ],
+    [
+     "Lors d'une électrophorèse à pH 6, la lysine migre vers la cathode.",
+     1,
+     "pH < pHi (≈ 9,7) : elle est chargée +."
+    ],
+    [
+     "Lors d'une électrophorèse à pH 6, l'aspartate reste au point de dépôt.",
+     0,
+     "Son pHi est voisin de 3 : à pH 6 il est chargé − et migre vers l'anode ; c'est la glycine qui reste au dépôt."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des dérivés et du devenir des acides aminés :",
+   "p": [
+    [
+     "L'histamine dérive de l'histidine par décarboxylation.",
+     1,
+     ""
+    ],
+    [
+     "Les antivitamines K empêchent la γ-carboxylation du glutamate des facteurs de coagulation.",
+     1,
+     ""
+    ],
+    [
+     "La phénylcétonurie est due au déficit de l'enzyme qui transforme la tyrosine en phénylalanine.",
+     0,
+     "C'est l'inverse : l'enzyme déficiente transforme la phénylalanine en tyrosine."
+    ],
+    [
+     "Dans la leucémie myéloïde chronique, l'imatinib bloque une kinase anormale, BCR-ABL.",
+     1,
+     ""
+    ],
+    [
+     "La leucine et la lysine sont des acides aminés exclusivement glucoformateurs.",
+     0,
+     "Elles sont exclusivement cétoformatrices."
+    ]
+   ]
+  },
+  {
+   "q": "À propos de l'histidine :",
+   "p": [
+    [
+     "Sa chaîne latérale a un pKa voisin de 6.",
+     1,
+     ""
+    ],
+    [
+     "C'est un acide aminé indispensable.",
+     1,
+     ""
+    ],
+    [
+     "Elle est le précurseur de l'histamine.",
+     1,
+     "Par décarboxylation."
+    ],
+    [
+     "Au pH du sang, environ 4 % seulement de ses chaînes sont protonées.",
+     1,
+     "[base]/[acide] = 10^1,4 ≈ 25."
+    ],
+    [
+     "Elle est classée parmi les acides aminés acides.",
+     0,
+     "Parmi les basiques : sa chaîne capte un proton."
+    ]
+   ]
+  },
+  {
+   "q": "À propos de la tyrosine :",
+   "p": [
+    [
+     "Sa chaîne porte une fonction phénol.",
+     1,
+     ""
+    ],
+    [
+     "Elle peut être phosphorylée sur sa fonction –OH.",
+     1,
+     ""
+    ],
+    [
+     "Elle est fabriquée à partir du tryptophane.",
+     0,
+     "À partir de la phénylalanine."
+    ],
+    [
+     "Elle est le précurseur de la dopamine et de la mélanine.",
+     1,
+     ""
+    ],
+    [
+     "Elle n'absorbe pas dans l'ultraviolet.",
+     0,
+     "Comme le tryptophane, elle absorbe vers 280 nm."
+    ]
+   ]
+  },
+  {
+   "q": "À propos du glutamate :",
+   "p": [
+    [
+     "Sa chaîne porte une deuxième fonction acide carboxylique.",
+     1,
+     ""
+    ],
+    [
+     "Son code à une lettre est E.",
+     1,
+     ""
+    ],
+    [
+     "Il se forme à partir de l'α-cétoglutarate lors de la transamination.",
+     1,
+     ""
+    ],
+    [
+     "Il est le précurseur du GABA.",
+     1,
+     ""
+    ],
+    [
+     "Son pHi est voisin de 10.",
+     0,
+     "Il est voisin de 3 : moyenne de ses deux pKa les plus bas."
+    ]
+   ]
+  }
+ ],
+ "signalements": [
+  "Aucune erreur factuelle relevée dans le cours ; texte inchangé (sections regroupées, l'ancienne partie « Les propriétés acido-basiques » coupée en deux leçons au titre « Le point isoélectrique (pHi) », la leçon courte « Propriétés physiques » rattachée à la seconde).",
+  "Leçon « Classer les acides aminés » : le tableau donne le nom, le code à une lettre et la famille des 20 acides aminés, mais pas leurs codes à trois lettres (Pro, Tyr et His n'apparaissent nulle part dans le chapitre). Les cartes portent donc sur les codes à une lettre et les familles ; ajouter une colonne « code à 3 lettres » au tableau permettrait de les apprendre aussi.",
+  "Leçon « Classer les acides aminés » : le texte du cours tutoie (« retiens la logique ») ; laissé tel quel.",
+  "Valeurs de pKa des chaînes : l'aspartate est donné à ≈ 3,9 (le Lehninger donne 3,65) ; la mention « approximatifs » du cours couvre l'écart.",
+  "Version 2 des leçons (01/12/2026) : fond inchangé, mis en puces ; 23 schémas redessinés ou ajoutés (formule générale, Fischer L/D, chaînes latérales des 20 acides aminés par famille avec codes à trois lettres, ce qui répond au signalement précédent, pont disulfure, drépanocytose, formes ionisées et titrage de la glycine, Henderson-Hasselbalch, pKa des chaînes, électrophorèse, phosphorylation, γ-carboxylation, précurseurs, L-DOPA, transamination, phénylcétonurie) et 2 photos. Faits ajoutés dans les schémas, exacts mais absents de la v1 : produit de la transamination (α-cétoacide), nom de l'enzyme de la phénylcétonurie (phénylalanine hydroxylase), pentapeptide L-Ala–D-Glu–L-Lys–D-Ala–D-Ala du précurseur du peptidoglycane (forme classique des bactéries à Gram positif ; D-isoglutamine chez le staphylocoque), mélanine dessinée à partir de la L-DOPA (étape de la voie tyrosine → mélanine). Les tableaux « familles » et « précurseurs » sont devenus des listes (même contenu)."
+ ]
+}

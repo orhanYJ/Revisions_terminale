@@ -1,0 +1,57 @@
+{
+ "pc": {
+  "acc": "#EA580C",
+  "acc_fonce": "#C2410C",
+  "trait": "#1B1A1E"
+ },
+ "dnl": {
+  "acc": "#17233F",
+  "acc_fonce": "#8E2F2A",
+  "trait": "#B9AB89"
+ },
+ "svt": {
+  "acc": "#2F7D52",
+  "acc_fonce": "#1F5C3B",
+  "trait": "#8A9B8C"
+ },
+ "philo": {
+  "acc": "rgb(200,129,31)",
+  "acc_fonce": "rgb(168,104,26)",
+  "trait": "rgb(201,192,170)"
+ },
+ "acl-ecrit": {
+  "acc": "#16233F",
+  "acc_fonce": "#7A5B1C",
+  "trait": "#16233F"
+ },
+ "acl-oral": {
+  "acc": "#d5642a",
+  "acc_fonce": "#e89a5c",
+  "trait": "#332c25"
+ },
+ "maths": {
+  "acc": "#2343A8",
+  "acc_fonce": "#1A3285",
+  "trait": "#D2C9AF"
+ },
+ "ses": {
+  "acc": "#0B5563",
+  "acc_fonce": "#073E49",
+  "trait": "#DDD5C7"
+ },
+ "hggsp": {
+  "acc": "light-dark(#1C1C1E, #DCE3E8)",
+  "acc_fonce": "light-dark(#B3241B, #FF5B49)",
+  "trait": "#CDBB95"
+ },
+ "hlp": {
+  "acc": "#9c2a1b",
+  "acc_fonce": "#9c2a1b",
+  "trait": "#b99e6c"
+ },
+ "nsi": {
+  "acc": "#1F3A9E",
+  "acc_fonce": "#9A2F12",
+  "trait": "#C7C2AC"
+ }
+}

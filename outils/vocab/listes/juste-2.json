@@ -1,0 +1,3986 @@
+[
+ {
+  "id": "j-salient",
+  "w": "salient",
+  "pos": "adjective",
+  "ipa": "/ˈseɪliənt/",
+  "reg": "formel",
+  "fr": "essentiel, principal, marquant",
+  "def": "Most noticeable or most important among several points or features.",
+  "col": [
+   "the salient points",
+   "the salient features",
+   "salient facts",
+   "particularly salient"
+  ],
+  "ex": [
+   "Just give me the [[salient]] points; I don't need every detail of the meeting.",
+   "The most [[salient]] feature of the election was the collapse of the traditional parties."
+  ],
+  "piege": "En français, « saillant » évoque souvent ce qui dépasse physiquement ; en anglais, <i>salient</i> s'emploie surtout pour les idées : <i>the salient points</i> = les points essentiels.",
+  "fam": "salience (n.)",
+  "trous": [
+   {
+    "s": "Her summary picked out the three ___ facts and ignored the rest.",
+    "a": "salient",
+    "fr": "Son résumé a retenu les trois faits essentiels et a laissé de côté le reste."
+   },
+   {
+    "s": "In your conclusion, recall only the most ___ arguments of your essay.",
+    "a": "salient",
+    "fr": "Dans ta conclusion, rappelle seulement les arguments les plus marquants de ta dissertation."
+   }
+  ],
+  "ecris": "une phrase qui résume les points essentiels d'un débat",
+  "formes": [
+   "salient",
+   "salience"
+  ]
+ },
+ {
+  "id": "j-cursory",
+  "w": "cursory",
+  "pos": "adjective",
+  "ipa": "/ˈkɜːsəri/",
+  "reg": "formel",
+  "fr": "rapide, superficiel, sommaire",
+  "def": "Done quickly and without paying attention to details.",
+  "col": [
+   "a cursory glance",
+   "a cursory look",
+   "a cursory examination",
+   "cursorily"
+  ],
+  "ex": [
+   "I only had time for a [[cursory]] glance at the menu before ordering.",
+   "Even a [[cursory]] reading of the report reveals serious flaws in the plan."
+  ],
+  "piege": "Aucun lien avec « cursus » : <i>cursory</i> = fait à la va-vite. Presque toujours devant un nom (<i>a cursory glance</i>) ; pour une personne négligente, on dit plutôt <i>careless</i>.",
+  "fam": "cursorily (adv.)",
+  "trous": [
+   {
+    "s": "The mechanic gave the engine only a ___ look and missed the leak.",
+    "a": "cursory",
+    "fr": "Le mécanicien n'a jeté qu'un coup d'œil rapide au moteur et n'a pas vu la fuite."
+   },
+   {
+    "s": "The inspectors examined the building only ___, in less than ten minutes.",
+    "a": "cursorily",
+    "fr": "Les inspecteurs n'ont examiné le bâtiment que superficiellement, en moins de dix minutes."
+   }
+  ],
+  "ecris": "une phrase sur quelque chose que tu as regardé trop vite",
+  "formes": [
+   "cursory",
+   "cursorily"
+  ]
+ },
+ {
+  "id": "j-spurious",
+  "w": "spurious",
+  "pos": "adjective",
+  "ipa": "/ˈspjʊəriəs/",
+  "reg": "formel",
+  "fr": "faux, fallacieux, sans fondement",
+  "def": "Not genuine or not valid, although it may be presented as true.",
+  "col": [
+   "a spurious argument",
+   "spurious claims",
+   "a spurious correlation",
+   "a spurious excuse"
+  ],
+  "ex": [
+   "He made up a [[spurious]] excuse about a broken alarm clock.",
+   "The study drew a [[spurious]] link between video games and violent crime."
+  ],
+  "piege": "Proche de <i>specious</i> : <i>spurious</i> = faux, sans fondement ; <i>specious</i> = qui a l'air juste mais trompe. Prononciation : /ˈspjʊə-/, comme dans <i>pure</i>.",
+  "fam": "spuriously (adv.)",
+  "trous": [
+   {
+    "s": "Ice cream sales and drownings rise together: a classic ___ correlation, since summer explains both.",
+    "a": "spurious",
+    "fr": "Les ventes de glaces et les noyades augmentent ensemble : un exemple classique de fausse corrélation, puisque c'est l'été qui explique les deux."
+   },
+   {
+    "s": "The company was fined for making ___ claims about its 'eco-friendly' products.",
+    "a": "spurious",
+    "fr": "L'entreprise a été condamnée à une amende pour des allégations mensongères sur ses produits « écologiques »."
+   }
+  ],
+  "ecris": "une phrase sur une excuse ou un argument sans fondement",
+  "formes": [
+   "spurious",
+   "spuriously"
+  ]
+ },
+ {
+  "id": "j-disproportionately",
+  "w": "disproportionately",
+  "pos": "adverb",
+  "ipa": "/ˌdɪsprəˈpɔːʃənətli/",
+  "reg": "formel",
+  "fr": "de façon disproportionnée",
+  "def": "Much more or much less than is fair or normal compared with others.",
+  "col": [
+   "disproportionately affected",
+   "disproportionately high",
+   "suffer disproportionately"
+  ],
+  "ex": [
+   "Late buses [[disproportionately]] affect students who live in the villages.",
+   "The poorest countries are [[disproportionately]] affected by climate change."
+  ],
+  "piege": "Très utile pour parler d'inégalités : <i>X are disproportionately affected by Y</i>. Adjectif : <i>disproportionate</i> (<i>a disproportionate response</i>).",
+  "fam": "disproportionate (adj.) · disproportion (n.)",
+  "trous": [
+   {
+    "s": "Young men are ___ represented among victims of road accidents.",
+    "a": "disproportionately",
+    "fr": "Les jeunes hommes sont surreprésentés parmi les victimes d'accidents de la route."
+   },
+   {
+    "s": "Bombing a whole city in revenge for one attack is a ___ response.",
+    "a": "disproportionate",
+    "fr": "Bombarder toute une ville pour venger une seule attaque est une réponse disproportionnée."
+   }
+  ],
+  "ecris": "une phrase sur un groupe touché plus que les autres par un problème",
+  "formes": [
+   "disproportionately",
+   "disproportionate"
+  ]
+ },
+ {
+  "id": "j-nascent",
+  "w": "nascent",
+  "pos": "adjective",
+  "ipa": "/ˈnæsnt/",
+  "reg": "formel",
+  "fr": "naissant, embryonnaire",
+  "def": "Just starting to exist or develop, and not yet strong.",
+  "col": [
+   "a nascent industry",
+   "a nascent democracy",
+   "nascent talent",
+   "still nascent"
+  ],
+  "ex": [
+   "Her [[nascent]] interest in photography slowly turned into a real passion.",
+   "Foreign aid helped the [[nascent]] democracy survive its first difficult years."
+  ],
+  "piege": "Mot soutenu, surtout devant un nom (<i>a nascent movement</i>). Proche de <i>emerging</i> ; prononciation britannique la plus courante : /ˈnæsnt/.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "In 1900, the car industry was still ___: only a few thousand vehicles existed.",
+    "a": "nascent",
+    "fr": "En 1900, l'industrie automobile était encore naissante : il n'existait que quelques milliers de véhicules."
+   },
+   {
+    "s": "The ___ protest movement grew from a few students into a national force.",
+    "a": "nascent",
+    "fr": "Le mouvement de contestation naissant est passé de quelques étudiants à une force nationale."
+   }
+  ],
+  "ecris": "une phrase sur un projet ou un mouvement qui commence à peine",
+  "formes": [
+   "nascent"
+  ]
+ },
+ {
+  "id": "j-myopic",
+  "w": "myopic",
+  "pos": "adjective",
+  "ipa": "/maɪˈɒpɪk/",
+  "reg": "formel",
+  "fr": "à courte vue, borné",
+  "def": "Unable to think about long-term effects; focused only on the present.",
+  "col": [
+   "a myopic policy",
+   "myopic thinking",
+   "politically myopic",
+   "a myopic view"
+  ],
+  "ex": [
+   "Spending all your savings on a new phone is a bit [[myopic]].",
+   "Cutting research funding to save money now is a [[myopic]] decision."
+  ],
+  "piege": "Au sens propre, « myope » ; à l'écrit, presque toujours figuré. Synonyme de <i>short-sighted</i>, en plus soutenu.",
+  "fam": "myopia (n.)",
+  "trous": [
+   {
+    "s": "Critics called the plan ___ because it ignored what would happen in twenty years.",
+    "a": "myopic",
+    "fr": "Les critiques ont jugé le projet à courte vue, car il ignorait ce qui se passerait dans vingt ans."
+   },
+   {
+    "s": "The government's ___ obsession with next year's budget left no room for long-term investment.",
+    "a": "myopic",
+    "fr": "L'obsession à courte vue du gouvernement pour le budget de l'an prochain ne laissait aucune place à l'investissement de long terme."
+   }
+  ],
+  "ecris": "une phrase sur une décision qui ne pense qu'au court terme",
+  "formes": [
+   "myopic",
+   "myopia"
+  ]
+ },
+ {
+  "id": "j-perfunctory",
+  "w": "perfunctory",
+  "pos": "adjective",
+  "ipa": "/pəˈfʌŋktəri/",
+  "reg": "formel",
+  "fr": "de pure forme, expéditif",
+  "def": "Done only because it is expected, quickly and with no real interest or effort.",
+  "col": [
+   "a perfunctory nod",
+   "a perfunctory apology",
+   "perfunctory checks",
+   "perfunctorily"
+  ],
+  "ex": [
+   "He gave me a [[perfunctory]] hug and went straight back to his phone.",
+   "The minister offered a [[perfunctory]] apology that satisfied no one."
+  ],
+  "piege": "Différent de <i>cursory</i> : <i>cursory</i> = trop rapide ; <i>perfunctory</i> = fait par obligation, sans y croire. Accent sur la 2e syllabe : per-FUNC-tory.",
+  "fam": "perfunctorily (adv.)",
+  "trous": [
+   {
+    "s": "The waiter gave a ___ smile and walked away without taking our order.",
+    "a": "perfunctory",
+    "fr": "Le serveur a fait un sourire de pure forme et s'est éloigné sans prendre notre commande."
+   },
+   {
+    "s": "The security guard checked our bags ___, clearly bored by the job.",
+    "a": "perfunctorily",
+    "fr": "Le vigile a fouillé nos sacs pour la forme, visiblement las de son travail."
+   }
+  ],
+  "ecris": "une phrase sur un geste fait par simple politesse",
+  "formes": [
+   "perfunctory",
+   "perfunctorily"
+  ]
+ },
+ {
+  "id": "j-squarely",
+  "w": "squarely",
+  "pos": "adverb",
+  "ipa": "/ˈskweəli/",
+  "reg": "courant",
+  "fr": "directement, entièrement, en plein",
+  "def": "Directly and completely, leaving no doubt about who or what is concerned.",
+  "col": [
+   "lie squarely with",
+   "squarely on",
+   "squarely in the middle",
+   "look squarely in the eye"
+  ],
+  "ex": [
+   "She looked me [[squarely]] in the eye and told me the truth.",
+   "The report places the blame [[squarely]] on the company's managers."
+  ],
+  "piege": "Expression clé : <i>the blame lies squarely with…</i> = la responsabilité incombe entièrement à… Sens propre : bien en face, de front.",
+  "fam": "square (adj.)",
+  "trous": [
+   {
+    "s": "The responsibility for the defeat lies ___ with the coach.",
+    "a": "squarely",
+    "fr": "La responsabilité de la défaite incombe entièrement à l'entraîneur."
+   },
+   {
+    "s": "The film is aimed ___ at teenagers, with its music and young actors.",
+    "a": "squarely",
+    "fr": "Le film vise directement les adolescents, avec sa musique et ses jeunes acteurs."
+   }
+  ],
+  "ecris": "une phrase sur la personne à qui revient toute la responsabilité",
+  "formes": [
+   "squarely"
+  ]
+ },
+ {
+  "id": "j-incongruous",
+  "w": "incongruous",
+  "pos": "adjective",
+  "ipa": "/ɪnˈkɒŋɡruəs/",
+  "reg": "formel",
+  "fr": "incongru, déplacé, discordant",
+  "def": "Strange because it does not fit with what is around it.",
+  "col": [
+   "an incongruous sight",
+   "seem incongruous",
+   "strangely incongruous",
+   "incongruity"
+  ],
+  "ex": [
+   "A man in a full suit looked [[incongruous]] on the crowded beach.",
+   "There is something [[incongruous]] about a billionaire campaigning against the elite."
+  ],
+  "piege": "Plus neutre qu'« incongru », qui suggère l'inconvenance : <i>incongruous</i> = qui détonne, qui jure avec le reste. Accent : in-CON-gruous.",
+  "fam": "incongruity (n.) · incongruously (adv.)",
+  "trous": [
+   {
+    "s": "The modern glass tower looks ___ among the medieval houses.",
+    "a": "incongruous",
+    "fr": "La tour de verre moderne détonne au milieu des maisons médiévales."
+   },
+   {
+    "s": "Laughter seemed ___ at such a sad ceremony, yet it helped everyone.",
+    "a": "incongruous",
+    "fr": "Les rires semblaient déplacés à une cérémonie aussi triste, et pourtant ils ont aidé tout le monde."
+   }
+  ],
+  "ecris": "une phrase sur quelque chose qui jurait avec son décor",
+  "formes": [
+   "incongruous",
+   "incongruously",
+   "incongruity"
+  ]
+ },
+ {
+  "id": "j-intractable",
+  "w": "intractable",
+  "pos": "adjective",
+  "ipa": "/ɪnˈtræktəbl/",
+  "reg": "formel",
+  "fr": "insoluble, inextricable, épineux",
+  "def": "Very difficult to solve, manage or control, despite many attempts.",
+  "col": [
+   "an intractable problem",
+   "an intractable conflict",
+   "intractable difficulties",
+   "seemingly intractable"
+  ],
+  "ex": [
+   "The leak in our roof turned out to be an [[intractable]] problem.",
+   "The conflict has proved [[intractable]] despite decades of negotiations."
+  ],
+  "piege": "Pour un problème ou un conflit, plus fort que <i>difficult</i>. Pour une personne têtue, on dit plutôt <i>stubborn</i> ou <i>obstinate</i>.",
+  "fam": "intractability (n.)",
+  "trous": [
+   {
+    "s": "Homelessness is often described as an ___ problem, but some cities have nearly ended it.",
+    "a": "intractable",
+    "fr": "Le sans-abrisme est souvent décrit comme un problème insoluble, mais certaines villes l'ont presque éradiqué."
+   },
+   {
+    "s": "After thirty years of failed peace talks, the dispute seemed ___.",
+    "a": "intractable",
+    "fr": "Après trente ans de pourparlers de paix ratés, le différend semblait insoluble."
+   }
+  ],
+  "ecris": "une phrase sur un problème que personne n'arrive à régler",
+  "formes": [
+   "intractable",
+   "intractability"
+  ]
+ },
+ {
+  "id": "j-unwitting",
+  "w": "unwitting",
+  "pos": "adjective",
+  "ipa": "/ʌnˈwɪtɪŋ/",
+  "reg": "formel",
+  "fr": "involontaire, inconscient",
+  "def": "Not aware of what you are doing or of the situation you are part of.",
+  "col": [
+   "an unwitting accomplice",
+   "an unwitting victim",
+   "an unwitting role",
+   "unwittingly"
+  ],
+  "ex": [
+   "By sharing the fake link, she became an [[unwitting]] part of the scam.",
+   "Many ordinary citizens became [[unwitting]] supporters of propaganda they did not recognise."
+  ],
+  "piege": "Ne pas confondre avec <i>witty</i> (spirituel). <i>Unwitting</i> se place devant le nom ; l'adverbe <i>unwittingly</i> insiste sur l'ignorance plus que sur l'accident (<i>inadvertently</i>).",
+  "fam": "unwittingly (adv.)",
+  "trous": [
+   {
+    "s": "The tourist was an ___ courier: someone had hidden drugs in his suitcase.",
+    "a": "unwitting",
+    "fr": "Le touriste était un passeur malgré lui : quelqu'un avait caché de la drogue dans sa valise."
+   },
+   {
+    "s": "By clicking the link, he ___ gave the hackers access to his account.",
+    "a": "unwittingly",
+    "fr": "En cliquant sur le lien, il a sans le savoir donné aux pirates l'accès à son compte.",
+    "alt": [
+     "inadvertently"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur quelqu'un qui a aidé quelque chose sans s'en rendre compte",
+  "formes": [
+   "unwitting",
+   "unwittingly"
+  ]
+ },
+ {
+  "id": "j-tacitly",
+  "w": "tacitly",
+  "pos": "adverb",
+  "ipa": "/ˈtæsɪtli/",
+  "reg": "formel",
+  "fr": "tacitement, implicitement",
+  "def": "In a way that is understood or agreed without being said directly.",
+  "col": [
+   "tacitly accept",
+   "tacitly approve",
+   "tacitly acknowledge",
+   "a tacit agreement"
+  ],
+  "ex": [
+   "By saying nothing, my parents [[tacitly]] agreed to let me stay out late.",
+   "Western governments [[tacitly]] accepted the annexation by refusing to act."
+  ],
+  "piege": "L'adjectif est très utile aussi : <i>a tacit agreement</i>, <i>tacit approval</i>. Proche de <i>implicitly</i>, mais <i>tacitly</i> insiste sur l'accord donné en silence.",
+  "fam": "tacit (adj.)",
+  "trous": [
+   {
+    "s": "There was a ___ agreement between us never to mention the accident.",
+    "a": "tacit",
+    "fr": "Il y avait entre nous un accord tacite pour ne jamais parler de l'accident.",
+    "alt": [
+     "unspoken"
+    ]
+   },
+   {
+    "s": "By not objecting, the staff ___ approved the new rules.",
+    "a": "tacitly",
+    "fr": "En ne s'y opposant pas, le personnel a tacitement approuvé le nouveau règlement.",
+    "alt": [
+     "implicitly"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un accord jamais dit à voix haute",
+  "formes": [
+   "tacitly",
+   "tacit"
+  ]
+ },
+ {
+  "id": "j-pre-emptive",
+  "w": "pre-emptive",
+  "pos": "adjective",
+  "ipa": "/priˈemptɪv/",
+  "reg": "formel",
+  "fr": "préventif, anticipé",
+  "def": "Done to stop something from happening, before anyone else can act.",
+  "col": [
+   "a pre-emptive strike",
+   "pre-emptive action",
+   "a pre-emptive measure",
+   "pre-emptively"
+  ],
+  "ex": [
+   "I sent a [[pre-emptive]] apology before arriving late to dinner.",
+   "The government took [[pre-emptive]] action to calm the markets before the announcement."
+  ],
+  "piege": "Trait d'union en anglais britannique (<i>preemptive</i> aux États-Unis). Très employé pour une attaque : <i>a pre-emptive strike</i>.",
+  "fam": "pre-empt (v.) · pre-emptively (adv.)",
+  "trous": [
+   {
+    "s": "The army launched a ___ strike before the enemy could attack.",
+    "a": "pre-emptive",
+    "fr": "L'armée a lancé une frappe préventive avant que l'ennemi ne puisse attaquer.",
+    "alt": [
+     "preemptive"
+    ]
+   },
+   {
+    "s": "She answered the obvious objection ___, before anyone could raise it.",
+    "a": "pre-emptively",
+    "fr": "Elle a répondu par avance à l'objection évidente, avant que quiconque puisse la soulever.",
+    "alt": [
+     "preemptively"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une précaution prise avant un problème",
+  "formes": [
+   "pre-emptive",
+   "pre-emptively",
+   "preemptive",
+   "preemptively"
+  ]
+ },
+ {
+  "id": "j-entrenched",
+  "w": "entrenched",
+  "pos": "adjective",
+  "ipa": "/ɪnˈtrentʃt/",
+  "reg": "formel",
+  "fr": "enraciné, ancré, retranché",
+  "def": "Firmly fixed in a system or position for so long that it resists change.",
+  "col": [
+   "deeply entrenched",
+   "entrenched interests",
+   "entrenched positions",
+   "become entrenched"
+  ],
+  "ex": [
+   "Some habits become so [[entrenched]] that we no longer notice them.",
+   "Gender inequality remains deeply [[entrenched]] in many professions."
+  ],
+  "piege": "Image militaire (la tranchée). S'emploie surtout pour des positions, des intérêts, des inégalités ; pour une peur ou un préjugé enfoui, <i>deep-seated</i> est plus naturel.",
+  "fam": "entrench (v.) · entrenchment (n.)",
+  "trous": [
+   {
+    "s": "After years of conflict, both sides have ___ positions and refuse to compromise.",
+    "a": "entrenched",
+    "fr": "Après des années de conflit, les deux camps ont des positions figées et refusent tout compromis."
+   },
+   {
+    "s": "The reform failed because it threatened powerful ___ interests.",
+    "a": "entrenched",
+    "fr": "La réforme a échoué parce qu'elle menaçait de puissants intérêts établis."
+   }
+  ],
+  "ecris": "une phrase sur une habitude ou une inégalité difficile à changer",
+  "formes": [
+   "entrenched",
+   "entrench",
+   "entrenchment"
+  ]
+ },
+ {
+  "id": "j-systemic",
+  "w": "systemic",
+  "pos": "adjective",
+  "ipa": "/sɪˈstemɪk/",
+  "reg": "courant",
+  "fr": "systémique, structurel",
+  "def": "Affecting a whole organisation or society, not just a few individuals or parts.",
+  "col": [
+   "systemic racism",
+   "a systemic problem",
+   "systemic failure",
+   "systemic change"
+  ],
+  "ex": [
+   "The delays were not one person's fault; the problem was [[systemic]].",
+   "The report found [[systemic]] failures across the entire health service."
+  ],
+  "piege": "Ne pas confondre avec <i>systematic</i> (méthodique, fait selon un plan). <i>Systemic</i> = qui touche tout l'ensemble.",
+  "fam": "systemically (adv.)",
+  "trous": [
+   {
+    "s": "It is not a few bad managers: the discrimination is ___ and built into the rules.",
+    "a": "systemic",
+    "fr": "Ce ne sont pas quelques mauvais managers : la discrimination est structurelle et inscrite dans les règles."
+   },
+   {
+    "s": "The crisis revealed ___ weaknesses in the entire banking sector.",
+    "a": "systemic",
+    "fr": "La crise a révélé des faiblesses structurelles dans tout le secteur bancaire."
+   }
+  ],
+  "ecris": "une phrase sur un problème qui touche toute une organisation",
+  "formes": [
+   "systemic",
+   "systemically"
+  ]
+ },
+ {
+  "id": "j-begrudgingly",
+  "w": "begrudgingly",
+  "pos": "adverb",
+  "ipa": "/bɪˈɡrʌdʒɪŋli/",
+  "reg": "courant",
+  "fr": "à contrecœur, de mauvaise grâce",
+  "def": "In an unwilling way, because you feel forced or think something is not deserved.",
+  "col": [
+   "begrudgingly accept",
+   "begrudgingly admit",
+   "begrudgingly agree"
+  ],
+  "ex": [
+   "My brother [[begrudgingly]] lent me his headphones for the trip.",
+   "The minister [[begrudgingly]] admitted that the policy had failed."
+  ],
+  "piege": "Plus fort que <i>reluctantly</i> : on cède, mais avec une pointe de rancœur ou de jalousie. Variante courante : <i>grudgingly</i>.",
+  "fam": "begrudge (v.) · begrudging (adj.)",
+  "trous": [
+   {
+    "s": "He ___ admitted that his rival had played better.",
+    "a": "begrudgingly",
+    "fr": "Il a admis à contrecœur que son rival avait mieux joué.",
+    "alt": [
+     "grudgingly"
+    ]
+   },
+   {
+    "s": "After hours of argument, she ___ agreed to tidy her room.",
+    "a": "begrudgingly",
+    "fr": "Après des heures de dispute, elle a accepté de mauvaise grâce de ranger sa chambre.",
+    "alt": [
+     "grudgingly"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur quelque chose que tu as accepté de mauvaise grâce",
+  "formes": [
+   "begrudgingly",
+   "begrudging",
+   "begrudge",
+   "begrudged"
+  ]
+ },
+ {
+  "id": "j-overarching",
+  "w": "overarching",
+  "pos": "adjective",
+  "ipa": "/ˌəʊvərˈɑːtʃɪŋ/",
+  "reg": "formel",
+  "fr": "global, général, englobant",
+  "def": "Covering or including everything, and so the most important in a set of ideas.",
+  "col": [
+   "an overarching theme",
+   "an overarching goal",
+   "an overarching strategy",
+   "the overarching question"
+  ],
+  "ex": [
+   "The [[overarching]] goal of the trip was simply to relax.",
+   "Freedom is the [[overarching]] theme that links all the novels in the series."
+  ],
+  "piege": "Pas d'idée d'arche ici : <i>overarching</i> = qui englobe tout. Pratique en dissertation : <i>the overarching question</i>.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "All the chapters serve one ___ argument: that power corrupts.",
+    "a": "overarching",
+    "fr": "Tous les chapitres servent un argument central : le pouvoir corrompt."
+   },
+   {
+    "s": "The government lacks an ___ strategy; it simply reacts to each crisis.",
+    "a": "overarching",
+    "fr": "Le gouvernement n'a pas de stratégie d'ensemble ; il se contente de réagir à chaque crise."
+   }
+  ],
+  "ecris": "une phrase sur l'idée centrale d'un livre ou d'un film",
+  "formes": [
+   "overarching"
+  ]
+ },
+ {
+  "id": "j-pernicious",
+  "w": "pernicious",
+  "pos": "adjective",
+  "ipa": "/pəˈnɪʃəs/",
+  "reg": "formel",
+  "fr": "pernicieux, nuisible",
+  "def": "Having a harmful effect, especially one that develops gradually.",
+  "col": [
+   "a pernicious influence",
+   "pernicious effects",
+   "a pernicious myth",
+   "particularly pernicious"
+  ],
+  "ex": [
+   "Comparing yourself to others online can have a [[pernicious]] effect on self-esteem.",
+   "The [[pernicious]] myth that poverty is always a personal failure still shapes policy."
+  ],
+  "piege": "Proche de <i>insidious</i>, mais <i>pernicious</i> insiste sur le mal fait, <i>insidious</i> sur la discrétion. Accent : per-NI-cious.",
+  "fam": "perniciously (adv.)",
+  "trous": [
+   {
+    "s": "Gambling adverts have a ___ influence on teenagers.",
+    "a": "pernicious",
+    "fr": "Les publicités pour les jeux d'argent ont une influence pernicieuse sur les adolescents."
+   },
+   {
+    "s": "Rumours can be ___: they spread quietly and destroy reputations.",
+    "a": "pernicious",
+    "fr": "Les rumeurs peuvent être pernicieuses : elles se répandent en silence et détruisent des réputations."
+   }
+  ],
+  "ecris": "une phrase sur une influence nuisible",
+  "formes": [
+   "pernicious",
+   "perniciously"
+  ]
+ },
+ {
+  "id": "j-endemic",
+  "w": "endemic",
+  "pos": "adjective",
+  "ipa": "/enˈdemɪk/",
+  "reg": "formel",
+  "fr": "endémique, généralisé",
+  "def": "Regularly found in a particular place or group and very hard to get rid of.",
+  "col": [
+   "endemic corruption",
+   "endemic to",
+   "endemic poverty",
+   "become endemic"
+  ],
+  "ex": [
+   "Traffic jams are [[endemic]] in the city centre at rush hour.",
+   "Corruption was [[endemic]] in the old regime, from ministers to local clerks."
+  ],
+  "piege": "Au sens médical, « endémique » ; en usage courant, pour un problème social installé (<i>corruption is endemic</i>). Construction : <i>endemic to</i> ou <i>in</i> un lieu.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Violence was ___ in the region, part of everyday life for decades.",
+    "a": "endemic",
+    "fr": "La violence était endémique dans la région, partie intégrante de la vie quotidienne pendant des décennies."
+   },
+   {
+    "s": "Long working hours are almost ___ to the restaurant industry.",
+    "a": "endemic",
+    "fr": "Les longues journées de travail sont presque inhérentes au secteur de la restauration."
+   }
+  ],
+  "ecris": "une phrase sur un problème installé depuis longtemps quelque part",
+  "formes": [
+   "endemic"
+  ]
+ },
+ {
+  "id": "j-inexorably",
+  "w": "inexorably",
+  "pos": "adverb",
+  "ipa": "/ɪnˈeksərəbli/",
+  "reg": "formel",
+  "fr": "inexorablement, inéluctablement",
+  "def": "In a way that continues and cannot be stopped or prevented.",
+  "col": [
+   "inexorably towards",
+   "rise inexorably",
+   "inexorably linked",
+   "move inexorably"
+  ],
+  "ex": [
+   "The clock ticked [[inexorably]] towards midnight, and my essay was still unfinished.",
+   "Europe seemed to slide [[inexorably]] towards war in the late 1930s."
+  ],
+  "piege": "Souvent avec un mouvement : <i>inexorably towards</i>. Accent : in-EX-orably. Plus littéraire que <i>inevitably</i>.",
+  "fam": "inexorable (adj.)",
+  "trous": [
+   {
+    "s": "Sea levels are rising slowly but ___.",
+    "a": "inexorably",
+    "fr": "Le niveau des mers monte lentement mais inexorablement.",
+    "alt": [
+     "inevitably"
+    ]
+   },
+   {
+    "s": "The ___ rise of house prices has pushed young people out of the city.",
+    "a": "inexorable",
+    "fr": "La hausse inexorable des prix de l'immobilier a chassé les jeunes de la ville."
+   }
+  ],
+  "ecris": "une phrase sur une évolution que rien ne semble arrêter",
+  "formes": [
+   "inexorably",
+   "inexorable"
+  ]
+ },
+ {
+  "id": "j-disingenuous",
+  "w": "disingenuous",
+  "pos": "adjective",
+  "ipa": "/ˌdɪsɪnˈdʒenjuəs/",
+  "reg": "formel",
+  "fr": "de mauvaise foi, faussement naïf",
+  "def": "Pretending to be honest, or to know less than you really do.",
+  "col": [
+   "deeply disingenuous",
+   "a disingenuous argument",
+   "it would be disingenuous to",
+   "disingenuously"
+  ],
+  "ex": [
+   "It's a bit [[disingenuous]] to say you forgot when you clearly didn't want to come.",
+   "It would be [[disingenuous]] to claim the reform will cost taxpayers nothing."
+  ],
+  "piege": "Rien à voir avec <i>ingenious</i> (ingénieux) : <i>disingenuous</i> est le contraire de <i>ingenuous</i> (candide). Formule utile : <i>It would be disingenuous to suggest that…</i>",
+  "fam": "disingenuously (adv.) · disingenuousness (n.)",
+  "trous": [
+   {
+    "s": "He was being ___ when he claimed he had no idea the party was a surprise.",
+    "a": "disingenuous",
+    "fr": "Il était de mauvaise foi quand il prétendait ne pas savoir que la fête était une surprise."
+   },
+   {
+    "s": "The minister ___ claimed to have never seen the report she had commissioned.",
+    "a": "disingenuously",
+    "fr": "La ministre a prétendu, de mauvaise foi, n'avoir jamais vu le rapport qu'elle avait commandé."
+   }
+  ],
+  "ecris": "une phrase sur quelqu'un qui fait semblant de ne pas savoir",
+  "formes": [
+   "disingenuous",
+   "disingenuously",
+   "disingenuousness"
+  ]
+ },
+ {
+  "id": "j-counterproductive",
+  "w": "counterproductive",
+  "pos": "adjective",
+  "ipa": "/ˌkaʊntəprəˈdʌktɪv/",
+  "reg": "courant",
+  "fr": "contre-productif",
+  "def": "Having the opposite effect to the one you wanted.",
+  "col": [
+   "prove counterproductive",
+   "highly counterproductive",
+   "entirely counterproductive",
+   "counterproductive measures"
+  ],
+  "ex": [
+   "Shouting at a crying child is usually [[counterproductive]].",
+   "Harsh sanctions may prove [[counterproductive]] by uniting the population behind its leaders."
+  ],
+  "piege": "En un seul mot (parfois <i>counter-productive</i>). Construction fréquente : <i>prove counterproductive</i>.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Studying all night before an exam is often ___: you remember less when you are exhausted.",
+    "a": "counterproductive",
+    "fr": "Réviser toute la nuit avant un examen est souvent contre-productif : on retient moins quand on est épuisé.",
+    "alt": [
+     "counter-productive"
+    ]
+   },
+   {
+    "s": "Banning the book was ___: sales tripled overnight.",
+    "a": "counterproductive",
+    "fr": "Interdire le livre a été contre-productif : les ventes ont triplé du jour au lendemain.",
+    "alt": [
+     "counter-productive"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une mesure qui a eu l'effet inverse",
+  "formes": [
+   "counterproductive",
+   "counter-productive"
+  ]
+ },
+ {
+  "id": "j-concerted",
+  "w": "concerted",
+  "pos": "adjective",
+  "ipa": "/kənˈsɜːtɪd/",
+  "reg": "courant",
+  "fr": "résolu, coordonné, concerté",
+  "def": "Planned and done with determination, often by several people working together.",
+  "col": [
+   "a concerted effort",
+   "concerted action",
+   "a concerted campaign"
+  ],
+  "ex": [
+   "I made a [[concerted]] effort to go to bed earlier this term.",
+   "Only [[concerted]] action by all countries can slow climate change."
+  ],
+  "piege": "Presque toujours dans <i>a concerted effort</i> : un effort résolu, pas forcément « concerté » avec d'autres.",
+  "fam": "in concert with (expr.)",
+  "trous": [
+   {
+    "s": "The school made a ___ effort to reduce bullying, with training for every member of staff.",
+    "a": "concerted",
+    "fr": "L'établissement a fait un effort résolu pour réduire le harcèlement, avec une formation pour tout le personnel."
+   },
+   {
+    "s": "A ___ campaign by doctors and parents led to the ban on junk food adverts.",
+    "a": "concerted",
+    "fr": "Une campagne coordonnée de médecins et de parents a abouti à l'interdiction des publicités pour la malbouffe."
+   }
+  ],
+  "ecris": "une phrase sur un effort que tu as fait avec détermination",
+  "formes": [
+   "concerted"
+  ]
+ },
+ {
+  "id": "j-categorically",
+  "w": "categorically",
+  "pos": "adverb",
+  "ipa": "/ˌkætəˈɡɒrɪkli/",
+  "reg": "courant",
+  "fr": "catégoriquement",
+  "def": "In a clear and absolute way, leaving no room for doubt.",
+  "col": [
+   "categorically deny",
+   "categorically reject",
+   "state categorically"
+  ],
+  "ex": [
+   "I [[categorically]] refuse to watch that horror film again.",
+   "The government [[categorically]] denied any involvement in the attack."
+  ],
+  "piege": "Surtout avec <i>deny</i>, <i>reject</i>, <i>refuse</i>, <i>state</i>. Adjectif : <i>a categorical denial</i>.",
+  "fam": "categorical (adj.)",
+  "trous": [
+   {
+    "s": "The singer ___ denied the rumours about her retirement.",
+    "a": "categorically",
+    "fr": "La chanteuse a catégoriquement démenti les rumeurs sur sa retraite."
+   },
+   {
+    "s": "The minister gave a ___ refusal: there would be no new taxes.",
+    "a": "categorical",
+    "fr": "Le ministre a opposé un refus catégorique : il n'y aurait pas de nouveaux impôts."
+   }
+  ],
+  "ecris": "une phrase sur quelque chose que tu refuses catégoriquement",
+  "formes": [
+   "categorically",
+   "categorical"
+  ]
+ },
+ {
+  "id": "j-unchecked",
+  "w": "unchecked",
+  "pos": "adjective",
+  "ipa": "/ʌnˈtʃekt/",
+  "reg": "courant",
+  "fr": "incontrôlé, débridé, sans frein",
+  "def": "Allowed to grow or continue without being controlled or stopped.",
+  "col": [
+   "go unchecked",
+   "if left unchecked",
+   "unchecked power",
+   "unchecked growth"
+  ],
+  "ex": [
+   "If left [[unchecked]], the weeds will cover the whole garden by July.",
+   "History shows the dangers of [[unchecked]] power in the hands of one man."
+  ],
+  "piege": "Constructions très fréquentes : <i>go unchecked</i>, <i>if left unchecked</i>. Dans ce sens, ne veut pas dire « non vérifié ».",
+  "fam": "check (v.)",
+  "trous": [
+   {
+    "s": "If the disease goes ___, it could spread to the whole country.",
+    "a": "unchecked",
+    "fr": "Si la maladie n'est pas enrayée, elle pourrait se propager à tout le pays."
+   },
+   {
+    "s": "The ___ growth of tourism has made the old town almost impossible to live in.",
+    "a": "unchecked",
+    "fr": "La croissance débridée du tourisme a rendu la vieille ville presque invivable."
+   }
+  ],
+  "ecris": "une phrase sur quelque chose qui grandit sans contrôle",
+  "formes": [
+   "unchecked"
+  ]
+ },
+ {
+  "id": "j-specious",
+  "w": "specious",
+  "pos": "adjective",
+  "ipa": "/ˈspiːʃəs/",
+  "reg": "formel",
+  "fr": "spécieux, trompeur",
+  "def": "Seeming reasonable at first, but actually false once you examine it closely.",
+  "col": [
+   "a specious argument",
+   "specious reasoning",
+   "specious claims"
+  ],
+  "ex": [
+   "His reason for skipping practice sounded fine but was completely [[specious]].",
+   "The argument that prisons reduce crime simply by existing is [[specious]]."
+  ],
+  "piege": "Même sens que « spécieux ». Ne pas confondre avec <i>spacious</i> (spacieux). Prononciation : /ˈspiː-/.",
+  "fam": "speciously (adv.)",
+  "trous": [
+   {
+    "s": "The lawyer's reasoning was ___: clever on the surface, but it fell apart under questioning.",
+    "a": "specious",
+    "fr": "Le raisonnement de l'avocat était spécieux : habile en apparence, il s'est effondré sous les questions."
+   },
+   {
+    "s": "Behind its ___ logic, the advert simply wanted to frighten people.",
+    "a": "specious",
+    "fr": "Derrière sa logique trompeuse, la publicité voulait simplement faire peur."
+   }
+  ],
+  "ecris": "une phrase sur un raisonnement qui a l'air juste mais ne l'est pas",
+  "formes": [
+   "specious",
+   "speciously"
+  ]
+ },
+ {
+  "id": "j-glib",
+  "w": "glib",
+  "pos": "adjective",
+  "ipa": "/ɡlɪb/",
+  "reg": "courant",
+  "fr": "désinvolte, facile, trop beau parleur",
+  "def": "Said too easily and confidently, without enough thought or sincerity.",
+  "col": [
+   "a glib answer",
+   "glib remarks",
+   "a glib politician",
+   "glibly"
+  ],
+  "ex": [
+   "Telling someone who is grieving to 'cheer up' sounds rather [[glib]].",
+   "There are no [[glib]] solutions to a housing crisis that took decades to develop."
+  ],
+  "piege": "Péjoratif : la réponse vient trop vite pour être sérieuse. Peut décrire la parole ou la personne (<i>a glib salesman</i>).",
+  "fam": "glibly (adv.) · glibness (n.)",
+  "trous": [
+   {
+    "s": "He gave a ___ answer, as if the problem were simple.",
+    "a": "glib",
+    "fr": "Il a donné une réponse désinvolte, comme si le problème était simple."
+   },
+   {
+    "s": "She spoke ___ about poverty, as though it were a matter of choice.",
+    "a": "glibly",
+    "fr": "Elle parlait de la pauvreté avec désinvolture, comme s'il s'agissait d'un choix."
+   }
+  ],
+  "ecris": "une phrase sur une réponse trop facile à un vrai problème",
+  "formes": [
+   "glib",
+   "glibly",
+   "glibness"
+  ]
+ },
+ {
+  "id": "j-patently",
+  "w": "patently",
+  "pos": "adverb",
+  "ipa": "/ˈpeɪtntli/",
+  "reg": "formel",
+  "fr": "manifestement, de toute évidence",
+  "def": "Very clearly, in a way that everyone can see.",
+  "col": [
+   "patently obvious",
+   "patently false",
+   "patently absurd",
+   "patently untrue"
+  ],
+  "ex": [
+   "His excuse was [[patently]] untrue: I had seen him at the cinema.",
+   "The claim that the election was stolen is [[patently]] false."
+  ],
+  "piege": "Presque toujours devant un adjectif : <i>patently false</i>, <i>patently absurd</i>, <i>patently obvious</i>. Aucun lien avec « patience ».",
+  "fam": "patent (adj.)",
+  "trous": [
+   {
+    "s": "It was ___ obvious that he hadn't read the book.",
+    "a": "patently",
+    "fr": "Il était parfaitement évident qu'il n'avait pas lu le livre.",
+    "alt": [
+     "blatantly"
+    ]
+   },
+   {
+    "s": "The idea that one test can measure intelligence is ___ absurd.",
+    "a": "patently",
+    "fr": "L'idée qu'un seul test puisse mesurer l'intelligence est manifestement absurde."
+   }
+  ],
+  "ecris": "une phrase sur une affirmation manifestement fausse",
+  "formes": [
+   "patently"
+  ]
+ },
+ {
+  "id": "j-trite",
+  "w": "trite",
+  "pos": "adjective",
+  "ipa": "/traɪt/",
+  "reg": "courant",
+  "fr": "banal, éculé, rebattu",
+  "def": "Used so often that it has lost its power and no longer seems interesting.",
+  "col": [
+   "a trite phrase",
+   "trite advice",
+   "sound trite",
+   "a trite conclusion"
+  ],
+  "ex": [
+   "'Follow your dreams' is good advice, but it sounds a little [[trite]].",
+   "The film ends on a [[trite]] message about love conquering everything."
+  ],
+  "piege": "Pour une idée ou une formule, pas pour une personne. Synonymes : <i>hackneyed</i>, <i>clichéd</i>. À éviter en dissertation : les conclusions <i>trite</i> !",
+  "fam": "triteness (n.)",
+  "trous": [
+   {
+    "s": "Avoid ___ phrases like 'since the dawn of time' in your introduction.",
+    "a": "trite",
+    "fr": "Évite les formules éculées comme « depuis la nuit des temps » dans ton introduction."
+   },
+   {
+    "s": "His speech was full of ___ slogans everyone had heard a hundred times.",
+    "a": "trite",
+    "fr": "Son discours était plein de slogans rebattus que tout le monde avait entendus cent fois."
+   }
+  ],
+  "ecris": "une phrase sur un conseil que tout le monde répète",
+  "formes": [
+   "trite",
+   "triteness"
+  ]
+ },
+ {
+  "id": "j-reductive",
+  "w": "reductive",
+  "pos": "adjective",
+  "ipa": "/rɪˈdʌktɪv/",
+  "reg": "formel",
+  "fr": "réducteur, simplificateur",
+  "def": "Presenting a complex subject as much simpler than it really is.",
+  "col": [
+   "a reductive view",
+   "a reductive reading",
+   "deeply reductive"
+  ],
+  "ex": [
+   "Calling teenagers 'lazy' is [[reductive]]; many of them work very hard.",
+   "A [[reductive]] reading of the novel sees only a love story and misses its politics."
+  ],
+  "piege": "Proche de <i>simplistic</i>, mais <i>reductive</i> insiste sur ce qu'on enlève : on ramène une réalité à un seul aspect. Très utile en dissertation.",
+  "fam": "reduce (v.) · reductively (adv.)",
+  "trous": [
+   {
+    "s": "Explaining the war only by the personality of one leader is ___.",
+    "a": "reductive",
+    "fr": "Expliquer la guerre par la seule personnalité d'un dirigeant est réducteur."
+   },
+   {
+    "s": "It is ___ to judge a country solely by its economic growth.",
+    "a": "reductive",
+    "fr": "Il est réducteur de juger un pays uniquement à sa croissance économique."
+   }
+  ],
+  "ecris": "une phrase sur un jugement trop réducteur",
+  "formes": [
+   "reductive",
+   "reductively"
+  ]
+ },
+ {
+  "id": "j-palpable",
+  "w": "palpable",
+  "pos": "adjective",
+  "ipa": "/ˈpælpəbl/",
+  "reg": "courant",
+  "fr": "palpable, manifeste",
+  "def": "So strong or obvious that it can almost be physically felt.",
+  "col": [
+   "palpable tension",
+   "a palpable sense of",
+   "palpable relief",
+   "palpably"
+  ],
+  "ex": [
+   "The tension in the room was [[palpable]] as we waited for the results.",
+   "There was a [[palpable]] sense of relief when the ceasefire was announced."
+  ],
+  "piege": "En anglais, surtout pour une émotion ou une ambiance (<i>palpable tension</i>), rarement pour un objet qu'on touche.",
+  "fam": "palpably (adv.)",
+  "trous": [
+   {
+    "s": "When the two rivals entered, the hostility between them was ___.",
+    "a": "palpable",
+    "fr": "Quand les deux rivaux sont entrés, l'hostilité entre eux était palpable."
+   },
+   {
+    "s": "The crowd's excitement was almost ___ as the band came on stage.",
+    "a": "palpable",
+    "fr": "L'excitation de la foule était presque palpable quand le groupe est monté sur scène."
+   }
+  ],
+  "ecris": "une phrase sur une ambiance que tu as presque pu toucher",
+  "formes": [
+   "palpable",
+   "palpably"
+  ]
+ },
+ {
+  "id": "j-woefully",
+  "w": "woefully",
+  "pos": "adverb",
+  "ipa": "/ˈwəʊfəli/",
+  "reg": "courant",
+  "fr": "lamentablement, terriblement",
+  "def": "Very badly, to a degree that is shocking or disappointing.",
+  "col": [
+   "woefully inadequate",
+   "woefully unprepared",
+   "woefully short of",
+   "woefully underfunded"
+  ],
+  "ex": [
+   "I was [[woefully]] unprepared for my first driving lesson.",
+   "The hospital remains [[woefully]] underfunded and short of staff."
+  ],
+  "piege": "Presque toujours devant un adjectif qui marque le manque : <i>woefully inadequate</i>, <i>woefully unprepared</i>.",
+  "fam": "woeful (adj.) · woe (n.)",
+  "trous": [
+   {
+    "s": "The emergency services were ___ unprepared for such a large flood.",
+    "a": "woefully",
+    "fr": "Les secours étaient lamentablement mal préparés à une inondation d'une telle ampleur."
+   },
+   {
+    "s": "The team gave a ___ performance and lost six–nil.",
+    "a": "woeful",
+    "fr": "L'équipe a livré une prestation lamentable et a perdu six à zéro."
+   }
+  ],
+  "ecris": "une phrase sur une préparation lamentablement insuffisante",
+  "formes": [
+   "woefully",
+   "woeful"
+  ]
+ },
+ {
+  "id": "j-paltry",
+  "w": "paltry",
+  "pos": "adjective",
+  "ipa": "/ˈpɔːltri/",
+  "reg": "courant",
+  "fr": "dérisoire, misérable",
+  "def": "Too small to be useful or to be taken seriously.",
+  "col": [
+   "a paltry sum",
+   "a paltry amount",
+   "paltry wages",
+   "a paltry 2%"
+  ],
+  "ex": [
+   "They offered me a [[paltry]] ten pounds for my old bike.",
+   "Workers rejected the [[paltry]] pay rise as an insult."
+  ],
+  "piege": "Exprime le mépris, plus fort que <i>small</i>. Proche de <i>meagre</i>, mais <i>paltry</i> sonne plus indigné. Prononciation : /ˈpɔːl-/.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "After a week of work, he received a ___ sum that barely paid for lunch.",
+    "a": "paltry",
+    "fr": "Après une semaine de travail, il a reçu une somme dérisoire qui payait à peine un déjeuner."
+   },
+   {
+    "s": "The compensation was ___ compared with the damage caused.",
+    "a": "paltry",
+    "fr": "L'indemnisation était dérisoire comparée aux dégâts causés."
+   }
+  ],
+  "ecris": "une phrase sur une somme ridiculement petite",
+  "formes": [
+   "paltry"
+  ]
+ },
+ {
+  "id": "j-scant",
+  "w": "scant",
+  "pos": "adjective",
+  "ipa": "/skænt/",
+  "reg": "formel",
+  "fr": "maigre, insuffisant, très peu de",
+  "def": "Very little, and not as much as there should be.",
+  "col": [
+   "scant evidence",
+   "scant attention",
+   "pay scant regard to",
+   "scant resources"
+  ],
+  "ex": [
+   "He paid [[scant]] attention to the instructions and broke the machine.",
+   "There is [[scant]] evidence that the new policy has reduced crime."
+  ],
+  "piege": "Devant un nom indénombrable, sans article : <i>scant evidence</i>, <i>scant regard</i>.",
+  "fam": "scantily (adv.)",
+  "trous": [
+   {
+    "s": "The judge said there was ___ evidence to support the claim.",
+    "a": "scant",
+    "fr": "Le juge a déclaré qu'il y avait très peu de preuves à l'appui de l'accusation."
+   },
+   {
+    "s": "The report gives ___ attention to the needs of rural areas.",
+    "a": "scant",
+    "fr": "Le rapport accorde bien peu d'attention aux besoins des zones rurales."
+   }
+  ],
+  "ecris": "une phrase sur un sujet auquel on accorde trop peu d'attention",
+  "formes": [
+   "scant"
+  ]
+ },
+ {
+  "id": "j-piecemeal",
+  "w": "piecemeal",
+  "pos": "adjective",
+  "ipa": "/ˈpiːsmiːl/",
+  "reg": "courant",
+  "fr": "au coup par coup, fragmentaire",
+  "def": "Done gradually in small separate parts, without an overall plan.",
+  "col": [
+   "piecemeal reform",
+   "a piecemeal approach",
+   "piecemeal changes",
+   "done piecemeal"
+  ],
+  "ex": [
+   "We renovated the house in a [[piecemeal]] way, one room every summer.",
+   "The government's [[piecemeal]] reforms have failed to fix the pension system."
+  ],
+  "piege": "Souvent péjoratif : on avance morceau par morceau, sans vision d'ensemble. Adjectif ou adverbe : <i>the house was sold piecemeal</i>.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Instead of a clear plan, the council took a ___ approach, fixing one road at a time.",
+    "a": "piecemeal",
+    "fr": "Au lieu d'un plan clair, la mairie a procédé au coup par coup, en réparant une route à la fois."
+   },
+   {
+    "s": "The collection was sold off ___, so the paintings are now scattered across the world.",
+    "a": "piecemeal",
+    "fr": "La collection a été vendue par morceaux, si bien que les tableaux sont aujourd'hui dispersés dans le monde entier."
+   }
+  ],
+  "ecris": "une phrase sur un projet mené au coup par coup",
+  "formes": [
+   "piecemeal"
+  ]
+ },
+ {
+  "id": "j-unduly",
+  "w": "unduly",
+  "pos": "adverb",
+  "ipa": "/ʌnˈdjuːli/",
+  "reg": "formel",
+  "fr": "excessivement, outre mesure",
+  "def": "More than is reasonable or necessary.",
+  "col": [
+   "unduly worried",
+   "unduly harsh",
+   "unduly influenced",
+   "unduly concerned"
+  ],
+  "ex": [
+   "Don't be [[unduly]] worried if the baby cries at night.",
+   "The sentence seemed [[unduly]] harsh for a first offence."
+  ],
+  "piege": "Souvent dans une négation : <i>there is no need to be unduly concerned</i>. Adjectif : <i>undue</i> (<i>undue pressure</i>, <i>undue influence</i>).",
+  "fam": "undue (adj.)",
+  "trous": [
+   {
+    "s": "The pupils complained that the marking was ___ severe.",
+    "a": "unduly",
+    "fr": "Les élèves se sont plaints d'une notation excessivement sévère.",
+    "alt": [
+     "overly"
+    ]
+   },
+   {
+    "s": "Companies should not exert ___ influence on elected politicians.",
+    "a": "undue",
+    "fr": "Les entreprises ne devraient pas exercer une influence excessive sur les élus."
+   }
+  ],
+  "ecris": "une phrase sur une inquiétude exagérée",
+  "formes": [
+   "unduly",
+   "undue"
+  ]
+ },
+ {
+  "id": "j-incremental",
+  "w": "incremental",
+  "pos": "adjective",
+  "ipa": "/ˌɪŋkrəˈmentl/",
+  "reg": "formel",
+  "fr": "progressif, graduel, par petites étapes",
+  "def": "Increasing or developing slowly, through a series of small additions.",
+  "col": [
+   "incremental change",
+   "incremental progress",
+   "incremental improvements",
+   "incrementally"
+  ],
+  "ex": [
+   "Learning a language is [[incremental]]: five words a day add up quickly.",
+   "Most scientific progress is [[incremental]] rather than revolutionary."
+  ],
+  "piege": "Neutre ou positif, contrairement à <i>piecemeal</i>. Contraire fréquent : <i>radical</i> ou <i>revolutionary</i>.",
+  "fam": "incrementally (adv.) · increment (n.)",
+  "trous": [
+   {
+    "s": "Small, ___ improvements in training helped the team win the championship.",
+    "a": "incremental",
+    "fr": "De petites améliorations progressives de l'entraînement ont aidé l'équipe à remporter le championnat."
+   },
+   {
+    "s": "The software is updated ___, a little every month.",
+    "a": "incrementally",
+    "fr": "Le logiciel est mis à jour par petites étapes, un peu chaque mois."
+   }
+  ],
+  "ecris": "une phrase sur un progrès fait petit à petit",
+  "formes": [
+   "incremental",
+   "incrementally"
+  ]
+ },
+ {
+  "id": "j-wholesale",
+  "w": "wholesale",
+  "pos": "adjective",
+  "ipa": "/ˈhəʊlseɪl/",
+  "reg": "courant",
+  "fr": "massif, en bloc, généralisé",
+  "def": "Affecting almost everything or everyone at once, on a very large scale.",
+  "col": [
+   "wholesale changes",
+   "wholesale destruction",
+   "wholesale reform",
+   "wholesale rejection"
+  ],
+  "ex": [
+   "The new manager made [[wholesale]] changes to the team.",
+   "The war led to the [[wholesale]] destruction of entire neighbourhoods."
+  ],
+  "piege": "Premier sens commercial : « de gros » (<i>wholesale prices</i>). Au figuré, souvent péjoratif : tout est touché d'un coup, sans distinction.",
+  "fam": "wholesaler (n.)",
+  "trous": [
+   {
+    "s": "Rather than fixing a few problems, they called for the ___ reform of the system.",
+    "a": "wholesale",
+    "fr": "Plutôt que de régler quelques problèmes, ils ont réclamé une réforme en bloc du système.",
+    "alt": [
+     "sweeping"
+    ]
+   },
+   {
+    "s": "The new regime carried out a ___ purge of the civil service, dismissing thousands.",
+    "a": "wholesale",
+    "fr": "Le nouveau régime a mené une purge massive de la fonction publique, en renvoyant des milliers de personnes."
+   }
+  ],
+  "ecris": "une phrase sur un changement qui touche tout d'un coup",
+  "formes": [
+   "wholesale"
+  ]
+ },
+ {
+  "id": "j-inordinate",
+  "w": "inordinate",
+  "pos": "adjective",
+  "ipa": "/ɪnˈɔːdɪnət/",
+  "reg": "formel",
+  "fr": "démesuré, excessif",
+  "def": "Far greater than is reasonable or expected.",
+  "col": [
+   "an inordinate amount of time",
+   "inordinate delays",
+   "inordinately proud"
+  ],
+  "ex": [
+   "I spent an [[inordinate]] amount of time choosing a birthday card.",
+   "The project suffered [[inordinate]] delays and rising costs."
+  ],
+  "piege": "Presque toujours avec <i>amount</i> : <i>an inordinate amount of</i>. Ne veut pas dire « désordonné » (<i>disorderly</i>).",
+  "fam": "inordinately (adv.)",
+  "trous": [
+   {
+    "s": "According to the survey, teenagers spend an ___ amount of time on their phones.",
+    "a": "inordinate",
+    "fr": "D'après l'enquête, les adolescents passent un temps démesuré sur leur téléphone."
+   },
+   {
+    "s": "He is ___ proud of his car and polishes it every weekend.",
+    "a": "inordinately",
+    "fr": "Il est démesurément fier de sa voiture et la fait briller chaque week-end."
+   }
+  ],
+  "ecris": "une phrase sur quelque chose qui t'a pris un temps démesuré",
+  "formes": [
+   "inordinate",
+   "inordinately"
+  ]
+ },
+ {
+  "id": "j-vehemently",
+  "w": "vehemently",
+  "pos": "adverb",
+  "ipa": "/ˈviːəməntli/",
+  "reg": "courant",
+  "fr": "avec véhémence, farouchement",
+  "def": "In a way that shows very strong feeling, especially in disagreeing.",
+  "col": [
+   "vehemently deny",
+   "vehemently oppose",
+   "vehemently disagree",
+   "argue vehemently"
+  ],
+  "ex": [
+   "My sister [[vehemently]] denied eating the last piece of cake.",
+   "Farmers across the country [[vehemently]] opposed the new trade agreement with South America."
+  ],
+  "piege": "Prononciation : /ˈviːəməntli/, le « h » ne se prononce pas. Surtout avec <i>deny</i>, <i>oppose</i>, <i>disagree</i>.",
+  "fam": "vehement (adj.) · vehemence (n.)",
+  "trous": [
+   {
+    "s": "The suspect ___ denied the accusation, shouting that he was innocent.",
+    "a": "vehemently",
+    "fr": "Le suspect a nié l'accusation avec véhémence, en criant qu'il était innocent."
+   },
+   {
+    "s": "Local residents are ___ opposed to the new airport.",
+    "a": "vehemently",
+    "fr": "Les habitants sont farouchement opposés au nouvel aéroport.",
+    "alt": [
+     "fiercely",
+     "strongly"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une opinion défendue avec force",
+  "formes": [
+   "vehemently",
+   "vehement",
+   "vehemence"
+  ]
+ },
+ {
+  "id": "j-gratuitous",
+  "w": "gratuitous",
+  "pos": "adjective",
+  "ipa": "/ɡrəˈtjuːɪtəs/",
+  "reg": "formel",
+  "fr": "gratuit (injustifié), inutile",
+  "def": "Done without any good reason or purpose, and often unnecessarily shocking or hurtful.",
+  "col": [
+   "gratuitous violence",
+   "a gratuitous insult",
+   "gratuitous cruelty"
+  ],
+  "ex": [
+   "That comment about her weight was a [[gratuitous]] insult.",
+   "Many critics condemned the film's [[gratuitous]] violence, which added nothing to the story."
+  ],
+  "piege": "Faux ami : « gratuit » au sens de « sans payer » se dit <i>free</i>. <i>Gratuitous</i> = gratuit au sens d'injustifié.",
+  "fam": "gratuitously (adv.)",
+  "trous": [
+   {
+    "s": "The scene added nothing to the story; the cruelty was entirely ___.",
+    "a": "gratuitous",
+    "fr": "La scène n'apportait rien à l'histoire ; la cruauté était totalement gratuite."
+   },
+   {
+    "s": "He was ___ rude to the waiter, who had done nothing wrong.",
+    "a": "gratuitously",
+    "fr": "Il a été gratuitement grossier avec le serveur, qui n'avait rien fait de mal."
+   }
+  ],
+  "ecris": "une phrase sur une méchanceté sans raison",
+  "formes": [
+   "gratuitous",
+   "gratuitously"
+  ]
+ },
+ {
+  "id": "j-egregious",
+  "w": "egregious",
+  "pos": "adjective",
+  "ipa": "/ɪˈɡriːdʒəs/",
+  "reg": "formel",
+  "fr": "énorme, monumental, scandaleux",
+  "def": "Extremely bad in a way that is shocking and obvious to everyone.",
+  "col": [
+   "an egregious error",
+   "egregious abuses",
+   "an egregious example",
+   "egregiously"
+  ],
+  "ex": [
+   "Forgetting her name after a year of working together was an [[egregious]] mistake.",
+   "The report lists [[egregious]] abuses of power by local officials."
+  ],
+  "piege": "Rien à voir avec « grégaire » : <i>egregious</i> qualifie une faute énorme, scandaleuse. Prononciation : /ɪˈɡriːdʒəs/, le « gi » se dit « dj ».",
+  "fam": "egregiously (adv.)",
+  "trous": [
+   {
+    "s": "Calling Sydney the capital of Australia in a geography exam is an ___ error.",
+    "a": "egregious",
+    "fr": "Dire que Sydney est la capitale de l'Australie dans un examen de géographie est une erreur monumentale."
+   },
+   {
+    "s": "The referee made an ___ decision that cost the team the final.",
+    "a": "egregious",
+    "fr": "L'arbitre a pris une décision scandaleuse qui a coûté la finale à l'équipe."
+   }
+  ],
+  "ecris": "une phrase sur une erreur énorme",
+  "formes": [
+   "egregious",
+   "egregiously"
+  ]
+ },
+ {
+  "id": "j-flagrant",
+  "w": "flagrant",
+  "pos": "adjective",
+  "ipa": "/ˈfleɪɡrənt/",
+  "reg": "formel",
+  "fr": "flagrant, manifeste",
+  "def": "Breaking a rule or law openly, so that it is impossible to ignore.",
+  "col": [
+   "a flagrant violation",
+   "flagrant disregard",
+   "a flagrant breach",
+   "flagrantly"
+  ],
+  "ex": [
+   "Parking in the disabled space showed a [[flagrant]] disregard for the rules.",
+   "The invasion was a [[flagrant]] violation of international law."
+  ],
+  "piege": "Le « flagrant délit » se dit <i>caught red-handed</i> ou <i>in the act</i>. <i>Flagrant</i> qualifie surtout une violation : <i>a flagrant breach</i>.",
+  "fam": "flagrantly (adv.)",
+  "trous": [
+   {
+    "s": "The player was sent off for a ___ foul right in front of the referee.",
+    "a": "flagrant",
+    "fr": "Le joueur a été expulsé pour une faute flagrante juste devant l'arbitre."
+   },
+   {
+    "s": "The company ___ ignored safety regulations for years.",
+    "a": "flagrantly",
+    "fr": "L'entreprise a ignoré de façon flagrante les règles de sécurité pendant des années."
+   }
+  ],
+  "ecris": "une phrase sur une règle enfreinte au vu de tous",
+  "formes": [
+   "flagrant",
+   "flagrantly"
+  ]
+ },
+ {
+  "id": "j-staunchly",
+  "w": "staunchly",
+  "pos": "adverb",
+  "ipa": "/ˈstɔːntʃli/",
+  "reg": "courant",
+  "fr": "fermement, résolument, fidèlement",
+  "def": "In a loyal and firm way, without ever changing your position.",
+  "col": [
+   "staunchly opposed",
+   "staunchly conservative",
+   "staunchly loyal",
+   "staunchly defend"
+  ],
+  "ex": [
+   "My grandfather has [[staunchly]] supported the same football team through fifty years of defeats.",
+   "The region has remained [[staunchly]] conservative for a century."
+  ],
+  "piege": "Pour une fidélité ou une opposition qui ne faiblit pas. Adjectif : <i>a staunch ally</i>, <i>a staunch supporter</i>.",
+  "fam": "staunch (adj.)",
+  "trous": [
+   {
+    "s": "She is a ___ defender of free speech and never misses a protest.",
+    "a": "staunch",
+    "fr": "C'est une fervente défenseuse de la liberté d'expression qui ne manque jamais une manifestation.",
+    "alt": [
+     "steadfast"
+    ]
+   },
+   {
+    "s": "The country has ___ refused to join the alliance for decades.",
+    "a": "staunchly",
+    "fr": "Le pays refuse résolument d'adhérer à l'alliance depuis des décennies.",
+    "alt": [
+     "steadfastly",
+     "firmly"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une fidélité qui ne faiblit jamais",
+  "formes": [
+   "staunchly",
+   "staunch"
+  ]
+ },
+ {
+  "id": "j-brazen",
+  "w": "brazen",
+  "pos": "adjective",
+  "ipa": "/ˈbreɪzn/",
+  "reg": "courant",
+  "fr": "effronté, éhonté",
+  "def": "Bold and showing no shame, even when doing something clearly wrong.",
+  "col": [
+   "a brazen lie",
+   "a brazen attempt",
+   "brazen theft",
+   "brazenly"
+  ],
+  "ex": [
+   "He told a [[brazen]] lie, looking me straight in the eye.",
+   "The robbery was a [[brazen]] attack carried out in broad daylight."
+  ],
+  "piege": "Insiste sur l'absence de honte de l'auteur. Expression : <i>brazen it out</i> = payer d'audace.",
+  "fam": "brazenly (adv.)",
+  "trous": [
+   {
+    "s": "In a ___ act, the thief stole a bike right in front of the police station.",
+    "a": "brazen",
+    "fr": "Avec un culot éhonté, le voleur a volé un vélo juste devant le commissariat."
+   },
+   {
+    "s": "She ___ copied her friend's homework and handed it in as her own.",
+    "a": "brazenly",
+    "fr": "Elle a copié effrontément les devoirs de son amie et les a rendus comme les siens."
+   }
+  ],
+  "ecris": "une phrase sur un mensonge ou un acte sans aucune honte",
+  "formes": [
+   "brazen",
+   "brazenly"
+  ]
+ },
+ {
+  "id": "j-overt",
+  "w": "overt",
+  "pos": "adjective",
+  "ipa": "/əʊˈvɜːt/",
+  "reg": "formel",
+  "fr": "manifeste, déclaré, ouvert",
+  "def": "Done or shown openly, not hidden or secret.",
+  "col": [
+   "overt racism",
+   "overt hostility",
+   "overt criticism",
+   "overtly political"
+  ],
+  "ex": [
+   "There was no [[overt]] hostility, just a cold silence.",
+   "The film is not [[overtly]] political, yet it quietly criticises the regime."
+  ],
+  "piege": "Contraire de <i>covert</i>. L'adverbe <i>overtly</i> est très utile en analyse : <i>an overtly political novel</i>. Prononciation : /əʊˈvɜːt/ ou /ˈəʊvɜːt/.",
+  "fam": "overtly (adv.)",
+  "trous": [
+   {
+    "s": "Discrimination today is rarely ___; it is often hidden in small decisions.",
+    "a": "overt",
+    "fr": "Aujourd'hui, la discrimination est rarement déclarée ; elle se cache souvent dans de petites décisions."
+   },
+   {
+    "s": "The song is ___ political: it names the president directly.",
+    "a": "overtly",
+    "fr": "La chanson est ouvertement politique : elle nomme directement le président."
+   }
+  ],
+  "ecris": "une phrase sur une critique faite ouvertement",
+  "formes": [
+   "overt",
+   "overtly"
+  ]
+ },
+ {
+  "id": "j-covert",
+  "w": "covert",
+  "pos": "adjective",
+  "ipa": "/ˈkʌvət/",
+  "reg": "formel",
+  "fr": "secret, clandestin, caché",
+  "def": "Secret or hidden, especially when done by governments or official organisations.",
+  "col": [
+   "a covert operation",
+   "covert surveillance",
+   "covert action",
+   "covertly"
+  ],
+  "ex": [
+   "She gave me a [[covert]] wink across the table during the meeting.",
+   "Intelligence services ran [[covert]] operations across Latin America during the Cold War."
+  ],
+  "piege": "Prononciation britannique : /ˈkʌvət/ (comme <i>cover</i>) ou /ˈkəʊvɜːt/. Contraire de <i>overt</i> ; plus officiel que <i>secret</i>.",
+  "fam": "covertly (adv.)",
+  "trous": [
+   {
+    "s": "Journalists revealed a ___ operation to spy on opposition leaders.",
+    "a": "covert",
+    "fr": "Des journalistes ont révélé une opération secrète pour espionner les dirigeants de l'opposition."
+   },
+   {
+    "s": "He ___ recorded the conversation on his phone.",
+    "a": "covertly",
+    "fr": "Il a enregistré la conversation en cachette sur son téléphone.",
+    "alt": [
+     "secretly"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une action menée en secret",
+  "formes": [
+   "covert",
+   "covertly"
+  ]
+ },
+ {
+  "id": "j-acutely",
+  "w": "acutely",
+  "pos": "adverb",
+  "ipa": "/əˈkjuːtli/",
+  "reg": "courant",
+  "fr": "vivement, profondément, intensément",
+  "def": "Very strongly, so that you feel or notice something sharply.",
+  "col": [
+   "acutely aware",
+   "acutely embarrassed",
+   "acutely conscious",
+   "feel acutely"
+  ],
+  "ex": [
+   "I was [[acutely]] aware that everyone was looking at my shoes.",
+   "Leaders are [[acutely]] conscious of how fragile the peace remains."
+  ],
+  "piege": "Expression clé : <i>acutely aware of</i> = parfaitement conscient de. L'adjectif <i>acute</i> veut aussi dire « aigu, grave » (<i>an acute shortage</i>).",
+  "fam": "acute (adj.)",
+  "trous": [
+   {
+    "s": "She was ___ aware of how much her parents had sacrificed for her.",
+    "a": "acutely",
+    "fr": "Elle avait une conscience aiguë de tout ce que ses parents avaient sacrifié pour elle.",
+    "alt": [
+     "keenly"
+    ]
+   },
+   {
+    "s": "There is an ___ shortage of teachers in rural areas.",
+    "a": "acute",
+    "fr": "Il y a une pénurie aiguë d'enseignants dans les zones rurales."
+   }
+  ],
+  "ecris": "une phrase sur quelque chose dont tu avais une conscience très vive",
+  "formes": [
+   "acutely",
+   "acute"
+  ]
+ },
+ {
+  "id": "j-latent",
+  "w": "latent",
+  "pos": "adjective",
+  "ipa": "/ˈleɪtnt/",
+  "reg": "formel",
+  "fr": "latent, en sommeil",
+  "def": "Present but not yet visible, active or developed.",
+  "col": [
+   "latent talent",
+   "latent tensions",
+   "remain latent",
+   "latent potential"
+  ],
+  "ex": [
+   "Drama classes revealed a [[latent]] talent for public speaking I never knew I had.",
+   "The economic crisis brought [[latent]] ethnic tensions to the surface."
+  ],
+  "piege": "Même sens qu'en français. Proche de <i>dormant</i> ; souvent avec <i>remain</i> : <i>the tension remained latent</i>.",
+  "fam": "latency (n.)",
+  "trous": [
+   {
+    "s": "The tensions had been ___ for years before they finally exploded.",
+    "a": "latent",
+    "fr": "Les tensions étaient latentes depuis des années avant d'exploser enfin."
+   },
+   {
+    "s": "A good coach knows how to bring out a player's ___ potential.",
+    "a": "latent",
+    "fr": "Un bon entraîneur sait faire ressortir le potentiel caché d'un joueur."
+   }
+  ],
+  "ecris": "une phrase sur un talent ou une tension qui ne s'est pas encore montré",
+  "formes": [
+   "latent",
+   "latency"
+  ]
+ },
+ {
+  "id": "j-intrinsic",
+  "w": "intrinsic",
+  "pos": "adjective",
+  "ipa": "/ɪnˈtrɪnzɪk/",
+  "reg": "formel",
+  "fr": "intrinsèque, inhérent",
+  "def": "Belonging to the basic nature of something, not coming from outside.",
+  "col": [
+   "intrinsic value",
+   "intrinsic motivation",
+   "intrinsic to",
+   "intrinsically linked"
+  ],
+  "ex": [
+   "The old watch has little [[intrinsic]] value, but it means a lot to me.",
+   "Freedom of the press is [[intrinsic]] to any real democracy."
+  ],
+  "piege": "Construction : <i>intrinsic to</i>. Contraire : <i>extrinsic</i>. Adverbe fréquent : <i>intrinsically linked</i>. Prononciation : -zɪk ou -sɪk.",
+  "fam": "intrinsically (adv.)",
+  "trous": [
+   {
+    "s": "A pupil with ___ motivation studies for pleasure, not for marks.",
+    "a": "intrinsic",
+    "fr": "Un élève qui a une motivation intrinsèque travaille par plaisir, pas pour les notes."
+   },
+   {
+    "s": "Violence and power are ___ linked in the play.",
+    "a": "intrinsically",
+    "fr": "Violence et pouvoir sont intrinsèquement liés dans la pièce.",
+    "alt": [
+     "inextricably"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur ce qui fait la valeur profonde d'une chose",
+  "formes": [
+   "intrinsic",
+   "intrinsically"
+  ]
+ },
+ {
+  "id": "j-extraneous",
+  "w": "extraneous",
+  "pos": "adjective",
+  "ipa": "/ɪkˈstreɪniəs/",
+  "reg": "formel",
+  "fr": "superflu, étranger au sujet",
+  "def": "Not relevant to the subject or task, and therefore unnecessary.",
+  "col": [
+   "extraneous details",
+   "extraneous information",
+   "extraneous noise",
+   "extraneous to"
+  ],
+  "ex": [
+   "Before you apply, remove any [[extraneous]] details from your CV.",
+   "The essay loses focus because of [[extraneous]] information about the author's childhood."
+  ],
+  "piege": "Ne veut pas dire « extraordinaire » : <i>extraneous</i> = qui n'a rien à faire là. Accent : ex-TRA-neous.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Cut the ___ material: every paragraph must answer the question.",
+    "a": "extraneous",
+    "fr": "Supprime ce qui est superflu : chaque paragraphe doit répondre à la question."
+   },
+   {
+    "s": "The photographer cropped the picture to remove ___ objects.",
+    "a": "extraneous",
+    "fr": "Le photographe a recadré l'image pour enlever les objets inutiles."
+   }
+  ],
+  "ecris": "une phrase sur des détails inutiles à supprimer",
+  "formes": [
+   "extraneous"
+  ]
+ },
+ {
+  "id": "j-outright",
+  "w": "outright",
+  "pos": "adverb",
+  "ipa": "/ˌaʊtˈraɪt/",
+  "reg": "courant",
+  "fr": "catégoriquement, d'emblée, totalement",
+  "def": "Completely and immediately, without any hesitation or compromise.",
+  "col": [
+   "reject outright",
+   "ban outright",
+   "win outright",
+   "an outright ban"
+  ],
+  "ex": [
+   "When I asked for a later curfew, my mother refused [[outright]].",
+   "Several European countries have banned the pesticide [[outright]] rather than simply limiting its use."
+  ],
+  "piege": "Adverbe placé après le verbe (<i>rejected outright</i>), ou adjectif devant le nom (<i>an outright ban</i>, <i>an outright lie</i>, accent alors sur la 1re syllabe).",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "The council rejected the plan ___, without even discussing it.",
+    "a": "outright",
+    "fr": "La mairie a rejeté le projet d'emblée, sans même en discuter."
+   },
+   {
+    "s": "No party won an ___ majority, so a coalition was needed.",
+    "a": "outright",
+    "fr": "Aucun parti n'a obtenu de majorité absolue, il a donc fallu une coalition.",
+    "alt": [
+     "absolute",
+     "overall"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une proposition refusée sans discussion",
+  "formes": [
+   "outright"
+  ]
+ },
+ {
+  "id": "j-tangential",
+  "w": "tangential",
+  "pos": "adjective",
+  "ipa": "/tænˈdʒenʃl/",
+  "reg": "formel",
+  "fr": "accessoire, secondaire, en marge",
+  "def": "Only slightly connected to the main subject, and moving away from it.",
+  "col": [
+   "tangential to",
+   "a tangential point",
+   "tangential issues",
+   "only tangentially related"
+  ],
+  "ex": [
+   "His comment was [[tangential]], so we got back to planning the trip.",
+   "The film's link to real history is [[tangential]] at best."
+  ],
+  "piege": "Expression proche : <i>go off on a tangent</i> = partir dans une digression. <i>Tangential</i> appartient surtout au registre écrit.",
+  "fam": "tangent (n.) · tangentially (adv.)",
+  "trous": [
+   {
+    "s": "That example is ___ to your argument; replace it with one that proves your point.",
+    "a": "tangential",
+    "fr": "Cet exemple est accessoire pour ton argument ; remplace-le par un exemple qui prouve ce que tu avances."
+   },
+   {
+    "s": "The book is only ___ related to the war.",
+    "a": "tangentially",
+    "fr": "Le livre n'a qu'un rapport lointain avec la guerre."
+   }
+  ],
+  "ecris": "une phrase sur une remarque qui s'éloigne du sujet",
+  "formes": [
+   "tangential",
+   "tangentially",
+   "tangent"
+  ]
+ },
+ {
+  "id": "j-pertinent",
+  "w": "pertinent",
+  "pos": "adjective",
+  "ipa": "/ˈpɜːtɪnənt/",
+  "reg": "formel",
+  "fr": "pertinent, approprié",
+  "def": "Directly related to the matter being discussed, and therefore useful.",
+  "col": [
+   "a pertinent question",
+   "pertinent information",
+   "pertinent to",
+   "highly pertinent"
+  ],
+  "ex": [
+   "She asked a very [[pertinent]] question about the cost of the trip.",
+   "The report omits several facts [[pertinent]] to the investigation."
+  ],
+  "piege": "Même sens qu'en français, mais plus formel en anglais, où l'on dit souvent <i>relevant</i>. Construction : <i>pertinent to</i>.",
+  "fam": "pertinence (n.)",
+  "trous": [
+   {
+    "s": "Only include information that is ___ to the question.",
+    "a": "pertinent",
+    "fr": "N'inclus que les informations pertinentes pour la question.",
+    "alt": [
+     "relevant"
+    ]
+   },
+   {
+    "s": "The journalist's ___ remarks went straight to the weak point of the plan.",
+    "a": "pertinent",
+    "fr": "Les remarques pertinentes du journaliste sont allées droit au point faible du projet.",
+    "alt": [
+     "relevant"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une question qui tombait juste",
+  "formes": [
+   "pertinent",
+   "pertinence"
+  ]
+ },
+ {
+  "id": "j-opaque",
+  "w": "opaque",
+  "pos": "adjective",
+  "ipa": "/əʊˈpeɪk/",
+  "reg": "formel",
+  "fr": "opaque, obscur, peu transparent",
+  "def": "Difficult to understand or to see into, often because information is hidden.",
+  "col": [
+   "an opaque system",
+   "opaque language",
+   "opaque decision-making",
+   "remain opaque"
+  ],
+  "ex": [
+   "The instructions were so [[opaque]] that I gave up and watched a video instead.",
+   "Critics say the way judges are appointed is far too [[opaque]]."
+  ],
+  "piege": "Prononciation : /əʊˈpeɪk/ (« o-PÉIK »). Contraire figuré : <i>transparent</i>. Nom : <i>opacity</i>.",
+  "fam": "opacity (n.)",
+  "trous": [
+   {
+    "s": "The bank's fees are so ___ that customers rarely know what they pay.",
+    "a": "opaque",
+    "fr": "Les frais de la banque sont si opaques que les clients savent rarement ce qu'ils paient."
+   },
+   {
+    "s": "Her poetry can seem ___ at first, but it rewards a second reading.",
+    "a": "opaque",
+    "fr": "Sa poésie peut sembler obscure au premier abord, mais elle récompense une seconde lecture."
+   }
+  ],
+  "ecris": "une phrase sur un système dont on ne comprend pas le fonctionnement",
+  "formes": [
+   "opaque",
+   "opacity"
+  ]
+ },
+ {
+  "id": "j-belatedly",
+  "w": "belatedly",
+  "pos": "adverb",
+  "ipa": "/bɪˈleɪtɪdli/",
+  "reg": "formel",
+  "fr": "tardivement, sur le tard",
+  "def": "Later than it should have happened.",
+  "col": [
+   "belatedly realise",
+   "belatedly recognise",
+   "belatedly admit"
+  ],
+  "ex": [
+   "I [[belatedly]] realised it was my best friend's birthday.",
+   "The government [[belatedly]] recognised the scale of the crisis."
+  ],
+  "piege": "Implique un reproche : c'est arrivé trop tard. Adjectif : <i>belated</i> (<i>belated birthday wishes</i>).",
+  "fam": "belated (adj.)",
+  "trous": [
+   {
+    "s": "He ___ apologised, three weeks after the argument.",
+    "a": "belatedly",
+    "fr": "Il s'est excusé tardivement, trois semaines après la dispute."
+   },
+   {
+    "s": "Please accept my ___ congratulations on your new job.",
+    "a": "belated",
+    "fr": "Accepte mes félicitations tardives pour ton nouveau poste."
+   }
+  ],
+  "ecris": "une phrase sur quelque chose que tu as compris trop tard",
+  "formes": [
+   "belatedly",
+   "belated"
+  ]
+ },
+ {
+  "id": "j-nebulous",
+  "w": "nebulous",
+  "pos": "adjective",
+  "ipa": "/ˈnebjələs/",
+  "reg": "formel",
+  "fr": "flou, vague, nébuleux",
+  "def": "Not clear or precise, with no definite shape or meaning.",
+  "col": [
+   "a nebulous concept",
+   "nebulous ideas",
+   "rather nebulous",
+   "remain nebulous"
+  ],
+  "ex": [
+   "His plans for the summer are still rather [[nebulous]].",
+   "'National identity' is a [[nebulous]] concept that politicians rarely define."
+  ],
+  "piege": "Même image qu'en français (la nébuleuse), mais plus courant en anglais pour une idée mal définie. Synonymes : <i>vague</i>, <i>hazy</i>.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "The company's promise of 'more flexibility' was too ___ to mean anything.",
+    "a": "nebulous",
+    "fr": "La promesse de l'entreprise d'offrir « plus de flexibilité » était trop floue pour signifier quoi que ce soit.",
+    "alt": [
+     "vague"
+    ]
+   },
+   {
+    "s": "Without precise definitions, your argument rests on ___ ideas.",
+    "a": "nebulous",
+    "fr": "Sans définitions précises, ton argument repose sur des idées floues.",
+    "alt": [
+     "vague"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un projet ou une notion encore floue",
+  "formes": [
+   "nebulous"
+  ]
+ },
+ {
+  "id": "j-ephemeral",
+  "w": "ephemeral",
+  "pos": "adjective",
+  "ipa": "/ɪˈfemərəl/",
+  "reg": "formel",
+  "fr": "éphémère",
+  "def": "Lasting for only a very short time.",
+  "col": [
+   "ephemeral fame",
+   "an ephemeral trend",
+   "ephemeral pleasures",
+   "the ephemeral nature of"
+  ],
+  "ex": [
+   "Fame on social media is often [[ephemeral]]: famous one week, forgotten the next.",
+   "The poem reflects on the [[ephemeral]] nature of youth and beauty."
+  ],
+  "piege": "Même sens qu'« éphémère », un peu plus soutenu en anglais. Proche de <i>fleeting</i>, qui se dit surtout d'un moment ou d'un regard.",
+  "fam": "ephemera (n.)",
+  "trous": [
+   {
+    "s": "Fashion trends are ___: what looks cool today looks silly next year.",
+    "a": "ephemeral",
+    "fr": "Les tendances de la mode sont éphémères : ce qui paraît cool aujourd'hui paraîtra ridicule l'an prochain."
+   },
+   {
+    "s": "Some messaging apps were designed to be ___, with messages disappearing after a few seconds.",
+    "a": "ephemeral",
+    "fr": "Certaines messageries ont été conçues pour être éphémères, les messages disparaissant au bout de quelques secondes."
+   }
+  ],
+  "ecris": "une phrase sur une mode ou un succès qui n'a pas duré",
+  "formes": [
+   "ephemeral"
+  ]
+ },
+ {
+  "id": "j-perennial",
+  "w": "perennial",
+  "pos": "adjective",
+  "ipa": "/pəˈreniəl/",
+  "reg": "formel",
+  "fr": "éternel, récurrent, perpétuel",
+  "def": "Continuing for a very long time, or happening again and again.",
+  "col": [
+   "a perennial problem",
+   "a perennial favourite",
+   "a perennial debate",
+   "perennially"
+  ],
+  "ex": [
+   "Where to go on holiday is a [[perennial]] argument in our family.",
+   "Funding for public schools is a [[perennial]] issue in every election."
+  ],
+  "piege": "Pour une plante, « vivace ». Au figuré, plus proche de « récurrent, éternel » que de « pérenne » : un problème <i>perennial</i> revient sans cesse.",
+  "fam": "perennially (adv.)",
+  "trous": [
+   {
+    "s": "Traffic in the city centre is a ___ complaint among residents.",
+    "a": "perennial",
+    "fr": "La circulation dans le centre-ville est un sujet de plainte récurrent chez les habitants."
+   },
+   {
+    "s": "The debate about school uniforms seems ___: it returns every September.",
+    "a": "perennial",
+    "fr": "Le débat sur l'uniforme scolaire semble éternel : il revient chaque mois de septembre."
+   }
+  ],
+  "ecris": "une phrase sur un débat qui revient sans cesse",
+  "formes": [
+   "perennial",
+   "perennially"
+  ]
+ },
+ {
+  "id": "j-prematurely",
+  "w": "prematurely",
+  "pos": "adverb",
+  "ipa": "/ˈpremətʃəli/",
+  "reg": "courant",
+  "fr": "prématurément, trop tôt",
+  "def": "Before the usual or proper time, often too early.",
+  "col": [
+   "die prematurely",
+   "end prematurely",
+   "prematurely grey",
+   "celebrate prematurely"
+  ],
+  "ex": [
+   "The match ended [[prematurely]] because of the storm.",
+   "Air pollution causes millions of people to die [[prematurely]] each year."
+  ],
+  "piege": "Prononciation : /ˈpremətʃəli/ ou /ˌpreməˈtʃʊəli/. Adjectif : <i>premature</i>, qui sert aussi pour un jugement : <i>it is premature to say…</i>",
+  "fam": "premature (adj.)",
+  "trous": [
+   {
+    "s": "It would be ___ to declare victory before all the votes are counted.",
+    "a": "premature",
+    "fr": "Il serait prématuré de crier victoire avant que tous les votes soient dépouillés."
+   },
+   {
+    "s": "The players celebrated ___, and their opponents scored in the last minute.",
+    "a": "prematurely",
+    "fr": "Les joueurs ont fêté leur victoire trop tôt, et leurs adversaires ont marqué à la dernière minute."
+   }
+  ],
+  "ecris": "une phrase sur une victoire fêtée trop tôt",
+  "formes": [
+   "prematurely",
+   "premature"
+  ]
+ },
+ {
+  "id": "j-protracted",
+  "w": "protracted",
+  "pos": "adjective",
+  "ipa": "/prəˈtræktɪd/",
+  "reg": "formel",
+  "fr": "prolongé, interminable",
+  "def": "Lasting much longer than expected or than is usual.",
+  "col": [
+   "protracted negotiations",
+   "a protracted war",
+   "a protracted dispute",
+   "a protracted illness"
+  ],
+  "ex": [
+   "After [[protracted]] discussions, we finally agreed on a restaurant.",
+   "The country was exhausted by a [[protracted]] civil war."
+  ],
+  "piege": "Toujours un peu péjoratif : ça traîne en longueur. Fréquent avec <i>negotiations</i>, <i>dispute</i>, <i>conflict</i>.",
+  "fam": "protract (v.)",
+  "trous": [
+   {
+    "s": "The strike turned into a ___ dispute lasting eight months.",
+    "a": "protracted",
+    "fr": "La grève s'est transformée en un conflit interminable de huit mois.",
+    "alt": [
+     "prolonged"
+    ]
+   },
+   {
+    "s": "After ___ negotiations, the two countries finally signed the treaty.",
+    "a": "protracted",
+    "fr": "Après des négociations interminables, les deux pays ont enfin signé le traité.",
+    "alt": [
+     "prolonged"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une discussion qui a traîné en longueur",
+  "formes": [
+   "protracted"
+  ]
+ },
+ {
+  "id": "j-irrevocable",
+  "w": "irrevocable",
+  "pos": "adjective",
+  "ipa": "/ɪˈrevəkəbl/",
+  "reg": "formel",
+  "fr": "irrévocable, définitif",
+  "def": "Impossible to change or cancel once it has been made or done.",
+  "col": [
+   "an irrevocable decision",
+   "an irrevocable step",
+   "irrevocably changed"
+  ],
+  "ex": [
+   "Signing the contract was an [[irrevocable]] step: there was no way back.",
+   "The war [[irrevocably]] changed the map of Europe."
+  ],
+  "piege": "Accent sur la 2e syllabe : ir-REV-ocable. Proche de <i>irreversible</i>, mais surtout pour une décision ou un choix.",
+  "fam": "irrevocably (adv.)",
+  "trous": [
+   {
+    "s": "Once you press 'send', the decision is ___: the email cannot be recalled.",
+    "a": "irrevocable",
+    "fr": "Une fois que tu appuies sur « envoyer », la décision est irrévocable : le courriel ne peut pas être rappelé.",
+    "alt": [
+     "irreversible"
+    ]
+   },
+   {
+    "s": "The revolution ___ transformed French society.",
+    "a": "irrevocably",
+    "fr": "La Révolution a transformé la société française de façon irrévocable.",
+    "alt": [
+     "irreversibly"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une décision sans retour possible",
+  "formes": [
+   "irrevocable",
+   "irrevocably"
+  ]
+ },
+ {
+  "id": "j-irreparable",
+  "w": "irreparable",
+  "pos": "adjective",
+  "ipa": "/ɪˈrepərəbl/",
+  "reg": "formel",
+  "fr": "irréparable",
+  "def": "So seriously damaged that it can never be fixed or made right again.",
+  "col": [
+   "irreparable damage",
+   "irreparable harm",
+   "irreparably damaged"
+  ],
+  "ex": [
+   "Dropping the laptop in the bath caused [[irreparable]] damage.",
+   "The scandal did [[irreparable]] harm to the party's reputation."
+  ],
+  "piege": "Accent : ir-REP-arable (et non *irre-PAIR-able). Presque toujours avec <i>damage</i> ou <i>harm</i>.",
+  "fam": "irreparably (adv.)",
+  "trous": [
+   {
+    "s": "The fire caused ___ damage to the medieval church.",
+    "a": "irreparable",
+    "fr": "L'incendie a causé des dégâts irréparables à l'église médiévale."
+   },
+   {
+    "s": "Their friendship was ___ damaged by the betrayal.",
+    "a": "irreparably",
+    "fr": "Leur amitié a été irrémédiablement abîmée par la trahison."
+   }
+  ],
+  "ecris": "une phrase sur un tort impossible à réparer",
+  "formes": [
+   "irreparable",
+   "irreparably"
+  ]
+ },
+ {
+  "id": "j-nominally",
+  "w": "nominally",
+  "pos": "adverb",
+  "ipa": "/ˈnɒmɪnəli/",
+  "reg": "formel",
+  "fr": "en théorie, en titre, officiellement",
+  "def": "Officially or in name only, but not in reality.",
+  "col": [
+   "nominally independent",
+   "nominally in charge",
+   "nominally Christian"
+  ],
+  "ex": [
+   "My uncle is [[nominally]] the boss, but his assistant makes every decision.",
+   "The country was [[nominally]] independent but controlled by its powerful neighbour."
+  ],
+  "piege": "Souligne un écart entre le titre et la réalité. Proche de <i>ostensibly</i>, qui porte plutôt sur les intentions affichées.",
+  "fam": "nominal (adj.)",
+  "trous": [
+   {
+    "s": "The king is ___ head of state, but parliament holds the real power.",
+    "a": "nominally",
+    "fr": "Le roi est chef de l'État en titre, mais c'est le Parlement qui détient le vrai pouvoir.",
+    "alt": [
+     "officially"
+    ]
+   },
+   {
+    "s": "Under the occupation, the local government kept only ___ control: the real decisions were taken elsewhere.",
+    "a": "nominal",
+    "fr": "Sous l'occupation, le gouvernement local ne gardait qu'un contrôle de façade : les vraies décisions se prenaient ailleurs."
+   }
+  ],
+  "ecris": "une phrase sur quelqu'un qui n'est chef qu'en apparence",
+  "formes": [
+   "nominally",
+   "nominal"
+  ]
+ },
+ {
+  "id": "j-precipitous",
+  "w": "precipitous",
+  "pos": "adjective",
+  "ipa": "/prɪˈsɪpɪtəs/",
+  "reg": "formel",
+  "fr": "brutal, vertigineux, abrupt",
+  "def": "Very sudden and very large, especially when something falls or gets worse.",
+  "col": [
+   "a precipitous decline",
+   "a precipitous fall",
+   "a precipitous drop",
+   "precipitously"
+  ],
+  "ex": [
+   "There was a [[precipitous]] drop in temperature as soon as the sun went down.",
+   "The empire's [[precipitous]] decline surprised even its enemies."
+  ],
+  "piege": "Sens propre : escarpé (<i>a precipitous cliff</i>). Au figuré, pour une chute brutale. Pour une décision trop hâtive, on dit plutôt <i>hasty</i>.",
+  "fam": "precipitously (adv.)",
+  "trous": [
+   {
+    "s": "Sales suffered a ___ fall after the scandal, dropping by half in a month.",
+    "a": "precipitous",
+    "fr": "Les ventes ont connu une chute vertigineuse après le scandale, baissant de moitié en un mois."
+   },
+   {
+    "s": "The currency fell ___ after the election results.",
+    "a": "precipitously",
+    "fr": "La monnaie a chuté brutalement après les résultats de l'élection."
+   }
+  ],
+  "ecris": "une phrase sur une chute soudaine et forte",
+  "formes": [
+   "precipitous",
+   "precipitously"
+  ]
+ },
+ {
+  "id": "j-measured",
+  "w": "measured",
+  "pos": "adjective",
+  "ipa": "/ˈmeʒəd/",
+  "reg": "courant",
+  "fr": "mesuré, pondéré, réfléchi",
+  "def": "Careful, calm and controlled, especially in what is said or done.",
+  "col": [
+   "a measured response",
+   "a measured tone",
+   "a measured approach",
+   "calm and measured"
+  ],
+  "ex": [
+   "Even when he was angry, he spoke in a [[measured]] tone.",
+   "The government's [[measured]] response avoided an escalation of the crisis."
+  ],
+  "piege": "Adjectif à part entière, pas seulement le participe de <i>measure</i> : <i>a measured response</i> = une réponse pondérée. Prononciation : /ˈmeʒəd/.",
+  "fam": "measure (v.)",
+  "trous": [
+   {
+    "s": "Instead of shouting back, she gave a calm, ___ reply.",
+    "a": "measured",
+    "fr": "Au lieu de répondre en criant, elle a donné une réponse calme et pondérée."
+   },
+   {
+    "s": "The minister chose a ___ approach rather than a dramatic one.",
+    "a": "measured",
+    "fr": "Le ministre a choisi une approche mesurée plutôt que spectaculaire."
+   }
+  ],
+  "ecris": "une phrase sur une réaction calme face à une provocation",
+  "formes": [
+   "measured"
+  ]
+ },
+ {
+  "id": "j-judicious",
+  "w": "judicious",
+  "pos": "adjective",
+  "ipa": "/dʒuˈdɪʃəs/",
+  "reg": "formel",
+  "fr": "judicieux, avisé",
+  "def": "Showing wise and sensible choices, made with careful thought.",
+  "col": [
+   "a judicious choice",
+   "the judicious use of",
+   "a judicious mix",
+   "judiciously"
+  ],
+  "ex": [
+   "A [[judicious]] use of colour can make a small room feel bigger.",
+   "The novel benefits from a [[judicious]] mix of humour and tragedy."
+  ],
+  "piege": "Même sens que « judicieux », plus formel. Ne pas confondre avec <i>judicial</i> (judiciaire).",
+  "fam": "judiciously (adv.)",
+  "trous": [
+   {
+    "s": "With a ___ choice of examples, your essay will be much more convincing.",
+    "a": "judicious",
+    "fr": "Avec un choix judicieux d'exemples, ta dissertation sera beaucoup plus convaincante."
+   },
+   {
+    "s": "Use quotations ___: two short ones are better than one long one.",
+    "a": "judiciously",
+    "fr": "Utilise les citations avec discernement : deux courtes valent mieux qu'une longue.",
+    "alt": [
+     "sparingly"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un choix bien pensé",
+  "formes": [
+   "judicious",
+   "judiciously"
+  ]
+ },
+ {
+  "id": "j-purportedly",
+  "w": "purportedly",
+  "pos": "adverb",
+  "ipa": "/pəˈpɔːtɪdli/",
+  "reg": "formel",
+  "fr": "prétendument, soi-disant",
+  "def": "According to what is claimed, although this may not be true.",
+  "col": [
+   "purportedly written by",
+   "purportedly showing",
+   "purportedly from"
+  ],
+  "ex": [
+   "The painting, [[purportedly]] by a famous artist, sold for very little.",
+   "A video [[purportedly]] showing the attack spread rapidly online."
+  ],
+  "piege": "Plus soutenu que <i>supposedly</i> ou <i>allegedly</i> ; fréquent pour un document, une vidéo, un objet dont l'origine n'est pas prouvée.",
+  "fam": "purport (v.) · purported (adj.)",
+  "trous": [
+   {
+    "s": "The letter, ___ written by Napoleon, turned out to be a fake.",
+    "a": "purportedly",
+    "fr": "La lettre, prétendument écrite par Napoléon, s'est révélée être un faux.",
+    "alt": [
+     "allegedly",
+     "supposedly"
+    ]
+   },
+   {
+    "s": "Investigators examined the ___ evidence and found it had been edited.",
+    "a": "purported",
+    "fr": "Les enquêteurs ont examiné les prétendues preuves et ont découvert qu'elles avaient été retouchées.",
+    "alt": [
+     "alleged",
+     "supposed"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un document dont l'origine est douteuse",
+  "formes": [
+   "purportedly",
+   "purported"
+  ]
+ },
+ {
+  "id": "j-circumspect",
+  "w": "circumspect",
+  "pos": "adjective",
+  "ipa": "/ˈsɜːkəmspekt/",
+  "reg": "formel",
+  "fr": "circonspect, prudent",
+  "def": "Thinking very carefully before acting or speaking, in order to avoid risks.",
+  "col": [
+   "be circumspect about",
+   "more circumspect",
+   "a circumspect approach"
+  ],
+  "ex": [
+   "I'm a bit more [[circumspect]] about what I post online now.",
+   "Diplomats remained [[circumspect]] about the chances of a lasting peace."
+  ],
+  "piege": "Même sens que « circonspect ». Construction : <i>circumspect about something</i>. Synonymes : <i>cautious</i>, <i>wary</i>.",
+  "fam": "circumspection (n.)",
+  "trous": [
+   {
+    "s": "After being cheated once, she is more ___ about lending money.",
+    "a": "circumspect",
+    "fr": "Après avoir été trompée une fois, elle est plus circonspecte quand il s'agit de prêter de l'argent.",
+    "alt": [
+     "cautious",
+     "wary"
+    ]
+   },
+   {
+    "s": "Investors are ___, waiting to see how the new law works in practice.",
+    "a": "circumspect",
+    "fr": "Les investisseurs restent circonspects, ils attendent de voir comment la nouvelle loi fonctionne en pratique.",
+    "alt": [
+     "cautious",
+     "wary"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une situation où tu as préféré être prudent",
+  "formes": [
+   "circumspect",
+   "circumspection"
+  ]
+ },
+ {
+  "id": "j-prescient",
+  "w": "prescient",
+  "pos": "adjective",
+  "ipa": "/ˈpresiənt/",
+  "reg": "formel",
+  "fr": "visionnaire, prémonitoire",
+  "def": "Able to know or predict correctly what will happen in the future.",
+  "col": [
+   "a prescient warning",
+   "remarkably prescient",
+   "prove prescient"
+  ],
+  "ex": [
+   "My grandmother's warning about the storm turned out to be [[prescient]].",
+   "Orwell's novel now seems remarkably [[prescient]] about mass surveillance."
+  ],
+  "piege": "Prononciation : /ˈpresiənt/ (« PRÉ-si-ent »). Proche de <i>far-sighted</i> ; nom : <i>prescience</i>.",
+  "fam": "prescience (n.)",
+  "trous": [
+   {
+    "s": "Her ___ warnings about the housing bubble were ignored until it burst.",
+    "a": "prescient",
+    "fr": "Ses avertissements visionnaires sur la bulle immobilière ont été ignorés jusqu'à ce qu'elle éclate."
+   },
+   {
+    "s": "In 1990, the scientist made a ___ prediction about the rise of the internet.",
+    "a": "prescient",
+    "fr": "En 1990, le scientifique a fait une prédiction visionnaire sur l'essor d'internet."
+   }
+  ],
+  "ecris": "une phrase sur quelqu'un qui avait vu juste avant tout le monde",
+  "formes": [
+   "prescient",
+   "prescience"
+  ]
+ },
+ {
+  "id": "j-contrived",
+  "w": "contrived",
+  "pos": "adjective",
+  "ipa": "/kənˈtraɪvd/",
+  "reg": "courant",
+  "fr": "artificiel, forcé, peu naturel",
+  "def": "Obviously planned or invented, so that it seems false and unnatural.",
+  "col": [
+   "a contrived plot",
+   "a contrived situation",
+   "seem contrived",
+   "a contrived ending"
+  ],
+  "ex": [
+   "His surprise at the party seemed a little [[contrived]].",
+   "The novel's happy ending feels [[contrived]] after so much tragedy."
+  ],
+  "piege": "Proche de <i>far-fetched</i>, mais <i>contrived</i> insiste sur l'artifice : on voit les ficelles. Verbe : <i>contrive</i> (s'arranger pour, machiner).",
+  "fam": "contrive (v.) · contrivance (n.)",
+  "trous": [
+   {
+    "s": "The coincidence that brings the lovers together is too ___ to be believed.",
+    "a": "contrived",
+    "fr": "La coïncidence qui réunit les amants est trop artificielle pour être crédible."
+   },
+   {
+    "s": "Her smile in the photo looks ___: you can tell she was told to smile.",
+    "a": "contrived",
+    "fr": "Son sourire sur la photo a l'air forcé : on voit qu'on lui a demandé de sourire.",
+    "alt": [
+     "forced"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une fin de film ou de livre trop artificielle",
+  "formes": [
+   "contrived"
+  ]
+ },
+ {
+  "id": "j-wilfully",
+  "w": "wilfully",
+  "pos": "adverb",
+  "ipa": "/ˈwɪlfəli/",
+  "reg": "formel",
+  "fr": "délibérément, sciemment",
+  "def": "Deliberately, knowing that what you are doing is wrong or harmful.",
+  "col": [
+   "wilfully ignorant",
+   "wilfully ignore",
+   "wilfully blind",
+   "wilfully mislead"
+  ],
+  "ex": [
+   "He [[wilfully]] ignored my messages for a whole week.",
+   "Some politicians remain [[wilfully]] ignorant of the scientific evidence."
+  ],
+  "piege": "Orthographe britannique : <i>wilfully</i> (américain : <i>willfully</i>). Expression clé : <i>wilfully ignorant</i> = qui refuse de savoir.",
+  "fam": "wilful (adj.)",
+  "trous": [
+   {
+    "s": "The company ___ misled its customers about the dangers of the product.",
+    "a": "wilfully",
+    "fr": "L'entreprise a sciemment trompé ses clients sur les dangers du produit.",
+    "alt": [
+     "willfully",
+     "deliberately",
+     "knowingly"
+    ]
+   },
+   {
+    "s": "She was accused of ___ damage to school property.",
+    "a": "wilful",
+    "fr": "Elle a été accusée de dégradation volontaire du matériel scolaire.",
+    "alt": [
+     "willful",
+     "deliberate"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur quelqu'un qui refuse de voir la vérité",
+  "formes": [
+   "wilfully",
+   "willfully",
+   "wilful",
+   "willful"
+  ]
+ },
+ {
+  "id": "j-dogmatic",
+  "w": "dogmatic",
+  "pos": "adjective",
+  "ipa": "/dɒɡˈmætɪk/",
+  "reg": "courant",
+  "fr": "dogmatique",
+  "def": "Stating opinions as if they were certainly true and refusing to consider other views.",
+  "col": [
+   "a dogmatic approach",
+   "dogmatic views",
+   "dogmatic about",
+   "dogmatism"
+  ],
+  "ex": [
+   "My uncle is so [[dogmatic]] about diets that dinner always becomes a debate.",
+   "A [[dogmatic]] faith in free markets blinded many economists to the coming crisis."
+  ],
+  "piege": "Même sens qu'en français. Construction : <i>dogmatic about something</i>. Proche de <i>narrow-minded</i>, mais lié à des principes rigides.",
+  "fam": "dogma (n.) · dogmatism (n.) · dogmatically (adv.)",
+  "trous": [
+   {
+    "s": "A good scientist is not ___: she changes her mind when the evidence changes.",
+    "a": "dogmatic",
+    "fr": "Une bonne scientifique n'est pas dogmatique : elle change d'avis quand les données changent."
+   },
+   {
+    "s": "The party's ___ refusal to compromise made any deal impossible.",
+    "a": "dogmatic",
+    "fr": "Le refus dogmatique du parti de tout compromis a rendu tout accord impossible."
+   }
+  ],
+  "ecris": "une phrase sur quelqu'un qui ne remet jamais en cause ses idées",
+  "formes": [
+   "dogmatic",
+   "dogmatically",
+   "dogmatism"
+  ]
+ },
+ {
+  "id": "j-partisan",
+  "w": "partisan",
+  "pos": "adjective",
+  "ipa": "/ˌpɑːtɪˈzæn/",
+  "reg": "courant",
+  "fr": "partisan, partial",
+  "def": "Strongly supporting one political party or group, and unfair to the others.",
+  "col": [
+   "partisan politics",
+   "a partisan divide",
+   "deeply partisan",
+   "partisan bias"
+  ],
+  "ex": [
+   "Our family dinners became very [[partisan]] during the election.",
+   "Parliament has become so [[partisan]] that even simple laws are blocked."
+  ],
+  "piege": "En anglais, surtout politique : <i>partisan politics</i>. Également « partisan » (résistant) en histoire. Prononciation britannique : /ˌpɑːtɪˈzæn/ ou /ˈpɑːtɪzæn/.",
+  "fam": "partisanship (n.) · bipartisan (adj.)",
+  "trous": [
+   {
+    "s": "The newspaper is openly ___: it always supports the same party.",
+    "a": "partisan",
+    "fr": "Le journal est ouvertement partisan : il soutient toujours le même parti."
+   },
+   {
+    "s": "Healthcare has become a ___ issue that divides voters along party lines.",
+    "a": "partisan",
+    "fr": "La santé est devenue un sujet partisan qui divise les électeurs selon leur parti."
+   }
+  ],
+  "ecris": "une phrase sur un débat devenu trop partisan",
+  "formes": [
+   "partisan",
+   "partisanship"
+  ]
+ },
+ {
+  "id": "j-parochial",
+  "w": "parochial",
+  "pos": "adjective",
+  "ipa": "/pəˈrəʊkiəl/",
+  "reg": "formel",
+  "fr": "borné, étriqué, de clocher",
+  "def": "Interested only in your own small area or group, and not in wider issues.",
+  "col": [
+   "parochial concerns",
+   "a parochial attitude",
+   "narrowly parochial",
+   "parochialism"
+  ],
+  "ex": [
+   "Their [[parochial]] arguments about the village fête seemed tiny compared with world news.",
+   "The national press can be [[parochial]], ignoring major events abroad."
+  ],
+  "piege": "Sens propre : paroissial (<i>a parochial school</i>). Au figuré, l'esprit de clocher. Proche de <i>narrow-minded</i>, mais lié à un lieu ou à un groupe.",
+  "fam": "parochialism (n.)",
+  "trous": [
+   {
+    "s": "The council was criticised for its ___ focus on local car parks while the region faced a crisis.",
+    "a": "parochial",
+    "fr": "La mairie a été critiquée pour son intérêt de clocher pour les parkings locaux alors que la région traversait une crise."
+   },
+   {
+    "s": "Travelling abroad cured him of his ___ view of the world.",
+    "a": "parochial",
+    "fr": "Voyager à l'étranger l'a guéri de sa vision étriquée du monde."
+   }
+  ],
+  "ecris": "une phrase sur une attitude qui ne regarde pas plus loin que son village",
+  "formes": [
+   "parochial",
+   "parochialism"
+  ]
+ },
+ {
+  "id": "j-blithely",
+  "w": "blithely",
+  "pos": "adverb",
+  "ipa": "/ˈblaɪðli/",
+  "reg": "formel",
+  "fr": "avec insouciance, allègrement",
+  "def": "In a cheerful and careless way, without worrying about the problems involved.",
+  "col": [
+   "blithely ignore",
+   "blithely assume",
+   "blithely dismiss",
+   "blithely unaware"
+  ],
+  "ex": [
+   "He [[blithely]] assumed someone else would buy the tickets.",
+   "For years, governments [[blithely]] ignored warnings about rising debt."
+  ],
+  "piege": "Péjoratif à l'écrit : une insouciance qui frôle l'irresponsabilité. Prononciation : /ˈblaɪðli/, « th » comme dans <i>this</i>.",
+  "fam": "blithe (adj.)",
+  "trous": [
+   {
+    "s": "She ___ spent all her savings without thinking about next month's rent.",
+    "a": "blithely",
+    "fr": "Elle a dépensé toutes ses économies avec insouciance, sans penser au loyer du mois suivant.",
+    "alt": [
+     "carelessly"
+    ]
+   },
+   {
+    "s": "Tourists walked ___ past the warning signs and onto the thin ice.",
+    "a": "blithely",
+    "fr": "Les touristes sont passés allègrement devant les panneaux d'avertissement et se sont avancés sur la glace fine."
+   }
+  ],
+  "ecris": "une phrase sur quelqu'un qui ignore un danger avec insouciance",
+  "formes": [
+   "blithely",
+   "blithe"
+  ]
+ },
+ {
+  "id": "j-complicit",
+  "w": "complicit",
+  "pos": "adjective",
+  "ipa": "/kəmˈplɪsɪt/",
+  "reg": "formel",
+  "fr": "complice",
+  "def": "Involved with others in doing something wrong, sometimes just by not stopping it.",
+  "col": [
+   "complicit in",
+   "be complicit",
+   "complicit silence",
+   "complicity"
+  ],
+  "ex": [
+   "By laughing at the joke, we were all [[complicit]] in the bullying.",
+   "Many ordinary officials were [[complicit]] in the regime's crimes."
+  ],
+  "piege": "Adjectif : <i>complicit in something</i>. Le nom « un complice » se dit <i>an accomplice</i>. On peut être <i>complicit</i> par son silence.",
+  "fam": "complicity (n.)",
+  "trous": [
+   {
+    "s": "Staying silent made him ___ in the cover-up.",
+    "a": "complicit",
+    "fr": "En gardant le silence, il est devenu complice de la dissimulation."
+   },
+   {
+    "s": "The company was accused of being ___ in human rights abuses by its suppliers.",
+    "a": "complicit",
+    "fr": "L'entreprise a été accusée d'être complice des violations des droits humains commises par ses fournisseurs."
+   }
+  ],
+  "ecris": "une phrase sur quelqu'un qui est complice par son silence",
+  "formes": [
+   "complicit",
+   "complicity"
+  ]
+ },
+ {
+  "id": "j-inept",
+  "w": "inept",
+  "pos": "adjective",
+  "ipa": "/ɪˈnept/",
+  "reg": "courant",
+  "fr": "incompétent, maladroit",
+  "def": "Lacking skill, so that things are done badly.",
+  "col": [
+   "an inept performance",
+   "politically inept",
+   "socially inept",
+   "ineptitude"
+  ],
+  "ex": [
+   "I'm completely [[inept]] at anything involving a sewing machine.",
+   "The [[inept]] handling of the crisis cost the minister his job."
+  ],
+  "piege": "Faux ami partiel : « inepte » (stupide) est plus fort. <i>Inept</i> = incompétent, maladroit. Nom : <i>ineptitude</i>.",
+  "fam": "ineptitude (n.) · ineptly (adv.)",
+  "trous": [
+   {
+    "s": "The defence was so ___ that the other team scored five goals.",
+    "a": "inept",
+    "fr": "La défense était si mauvaise que l'autre équipe a marqué cinq buts.",
+    "alt": [
+     "incompetent"
+    ]
+   },
+   {
+    "s": "He is socially ___ and never knows what to say at parties.",
+    "a": "inept",
+    "fr": "Il est maladroit en société et ne sait jamais quoi dire aux fêtes.",
+    "alt": [
+     "awkward"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une activité où tu es complètement maladroit",
+  "formes": [
+   "inept",
+   "ineptly",
+   "ineptitude"
+  ]
+ },
+ {
+  "id": "j-beleaguered",
+  "w": "beleaguered",
+  "pos": "adjective",
+  "ipa": "/bɪˈliːɡəd/",
+  "reg": "formel",
+  "fr": "en difficulté, assiégé, aux abois",
+  "def": "Having to deal with a lot of problems or criticism at the same time.",
+  "col": [
+   "a beleaguered government",
+   "beleaguered staff",
+   "a beleaguered leader"
+  ],
+  "ex": [
+   "The [[beleaguered]] waiter was serving twenty tables on his own.",
+   "The [[beleaguered]] prime minister faced a vote of no confidence."
+  ],
+  "piege": "Sens historique : assiégé. Très fréquent dans la presse pour un dirigeant ou une institution en difficulté. Prononciation : /bɪˈliːɡəd/.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "After ten defeats in a row, the ___ coach was finally sacked.",
+    "a": "beleaguered",
+    "fr": "Après dix défaites d'affilée, l'entraîneur en difficulté a finalement été renvoyé."
+   },
+   {
+    "s": "Staff at the ___ hospital had to cope with strikes, budget cuts and a failed inspection.",
+    "a": "beleaguered",
+    "fr": "Le personnel de l'hôpital en difficulté a dû faire face à des grèves, des coupes budgétaires et une inspection ratée."
+   }
+  ],
+  "ecris": "une phrase sur une personne ou une institution assaillie de problèmes",
+  "formes": [
+   "beleaguered"
+  ]
+ },
+ {
+  "id": "j-indiscriminately",
+  "w": "indiscriminately",
+  "pos": "adverb",
+  "ipa": "/ˌɪndɪˈskrɪmɪnətli/",
+  "reg": "formel",
+  "fr": "sans discernement, aveuglément",
+  "def": "Without choosing carefully, so that people or things are affected at random.",
+  "col": [
+   "kill indiscriminately",
+   "used indiscriminately",
+   "fire indiscriminately",
+   "indiscriminate bombing"
+  ],
+  "ex": [
+   "Don't share photos [[indiscriminately]]; think about who might see them.",
+   "Witnesses said the soldiers fired [[indiscriminately]] into the crowd of unarmed civilians."
+  ],
+  "piege": "Fréquent pour la violence (<i>indiscriminate bombing</i>) mais aussi pour un usage excessif : <i>antibiotics used indiscriminately</i>.",
+  "fam": "indiscriminate (adj.)",
+  "trous": [
+   {
+    "s": "Antibiotics have been prescribed too ___, so bacteria have become resistant.",
+    "a": "indiscriminately",
+    "fr": "Les antibiotiques ont été prescrits trop aveuglément, si bien que les bactéries sont devenues résistantes."
+   },
+   {
+    "s": "The ___ bombing of cities killed thousands of civilians.",
+    "a": "indiscriminate",
+    "fr": "Le bombardement aveugle des villes a tué des milliers de civils."
+   }
+  ],
+  "ecris": "une phrase sur une chose faite sans aucun tri",
+  "formes": [
+   "indiscriminately",
+   "indiscriminate"
+  ]
+ },
+ {
+  "id": "j-burgeoning",
+  "w": "burgeoning",
+  "pos": "adjective",
+  "ipa": "/ˈbɜːdʒənɪŋ/",
+  "reg": "formel",
+  "fr": "en plein essor, florissant",
+  "def": "Growing or developing quickly.",
+  "col": [
+   "a burgeoning industry",
+   "a burgeoning population",
+   "burgeoning demand",
+   "a burgeoning career"
+  ],
+  "ex": [
+   "Her [[burgeoning]] career as a musician left little time for anything else.",
+   "The [[burgeoning]] middle class in Asia is changing the global economy."
+  ],
+  "piege": "Vient de <i>burgeon</i> (bourgeonner). Positif ou neutre : ce qui pousse vite, à la différence de <i>nascent</i>, qui commence à peine. Prononciation : /ˈbɜːdʒ-/.",
+  "fam": "burgeon (v.)",
+  "trous": [
+   {
+    "s": "The city's ___ population needs new schools and hospitals.",
+    "a": "burgeoning",
+    "fr": "La population de la ville, en pleine croissance, a besoin de nouvelles écoles et de nouveaux hôpitaux.",
+    "alt": [
+     "growing"
+    ]
+   },
+   {
+    "s": "There is a ___ market for second-hand clothes among young people.",
+    "a": "burgeoning",
+    "fr": "Il existe un marché florissant des vêtements d'occasion chez les jeunes.",
+    "alt": [
+     "growing"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un secteur ou une passion en plein essor",
+  "formes": [
+   "burgeoning",
+   "burgeon"
+  ]
+ },
+ {
+  "id": "j-quintessential",
+  "w": "quintessential",
+  "pos": "adjective",
+  "ipa": "/ˌkwɪntɪˈsenʃl/",
+  "reg": "formel",
+  "fr": "par excellence, typique",
+  "def": "Being the most typical or perfect example of something.",
+  "col": [
+   "the quintessential example",
+   "quintessentially British",
+   "the quintessential teenager"
+  ],
+  "ex": [
+   "Fish and chips by the sea is the [[quintessential]] British holiday meal.",
+   "Gatsby is the [[quintessential]] self-made man of the Jazz Age."
+  ],
+  "piege": "Généralement avec <i>the</i> : <i>the quintessential X</i>. Adverbe très fréquent : <i>quintessentially English</i>.",
+  "fam": "quintessentially (adv.) · quintessence (n.)",
+  "trous": [
+   {
+    "s": "With its red buses and black cabs, the street looked ___ London.",
+    "a": "quintessentially",
+    "fr": "Avec ses bus rouges et ses taxis noirs, la rue avait l'air londonienne par excellence."
+   },
+   {
+    "s": "The ___ road movie features two friends, a car and a long empty highway.",
+    "a": "quintessential",
+    "fr": "Le road movie par excellence met en scène deux amis, une voiture et une longue route déserte."
+   }
+  ],
+  "ecris": "une phrase sur l'exemple parfait d'une chose",
+  "formes": [
+   "quintessential",
+   "quintessentially",
+   "quintessence"
+  ]
+ },
+ {
+  "id": "j-emblematic",
+  "w": "emblematic",
+  "pos": "adjective",
+  "ipa": "/ˌembləˈmætɪk/",
+  "reg": "formel",
+  "fr": "emblématique, symbolique",
+  "def": "Representing a wider idea, problem or situation in a symbolic way.",
+  "col": [
+   "emblematic of",
+   "an emblematic figure",
+   "an emblematic case"
+  ],
+  "ex": [
+   "The empty shops are [[emblematic]] of the town's decline.",
+   "The fall of the Berlin Wall became [[emblematic]] of the end of the Cold War."
+  ],
+  "piege": "Construction : <i>emblematic of something</i>. Il ne veut pas dire « célèbre » : pour un monument célèbre, dis <i>iconic</i>.",
+  "fam": "emblem (n.)",
+  "trous": [
+   {
+    "s": "His story is ___ of a whole generation that lost faith in politics.",
+    "a": "emblematic",
+    "fr": "Son histoire est emblématique de toute une génération qui a perdu foi en la politique.",
+    "alt": [
+     "symbolic"
+    ]
+   },
+   {
+    "s": "The polar bear has become ___ of climate change.",
+    "a": "emblematic",
+    "fr": "L'ours polaire est devenu emblématique du changement climatique.",
+    "alt": [
+     "symbolic"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un détail qui symbolise une situation plus large",
+  "formes": [
+   "emblematic"
+  ]
+ },
+ {
+  "id": "j-unilaterally",
+  "w": "unilaterally",
+  "pos": "adverb",
+  "ipa": "/ˌjuːnɪˈlætrəli/",
+  "reg": "formel",
+  "fr": "unilatéralement",
+  "def": "Done by one person, group or country alone, without the agreement of others.",
+  "col": [
+   "act unilaterally",
+   "unilaterally declare",
+   "withdraw unilaterally",
+   "a unilateral decision"
+  ],
+  "ex": [
+   "My flatmate [[unilaterally]] decided we would paint the kitchen yellow.",
+   "The country [[unilaterally]] withdrew from the nuclear agreement."
+  ],
+  "piege": "Contraire : <i>jointly</i> ou <i>multilaterally</i>. Adjectif fréquent : <i>a unilateral decision</i> (avec <i>a</i>, car on prononce /juː/).",
+  "fam": "unilateral (adj.)",
+  "trous": [
+   {
+    "s": "Without consulting its allies, the government acted ___.",
+    "a": "unilaterally",
+    "fr": "Sans consulter ses alliés, le gouvernement a agi unilatéralement."
+   },
+   {
+    "s": "The president announced a ___ ceasefire, which the rebels ignored.",
+    "a": "unilateral",
+    "fr": "Le président a annoncé un cessez-le-feu unilatéral, que les rebelles ont ignoré."
+   }
+  ],
+  "ecris": "une phrase sur une décision prise seul, sans demander l'avis des autres",
+  "formes": [
+   "unilaterally",
+   "unilateral"
+  ]
+ },
+ {
+  "id": "j-seminal",
+  "w": "seminal",
+  "pos": "adjective",
+  "ipa": "/ˈsemɪnl/",
+  "reg": "formel",
+  "fr": "fondateur, majeur, déterminant",
+  "def": "Very important and influential, especially as the origin of later work.",
+  "col": [
+   "a seminal work",
+   "a seminal study",
+   "a seminal influence",
+   "a seminal moment"
+  ],
+  "ex": [
+   "That album was a [[seminal]] influence on every band I like.",
+   "Darwin's book was a [[seminal]] work that changed biology forever."
+  ],
+  "piege": "Pour une œuvre, une étude, un moment qui en inspirent d'autres : <i>a seminal work</i>. Plus fort que <i>important</i>.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Simone de Beauvoir's essay remains a ___ text of modern feminism.",
+    "a": "seminal",
+    "fr": "L'essai de Simone de Beauvoir reste un texte fondateur du féminisme moderne.",
+    "alt": [
+     "founding"
+    ]
+   },
+   {
+    "s": "The moon landing was a ___ moment for a whole generation of engineers.",
+    "a": "seminal",
+    "fr": "Les premiers pas sur la Lune ont été un moment déterminant pour toute une génération d'ingénieurs."
+   }
+  ],
+  "ecris": "une phrase sur une œuvre qui en a inspiré beaucoup d'autres",
+  "formes": [
+   "seminal"
+  ]
+ },
+ {
+  "id": "j-exhaustive",
+  "w": "exhaustive",
+  "pos": "adjective",
+  "ipa": "/ɪɡˈzɔːstɪv/",
+  "reg": "formel",
+  "fr": "exhaustif, complet",
+  "def": "Including every possible detail or element, so that nothing is missing.",
+  "col": [
+   "an exhaustive list",
+   "exhaustive research",
+   "an exhaustive search",
+   "by no means exhaustive"
+  ],
+  "ex": [
+   "This is not an [[exhaustive]] list, but it covers the main things to pack.",
+   "After an [[exhaustive]] search, the police found no trace of the missing boat."
+  ],
+  "piege": "Ne veut pas dire « épuisant » (<i>exhausting</i>). Formule utile : <i>This list is by no means exhaustive</i>.",
+  "fam": "exhaustively (adv.)",
+  "trous": [
+   {
+    "s": "The guide gives an ___ list of every museum in the city.",
+    "a": "exhaustive",
+    "fr": "Le guide donne une liste exhaustive de tous les musées de la ville.",
+    "alt": [
+     "extensive"
+    ]
+   },
+   {
+    "s": "The topic has been studied ___, so few questions remain.",
+    "a": "exhaustively",
+    "fr": "Le sujet a été étudié de façon exhaustive, si bien qu'il reste peu de questions.",
+    "alt": [
+     "thoroughly"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une liste ou une recherche complète",
+  "formes": [
+   "exhaustive",
+   "exhaustively"
+  ]
+ },
+ {
+  "id": "j-painstaking",
+  "w": "painstaking",
+  "pos": "adjective",
+  "ipa": "/ˈpeɪnzteɪkɪŋ/",
+  "reg": "courant",
+  "fr": "minutieux, laborieux, soigneux",
+  "def": "Done with great care and effort, paying attention to every small detail.",
+  "col": [
+   "painstaking research",
+   "painstaking work",
+   "painstaking care",
+   "painstakingly"
+  ],
+  "ex": [
+   "Restoring the old bike took months of [[painstaking]] work.",
+   "Historians reconstructed the events through [[painstaking]] research in the archives."
+  ],
+  "piege": "Proche de <i>meticulous</i>, mais <i>painstaking</i> insiste sur l'effort et le temps passé. Adverbe : <i>painstakingly restored</i>.",
+  "fam": "painstakingly (adv.) · take pains to (expr.)",
+  "trous": [
+   {
+    "s": "The model ship was ___ built from thousands of tiny pieces.",
+    "a": "painstakingly",
+    "fr": "La maquette du navire a été minutieusement construite à partir de milliers de minuscules pièces.",
+    "alt": [
+     "meticulously"
+    ]
+   },
+   {
+    "s": "Translating the poem required ___ attention to every word.",
+    "a": "painstaking",
+    "fr": "Traduire le poème exigeait une attention minutieuse à chaque mot.",
+    "alt": [
+     "meticulous"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un travail long et minutieux",
+  "formes": [
+   "painstaking",
+   "painstakingly"
+  ]
+ },
+ {
+  "id": "j-sparingly",
+  "w": "sparingly",
+  "pos": "adverb",
+  "ipa": "/ˈspeərɪŋli/",
+  "reg": "courant",
+  "fr": "avec parcimonie, modérément",
+  "def": "Using only a small amount of something, carefully and not wastefully.",
+  "col": [
+   "use sparingly",
+   "used sparingly",
+   "be sparing with"
+  ],
+  "ex": [
+   "This sauce is very hot, so use it [[sparingly]].",
+   "The writer uses dialogue [[sparingly]], which makes each line more powerful."
+  ],
+  "piege": "Toujours après le verbe : <i>use something sparingly</i>. Adjectif : <i>be sparing with praise</i> = être avare de compliments.",
+  "fam": "sparing (adj.)",
+  "trous": [
+   {
+    "s": "Water was rationed, so we used it ___, for drinking only.",
+    "a": "sparingly",
+    "fr": "L'eau était rationnée, alors nous l'utilisions avec parcimonie, seulement pour boire."
+   },
+   {
+    "s": "Use exclamation marks ___ in a formal essay: one is usually too many.",
+    "a": "sparingly",
+    "fr": "Utilise les points d'exclamation avec parcimonie dans une dissertation : un seul, c'est souvent déjà trop."
+   }
+  ],
+  "ecris": "une phrase sur quelque chose que tu utilises avec modération",
+  "formes": [
+   "sparingly",
+   "sparing"
+  ]
+ },
+ {
+  "id": "j-stringent",
+  "w": "stringent",
+  "pos": "adjective",
+  "ipa": "/ˈstrɪndʒənt/",
+  "reg": "formel",
+  "fr": "strict, rigoureux, sévère",
+  "def": "Very strict and demanding, especially about rules and standards.",
+  "col": [
+   "stringent rules",
+   "stringent controls",
+   "stringent standards",
+   "stringent requirements"
+  ],
+  "ex": [
+   "The airline has [[stringent]] rules about the size of hand luggage.",
+   "Europe has introduced more [[stringent]] standards for car emissions."
+  ],
+  "piege": "Plus formel que <i>strict</i>, pour des règles, des normes, des contrôles (pas pour une personne).",
+  "fam": "stringently (adv.)",
+  "trous": [
+   {
+    "s": "Food sold in the EU must meet ___ safety standards.",
+    "a": "stringent",
+    "fr": "Les aliments vendus dans l'UE doivent respecter des normes de sécurité rigoureuses.",
+    "alt": [
+     "strict"
+    ]
+   },
+   {
+    "s": "After the accident, the factory introduced ___ checks on every machine.",
+    "a": "stringent",
+    "fr": "Après l'accident, l'usine a instauré des contrôles stricts sur chaque machine.",
+    "alt": [
+     "strict"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une règle très stricte",
+  "formes": [
+   "stringent",
+   "stringently"
+  ]
+ },
+ {
+  "id": "j-draconian",
+  "w": "draconian",
+  "pos": "adjective",
+  "ipa": "/drəˈkəʊniən/",
+  "reg": "formel",
+  "fr": "draconien, très sévère",
+  "def": "Extremely severe and harsh, often more than is necessary or fair.",
+  "col": [
+   "draconian laws",
+   "draconian measures",
+   "draconian cuts",
+   "draconian restrictions"
+  ],
+  "ex": [
+   "Banning phones for the whole holiday seemed a bit [[draconian]] to my brother.",
+   "The regime introduced [[draconian]] laws against any form of protest."
+  ],
+  "piege": "En anglais toujours péjoratif (trop dur), alors que le français emploie parfois « draconien » de façon neutre (<i>des économies draconiennes</i>).",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Critics described the ___ cuts to public services as cruel.",
+    "a": "draconian",
+    "fr": "Les critiques ont qualifié de cruelles les coupes draconiennes dans les services publics.",
+    "alt": [
+     "harsh"
+    ]
+   },
+   {
+    "s": "Ten years in prison for a minor theft is a ___ punishment.",
+    "a": "draconian",
+    "fr": "Dix ans de prison pour un petit vol, c'est une peine draconienne.",
+    "alt": [
+     "harsh"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une règle ou une sanction beaucoup trop sévère",
+  "formes": [
+   "draconian"
+  ]
+ },
+ {
+  "id": "j-scathing",
+  "w": "scathing",
+  "pos": "adjective",
+  "ipa": "/ˈskeɪðɪŋ/",
+  "reg": "courant",
+  "fr": "cinglant, virulent",
+  "def": "Criticising someone or something very severely and harshly.",
+  "col": [
+   "a scathing attack",
+   "a scathing review",
+   "scathing criticism",
+   "scathing about"
+  ],
+  "ex": [
+   "The restaurant received a [[scathing]] review from a food critic.",
+   "The report was [[scathing]] about the government's handling of the pandemic."
+  ],
+  "piege": "Construction : <i>scathing about something</i>. Plus fort que <i>critical</i>. Prononciation : /ˈskeɪðɪŋ/, « th » comme dans <i>this</i>.",
+  "fam": "scathingly (adv.)",
+  "trous": [
+   {
+    "s": "In a ___ speech, the opposition leader called the budget a disaster.",
+    "a": "scathing",
+    "fr": "Dans un discours cinglant, le chef de l'opposition a qualifié le budget de désastre."
+   },
+   {
+    "s": "Critics were ___ about the film's lazy script.",
+    "a": "scathing",
+    "fr": "Les critiques ont été cinglants à propos du scénario paresseux du film."
+   }
+  ],
+  "ecris": "une phrase sur une critique très sévère",
+  "formes": [
+   "scathing",
+   "scathingly"
+  ]
+ },
+ {
+  "id": "j-singularly",
+  "w": "singularly",
+  "pos": "adverb",
+  "ipa": "/ˈsɪŋɡjələli/",
+  "reg": "formel",
+  "fr": "particulièrement, remarquablement",
+  "def": "To an unusual and very noticeable degree, often when something fails or is lacking.",
+  "col": [
+   "singularly failed",
+   "singularly unimpressive",
+   "singularly unhelpful"
+  ],
+  "ex": [
+   "The new phone was [[singularly]] unimpressive for its price.",
+   "The policy has [[singularly]] failed to reduce inequality."
+  ],
+  "piege": "Tournure journalistique typique : <i>X has singularly failed to…</i> = a complètement échoué à. Plus soutenu que <i>particularly</i>.",
+  "fam": "singular (adj.)",
+  "trous": [
+   {
+    "s": "The government has ___ failed to deal with the housing shortage.",
+    "a": "singularly",
+    "fr": "Le gouvernement a complètement échoué à résoudre la pénurie de logements.",
+    "alt": [
+     "utterly",
+     "conspicuously"
+    ]
+   },
+   {
+    "s": "It was a ___ unhelpful answer that told us nothing new.",
+    "a": "singularly",
+    "fr": "C'était une réponse remarquablement inutile qui ne nous apprenait rien de nouveau.",
+    "alt": [
+     "particularly"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un échec particulièrement net",
+  "formes": [
+   "singularly"
+  ]
+ },
+ {
+  "id": "j-acrimonious",
+  "w": "acrimonious",
+  "pos": "adjective",
+  "ipa": "/ˌækrɪˈməʊniəs/",
+  "reg": "formel",
+  "fr": "acrimonieux, amer, hargneux",
+  "def": "Full of angry and bitter words or feelings between people.",
+  "col": [
+   "an acrimonious divorce",
+   "an acrimonious dispute",
+   "an acrimonious debate",
+   "acrimony"
+  ],
+  "ex": [
+   "Their [[acrimonious]] break-up meant they could no longer share friends.",
+   "After an [[acrimonious]] debate, the bill was finally passed."
+  ],
+  "piege": "Pour une dispute, un divorce, un débat entre personnes, pas pour une personne seule (on dirait <i>bitter</i>). Nom : <i>acrimony</i>.",
+  "fam": "acrimony (n.)",
+  "trous": [
+   {
+    "s": "The meeting ended in ___ shouting between the two managers.",
+    "a": "acrimonious",
+    "fr": "La réunion s'est terminée par des cris pleins d'aigreur entre les deux responsables.",
+    "alt": [
+     "bitter"
+    ]
+   },
+   {
+    "s": "The band split up after an ___ dispute over money.",
+    "a": "acrimonious",
+    "fr": "Le groupe s'est séparé après une dispute acrimonieuse au sujet de l'argent."
+   }
+  ],
+  "ecris": "une phrase sur une dispute pleine d'amertume",
+  "formes": [
+   "acrimonious",
+   "acrimony"
+  ]
+ },
+ {
+  "id": "j-knee-jerk",
+  "w": "knee-jerk",
+  "pos": "adjective",
+  "ipa": "/ˈniː dʒɜːk/",
+  "reg": "courant",
+  "fr": "réflexe, irréfléchi",
+  "def": "Done immediately and without thinking, as an automatic reaction.",
+  "col": [
+   "a knee-jerk reaction",
+   "a knee-jerk response",
+   "a knee-jerk decision"
+  ],
+  "ex": [
+   "My [[knee-jerk]] reaction was to say no, but then I thought about it.",
+   "Banning the app was a [[knee-jerk]] response to public panic."
+  ],
+  "piege": "Toujours devant un nom : <i>a knee-jerk reaction</i>. Image du réflexe rotulien ; péjoratif : on n'a pas réfléchi.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Raising prison sentences after every crime is a ___ response that rarely works.",
+    "a": "knee-jerk",
+    "fr": "Alourdir les peines de prison après chaque crime est une réponse réflexe qui fonctionne rarement.",
+    "alt": [
+     "kneejerk"
+    ]
+   },
+   {
+    "s": "Try not to give a ___ answer; take a moment to think.",
+    "a": "knee-jerk",
+    "fr": "Essaie de ne pas répondre par réflexe ; prends un moment pour réfléchir.",
+    "alt": [
+     "kneejerk"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une réaction que tu as eue sans réfléchir",
+  "formes": [
+   "knee-jerk",
+   "kneejerk"
+  ]
+ },
+ {
+  "id": "j-heavy-handed",
+  "w": "heavy-handed",
+  "pos": "adjective",
+  "ipa": "/ˌhevi ˈhændɪd/",
+  "reg": "courant",
+  "fr": "brutal, autoritaire, lourd",
+  "def": "Using too much force or control, without enough sensitivity.",
+  "col": [
+   "heavy-handed policing",
+   "a heavy-handed approach",
+   "heavy-handed tactics"
+  ],
+  "ex": [
+   "My parents' rules about screen time felt a bit [[heavy-handed]].",
+   "The police were criticised for their [[heavy-handed]] treatment of peaceful protesters."
+  ],
+  "piege": "Péjoratif : trop de fermeté, pas assez de tact. Peut aussi décrire un style lourd : <i>a heavy-handed metaphor</i>.",
+  "fam": "heavy-handedness (n.)",
+  "trous": [
+   {
+    "s": "The government's ___ response to the strike only made the workers angrier.",
+    "a": "heavy-handed",
+    "fr": "La réponse brutale du gouvernement à la grève n'a fait qu'exaspérer davantage les travailleurs.",
+    "alt": [
+     "heavy handed"
+    ]
+   },
+   {
+    "s": "Sending riot police to a peaceful student protest was ___ and unnecessary.",
+    "a": "heavy-handed",
+    "fr": "Envoyer les CRS face à une manifestation pacifique d'étudiants était brutal et inutile.",
+    "alt": [
+     "heavy handed"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une réaction trop autoritaire",
+  "formes": [
+   "heavy-handed",
+   "heavy-handedness"
+  ]
+ },
+ {
+  "id": "j-perversely",
+  "w": "perversely",
+  "pos": "adverb",
+  "ipa": "/pəˈvɜːsli/",
+  "reg": "formel",
+  "fr": "paradoxalement, contre toute logique",
+  "def": "In a way that is the opposite of what is expected or reasonable.",
+  "col": [
+   "perversely enough",
+   "perversely encourage",
+   "perversely reward"
+  ],
+  "ex": [
+   "The longer the queue, the more people [[perversely]] want to join it.",
+   "High taxes on alcohol can [[perversely]] encourage illegal production."
+  ],
+  "piege": "Ne veut pas dire « de façon perverse » au sens moral : <i>perversely</i> signale un effet contraire à la logique, avec une nuance d'absurdité. Proche de <i>paradoxically</i>.",
+  "fam": "perverse (adj.) · perversity (n.)",
+  "trous": [
+   {
+    "s": "The ban ___ made the film more popular than ever.",
+    "a": "perversely",
+    "fr": "L'interdiction a paradoxalement rendu le film plus populaire que jamais.",
+    "alt": [
+     "paradoxically",
+     "ironically"
+    ]
+   },
+   {
+    "s": "Some measures meant to protect wildlife have ___ harmed it.",
+    "a": "perversely",
+    "fr": "Certaines mesures destinées à protéger la faune lui ont, contre toute logique, nui.",
+    "alt": [
+     "paradoxically",
+     "ironically"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une mesure qui a eu un effet absurde",
+  "formes": [
+   "perversely",
+   "perverse"
+  ]
+ },
+ {
+  "id": "j-deep-seated",
+  "w": "deep-seated",
+  "pos": "adjective",
+  "ipa": "/ˌdiːp ˈsiːtɪd/",
+  "reg": "courant",
+  "fr": "profond, ancré, invétéré",
+  "def": "Strongly felt within a person or group for a long time, like a fear or a prejudice, and hard to remove.",
+  "col": [
+   "deep-seated fears",
+   "deep-seated prejudice",
+   "deep-seated anxiety",
+   "deep-seated problems"
+  ],
+  "ex": [
+   "She has had a [[deep-seated]] fear of water since childhood.",
+   "Laws alone cannot erase [[deep-seated]] prejudices that have been passed down for generations."
+  ],
+  "piege": "Pour une émotion, une peur, un préjugé enfoui (<i>deep-seated fears</i>). Synonyme : <i>deep-rooted</i>. Pour des positions ou des intérêts, préfère <i>entrenched</i>.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "His anger at authority comes from a ___ resentment going back to his childhood.",
+    "a": "deep-seated",
+    "fr": "Sa colère contre l'autorité vient d'une rancœur profonde qui remonte à son enfance.",
+    "alt": [
+     "deep-rooted"
+    ]
+   },
+   {
+    "s": "Racism is often a ___ prejudice that education takes years to change.",
+    "a": "deep-seated",
+    "fr": "Le racisme est souvent un préjugé profondément ancré que l'éducation met des années à changer.",
+    "alt": [
+     "deep-rooted"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une peur ou une conviction très ancienne",
+  "formes": [
+   "deep-seated"
+  ]
+ },
+ {
+  "id": "j-lacklustre",
+  "w": "lacklustre",
+  "pos": "adjective",
+  "ipa": "/ˈlæklʌstə/",
+  "reg": "courant",
+  "fr": "terne, sans éclat, décevant",
+  "def": "Without energy, excitement or brilliance, and therefore disappointing.",
+  "col": [
+   "a lacklustre performance",
+   "lacklustre sales",
+   "a lacklustre campaign"
+  ],
+  "ex": [
+   "After a [[lacklustre]] first half, the team woke up and scored twice.",
+   "The candidate's [[lacklustre]] campaign failed to inspire young voters."
+  ],
+  "piege": "Orthographe britannique : <i>lacklustre</i> (américain : <i>lackluster</i>). Plus imagé que <i>mediocre</i> : il manque d'éclat, d'élan.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "The singer gave a ___ performance and seemed bored on stage.",
+    "a": "lacklustre",
+    "fr": "Le chanteur a livré une prestation terne et semblait s'ennuyer sur scène.",
+    "alt": [
+     "lackluster"
+    ]
+   },
+   {
+    "s": "Despite heavy advertising, sales of the new phone were ___.",
+    "a": "lacklustre",
+    "fr": "Malgré une publicité massive, les ventes du nouveau téléphone ont été décevantes.",
+    "alt": [
+     "lackluster"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une prestation décevante",
+  "formes": [
+   "lacklustre",
+   "lackluster"
+  ]
+ },
+ {
+  "id": "j-innocuous",
+  "w": "innocuous",
+  "pos": "adjective",
+  "ipa": "/ɪˈnɒkjuəs/",
+  "reg": "formel",
+  "fr": "inoffensif, anodin",
+  "def": "Not likely to harm or offend anyone.",
+  "col": [
+   "an innocuous question",
+   "an innocuous remark",
+   "seemingly innocuous",
+   "perfectly innocuous"
+  ],
+  "ex": [
+   "I asked a fairly [[innocuous]] question, but she looked offended.",
+   "Seemingly [[innocuous]] data, such as your location, can reveal a lot about you."
+  ],
+  "piege": "Plus soutenu que <i>harmless</i>. Souvent avec <i>seemingly</i> : ce qui a l'air anodin ne l'est pas forcément.",
+  "fam": "innocuously (adv.)",
+  "trous": [
+   {
+    "s": "The email looked ___, but it contained a virus.",
+    "a": "innocuous",
+    "fr": "Le courriel avait l'air anodin, mais il contenait un virus.",
+    "alt": [
+     "harmless"
+    ]
+   },
+   {
+    "s": "What began as an ___ joke ended in a serious argument.",
+    "a": "innocuous",
+    "fr": "Ce qui avait commencé comme une blague anodine s'est terminé en dispute sérieuse.",
+    "alt": [
+     "harmless"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur quelque chose d'anodin en apparence",
+  "formes": [
+   "innocuous",
+   "innocuously"
+  ]
+ },
+ {
+  "id": "j-vicariously",
+  "w": "vicariously",
+  "pos": "adverb",
+  "ipa": "/vɪˈkeəriəsli/",
+  "reg": "formel",
+  "fr": "par procuration",
+  "def": "Through the experiences of another person, rather than by doing something yourself.",
+  "col": [
+   "live vicariously through",
+   "experience vicariously",
+   "enjoy vicariously",
+   "vicarious pleasure"
+  ],
+  "ex": [
+   "I live [[vicariously]] through my friend's travel photos.",
+   "Through novels, readers [[vicariously]] experience lives they will never know."
+  ],
+  "piege": "Expression clé : <i>live vicariously through someone</i>. Prononciation : /vɪˈkeəriəsli/. Adjectif : <i>vicarious pleasure</i>.",
+  "fam": "vicarious (adj.)",
+  "trous": [
+   {
+    "s": "Parents sometimes try to live ___ through their children's success.",
+    "a": "vicariously",
+    "fr": "Les parents essaient parfois de vivre par procuration à travers la réussite de leurs enfants."
+   },
+   {
+    "s": "Watching sport gives fans a ___ thrill of victory.",
+    "a": "vicarious",
+    "fr": "Regarder du sport procure aux supporters le frisson de la victoire par procuration."
+   }
+  ],
+  "ecris": "une phrase sur une expérience que tu as vécue par procuration",
+  "formes": [
+   "vicariously",
+   "vicarious"
+  ]
+ }
+]

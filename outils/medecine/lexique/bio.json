@@ -1,0 +1,1966 @@
+[
+ {
+  "id": "acide-amine",
+  "mot": "Acide aminé",
+  "mots": [
+   "acide aminé",
+   "acides aminés"
+  ],
+  "def": "Molécule qui porte sur un même carbone, le carbone α, une fonction amine (–NH₂), une fonction acide carboxylique (–COOH), un hydrogène et une chaîne latérale R propre à chacun.",
+  "place": "C'est la brique des protéines : le code génétique en utilise 20, unis par des liaisons peptidiques ; neuf sont essentiels (l'alimentation doit les apporter). Selon le pH, ses fonctions acide et amine portent des charges (zwitterion au pH du sang).",
+  "voir": [
+   "chaine-laterale",
+   "liaison-peptidique",
+   "zwitterion"
+  ],
+  "ch": "bio1",
+  "lecon": "Structure commune et chiralité"
+ },
+ {
+  "id": "chaine-laterale",
+  "mot": "Chaîne latérale (R)",
+  "mots": [
+   "chaîne latérale",
+   "chaînes latérales"
+  ],
+  "def": "Partie d'un acide aminé qui change de l'un à l'autre ; le reste de la formule est commun aux 20 acides aminés standard.",
+  "place": "Elle donne à chaque acide aminé son caractère (apolaire, polaire, chargé) et commande le repliement de la protéine : les apolaires au cœur, les polaires en surface. Les interactions entre chaînes latérales tiennent la structure tertiaire.",
+  "voir": [
+   "acide-amine",
+   "apolaire",
+   "structure-tertiaire"
+  ],
+  "ch": "bio1",
+  "lecon": "Structure commune et chiralité"
+ },
+ {
+  "id": "residu",
+  "mot": "Résidu",
+  "mots": [
+   "résidu",
+   "résidus"
+  ],
+  "def": "Acide aminé engagé dans une chaîne peptidique ; il pèse en moyenne environ 110 Da.",
+  "place": "Sert à estimer la taille d'une protéine : une protéine de 55 kDa compte environ 500 résidus (55 000 / 110).",
+  "voir": [
+   "acide-amine",
+   "liaison-peptidique",
+   "structure-primaire"
+  ],
+  "ch": "bio1",
+  "lecon": "Structure commune et chiralité"
+ },
+ {
+  "id": "carbone-asymetrique",
+  "mot": "Carbone asymétrique",
+  "mots": [
+   "carbone asymétrique",
+   "carbones asymétriques"
+  ],
+  "def": "Carbone qui porte quatre substituants différents ; la molécule existe alors sous deux formes, images l'une de l'autre dans un miroir et non superposables.",
+  "place": "Le carbone α des acides aminés (sauf la glycine) et les carbones des oses en sont ; un aldose à n carbones en a n − 2. Ils fondent les séries D et L et la notion d'épimère.",
+  "voir": [
+   "serie-d-l",
+   "epimere"
+  ],
+  "ch": "bio1",
+  "lecon": "Structure commune et chiralité"
+ },
+ {
+  "id": "serie-d-l",
+  "mot": "Séries D et L",
+  "mots": [
+   "série L",
+   "série D"
+  ],
+  "def": "Les deux configurations d'une molécule chirale, lues en représentation de Fischer : pour un acide aminé, amine à gauche = L ; pour un ose, –OH de l'avant-dernier carbone à droite = D.",
+  "place": "Les protéines humaines n'utilisent que des acides aminés L ; les oses naturels sont presque tous D. Des acides aminés D existent dans la paroi des bactéries (D-alanine).",
+  "piege": "D/L n'est ni R/S ni le sens de rotation de la lumière : la L-alanine est dextrogyre, le D-fructose lévogyre.",
+  "voir": [
+   "carbone-asymetrique",
+   "acide-amine",
+   "aldose-cetose"
+  ],
+  "ch": "bio1",
+  "lecon": "Structure commune et chiralité"
+ },
+ {
+  "id": "glycine",
+  "mot": "Glycine",
+  "mots": [
+   "glycine"
+  ],
+  "def": "Le plus petit acide aminé : sa chaîne latérale est un simple H, si bien que son carbone α n'est pas asymétrique.",
+  "place": "Seul acide aminé standard non chiral. Très souple, elle déstabilise l'hélice α ; assez petite pour tenir au centre de la triple hélice du collagène (une glycine tous les trois résidus). Sa courbe de titrage est le modèle classique (pKa 2,3 et 9,6 ; pHi ≈ 6).",
+  "voir": [
+   "collagene",
+   "point-isoelectrique"
+  ],
+  "ch": "bio1",
+  "lecon": "Structure commune et chiralité"
+ },
+ {
+  "id": "apolaire",
+  "mot": "Apolaire",
+  "mots": [
+   "apolaire",
+   "apolaires"
+  ],
+  "def": "Se dit d'une molécule ou d'une chaîne latérale sans charge ni groupement polaire : elle est hydrophobe. Pour un acide aminé, c'est une chaîne purement carbonée.",
+  "place": "Les chaînes apolaires se regroupent au cœur des protéines, loin de l'eau (effet hydrophobe), et garnissent les segments transmembranaires (leucine, isoleucine, valine).",
+  "voir": [
+   "chaine-laterale",
+   "effet-hydrophobe",
+   "drepanocytose"
+  ],
+  "ch": "bio1",
+  "lecon": "Classer les acides aminés ; les essentiels"
+ },
+ {
+  "id": "histidine",
+  "mot": "Histidine",
+  "mots": [
+   "histidine"
+  ],
+  "def": "Acide aminé basique dont la chaîne latérale (un cycle azoté) a un pKa proche de 6.",
+  "place": "Seule chaîne dont le pKa est proche du pH physiologique : elle capte ou cède un proton dans la cellule, d'où sa présence dans les sites actifs et son rôle de tampon (38 histidines dans l'hémoglobine). Acide aminé essentiel ; sa décarboxylation donne l'histamine.",
+  "voir": [
+   "pka",
+   "pouvoir-tampon"
+  ],
+  "ch": "bio1",
+  "lecon": "Classer les acides aminés ; les essentiels"
+ },
+ {
+  "id": "pont-disulfure",
+  "mot": "Pont disulfure",
+  "mots": [
+   "pont disulfure",
+   "ponts disulfures"
+  ],
+  "def": "Liaison covalente –S–S– formée par l'oxydation des thiols de deux cystéines.",
+  "place": "Seule liaison covalente parmi celles qui tiennent la structure tertiaire ; fréquente dans les protéines extracellulaires (insuline, anticorps), car le cytosol, réducteur, la défait.",
+  "piege": "Le β-mercaptoéthanol réduit les ponts disulfures ; il ne coupe pas les liaisons peptidiques.",
+  "voir": [
+   "structure-tertiaire",
+   "denaturation"
+  ],
+  "ch": "bio1",
+  "lecon": "Classer les acides aminés ; les essentiels"
+ },
+ {
+  "id": "drepanocytose",
+  "mot": "Drépanocytose",
+  "mots": [
+   "drépanocytose"
+  ],
+  "def": "Maladie génétique où le 6e acide aminé de la chaîne β de l'hémoglobine, un glutamate, est remplacé par une valine (hémoglobine S).",
+  "place": "Exemple d'un seul résidu qui change tout : la valine apolaire en surface fait s'agréger les hémoglobines privées d'O₂ en fibres ; les hématies se déforment en faucille, bouchent les petits vaisseaux et sont détruites (anémie).",
+  "voir": [
+   "apolaire",
+   "structure-primaire",
+   "chaine-laterale"
+  ],
+  "ch": "bio1",
+  "lecon": "Classer les acides aminés ; les essentiels"
+ },
+ {
+  "id": "pka",
+  "mot": "pKa",
+  "mots": [
+   "pKa"
+  ],
+  "def": "Pour un couple acide/base, pH auquel la forme acide et la forme basique sont à concentration égale (pKa = −log Ka).",
+  "place": "Une fonction perd son proton quand le pH dépasse son pKa. Pour un acide aminé : ≈ 2 pour l'α-COOH, 9 à 10 pour l'α-NH₃⁺, plus un troisième si la chaîne est ionisable. Un acide aminé tamponne autour de ses pKa.",
+  "voir": [
+   "henderson-hasselbalch",
+   "zwitterion",
+   "point-isoelectrique",
+   "pouvoir-tampon"
+  ],
+  "ch": "bio1",
+  "lecon": "Charge et pH : Henderson-Hasselbalch et titrage"
+ },
+ {
+  "id": "zwitterion",
+  "mot": "Zwitterion",
+  "mots": [
+   "zwitterion",
+   "zwitterions"
+  ],
+  "def": "Ion mixte : molécule qui porte à la fois une charge + (NH₃⁺) et une charge − (COO⁻).",
+  "place": "Forme d'un acide aminé au pH physiologique (≈ 7,4) ; sa charge nette est nulle si la chaîne n'est pas ionisable. Les zwitterions forment des cristaux tenus par des liaisons ioniques, comme un sel.",
+  "voir": [
+   "pka",
+   "point-isoelectrique",
+   "acide-amine"
+  ],
+  "ch": "bio1",
+  "lecon": "Charge et pH : Henderson-Hasselbalch et titrage"
+ },
+ {
+  "id": "henderson-hasselbalch",
+  "mot": "Équation d'Henderson-Hasselbalch",
+  "mots": [
+   "Henderson-Hasselbalch"
+  ],
+  "def": "Relation qui donne le pH d'un couple acide/base : pH = pKa + log([base]/[acide]), la base étant la forme qui a perdu le proton.",
+  "place": "À pH = pKa, 50/50 ; un pH de plus, dix fois plus de base (≈ 91 %) ; deux de plus, cent fois (≈ 99 %). Elle permet de calculer la part protonée d'une chaîne, par exemple l'histidine dans le sang.",
+  "voir": [
+   "pka",
+   "pouvoir-tampon",
+   "zwitterion"
+  ],
+  "ch": "bio1",
+  "lecon": "Charge et pH : Henderson-Hasselbalch et titrage"
+ },
+ {
+  "id": "pouvoir-tampon",
+  "mot": "Pouvoir tampon",
+  "mots": [
+   "pouvoir tampon",
+   "zones tampons"
+  ],
+  "def": "Capacité d'une solution à limiter les variations de pH quand on ajoute un acide ou une base ; elle est maximale au pKa du couple.",
+  "place": "Un tampon efficace a un pKa proche du pH à défendre : parmi les acides aminés, seule la chaîne de l'histidine convient au sang. Le principal tampon du plasma reste le couple CO₂/bicarbonate.",
+  "piege": "Le pouvoir tampon est minimal au pHi (là où le pH saute) et maximal à chaque pKa.",
+  "voir": [
+   "pka",
+   "histidine",
+   "point-isoelectrique"
+  ],
+  "ch": "bio1",
+  "lecon": "Point isoélectrique, pouvoir tampon et propriétés physiques"
+ },
+ {
+  "id": "point-isoelectrique",
+  "mot": "Point isoélectrique (pHi)",
+  "mots": [
+   "pHi"
+  ],
+  "def": "pH auquel la charge nette moyenne d'un acide aminé ou d'une protéine est nulle : elle ne migre pas dans un champ électrique.",
+  "place": "Chaîne non ionisable : moyenne des deux pKa (glycine ≈ 6) ; acide aminé acide vers 3, basique vers 10. En dessous du pHi la molécule est chargée + (vers la cathode), au-dessus − (vers l'anode). La solubilité d'une protéine est minimale à son pHi (caséine du lait vers pH 4,6).",
+  "voir": [
+   "pka",
+   "electrophorese"
+  ],
+  "ch": "bio1",
+  "lecon": "Point isoélectrique, pouvoir tampon et propriétés physiques"
+ },
+ {
+  "id": "electrophorese",
+  "mot": "Électrophorèse",
+  "mots": [
+   "électrophorèse"
+  ],
+  "def": "Séparation de molécules chargées par leur migration dans un champ électrique.",
+  "place": "Pour les acides aminés, le sens dépend du pH par rapport au pHi. Pour les protéines : SDS-PAGE (selon la taille), focalisation isoélectrique (selon le pHi), et à l'hôpital l'électrophorèse des protéines du sérum (pic monoclonal du myélome).",
+  "voir": [
+   "point-isoelectrique",
+   "sds-page"
+  ],
+  "ch": "bio1",
+  "lecon": "Point isoélectrique, pouvoir tampon et propriétés physiques"
+ },
+ {
+  "id": "modification-post-traductionnelle",
+  "mot": "Modification post-traductionnelle",
+  "mots": [
+   "modifications post-traductionnelles"
+  ],
+  "def": "Changement chimique d'un résidu fait par une enzyme après la traduction (ajout d'un groupement ou coupure de la chaîne).",
+  "place": "Elles élargissent le répertoire des 20 acides aminés : phosphorylation, glycosylation, hydroxylation (collagène), γ-carboxylation (coagulation), méthylation, ubiquitination, clivage (proinsuline).",
+  "voir": [
+   "phosphorylation",
+   "glycosylation",
+   "gamma-carboxylation",
+   "peptide-c"
+  ],
+  "ch": "bio1",
+  "lecon": "Résidus modifiés et précurseurs de molécules actives"
+ },
+ {
+  "id": "phosphorylation",
+  "mot": "Phosphorylation",
+  "mots": [
+   "phosphorylation"
+  ],
+  "def": "Ajout d'un groupement phosphate sur une molécule ; sur une protéine, il se fixe sur le –OH d'une sérine, d'une thréonine ou d'une tyrosine.",
+  "place": "Le phosphate apporte deux charges négatives : la protéine change de forme et d'activité. C'est un interrupteur réversible, posé par les kinases et retiré par les phosphatases.",
+  "voir": [
+   "kinase",
+   "modification-post-traductionnelle"
+  ],
+  "ch": "bio1",
+  "lecon": "Résidus modifiés et précurseurs de molécules actives"
+ },
+ {
+  "id": "kinase",
+  "mot": "Kinase",
+  "mots": [
+   "kinase",
+   "kinases"
+  ],
+  "def": "Enzyme qui transfère un phosphate, en général venu de l'ATP, sur une molécule (par exemple sur un résidu d'une protéine).",
+  "place": "Elle allume ou éteint des protéines par phosphorylation. Cible de médicaments : l'imatinib bloque la kinase anormale BCR-ABL de la leucémie myéloïde chronique.",
+  "piege": "Une kinase est une transférase, pas une ligase : ajouter un phosphate venu de l'ATP n'est pas unir deux molécules.",
+  "voir": [
+   "phosphorylation",
+   "transferase"
+  ],
+  "ch": "bio1",
+  "lecon": "Résidus modifiés et précurseurs de molécules actives"
+ },
+ {
+  "id": "gamma-carboxylation",
+  "mot": "γ-carboxylation",
+  "mots": [
+   "γ-carboxylation"
+  ],
+  "def": "Ajout d'un second carboxyle sur le carbone γ de résidus glutamate ; elle exige la vitamine K.",
+  "place": "Elle a lieu dans le foie sur les facteurs de coagulation II, VII, IX et X : les carboxyles ajoutés fixent le calcium, sans quoi les facteurs sont inactifs.",
+  "voir": [
+   "vitamine-k",
+   "modification-post-traductionnelle"
+  ],
+  "ch": "bio1",
+  "lecon": "Résidus modifiés et précurseurs de molécules actives"
+ },
+ {
+  "id": "vitamine-k",
+  "mot": "Vitamine K, antivitamines K",
+  "mots": [
+   "vitamine K",
+   "antivitamines K"
+  ],
+  "def": "Vitamine liposoluble indispensable à la γ-carboxylation des facteurs de coagulation II, VII, IX et X ; les antivitamines K (warfarine), anticoagulants, bloquent son recyclage.",
+  "place": "Sans vitamine K, ou sous antivitamine K, ces facteurs sont fabriqués mais ne fixent pas le calcium : ils restent inactifs. Le traitement par antivitamine K se surveille par l'INR ; en cas de surdosage, l'antidote est la vitamine K.",
+  "voir": [
+   "gamma-carboxylation",
+   "modification-post-traductionnelle"
+  ],
+  "ch": "bio1",
+  "lecon": "Résidus modifiés et précurseurs de molécules actives"
+ },
+ {
+  "id": "transamination",
+  "mot": "Transamination",
+  "mots": [
+   "transamination"
+  ],
+  "def": "Transfert du groupement amine d'un acide aminé sur l'α-cétoglutarate, qui devient du glutamate.",
+  "place": "Première étape de la dégradation des acides aminés, surtout dans le foie ; le glutamate libère ensuite l'azote en ammoniac, que le foie transforme en urée.",
+  "voir": [
+   "aminotransferase",
+   "transferase"
+  ],
+  "ch": "bio1",
+  "lecon": "Le devenir des acides aminés"
+ },
+ {
+  "id": "aminotransferase",
+  "mot": "Aminotransférase (transaminase)",
+  "mots": [
+   "aminotransférases",
+   "transaminases",
+   "ALAT",
+   "ASAT"
+  ],
+  "def": "Enzyme qui catalyse la transamination ; son coenzyme, le phosphate de pyridoxal, dérive de la vitamine B6.",
+  "place": "ALAT et ASAT, abondantes dans les hépatocytes, passent dans le sang quand ces cellules meurent : leur forte hausse signe une cytolyse hépatique (hépatite, intoxication au paracétamol). L'ASAT est aussi présente dans le cœur, les muscles et les hématies.",
+  "voir": [
+   "transamination",
+   "transferase"
+  ],
+  "ch": "bio1",
+  "lecon": "Le devenir des acides aminés"
+ },
+ {
+  "id": "liaison-peptidique",
+  "mot": "Liaison peptidique",
+  "mots": [
+   "liaison peptidique",
+   "liaisons peptidiques"
+  ],
+  "def": "Liaison amide (–CO–NH–) qui unit l'α-carboxyle d'un acide aminé à l'α-amine du suivant, avec libération d'une molécule d'eau.",
+  "place": "Par résonance, la liaison C–N a un caractère partiel de double liaison : elle est plane, rigide, presque toujours trans. Stable, elle n'est coupée que par une hydrolyse acide forte ou par des protéases.",
+  "piege": "La dénaturation ne rompt pas les liaisons peptidiques ; le réactif du biuret, lui, les détecte.",
+  "voir": [
+   "structure-primaire",
+   "protease"
+  ],
+  "ch": "bio2",
+  "lecon": "Liaison peptidique, peptides et structure primaire"
+ },
+ {
+  "id": "polypeptide",
+  "mot": "Peptide, polypeptide",
+  "mots": [
+   "polypeptide",
+   "oligopeptide",
+   "tripeptide",
+   "dipeptides"
+  ],
+  "def": "Chaîne d'acides aminés unis par des liaisons peptidiques : oligopeptide pour quelques résidus, polypeptide au-delà, protéine à partir d'environ 50 résidus.",
+  "place": "Une chaîne s'écrit de l'extrémité N-terminale à la C-terminale : Ala-Gly et Gly-Ala sont deux dipeptides différents. Exemples : glutathion (3), ocytocine (9), insuline (51).",
+  "voir": [
+   "liaison-peptidique",
+   "residu"
+  ],
+  "ch": "bio2",
+  "lecon": "Liaison peptidique, peptides et structure primaire"
+ },
+ {
+  "id": "protease",
+  "mot": "Protéase",
+  "mots": [
+   "protéases"
+  ],
+  "def": "Enzyme qui hydrolyse des liaisons peptidiques précises.",
+  "place": "La trypsine coupe après une lysine ou une arginine (sauf devant une proline), la chymotrypsine surtout après un aromatique. Les fibres amyloïdes et la protéine prion pathologique leur résistent.",
+  "voir": [
+   "liaison-peptidique",
+   "hydrolase"
+  ],
+  "ch": "bio2",
+  "lecon": "Liaison peptidique, peptides et structure primaire"
+ },
+ {
+  "id": "structure-primaire",
+  "mot": "Structure primaire",
+  "mots": [
+   "structure primaire",
+   "structures primaires"
+  ],
+  "def": "Séquence des acides aminés d'une chaîne, de l'extrémité N- à la C-terminale ; elle est dictée par le gène.",
+  "place": "Elle contient toute l'information du repliement (expérience d'Anfinsen) ; un seul acide aminé changé peut rendre malade (drépanocytose). La dénaturation la conserve.",
+  "voir": [
+   "experience-anfinsen",
+   "structure-secondaire",
+   "drepanocytose",
+   "denaturation"
+  ],
+  "ch": "bio2",
+  "lecon": "Liaison peptidique, peptides et structure primaire"
+ },
+ {
+  "id": "experience-anfinsen",
+  "mot": "Expérience d'Anfinsen",
+  "mots": [
+   "Anfinsen"
+  ],
+  "def": "Expérience où la ribonucléase, dépliée par l'urée et le β-mercaptoéthanol, perd son activité, puis se replie seule et la retrouve quand on retire lentement ces agents.",
+  "place": "Elle montre que la séquence (structure primaire) contient toute l'information nécessaire au repliement, et qu'une dénaturation peut être réversible (Nobel 1972).",
+  "voir": [
+   "structure-primaire",
+   "denaturation",
+   "proteine-chaperon"
+  ],
+  "ch": "bio2",
+  "lecon": "Liaison peptidique, peptides et structure primaire"
+ },
+ {
+  "id": "structure-secondaire",
+  "mot": "Structure secondaire",
+  "mots": [
+   "structure secondaire"
+  ],
+  "def": "Repliement local et régulier de la chaîne, stabilisé par des liaisons hydrogène entre les C=O et les N–H de la chaîne principale.",
+  "place": "Deux formes principales, l'hélice α et le feuillet β, seules zones permises du diagramme de Ramachandran ; coudes et boucles changent la direction de la chaîne entre elles.",
+  "piege": "Les liaisons hydrogène de la structure secondaire unissent la chaîne principale, pas les chaînes latérales (celles-ci relèvent de la tertiaire).",
+  "voir": [
+   "helice-alpha",
+   "feuillet-beta"
+  ],
+  "ch": "bio2",
+  "lecon": "La structure secondaire"
+ },
+ {
+  "id": "helice-alpha",
+  "mot": "Hélice α",
+  "mots": [
+   "hélice α",
+   "hélices α"
+  ],
+  "def": "Structure secondaire en hélice droite, de 3,6 résidus par tour (pas de 0,54 nm), où le C=O du résidu n est lié au N–H du résidu n + 4.",
+  "place": "Les chaînes latérales pointent vers l'extérieur. La proline la casse, la glycine la déstabilise. Exemples : hélices transmembranaires, kératine α des cheveux, myoglobine.",
+  "voir": [
+   "structure-secondaire",
+   "feuillet-beta"
+  ],
+  "ch": "bio2",
+  "lecon": "La structure secondaire"
+ },
+ {
+  "id": "feuillet-beta",
+  "mot": "Feuillet β",
+  "mots": [
+   "feuillet β",
+   "feuillets β"
+  ],
+  "def": "Structure secondaire formée de brins presque étirés (≈ 0,35 nm par résidu) placés côte à côte et unis par des liaisons hydrogène entre brins voisins.",
+  "place": "Brins parallèles ou antiparallèles (plus stables) ; aspect plissé, chaînes latérales alternativement de part et d'autre. Exemple : la fibroïne de la soie ; ce sont aussi des feuillets β empilés qui forment les fibres amyloïdes.",
+  "voir": [
+   "structure-secondaire",
+   "helice-alpha",
+   "amyloide"
+  ],
+  "ch": "bio2",
+  "lecon": "La structure secondaire"
+ },
+ {
+  "id": "structure-tertiaire",
+  "mot": "Structure tertiaire",
+  "mots": [
+   "structure tertiaire"
+  ],
+  "def": "Forme en trois dimensions d'une chaîne entière, stabilisée par des interactions entre chaînes latérales parfois très éloignées dans la séquence.",
+  "place": "Tenue surtout par l'effet hydrophobe, puis par des liaisons faibles (hydrogène, ponts salins, van der Waals) et, hors des cellules, par des ponts disulfures. Elle rapproche les acides aminés qui forment le site actif d'une enzyme.",
+  "voir": [
+   "effet-hydrophobe",
+   "pont-disulfure",
+   "site-actif"
+  ],
+  "ch": "bio2",
+  "lecon": "La structure tertiaire"
+ },
+ {
+  "id": "effet-hydrophobe",
+  "mot": "Effet hydrophobe",
+  "mots": [
+   "effet hydrophobe"
+  ],
+  "def": "Tendance des chaînes apolaires à se regrouper entre elles, loin de l'eau.",
+  "place": "Force principale du repliement : les chaînes apolaires se cachent au cœur de la protéine, les polaires et chargées restent en surface.",
+  "voir": [
+   "apolaire",
+   "structure-tertiaire"
+  ],
+  "ch": "bio2",
+  "lecon": "La structure tertiaire"
+ },
+ {
+  "id": "doigt-de-zinc",
+  "mot": "Doigt de zinc",
+  "mots": [
+   "doigt de zinc",
+   "doigts de zinc"
+  ],
+  "def": "Motif d'une trentaine de résidus repliés autour d'un ion Zn²⁺ tenu par des cystéines (souvent aussi des histidines).",
+  "place": "Il s'insère dans le grand sillon de l'ADN : on le trouve dans des facteurs de transcription et les récepteurs des hormones stéroïdes (récepteur des œstrogènes).",
+  "voir": [
+   "structure-tertiaire",
+   "histidine"
+  ],
+  "ch": "bio2",
+  "lecon": "La structure tertiaire"
+ },
+ {
+  "id": "collagene",
+  "mot": "Collagène",
+  "mots": [
+   "collagène"
+  ],
+  "def": "Protéine fibreuse, la plus abondante du corps, faite de trois chaînes enroulées en triple hélice.",
+  "place": "Motif répété Gly-X-Y : une glycine tous les trois résidus (seule assez petite pour le centre), X souvent une proline, Y une hydroxyproline. L'hydroxylation exige la vitamine C ; sans elle, scorbut.",
+  "voir": [
+   "glycine"
+  ],
+  "ch": "bio2",
+  "lecon": "La structure tertiaire"
+ },
+ {
+  "id": "structure-quaternaire",
+  "mot": "Structure quaternaire",
+  "mots": [
+   "structure quaternaire"
+  ],
+  "def": "Association de plusieurs chaînes polypeptidiques (sous-unités), le plus souvent par des liaisons non covalentes.",
+  "place": "L'hémoglobine (tétramère α₂β₂), les anticorps (deux chaînes lourdes, deux légères) et le collagène (trois chaînes) en ont une ; la myoglobine, faite d'une seule chaîne, n'en a pas.",
+  "voir": [
+   "cooperativite",
+   "structure-tertiaire"
+  ],
+  "ch": "bio2",
+  "lecon": "Structure quaternaire et modifications post-traductionnelles"
+ },
+ {
+  "id": "cooperativite",
+  "mot": "Coopérativité",
+  "mots": [
+   "coopérativité"
+  ],
+  "def": "Propriété d'une protéine à plusieurs sous-unités où la fixation d'une molécule facilite la fixation des suivantes.",
+  "place": "Elle donne une courbe sigmoïde : l'hémoglobine charge l'O₂ dans les poumons et le libère dans les tissus ; les enzymes allostériques basculent autour de leur K₀,₅.",
+  "voir": [
+   "courbe-sigmoide",
+   "allosterie"
+  ],
+  "ch": "bio2",
+  "lecon": "Structure quaternaire et modifications post-traductionnelles"
+ },
+ {
+  "id": "courbe-sigmoide",
+  "mot": "Courbe sigmoïde",
+  "mots": [
+   "sigmoïde"
+  ],
+  "def": "Courbe en S : la réponse varie peu au début, bascule brusquement, puis plafonne.",
+  "place": "Signature de la coopérativité (fixation de l'O₂ sur l'hémoglobine, vitesse d'une enzyme allostérique), à opposer à l'hyperbole de la myoglobine et des enzymes michaéliennes.",
+  "voir": [
+   "cooperativite",
+   "allosterie",
+   "michaelis-menten"
+  ],
+  "ch": "bio2",
+  "lecon": "Structure quaternaire et modifications post-traductionnelles"
+ },
+ {
+  "id": "glycosylation",
+  "mot": "Glycosylation",
+  "mots": [
+   "glycosylation"
+  ],
+  "def": "Ajout de chaînes de sucres sur une protéine : N-glycosylation sur une asparagine (dans le RE), O-glycosylation sur une sérine ou une thréonine (surtout dans le Golgi).",
+  "place": "Elle concerne les protéines sécrétées et membranaires et forme une partie du glycocalyx.",
+  "voir": [
+   "modification-post-traductionnelle",
+   "liaison-osidique"
+  ],
+  "ch": "bio2",
+  "lecon": "Structure quaternaire et modifications post-traductionnelles"
+ },
+ {
+  "id": "peptide-c",
+  "mot": "Peptide C",
+  "mots": [
+   "peptide C"
+  ],
+  "def": "Fragment découpé de la proinsuline quand elle devient insuline ; il est libéré en même quantité que l'insuline.",
+  "place": "Son dosage mesure la sécrétion propre du pancréas, même chez un diabétique qui s'injecte de l'insuline. Exemple de clivage, une modification post-traductionnelle.",
+  "voir": [
+   "insuline",
+   "modification-post-traductionnelle"
+  ],
+  "ch": "bio2",
+  "lecon": "Structure quaternaire et modifications post-traductionnelles"
+ },
+ {
+  "id": "denaturation",
+  "mot": "Dénaturation",
+  "mots": [
+   "dénaturation"
+  ],
+  "def": "Perte des structures secondaire, tertiaire et quaternaire d'une protéine, donc de sa fonction, sans rupture des liaisons peptidiques.",
+  "place": "Agents : chaleur, pH extrêmes, urée, détergents (SDS), solvants organiques. Souvent irréversible (blanc d'œuf cuit), parfois réversible (expérience d'Anfinsen). Elle détruit le site actif d'une enzyme.",
+  "piege": "La dénaturation ne rompt pas les liaisons peptidiques : la structure primaire est conservée.",
+  "voir": [
+   "structure-primaire",
+   "experience-anfinsen"
+  ],
+  "ch": "bio2",
+  "lecon": "Dénaturation, repliement et maladies conformationnelles"
+ },
+ {
+  "id": "proteine-chaperon",
+  "mot": "Protéine chaperon",
+  "mots": [
+   "chaperons"
+  ],
+  "def": "Protéine qui empêche une chaîne en cours de repliement de s'agréger, le temps qu'elle prenne sa forme.",
+  "place": "Beaucoup sont des protéines de choc thermique (HSP), comme HSP70, qui se fixe aux segments hydrophobes encore exposés. Une protéine restée mal repliée est marquée par l'ubiquitine et détruite par le protéasome.",
+  "piege": "Les chaperons ne contiennent pas l'information du repliement : elle est dans la séquence.",
+  "voir": [
+   "structure-primaire",
+   "amyloide"
+  ],
+  "ch": "bio2",
+  "lecon": "Dénaturation, repliement et maladies conformationnelles"
+ },
+ {
+  "id": "amyloide",
+  "mot": "Fibres amyloïdes",
+  "mots": [
+   "amyloïdes",
+   "amyloïde"
+  ],
+  "def": "Dépôts de protéines qui ont changé de forme et s'empilent en feuillets β très stables, insolubles et résistants aux protéases.",
+  "place": "Elles causent les maladies conformationnelles (amyloses, Alzheimer, Parkinson, prions) ; on les révèle par le rouge Congo. La séquence peut être normale : c'est la forme qui est fausse.",
+  "piege": "Une protéine amyloïde n'a pas forcément une séquence anormale.",
+  "voir": [
+   "feuillet-beta",
+   "prion",
+   "proteine-chaperon"
+  ],
+  "ch": "bio2",
+  "lecon": "Dénaturation, repliement et maladies conformationnelles"
+ },
+ {
+  "id": "prion",
+  "mot": "Prion",
+  "mots": [
+   "prion",
+   "prions"
+  ],
+  "def": "Protéine (PrP) dont la forme pathologique, riche en feuillets β, convertit les protéines normales qu'elle touche : agent infectieux sans acide nucléique.",
+  "place": "PrPᶜ normale, riche en hélices α ; PrPˢᶜ pathologique, même séquence, qui s'agrège et résiste aux protéases et à la chaleur. Cause de la maladie de Creutzfeldt-Jakob (Prusiner, Nobel 1997).",
+  "piege": "Un prion ne contient ni ADN ni ARN.",
+  "voir": [
+   "amyloide",
+   "feuillet-beta"
+  ],
+  "ch": "bio2",
+  "lecon": "Dénaturation, repliement et maladies conformationnelles"
+ },
+ {
+  "id": "chromatographie",
+  "mot": "Chromatographie",
+  "mots": [
+   "chromatographie",
+   "chromatographies"
+  ],
+  "def": "Séparation des molécules d'un mélange qui traverse une colonne de billes, selon leur taille (exclusion), leur charge (échangeuse d'ions) ou une liaison spécifique (affinité).",
+  "place": "Dans la chromatographie d'exclusion (gel-filtration), les petites protéines entrent dans les pores des billes et sont retardées. La chromatographie d'affinité, où les billes portent un ligand, est la plus sélective.",
+  "piege": "Exclusion : les grosses molécules sortent les premières (à l'inverse de la SDS-PAGE, où les petites vont le plus loin).",
+  "voir": [
+   "sds-page",
+   "point-isoelectrique"
+  ],
+  "ch": "bio2",
+  "lecon": "Étudier une protéine au laboratoire"
+ },
+ {
+  "id": "sds-page",
+  "mot": "SDS-PAGE",
+  "mots": [
+   "SDS-PAGE"
+  ],
+  "def": "Électrophorèse sur gel de polyacrylamide en présence de SDS, un détergent qui dénature les protéines et les couvre de charges négatives proportionnelles à leur longueur.",
+  "place": "Les protéines migrent alors vers l'anode selon leur seule taille : les plus petites vont le plus loin. Un marqueur de taille connue sert d'échelle.",
+  "voir": [
+   "electrophorese",
+   "denaturation"
+  ],
+  "ch": "bio2",
+  "lecon": "Étudier une protéine au laboratoire"
+ },
+ {
+  "id": "albumine",
+  "mot": "Albumine",
+  "mots": [
+   "albumine"
+  ],
+  "def": "Protéine la plus abondante du sérum (≈ 55 à 65 % des protéines sériques).",
+  "place": "Elle migre le plus vite à l'électrophorèse des protéines sériques. Elle transporte dans le sang les acides gras libres, qui ne voyagent pas dans des lipoprotéines.",
+  "voir": [
+   "electrophorese",
+   "acide-gras",
+   "lipoproteine"
+  ],
+  "ch": "bio2",
+  "lecon": "Étudier une protéine au laboratoire"
+ },
+ {
+  "id": "glucide",
+  "mot": "Glucide",
+  "mots": [
+   "glucides"
+  ],
+  "def": "Molécule de la famille des sucres : les oses et les molécules qui libèrent des oses par hydrolyse (osides).",
+  "place": "Première source d'énergie de l'organisme (≈ 4 kcal/g), mais aussi réserves (glycogène), matériaux (cellulose), pièces de l'ADN et de l'ARN, signaux de surface des cellules.",
+  "voir": [
+   "ose",
+   "glucose",
+   "polyoside"
+  ],
+  "ch": "bio3",
+  "lecon": "Classer les glucides ; la structure des oses"
+ },
+ {
+  "id": "ose",
+  "mot": "Ose",
+  "mots": [
+   "oses",
+   "monosaccharides"
+  ],
+  "def": "Glucide non hydrolysable : chaîne de 3 à 7 carbones portant une fonction carbonyle et une fonction alcool sur chacun des autres carbones.",
+  "place": "Aldose ou cétose selon le carbonyle ; nommé d'après sa fonction et son nombre de carbones (glucose : aldohexose). Les oses de 5 carbones et plus se cyclisent en solution ; tous sont réducteurs.",
+  "voir": [
+   "aldose-cetose",
+   "sucre-reducteur"
+  ],
+  "ch": "bio3",
+  "lecon": "Classer les glucides ; la structure des oses"
+ },
+ {
+  "id": "holoside",
+  "mot": "Holoside",
+  "mots": [
+   "holosides",
+   "diholoside",
+   "diholosides"
+  ],
+  "def": "Oside formé uniquement d'oses : diholoside (2 oses), oligoside (quelques-uns), polyoside (des centaines à des milliers).",
+  "place": "Les diholosides à connaître sont le maltose, le lactose et le saccharose ; un diholoside est réducteur s'il garde un carbone anomérique libre.",
+  "voir": [
+   "polyoside",
+   "liaison-osidique"
+  ],
+  "ch": "bio3",
+  "lecon": "Classer les glucides ; la structure des oses"
+ },
+ {
+  "id": "polyoside",
+  "mot": "Polyoside",
+  "mots": [
+   "polyosides"
+  ],
+  "def": "Holoside fait de centaines à milliers d'oses.",
+  "place": "Avec le glucose seul, des liaisons différentes donnent des molécules très différentes : réserves digérées (amidon, glycogène, en α) ou matériau indigeste (cellulose, en β(1→4)).",
+  "voir": [
+   "amidon",
+   "glycogene",
+   "cellulose",
+   "holoside"
+  ],
+  "ch": "bio3",
+  "lecon": "Les polyosides"
+ },
+ {
+  "id": "aldose-cetose",
+  "mot": "Aldose / cétose",
+  "mots": [
+   "aldose",
+   "aldoses",
+   "cétose",
+   "cétoses"
+  ],
+  "def": "Aldose : ose dont le carbonyle est un aldéhyde (–CHO, toujours en C1) ; cétose : ose dont le carbonyle est une cétone (en général en C2).",
+  "place": "Glucose, galactose, ribose sont des aldoses ; le fructose est un cétose. Les plus petits : glycéraldéhyde (aldose) et dihydroxyacétone (cétose, seul ose sans carbone asymétrique).",
+  "piege": "Glucose et fructose ne sont pas épimères : ce sont des isomères de fonction (C₆H₁₂O₆).",
+  "voir": [
+   "ose",
+   "glucose",
+   "epimere"
+  ],
+  "ch": "bio3",
+  "lecon": "Classer les glucides ; la structure des oses"
+ },
+ {
+  "id": "epimere",
+  "mot": "Épimère",
+  "mots": [
+   "épimère",
+   "épimères"
+  ],
+  "def": "Deux oses épimères ne diffèrent que par la configuration d'un seul carbone asymétrique.",
+  "place": "Le galactose est l'épimère en C4 du glucose, le mannose son épimère en C2 ; les anomères α et β sont des épimères particuliers (carbone anomérique).",
+  "piege": "Glucose et fructose ne sont pas épimères (un aldose, un cétose).",
+  "voir": [
+   "anomere",
+   "aldose-cetose"
+  ],
+  "ch": "bio3",
+  "lecon": "Classer les glucides ; la structure des oses"
+ },
+ {
+  "id": "pyranose-furanose",
+  "mot": "Pyranose / furanose",
+  "mots": [
+   "pyranose",
+   "furanose"
+  ],
+  "def": "Formes cycliques des oses : pyranose, cycle à 6 sommets (5 C + 1 O) ; furanose, cycle à 5 sommets (4 C + 1 O).",
+  "place": "Le glucose se ferme en pyranose (–OH du C5 sur le C1) ; le fructose en furanose (–OH du C5 sur le C2), sa forme dans le saccharose ; le ribose de l'ARN et de l'ATP est un furanose.",
+  "voir": [
+   "glucose",
+   "carbone-anomerique"
+  ],
+  "ch": "bio3",
+  "lecon": "La cyclisation ; les oses à connaître"
+ },
+ {
+  "id": "carbone-anomerique",
+  "mot": "Carbone anomérique",
+  "mots": [
+   "carbone anomérique",
+   "carbones anomériques"
+  ],
+  "def": "Carbone asymétrique créé par la cyclisation (C1 d'un aldose, C2 d'un cétose) ; il porte l'–OH hémiacétalique.",
+  "place": "Sa configuration donne les anomères α et β. Libre, il rend le sucre réducteur et permet la mutarotation ; engagé dans une liaison osidique, il est bloqué.",
+  "piege": "Le saccharose n'est pas réducteur : ses deux carbones anomériques sont engagés.",
+  "voir": [
+   "anomere",
+   "mutarotation",
+   "sucre-reducteur",
+   "liaison-osidique"
+  ],
+  "ch": "bio3",
+  "lecon": "La cyclisation ; les oses à connaître"
+ },
+ {
+  "id": "anomere",
+  "mot": "Anomères α et β",
+  "mots": [
+   "anomères"
+  ],
+  "def": "Les deux formes d'un ose cyclique, qui ne diffèrent que par le carbone anomérique : α si son –OH est du côté opposé au CH₂OH, β s'il est du même côté.",
+  "place": "En solution, ils s'interconvertissent (mutarotation) ; à l'équilibre, le glucose est à environ un tiers α et deux tiers β.",
+  "piege": "α et β ne sont pas des énantiomères ; l'α- et le β-D-glucose sont tous deux de la série D.",
+  "voir": [
+   "carbone-anomerique",
+   "mutarotation",
+   "epimere"
+  ],
+  "ch": "bio3",
+  "lecon": "La cyclisation ; les oses à connaître"
+ },
+ {
+  "id": "mutarotation",
+  "mot": "Mutarotation",
+  "mots": [
+   "mutarotation"
+  ],
+  "def": "Interconversion spontanée des anomères α et β en solution, en passant par la forme ouverte.",
+  "place": "On la repère au pouvoir rotatoire de la solution qui change jusqu'à un équilibre. Elle est impossible quand le carbone anomérique est engagé dans une liaison osidique.",
+  "voir": [
+   "anomere",
+   "carbone-anomerique"
+  ],
+  "ch": "bio3",
+  "lecon": "La cyclisation ; les oses à connaître"
+ },
+ {
+  "id": "glucose",
+  "mot": "Glucose",
+  "mots": [
+   "glucose"
+  ],
+  "def": "Aldohexose (C₆H₁₂O₆), carburant universel des cellules et sucre du sang.",
+  "place": "Il se ferme en pyranose ; il est l'unité de l'amidon, du glycogène et de la cellulose, et entre dans le maltose, le lactose et le saccharose. Sa concentration plasmatique est la glycémie.",
+  "voir": [
+   "glycemie",
+   "glycogene",
+   "aldose-cetose",
+   "pyranose-furanose"
+  ],
+  "ch": "bio3",
+  "lecon": "La cyclisation ; les oses à connaître"
+ },
+ {
+  "id": "sucre-reducteur",
+  "mot": "Sucre réducteur",
+  "mots": [
+   "sucre réducteur",
+   "pouvoir réducteur"
+  ],
+  "def": "Sucre qui possède un carbone anomérique libre : il peut s'ouvrir et sa fonction carbonyle réduit un oxydant doux (liqueur de Fehling).",
+  "place": "Tous les oses sont réducteurs, fructose compris ; un diholoside l'est s'il garde un carbone anomérique libre (maltose, lactose), pas le saccharose.",
+  "voir": [
+   "carbone-anomerique",
+   "saccharose"
+  ],
+  "ch": "bio3",
+  "lecon": "Pouvoir réducteur, liaison osidique et diholosides"
+ },
+ {
+  "id": "hba1c",
+  "mot": "Hémoglobine glyquée (HbA1c)",
+  "mots": [
+   "HbA1c",
+   "hémoglobine glyquée"
+  ],
+  "def": "Part de l'hémoglobine qui a fixé du glucose par glycation.",
+  "place": "Une hématie vivant environ 120 jours, l'HbA1c reflète la glycémie moyenne des 2 à 3 derniers mois : c'est l'examen de suivi des diabétiques (4 à 6 % sans diabète, objectif fréquent ≈ 7 %).",
+  "voir": [
+   "diabete",
+   "glycemie",
+   "glucose"
+  ],
+  "ch": "bio3",
+  "lecon": "Pouvoir réducteur, liaison osidique et diholosides"
+ },
+ {
+  "id": "liaison-osidique",
+  "mot": "Liaison osidique (glycosidique)",
+  "mots": [
+   "liaison osidique"
+  ],
+  "def": "Liaison qui unit le carbone anomérique d'un ose à un –OH d'une autre molécule (O-osidique) ou à un azote (N-osidique), avec élimination d'une molécule d'eau.",
+  "place": "On la nomme par la configuration du carbone anomérique engagé et les carbones liés : α(1→4), β(1→4), α(1→6). Le carbone anomérique engagé est bloqué ; des glycosidases spécifiques l'hydrolysent.",
+  "voir": [
+   "carbone-anomerique",
+   "holoside"
+  ],
+  "ch": "bio3",
+  "lecon": "Pouvoir réducteur, liaison osidique et diholosides"
+ },
+ {
+  "id": "lactose",
+  "mot": "Lactose",
+  "mots": [
+   "lactose"
+  ],
+  "def": "Diholoside galactose β(1→4) glucose, réducteur ; le sucre du lait.",
+  "place": "Environ 50 g/L dans le lait de vache, 70 g/L dans le lait maternel ; coupé par la lactase.",
+  "voir": [
+   "lactase",
+   "holoside"
+  ],
+  "ch": "bio3",
+  "lecon": "Pouvoir réducteur, liaison osidique et diholosides"
+ },
+ {
+  "id": "saccharose",
+  "mot": "Saccharose",
+  "mots": [
+   "saccharose"
+  ],
+  "def": "Diholoside glucose α(1→2)β fructose, le sucre de table ; non réducteur, car la liaison unit les deux carbones anomériques.",
+  "place": "Il vient de la canne ou de la betterave et est coupé par la saccharase.",
+  "piege": "C'est le seul des trois diholosides à connaître qui n'est pas réducteur.",
+  "voir": [
+   "sucre-reducteur",
+   "carbone-anomerique"
+  ],
+  "ch": "bio3",
+  "lecon": "Pouvoir réducteur, liaison osidique et diholosides"
+ },
+ {
+  "id": "lactase",
+  "mot": "Lactase",
+  "mots": [
+   "lactase"
+  ],
+  "def": "Enzyme de la bordure en brosse de l'intestin grêle qui hydrolyse le lactose (une β-galactosidase).",
+  "place": "Son activité baisse après le sevrage chez la plupart des humains : c'est l'hypolactasie, cause de l'intolérance au lactose.",
+  "piege": "L'humain digère donc une liaison β, celle du lactose ; ce qui lui manque, c'est l'enzyme de la cellulose.",
+  "voir": [
+   "lactose",
+   "liaison-osidique"
+  ],
+  "ch": "bio3",
+  "lecon": "Pouvoir réducteur, liaison osidique et diholosides"
+ },
+ {
+  "id": "amidon",
+  "mot": "Amidon",
+  "mots": [
+   "amidon"
+  ],
+  "def": "Polyoside de réserve des végétaux, fait de deux polymères de glucose : l'amylose (chaîne linéaire en α(1→4), en hélice) et l'amylopectine (ramifiée en α(1→6)).",
+  "place": "Première source de glucides de notre alimentation (céréales, pommes de terre, légumineuses) ; digéré par les amylases, puis les enzymes de la bordure en brosse. L'amylose se colore en bleu par l'eau iodée.",
+  "voir": [
+   "glycogene",
+   "polyoside"
+  ],
+  "ch": "bio3",
+  "lecon": "Les polyosides"
+ },
+ {
+  "id": "glycogene",
+  "mot": "Glycogène",
+  "mots": [
+   "glycogène"
+  ],
+  "def": "Polyoside de réserve des animaux : glucoses en α(1→4) ramifiés en α(1→6) tous les 8 à 12 glucoses, stocké surtout dans le foie et les muscles.",
+  "place": "Ses nombreuses ramifications multiplient les extrémités non réductrices et permettent une mobilisation rapide. Le glycogène du foie maintient la glycémie (le foie a la glucose-6-phosphatase) ; celui du muscle est consommé sur place.",
+  "piege": "Stocker du glycogène plutôt que du glucose évite l'entrée massive d'eau par osmose : une molécule compte pour une seule particule.",
+  "voir": [
+   "glycemie",
+   "glucose",
+   "amidon"
+  ],
+  "ch": "bio3",
+  "lecon": "Les polyosides"
+ },
+ {
+  "id": "cellulose",
+  "mot": "Cellulose",
+  "mots": [
+   "cellulose"
+  ],
+  "def": "Polyoside des parois végétales : chaîne linéaire de glucoses liés en β(1→4), droite et rigide ; la molécule organique la plus abondante sur Terre.",
+  "place": "Ses chaînes s'associent par des liaisons hydrogène en microfibrilles insolubles. Faute de cellulase, l'humain ne la digère pas : c'est une fibre alimentaire. Les ruminants la digèrent grâce aux micro-organismes de leur panse.",
+  "voir": [
+   "polyoside",
+   "glucose"
+  ],
+  "ch": "bio3",
+  "lecon": "Les polyosides"
+ },
+ {
+  "id": "glycemie",
+  "mot": "Glycémie",
+  "mots": [
+   "glycémie"
+  ],
+  "def": "Concentration du glucose dans le plasma : 0,70 à 1,10 g/L à jeun (≈ 1 g/L, soit ≈ 5,5 mmol/L).",
+  "place": "Elle est tenue par deux hormones du pancréas : l'insuline (hypoglycémiante) et le glucagon (hyperglycémiant, qui fait dégrader le glycogène du foie et fabriquer du glucose neuf). Le cerveau en dépend presque exclusivement ; diabète à partir de 1,26 g/L à jeun à deux reprises.",
+  "voir": [
+   "insuline",
+   "diabete",
+   "glucose",
+   "glycogene"
+  ],
+  "ch": "bio3",
+  "lecon": "La glycémie et le diabète"
+ },
+ {
+  "id": "insuline",
+  "mot": "Insuline",
+  "mots": [
+   "insuline"
+  ],
+  "def": "Hormone des cellules β des îlots de Langerhans du pancréas, seule hormone hypoglycémiante.",
+  "place": "Elle fait entrer le glucose dans le muscle et le tissu adipeux (GLUT4) et favorise son stockage en glycogène. Protéine de 51 acides aminés (chaînes A et B reliées par deux ponts disulfures), issue de la proinsuline avec le peptide C.",
+  "voir": [
+   "glycemie",
+   "diabete",
+   "peptide-c"
+  ],
+  "ch": "bio3",
+  "lecon": "La glycémie et le diabète"
+ },
+ {
+  "id": "diabete",
+  "mot": "Diabète sucré",
+  "mots": [
+   "diabète"
+  ],
+  "def": "Glycémie à jeun ≥ 1,26 g/L (7 mmol/L) à deux reprises, ou ≥ 2 g/L à n'importe quel moment avec des symptômes (les recommandations internationales admettent aussi une HbA1c ≥ 6,5 %).",
+  "place": "Type 1 (≈ 10 %) : destruction auto-immune des cellules β, insuline à vie. Type 2 (≈ 90 %) : résistance à l'insuline et déficit progressif de sa sécrétion, favorisé par le surpoids. Au-delà du seuil rénal (≈ 1,8 g/L), glycosurie, polyurie et soif.",
+  "voir": [
+   "glycemie",
+   "insuline",
+   "hba1c"
+  ],
+  "ch": "bio3",
+  "lecon": "La glycémie et le diabète"
+ },
+ {
+  "id": "lipide",
+  "mot": "Lipide",
+  "mots": [
+   "lipides",
+   "lipide"
+  ],
+  "def": "Molécule biologique insoluble (ou très peu soluble) dans l'eau et soluble dans les solvants organiques.",
+  "place": "Pas de structure commune : lipides à acides gras (saponifiables : triglycérides, phospholipides, sphingolipides) ou dérivés de l'isoprène (insaponifiables : stérols, vitamines A, D, E, K). Rôles : réserve d'énergie (≈ 9 kcal/g), membranes, signaux, transport des vitamines.",
+  "voir": [
+   "acide-gras",
+   "triglyceride",
+   "cholesterol",
+   "saponification"
+  ],
+  "ch": "bio4",
+  "lecon": "Classement des lipides et nomenclature des acides gras"
+ },
+ {
+  "id": "acide-gras",
+  "mot": "Acide gras",
+  "mots": [
+   "acide gras",
+   "acides gras"
+  ],
+  "def": "Acide carboxylique à longue chaîne carbonée, en général non ramifiée et à nombre pair de carbones (le plus souvent 16 ou 18).",
+  "place": "Amphiphile : la fonction acide, ionisée en COO⁻ au pH du sang, est polaire ; la chaîne est hydrophobe. Brique des triglycérides et des phospholipides ; libres dans le sang, ils voyagent liés à l'albumine.",
+  "voir": [
+   "nomenclature-acides-gras",
+   "acide-gras-sature",
+   "triglyceride",
+   "albumine"
+  ],
+  "ch": "bio4",
+  "lecon": "Classement des lipides et nomenclature des acides gras"
+ },
+ {
+  "id": "nomenclature-acides-gras",
+  "mot": "Notation des acides gras (Cn:m, Δ, ω)",
+  "mots": [
+   "Cn:m",
+   "oméga"
+  ],
+  "def": "Cn:m donne le nombre de carbones (n) et de doubles liaisons (m) ; Δ situe les doubles liaisons depuis la fonction acide (C1) ; ω (oméga) situe la première depuis le méthyle terminal.",
+  "place": "Oléique : C18:1 Δ9, ω9 ; linoléique : C18:2 Δ9,12, ω6 (18 − 12 = 6) ; α-linolénique : C18:3, ω3. Dans les polyinsaturés naturels, les doubles liaisons se suivent de 3 en 3 carbones.",
+  "piege": "Δ se compte depuis la fonction acide, ω depuis le méthyle : le linoléique est à la fois Δ9,12 et ω6.",
+  "voir": [
+   "acide-gras",
+   "acide-linoleique"
+  ],
+  "ch": "bio4",
+  "lecon": "Classement des lipides et nomenclature des acides gras"
+ },
+ {
+  "id": "saponification",
+  "mot": "Saponification",
+  "mots": [
+   "saponifiables",
+   "insaponifiables",
+   "insaponifiable"
+  ],
+  "def": "Réaction totale qui coupe les liaisons ester des lipides par une base forte à chaud (soude, potasse) : les triglycérides donnent du glycérol et des savons (sels d'acides gras).",
+  "place": "Elle sépare les lipides en deux groupes : saponifiables (à acides gras liés par un ester) et insaponifiables (cholestérol, vitamines liposolubles). Le savon, amphiphile, emporte les graisses en micelles.",
+  "piege": "Le cholestérol est insaponifiable, mais ses esters sont saponifiables.",
+  "voir": [
+   "triglyceride",
+   "cholesterol"
+  ],
+  "ch": "bio4",
+  "lecon": "Triglycérides et lipides des membranes"
+ },
+ {
+  "id": "acide-gras-sature",
+  "mot": "Acide gras saturé / insaturé",
+  "mots": [
+   "saturé",
+   "insaturé",
+   "mono-insaturé",
+   "polyinsaturé",
+   "polyinsaturés"
+  ],
+  "def": "Un acide gras saturé n'a aucune double liaison ; un insaturé en a une (mono-insaturé) ou plusieurs (polyinsaturé).",
+  "place": "Le saturé a une chaîne droite qui s'empile serré : graisses solides (beurre ; le stéarique fond vers 70 °C). Les doubles liaisons naturelles sont presque toutes cis : la chaîne se coude et s'empile mal, d'où des huiles liquides (l'oléique fond vers 13 °C). Le point de fusion monte avec la longueur et baisse avec le nombre de doubles liaisons.",
+  "piege": "Une double liaison trans (acides gras trans industriels, issus de l'hydrogénation partielle) garde la chaîne presque droite : elle se comporte comme un saturé et augmente le LDL-cholestérol.",
+  "voir": [
+   "acide-gras",
+   "nomenclature-acides-gras"
+  ],
+  "ch": "bio4",
+  "lecon": "Saturés, insaturés, trans et acides gras essentiels"
+ },
+ {
+  "id": "acide-linoleique",
+  "mot": "Acide linoléique",
+  "mots": [
+   "linoléique"
+  ],
+  "def": "Acide gras essentiel C18:2 Δ9,12, tête de la série ω6.",
+  "place": "Présent dans les huiles de tournesol et de maïs ; l'organisme en fabrique l'acide arachidonique.",
+  "piege": "Il ne diffère de l'α-linolénique (ω3) que d'une double liaison, mais n'est pas de la même série.",
+  "voir": [
+   "acide-arachidonique",
+   "acide-alpha-linolenique",
+   "nomenclature-acides-gras"
+  ],
+  "ch": "bio4",
+  "lecon": "Classement des lipides et nomenclature des acides gras"
+ },
+ {
+  "id": "acide-alpha-linolenique",
+  "mot": "Acide α-linolénique",
+  "mots": [
+   "α-linolénique"
+  ],
+  "def": "Acide gras essentiel C18:3 Δ9,12,15, tête de la série ω3.",
+  "place": "Présent dans les huiles de colza, de noix et de lin ; l'organisme en tire, en petite quantité, l'EPA et le DHA.",
+  "voir": [
+   "acide-linoleique",
+   "nomenclature-acides-gras"
+  ],
+  "ch": "bio4",
+  "lecon": "Classement des lipides et nomenclature des acides gras"
+ },
+ {
+  "id": "cyclo-oxygenase",
+  "mot": "Cyclo-oxygénase (COX)",
+  "mots": [
+   "cyclo-oxygénase",
+   "COX"
+  ],
+  "def": "Enzyme qui transforme l'acide arachidonique en prostaglandines et en thromboxane.",
+  "place": "Cible de l'aspirine et des AINS : la bloquer diminue douleur, fièvre et inflammation. L'aspirine l'inhibe de façon irréversible (acétylation d'une sérine), l'ibuprofène de façon réversible et compétitive.",
+  "voir": [
+   "acide-arachidonique",
+   "aspirine"
+  ],
+  "ch": "bio4",
+  "lecon": "Saturés, insaturés, trans et acides gras essentiels"
+ },
+ {
+  "id": "aspirine",
+  "mot": "Aspirine",
+  "mots": [
+   "aspirine"
+  ],
+  "def": "Acide acétylsalicylique : il acétyle une sérine de la cyclo-oxygénase et l'inhibe de façon irréversible.",
+  "place": "Elle diminue douleur, fièvre et inflammation ; à faible dose, elle prévient les caillots, car les plaquettes, sans noyau, ne refont pas l'enzyme. Exemple type d'inhibiteur irréversible.",
+  "voir": [
+   "cyclo-oxygenase",
+   "inhibition-irreversible"
+  ],
+  "ch": "bio5",
+  "lecon": "Température, pH et inhibitions"
+ },
+ {
+  "id": "triglyceride",
+  "mot": "Triglycéride",
+  "mots": [
+   "triglycéride",
+   "triglycérides",
+   "triacylglycérol"
+  ],
+  "def": "Molécule de glycérol dont les trois –OH sont estérifiés par des acides gras (3 liaisons ester).",
+  "place": "Neutre et totalement hydrophobe, il ne forme pas de membrane mais des gouttelettes : c'est la forme de stockage des acides gras dans les adipocytes, réserve anhydre à ≈ 9 kcal/g, mobilisée par les lipases (lipolyse). Dans le sang, il voyage dans les chylomicrons et les VLDL.",
+  "piege": "Les triglycérides n'entrent pas dans les membranes : ils sont trop hydrophobes.",
+  "voir": [
+   "chylomicron",
+   "acide-gras",
+   "lipase",
+   "saponification"
+  ],
+  "ch": "bio4",
+  "lecon": "Triglycérides et lipides des membranes"
+ },
+ {
+  "id": "lipase",
+  "mot": "Lipase",
+  "mots": [
+   "lipase",
+   "lipases"
+  ],
+  "def": "Enzyme (hydrolase) qui hydrolyse les triglycérides.",
+  "place": "Lipases du tissu adipeux : la lipolyse libère glycérol et acides gras ; lipase pancréatique dans l'intestin, après émulsion par les sels biliaires ; lipoprotéine lipase des capillaires. Une lipasémie > 3 fois la normale avec douleur typique signe une pancréatite aiguë.",
+  "piege": "La lipase a une spécificité de substrat large : elle attaque de nombreux triglycérides.",
+  "voir": [
+   "hydrolase",
+   "triglyceride",
+   "acides-biliaires"
+  ],
+  "ch": "bio4",
+  "lecon": "Triglycérides et lipides des membranes"
+ },
+ {
+  "id": "acides-biliaires",
+  "mot": "Acides et sels biliaires",
+  "mots": [
+   "acides biliaires",
+   "sels biliaires"
+  ],
+  "def": "Molécules fabriquées par le foie à partir du cholestérol et sécrétées dans la bile sous forme de sels biliaires.",
+  "place": "Ils émulsionnent les graisses de l'intestin en fines gouttelettes, ce qui permet à la lipase pancréatique d'agir. C'est la principale voie d'élimination du cholestérol, dont l'organisme ne sait pas détruire le noyau.",
+  "voir": [
+   "cholesterol",
+   "lipase"
+  ],
+  "ch": "bio4",
+  "lecon": "Le cholestérol"
+ },
+ {
+  "id": "glycerophospholipide",
+  "mot": "Glycérophospholipide",
+  "mots": [
+   "glycérophospholipides"
+  ],
+  "def": "Lipide des membranes construit sur le glycérol : deux acides gras sur les carbones 1 et 2, un phosphate sur le carbone 3 lié à un petit groupement (choline, éthanolamine, sérine, inositol).",
+  "place": "Deux queues hydrophobes et une tête polaire : la forme idéale pour une bicouche. Ex. la phosphatidylcholine ; l'acide gras du C2, souvent l'arachidonique, est libéré par la phospholipase A₂.",
+  "voir": [
+   "sphingolipide",
+   "acide-arachidonique",
+   "acide-gras"
+  ],
+  "ch": "bio4",
+  "lecon": "Triglycérides et lipides des membranes"
+ },
+ {
+  "id": "sphingolipide",
+  "mot": "Sphingolipide",
+  "mots": [
+   "sphingolipides",
+   "sphingolipide"
+  ],
+  "def": "Lipide des membranes construit sur la sphingosine, un alcool aminé à longue chaîne, qui porte un acide gras par une liaison amide (céramide).",
+  "place": "Céramide + phosphocholine = sphingomyéline (abondante dans la myéline) ; céramide + sucres = glycosphingolipides (cérébrosides, gangliosides), sur le feuillet externe. Un défaut de leur dégradation dans le lysosome donne des maladies de surcharge.",
+  "voir": [
+   "glycerophospholipide",
+   "lipide"
+  ],
+  "ch": "bio4",
+  "lecon": "Triglycérides et lipides des membranes"
+ },
+ {
+  "id": "cholesterol",
+  "mot": "Cholestérol",
+  "mots": [
+   "cholestérol"
+  ],
+  "def": "Stérol à 27 carbones construit sur le noyau stérane (4 cycles accolés), avec un –OH sur le carbone 3, sa seule partie polaire.",
+  "place": "Apporté par les produits animaux mais surtout fabriqué par le foie (enzyme limitante : HMG-CoA réductase). Il règle la fluidité des membranes et donne les hormones stéroïdes, les acides biliaires et la vitamine D.",
+  "piege": "« Bon » et « mauvais » cholestérol sont la même molécule : seul le transporteur diffère (HDL ou LDL).",
+  "voir": [
+   "hmg-coa-reductase",
+   "ldl"
+  ],
+  "ch": "bio4",
+  "lecon": "Le cholestérol"
+ },
+ {
+  "id": "hmg-coa-reductase",
+  "mot": "HMG-CoA réductase",
+  "mots": [
+   "HMG-CoA réductase"
+  ],
+  "def": "Enzyme qui catalyse l'étape limitante de la synthèse du cholestérol, surtout dans le foie, à partir de l'acétyl-CoA.",
+  "place": "Cible des statines. Le cholestérol libéré dans la cellule freine la synthèse de cette enzyme et celle des récepteurs aux LDL (rétrocontrôle).",
+  "voir": [
+   "statine",
+   "cholesterol",
+   "ldl"
+  ],
+  "ch": "bio4",
+  "lecon": "Le cholestérol"
+ },
+ {
+  "id": "statine",
+  "mot": "Statines",
+  "mots": [
+   "statines"
+  ],
+  "def": "Médicaments qui inhibent de façon compétitive l'HMG-CoA réductase : une partie de leur molécule ressemble au substrat de l'enzyme.",
+  "place": "Le foie fabrique moins de cholestérol, produit plus de récepteurs aux LDL et capte plus de LDL : le LDL-cholestérol baisse, et avec lui le risque d'infarctus et d'AVC.",
+  "voir": [
+   "hmg-coa-reductase",
+   "inhibition-competitive",
+   "ldl"
+  ],
+  "ch": "bio4",
+  "lecon": "Le cholestérol"
+ },
+ {
+  "id": "lipoproteine",
+  "mot": "Lipoprotéine",
+  "mots": [
+   "lipoprotéine",
+   "lipoprotéines"
+  ],
+  "def": "Particule qui transporte les lipides dans le plasma : un cœur hydrophobe (triglycérides, esters de cholestérol) entouré d'une monocouche de phospholipides et de cholestérol libre, avec des apolipoprotéines.",
+  "place": "Quatre classes triées par densité (ultracentrifugation) : chylomicrons, VLDL, LDL, HDL. Plus elle est riche en lipides, plus elle est grosse et légère.",
+  "piege": "L'enveloppe est une monocouche, pas une bicouche ; et les acides gras libres ne voyagent pas dans des lipoprotéines (ils sont liés à l'albumine).",
+  "voir": [
+   "chylomicron",
+   "ldl",
+   "hdl"
+  ],
+  "ch": "bio4",
+  "lecon": "Le transport dans le sang : les lipoprotéines"
+ },
+ {
+  "id": "chylomicron",
+  "mot": "Chylomicron",
+  "mots": [
+   "chylomicrons"
+  ],
+  "def": "La plus grosse et la moins dense des lipoprotéines, fabriquée par l'intestin et très riche en triglycérides alimentaires.",
+  "place": "Elle passe d'abord par la lymphe et apporte les triglycérides aux muscles et au tissu adipeux. Après un repas très gras, les chylomicrons rendent le plasma trouble ; à jeun, ils ont disparu.",
+  "voir": [
+   "lipoproteine",
+   "vldl",
+   "triglyceride"
+  ],
+  "ch": "bio4",
+  "lecon": "Le transport dans le sang : les lipoprotéines"
+ },
+ {
+  "id": "vldl",
+  "mot": "VLDL",
+  "mots": [
+   "VLDL"
+  ],
+  "def": "Lipoprotéines de très basse densité, fabriquées par le foie pour distribuer aux tissus ses triglycérides.",
+  "place": "Appauvries en triglycérides par la lipoprotéine lipase, elles deviennent des LDL.",
+  "voir": [
+   "lipoproteine",
+   "ldl",
+   "triglyceride"
+  ],
+  "ch": "bio4",
+  "lecon": "Le transport dans le sang : les lipoprotéines"
+ },
+ {
+  "id": "ldl",
+  "mot": "LDL",
+  "mots": [
+   "LDL"
+  ],
+  "def": "Lipoprotéines de basse densité, riches en cholestérol estérifié, qui apportent le cholestérol aux cellules.",
+  "place": "Les cellules les captent par le récepteur aux LDL. Trop abondantes, elles entrent dans la paroi des artères, s'y oxydent et forment l'athérome : le LDL-cholestérol est le « mauvais » cholestérol. Un récepteur défectueux cause l'hypercholestérolémie familiale.",
+  "voir": [
+   "hdl",
+   "atherosclerose",
+   "vldl"
+  ],
+  "ch": "bio4",
+  "lecon": "Le transport dans le sang : les lipoprotéines"
+ },
+ {
+  "id": "hdl",
+  "mot": "HDL",
+  "mots": [
+   "HDL"
+  ],
+  "def": "Lipoprotéines de haute densité, les plus petites et les plus denses, fabriquées par le foie et l'intestin, riches en protéines et en phospholipides.",
+  "place": "Elles ramènent le cholestérol en excès des tissus vers le foie : c'est le « bon » cholestérol.",
+  "voir": [
+   "ldl",
+   "lipoproteine",
+   "cholesterol"
+  ],
+  "ch": "bio4",
+  "lecon": "Le transport dans le sang : les lipoprotéines"
+ },
+ {
+  "id": "atherosclerose",
+  "mot": "Athérosclérose",
+  "mots": [
+   "athérosclérose"
+  ],
+  "def": "Maladie des artères où se forment des plaques d'athérome : un cœur lipidique sous une chape fibreuse.",
+  "place": "Les LDL en excès entrent dans la paroi et s'y oxydent ; des macrophages les avalent et deviennent des cellules spumeuses. La plaque rétrécit l'artère (angine de poitrine) ; si elle se rompt, un caillot donne un infarctus ou un AVC.",
+  "voir": [
+   "ldl",
+   "statine",
+   "cholesterol"
+  ],
+  "ch": "bio4",
+  "lecon": "Le transport dans le sang : les lipoprotéines"
+ },
+ {
+  "id": "enzyme",
+  "mot": "Enzyme",
+  "mots": [
+   "enzyme",
+   "enzymes"
+  ],
+  "def": "Catalyseur biologique, presque toujours une protéine, qui transforme un substrat en produit sans être consommé.",
+  "place": "Elle abaisse l'énergie d'activation en stabilisant l'état de transition, grâce à un site actif spécifique ; elle accélère la réaction sans changer son équilibre. Cible de nombreux médicaments, et marqueur de maladie quand elle passe dans le sang.",
+  "voir": [
+   "site-actif",
+   "energie-activation",
+   "substrat"
+  ],
+  "ch": "bio5",
+  "lecon": "Qu'est-ce qu'une enzyme ?"
+ },
+ {
+  "id": "substrat",
+  "mot": "Substrat",
+  "mots": [
+   "substrat"
+  ],
+  "def": "Molécule que l'enzyme fixe dans son site actif et transforme en produit.",
+  "place": "La vitesse d'une enzyme michaélienne augmente avec la concentration en substrat jusqu'à un plateau, la Vmax.",
+  "voir": [
+   "enzyme",
+   "site-actif",
+   "km"
+  ],
+  "ch": "bio5",
+  "lecon": "Qu'est-ce qu'une enzyme ?"
+ },
+ {
+  "id": "energie-activation",
+  "mot": "Énergie d'activation",
+  "mots": [
+   "énergie d'activation"
+  ],
+  "def": "« Marche » d'énergie à franchir pour passer des réactifs aux produits.",
+  "place": "Une enzyme l'abaisse en stabilisant l'état de transition, ce qui accélère la réaction (souvent d'un facteur un million ou plus) ; elle ne change pas l'écart ΔG entre réactifs et produits.",
+  "piege": "Une enzyme ne rend pas possible une réaction impossible : ΔG et l'équilibre final ne changent pas.",
+  "voir": [
+   "enzyme",
+   "site-actif"
+  ],
+  "ch": "bio5",
+  "lecon": "Qu'est-ce qu'une enzyme ?"
+ },
+ {
+  "id": "adenosine-triphosphate",
+  "mot": "ATP (adénosine triphosphate)",
+  "mots": [
+   "ATP"
+  ],
+  "def": "Molécule faite d'adénine, de ribose et de trois phosphates ; son hydrolyse libère de l'énergie utilisable par la cellule.",
+  "place": "En biochimie, l'ATP sert à coupler une réaction défavorable à une réaction favorable : les kinases lui prennent un phosphate (avec Mg²⁺), les ligases consomment son hydrolyse. Il freine aussi la phosphofructokinase-1 quand l'énergie abonde.",
+  "voir": [
+   "kinase",
+   "ligase",
+   "allosterie"
+  ],
+  "ch": "bio5",
+  "lecon": "Qu'est-ce qu'une enzyme ?"
+ },
+ {
+  "id": "site-actif",
+  "mot": "Site actif",
+  "mots": [
+   "site actif",
+   "sites actifs"
+  ],
+  "def": "Petite région de l'enzyme, souvent une poche ou une fente, où le substrat se fixe et se transforme.",
+  "place": "Il est formé de quelques acides aminés parfois très éloignés dans la séquence, rapprochés par la structure tertiaire : un site de fixation qui retient le substrat, un site catalytique qui le transforme. Tout ce qui dénature l'enzyme le détruit.",
+  "voir": [
+   "structure-tertiaire",
+   "ajustement-induit"
+  ],
+  "ch": "bio5",
+  "lecon": "Site actif, spécificité et cofacteurs"
+ },
+ {
+  "id": "ajustement-induit",
+  "mot": "Ajustement induit",
+  "mots": [
+   "ajustement induit"
+  ],
+  "def": "Modèle de Daniel Koshland (1958) : le site actif est souple, et la fixation du substrat modifie la conformation de l'enzyme.",
+  "place": "Exemple : l'hexokinase se referme comme une mâchoire autour du glucose. C'est le modèle retenu aujourd'hui.",
+  "voir": [
+   "site-actif",
+   "hexokinase"
+  ],
+  "ch": "bio5",
+  "lecon": "Site actif, spécificité et cofacteurs"
+ },
+ {
+  "id": "cofacteur",
+  "mot": "Cofacteur",
+  "mots": [
+   "cofacteur"
+  ],
+  "def": "Partenaire non protéique dont beaucoup d'enzymes ont besoin pour être actives : ion métallique ou molécule organique (coenzyme).",
+  "place": "Ions : Zn²⁺ de l'anhydrase carbonique, Mg²⁺ associé à l'ATP dans les kinases, fer ou cuivre des cytochromes. Apoenzyme + cofacteur = holoenzyme active.",
+  "voir": [
+   "coenzyme",
+   "enzyme"
+  ],
+  "ch": "bio5",
+  "lecon": "Site actif, spécificité et cofacteurs"
+ },
+ {
+  "id": "coenzyme",
+  "mot": "Coenzyme",
+  "mots": [
+   "coenzyme",
+   "coenzymes"
+  ],
+  "def": "Cofacteur qui est une molécule organique.",
+  "place": "Groupement prosthétique s'il est lié très solidement (hème, FAD), cosubstrat s'il se fixe et se détache à chaque réaction (NAD⁺). La plupart dérivent des vitamines, surtout du groupe B : leur carence donne des maladies.",
+  "voir": [
+   "cofacteur",
+   "enzyme"
+  ],
+  "ch": "bio5",
+  "lecon": "Site actif, spécificité et cofacteurs"
+ },
+ {
+  "id": "numero-ec",
+  "mot": "Numéro EC",
+  "mots": [
+   "numéro EC"
+  ],
+  "def": "Numéro à quatre nombres (Enzyme Commission) attribué à chaque enzyme : classe, sous-classe, sous-sous-classe, numéro d'ordre.",
+  "place": "Le premier nombre donne le type de réaction (sept classes depuis 2018) ; ex. l'acétylcholinestérase, EC 3.1.1.7, est une hydrolase qui coupe un ester.",
+  "voir": [
+   "oxydoreductase",
+   "transferase",
+   "hydrolase",
+   "ligase"
+  ],
+  "ch": "bio5",
+  "lecon": "La classification internationale"
+ },
+ {
+  "id": "oxydoreductase",
+  "mot": "Oxydoréductase",
+  "mots": [
+   "oxydoréductases"
+  ],
+  "def": "Classe 1 des enzymes : elles catalysent des transferts d'électrons (oxydations, réductions).",
+  "place": "Exemples : lactate déshydrogénase, catalase.",
+  "voir": [
+   "numero-ec",
+   "transferase"
+  ],
+  "ch": "bio5",
+  "lecon": "La classification internationale"
+ },
+ {
+  "id": "transferase",
+  "mot": "Transférase",
+  "mots": [
+   "transférase",
+   "transférases"
+  ],
+  "def": "Classe 2 des enzymes : elles transfèrent un groupement d'une molécule à une autre.",
+  "place": "Exemples : kinases (phosphate venu de l'ATP), transaminases (groupement amine).",
+  "piege": "Une kinase est une transférase, pas une ligase.",
+  "voir": [
+   "numero-ec",
+   "kinase",
+   "aminotransferase"
+  ],
+  "ch": "bio5",
+  "lecon": "La classification internationale"
+ },
+ {
+  "id": "hydrolase",
+  "mot": "Hydrolase",
+  "mots": [
+   "hydrolase",
+   "hydrolases"
+  ],
+  "def": "Classe 3 des enzymes : elles coupent une liaison grâce à l'eau.",
+  "place": "Exemples : pepsine, lipase, phosphatases, acétylcholinestérase.",
+  "piege": "Une phosphatase, qui retire un phosphate grâce à l'eau, est une hydrolase.",
+  "voir": [
+   "numero-ec",
+   "lipase",
+   "protease"
+  ],
+  "ch": "bio5",
+  "lecon": "La classification internationale"
+ },
+ {
+  "id": "ligase",
+  "mot": "Ligase",
+  "mots": [
+   "ligase",
+   "ligases"
+  ],
+  "def": "Classe 6 des enzymes : elles unissent deux molécules en couplant la réaction à l'hydrolyse de l'ATP.",
+  "place": "Exemples : ADN ligase, pyruvate carboxylase ; les « synthétases » sont des ligases.",
+  "piege": "Synthétase ≠ synthase : les synthétases consomment de l'ATP (ligases), les synthases non. Une kinase n'est pas une ligase.",
+  "voir": [
+   "numero-ec",
+   "adenosine-triphosphate",
+   "transferase"
+  ],
+  "ch": "bio5",
+  "lecon": "La classification internationale"
+ },
+ {
+  "id": "vmax",
+  "mot": "Vitesse maximale (Vmax)",
+  "mots": [
+   "vitesse maximale"
+  ],
+  "def": "Plateau de la vitesse initiale quand tous les sites actifs sont occupés (saturation).",
+  "place": "Elle est proportionnelle à la quantité d'enzyme : doubler l'enzyme double Vmax sans changer Km. Rapportée à un seul site actif, elle donne le nombre de rotations (kcat).",
+  "voir": [
+   "km",
+   "michaelis-menten",
+   "lineweaver-burk"
+  ],
+  "ch": "bio5",
+  "lecon": "La cinétique michaélienne"
+ },
+ {
+  "id": "km",
+  "mot": "Constante de Michaelis (Km)",
+  "mots": [
+   "constante de Michaelis"
+  ],
+  "def": "Concentration en substrat pour laquelle la vitesse initiale vaut la moitié de Vmax ; elle s'exprime en mol/L.",
+  "place": "Propre à un couple enzyme-substrat, indépendante de la quantité d'enzyme. De façon approchée, plus Km est petit, plus l'affinité est grande (hexokinase, Km ≈ 0,1 mmol/L, saturée à la glycémie normale).",
+  "piege": "Km varie en sens inverse de l'affinité. Seule l'inhibition compétitive l'augmente.",
+  "voir": [
+   "vmax",
+   "michaelis-menten",
+   "hexokinase"
+  ],
+  "ch": "bio5",
+  "lecon": "La cinétique michaélienne"
+ },
+ {
+  "id": "michaelis-menten",
+  "mot": "Équation de Michaelis-Menten",
+  "mots": [
+   "Michaelis-Menten"
+  ],
+  "def": "Équation de la vitesse initiale d'une enzyme michaélienne : v₀ = Vmax × [S] / (Km + [S]) ; sa courbe est une hyperbole.",
+  "place": "Pour [S] ≪ Km, v₀ est à peu près proportionnelle à [S] ; pour [S] ≫ Km, v₀ ≈ Vmax. Les enzymes allostériques ne la suivent pas (courbe sigmoïde).",
+  "voir": [
+   "km",
+   "vmax",
+   "lineweaver-burk",
+   "allosterie"
+  ],
+  "ch": "bio5",
+  "lecon": "La cinétique michaélienne"
+ },
+ {
+  "id": "lineweaver-burk",
+  "mot": "Représentation de Lineweaver-Burk",
+  "mots": [
+   "Lineweaver-Burk"
+  ],
+  "def": "Tracé « double inverse » de 1/v₀ en fonction de 1/[S] : une droite de pente Km/Vmax, qui coupe l'axe des ordonnées en 1/Vmax et celui des abscisses en −1/Km.",
+  "place": "Il sert à déterminer Km et Vmax et à reconnaître le type d'un inhibiteur : droites sécantes sur l'axe des ordonnées (compétitif), des abscisses (non compétitif), parallèles (incompétitif).",
+  "voir": [
+   "km",
+   "vmax",
+   "inhibition-competitive",
+   "inhibition-non-competitive"
+  ],
+  "ch": "bio5",
+  "lecon": "La cinétique michaélienne"
+ },
+ {
+  "id": "hexokinase",
+  "mot": "Hexokinase / glucokinase",
+  "mots": [
+   "hexokinase",
+   "glucokinase"
+  ],
+  "def": "Deux enzymes qui phosphorylent le glucose à son entrée dans la cellule : l'hexokinase (muscle, cerveau), de Km très bas, et la glucokinase (foie, cellules β du pancréas), à demi saturée vers 10 mmol/L.",
+  "place": "L'hexokinase est saturée dès la glycémie normale : ces tissus captent le glucose même rare. La glucokinase suit la glycémie : le foie stocke après un repas, le pancréas « mesure » la glycémie. L'hexokinase illustre aussi l'ajustement induit.",
+  "voir": [
+   "km",
+   "ajustement-induit",
+   "glycemie",
+   "kinase"
+  ],
+  "ch": "bio5",
+  "lecon": "La cinétique michaélienne"
+ },
+ {
+  "id": "ph-optimal",
+  "mot": "pH optimal",
+  "mots": [
+   "pH optimal"
+  ],
+  "def": "pH auquel une enzyme a son activité maximale ; il est propre à chaque enzyme.",
+  "place": "Le pH modifie la charge des acides aminés du site actif et du substrat ; loin de l'optimum, l'activité s'effondre. Pepsine ≈ 2 (estomac), trypsine ≈ 8 (intestin grêle).",
+  "voir": [
+   "site-actif",
+   "enzyme"
+  ],
+  "ch": "bio5",
+  "lecon": "Température, pH et inhibitions"
+ },
+ {
+  "id": "zymogene",
+  "mot": "Zymogène",
+  "mots": [
+   "zymogènes"
+  ],
+  "def": "Forme inactive sous laquelle une enzyme est sécrétée, activée seulement là où elle doit agir.",
+  "place": "Pepsinogène et trypsinogène ne sont activés que dans la lumière digestive : la cellule qui les fabrique ne se digère pas elle-même. Activée trop tôt, la trypsine provoque une pancréatite aiguë.",
+  "voir": [
+   "protease",
+   "ph-optimal",
+   "enzyme"
+  ],
+  "ch": "bio5",
+  "lecon": "Température, pH et inhibitions"
+ },
+ {
+  "id": "inhibition-competitive",
+  "mot": "Inhibition compétitive",
+  "mots": [
+   "inhibition compétitive",
+   "compétitive"
+  ],
+  "def": "Inhibition réversible où l'inhibiteur, qui ressemble au substrat, se fixe sur le site actif de l'enzyme libre.",
+  "place": "Un excès de substrat la lève : Km apparent augmente, Vmax inchangée ; en Lineweaver-Burk, droites sécantes sur l'axe des ordonnées. Exemples : statines, fomépizole, ibuprofène.",
+  "piege": "Elle ne change pas Vmax : avec assez de substrat, on l'atteint toujours.",
+  "voir": [
+   "km",
+   "statine",
+   "lineweaver-burk"
+  ],
+  "ch": "bio5",
+  "lecon": "Température, pH et inhibitions"
+ },
+ {
+  "id": "inhibition-non-competitive",
+  "mot": "Inhibition non compétitive",
+  "mots": [
+   "non compétitive"
+  ],
+  "def": "Inhibition réversible où l'inhibiteur se fixe sur un autre site que le site actif, aussi bien sur l'enzyme libre que sur le complexe ES.",
+  "place": "Elle met une partie des enzymes hors service : Vmax diminue, Km inchangé ; ajouter du substrat n'y change rien. Exemple : la névirapine (anti-VIH) sur la transcriptase inverse.",
+  "piege": "Non compétitive n'est pas incompétitive : la première ne change pas Km.",
+  "voir": [
+   "inhibition-incompetitive",
+   "vmax"
+  ],
+  "ch": "bio5",
+  "lecon": "Température, pH et inhibitions"
+ },
+ {
+  "id": "inhibition-incompetitive",
+  "mot": "Inhibition incompétitive",
+  "mots": [
+   "incompétitive"
+  ],
+  "def": "Inhibition réversible où l'inhibiteur se fixe seulement sur le complexe ES.",
+  "place": "Vmax et Km diminuent dans la même proportion ; en Lineweaver-Burk, droites parallèles. Exemple : le lithium sur l'inositol monophosphatase.",
+  "voir": [
+   "inhibition-non-competitive",
+   "km",
+   "vmax"
+  ],
+  "ch": "bio5",
+  "lecon": "Température, pH et inhibitions"
+ },
+ {
+  "id": "inhibition-irreversible",
+  "mot": "Inhibition irréversible",
+  "mots": [
+   "inhibiteurs irréversibles"
+  ],
+  "def": "Inhibition où l'inhibiteur se lie de façon covalente à l'enzyme, souvent à un acide aminé du site actif, et l'inactive définitivement.",
+  "place": "L'activité ne revient que quand la cellule a fabriqué de nouvelles molécules d'enzyme ; ni un excès de substrat ni la dilution ne la lèvent. Exemples : aspirine (COX), pénicilline, organophosphorés (acétylcholinestérase).",
+  "voir": [
+   "aspirine",
+   "inhibition-competitive"
+  ],
+  "ch": "bio5",
+  "lecon": "Température, pH et inhibitions"
+ },
+ {
+  "id": "allosterie",
+  "mot": "Enzyme allostérique",
+  "mots": [
+   "allostériques"
+  ],
+  "def": "Enzyme à plusieurs sous-unités qui porte, en plus du site actif, des sites régulateurs où un effecteur modifie sa conformation.",
+  "place": "Ses sous-unités coopèrent : la courbe v₀ = f([S]) est sigmoïde et ne suit pas Michaelis-Menten (on parle de K₀,₅). Souvent au début d'une voie, freinée par le produit final (rétro-inhibition) ; ex. la phosphofructokinase-1.",
+  "voir": [
+   "cooperativite",
+   "courbe-sigmoide",
+   "retro-inhibition"
+  ],
+  "ch": "bio5",
+  "lecon": "Enzymes allostériques ; enzymes du sang"
+ },
+ {
+  "id": "retro-inhibition",
+  "mot": "Rétro-inhibition",
+  "mots": [
+   "rétro-inhibition"
+  ],
+  "def": "Freinage d'une voie métabolique par son propre produit final, qui inhibe une enzyme (souvent allostérique) placée au début de la voie.",
+  "place": "Elle évite de fabriquer des intermédiaires inutiles : la voie s'arrête dès qu'il y a assez de produit final.",
+  "voir": [
+   "allosterie"
+  ],
+  "ch": "bio5",
+  "lecon": "Enzymes allostériques ; enzymes du sang"
+ },
+ {
+  "id": "acide-arachidonique",
+  "mot": "Acide arachidonique",
+  "mots": [
+   "arachidonique"
+  ],
+  "def": "Acide gras C20:4 Δ5,8,11,14 de la série ω6, fabriqué à partir de l'acide linoléique.",
+  "place": "Souvent porté par le C2 des phospholipides membranaires, il en est libéré par la phospholipase A₂ ; la cyclo-oxygénase le transforme en prostaglandines et en thromboxane.",
+  "voir": [
+   "acide-linoleique",
+   "cyclo-oxygenase"
+  ],
+  "ch": "bio4",
+  "lecon": "Classement des lipides et nomenclature des acides gras"
+ }
+]

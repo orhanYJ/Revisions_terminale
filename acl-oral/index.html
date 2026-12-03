@@ -66,9 +66,9 @@
   .tagsoon{font-family:'JetBrains Mono';font-size:8.5px;letter-spacing:.1em;border:1px solid var(--line);
     border-radius:3px;padding:1px 4px;color:var(--ash-dim);margin-left:auto}
 
-  main{flex:1;max-width:940px;margin:0 auto;padding:0 0 140px}
-  .pad{padding:0 60px}
-  @media(max-width:960px){.pad{padding:0 30px}}
+  main{flex:1;min-width:0;max-width:940px;margin:0 auto;padding:0 0 140px}
+  .pad,.body{padding:0 60px}
+  @media(max-width:960px){.pad,.body{padding:0 30px}}
 
   section{display:none;animation:rise .5s ease}
   section.on{display:block}
@@ -103,9 +103,9 @@
   .lead{font-size:20px;color:var(--ash);margin:22px 0 10px;font-family:'Cormorant Garamond';font-weight:500;font-style:italic;line-height:1.5}
   strong,b{color:var(--ember-glow);font-weight:600}
   em{color:var(--ash)}
-  .pad ul,.pad ol{margin:0 0 18px 24px}
-  .pad li{margin-bottom:9px}
-  .pad li::marker{color:var(--ember)}
+  .pad ul,.pad ol,.body ul,.body ol{margin:0 0 18px 24px}
+  .pad li,.body li{margin-bottom:9px}
+  .pad li::marker,.body li::marker{color:var(--ember)}
 
   /* ---------------- Poem ---------------- */
   .poem{background:linear-gradient(180deg,#171310,#120f0d);border:1px solid var(--line);
@@ -311,14 +311,28 @@
   .panel h5,.ki h5,.kimap h5{font-family:'Spectral',serif;font-style:italic;letter-spacing:0;text-transform:none;font-size:15.5px}
   .ki .rank{font-family:'Cormorant Garamond',serif}
   h3 + .rubric,.rubric{font-family:'Spectral',serif;font-style:italic;letter-spacing:0;text-transform:none;font-size:14px}
+  /* téléphone : rien ne déborde de l'écran (tableaux resserrés, étiquettes qui passent à la ligne) */
+  .qhead .qref{max-width:100%}
+  @media(max-width:600px){
+    table,.compare{font-size:13.5px}
+    th,td,.compare th,.compare td{padding:10px 6px}
+    .compare tbody th{white-space:normal}
+  }
 </style>
 <!-- mouvement:debut — couche maintenue à part (motion.css, motion.js) ; à conserver lors des mises à jour -->
 <link rel="stylesheet" href="motion.css?v=1">
 <script src="motion.js?v=1" defer></script>
 <!-- mouvement:fin -->
+<!-- compte:debut — connexion et synchronisation (../commun/compte/ ; outils/compte/build.py) ; à conserver lors des mises à jour -->
+<script src="../commun/compte/compte.js?v=3fbfdd52"></script>
+<!-- compte:fin -->
+<!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
+<script src="par-coeur.js?v=85638e98" defer></script>
+<!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=10" defer></script>
 <!-- assistant:fin -->
+<!-- retour:debut --><script src="../commun/retour.js?v=2bf25b1b" data-site="acl-oral" data-dans="#hub .hero" data-ou="debut" defer></script><!-- retour:fin -->
 </head>
 <body>
 <button class="mtoggle" onclick="document.querySelector('nav.rail').classList.toggle('open')">☰</button>
@@ -394,7 +408,7 @@
 
         <div class="panel gold">
           <h5><span data-lang="fr">État d'avancement</span><span data-lang="en">Progress</span></h5>
-          <p style="margin-bottom:0" data-lang="fr"><span class="cite">Darkness</span> et <span class="cite">Eve to Her Daughters</span> sont analysés intégralement. Les autres œuvres s'ajouteront au fur et à mesure. Clique sur une œuvre dans le menu pour commencer.</p><p style="margin-bottom:0" data-lang="en"><span class="cite">Darkness</span> and <span class="cite">Eve to Her Daughters</span> are fully analysed. The other works will be added over time. Click a work in the menu to begin.</p>
+          <p style="margin-bottom:0" data-lang="fr">Trois poèmes sont analysés intégralement : <span class="cite">Darkness</span>, <span class="cite">Eve to Her Daughters</span> et <span class="cite">Morning in the Burned House</span>. Les deux romans, <span class="cite">1984</span> et <span class="cite">Parable of the Sower</span>, ont chacun leur site (liens dans le menu). Les trois autres poèmes s'ajouteront au fur et à mesure. Clique sur une œuvre dans le menu pour commencer.</p><p style="margin-bottom:0" data-lang="en">Three poems are fully analysed: <span class="cite">Darkness</span>, <span class="cite">Eve to Her Daughters</span> and <span class="cite">Morning in the Burned House</span>. The two novels, <span class="cite">1984</span> and <span class="cite">Parable of the Sower</span>, each have their own site (links in the menu). The other three poems will be added over time. Click a work in the menu to begin.</p>
         </div>
       </div>
     </section>
@@ -834,8 +848,6 @@
 
                 <p data-lang="fr"><strong>Approfondissement — la syntaxe de l'anéantissement.</strong> Dans ce dernier palier, la <em>forme</em> accomplit ce que le sens décrit. Le mètre se disloque : tirets qui hachent (« <span class="cite">saw, and shriek'd, and died</span> »), enjambements abrupts, propositions qui se réduisent jusqu'à la formule nue. La grande <span class="term">accumulation</span> privative du vers 71 (« <span class="cite">Seasonless, herbless, treeless, manless, lifeless</span> ») n'est pas qu'un effet : c'est l'aboutissement logique d'un poème qui, depuis le vers 3 (« rayless, pathless »), <em>fonctionne par soustraction</em>. Le langage lui-même se vide, comme le monde. Et le renversement final — Darkness passant d'<em>absence</em> (privation de lumière) à <em>présence</em> souveraine (« <span class="cite">She was the Universe</span> ») — opère une <span class="term">personnification</span> divinisante qui congédie Dieu : là où la Genèse commençait par un Créateur et la lumière, Byron finit par une entité unique, féminine, faite de pur néant. C'est la signature de sa dystopie : non pas un mal <em>dans</em> le monde, mais le mal <em>comme</em> monde, sans dehors ni recours.</p><p data-lang="en"><strong>Deeper reading — the syntax of annihilation.</strong> In this final stage, <em>form</em> accomplishes what sense describes. The metre dislocates: chopping dashes ("<span class="cite">saw, and shriek'd, and died</span>"), abrupt enjambments, clauses shrinking to the bare formula. The great privative <span class="term">accumulation</span> of line 71 ("<span class="cite">Seasonless, herbless, treeless, manless, lifeless</span>") is not mere effect: it is the logical endpoint of a poem that, since line 3 ("rayless, pathless"), <em>works by subtraction</em>. Language itself empties out, like the world. And the final reversal — Darkness passing from <em>absence</em> (deprivation of light) to sovereign <em>presence</em> ("<span class="cite">She was the Universe</span>") — performs a deifying <span class="term">personification</span> that dismisses God: where Genesis began with a Creator and light, Byron ends with a single, feminine entity made of pure nothingness. This is the signature of his dystopia: not an evil <em>within</em> the world, but evil <em>as</em> world, with no outside and no recourse.</p>
 
-                <p data-lang="fr"><strong>Approfondissement — l'ironie comme arme, et l'ambivalence finale.</strong> La chute du poème fonctionne par <strong>retournement logique</strong> : Ève reprend l'arme d'Adam (le principe positiviste « n'existe que le démontrable ») et la retourne contre lui. Puisque seules « <span class="cite">our faults</span> » sont démontrables, alors seul le mal est réel — et Adam, en se faisant « <span class="cite">God, / who is faultless</span> », se prouve <em>inexistant</em>. Le <span class="term">syllogisme ironique</span> est une élégance cruelle : l'orgueil se détruit par sa propre rigueur. Mais attention à ne pas simplifier : la fin est <strong>doublement amère</strong>. Elle n'accuse pas seulement Adam ; elle constate aussi l'échec des filles, « <span class="cite">submissive, following Adam / even beyond existence</span> ». Wright refuse donc l'espoir facile d'un féminisme triomphant : l'appel « <span class="cite">it's time you took over</span> » est <em>lancé mais non exaucé</em>. <strong>À l'oral, nuance décisive :</strong> le poème n'est pas un simple renversement (les femmes bonnes, les hommes mauvais) — c'est un constat lucide et pessimiste sur la <em>transmission</em> de la soumission, qui laisse la responsabilité de la rupture aux générations à venir, sans garantir qu'elles l'assumeront.</p><p data-lang="en"><strong>Deeper reading — irony as a weapon, and the final ambivalence.</strong> The poem's close works by <strong>logical reversal</strong>: Eve takes up Adam's own weapon (the positivist principle that only the demonstrable exists) and turns it against him. Since only "<span class="cite">our faults</span>" are demonstrable, then only evil is real — and Adam, by making himself "<span class="cite">God, / who is faultless</span>", proves himself <em>non-existent</em>. The <span class="term">ironic syllogism</span> is a cruel elegance: pride destroys itself through its own rigour. But do not oversimplify: the ending is <strong>doubly bitter</strong>. It does not only accuse Adam; it also records the daughters' failure, "<span class="cite">submissive, following Adam / even beyond existence</span>". Wright thus refuses the easy hope of a triumphant feminism: the call "<span class="cite">it's time you took over</span>" is <em>issued but not answered</em>. <strong>A decisive nuance for the oral:</strong> the poem is not a simple reversal (good women, bad men) — it is a clear-eyed, pessimistic observation about the <em>transmission</em> of submission, leaving the responsibility for the break to the generations to come, with no guarantee that they will take it up.</p>
-
         <!-- THEMES -->
         <h3>5 · <span data-lang="fr">Les grands axes thématiques</span><span data-lang="en">The major thematic axes</span></h3>
         <div class="rubric"><span data-lang="fr">Transversaux — à mobiliser selon la key issue</span><span data-lang="en">Cross-cutting — to mobilise according to the key issue</span></div>
@@ -897,7 +909,7 @@
         <div class="rubric"><span data-lang="fr">Neuf citations, chacune disséquée : procédé · effet · key issues · comment l'amener à l'oral</span><span data-lang="en">Nine quotations, each dissected: device · effect · key issues · how to bring it into the oral</span></div>
 
         <div class="qcard">
-          <div class="qhead"><span class="qref">v. 1</span><span class="qtext">"I had a dream, which was not all a dream."</span></div>
+          <div class="qhead"><span class="qref"><span data-lang="fr">v. 1</span><span data-lang="en">l. 1</span></span><span class="qtext">"I had a dream, which was not all a dream."</span></div>
           <div class="qgrid">
             <div><h6><span data-lang="fr">Procédé</span><span data-lang="en">Device</span></h6><p data-lang="fr">Paradoxe liminaire ; répétition de « dream » qui se retourne contre elle-même.</p><p data-lang="en">Opening paradox; the repetition of "dream" turning against itself.</p></div>
             <div><h6><span data-lang="fr">Effet</span><span data-lang="en">Effect</span></h6><p data-lang="fr">Installe le poème dans un entre-deux : ni pure vision, ni pure réalité. La négation partielle « not all » rouvre la porte du réel qu'un simple « rêve » aurait fermée. C'est le geste fondateur de toute dystopie : présenter l'invraisemblable comme un possible.</p><p data-lang="en">Lodges the poem in an in-between: neither pure vision nor pure reality. The partial negation "not all" reopens the door to the real that a plain "dream" would have shut. This is the founding gesture of all dystopia: presenting the implausible as a possibility.</p></div>
@@ -907,7 +919,7 @@
         </div>
 
         <div class="qcard">
-          <div class="qhead"><span class="qref">v. 2</span><span class="qtext">"The bright sun was extinguish'd."</span></div>
+          <div class="qhead"><span class="qref"><span data-lang="fr">v. 2</span><span data-lang="en">l. 2</span></span><span class="qtext">"The bright sun was extinguish'd."</span></div>
           <div class="qgrid">
             <div><h6><span data-lang="fr">Procédé</span><span data-lang="en">Device</span></h6><p data-lang="fr">Métaphore de réduction ; le verbe « extinguish'd » (moucher une flamme) appliqué au soleil.</p><p data-lang="en">A metaphor of reduction; the verb "extinguish'd" (to snuff a flame) applied to the sun.</p></div>
             <div><h6><span data-lang="fr">Effet</span><span data-lang="en">Effect</span></h6><p data-lang="fr">Vertige d'échelle : l'astre vital est traité comme une bougie qu'on souffle. La catastrophe cosmique est dite avec le vocabulaire du geste domestique le plus banal — ce qui la rend plus glaçante, presque désinvolte. La source de toute vie s'éteint sans lutte.</p><p data-lang="en">A vertigo of scale: the life-giving star is treated like a candle being blown out. Cosmic catastrophe is stated in the vocabulary of the most banal domestic gesture — which makes it colder, almost offhand. The source of all life goes out without a struggle.</p></div>
@@ -917,7 +929,7 @@
         </div>
 
         <div class="qcard">
-          <div class="qhead"><span class="qref">v. 10–12</span><span class="qtext">"The thrones… the huts… were burnt for beacons."</span></div>
+          <div class="qhead"><span class="qref"><span data-lang="fr">v. 10–12</span><span data-lang="en">l. 10–12</span></span><span class="qtext">"The thrones… the huts… were burnt for beacons."</span></div>
           <div class="qgrid">
             <div><h6><span data-lang="fr">Procédé</span><span data-lang="en">Device</span></h6><p data-lang="fr">Énumération niveleuse ; juxtaposition syntaxique de « thrones » et « huts ».</p><p data-lang="en">A levelling enumeration; the syntactic juxtaposition of "thrones" and "huts".</p></div>
             <div><h6><span data-lang="fr">Effet</span><span data-lang="en">Effect</span></h6><p data-lang="fr">Devant la fin, la hiérarchie sociale s'abolit : palais et cabanes ont la même valeur — combustible. L'apocalypse est un grand niveleur, mais une égalité par la terreur, pas par la justice. Byron glisse ici une critique sociale : le pouvoir des « crowned kings » ne pèse rien face à l'univers.</p><p data-lang="en">Before the end, social hierarchy dissolves: palaces and shacks hold the same value — fuel. Apocalypse is a great leveller, but an equality of terror, not of justice. Byron slips in a social critique here: the power of "crowned kings" counts for nothing against the universe.</p></div>
@@ -927,7 +939,7 @@
         </div>
 
         <div class="qcard">
-          <div class="qhead"><span class="qref">v. 18</span><span class="qtext">"A fearful hope was all the world contain'd."</span></div>
+          <div class="qhead"><span class="qref"><span data-lang="fr">v. 18</span><span data-lang="en">l. 18</span></span><span class="qtext">"A fearful hope was all the world contain'd."</span></div>
           <div class="qgrid">
             <div><h6><span data-lang="fr">Procédé</span><span data-lang="en">Device</span></h6><p data-lang="fr">Oxymore (« fearful hope »).</p><p data-lang="en">Oxymoron ("fearful hope").</p></div>
             <div><h6><span data-lang="fr">Effet</span><span data-lang="en">Effect</span></h6><p data-lang="fr">Condense toute la psychologie de la fin du monde en trois mots : il reste de l'espoir, mais un espoir terrifié, qui n'attend plus rien de bon. L'oxymore dit l'impossibilité d'espérer vraiment quand tout s'effondre. L'espoir n'est plus une vertu, c'est un réflexe de survie déjà vaincu.</p><p data-lang="en">Condenses the whole psychology of the end of the world into three words: hope remains, but a terrified hope that expects nothing good. The oxymoron states the impossibility of truly hoping when everything collapses. Hope is no longer a virtue, it is a survival reflex already defeated.</p></div>
@@ -937,7 +949,7 @@
         </div>
 
         <div class="qcard">
-          <div class="qhead"><span class="qref">v. 32</span><span class="qtext">"And gnash'd their teeth and howl'd."</span></div>
+          <div class="qhead"><span class="qref"><span data-lang="fr">v. 32</span><span data-lang="en">l. 32</span></span><span class="qtext">"And gnash'd their teeth and howl'd."</span></div>
           <div class="qgrid">
             <div><h6><span data-lang="fr">Procédé</span><span data-lang="en">Device</span></h6><p data-lang="fr">Verbes d'animalité (« howl'd ») ; allitération dure en gutturales.</p><p data-lang="en">Verbs of animality ("howl'd"); harsh guttural alliteration.</p></div>
             <div><h6><span data-lang="fr">Effet</span><span data-lang="en">Effect</span></h6><p data-lang="fr">Point de bascule du poème : l'homme perd le langage articulé et retombe au cri de bête. Le hurlement (propre au loup) signe la fin de l'humain comme être de parole. Puisque parler définit l'homme, ce vers marque sa disparition morale avant sa mort physique.</p><p data-lang="en">The poem's tipping point: man loses articulate language and falls back to the beast's cry. The howl (a wolf's) marks the end of the human as a speaking being. Since speech defines man, this line marks his moral disappearance before his physical death.</p></div>
@@ -947,7 +959,7 @@
         </div>
 
         <div class="qcard">
-          <div class="qhead"><span class="qref">v. 38–39</span><span class="qtext">"And War… did glut himself again."</span></div>
+          <div class="qhead"><span class="qref"><span data-lang="fr">v. 38–39</span><span data-lang="en">l. 38–39</span></span><span class="qtext">"And War… did glut himself again."</span></div>
           <div class="qgrid">
             <div><h6><span data-lang="fr">Procédé</span><span data-lang="en">Device</span></h6><p data-lang="fr">Personnification (War, majuscule, « himself ») ; métaphore de dévoration (« glut »).</p><p data-lang="en">Personification (War, capitalised, "himself"); a metaphor of devouring ("glut").</p></div>
             <div><h6><span data-lang="fr">Effet</span><span data-lang="en">Effect</span></h6><p data-lang="fr">La guerre devient un ogre insatiable qui revient se gaver — un être vivant qui survit à l'humanité qu'il dévore. Byron fait de la violence une force autonome, quasi mythologique, qui n'a plus besoin de causes politiques : elle est un appétit. Le cannibalisme qui suit (« a meal was bought with blood ») est dit par euphémisme commercial, ce qui le rend plus froid.</p><p data-lang="en">War becomes an insatiable ogre returning to gorge itself — a living being that outlives the humanity it devours. Byron makes violence an autonomous, almost mythological force that no longer needs political causes: it is an appetite. The cannibalism that follows ("a meal was bought with blood") is stated through a commercial euphemism, which makes it colder.</p></div>
@@ -957,7 +969,7 @@
         </div>
 
         <div class="qcard">
-          <div class="qhead"><span class="qref">v. 41–42</span><span class="qtext">"No love was left; all earth was but one thought — and that was death."</span></div>
+          <div class="qhead"><span class="qref"><span data-lang="fr">v. 41–42</span><span data-lang="en">l. 41–42</span></span><span class="qtext">"No love was left; all earth was but one thought — and that was death."</span></div>
           <div class="qgrid">
             <div><h6><span data-lang="fr">Procédé</span><span data-lang="en">Device</span></h6><p data-lang="fr">Formule lapidaire ; césure sur tiret ; réduction du monde à « one thought ».</p><p data-lang="en">A lapidary phrase; caesura on a dash; the world reduced to "one thought".</p></div>
             <div><h6><span data-lang="fr">Effet</span><span data-lang="en">Effect</span></h6><p data-lang="fr">Sans doute la thèse morale du poème. La disparition de l'amour (« no love was left ») est présentée comme la perte décisive — au-delà, il n'y a plus que la mort comme unique pensée du monde. Byron hiérarchise : ce n'est pas la faim ni le froid qui achèvent l'humanité, c'est la fin de l'amour.</p><p data-lang="en">Probably the poem's moral thesis. The vanishing of love ("no love was left") is presented as the decisive loss — beyond it, only death remains as the world's single thought. Byron ranks the losses: it is not hunger or cold that finishes humanity, but the end of love.</p></div>
@@ -967,7 +979,7 @@
         </div>
 
         <div class="qcard">
-          <div class="qhead"><span class="qref">v. 66</span><span class="qtext">"Saw, and shriek'd, and died."</span></div>
+          <div class="qhead"><span class="qref"><span data-lang="fr">v. 66</span><span data-lang="en">l. 66</span></span><span class="qtext">"Saw, and shriek'd, and died."</span></div>
           <div class="qgrid">
             <div><h6><span data-lang="fr">Procédé</span><span data-lang="en">Device</span></h6><p data-lang="fr">Asyndète / rythme ternaire haché ; polysyndète inversée (« and… and »).</p><p data-lang="en">Asyndeton / a broken triadic rhythm; an inverted polysyndeton ("and… and").</p></div>
             <div><h6><span data-lang="fr">Effet</span><span data-lang="en">Effect</span></h6><p data-lang="fr">Trois verbes précipités en une seconde miment la fulgurance : voir l'autre = mourir. Les deux derniers hommes, ennemis, meurent de leur « mutual hideousness ». Le lien humain est devenu si impossible que le simple regard tue. C'est l'aliénation poussée à son terme absolu.</p><p data-lang="en">Three verbs crushed into a single second mimic the suddenness: to see the other = to die. The last two men, enemies, die of their "mutual hideousness". Human connection has become so impossible that a mere glance kills. This is alienation driven to its absolute limit.</p></div>
@@ -977,7 +989,7 @@
         </div>
 
         <div class="qcard">
-          <div class="qhead"><span class="qref">v. 71 · 82</span><span class="qtext">"Seasonless, herbless… lifeless." / "She was the Universe."</span></div>
+          <div class="qhead"><span class="qref"><span data-lang="fr">v. 71 · 82</span><span data-lang="en">l. 71 · 82</span></span><span class="qtext">"Seasonless, herbless… lifeless." / "She was the Universe."</span></div>
           <div class="qgrid">
             <div><h6><span data-lang="fr">Procédé</span><span data-lang="en">Device</span></h6><p data-lang="fr">Accumulation d'adjectifs privatifs en <em>-less</em> + asyndète (v.71) ; personnification et divinisation (v.82, « She », majuscule).</p><p data-lang="en">Accumulation of privative <em>-less</em> adjectives + asyndeton (l.71); personification and deification (l.82, "She", capitalised).</p></div>
             <div><h6><span data-lang="fr">Effet</span><span data-lang="en">Effect</span></h6><p data-lang="fr">Le vers 71 vide le monde catégorie par catégorie, la langue se réduisant à un mécanisme de soustraction — l'aboutissement du tic privatif du poème (rayless, pathless, moonless…). Le vers 82 renverse tout : la Ténèbre n'est plus une <em>absence</em> mais une <em>présence</em> souveraine qui a remplacé Dieu et le cosmos. La dystopie s'achève sur une divinité négative.</p><p data-lang="en">Line 71 empties the world category by category, language shrinking to a mechanism of subtraction — the climax of the poem's privative tic (rayless, pathless, moonless…). Line 82 overturns everything: Darkness is no longer an <em>absence</em> but a sovereign <em>presence</em> that has replaced God and the cosmos. Dystopia ends on a negative deity.</p></div>
@@ -1068,6 +1080,8 @@
         <blockquote>He has turned himself into God, / who is faultless, and doesn't exist.<span class="src"><span data-lang="fr">les trois derniers vers</span><span data-lang="en">the last three lines</span></span></blockquote>
         <p data-lang="fr">Le <span class="term">syllogisme ironique</span> est parfait : Adam s'est fait Dieu ; or Dieu (selon la propre logique d'Adam) ne peut être démontré, donc n'existe pas ; donc Adam, en se faisant Dieu, s'est <strong>aboli lui-même</strong>. L'orgueil de la raison démiurgique se retourne en auto-négation. La boucle est bouclée : celui qui voulait tout maîtriser a fini par se supprimer — et par entraîner le monde (le « fall-out ») dans sa chute.</p><p data-lang="en">The <span class="term">ironic syllogism</span> is perfect: Adam has made himself God; but God (by Adam's own logic) cannot be demonstrated, therefore does not exist; therefore Adam, by making himself God, has <strong>abolished himself</strong>. The pride of demiurgic reason turns into self-negation. The circle closes: the one who wanted to master everything ends by erasing himself — and by dragging the world (the "fall-out") down with him.</p>
 
+                <p data-lang="fr"><strong>Approfondissement — l'ironie comme arme, et l'ambivalence finale.</strong> La chute du poème fonctionne par <strong>retournement logique</strong> : Ève reprend l'arme d'Adam (le principe positiviste « n'existe que le démontrable ») et la retourne contre lui. Puisque seules « <span class="cite">our faults</span> » sont démontrables, alors seul le mal est réel — et Adam, en se faisant « <span class="cite">God, / who is faultless</span> », se prouve <em>inexistant</em>. Le <span class="term">syllogisme ironique</span> est une élégance cruelle : l'orgueil se détruit par sa propre rigueur. Mais attention à ne pas simplifier : la fin est <strong>doublement amère</strong>. Elle n'accuse pas seulement Adam ; elle constate aussi l'échec des filles, « <span class="cite">submissive, following Adam / even beyond existence</span> ». Wright refuse donc l'espoir facile d'un féminisme triomphant : l'appel « <span class="cite">it's time you took over</span> » est <em>lancé mais non exaucé</em>. <strong>À l'oral, nuance décisive :</strong> le poème n'est pas un simple renversement (les femmes bonnes, les hommes mauvais) — c'est un constat lucide et pessimiste sur la <em>transmission</em> de la soumission, qui laisse la responsabilité de la rupture aux générations à venir, sans garantir qu'elles l'assumeront.</p><p data-lang="en"><strong>Deeper reading — irony as a weapon, and the final ambivalence.</strong> The poem's close works by <strong>logical reversal</strong>: Eve takes up Adam's own weapon (the positivist principle that only the demonstrable exists) and turns it against him. Since only "<span class="cite">our faults</span>" are demonstrable, then only evil is real — and Adam, by making himself "<span class="cite">God, / who is faultless</span>", proves himself <em>non-existent</em>. The <span class="term">ironic syllogism</span> is a cruel elegance: pride destroys itself through its own rigour. But do not oversimplify: the ending is <strong>doubly bitter</strong>. It does not only accuse Adam; it also records the daughters' failure, "<span class="cite">submissive, following Adam / even beyond existence</span>". Wright thus refuses the easy hope of a triumphant feminism: the call "<span class="cite">it's time you took over</span>" is <em>issued but not answered</em>. <strong>A decisive nuance for the oral:</strong> the poem is not a simple reversal (good women, bad men) — it is a clear-eyed, pessimistic observation about the <em>transmission</em> of submission, leaving the responsibility for the break to the generations to come, with no guarantee that they will take it up.</p>
+
         <!-- THEMES -->
         <h3>5 · <span data-lang="fr">Les grands axes thématiques</span><span data-lang="en">The major thematic axes</span></h3>
         <div class="rubric"><span data-lang="fr">Transversaux — à mobiliser selon la key issue</span><span data-lang="en">Cross-cutting — to mobilise according to the key issue</span></div>
@@ -1103,49 +1117,49 @@
         <div class="rubric"><span data-lang="fr">Procédé · effet · key issues · comment l'amener à l'oral</span><span data-lang="en">Device · effect · key issues · how to bring it into the oral</span></div>
 
         <div class="qcard">
-          <div class="qhead"><span class="qref">v.1</span><span class="qtext">"It was not I who began it."</span></div>
+          <div class="qhead"><span class="qref"><span data-lang="fr">v. 1</span><span data-lang="en">l. 1</span></span><span class="qtext">"It was not I who began it."</span></div>
           <div class="qgrid"><div><h6><span data-lang="fr">Procédé</span><span data-lang="en">Device</span></h6><p data-lang="fr">Vers liminaire de disculpation ; pronom « I » accentué, opposé implicitement à Adam et aux dieux.</p><p data-lang="en">An opening line of self-exculpation; the stressed pronoun "I", implicitly set against Adam and the gods.</p></div><div><h6><span data-lang="fr">Effet</span><span data-lang="en">Effect</span></h6><p data-lang="fr">Renverse d'emblée la culpabilité biblique d'Ève et instruit le procès d'Adam. Pose la voix féminine qui reprend la parole confisquée par le mythe.</p><p data-lang="en">Immediately overturns Eve's biblical guilt and opens the trial of Adam. It establishes the female voice reclaiming the speech the myth had confiscated.</p></div></div>
           <div class="qissues"><span class="chip on">Power &amp; control</span><span class="chip on">Resistance &amp; rebellion</span><span class="chip">Love &amp; relationships</span></div>
           <div class="qoral"><span class="olbl"><span data-lang="fr">À l'oral</span><span data-lang="en">In the oral</span></span> <span data-lang="fr">Accroche idéale : « Wright ouvre par un plaidoyer — <em>It was not I</em> — et en cinq mots réécrit deux mille ans de faute rejetée sur la femme. »</span><span data-lang="en">An ideal hook: "Wright opens with a plea — <em>It was not I</em> — and in five words rewrites two thousand years of blame heaped on woman."</span></div>
         </div>
 
         <div class="qcard">
-          <div class="qhead"><span class="qref">résignation</span><span class="qtext">"I adapted myself to the punishment: it was my life."</span></div>
+          <div class="qhead"><span class="qref"><span data-lang="fr">résignation</span><span data-lang="en">resignation</span></span><span class="qtext">"I adapted myself to the punishment: it was my life."</span></div>
           <div class="qgrid"><div><h6><span data-lang="fr">Procédé</span><span data-lang="en">Device</span></h6><p data-lang="fr">Formule sentencieuse ; les deux-points qui assimilent punition et vie.</p><p data-lang="en">A sententious phrase; the colon that equates punishment with life.</p></div><div><h6><span data-lang="fr">Effet</span><span data-lang="en">Effect</span></h6><p data-lang="fr">Dit la résignation d'Ève, le contentement par défaut. La punition n'est plus contestée, elle devient l'existence même — prépare la critique de la passivité transmise aux filles.</p><p data-lang="en">States Eve's resignation, the contentment by default. The punishment is no longer contested, it becomes existence itself — preparing the critique of the passivity passed on to the daughters.</p></div></div>
           <div class="qissues"><span class="chip on">Resilience &amp; survival</span><span class="chip">Power &amp; control</span></div>
           <div class="qoral"><span class="olbl"><span data-lang="fr">À l'oral</span><span data-lang="en">In the oral</span></span> <span data-lang="fr">Pour <span class="term">Resilience</span> par contraste : « L'adaptation d'Ève est une survie passive — à l'opposé de Lauren chez Butler, qui n'accepte rien et refonde tout. »</span><span data-lang="en">For <span class="term">Resilience</span> by contrast: "Eve's adaptation is a passive survival — the opposite of Butler's Lauren, who accepts nothing and rebuilds everything."</span></div>
         </div>
 
         <div class="qcard">
-          <div class="qhead"><span class="qref">énumération</span><span class="qtext">"central heating… combustion engines… refrigerators…"</span></div>
+          <div class="qhead"><span class="qref"><span data-lang="fr">énumération</span><span data-lang="en">enumeration</span></span><span class="qtext">"central heating… combustion engines… refrigerators…"</span></div>
           <div class="qgrid"><div><h6><span data-lang="fr">Procédé</span><span data-lang="en">Device</span></h6><p data-lang="fr">Accumulation anachronique (climax parodique) ; entassement du lexique technologique dans un récit biblique.</p><p data-lang="en">Anachronistic accumulation (a parodic climax); a heaping-up of technological vocabulary within a biblical narrative.</p></div><div><h6><span data-lang="fr">Effet</span><span data-lang="en">Effect</span></h6><p data-lang="fr">Ridiculise la prétention à « refaire l'Éden » par le confort matériel. L'anachronisme fait entrer la modernité industrielle dans la Genèse : la satire du progrès est visuelle, presque comique, avant de virer au tragique (fall-out).</p><p data-lang="en">Ridicules the pretension of "remaking Eden" through material comfort. The anachronism brings industrial modernity into Genesis: the satire of progress is visual, almost comic, before turning tragic (fall-out).</p></div></div>
           <div class="qissues"><span class="chip on">Hopes &amp; dreams</span><span class="chip on">Power &amp; control</span></div>
           <div class="qoral"><span class="olbl"><span data-lang="fr">À l'oral</span><span data-lang="en">In the oral</span></span> <span data-lang="fr">Pour <span class="term">Hopes &amp; dreams</span> : « Le rêve d'Adam d'un Éden techno se lit comme une liste de courses — Wright vide l'utopie de sa noblesse avant de révéler qu'elle produit la bombe. »</span><span data-lang="en">For <span class="term">Hopes &amp; dreams</span>: "Adam's dream of a techno-Eden reads like a shopping list — Wright drains the utopia of its nobility before revealing that it produces the bomb."</span></div>
         </div>
 
         <div class="qcard">
-          <div class="qhead"><span class="qref">sophisme</span><span class="qtext">"Now that I know how it works, why, I must have invented it."</span></div>
+          <div class="qhead"><span class="qref"><span data-lang="fr">sophisme</span><span data-lang="en">sophism</span></span><span class="qtext">"Now that I know how it works, why, I must have invented it."</span></div>
           <div class="qgrid"><div><h6><span data-lang="fr">Procédé</span><span data-lang="en">Device</span></h6><p data-lang="fr">Discours direct ; sophisme (raisonnement faux) ; « why » d'auto-satisfaction.</p><p data-lang="en">Direct speech; a sophism (false reasoning); the self-satisfied "why".</p></div><div><h6><span data-lang="fr">Effet</span><span data-lang="en">Effect</span></h6><p data-lang="fr">Le glissement mental clé du poème : comprendre → posséder → avoir créé → être dieu. Wright met en scène l'hubris de la raison qui se prend pour toute-puissance. C'est le nœud logique de la satire.</p><p data-lang="en">The poem's key mental slide: to understand → to possess → to have created → to be god. Wright stages the hubris of reason mistaking itself for omnipotence. It is the logical crux of the satire.</p></div></div>
           <div class="qissues"><span class="chip on">Power &amp; control</span><span class="chip on">Hopes &amp; dreams</span></div>
           <div class="qoral"><span class="olbl"><span data-lang="fr">À l'oral</span><span data-lang="en">In the oral</span></span> <span data-lang="fr">Ta citation-pivot pour <span class="term">Power &amp; control</span> : « L'orgueil d'Adam n'est pas politique mais épistémique — il croit qu'expliquer le monde, c'est le posséder. Pont direct vers O'Brien et le pouvoir-savoir chez Orwell. »</span><span data-lang="en">Your pivot quotation for <span class="term">Power &amp; control</span>: "Adam's pride is not political but epistemic — he believes that to explain the world is to own it. A direct bridge to O'Brien and power-knowledge in Orwell."</span></div>
         </div>
 
         <div class="qcard">
-          <div class="qhead"><span class="qref">le pivot</span><span class="qtext">"there was none of this fall-out."</span></div>
+          <div class="qhead"><span class="qref"><span data-lang="fr">le pivot</span><span data-lang="en">the pivot</span></span><span class="qtext">"there was none of this fall-out."</span></div>
           <div class="qgrid"><div><h6><span data-lang="fr">Procédé</span><span data-lang="en">Device</span></h6><p data-lang="fr">Euphémisme désinvolte (« this fall-out ») ; comparaison caverne / présent.</p><p data-lang="en">An offhand euphemism ("this fall-out"); a comparison between the cave and the present.</p></div><div><h6><span data-lang="fr">Effet</span><span data-lang="en">Effect</span></h6><p data-lang="fr">Le mot qui fait basculer le mythe dans la dystopie nucléaire. La banalité du ton (« ce fall-out », comme on parle de la pluie) rend la catastrophe plus sinistre. Le « nouvel Éden » d'Adam a accouché de l'irradiation : l'utopie technicienne EST la dystopie.</p><p data-lang="en">The word that tips the myth into nuclear dystopia. The banality of tone ("this fall-out", as one speaks of the rain) makes the catastrophe more sinister. Adam's "new Eden" has given birth to irradiation: the technological utopia IS the dystopia.</p></div></div>
           <div class="qissues"><span class="chip on">Use of settings</span><span class="chip on">Hopes &amp; dreams</span><span class="chip">Resilience &amp; survival</span></div>
           <div class="qoral"><span class="olbl"><span data-lang="fr">À l'oral</span><span data-lang="en">In the oral</span></span> <span data-lang="fr">LE mot à souligner : « Tout le poème se retourne sur deux mots — <em>fall-out</em>. La caverne glacée valait mieux que l'Éden radioactif. Le progrès a produit l'apocalypse. »</span><span data-lang="en">THE word to stress: "The whole poem turns on two words — <em>fall-out</em>. The freezing cave was better than the radioactive Eden. Progress produced the apocalypse."</span></div>
         </div>
 
         <div class="qcard">
-          <div class="qhead"><span class="qref">appel</span><span class="qtext">"it's time you took over."</span></div>
+          <div class="qhead"><span class="qref"><span data-lang="fr">appel</span><span data-lang="en">the call</span></span><span class="qtext">"it's time you took over."</span></div>
           <div class="qgrid"><div><h6><span data-lang="fr">Procédé</span><span data-lang="en">Device</span></h6><p data-lang="fr">Injonction directe aux filles ; passage à la deuxième personne.</p><p data-lang="en">A direct injunction to the daughters; a shift to the second person.</p></div><div><h6><span data-lang="fr">Effet</span><span data-lang="en">Effect</span></h6><p data-lang="fr">Le geste de transmission et d'appel à la relève. Mais aussitôt nuancé par le constat de la soumission héritée : rébellion souhaitée mais compromise. Ambivalence féministe lucide.</p><p data-lang="en">The gesture of transmission and the call for a successor. But immediately qualified by the observation of inherited submission: a rebellion hoped for yet compromised. A clear-eyed feminist ambivalence.</p></div></div>
           <div class="qissues"><span class="chip on">Resistance &amp; rebellion</span><span class="chip">Hopes &amp; dreams</span></div>
           <div class="qoral"><span class="olbl"><span data-lang="fr">À l'oral</span><span data-lang="en">In the oral</span></span> <span data-lang="fr">Pour <span class="term">Resistance</span> : « L'appel à la révolte est réel mais désenchanté — Wright doute que les filles s'affranchissent. À comparer à la rébellion vouée à l'échec de Winston chez Orwell. »</span><span data-lang="en">For <span class="term">Resistance</span>: "The call to revolt is real but disenchanted — Wright doubts the daughters will free themselves. Compare with Winston's doomed rebellion in Orwell."</span></div>
         </div>
 
         <div class="qcard">
-          <div class="qhead"><span class="qref">clôture</span><span class="qtext">"He has turned himself into God, / who is faultless, and doesn't exist."</span></div>
+          <div class="qhead"><span class="qref"><span data-lang="fr">clôture</span><span data-lang="en">the close</span></span><span class="qtext">"He has turned himself into God, / who is faultless, and doesn't exist."</span></div>
           <div class="qgrid"><div><h6><span data-lang="fr">Procédé</span><span data-lang="en">Device</span></h6><p data-lang="fr">Syllogisme ironique ; chute sur la négation (« doesn't exist »).</p><p data-lang="en">An ironic syllogism; a close falling on the negation ("doesn't exist").</p></div><div><h6><span data-lang="fr">Effet</span><span data-lang="en">Effect</span></h6><p data-lang="fr">Le retournement final : Adam s'est fait Dieu ; or Dieu, selon sa propre logique positiviste, n'existe pas ; donc Adam s'est aboli. L'hubris se détruit lui-même. La raison démiurgique se suicide logiquement.</p><p data-lang="en">The final reversal: Adam has made himself God; but God, by his own positivist logic, does not exist; therefore Adam has abolished himself. Hubris destroys itself. Demiurgic reason logically commits suicide.</p></div></div>
           <div class="qissues"><span class="chip on">Power &amp; control</span><span class="chip on">Hopes &amp; dreams</span></div>
           <div class="qoral"><span class="olbl"><span data-lang="fr">À l'oral</span><span data-lang="en">In the oral</span></span> <span data-lang="fr">Ta citation de clôture — apprends-la par cœur : « Wright referme le procès par un syllogisme mortel : à vouloir être Dieu, Adam se prouve inexistant. L'orgueil de la technique se nie lui-même. » Termine là-dessus.</span><span data-lang="en">Your closing quotation — learn it by heart: "Wright shuts the trial with a fatal syllogism: in wanting to be God, Adam proves himself non-existent. The pride of technology negates itself." End on this.</span></div>

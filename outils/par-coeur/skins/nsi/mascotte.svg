@@ -1,0 +1,48 @@
+<!-- Tilde, la mascotte de « Par cœur » en NSI : une petite fenêtre de terminal sur pattes, trois feux dans
+     la barre de titre, un écran noir où son visage s'écrit en caractères verts (yeux en curseurs pleins,
+     ^ ^ quand elle est contente), et une antenne en forme de tilde, le « ~ » du dossier personnel.
+     Les jours de fête, elle porte la toque du bac (« import bac »).
+     Couleurs : variables posées par skins/nsi/style.css (--m-*), donc mode clair et mode sombre suivis. -->
+<svg viewBox="0 0 120 132" aria-hidden="true">
+  <ellipse class="m-ombre" cx="60" cy="126" rx="36" ry="4"/>
+  <g class="b-corps">
+    <!-- pattes et bras -->
+    <rect class="m-pied" x="33" y="106" width="17" height="14" rx="6"/>
+    <rect class="m-pied" x="70" y="106" width="17" height="14" rx="6"/>
+    <path class="m-bras" d="M17 80 C8 84 7 92 10 99"/>
+    <path class="m-bras m-bras-d" d="M103 80 C112 76 114 68 111 60"/>
+    <!-- antenne en tilde -->
+    <path class="m-tige" d="M60 31 V20"/>
+    <path class="m-tilde" d="M46 15 C49 8 55 8 58 13 C61 18 67 18 74 11"/>
+    <!-- la fenêtre : cadre, barre de titre et ses trois feux -->
+    <rect class="m-corps" x="15" y="30" width="90" height="80" rx="14"/>
+    <path class="m-titre" d="M29 31.5 H91 A12.5 12.5 0 0 1 103.5 44 V47 H16.5 V44 A12.5 12.5 0 0 1 29 31.5 Z"/>
+    <circle class="m-feu m-feu1" cx="27" cy="39.5" r="2.8"/>
+    <circle class="m-feu m-feu2" cx="35" cy="39.5" r="2.8"/>
+    <circle class="m-feu m-feu3" cx="43" cy="39.5" r="2.8"/>
+    <rect class="m-ecran" x="23" y="52" width="74" height="51" rx="7"/>
+    <path class="m-invite" d="M28.5 57.5 l3.5 2.6 -3.5 2.6 M34 63 h4"/>
+    <!-- visage écrit à l'écran -->
+    <g class="b-yeux">
+      <rect class="m-oeil" x="41" y="66" width="9" height="13" rx="2"/>
+      <rect class="m-oeil" x="70" y="66" width="9" height="13" rx="2"/>
+      <rect class="m-reflet" x="43" y="68" width="2.6" height="3.4" rx="1"/>
+      <rect class="m-reflet" x="72" y="68" width="2.6" height="3.4" rx="1"/>
+    </g>
+    <path class="m-glyphe b-yeux-joie" d="M40 76 l5.5 -6.5 5.5 6.5 M69 76 l5.5 -6.5 5.5 6.5"/>
+    <path class="m-glyphe b-yeux-dort" d="M40 73 h11 M69 73 h11"/>
+    <ellipse class="m-joue" cx="34" cy="88" rx="4.6" ry="2.6"/>
+    <ellipse class="m-joue" cx="86" cy="88" rx="4.6" ry="2.6"/>
+    <path class="m-glyphe b-sourire" d="M51 87 q9 7 18 0"/>
+    <path class="m-bouche b-ouverte" d="M50 85 h20 v2.5 a10 10 0 0 1 -20 0 z"/>
+    <path class="m-glyphe b-moue" d="M51 93 q9 -6.5 18 0"/>
+    <!-- toque du bac (accueil, fêtes) -->
+    <g class="b-fete">
+      <path class="m-toque" d="M83 30 v-5 q9 5 18 0 v5 q-9 5 -18 0 z"/>
+      <path class="m-planche" d="M73 19 L92 11 L111 19 L92 27 Z"/>
+      <path class="m-gland" d="M92 19 L107 22 V31"/>
+      <circle class="m-gland-b" cx="107" cy="32.5" r="2.4"/>
+    </g>
+  </g>
+  <g class="b-zzz"><text x="94" y="20">z</text><text x="102" y="11">z</text><text x="110" y="4">z</text></g>
+</svg>

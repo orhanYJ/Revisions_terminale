@@ -1,0 +1,4807 @@
+[
+ {
+  "id": "j-reiterate",
+  "w": "reiterate",
+  "pos": "verb",
+  "ipa": "/riˈɪtəreɪt/",
+  "reg": "formel",
+  "fr": "réaffirmer, répéter avec insistance",
+  "def": "To say something again, usually to make it clearer or to stress that you really mean it.",
+  "col": [
+   "reiterate a point",
+   "reiterate a commitment",
+   "reiterate one's support for",
+   "reiterate that"
+  ],
+  "ex": [
+   "Let me [[reiterate]]: nobody leaves the building before the alarm stops.",
+   "The minister [[reiterated]] that the reform would not raise taxes for ordinary families."
+  ],
+  "piege": "Plus précis que <i>repeat</i> : on redit pour insister ou rassurer. Transitif direct : <i>reiterate a point</i>, jamais <i>reiterate on</i>.",
+  "fam": "reiteration (n.)",
+  "trous": [
+   {
+    "s": "In her conclusion, she ___ her main argument in a single, memorable sentence.",
+    "a": "reiterated",
+    "fr": "Dans sa conclusion, elle a réaffirmé son argument principal en une phrase mémorable.",
+    "alt": [
+     "restated"
+    ]
+   },
+   {
+    "s": "The company has ___ its commitment to cutting emissions, despite falling profits.",
+    "a": "reiterated",
+    "fr": "L'entreprise a réaffirmé son engagement à réduire ses émissions, malgré la baisse de ses bénéfices.",
+    "alt": [
+     "reaffirmed",
+     "restated"
+    ]
+   }
+  ],
+  "ecris": "une phrase où quelqu'un redit un point important pour insister",
+  "formes": [
+   "reiterate",
+   "reiterates",
+   "reiterated",
+   "reiterating",
+   "reiteration"
+  ]
+ },
+ {
+  "id": "j-quandary",
+  "w": "quandary",
+  "pos": "noun",
+  "ipa": "/ˈkwɒndəri/",
+  "reg": "formel",
+  "fr": "embarras, perplexité",
+  "def": "A state of not knowing what to do because every option seems to have problems.",
+  "col": [
+   "be in a quandary",
+   "face a quandary",
+   "a moral quandary",
+   "a quandary over"
+  ],
+  "ex": [
+   "I'm in a real [[quandary]]: both job offers arrived on the same morning.",
+   "Rising sea levels leave coastal towns in a [[quandary]] over whether to defend or retreat."
+  ],
+  "piege": "Proche de <i>dilemma</i>, mais <i>quandary</i> insiste sur la perplexité de la personne, souvent dans <i>be in a quandary about/over</i>. Accent sur la 1re syllabe.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "She was in a ___ about whether to tell her friend the truth.",
+    "a": "quandary",
+    "fr": "Elle ne savait pas du tout si elle devait dire la vérité à son amie.",
+    "alt": [
+     "dilemma"
+    ]
+   },
+   {
+    "s": "Parents face a moral ___ when their child asks for a smartphone at nine.",
+    "a": "quandary",
+    "fr": "Les parents sont face à un vrai dilemme moral quand leur enfant demande un smartphone à neuf ans.",
+    "alt": [
+     "dilemma"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un moment où tu ne savais vraiment pas quoi décider",
+  "formes": [
+   "quandary",
+   "quandaries"
+  ]
+ },
+ {
+  "id": "j-underscore",
+  "w": "underscore",
+  "pos": "verb",
+  "ipa": "/ˌʌndəˈskɔː/",
+  "reg": "formel",
+  "fr": "souligner, mettre en évidence",
+  "def": "To make the importance or seriousness of something especially clear, as a fact or event often does.",
+  "col": [
+   "underscore the need for",
+   "underscore the importance of",
+   "underscore the risks",
+   "as underscored by"
+  ],
+  "ex": [
+   "The power cut [[underscored]] how much we depend on our phones.",
+   "The floods [[underscore]] the urgent need for better planning in river towns."
+  ],
+  "piege": "Le sujet est souvent un fait ou un événement (<i>the crisis underscores…</i>). Synonyme plus soutenu de <i>underline</i> ; pour le verbe, accent sur la dernière syllabe.",
+  "fam": "underscore (n.)",
+  "trous": [
+   {
+    "s": "This tragic accident ___ the dangers of texting while driving.",
+    "a": "underscores",
+    "fr": "Ce tragique accident souligne les dangers des SMS au volant.",
+    "alt": [
+     "underscored",
+     "underlines",
+     "underlined",
+     "highlights",
+     "highlighted"
+    ]
+   },
+   {
+    "s": "Her resignation ___ how deep the divisions in the party had become.",
+    "a": "underscored",
+    "fr": "Sa démission a montré à quel point les divisions du parti étaient devenues profondes.",
+    "alt": [
+     "underlined",
+     "highlighted",
+     "underscores"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un événement qui montre clairement un problème",
+  "formes": [
+   "underscore",
+   "underscores",
+   "underscored",
+   "underscoring"
+  ]
+ },
+ {
+  "id": "j-hamper",
+  "w": "hamper",
+  "pos": "verb",
+  "ipa": "/ˈhæmpə/",
+  "reg": "courant",
+  "fr": "entraver, gêner",
+  "def": "To slow down or get in the way of an effort, so that it is harder to succeed.",
+  "col": [
+   "hamper efforts to",
+   "hamper progress",
+   "be hampered by",
+   "severely hamper"
+  ],
+  "ex": [
+   "Our hike was [[hampered]] by thick fog and a broken map app.",
+   "Rescue efforts were [[hampered]] by blocked roads and a lack of fuel."
+  ],
+  "piege": "Très souvent au passif : <i>be hampered by</i>. Attention, le nom <i>a hamper</i> est un panier (pique-nique, panier garni) : rien à voir.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Heavy snow ___ efforts to reach the stranded villages.",
+    "a": "hampered",
+    "fr": "De fortes chutes de neige ont entravé les efforts pour atteindre les villages isolés.",
+    "alt": [
+     "hindered",
+     "impeded"
+    ]
+   },
+   {
+    "s": "A lack of funding continues to ___ research into rare diseases.",
+    "a": "hamper",
+    "fr": "Le manque de financement continue d'entraver la recherche sur les maladies rares.",
+    "alt": [
+     "hinder",
+     "impede"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un obstacle qui a gêné un projet",
+  "formes": [
+   "hamper",
+   "hampers",
+   "hampered",
+   "hampering"
+  ]
+ },
+ {
+  "id": "j-ramification",
+  "w": "ramification",
+  "pos": "noun",
+  "ipa": "/ˌræmɪfɪˈkeɪʃn/",
+  "reg": "formel",
+  "fr": "conséquences, répercussions (en chaîne)",
+  "def": "One of the many complicated and often unexpected results that follow from a decision or event.",
+  "col": [
+   "the ramifications of",
+   "far-reaching ramifications",
+   "political ramifications",
+   "consider the ramifications"
+  ],
+  "ex": [
+   "I hadn't thought through the [[ramifications]] of moving out just before my exams.",
+   "The economic [[ramifications]] of the war will be felt for decades across the region."
+  ],
+  "piege": "Presque toujours au pluriel. Plus précis que <i>consequences</i> : des effets en chaîne, qui se ramifient. Proche de <i>repercussions</i>, mais moins forcément négatif.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Few voters understood the economic ___ of leaving the trade agreement.",
+    "a": "ramifications",
+    "fr": "Peu d'électeurs ont compris les conséquences économiques d'une sortie de l'accord commercial.",
+    "alt": [
+     "repercussions",
+     "implications"
+    ]
+   },
+   {
+    "s": "Before you sign, think carefully about all the ___ of this contract.",
+    "a": "ramifications",
+    "fr": "Avant de signer, réfléchis bien à toutes les conséquences de ce contrat.",
+    "alt": [
+     "implications",
+     "repercussions"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur les conséquences en chaîne d'une décision",
+  "formes": [
+   "ramification",
+   "ramifications"
+  ]
+ },
+ {
+  "id": "j-articulate",
+  "w": "articulate",
+  "pos": "verb",
+  "ipa": "/ɑːˈtɪkjuleɪt/",
+  "reg": "formel",
+  "fr": "formuler, exprimer clairement",
+  "def": "To express an idea or feeling clearly and precisely in words.",
+  "col": [
+   "articulate a vision",
+   "articulate one's feelings",
+   "clearly articulate",
+   "struggle to articulate"
+  ],
+  "ex": [
+   "He found it hard to [[articulate]] why the film had upset him so much.",
+   "No candidate has [[articulated]] a credible plan for affordable housing."
+  ],
+  "piege": "<i>Articulate</i> est aussi un adjectif (/-lət/, « qui s'exprime bien »). Le verbe se prononce /-leɪt/. Plus précis que <i>express</i> : mettre des mots exacts sur une idée floue.",
+  "fam": "articulate (adj.) · articulation (n.) · inarticulate (adj.)",
+  "trous": [
+   {
+    "s": "She struggled to ___ her feelings after the funeral.",
+    "a": "articulate",
+    "fr": "Elle avait du mal à mettre des mots sur ce qu'elle ressentait après l'enterrement.",
+    "alt": [
+     "express"
+    ]
+   },
+   {
+    "s": "The essay ___ a clear vision of what a fairer tax system might look like.",
+    "a": "articulates",
+    "fr": "L'essai formule une vision claire de ce que pourrait être un système fiscal plus juste.",
+    "alt": [
+     "articulated",
+     "sets out",
+     "outlines"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une idée que tu as eu du mal à formuler",
+  "formes": [
+   "articulate",
+   "articulates",
+   "articulated",
+   "articulating"
+  ]
+ },
+ {
+  "id": "j-exemplify",
+  "w": "exemplify",
+  "pos": "verb",
+  "ipa": "/ɪɡˈzemplɪfaɪ/",
+  "reg": "formel",
+  "fr": "illustrer, être un exemple type de",
+  "def": "To be a typical example of something, or to give an example that shows what you mean.",
+  "col": [
+   "exemplify a trend",
+   "best exemplified by",
+   "exemplify the problem",
+   "as exemplified by"
+  ],
+  "ex": [
+   "My grandmother's vegetable garden [[exemplifies]] what patience can achieve.",
+   "The housing crisis is best [[exemplified]] by cities where nurses can no longer afford to live."
+  ],
+  "piege": "Moins fort que <i>epitomise</i> (l'exemple parfait) : <i>exemplify</i> donne un cas représentatif. Tournure très utile en essay : <i>as exemplified by…</i>.",
+  "fam": "example (n.) · exemplary (adj.) · exemplification (n.)",
+  "trous": [
+   {
+    "s": "This small village ___ the decline of rural services: no shop, no bus, no doctor.",
+    "a": "exemplifies",
+    "fr": "Ce petit village illustre le déclin des services ruraux : pas de commerce, pas de bus, pas de médecin.",
+    "alt": [
+     "illustrates",
+     "epitomises",
+     "epitomizes"
+    ]
+   },
+   {
+    "s": "The shift towards remote work is best ___ by the empty office towers downtown.",
+    "a": "exemplified",
+    "fr": "Le passage au télétravail est parfaitement illustré par les tours de bureaux vides du centre-ville.",
+    "alt": [
+     "illustrated"
+    ]
+   }
+  ],
+  "ecris": "une phrase où un cas précis illustre une tendance générale",
+  "formes": [
+   "exemplify",
+   "exemplifies",
+   "exemplified",
+   "exemplifying"
+  ]
+ },
+ {
+  "id": "j-stigma",
+  "w": "stigma",
+  "pos": "noun",
+  "ipa": "/ˈstɪɡmə/",
+  "reg": "courant",
+  "fr": "stigmatisation, opprobre, honte",
+  "def": "Strong disapproval or shame that society attaches to a particular situation, illness or group.",
+  "col": [
+   "the stigma attached to",
+   "remove the stigma",
+   "social stigma",
+   "carry a stigma"
+  ],
+  "ex": [
+   "There's still a [[stigma]] around asking for help with your mental health.",
+   "Campaigners want to reduce the [[stigma]] attached to unemployment and benefits."
+  ],
+  "piege": "S'emploie surtout au singulier : <i>the stigma of/attached to</i>. Le pluriel savant <i>stigmata</i> désigne les stigmates religieux : à éviter dans ce sens.",
+  "fam": "stigmatise (v.) · stigmatisation (n.)",
+  "trous": [
+   {
+    "s": "Many people avoid therapy because of the ___ attached to it.",
+    "a": "stigma",
+    "fr": "Beaucoup de gens évitent la thérapie à cause de la honte qui y est associée."
+   },
+   {
+    "s": "Being in debt carries less social ___ than it did a generation ago.",
+    "a": "stigma",
+    "fr": "Être endetté est moins mal vu socialement qu'il y a une génération."
+   }
+  ],
+  "ecris": "une phrase sur une situation que la société juge encore honteuse à tort",
+  "formes": [
+   "stigma",
+   "stigmas",
+   "stigmatise",
+   "stigmatised",
+   "stigmatising",
+   "stigmatisation",
+   "stigmatize",
+   "stigmatized"
+  ]
+ },
+ {
+  "id": "j-precipitate",
+  "w": "precipitate",
+  "pos": "verb",
+  "ipa": "/prɪˈsɪpɪteɪt/",
+  "reg": "formel",
+  "fr": "précipiter, provoquer brusquement",
+  "def": "To make a bad event happen suddenly or sooner than expected.",
+  "col": [
+   "precipitate a crisis",
+   "precipitate a collapse",
+   "precipitate the fall of",
+   "precipitate a decline"
+  ],
+  "ex": [
+   "One rude comment [[precipitated]] a row that lasted all evening.",
+   "The assassination [[precipitated]] a crisis that dragged Europe into war."
+  ],
+  "piege": "Transitif : on précipite un événement (<i>precipitate a crisis</i>), pas une personne. En chimie, le mot a un autre sens : ici, seul « déclencher » compte.",
+  "fam": "precipitate (adj., hâtif) · precipitous (adj.)",
+  "trous": [
+   {
+    "s": "The bank's sudden failure ___ a wider financial panic.",
+    "a": "precipitated",
+    "fr": "La faillite soudaine de la banque a déclenché une panique financière plus large.",
+    "alt": [
+     "triggered",
+     "sparked",
+     "caused"
+    ]
+   },
+   {
+    "s": "Cutting the subsidy overnight could ___ a crisis in farming.",
+    "a": "precipitate",
+    "fr": "Supprimer la subvention du jour au lendemain pourrait précipiter une crise agricole.",
+    "alt": [
+     "trigger",
+     "provoke",
+     "spark",
+     "cause"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un petit événement qui en a déclenché un grand",
+  "formes": [
+   "precipitate",
+   "precipitates",
+   "precipitated",
+   "precipitating"
+  ]
+ },
+ {
+  "id": "j-entrench",
+  "w": "entrench",
+  "pos": "verb",
+  "ipa": "/ɪnˈtrentʃ/",
+  "reg": "formel",
+  "fr": "enraciner, ancrer solidement",
+  "def": "To establish an idea, habit or inequality so firmly that it becomes very hard to change.",
+  "col": [
+   "deeply entrenched",
+   "entrench inequality",
+   "entrenched attitudes",
+   "become entrenched"
+  ],
+  "ex": [
+   "Bad sleeping habits become [[entrenched]] if you ignore them for too long.",
+   "Unequal access to good schools tends to [[entrench]] privilege from one generation to the next."
+  ],
+  "piege": "Souvent au participe passé à valeur d'adjectif : <i>entrenched views</i>, <i>deeply entrenched</i>. Ce qui est <i>entrenched</i> résiste au changement.",
+  "fam": "entrenchment (n.)",
+  "trous": [
+   {
+    "s": "These prejudices are so deeply ___ that one campaign will not change them.",
+    "a": "entrenched",
+    "fr": "Ces préjugés sont si profondément ancrés qu'une seule campagne ne les changera pas.",
+    "alt": [
+     "rooted",
+     "ingrained"
+    ]
+   },
+   {
+    "s": "Tax breaks for the rich only ___ existing inequalities.",
+    "a": "entrench",
+    "fr": "Les allègements fiscaux pour les riches ne font qu'enraciner les inégalités existantes.",
+    "alt": [
+     "reinforce",
+     "deepen"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une habitude ou une inégalité difficile à déloger",
+  "formes": [
+   "entrench",
+   "entrenches",
+   "entrenched",
+   "entrenching",
+   "entrenchment"
+  ]
+ },
+ {
+  "id": "j-status-quo",
+  "w": "status quo",
+  "pos": "noun",
+  "ipa": "/ˌsteɪtəs ˈkwəʊ/",
+  "reg": "formel",
+  "fr": "statu quo, situation actuelle",
+  "def": "The existing state of affairs, especially when people are discussing whether to change it.",
+  "col": [
+   "maintain the status quo",
+   "challenge the status quo",
+   "a return to the status quo",
+   "defend the status quo"
+  ],
+  "ex": [
+   "Nobody likes the timetable, but changing it seems harder than keeping the [[status quo]].",
+   "Young activists refuse to accept the [[status quo]] on climate policy."
+  ],
+  "piege": "Orthographe anglaise : <i>status quo</i> (le français écrit « statu quo »). S'emploie avec <i>the</i>.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Reformers argue that preserving the ___ only benefits those already in power.",
+    "a": "status quo",
+    "fr": "Les réformateurs affirment que préserver le statu quo ne profite qu'à ceux qui sont déjà au pouvoir."
+   },
+   {
+    "s": "The new leader promised to shake up the ___ inside the party.",
+    "a": "status quo",
+    "fr": "Le nouveau dirigeant a promis de bousculer l'ordre établi au sein du parti."
+   }
+  ],
+  "ecris": "une phrase sur une situation que certains veulent garder et d'autres changer",
+  "formes": [
+   "status quo"
+  ]
+ },
+ {
+  "id": "j-polarise",
+  "w": "polarise",
+  "pos": "verb",
+  "ipa": "/ˈpəʊləraɪz/",
+  "reg": "courant",
+  "fr": "polariser, diviser en deux camps",
+  "def": "To divide people into two groups with opposite and often extreme opinions.",
+  "col": [
+   "polarise opinion",
+   "a polarised society",
+   "deeply polarised",
+   "polarise the debate"
+  ],
+  "ex": [
+   "The new uniform rules [[polarised]] the parents: half loved them, half hated them.",
+   "Social media algorithms may [[polarise]] voters by showing them only what they already believe."
+  ],
+  "piege": "Orthographe britannique <i>polarise</i> (américaine <i>polarize</i>). Plus précis que <i>divide</i> : deux camps opposés, sans terrain d'entente.",
+  "fam": "polarisation (n.) · polarised (adj.)",
+  "trous": [
+   {
+    "s": "The referendum ___ the country into two hostile camps.",
+    "a": "polarised",
+    "fr": "Le référendum a divisé le pays en deux camps hostiles.",
+    "alt": [
+     "polarized",
+     "divided",
+     "split"
+    ]
+   },
+   {
+    "s": "Few issues ___ opinion as sharply as immigration.",
+    "a": "polarise",
+    "fr": "Peu de sujets divisent l'opinion aussi nettement que l'immigration.",
+    "alt": [
+     "polarize",
+     "divide",
+     "split"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un sujet qui divise les gens en deux camps",
+  "formes": [
+   "polarise",
+   "polarises",
+   "polarised",
+   "polarising",
+   "polarisation",
+   "polarize",
+   "polarizes",
+   "polarized",
+   "polarizing",
+   "polarization"
+  ]
+ },
+ {
+  "id": "j-propensity",
+  "w": "propensity",
+  "pos": "noun",
+  "ipa": "/prəˈpensəti/",
+  "reg": "formel",
+  "fr": "propension, penchant",
+  "def": "A natural tendency to behave in a particular way, often a bad or risky one.",
+  "col": [
+   "a propensity for",
+   "a propensity to do",
+   "a natural propensity",
+   "a marked propensity"
+  ],
+  "ex": [
+   "My brother has a [[propensity]] for losing his keys at the worst possible moment.",
+   "Some economists question the supposed [[propensity]] of humans to act rationally."
+  ],
+  "piege": "Se construit avec <i>for + nom/-ing</i> ou <i>to + verbe</i>. Plus soutenu que <i>tendency</i>, souvent pour un penchant regrettable.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "He has a ___ to exaggerate whenever he tells a story.",
+    "a": "propensity",
+    "fr": "Il a tendance à exagérer chaque fois qu'il raconte une histoire.",
+    "alt": [
+     "tendency"
+    ]
+   },
+   {
+    "s": "Teenagers' ___ for risk-taking is partly explained by brain development.",
+    "a": "propensity",
+    "fr": "Le goût des adolescents pour la prise de risque s'explique en partie par le développement du cerveau.",
+    "alt": [
+     "tendency"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un penchant (bon ou mauvais) de quelqu'un que tu connais",
+  "formes": [
+   "propensity",
+   "propensities"
+  ]
+ },
+ {
+  "id": "j-marginalise",
+  "w": "marginalise",
+  "pos": "verb",
+  "ipa": "/ˈmɑːdʒɪnəlaɪz/",
+  "reg": "formel",
+  "fr": "marginaliser, mettre à l'écart",
+  "def": "To treat a person or group as unimportant and push them to the edge of society or of a debate.",
+  "col": [
+   "marginalised communities",
+   "feel marginalised",
+   "marginalise dissent",
+   "be increasingly marginalised"
+  ],
+  "ex": [
+   "New arrivals can feel [[marginalised]] if nobody invites them to join in.",
+   "Rural voters often complain that national politics has [[marginalised]] their concerns."
+  ],
+  "piege": "Orthographe britannique <i>-ise</i>. Plus précis que <i>exclude</i> : on n'est pas chassé, on est relégué au bord, sans voix ni poids.",
+  "fam": "margin (n.) · marginal (adj.) · marginalisation (n.)",
+  "trous": [
+   {
+    "s": "Women were long ___ in history books, mentioned only as wives and mothers.",
+    "a": "marginalised",
+    "fr": "Les femmes ont longtemps été marginalisées dans les livres d'histoire, citées seulement comme épouses et mères.",
+    "alt": [
+     "marginalized",
+     "sidelined"
+    ]
+   },
+   {
+    "s": "Policies that ___ minorities tend to fuel resentment.",
+    "a": "marginalise",
+    "fr": "Les politiques qui marginalisent les minorités ont tendance à nourrir le ressentiment.",
+    "alt": [
+     "marginalize",
+     "exclude"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un groupe qu'on a mis à l'écart",
+  "formes": [
+   "marginalise",
+   "marginalises",
+   "marginalised",
+   "marginalising",
+   "marginalisation",
+   "marginalize",
+   "marginalized",
+   "marginalizing"
+  ]
+ },
+ {
+  "id": "j-stifle",
+  "w": "stifle",
+  "pos": "verb",
+  "ipa": "/ˈstaɪfl/",
+  "reg": "courant",
+  "fr": "étouffer, réprimer",
+  "def": "To stop something such as creativity, debate or a feeling from developing or being expressed.",
+  "col": [
+   "stifle creativity",
+   "stifle debate",
+   "stifle a yawn",
+   "stifle innovation"
+  ],
+  "ex": [
+   "I tried to [[stifle]] a laugh when my uncle's chair collapsed under him.",
+   "Excessive regulation can [[stifle]] innovation in small companies."
+  ],
+  "piege": "Deux usages : réprimer un réflexe (<i>stifle a yawn, a giggle</i>) ou étouffer une dynamique (<i>stifle debate</i>). Plus imagé que <i>prevent</i>.",
+  "fam": "stifling (adj., étouffant)",
+  "trous": [
+   {
+    "s": "Strict rules on what employees can post online may ___ free debate.",
+    "a": "stifle",
+    "fr": "Des règles strictes sur ce que les salariés peuvent publier en ligne risquent d'étouffer le débat.",
+    "alt": [
+     "suppress",
+     "stifles"
+    ]
+   },
+   {
+    "s": "She ___ a yawn as the speech entered its second hour.",
+    "a": "stifled",
+    "fr": "Elle a réprimé un bâillement quand le discours a entamé sa deuxième heure.",
+    "alt": [
+     "suppressed"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur quelque chose qui étouffe la créativité ou la liberté",
+  "formes": [
+   "stifle",
+   "stifles",
+   "stifled",
+   "stifling"
+  ]
+ },
+ {
+  "id": "j-double-standard",
+  "w": "double standard",
+  "pos": "noun",
+  "ipa": "/ˌdʌbl ˈstændəd/",
+  "reg": "courant",
+  "fr": "deux poids, deux mesures",
+  "def": "A rule or principle that is applied more strictly to one person or group than to another.",
+  "col": [
+   "apply a double standard",
+   "a blatant double standard",
+   "accuse someone of double standards",
+   "double standards on"
+  ],
+  "ex": [
+   "It's a [[double standard]]: my brother can stay out late, but I can't.",
+   "Critics accuse wealthy nations of [[double standards]] on human rights."
+  ],
+  "piege": "Souvent au pluriel : <i>double standards</i>. Équivalent exact de « deux poids, deux mesures » ; ne pas traduire mot à mot.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Punishing her for being late but not him is a clear ___.",
+    "a": "double standard",
+    "fr": "La punir pour son retard mais pas lui, c'est clairement deux poids, deux mesures."
+   },
+   {
+    "s": "The press was accused of ___ in how it covered the two scandals.",
+    "a": "double standards",
+    "fr": "On a reproché à la presse de faire deux poids, deux mesures dans sa couverture des deux scandales.",
+    "alt": [
+     "a double standard"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une situation de deux poids, deux mesures",
+  "formes": [
+   "double standard",
+   "double standards"
+  ]
+ },
+ {
+  "id": "j-embody",
+  "w": "embody",
+  "pos": "verb",
+  "ipa": "/ɪmˈbɒdi/",
+  "reg": "formel",
+  "fr": "incarner, personnifier",
+  "def": "To give a concrete, visible form to an idea or quality; to be its living expression.",
+  "col": [
+   "embody the spirit of",
+   "embody values",
+   "the embodiment of",
+   "embody the ideals of"
+  ],
+  "ex": [
+   "For many fans, the old stadium [[embodies]] everything the club stands for.",
+   "The new constitution was meant to [[embody]] the ideals of the revolution."
+  ],
+  "piege": "Proche de <i>epitomise</i> (l'exemple parfait) ; <i>embody</i> insiste sur l'idée qui prend corps. Nom très utile : <i>the embodiment of</i> (l'incarnation de).",
+  "fam": "embodiment (n.)",
+  "trous": [
+   {
+    "s": "The nurse who worked through the night ___ the courage of the whole profession.",
+    "a": "embodied",
+    "fr": "L'infirmière qui a travaillé toute la nuit incarnait le courage de toute la profession.",
+    "alt": [
+     "epitomised",
+     "epitomized",
+     "personified"
+    ]
+   },
+   {
+    "s": "For her supporters, she ___ hope and change.",
+    "a": "embodies",
+    "fr": "Pour ses partisans, elle incarne l'espoir et le changement.",
+    "alt": [
+     "embodied",
+     "personifies",
+     "represents"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une personne qui incarne une valeur",
+  "formes": [
+   "embody",
+   "embodies",
+   "embodied",
+   "embodying",
+   "embodiment"
+  ]
+ },
+ {
+  "id": "j-avert",
+  "w": "avert",
+  "pos": "verb",
+  "ipa": "/əˈvɜːt/",
+  "reg": "formel",
+  "fr": "éviter, empêcher (un danger)",
+  "def": "To prevent something bad from happening, often at the last possible moment.",
+  "col": [
+   "avert a crisis",
+   "avert disaster",
+   "narrowly avert",
+   "avert one's eyes"
+  ],
+  "ex": [
+   "Quick thinking by the driver [[averted]] what could have been a terrible crash.",
+   "Last-minute talks [[averted]] a strike that would have shut down the railways."
+  ],
+  "piege": "Faux ami : <i>avert</i> ne veut pas dire « avertir » (= <i>warn</i>). Expression : <i>avert one's eyes</i>, détourner le regard.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Emergency loans helped ___ the collapse of the country's biggest bank.",
+    "a": "avert",
+    "fr": "Des prêts d'urgence ont permis d'éviter l'effondrement de la plus grande banque du pays.",
+    "alt": [
+     "prevent"
+    ]
+   },
+   {
+    "s": "A ceasefire was signed just in time, and war was narrowly ___.",
+    "a": "averted",
+    "fr": "Un cessez-le-feu a été signé juste à temps et la guerre a été évitée de justesse.",
+    "alt": [
+     "avoided"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une catastrophe évitée de justesse",
+  "formes": [
+   "avert",
+   "averts",
+   "averted",
+   "averting"
+  ]
+ },
+ {
+  "id": "j-impasse",
+  "w": "impasse",
+  "pos": "noun",
+  "ipa": "/ˈæmpɑːs/",
+  "reg": "formel",
+  "fr": "impasse, blocage",
+  "def": "A situation in which no progress is possible because the people involved cannot agree.",
+  "col": [
+   "reach an impasse",
+   "break the impasse",
+   "a political impasse",
+   "end in an impasse"
+  ],
+  "ex": [
+   "Our holiday planning reached an [[impasse]]: beach or mountains, nobody would budge.",
+   "Negotiations on the budget have reached an [[impasse]], with neither party willing to compromise."
+  ],
+  "piege": "Ne s'emploie pas pour une rue sans issue (= <i>dead end</i>, <i>cul-de-sac</i>). Prononciation : /ˈæmpɑːs/, voyelle longue comme dans <i>car</i>.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "After ten hours of talks, the two sides were still at an ___.",
+    "a": "impasse",
+    "fr": "Après dix heures de discussions, les deux camps étaient toujours dans l'impasse.",
+    "alt": [
+     "deadlock"
+    ]
+   },
+   {
+    "s": "A neutral mediator was brought in to break the ___.",
+    "a": "impasse",
+    "fr": "On a fait venir un médiateur neutre pour sortir de l'impasse.",
+    "alt": [
+     "deadlock",
+     "stalemate"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une discussion bloquée",
+  "formes": [
+   "impasse",
+   "impasses"
+  ]
+ },
+ {
+  "id": "j-preclude",
+  "w": "preclude",
+  "pos": "verb",
+  "ipa": "/prɪˈkluːd/",
+  "reg": "formel",
+  "fr": "empêcher, exclure d'avance",
+  "def": "To make something impossible from the start, or to prevent someone from doing it.",
+  "col": [
+   "preclude the possibility of",
+   "preclude someone from",
+   "does not preclude",
+   "effectively preclude"
+  ],
+  "ex": [
+   "My knee injury [[precludes]] any running for at least a month.",
+   "Being wealthy does not [[preclude]] you from caring about inequality."
+  ],
+  "piege": "Construction : <i>preclude something</i> ou <i>preclude someone from doing</i>. Très utile en essay à la forme négative : <i>this does not preclude…</i> (cela n'empêche pas…).",
+  "fam": "preclusion (n.)",
+  "trous": [
+   {
+    "s": "Her lack of experience should not ___ her from applying for the job.",
+    "a": "preclude",
+    "fr": "Son manque d'expérience ne devrait pas l'empêcher de postuler.",
+    "alt": [
+     "prevent",
+     "stop",
+     "bar"
+    ]
+   },
+   {
+    "s": "The tight budget ___ any major investment this year.",
+    "a": "precludes",
+    "fr": "Le budget serré exclut tout investissement important cette année.",
+    "alt": [
+     "precluded",
+     "rules out",
+     "ruled out",
+     "prevents"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une chose qui en rend une autre impossible",
+  "formes": [
+   "preclude",
+   "precludes",
+   "precluded",
+   "precluding"
+  ]
+ },
+ {
+  "id": "j-conundrum",
+  "w": "conundrum",
+  "pos": "noun",
+  "ipa": "/kəˈnʌndrəm/",
+  "reg": "courant",
+  "fr": "casse-tête, énigme",
+  "def": "A confusing and difficult problem or question that seems to have no clear solution.",
+  "col": [
+   "a real conundrum",
+   "pose a conundrum",
+   "solve the conundrum",
+   "a moral conundrum"
+  ],
+  "ex": [
+   "Fitting four bikes into one small car was quite a [[conundrum]].",
+   "How to fund pensions as populations age remains the great [[conundrum]] of European politics."
+  ],
+  "piege": "Plus intellectuel que <i>quandary</i> (où l'on hésite soi-même) : un <i>conundrum</i> est un problème à résoudre, presque une énigme.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "How to cut traffic without hurting local shops is a real ___ for the council.",
+    "a": "conundrum",
+    "fr": "Réduire la circulation sans pénaliser les commerces est un vrai casse-tête pour la mairie.",
+    "alt": [
+     "puzzle",
+     "dilemma"
+    ]
+   },
+   {
+    "s": "Philosophers have debated the ___ of free will for centuries.",
+    "a": "conundrum",
+    "fr": "Les philosophes débattent depuis des siècles de l'énigme du libre arbitre.",
+    "alt": [
+     "puzzle",
+     "riddle"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un problème qui semble sans solution",
+  "formes": [
+   "conundrum",
+   "conundrums"
+  ]
+ },
+ {
+  "id": "j-dissuade",
+  "w": "dissuade",
+  "pos": "verb",
+  "ipa": "/dɪˈsweɪd/",
+  "reg": "formel",
+  "fr": "dissuader, détourner de",
+  "def": "To persuade someone not to do something by giving them good reasons.",
+  "col": [
+   "dissuade someone from",
+   "try to dissuade",
+   "be dissuaded by",
+   "dissuade people from"
+  ],
+  "ex": [
+   "My friends tried to [[dissuade]] me from dyeing my hair green.",
+   "Higher fees may [[dissuade]] students from poorer families from applying to university."
+  ],
+  "piege": "Construction : <i>dissuade someone from doing</i> (jamais <i>to do</i>). Différent de <i>deter</i>, qui décourage par la peur d'une sanction.",
+  "fam": "dissuasion (n.) · dissuasive (adj.)",
+  "trous": [
+   {
+    "s": "Nothing could ___ him from quitting his job to travel the world.",
+    "a": "dissuade",
+    "fr": "Rien n'a pu le dissuader de quitter son travail pour faire le tour du monde.",
+    "alt": [
+     "deter",
+     "stop"
+    ]
+   },
+   {
+    "s": "Warnings about the storm ___ few climbers from setting off.",
+    "a": "dissuaded",
+    "fr": "Les avertissements sur la tempête ont dissuadé peu d'alpinistes de partir.",
+    "alt": [
+     "deterred",
+     "stopped"
+    ]
+   }
+  ],
+  "ecris": "une phrase où quelqu'un essaie de te faire renoncer à un projet",
+  "formes": [
+   "dissuade",
+   "dissuades",
+   "dissuaded",
+   "dissuading",
+   "dissuasion"
+  ]
+ },
+ {
+  "id": "j-coerce",
+  "w": "coerce",
+  "pos": "verb",
+  "ipa": "/kəʊˈɜːs/",
+  "reg": "formel",
+  "fr": "contraindre, forcer",
+  "def": "To force someone to do something by using threats or strong pressure.",
+  "col": [
+   "coerce someone into",
+   "be coerced into",
+   "coerce a confession",
+   "coercive control"
+  ],
+  "ex": [
+   "Nobody [[coerced]] me into joining the choir; I actually enjoy it.",
+   "Witnesses said they had been [[coerced]] into signing false statements."
+  ],
+  "piege": "Construction : <i>coerce someone into doing</i>. Plus fort que <i>pressure</i> : il y a menace ou chantage. Prononciation en trois temps : /kəʊˈɜːs/.",
+  "fam": "coercion (n.) · coercive (adj.)",
+  "trous": [
+   {
+    "s": "The gang ___ local shopkeepers into paying for protection.",
+    "a": "coerced",
+    "fr": "Le gang a contraint les commerçants du quartier à payer pour leur « protection ».",
+    "alt": [
+     "forced",
+     "pressured"
+    ]
+   },
+   {
+    "s": "No one should be ___ into marriage.",
+    "a": "coerced",
+    "fr": "Personne ne devrait être contraint au mariage.",
+    "alt": [
+     "forced",
+     "pressured"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une personne forcée d'agir contre sa volonté",
+  "formes": [
+   "coerce",
+   "coerces",
+   "coerced",
+   "coercing",
+   "coercion",
+   "coercive"
+  ]
+ },
+ {
+  "id": "j-prerequisite",
+  "w": "prerequisite",
+  "pos": "noun",
+  "ipa": "/ˌpriːˈrekwəzɪt/",
+  "reg": "formel",
+  "fr": "condition préalable, prérequis",
+  "def": "Something that must exist or happen before something else becomes possible.",
+  "col": [
+   "a prerequisite for",
+   "an essential prerequisite",
+   "a necessary prerequisite",
+   "a prerequisite of"
+  ],
+  "ex": [
+   "A good night's sleep is a [[prerequisite]] for surviving exam week.",
+   "Trust between citizens is a [[prerequisite]] for a functioning democracy."
+  ],
+  "piege": "Se construit avec <i>for</i> ou <i>of</i>. Plus formel que <i>condition</i>. Accent sur la 2e syllabe : /ˌpriːˈrekwəzɪt/.",
+  "fam": "requisite (adj.) · requirement (n.)",
+  "trous": [
+   {
+    "s": "Fluency in English is a ___ for the job.",
+    "a": "prerequisite",
+    "fr": "Parler couramment anglais est une condition indispensable pour ce poste.",
+    "alt": [
+     "requirement",
+     "precondition"
+    ]
+   },
+   {
+    "s": "Peace is a ___ for any lasting economic recovery.",
+    "a": "prerequisite",
+    "fr": "La paix est la condition préalable de toute reprise économique durable.",
+    "alt": [
+     "precondition"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une condition indispensable pour réussir quelque chose",
+  "formes": [
+   "prerequisite",
+   "prerequisites"
+  ]
+ },
+ {
+  "id": "j-culminate",
+  "w": "culminate",
+  "pos": "verb",
+  "ipa": "/ˈkʌlmɪneɪt/",
+  "reg": "formel",
+  "fr": "aboutir à, culminer",
+  "def": "To reach a final, often dramatic point after a long process.",
+  "col": [
+   "culminate in",
+   "culminate with",
+   "culminating in",
+   "culminate in a victory"
+  ],
+  "ex": [
+   "Months of training [[culminated]] in a half-marathon on a freezing March morning.",
+   "Years of protest [[culminated]] in the fall of the regime in 1989."
+  ],
+  "piege": "Toujours <i>culminate in</i> (ou <i>with</i>) suivi de l'aboutissement. Pour une montagne qui « culmine à 4 800 m », on dit <i>its highest point is</i>.",
+  "fam": "culmination (n.)",
+  "trous": [
+   {
+    "s": "Weeks of rising tension ___ in a violent clash outside parliament.",
+    "a": "culminated",
+    "fr": "Des semaines de tension croissante ont abouti à un affrontement violent devant le parlement.",
+    "alt": [
+     "ended",
+     "resulted"
+    ]
+   },
+   {
+    "s": "The tour will ___ in a final concert in the capital.",
+    "a": "culminate",
+    "fr": "La tournée s'achèvera en apothéose par un dernier concert dans la capitale.",
+    "alt": [
+     "end",
+     "finish"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un long effort qui a abouti à un moment fort",
+  "formes": [
+   "culminate",
+   "culminates",
+   "culminated",
+   "culminating",
+   "culmination"
+  ]
+ },
+ {
+  "id": "j-instigate",
+  "w": "instigate",
+  "pos": "verb",
+  "ipa": "/ˈɪnstɪɡeɪt/",
+  "reg": "formel",
+  "fr": "être à l'origine de, lancer, fomenter",
+  "def": "To make an official process or some trouble begin, by being the one who takes the first step.",
+  "col": [
+   "instigate reforms",
+   "instigate an inquiry",
+   "instigate violence",
+   "instigated by"
+  ],
+  "ex": [
+   "It was my cousin who [[instigated]] the water fight at the barbecue.",
+   "The minister [[instigated]] an inquiry into the hospital's failures."
+  ],
+  "piege": "Deux usages : lancer une procédure (<i>instigate an inquiry</i>) ou fomenter des troubles (<i>instigate a riot</i>). Plus précis que <i>start</i> : on désigne qui a pris l'initiative.",
+  "fam": "instigator (n.) · instigation (n.)",
+  "trous": [
+   {
+    "s": "Police believe a small group ___ the riot and then disappeared.",
+    "a": "instigated",
+    "fr": "La police pense qu'un petit groupe a déclenché l'émeute avant de disparaître.",
+    "alt": [
+     "started",
+     "provoked",
+     "incited"
+    ]
+   },
+   {
+    "s": "The new director plans to ___ sweeping reforms.",
+    "a": "instigate",
+    "fr": "Le nouveau directeur compte lancer des réformes de grande ampleur.",
+    "alt": [
+     "launch",
+     "introduce",
+     "initiate"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur la personne qui a lancé une action ou une dispute",
+  "formes": [
+   "instigate",
+   "instigates",
+   "instigated",
+   "instigating",
+   "instigator",
+   "instigation"
+  ]
+ },
+ {
+  "id": "j-by-product",
+  "w": "by-product",
+  "pos": "noun",
+  "ipa": "/ˈbaɪ prɒdʌkt/",
+  "reg": "courant",
+  "fr": "conséquence indirecte, sous-produit",
+  "def": "Something that happens as an unplanned extra result of something else.",
+  "col": [
+   "an unintended by-product",
+   "a by-product of",
+   "a welcome by-product",
+   "a natural by-product"
+  ],
+  "ex": [
+   "Getting fitter was a happy [[by-product]] of walking the dog every day.",
+   "Rising loneliness may be an unintended [[by-product]] of life lived online."
+  ],
+  "piege": "Au sens propre, un sous-produit industriel ; au sens figuré, très utile en essay : une conséquence non voulue. En anglais britannique, avec trait d'union.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Lower crime was an unexpected ___ of the new street lighting.",
+    "a": "by-product",
+    "fr": "La baisse de la délinquance a été une conséquence inattendue du nouvel éclairage public.",
+    "alt": [
+     "byproduct",
+     "side effect",
+     "side-effect"
+    ]
+   },
+   {
+    "s": "Pollution is not an accident but a ___ of the way we produce goods.",
+    "a": "by-product",
+    "fr": "La pollution n'est pas un accident mais une conséquence de notre façon de produire.",
+    "alt": [
+     "byproduct",
+     "consequence"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une conséquence imprévue d'une habitude ou d'une politique",
+  "formes": [
+   "by-product",
+   "by-products",
+   "byproduct",
+   "byproducts"
+  ]
+ },
+ {
+  "id": "j-gloss-over",
+  "w": "gloss over",
+  "pos": "phrasal verb",
+  "ipa": "/ɡlɒs ˈəʊvə/",
+  "reg": "courant",
+  "fr": "glisser sur, passer sous silence",
+  "def": "To mention a problem only briefly or vaguely so that people do not notice how serious it is.",
+  "col": [
+   "gloss over the problems",
+   "gloss over the details",
+   "gloss over differences",
+   "be glossed over"
+  ],
+  "ex": [
+   "The estate agent [[glossed over]] the damp patch in the bedroom.",
+   "Textbooks have long [[glossed over]] the darker sides of empire."
+  ],
+  "piege": "Construction : <i>gloss over something</i>. Plus précis que <i>ignore</i> : on en parle, mais trop vite pour qu'on le remarque.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "The report ___ the company's role in the disaster.",
+    "a": "glossed over",
+    "fr": "Le rapport passait rapidement sur le rôle de l'entreprise dans la catastrophe.",
+    "alt": [
+     "skated over",
+     "skimmed over"
+    ]
+   },
+   {
+    "s": "A good essay doesn't ___ the weaknesses of its own argument.",
+    "a": "gloss over",
+    "fr": "Une bonne dissertation ne passe pas sous silence les faiblesses de son propre raisonnement.",
+    "alt": [
+     "skate over",
+     "ignore"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur quelqu'un qui passe trop vite sur un point gênant",
+  "formes": [
+   "gloss over",
+   "glosses over",
+   "glossed over",
+   "glossing over"
+  ]
+ },
+ {
+  "id": "j-allude-to",
+  "w": "allude to",
+  "pos": "phrasal verb",
+  "ipa": "/əˈluːd/",
+  "reg": "formel",
+  "fr": "faire allusion à",
+  "def": "To mention something in an indirect way, without saying it clearly or naming it.",
+  "col": [
+   "allude to the past",
+   "briefly allude to",
+   "allude to a scandal",
+   "as alluded to earlier"
+  ],
+  "ex": [
+   "She [[alluded to]] her breakup, but clearly didn't want to talk about it.",
+   "The speech [[alluded to]] past failures without naming a single minister."
+  ],
+  "piege": "Toujours <i>allude to</i> (pas <i>allude at</i>). Nom : <i>an allusion to</i>. Ne pas confondre avec <i>elude</i> (échapper à).",
+  "fam": "allusion (n.) · allusive (adj.)",
+  "trous": [
+   {
+    "s": "In his novel, the author ___ his own unhappy childhood.",
+    "a": "alludes to",
+    "fr": "Dans son roman, l'auteur fait allusion à sa propre enfance malheureuse.",
+    "alt": [
+     "alluded to",
+     "refers to",
+     "referred to"
+    ]
+   },
+   {
+    "s": "Without naming anyone, she ___ the rumours about her colleague.",
+    "a": "alluded to",
+    "fr": "Sans nommer personne, elle a fait allusion aux rumeurs sur son collègue.",
+    "alt": [
+     "referred to",
+     "hinted at"
+    ]
+   }
+  ],
+  "ecris": "une phrase où quelqu'un fait allusion à un sujet sans le nommer",
+  "formes": [
+   "allude to",
+   "alludes to",
+   "alluded to",
+   "alluding to",
+   "allusion"
+  ]
+ },
+ {
+  "id": "j-pretext",
+  "w": "pretext",
+  "pos": "noun",
+  "ipa": "/ˈpriːtekst/",
+  "reg": "formel",
+  "fr": "prétexte, fausse excuse",
+  "def": "A false reason given to hide the real reason for doing something.",
+  "col": [
+   "on the pretext of",
+   "under the pretext of",
+   "a pretext for",
+   "a flimsy pretext"
+  ],
+  "ex": [
+   "He called on the [[pretext]] of returning my charger, but really he wanted to chat.",
+   "The invasion was launched under the [[pretext]] of protecting a minority."
+  ],
+  "piege": "Prépositions : <i>on/under the pretext of doing</i>, <i>a pretext for</i>. Plus négatif qu'<i>excuse</i> : le motif cache une intention. Accent sur la 1re syllabe.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "She left the party early on the ___ of having a headache.",
+    "a": "pretext",
+    "fr": "Elle a quitté la fête tôt sous prétexte d'avoir mal à la tête.",
+    "alt": [
+     "excuse",
+     "pretence"
+    ]
+   },
+   {
+    "s": "Security is often used as a ___ for restricting freedom of speech.",
+    "a": "pretext",
+    "fr": "La sécurité sert souvent de prétexte pour restreindre la liberté d'expression.",
+    "alt": [
+     "excuse"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une excuse qui cache une vraie intention",
+  "formes": [
+   "pretext",
+   "pretexts"
+  ]
+ },
+ {
+  "id": "j-squander",
+  "w": "squander",
+  "pos": "verb",
+  "ipa": "/ˈskwɒndə/",
+  "reg": "courant",
+  "fr": "gaspiller, dilapider",
+  "def": "To waste money, time or a chance in a foolish or careless way.",
+  "col": [
+   "squander money",
+   "squander an opportunity",
+   "squander a lead",
+   "squander resources"
+  ],
+  "ex": [
+   "I [[squandered]] my whole Saturday scrolling through videos.",
+   "The government [[squandered]] the oil boom instead of investing in schools and hospitals."
+  ],
+  "piege": "Plus fort et plus moralisateur que <i>waste</i> : on dilapide quelque chose de précieux (une chance, un héritage, une avance).",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "The team ___ a three-goal lead in the last ten minutes.",
+    "a": "squandered",
+    "fr": "L'équipe a gâché une avance de trois buts dans les dix dernières minutes.",
+    "alt": [
+     "threw away",
+     "wasted",
+     "blew"
+    ]
+   },
+   {
+    "s": "Don't ___ this chance: opportunities like this rarely come twice.",
+    "a": "squander",
+    "fr": "Ne gâche pas cette chance : ce genre d'occasion se présente rarement deux fois.",
+    "alt": [
+     "waste",
+     "throw away"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une chance ou de l'argent gaspillé",
+  "formes": [
+   "squander",
+   "squanders",
+   "squandered",
+   "squandering"
+  ]
+ },
+ {
+  "id": "j-renege-on",
+  "w": "renege on",
+  "pos": "phrasal verb",
+  "ipa": "/rɪˈneɪɡ/",
+  "reg": "formel",
+  "fr": "revenir sur, manquer à (sa parole)",
+  "def": "To fail to do what you promised or formally agreed to do.",
+  "col": [
+   "renege on a promise",
+   "renege on a deal",
+   "renege on a commitment",
+   "accused of reneging on"
+  ],
+  "ex": [
+   "My brother [[reneged on]] his promise to drive me to the station.",
+   "Voters punished the party for [[reneging on]] its pledge to scrap tuition fees."
+  ],
+  "piege": "Toujours avec <i>on</i>. Plus précis que <i>break a promise</i> : on revient sur un engagement déjà pris. Prononciation : /rɪˈneɪɡ/ ou /rɪˈniːɡ/.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "The landlord ___ the agreement and raised the rent anyway.",
+    "a": "reneged on",
+    "fr": "Le propriétaire est revenu sur l'accord et a quand même augmenté le loyer.",
+    "alt": [
+     "went back on",
+     "broke"
+    ]
+   },
+   {
+    "s": "Countries that ___ their climate pledges should face consequences.",
+    "a": "renege on",
+    "fr": "Les pays qui reviennent sur leurs engagements climatiques devraient en subir les conséquences.",
+    "alt": [
+     "go back on",
+     "break"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur quelqu'un qui n'a pas tenu un engagement",
+  "formes": [
+   "renege on",
+   "reneges on",
+   "reneged on",
+   "reneging on"
+  ]
+ },
+ {
+  "id": "j-cornerstone",
+  "w": "cornerstone",
+  "pos": "noun",
+  "ipa": "/ˈkɔːnəstəʊn/",
+  "reg": "courant",
+  "fr": "pierre angulaire, fondement",
+  "def": "The most important part of something, on which everything else depends.",
+  "col": [
+   "the cornerstone of",
+   "a cornerstone of democracy",
+   "remain a cornerstone",
+   "the cornerstone of the policy"
+  ],
+  "ex": [
+   "Honesty is the [[cornerstone]] of any good friendship, in my opinion.",
+   "Free and fair elections are a [[cornerstone]] of democracy."
+  ],
+  "piege": "Toujours <i>the cornerstone of</i>. Plus imagé que <i>basis</i>. Ne pas confondre avec <i>milestone</i> (une étape).",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Universal healthcare became the ___ of the post-war welfare state.",
+    "a": "cornerstone",
+    "fr": "L'assurance maladie universelle est devenue la pierre angulaire de l'État-providence d'après-guerre.",
+    "alt": [
+     "foundation",
+     "bedrock"
+    ]
+   },
+   {
+    "s": "Trust is the ___ on which every team is built.",
+    "a": "cornerstone",
+    "fr": "La confiance est le fondement sur lequel se construit toute équipe.",
+    "alt": [
+     "foundation",
+     "bedrock"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur ce qui est le fondement d'une relation ou d'une société",
+  "formes": [
+   "cornerstone",
+   "cornerstones"
+  ]
+ },
+ {
+  "id": "j-sidestep",
+  "w": "sidestep",
+  "pos": "verb",
+  "ipa": "/ˈsaɪdstep/",
+  "reg": "courant",
+  "fr": "éluder, esquiver",
+  "def": "To avoid answering a question or dealing with a problem, often in a clever way.",
+  "col": [
+   "sidestep a question",
+   "sidestep the issue",
+   "sidestep responsibility",
+   "neatly sidestep"
+  ],
+  "ex": [
+   "When I asked about her new boyfriend, she [[sidestepped]] the question with a joke.",
+   "The bill [[sidesteps]] the hardest issue of all: who will pay for it?"
+  ],
+  "piege": "Image du pas de côté. Plus élégant qu'<i>evade</i>, qui suggère la fuite : avec <i>sidestep</i>, on contourne habilement la difficulté.",
+  "fam": "sidestep (n.)",
+  "trous": [
+   {
+    "s": "The minister ___ every question about the missing funds.",
+    "a": "sidestepped",
+    "fr": "Le ministre a esquivé toutes les questions sur les fonds disparus.",
+    "alt": [
+     "dodged",
+     "evaded",
+     "avoided"
+    ]
+   },
+   {
+    "s": "You can't ___ the issue forever: sooner or later you'll have to decide.",
+    "a": "sidestep",
+    "fr": "Tu ne peux pas éluder la question éternellement : tôt ou tard, il faudra décider.",
+    "alt": [
+     "dodge",
+     "avoid",
+     "evade"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur quelqu'un qui esquive habilement une question",
+  "formes": [
+   "sidestep",
+   "sidesteps",
+   "sidestepped",
+   "sidestepping"
+  ]
+ },
+ {
+  "id": "j-shirk",
+  "w": "shirk",
+  "pos": "verb",
+  "ipa": "/ʃɜːk/",
+  "reg": "courant",
+  "fr": "se dérober à, fuir (ses devoirs)",
+  "def": "To avoid doing a duty or a piece of work because you are lazy or afraid.",
+  "col": [
+   "shirk responsibility",
+   "shirk one's duties",
+   "shirk work",
+   "never shirk from"
+  ],
+  "ex": [
+   "He always [[shirks]] the washing-up by suddenly remembering his homework.",
+   "Rich countries cannot [[shirk]] their responsibility for past emissions."
+  ],
+  "piege": "Toujours péjoratif. Transitif direct : <i>shirk one's duties</i> ; <i>shirk from</i> existe dans <i>not shirk from a challenge</i>. Proche de <i>dodge</i>, mais pour un devoir.",
+  "fam": "shirker (n.)",
+  "trous": [
+   {
+    "s": "A good leader does not ___ difficult decisions.",
+    "a": "shirk",
+    "fr": "Un bon dirigeant ne se dérobe pas devant les décisions difficiles.",
+    "alt": [
+     "dodge",
+     "avoid"
+    ]
+   },
+   {
+    "s": "Workers who ___ their duties put extra pressure on their colleagues.",
+    "a": "shirk",
+    "fr": "Les employés qui se dérobent à leurs tâches font peser une pression supplémentaire sur leurs collègues.",
+    "alt": [
+     "dodge",
+     "neglect",
+     "avoid"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur quelqu'un qui se dérobe à une corvée ou à un devoir",
+  "formes": [
+   "shirk",
+   "shirks",
+   "shirked",
+   "shirking",
+   "shirker"
+  ]
+ },
+ {
+  "id": "j-aversion",
+  "w": "aversion",
+  "pos": "noun",
+  "ipa": "/əˈvɜːʃn/",
+  "reg": "formel",
+  "fr": "aversion, répugnance",
+  "def": "A strong feeling of not liking something or of not wanting to do it.",
+  "col": [
+   "an aversion to",
+   "a strong aversion",
+   "risk aversion",
+   "a deep aversion"
+  ],
+  "ex": [
+   "My cat has a strong [[aversion]] to the vacuum cleaner.",
+   "Investors' [[aversion]] to risk explains why money flows into safe assets during a crisis."
+  ],
+  "piege": "Toujours <i>an aversion to</i> (pas <i>for</i>). Plus fort que <i>dislike</i>. Expression courante : <i>risk aversion</i>, le goût de la sécurité.",
+  "fam": "averse (adj. : <i>risk-averse</i>)",
+  "trous": [
+   {
+    "s": "She has a deep ___ to speaking in public.",
+    "a": "aversion",
+    "fr": "Elle a une profonde aversion pour la prise de parole en public.",
+    "alt": [
+     "dislike"
+    ]
+   },
+   {
+    "s": "His ___ to conflict means he never says what he really thinks.",
+    "a": "aversion",
+    "fr": "Son horreur du conflit fait qu'il ne dit jamais ce qu'il pense vraiment.",
+    "alt": [
+     "dislike"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une chose que tu as vraiment en horreur",
+  "formes": [
+   "aversion",
+   "aversions",
+   "averse"
+  ]
+ },
+ {
+  "id": "j-appease",
+  "w": "appease",
+  "pos": "verb",
+  "ipa": "/əˈpiːz/",
+  "reg": "formel",
+  "fr": "apaiser (en cédant), amadouer",
+  "def": "To give someone what they want in order to stop them being angry or hostile, often unwisely.",
+  "col": [
+   "appease critics",
+   "appease the hardliners",
+   "attempt to appease",
+   "appease public anger"
+  ],
+  "ex": [
+   "To [[appease]] my little sister, I let her choose the film.",
+   "Leaders who tried to [[appease]] dictators often only encouraged them."
+  ],
+  "piege": "Proche de <i>placate</i>, mais <i>appease</i> suggère qu'on cède, parfois lâchement (cf. <i>appeasement</i>, la politique de 1938). Construction directe : <i>appease someone</i>.",
+  "fam": "appeasement (n.)",
+  "trous": [
+   {
+    "s": "The company cut its prices to ___ angry customers.",
+    "a": "appease",
+    "fr": "L'entreprise a baissé ses prix pour calmer les clients mécontents.",
+    "alt": [
+     "placate",
+     "pacify",
+     "mollify"
+    ]
+   },
+   {
+    "s": "Concessions made to ___ extremists rarely satisfy them for long.",
+    "a": "appease",
+    "fr": "Les concessions faites pour amadouer les extrémistes les satisfont rarement longtemps.",
+    "alt": [
+     "placate",
+     "pacify"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur quelqu'un qui cède pour calmer une colère",
+  "formes": [
+   "appease",
+   "appeases",
+   "appeased",
+   "appeasing",
+   "appeasement"
+  ]
+ },
+ {
+  "id": "j-pander-to",
+  "w": "pander to",
+  "pos": "phrasal verb",
+  "ipa": "/ˈpændə/",
+  "reg": "courant",
+  "fr": "flatter, céder complaisamment à",
+  "def": "To do or say what people want, even when it is wrong, in order to please them or win their support.",
+  "col": [
+   "pander to voters",
+   "pander to prejudice",
+   "pander to the crowd",
+   "pander to someone's whims"
+  ],
+  "ex": [
+   "My parents refuse to [[pander to]] my little brother's tantrums.",
+   "Some newspapers [[pander to]] their readers' fears instead of informing them."
+  ],
+  "piege": "Toujours avec <i>to</i> et péjoratif : on cède à des goûts ou à des préjugés qu'on ne devrait pas encourager. Différent de <i>please</i>, neutre.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Politicians who ___ prejudice may win votes but lose respect.",
+    "a": "pander to",
+    "fr": "Les responsables politiques qui flattent les préjugés gagnent peut-être des voix, mais perdent le respect.",
+    "alt": [
+     "play to",
+     "cater to"
+    ]
+   },
+   {
+    "s": "The show was criticised for ___ the lowest tastes of its audience.",
+    "a": "pandering to",
+    "fr": "L'émission a été critiquée pour sa complaisance envers les goûts les plus bas de son public.",
+    "alt": [
+     "catering to",
+     "playing to"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur quelqu'un qui flatte les préjugés d'un public",
+  "formes": [
+   "pander to",
+   "panders to",
+   "pandered to",
+   "pandering to"
+  ]
+ },
+ {
+  "id": "j-qualm",
+  "w": "qualm",
+  "pos": "noun",
+  "ipa": "/kwɑːm/",
+  "reg": "courant",
+  "fr": "scrupule, état d'âme",
+  "def": "A feeling of doubt or unease about whether what you are doing is morally right.",
+  "col": [
+   "have no qualms about",
+   "moral qualms",
+   "qualms about",
+   "without a qualm"
+  ],
+  "ex": [
+   "I had no [[qualms]] about telling the shop that the item was broken.",
+   "Some doctors have [[qualms]] about the new law on assisted dying."
+  ],
+  "piege": "Presque toujours au pluriel et à la forme négative : <i>have no qualms about doing</i> (ne pas avoir de scrupules à). Le <i>l</i> ne se prononce pas : /kwɑːm/.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "He had no ___ about copying his friend's answers.",
+    "a": "qualms",
+    "fr": "Il n'avait aucun scrupule à copier les réponses de son ami.",
+    "alt": [
+     "scruples"
+    ]
+   },
+   {
+    "s": "Many employees had serious ___ about the company's new marketing tactics.",
+    "a": "qualms",
+    "fr": "Beaucoup d'employés avaient de sérieux scrupules face aux nouvelles méthodes commerciales de l'entreprise.",
+    "alt": [
+     "misgivings",
+     "doubts",
+     "reservations",
+     "scruples"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un scrupule que tu as eu ou que tu n'as pas eu",
+  "formes": [
+   "qualm",
+   "qualms"
+  ]
+ },
+ {
+  "id": "j-elicit",
+  "w": "elicit",
+  "pos": "verb",
+  "ipa": "/iˈlɪsɪt/",
+  "reg": "formel",
+  "fr": "susciter, obtenir (une réaction)",
+  "def": "To get a reaction, answer or piece of information from someone, often with some effort.",
+  "col": [
+   "elicit a response",
+   "elicit sympathy",
+   "elicit information",
+   "elicit a reaction"
+  ],
+  "ex": [
+   "My joke [[elicited]] only a polite smile from the audience.",
+   "The photographs [[elicited]] a wave of sympathy for the refugees."
+  ],
+  "piege": "Ne pas confondre avec <i>illicit</i> (illicite), qui se prononce presque pareil. Construction : <i>elicit a response from someone</i>.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "The proposal ___ a furious response from local residents.",
+    "a": "elicited",
+    "fr": "La proposition a suscité une réaction furieuse des habitants du quartier.",
+    "alt": [
+     "provoked",
+     "drew",
+     "prompted"
+    ]
+   },
+   {
+    "s": "Good questions are designed to ___ detailed answers, not just yes or no.",
+    "a": "elicit",
+    "fr": "Les bonnes questions sont conçues pour obtenir des réponses détaillées, pas seulement oui ou non.",
+    "alt": [
+     "draw out",
+     "get",
+     "obtain"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une réaction que quelque chose a suscitée",
+  "formes": [
+   "elicit",
+   "elicits",
+   "elicited",
+   "eliciting"
+  ]
+ },
+ {
+  "id": "j-garner",
+  "w": "garner",
+  "pos": "verb",
+  "ipa": "/ˈɡɑːnə/",
+  "reg": "formel",
+  "fr": "recueillir, obtenir (soutien, voix)",
+  "def": "To collect or win support, attention or praise, often gradually.",
+  "col": [
+   "garner support",
+   "garner attention",
+   "garner votes",
+   "garner praise"
+  ],
+  "ex": [
+   "Her video [[garnered]] thousands of views in a single afternoon.",
+   "The petition [[garnered]] enough signatures to force a debate in parliament."
+  ],
+  "piege": "Surtout journalistique : on recueille quelque chose d'abstrait (soutien, critiques, voix), pas des objets. Plus précis que <i>get</i>.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "The campaign ___ support from celebrities and ordinary families alike.",
+    "a": "garnered",
+    "fr": "La campagne a recueilli le soutien de célébrités comme de familles ordinaires.",
+    "alt": [
+     "gained",
+     "won",
+     "attracted"
+    ]
+   },
+   {
+    "s": "The film failed to ___ much attention outside Europe.",
+    "a": "garner",
+    "fr": "Le film n'a guère réussi à attirer l'attention hors d'Europe.",
+    "alt": [
+     "attract",
+     "gain",
+     "win",
+     "get"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une cause qui a recueilli beaucoup de soutien",
+  "formes": [
+   "garner",
+   "garners",
+   "garnered",
+   "garnering"
+  ]
+ },
+ {
+  "id": "j-benchmark",
+  "w": "benchmark",
+  "pos": "noun",
+  "ipa": "/ˈbentʃmɑːk/",
+  "reg": "courant",
+  "fr": "référence, point de comparaison",
+  "def": "A standard or level of quality against which other things can be measured or judged.",
+  "col": [
+   "set a benchmark",
+   "a benchmark for",
+   "an industry benchmark",
+   "serve as a benchmark"
+  ],
+  "ex": [
+   "Her first novel set a [[benchmark]] that her later books never quite reached.",
+   "Finland's schools are often used as a [[benchmark]] in debates about education."
+  ],
+  "piege": "Existe aussi comme verbe (<i>benchmark against</i>, comparer à une référence), mais le nom est le plus utile. Plus précis que <i>standard</i> : c'est l'étalon de comparaison.",
+  "fam": "benchmark (v.)",
+  "trous": [
+   {
+    "s": "This phone has become the ___ against which all its rivals are judged.",
+    "a": "benchmark",
+    "fr": "Ce téléphone est devenu la référence à laquelle on compare tous ses concurrents.",
+    "alt": [
+     "standard",
+     "yardstick"
+    ]
+   },
+   {
+    "s": "The 1.5-degree target remains the key ___ for judging climate policies.",
+    "a": "benchmark",
+    "fr": "L'objectif de 1,5 degré reste la référence essentielle pour juger les politiques climatiques.",
+    "alt": [
+     "yardstick",
+     "standard"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur quelque chose qui sert de référence à tous les autres",
+  "formes": [
+   "benchmark",
+   "benchmarks",
+   "benchmarked",
+   "benchmarking"
+  ]
+ },
+ {
+  "id": "j-supersede",
+  "w": "supersede",
+  "pos": "verb",
+  "ipa": "/ˌsuːpəˈsiːd/",
+  "reg": "formel",
+  "fr": "remplacer (en rendant obsolète)",
+  "def": "To take the place of something older or less modern, which then stops being used.",
+  "col": [
+   "be superseded by",
+   "supersede previous rules",
+   "largely superseded",
+   "supersede the old system"
+  ],
+  "ex": [
+   "My phone has already been [[superseded]] by three newer models.",
+   "The treaty [[superseded]] all earlier agreements between the two countries."
+  ],
+  "piege": "Orthographe piège : <i>supersede</i> avec un <i>s</i> (pas <i>-cede</i>). Souvent au passif : <i>be superseded by</i>.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Paper tickets have largely been ___ by apps.",
+    "a": "superseded",
+    "fr": "Les billets papier ont été en grande partie remplacés par des applis.",
+    "alt": [
+     "replaced"
+    ]
+   },
+   {
+    "s": "The new guidelines ___ those published last year.",
+    "a": "supersede",
+    "fr": "Les nouvelles recommandations remplacent celles publiées l'an dernier.",
+    "alt": [
+     "superseded",
+     "replace",
+     "replaced"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une technologie qui en a remplacé une autre",
+  "formes": [
+   "supersede",
+   "supersedes",
+   "superseded",
+   "superseding"
+  ]
+ },
+ {
+  "id": "j-supplant",
+  "w": "supplant",
+  "pos": "verb",
+  "ipa": "/səˈplɑːnt/",
+  "reg": "formel",
+  "fr": "supplanter, évincer",
+  "def": "To take the place of a rival person or thing by becoming more powerful or more popular.",
+  "col": [
+   "supplant the old elite",
+   "be supplanted by",
+   "gradually supplant",
+   "supplant a rival"
+  ],
+  "ex": [
+   "Streaming has [[supplanted]] DVDs in almost every home.",
+   "Will renewable energy [[supplant]] oil and gas before the end of the century?"
+  ],
+  "piege": "Plus fort que <i>replace</i> : il y a rivalité, on évince l'autre. Pour une simple mise à jour (règle, modèle), préfère <i>supersede</i>.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "English has ___ French as the main language of diplomacy.",
+    "a": "supplanted",
+    "fr": "L'anglais a supplanté le français comme principale langue de la diplomatie.",
+    "alt": [
+     "replaced",
+     "displaced",
+     "overtaken"
+    ]
+   },
+   {
+    "s": "Young activists hope to ___ the old guard at the head of the party.",
+    "a": "supplant",
+    "fr": "De jeunes militants espèrent évincer la vieille garde à la tête du parti.",
+    "alt": [
+     "replace",
+     "oust",
+     "displace"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur quelqu'un ou quelque chose qui en a évincé un autre",
+  "formes": [
+   "supplant",
+   "supplants",
+   "supplanted",
+   "supplanting"
+  ]
+ },
+ {
+  "id": "j-hubris",
+  "w": "hubris",
+  "pos": "noun",
+  "ipa": "/ˈhjuːbrɪs/",
+  "reg": "formel",
+  "fr": "orgueil démesuré, démesure",
+  "def": "Excessive pride or self-confidence that makes someone ignore risks and often leads to their downfall.",
+  "col": [
+   "an act of hubris",
+   "political hubris",
+   "sheer hubris",
+   "the hubris of"
+  ],
+  "ex": [
+   "It was pure [[hubris]] to skip revising just because I'd done well last time.",
+   "Many historians see the invasion of Russia in 1812 as an act of imperial [[hubris]]."
+  ],
+  "piege": "Mot d'origine grecque (l'<i>hybris</i> de la tragédie). Plus fort qu'<i>arrogance</i> : l'orgueil précède la chute.",
+  "fam": "hubristic (adj.)",
+  "trous": [
+   {
+    "s": "The CEO's ___ led him to ignore every warning about the company's debts.",
+    "a": "hubris",
+    "fr": "L'orgueil démesuré du PDG l'a conduit à ignorer tous les avertissements sur les dettes de l'entreprise.",
+    "alt": [
+     "arrogance",
+     "overconfidence"
+    ]
+   },
+   {
+    "s": "In Greek tragedy, ___ is often punished by the gods.",
+    "a": "hubris",
+    "fr": "Dans la tragédie grecque, la démesure est souvent punie par les dieux.",
+    "alt": [
+     "pride",
+     "arrogance"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une personne punie par son excès d'assurance",
+  "formes": [
+   "hubris",
+   "hubristic"
+  ]
+ },
+ {
+  "id": "j-wane",
+  "w": "wane",
+  "pos": "verb",
+  "ipa": "/weɪn/",
+  "reg": "courant",
+  "fr": "décliner, s'estomper, faiblir",
+  "def": "To become gradually weaker, less intense or less important.",
+  "col": [
+   "interest wanes",
+   "waning influence",
+   "on the wane",
+   "support begins to wane"
+  ],
+  "ex": [
+   "My enthusiasm for the gym [[waned]] after about three weeks.",
+   "The empire's influence [[waned]] as new powers rose in the east."
+  ],
+  "piege": "Intransitif : l'intérêt, le soutien, l'influence <i>wane</i>. Expression : <i>be on the wane</i>. Proche de <i>dwindle</i>, qui s'emploie plutôt pour un nombre.",
+  "fam": "waning (adj.)",
+  "trous": [
+   {
+    "s": "Public interest in the case ___ once the trial ended.",
+    "a": "waned",
+    "fr": "L'intérêt du public pour l'affaire est retombé une fois le procès terminé.",
+    "alt": [
+     "faded",
+     "declined",
+     "dwindled"
+    ]
+   },
+   {
+    "s": "As the evening wore on, his energy began to ___.",
+    "a": "wane",
+    "fr": "À mesure que la soirée avançait, son énergie a commencé à faiblir.",
+    "alt": [
+     "fade",
+     "flag",
+     "decline"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un enthousiasme qui s'est éteint peu à peu",
+  "formes": [
+   "wane",
+   "wanes",
+   "waned",
+   "waning"
+  ]
+ },
+ {
+  "id": "j-falter",
+  "w": "falter",
+  "pos": "verb",
+  "ipa": "/ˈfɔːltə/",
+  "reg": "courant",
+  "fr": "vaciller, flancher",
+  "def": "To lose strength, confidence or purpose and start to stumble or fail.",
+  "col": [
+   "the economy falters",
+   "falter under pressure",
+   "without faltering",
+   "her voice faltered"
+  ],
+  "ex": [
+   "His voice [[faltered]] when he tried to thank everyone at the party.",
+   "Growth [[faltered]] in the second half of the year as energy prices soared."
+  ],
+  "piege": "Pour une voix (<i>her voice faltered</i>), une économie ou un courage qui flanche. Plus imagé que <i>weaken</i> : il y a vacillement, perte d'élan.",
+  "fam": "faltering (adj.)",
+  "trous": [
+   {
+    "s": "Her courage never ___, even when the crowd turned hostile.",
+    "a": "faltered",
+    "fr": "Son courage n'a jamais flanché, même quand la foule est devenue hostile.",
+    "alt": [
+     "wavered",
+     "failed"
+    ]
+   },
+   {
+    "s": "Talks began to ___ when neither side would move on wages.",
+    "a": "falter",
+    "fr": "Les négociations ont commencé à piétiner quand aucun des deux camps n'a voulu bouger sur les salaires.",
+    "alt": [
+     "stall",
+     "flounder"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un moment où ton courage ou ta voix a flanché",
+  "formes": [
+   "falter",
+   "falters",
+   "faltered",
+   "faltering"
+  ]
+ },
+ {
+  "id": "j-misnomer",
+  "w": "misnomer",
+  "pos": "noun",
+  "ipa": "/ˌmɪsˈnəʊmə/",
+  "reg": "formel",
+  "fr": "appellation trompeuse, terme impropre",
+  "def": "A name or word that describes something wrongly or misleadingly.",
+  "col": [
+   "something of a misnomer",
+   "a complete misnomer",
+   "a bit of a misnomer"
+  ],
+  "ex": [
+   "Calling it a “quick” meeting was a [[misnomer]]: it lasted three hours.",
+   "The term “social media” is something of a [[misnomer]] if it leaves people lonelier."
+  ],
+  "piege": "Ne veut pas dire « erreur » en général : c'est un nom mal choisi. Tournure typique : <i>X is something of a misnomer</i>.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Calling this tiny flat a ‘luxury apartment’ is a complete ___.",
+    "a": "misnomer",
+    "fr": "Appeler ce minuscule appartement « logement de luxe », c'est un nom complètement trompeur."
+   },
+   {
+    "s": "Since both sides lose, the phrase ‘winning a trade war’ is a ___.",
+    "a": "misnomer",
+    "fr": "Comme les deux camps y perdent, l'expression « gagner une guerre commerciale » est impropre."
+   }
+  ],
+  "ecris": "une phrase sur un nom ou une appellation qui ne correspond pas à la réalité",
+  "formes": [
+   "misnomer",
+   "misnomers"
+  ]
+ },
+ {
+  "id": "j-proliferate",
+  "w": "proliferate",
+  "pos": "verb",
+  "ipa": "/prəˈlɪfəreɪt/",
+  "reg": "formel",
+  "fr": "proliférer, se multiplier",
+  "def": "To increase very quickly in number or spread very widely.",
+  "col": [
+   "rapidly proliferate",
+   "the proliferation of",
+   "nuclear proliferation",
+   "fake news proliferates"
+  ],
+  "ex": [
+   "Food delivery bikes have [[proliferated]] in my neighbourhood since last year.",
+   "Conspiracy theories [[proliferate]] online whenever trust in institutions falls."
+  ],
+  "piege": "Intransitif : quelque chose prolifère. Le nom <i>proliferation</i> est très courant (<i>nuclear proliferation</i>). Plus fort que <i>increase</i> : multiplication rapide, souvent inquiétante.",
+  "fam": "proliferation (n.)",
+  "trous": [
+   {
+    "s": "Coffee shops have ___ in the city centre over the past five years.",
+    "a": "proliferated",
+    "fr": "Les cafés se sont multipliés dans le centre-ville ces cinq dernières années.",
+    "alt": [
+     "multiplied",
+     "mushroomed",
+     "spread"
+    ]
+   },
+   {
+    "s": "Without regulation, scam websites will continue to ___.",
+    "a": "proliferate",
+    "fr": "Sans régulation, les sites d'arnaque continueront de proliférer.",
+    "alt": [
+     "multiply",
+     "spread"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur quelque chose qui se multiplie autour de toi",
+  "formes": [
+   "proliferate",
+   "proliferates",
+   "proliferated",
+   "proliferating",
+   "proliferation"
+  ]
+ },
+ {
+  "id": "j-burgeon",
+  "w": "burgeon",
+  "pos": "verb",
+  "ipa": "/ˈbɜːdʒən/",
+  "reg": "formel",
+  "fr": "être en plein essor, s'épanouir",
+  "def": "To grow or develop quickly and successfully.",
+  "col": [
+   "a burgeoning industry",
+   "burgeoning demand",
+   "a burgeoning friendship",
+   "a burgeoning middle class"
+  ],
+  "ex": [
+   "Their [[burgeoning]] friendship surprised everyone in the band.",
+   "India's [[burgeoning]] middle class is reshaping global consumer markets."
+  ],
+  "piege": "S'emploie surtout au participe <i>burgeoning</i>, comme adjectif : <i>a burgeoning industry</i> (une industrie en plein essor). Positif ou neutre.",
+  "fam": "burgeoning (adj.)",
+  "trous": [
+   {
+    "s": "The town's ___ tech sector is attracting young people from all over the country.",
+    "a": "burgeoning",
+    "fr": "Le secteur technologique en plein essor de la ville attire des jeunes de tout le pays.",
+    "alt": [
+     "booming",
+     "thriving",
+     "growing"
+    ]
+   },
+   {
+    "s": "Demand for electric cars has ___ in the last decade.",
+    "a": "burgeoned",
+    "fr": "La demande de voitures électriques a explosé au cours de la dernière décennie.",
+    "alt": [
+     "soared",
+     "boomed",
+     "grown",
+     "surged"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un secteur ou une relation en plein essor",
+  "formes": [
+   "burgeon",
+   "burgeons",
+   "burgeoned",
+   "burgeoning"
+  ]
+ },
+ {
+  "id": "j-anomaly",
+  "w": "anomaly",
+  "pos": "noun",
+  "ipa": "/əˈnɒməli/",
+  "reg": "formel",
+  "fr": "anomalie, exception",
+  "def": "Something that is different from what is normal or expected and is therefore surprising.",
+  "col": [
+   "a statistical anomaly",
+   "an apparent anomaly",
+   "an anomaly in",
+   "remain an anomaly"
+  ],
+  "ex": [
+   "The one rainy day of our July holiday was an [[anomaly]].",
+   "Switzerland remains an [[anomaly]] in Europe: rich, neutral and outside the EU."
+  ],
+  "piege": "Plus neutre que le français « anomalie » (pas forcément un défaut) : c'est l'exception qui surprend. Accent sur la 2e syllabe.",
+  "fam": "anomalous (adj.)",
+  "trous": [
+   {
+    "s": "A single bad result could be an ___, so let's wait for more data.",
+    "a": "anomaly",
+    "fr": "Un seul mauvais résultat peut être une exception, alors attendons d'autres données.",
+    "alt": [
+     "exception",
+     "outlier"
+    ]
+   },
+   {
+    "s": "A new coal mine opening in the middle of an energy transition looks like an ___.",
+    "a": "anomaly",
+    "fr": "L'ouverture d'une nouvelle mine de charbon en pleine transition énergétique ressemble à une anomalie.",
+    "alt": [
+     "aberration"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une exception surprenante",
+  "formes": [
+   "anomaly",
+   "anomalies",
+   "anomalous"
+  ]
+ },
+ {
+  "id": "j-dismantle",
+  "w": "dismantle",
+  "pos": "verb",
+  "ipa": "/dɪsˈmæntl/",
+  "reg": "courant",
+  "fr": "démanteler, démonter",
+  "def": "To take apart a machine or structure, or to end a system or organisation piece by piece.",
+  "col": [
+   "dismantle a network",
+   "dismantle the welfare state",
+   "dismantle barriers",
+   "systematically dismantle"
+  ],
+  "ex": [
+   "We had to [[dismantle]] the bunk beds to get them through the door.",
+   "The new government promised to [[dismantle]] the old system of privileges."
+  ],
+  "piege": "Au sens propre (démonter un meuble) comme au figuré (démanteler un réseau, un système). Plus fort qu'<i>abolish</i> : on défait pièce par pièce.",
+  "fam": "dismantling (n.)",
+  "trous": [
+   {
+    "s": "Police spent two years trying to ___ the drug network.",
+    "a": "dismantle",
+    "fr": "La police a passé deux ans à essayer de démanteler le réseau de drogue.",
+    "alt": [
+     "break up",
+     "destroy",
+     "smash"
+    ]
+   },
+   {
+    "s": "Critics say the reforms will slowly ___ public healthcare.",
+    "a": "dismantle",
+    "fr": "Les critiques affirment que les réformes vont démanteler peu à peu le système de santé public.",
+    "alt": [
+     "destroy",
+     "undermine",
+     "erode"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un système qu'on démantèle",
+  "formes": [
+   "dismantle",
+   "dismantles",
+   "dismantled",
+   "dismantling"
+  ]
+ },
+ {
+  "id": "j-spearhead",
+  "w": "spearhead",
+  "pos": "verb",
+  "ipa": "/ˈspɪəhed/",
+  "reg": "courant",
+  "fr": "mener, être le fer de lance de",
+  "def": "To lead a campaign or movement and be the first to push it forward.",
+  "col": [
+   "spearhead a campaign",
+   "spearhead the effort",
+   "spearhead reforms",
+   "spearheaded by"
+  ],
+  "ex": [
+   "Two neighbours [[spearheaded]] the campaign for a car-free street on Sundays.",
+   "The movement was [[spearheaded]] by women who had long been excluded from politics."
+  ],
+  "piege": "Transitif : <i>spearhead a campaign</i>. Plus précis que <i>lead</i> : on est en première ligne, à l'initiative. Existe aussi comme nom : <i>the spearhead of</i>.",
+  "fam": "spearhead (n.)",
+  "trous": [
+   {
+    "s": "She ___ the campaign to save the local library.",
+    "a": "spearheaded",
+    "fr": "Elle a été le fer de lance de la campagne pour sauver la bibliothèque du quartier.",
+    "alt": [
+     "led",
+     "championed",
+     "headed"
+    ]
+   },
+   {
+    "s": "France hopes to ___ European efforts on artificial intelligence.",
+    "a": "spearhead",
+    "fr": "La France espère prendre la tête des efforts européens sur l'intelligence artificielle.",
+    "alt": [
+     "lead",
+     "head"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur quelqu'un qui mène une campagne",
+  "formes": [
+   "spearhead",
+   "spearheads",
+   "spearheaded",
+   "spearheading"
+  ]
+ },
+ {
+  "id": "j-panacea",
+  "w": "panacea",
+  "pos": "noun",
+  "ipa": "/ˌpænəˈsiːə/",
+  "reg": "formel",
+  "fr": "panacée, remède miracle",
+  "def": "A solution that people wrongly believe will solve all problems or difficulties.",
+  "col": [
+   "no panacea",
+   "a panacea for",
+   "not a panacea",
+   "seen as a panacea"
+  ],
+  "ex": [
+   "A new phone is not a [[panacea]] for feeling bored on a Sunday.",
+   "Technology is often sold as a [[panacea]] for problems that are really political."
+  ],
+  "piege": "Presque toujours à la forme négative : <i>X is no panacea</i>, <i>not a panacea</i>. Accent sur la 3e syllabe.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Cutting taxes is not a ___ for every economic problem.",
+    "a": "panacea",
+    "fr": "Baisser les impôts n'est pas un remède miracle à tous les problèmes économiques.",
+    "alt": [
+     "cure-all",
+     "magic bullet",
+     "silver bullet"
+    ]
+   },
+   {
+    "s": "Some see electric cars as a ___, but they don't solve traffic jams.",
+    "a": "panacea",
+    "fr": "Certains voient la voiture électrique comme une panacée, mais elle ne règle pas les embouteillages.",
+    "alt": [
+     "cure-all",
+     "magic bullet",
+     "silver bullet"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une solution qu'on croit miracle à tort",
+  "formes": [
+   "panacea",
+   "panaceas"
+  ]
+ },
+ {
+  "id": "j-pre-empt",
+  "w": "pre-empt",
+  "pos": "verb",
+  "ipa": "/priˈempt/",
+  "reg": "formel",
+  "fr": "devancer, prendre les devants",
+  "def": "To act before someone else does, or before something happens, in order to stop it or reduce its effect.",
+  "col": [
+   "pre-empt criticism",
+   "pre-empt a move",
+   "pre-empt the problem",
+   "a pre-emptive strike"
+  ],
+  "ex": [
+   "I [[pre-empted]] my mum's questions by tidying my room before she got home.",
+   "The government published the figures early to [[pre-empt]] criticism from the opposition."
+  ],
+  "piege": "Orthographe britannique avec trait d'union : <i>pre-empt</i> (américain <i>preempt</i>). Adjectif fréquent : <i>a pre-emptive strike</i>, une frappe préventive.",
+  "fam": "pre-emptive (adj.) · pre-emption (n.)",
+  "trous": [
+   {
+    "s": "She ___ the objection by answering it in her first paragraph.",
+    "a": "pre-empted",
+    "fr": "Elle a devancé l'objection en y répondant dès son premier paragraphe.",
+    "alt": [
+     "preempted",
+     "anticipated",
+     "forestalled"
+    ]
+   },
+   {
+    "s": "Good essays ___ counter-arguments instead of ignoring them.",
+    "a": "pre-empt",
+    "fr": "Les bonnes dissertations anticipent les contre-arguments au lieu de les ignorer.",
+    "alt": [
+     "preempt",
+     "anticipate",
+     "address"
+    ]
+   }
+  ],
+  "ecris": "une phrase où tu prends les devants pour éviter un reproche",
+  "formes": [
+   "pre-empt",
+   "pre-empts",
+   "pre-empted",
+   "pre-empting",
+   "pre-emptive",
+   "preempt",
+   "preempts",
+   "preempted",
+   "preempting",
+   "preemptive"
+  ]
+ },
+ {
+  "id": "j-forgo",
+  "w": "forgo",
+  "pos": "verb",
+  "ipa": "/fɔːˈɡəʊ/",
+  "reg": "formel",
+  "fr": "renoncer à, se priver de",
+  "def": "To decide not to have or do something pleasant or useful, usually for a good reason.",
+  "col": [
+   "forgo a salary",
+   "forgo the opportunity",
+   "be willing to forgo",
+   "forgo a bonus"
+  ],
+  "ex": [
+   "I'll [[forgo]] dessert tonight; I'm still full from that enormous lunch.",
+   "Many nurses [[forgo]] better-paid jobs abroad to stay close to their families."
+  ],
+  "piege": "Verbe irrégulier : <i>forgo, forwent, forgone</i> ; orthographe aussi <i>forego</i>. Plus soutenu que <i>give up</i> : on renonce volontairement à un avantage.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "He chose to ___ his bonus so that junior staff could keep their jobs.",
+    "a": "forgo",
+    "fr": "Il a choisi de renoncer à sa prime pour que les jeunes salariés gardent leur emploi.",
+    "alt": [
+     "forego",
+     "give up",
+     "waive"
+    ]
+   },
+   {
+    "s": "Families on low incomes often ___ holidays altogether.",
+    "a": "forgo",
+    "fr": "Les familles modestes renoncent souvent complètement aux vacances.",
+    "alt": [
+     "forego",
+     "give up",
+     "skip"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un plaisir auquel tu renonces pour une bonne raison",
+  "formes": [
+   "forgo",
+   "forgoes",
+   "forwent",
+   "forgone",
+   "forgoing",
+   "forego",
+   "foregoes",
+   "foregoing"
+  ]
+ },
+ {
+  "id": "j-clout",
+  "w": "clout",
+  "pos": "noun",
+  "ipa": "/klaʊt/",
+  "reg": "courant",
+  "fr": "influence, poids",
+  "def": "Power and influence over decisions, especially in politics or business.",
+  "col": [
+   "political clout",
+   "economic clout",
+   "have the clout to",
+   "carry clout"
+  ],
+  "ex": [
+   "My aunt has real [[clout]] at the town hall; she seems to know everyone.",
+   "Smaller countries lack the diplomatic [[clout]] to resist pressure from their neighbours."
+  ],
+  "piege": "Indénombrable : <i>have clout</i>, <i>a lot of clout</i>. Registre courant, un peu familier ; à l'origine, <i>a clout</i> est une taloche.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "The union has enough ___ to force the government to negotiate.",
+    "a": "clout",
+    "fr": "Le syndicat a assez de poids pour obliger le gouvernement à négocier.",
+    "alt": [
+     "influence",
+     "power",
+     "leverage"
+    ]
+   },
+   {
+    "s": "As its economy grew, the country gained more diplomatic ___.",
+    "a": "clout",
+    "fr": "À mesure que son économie se développait, le pays a gagné en poids diplomatique.",
+    "alt": [
+     "influence",
+     "weight"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un groupe ou un pays qui a beaucoup d'influence",
+  "formes": [
+   "clout"
+  ]
+ },
+ {
+  "id": "j-insinuate",
+  "w": "insinuate",
+  "pos": "verb",
+  "ipa": "/ɪnˈsɪnjueɪt/",
+  "reg": "courant",
+  "fr": "insinuer, sous-entendre",
+  "def": "To suggest indirectly, and often slyly, that something unpleasant is true.",
+  "col": [
+   "insinuate that",
+   "what are you insinuating?",
+   "insinuate oneself into"
+  ],
+  "ex": [
+   "Are you [[insinuating]] that I ate the last slice of cake?",
+   "The article [[insinuated]] that the mayor had taken bribes, without offering any proof."
+  ],
+  "piege": "Toujours négatif, contrairement à <i>imply</i> (neutre). Très courant à l'oral : <i>What are you insinuating?</i>",
+  "fam": "insinuation (n.)",
+  "trous": [
+   {
+    "s": "He ___ that his rival had cheated, but never said it openly.",
+    "a": "insinuated",
+    "fr": "Il a insinué que son rival avait triché, sans jamais le dire ouvertement.",
+    "alt": [
+     "implied",
+     "suggested",
+     "hinted"
+    ]
+   },
+   {
+    "s": "I don't like what you're ___ about my sister.",
+    "a": "insinuating",
+    "fr": "Je n'aime pas ce que tu sous-entends au sujet de ma sœur.",
+    "alt": [
+     "implying",
+     "suggesting"
+    ]
+   }
+  ],
+  "ecris": "une phrase où quelqu'un sous-entend quelque chose de désagréable",
+  "formes": [
+   "insinuate",
+   "insinuates",
+   "insinuated",
+   "insinuating",
+   "insinuation"
+  ]
+ },
+ {
+  "id": "j-extrapolate",
+  "w": "extrapolate",
+  "pos": "verb",
+  "ipa": "/ɪkˈstræpəleɪt/",
+  "reg": "formel",
+  "fr": "extrapoler, généraliser",
+  "def": "To use known facts about a situation to guess what is true about a larger or future one.",
+  "col": [
+   "extrapolate from",
+   "extrapolate trends",
+   "extrapolate to",
+   "dangerous to extrapolate"
+  ],
+  "ex": [
+   "You can't [[extrapolate]] from one bad date that all online dating is hopeless.",
+   "If we [[extrapolate]] current trends, the city will run short of water within twenty years."
+  ],
+  "piege": "Construction : <i>extrapolate from X (to Y)</i>. En essay, très utile pour critiquer un raisonnement : <i>it is risky to extrapolate from a single case</i>.",
+  "fam": "extrapolation (n.)",
+  "trous": [
+   {
+    "s": "It is risky to ___ from such a small sample of people.",
+    "a": "extrapolate",
+    "fr": "Il est risqué d'extrapoler à partir d'un échantillon de personnes aussi réduit.",
+    "alt": [
+     "generalise",
+     "generalize"
+    ]
+   },
+   {
+    "s": "Scientists ___ future sea levels from decades of measurements.",
+    "a": "extrapolate",
+    "fr": "Les scientifiques extrapolent le niveau futur des mers à partir de décennies de mesures.",
+    "alt": [
+     "project",
+     "predict",
+     "estimate",
+     "extrapolated"
+    ]
+   }
+  ],
+  "ecris": "une phrase où quelqu'un tire une conclusion trop large d'un seul cas",
+  "formes": [
+   "extrapolate",
+   "extrapolates",
+   "extrapolated",
+   "extrapolating",
+   "extrapolation"
+  ]
+ },
+ {
+  "id": "j-leeway",
+  "w": "leeway",
+  "pos": "noun",
+  "ipa": "/ˈliːweɪ/",
+  "reg": "courant",
+  "fr": "marge de manœuvre, latitude",
+  "def": "The freedom to act or decide as you wish, within certain limits.",
+  "col": [
+   "give someone leeway",
+   "some leeway",
+   "little leeway",
+   "leeway to"
+  ],
+  "ex": [
+   "Our boss gives us some [[leeway]] about when we arrive in the morning.",
+   "The treaty leaves member states little [[leeway]] in setting their own budgets."
+  ],
+  "piege": "Indénombrable : <i>some leeway</i>, <i>a lot of leeway</i> (jamais <i>a leeway</i>). Plus courant que <i>latitude</i> dans ce sens.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Local councils should have more ___ to decide how to spend their money.",
+    "a": "leeway",
+    "fr": "Les collectivités locales devraient avoir plus de marge de manœuvre pour décider de leurs dépenses.",
+    "alt": [
+     "freedom",
+     "latitude",
+     "flexibility"
+    ]
+   },
+   {
+    "s": "The deadline is tight, so there's very little ___ for mistakes.",
+    "a": "leeway",
+    "fr": "Le délai est serré, donc il y a très peu de marge pour les erreurs.",
+    "alt": [
+     "room",
+     "margin"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur la marge de liberté qu'on te laisse",
+  "formes": [
+   "leeway"
+  ]
+ },
+ {
+  "id": "j-procrastinate",
+  "w": "procrastinate",
+  "pos": "verb",
+  "ipa": "/prəˈkræstɪneɪt/",
+  "reg": "courant",
+  "fr": "remettre au lendemain, tergiverser",
+  "def": "To keep delaying something you should do, usually because it is boring or difficult.",
+  "col": [
+   "tend to procrastinate",
+   "stop procrastinating",
+   "procrastinate on",
+   "chronic procrastination"
+  ],
+  "ex": [
+   "I [[procrastinated]] all weekend and wrote the essay on Sunday night.",
+   "Governments that [[procrastinate]] on climate action only make the eventual cost higher."
+  ],
+  "piege": "Intransitif : <i>procrastinate (on something)</i>, pas <i>procrastinate something</i>. Le nom <i>procrastination</i> est très courant.",
+  "fam": "procrastination (n.) · procrastinator (n.)",
+  "trous": [
+   {
+    "s": "If you keep ___, you'll end up revising everything the night before.",
+    "a": "procrastinating",
+    "fr": "Si tu continues à tout remettre à plus tard, tu finiras par tout réviser la veille.",
+    "alt": [
+     "putting it off",
+     "delaying"
+    ]
+   },
+   {
+    "s": "Leaders who ___ on reform leave bigger problems for the next generation.",
+    "a": "procrastinate",
+    "fr": "Les dirigeants qui repoussent les réformes laissent de plus gros problèmes à la génération suivante.",
+    "alt": [
+     "delay",
+     "dither"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une tâche que tu repousses toujours",
+  "formes": [
+   "procrastinate",
+   "procrastinates",
+   "procrastinated",
+   "procrastinating",
+   "procrastination"
+  ]
+ },
+ {
+  "id": "j-relegate",
+  "w": "relegate",
+  "pos": "verb",
+  "ipa": "/ˈrelɪɡeɪt/",
+  "reg": "formel",
+  "fr": "reléguer, mettre au second plan",
+  "def": "To move someone or something to a less important position or rank.",
+  "col": [
+   "relegate to the sidelines",
+   "be relegated to",
+   "relegate to second place",
+   "relegated to the background"
+  ],
+  "ex": [
+   "Since the new baby arrived, the dog has been [[relegated]] to the garden.",
+   "For decades, women's history was [[relegated]] to the footnotes of textbooks."
+  ],
+  "piege": "Construction : <i>relegate X to Y</i>, souvent au passif. En football britannique, <i>be relegated</i> = descendre en division inférieure.",
+  "fam": "relegation (n.)",
+  "trous": [
+   {
+    "s": "The issue of mental health was ___ to the last page of the report.",
+    "a": "relegated",
+    "fr": "La question de la santé mentale a été reléguée à la dernière page du rapport.",
+    "alt": [
+     "pushed",
+     "consigned"
+    ]
+   },
+   {
+    "s": "After the scandal, the minister was ___ to a minor role.",
+    "a": "relegated",
+    "fr": "Après le scandale, le ministre a été relégué à un rôle secondaire.",
+    "alt": [
+     "demoted",
+     "sidelined"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une idée ou une personne reléguée au second plan",
+  "formes": [
+   "relegate",
+   "relegates",
+   "relegated",
+   "relegating",
+   "relegation"
+  ]
+ },
+ {
+  "id": "j-foothold",
+  "w": "foothold",
+  "pos": "noun",
+  "ipa": "/ˈfʊthəʊld/",
+  "reg": "courant",
+  "fr": "point d'appui, implantation",
+  "def": "A secure position from which further progress or expansion can be made.",
+  "col": [
+   "gain a foothold",
+   "establish a foothold",
+   "a foothold in the market",
+   "a firm foothold"
+  ],
+  "ex": [
+   "The internship gave me a [[foothold]] in the world of journalism.",
+   "Far-right parties have gained a [[foothold]] in several regional parliaments."
+  ],
+  "piege": "Image de la prise d'escalade. Verbes typiques : <i>gain, get, establish a foothold in</i>.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "The company is trying to gain a ___ in the Asian market.",
+    "a": "foothold",
+    "fr": "L'entreprise essaie de prendre pied sur le marché asiatique.",
+    "alt": [
+     "footing",
+     "toehold"
+    ]
+   },
+   {
+    "s": "Once a weed gets a ___ in your garden, it's very hard to remove.",
+    "a": "foothold",
+    "fr": "Une fois qu'une mauvaise herbe s'est implantée dans ton jardin, elle est très difficile à éliminer.",
+    "alt": [
+     "hold"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une première position qui permet d'aller plus loin",
+  "formes": [
+   "foothold",
+   "footholds"
+  ]
+ },
+ {
+  "id": "j-languish",
+  "w": "languish",
+  "pos": "verb",
+  "ipa": "/ˈlæŋɡwɪʃ/",
+  "reg": "formel",
+  "fr": "croupir, végéter, languir",
+  "def": "To stay for a long time in an unpleasant situation without any improvement.",
+  "col": [
+   "languish in prison",
+   "languish in poverty",
+   "languish at the bottom",
+   "left to languish"
+  ],
+  "ex": [
+   "My application [[languished]] in someone's inbox for six weeks.",
+   "Thousands of asylum seekers [[languish]] in camps while their cases are reviewed."
+  ],
+  "piege": "Plus précis que <i>stay</i> : on reste bloqué, sans avenir. Prépositions : <i>languish in</i> (prison, oubli), <i>at</i> (<i>the bottom of the table</i>).",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "The bill has ___ in parliament for years without a vote.",
+    "a": "languished",
+    "fr": "Le projet de loi croupit au parlement depuis des années sans être voté.",
+    "alt": [
+     "stalled",
+     "lingered"
+    ]
+   },
+   {
+    "s": "Without investment, the region will continue to ___ in poverty.",
+    "a": "languish",
+    "fr": "Sans investissement, la région continuera de végéter dans la pauvreté.",
+    "alt": [
+     "remain",
+     "stagnate"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une situation bloquée depuis trop longtemps",
+  "formes": [
+   "languish",
+   "languishes",
+   "languished",
+   "languishing"
+  ]
+ },
+ {
+  "id": "j-flounder",
+  "w": "flounder",
+  "pos": "verb",
+  "ipa": "/ˈflaʊndə/",
+  "reg": "courant",
+  "fr": "patauger, s'empêtrer",
+  "def": "To struggle and make mistakes because you do not know what to do or say.",
+  "col": [
+   "flounder in",
+   "a floundering economy",
+   "begin to flounder",
+   "flounder for an answer"
+  ],
+  "ex": [
+   "I [[floundered]] when the interviewer asked about my weaknesses.",
+   "The peace process [[floundered]] after both sides refused to compromise."
+  ],
+  "piege": "Ne pas confondre avec <i>founder</i> (sombrer, échouer complètement). <i>Flounder</i>, c'est se débattre ; <i>a flounder</i> est aussi un poisson plat (le flet).",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Without a clear plan, the project began to ___.",
+    "a": "flounder",
+    "fr": "Sans plan clair, le projet a commencé à patauger.",
+    "alt": [
+     "struggle",
+     "falter"
+    ]
+   },
+   {
+    "s": "He ___ for an answer when the journalist asked about the missing money.",
+    "a": "floundered",
+    "fr": "Il a cherché ses mots quand le journaliste l'a interrogé sur l'argent disparu.",
+    "alt": [
+     "struggled",
+     "fumbled"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un moment où tu as pataugé face à une question",
+  "formes": [
+   "flounder",
+   "flounders",
+   "floundered",
+   "floundering"
+  ]
+ },
+ {
+  "id": "j-rhetoric",
+  "w": "rhetoric",
+  "pos": "noun",
+  "ipa": "/ˈretərɪk/",
+  "reg": "formel",
+  "fr": "rhétorique, discours (souvent creux)",
+  "def": "Speech or writing meant to persuade or impress, often seen as exaggerated or insincere.",
+  "col": [
+   "empty rhetoric",
+   "political rhetoric",
+   "heated rhetoric",
+   "tone down the rhetoric"
+  ],
+  "ex": [
+   "Behind all the [[rhetoric]] about team spirit, nobody helped me move the tables.",
+   "The election campaign was full of angry [[rhetoric]] about immigration."
+  ],
+  "piege": "Souvent péjoratif (<i>empty rhetoric</i>), alors que « rhétorique » est plus neutre en français. Accent sur la 1re syllabe ; l'adjectif <i>rhetorical</i> le déplace.",
+  "fam": "rhetorical (adj.) · rhetorically (adv.)",
+  "trous": [
+   {
+    "s": "Voters are tired of empty ___ and want real solutions.",
+    "a": "rhetoric",
+    "fr": "Les électeurs en ont assez des discours creux et veulent de vraies solutions.",
+    "alt": [
+     "promises",
+     "words",
+     "talk"
+    ]
+   },
+   {
+    "s": "The leader's aggressive ___ worried neighbouring countries.",
+    "a": "rhetoric",
+    "fr": "Le discours agressif du dirigeant a inquiété les pays voisins.",
+    "alt": [
+     "language",
+     "speeches",
+     "tone"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un discours qui promet beaucoup mais ne dit rien",
+  "formes": [
+   "rhetoric",
+   "rhetorical",
+   "rhetorically"
+  ]
+ },
+ {
+  "id": "j-waver",
+  "w": "waver",
+  "pos": "verb",
+  "ipa": "/ˈweɪvə/",
+  "reg": "courant",
+  "fr": "hésiter, fléchir",
+  "def": "To be unable to decide between two choices, or to become less firm in a decision or belief.",
+  "col": [
+   "waver between",
+   "never waver",
+   "unwavering support",
+   "begin to waver"
+  ],
+  "ex": [
+   "I [[wavered]] between pizza and sushi for a good ten minutes.",
+   "Support for the war began to [[waver]] as casualties mounted."
+  ],
+  "piege": "L'adjectif <i>unwavering</i> (inébranlable) est très utile : <i>unwavering support</i>. Ne pas confondre avec <i>waiver</i> (renonciation, document).",
+  "fam": "unwavering (adj.)",
+  "trous": [
+   {
+    "s": "She never ___ in her belief that the project would succeed.",
+    "a": "wavered",
+    "fr": "Elle n'a jamais douté que le projet réussirait.",
+    "alt": [
+     "faltered",
+     "doubted"
+    ]
+   },
+   {
+    "s": "Undecided voters ___ between the two main candidates until the last minute.",
+    "a": "wavered",
+    "fr": "Les électeurs indécis ont hésité entre les deux principaux candidats jusqu'à la dernière minute.",
+    "alt": [
+     "hesitated",
+     "dithered",
+     "waver"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une hésitation entre deux choix",
+  "formes": [
+   "waver",
+   "wavers",
+   "wavered",
+   "wavering",
+   "unwavering"
+  ]
+ },
+ {
+  "id": "j-orchestrate",
+  "w": "orchestrate",
+  "pos": "verb",
+  "ipa": "/ˈɔːkɪstreɪt/",
+  "reg": "formel",
+  "fr": "orchestrer, organiser en coulisse",
+  "def": "To plan and organise something carefully, often secretly, so that it happens the way you want.",
+  "col": [
+   "orchestrate a campaign",
+   "carefully orchestrated",
+   "orchestrate a coup",
+   "orchestrated by"
+  ],
+  "ex": [
+   "My friends [[orchestrated]] a surprise party without me suspecting a thing.",
+   "The protests were not spontaneous but [[orchestrated]] by a small network of activists."
+  ],
+  "piege": "Souvent avec une nuance de manipulation : <i>a carefully orchestrated campaign</i>. Au sens propre, orchestrer une œuvre musicale.",
+  "fam": "orchestration (n.)",
+  "trous": [
+   {
+    "s": "The whole publicity stunt was carefully ___ by the marketing team.",
+    "a": "orchestrated",
+    "fr": "Tout le coup de pub avait été soigneusement orchestré par l'équipe marketing.",
+    "alt": [
+     "planned",
+     "staged",
+     "choreographed"
+    ]
+   },
+   {
+    "s": "Who ___ the leak of the documents to the press?",
+    "a": "orchestrated",
+    "fr": "Qui a orchestré la fuite des documents dans la presse ?",
+    "alt": [
+     "organised",
+     "organized",
+     "arranged"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un événement organisé en coulisse",
+  "formes": [
+   "orchestrate",
+   "orchestrates",
+   "orchestrated",
+   "orchestrating",
+   "orchestration"
+  ]
+ },
+ {
+  "id": "j-euphemism",
+  "w": "euphemism",
+  "pos": "noun",
+  "ipa": "/ˈjuːfəmɪzəm/",
+  "reg": "courant",
+  "fr": "euphémisme, formule adoucie",
+  "def": "A mild or vague expression used instead of a more direct one, to avoid upsetting or shocking people.",
+  "col": [
+   "a euphemism for",
+   "a polite euphemism",
+   "use a euphemism",
+   "corporate euphemism"
+  ],
+  "ex": [
+   "“Between jobs” is my cousin's [[euphemism]] for being unemployed.",
+   "“Collateral damage” is a chilling [[euphemism]] for civilian deaths in war."
+  ],
+  "piege": "Attention : en français, « c'est un euphémisme » veut souvent dire « c'est peu dire ». En anglais, on dit alors <i>that's an understatement</i>.",
+  "fam": "euphemistic (adj.) · euphemistically (adv.)",
+  "trous": [
+   {
+    "s": "‘Letting people go’ is a common ___ for firing staff.",
+    "a": "euphemism",
+    "fr": "« Se séparer de collaborateurs » est un euphémisme courant pour dire licencier."
+   },
+   {
+    "s": "The report used the gentle ___ ‘passed away’ to soften the news.",
+    "a": "euphemism",
+    "fr": "Le rapport employait l'euphémisme « nous a quittés » pour adoucir la nouvelle."
+   }
+  ],
+  "ecris": "une phrase sur une formule adoucie qui cache une réalité dure",
+  "formes": [
+   "euphemism",
+   "euphemisms",
+   "euphemistic",
+   "euphemistically"
+  ]
+ },
+ {
+  "id": "j-permeate",
+  "w": "permeate",
+  "pos": "verb",
+  "ipa": "/ˈpɜːmieɪt/",
+  "reg": "formel",
+  "fr": "imprégner, se répandre dans",
+  "def": "To spread through every part of something, such as a place, a group or a period.",
+  "col": [
+   "permeate society",
+   "permeate every aspect of",
+   "permeate the culture",
+   "fear permeates"
+  ],
+  "ex": [
+   "The smell of fresh bread [[permeated]] the whole building.",
+   "A sense of distrust [[permeates]] the novel from the first page to the last."
+  ],
+  "piege": "Transitif : <i>permeate something</i> (sans préposition), parfois <i>permeate through</i>. Idée d'imprégnation totale, comme un liquide.",
+  "fam": "permeable (adj.)",
+  "trous": [
+   {
+    "s": "Corruption ___ every level of the old administration.",
+    "a": "permeated",
+    "fr": "La corruption imprégnait tous les échelons de l'ancienne administration.",
+    "alt": [
+     "pervaded",
+     "infected",
+     "permeates"
+    ]
+   },
+   {
+    "s": "Music ___ every moment of daily life in the village.",
+    "a": "permeates",
+    "fr": "La musique imprègne chaque moment de la vie quotidienne du village.",
+    "alt": [
+     "pervades",
+     "permeated",
+     "fills"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une ambiance ou une idée qui imprègne tout",
+  "formes": [
+   "permeate",
+   "permeates",
+   "permeated",
+   "permeating"
+  ]
+ },
+ {
+  "id": "j-glean",
+  "w": "glean",
+  "pos": "verb",
+  "ipa": "/ɡliːn/",
+  "reg": "formel",
+  "fr": "glaner, recueillir (des informations)",
+  "def": "To collect information or knowledge slowly and with effort, often from different sources.",
+  "col": [
+   "glean information",
+   "glean insights",
+   "glean from",
+   "little can be gleaned"
+  ],
+  "ex": [
+   "From his short replies, I [[gleaned]] that he wasn't enjoying the trip.",
+   "Historians [[glean]] what they can from letters, diaries and tax records."
+  ],
+  "piege": "Construction : <i>glean X from Y</i>. Image du glanage après la moisson : on récupère des éléments épars, petit à petit.",
+  "fam": "gleanings (n.)",
+  "trous": [
+   {
+    "s": "Little can be ___ from such a short interview.",
+    "a": "gleaned",
+    "fr": "On ne peut pas tirer grand-chose d'un entretien aussi court.",
+    "alt": [
+     "learned",
+     "learnt",
+     "inferred"
+    ]
+   },
+   {
+    "s": "Researchers tried to ___ clues about daily life from the ancient letters.",
+    "a": "glean",
+    "fr": "Les chercheurs ont tenté de glaner des indices sur la vie quotidienne dans ces lettres anciennes.",
+    "alt": [
+     "gather",
+     "extract"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur des informations recueillies peu à peu",
+  "formes": [
+   "glean",
+   "gleans",
+   "gleaned",
+   "gleaning"
+  ]
+ },
+ {
+  "id": "j-platitude",
+  "w": "platitude",
+  "pos": "noun",
+  "ipa": "/ˈplætɪtjuːd/",
+  "reg": "formel",
+  "fr": "banalité, lieu commun",
+  "def": "A remark that has been said so often that it is boring and has lost its meaning.",
+  "col": [
+   "empty platitudes",
+   "mouth platitudes",
+   "offer platitudes",
+   "a comforting platitude"
+  ],
+  "ex": [
+   "I didn't want [[platitudes]] like “everything happens for a reason”; I wanted a hug.",
+   "The summit ended with the usual [[platitudes]] about working together."
+  ],
+  "piege": "Faux ami partiel : en français, « platitude » désigne surtout le manque d'originalité ; en anglais, c'est la formule creuse elle-même. Proche de <i>cliché</i>, mais pour une phrase moralisatrice.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Instead of real answers, the minister offered vague ___ about ‘moving forward’.",
+    "a": "platitudes",
+    "fr": "Au lieu de vraies réponses, le ministre a aligné de vagues banalités sur le fait d'« aller de l'avant ».",
+    "alt": [
+     "clichés",
+     "cliches"
+    ]
+   },
+   {
+    "s": "‘Money can't buy happiness’ is a ___, but there may be some truth in it.",
+    "a": "platitude",
+    "fr": "« L'argent ne fait pas le bonheur » est un lieu commun, mais il y a peut-être du vrai.",
+    "alt": [
+     "cliché",
+     "cliche",
+     "truism"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une formule creuse qu'on entend partout",
+  "formes": [
+   "platitude",
+   "platitudes"
+  ]
+ },
+ {
+  "id": "j-ascertain",
+  "w": "ascertain",
+  "pos": "verb",
+  "ipa": "/ˌæsəˈteɪn/",
+  "reg": "formel",
+  "fr": "établir, s'assurer de",
+  "def": "To find out for certain whether something is true, by checking carefully.",
+  "col": [
+   "ascertain the facts",
+   "ascertain whether",
+   "ascertain the cause",
+   "difficult to ascertain"
+  ],
+  "ex": [
+   "Before booking, I called to [[ascertain]] whether dogs were allowed in the rooms.",
+   "Investigators are still trying to [[ascertain]] the cause of the fire."
+  ],
+  "piege": "Très formel ; à l'oral, on dit <i>find out</i> ou <i>check</i>. Accent sur la dernière syllabe : /ˌæsəˈteɪn/.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Police have not yet ___ who started the fight.",
+    "a": "ascertained",
+    "fr": "La police n'a pas encore établi qui a déclenché la bagarre.",
+    "alt": [
+     "established",
+     "determined"
+    ]
+   },
+   {
+    "s": "It is difficult to ___ exactly how many people attended the protest.",
+    "a": "ascertain",
+    "fr": "Il est difficile d'établir exactement combien de personnes ont participé à la manifestation.",
+    "alt": [
+     "establish",
+     "determine"
+    ]
+   }
+  ],
+  "ecris": "une phrase où quelqu'un vérifie un fait avec soin",
+  "formes": [
+   "ascertain",
+   "ascertains",
+   "ascertained",
+   "ascertaining"
+  ]
+ },
+ {
+  "id": "j-fathom",
+  "w": "fathom",
+  "pos": "verb",
+  "ipa": "/ˈfæðəm/",
+  "reg": "courant",
+  "fr": "comprendre, saisir (avec peine)",
+  "def": "To understand something difficult or strange after thinking about it carefully.",
+  "col": [
+   "can't fathom",
+   "fathom out",
+   "hard to fathom",
+   "fathom why"
+  ],
+  "ex": [
+   "I can't [[fathom]] why anyone would queue all night for a phone.",
+   "It is hard to [[fathom]] the scale of the destruction from photographs alone."
+  ],
+  "piege": "Surtout à la forme négative : <i>I can't fathom why…</i> Au sens propre, une brasse (mesure de profondeur), d'où <i>unfathomable</i>, insondable.",
+  "fam": "unfathomable (adj.)",
+  "trous": [
+   {
+    "s": "I still can't ___ how she managed to finish the race with a broken toe.",
+    "a": "fathom",
+    "fr": "Je n'arrive toujours pas à comprendre comment elle a fini la course avec un orteil cassé.",
+    "alt": [
+     "understand",
+     "comprehend",
+     "work out"
+    ]
+   },
+   {
+    "s": "Experts struggle to ___ the motives behind the attack.",
+    "a": "fathom",
+    "fr": "Les experts peinent à saisir les motivations de l'attaque.",
+    "alt": [
+     "understand",
+     "comprehend"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une chose que tu n'arrives pas à comprendre",
+  "formes": [
+   "fathom",
+   "fathoms",
+   "fathomed",
+   "fathoming",
+   "unfathomable"
+  ]
+ },
+ {
+  "id": "j-outcry",
+  "w": "outcry",
+  "pos": "noun",
+  "ipa": "/ˈaʊtkraɪ/",
+  "reg": "courant",
+  "fr": "tollé, protestation générale",
+  "def": "A strong public protest from many people who are angry about something.",
+  "col": [
+   "public outcry",
+   "cause an outcry",
+   "an international outcry",
+   "provoke an outcry"
+  ],
+  "ex": [
+   "There was an [[outcry]] in our street when the council cut down the old oak.",
+   "The plan was dropped after a public [[outcry]] over the closure of rural hospitals."
+  ],
+  "piege": "Dénombrable : <i>an outcry</i>, souvent <i>a public outcry over/against</i>. Accent sur la 1re syllabe.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "The decision to raise ticket prices caused a huge ___ among fans.",
+    "a": "outcry",
+    "fr": "La décision d'augmenter le prix des billets a provoqué un énorme tollé chez les supporters.",
+    "alt": [
+     "uproar",
+     "backlash"
+    ]
+   },
+   {
+    "s": "Following an international ___, the journalist was released.",
+    "a": "outcry",
+    "fr": "À la suite d'une mobilisation internationale, le journaliste a été libéré.",
+    "alt": [
+     "protest",
+     "campaign"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une décision qui a provoqué un tollé",
+  "formes": [
+   "outcry",
+   "outcries"
+  ]
+ },
+ {
+  "id": "j-vindicate",
+  "w": "vindicate",
+  "pos": "verb",
+  "ipa": "/ˈvɪndɪkeɪt/",
+  "reg": "formel",
+  "fr": "donner raison à, justifier après coup",
+  "def": "To show that someone who was doubted or criticised was right after all.",
+  "col": [
+   "feel vindicated",
+   "be vindicated by events",
+   "vindicate a decision",
+   "fully vindicated"
+  ],
+  "ex": [
+   "When it poured with rain, I felt [[vindicated]] for bringing an umbrella.",
+   "The scientists' early warnings were [[vindicated]] by the data a decade later."
+  ],
+  "piege": "Faux ami : ne veut pas dire « revendiquer » (= <i>claim</i>). Très fréquent au passif : <i>feel vindicated</i>, se sentir conforté.",
+  "fam": "vindication (n.)",
+  "trous": [
+   {
+    "s": "The court ruling ___ her decision to blow the whistle.",
+    "a": "vindicated",
+    "fr": "La décision du tribunal lui a donné raison d'avoir lancé l'alerte.",
+    "alt": [
+     "justified"
+    ]
+   },
+   {
+    "s": "He felt ___ when the company finally admitted the product was unsafe.",
+    "a": "vindicated",
+    "fr": "Il s'est senti conforté quand l'entreprise a enfin reconnu que le produit était dangereux.",
+    "alt": [
+     "justified"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un moment où les faits t'ont donné raison",
+  "formes": [
+   "vindicate",
+   "vindicates",
+   "vindicated",
+   "vindicating",
+   "vindication"
+  ]
+ },
+ {
+  "id": "j-decry",
+  "w": "decry",
+  "pos": "verb",
+  "ipa": "/dɪˈkraɪ/",
+  "reg": "formel",
+  "fr": "décrier, dénoncer publiquement",
+  "def": "To criticise something strongly and in public, describing it as bad or harmful.",
+  "col": [
+   "decry the decision",
+   "widely decried",
+   "decry the lack of",
+   "decry as"
+  ],
+  "ex": [
+   "My grandad loves to [[decry]] modern music, then hums it all day.",
+   "Unions [[decried]] the reform as an attack on workers' rights."
+  ],
+  "piege": "Proche de <i>denounce</i>, mais plus journalistique et souvent suivi de <i>as</i> : <i>decry X as unfair</i>. Prononciation : /dɪˈkraɪ/.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Environmental groups ___ the new airport as a disaster for the climate.",
+    "a": "decried",
+    "fr": "Les associations écologistes ont dénoncé le nouvel aéroport comme une catastrophe pour le climat.",
+    "alt": [
+     "denounced",
+     "condemned",
+     "criticised",
+     "criticized",
+     "decry"
+    ]
+   },
+   {
+    "s": "Many artists have ___ the cuts to arts funding.",
+    "a": "decried",
+    "fr": "De nombreux artistes ont dénoncé les coupes dans le budget de la culture.",
+    "alt": [
+     "denounced",
+     "condemned",
+     "criticised",
+     "criticized"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un groupe qui critique publiquement une décision",
+  "formes": [
+   "decry",
+   "decries",
+   "decried",
+   "decrying"
+  ]
+ },
+ {
+  "id": "j-complicity",
+  "w": "complicity",
+  "pos": "noun",
+  "ipa": "/kəmˈplɪsəti/",
+  "reg": "formel",
+  "fr": "complicité (dans un méfait)",
+  "def": "The fact of being involved with others in doing something wrong or illegal.",
+  "col": [
+   "complicity in",
+   "accused of complicity",
+   "silent complicity",
+   "deny any complicity"
+  ],
+  "ex": [
+   "By laughing at the cruel joke, I felt a kind of [[complicity]] in what followed.",
+   "Several companies have been accused of [[complicity]] in human rights abuses."
+  ],
+  "piege": "Faux ami : toujours négatif (complicité dans un méfait). Pour une complicité amicale, on dit <i>closeness</i> ou <i>rapport</i>. Construction : <i>complicity in</i>.",
+  "fam": "complicit (adj.) · accomplice (n.)",
+  "trous": [
+   {
+    "s": "The officer denied any ___ in the cover-up.",
+    "a": "complicity",
+    "fr": "Le policier a nié toute complicité dans l'étouffement de l'affaire.",
+    "alt": [
+     "involvement",
+     "part"
+    ]
+   },
+   {
+    "s": "Staying silent in the face of injustice can amount to ___.",
+    "a": "complicity",
+    "fr": "Se taire face à l'injustice peut revenir à de la complicité."
+   }
+  ],
+  "ecris": "une phrase sur une complicité, même passive, dans quelque chose de mal",
+  "formes": [
+   "complicity",
+   "complicit"
+  ]
+ },
+ {
+  "id": "j-deplore",
+  "w": "deplore",
+  "pos": "verb",
+  "ipa": "/dɪˈplɔː/",
+  "reg": "formel",
+  "fr": "condamner, déplorer (vivement)",
+  "def": "To say that you think something is very bad and morally unacceptable.",
+  "col": [
+   "deplore the violence",
+   "deeply deplore",
+   "deplorable conditions",
+   "deplore the fact that"
+  ],
+  "ex": [
+   "My parents [[deplore]] the way people leave rubbish on the beach.",
+   "The UN [[deplored]] the attack on civilians and called for an inquiry."
+  ],
+  "piege": "Plus fort que le français « déplorer » (regretter) : en anglais, on condamne moralement. Adjectif très utile : <i>deplorable</i> (lamentable, honteux).",
+  "fam": "deplorable (adj.) · deplorably (adv.)",
+  "trous": [
+   {
+    "s": "Human rights groups ___ the treatment of prisoners in the camp.",
+    "a": "deplored",
+    "fr": "Les organisations de défense des droits humains ont condamné le traitement des prisonniers du camp.",
+    "alt": [
+     "condemned",
+     "denounced",
+     "deplore"
+    ]
+   },
+   {
+    "s": "We ___ all forms of violence, whatever their cause.",
+    "a": "deplore",
+    "fr": "Nous condamnons toutes les formes de violence, quelle qu'en soit la cause.",
+    "alt": [
+     "condemn"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un comportement que tu trouves moralement inacceptable",
+  "formes": [
+   "deplore",
+   "deplores",
+   "deplored",
+   "deploring",
+   "deplorable"
+  ]
+ },
+ {
+  "id": "j-emulate",
+  "w": "emulate",
+  "pos": "verb",
+  "ipa": "/ˈemjuleɪt/",
+  "reg": "formel",
+  "fr": "imiter, prendre exemple sur",
+  "def": "To try to do as well as someone you admire by copying what they do.",
+  "col": [
+   "emulate someone's success",
+   "a model to emulate",
+   "try to emulate",
+   "be emulated by"
+  ],
+  "ex": [
+   "My little brother [[emulates]] everything I do, even the way I tie my shoes.",
+   "Other countries have tried to [[emulate]] the Dutch cycling culture."
+  ],
+  "piege": "Faux ami partiel : on imite un modèle qu'on admire. Plus valorisant que <i>copy</i>.",
+  "fam": "emulation (n.)",
+  "trous": [
+   {
+    "s": "Young players try to ___ their football heroes.",
+    "a": "emulate",
+    "fr": "Les jeunes joueurs essaient d'imiter leurs héros du football.",
+    "alt": [
+     "imitate",
+     "copy"
+    ]
+   },
+   {
+    "s": "Many start-ups hope to ___ the success of the tech giants.",
+    "a": "emulate",
+    "fr": "Beaucoup de start-up espèrent reproduire le succès des géants de la tech.",
+    "alt": [
+     "imitate",
+     "replicate",
+     "copy",
+     "match"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une personne que tu aimerais imiter",
+  "formes": [
+   "emulate",
+   "emulates",
+   "emulated",
+   "emulating",
+   "emulation"
+  ]
+ },
+ {
+  "id": "j-impetus",
+  "w": "impetus",
+  "pos": "noun",
+  "ipa": "/ˈɪmpɪtəs/",
+  "reg": "formel",
+  "fr": "élan, impulsion",
+  "def": "A force or reason that gives a new push to an activity or process.",
+  "col": [
+   "give fresh impetus to",
+   "the impetus for",
+   "provide the impetus",
+   "lose impetus"
+  ],
+  "ex": [
+   "My friend's marathon gave me the [[impetus]] to start running again.",
+   "The scandal gave new [[impetus]] to calls for stricter rules on lobbying."
+  ],
+  "piege": "Indénombrable : <i>give impetus to</i>, <i>the impetus for</i>. Proche de <i>momentum</i> (l'élan acquis) ; <i>impetus</i> est plutôt la poussée de départ. Accent sur la 1re syllabe.",
+  "fam": "impel (v.)",
+  "trous": [
+   {
+    "s": "The election gave fresh ___ to the reform movement.",
+    "a": "impetus",
+    "fr": "L'élection a donné un nouvel élan au mouvement réformateur.",
+    "alt": [
+     "momentum",
+     "impulse",
+     "boost"
+    ]
+   },
+   {
+    "s": "The ___ for the project came from a group of local parents.",
+    "a": "impetus",
+    "fr": "L'impulsion du projet est venue d'un groupe de parents du quartier.",
+    "alt": [
+     "inspiration",
+     "drive",
+     "push"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur ce qui t'a donné l'élan de commencer quelque chose",
+  "formes": [
+   "impetus"
+  ]
+ },
+ {
+  "id": "j-embellish",
+  "w": "embellish",
+  "pos": "verb",
+  "ipa": "/ɪmˈbelɪʃ/",
+  "reg": "courant",
+  "fr": "enjoliver, embellir",
+  "def": "To add details to a story to make it more interesting, often making it less true.",
+  "col": [
+   "embellish the truth",
+   "embellish a story",
+   "slightly embellished",
+   "embellish with"
+  ],
+  "ex": [
+   "Every time Dad tells the story, he [[embellishes]] it with new details.",
+   "Memoirs often [[embellish]] the past to make their authors look braver."
+  ],
+  "piege": "Deux sens : décorer (<i>embellished with gold</i>) et enjoliver un récit, le plus utile, avec une nuance de petit mensonge.",
+  "fam": "embellishment (n.)",
+  "trous": [
+   {
+    "s": "She admitted she had ___ her CV to get the interview.",
+    "a": "embellished",
+    "fr": "Elle a reconnu avoir enjolivé son CV pour obtenir l'entretien.",
+    "alt": [
+     "exaggerated",
+     "padded"
+    ]
+   },
+   {
+    "s": "Witnesses sometimes ___ their accounts without realising it.",
+    "a": "embellish",
+    "fr": "Les témoins enjolivent parfois leur récit sans s'en rendre compte.",
+    "alt": [
+     "exaggerate"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur quelqu'un qui enjolive une histoire",
+  "formes": [
+   "embellish",
+   "embellishes",
+   "embellished",
+   "embellishing",
+   "embellishment"
+  ]
+ },
+ {
+  "id": "j-capitalise-on",
+  "w": "capitalise on",
+  "pos": "phrasal verb",
+  "ipa": "/ˈkæpɪtəlaɪz/",
+  "reg": "courant",
+  "fr": "tirer parti de, profiter de",
+  "def": "To use a situation or someone else's mistake to gain an advantage for yourself.",
+  "col": [
+   "capitalise on a mistake",
+   "capitalise on success",
+   "capitalise on the opportunity",
+   "fail to capitalise on"
+  ],
+  "ex": [
+   "Our team [[capitalised on]] the goalkeeper's mistake to score in the last minute.",
+   "Populist parties have [[capitalised on]] public anger over rising prices."
+  ],
+  "piege": "Toujours <i>capitalise on</i> (ou <i>upon</i>). Orthographe britannique <i>-ise</i>. Pas de sens financier ici : on exploite une occasion.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "The opposition was quick to ___ the government's blunder.",
+    "a": "capitalise on",
+    "fr": "L'opposition a vite tiré parti de la bourde du gouvernement.",
+    "alt": [
+     "capitalize on",
+     "exploit",
+     "take advantage of",
+     "cash in on"
+    ]
+   },
+   {
+    "s": "The town ___ its sudden fame after the film to attract tourists.",
+    "a": "capitalised on",
+    "fr": "La ville a profité de sa célébrité soudaine après le film pour attirer les touristes.",
+    "alt": [
+     "capitalized on",
+     "exploited",
+     "cashed in on"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur quelqu'un qui tire parti d'une occasion",
+  "formes": [
+   "capitalise on",
+   "capitalises on",
+   "capitalised on",
+   "capitalising on",
+   "capitalize on",
+   "capitalizes on",
+   "capitalized on",
+   "capitalizing on"
+  ]
+ },
+ {
+  "id": "j-upshot",
+  "w": "upshot",
+  "pos": "noun",
+  "ipa": "/ˈʌpʃɒt/",
+  "reg": "courant",
+  "fr": "résultat final, conclusion",
+  "def": "What finally comes out of a long discussion or a series of events, summed up in one point.",
+  "col": [
+   "the upshot was",
+   "the upshot of",
+   "the upshot is that"
+  ],
+  "ex": [
+   "We argued for an hour; the [[upshot]] was that we ordered pizza.",
+   "The [[upshot]] of the negotiations is that both sides will hold new elections."
+  ],
+  "piege": "Toujours <i>the upshot</i>, surtout dans <i>The upshot was that…</i> Pratique à l'oral pour résumer : « bref, au final… ».",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "The meeting dragged on for hours, and the ___ was that nothing changed.",
+    "a": "upshot",
+    "fr": "La réunion a traîné pendant des heures, et au final rien n'a changé.",
+    "alt": [
+     "result",
+     "outcome"
+    ]
+   },
+   {
+    "s": "The ___ of the inquiry is that no one will be held responsible.",
+    "a": "upshot",
+    "fr": "La conclusion de l'enquête, c'est que personne ne sera tenu pour responsable.",
+    "alt": [
+     "outcome",
+     "result"
+    ]
+   }
+  ],
+  "ecris": "une phrase qui résume le résultat final d'une longue discussion",
+  "formes": [
+   "upshot"
+  ]
+ },
+ {
+  "id": "j-encroach-on",
+  "w": "encroach on",
+  "pos": "phrasal verb",
+  "ipa": "/ɪnˈkrəʊtʃ/",
+  "reg": "formel",
+  "fr": "empiéter sur",
+  "def": "To gradually take more of someone's time, rights, land or freedom than is acceptable.",
+  "col": [
+   "encroach on someone's privacy",
+   "encroach on territory",
+   "encroach on freedom",
+   "encroach upon"
+  ],
+  "ex": [
+   "Work emails increasingly [[encroach on]] my evenings and weekends.",
+   "Critics fear that facial recognition cameras [[encroach on]] civil liberties."
+  ],
+  "piege": "Avec <i>on</i> ou <i>upon</i>. Idée d'une avancée lente et illégitime ; nom : <i>encroachment</i>.",
+  "fam": "encroachment (n.)",
+  "trous": [
+   {
+    "s": "New housing estates are ___ the last green fields around the town.",
+    "a": "encroaching on",
+    "fr": "Les nouveaux lotissements empiètent sur les derniers champs autour de la ville.",
+    "alt": [
+     "encroaching upon",
+     "eating into"
+    ]
+   },
+   {
+    "s": "The new law ___ the freedom of the press.",
+    "a": "encroaches on",
+    "fr": "La nouvelle loi empiète sur la liberté de la presse.",
+    "alt": [
+     "encroaches upon",
+     "infringes on",
+     "impinges on",
+     "encroached on"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur quelque chose qui empiète sur ton temps ou ta liberté",
+  "formes": [
+   "encroach on",
+   "encroaches on",
+   "encroached on",
+   "encroaching on",
+   "encroach upon",
+   "encroaches upon",
+   "encroached upon",
+   "encroaching upon",
+   "encroachment"
+  ]
+ },
+ {
+  "id": "j-tamper-with",
+  "w": "tamper with",
+  "pos": "phrasal verb",
+  "ipa": "/ˈtæmpə/",
+  "reg": "courant",
+  "fr": "trafiquer, toucher à (en fraude)",
+  "def": "To touch or change something without permission, especially in order to damage it or cheat.",
+  "col": [
+   "tamper with evidence",
+   "tamper with the results",
+   "tamper with a lock",
+   "tamper-proof"
+  ],
+  "ex": [
+   "Someone had [[tampered with]] my bike lock during the night.",
+   "The inquiry found that officials had [[tampered with]] the election results."
+  ],
+  "piege": "Toujours avec <i>with</i>. Plus précis que <i>change</i> : on modifie en cachette, pour tricher ou nuire. Adjectif : <i>tamper-proof</i> (inviolable).",
+  "fam": "tamper-proof (adj.)",
+  "trous": [
+   {
+    "s": "The seal was broken, so we knew someone had ___ the package.",
+    "a": "tampered with",
+    "fr": "Le scellé était brisé : on a su que quelqu'un avait trafiqué le colis.",
+    "alt": [
+     "interfered with"
+    ]
+   },
+   {
+    "s": "Athletes caught ___ their samples were banned for life.",
+    "a": "tampering with",
+    "fr": "Les athlètes pris en train de trafiquer leurs échantillons ont été suspendus à vie.",
+    "alt": [
+     "interfering with"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur quelqu'un qui a trafiqué quelque chose",
+  "formes": [
+   "tamper with",
+   "tampers with",
+   "tampered with",
+   "tampering with"
+  ]
+ },
+ {
+  "id": "j-dearth",
+  "w": "dearth",
+  "pos": "noun",
+  "ipa": "/dɜːθ/",
+  "reg": "formel",
+  "fr": "pénurie, manque",
+  "def": "A serious lack of something that is needed, such as ideas, people or information.",
+  "col": [
+   "a dearth of",
+   "a dearth of evidence",
+   "a dearth of talent",
+   "no dearth of"
+  ],
+  "ex": [
+   "There's a [[dearth]] of decent cafés in my part of town.",
+   "The [[dearth]] of affordable housing is pushing young families out of the capital."
+  ],
+  "piege": "Toujours <i>a dearth of</i>. Plus soutenu que <i>lack</i>. Prononciation : /dɜːθ/, comme <i>earth</i> avec un <i>d</i>.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Investigators complained of a ___ of reliable evidence.",
+    "a": "dearth",
+    "fr": "Les enquêteurs se sont plaints d'un manque de preuves fiables.",
+    "alt": [
+     "lack",
+     "shortage",
+     "paucity"
+    ]
+   },
+   {
+    "s": "There is no ___ of opinions on social media, only of facts.",
+    "a": "dearth",
+    "fr": "Les opinions ne manquent pas sur les réseaux sociaux ; ce sont les faits qui manquent.",
+    "alt": [
+     "shortage",
+     "lack"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un manque dont tu souffres ou que tu observes",
+  "formes": [
+   "dearth"
+  ]
+ },
+ {
+  "id": "j-romanticise",
+  "w": "romanticise",
+  "pos": "verb",
+  "ipa": "/rəʊˈmæntɪsaɪz/",
+  "reg": "courant",
+  "fr": "idéaliser, enjoliver (le passé)",
+  "def": "To describe or think of something as better or more exciting than it really is.",
+  "col": [
+   "romanticise the past",
+   "romanticise poverty",
+   "a romanticised view",
+   "tend to romanticise"
+  ],
+  "ex": [
+   "My mum [[romanticises]] her student days, but she was always broke.",
+   "Films often [[romanticise]] war, hiding its cruelty behind heroic music."
+  ],
+  "piege": "Orthographe britannique <i>-ise</i>. Plus précis qu'<i>idealise</i> : on ajoute une aura romanesque (le passé, la pauvreté, la vie d'artiste).",
+  "fam": "romantic (adj.) · romanticism (n.)",
+  "trous": [
+   {
+    "s": "It's easy to ___ life in the countryside if you have never lived there.",
+    "a": "romanticise",
+    "fr": "C'est facile d'idéaliser la vie à la campagne quand on n'y a jamais vécu.",
+    "alt": [
+     "romanticize",
+     "idealise",
+     "idealize"
+    ]
+   },
+   {
+    "s": "The documentary refuses to ___ poverty.",
+    "a": "romanticise",
+    "fr": "Le documentaire refuse d'embellir la pauvreté.",
+    "alt": [
+     "romanticize",
+     "glamorise",
+     "glamorize"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une époque ou un mode de vie qu'on idéalise",
+  "formes": [
+   "romanticise",
+   "romanticises",
+   "romanticised",
+   "romanticising",
+   "romanticize",
+   "romanticizes",
+   "romanticized",
+   "romanticizing"
+  ]
+ },
+ {
+  "id": "j-eschew",
+  "w": "eschew",
+  "pos": "verb",
+  "ipa": "/ɪsˈtʃuː/",
+  "reg": "formel",
+  "fr": "éviter, s'abstenir de",
+  "def": "To deliberately avoid using or doing something, often on principle.",
+  "col": [
+   "eschew violence",
+   "eschew the limelight",
+   "eschew jargon",
+   "eschew luxury"
+  ],
+  "ex": [
+   "My aunt [[eschews]] social media and still sends handwritten letters.",
+   "The movement [[eschewed]] violence, relying instead on boycotts and strikes."
+  ],
+  "piege": "Très soutenu (presse, essais). Transitif direct : <i>eschew something</i>. Prononciation : /ɪsˈtʃuː/.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Good writers ___ jargon and say things plainly.",
+    "a": "eschew",
+    "fr": "Les bons auteurs évitent le jargon et disent les choses simplement.",
+    "alt": [
+     "avoid",
+     "shun"
+    ]
+   },
+   {
+    "s": "The candidate ___ the usual campaign tricks and spoke only about policy.",
+    "a": "eschewed",
+    "fr": "Le candidat a renoncé aux ficelles habituelles de campagne et n'a parlé que de son programme.",
+    "alt": [
+     "avoided",
+     "shunned",
+     "rejected"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur quelque chose que quelqu'un évite par principe",
+  "formes": [
+   "eschew",
+   "eschews",
+   "eschewed",
+   "eschewing"
+  ]
+ },
+ {
+  "id": "j-plethora",
+  "w": "plethora",
+  "pos": "noun",
+  "ipa": "/ˈpleθərə/",
+  "reg": "formel",
+  "fr": "pléthore, foule de",
+  "def": "A very large amount or number of something, often more than is needed.",
+  "col": [
+   "a plethora of",
+   "a plethora of options",
+   "a plethora of studies"
+  ],
+  "ex": [
+   "The menu offered a [[plethora]] of choices, which made deciding impossible.",
+   "A [[plethora]] of recent studies links late-night screen use to poor sleep."
+  ],
+  "piege": "Toujours <i>a plethora of</i> + pluriel. Souvent neutre en anglais (« une foule de »), alors que « pléthore » suggère l'excès en français. Accent sur la 1re syllabe.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Students today have a ___ of online resources but little time to use them.",
+    "a": "plethora",
+    "fr": "Les élèves disposent aujourd'hui d'une foule de ressources en ligne, mais de peu de temps pour s'en servir.",
+    "alt": [
+     "wealth",
+     "multitude",
+     "host"
+    ]
+   },
+   {
+    "s": "The report contains a ___ of statistics but no clear conclusion.",
+    "a": "plethora",
+    "fr": "Le rapport contient une pléthore de statistiques, mais aucune conclusion claire.",
+    "alt": [
+     "wealth",
+     "mass",
+     "host"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une abondance (peut-être excessive) de choix",
+  "formes": [
+   "plethora"
+  ]
+ },
+ {
+  "id": "j-surmise",
+  "w": "surmise",
+  "pos": "verb",
+  "ipa": "/səˈmaɪz/",
+  "reg": "formel",
+  "fr": "conjecturer, deviner",
+  "def": "To guess that something is true without having full proof.",
+  "col": [
+   "surmise that",
+   "one can only surmise",
+   "as I had surmised"
+  ],
+  "ex": [
+   "From the empty fridge, I [[surmised]] that my brother had had friends over.",
+   "We can only [[surmise]] what the author meant, since no notes survive."
+  ],
+  "piege": "Verbe (accent sur la 2e syllabe) et nom (<i>a surmise</i>, une supposition). Plus faible qu'<i>infer</i> : on devine avec peu d'indices.",
+  "fam": "surmise (n.)",
+  "trous": [
+   {
+    "s": "From his silence, she ___ that the news was bad.",
+    "a": "surmised",
+    "fr": "À son silence, elle a deviné que la nouvelle était mauvaise.",
+    "alt": [
+     "guessed",
+     "gathered",
+     "inferred"
+    ]
+   },
+   {
+    "s": "We can only ___ why the letter was never sent.",
+    "a": "surmise",
+    "fr": "On ne peut que conjecturer sur les raisons pour lesquelles la lettre n'a jamais été envoyée.",
+    "alt": [
+     "guess",
+     "speculate"
+    ]
+   }
+  ],
+  "ecris": "une phrase où tu devines quelque chose à partir d'un petit indice",
+  "formes": [
+   "surmise",
+   "surmises",
+   "surmised",
+   "surmising"
+  ]
+ },
+ {
+  "id": "j-demise",
+  "w": "demise",
+  "pos": "noun",
+  "ipa": "/dɪˈmaɪz/",
+  "reg": "formel",
+  "fr": "disparition, fin, déclin",
+  "def": "The end of something that used to exist or be successful, or the death of a person.",
+  "col": [
+   "the demise of",
+   "untimely demise",
+   "lead to the demise of",
+   "hasten the demise"
+  ],
+  "ex": [
+   "The [[demise]] of my favourite bookshop made the whole street feel emptier.",
+   "Online shopping contributed to the [[demise]] of many high-street chains."
+  ],
+  "piege": "Plus soutenu que <i>end</i> ou <i>death</i>, très journalistique : <i>the demise of print newspapers</i>. Accent sur la 2e syllabe.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "Streaming services hastened the ___ of the video rental shop.",
+    "a": "demise",
+    "fr": "Les plateformes de streaming ont précipité la disparition des vidéoclubs.",
+    "alt": [
+     "decline",
+     "death",
+     "end"
+    ]
+   },
+   {
+    "s": "Historians still debate the causes of the empire's ___.",
+    "a": "demise",
+    "fr": "Les historiens débattent encore des causes de la chute de l'empire.",
+    "alt": [
+     "decline",
+     "fall",
+     "collapse"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur la disparition de quelque chose qui existait depuis longtemps",
+  "formes": [
+   "demise"
+  ]
+ },
+ {
+  "id": "j-knack",
+  "w": "knack",
+  "pos": "noun",
+  "ipa": "/næk/",
+  "reg": "courant",
+  "fr": "don, coup de main",
+  "def": "A natural ability or skill for doing something well, often something quite specific.",
+  "col": [
+   "have a knack for",
+   "a knack of doing",
+   "get the knack of",
+   "an uncanny knack"
+  ],
+  "ex": [
+   "My grandma has a [[knack]] for making strangers feel at home.",
+   "Successful politicians have a [[knack]] for turning complex issues into simple slogans."
+  ],
+  "piege": "Se construit avec <i>for</i> ou <i>of + -ing</i>. Plus familier et plus précis que <i>talent</i> : un tour de main, souvent pour une chose précise. Le <i>k</i> est muet.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "He has a ___ for remembering everyone's birthday.",
+    "a": "knack",
+    "fr": "Il a le don de se souvenir de l'anniversaire de tout le monde.",
+    "alt": [
+     "gift",
+     "talent",
+     "flair"
+    ]
+   },
+   {
+    "s": "She has an uncanny ___ of saying the right thing at the right moment.",
+    "a": "knack",
+    "fr": "Elle a un don étonnant pour dire ce qu'il faut au bon moment.",
+    "alt": [
+     "gift"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un petit talent particulier que tu as",
+  "formes": [
+   "knack",
+   "knacks"
+  ]
+ },
+ {
+  "id": "j-quirk",
+  "w": "quirk",
+  "pos": "noun",
+  "ipa": "/kwɜːk/",
+  "reg": "courant",
+  "fr": "bizarrerie, petite manie",
+  "def": "A strange habit or feature that makes someone or something different from others.",
+  "col": [
+   "a quirk of fate",
+   "personal quirks",
+   "a strange quirk",
+   "a historical quirk"
+  ],
+  "ex": [
+   "One of my dad's [[quirks]] is that he eats pizza with a knife and fork.",
+   "By a [[quirk]] of history, the tiny state kept its independence for centuries."
+  ],
+  "piege": "Plutôt affectueux pour une personne. Expression utile : <i>a quirk of fate</i> (un caprice du destin). Adjectif : <i>quirky</i> (original, décalé).",
+  "fam": "quirky (adj.)",
+  "trous": [
+   {
+    "s": "By a strange ___ of fate, the two sisters married on the same day in different countries.",
+    "a": "quirk",
+    "fr": "Par un étrange caprice du destin, les deux sœurs se sont mariées le même jour dans deux pays différents.",
+    "alt": [
+     "twist"
+    ]
+   },
+   {
+    "s": "Every old house has its ___, like doors that open on their own.",
+    "a": "quirks",
+    "fr": "Chaque vieille maison a ses bizarreries, comme des portes qui s'ouvrent toutes seules.",
+    "alt": [
+     "oddities",
+     "peculiarities"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une petite bizarrerie de quelqu'un que tu connais",
+  "formes": [
+   "quirk",
+   "quirks",
+   "quirky"
+  ]
+ },
+ {
+  "id": "j-ploy",
+  "w": "ploy",
+  "pos": "noun",
+  "ipa": "/plɔɪ/",
+  "reg": "courant",
+  "fr": "manœuvre, stratagème",
+  "def": "A clever action or plan designed to trick someone or to gain an advantage.",
+  "col": [
+   "a cynical ploy",
+   "a marketing ploy",
+   "a ploy to",
+   "see through a ploy"
+  ],
+  "ex": [
+   "Pretending to be ill was just a [[ploy]] to avoid the family dinner.",
+   "Critics dismissed the tax cut as a cynical [[ploy]] to win votes."
+  ],
+  "piege": "Souvent avec <i>cynical</i>, <i>clever</i>, <i>marketing</i>. Plus courant que <i>stratagem</i>, plus léger que <i>scheme</i>.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "The ‘free gift’ is just a marketing ___ to collect your email address.",
+    "a": "ploy",
+    "fr": "Le « cadeau gratuit » n'est qu'une manœuvre commerciale pour récupérer ton adresse e-mail.",
+    "alt": [
+     "trick",
+     "gimmick",
+     "tactic"
+    ]
+   },
+   {
+    "s": "Opposition leaders saw the early election as a ___ to catch them unprepared.",
+    "a": "ploy",
+    "fr": "Les chefs de l'opposition ont vu dans les élections anticipées une manœuvre pour les prendre au dépourvu.",
+    "alt": [
+     "tactic",
+     "manoeuvre",
+     "trick"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une ruse pour obtenir quelque chose",
+  "formes": [
+   "ploy",
+   "ploys"
+  ]
+ },
+ {
+  "id": "j-veneer",
+  "w": "veneer",
+  "pos": "noun",
+  "ipa": "/vəˈnɪə/",
+  "reg": "formel",
+  "fr": "vernis, façade (trompeuse)",
+  "def": "A pleasant outward appearance that hides a less pleasant reality underneath.",
+  "col": [
+   "a veneer of respectability",
+   "a thin veneer of",
+   "beneath the veneer",
+   "a veneer of calm"
+  ],
+  "ex": [
+   "Beneath her [[veneer]] of calm, she was terrified before the interview.",
+   "The regime kept up a [[veneer]] of democracy, holding elections it always won."
+  ],
+  "piege": "Au sens propre, un placage de bois. Au figuré, toujours une apparence trompeuse : <i>a thin veneer of…</i>. Accent sur la 2e syllabe.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "The polite smiles were only a thin ___ over years of family resentment.",
+    "a": "veneer",
+    "fr": "Les sourires polis n'étaient qu'un mince vernis sur des années de rancœur familiale.",
+    "alt": [
+     "facade",
+     "façade",
+     "layer"
+    ]
+   },
+   {
+    "s": "Behind its ___ of respectability, the firm was laundering money.",
+    "a": "veneer",
+    "fr": "Derrière sa façade respectable, l'entreprise blanchissait de l'argent.",
+    "alt": [
+     "facade",
+     "façade"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une apparence agréable qui cache autre chose",
+  "formes": [
+   "veneer",
+   "veneers"
+  ]
+ },
+ {
+  "id": "j-fiasco",
+  "w": "fiasco",
+  "pos": "noun",
+  "ipa": "/fiˈæskəʊ/",
+  "reg": "courant",
+  "fr": "fiasco, échec retentissant",
+  "def": "A complete and embarrassing failure, often of something planned in public.",
+  "col": [
+   "a complete fiasco",
+   "turn into a fiasco",
+   "a public relations fiasco",
+   "end in fiasco"
+  ],
+  "ex": [
+   "The barbecue was a [[fiasco]]: rain, burnt sausages and no plates.",
+   "The launch of the new ticketing system turned into a national [[fiasco]]."
+  ],
+  "piege": "Pluriel : <i>fiascos</i>. Insiste sur le ridicule de l'échec, plus que <i>failure</i>. Prononciation : /fiˈæskəʊ/.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "The concert was a total ___: the sound failed after ten minutes.",
+    "a": "fiasco",
+    "fr": "Le concert a été un fiasco total : le son a lâché au bout de dix minutes.",
+    "alt": [
+     "disaster",
+     "shambles",
+     "flop"
+    ]
+   },
+   {
+    "s": "The handling of the crisis became a public relations ___.",
+    "a": "fiasco",
+    "fr": "La gestion de la crise est devenue un fiasco en matière de communication.",
+    "alt": [
+     "disaster",
+     "nightmare"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un événement qui a tourné au fiasco",
+  "formes": [
+   "fiasco",
+   "fiascos",
+   "fiascoes"
+  ]
+ },
+ {
+  "id": "j-ordeal",
+  "w": "ordeal",
+  "pos": "noun",
+  "ipa": "/ɔːˈdiːl/",
+  "reg": "courant",
+  "fr": "calvaire, rude épreuve",
+  "def": "A very unpleasant and painful experience that lasts for a period of time.",
+  "col": [
+   "a terrible ordeal",
+   "go through an ordeal",
+   "survive the ordeal",
+   "an ordeal for"
+  ],
+  "ex": [
+   "Getting my passport renewed turned into a three-month [[ordeal]].",
+   "The hostages described their [[ordeal]] in a series of interviews after their release."
+  ],
+  "piege": "Plus fort que <i>hard time</i> ; souvent avec <i>go through</i>, <i>endure</i>, <i>survive</i>. Accent sur la 2e syllabe.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "The survivors spent three days in the mountains before their ___ ended.",
+    "a": "ordeal",
+    "fr": "Les survivants ont passé trois jours dans la montagne avant la fin de leur calvaire.",
+    "alt": [
+     "nightmare"
+    ]
+   },
+   {
+    "s": "For many families, finding a care home is a long and stressful ___.",
+    "a": "ordeal",
+    "fr": "Pour beaucoup de familles, trouver une maison de retraite est un parcours du combattant long et stressant.",
+    "alt": [
+     "process",
+     "struggle",
+     "nightmare"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur une épreuve pénible que quelqu'un a traversée",
+  "formes": [
+   "ordeal",
+   "ordeals"
+  ]
+ },
+ {
+  "id": "j-respite",
+  "w": "respite",
+  "pos": "noun",
+  "ipa": "/ˈrespaɪt/",
+  "reg": "formel",
+  "fr": "répit, accalmie",
+  "def": "A short period of rest or relief from something difficult or unpleasant.",
+  "col": [
+   "a brief respite",
+   "respite from",
+   "without respite",
+   "offer a respite"
+  ],
+  "ex": [
+   "The long weekend gave me a brief [[respite]] from revision.",
+   "The ceasefire offered civilians a short [[respite]] from the bombing."
+  ],
+  "piege": "Construction : <i>respite from</i>. Prononciation britannique : /ˈrespaɪt/ (parfois /ˈrespɪt/). Plus soutenu que <i>break</i>.",
+  "fam": "—",
+  "trous": [
+   {
+    "s": "The rain brought a welcome ___ from the heatwave.",
+    "a": "respite",
+    "fr": "La pluie a apporté un répit bienvenu après la canicule.",
+    "alt": [
+     "relief",
+     "break"
+    ]
+   },
+   {
+    "s": "Nurses worked for weeks without ___ during the epidemic.",
+    "a": "respite",
+    "fr": "Les infirmières ont travaillé des semaines sans répit pendant l'épidémie.",
+    "alt": [
+     "rest",
+     "a break",
+     "a rest"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un moment de répit dans une période difficile",
+  "formes": [
+   "respite"
+  ]
+ },
+ {
+  "id": "j-epiphany",
+  "w": "epiphany",
+  "pos": "noun",
+  "ipa": "/ɪˈpɪfəni/",
+  "reg": "formel",
+  "fr": "révélation, déclic",
+  "def": "A sudden moment when you understand something important for the first time.",
+  "col": [
+   "have an epiphany",
+   "a moment of epiphany",
+   "a sudden epiphany"
+  ],
+  "ex": [
+   "I had an [[epiphany]] in the shower: I'd chosen the wrong subject.",
+   "The character's [[epiphany]] in the final chapter changes how we read the whole novel."
+  ],
+  "piege": "Avec une minuscule, rien de religieux : un déclic soudain. Avec une majuscule, l'Épiphanie (fête chrétienne).",
+  "fam": "epiphanic (adj., rare)",
+  "trous": [
+   {
+    "s": "Halfway through the talk, he had an ___: the two theories described the same thing.",
+    "a": "epiphany",
+    "fr": "Au milieu de la conférence, il a eu une révélation : les deux théories décrivaient la même chose.",
+    "alt": [
+     "insight",
+     "revelation"
+    ]
+   },
+   {
+    "s": "Travelling alone gave her a kind of ___ about what she wanted from life.",
+    "a": "epiphany",
+    "fr": "Voyager seule lui a apporté une sorte de déclic sur ce qu'elle attendait de la vie.",
+    "alt": [
+     "revelation"
+    ]
+   }
+  ],
+  "ecris": "une phrase sur un déclic soudain que tu as eu",
+  "formes": [
+   "epiphany",
+   "epiphanies"
+  ]
+ }
+]

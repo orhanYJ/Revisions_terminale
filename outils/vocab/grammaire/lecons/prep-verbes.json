@@ -1,0 +1,86 @@
+{
+  "id": "prep-verbes",
+  "pages": [
+    {
+      "titre": "L'idée",
+      "blocs": [
+        {"t": "texte", "h": "Beaucoup de verbes anglais vont avec une préposition fixe, souvent différente de celle du français. On ne la devine pas : on l'apprend avec le verbe, comme un seul bloc (<i>depend on</i>, <i>listen to</i>)."},
+        {"t": "puces", "l": [
+          "Certains verbes ont <b>une autre préposition</b> qu'en français : <i>dépendre <b>de</b></i> → <i>depend <b>on</b></i>.",
+          "Certains ont <b>une préposition</b> là où le français n'en a pas : <i>écouter la radio</i> → <i>listen <b>to</b> the radio</i>.",
+          "D'autres n'en ont <b>aucune</b> là où le français en met une : <i>discuter <b>du</b> problème</i> → <i>discuss the problem</i>."
+        ]}
+      ]
+    },
+    {
+      "titre": "Une autre préposition qu'en français",
+      "blocs": [
+        {"t": "tableau", "tetes": ["Anglais", "Français"], "lignes": [
+          ["depend [[on]]", "dépendre de"],
+          ["rely [[on]]", "compter sur"],
+          ["consist [[of]]", "consister en, se composer de"],
+          ["agree [[with]] sb", "être d'accord avec qqn"],
+          ["apologise [[for]] sth", "s'excuser de qqch"],
+          ["belong [[to]]", "appartenir à"],
+          ["think [[of]] / [[about]]", "penser à (avoir une idée, une opinion / réfléchir à)"],
+          ["be married [[to]]", "être marié avec"]
+        ]},
+        {"t": "exemples", "l": [
+          {"en": "It depends [[on]] the weather.", "fr": "Ça dépend du temps."},
+          {"en": "What do you think [[of]] the film?", "fr": "Qu'est-ce que tu penses du film ?"}
+        ]},
+        {"t": "verifie", "q": "You can always rely ___ her.", "o": ["of", "on", "at"], "r": 1, "ex": "<i>Rely on</i> = compter sur."}
+      ]
+    },
+    {
+      "titre": "Une préposition en anglais, aucune en français",
+      "blocs": [
+        {"t": "tableau", "tetes": ["Anglais", "Français"], "lignes": [
+          ["listen [[to]] sth", "écouter qqch"],
+          ["wait [[for]] sb", "attendre qqn"],
+          ["look [[for]] sth", "chercher qqch"],
+          ["look [[at]] sth", "regarder qqch"],
+          ["ask [[for]] sth", "demander qqch"],
+          ["pay [[for]] sth", "payer qqch (un achat)"]
+        ]},
+        {"t": "exemples", "l": [
+          {"en": "I'm waiting [[for]] the bus.", "fr": "J'attends le bus."},
+          {"en": "She asked [[for]] the bill.", "fr": "Elle a demandé l'addition."}
+        ]},
+        {"t": "attention", "h": "<i>Pay for</i> s'emploie pour ce qu'on achète : <i>I paid for the tickets</i>. Pour la personne ou la somme, pas de préposition : <i>I paid the driver</i>, <i>I paid ten pounds</i>."},
+        {"t": "verifie", "q": "Are you listening ___ me?", "o": ["rien : listening me", "at", "to"], "r": 2, "ex": "<i>Listen to</i> : la préposition est obligatoire devant le complément."}
+      ]
+    },
+    {
+      "titre": "Aucune préposition en anglais",
+      "blocs": [
+        {"t": "tableau", "tetes": ["Anglais", "Français"], "lignes": [
+          ["discuss sth", "discuter de qqch"],
+          ["enter a room", "entrer dans une pièce"],
+          ["answer sb / sth", "répondre à qqn / qqch"],
+          ["attend a meeting", "assister à une réunion"],
+          ["lack sth", "manquer de qqch"],
+          ["reach a place", "arriver à, atteindre"],
+          ["approach sb / sth", "s'approcher de"],
+          ["marry sb", "épouser qqn, se marier avec"],
+          ["remember sth", "se souvenir de qqch"],
+          ["phone / call sb", "téléphoner à qqn"]
+        ]},
+        {"t": "exemples", "l": [
+          {"en": "We discussed the problem.", "fr": "Nous avons discuté du problème."},
+          {"en": "He didn't answer my email.", "fr": "Il n'a pas répondu à mon mail."}
+        ]},
+        {"t": "verifie", "q": "Let's discuss ___ your plan.", "o": ["about", "of", "rien : discuss your plan"], "r": 2, "ex": "<i>Discuss</i> se construit sans préposition. <i>A discussion about</i> existe, mais pas <i>discuss about</i>."}
+      ]
+    },
+    {
+      "titre": "Le piège du francophone",
+      "blocs": [
+        {"t": "compare", "fr": "Ça dépend de toi.", "faux": "It depends of you.", "vrai": "It depends on you.", "pourquoi": "« De » ne se traduit pas mot à mot : <i>depend</i> veut <i>on</i>."},
+        {"t": "compare", "fr": "Peux-tu m'expliquer la règle ?", "faux": "Can you explain me the rule?", "vrai": "Can you explain the rule to me?", "pourquoi": "On explique quelque chose <b>à</b> quelqu'un : <i>explain sth to sb</i>. Jamais <i>explain me</i>."},
+        {"t": "compare", "fr": "Nous avons discuté du projet.", "faux": "We discussed about the project.", "vrai": "We discussed the project.", "pourquoi": "<i>Discuss</i> n'a pas de préposition."},
+        {"t": "astuce", "h": "Apprends chaque verbe dans une phrase courte, avec sa préposition (<i>It depends on…</i>, <i>I'm waiting for…</i>). Retiens aussi la petite liste des verbes sans préposition : <i>discuss, enter, answer, attend, lack, reach, marry, remember</i>."}
+      ]
+    }
+  ]
+}

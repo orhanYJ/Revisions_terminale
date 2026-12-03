@@ -1,0 +1,1305 @@
+{
+ "id": "bio4",
+ "mat": "bio",
+ "titre": "Les lipides",
+ "intro": "<p class=\"lead\">Les lipides ne forment pas une famille chimique unique : ce qui les réunit, c'est une propriété, leur insolubilité dans l'eau. Elle explique tout leur destin dans l'organisme : stockage sans eau, membranes, transport sanguin dans des particules spéciales, et maladies quand ce transport se dérègle.</p>",
+ "prerequis": [
+  {
+   "t": "Hydrophile, hydrophobe, amphiphile",
+   "x": "Les groupes polaires ou chargés (–OH, –COOH, –COO⁻) attirent l'eau : ils sont hydrophiles. Les longues chaînes carbonées la fuient : elles sont hydrophobes. Une molécule qui possède les deux parties est amphiphile.",
+   "site": "pc"
+  },
+  {
+   "t": "Ester et saponification",
+   "x": "Un acide carboxylique et un alcool forment un ester en libérant une molécule d'eau. L'hydrolyse coupe l'ester ; en milieu basique (soude), elle est totale : c'est la saponification, qui fabrique le savon.",
+   "site": "pc"
+  },
+  {
+   "t": "Double liaison et isomérie Z/E",
+   "x": "Autour d'une double liaison C=C, la rotation est bloquée : les deux substituants peuvent être du même côté (Z, ou cis) ou de part et d'autre (E, ou trans). Ce sont deux molécules différentes.",
+   "site": "pc"
+  },
+  {
+   "t": "La membrane plasmique",
+   "x": "La membrane est une bicouche de phospholipides : têtes hydrophiles tournées vers l'eau des deux côtés, queues hydrophobes au centre. Des protéines et du cholestérol y sont insérés.",
+   "site": "svt"
+  },
+  {
+   "t": "Digestion des graisses",
+   "x": "Dans l'intestin grêle, les enzymes digestives hydrolysent les aliments en petites molécules absorbables ; la bile, produite par le foie, disperse les graisses en fines gouttelettes pour faciliter leur digestion.",
+   "site": "svt"
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "Classement des lipides et nomenclature des acides gras",
+   "html": "<p class=\"accroche\">Les lipides n'ont pas de structure commune : ce qui les réunit, c'est qu'ils fuient l'eau. Leur brique la plus fréquente, l'acide gras, a sa propre façon de se nommer.</p>\n<div class=\"cles\"><span>insolubles dans l'eau</span><span>saponifiable</span><span>isoprène</span><span>acide gras</span><span>amphiphile</span><span>Cn:m</span><span>Δ</span><span>ω</span></div>\n<div class=\"def\"><b>Définition</b>Les <strong>lipides</strong> sont des molécules biologiques <strong>insolubles (ou très peu solubles) dans l'eau</strong> et solubles dans les solvants organiques (éther, chloroforme).</div>\n<ul class=\"pts\"><li><b>Composition</b> : surtout du carbone et de l'hydrogène, avec <strong>peu d'oxygène</strong>.</li></ul>\n<h3>Deux groupes</h3>\n<div class=\"duo\"><div><h4>À acides gras</h4><ul><li>liés par une liaison <strong>ester</strong> (ou <strong>amide</strong> dans les sphingolipides)</li><li>triglycérides, glycérophospholipides, sphingolipides, esters de cholestérol</li><li><strong>saponifiables</strong> : esters coupés par une base forte à chaud</li></ul></div><div><h4>Sans acide gras</h4><ul><li>construits à partir de l'<strong>isoprène</strong>, petite unité à 5 carbones</li><li><strong>stérols</strong> (cholestérol), vitamines liposolubles <strong>A, D, E, K</strong></li><li><strong>insaponifiables</strong></li></ul></div></div>\n<h3>Les acides gras</h3>\n<div class=\"def\"><b>Définition</b>Un <strong>acide gras</strong> est un acide carboxylique à longue chaîne carbonée, en général <strong>non ramifiée</strong> et à <strong>nombre pair de carbones</strong>.</div>\n<ul class=\"pts\">\n<li><b>Longueur</b> : le plus souvent de <strong>14 à 24</strong> carbones, surtout <strong>16 et 18</strong>.</li>\n<li><b>Pourquoi pair ?</b> L'organisme les fabrique en ajoutant les carbones <strong>deux par deux</strong>.</li>\n<li><b>Amphiphile</b> :\n<ul><li>la fonction acide –COOH est polaire ; au pH du sang (≈ <strong>7,4</strong>), elle est ionisée en <strong>carboxylate</strong> –COO<sup>−</sup> ;</li><li>la longue chaîne est <strong>hydrophobe</strong>.</li></ul></li>\n</ul>\n<h3>La nomenclature</h3>\n<ul class=\"pts\">\n<li><b>Numérotation</b> : à partir du carbone de la <strong>fonction acide</strong>, qui porte le numéro <strong>1</strong>.</li>\n<li><b>Carbone ω</b> (oméga) : le <strong>dernier</strong>, celui du méthyle –CH<sub>3</sub> au bout de la chaîne.</li>\n<li><b>Cn:m</b> : <em>n</em> carbones, <em>m</em> doubles liaisons ; stéarique = <strong>C18:0</strong>, oléique = <strong>C18:1</strong>.</li>\n<li><b>Δ</b> (delta) : position des doubles liaisons <strong>depuis la fonction acide</strong> ; Δ9 = double liaison entre C9 et C10.</li>\n<li><b>ω</b> (ou n−) : position de la <strong>première double liaison depuis le méthyle</strong>, le carbone ω comptant pour 1.\n<ul><li>par soustraction : ω = <em>n</em> − (position Δ de la <strong>dernière</strong> double liaison) ;</li><li>oléique, C18:1 Δ9 : 18 − 9 = 9 → <strong>ω9</strong>.</li></ul></li>\n</ul>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 276\" role=\"img\" aria-label=\"Acide linoléique en formule topologique : carbones numérotés depuis la fonction acide (delta) et depuis le méthyle (oméga)\"><g font-family=\"inherit\" font-size=\"11\" fill=\"currentColor\"><path d=\"M34 92L48.7 100.5L63.4 92L78.2 100.5L92.9 92L107.6 100.5L122.3 92L137.1 100.5L151.8 92L166.5 100.5L166.5 117.5L181.2 126L181.2 143L166.5 151.5L166.5 168.5L151.8 177L151.8 194L137.1 202.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M151.8 92L166.5 100.5\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"2.4\"/><path d=\"M152.4 97L161.9 102.4\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\"/><path d=\"M181.2 126L181.2 143\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"2.4\"/><path d=\"M177.2 129.1L177.2 139.9\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\"/><path d=\"M34 92L25.3 97\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><path d=\"M35.5 89.4L26.8 94.4\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"15.1\" y=\"104\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">O</text><path d=\"M34 92L34 82\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"34\" y=\"76\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">O⁻</text><circle cx=\"34\" cy=\"92\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"151.8\" cy=\"92\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"166.5\" cy=\"100.5\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"181.2\" cy=\"126\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"181.2\" cy=\"143\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"137.1\" cy=\"202.5\" r=\"2.6\" fill=\"currentColor\"/><text x=\"34\" y=\"112\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\" font-size=\"10\">1</text><text x=\"151.8\" y=\"83\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\" font-size=\"10\">9</text><text x=\"177.5\" y=\"104.5\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\" font-size=\"10\">10</text><text x=\"169.2\" y=\"130\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\" font-size=\"10\">12</text><text x=\"192.2\" y=\"147\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\" font-size=\"10\">13</text><text x=\"135.1\" y=\"220.5\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\" font-size=\"10\">18</text><text x=\"192.2\" y=\"159\" fill=\"var(--m2)\" font-weight=\"700\" font-size=\"10\">ω6</text><text x=\"149.1\" y=\"208.5\" fill=\"var(--m2)\" font-weight=\"700\" font-size=\"10\">ω1</text><text x=\"8\" y=\"16\" font-weight=\"700\">Acide linoléique : C18:2 Δ9,12 — série ω6</text><text x=\"8\" y=\"31\" fill=\"var(--accent)\" font-size=\"10\">bleu-vert : numéros depuis le C1 (fonction acide)</text><text x=\"8\" y=\"44\" fill=\"var(--m2)\" font-size=\"10\">ocre : depuis le méthyle, le carbone ω compte pour 1</text><text x=\"8\" y=\"236.5\" fill=\"var(--accent)\">COO⁻ : ionisé à pH 7,4, hydrophile</text><text x=\"8\" y=\"251.5\">longue chaîne carbonée : hydrophobe</text><text x=\"8\" y=\"266.5\" fill=\"var(--m2)\" font-weight=\"700\">ω = 18 − 12 = 6 (dernière double liaison en Δ12)</text></g></svg><figcaption>Chaque sommet du zigzag est un carbone. Doubles liaisons cis (rouge) entre C9 et C10, et entre C12 et C13 : la chaîne se coude à chacune.</figcaption></figure>\n<h3>Les acides gras à connaître</h3>\n<ul class=\"pts\">\n<li><b>Palmitique, C16:0</b> (saturé) : graisses animales, huile de palme ; le <strong>saturé le plus abondant du corps</strong>.</li>\n<li><b>Stéarique, C18:0</b> (saturé) : graisses animales.</li>\n<li><b>Oléique, C18:1 Δ9</b> (<strong>ω9</strong>) : huile d'olive.</li>\n<li><b>Linoléique, C18:2 Δ9,12</b> (<strong>ω6</strong>) : huiles de tournesol, de maïs.</li>\n<li><b>α-linolénique, C18:3 Δ9,12,15</b> (<strong>ω3</strong>) : huiles de colza, de noix, de lin.</li>\n<li><b>Arachidonique, C20:4 Δ5,8,11,14</b> (<strong>ω6</strong>) : membranes ; précurseur des prostaglandines.</li>\n<li><b>EPA (C20:5) et DHA (C22:6)</b> (<strong>ω3</strong>) : poissons gras ; DHA abondant dans le <strong>cerveau</strong> et la <strong>rétine</strong>.</li>\n</ul>\n<ul class=\"pts\"><li><b>Rythme des doubles liaisons</b> : dans les polyinsaturés naturels, elles sont séparées par un CH<sub>2</sub> ; elles se suivent de <strong>3 en 3</strong> carbones (Δ9, 12, 15). Une seule position suffit à retrouver les autres.</li></ul>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 178\" role=\"img\" aria-label=\"Comparaison de l'acide linoléique, série oméga 6, et de l'acide alpha-linolénique, série oméga 3\"><g font-family=\"inherit\" font-size=\"11\" fill=\"currentColor\"><path d=\"M30 50L40.4 56L50.8 50L61.2 56L71.6 50L82 56L92.4 50L102.7 56L113.1 50L123.5 56L123.5 68L133.9 74L133.9 86L123.5 92L123.5 104L113.1 110L113.1 122L102.7 128\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M113.1 50L123.5 56\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"2.4\"/><path d=\"M113 54.5L119.7 58.4\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\"/><path d=\"M133.9 74L133.9 86\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"2.4\"/><path d=\"M129.9 76.2L129.9 83.8\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\"/><path d=\"M30 50L21.3 55\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><path d=\"M31.5 47.4L22.8 52.4\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"11.1\" y=\"62\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">O</text><path d=\"M30 50L30 40\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"30\" y=\"34\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">OH</text><circle cx=\"102.7\" cy=\"128\" r=\"3.2\" fill=\"var(--m2)\"/><circle cx=\"133.9\" cy=\"86\" r=\"3.2\" fill=\"var(--m2)\"/><text x=\"16\" y=\"16\" fill=\"var(--m2)\" font-weight=\"700\">Linoléique, C18:2 : ω6</text><text x=\"94.7\" y=\"132\" text-anchor=\"end\" fill=\"var(--doux)\" font-weight=\"700\" font-size=\"10\">ω1</text><text x=\"125.9\" y=\"90\" text-anchor=\"end\" fill=\"var(--m2)\" font-weight=\"700\" font-size=\"10\">ω6</text><path d=\"M200 50L210.4 56L220.8 50L231.2 56L241.6 50L252 56L262.4 50L272.7 56L283.1 50L293.5 56L293.5 68L303.9 74L303.9 86L293.5 92L293.5 104L283.1 110L272.7 104L262.4 110\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M283.1 50L293.5 56\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"2.4\"/><path d=\"M283 54.5L289.7 58.4\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\"/><path d=\"M303.9 74L303.9 86\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"2.4\"/><path d=\"M299.9 76.2L299.9 83.8\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\"/><path d=\"M293.5 104L283.1 110\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"2.4\"/><path d=\"M289.7 101.6L283 105.5\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\"/><path d=\"M200 50L191.3 55\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><path d=\"M201.5 47.4L192.8 52.4\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"181.1\" y=\"62\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">O</text><path d=\"M200 50L200 40\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"200\" y=\"34\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">OH</text><circle cx=\"262.4\" cy=\"110\" r=\"3.2\" fill=\"var(--m5)\"/><circle cx=\"283.1\" cy=\"110\" r=\"3.2\" fill=\"var(--m5)\"/><text x=\"186\" y=\"16\" fill=\"var(--m5)\" font-weight=\"700\">α-Linolénique, C18:3 : ω3</text><text x=\"254.4\" y=\"114\" text-anchor=\"end\" fill=\"var(--doux)\" font-weight=\"700\" font-size=\"10\">ω1</text><text x=\"283.1\" y=\"127\" text-anchor=\"middle\" fill=\"var(--m5)\" font-weight=\"700\" font-size=\"10\">ω3</text></g></svg><figcaption>Même longueur, une double liaison d'écart, séries différentes : on compte depuis le méthyle (ω1) jusqu'à la première double liaison.</figcaption></figure>\n<div class=\"piege\"><b>Piège de concours</b>Δ se compte depuis la fonction acide, ω depuis le méthyle : le linoléique est Δ9,12 <em>et</em> ω6 (18 − 12 = 6), sans contradiction.</div>\n<div class=\"piege\"><b>Piège de concours</b>L'α-linolénique (C18:3, ω3) et le linoléique (C18:2, ω6) ne diffèrent que d'<strong>une</strong> double liaison, mais n'appartiennent pas à la même série.</div>",
+   "retenir": [
+    "Les lipides sont définis par une propriété : insolubles dans l'eau, solubles dans les solvants organiques.",
+    "Lipides à acides gras (ester, ou amide dans les sphingolipides) : saponifiables ; lipides dérivés de l'isoprène (stérols, vitamines A, D, E, K) : insaponifiables.",
+    "Acide gras : acide carboxylique à longue chaîne non ramifiée, à nombre pair de carbones (surtout 16 et 18) ; amphiphile, ionisé en carboxylate à pH 7,4.",
+    "Cn:m = nombre de carbones : nombre de doubles liaisons ; Δ se compte depuis la fonction acide (C1), ω depuis le méthyle ; ω = n − position Δ de la dernière double liaison.",
+    "Palmitique C16:0, stéarique C18:0, oléique C18:1 ω9, linoléique C18:2 ω6, α-linolénique C18:3 ω3, arachidonique C20:4 ω6, EPA et DHA ω3."
+   ],
+   "cartes": [
+    {
+     "q": "Qu'est-ce qui définit les lipides ?",
+     "r": "Une propriété, pas une structure : ils sont insolubles (ou très peu solubles) dans l'eau et solubles dans les solvants organiques."
+    },
+    {
+     "q": "Quels lipides sont saponifiables ?",
+     "r": "Les lipides à acides gras liés par une liaison ester : triglycérides, glycérophospholipides, sphingolipides, esters de cholestérol."
+    },
+    {
+     "q": "Quels lipides sont insaponifiables ?",
+     "r": "Ceux construits à partir de l'isoprène, sans acide gras : stérols (cholestérol) et vitamines liposolubles A, D, E et K."
+    },
+    {
+     "q": "Pourquoi les acides gras ont-ils presque toujours un nombre pair de carbones ?",
+     "r": "L'organisme les fabrique en ajoutant les carbones deux par deux."
+    },
+    {
+     "q": "Que signifie la notation C18:1 ?",
+     "r": "18 carbones et 1 double liaison."
+    },
+    {
+     "q": "Que signifie Δ9 pour un acide gras ?",
+     "r": "Une double liaison entre le carbone 9 et le carbone 10, en comptant depuis la fonction acide (C1)."
+    },
+    {
+     "q": "Qu'est-ce que le carbone ω d'un acide gras ?",
+     "r": "Le dernier carbone de la chaîne, celui du groupe méthyle (–CH₃)."
+    },
+    {
+     "q": "Comment calcule-t-on la série ω d'un acide gras ?",
+     "r": "ω = nombre de carbones − position Δ de la dernière double liaison (oléique : 18 − 9 = ω9)."
+    },
+    {
+     "q": "Quelle est la formule de l'acide linoléique, et sa série ?",
+     "r": "C18:2 Δ9,12 ; série ω6 (18 − 12 = 6)."
+    },
+    {
+     "q": "Quelle est la formule de l'acide α-linolénique, et sa série ?",
+     "r": "C18:3 Δ9,12,15 ; série ω3."
+    },
+    {
+     "q": "Quel est l'acide gras saturé le plus abondant du corps ?",
+     "r": "L'acide palmitique (C16:0)."
+    },
+    {
+     "q": "Comment se suivent les doubles liaisons d'un acide gras polyinsaturé naturel ?",
+     "r": "Elles sont séparées par un CH₂ : de 3 en 3 carbones (Δ9, 12, 15)."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Qu'est-ce qui caractérise les lipides ?",
+     "p": [
+      [
+       "Leur solubilité dans les solvants organiques comme l'éther ou le chloroforme.",
+       1,
+       ""
+      ],
+      [
+       "La présence obligatoire d'un acide gras.",
+       0,
+       "Le cholestérol est un lipide sans acide gras."
+      ],
+      [
+       "Une structure chimique commune à tous.",
+       0,
+       "Ils sont réunis par une propriété, pas par une structure."
+      ],
+      [
+       "Leur grande solubilité dans l'eau du plasma.",
+       0,
+       "C'est l'inverse : insolubles dans l'eau, ils voyagent dans le sang dans des lipoprotéines."
+      ],
+      [
+       "Un atome d'azote dans chaque molécule.",
+       0,
+       "Ce n'est pas un critère : ils sont surtout faits de carbone et d'hydrogène, avec peu d'oxygène."
+      ]
+     ]
+    },
+    {
+     "q": "Un acide gras s'écrit C18:1 ω9. Quelles propositions sont exactes ?",
+     "p": [
+      [
+       "Sa double liaison est entre les carbones 9 et 10, en comptant depuis la fonction acide.",
+       1,
+       "18 − 9 = 9 : c'est un Δ9."
+      ],
+      [
+       "Sa double liaison est entre les carbones 7 et 8, en comptant depuis la fonction acide.",
+       0,
+       "Δ = 18 − 9 = 9 : liaison C9=C10."
+      ],
+      [
+       "Sa chaîne compte 18 carbones.",
+       1,
+       ""
+      ],
+      [
+       "Si sa double liaison est cis, sa chaîne est coudée.",
+       1,
+       ""
+      ],
+      [
+       "C'est l'acide oléique, abondant dans l'huile d'olive.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "À propos de la notation des acides gras :",
+     "p": [
+      [
+       "Les carbones sont numérotés à partir du carbone de la fonction acide.",
+       1,
+       ""
+      ],
+      [
+       "L'acide α-linolénique (C18:3 Δ9,12,15) appartient à la série ω3.",
+       1,
+       "18 − 15 = 3."
+      ],
+      [
+       "L'acide arachidonique est un C20:4 de la série ω3.",
+       0,
+       "Il est de la série ω6 (20 − 14 = 6)."
+      ],
+      [
+       "Un acide gras polyinsaturé naturel qui porte des doubles liaisons en Δ9 et Δ12 porte sa troisième, s'il en a une, en Δ15.",
+       1,
+       "Les doubles liaisons se suivent de 3 en 3 carbones."
+      ],
+      [
+       "Le cholestérol est un lipide saponifiable.",
+       0,
+       "Il n'a pas d'acide gras : construit à partir de l'isoprène, il est insaponifiable."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Saturés, insaturés, trans et acides gras essentiels",
+   "html": "<p class=\"accroche\">Une double liaison cis coude la chaîne ; ce simple coude décide si une graisse est solide ou liquide. Et deux acides gras, que nous ne savons pas fabriquer, doivent venir de l'assiette.</p>\n<div class=\"cles\"><span>saturé</span><span>mono- / polyinsaturé</span><span>cis / trans</span><span>point de fusion</span><span>hydrogénation partielle</span><span>essentiels</span><span>ω6 / ω3</span><span>cyclo-oxygénase</span></div>\n<h3>Saturés et insaturés</h3>\n<div class=\"duo\"><div><h4>Saturé</h4><ul><li><strong>aucune</strong> double liaison</li><li>chaîne <strong>droite</strong> : les chaînes s'empilent serré</li><li>graisses <strong>solides</strong> à température ambiante (beurre, saindoux)</li><li>stéarique : fond vers <strong>70 °C</strong></li></ul></div><div><h4>Insaturé</h4><ul><li>une double liaison (<strong>mono-insaturé</strong>) ou plusieurs (<strong>polyinsaturé</strong>)</li><li>naturelles presque toutes <strong>cis</strong> : la chaîne est coudée et s'empile mal</li><li>huiles <strong>liquides</strong></li><li>oléique : fond vers <strong>13 °C</strong></li></ul></div></div>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 246\" role=\"img\" aria-label=\"Empilement des chaînes : serrées pour les acides gras saturés (graisses solides), écartées par les coudes cis (huiles liquides)\"><g font-family=\"inherit\" font-size=\"11\" fill=\"currentColor\"><text x=\"85\" y=\"16\" text-anchor=\"middle\" font-weight=\"700\">Saturés</text><text x=\"255\" y=\"16\" text-anchor=\"middle\" font-weight=\"700\">Insaturés cis</text><path d=\"M30 30L35 38.7L30 47.3L35 56L30 64.6L35 73.3L30 82L35 90.6L30 99.3L35 107.9L30 116.6L35 125.3\" fill=\"none\" stroke=\"var(--m2)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"var(--accent)\"/><path d=\"M49 30L54 38.7L49 47.3L54 56L49 64.6L54 73.3L49 82L54 90.6L49 99.3L54 107.9L49 116.6L54 125.3\" fill=\"none\" stroke=\"var(--m2)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"49\" cy=\"30\" r=\"4\" fill=\"var(--accent)\"/><path d=\"M68 30L73 38.7L68 47.3L73 56L68 64.6L73 73.3L68 82L73 90.6L68 99.3L73 107.9L68 116.6L73 125.3\" fill=\"none\" stroke=\"var(--m2)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"68\" cy=\"30\" r=\"4\" fill=\"var(--accent)\"/><path d=\"M87 30L92 38.7L87 47.3L92 56L87 64.6L92 73.3L87 82L92 90.6L87 99.3L92 107.9L87 116.6L92 125.3\" fill=\"none\" stroke=\"var(--m2)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"87\" cy=\"30\" r=\"4\" fill=\"var(--accent)\"/><path d=\"M106 30L111 38.7L106 47.3L111 56L106 64.6L111 73.3L106 82L111 90.6L106 99.3L111 107.9L106 116.6L111 125.3\" fill=\"none\" stroke=\"var(--m2)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"106\" cy=\"30\" r=\"4\" fill=\"var(--accent)\"/><path d=\"M125 30L130 38.7L125 47.3L130 56L125 64.6L130 73.3L125 82L130 90.6L125 99.3L130 107.9L125 116.6L130 125.3\" fill=\"none\" stroke=\"var(--m2)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"125\" cy=\"30\" r=\"4\" fill=\"var(--accent)\"/><path d=\"M236 30L231 38.7L236 47.3L231 56L236 64.6L231 73.3L221 73.3L216 82L206 82L201 90.6L191 90.6L186 99.3\" fill=\"none\" stroke=\"var(--m5)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M236 64.6L231 73.3\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"2.2\"/><path d=\"M231.6 64.2L228.4 69.7\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.6\"/><circle cx=\"236\" cy=\"30\" r=\"4\" fill=\"var(--accent)\"/><path d=\"M268 30L263 38.7L268 47.3L263 56L268 64.6L263 73.3L253 73.3L248 82L238 82L233 90.6L223 90.6L218 99.3\" fill=\"none\" stroke=\"var(--m5)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M268 64.6L263 73.3\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"2.2\"/><path d=\"M263.6 64.2L260.4 69.7\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.6\"/><circle cx=\"268\" cy=\"30\" r=\"4\" fill=\"var(--accent)\"/><path d=\"M300 30L295 38.7L300 47.3L295 56L300 64.6L295 73.3L285 73.3L280 82L270 82L265 90.6L255 90.6L250 99.3\" fill=\"none\" stroke=\"var(--m5)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M300 64.6L295 73.3\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"2.2\"/><path d=\"M295.6 64.2L292.4 69.7\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.6\"/><circle cx=\"300\" cy=\"30\" r=\"4\" fill=\"var(--accent)\"/><path d=\"M332 30L327 38.7L332 47.3L327 56L332 64.6L327 73.3L317 73.3L312 82L302 82L297 90.6L287 90.6L282 99.3\" fill=\"none\" stroke=\"var(--m5)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M332 64.6L327 73.3\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"2.2\"/><path d=\"M327.6 64.2L324.4 69.7\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.6\"/><circle cx=\"332\" cy=\"30\" r=\"4\" fill=\"var(--accent)\"/><text x=\"85\" y=\"160\" text-anchor=\"middle\" fill=\"var(--doux)\">chaînes serrées</text><text x=\"255\" y=\"160\" text-anchor=\"middle\" fill=\"var(--doux)\">les coudes écartent les chaînes</text><rect x=\"14\" y=\"172\" width=\"142\" height=\"46\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"var(--m2)\" stroke-width=\"1.3\"/><text x=\"85\" y=\"186\" text-anchor=\"middle\" font-weight=\"700\">solides à 20 °C</text><text x=\"85\" y=\"199\" text-anchor=\"middle\">beurre, saindoux</text><text x=\"85\" y=\"212\" text-anchor=\"middle\">stéarique : fond vers 70 °C</text><rect x=\"184\" y=\"172\" width=\"142\" height=\"46\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"var(--m5)\" stroke-width=\"1.3\"/><text x=\"255\" y=\"186\" text-anchor=\"middle\" font-weight=\"700\">liquides à 20 °C</text><text x=\"255\" y=\"199\" text-anchor=\"middle\">huiles</text><text x=\"255\" y=\"212\" text-anchor=\"middle\">oléique : fond vers 13 °C</text><text x=\"170\" y=\"238\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"10\">point de fusion ↑ avec la longueur, ↓ avec les doubles liaisons</text></g></svg><figcaption>Moins les chaînes s'empilent, moins il faut d'énergie pour les séparer : le point de fusion baisse.</figcaption></figure>\n<ul class=\"pts\">\n<li><b>Point de fusion</b> : <strong>monte</strong> avec la longueur de la chaîne, <strong>baisse</strong> avec le nombre de doubles liaisons.</li>\n<li><b>Lien</b> : c'est la fluidité des membranes, vue en biologie cellulaire (chapitre « La membrane plasmique »).</li>\n</ul>\n<h3>Cis, trans et acides gras trans</h3>\n<ul class=\"pts\">\n<li><b>Cis</b> : les deux atomes d'hydrogène de la double liaison sont du <strong>même côté</strong> ; la chaîne fait un <strong>coude</strong>.</li>\n<li><b>Trans</b> : ils sont <strong>de part et d'autre</strong> ; la chaîne reste presque droite et se comporte comme celle d'un <strong>saturé</strong>.</li>\n</ul>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 404\" role=\"img\" aria-label=\"Trois acides gras à 18 carbones : saturé droit, insaturé cis coudé, insaturé trans presque droit ; zoom sur les doubles liaisons cis et trans\"><g font-family=\"inherit\" font-size=\"11\" fill=\"currentColor\"><path d=\"M26 56L37.6 62.7L49.2 56L60.8 62.7L72.4 56L84 62.7L95.6 56L107.2 62.7L118.8 56L130.4 62.7L142 56L153.7 62.7L165.3 56L176.9 62.7L188.5 56L200.1 62.7L211.7 56L223.3 62.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M26 56L17.3 61\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><path d=\"M27.5 53.4L18.8 58.4\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"7.1\" y=\"68\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">O</text><path d=\"M26 56L26 46\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"26\" y=\"40\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">OH</text><text x=\"8\" y=\"26\" font-weight=\"700\">Acide stéarique, C18:0 : saturé, droit</text><path d=\"M26 130L37.6 136.7L49.2 130L60.8 136.7L72.4 130L84 136.7L95.6 130L107.2 136.7L118.8 130L130.4 136.7L130.4 150.1L142 156.8L142 170.2L153.7 176.9L153.7 190.3L165.3 197L165.3 210.4L176.9 217.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M118.8 130L130.4 136.7\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"2.4\"/><path d=\"M118.9 134.7L126.4 139\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\"/><path d=\"M26 130L17.3 135\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><path d=\"M27.5 127.4L18.8 132.4\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"7.1\" y=\"142\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">O</text><path d=\"M26 130L26 120\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"26\" y=\"114\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">OH</text><text x=\"8\" y=\"100\" font-weight=\"700\">Acide oléique, C18:1 Δ9 cis : coudé</text><path d=\"M26 270L37.6 276.7L49.2 270L60.8 276.7L72.4 270L84 276.7L95.6 270L107.2 276.7L118.8 270L130.4 276.7L142 270L153.7 276.7L165.3 270L176.9 276.7L188.5 270L200.1 276.7L211.7 270L223.3 276.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M118.8 270L130.4 276.7\" fill=\"none\" stroke=\"var(--m2)\" stroke-width=\"2.4\"/><path d=\"M118.9 274.7L126.4 279\" fill=\"none\" stroke=\"var(--m2)\" stroke-width=\"1.8\"/><path d=\"M26 270L17.3 275\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><path d=\"M27.5 267.4L18.8 272.4\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"7.1\" y=\"282\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">O</text><path d=\"M26 270L26 260\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"26\" y=\"254\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">OH</text><text x=\"8\" y=\"240\" font-weight=\"700\">C18:1 Δ9 trans : presque droit</text><path d=\"M8 298L332 298\" fill=\"none\" stroke=\"var(--trait)\" stroke-width=\"1\"/><path d=\"M76 348L104 348\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"2\"/><path d=\"M79 344L101 344\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.6\"/><path d=\"M76 348L56 366\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M76 348L56 330\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"47\" y=\"370\" text-anchor=\"middle\" font-weight=\"700\">C</text><text x=\"47\" y=\"334\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">H</text><path d=\"M104 348L124 366\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M104 348L124 330\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"133\" y=\"370\" text-anchor=\"middle\" font-weight=\"700\">C</text><text x=\"133\" y=\"334\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">H</text><text x=\"90\" y=\"312\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">cis</text><text x=\"90\" y=\"396\" text-anchor=\"middle\" fill=\"var(--doux)\">H du même côté</text><path d=\"M236 348L264 348\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"2\"/><path d=\"M239 344L261 344\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.6\"/><path d=\"M236 348L216 366\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M236 348L216 330\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"207\" y=\"370\" text-anchor=\"middle\" font-weight=\"700\">C</text><text x=\"207\" y=\"334\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">H</text><path d=\"M264 348L284 330\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M264 348L284 366\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"293\" y=\"334\" text-anchor=\"middle\" font-weight=\"700\">C</text><text x=\"293\" y=\"370\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\">H</text><text x=\"250\" y=\"312\" text-anchor=\"middle\" fill=\"var(--m2)\" font-weight=\"700\">trans</text><text x=\"250\" y=\"396\" text-anchor=\"middle\" fill=\"var(--doux)\">H de part et d'autre</text></g></svg><figcaption>Le trans se comporte comme un saturé : chaîne droite, qui s'empile bien.</figcaption></figure>\n<h3>Exemple : les acides gras trans industriels</h3>\n<ol class=\"etapes\">\n<li><b>Origine</b> : l'<strong>hydrogénation partielle</strong> des huiles végétales, longtemps utilisée pour des margarines et pâtisseries industrielles solides et stables, crée des doubles liaisons trans.</li>\n<li><b>Effets</b> : ils <strong>augmentent le LDL</strong>-cholestérol et <strong>diminuent le HDL</strong>-cholestérol.</li>\n<li><b>Conséquence</b> : risque d'<strong>infarctus</strong> accru.</li>\n<li><b>Réponse</b> : l'OMS recommande leur suppression ; l'Union européenne les limite strictement dans les aliments depuis <strong>2021</strong>.</li>\n</ol>\n<ul class=\"pts\"><li><b>Trans naturels</b> : les graisses des <strong>ruminants</strong> (lait, viande) en contiennent de petites quantités.</li></ul>\n<h3>Les acides gras essentiels</h3>\n<ul class=\"pts\">\n<li><b>Limite de nos cellules</b> : elles savent créer une double liaison en <strong>Δ9</strong>, mais <strong>pas au-delà du carbone 9</strong> vers le méthyle.</li>\n<li><b>Donc</b> deux acides gras doivent être apportés par l'alimentation, les <strong>essentiels</strong> :\n<ul><li><strong>acide linoléique</strong> (C18:2, <strong>ω6</strong>), tête de la série ω6 → nous en fabriquons l'<strong>acide arachidonique</strong> ;</li><li><strong>acide α-linolénique</strong> (C18:3, <strong>ω3</strong>), tête de la série ω3 → nous en fabriquons, en petite quantité, l'<strong>EPA</strong> et le <strong>DHA</strong>.</li></ul></li>\n<li><b>Allonger, désaturer</b> : l'organisme allonge ces chaînes et ajoute des doubles liaisons du côté de la fonction acide, mais ne passe <strong>jamais d'une série à l'autre</strong> : un ω6 ne devient pas un ω3.</li>\n</ul>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 276\" role=\"img\" aria-label=\"Les deux séries d'acides gras essentiels, oméga 6 et oméga 3, et la voie de l'acide arachidonique bloquée par l'aspirine\"><defs><marker id=\"bio4-f\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs><g font-family=\"inherit\" font-size=\"11\" fill=\"currentColor\"><text x=\"85\" y=\"16\" text-anchor=\"middle\" fill=\"var(--m2)\" font-weight=\"700\">Série ω6</text><text x=\"255\" y=\"16\" text-anchor=\"middle\" fill=\"var(--m5)\" font-weight=\"700\">Série ω3</text><rect x=\"10\" y=\"26\" width=\"150\" height=\"36\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"var(--m2)\" stroke-width=\"1.3\"/><text x=\"85\" y=\"41.5\" text-anchor=\"middle\" font-weight=\"700\">acide linoléique</text><text x=\"85\" y=\"54.5\" text-anchor=\"middle\">C18:2 — essentiel</text><rect x=\"180\" y=\"26\" width=\"150\" height=\"36\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"var(--m5)\" stroke-width=\"1.3\"/><text x=\"255\" y=\"41.5\" text-anchor=\"middle\" font-weight=\"700\">acide α-linolénique</text><text x=\"255\" y=\"54.5\" text-anchor=\"middle\">C18:3 — essentiel</text><text x=\"170\" y=\"78\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">huiles : tournesol, maïs  |  colza, noix, lin</text><path d=\"M85 84L85 104\" stroke=\"var(--m2)\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><path d=\"M255 84L255 104\" stroke=\"var(--m5)\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><text x=\"91\" y=\"98\" fill=\"var(--doux)\" font-size=\"9\">allongement, désaturation</text><rect x=\"10\" y=\"106\" width=\"150\" height=\"36\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"var(--m2)\" stroke-width=\"1.3\"/><text x=\"85\" y=\"121.5\" text-anchor=\"middle\" font-weight=\"700\">acide arachidonique</text><text x=\"85\" y=\"134.5\" text-anchor=\"middle\">C20:4 (membranes)</text><rect x=\"180\" y=\"106\" width=\"150\" height=\"36\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"var(--m5)\" stroke-width=\"1.3\"/><text x=\"255\" y=\"121.5\" text-anchor=\"middle\" font-weight=\"700\">EPA, DHA</text><text x=\"255\" y=\"134.5\" text-anchor=\"middle\">(en petite quantité)</text><text x=\"170\" y=\"128\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\" font-size=\"16\">✕</text><text x=\"262\" y=\"156\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\" font-size=\"9\">jamais d'une série à l'autre</text><path d=\"M85 144L85 166\" stroke=\"var(--m2)\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><text x=\"91\" y=\"160\" fill=\"var(--doux)\" font-size=\"9\">libéré des phospholipides</text><rect x=\"10\" y=\"168\" width=\"150\" height=\"30\" rx=\"8\" fill=\"var(--m3)\" fill-opacity=\".14\" stroke=\"var(--m3)\" stroke-width=\"1.3\"/><text x=\"85\" y=\"187\" text-anchor=\"middle\" font-weight=\"700\">cyclo-oxygénase (COX)</text><path d=\"M60 200L40 222\" stroke=\"var(--m2)\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><path d=\"M110 200L130 222\" stroke=\"var(--m2)\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><rect x=\"4\" y=\"224\" width=\"92\" height=\"44\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"50\" y=\"237\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"10\">prostaglandines</text><text x=\"50\" y=\"250\" text-anchor=\"middle\" font-size=\"10\">inflammation,</text><text x=\"50\" y=\"263\" text-anchor=\"middle\" font-size=\"10\">douleur, fièvre</text><rect x=\"100\" y=\"224\" width=\"82\" height=\"44\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"141\" y=\"237\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"10\">thromboxane</text><text x=\"141\" y=\"250\" text-anchor=\"middle\" font-size=\"10\">agrégation</text><text x=\"141\" y=\"263\" text-anchor=\"middle\" font-size=\"10\">des plaquettes</text><rect x=\"196\" y=\"166\" width=\"138\" height=\"58\" rx=\"8\" fill=\"var(--m4)\" fill-opacity=\".12\" stroke=\"var(--m4)\" stroke-width=\"1.3\"/><text x=\"265\" y=\"179.5\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"10\">ASPIRINE, AINS</text><text x=\"265\" y=\"192.5\" text-anchor=\"middle\" font-size=\"10\">bloquent la COX :</text><text x=\"265\" y=\"205.5\" text-anchor=\"middle\" font-size=\"10\">moins de douleur, fièvre,</text><text x=\"265\" y=\"218.5\" text-anchor=\"middle\" font-size=\"10\">inflammation, caillots</text><path d=\"M196 190H166\" stroke=\"var(--m4)\" stroke-width=\"2.2\"/><path d=\"M166 182V198\" stroke=\"var(--m4)\" stroke-width=\"2.6\"/><text x=\"265\" y=\"246\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">DHA : cerveau, rétine</text><text x=\"265\" y=\"260\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">EPA, DHA : poissons gras</text></g></svg><figcaption>L'organisme allonge les chaînes et ajoute des doubles liaisons côté fonction acide, mais ne change jamais de série.</figcaption></figure>\n<h3>Exemple clinique : l'aspirine</h3>\n<ol class=\"etapes\">\n<li><b>Libération</b> : l'acide arachidonique (ω6) est libéré des <strong>phospholipides membranaires</strong>.</li>\n<li><b>Cyclo-oxygénase (COX)</b> : elle le transforme en <strong>prostaglandines</strong> (inflammation, douleur, fièvre) et en <strong>thromboxane</strong> (agrégation des plaquettes).</li>\n<li><b>Aspirine et AINS</b> (anti-inflammatoires non stéroïdiens) : ils <strong>bloquent la COX</strong> ; douleur, fièvre et inflammation diminuent.</li>\n<li><b>Faible dose d'aspirine</b> : elle prévient les caillots chez les patients à risque cardiovasculaire.</li>\n</ol>",
+   "retenir": [
+    "Saturé : aucune double liaison, chaîne droite, graisses solides (acide stéarique : fusion vers 70 °C) ; insaturé : doubles liaisons naturelles cis qui coudent la chaîne, huiles liquides (oléique : vers 13 °C).",
+    "Le point de fusion monte avec la longueur de la chaîne et baisse avec le nombre de doubles liaisons.",
+    "Trans : chaîne presque droite, comme un saturé ; les trans industriels (hydrogénation partielle) augmentent le LDL-cholestérol et baissent le HDL : limités dans l'UE depuis 2021.",
+    "Deux acides gras essentiels, linoléique (ω6) et α-linolénique (ω3), car nos cellules ne créent pas de double liaison au-delà du C9 ; l'organisme ne passe jamais d'une série à l'autre.",
+    "L'acide arachidonique (ω6) donne prostaglandines et thromboxane par la cyclo-oxygénase, que bloquent l'aspirine et les anti-inflammatoires non stéroïdiens."
+   ],
+   "cartes": [
+    {
+     "q": "Acide gras saturé et insaturé : quelle différence ?",
+     "r": "Le saturé n'a aucune double liaison ; l'insaturé en porte une (mono-insaturé) ou plusieurs (polyinsaturé)."
+    },
+    {
+     "q": "Pourquoi les graisses riches en acides gras saturés sont-elles solides à température ambiante ?",
+     "r": "Leurs chaînes droites s'empilent serré et fondent à température élevée."
+    },
+    {
+     "q": "Quelle est la configuration des doubles liaisons des acides gras naturels, et son effet ?",
+     "r": "Presque toujours cis : elles coudent la chaîne, qui s'empile mal (huiles liquides)."
+    },
+    {
+     "q": "Comment varie le point de fusion d'un acide gras ?",
+     "r": "Il monte avec la longueur de la chaîne et baisse avec le nombre de doubles liaisons."
+    },
+    {
+     "q": "Double liaison cis ou trans : quelle différence de forme ?",
+     "r": "Cis : les deux H du même côté, la chaîne fait un coude. Trans : de part et d'autre, la chaîne reste presque droite, comme un saturé."
+    },
+    {
+     "q": "D'où viennent les acides gras trans industriels ?",
+     "r": "De l'hydrogénation partielle des huiles végétales (margarines, pâtisseries industrielles)."
+    },
+    {
+     "q": "Quels sont les effets des acides gras trans sur le cholestérol sanguin ?",
+     "r": "Ils augmentent le LDL-cholestérol et diminuent le HDL-cholestérol : le risque d'infarctus augmente."
+    },
+    {
+     "q": "Quels sont les deux acides gras essentiels ?",
+     "r": "L'acide linoléique (C18:2, ω6) et l'acide α-linolénique (C18:3, ω3)."
+    },
+    {
+     "q": "Pourquoi ces deux acides gras sont-ils essentiels ?",
+     "r": "Nos cellules savent créer une double liaison en Δ9, mais pas au-delà du carbone 9 vers le méthyle."
+    },
+    {
+     "q": "Quel acide gras l'organisme fabrique-t-il à partir de l'acide linoléique ?",
+     "r": "L'acide arachidonique (série ω6)."
+    },
+    {
+     "q": "L'organisme peut-il transformer un acide gras ω6 en ω3 ?",
+     "r": "Non, jamais : il allonge les chaînes et ajoute des doubles liaisons côté fonction acide, sans changer de série."
+    },
+    {
+     "q": "Comment l'aspirine agit-elle sur la voie de l'acide arachidonique ?",
+     "r": "Elle bloque la cyclo-oxygénase, qui transforme l'acide arachidonique en prostaglandines (douleur, fièvre, inflammation) et en thromboxane (agrégation plaquettaire)."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Un acide gras est noté C18:2. Quelles propositions sont exactes ?",
+     "p": [
+      [
+       "Sa chaîne compte 18 carbones.",
+       1,
+       ""
+      ],
+      [
+       "Elle porte 2 doubles liaisons.",
+       1,
+       ""
+      ],
+      [
+       "C'est un acide gras saturé.",
+       0,
+       "Avec 2 doubles liaisons, il est polyinsaturé."
+      ],
+      [
+       "Il fond à une température plus basse que l'acide stéarique (C18:0).",
+       1,
+       "Les doubles liaisons abaissent le point de fusion."
+      ],
+      [
+       "Il possède 2 fonctions acides.",
+       0,
+       "Le 2 indique le nombre de doubles liaisons."
+      ]
+     ]
+    },
+    {
+     "q": "Les acides gras essentiels : quelles propositions sont exactes ?",
+     "p": [
+      [
+       "Ils doivent être apportés par l'alimentation.",
+       1,
+       ""
+      ],
+      [
+       "Ce sont les têtes des séries ω6 et ω3.",
+       1,
+       ""
+      ],
+      [
+       "Ce sont l'acide palmitique et l'acide stéarique.",
+       0,
+       "Ce sont des acides gras saturés que l'organisme fabrique."
+      ],
+      [
+       "Ils sont essentiels parce que nos cellules ne savent pas créer de double liaison au-delà du carbone 9.",
+       1,
+       ""
+      ],
+      [
+       "On les trouve surtout dans le beurre.",
+       0,
+       "Surtout dans les huiles végétales (tournesol, colza, noix, lin) ; le beurre est riche en saturés."
+      ]
+     ]
+    },
+    {
+     "q": "Margarines et graisses : quelles propositions sont exactes ?",
+     "p": [
+      [
+       "Une graisse solide à température ambiante est en général riche en acides gras saturés.",
+       1,
+       ""
+      ],
+      [
+       "Dans une double liaison trans, les deux hydrogènes sont du même côté.",
+       0,
+       "Ils sont de part et d'autre ; du même côté, c'est la configuration cis."
+      ],
+      [
+       "Un acide gras trans a une chaîne presque droite, comme un saturé.",
+       1,
+       ""
+      ],
+      [
+       "Les acides gras trans font baisser le LDL-cholestérol.",
+       0,
+       "Ils l'augmentent et font baisser le HDL-cholestérol."
+      ],
+      [
+       "Les graisses des ruminants contiennent naturellement un peu d'acides gras trans.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "Aspirine et prostaglandines : quelles propositions sont exactes ?",
+     "p": [
+      [
+       "L'acide arachidonique est libéré des phospholipides membranaires.",
+       1,
+       ""
+      ],
+      [
+       "La cyclo-oxygénase transforme l'acide arachidonique en prostaglandines.",
+       1,
+       ""
+      ],
+      [
+       "L'aspirine stimule la cyclo-oxygénase.",
+       0,
+       "Elle la bloque."
+      ],
+      [
+       "À faible dose, l'aspirine réduit l'agrégation des plaquettes.",
+       1,
+       ""
+      ],
+      [
+       "Les prostaglandines dérivent d'un acide gras de la série ω6.",
+       1,
+       "Elles dérivent de l'acide arachidonique, de la série ω6."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Triglycérides et lipides des membranes",
+   "html": "<p class=\"accroche\">Trois acides gras sur un glycérol : la réserve d'énergie la plus dense. Une tête polaire à la place d'un acide gras : la brique des membranes.</p>\n<div class=\"cles\"><span>triglycéride</span><span>glycérol</span><span>liaison ester</span><span>adipocyte</span><span>lipolyse</span><span>saponification</span><span>glycérophospholipide</span><span>sphingolipide</span></div>\n<h3>Les triglycérides</h3>\n<div class=\"def\"><b>Définition</b>Un <strong>triglycéride</strong> (triacylglycérol) : une molécule de <strong>glycérol</strong> (alcool à 3 carbones, 3 fonctions –OH) dont chaque –OH est estérifié par un acide gras, soit <strong>3 liaisons ester</strong>.</div>\n<ul class=\"pts\">\n<li><b>Acides gras</b> : les trois sont souvent <strong>différents</strong>.</li>\n<li><b>Neutre</b> : plus aucune partie polaire libre ; <strong>totalement hydrophobe</strong>.</li>\n<li><b>Pas de membrane</b> : il ne peut pas en former ; il se regroupe en <strong>gouttelettes</strong>.</li>\n<li><b>Stockage</b> : forme de stockage des acides gras, dans les <strong>adipocytes</strong> du tissu adipeux, qui contiennent chacun une grosse gouttelette.</li>\n</ul>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 296\" role=\"img\" aria-label=\"Formation d'un triglycéride : les trois fonctions alcool du glycérol sont estérifiées par trois acides gras, avec départ de trois molécules d'eau\"><defs><marker id=\"bio4-f\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs><g font-family=\"inherit\" font-size=\"11\" fill=\"currentColor\"><text x=\"8\" y=\"16\" font-weight=\"700\">glycérol</text><text x=\"112\" y=\"16\" font-weight=\"700\">+ 3 acides gras (R–COOH)</text><text x=\"14\" y=\"40\">CH₂</text><text x=\"40\" y=\"40\">–</text><text x=\"48\" y=\"40\" fill=\"var(--m4)\" font-weight=\"700\">OH</text><text x=\"112\" y=\"40\" fill=\"var(--m4)\" font-weight=\"700\">HO</text><text x=\"132\" y=\"40\" font-weight=\"700\">–CO–</text><path d=\"M166 36L173.8 31.5L181.6 36L189.4 31.5L197.2 36L205 31.5L212.8 36L220.6 31.5L228.4 36L236.1 31.5L243.9 36L251.7 31.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"14\" y=\"70\">CH</text><text x=\"40\" y=\"70\">–</text><text x=\"48\" y=\"70\" fill=\"var(--m4)\" font-weight=\"700\">OH</text><text x=\"112\" y=\"70\" fill=\"var(--m4)\" font-weight=\"700\">HO</text><text x=\"132\" y=\"70\" font-weight=\"700\">–CO–</text><path d=\"M166 66L173.8 61.5L181.6 66L189.4 61.5L197.2 66L205 61.5L212.8 66L220.6 61.5L228.4 66L236.1 61.5L243.9 66L251.7 61.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"14\" y=\"100\">CH₂</text><text x=\"40\" y=\"100\">–</text><text x=\"48\" y=\"100\" fill=\"var(--m4)\" font-weight=\"700\">OH</text><text x=\"112\" y=\"100\" fill=\"var(--m4)\" font-weight=\"700\">HO</text><text x=\"132\" y=\"100\" font-weight=\"700\">–CO–</text><path d=\"M166 96L173.8 91.5L181.6 96L189.4 91.5L197.2 96L205 91.5L212.8 96L220.6 91.5L228.4 96L236.1 91.5L243.9 96L251.7 91.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M22 44L22 58\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M22 74L22 88\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"112\" y=\"124\" fill=\"var(--doux)\" font-size=\"10\">chaque acide gras peut être différent</text><path d=\"M170 132L170 156\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><text x=\"178\" y=\"149\" fill=\"var(--m4)\" font-weight=\"700\">3 estérifications : − 3 H₂O</text><text x=\"8\" y=\"180\" font-weight=\"700\">triglycéride (triacylglycérol)</text><text x=\"14\" y=\"206\">CH₂</text><text x=\"40\" y=\"206\">–</text><rect x=\"47\" y=\"193\" width=\"46\" height=\"18\" rx=\"5\" fill=\"var(--m2)\" fill-opacity=\".14\" stroke=\"var(--m2)\"/><text x=\"70\" y=\"206\" text-anchor=\"middle\" font-weight=\"700\">O–CO</text><text x=\"94\" y=\"206\">–</text><path d=\"M104 202L111.8 197.5L119.6 202L127.4 197.5L135.2 202L143 197.5L150.8 202L158.6 197.5L166.4 202L174.1 197.5L181.9 202L189.7 197.5L197.5 202L205.3 197.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"14\" y=\"236\">CH</text><text x=\"40\" y=\"236\">–</text><rect x=\"47\" y=\"223\" width=\"46\" height=\"18\" rx=\"5\" fill=\"var(--m2)\" fill-opacity=\".14\" stroke=\"var(--m2)\"/><text x=\"70\" y=\"236\" text-anchor=\"middle\" font-weight=\"700\">O–CO</text><text x=\"94\" y=\"236\">–</text><path d=\"M104 232L111.8 227.5L119.6 232L127.4 227.5L135.2 232L143 227.5L150.8 232L158.6 227.5L166.4 232L174.1 227.5L181.9 232L189.7 227.5L197.5 232L205.3 227.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"14\" y=\"266\">CH₂</text><text x=\"40\" y=\"266\">–</text><rect x=\"47\" y=\"253\" width=\"46\" height=\"18\" rx=\"5\" fill=\"var(--m2)\" fill-opacity=\".14\" stroke=\"var(--m2)\"/><text x=\"70\" y=\"266\" text-anchor=\"middle\" font-weight=\"700\">O–CO</text><text x=\"94\" y=\"266\">–</text><path d=\"M104 262L111.8 257.5L119.6 262L127.4 257.5L135.2 262L143 257.5L150.8 262L158.6 257.5L166.4 262L174.1 257.5L181.9 262L189.7 257.5L197.5 262L205.3 257.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M22 210L22 224\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M22 240L22 254\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"70\" y=\"288\" text-anchor=\"middle\" fill=\"var(--m2)\" font-weight=\"700\">liaisons ester (ocre)</text><text x=\"250\" y=\"288\" text-anchor=\"middle\" fill=\"var(--doux)\">plus aucune partie polaire libre</text></g></svg><figcaption>–CO– = le carbone de la fonction acide (C=O) ; le zigzag = le reste de la chaîne. Le triglycéride est neutre et totalement hydrophobe.</figcaption></figure>\n<h3>Une réserve sans eau</h3>\n<div class=\"chiffres\"><div><b>≈ 9 kcal</b><span>par gramme de triglycérides</span></div><div><b>≈ 4 kcal</b><span>par gramme de glucides (ou de protéines)</span></div><div><b>10 à 15 kg</b><span>de triglycérides chez un adulte de poids normal</span></div></div>\n<div class=\"duo\"><div><h4>Triglycérides</h4><ul><li>stockés <strong>sans eau</strong></li><li>de quoi tenir <strong>plusieurs semaines</strong> de jeûne</li></ul></div><div><h4>Glycogène</h4><ul><li>très hydraté : environ <strong>2 g d'eau</strong> par gramme</li><li>quelques centaines de grammes : à peine <strong>une journée</strong></li></ul></div></div>\n<h3>La lipolyse</h3>\n<ol class=\"etapes\">\n<li><b>Lipases</b> du tissu adipeux : elles hydrolysent les triglycérides en <strong>glycérol</strong> et <strong>acides gras libres</strong>.</li>\n<li><b>Transport</b> : les acides gras voyagent dans le sang liés à l'<strong>albumine</strong>.</li>\n<li><b>Oxydation</b> : dans les <strong>mitochondries</strong> des muscles et du foie (biologie cellulaire, chapitre « Les mitochondries »).</li>\n</ol>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 228\" role=\"img\" aria-label=\"Un adipocyte stocke une grosse gouttelette de triglycérides ; la lipolyse libère glycérol et acides gras, transportés par l'albumine et oxydés dans les mitochondries\"><defs><marker id=\"bio4-f\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs><g font-family=\"inherit\" font-size=\"11\" fill=\"currentColor\"><circle cx=\"80\" cy=\"96\" r=\"68\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"80\" cy=\"96\" r=\"60\" fill=\"var(--or)\" fill-opacity=\".38\" stroke=\"var(--or)\" stroke-width=\"1\"/><path d=\"M128 140C140 128 146 116 147 104C150 116 148 132 136 146Z\" fill=\"var(--m3)\" fill-opacity=\".55\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"80\" y=\"92\" text-anchor=\"middle\" font-weight=\"700\">une grosse</text><text x=\"80\" y=\"106\" text-anchor=\"middle\" font-weight=\"700\">gouttelette</text><text x=\"80\" y=\"120\" text-anchor=\"middle\" font-weight=\"700\">de triglycérides</text><path d=\"M140 142L150 192\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.8\" opacity=\".7\"/><text x=\"146\" y=\"204\" fill=\"var(--m3)\" font-size=\"10\">noyau aplati</text><text x=\"80\" y=\"182\" text-anchor=\"middle\" font-weight=\"700\">adipocyte</text><path d=\"M150 70L186 70\" stroke=\"var(--m2)\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><text x=\"168\" y=\"62\" text-anchor=\"middle\" fill=\"var(--m2)\" font-weight=\"700\" font-size=\"10\">lipases</text><text x=\"168\" y=\"86\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">lipolyse</text><rect x=\"188\" y=\"52\" width=\"146\" height=\"36\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"261\" y=\"67.5\" text-anchor=\"middle\">glycérol</text><text x=\"261\" y=\"80.5\" text-anchor=\"middle\">+ acides gras libres</text><path d=\"M261 90L261 106\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><rect x=\"188\" y=\"108\" width=\"146\" height=\"30\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"var(--accent)\" stroke-width=\"1.3\"/><text x=\"261\" y=\"127\" text-anchor=\"middle\">sang : liés à l'albumine</text><path d=\"M261 140L261 156\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><rect x=\"188\" y=\"158\" width=\"146\" height=\"36\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"var(--m5)\" stroke-width=\"1.3\"/><text x=\"261\" y=\"173.5\" text-anchor=\"middle\" font-size=\"9.5\">oxydés dans les mitochondries</text><text x=\"261\" y=\"186.5\" text-anchor=\"middle\" font-size=\"9.5\">des muscles et du foie</text><text x=\"334\" y=\"220\" text-anchor=\"end\" fill=\"var(--m4)\" font-size=\"10\">✕ hématies : pas de mitochondries</text><text x=\"8\" y=\"220\" fill=\"var(--m2)\" font-weight=\"700\">≈ 9 kcal/g, sans eau</text></g></svg><figcaption>Les acides gras libres ne voyagent pas dans des lipoprotéines : ils sont liés à l'albumine.</figcaption></figure>\n<ul class=\"pts\">\n<li><b>Hématies</b> : sans mitochondries, elles ne peuvent pas utiliser les acides gras.</li>\n<li><b>Digestion</b> : dans l'intestin, la <strong>lipase pancréatique</strong> digère les triglycérides, à condition que les <strong>sels biliaires</strong> les aient d'abord dispersés en fines gouttelettes (<strong>émulsion</strong>).</li>\n<li><b>Orlistat</b> (médicament contre l'obésité) : il bloque les lipases digestives ; les graisses non digérées passent dans les selles, qui deviennent grasses (<strong>stéatorrhée</strong>).</li>\n</ul>\n<h3>La saponification</h3>\n<ul class=\"pts\">\n<li><b>Réaction</b> : triglycérides chauffés avec une base forte (soude NaOH ou potasse KOH) → <strong>glycérol</strong> + sels d'acides gras, les <strong>savons</strong> ; elle est <strong>totale</strong>.</li>\n<li><b>Le savon</b> est amphiphile : il entoure les gouttelettes de graisse (têtes vers l'eau, queues vers la graisse) en <strong>micelles</strong> que l'eau emporte.</li>\n</ul>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 214\" role=\"img\" aria-label=\"Saponification : un triglycéride chauffé avec de la soude donne du glycérol et des savons ; le savon entoure la graisse en micelle\"><g font-family=\"inherit\" font-size=\"11\" fill=\"currentColor\"><text x=\"170\" y=\"16\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"10.5\">triglycéride + 3 NaOH (à chaud)  →  glycérol + 3 savons</text><text x=\"8\" y=\"44\" font-weight=\"700\">un savon : sel d'acide gras</text><circle cx=\"24\" cy=\"66\" r=\"7\" fill=\"var(--accent)\"/><text x=\"24\" y=\"70\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">−</text><path d=\"M31 69L38.8 64.5L46.6 69L54.4 64.5L62.2 69L70 64.5L77.8 69L85.6 64.5L93.4 69L101.1 64.5L108.9 69L116.7 64.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"14\" y=\"92\" fill=\"var(--accent)\" font-weight=\"700\" font-size=\"10\">R–COO⁻ Na⁺</text><text x=\"24\" y=\"108\" fill=\"var(--accent)\" font-size=\"10\">tête hydrophile</text><text x=\"100\" y=\"108\" font-size=\"10\">queue hydrophobe</text><text x=\"8\" y=\"136\" fill=\"var(--doux)\" font-size=\"10\">réaction totale ; le savon est amphiphile</text><circle cx=\"274\" cy=\"112\" r=\"62\" fill=\"var(--accent)\" fill-opacity=\".1\" stroke=\"none\"/><circle cx=\"274\" cy=\"112\" r=\"36\" fill=\"var(--or)\" fill-opacity=\".45\"/><path d=\"M328 112L312 112\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"328\" cy=\"112\" r=\"3.6\" fill=\"var(--accent)\"/><path d=\"M326.2 126L310.7 121.8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"326.2\" cy=\"126\" r=\"3.6\" fill=\"var(--accent)\"/><path d=\"M320.8 139L306.9 131\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"320.8\" cy=\"139\" r=\"3.6\" fill=\"var(--accent)\"/><path d=\"M312.2 150.2L300.9 138.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"312.2\" cy=\"150.2\" r=\"3.6\" fill=\"var(--accent)\"/><path d=\"M301 158.8L293 144.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"301\" cy=\"158.8\" r=\"3.6\" fill=\"var(--accent)\"/><path d=\"M288 164.2L283.8 148.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"288\" cy=\"164.2\" r=\"3.6\" fill=\"var(--accent)\"/><path d=\"M274 166L274 150\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"274\" cy=\"166\" r=\"3.6\" fill=\"var(--accent)\"/><path d=\"M260 164.2L264.2 148.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"260\" cy=\"164.2\" r=\"3.6\" fill=\"var(--accent)\"/><path d=\"M247 158.8L255 144.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"247\" cy=\"158.8\" r=\"3.6\" fill=\"var(--accent)\"/><path d=\"M235.8 150.2L247.1 138.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"235.8\" cy=\"150.2\" r=\"3.6\" fill=\"var(--accent)\"/><path d=\"M227.2 139L241.1 131\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"227.2\" cy=\"139\" r=\"3.6\" fill=\"var(--accent)\"/><path d=\"M221.8 126L237.3 121.8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"221.8\" cy=\"126\" r=\"3.6\" fill=\"var(--accent)\"/><path d=\"M220 112L236 112\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"220\" cy=\"112\" r=\"3.6\" fill=\"var(--accent)\"/><path d=\"M221.8 98L237.3 102.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"221.8\" cy=\"98\" r=\"3.6\" fill=\"var(--accent)\"/><path d=\"M227.2 85L241.1 93\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"227.2\" cy=\"85\" r=\"3.6\" fill=\"var(--accent)\"/><path d=\"M235.8 73.8L247.1 85.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"235.8\" cy=\"73.8\" r=\"3.6\" fill=\"var(--accent)\"/><path d=\"M247 65.2L255 79.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"247\" cy=\"65.2\" r=\"3.6\" fill=\"var(--accent)\"/><path d=\"M260 59.8L264.2 75.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"260\" cy=\"59.8\" r=\"3.6\" fill=\"var(--accent)\"/><path d=\"M274 58L274 74\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"274\" cy=\"58\" r=\"3.6\" fill=\"var(--accent)\"/><path d=\"M288 59.8L283.8 75.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"288\" cy=\"59.8\" r=\"3.6\" fill=\"var(--accent)\"/><path d=\"M301 65.2L293 79.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"301\" cy=\"65.2\" r=\"3.6\" fill=\"var(--accent)\"/><path d=\"M312.2 73.8L300.9 85.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"312.2\" cy=\"73.8\" r=\"3.6\" fill=\"var(--accent)\"/><path d=\"M320.8 85L306.9 93\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"320.8\" cy=\"85\" r=\"3.6\" fill=\"var(--accent)\"/><path d=\"M326.2 98L310.7 102.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"326.2\" cy=\"98\" r=\"3.6\" fill=\"var(--accent)\"/><text x=\"274\" y=\"110\" text-anchor=\"middle\" font-weight=\"700\">graisse</text><text x=\"274\" y=\"124\" text-anchor=\"middle\" font-size=\"10\">(gouttelette)</text><text x=\"274\" y=\"188\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">micelle : têtes vers l'eau,</text><text x=\"274\" y=\"201\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">queues vers la graisse</text><text x=\"8\" y=\"160\" font-weight=\"700\">L'eau emporte la micelle</text><text x=\"8\" y=\"174\" font-weight=\"700\">et la graisse qu'elle enferme.</text><text x=\"8\" y=\"196\" fill=\"var(--doux)\" font-size=\"10\">Même principe : les sels biliaires</text><text x=\"8\" y=\"209\" fill=\"var(--doux)\" font-size=\"10\">émulsionnent les graisses du repas.</text></g></svg><figcaption>Le cholestérol n'a pas d'acide gras : il ne donne pas de savon (insaponifiable). Ses esters, eux, sont saponifiables.</figcaption></figure>\n<div class=\"piege\"><b>Piège de concours</b>Le <strong>cholestérol</strong> n'a pas d'acide gras : il est <strong>insaponifiable</strong>. Ses <strong>esters</strong>, eux, sont saponifiables.</div>\n<div class=\"piege\"><b>Piège de concours</b>Les triglycérides n'entrent <strong>pas</strong> dans les membranes : ils sont trop hydrophobes.</div>\n<h3>Les lipides des membranes</h3>\n<ul class=\"pts\">\n<li><b>Rappel</b> (biologie cellulaire, chapitre « La membrane plasmique ») : ils sont <strong>amphiphiles</strong> et s'organisent en <strong>bicouche</strong>.</li>\n<li><b>Glycérophospholipides</b> : construits sur le <strong>glycérol</strong>.\n<ul><li>deux acides gras sur les carbones <strong>1 et 2</strong> ;</li><li>un <strong>phosphate</strong> sur le carbone <strong>3</strong>, lié à un petit groupement (choline, éthanolamine, sérine, inositol) ; ex. la <strong>phosphatidylcholine</strong> ;</li><li>l'acide gras du C2 est souvent insaturé (ex. l'acide arachidonique) ; la <strong>phospholipase A<sub>2</sub></strong> le libère quand la cellule en a besoin.</li></ul></li>\n<li><b>Sphingolipides</b> : construits sur la <strong>sphingosine</strong>, un alcool aminé à longue chaîne.\n<ul><li>sphingosine + acide gras (liaison <strong>amide</strong>) = <strong>céramide</strong> ;</li><li>céramide + phosphocholine = <strong>sphingomyéline</strong>, abondante dans la <strong>myéline</strong> ;</li><li>céramide + sucres = <strong>glycosphingolipides</strong> (cérébrosides, gangliosides), sur le <strong>feuillet externe</strong>.</li></ul></li>\n</ul>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 382\" role=\"img\" aria-label=\"Structure d'un glycérophospholipide et de la sphingomyéline : tête polaire, deux queues hydrophobes ; organisation en bicouche\"><g font-family=\"inherit\" font-size=\"11\" fill=\"currentColor\"><text x=\"85\" y=\"16\" text-anchor=\"middle\" font-weight=\"700\">Glycérophospholipide</text><text x=\"255\" y=\"16\" text-anchor=\"middle\" font-weight=\"700\">Sphingomyéline</text><text x=\"85\" y=\"30\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">ex. phosphatidylcholine</text><text x=\"255\" y=\"30\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">un sphingolipide</text><circle cx=\"85\" cy=\"50\" r=\"17\" fill=\"var(--accent)\" fill-opacity=\".25\" stroke=\"var(--accent)\"/><text x=\"85\" y=\"54\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"8.5\">choline</text><circle cx=\"85\" cy=\"80\" r=\"9\" fill=\"var(--m2)\" fill-opacity=\".9\"/><text x=\"85\" y=\"84\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\" font-size=\"10\">P</text><path d=\"M85 65L85 71\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M85 89L85 96\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"56\" y=\"96\" width=\"58\" height=\"22\" rx=\"5\" fill=\"var(--m5)\" fill-opacity=\".2\" stroke=\"var(--m5)\"/><text x=\"85\" y=\"111\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"10\">glycérol</text><text x=\"92\" y=\"94\" fill=\"var(--doux)\" font-size=\"9\">C3</text><text x=\"66\" y=\"130\" text-anchor=\"end\" fill=\"var(--doux)\" font-size=\"9\">C1</text><text x=\"106\" y=\"130\" fill=\"var(--doux)\" font-size=\"9\">C2</text><path d=\"M72 118L76.5 125.8L72 133.6L76.5 141.4L72 149.2L76.5 157L72 164.8L76.5 172.6L72 180.4L76.5 188.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M98 118L93.5 125.8L98 133.6L93.5 141.4L98 149.2L107 149.2L111.5 157L120.5 157L125 164.8L134 164.8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M93.5 141.4L98 149.2\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"2.2\"/><path d=\"M97.8 140.8L100.7 145.8\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.6\"/><text x=\"20\" y=\"214\" fill=\"var(--doux)\" font-size=\"10\">acides gras sur C1 et C2</text><text x=\"20\" y=\"227\" fill=\"var(--m4)\" font-size=\"10\">C2 souvent insaturé</text><text x=\"20\" y=\"240\" fill=\"var(--m4)\" font-size=\"10\">(ex. arachidonique)</text><circle cx=\"255\" cy=\"50\" r=\"17\" fill=\"var(--accent)\" fill-opacity=\".25\" stroke=\"var(--accent)\"/><text x=\"255\" y=\"54\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"8.5\">choline</text><circle cx=\"255\" cy=\"80\" r=\"9\" fill=\"var(--m2)\" fill-opacity=\".9\"/><text x=\"255\" y=\"84\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\" font-size=\"10\">P</text><path d=\"M255 65L255 71\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M255 89L255 96\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"214\" y=\"96\" width=\"82\" height=\"22\" rx=\"5\" fill=\"var(--m3)\" fill-opacity=\".2\" stroke=\"var(--m3)\"/><text x=\"255\" y=\"111\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"10\">sphingosine</text><path d=\"M240 118L244.5 125.8L240 133.6L244.5 141.4L240 149.2L244.5 157L240 164.8L244.5 172.6L240 180.4L244.5 188.1\" fill=\"none\" stroke=\"var(--m3)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><text x=\"220\" y=\"140\" text-anchor=\"end\" fill=\"var(--m3)\" font-size=\"9\">sa propre</text><text x=\"220\" y=\"151\" text-anchor=\"end\" fill=\"var(--m3)\" font-size=\"9\">longue chaîne</text><rect x=\"262\" y=\"120\" width=\"34\" height=\"14\" rx=\"4\" fill=\"var(--m4)\" fill-opacity=\".2\" stroke=\"var(--m4)\"/><text x=\"279\" y=\"131\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\" font-size=\"9\">amide</text><path d=\"M272 134L276.5 141.8L272 149.6L276.5 157.4L272 165.2L276.5 173L272 180.8L276.5 188.6L272 196.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><text x=\"190\" y=\"214\" fill=\"var(--doux)\" font-size=\"10\">sphingosine + acide gras</text><text x=\"190\" y=\"227\" fill=\"var(--doux)\" font-size=\"10\">(amide) = céramide</text><text x=\"190\" y=\"240\" fill=\"var(--doux)\" font-size=\"10\">+ phosphocholine</text><path d=\"M8 258L332 258\" fill=\"none\" stroke=\"var(--trait)\" stroke-width=\"1\"/><text x=\"8\" y=\"276\" font-weight=\"700\">Dans l'eau : une bicouche</text><circle cx=\"20\" cy=\"292\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M18 297L18 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M22 297L22 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"20\" cy=\"352\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M18 347L18 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M22 347L22 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"39\" cy=\"292\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M37 297L37 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M41 297L41 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"39\" cy=\"352\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M37 347L37 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M41 347L41 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"58\" cy=\"292\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M56 297L56 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M60 297L60 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"58\" cy=\"352\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M56 347L56 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M60 347L60 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"77\" cy=\"292\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M75 297L75 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M79 297L79 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"77\" cy=\"352\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M75 347L75 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M79 347L79 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"96\" cy=\"292\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M94 297L94 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M98 297L98 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"96\" cy=\"352\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M94 347L94 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M98 347L98 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"115\" cy=\"292\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M113 297L113 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M117 297L117 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"115\" cy=\"352\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M113 347L113 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M117 347L117 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"134\" cy=\"292\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M132 297L132 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M136 297L136 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"134\" cy=\"352\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M132 347L132 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M136 347L136 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"153\" cy=\"292\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M151 297L151 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M155 297L155 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"153\" cy=\"352\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M151 347L151 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M155 347L155 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"172\" cy=\"292\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M170 297L170 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M174 297L174 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"172\" cy=\"352\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M170 347L170 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M174 347L174 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"191\" cy=\"292\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M189 297L189 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M193 297L193 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"191\" cy=\"352\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M189 347L189 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M193 347L193 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"210\" cy=\"292\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M208 297L208 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M212 297L212 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"210\" cy=\"352\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M208 347L208 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M212 347L212 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"229\" cy=\"292\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M227 297L227 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M231 297L231 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"229\" cy=\"352\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M227 347L227 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M231 347L231 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"248\" cy=\"292\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M246 297L246 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M250 297L250 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"248\" cy=\"352\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M246 347L246 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M250 347L250 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"267\" cy=\"292\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M265 297L265 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M269 297L269 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"267\" cy=\"352\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M265 347L265 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M269 347L269 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"286\" cy=\"292\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M284 297L284 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M288 297L288 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"286\" cy=\"352\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M284 347L284 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M288 347L288 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"305\" cy=\"292\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M303 297L303 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M307 297L307 317\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"305\" cy=\"352\" r=\"5\" fill=\"var(--accent)\"/><path d=\"M303 347L303 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M307 347L307 327\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"330\" y=\"276\" text-anchor=\"end\" fill=\"var(--accent)\" font-size=\"10\">eau</text><text x=\"330\" y=\"374\" text-anchor=\"end\" fill=\"var(--accent)\" font-size=\"10\">eau</text></g></svg><figcaption>Deux queues hydrophobes et une tête polaire : la forme idéale pour une bicouche. Le triglycéride, sans tête polaire, n'entre pas dans les membranes.</figcaption></figure>\n<h3>Exemple médical : les maladies de surcharge</h3>\n<ul class=\"pts\">\n<li><b>Mécanisme</b> : une enzyme du <strong>lysosome</strong> qui dégrade un sphingolipide manque ; ce lipide s'accumule.</li>\n<li><b>Maladie de Gaucher</b> : accumulation de <strong>glucocérébroside</strong>.</li>\n<li><b>Maladie de Tay-Sachs</b> : accumulation de <strong>ganglioside GM2</strong> dans les neurones.</li>\n</ul>",
+   "retenir": [
+    "Triglycéride : glycérol + 3 acides gras par 3 liaisons ester ; totalement hydrophobe, il ne forme pas de membrane et se stocke en gouttelettes dans les adipocytes.",
+    "≈ 9 kcal/g contre ≈ 4 pour les glucides, et stockage sans eau (le glycogène retient ≈ 2 g d'eau par gramme) : 10 à 15 kg de réserves, plusieurs semaines de jeûne.",
+    "Lipolyse : glycérol + acides gras libres, transportés par l'albumine et oxydés dans les mitochondries (pas par les hématies) ; digestion par la lipase pancréatique après émulsion par les sels biliaires.",
+    "Saponification : base forte à chaud → glycérol + savons, qui emportent les graisses en micelles ; le cholestérol est insaponifiable, ses esters ne le sont pas.",
+    "Glycérophospholipides : 2 acides gras + phosphate lié à un petit groupement ; sphingolipides : sphingosine + acide gras (amide) = céramide → sphingomyéline, glycosphingolipides ; Gaucher, Tay-Sachs."
+   ],
+   "cartes": [
+    {
+     "q": "De quoi est formé un triglycéride ?",
+     "r": "D'une molécule de glycérol dont les trois fonctions alcool sont estérifiées par trois acides gras (3 liaisons ester)."
+    },
+    {
+     "q": "Pourquoi les triglycérides n'entrent-ils pas dans les membranes ?",
+     "r": "Ils n'ont plus aucune partie polaire libre : totalement hydrophobes, ils se regroupent en gouttelettes."
+    },
+    {
+     "q": "Pourquoi les triglycérides sont-ils une réserve plus efficace que le glycogène ?",
+     "r": "Ils fournissent ≈ 9 kcal/g contre ≈ 4, et se stockent sans eau (le glycogène retient ≈ 2 g d'eau par gramme)."
+    },
+    {
+     "q": "Combien de temps les réserves de triglycérides permettent-elles de tenir à jeun ?",
+     "r": "Plusieurs semaines (10 à 15 kg chez un adulte de poids normal), contre à peine une journée pour le glycogène."
+    },
+    {
+     "q": "Comment les acides gras libérés par la lipolyse voyagent-ils dans le sang ?",
+     "r": "Liés à l'albumine."
+    },
+    {
+     "q": "Pourquoi les hématies ne peuvent-elles pas utiliser les acides gras ?",
+     "r": "Elles n'ont pas de mitochondries, où les acides gras sont oxydés."
+    },
+    {
+     "q": "À quelle condition la lipase pancréatique digère-t-elle les triglycérides ?",
+     "r": "Ils doivent d'abord être dispersés en fines gouttelettes (émulsion) par les sels biliaires."
+    },
+    {
+     "q": "Comment agit l'orlistat ?",
+     "r": "Il bloque les lipases digestives : les graisses non digérées passent dans les selles (stéatorrhée)."
+    },
+    {
+     "q": "Que donne la saponification d'un triglycéride ?",
+     "r": "Du glycérol et des sels d'acides gras, les savons ; la réaction est totale."
+    },
+    {
+     "q": "Qu'est-ce qu'un céramide ?",
+     "r": "La sphingosine liée à un acide gras par une liaison amide."
+    },
+    {
+     "q": "Qu'est-ce que la sphingomyéline ?",
+     "r": "Un céramide associé à une phosphocholine, abondant dans la myéline."
+    },
+    {
+     "q": "Quel lipide s'accumule dans la maladie de Gaucher ? dans la maladie de Tay-Sachs ?",
+     "r": "Le glucocérébroside ; le ganglioside GM2, dans les neurones (déficit d'une enzyme du lysosome)."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Réserves d'énergie : quelles propositions sont exactes ?",
+     "p": [
+      [
+       "Le glycogène est stocké avec environ 2 g d'eau par gramme.",
+       1,
+       ""
+      ],
+      [
+       "Les triglycérides d'un adulte de poids normal permettent de tenir plusieurs semaines de jeûne.",
+       1,
+       ""
+      ],
+      [
+       "Les réserves de glycogène couvrent plusieurs semaines de jeûne.",
+       0,
+       "À peine une journée."
+      ],
+      [
+       "Les lipases du tissu adipeux libèrent du glycérol et des acides gras.",
+       1,
+       ""
+      ],
+      [
+       "Un gramme de protéines fournit autant d'énergie qu'un gramme de lipides.",
+       0,
+       "≈ 4 kcal/g contre ≈ 9 kcal/g."
+      ]
+     ]
+    },
+    {
+     "q": "Digestion des graisses et savons : quelles propositions sont exactes ?",
+     "p": [
+      [
+       "La lipase pancréatique agit sur des graisses d'abord émulsionnées par les sels biliaires.",
+       1,
+       ""
+      ],
+      [
+       "L'orlistat, en bloquant les lipases digestives, peut rendre les selles grasses.",
+       1,
+       ""
+      ],
+      [
+       "Un savon est un sel d'acide gras.",
+       1,
+       ""
+      ],
+      [
+       "Le savon emporte les graisses en les enfermant dans des micelles.",
+       1,
+       ""
+      ],
+      [
+       "La saponification d'un ester de cholestérol est impossible.",
+       0,
+       "Les esters de cholestérol sont saponifiables ; c'est le cholestérol libre qui ne l'est pas."
+      ]
+     ]
+    },
+    {
+     "q": "Phospholipides et sphingolipides : quelles propositions sont exactes ?",
+     "p": [
+      [
+       "Dans un glycérophospholipide, le phosphate est fixé sur le carbone 3 du glycérol.",
+       1,
+       ""
+      ],
+      [
+       "Un céramide associe la sphingosine et un acide gras.",
+       1,
+       ""
+      ],
+      [
+       "La phospholipase A₂ libère l'acide gras du carbone 2.",
+       1,
+       ""
+      ],
+      [
+       "Les glycosphingolipides sont situés sur le feuillet cytosolique.",
+       0,
+       "Sur le feuillet externe."
+      ],
+      [
+       "Dans la maladie de Gaucher, c'est un triglycéride qui s'accumule.",
+       0,
+       "C'est un sphingolipide, le glucocérébroside."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Le cholestérol",
+   "html": "<p class=\"accroche\">Une molécule rigide à quatre cycles, que l'organisme ne sait pas détruire : il en fait des membranes, des hormones, de la bile et de la vitamine D.</p>\n<div class=\"cles\"><span>stérol</span><span>noyau stérane</span><span>ester de cholestérol</span><span>HMG-CoA réductase</span><span>hormones stéroïdes</span><span>acides biliaires</span><span>vitamine D</span><span>statines</span></div>\n<h3>Structure</h3>\n<ul class=\"pts\">\n<li><b>Stérol à 27 carbones</b>, construit sur le <strong>noyau stérane</strong> : <strong>4 cycles accolés</strong>, trois à 6 carbones (A, B, C) et un à 5 carbones (D).</li>\n<li><b>Fonction alcool</b> (–OH) sur le <strong>carbone 3</strong> : sa <strong>seule partie polaire</strong>.</li>\n<li><b>Double liaison</b> entre <strong>C5 et C6</strong>.</li>\n<li><b>Chaîne carbonée ramifiée</b> sur le <strong>carbone 17</strong>.</li>\n<li><b>Forme</b> : noyau <strong>plan et rigide</strong> ; l'ensemble est très hydrophobe, à peine amphiphile.</li>\n</ul>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 260\" role=\"img\" aria-label=\"Formule topologique du cholestérol : noyau stérane à quatre cycles A, B, C, D, fonction alcool en C3, double liaison C5-C6, chaîne latérale sur C17\"><g font-family=\"inherit\" font-size=\"11\" fill=\"currentColor\"><path d=\"M74.7 101L96.3 113.5L96.3 138.5L74.7 151L53 138.5L53 113.5Z\" fill=\"var(--m5)\" fill-opacity=\".1\"/><path d=\"M118 101L139.7 113.5L139.7 138.5L118 151L96.3 138.5L96.3 113.5Z\" fill=\"var(--m5)\" fill-opacity=\".1\"/><path d=\"M139.7 63.5L161.3 76L161.3 101L139.7 113.5L118 101L118 76Z\" fill=\"var(--m5)\" fill-opacity=\".1\"/><path d=\"M161.3 76L185.1 68.3L199.8 88.5L185.1 108.7L161.3 101Z\" fill=\"var(--m5)\" fill-opacity=\".1\"/><path d=\"M74.7 101L53 113.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M53 113.5L53 138.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M53 138.5L74.7 151\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M74.7 151L96.3 138.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M96.3 138.5L96.3 113.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M96.3 113.5L74.7 101\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M96.3 138.5L118 151\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M118 151L139.7 138.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M139.7 138.5L139.7 113.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M139.7 113.5L118 101\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M118 101L96.3 113.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M118 101L118 76\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M118 76L139.7 63.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M139.7 63.5L161.3 76\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M161.3 76L161.3 101\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M161.3 101L139.7 113.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M161.3 76L185.1 68.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M185.1 68.3L199.8 88.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M199.8 88.5L185.1 108.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M185.1 108.7L161.3 101\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M96.3 113.5L96.3 91\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M161.3 76L161.3 53.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M185.1 68.3L204.2 52.2\" fill=\"none\" stroke=\"var(--m3)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M204.2 52.2L199.9 27.6\" fill=\"none\" stroke=\"var(--m3)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M204.2 52.2L227.7 60.8\" fill=\"none\" stroke=\"var(--m3)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M227.7 60.8L246.9 44.7\" fill=\"none\" stroke=\"var(--m3)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M246.9 44.7L270.4 53.2\" fill=\"none\" stroke=\"var(--m3)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M270.4 53.2L289.5 37.2\" fill=\"none\" stroke=\"var(--m3)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M289.5 37.2L285.2 12.5\" fill=\"none\" stroke=\"var(--m3)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M289.5 37.2L313 45.7\" fill=\"none\" stroke=\"var(--m3)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M96.3 138.5L118 151\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"2.2\"/><path d=\"M103.5 137.1L115.6 144.1\" fill=\"none\" stroke=\"var(--m4)\" stroke-width=\"1.8\"/><path d=\"M53 138.5L41.4 145.2\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.8\"/><text x=\"30.6\" y=\"153.8\" text-anchor=\"end\" fill=\"var(--accent)\" font-weight=\"700\">HO</text><text x=\"74.7\" y=\"130\" text-anchor=\"middle\" fill=\"var(--m5)\" font-weight=\"700\" font-size=\"12\">A</text><text x=\"118\" y=\"130\" text-anchor=\"middle\" fill=\"var(--m5)\" font-weight=\"700\" font-size=\"12\">B</text><text x=\"139.7\" y=\"92.5\" text-anchor=\"middle\" fill=\"var(--m5)\" font-weight=\"700\" font-size=\"12\">C</text><text x=\"178.5\" y=\"92.5\" text-anchor=\"middle\" fill=\"var(--m5)\" font-weight=\"700\" font-size=\"12\">D</text><text x=\"55\" y=\"152.5\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"9\">3</text><text x=\"84.3\" y=\"142.5\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"9\">5</text><text x=\"118\" y=\"165\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"9\">6</text><text x=\"195.1\" y=\"76.3\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"9\">17</text><text x=\"86.3\" y=\"93\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"9\">19</text><text x=\"151.3\" y=\"55.5\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"9\">18</text><text x=\"319\" y=\"49.7\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"9\">27</text><text x=\"170\" y=\"222\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"10.5\">27 carbones : 4 cycles (A, B, C à 6 sommets ; D à 5)</text><text x=\"170\" y=\"238\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">–OH en C3 (seule partie polaire) ; double liaison C5=C6</text><text x=\"170\" y=\"252\" text-anchor=\"middle\" fill=\"var(--m3)\" font-size=\"10\">chaîne ramifiée (violet) sur le C17</text></g></svg><figcaption>Chaque sommet est un carbone ; les deux traits verticaux sont les méthyles C18 et C19. Le noyau est plan et rigide.</figcaption></figure>\n<ul class=\"pts\"><li><b>Ester de cholestérol</b> : dans le sang et les cellules, une grande partie du cholestérol est <strong>estérifiée</strong> (un acide gras sur son –OH) ; sans plus aucune partie polaire, c'est la forme de <strong>stockage et de transport</strong>.</li></ul>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 154\" role=\"img\" aria-label=\"Cholestérol libre, avec sa fonction alcool, et ester de cholestérol, où un acide gras est fixé sur cette fonction\"><g font-family=\"inherit\" font-size=\"11\" fill=\"currentColor\"><text x=\"84\" y=\"16\" text-anchor=\"middle\" font-weight=\"700\">Cholestérol libre</text><path d=\"M42 44h80l14 12-14 12h-80z\" fill=\"var(--m5)\" fill-opacity=\".3\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M136 56L156 56L166 48\" fill=\"none\" stroke=\"var(--m3)\" stroke-width=\"1.6\"/><circle cx=\"32\" cy=\"56\" r=\"8\" fill=\"var(--accent)\"/><text x=\"32\" y=\"60\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\" font-size=\"8\">OH</text><text x=\"84\" y=\"92\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10\">–OH : un peu polaire</text><text x=\"84\" y=\"106\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">dans les membranes</text><text x=\"254\" y=\"16\" text-anchor=\"middle\" font-weight=\"700\">Ester de cholestérol</text><path d=\"M212 44h80l14 12-14 12h-80z\" fill=\"var(--m5)\" fill-opacity=\".3\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M306 56L326 56L336 48\" fill=\"none\" stroke=\"var(--m3)\" stroke-width=\"1.6\"/><rect x=\"194\" y=\"49\" width=\"16\" height=\"14\" rx=\"3\" fill=\"var(--m2)\" fill-opacity=\".3\" stroke=\"var(--m2)\"/><text x=\"202\" y=\"60\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"9\">O</text><path d=\"M194 56L184 70L194 80L184 90L194 100\" fill=\"none\" stroke=\"var(--m2)\" stroke-width=\"1.6\"/><text x=\"254\" y=\"92\" text-anchor=\"middle\" fill=\"var(--m2)\" font-size=\"10\">+ acide gras sur l'–OH</text><text x=\"254\" y=\"106\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">plus aucune partie polaire</text><text x=\"254\" y=\"120\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">stockage et transport</text><text x=\"170\" y=\"146\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">dans la membrane, le cholestérol règle la fluidité</text></g></svg><figcaption>L'ester de cholestérol est encore plus hydrophobe que le cholestérol libre.</figcaption></figure>\n<h3>Origine</h3>\n<ul class=\"pts\">\n<li><b>Alimentation</b> : produits <strong>animaux</strong> seulement (œufs, abats, viandes, produits laitiers).</li>\n<li><b>Synthèse</b> par l'organisme, la source principale : surtout dans le <strong>foie</strong>, à partir de l'<strong>acétyl-CoA</strong>.</li>\n<li><b>Enzyme limitante</b> : l'<strong>HMG-CoA réductase</strong>.</li>\n<li><b>Végétaux</b> : pas de cholestérol, mais d'autres stérols (<strong>phytostérols</strong>).</li>\n</ul>\n<h3>Rôles</h3>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 254\" role=\"img\" aria-label=\"Origine et devenir du cholestérol : synthèse depuis l'acétyl-CoA, freinée par les statines ; membranes, hormones stéroïdes, acides biliaires, vitamine D\"><defs><marker id=\"bio4-f\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs><g font-family=\"inherit\" font-size=\"11\" fill=\"currentColor\"><rect x=\"120\" y=\"6\" width=\"100\" height=\"26\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"170\" y=\"23\" text-anchor=\"middle\">acétyl-CoA</text><path d=\"M170 34L170 70\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><text x=\"178\" y=\"56\" fill=\"var(--m5)\" font-weight=\"700\" font-size=\"10\">HMG-CoA réductase</text><rect x=\"4\" y=\"36\" width=\"104\" height=\"36\" rx=\"8\" fill=\"var(--m4)\" fill-opacity=\".12\" stroke=\"var(--m4)\" stroke-width=\"1.3\"/><text x=\"56\" y=\"51.5\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"10\">STATINES</text><text x=\"56\" y=\"64.5\" text-anchor=\"middle\" font-size=\"10\">inhibent l'enzyme</text><path d=\"M110 52H164\" stroke=\"var(--m4)\" stroke-width=\"2.2\"/><path d=\"M164 44V60\" stroke=\"var(--m4)\" stroke-width=\"2.6\"/><rect x=\"110\" y=\"72\" width=\"120\" height=\"34\" rx=\"8\" fill=\"var(--m5)\" fill-opacity=\".14\" stroke=\"var(--m5)\" stroke-width=\"1.3\"/><text x=\"170\" y=\"86.5\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"10\">CHOLESTÉROL</text><text x=\"170\" y=\"99.5\" text-anchor=\"middle\" font-size=\"10\">synthèse : surtout le foie</text><rect x=\"254\" y=\"74\" width=\"82\" height=\"30\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"295\" y=\"86.5\" text-anchor=\"middle\" font-size=\"9.5\">aliments</text><text x=\"295\" y=\"99.5\" text-anchor=\"middle\" font-size=\"9.5\">animaux</text><path d=\"M252 89L233 89\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><path d=\"M170 108L43 130\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><rect x=\"4\" y=\"132\" width=\"78\" height=\"36\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"43\" y=\"147.5\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"10\">membranes</text><text x=\"43\" y=\"160.5\" text-anchor=\"middle\" font-size=\"10\">fluidité</text><path d=\"M170 108L127 130\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><rect x=\"88\" y=\"132\" width=\"78\" height=\"36\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"127\" y=\"147.5\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"10\">hormones</text><text x=\"127\" y=\"160.5\" text-anchor=\"middle\" font-size=\"10\">stéroïdes</text><path d=\"M170 108L211 130\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><rect x=\"172\" y=\"132\" width=\"78\" height=\"36\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"211\" y=\"147.5\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"10\">acides</text><text x=\"211\" y=\"160.5\" text-anchor=\"middle\" font-size=\"10\">biliaires</text><path d=\"M170 108L295 130\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><rect x=\"256\" y=\"132\" width=\"78\" height=\"36\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"295\" y=\"147.5\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"10\">vitamine D₃</text><text x=\"295\" y=\"160.5\" text-anchor=\"middle\" font-size=\"10\">(peau, UVB)</text><text x=\"6\" y=\"190\" fill=\"var(--doux)\" font-size=\"10\">Membranes : règle leur fluidité (effet tampon).</text><text x=\"6\" y=\"204\" fill=\"var(--doux)\" font-size=\"10\">Hormones stéroïdes : cortisol, aldostérone (corticosurrénale) ;</text><text x=\"6\" y=\"218\" fill=\"var(--doux)\" font-size=\"10\">testostérone, œstradiol, progestérone (gonades, placenta).</text><text x=\"6\" y=\"232\" fill=\"var(--m2)\" font-weight=\"700\" font-size=\"10\">Acides biliaires (foie) → bile : principale voie d'élimination.</text><text x=\"6\" y=\"246\" fill=\"var(--doux)\" font-size=\"10\">Vitamine D₃ : absorption intestinale du calcium.</text></g></svg><figcaption>L'organisme ne sait pas détruire le noyau stérane : toutes les hormones stéroïdes le gardent, et le cholestérol en excès part dans la bile.</figcaption></figure>\n<ul class=\"pts\">\n<li><b>Membranes</b> : il règle leur fluidité (effet tampon ; biologie cellulaire, chapitre « La membrane plasmique »).</li>\n<li><b>Hormones stéroïdes</b> : cortisol et aldostérone (glande <strong>corticosurrénale</strong>) ; testostérone, œstradiol et progestérone (gonades, placenta). Toutes <strong>gardent le noyau stérane</strong>.</li>\n<li><b>Acides biliaires</b> : le foie les fabrique à partir du cholestérol ; sécrétés dans la bile en <strong>sels biliaires</strong>, ils émulsionnent les graisses de l'intestin.\n<ul><li>c'est la <strong>principale voie d'élimination</strong> du cholestérol, car l'organisme ne sait pas détruire son noyau stérane.</li></ul></li>\n<li><b>Vitamine D</b> : voir le schéma ci-dessous.</li>\n</ul>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 262\" role=\"img\" aria-label=\"Synthèse de la vitamine D : UVB dans la peau, puis hydroxylations dans le foie et dans le rein jusqu'au calcitriol, qui fait absorber le calcium\"><defs><marker id=\"bio4-f\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs><g font-family=\"inherit\" font-size=\"11\" fill=\"currentColor\"><rect x=\"8\" y=\"10\" width=\"150\" height=\"30\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"83\" y=\"29\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"10\">7-déhydrocholestérol</text><text x=\"170\" y=\"22\" fill=\"var(--doux)\">peau</text><text x=\"170\" y=\"35\" fill=\"var(--doux)\" font-size=\"10\">(dérivé du cholestérol)</text><path d=\"M83 42L83 66\" stroke=\"var(--m2)\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><text x=\"92\" y=\"58\" fill=\"var(--m2)\" font-weight=\"700\">UVB</text><rect x=\"8\" y=\"68\" width=\"150\" height=\"30\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"83\" y=\"87\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"10\">vitamine D₃</text><path d=\"M83 100L83 124\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><text x=\"92\" y=\"116\" fill=\"var(--doux)\" font-size=\"10\">foie : 1re hydroxylation</text><rect x=\"8\" y=\"126\" width=\"150\" height=\"30\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"83\" y=\"145\" text-anchor=\"middle\" font-size=\"10\">hydroxylée une fois</text><path d=\"M83 158L83 182\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><text x=\"92\" y=\"174\" fill=\"var(--doux)\" font-size=\"10\">rein : 2e hydroxylation</text><rect x=\"8\" y=\"184\" width=\"150\" height=\"30\" rx=\"8\" fill=\"var(--m5)\" fill-opacity=\".15\" stroke=\"var(--m5)\" stroke-width=\"1.3\"/><text x=\"83\" y=\"203\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"10\">calcitriol (forme active)</text><path d=\"M160 199L196 199\" stroke=\"var(--m5)\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><rect x=\"198\" y=\"176\" width=\"136\" height=\"46\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"var(--m5)\" stroke-width=\"1.3\"/><text x=\"266\" y=\"190\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"10\">intestin :</text><text x=\"266\" y=\"203\" text-anchor=\"middle\" font-size=\"10\">absorption</text><text x=\"266\" y=\"216\" text-anchor=\"middle\" font-size=\"10\">du calcium</text><text x=\"266\" y=\"240\" text-anchor=\"middle\" fill=\"var(--m4)\" font-size=\"10\">carence chez l'enfant :</text><text x=\"266\" y=\"253\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\">rachitisme</text></g></svg><figcaption>La peau ne fabrique pas la forme active : il faut deux hydroxylations successives, foie puis rein.</figcaption></figure>\n<ol class=\"etapes\">\n<li><b>Peau</b> : les <strong>UVB</strong> transforment un dérivé du cholestérol, le <strong>7-déhydrocholestérol</strong>, en vitamine D<sub>3</sub>.</li>\n<li><b>Activation</b> : deux hydroxylations successives, dans le <strong>foie</strong> puis dans le <strong>rein</strong> (<strong>calcitriol</strong>).</li>\n<li><b>Rôle</b> : elle permet l'<strong>absorption intestinale du calcium</strong>.</li>\n<li><b>Carence</b> : <strong>rachitisme</strong> chez l'enfant.</li>\n</ol>\n<h3>Exemple : les statines</h3>\n<ol class=\"etapes\">\n<li><b>Cible</b> : ces médicaments très prescrits inhibent l'<strong>HMG-CoA réductase</strong>.</li>\n<li><b>Réponse du foie</b> : privées de leur synthèse, ses cellules fabriquent davantage de <strong>récepteurs aux LDL</strong> et captent plus de LDL dans le sang.</li>\n<li><b>Résultat</b> : le <strong>LDL-cholestérol baisse</strong>, et avec lui le risque d'infarctus et d'accident vasculaire cérébral.</li>\n</ol>",
+   "retenir": [
+    "Cholestérol : stérol à 27 carbones, noyau stérane (trois cycles à 6 carbones et un à 5), –OH en C3 (seule partie polaire), double liaison C5-C6, chaîne ramifiée sur le C17.",
+    "Ester de cholestérol (acide gras fixé sur l'–OH) : plus aucune partie polaire, forme de stockage et de transport.",
+    "Origine : aliments animaux et surtout synthèse hépatique à partir de l'acétyl-CoA, limitée par l'HMG-CoA réductase ; les végétaux n'ont que des phytostérols.",
+    "Rôles : fluidité des membranes, hormones stéroïdes, acides biliaires (principale voie d'élimination, le noyau n'étant pas détruit), vitamine D (UVB, puis foie et rein).",
+    "Statines : elles inhibent l'HMG-CoA réductase ; le foie fabrique plus de récepteurs aux LDL et le LDL-cholestérol baisse."
+   ],
+   "cartes": [
+    {
+     "q": "Combien d'atomes de carbone compte le cholestérol ?",
+     "r": "27."
+    },
+    {
+     "q": "Comment est construit le noyau stérane ?",
+     "r": "Quatre cycles accolés : trois à 6 carbones (A, B, C) et un à 5 carbones (D) ; il est plan et rigide."
+    },
+    {
+     "q": "Quelle est la seule partie polaire du cholestérol ?",
+     "r": "La fonction alcool (–OH) du carbone 3."
+    },
+    {
+     "q": "Qu'est-ce qu'un ester de cholestérol ?",
+     "r": "Du cholestérol dont l'–OH porte un acide gras : sans partie polaire, c'est la forme de stockage et de transport."
+    },
+    {
+     "q": "Où et à partir de quoi le cholestérol est-il surtout synthétisé ?",
+     "r": "Principalement dans le foie, à partir de l'acétyl-CoA."
+    },
+    {
+     "q": "Quelle enzyme limite la synthèse du cholestérol ?",
+     "r": "L'HMG-CoA réductase."
+    },
+    {
+     "q": "Les végétaux contiennent-ils du cholestérol ?",
+     "r": "Non : ils ont d'autres stérols, les phytostérols ; le cholestérol alimentaire vient des produits animaux."
+    },
+    {
+     "q": "Quelles hormones stéroïdes dérivent du cholestérol ?",
+     "r": "Cortisol et aldostérone (corticosurrénale) ; testostérone, œstradiol et progestérone (gonades, placenta)."
+    },
+    {
+     "q": "Quelle est la principale voie d'élimination du cholestérol ?",
+     "r": "Sa transformation en acides biliaires par le foie, sécrétés dans la bile : l'organisme ne sait pas détruire le noyau stérane."
+    },
+    {
+     "q": "Comment la vitamine D₃ est-elle produite et activée ?",
+     "r": "Les UVB transforment le 7-déhydrocholestérol de la peau en vitamine D₃, hydroxylée dans le foie puis dans le rein (calcitriol)."
+    },
+    {
+     "q": "Quelle maladie provoque la carence en vitamine D chez l'enfant ?",
+     "r": "Le rachitisme (la vitamine D permet l'absorption intestinale du calcium)."
+    },
+    {
+     "q": "Comment les statines font-elles baisser le LDL-cholestérol ?",
+     "r": "Elles inhibent l'HMG-CoA réductase ; privés de synthèse, les hépatocytes fabriquent plus de récepteurs aux LDL et captent plus de LDL."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Structure et devenir du cholestérol : quelles propositions sont exactes ?",
+     "p": [
+      [
+       "Son noyau stérane est plan et rigide.",
+       1,
+       ""
+      ],
+      [
+       "Sa seule partie polaire est sa fonction alcool.",
+       1,
+       ""
+      ],
+      [
+       "L'ester de cholestérol est plus hydrophobe que le cholestérol libre.",
+       1,
+       ""
+      ],
+      [
+       "L'organisme élimine le cholestérol en dégradant son noyau stérane.",
+       0,
+       "Il ne sait pas détruire ce noyau : il l'élimine par la bile, surtout sous forme d'acides biliaires."
+      ],
+      [
+       "La forme active de la vitamine D est produite directement dans la peau.",
+       0,
+       "La peau produit la vitamine D₃, activée ensuite dans le foie puis dans le rein."
+      ]
+     ]
+    },
+    {
+     "q": "Un patient prend une statine. Quelles propositions sont exactes ?",
+     "p": [
+      [
+       "Le médicament freine la synthèse du cholestérol par le foie.",
+       1,
+       ""
+      ],
+      [
+       "Les hépatocytes fabriquent davantage de récepteurs aux LDL.",
+       1,
+       ""
+      ],
+      [
+       "Le LDL-cholestérol sanguin diminue.",
+       1,
+       ""
+      ],
+      [
+       "Le but est de réduire le risque d'infarctus et d'accident vasculaire cérébral.",
+       1,
+       ""
+      ],
+      [
+       "Le médicament bloque la lipoprotéine lipase.",
+       0,
+       "Il bloque l'HMG-CoA réductase."
+      ]
+     ]
+    },
+    {
+     "q": "À propos des dérivés du cholestérol :",
+     "p": [
+      [
+       "Le cortisol et l'aldostérone sont produits par la glande corticosurrénale.",
+       1,
+       ""
+      ],
+      [
+       "Les hormones stéroïdes perdent le noyau stérane.",
+       0,
+       "Toutes le gardent."
+      ],
+      [
+       "Les sels biliaires émulsionnent les graisses dans l'intestin.",
+       1,
+       ""
+      ],
+      [
+       "La vitamine D permet l'absorption intestinale du calcium.",
+       1,
+       ""
+      ],
+      [
+       "La carence en vitamine D provoque le scorbut.",
+       0,
+       "Elle provoque le rachitisme chez l'enfant."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Le transport dans le sang : les lipoprotéines",
+   "html": "<p class=\"accroche\">Le plasma est de l'eau : les graisses n'y voyagent qu'emballées dans des lipoprotéines. Quand le circuit se dérègle, les artères se bouchent.</p>\n<div class=\"cles\"><span>lipoprotéine</span><span>apolipoprotéine</span><span>chylomicron</span><span>VLDL</span><span>LDL</span><span>HDL</span><span>lipoprotéine lipase</span><span>athérome</span></div>\n<h3>Une particule de transport</h3>\n<ul class=\"pts\">\n<li><b>Le problème</b> : triglycérides et cholestérol ne peuvent pas circuler seuls dans le plasma.</li>\n<li><b>Cœur hydrophobe</b> : triglycérides et esters de cholestérol.</li>\n<li><b>Enveloppe</b> à <strong>une seule couche</strong> (et non une bicouche) : phospholipides et cholestérol libre, <strong>têtes polaires vers le plasma</strong>.</li>\n<li><b>Apolipoprotéines</b> : protéines de surface ; elles stabilisent la particule et servent d'<strong>adresse</strong> (reconnues par des récepteurs, ou activatrices d'enzymes).</li>\n</ul>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 214\" role=\"img\" aria-label=\"Structure d'une lipoprotéine : cœur hydrophobe de triglycérides et d'esters de cholestérol, enveloppe en une seule couche de phospholipides et de cholestérol libre, apolipoprotéines\"><defs><g id=\"bio4-pl\"><circle cx=\"0\" cy=\"0\" r=\"4\" fill=\"var(--accent)\"/><path d=\"M-4 -2H-14M-4 2H-14\" stroke=\"currentColor\" stroke-width=\"1.1\" opacity=\".6\"/></g></defs><g font-family=\"inherit\" font-size=\"11\" fill=\"currentColor\"><circle cx=\"100\" cy=\"110\" r=\"62\" fill=\"var(--or)\" fill-opacity=\".3\"/><use href=\"#bio4-pl\" transform=\"translate(176 110) rotate(0)\"/><use href=\"#bio4-pl\" transform=\"translate(174.7 124) rotate(10.6)\"/><use href=\"#bio4-pl\" transform=\"translate(170.9 137.5) rotate(21.2)\"/><use href=\"#bio4-pl\" transform=\"translate(164.6 150) rotate(31.8)\"/><use href=\"#bio4-pl\" transform=\"translate(156.2 161.2) rotate(42.4)\"/><use href=\"#bio4-pl\" transform=\"translate(145.8 170.6) rotate(52.9)\"/><use href=\"#bio4-pl\" transform=\"translate(133.9 178) rotate(63.5)\"/><use href=\"#bio4-pl\" transform=\"translate(120.8 183.1) rotate(74.1)\"/><use href=\"#bio4-pl\" transform=\"translate(107 185.7) rotate(84.7)\"/><use href=\"#bio4-pl\" transform=\"translate(93 185.7) rotate(95.3)\"/><use href=\"#bio4-pl\" transform=\"translate(79.2 183.1) rotate(105.9)\"/><use href=\"#bio4-pl\" transform=\"translate(66.1 178) rotate(116.5)\"/><use href=\"#bio4-pl\" transform=\"translate(54.2 170.6) rotate(127.1)\"/><use href=\"#bio4-pl\" transform=\"translate(43.8 161.2) rotate(137.6)\"/><use href=\"#bio4-pl\" transform=\"translate(35.4 150) rotate(148.2)\"/><use href=\"#bio4-pl\" transform=\"translate(29.1 137.5) rotate(158.8)\"/><use href=\"#bio4-pl\" transform=\"translate(25.3 124) rotate(169.4)\"/><use href=\"#bio4-pl\" transform=\"translate(24 110) rotate(180)\"/><use href=\"#bio4-pl\" transform=\"translate(25.3 96) rotate(190.6)\"/><use href=\"#bio4-pl\" transform=\"translate(29.1 82.5) rotate(201.2)\"/><use href=\"#bio4-pl\" transform=\"translate(35.4 70) rotate(211.8)\"/><use href=\"#bio4-pl\" transform=\"translate(43.8 58.8) rotate(222.4)\"/><use href=\"#bio4-pl\" transform=\"translate(54.2 49.4) rotate(232.9)\"/><use href=\"#bio4-pl\" transform=\"translate(66.1 42) rotate(243.5)\"/><use href=\"#bio4-pl\" transform=\"translate(79.2 36.9) rotate(254.1)\"/><use href=\"#bio4-pl\" transform=\"translate(93 34.3) rotate(264.7)\"/><use href=\"#bio4-pl\" transform=\"translate(107 34.3) rotate(275.3)\"/><use href=\"#bio4-pl\" transform=\"translate(120.8 36.9) rotate(285.9)\"/><use href=\"#bio4-pl\" transform=\"translate(133.9 42) rotate(296.5)\"/><use href=\"#bio4-pl\" transform=\"translate(145.8 49.4) rotate(307.1)\"/><use href=\"#bio4-pl\" transform=\"translate(156.2 58.8) rotate(317.6)\"/><use href=\"#bio4-pl\" transform=\"translate(164.6 70) rotate(328.2)\"/><use href=\"#bio4-pl\" transform=\"translate(170.9 82.5) rotate(338.8)\"/><use href=\"#bio4-pl\" transform=\"translate(174.7 96) rotate(349.4)\"/><path d=\"M158.9 137.5L168 141.7\" stroke=\"var(--or)\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M38.9 132.2L29.5 135.7\" stroke=\"var(--or)\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M77.8 48.9L74.3 39.5\" stroke=\"var(--or)\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M114.6 27.3A84 84 0 0 1 168.8 61.8\" fill=\"none\" stroke=\"var(--m3)\" stroke-width=\"8\" stroke-linecap=\"round\" opacity=\".85\"/><path d=\"M58 182.7A84 84 0 0 1 17.3 124.6\" fill=\"none\" stroke=\"var(--m3)\" stroke-width=\"8\" stroke-linecap=\"round\" opacity=\".85\"/><path d=\"M160 40L196 22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.8\" opacity=\".6\"/><text x=\"200\" y=\"26\" fill=\"var(--m3)\" font-weight=\"700\">apolipoprotéine</text><path d=\"M176 104L196 68\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.8\" opacity=\".6\"/><text x=\"200\" y=\"72\" fill=\"var(--accent)\" font-weight=\"700\">phospholipides</text><text x=\"200\" y=\"85\" fill=\"var(--doux)\">(une seule couche)</text><path d=\"M166 136L196 108\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.8\" opacity=\".6\"/><text x=\"200\" y=\"112\" fill=\"var(--or)\" font-weight=\"700\">cholestérol libre</text><path d=\"M130 120L196 148\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.8\" opacity=\".6\"/><text x=\"200\" y=\"152\" font-weight=\"700\">cœur hydrophobe :</text><text x=\"200\" y=\"165\" fill=\"var(--doux)\">triglycérides et</text><text x=\"200\" y=\"178\" fill=\"var(--doux)\">esters de cholestérol</text><text x=\"100\" y=\"206\" text-anchor=\"middle\" fill=\"var(--doux)\">têtes polaires vers le plasma</text></g></svg><figcaption>Les lipides les plus hydrophobes au centre ; une monocouche (et non une bicouche) autour.</figcaption></figure>\n<h3>Quatre classes, triées par densité</h3>\n<ul class=\"pts\">\n<li><b>Séparation</b> : par <strong>ultracentrifugation</strong>, selon la densité.</li>\n<li><b>Règle</b> : riche en lipides → <strong>grosse et légère</strong> ; riche en protéines → <strong>petite et dense</strong>.</li>\n</ul>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 254\" role=\"img\" aria-label=\"Les quatre classes de lipoprotéines, des chylomicrons les plus gros et les moins denses aux HDL les plus petites et les plus denses\"><defs><marker id=\"bio4-f\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs><g font-family=\"inherit\" font-size=\"11\" fill=\"currentColor\"><circle cx=\"50\" cy=\"62\" r=\"44\" fill=\"var(--or)\" fill-opacity=\".3\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"50\" y=\"128\" text-anchor=\"middle\" font-weight=\"700\">chylomicrons</text><text x=\"50\" y=\"143\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">intestin</text><text x=\"50\" y=\"160\" text-anchor=\"middle\" fill=\"var(--or)\" font-weight=\"700\" font-size=\"10\">triglycérides</text><text x=\"50\" y=\"173\" text-anchor=\"middle\" fill=\"var(--or)\" font-size=\"10\">du repas</text><circle cx=\"140\" cy=\"62\" r=\"26\" fill=\"var(--or)\" fill-opacity=\".3\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"140\" y=\"128\" text-anchor=\"middle\" font-weight=\"700\">VLDL</text><text x=\"140\" y=\"143\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">foie</text><text x=\"140\" y=\"160\" text-anchor=\"middle\" fill=\"var(--or)\" font-weight=\"700\" font-size=\"10\">triglycérides</text><text x=\"140\" y=\"173\" text-anchor=\"middle\" fill=\"var(--or)\" font-size=\"10\">du foie</text><circle cx=\"218\" cy=\"62\" r=\"16\" fill=\"var(--m4)\" fill-opacity=\".3\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"218\" y=\"128\" text-anchor=\"middle\" font-weight=\"700\">LDL</text><text x=\"218\" y=\"143\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">issues des VLDL</text><text x=\"218\" y=\"160\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\" font-size=\"10\">cholestérol</text><text x=\"218\" y=\"173\" text-anchor=\"middle\" fill=\"var(--m4)\" font-size=\"10\">(estérifié)</text><circle cx=\"290\" cy=\"62\" r=\"10\" fill=\"var(--m3)\" fill-opacity=\".3\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"290\" y=\"128\" text-anchor=\"middle\" font-weight=\"700\">HDL</text><text x=\"290\" y=\"143\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">foie, intestin</text><text x=\"290\" y=\"160\" text-anchor=\"middle\" fill=\"var(--m3)\" font-weight=\"700\" font-size=\"10\">protéines,</text><text x=\"290\" y=\"173\" text-anchor=\"middle\" fill=\"var(--m3)\" font-size=\"10\">phospholipides</text><path d=\"M30 196L316 196\" stroke=\"var(--m5)\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><text x=\"170\" y=\"190\" text-anchor=\"middle\" fill=\"var(--m5)\" font-weight=\"700\" font-size=\"10\">densité ↑ (plus de protéines)</text><path d=\"M316 214L30 214\" stroke=\"var(--m2)\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><text x=\"170\" y=\"228\" text-anchor=\"middle\" fill=\"var(--m2)\" font-weight=\"700\" font-size=\"10\">taille ↑ (plus de lipides)</text><text x=\"170\" y=\"246\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">séparées par ultracentrifugation selon leur densité</text></g></svg><figcaption>Sous chaque nom : où elle est fabriquée, puis son contenu dominant. Tailles schématiques, pas à l'échelle. VLDL : very low density lipoproteins ; LDL : low ; HDL : high.</figcaption></figure>\n<ul class=\"pts\">\n<li><b>Chylomicrons</b> (les plus gros, les moins denses) : fabriqués par l'<strong>intestin</strong> ; triglycérides <strong>alimentaires</strong> apportés aux muscles et au tissu adipeux ; ils passent d'abord par la <strong>lymphe</strong>.</li>\n<li><b>VLDL</b> (très basse densité) : fabriquées par le <strong>foie</strong> ; distribuent aux tissus les triglycérides du foie ; appauvries en triglycérides, elles deviennent des <strong>LDL</strong>.</li>\n<li><b>LDL</b> (basse densité) : riches en <strong>cholestérol</strong> (estérifié) ; l'apportent aux cellules, qui les captent par un <strong>récepteur aux LDL</strong>.</li>\n<li><b>HDL</b> (haute densité, les plus petites) : fabriquées par le foie et l'intestin ; riches en protéines et phospholipides ; <strong>ramènent le cholestérol</strong> en excès des tissus vers le foie.</li>\n</ul>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 298\" role=\"img\" aria-label=\"Circuit des lipoprotéines : chylomicrons de l'intestin, VLDL du foie qui deviennent des LDL, et HDL qui ramènent le cholestérol au foie\"><defs><marker id=\"bio4-f\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs><g font-family=\"inherit\" font-size=\"11\" fill=\"currentColor\"><text x=\"8\" y=\"14\" fill=\"var(--or)\" font-weight=\"700\">Graisses du repas</text><rect x=\"4\" y=\"22\" width=\"66\" height=\"30\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"37\" y=\"41\" text-anchor=\"middle\" font-weight=\"700\">intestin</text><path d=\"M72 37L98 37\" stroke=\"var(--or)\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><rect x=\"100\" y=\"22\" width=\"90\" height=\"30\" rx=\"8\" fill=\"var(--or)\" fill-opacity=\".15\" stroke=\"var(--or)\" stroke-width=\"1.3\"/><text x=\"145\" y=\"41\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"10\">chylomicrons</text><path d=\"M192 37L226 37\" stroke=\"var(--or)\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><text x=\"209\" y=\"30\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"9\">lymphe</text><text x=\"232\" y=\"33\" font-weight=\"700\">sang</text><text x=\"232\" y=\"46\" font-size=\"10\">→ capillaires</text><rect x=\"60\" y=\"74\" width=\"222\" height=\"40\" rx=\"8\" fill=\"var(--m5)\" fill-opacity=\".12\" stroke=\"var(--m5)\" stroke-width=\"1.3\"/><text x=\"171\" y=\"91.5\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"10\">lipoprotéine lipase (LPL)</text><text x=\"171\" y=\"104.5\" text-anchor=\"middle\" font-size=\"10\">capillaires des muscles et du tissu adipeux</text><path d=\"M250 52L250 72\" stroke=\"var(--or)\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><text x=\"8\" y=\"136\" fill=\"var(--doux)\" font-size=\"10\">triglycérides → acides gras qui entrent dans les cellules</text><path d=\"M170 116L170 124\" stroke=\"var(--m5)\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><path d=\"M8 148L332 148\" fill=\"none\" stroke=\"var(--trait)\" stroke-width=\"1\"/><text x=\"8\" y=\"166\" fill=\"var(--or)\" font-weight=\"700\">Graisses fabriquées par le foie</text><rect x=\"4\" y=\"174\" width=\"50\" height=\"30\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"29\" y=\"193\" text-anchor=\"middle\" font-weight=\"700\">foie</text><path d=\"M56 189L76 189\" stroke=\"var(--or)\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><rect x=\"78\" y=\"174\" width=\"52\" height=\"30\" rx=\"8\" fill=\"var(--or)\" fill-opacity=\".15\" stroke=\"var(--or)\" stroke-width=\"1.3\"/><text x=\"104\" y=\"193\" text-anchor=\"middle\" font-weight=\"700\">VLDL</text><path d=\"M132 189L168 189\" stroke=\"var(--m5)\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><text x=\"150\" y=\"182\" text-anchor=\"middle\" fill=\"var(--m5)\" font-weight=\"700\" font-size=\"9\">LPL</text><rect x=\"170\" y=\"174\" width=\"52\" height=\"30\" rx=\"8\" fill=\"var(--m4)\" fill-opacity=\".15\" stroke=\"var(--m4)\" stroke-width=\"1.3\"/><text x=\"196\" y=\"193\" text-anchor=\"middle\" font-weight=\"700\">LDL</text><path d=\"M224 189L246 189\" stroke=\"var(--m4)\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><rect x=\"248\" y=\"168\" width=\"88\" height=\"42\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"var(--m4)\" stroke-width=\"1.3\"/><text x=\"292\" y=\"180\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"10\">cellules :</text><text x=\"292\" y=\"193\" text-anchor=\"middle\" font-size=\"10\">récepteur</text><text x=\"292\" y=\"206\" text-anchor=\"middle\" font-size=\"10\">aux LDL</text><text x=\"196\" y=\"222\" text-anchor=\"middle\" fill=\"var(--m4)\" font-size=\"10\">apportent le cholestérol aux tissus</text><path d=\"M8 234L332 234\" fill=\"none\" stroke=\"var(--trait)\" stroke-width=\"1\"/><text x=\"8\" y=\"252\" fill=\"var(--m3)\" font-weight=\"700\">Retour du cholestérol en excès</text><rect x=\"4\" y=\"260\" width=\"86\" height=\"30\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"47\" y=\"279\" text-anchor=\"middle\" font-weight=\"700\">tissus</text><path d=\"M92 275L128 275\" stroke=\"var(--m3)\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><rect x=\"130\" y=\"260\" width=\"70\" height=\"30\" rx=\"8\" fill=\"var(--m3)\" fill-opacity=\".15\" stroke=\"var(--m3)\" stroke-width=\"1.3\"/><text x=\"165\" y=\"279\" text-anchor=\"middle\" font-weight=\"700\">HDL</text><path d=\"M202 275L238 275\" stroke=\"var(--m3)\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#bio4-f)\"/><rect x=\"240\" y=\"260\" width=\"96\" height=\"30\" rx=\"8\" fill=\"var(--carte)\" fill-opacity=\"1\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"288\" y=\"279\" text-anchor=\"middle\" font-weight=\"700\">foie</text></g></svg><figcaption>Après un repas très gras, les chylomicrons rendent le plasma trouble, voire laiteux ; à jeun, ils ont disparu.</figcaption></figure>\n<ul class=\"pts\">\n<li><b>Lipoprotéine lipase</b> : dans les capillaires des muscles et du tissu adipeux, elle hydrolyse les triglycérides des chylomicrons et des VLDL ; les acides gras libérés entrent dans les cellules.</li>\n<li><b>Plasma</b> : après un repas très gras, les chylomicrons le rendent <strong>trouble</strong>, voire laiteux ; à jeun, ils ont disparu.</li>\n</ul>\n<h3>Exemple clinique : l'athérosclérose</h3>\n<ol class=\"etapes\">\n<li><b>Infiltration</b> : les LDL trop abondantes entrent dans la paroi des artères et s'y <strong>oxydent</strong>.</li>\n<li><b>Cellules spumeuses</b> : des macrophages avalent ces LDL et se gorgent de lipides.</li>\n<li><b>Plaque d'athérome</b> : un <strong>cœur lipidique</strong> sous une <strong>chape fibreuse</strong> ; elle rétrécit l'artère (<strong>angine de poitrine</strong>).</li>\n<li><b>Rupture</b> : un caillot se forme et bouche l'artère : <strong>infarctus du myocarde</strong> ou <strong>accident vasculaire cérébral</strong>.</li>\n</ol>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 214\" role=\"img\" aria-label=\"Plaque d'athérome : des LDL en excès entrent dans la paroi, des macrophages chargés de lipides forment un cœur lipidique sous une chape fibreuse qui rétrécit l'artère\"><g font-family=\"inherit\" font-size=\"11\" fill=\"currentColor\"><rect x=\"6\" y=\"20\" width=\"328\" height=\"22\" fill=\"var(--m4)\" fill-opacity=\".25\"/><rect x=\"6\" y=\"150\" width=\"328\" height=\"24\" fill=\"var(--m4)\" fill-opacity=\".25\"/><path d=\"M6 150H120C140 150 150 104 196 100C242 104 252 150 272 150H334\" fill=\"var(--carte)\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M6 150H120C140 150 150 104 196 100C242 104 252 150 272 150H334\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M150 146C160 124 178 114 196 114C214 114 232 124 242 146Z\" fill=\"var(--or)\" fill-opacity=\".55\"/><path d=\"M136 148C150 116 172 104 196 104C220 104 242 116 256 148\" fill=\"none\" stroke=\"var(--m5)\" stroke-width=\"5\" opacity=\".75\"/><path d=\"M6 42L334 42\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><circle cx=\"40\" cy=\"92\" r=\"4.5\" fill=\"var(--m4)\"/><circle cx=\"62\" cy=\"76\" r=\"4.5\" fill=\"var(--m4)\"/><circle cx=\"84\" cy=\"112\" r=\"4.5\" fill=\"var(--m4)\"/><circle cx=\"96\" cy=\"84\" r=\"4.5\" fill=\"var(--m4)\"/><circle cx=\"112\" cy=\"160\" r=\"4\" fill=\"var(--m4)\"/><circle cx=\"124\" cy=\"166\" r=\"4\" fill=\"var(--m4)\"/><circle cx=\"296\" cy=\"162\" r=\"4\" fill=\"var(--m4)\"/><circle cx=\"176\" cy=\"136\" r=\"8\" fill=\"var(--m3)\" fill-opacity=\".8\" stroke=\"currentColor\" stroke-width=\".8\"/><circle cx=\"214\" cy=\"134\" r=\"8\" fill=\"var(--m3)\" fill-opacity=\".8\" stroke=\"currentColor\" stroke-width=\".8\"/><circle cx=\"174\" cy=\"133\" r=\"2\" fill=\"var(--or)\"/><circle cx=\"179\" cy=\"138\" r=\"2\" fill=\"var(--or)\"/><circle cx=\"212\" cy=\"131\" r=\"2\" fill=\"var(--or)\"/><circle cx=\"217\" cy=\"136\" r=\"2\" fill=\"var(--or)\"/><text x=\"170\" y=\"34\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">paroi de l'artère</text><text x=\"40\" y=\"66\" text-anchor=\"middle\" fill=\"var(--m4)\" font-weight=\"700\" font-size=\"10\">LDL en excès</text><text x=\"40\" y=\"130\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">lumière</text><text x=\"170\" y=\"88\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">lumière rétrécie</text><path d=\"M246 128L244 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.8\" opacity=\".7\"/><text x=\"246\" y=\"68\" fill=\"var(--m5)\" font-weight=\"700\" font-size=\"10\">chape fibreuse</text><path d=\"M222 136L250 82\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.8\" opacity=\".7\"/><text x=\"252\" y=\"86\" fill=\"var(--or)\" font-weight=\"700\" font-size=\"10\">cœur lipidique</text><path d=\"M176 144L120 194\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.8\" opacity=\".7\"/><text x=\"120\" y=\"206\" text-anchor=\"middle\" fill=\"var(--m3)\" font-weight=\"700\" font-size=\"10\">cellules spumeuses</text></g></svg><figcaption>Coupe schématique d'une artère. La plaque rétrécit la lumière ; si la chape se rompt, un caillot se forme et bouche l'artère.</figcaption></figure>\n<ul class=\"pts\"><li><b>Hypercholestérolémie familiale</b> : maladie génétique fréquente ; le <strong>récepteur aux LDL</strong> est défectueux ; les LDL s'accumulent dans le sang dès la naissance, et les infarctus surviennent tôt.</li></ul>\n<div class=\"piege\"><b>Piège de concours</b>« Bon » et « mauvais » cholestérol : la <strong>même molécule</strong>. Seul le transporteur diffère (LDL vers les tissus, HDL vers le foie).</div>\n<div class=\"piege\"><b>Pièges de concours</b>Les plus riches en triglycérides : les <strong>chylomicrons</strong> ; en cholestérol : les <strong>LDL</strong> ; les plus denses : les <strong>HDL</strong>.</div>\n<div class=\"piege\"><b>Pièges de concours</b>L'enveloppe d'une lipoprotéine est une <strong>monocouche</strong>. Les acides gras libres voyagent liés à l'<strong>albumine</strong>, pas dans des lipoprotéines.</div>",
+   "retenir": [
+    "Lipoprotéine : cœur hydrophobe (triglycérides, esters de cholestérol), enveloppe en monocouche (phospholipides, cholestérol libre), apolipoprotéines qui servent d'adresse.",
+    "Plus une lipoprotéine est riche en lipides, plus elle est grosse et peu dense ; on les sépare par ultracentrifugation.",
+    "Chylomicrons (intestin, triglycérides du repas, via la lymphe) ; VLDL (foie, triglycérides) → LDL (cholestérol vers les tissus) ; HDL (les plus petites et denses : retour du cholestérol au foie).",
+    "La lipoprotéine lipase des capillaires hydrolyse les triglycérides des chylomicrons et des VLDL ; à jeun, les chylomicrons ont disparu.",
+    "Excès de LDL → plaque d'athérome (cellules spumeuses, chape fibreuse), infarctus ou AVC à sa rupture ; hypercholestérolémie familiale : récepteur aux LDL défectueux."
+   ],
+   "cartes": [
+    {
+     "q": "Que contient le cœur d'une lipoprotéine ?",
+     "r": "Les lipides les plus hydrophobes : triglycérides et esters de cholestérol."
+    },
+    {
+     "q": "De quoi est faite l'enveloppe d'une lipoprotéine ?",
+     "r": "D'une seule couche (monocouche) de phospholipides et de cholestérol libre, têtes polaires vers le plasma."
+    },
+    {
+     "q": "Quel est le rôle des apolipoprotéines ?",
+     "r": "Stabiliser la particule et servir d'adresse : elles sont reconnues par des récepteurs ou activent des enzymes."
+    },
+    {
+     "q": "Comment la densité d'une lipoprotéine varie-t-elle avec sa teneur en lipides ?",
+     "r": "Plus elle est riche en lipides, plus elle est grosse et légère (peu dense) ; riche en protéines, elle est petite et dense."
+    },
+    {
+     "q": "Où sont fabriqués les chylomicrons, et que transportent-ils ?",
+     "r": "Dans l'intestin ; les triglycérides alimentaires, qu'ils apportent aux muscles et au tissu adipeux en passant d'abord par la lymphe."
+    },
+    {
+     "q": "Où sont fabriquées les VLDL, et que deviennent-elles ?",
+     "r": "Dans le foie ; appauvries en triglycérides, elles deviennent des LDL."
+    },
+    {
+     "q": "Quel est le rôle des LDL ?",
+     "r": "Apporter le cholestérol (estérifié) aux cellules, qui les captent par un récepteur aux LDL."
+    },
+    {
+     "q": "Quel est le rôle des HDL ?",
+     "r": "Ramener le cholestérol en excès des tissus vers le foie."
+    },
+    {
+     "q": "Que fait la lipoprotéine lipase ?",
+     "r": "Dans les capillaires des muscles et du tissu adipeux, elle hydrolyse les triglycérides des chylomicrons et des VLDL ; les acides gras entrent dans les cellules."
+    },
+    {
+     "q": "Qu'est-ce qu'une cellule spumeuse ?",
+     "r": "Un macrophage gorgé de lipides, après avoir avalé des LDL oxydées dans la paroi d'une artère."
+    },
+    {
+     "q": "Quelle est la cause de l'hypercholestérolémie familiale ?",
+     "r": "Un récepteur aux LDL défectueux : les LDL s'accumulent dans le sang dès la naissance et les infarctus surviennent tôt."
+    },
+    {
+     "q": "« Bon » et « mauvais » cholestérol : est-ce la même molécule ?",
+     "r": "Oui : seul le transporteur diffère (LDL vers les tissus, HDL vers le foie)."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Que sait-on des LDL et des HDL ?",
+     "p": [
+      [
+       "Un excès de LDL favorise l'athérosclérose.",
+       1,
+       ""
+      ],
+      [
+       "On appelle « bon cholestérol » celui des HDL parce qu'elles débarrassent les tissus de leur excès de cholestérol.",
+       1,
+       ""
+      ],
+      [
+       "Les LDL transportent surtout des triglycérides.",
+       0,
+       "Elles transportent surtout du cholestérol (estérifié)."
+      ],
+      [
+       "Les HDL sont plus grosses que les LDL.",
+       0,
+       "Les HDL sont les plus petites et les plus denses."
+      ],
+      [
+       "Les cellules captent les LDL grâce à un récepteur spécifique.",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "Lipoprotéines et athérome : quelles propositions sont exactes ?",
+     "p": [
+      [
+       "Les chylomicrons passent par la lymphe avant d'atteindre le sang.",
+       1,
+       ""
+      ],
+      [
+       "La lipoprotéine lipase hydrolyse les triglycérides des chylomicrons et des VLDL.",
+       1,
+       ""
+      ],
+      [
+       "Plus une lipoprotéine est riche en lipides, plus elle est dense.",
+       0,
+       "Plus elle est grosse et légère (peu dense)."
+      ],
+      [
+       "La rupture d'une plaque d'athérome peut provoquer un infarctus du myocarde.",
+       1,
+       ""
+      ],
+      [
+       "Les acides gras libres sont transportés dans les HDL.",
+       0,
+       "Ils voyagent liés à l'albumine."
+      ]
+     ]
+    },
+    {
+     "q": "À propos de l'athérosclérose :",
+     "p": [
+      [
+       "Les LDL en excès s'infiltrent dans la paroi des artères et s'y oxydent.",
+       1,
+       ""
+      ],
+      [
+       "Une plaque d'athérome est faite d'un cœur fibreux sous une chape lipidique.",
+       0,
+       "C'est l'inverse : un cœur lipidique sous une chape fibreuse."
+      ],
+      [
+       "Le rétrécissement d'une artère par une plaque peut donner une angine de poitrine.",
+       1,
+       ""
+      ],
+      [
+       "L'hypercholestérolémie familiale est due à un excès de HDL.",
+       0,
+       "Elle est due à un récepteur aux LDL défectueux : les LDL s'accumulent."
+      ],
+      [
+       "Après un repas très gras, le plasma peut devenir trouble à cause des HDL.",
+       0,
+       "À cause des chylomicrons."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Les rôles des lipides",
+   "html": "<p class=\"accroche\">Réserve d'énergie, matériau, messager, transporteur : quatre métiers pour une même famille insoluble dans l'eau.</p>\n<div class=\"cles\"><span>9 kcal/g</span><span>carbones réduits</span><span>membranes</span><span>surfactant</span><span>hormones stéroïdes</span><span>prostaglandines</span><span>seconds messagers</span><span>vitamines A, D, E, K</span></div>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 300\" role=\"img\" aria-label=\"Les quatre grands rôles des lipides : énergie, structure, signalisation, transport des vitamines liposolubles\"><g font-family=\"inherit\" font-size=\"11\" fill=\"currentColor\"><circle cx=\"170\" cy=\"150\" r=\"34\" fill=\"var(--accent)\" fill-opacity=\".15\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/><text x=\"170\" y=\"154\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"13\">Lipides</text><rect x=\"6\" y=\"8\" width=\"148\" height=\"86\" rx=\"10\" fill=\"var(--or)\" fill-opacity=\".1\" stroke=\"var(--or)\" stroke-width=\"1.3\"/><text x=\"80\" y=\"28\" text-anchor=\"middle\" fill=\"var(--or)\" font-weight=\"700\" font-size=\"12\">Énergie</text><text x=\"80\" y=\"48\" text-anchor=\"middle\" font-size=\"10\">≈ 9 kcal/g</text><text x=\"80\" y=\"63\" text-anchor=\"middle\" font-size=\"10\">triglycérides du</text><text x=\"80\" y=\"78\" text-anchor=\"middle\" font-size=\"10\">tissu adipeux</text><rect x=\"186\" y=\"8\" width=\"148\" height=\"86\" rx=\"10\" fill=\"var(--m5)\" fill-opacity=\".1\" stroke=\"var(--m5)\" stroke-width=\"1.3\"/><text x=\"260\" y=\"28\" text-anchor=\"middle\" fill=\"var(--m5)\" font-weight=\"700\" font-size=\"12\">Structure</text><text x=\"260\" y=\"48\" text-anchor=\"middle\" font-size=\"10\">membranes, myéline</text><text x=\"260\" y=\"63\" text-anchor=\"middle\" font-size=\"10\">isolation, amortissement</text><text x=\"260\" y=\"78\" text-anchor=\"middle\" font-size=\"10\">surfactant pulmonaire</text><rect x=\"6\" y=\"206\" width=\"148\" height=\"86\" rx=\"10\" fill=\"var(--m3)\" fill-opacity=\".1\" stroke=\"var(--m3)\" stroke-width=\"1.3\"/><text x=\"80\" y=\"226\" text-anchor=\"middle\" fill=\"var(--m3)\" font-weight=\"700\" font-size=\"12\">Signalisation</text><text x=\"80\" y=\"246\" text-anchor=\"middle\" font-size=\"10\">hormones stéroïdes</text><text x=\"80\" y=\"261\" text-anchor=\"middle\" font-size=\"10\">prostaglandines, thromboxane</text><text x=\"80\" y=\"276\" text-anchor=\"middle\" font-size=\"10\">phosphatidylinositol, vit. D</text><rect x=\"186\" y=\"206\" width=\"148\" height=\"86\" rx=\"10\" fill=\"var(--m2)\" fill-opacity=\".1\" stroke=\"var(--m2)\" stroke-width=\"1.3\"/><text x=\"260\" y=\"226\" text-anchor=\"middle\" fill=\"var(--m2)\" font-weight=\"700\" font-size=\"12\">Transport</text><text x=\"260\" y=\"246\" text-anchor=\"middle\" font-size=\"10\">vitamines A, D, E, K :</text><text x=\"260\" y=\"261\" text-anchor=\"middle\" font-size=\"10\">elles suivent les graisses</text><text x=\"260\" y=\"276\" text-anchor=\"middle\" font-size=\"10\">du repas</text><path d=\"M158 116.4L150 94\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\".6\"/><path d=\"M182 116.4L190 94\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\".6\"/><path d=\"M158 183.6L150 206\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\".6\"/><path d=\"M182 183.6L190 206\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\".6\"/></g></svg><figcaption>Une seule famille, définie par l'insolubilité dans l'eau, et quatre métiers.</figcaption></figure>\n<h3>Énergie</h3>\n<ul class=\"pts\">\n<li><b>≈ 9 kcal/g</b>, contre ≈ <strong>4 kcal/g</strong> pour les glucides et les protéines.</li>\n<li><b>Pourquoi</b> : leurs carbones, <strong>très réduits</strong> (pauvres en oxygène), ont plus d'électrons à céder lors de l'oxydation.</li>\n<li><b>Réserve</b> : les <strong>triglycérides</strong> du tissu adipeux.</li>\n</ul>\n<figure class=\"schema\"><svg viewBox=\"0 0 340 314\" role=\"img\" aria-label=\"Valeur énergétique des lipides, des glucides et des protéines, et comparaison des réserves de triglycérides et de glycogène\"><g font-family=\"inherit\" font-size=\"11\" fill=\"currentColor\"><text x=\"8\" y=\"16\" font-weight=\"700\">Énergie par gramme oxydé</text><text x=\"70\" y=\"41\" text-anchor=\"end\">lipides</text><rect x=\"76\" y=\"28\" width=\"189\" height=\"16\" rx=\"4\" fill=\"var(--or)\" fill-opacity=\".55\"/><text x=\"269\" y=\"41\" font-weight=\"700\">≈ 9 kcal/g</text><text x=\"70\" y=\"65\" text-anchor=\"end\">glucides</text><rect x=\"76\" y=\"52\" width=\"84\" height=\"16\" rx=\"4\" fill=\"var(--accent)\" fill-opacity=\".55\"/><text x=\"164\" y=\"65\" font-weight=\"700\">≈ 4 kcal/g</text><text x=\"70\" y=\"89\" text-anchor=\"end\">protéines</text><rect x=\"76\" y=\"76\" width=\"84\" height=\"16\" rx=\"4\" fill=\"var(--m3)\" fill-opacity=\".55\"/><text x=\"164\" y=\"89\" font-weight=\"700\">≈ 4 kcal/g</text><path d=\"M8 110L332 110\" fill=\"none\" stroke=\"var(--trait)\" stroke-width=\"1\"/><text x=\"8\" y=\"128\" font-weight=\"700\">Pourquoi ? Des carbones plus ou moins réduits</text><text x=\"85\" y=\"162\" text-anchor=\"middle\" fill=\"var(--or)\" font-weight=\"700\" font-size=\"12\">–CH₂–CH₂–CH₂–</text><text x=\"85\" y=\"180\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">chaîne d'acide gras</text><text x=\"85\" y=\"194\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">pauvre en oxygène</text><text x=\"255\" y=\"162\" text-anchor=\"middle\" fill=\"var(--accent)\" font-weight=\"700\" font-size=\"12\">–CHOH–CHOH–</text><text x=\"255\" y=\"180\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">chaîne d'un ose</text><text x=\"255\" y=\"194\" text-anchor=\"middle\" fill=\"var(--doux)\" font-size=\"10\">déjà en partie oxydée</text><text x=\"170\" y=\"216\" text-anchor=\"middle\" fill=\"var(--or)\" font-weight=\"700\" font-size=\"10\">plus d'électrons à céder à l'oxydation → plus d'énergie</text><path d=\"M8 228L332 228\" fill=\"none\" stroke=\"var(--trait)\" stroke-width=\"1\"/><text x=\"8\" y=\"246\" font-weight=\"700\">Réserves d'un adulte de poids normal</text><rect x=\"6\" y=\"256\" width=\"160\" height=\"50\" rx=\"8\" fill=\"var(--or)\" fill-opacity=\".12\" stroke=\"var(--or)\" stroke-width=\"1.3\"/><text x=\"86\" y=\"272\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"10\">triglycérides : 10 à 15 kg</text><text x=\"86\" y=\"285\" text-anchor=\"middle\" font-size=\"10\">stockés sans eau</text><text x=\"86\" y=\"298\" text-anchor=\"middle\" font-size=\"10\">plusieurs semaines de jeûne</text><rect x=\"174\" y=\"256\" width=\"160\" height=\"50\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\".12\" stroke=\"var(--accent)\" stroke-width=\"1.3\"/><text x=\"254\" y=\"272\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"10\">glycogène : quelques 100 g</text><text x=\"254\" y=\"285\" text-anchor=\"middle\" font-size=\"10\">≈ 2 g d'eau par gramme</text><text x=\"254\" y=\"298\" text-anchor=\"middle\" font-size=\"10\">à peine une journée</text></g></svg><figcaption>Riches en énergie et stockés sans eau : les triglycérides sont la réserve d'énergie la plus compacte.</figcaption></figure>\n<h3>Structure</h3>\n<ul class=\"pts\">\n<li><b>Membranes</b> : phospholipides, cholestérol, sphingolipides ; <strong>myéline</strong>.</li>\n<li><b>Isolation thermique et amortissement</b> : graisse autour des reins, sous la plante des pieds.</li>\n<li><b>Surfactant pulmonaire</b> : mélange riche en <strong>phospholipides</strong> qui empêche les alvéoles de s'affaisser.</li>\n</ul>\n<h3>Signalisation</h3>\n<ul class=\"pts\">\n<li><b>Hormones stéroïdes</b> : elles traversent la membrane et agissent sur des <strong>récepteurs intracellulaires</strong>.</li>\n<li><b>Prostaglandines et thromboxane</b> : médiateurs locaux issus de l'<strong>acide arachidonique</strong>.</li>\n<li><b>Dérivés du phosphatidylinositol</b> : <strong>seconds messagers</strong>.</li>\n<li><b>Vitamine D</b>.</li>\n</ul>\n<h3>Transport</h3>\n<ul class=\"pts\"><li><b>Vitamines liposolubles A, D, E et K</b> : absorbées avec les graisses du repas, qu'elles suivent ; une mauvaise absorption des graisses entraîne leur <strong>carence</strong>.</li></ul>\n<h3>Bilan du chapitre</h3>\n<ul class=\"pts\">\n<li><b>Lipides</b> = insolubles dans l'eau.</li>\n<li><b>Acides gras</b> : chaîne paire, Cn:m ; Δ depuis la fonction acide, ω depuis le méthyle ; doubles liaisons naturelles <strong>cis</strong> ; deux essentiels, linoléique (ω6) et α-linolénique (ω3).</li>\n<li><b>Triglycérides</b> : glycérol + 3 acides gras ; réserve anhydre à 9 kcal/g ; saponifiables.</li>\n<li><b>Phospholipides et sphingolipides</b> : membranes.</li>\n<li><b>Cholestérol</b> : 27 carbones, 4 cycles, –OH en 3 ; précurseur des stéroïdes, des acides biliaires et de la vitamine D.</li>\n<li><b>Transport</b> : chylomicrons et VLDL (triglycérides), LDL (cholestérol vers les tissus, athérosclérose), HDL (retour au foie).</li>\n</ul>\n<details><summary>Hors programme : le récepteur aux LDL et le prix Nobel</summary>\n<div class=\"hp\"><b>Hors programme</b>Brown et Goldstein (prix Nobel 1985) ont découvert le récepteur aux LDL chez des enfants atteints de la forme homozygote de l'hypercholestérolémie familiale.</div>\n<ul class=\"pts\">\n<li><b>Reconnaissance</b> : le récepteur reconnaît l'apolipoprotéine <strong>B-100</strong> des LDL.</li>\n<li><b>Entrée</b> : endocytose dans des vésicules recouvertes de <strong>clathrine</strong> (biologie cellulaire, chapitre « Le système endomembranaire »), puis dégradation dans les lysosomes.</li>\n<li><b>Rétrocontrôle</b> : le cholestérol libéré freine la synthèse de l'HMG-CoA réductase et celle des récepteurs.</li>\n</ul>\n</details>\n<p class=\"src\">Fiche originale rédigée pour ce site, niveau début de première année, vérifiée sur les ouvrages de référence (Lehninger, <em>Principes de biochimie</em>). Elle ne remplace pas le cours de la faculté.</p>",
+   "retenir": [
+    "Énergie : ≈ 9 kcal/g contre ≈ 4 pour les glucides et les protéines, car leurs carbones très réduits ont plus d'électrons à céder ; réserve : les triglycérides du tissu adipeux.",
+    "Structure : membranes (phospholipides, cholestérol, sphingolipides), myéline, isolation thermique et amortissement, surfactant pulmonaire.",
+    "Signalisation : hormones stéroïdes (récepteurs intracellulaires), prostaglandines et thromboxane, dérivés du phosphatidylinositol (seconds messagers), vitamine D.",
+    "Les vitamines A, D, E et K suivent les graisses du repas : une mauvaise absorption des graisses entraîne leur carence."
+   ],
+   "cartes": [
+    {
+     "q": "Pourquoi les lipides fournissent-ils plus d'énergie que les glucides ?",
+     "r": "Leurs carbones, très réduits (pauvres en oxygène), ont plus d'électrons à céder lors de l'oxydation."
+    },
+    {
+     "q": "Combien de kilocalories fournit un gramme de lipides ? de glucides ou de protéines ?",
+     "r": "Environ 9 kcal pour les lipides, environ 4 kcal pour les glucides et les protéines."
+    },
+    {
+     "q": "Quel est le rôle du surfactant pulmonaire ?",
+     "r": "Ce mélange riche en phospholipides empêche les alvéoles de s'affaisser."
+    },
+    {
+     "q": "À quoi sert la graisse autour des reins ou sous la plante des pieds ?",
+     "r": "À l'isolation thermique et à l'amortissement."
+    },
+    {
+     "q": "Où agissent les hormones stéroïdes ?",
+     "r": "Elles traversent la membrane et agissent sur des récepteurs intracellulaires."
+    },
+    {
+     "q": "Quels médiateurs locaux dérivent de l'acide arachidonique ?",
+     "r": "Les prostaglandines et le thromboxane."
+    },
+    {
+     "q": "Quel rôle jouent les dérivés du phosphatidylinositol ?",
+     "r": "Ce sont des seconds messagers."
+    },
+    {
+     "q": "Pourquoi une mauvaise absorption des graisses entraîne-t-elle des carences vitaminiques ?",
+     "r": "Les vitamines liposolubles A, D, E et K suivent les graisses du repas."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Quels rôles les lipides jouent-ils dans l'organisme ?",
+     "p": [
+      [
+       "Réserve d'énergie, sous forme de triglycérides.",
+       1,
+       ""
+      ],
+      [
+       "Constituants des membranes.",
+       1,
+       ""
+      ],
+      [
+       "Messagers chimiques (hormones stéroïdes, prostaglandines).",
+       1,
+       ""
+      ],
+      [
+       "Catalyse des réactions chimiques, comme les enzymes.",
+       0,
+       "Les enzymes sont des protéines."
+      ],
+      [
+       "Support de l'information génétique.",
+       0,
+       "C'est le rôle de l'ADN."
+      ]
+     ]
+    },
+    {
+     "q": "À propos des rôles des lipides :",
+     "p": [
+      [
+       "Le surfactant pulmonaire est riche en phospholipides.",
+       1,
+       ""
+      ],
+      [
+       "Les hormones stéroïdes agissent sur des récepteurs intracellulaires.",
+       1,
+       ""
+      ],
+      [
+       "Les dérivés du phosphatidylinositol servent de seconds messagers.",
+       1,
+       ""
+      ],
+      [
+       "Une mauvaise absorption des graisses peut entraîner une carence en vitamine K.",
+       1,
+       ""
+      ],
+      [
+       "Les lipides sont plus riches en oxygène que les glucides, d'où leur forte valeur énergétique.",
+       0,
+       "Ils sont pauvres en oxygène : leurs carbones très réduits ont plus d'électrons à céder."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "examen": [
+  {
+   "q": "À propos des acides gras :",
+   "p": [
+    [
+     "Les acides gras naturels ont le plus souvent un nombre pair de carbones.",
+     1,
+     ""
+    ],
+    [
+     "Le dernier carbone de la chaîne, celui du méthyle, est appelé carbone ω.",
+     1,
+     ""
+    ],
+    [
+     "Au pH du sang, la fonction acide est ionisée en carboxylate.",
+     1,
+     ""
+    ],
+    [
+     "L'acide stéarique s'écrit C18:0.",
+     1,
+     ""
+    ],
+    [
+     "La chaîne carbonée d'un acide gras est hydrophobe.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos de la nomenclature des acides gras :",
+   "p": [
+    [
+     "L'acide oléique est un acide gras ω9.",
+     1,
+     ""
+    ],
+    [
+     "L'acide linoléique est un C18:2 de la série ω6.",
+     1,
+     ""
+    ],
+    [
+     "L'acide α-linolénique appartient à la série ω6.",
+     0,
+     "À la série ω3 (18 − 15 = 3)."
+    ],
+    [
+     "Dans la notation Δ, les positions sont comptées à partir du carbone méthyle.",
+     0,
+     "À partir de la fonction acide (C1) ; c'est la notation ω qui part du méthyle."
+    ],
+    [
+     "L'acide arachidonique est un C20:4.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos de la saturation et des acides gras essentiels :",
+   "p": [
+    [
+     "Les doubles liaisons des acides gras naturels sont presque toutes cis.",
+     1,
+     ""
+    ],
+    [
+     "Le point de fusion d'un acide gras augmente avec le nombre de ses doubles liaisons.",
+     0,
+     "Il diminue : les coudes cis empêchent les chaînes de s'empiler."
+    ],
+    [
+     "Les acides gras trans industriels proviennent de l'hydrogénation partielle des huiles végétales.",
+     1,
+     ""
+    ],
+    [
+     "L'acide linoléique est un acide gras essentiel.",
+     1,
+     ""
+    ],
+    [
+     "L'organisme humain peut transformer un acide gras ω6 en ω3.",
+     0,
+     "Jamais : il ne passe pas d'une série à l'autre."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des triglycérides :",
+   "p": [
+    [
+     "Un triglycéride comporte 3 liaisons ester.",
+     1,
+     ""
+    ],
+    [
+     "Les triglycérides sont un constituant majeur des membranes.",
+     0,
+     "Totalement hydrophobes, ils n'entrent pas dans les membranes."
+    ],
+    [
+     "Ils sont stockés dans les adipocytes.",
+     1,
+     ""
+    ],
+    [
+     "Leur saponification par la soude donne du glycérol et des savons.",
+     1,
+     ""
+    ],
+    [
+     "Un gramme de triglycérides fournit environ 9 kcal.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos du cholestérol :",
+   "p": [
+    [
+     "Il possède 27 atomes de carbone.",
+     1,
+     ""
+    ],
+    [
+     "Sa fonction alcool est portée par le carbone 3.",
+     1,
+     ""
+    ],
+    [
+     "Il est présent dans les huiles végétales.",
+     0,
+     "Les végétaux n'en contiennent pas : ils ont des phytostérols."
+    ],
+    [
+     "Il est le précurseur des hormones stéroïdes.",
+     1,
+     ""
+    ],
+    [
+     "Il est saponifiable.",
+     0,
+     "Sans acide gras, il est insaponifiable ; ses esters, eux, sont saponifiables."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des lipoprotéines :",
+   "p": [
+    [
+     "Les chylomicrons sont fabriqués par l'intestin.",
+     1,
+     ""
+    ],
+    [
+     "Les LDL sont les lipoprotéines les plus riches en cholestérol.",
+     1,
+     ""
+    ],
+    [
+     "Les HDL apportent le cholestérol du foie vers les tissus.",
+     0,
+     "L'inverse : elles ramènent le cholestérol en excès des tissus vers le foie."
+    ],
+    [
+     "L'enveloppe d'une lipoprotéine est une bicouche de phospholipides.",
+     0,
+     "C'est une monocouche."
+    ],
+    [
+     "Les statines inhibent l'HMG-CoA réductase.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "À propos des lipides :",
+   "p": [
+    [
+     "Les lipides sont définis par leur insolubilité dans l'eau.",
+     1,
+     ""
+    ],
+    [
+     "Les vitamines A, D, E et K sont liposolubles.",
+     1,
+     ""
+    ],
+    [
+     "Les acides gras libres circulent dans le sang liés à l'albumine.",
+     1,
+     ""
+    ],
+    [
+     "Les hématies utilisent les acides gras comme source d'énergie.",
+     0,
+     "Sans mitochondries, elles ne peuvent pas les oxyder."
+    ],
+    [
+     "Les lipides fournissent environ 4 kcal/g.",
+     0,
+     "Environ 9 kcal/g ; 4 kcal/g, ce sont les glucides et les protéines."
+    ]
+   ]
+  },
+  {
+   "q": "À propos des lipides membranaires et du cholestérol :",
+   "p": [
+    [
+     "La sphingomyéline est formée d'un céramide et de phosphocholine.",
+     1,
+     ""
+    ],
+    [
+     "La maladie de Tay-Sachs est une surcharge en ganglioside.",
+     1,
+     ""
+    ],
+    [
+     "Les acides biliaires sont la principale voie d'élimination du cholestérol.",
+     1,
+     ""
+    ],
+    [
+     "La vitamine D₃ est produite dans la peau sous l'effet des UVB.",
+     1,
+     ""
+    ],
+    [
+     "Le noyau stérane comprend quatre cycles à 6 carbones.",
+     0,
+     "Trois cycles à 6 carbones (A, B, C) et un à 5 carbones (D)."
+    ]
+   ]
+  },
+  {
+   "q": "À propos du transport des lipides et de l'athérosclérose :",
+   "p": [
+    [
+     "Les VLDL sont fabriquées par l'intestin.",
+     0,
+     "Par le foie ; l'intestin fabrique les chylomicrons."
+    ],
+    [
+     "Les chylomicrons sont abondants dans le plasma à jeun.",
+     0,
+     "Ils ont disparu à jeun ; ils apparaissent après un repas gras."
+    ],
+    [
+     "Les cellules spumeuses de la plaque d'athérome sont des macrophages gorgés de lipides.",
+     1,
+     ""
+    ],
+    [
+     "Dans l'hypercholestérolémie familiale, le récepteur aux LDL est défectueux.",
+     1,
+     ""
+    ],
+    [
+     "Le « bon » cholestérol est une molécule différente du « mauvais ».",
+     0,
+     "C'est la même molécule ; seul le transporteur diffère (HDL ou LDL)."
+    ]
+   ]
+  },
+  {
+   "q": "Concernant le cholestérol, quelles propositions sont exactes ?",
+   "p": [
+    [
+     "C'est le précurseur de la vitamine D.",
+     1,
+     ""
+    ],
+    [
+     "Il est apporté uniquement par l'alimentation.",
+     0,
+     "Il est surtout fabriqué par l'organisme, principalement par le foie."
+    ],
+    [
+     "C'est un constituant des membranes animales.",
+     1,
+     ""
+    ],
+    [
+     "Il est fabriqué surtout par les muscles.",
+     0,
+     "Surtout par le foie."
+    ],
+    [
+     "Il circule dans le sang à l'intérieur de lipoprotéines.",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "Un acide gras s'écrit C20:4 Δ5,8,11,14. Quelles propositions sont exactes ?",
+   "p": [
+    [
+     "Il possède 20 carbones et 4 doubles liaisons.",
+     1,
+     ""
+    ],
+    [
+     "C'est un acide gras de la série ω6.",
+     1,
+     "20 − 14 = 6."
+    ],
+    [
+     "L'organisme peut le fabriquer à partir de l'acide linoléique.",
+     1,
+     "C'est l'acide arachidonique, de la même série ω6."
+    ],
+    [
+     "Sa première double liaison, comptée depuis la fonction acide, est entre C5 et C6.",
+     1,
+     ""
+    ],
+    [
+     "Il est de la même série que l'acide α-linolénique.",
+     0,
+     "L'α-linolénique est un ω3 ; celui-ci est un ω6 (20 − 14 = 6)."
+    ]
+   ]
+  },
+  {
+   "q": "À propos de l'acide arachidonique :",
+   "p": [
+    [
+     "Il est souvent estérifié sur le carbone 2 des glycérophospholipides.",
+     1,
+     ""
+    ],
+    [
+     "La phospholipase A₂ le libère des membranes.",
+     1,
+     ""
+    ],
+    [
+     "La cyclo-oxygénase le transforme en prostaglandines et en thromboxane.",
+     1,
+     ""
+    ],
+    [
+     "C'est un acide gras essentiel de la série ω3.",
+     0,
+     "C'est un ω6, que l'organisme fabrique à partir de l'acide linoléique ; les deux essentiels sont le linoléique et l'α-linolénique."
+    ],
+    [
+     "C'est un C20:4.",
+     1,
+     ""
+    ]
+   ]
+  }
+ ],
+ "signalements": [
+  "Aucune erreur factuelle relevée ; texte du cours inchangé. La section « Les acides gras » (8 300 caractères) a été coupée en deux leçons au titre « Saturés et insaturés » ; « Définition et classement » est rattachée à la nomenclature, « Les lipides des membranes » aux triglycérides.",
+  "Leçon « Le transport dans le sang » laissée d'un seul tenant : 13 836 caractères, dont 10 300 de figure SVG (le texte seul fait 3 500 caractères) ; verifier.py la signale comme longue. Alléger le SVG la ramènerait sous la limite.",
+  "Les 16 QCM d'entraînement existants ont été répartis : 13 dans les leçons, 2 dans l'examen (cholestérol, C20:4 Δ5,8,11,14) ; deux ont été retouchés pour ne porter que sur leur leçon ou varier le nombre de propositions vraies (C18:1 ω9 : deux propositions remplacées ; aspirine : la dernière proposition devient vraie).",
+  "Leçon « Saturés, insaturés… » : le renvoi à la fluidité des membranes pointe désormais vers la biologie cellulaire, chapitre « La membrane plasmique » (corrigé en version 2).",
+  "Version 2 (01/12/2026) : leçons réécrites en éléments courts, fond inchangé ; schémas dessinés (classement, acide linoléique numéroté Δ et ω, ω6 / ω3, saturé / cis / trans, empilement des chaînes, séries essentielles et aspirine, triglycéride, adipocyte et lipolyse, saponification et micelle, glycérophospholipide / sphingomyéline / bicouche, cholestérol, ester de cholestérol, devenir du cholestérol, vitamine D, lipoprotéine, quatre classes, circuit, athérome, énergie et réserves, rôles). Ajout d'une précision pour justifier un QCM existant : ≈ 4 kcal/g pour les protéines (leçon des triglycérides)."
+ ]
+}

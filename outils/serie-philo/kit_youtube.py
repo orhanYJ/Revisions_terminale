@@ -185,6 +185,38 @@ META = {
         tags=["HLP", "HLP terminale", "spécialité HLP", "bac HLP", "humanités littérature philosophie",
               "éducation transmission émancipation", "Montaigne", "Rousseau", "Émile", "Kant", "Condorcet",
               "Jules Ferry", "Vallès", "roman d'apprentissage", "Flaubert", "Arendt", "interprétation", "essai HLP"]),
+    "hlp-e2": dict(
+        titre_yt="Les expressions de la sensibilité · Cours complet + sujets corrigés | HLP Terminale",
+        sous="Rousseau · Baudelaire · Proust", img="e2-voyageur.jpg", gros="Sentir",
+        accroche="De la pitié de Rousseau à la madeleine de Proust, comment la littérature a-t-elle appris à dire ce "
+                 "qu'on ressent ? Toute la deuxième entrée du programme de HLP, avec deux sujets corrigés pas à pas.",
+        pill2="+ 2 sujets corrigés",
+        exos_txt="deux sujets type bac corrigés : une interprétation littéraire sur la Cinquième Promenade des "
+                 "Rêveries de Rousseau, puis un essai philosophique",
+        exos=["Interprétation littéraire : un extrait de la Cinquième Promenade des Rêveries du promeneur solitaire "
+              "de Rousseau (brouillon, introduction, trois parties, conclusion) (sujet d'entraînement)",
+              "Essai philosophique : « Peut-on être heureux sans penser ? » — Rousseau, Pascal, Épicure, Kant, "
+              "Bergson (sujet d'entraînement)"],
+        tags=["HLP", "HLP terminale", "humanités littérature philosophie", "bac HLP", "expressions de la sensibilité",
+              "Rousseau", "Rêveries du promeneur solitaire", "Baudelaire", "Correspondances", "romantisme",
+              "mal du siècle", "Proust madeleine", "Lamartine Le Lac", "Bergson", "interprétation littéraire",
+              "essai philosophique", "révisions bac 2027"]),
+    "hlp-e3": dict(
+        titre_yt="Les métamorphoses du moi · Cours complet + sujet corrigé | HLP Terminale",
+        sous="Montaigne · Rousseau · Rimbaud · Freud", img="e3-narcisse.jpg", gros="Je est un autre",
+        accroche="Quand tu dis « moi », de quoi parles-tu vraiment ? De Montaigne à Sartre, tout ce qu'il faut savoir "
+                 "sur la troisième entrée du programme de HLP, avec un sujet corrigé pas à pas.",
+        pill2="+ 1 sujet corrigé",
+        exos_txt="un sujet type bac corrigé sur la préface des Contemplations de Hugo (1856) : "
+                 "l'interprétation littéraire puis l'essai philosophique",
+        exos=["Interprétation littéraire : « Comment Hugo fait-il de l'histoire de son âme un “miroir” pour le lecteur ? » "
+              "— introduction et plan en trois mouvements (sujet d'entraînement)",
+              "Essai philosophique : « Parler de soi, est-ce toujours parler des autres ? » — plan en trois parties "
+              "(sujet d'entraînement)"],
+        tags=["HLP", "HLP terminale", "bac HLP", "humanités littérature philosophie", "métamorphoses du moi", "le moi",
+              "Montaigne", "Descartes", "Rousseau Confessions", "Rimbaud je est un autre", "Freud", "Nietzsche",
+              "écriture de soi", "autobiographie", "Hugo Contemplations", "interprétation littéraire",
+              "essai philosophique", "révisions bac 2027"]),
     "nsi-ch1": dict(
         titre_yt="Programmation orientée objet · Cours complet + exercices corrigés | NSI Terminale",
         sous="classe · objet · self · méthodes", img="nsi-ch1-memoire.jpg", gros="Les objets",
@@ -199,6 +231,34 @@ META = {
         tags=["NSI", "NSI terminale", "spécialité NSI", "bac NSI", "programmation orientée objet", "POO", "Python",
               "classe", "objet", "instance", "attribut", "méthode", "constructeur", "__init__", "self",
               "encapsulation", "épreuve pratique NSI", "exercices corrigés"]),
+    "nsi-ch2": dict(
+        titre_yt="Récursivité en Python : pile d'appels, Fibonacci, Hanoï, dichotomie | NSI Terminale bac",
+        sous="cas de base · pile · terminaison", img="nsi-ch2-arbre.jpg", gros="s'appelle elle-même ?",
+        accroche="Une fonction qui s'appelle elle-même, et pourtant elle s'arrête : voici comment. Méthode, pile "
+                 "d'exécution, terminaison, coûts et pièges, avec trois exercices corrigés pour le bac.",
+        pill2="+ 3 exercices corrigés",
+        exos_txt="trois exercices corrigés : prédire la sortie de deux programmes, un sujet d'épreuve pratique "
+                 "(la dichotomie récursive) et un exercice type bac (la suite de Syracuse)",
+        exos=["Exercice 1 : prédire la sortie — un affichage avant et après l'appel, puis la somme des chiffres de 2026.",
+              "Exercice 2, épreuve pratique : compléter une dichotomie récursive, analyser une version fautive, justifier la terminaison.",
+              "Exercice 3, type bac : la suite de Syracuse (temps de vol, altitude, pile d'exécution, version itérative)."],
+        tags=["récursivité", "fonction récursive", "NSI", "NSI terminale", "bac NSI", "Python", "pile d'exécution",
+              "cas de base", "RecursionError", "Fibonacci", "puissance rapide", "tours de Hanoï", "dichotomie",
+              "Sierpinski", "Syracuse", "algorithmique", "révision bac 2027"]),
+    "nsi-ch3": dict(
+        titre_yt="Listes, piles, files : le cours complet de NSI Terminale (LIFO, FIFO, listes chaînées) | Bac NSI",
+        sous="pile · file · liste chaînée", img="nsi-ch3-pile-file.jpg", gros="LIFO / FIFO",
+        accroche="Le bouton retour de ton navigateur, le Ctrl+Z et la file d'attente d'une imprimante cachent trois structures "
+                 "de données que le bac adore. Tu sauras les implémenter en Python, choisir la bonne et éviter les pièges classiques.",
+        pill2="+ 3 exercices corrigés",
+        exos_txt="trois exercices corrigés : prédire la sortie d'un programme, un sujet d'épreuve pratique "
+                 "(le bon parenthésage) et un exercice type bac (l'historique d'un navigateur)",
+        exos=["Exercice 1 : prédire la sortie d'une boucle sur une liste chaînée.",
+              "Exercice 2, épreuve pratique : vérifier le bon parenthésage d'une expression avec une pile.",
+              "Exercice 3, type bac : l'historique d'un navigateur avec deux piles (visiter, retour, avancer, coût)."],
+        tags=["NSI", "NSI terminale", "bac NSI", "structures de données", "pile", "file", "liste chaînée", "LIFO", "FIFO",
+              "type abstrait", "interface et implémentation", "Python", "notation polonaise inverse",
+              "épreuve pratique NSI", "révisions bac", "cours NSI", "informatique lycée"]),
     "ses-e2": dict(
         titre_yt="Commerce international et chaînes de valeur · Cours complet + sujets corrigés | SES Terminale",
         sous="Ricardo · HOS · compétitivité · protectionnisme", img="e2-elephant.jpg", gros="Le commerce",
@@ -284,10 +344,12 @@ MATIERE = {
     # HLP « livre ancien » : cuir sombre, rubrication rouge et or ; les chapitres du programme s'appellent des entrées
     "hlp": dict(nom="HLP", court="HLP", desc="HLP", fond="#2a2018", fond_rgb="42,32,24",
                 acc="#D9A441", pill="#A8322A", pill_c="#FBF3E2", txt="#F3E9D2", txt2="#C9B89A", ombre="0,0,0",
-                unite="Entrée", unite_court="Entrée", romain=True),
+                unite="Entrée", unite_court="Entrée", romain=True,
+                police="'Exlibris Titrage','EB Garamond',serif", sous_police="'EB Garamond',serif"),
     # NSI « flux de données » : nuit bleue, cyan et violet
     "nsi": dict(nom="NSI", court="NSI", desc="NSI", fond="#070b1a", fond_rgb="7,11,26",
-                acc="#5CE1E6", pill="#5CE1E6", pill_c="#070b1a", txt="#E6ECFF", txt2="#9AA8D6", ombre="0,0,0"),
+                acc="#5CE1E6", pill="#5CE1E6", pill_c="#070b1a", txt="#E6ECFF", txt2="#9AA8D6", ombre="0,0,0",
+                police="'Space Grotesk',sans-serif", sous_police="'JetBrains Mono',monospace", sous_style="normal"),
 }
 ROMAIN = ["", "I", "II", "III", "IV", "V", "VI"]
 
@@ -464,7 +526,7 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:%(fond)s
 .img:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,%(fond)s 0%%,rgba(%(rgb)s,.85) 22%%,rgba(%(rgb)s,.15) 60%%,rgba(%(rgb)s,0) 100%%)}
 .txt{position:absolute;left:70px;top:0;bottom:0;width:780px;display:flex;flex-direction:column;justify-content:center;color:%(txt)s;font-family:%(police)s}
 .sur{font-weight:700;font-size:34px;letter-spacing:.08em;text-transform:uppercase;color:%(acc)s}
-.gros{overflow:hidden;font-weight:700;font-size:132px;line-height:.95;padding-bottom:.14em;margin:22px 0 8px;letter-spacing:-.02em;text-shadow:0 4px 30px rgba(%(ombre)s,.6)}
+.gros{overflow:hidden;font-weight:700;font-size:132px;line-height:.95;padding-top:.16em;padding-bottom:.14em;margin:6px 0 8px;letter-spacing:-.02em;text-shadow:0 4px 30px rgba(%(ombre)s,.6)}
 .trait{width:260px;height:9px;border-radius:5px;background:%(trait)s;margin:4px 0 22px}
 .sous{font-family:%(spol)s;font-style:%(sstyle)s;font-size:40px;color:%(txt2)s}
 .bas{display:flex;gap:16px;margin-top:44px}

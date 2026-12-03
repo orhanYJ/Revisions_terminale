@@ -1,13 +1,14 @@
 // Service worker — L'Index raisonné (PWA)
 // Stratégie : réseau d'abord pour la page (HTML), cache d'abord pour les assets.
-const CACHE = "philo-v65";
-const CORE = [
+const CACHE = "philo-v78";
+const PREFIXE = "philo-";   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
+const CORE = [/* compte */ '../commun/compte/compte.js?v=3fbfdd52', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, 
   "./",
   "./index.html",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png"
-];
+, /* par-coeur */ './par-coeur.js?v=c4475acd', './par-coeur-data.js?v=91e14e61'];
 
 // Installation : pré-cache des ressources de base.
 self.addEventListener("install", function (event) {
@@ -25,7 +26,7 @@ self.addEventListener("activate", function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(
-        keys.filter(function (k) { return k !== CACHE; })
+        keys.filter(function (k) { return k !== CACHE && k.indexOf(PREFIXE) === 0; })
             .map(function (k) { return caches.delete(k); })
       );
     }).then(function () {
@@ -38,6 +39,7 @@ self.addEventListener("activate", function (event) {
 self.addEventListener("fetch", function (event) {
   var req = event.request;
   if (req.method !== "GET") return;
+  if (/(^|\.)(googleapis|firebaseapp|google)\.com$/.test(new URL(req.url).hostname)) return;   /* compte : services Google, jamais en cache */
 
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // laisser passer les polices Google, etc.
