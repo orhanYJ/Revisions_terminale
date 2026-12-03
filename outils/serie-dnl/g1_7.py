@@ -136,7 +136,7 @@ SCENES = [
         "pl": dict(type="liste", titre="A possible plan", cles=["structures", "serves", "visible"], items=[
             "I. Maritimisation structures the global economy", "II. But it serves other factors: TNCs and states",
             "Judgement: the most visible factor, not the most important"], x=150, y=150, w=980),
-        "cr1": dict(type="tableau", img="g1-carte-routes-en", de=[1.0, .5, .5], a=[1.08, .5, .45], legende=CARTE_ROUTES),
+        "cr1": dict(type="tableau", img="g1-carte-routes-en", de=[1.3, .5, .41], a=[1.38, .5, .41], legende=CARTE_ROUTES),
         "cr2": dict(type="tableau", img="g1-carte-routes-en", de=[1.7, .74, .36], a=[2.1, .76, .33], legende=CARTE_ROUTES),
         "p1": dict(type="liste", titre="I. Maritimisation structures the economy", items=[
             "Trade: 80% by volume, between three centres", "Gigantism: CMA CGM Notre Dame, 24,000 TEUs",
@@ -190,7 +190,7 @@ SCENES = [
         "{bil.2}At the end of part two: but this framework is designed by companies and states. "
         "{bil.3}And the conclusion gathers them: transnational companies and states decide where the ships go. Maritimisation is the most visible factor. It is not the most important.",
     ], vis={
-        "cz": dict(type="tableau", img="g1-carte-routes-en", de=[1.3, .3, .5], a=[2.2, .27, .52], legende=CARTE_ROUTES),
+        "cz": dict(type="tableau", img="g1-carte-routes-en", de=[1.5, .3, .42], a=[2.2, .27, .5], legende=CARTE_ROUTES),
         "mp": dict(type="liste", titre="Model paragraph · part II", cles=["idea", "located", "shows"], items=[
             "Idea: states shape maritime routes · China's Belt and Road, to secure raw materials and food",
             "Located example: Chancay, Peru · 60% COSCO · Nov. 2024 · −20% time and cost to Shanghai and Ningbo-Zhoushan",
@@ -226,7 +226,7 @@ SCENES = [
         "{lim.4}And at world scale, it cannot show a strait itself: Malacca is only about three kilometres wide at its narrowest. "
         "Still, the map shows the essential: world oil depends on a handful of narrow passages.",
     ], vis={
-        "cm": dict(type="tableau", img="g1-carte-choke-en", de=[1.0, .5, .5], a=[1.1, .52, .45], legende=CARTE_CHOKE),
+        "cm": dict(type="tableau", img="g1-carte-choke-en", de=[1.3, .5, .43], a=[1.4, .52, .42], legende=CARTE_CHOKE),
         "ex3": dict(type="exo", niveau="dbq", titre="How useful is this map for understanding why maritime choke points are strategic?",
                     src="Question written for this video, on a map of the theme", enonce=["Part a) of a DBQ"],
                     donnees=["Oil and the choke points: oil in transit, 2023 (EIA)", "piracy (French Ministry of the Armed Forces)"]),
@@ -238,7 +238,7 @@ SCENES = [
         "j1": dict(type="note", terme="Model · the first two lines", cles=["largely", "thematic"],
                    t="Largely useful. A thematic world map of oil in transit through straits and canals in 2023 (EIA), with piracy data (French Ministry of the Armed Forces).",
                    etape="Judgement first · then the document in one sentence", x=150, y=190, w=980),
-        "cz2": dict(type="tableau", img="g1-carte-choke-en", de=[1.6, .62, .42], a=[2.1, .66, .42], legende=CARTE_CHOKE),
+        "cz2": dict(type="tableau", img="g1-carte-choke-en", de=[1.8, .63, .44], a=[2.2, .66, .47], legende=CARTE_CHOKE),
         "lim": dict(type="liste", titre="The limits · your own knowledge at work", items=[
             "Oil only: yet ≈ 12% of world trade passes through Suez", "A snapshot: by 2025, Suez 8.8 → 4.9 · the Cape 6 → 9.1",
             "Piracy not dated: 668 incidents in 2011 → 375 in 2020", "World scale: Malacca is ≈ 3 km wide at its narrowest"],
@@ -264,7 +264,7 @@ SCENES = [
     ], vis={
         "ex4": dict(type="exo", niveau="dbq", titre="Using the map and your own knowledge, assess the extent to which maritime choke points make world trade vulnerable.",
                     src="Question written for this video", enonce=["Part b) of a DBQ · the map + your own knowledge"]),
-        "cz3": dict(type="tableau", img="g1-carte-choke-en", de=[2.2, .57, .36], a=[1.6, .55, .52], legende=CARTE_CHOKE),
+        "cz3": dict(type="tableau", img="g1-carte-choke-en", de=[2.2, .6, .45], a=[1.8, .58, .40], legende=CARTE_CHOKE),
         "vb": dict(type="cols", g="Vulnerable", gq="Ever Given: 6 days (2021) · Houthis → the Cape (late 2023) · ≈ 60% of China's oil through Malacca",
                    d="But trade adapts", dq="the Cape: 11,940 vs 8,440 nm (Rotterdam–Singapore) · piracy down since 2011 · Malacca's neighbours cooperate",
                    vs="vs"),
@@ -294,14 +294,14 @@ SCENES = [
         "or": dict(type="liste", titre="The oral · coefficient 10", items=[
             "20 min of preparation", "5 min: presentation of a key issue", "5 min: questions", "5 min: discussion of a key term"],
             x=170, y=130, w=940),
-        "ki": dict(type="liste", titre="Theme 1 · the six key issues", petit=True, items=[
-            "Assess the main factors affecting maritime trade patterns",
-            "Geostrategic importance: conflict rather than cooperation?",
-            "Arctic routes: do the benefits far outweigh the constraints?",
-            "Examine the reasons for geopolitical tension over maritime areas",
-            "Evaluate maritimisation in the organisation of the global economy",
-            "Britain or France: the role of maritime powers"], x=130, y=90, w=1020),
-        "kt": dict(type="nuage", items=["The Arctic", "Containerisation", "EEZs", "Globalisation", "Choke points", "Maritime power"]),
+        "ki": dict(type="liste", titre="Theme 1 · the six key issues", items=[
+            "Main factors affecting maritime trade patterns",
+            "Maritime areas: conflict rather than cooperation?",
+            "Arctic routes: benefits against constraints",
+            "Geopolitical tension over maritime areas: why?",
+            "Maritimisation and the global economy",
+            "Britain or France: the role of maritime powers"], x=90, y=80, w=1100),
+        "kt": dict(type="liste", titre="Theme 1 · the six key terms", items=["The Arctic", "Containerisation", "Exclusive Economic Zones (EEZs)", "Globalisation", "Maritime choke points", "Maritime power"], x=250, y=110, w=780),
         "tip": dict(type="note", terme="Prepare once, use twice", cles=["five", "essay"],
                     t="Key issue 5 is almost the June 2025 essay: the same plan, the same judgement, the same examples.",
                     etape="Evaluate the importance of maritimisation…", x=170, y=200, w=940),
@@ -333,12 +333,12 @@ SCENES = [
         "pa3": dict(type="pause", t="Your judgement in one sentence: conflict, cooperation… or both, and which weighs more?",
                     sous="Pause the video, write it, then play on for a model plan."),
         "oi": dict(type="liste", titre="Five minutes · a model plan", cles=["Judgement", "Assessment"], items=[
-            "Intro (40 s) · Judgement: conflict more often, but the law of the sea allows cooperation",
-            "I. Conflict: nine-dash line, Fiery Cross Reef · 2016 ruling ignored · 220 vessels (2021) · the Arctic",
-            "Assessment: where routes and resources are at stake, force often wins over law",
-            "II. Cooperation: EEZs and arbitration · Israel–Lebanon (2022) · Malacca · high seas treaty (2023)",
-            "Assessment: cooperation is real, but slower, and depends on states",
-            "Conclusion (30 s): confirm, recall the assessments, open"], x=110, y=100, w=1060),
+            "Intro (40 s) · Judgement: conflict more often",
+            "I. Conflict: nine-dash line · 2016 ruling ignored",
+            "Assessment: force often wins over law",
+            "II. Cooperation: Israel–Lebanon 2022 · high seas",
+            "Assessment: real cooperation, but slower",
+            "Conclusion (30 s): confirm, recall, open"], x=90, y=70, w=1100),
         "why": dict(type="note", terme="Assess all the way through", cles=["announces", "small", "confirms"],
                     t="The introduction announces your answer, each part ends with a small judgement, the conclusion confirms them.",
                     etape="Speak from short notes, not from a written text", x=170, y=200, w=940),

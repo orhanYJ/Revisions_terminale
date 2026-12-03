@@ -26,7 +26,7 @@ PRONONCIATION = {"TEUs": "tee-ee-yous", "TEU": "tee-ee-you", "CMA": "C M A", "CG
                  "Havre": "Ahv-ruh", "Valemax": "Vah-lay-max", "Hedland": "Hed-land", "Maersk": "Mairsk",
                  "COSCO": "Cosco", "Klang": "Klahng", "Irina": "Ee-ree-na", "Barbie": "Bar-bee"}
 
-MAP_ROUTES = "Map: the maritimisation of the global economy · Natural Earth data"
+MAP_ROUTES = "Map: shipping routes · Natural Earth data"
 
 SCENES = [
     # ================================================================ ouverture
@@ -48,7 +48,7 @@ SCENES = [
         "plan": dict(type="liste", titre="Maritime Areas and Geopolitics · eight episodes", items=[
             "A maritime world: ships, boxes, ports", "Riches of the sea, and its hidden network",
             "EEZs, choke points and the high seas", "The Arctic: the route of the future?", "Claims and sea power",
-            "France, a great maritime power", "Geography at the exam", "Recap"], x=170, y=96, w=940),
+            "France, a great maritime power", "Geography at the exam", "Recap"], x=170, y=70, w=940, petit=True),
         "titre": dict(type="titre", sur="DNL Geography · Maritime Areas · Episode 1", t="A maritime world",
                       sous="globalisation · containers · giant ships · ports"),
     }),
@@ -63,6 +63,7 @@ SCENES = [
         "And globalisation has sped up the growth of international trade, and of cultural exchange.",
         "{-def1}{ban}So what carries most of it? The sea. On the twenty-ninth of September 2016, "
         "the Secretary-General of the United Nations, Ban Ki-moon, said it in one sentence.",
+        "{-ban}",
         ("C", "maritime transport is the backbone of global trade and the global economy", "c_ban"),
         "{-c_ban}{-ban}{ph1}Here is what this backbone looks like. Pasir Panjang, in Singapore: a terminal of the second biggest "
         "container port in the world. Look at where it stands: at the southern tip of the Malay Peninsula, between the Indian Ocean and the Pacific.",
@@ -89,9 +90,8 @@ SCENES = [
         ("P", 0.8),
         "{-five}{q3}But can the sea really be that political? Here is a strange case.",
         "{-q3}{scs}Vietnam, 2023. The film Barbie is banned. Why? Because one of its maps seemed to show China's nine-dash line: "
-        "Beijing's claim over most of the South China Sea. A map drawn for a film… and a whole country bans it.",
-        "{bar}This shows that the sea is so political that even a cartoon map becomes a geopolitical stake. "
-        "The nine-dash line will come back in episode five.",
+        "Beijing's claim over most of the South China Sea.",
+        "{bar}This shows that the sea is so political that even a cartoon map becomes a geopolitical stake.",
     ], vis={
         "cols1": dict(type="cols", g="A highway", gq="the sea carries most of world trade", d="A stake",
                       dq="states compete to control it", vs="+"),
@@ -101,7 +101,7 @@ SCENES = [
             x=170, y=130, w=940),
         "q3": dict(type="question", t="Can the sea really be that political?"),
         "scs": dict(type="tableau", img="g1-carte-scs-en", de=[1.0, .5, .45], a=[1.45, .5, .45],
-                    legende="Map: territorial claims in the South China Sea · Natural Earth data"),
+                    legende="Map: South China Sea · Natural Earth data"),
         "bar": dict(type="note", terme="Vietnam, 2023", cles=["Barbie", "nine-dash"],
                     t="The film Barbie is banned: one of its maps seemed to show China's “nine-dash line”.",
                     etape="Even a cartoon map becomes a geopolitical stake.", x=170, y=430, w=940),
@@ -146,8 +146,7 @@ SCENES = [
         "{gf.1}Oil tankers: half of the fleet in 1980… only twenty-eight per cent in 2024. "
         "{gf.2}Dry bulk, iron ore, grain, coal: up from twenty-seven to forty-three per cent. "
         "{gf.3}General cargo collapses, from seventeen to four. {gf.4}And container ships: from a tiny share… to fourteen per cent.",
-        "So two lessons. The rise of the container ship is the great change since 1980. "
-        "But in tonnage, raw materials still dominate: dry bulk and oil.",
+        "The rise of the container ship is the great change since 1980. But in tonnage, raw materials still dominate.",
         "{-gf}{ph2}Here is where the bulk comes from. Port Hedland, in Western Australia: the largest bulk export port in the world. "
         "It ships more than five hundred million tonnes a year, almost all of it iron ore, loaded onto bulk carriers bound for Asia.",
         "This shows that raw materials carried in bulk weigh most in sea trade.",
@@ -174,7 +173,7 @@ SCENES = [
         "in standard-sized metal boxes, twenty feet long, which can be transferred from one mode of transport to another: ship, truck, train. "
         "{def2.1}Intermodal is the key word: the same box goes on by train or by truck, without being opened.",
         "{-def2}{teu}And a unit you will see everywhere: the TEU, the twenty-foot equivalent unit. "
-        "One TEU is the volume of one twenty-foot box, six point one metres long. Every figure about container ships is counted in TEUs.",
+        "One TEU is the volume of one twenty-foot box, six point one metres long. ",
         "{-teu}{ix}Where did it begin? In 1956, the Ideal X sails from Newark to Houston: the first container ship. "
         "It is run by an American trucker, Malcolm McLean. The idea: boxes that go straight from trucks to the ship… and back onto trucks at the other end. "
         "{ix.1}This shows that a standard box cut out the slow handling of goods between transport modes.",
@@ -200,8 +199,8 @@ SCENES = [
          beats=[
         "{m24}The logic is simple: the bigger the ship, the lower the cost of each container. So ships keep growing. "
         "Today the biggest container carriers carry about {!24,000 TEUs}twenty-four thousand TEUs.",
-        "{-m24}{top}And the biggest all look alike. In the 2025 ranking, the ten biggest ship classes all carry between twenty-three thousand "
-        "and twenty-four thousand three hundred and forty-six TEUs. The record: the MSC Irina.",
+        "{-m24}{top}In the 2025 ranking, the ten biggest ship classes all carry between twenty-three thousand "
+        "and twenty-four thousand three hundred and forty-six TEUs, the record of the MSC Irina.",
         "{-top}{gig}How big is that, really? {gig.1}Longer than four football fields, or five Airbus A380s. "
         "{gig.2}Bigger than the Empire State Building, or the Eiffel Tower. {gig.3}A propeller more than ten metres across. "
         "{gig.4}A tank of liquefied gas that could hold the Statue of Liberty. {gig.5}An engine as powerful as ten A380 jet engines. "
@@ -255,10 +254,10 @@ SCENES = [
                      etape="They order the giant ships and design the routes.", x=170, y=200, w=940),
         "gc": dict(type="graphe", titre="The four largest container shipping companies, 2026 (million TEUs)", x=150, y=120, w=980, h=500,
                    ax=dict(x=[0, 9], y=[0, 5], gx=[0, 2, 4, 6, 8], gy=[], lx="million TEUs", ly=""),
-                   el=[dict(type="droite", pts=[[0, 4], [6.10, 4]], c="el", ep=40, lbl="MSC (Switzerland) · 20.1%", lp=[7.55, 4.62]),
-                       dict(type="droite", pts=[[0, 3], [4.28, 3]], c="vert", ep=40, lbl="Maersk (Denmark) · 14.1%", lp=[5.75, 3.62]),
-                       dict(type="droite", pts=[[0, 2], [3.87, 2]], c="sa", ep=40, lbl="CMA CGM (France) · 12.7%", lp=[5.4, 2.62]),
-                       dict(type="droite", pts=[[0, 1], [3.36, 1]], c="or", ep=40, lbl="COSCO (China) · 11.1%", lp=[4.75, 1.62])]),
+                   el=[dict(type="droite", pts=[[0, 4], [6.10, 4]], c="el", ep=40, lbl="MSC (Switzerland) · 20.1%", lp=[7.55, 4]),
+                       dict(type="droite", pts=[[0, 3], [4.28, 3]], c="vert", ep=40, lbl="Maersk (Denmark) · 14.1%", lp=[5.75, 3]),
+                       dict(type="droite", pts=[[0, 2], [3.87, 2]], c="sa", ep=40, lbl="CMA CGM (France) · 12.7%", lp=[5.4, 2]),
+                       dict(type="droite", pts=[[0, 1], [3.36, 1]], c="or", ep=40, lbl="COSCO (China) · 11.1%", lp=[4.75, 1])]),
         "cma": dict(type="note", terme="CMA CGM · Marseille", cles=["1978", "third"],
                     t="Created in 1978 by Jacques Saadé through a series of mergers: France's leading container shipping company, third in the world.",
                     etape="Rodolphe Saadé, chairman and CEO: the world's second shipping line by 2027?", x=170, y=190, w=940),
@@ -280,7 +279,7 @@ SCENES = [
         "{gp.3}Then Ningbo, {gp.4}Shenzhen, {gp.5}Guangzhou, {gp.6}Busan, {gp.7}Hong Kong, {gp.8}Qingdao, {gp.9}Tianjin {gp.10}and Dubai. "
         "{gp.11}And the first European port? Rotterdam… only eleventh, with fourteen point five.",
         "{-gp}{map4}The example is Shanghai. It overtook Singapore in 2010. And in 2024, it became the first port in the world "
-        "to handle fifty million TEUs in a year. The busiest container port on the planet, for fifteen years in a row. "
+        "to handle fifty million TEUs in a year. The busiest container port in the world, fifteen years in a row. "
         "This shows that the centre of world shipping has moved to China.",
         "{-map4}{sg}And Singapore is still a giant: connected to more than six hundred ports, it handled thirty-nine million TEUs in 2023.",
     ], vis={
@@ -298,7 +297,7 @@ SCENES = [
                        for i, (n, v) in enumerate([("Shanghai", 42), ("Singapore", 36.6), ("Ningbo", 26.4), ("Shenzhen", 25.7),
                                                    ("Guangzhou", 21.9), ("Busan", 21.7), ("Hong Kong", 19.6), ("Qingdao", 19.3),
                                                    ("Tianjin", 16), ("Dubai", 15), ("Rotterdam", 14.5)])]),
-        "map4": dict(type="tableau", img="g1-carte-routes-en", de=[1.9, .78, .34], a=[2.6, .8, .3], legende=MAP_ROUTES),
+        "map4": dict(type="tableau", img="g1-carte-routes-en", de=[1.9, .78, .34], a=[2.4, .78, .36], legende=MAP_ROUTES),
         "sg": dict(type="note", terme="Also · Singapore", cles=["600", "39"],
                    t="Connected to more than 600 ports, it handled 39 million TEUs in 2023.", x=170, y=220, w=940),
     }),
@@ -347,9 +346,6 @@ SCENES = [
         "The old port could not keep up. {rep1.2}Two: gigantism. Ultra-large container ships need deep water, a draft of sixteen metres, "
         "which the shallow, silted estuary did not offer. {rep1.3}Three: the lack of space, in the city and in the estuary: so the port moved offshore. "
         "{rep1.4}And four: to stay the world's first port, to compete with Singapore, and to serve the Yangtze hinterland.",
-        "{-rep1}{dif}And why was it complicated? Because islands had to be reclaimed from the sea, far from the coast, "
-        "and a sea bridge, the longest in the world, had to be built. Work at sea, in an area of currents and typhoons: "
-        "costly, and technically difficult.",
     ], vis={
         "ex1": dict(type="exo", niveau="quiz", titre="Why was it necessary to build the port of Yangshan?",
                     src="Question written for this video", enonce=["More than one answer expected: give at least three reasons."]),
@@ -360,9 +356,6 @@ SCENES = [
             "Gigantism: giant ships need deep water (16-m draft), the silted estuary did not offer it",
             "No space left in the city and the estuary: the port moved offshore",
             "Stay the world's first port, compete with Singapore, serve the Yangtze hinterland"], x=130, y=120, w=1020),
-        "dif": dict(type="note", terme="Why was it complicated?", cles=["reclaimed", "bridge"],
-                    t="Islands reclaimed from the sea, far from the coast, and the world's longest sea bridge to build.",
-                    etape="Work at sea, among currents and typhoons: costly and technically difficult.", x=170, y=200, w=940),
     }),
 
     # ================================================================ I.1.8 chaînes de valeur et NDIT
@@ -373,9 +366,9 @@ SCENES = [
         "This is a {!global value chain}global value chain: production split into stages, located in different countries. "
         "{def4.1}And seaborne trade connects the stages: it carries raw materials and semi-processed goods to production hubs, "
         "and it delivers finished products to consumers.",
-        "{-def4}{nidl}Container shipping made this possible. It allowed transnational corporations, TNCs, to source goods all over the world, "
-        "and to build global production networks. And it shaped the New International Division of Labour. "
-        "{nidl.g}In the developed world: the offices and the headquarters. "
+        "Container shipping made this possible. It allowed transnational corporations, TNCs, to source and produce all over the world. "
+        "And it shaped the New International Division of Labour. "
+        "{-def4}{nidl}{nidl.g}In the developed world: the offices and the headquarters. "
         "{nidl.d}Close to the ports of less developed countries: the factories, to take advantage of cheaper labour. "
         "Think of Unilever, H&M or Apple: for these three, the factories are in Asia. The result is the maritimisation of whole economies.",
         "{-nidl}{gca}Here is the example. {gca.g}Australia loads the most seaborne cargo in the world: about one point five billion tons in 2023, "
