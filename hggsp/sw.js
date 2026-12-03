@@ -1,6 +1,6 @@
-var CACHE = 'hggsp-v17';
+var CACHE = 'hggsp-v18';
 var PREFIXE = 'hggsp-';   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
-var ASSETS = [/* compte */ '../commun/compte/compte.js?v=3fbfdd52', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assistant.js?v=10', /* par-coeur */ './par-coeur.js?v=ae980961', './par-coeur-data.js?v=78bb793f'];
+var ASSETS = [/* compte */ '../commun/compte/compte.js?v=749b491d', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assistant.js?v=10', /* par-coeur */ './par-coeur.js?v=ae980961', './par-coeur-data.js?v=78bb793f'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
