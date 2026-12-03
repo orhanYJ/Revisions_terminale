@@ -199,6 +199,20 @@ META = {
         tags=["NSI", "NSI terminale", "spécialité NSI", "bac NSI", "programmation orientée objet", "POO", "Python",
               "classe", "objet", "instance", "attribut", "méthode", "constructeur", "__init__", "self",
               "encapsulation", "épreuve pratique NSI", "exercices corrigés"]),
+    "nsi-ch2": dict(
+        titre_yt="Récursivité en Python : pile d'appels, Fibonacci, Hanoï, dichotomie | NSI Terminale bac",
+        sous="cas de base · pile · terminaison", img="nsi-ch2-arbre.jpg", gros="s'appelle elle-même ?",
+        accroche="Une fonction qui s'appelle elle-même, et pourtant elle s'arrête : voici comment. Méthode, pile "
+                 "d'exécution, terminaison, coûts et pièges, avec trois exercices corrigés pour le bac.",
+        pill2="+ 3 exercices corrigés",
+        exos_txt="trois exercices corrigés : prédire la sortie de deux programmes, un sujet d'épreuve pratique "
+                 "(la dichotomie récursive) et un exercice type bac (la suite de Syracuse)",
+        exos=["Exercice 1 : prédire la sortie — un affichage avant et après l'appel, puis la somme des chiffres de 2026.",
+              "Exercice 2, épreuve pratique : compléter une dichotomie récursive, analyser une version fautive, justifier la terminaison.",
+              "Exercice 3, type bac : la suite de Syracuse (temps de vol, altitude, pile d'exécution, version itérative)."],
+        tags=["récursivité", "fonction récursive", "NSI", "NSI terminale", "bac NSI", "Python", "pile d'exécution",
+              "cas de base", "RecursionError", "Fibonacci", "puissance rapide", "tours de Hanoï", "dichotomie",
+              "Sierpinski", "Syracuse", "algorithmique", "révision bac 2027"]),
     "nsi-ch3": dict(
         titre_yt="Listes, piles, files : le cours complet de NSI Terminale (LIFO, FIFO, listes chaînées) | Bac NSI",
         sous="pile · file · liste chaînée", img="nsi-ch3-pile-file.jpg", gros="LIFO / FIFO",
