@@ -276,7 +276,7 @@ SCENES = [
         "{cor.7}Et tout cela se confond, comme de longs échos, dans une ténébreuse et profonde unité. Ça s'appelle une {!synesthésie}synesthésie.",
         "{-cor}{d_syn}Le sonnet passe donc des correspondances verticales, entre la nature et l'esprit, {d_syn.1}aux synesthésies horizontales, entre les sens. "
         "Sentir, c'est déchiffrer. La sensibilité poétique devient une forme de connaissance, et le poète, l'interprète d'un sens caché.",
-        "{-d_syn}{tab_tur}Mais Baudelaire invente aussi une sensibilité de la ville, et du présent. ", "En mille huit cent soixante-trois, dans Le Peintre de la vie moderne, il définit ce qu'il appelle la modernité.{-tab_tur}",
+        "{-d_syn}{tab_tur}Mais Baudelaire invente aussi une sensibilité de la ville, et du présent. ", "Dans un essai de mille huit cent soixante-trois, Le Peintre de la vie moderne, il définit ce qu'il appelle la modernité.{-tab_tur}",
         ("C", "La modernité, c'est le transitoire, le fugitif, le contingent, la moitié de l'art, dont l'autre moitié est l'éternel et l'immuable.", "c_mod"),
         "{-c_mod}{spl}Retiens bien : la modernité n'est que la moitié de l'art. L'autre moitié, c'est l'éternel.",
         "{spl.1}Et le {!spleen}spleen ? C'est un ennui profond, oppressant, une angoisse du temps. Il succède au mal du siècle, et il s'oppose à l'Idéal.",
