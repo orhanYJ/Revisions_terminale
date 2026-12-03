@@ -1,7 +1,7 @@
 {
-  "name": "Connaissance du Monde — Sensibiliser ou interdire",
+  "name": "Connaissance du Monde — Le modèle australien",
   "short_name": "CDM",
-  "description": "Dossier de recherche : sommeil, écrans et santé des adolescents au Royaume-Uni",
+  "description": "Dossier de recherche : comment le Royaume-Uni s'est servi de l'exemple australien pour interdire les réseaux sociaux avant seize ans",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,7 +9,17 @@
   "theme_color": "#26202E",
   "lang": "fr",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
