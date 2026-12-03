@@ -11,7 +11,7 @@ from syllabus import SYLLABUS
 P = os.path.join(D, "..", "..", "dnl", "index.html")
 s = open(P, encoding="utf-8").read()
 
-INTERDIT = r"(?i)\bros\b|orhan|philip|bellon|\bcourse\b|\bteacher|worksheet|\bslides?\b|professeur|diapo|feuille|11 (december|décembre) 1941"
+INTERDIT = r"(?i)\bros\b|orhan|\bphilip\b|bellon|\bcourse\b|\bteacher|worksheet|\bslides?\b|professeur|diapo|feuille|11 (december|décembre) 1941"
 ORAL = {}
 for th in SYLLABUS:
     fi, ft = D + th["id"].replace("-", "_") + "_issues.json", D + th["id"].replace("-", "_") + "_terms.json"
