@@ -4,5 +4,6 @@
    publiée avec sa voix, puis relancer build.py. */
 var VIDEOS = {
   ch1: { code: "nsi-ch1", dispo: true, min: 27 },
+  ch2: { code: "nsi-ch2", dispo: true, min: 27 },
   ch3: { code: "nsi-ch3", dispo: true, min: 28 }
 };
