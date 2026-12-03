@@ -22,7 +22,9 @@ PRONONCIATION = {"Yangshan": "Yahng-shahn", "Waigaoqiao": "Why-gow-chyow", "Dong
                  "Ningbo-Zhoushan": "Ning-bo Joe-shahn", "Xi Jinping": "Shee Jin-ping", "Bab el-Mandeb": "Bab el-Man-deb",
                  "Houthi": "Hoo-thee", "Hormuz": "Hor-mooz", "Malacca": "Ma-lacka", "Ki-moon": "Kee-moon",
                  "Sujet": "Soo-zhay", "COSCO": "Cosco", "Spratly": "Sprat-lee", "Montego": "Mon-tee-go",
-                 "thalassocracy": "tha-la-sock-ra-see", "UNCLOS": "Un-klos", "TEUs": "T E Us"}
+                 "thalassocracy": "tha-la-sock-ra-see", "UNCLOS": "Un-klos", "TEUs": "T E Us",
+                 "Ningbo": "Ning-bo", "Shenzhen": "Shen-jen", "Busan": "Boo-san", "EEZ": "E E Z", "EEZs": "E E Zs",
+                 "CMA": "C M A", "CGM": "C G M", "H&M": "H and M"}
 
 CARTE_ROUTES = "Map: The maritimisation of the global economy · Natural Earth data"
 CARTE_CHOKE = "Map: Oil and the choke points · Natural Earth data"
@@ -54,7 +56,7 @@ SCENES = [
          beats=[
         "{fmt}The written exam lasts four hours. {fmt.1}You choose between two papers. Sujet A: a history essay, and a geography document-based question. "
         "{fmt.2}Sujet B: the reverse. A geography essay, and a history DBQ. You cannot mix them. "
-        "{fmt.3}Give about two hours to each question: history and geography each count for half the mark.",
+        "{fmt.3}Give about two hours to each question.",
         "{-fmt}{qs}What will they ask you? {qs.1}An essay asks you to explain… or to assess. Explain means several reasons: you should find yourself writing because. {qs.2}Assess, how far, to what extent: that means weighing. "
         "For, against, a hierarchy of factors, and a clear judgement. "
         "{qs.3}The DBQ has two parts. Part a): how useful is the document? Part b): a short essay, with the document and your own knowledge.",
@@ -68,7 +70,7 @@ SCENES = [
         "The link: this shows that ports follow the giant ships out to sea.",
     ], vis={
         "fmt": dict(type="liste", titre="The written exam · 4 hours", items=[
-            "Sujet A: history essay + geography DBQ", "Sujet B: geography essay + history DBQ", "≈ 2 hours per question · half the mark each"],
+            "Sujet A: history essay + geography DBQ", "Sujet B: geography essay + history DBQ", "≈ 2 hours per question"],
             x=170, y=140, w=940),
         "qs": dict(type="liste", titre="Two kinds of questions", cles=["because", "judgement"], items=[
             "Essay · Explain: several reasons… “because”", "Essay · Assess / How far: for, against, hierarchy, judgement",
@@ -175,7 +177,7 @@ SCENES = [
 
     # ================================================================ V. un paragraphe
     dict(id="para", chap="The essay · a model paragraph", fond="nuit", humeur="tension",
-         retenir="Model paragraph: states shape maritime routes · Chancay, Peru: 60% COSCO, November 2024, 20% shorter and cheaper to Shanghai and Ningbo-Zhoushan · this shows that a state's strategy draws the route.",
+         retenir="Model paragraph: states shape maritime routes · Chancay, Peru: 60% COSCO, November 2024, sailing times and costs to Shanghai and Ningbo-Zhoushan cut by 20% · this shows that a state's strategy draws the route.",
          beats=[
         "{cz}Now one paragraph of part two, with the golden rule. Look at the west coast of South America. That dotted line, across the Pacific, is a new line of the Belt and Road. "
         "It ends at Chancay, in Peru.",
@@ -193,7 +195,7 @@ SCENES = [
         "cz": dict(type="tableau", img="g1-carte-routes-en", de=[1.5, .3, .42], a=[2.2, .27, .5], legende=CARTE_ROUTES),
         "mp": dict(type="liste", titre="Model paragraph · part II", cles=["idea", "located", "shows"], items=[
             "Idea: states shape maritime routes · China's Belt and Road, to secure raw materials and food",
-            "Located example: Chancay, Peru · 60% COSCO · Nov. 2024 · −20% time and cost to Shanghai and Ningbo-Zhoushan",
+            "Located example: Chancay, Peru · 60% COSCO · Nov. 2024 · −20% sailing time and cost to Shanghai and Ningbo-Zhoushan",
             "Link: this shows that a state's strategy draws the route; the ship follows"], x=150, y=140, w=980),
         "bil": dict(type="liste", titre="A short judgement at the end of each part", items=[
             "End of I: maritimisation is the framework of the global economy", "End of II: but companies and states design it",
@@ -402,7 +404,7 @@ QUIZ = [
          ex="Assess the validity: weigh maritimisation against other factors, then judge."),
     dict(q="Which example illustrates “states shape maritime routes”?", r=["The Ever Given in the Suez Canal", "Chancay, Peru, and China's Belt and Road",
          "The Scandola nature reserve", "Port Hedland's iron ore"], ok=1, voir="mp",
-         ex="60% owned by COSCO, inaugurated in November 2024: direct lines to Shanghai and Ningbo-Zhoushan, 20% shorter and cheaper."),
+         ex="60% owned by COSCO, inaugurated in November 2024: direct lines to Shanghai and Ningbo-Zhoushan cut sailing times and costs by 20%."),
     dict(q="What must the first line of a DBQ part a) contain?", r=["A quotation", "The date of the map", "A judgement: largely / partly useful…",
          "A definition"], ok=2, voir="st",
          ex="Then the document in one sentence, a paragraph of strengths and a paragraph of limits."),

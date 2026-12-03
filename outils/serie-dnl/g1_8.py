@@ -22,7 +22,8 @@ PRONONCIATION = {"Yangshan": "Yahng-shahn", "Chancay": "Chan-kai", "Xi Jinping":
                  "COP15": "Cop fifteen", "Karish": "Ka-reesh", "Qana": "Ka-na", "Saint-Nazaire": "San Na-zair",
                  "Le Havre": "Luh Ahvr", "Toulon": "Too-lon", "Marseille": "Mar-say", "Fos": "Foss",
                  "Charles de Gaulle": "Sharl de Goal", "Murmansk": "Moor-mansk", "Bahrain": "Bah-rain",
-                 "Ki-moon": "Kee-moon", "Nasser": "Nas-ser"}
+                 "Ki-moon": "Kee-moon", "Nasser": "Nas-ser", "EEZ": "E E Z", "EEZs": "E E Zs", "CMA": "C M A",
+                 "CGM": "C G M", "Polynesia": "Polly-nee-zha", "Marseille-Fos": "Mar-say Foss"}
 
 CARTE_ROUTES = "Map: The maritimisation of the global economy · Natural Earth data"
 CARTE_CHOKE = "Map: Oil and the choke points · Natural Earth data"
@@ -111,7 +112,7 @@ SCENES = [
          beats=[
         "{eez}Part two: why the seas have become strategic. First, the {!EEZ}. A band of two hundred nautical miles, where the coastal state controls the resources. "
         "It comes from the UN Convention on the Law of the Sea, signed at Montego Bay, in 1982.",
-        "{-eez}{zz}Beyond it, the high seas, which belong to no state. And where two EEZs meet, the line is drawn halfway… which can divide even allies. "
+        "{-eez}{zz}Beyond it, the high seas, which belong to no state. And where two EEZs meet, the line is drawn halfway… and delimiting it can cause disputes. "
         "Jersey, May 2021: in the post-Brexit fishing row, France threatened to cut off the island's electricity. This shows that sea limits can divide even allies.",
         "{-zz}{cm}Second, the choke points. Narrow, crowded passages on the great shipping routes, natural straits or man-made canals. Close one, and world trade suffers.",
         "{-cm}{f2}The figures. {f2.1}The Suez Canal carries about twelve per cent of world trade. "
@@ -183,7 +184,7 @@ SCENES = [
         "{f4.4}And the dispute has gone global: the Quad, Japan, the USA, Australia and India, puts forward a Free and Open Indo-Pacific. "
         "This shows that force, not law, often decides at sea.",
         "{-f4}{lib}But not always. In 2022, Israel and Lebanon, two countries technically at war, agreed on their maritime border: "
-        "Karish for Israel, Qana for Lebanon. This shows that delimiting the sea can let even enemies share its resources.",
+        "Karish for Israel, Qana for Lebanon. This shows that delimiting the sea can let even enemies exploit its resources.",
         "{-lib}{mp}Behind it all, sea power. {!Maritime power}: a state able to control its coast and to exert influence on near and far countries.",
         "{-mp}{ba}Look at the map: American bases ring the world, from Bahrain to Guam. {ba.1}The US Navy has eleven aircraft carriers. "
         "{ba.2}It weighs three point four million tonnes, almost five times China's navy, the third in the world. "
@@ -198,7 +199,7 @@ SCENES = [
             "The Quad: Japan, USA, Australia, India · a Free and Open Indo-Pacific"], x=130, y=110, w=1020, bande=True),
         "lib": dict(type="note", terme="But cooperation is possible", cles=["2022", "enemies"],
                     t="Israel–Lebanon, 2022: two countries technically at war agree on their sea border. Karish for Israel, Qana for Lebanon.",
-                    etape="This shows that delimiting the sea can let even enemies share its resources", x=170, y=170, w=940),
+                    etape="This shows that delimiting the sea can let even enemies exploit its resources", x=170, y=170, w=940),
         "mp": dict(type="def", terme="Maritime power", cles=["control", "influence"],
                    t="A state able to control its coast and to exert influence on both nearby and far countries.",
                    etape="Key term · part IV", x=170, y=190, w=940),
@@ -220,7 +221,7 @@ SCENES = [
         "{me.2}The maritime economy: two point five per cent of GDP, and about three hundred thousand direct jobs. "
         "{me.3}And protection: twenty-three point five per cent of French waters in a marine protected area, in July 2019.",
         "{-me}{ve}So, the verdict. {!Between power and fear of decline}. Marseille is fifty-third in the world, for the second EEZ on Earth. "
-        "This shows that France is a great maritime power at sea, but not in its ports.",
+        "This shows that France is a great maritime power at sea, but only a middle-ranking one in its ports.",
     ], vis={
         "mo": dict(type="tableau", img="g1-carte-monde-en", de=[1.5, .45, .36], a=[1.6, .5, .36], legende=CARTE_MONDE),
         "f5": dict(type="liste", titre="France · the strengths", items=[
@@ -266,7 +267,7 @@ SCENES = [
             dict(nom="UNCLOS", d=1982, q="EEZs created"), dict(nom="Shanghai", d=2010, q="first port"),
             dict(nom="Piracy", d=2011, q="668 incidents"), dict(nom="Ruling", d=2016, q="12 July"),
             dict(nom="Ever Given", d=2021, q="23 March"), dict(nom="Israel–Lebanon", d=2022, q="sea border"),
-            dict(nom="Houthis", d=2023, q="late 2023"), dict(nom="Chancay", d=2024, q="50 M TEUs"),
+            dict(nom="Houthis", d=2023, q="late 2023"), dict(nom="Shanghai · Chancay", d=2024, q="50 M TEUs · new port"),
         ]),
     }),
 
@@ -376,7 +377,7 @@ QUIZ = [
          ex="The tribunal, in the case brought by the Philippines, rejected the line; China ignored the ruling."),
     dict(q="Which key term is defined as “a state able to control its coast and to exert influence on near and far countries”?",
          r=["Globalisation", "Maritime power", "Containerisation", "Choke point"], ok=1, voir="mp",
-         ex="Maritime power: the US Navy, with its bases from Bahrain to Guam, is the model."),
+         ex="Maritime power: the US Navy's overseas bases, from Bahrain to Guam, let it exert influence on far countries."),
     dict(q="Why does France stand “between power and fear of decline”?", r=["It has no overseas territories",
          "It has the 2nd EEZ and a first-rank navy, but its ports are middle-ranking", "It has no navy",
          "Its ports are the biggest in Europe"], ok=1, voir="ve",
@@ -389,7 +390,6 @@ QUIZ = [
 CREDITS = [
     "Content: DNL Geography, Theme 1 · Maritime Areas and Geopolitics at the Heart of a Globalised World.",
     "Quiz questions written for this video.",
-    "Maps: drawn for this series from Natural Earth data (public domain); oil data: U.S. Energy Information Administration (2023); "
-    "US bases: Council on Foreign Relations.",
+    "Maps: drawn for this series from Natural Earth data (public domain); oil data: U.S. Energy Information Administration (2023).",
     "Music: original. Voice: synthetic (generated locally with Qwen3-TTS).",
 ]
