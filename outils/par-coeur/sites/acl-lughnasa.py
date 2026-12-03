@@ -20,8 +20,8 @@ NOM = "Dancing at Lughnasa"
 SOURCE = "acl-lughnasa/index.html"
 CONFIG = config()
 
-ACTES = {"act1": ("Act One", "Acte I — Dancing at Lughnasa", "Act One"),
-         "act2": ("Act Two", "Acte II — Dancing at Lughnasa", "Act Two")}
+ACTES = {"act1": ("Act One", "Acte I : Dancing at Lughnasa", "Act One"),
+         "act2": ("Act Two", "Acte II : Dancing at Lughnasa", "Act Two")}
 DEBUT_ACTE_2 = 45   # première page de l'acte II dans le PDF de travail (« Act Two: Jack revived », p. 45)
 
 # La citation à apprendre : une ou deux phrases des fiches du site, celles qui portent « les mots »
@@ -165,14 +165,14 @@ def citations(soup):
             "x": x,
             "g": "cit-lieu",
             "cit": cit,
-            "fr": "<p><b>" + t_fr + "</b> — " + loc_fr + "</p><p>" + phrases(an_fr, 1) + "</p>",
+            "fr": "<p><b>" + t_fr + "</b> : " + loc_fr + "</p><p>" + phrases(an_fr, 1) + "</p>",
             "date": float(p0),
             "dl": ou,
             "ev": t_en,
             "qc": t_en,
             "rc": ou,
         })
-        parleur = t_en.split(" — ")[0].strip()
+        parleur = re.split(r"\s*(?: —|:)\s", t_en)[0].strip()
         if parleur in QUI:
             cit_html = "“" + cit + "”"
             qui_c[a].append({
@@ -194,13 +194,13 @@ def extraire(html):
     mom = moments(soup)
     cit, qui = citations(soup)
     unites = [{
-        "id": "moments", "titre": "Dancing at Lughnasa — the key moments, in order", "court": "Key moments",
+        "id": "moments", "titre": "Dancing at Lughnasa: the key moments, in order", "court": "Key moments",
         "paquets": paquets([("Act One", mom["act1"]), ("Act Two", mom["act2"])]),
     }]
     for a in ("act1", "act2"):
         unites.append({
             "id": "cit-" + a,
-            "titre": "Dancing at Lughnasa — quotations, " + ACTES[a][0],
+            "titre": "Dancing at Lughnasa: quotations, " + ACTES[a][0],
             "court": "Quotations · " + ACTES[a][0],
             "paquets": paquets([("Quotations", cit[a]), ("Who says it?", qui[a])]),
         })

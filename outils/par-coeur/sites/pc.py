@@ -83,7 +83,7 @@ DEFS = [
     ("ch1", "Polybase", "{Espèce qui} peut en capter plusieurs {(des protons)}.",
      {"rc": "Peut capter plusieurs protons"}),
     # Chapitre 2 — Méthodes physiques d'analyse
-    ("ch2", "Méthode physique d'analyse", "{Elle} mesure une grandeur physique de la solution — couleur, conductivité, absorption d'un rayonnement — <strong>sans faire réagir</strong> l'échantillon, qui ressort intact.",
+    ("ch2", "Méthode physique d'analyse", "{Elle} mesure une grandeur physique de la solution (couleur, conductivité, absorption d'un rayonnement) <strong>sans faire réagir</strong> l'échantillon, qui ressort intact.",
      {"rc": "Mesure une grandeur sans faire réagir l'échantillon"}),
     ("ch2", "Méthode chimique d'analyse", "{Elle} fait réagir l'espèce étudiée avec un réactif.",
      {"rc": "Fait réagir l'espèce étudiée avec un réactif"}),
@@ -341,7 +341,7 @@ def extraire(html):
         unites.append({
             "id": cid,
             "titre": titre,
-            "court": re.sub(r"^Chapitre \d+ — ", "", titre),
+            "court": re.sub(r"^Chapitre \d+ (?:—|:) ", "", titre),
             "ancre": "#" + bloc["id"] + " .fx-intro",
             "lien": "Apprendre ces formules par cœur",
             "paquets": paquets(groupes),

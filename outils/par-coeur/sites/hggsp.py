@@ -344,7 +344,7 @@ def chapitre(cid, C, th, deja, frise):
 def dossier(th, D, fc_theme, frise):
     tid = th["id"]
     base = tid + "|dossier|"
-    pts = [{"k": base + "programme", "t": "Le programme", "q": "Thème %d — %s" % (th["n"], th["titre"]),
+    pts = [{"k": base + "programme", "t": "Le programme", "q": "Thème %d : %s" % (th["n"], th["titre"]),
             "qq": "La problématique et les quatre chapitres du thème ?", "r": "<b>Problématique :</b> " + th["pb"],
             "pts": ["Introduction : " + th["intro"]["t"], "Axe 1 : " + th["axes"][0]["t"], "Axe 2 : " + th["axes"][1]["t"],
                     "Objet conclusif : " + th["otc"]["t"]]}]
@@ -387,7 +387,7 @@ def dossier(th, D, fc_theme, frise):
         if i < len(p_autres) and len(out) % 3 == 2:
             out.append(p_autres[i]); i += 1
     out += p_autres[i:]
-    return {"id": tid + "-dossier", "titre": "T%d · Dossier du thème — frise, notions, sujet" % th["n"],
+    return {"id": tid + "-dossier", "titre": "T%d · Dossier du thème : frise, notions, sujet" % th["n"],
             "court": "T%d · Frise et notions" % th["n"], "paquets": out}
 
 

@@ -28,7 +28,7 @@
   /* ---------- CONFIG (propre à chaque site, écrit par outils/par-coeur/build.py) ---------- */
   var SITE = "maths";
   var NOM = "Maths";
-  var DONNEES = "par-coeur-data.js?v=b340956b";
+  var DONNEES = "par-coeur-data.js?v=0a654005";
   var COULEURS = {"fond": "var(--papier2, #FFFDF7)", "fond2": "var(--papier, #FBF8EF)", "encre": "var(--pq-encre, #1B2A5E)", "encre2": "var(--pq-encre2, #4D5779)", "trait": "var(--ligne2, #D2C9AF)", "acc": "var(--bleu, #2343A8)", "acc-fonce": "var(--pq-bleu-fonce, #1A3285)", "sur-acc": "var(--sur-c, #FFFFFF)", "vert": "var(--pq-vert, #23774F)", "rouge": "var(--pq-rouge, #C2372B)"};
   var POLICES = {"texte": "var(--sans, system-ui, sans-serif)", "titre": "var(--serif, Georgia, serif)"};
   var BOUTON = {"avant": "header.tete #bTheme", "classe": "ic-btn pq-maths", "libelle": "Par cœur", "flottant": "right:16px;bottom:90px"};

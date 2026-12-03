@@ -4,8 +4,8 @@
   "titre": "If + présent : les conditionnels 0 et 1",
   "accroche": "Condition réelle : if + présent. Vérité générale → présent dans les deux parties ; conséquence future → will.",
   "regle": [
-   "<b>Conditionnel 0</b> (vérité générale, réaction automatique) : <i>if</i> + présent, présent — <i>If you heat ice, it melts.</i>",
-   "<b>Conditionnel 1</b> (situation future possible) : <i>if</i> + présent, <i>will</i> + base — <i>If it rains, we'll stay inside.</i>",
+   "<b>Conditionnel 0</b> (vérité générale, réaction automatique) : <i>if</i> + présent, présent (<i>If you heat ice, it melts.</i>)",
+   "<b>Conditionnel 1</b> (situation future possible) : <i>if</i> + présent, <i>will</i> + base (<i>If it rains, we'll stay inside.</i>)",
    "Jamais <i>will</i> dans la proposition en <i>if</i> : <i>If you come</i>, pas <i>If you will come</i>, même pour parler du futur.",
    "<i>if</i> = si (ce n'est pas sûr) ; <i>when</i> = quand (ça arrivera, c'est certain).",
    "La principale peut être un impératif : <i>If you see Tom, tell him to call me.</i>"
@@ -112,10 +112,10 @@
   "titre": "L'inversion emphatique : Never have I…",
   "accroche": "Un adverbe négatif ou restrictif en tête de phrase → ordre de la question (auxiliaire + sujet) : Never have I seen…",
   "regle": [
-   "Après <i>Never, Rarely, Seldom, Little, Under no circumstances</i> en tête : auxiliaire + sujet — <i>Rarely <b>have</b> we <b>seen</b> such courage.</i>",
+   "Après <i>Never, Rarely, Seldom, Little, Under no circumstances</i> en tête : auxiliaire + sujet (<i>Rarely <b>have</b> we <b>seen</b> such courage.</i>)",
    "Pas d'auxiliaire dans la phrase ? On ajoute <i>do / does / did</i> + base : <i>Little <b>did</b> I <b>know</b>…</i>",
    "<i>Not only</i> + inversion…, <i>but</i> + sujet + <i>also</i> ; <i>Hardly / Scarcely</i> + past perfect… <i>when</i> ; <i>No sooner</i> + past perfect… <i>than</i>.",
-   "<i>Only then, Only when…, Only after…, Not until…</i> : l'inversion porte sur la <b>principale</b> — <i>Only when he left did I understand.</i>",
+   "<i>Only then, Only when…, Only after…, Not until…</i> : l'inversion porte sur la <b>principale</b> (<i>Only when he left did I understand.</i>)",
    "Registre soutenu : parfait pour une accroche ou une conclusion d'essay, à doser."
   ],
   "exemples": [
@@ -442,7 +442,7 @@
    "<i>Had</i> + sujet + participe = <i>If</i> + past perfect : <i>Had we left earlier, we would have arrived on time.</i>",
    "<i>Should</i> + sujet + base = <i>If</i> + présent, avec une idée d'éventualité (si jamais) : <i>Should you need help, call this number.</i>",
    "<i>Were</i> + sujet + <i>to</i> + base = <i>If</i> + prétérit : <i>Were she to resign…</i> ; <i>Were it not for</i> / <i>Had it not been for</i> = sans.",
-   "Négation : <i>Had I <b>not</b> known</i>, <i>Should you <b>not</b> wish</i> — jamais <i>Hadn't I known</i>.",
+   "Négation : <i>Had I <b>not</b> known</i>, <i>Should you <b>not</b> wish</i>, jamais <i>Hadn't I known</i>.",
    "Registre formel : lettres officielles, essays, discours."
   ],
   "exemples": [
@@ -547,10 +547,10 @@
   "titre": "wish, if only",
   "accroche": "wish et if only expriment un regret : on recule d'un temps, comme après if dans les conditionnels.",
   "regle": [
-   "Regret sur le présent : <i>wish</i> + prétérit — <i>I wish I had more time</i> (je n'en ai pas). Avec <i>be</i> : <i>I wish I were taller.</i>",
-   "Regret sur le passé : <i>wish</i> + past perfect — <i>I wish I had listened.</i>",
-   "Agacement, envie qu'une autre personne change : <i>wish</i> + <i>would</i> — <i>I wish you would stop interrupting.</i> Pas de <i>I wish I would</i>.",
-   "Capacité qui manque : <i>wish</i> + <i>could</i> — <i>I wish I could swim.</i> <i>If only</i> a le même sens que <i>I wish</i>, en plus fort."
+   "Regret sur le présent : <i>wish</i> + prétérit, <i>I wish I had more time</i> (je n'en ai pas). Avec <i>be</i> : <i>I wish I were taller.</i>",
+   "Regret sur le passé : <i>wish</i> + past perfect (<i>I wish I had listened.</i>)",
+   "Agacement, envie qu'une autre personne change : <i>wish</i> + <i>would</i>, <i>I wish you would stop interrupting.</i> Pas de <i>I wish I would</i>.",
+   "Capacité qui manque : <i>wish</i> + <i>could</i>, <i>I wish I could swim.</i> <i>If only</i> a le même sens que <i>I wish</i>, en plus fort."
   ],
   "exemples": [
    {
@@ -616,8 +616,8 @@
    },
    {
     "t": "faute",
-    "q": "If only I {didn't eat} that seafood last night — I feel terrible now.",
-    "c": "If only I hadn't eaten that seafood last night — I feel terrible now.",
+    "q": "If only I {didn't eat} that seafood last night: I feel terrible now.",
+    "c": "If only I hadn't eaten that seafood last night: I feel terrible now.",
     "ex": "Regret sur le passé (last night) : if only + past perfect (hadn't eaten)."
    },
    {
@@ -653,15 +653,15 @@
   "titre": "should have, must have, can't have, needn't have",
   "accroche": "Modal + have + participe passé : pour juger ou déduire après coup ce qui s'est passé.",
   "regle": [
-   "<i>should have</i> + participe : reproche ou regret — <i>You should have told me</i> (tu aurais dû).",
+   "<i>should have</i> + participe : reproche ou regret, <i>You should have told me</i> (tu aurais dû).",
    "Déduction sur le passé : <i>must have</i> (sûrement), <i>can't / couldn't have</i> (impossible), <i>might / may / could have</i> (peut-être). En anglais britannique, l'impossibilité se dit <i>can't have</i>, pas <i>mustn't have</i>.",
    "<i>needn't have</i> + participe : on l'a fait, mais c'était inutile. <i>didn't need to</i> + base : ce n'était pas nécessaire (souvent, on ne l'a pas fait).",
    "Le modal ne change pas : c'est <i>have</i> + participe qui porte le passé (<i>should have gone</i>, jamais <i>should had gone</i>)."
   ],
   "exemples": [
    {
-    "en": "You [[should have called]] me — I was worried.",
-    "fr": "Tu aurais dû m'appeler — je m'inquiétais."
+    "en": "You [[should have called]] me: I was worried.",
+    "fr": "Tu aurais dû m'appeler : je m'inquiétais."
    },
    {
     "en": "The streets are wet: it [[must have rained]] in the night.",
@@ -936,8 +936,8 @@
    },
    {
     "t": "faute",
-    "q": "Call me {unless} you need anything — I'll be at home all evening.",
-    "c": "Call me if you need anything — I'll be at home all evening.",
+    "q": "Call me {unless} you need anything: I'll be at home all evening.",
+    "c": "Call me if you need anything: I'll be at home all evening.",
     "ex": "Le sens est « si tu as besoin de quelque chose » → if. Unless voudrait dire « sauf si »."
    },
    {
@@ -974,10 +974,10 @@
   "titre": "would rather, had better, it's time",
   "accroche": "Trois tournures au temps inattendu : I'd rather stay, I'd rather you stayed, you'd better go, it's time we left.",
   "regle": [
-   "<i>would rather</i> + base sans <i>to</i> : préférence — <i>I'd rather walk than take the bus.</i> <i>prefer</i> se construit avec <i>to</i> : <i>I prefer walking to driving.</i>",
-   "Préférence sur ce que fait une autre personne : <i>would rather</i> + sujet + prétérit — <i>I'd rather you didn't tell her.</i>",
-   "<i>had better</i> + base : conseil fort, avertissement — <i>You'd better hurry.</i> Négation : <i>You'd better not…</i>",
-   "<i>It's (high) time</i> + sujet + prétérit : il est (grand) temps que — <i>It's time we left.</i>"
+   "<i>would rather</i> + base sans <i>to</i> : préférence, <i>I'd rather walk than take the bus.</i> <i>prefer</i> se construit avec <i>to</i> : <i>I prefer walking to driving.</i>",
+   "Préférence sur ce que fait une autre personne : <i>would rather</i> + sujet + prétérit (<i>I'd rather you didn't tell her.</i>)",
+   "<i>had better</i> + base : conseil fort, avertissement, <i>You'd better hurry.</i> Négation : <i>You'd better not…</i>",
+   "<i>It's (high) time</i> + sujet + prétérit : il est (grand) temps que (<i>It's time we left.</i>)"
   ],
   "exemples": [
    {
@@ -1087,7 +1087,7 @@
    "<i>there is / there are</i> pour dire que quelque chose existe : <i>There are two problems.</i> Jamais <i>It has</i> ni <i>It is</i> pour « il y a ».",
    "<i>it is</i> pour la météo, l'heure, la distance, une description : <i>It's cold. It's ten miles to the coast.</i>",
    "<i>it</i> annonce le vrai sujet : <i>It is important to vote. It is said that…</i> ; durée nécessaire : <i>It takes an hour to get there.</i>",
-   "Après <i>find, make, consider</i> : <i>it</i> + adjectif + <i>to</i> — <i>I find it hard to concentrate.</i> On ne supprime pas <i>it</i>."
+   "Après <i>find, make, consider</i> : <i>it</i> + adjectif + <i>to</i>, <i>I find it hard to concentrate.</i> On ne supprime pas <i>it</i>."
   ],
   "exemples": [
    {
@@ -1193,8 +1193,8 @@
   "titre": "Les conditionnels mixtes",
   "accroche": "Quand la condition et la conséquence ne sont pas à la même époque, on mélange les conditionnels 2 et 3.",
   "regle": [
-   "Condition passée → conséquence présente : <i>If</i> + past perfect, <i>would</i> + base — <i>If I had taken the job, I would live in Paris now.</i>",
-   "Condition présente (trait permanent) → conséquence passée : <i>If</i> + prétérit, <i>would have</i> + participe — <i>If he were more careful, he wouldn't have crashed.</i>",
+   "Condition passée → conséquence présente : <i>If</i> + past perfect, <i>would</i> + base (<i>If I had taken the job, I would live in Paris now.</i>)",
+   "Condition présente (trait permanent) → conséquence passée : <i>If</i> + prétérit, <i>would have</i> + participe (<i>If he were more careful, he wouldn't have crashed.</i>)",
    "Les repères de temps décident : <i>now, today, still</i> → <i>would</i> + base ; <i>yesterday, last year</i> → <i>would have</i> + participe."
   ],
   "exemples": [
@@ -1301,9 +1301,9 @@
   "titre": "Les propositions participiales",
   "accroche": "Un participe peut remplacer toute une proposition, à condition que son sujet soit celui de la phrase.",
   "regle": [
-   "<i>-ing</i> : action simultanée ou cause — <i>Walking home, I met Ben. Not knowing the way, we asked a farmer.</i>",
-   "<i>Having</i> + participe passé : action antérieure — <i>Having finished the essay, she went to bed.</i>",
-   "Participe passé seul : sens passif — <i>Born in 1903, Orwell…</i> ; <i>Written in a hurry, the letter was full of mistakes.</i>",
+   "<i>-ing</i> : action simultanée ou cause (<i>Walking home, I met Ben. Not knowing the way, we asked a farmer.</i>)",
+   "<i>Having</i> + participe passé : action antérieure (<i>Having finished the essay, she went to bed.</i>)",
+   "Participe passé seul : sens passif (<i>Born in 1903, Orwell…</i>) ; <i>Written in a hurry, the letter was full of mistakes.</i>",
    "Le sujet sous-entendu doit être celui de la principale ; sinon, le participe est « en l'air » et la phrase est fautive.",
    "<i>with</i> + nom + <i>-ing</i> ajoute une circonstance : <i>With prices rising, families are cutting back.</i>"
   ],
@@ -1516,9 +1516,9 @@
   "titre": "Le subjonctif : It is essential that he be…",
   "accroche": "Après les verbes et adjectifs d'exigence (insist, recommend, essential…), la base verbale : that he be, that she leave.",
   "regle": [
-   "<i>suggest, recommend, insist, demand, propose</i> + <i>that</i> + sujet + <b>base verbale</b> : pas de -s, <i>be</i> à toutes les personnes, <i>not</i> + base — <i>They insisted that he leave. We recommend that she not drive.</i>",
+   "<i>suggest, recommend, insist, demand, propose</i> + <i>that</i> + sujet + <b>base verbale</b> : pas de -s, <i>be</i> à toutes les personnes, <i>not</i> + base (<i>They insisted that he leave. We recommend that she not drive.</i>)",
    "Même chose après <i>It is essential / vital / important / crucial that</i> : <i>It is vital that every child have access to clean water.</i>",
-   "Variante très britannique : <i>should</i> + base — <i>They insisted that he should leave.</i> Jamais <i>suggest sb to do</i>.",
+   "Variante très britannique : <i>should</i> + base, <i>They insisted that he should leave.</i> Jamais <i>suggest sb to do</i>.",
    "Restes figés : <i>If I were you, So be it, Long live…</i>"
   ],
   "exemples": [

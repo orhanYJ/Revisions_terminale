@@ -305,7 +305,7 @@
     else if (p[0] === "ressources") { html = PAGES.ressources(); titre = "Ressources · CQFD"; }
     else if (p[0] === "entrainement") { html = pageEntrainement(p[1]); titre = "Entraînement · CQFD"; }
     else { html = pageAccueil(); actif = "accueil"; }
-    html += '<div class="pied">CQFD — carnet de maths de Terminale, spécialité. Contenu original rédigé d\'après le programme officiel (BO spécial n° 8 du 25 juillet 2019) et la définition de l\'épreuve (BO spécial n° 4 du 17 septembre 2026). Vérifie toujours avec ton professeur.</div>';
+    html += '<div class="pied">CQFD, carnet de maths de Terminale, spécialité. Contenu original rédigé d\'après le programme officiel (BO spécial n° 8 du 25 juillet 2019) et la définition de l\'épreuve (BO spécial n° 4 du 17 septembre 2026). Vérifie toujours avec ton professeur.</div>';
     $$("iframe[data-serie]", main).forEach(function (fr) { try { fr.contentWindow.postMessage({ type: "serie-pause" }, "*"); } catch (e) {} });
     main.innerHTML = html;
     main.classList.remove("entre"); void main.offsetWidth; main.classList.add("entre");

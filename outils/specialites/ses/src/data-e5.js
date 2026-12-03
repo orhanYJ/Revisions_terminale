@@ -144,7 +144,7 @@ CH.e5 = {
   notions: ["intégration européenne", "marché unique", "union douanière", "zone euro", "politique de la concurrence", "entente", "abus de position dominante", "contrôle des concentrations", "aides d’État", "politique monétaire", "taux directeur", "inflation", "politique budgétaire", "multiplicateur", "stabilisateurs automatiques", "déficit public", "dette publique", "conjoncture", "Banque centrale européenne", "indépendance de la banque centrale", "Pacte de stabilité et de croissance", "coordination des politiques", "choc asymétrique"],
   sections: [
     { id: "e5-1", t: "L’intégration européenne : marché unique et zone euro", h:
-      '<div class="def"><b>Intégration économique</b> — processus par lequel des pays suppriment progressivement les obstacles à leurs échanges, jusqu’à mettre en commun des politiques. Bela Balassa (1961) en distinguait les étapes : zone de libre-échange, union douanière, marché commun, union économique, intégration économique totale.</div>' +
+      '<div class="def"><b>Intégration économique</b>, processus par lequel des pays suppriment progressivement les obstacles à leurs échanges, jusqu’à mettre en commun des politiques. Bela Balassa (1961) en distinguait les étapes : zone de libre-échange, union douanière, marché commun, union économique, intégration économique totale.</div>' +
       '<div class="tbl"><table><thead><tr><th>Date</th><th>Étape</th></tr></thead><tbody>' +
       '<tr><td>1957</td><td>Traité de Rome : Communauté économique européenne (six pays)</td></tr>' +
       '<tr><td>1968</td><td>Union douanière : plus de droits de douane entre membres, un tarif extérieur commun</td></tr>' +
@@ -154,7 +154,7 @@ CH.e5 = {
       '<tr><td>1er janvier 1999</td><td><b>Euro</b> pour 11 pays (pièces et billets le 1er janvier 2002)</td></tr>' +
       '<tr><td>1er janvier 2026</td><td>La Bulgarie devient le 21e pays de la zone euro (l’Union compte 27 membres)</td></tr>' +
       '</tbody></table></div>' +
-      '<div class="def"><b>Marché unique</b> — espace sans frontières intérieures où circulent librement les biens, les services, les capitaux et les personnes, avec des règles communes (normes, concurrence).</div>' +
+      '<div class="def"><b>Marché unique</b>, espace sans frontières intérieures où circulent librement les biens, les services, les capitaux et les personnes, avec des règles communes (normes, concurrence).</div>' +
       '<div data-chain="e5-marche"></div>' +
       '<p>Le marché unique favorise la croissance par les mécanismes du commerce entre pays comparables (<a href="#e2:e2-3">É2</a>) : un marché de plus de 400 millions de consommateurs permet des économies d’échelle ; la concurrence pousse à baisser les prix et à innover ; les entreprises s’implantent dans les autres pays membres. La libre circulation des capitaux facilite le financement des investissements.</p>' +
       '<div class="ex"><p>Avant 1993, un camion qui traversait l’Europe s’arrêtait à chaque frontière pour des contrôles et des formalités douanières. Avec le marché unique, ces contrôles disparaissent, et une norme technique reconnue dans un pays permet de vendre dans tous les autres.</p></div>' +
@@ -173,7 +173,7 @@ CH.e5 = {
       '<div class="ex"><p>Le sujet de dissertation du bac 2026 (jour 2) portait exactement sur ce point : « Dans quelle mesure la politique européenne de la concurrence atteint-elle ses objectifs ? ». Voir l’onglet <a href="#e5/bac">Sujets bac</a>.</p></div>' },
 
     { id: "e5-3", t: "Politique monétaire et politique budgétaire face à la conjoncture", h:
-      '<div class="def"><b>Conjoncture</b> — situation économique à court terme : croissance, emploi, inflation. Les politiques conjoncturelles cherchent à la stabiliser : soutenir l’activité en récession, freiner l’inflation en surchauffe.</div>' +
+      '<div class="def"><b>Conjoncture</b>, situation économique à court terme : croissance, emploi, inflation. Les politiques conjoncturelles cherchent à la stabiliser : soutenir l’activité en récession, freiner l’inflation en surchauffe.</div>' +
       '<h3>1. La politique monétaire</h3>' +
       '<p>La banque centrale fixe ses <b>taux directeurs</b>, les taux auxquels les banques se refinancent auprès d’elle ou y déposent leurs liquidités. Ils se transmettent aux taux des crédits, donc à la demande.</p>' +
       '<div data-anim="e5-transmission"></div>' +
@@ -196,7 +196,7 @@ CH.e5 = {
       '<h3>Deux difficultés</h3>' +
       '<p><b>1. Le défaut de coordination.</b> Chaque État fixe son budget en fonction de sa situation, sans tenir compte des effets sur ses voisins (une relance allemande profite aussi aux exportations françaises). Le <b>policy mix</b> (combinaison des politiques monétaire et budgétaire) de la zone n’est donc le résultat d’aucune décision d’ensemble ; le budget de l’Union reste petit (environ 1 % de son revenu national).</p>' +
       '<p><b>2. Les chocs asymétriques.</b></p>' +
-      '<div class="def"><b>Choc asymétrique</b> — événement qui touche un pays ou un groupe de pays de la zone, et pas les autres (ou pas de la même façon).</div>' +
+      '<div class="def"><b>Choc asymétrique</b>, événement qui touche un pays ou un groupe de pays de la zone, et pas les autres (ou pas de la même façon).</div>' +
       '<div data-anim="e5-choc"></div>' +
       '<div data-chain="e5-choc"></div>' +
       '<div class="aut"><span class="mono">RM</span><span class="an">Robert Mundell<small>1932-2021 · Nobel 1999</small></span><span class="ad">Sa théorie des <b>zones monétaires optimales</b> (1961) montre qu’une monnaie commune fonctionne bien si les pays subissent des chocs semblables, ou s’ils peuvent s’ajuster autrement : mobilité des travailleurs, flexibilité des salaires, transferts budgétaires.</span></div>' +

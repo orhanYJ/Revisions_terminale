@@ -419,7 +419,7 @@ def _encadre(cid, sec, t, titre, corps, noms_flash):
     enonce = RENVOI.sub(" ", corps).strip()
     enonce = re.sub(r"\s+(<br>|</li>)", r"\1", enonce)
     generique = re.sub(r"\s*\([^)]*\)$", "", n) in GENERIQUES or n in GENERIQUES
-    q = titre + ("<small> — " + sec + "</small>" if generique else "")
+    q = titre + ("<small> · " + sec + "</small>" if generique else "")
     if n in PAS_TAPE:
         q = '<span class="pq-t">' + q + "</span>"
     x = ['<p class="pq-ctx">Cours · ' + sec + "</p>"]
@@ -534,7 +534,7 @@ def extraire(html):
                 meth.append(k)
         groupes.append(("Méthodes", meth))
         groupes = [(lin(t), cartes) for t, cartes in groupes]   # titres de paquets en texte (formules écrites en ligne)
-        unites.append({"id": cid, "titre": "Chapitre %d — %s" % (c["num"], lin(c["titre"])), "court": lin(c["court"]), "paquets": paquets(groupes)})
+        unites.append({"id": cid, "titre": "Chapitre %d : %s" % (c["num"], lin(c["titre"])), "court": lin(c["court"]), "paquets": paquets(groupes)})
 
     # rendu des formules (MathML) en une seule fois
     champs = ("q", "r", "x")

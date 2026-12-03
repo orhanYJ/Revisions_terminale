@@ -28,7 +28,7 @@
   /* ---------- CONFIG (propre à chaque site, écrit par outils/par-coeur/build.py) ---------- */
   var SITE = "pc";
   var NOM = "Physique-chimie";
-  var DONNEES = "par-coeur-data.js?v=164b99c1";
+  var DONNEES = "par-coeur-data.js?v=b353f0e8";
   var COULEURS = {"fond": "var(--surface, #FFFFFF)", "fond2": "var(--bg, #FBF8F4)", "encre": "var(--ink, #24170C)", "encre2": "var(--ink-2, #5C4A39)", "trait": "var(--ink, #24170C)", "acc": "var(--orange, #E45C10)", "acc-fonce": "var(--orange-deep, #A33E00)", "sur-acc": "var(--surface, #FFFFFF)", "vert": "var(--ok, #2E7D32)", "rouge": "var(--ko, #B3261E)"};
   var POLICES = {"texte": "var(--f-sans, system-ui, sans-serif)", "titre": "var(--f-cond, var(--f-sans, system-ui, sans-serif))"};
   var BOUTON = {"avant": "#btnCherche", "classe": "btn-theme btn-cherche", "libelle": "Par cœur"};

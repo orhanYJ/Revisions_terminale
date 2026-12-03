@@ -49,7 +49,7 @@ module.exports = {
     },
     schema: {
       type: "chaine",
-      titre: ["How the crash became a world depression — and pushed the world towards war", "Comment le krach devient une dépression mondiale, et pousse le monde vers la guerre"],
+      titre: ["How the crash became a world depression, and pushed the world towards war", "Comment le krach devient une dépression mondiale, et pousse le monde vers la guerre"],
       etapes: [
         ["Speculation", "Buying on margin; the market triples (1924–29)", "Spéculation", "Achat à crédit ; la Bourse triple (1924-29)"],
         ["Crash", "24–29 Oct. 1929: panic selling", "Krach", "24-29 oct. 1929 : ventes de panique"],
@@ -145,7 +145,7 @@ module.exports = {
       serie: [
         [["Oct. 1939", "Oct. 1939"], "Poland conquered and partitioned with the USSR; the phoney war in the west.", "La Pologne conquise et partagée avec l'URSS ; la drôle de guerre à l'ouest."],
         [["July 1940", "Juill. 1940"], "Denmark, Norway, the Benelux and France defeated; the USSR takes the Baltic states and Bessarabia; Britain alone.", "Le Danemark, la Norvège, le Benelux et la France vaincus ; l'URSS prend les pays baltes et la Bessarabie ; le Royaume-Uni seul."],
-        [["May 1941", "Mai 1941"], "The Balkans occupied; Hungary, Romania and Bulgaria in the Axis — on the eve of Barbarossa.", "Les Balkans occupés ; la Hongrie, la Roumanie et la Bulgarie dans l'Axe, à la veille de Barbarossa."],
+        [["May 1941", "Mai 1941"], "The Balkans occupied; Hungary, Romania and Bulgaria in the Axis, on the eve of Barbarossa.", "Les Balkans occupés ; la Hongrie, la Roumanie et la Bulgarie dans l'Axe, à la veille de Barbarossa."],
         [["Nov. 1942", "Nov. 1942"], "The furthest German advance: from besieged Leningrad to Stalingrad and the Caucasus.", "L'avancée allemande maximale : de Leningrad assiégée à Stalingrad et au Caucase."]
       ],
       cles: [
@@ -318,7 +318,7 @@ module.exports = {
     }],
     schemas: [{
       type: "chaine",
-      titre: ["How maritimisation organises the global economy — and makes it vulnerable", "Comment la maritimisation organise l'économie mondiale, et la rend vulnérable"],
+      titre: ["How maritimisation organises the global economy, and makes it vulnerable", "Comment la maritimisation organise l'économie mondiale, et la rend vulnérable"],
       etapes: [
         ["Containerisation", "One standard box for ship, truck and train", "Conteneurisation", "Une boîte standard pour le navire, le camion et le train"],
         ["Gigantism", "24,000-TEU ships; a few lines (MSC, Maersk, CMA CGM)", "Gigantisme", "Navires de 24 000 EVP ; quelques armateurs (MSC, Maersk, CMA CGM)"],

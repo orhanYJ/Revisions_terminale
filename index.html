@@ -430,7 +430,7 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
       L.forEach(function(l,i){s+='<text class="tape" style="--de:'+(i*.75).toFixed(2)+'s" x="44" y="'+(128+i*38)+'" '+M+' fill="'+l[1]+'" xml:space="preserve">'+l[0].replace(/>/g,'&gt;')+'</text>';});
       return '<svg viewBox="0 0 400 400" aria-hidden="true"><rect x="20" y="50" width="360" height="310" rx="14" fill="#0B171A" stroke="currentColor" stroke-opacity=".45"/>'+
         '<rect x="20" y="50" width="360" height="36" rx="14" fill="#13252A"/><circle cx="46" cy="68" r="6" fill="#FF5F57"/><circle cx="68" cy="68" r="6" fill="#FFBD2E"/><circle cx="90" cy="68" r="6" fill="#28C840"/>'+
-        '<text x="200" y="74" text-anchor="middle" '+M+' font-size="13" fill="#6F9A87">terminal — bac.py</text>'+s+
+        '<text x="200" y="74" text-anchor="middle" '+M+' font-size="13" fill="#6F9A87">terminal, bac.py</text>'+s+
         '<rect class="curseur" x="44" y="334" width="12" height="20" fill="currentColor"/></svg>';
     },
     losange:function(a){

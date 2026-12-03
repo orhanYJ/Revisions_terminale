@@ -280,7 +280,7 @@ def extraire(html):
             groupes.append(("Auteurs", auts))
             groupes.append(("Programme et chiffres clés", _programme(q, ch) + [_chiffre(q, c) for c in ch.get("chiffres", [])]))
             u = {"id": q["id"],
-                 "titre": q["code"] + " — " + q["titre"] + (" (hors écrit 2027)" if hors else ""),
+                 "titre": q["code"] + " · " + q["titre"] + (" (hors écrit 2027)" if hors else ""),
                  "court": q["code"] + " · " + q["court"] + (" · hors écrit" if hors else ""),
                  "paquets": paquets(groupes)}
             # lien dans le cours, juste avant la première partie (identifiant stable « <id>-1 »)

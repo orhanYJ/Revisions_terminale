@@ -4,9 +4,9 @@
   "titre": "Present perfect ou prétérit ?",
   "accroche": "Un moment passé et terminé → prétérit. Un lien avec maintenant → present perfect.",
   "regle": [
-   "<b>Prétérit</b> (<i>I lost, she went</i>) : l'action est datée dans un passé terminé — <i>yesterday, last week, two days ago, in 2019, when I was young</i>.",
-   "<b>Present perfect</b> (<i>have/has + participe passé</i>) : pas de moment précis, mais un lien avec le présent — expérience (<i>I've been to London</i>), résultat visible (<i>I've lost my keys</i> : je ne les ai pas).",
-   "Période pas encore finie : present perfect — <i>today, this week, so far</i>. De même après <i>It's the first time…</i> : <i>It's the first time I've seen snow</i>.",
+   "<b>Prétérit</b> (<i>I lost, she went</i>) : l'action est datée dans un passé terminé (<i>yesterday, last week, two days ago, in 2019, when I was young</i>).",
+   "<b>Present perfect</b> (<i>have/has + participe passé</i>) : pas de moment précis, mais un lien avec le présent, expérience (<i>I've been to London</i>), résultat visible (<i>I've lost my keys</i> : je ne les ai pas).",
+   "Période pas encore finie : present perfect (<i>today, this week, so far</i>). De même après <i>It's the first time…</i> : <i>It's the first time I've seen snow</i>.",
    "Une question en <i>When…?</i> ou <i>What time…?</i> appelle toujours le prétérit."
   ],
   "exemples": [
@@ -218,7 +218,7 @@
   "titre": "Présent simple ou présent continu ?",
   "accroche": "Ce qu'on fait d'habitude → présent simple. Ce qui se passe en ce moment ou pour un temps → présent continu.",
   "regle": [
-   "<b>Présent simple</b> : habitude, vérité générale, horaire ou programme — <i>She usually walks to school. Water boils at 100 °C. The train leaves at 8.</i>",
+   "<b>Présent simple</b> : habitude, vérité générale, horaire ou programme (<i>She usually walks to school. Water boils at 100 °C. The train leaves at 8.</i>)",
    "<b>Présent continu</b> (<i>am/is/are + -ing</i>) : action en cours (<i>now, at the moment</i>), situation temporaire (<i>this week, these days</i>), changement en cours (<i>The climate is getting warmer</i>).",
    "Marqueurs : <i>usually, often, every day, never</i> → simple ; <i>now, at the moment, currently, these days</i> → continu.",
    "Au présent simple, la 3e personne du singulier prend un <b>-s</b> (<i>he works, she goes</i>) ; à la négation et en question, il passe sur <i>does</i> (<i>he doesn't work</i>)."
@@ -436,10 +436,10 @@
   "titre": "already, yet, still, just, ever, never",
   "accroche": "Déjà, pas encore, toujours, venir de, jamais : six petits mots, chacun avec sa place, souvent avec le present perfect.",
   "regle": [
-   "<b>already</b> (déjà) : phrase affirmative, entre l'auxiliaire et le participe — <i>I've already done it</i>.",
-   "<b>yet</b> : négation (« pas encore ») ou question (« déjà ? »), en fin de phrase — <i>I haven't finished yet. Have you eaten yet?</i>",
-   "<b>still</b> (toujours, encore) : la situation continue — <i>She still lives with her parents. He's still asleep. I still haven't called him.</i>",
-   "<b>just</b> (venir de) : <i>I've just eaten</i>. <b>ever</b> (déjà, dans une question) et <b>never</b> (jamais) : l'expérience — <i>Have you ever…? I've never…</i>",
+   "<b>already</b> (déjà) : phrase affirmative, entre l'auxiliaire et le participe (<i>I've already done it</i>).",
+   "<b>yet</b> : négation (« pas encore ») ou question (« déjà ? »), en fin de phrase (<i>I haven't finished yet. Have you eaten yet?</i>)",
+   "<b>still</b> (toujours, encore) : la situation continue (<i>She still lives with her parents. He's still asleep. I still haven't called him.</i>)",
+   "<b>just</b> (venir de) : <i>I've just eaten</i>. <b>ever</b> (déjà, dans une question) et <b>never</b> (jamais) : l'expérience (<i>Have you ever…? I've never…</i>)",
    "En anglais britannique, ces mots se construisent avec le <b>present perfect</b> quand il s'agit d'une action passée."
   ],
   "exemples": [
@@ -543,7 +543,7 @@
   "titre": "Prétérit simple ou prétérit continu ?",
   "accroche": "Une action en cours dans le passé → was/were + -ing. Une action brève, ou une suite d'actions → prétérit simple.",
   "regle": [
-   "<b>Prétérit continu</b> (<i>was/were + -ing</i>) : action en cours à un moment du passé, souvent interrompue — <i>I was cooking when the phone rang</i>.",
+   "<b>Prétérit continu</b> (<i>was/were + -ing</i>) : action en cours à un moment du passé, souvent interrompue (<i>I was cooking when the phone rang</i>).",
    "<b>while</b> introduit souvent l'action longue (au continu) ; <b>when</b> l'action brève (au prétérit simple) : <i>While I was cooking, the phone rang</i>.",
    "Des actions qui se suivent sont au prétérit simple : <i>She got up, had a shower and left</i>.",
    "L'imparfait français n'est pas toujours <i>was + -ing</i> : habitude passée → prétérit simple ou <i>used to</i> (<i>I played / used to play tennis</i>) ; état → prétérit simple (<i>she was tired</i>)."
@@ -650,7 +650,7 @@
   "titre": "Past perfect : ce qui s'était passé avant",
   "accroche": "Pour une action antérieure à un autre moment du passé : had + participe passé, comme le plus-que-parfait.",
   "regle": [
-   "<b>Past perfect</b> (<i>had + participe passé</i>) : action antérieure à un autre moment du passé — c'est le plus-que-parfait (« j'avais fini »).",
+   "<b>Past perfect</b> (<i>had + participe passé</i>) : action antérieure à un autre moment du passé ; c'est le plus-que-parfait (« j'avais fini »).",
    "Marqueurs fréquents : <i>by the time, already, before, after, never… before</i>.",
    "Le sens change : <i>When we arrived, the film <b>had started</b></i> (il avait commencé avant) ≠ <i>When we arrived, the film <b>started</b></i> (il a commencé à ce moment-là).",
    "Inutile quand les actions se suivent dans l'ordre du récit : <i>I finished my work and went out</i>."
@@ -1186,10 +1186,10 @@
   "titre": "Déduire : must, can't, might",
   "accroche": "Sûr que oui → must. Sûr que non → can't. Peut-être → may, might, could.",
   "regle": [
-   "<b>must</b> + base : déduction presque certaine (« il doit être… ») — <i>She must be tired after that journey.</i>",
-   "<b>can't</b> + base : impossibilité logique (« ça ne peut pas être… ») — <i>That can't be Tom: he's in Spain.</i> Jamais <i>mustn't</i> pour une déduction.",
-   "<b>may / might / could</b> + base : simple possibilité (« il se peut que… ») — <i>She might be at the library.</i>",
-   "Pour une action en cours : <b>must / might / can't be + -ing</b> — <i>He must be sleeping.</i>"
+   "<b>must</b> + base : déduction presque certaine (« il doit être… ») (<i>She must be tired after that journey.</i>)",
+   "<b>can't</b> + base : impossibilité logique (« ça ne peut pas être… »), <i>That can't be Tom: he's in Spain.</i> Jamais <i>mustn't</i> pour une déduction.",
+   "<b>may / might / could</b> + base : simple possibilité (« il se peut que… ») (<i>She might be at the library.</i>)",
+   "Pour une action en cours : <b>must / might / can't be + -ing</b> (<i>He must be sleeping.</i>)"
   ],
   "exemples": [
    {
@@ -1292,7 +1292,7 @@
   "titre": "used to, would, be used to, get used to",
   "accroche": "used to + base = « avant, je… » ; be used to + -ing = être habitué à ; get used to + -ing = s'habituer à.",
   "regle": [
-   "<b>used to + base verbale</b> : habitude ou état du passé qui n'existe plus — <i>I used to play the piano. There used to be a cinema here.</i>",
+   "<b>used to + base verbale</b> : habitude ou état du passé qui n'existe plus (<i>I used to play the piano. There used to be a cinema here.</i>)",
    "Négation et question : <i>didn't <b>use</b> to</i>, <i>Did you <b>use</b> to…?</i> (sans -d, car <i>did</i> porte le passé).",
    "<b>would + base</b> : habitude passée, surtout dans un récit (<i>Every summer we would go to the beach</i>) ; jamais pour un état (pas <i>I would have long hair</i>).",
    "<b>be used to + -ing</b> : être habitué à ; <b>get used to + -ing</b> : s'habituer à. Ici, <i>to</i> est une préposition."
@@ -1402,9 +1402,9 @@
   "titre": "can, could, be able to, manage to",
   "accroche": "can et could pour savoir faire ; be able to pour les autres temps ; managed to pour une réussite ponctuelle au passé.",
   "regle": [
-   "<b>can</b> (présent) / <b>could</b> (passé) : capacité générale — <i>She can swim. I could read when I was four.</i>",
+   "<b>can</b> (présent) / <b>could</b> (passé) : capacité générale (<i>She can swim. I could read when I was four.</i>)",
    "Aux autres temps et après un autre verbe, <b>be able to</b> : <i>I'll be able to help you tomorrow. I haven't been able to sleep. I'd like to be able to…</i>",
-   "Réussite ponctuelle au passé, malgré une difficulté : <b>was able to</b> ou <b>managed to</b>, pas <i>could</i> — <i>The fire spread fast, but everyone managed to get out.</i>",
+   "Réussite ponctuelle au passé, malgré une difficulté : <b>was able to</b> ou <b>managed to</b>, pas <i>could</i> (<i>The fire spread fast, but everyone managed to get out.</i>)",
    "Au négatif, <b>couldn't</b> convient dans tous les cas : <i>I couldn't open the door.</i>"
   ],
   "exemples": [
@@ -1509,7 +1509,7 @@
   "titre": "Past perfect continu : I had been waiting",
   "accroche": "had been + -ing : une activité qui durait jusqu'à un moment du passé (« j'attendais depuis une heure »).",
   "regle": [
-   "<b>had been + -ing</b> : activité qui durait jusqu'à un moment du passé — <i>When I arrived, she had been waiting for an hour.</i>",
+   "<b>had been + -ing</b> : activité qui durait jusqu'à un moment du passé (<i>When I arrived, she had been waiting for an hour.</i>)",
    "Avec <b>for</b> (durée) ou <b>since</b> (point de départ) : <i>He had been living in Paris since 2010 when he met her.</i>",
    "Trace visible dans le passé : <i>The road was wet: it had been raining.</i>",
    "<b>Past perfect simple</b> = résultat, quantité (<i>She had written ten pages</i>) ; <b>continu</b> = l'activité et sa durée (<i>She had been writing all night</i>)."
@@ -1617,8 +1617,8 @@
   "titre": "Future continuous et future perfect",
   "accroche": "will be + -ing : en cours à un moment futur. will have + participe : déjà fini à un moment futur.",
   "regle": [
-   "<b>will be + -ing</b> (future continuous) : action en cours à un moment précis du futur — <i>This time tomorrow, I'll be flying to Rome.</i>",
-   "<b>will have + participe passé</b> (future perfect) : action terminée avant un moment futur — <i>By 2030, I'll have finished my studies.</i>",
+   "<b>will be + -ing</b> (future continuous) : action en cours à un moment précis du futur (<i>This time tomorrow, I'll be flying to Rome.</i>)",
+   "<b>will have + participe passé</b> (future perfect) : action terminée avant un moment futur (<i>By 2030, I'll have finished my studies.</i>)",
    "<b>by</b> + date = d'ici, au plus tard ; <b>by the time</b> + présent (jamais <i>will</i>) : <i>By the time you arrive, we'll have eaten.</i>"
   ],
   "exemples": [

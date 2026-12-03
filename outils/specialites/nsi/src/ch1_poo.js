@@ -654,7 +654,7 @@ Un <b>attribut</b> est une variable attachée à un objet ; une <b>méthode</b> 
 <p>La programmation objet sert ainsi à <b>implémenter des structures de données</b> : pile, file, arbre, graphe. C’est pour cela qu’elle est rangée dans la rubrique « Structures de données » du programme.</p>` },
 
     { id: "i8", t: "Méthodes spéciales et attributs de classe", h: `
-<div class="boite hp"><div class="lab"># pour aller plus loin — non exigible, mais fréquent dans les sujets</div>
+<div class="boite hp"><div class="lab"># pour aller plus loin, non exigible, mais fréquent dans les sujets</div>
 <p>Les méthodes dont le nom est entouré de deux tirets bas sont appelées par Python dans des situations précises : <code>__init__</code> à la création, <code>__str__</code> par <code>print</code>, <code>__eq__</code> par <code>==</code>, <code>__add__</code> par <code>+</code>, <code>__len__</code> par <code>len()</code>, <code>__lt__</code> par <code>&lt;</code>.</p></div>
 [[c1-speciales]]
 <p>Un attribut défini directement dans la classe (hors de toute méthode) est un <b>attribut de classe</b> : il est partagé par tous les objets. À ne pas confondre avec les attributs d’instance créés par <code>self.x = …</code>.</p>

@@ -82,11 +82,22 @@ def skin(nom):
     return css, masc
 
 
+# Clés d'avant une réécriture du texte d'un site (tirets cadratins retirés le 03/12/2026) : la carte garde son
+# identifiant, donc la progression de l'élève. { site: { clé actuelle: ancienne clé } }
+_p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cles-anciennes.json")
+CLES_ANCIENNES = json.load(open(_p, encoding="utf-8")) if os.path.exists(_p) else {}
+
+
 def construire(site):
     mod = importlib.import_module(site)
     cfg = mod.CONFIG
     dossier = os.path.join(RACINE, site)
     donnees = mod.extraire(lire(os.path.join(RACINE, mod.SOURCE)))
+    anciennes = CLES_ANCIENNES.get(site, {})
+    for u in donnees["unites"]:
+        for p in u["paquets"]:
+            for c in p["cartes"]:
+                c["k"] = anciennes.get(c["k"], c["k"])
     verifier(site, donnees)
     liens = list(donnees.pop("liens", []))
     for u in donnees["unites"]:
