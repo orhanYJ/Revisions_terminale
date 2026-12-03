@@ -1,4 +1,4 @@
-HLP.EPREUVE = `<header class="page-entete"><p class="surtitre">Méthode</p><h1>L’épreuve écrite de HLP</h1><p class="chapo">Quatre heures, un texte, deux questions, deux correcteurs. Voici le format officiel en vigueur pour la session 2027, la méthode de chaque exercice et une copie commentée sur un vrai sujet.</p></header>
+HLP.EPREUVE = `<header class="page-entete"><p class="surtitre">Méthode</p><h1>L’épreuve écrite de HLP</h1></header>
 <div class="lecture entre">
 <section id="ep-format"><h2>Le format officiel (session 2027)</h2>
 <p class="lettrine">La note de service du 11 septembre 2026 (BO spécial n° 4 du 17 septembre 2026) définit l’épreuve « à compter de la session 2027 » ; elle remplace celle du 11 février 2020.</p>
@@ -146,7 +146,7 @@ HLP.EPREUVE = `<header class="page-entete"><p class="surtitre">Méthode</p><h1>L
 </section>
 </div>`;
 
-HLP.RESSOURCES = `<header class="page-entete"><p class="surtitre">Pour aller chercher</p><h1>Ressources</h1><p class="chapo">Des liens vérifiés en novembre 2026. Les textes officiels font foi ; le reste aide à réviser.</p></header>
+HLP.RESSOURCES = `<header class="page-entete"><p class="surtitre">Pour aller chercher</p><h1>Ressources</h1></header>
 <div class="lecture entre">
 <section><h2>Textes officiels</h2><ul class="puces">
 <li><a href="https://eduscol.education.fr/document/24331/download" rel="noopener" target="_blank">Programme d’HLP de Terminale</a> (Éduscol, PDF), et sa version au <a href="https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/92/0/spe255_annexe_1158920.pdf" rel="noopener" target="_blank">BO spécial n° 8 du 25 juillet 2019</a>. La bibliographie indicative de la fin est une mine.</li>

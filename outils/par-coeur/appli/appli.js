@@ -197,6 +197,37 @@
       if (!S) { accueil(); annonce("Aucune carte à revoir ici pour l'instant."); }
     }, erreurAppli);
   }
+  /* ---------- un chapitre précis : une matière, puis un chapitre et ce qu'on y fait (réviser, apprendre,
+     s'entraîner, un paquet). Écran à part avec une entrée d'historique : le retour du téléphone y ramène. ---------- */
+  var vueChap = null;
+  function ouvrirChap(id) {
+    var m = MATI[id]; if (!m) return;
+    if (!(history.state && history.state.apChap)) history.pushState({ apChap: 1 }, "");
+    vueChap = id;
+    patienter("J'ouvre les chapitres…", [id]);
+    chargerSites(m.sites, function () { if (vueChap === id && !S) accueil(); }, erreurAppli);
+  }
+  window.addEventListener("popstate", function () {
+    if (!S && vueChap && !(history.state && history.state.apChap)) { vueChap = null; accueil(); }
+  });
+  function chapHTML() {
+    var m = MATI[vueChap], D = dues(), L = VIS();
+    if (L.indexOf(m) < 0) L = [m].concat(L);
+    var h = '<div class="ch-tete"><button class="rond" data-a="chap-retour" aria-label="Revenir">' + IC.retour + '</button><h2>Un chapitre précis</h2></div>' +
+      '<div class="ch-mats" role="radiogroup" aria-label="Matière">' + L.map(function (x) {
+        var on = x === m;
+        return '<button role="radio" aria-checked="' + on + '" class="ch-m' + (on ? ' on' : '') + '" data-a="chap" data-m="' + esc(x.id) + '" data-s="' + esc(x.sites[0]) + '">' + esc(x.etiquette || x.court) + '</button>';
+      }).join("") + '</div>';
+    var n = 0;
+    m.sites.forEach(function (s) {
+      var us = UNITES.filter(function (u) { return u.site === s; });
+      if (!us.length) return;
+      if (m.sites.length > 1) h += '<h2 class="sec">' + esc((SOURCES.filter(function (x) { return x.site === s; })[0] || {}).nom || s) + '</h2>';
+      us.forEach(function (u) { h += uniteHTML(u, D, null); n++; });
+    });
+    if (!n) h += '<p class="muted">Pas encore de cartes dans cette matière.</p>';
+    return h;
+  }
   function difficilesAppli() { var c = choixDifficiles(); seanceSur(c.sites, "Je sors tes cartes difficiles…", function () { demarrer("difficiles"); }); }
 
   function erreurAppli() {
@@ -249,7 +280,7 @@
   };
   function salut() {
     var h = new Date().getHours(), pr = window.Compte && Compte.profil() ? Compte.profil().nom : "";
-    return (h < 12 ? "Bonjour" : h < 18 ? "Salut" : "Bonsoir") + (pr ? " " + pr : "") + " !";
+    return (h >= 5 && h < 18 ? "Bonjour" : "Bonsoir") + (pr ? " " + pr : "") + ".";
   }
   function anneau(fait, but) {
     var k = Math.min(1, fait / but), R = 34, L = 2 * Math.PI * R;
@@ -290,12 +321,13 @@
     var estime = Math.min(budget, dispoS);
     /* bulle : la mascotte de la matière la plus conseillée parle */
     var bulle;
-    if (!nv) bulle = salut() + " Ici, toutes tes matières dans une seule séance. Choisis ta dose, coche tes matières, et c'est parti. On t'a déjà coché les plus utiles.";
-    else if (restant <= 60) bulle = salut() + " Ta dose du jour est faite : " + minutes(fait) + " min. Tu peux t'arrêter là, ou faire encore cinq minutes.";
+    if (!nv) bulle = salut() + " Choisis ta dose et coche tes matières ; les plus utiles sont déjà cochées.";
+    else if (restant <= 60) bulle = salut() + " Dose du jour faite : " + minutes(fait) + " min.";
     else if (premier && premier.score > 0) bulle = salut() + " " + nomMasc(premier.m) + " te conseille " + premier.m.court + " en premier : " + premier.raison + ".";
-    else bulle = salut() + " Tout est à jour. Un entraînement libre pour garder la main ?";
+    else bulle = salut() + " Tout est à jour.";
     var h = '';
-    if (onglet === "semaine") h = semaineHTML(true);
+    if (vueChap) h = chapHTML();
+    else if (onglet === "semaine") h = semaineHTML(true);
     else if (onglet === "profil") h = profilHTML(premier);
     else {
     h += '<div class="ap-tete">' + menagerie(L.filter(function (x) { return x.conseil; }).map(function (x) { return x.m.id; }), "") +
@@ -303,7 +335,7 @@
     if (!parcours()) h += '<button class="ap-pc" data-a="onglet" data-v="profil"><span class="pc-t">Choisis ton parcours</span><small>Tes deux spécialités et ta section : l\'appli ne te proposera que tes matières.</small>' + IC.fleche + '</button>';
     /* la dose */
     h += '<section class="dose" aria-label="Dose du jour"><div class="dose-l"><div class="an">' + anneau(fait, d) + '</div><div class="dose-t"><b>Ta dose du jour</b>' +
-      '<span>' + (restant <= 60 ? "Faite ! " + minutes(fait) + " min aujourd'hui" : minutes(fait) ? minutes(fait) + " min faites, encore " + minutes(restant) + " min" : "Pas encore commencée aujourd'hui") + '</span></div></div>' +
+      '<span>' + (restant <= 60 ? "Faite : " + minutes(fait) + " min aujourd'hui" : minutes(fait) ? minutes(fait) + " min faites, encore " + minutes(restant) + " min" : "Pas encore commencée aujourd'hui") + '</span></div></div>' +
       '<div class="doses" role="radiogroup" aria-label="Minutes par jour">' + DOSES.map(function (x) {
         return '<button role="radio" aria-checked="' + (x === dose()) + '" class="ds' + (x === dose() ? ' on' : '') + '" data-a="dose" data-v="' + x + '">' + x + '<small>min</small></button>';
       }).join("") + '</div></section>';
@@ -329,11 +361,13 @@
     if (nv >= 4) h += '<button class="btn grand ap-libre" data-a="libre-ap">' + IC.de + '<span>Entraînement libre <small>12 cartes déjà vues, sans toucher aux boîtes</small></span></button>';
     var dif = choixDifficiles();
     if (dif.n >= 3) h += '<button class="btn grand ap-libre" data-a="difficiles-ap">' + IC.cible + '<span>Mes cartes difficiles <small>' + pluriel(dif.n, "carte ratée plusieurs fois", "cartes ratées plusieurs fois") + ' · ' + Math.min(dif.n, LIBRE_N) + ' par séance</small></span></button>';
+    var mc = (ids.length ? MATI[ids[0]] : premier && premier.m) || VIS()[0];
+    if (mc) h += '<button class="btn grand ap-libre" data-a="chap" data-m="' + esc(mc.id) + '">' + IC.chap + '<span>Un chapitre précis <small>réviser ou apprendre un seul chapitre</small></span></button>';
     h += '<div class="ap-go">' +
       '<button class="btn grand acc go" data-a="commencer"' + (peut ? '' : ' disabled') + '>' + IC.eclair + '<span>' +
       (restant <= 60 ? 'Encore 5 minutes' : 'Commencer') + ' <small>' + (peut ? '≈ ' + Math.max(1, minutes(Math.min(restant <= 60 ? 300 : budget, estime))) + ' min · ' + pluriel(ids.length, "matière") : ids.length ? "rien à revoir ni à découvrir" : "coche au moins une matière") + '</small></span></button></div>';
     }
-    h += '<div class="ap-cale"></div>' + navHTML();
+    if (!vueChap) h += '<div class="ap-cale"></div>' + navHTML();
     var y = ecran.scrollTop;
     ecran.innerHTML = h;
     ecran.scrollTop = gardeScroll ? y : 0;
@@ -390,6 +424,8 @@
     else if (a === "theme") { etat.theme = b.getAttribute("data-v"); enregistrer(); appliquerTheme(); rafraichir(); }
     else if (a === "commencer") { var r = dose() * 60 - faitSec(); commencer(r > 60 ? Math.max(r, 240) : 300); }
     else if (a === "libre-ap") libre();
+    else if (a === "chap") { if (vueChap !== b.getAttribute("data-m")) ouvrirChap(b.getAttribute("data-m")); }
+    else if (a === "chap-retour") history.back();
     else if (a === "difficiles-ap") difficilesAppli();
     else if (a === "fragiles") fragilesAppli();
     else if (a === "copier-semaine") copierSemaine(b);
@@ -413,7 +449,7 @@
   var APPLI_TITRE = function (S) {
     var reste = dose() * 60 - faitSec(), neuves = 0;
     Object.keys(S.parSite).forEach(function (s) { neuves += S.parSite[s].neuves; });
-    return [reste <= 60 ? "Dose du jour faite !" : "Séance terminée !",
+    return [reste <= 60 ? "Dose du jour faite" : "Séance terminée",
       (neuves ? pluriel(neuves, "carte nouvelle reviendra", "cartes nouvelles reviendront") + " demain ; les autres, de plus en plus espacées." : "Tes cartes reviendront de plus en plus espacées.") +
       (reste > 60 ? " Encore " + minutes(reste) + " min pour ta dose du jour." : "")];
   };
@@ -447,6 +483,8 @@
   IC["o-jour"] = svg('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>');
   IC["o-semaine"] = svg('<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>');
   IC["o-profil"] = svg('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>');
+  IC.retour = svg('<path d="M15 6l-6 6 6 6"/>');
+  IC.chap = svg('<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/>');
   IC.fleche = svg('<path d="M9 6l6 6-6 6"/>', ' class="chev"');
   IC.sortie = svg('<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>');
 

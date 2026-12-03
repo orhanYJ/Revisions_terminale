@@ -57,7 +57,7 @@ CHAINES["s1-indiv"] = { t: "La multiplication des facteurs d’individualisation
 ] };
 
 CH.s1 = {
-  chapo: "Cadres, ouvriers, employés : la société française se décrit souvent par les professions. Mais le revenu, le diplôme, le sexe, l’âge ou le quartier comptent aussi. Ce chapitre montre comment l’espace social est structuré et hiérarchisé, comment il a changé depuis 1950, et s’il est encore pertinent de parler de classes sociales.",
+  chapo: "Cadres, ouvriers, employés : la société française se décrit souvent par les professions. Mais le revenu, le diplôme, le sexe, l’âge ou le quartier comptent aussi.",
   essentiel: [
     "L’espace social est structuré et <b>hiérarchisé par plusieurs facteurs</b> : catégorie socioprofessionnelle, revenu, diplôme, composition du ménage, âge (cycle de vie), sexe, lieu de résidence.",
     "Depuis les années 1950, la structure socioprofessionnelle se transforme : <b>salarisation</b> (86,7 % des emplois en 2024), <b>tertiarisation</b> (76,6 %), <b>élévation des qualifications</b> (8,0 % de cadres en 1982, 23,0 % en 2024), <b>féminisation</b> des emplois.",

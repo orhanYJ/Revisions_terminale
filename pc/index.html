@@ -609,14 +609,14 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
 </style>
 <!-- identite:debut — habillage « Liaisons » (elements.css, elements.js, polices/) ; à conserver lors des mises à jour -->
 <link rel="stylesheet" href="elements.css?v=2">
-<script src="elements.js?v=2" defer></script>
+<script src="elements.js?v=3" defer></script>
 <script>(function(){try{var d=document.documentElement,i=localStorage.getItem("pc-identite"),m=localStorage.getItem("pc-mode");if(m==="clair"||m==="sombre")d.setAttribute("data-theme",m);if(i==="lumiere"){d.setAttribute("data-identite","lumiere");var l=document.createElement("link");l.rel="stylesheet";l.href="lumiere.css?v=1";l.id="css-lumiere";document.head.appendChild(l);}}catch(e){}})();</script>
 <!-- identite:fin -->
 <!-- compte:debut — connexion et synchronisation (../commun/compte/ ; outils/compte/build.py) ; à conserver lors des mises à jour -->
 <script src="../commun/compte/compte.js?v=749b491d"></script>
 <!-- compte:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
-<script src="par-coeur.js?v=e72bfff9" defer></script>
+<script src="par-coeur.js?v=d8f90f44" defer></script>
 <!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=10" defer></script>
@@ -659,9 +659,8 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
       <circle class="vib" cx="180" cy="62" r="6.5" fill="var(--surface)" stroke="currentColor" stroke-width="2.2"/>
       <circle class="vib" cx="70" cy="122" r="6.5" fill="var(--surface)" stroke="currentColor" stroke-width="2.2"/>
     </svg>
-    <div class="kick">Spécialité physique-chimie · Terminale</div>
-    <h1>Tout le programme, <em>liaison</em> par liaison.</h1>
-    <p class="lead">Chaque chapitre est un atome de la chaîne : il s'allume quand il est en ligne. Cours, TP corrigés, exercices, schémas interactifs, vidéo et fiche mémo. L'objectif n'est pas de réciter : c'est de comprendre pourquoi chaque formule dit ce qu'elle dit.</p>
+    <div class="kick">Spécialité · Terminale</div>
+    <h1>Physique-<em>chimie</em></h1>
     <div class="el-stats" id="elStats"></div>
   </div>
 
@@ -674,9 +673,9 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
   <div class="theme-bloc">
     <h2><span class="tno">1</span> Constitution et transformations de la matière</h2>
     <ul class="chap-list">
-      <li class="actif"><a class="chap-link" href="#" onclick="go('ch1');return false;"><span class="sym" aria-hidden="true">Ab</span><span class="no">1</span><span class="ti">Transformations acides-bases</span><span class="st st-actif">En cours</span></a></li>
-      <li class="actif"><a class="chap-link" href="#" onclick="go('ch2');return false;"><span class="sym" aria-hidden="true">Mp</span><span class="no">2</span><span class="ti">Méthodes physiques d'analyse</span><span class="st st-actif">En cours</span></a></li>
-      <li class="actif"><a class="chap-link" href="#" onclick="go('ch3');return false;"><span class="sym" aria-hidden="true">Mc</span><span class="no">3</span><span class="ti">Méthodes chimiques d'analyse</span><span class="st st-actif">En cours</span></a></li>
+      <li class="actif"><a class="chap-link" href="#" onclick="go('ch1');return false;"><span class="sym" aria-hidden="true">Ab</span><span class="no">1</span><span class="ti">Transformations acides-bases</span><span class="st st-actif">Rédigé</span></a></li>
+      <li class="actif"><a class="chap-link" href="#" onclick="go('ch2');return false;"><span class="sym" aria-hidden="true">Mp</span><span class="no">2</span><span class="ti">Méthodes physiques d'analyse</span><span class="st st-actif">Rédigé</span></a></li>
+      <li class="actif"><a class="chap-link" href="#" onclick="go('ch3');return false;"><span class="sym" aria-hidden="true">Mc</span><span class="no">3</span><span class="ti">Méthodes chimiques d'analyse</span><span class="st st-actif">Rédigé</span></a></li>
       <li class="verrou"><a class="chap-link"><span class="sym" aria-hidden="true">Se</span><span class="no" aria-hidden="true"></span><span class="ti">Sens d'évolution spontanée d'un système chimique</span><span class="st st-verrou">À venir</span></a></li>
       <li class="verrou"><a class="chap-link"><span class="sym" aria-hidden="true">Fa</span><span class="no" aria-hidden="true"></span><span class="ti">Force des acides et des bases</span><span class="st st-verrou">À venir</span></a></li>
       <li class="verrou"><a class="chap-link"><span class="sym" aria-hidden="true">Fo</span><span class="no" aria-hidden="true"></span><span class="ti">Forcer l'évolution d'un système</span><span class="st st-verrou">À venir</span></a></li>
@@ -690,10 +689,10 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
   <div class="theme-bloc">
     <h2><span class="tno">2</span> Ondes et signaux</h2>
     <ul class="chap-list">
-      <li class="actif"><a class="chap-link" href="#" onclick="go('ch4');return false;"><span class="sym" aria-hidden="true">Ph</span><span class="no">4</span><span class="ti">La lumière, un flux de photons</span><span class="st st-actif">En cours</span></a></li>
-      <li class="actif"><a class="chap-link" href="#" onclick="go('ch5');return false;"><span class="sym" aria-hidden="true">Lu</span><span class="no">5</span><span class="ti">La lunette astronomique</span><span class="st st-actif">En cours</span></a></li>
-      <li class="actif"><a class="chap-link" href="#" onclick="go('ch6');return false;"><span class="sym" aria-hidden="true">Di</span><span class="no">6</span><span class="ti">Interférences et diffraction</span><span class="st st-actif">En cours</span></a></li>
-      <li class="actif"><a class="chap-link" href="#" onclick="go('ch7');return false;"><span class="sym" aria-hidden="true">Do</span><span class="no">7</span><span class="ti">Propagation des ondes et effet Doppler</span><span class="st st-actif">En cours</span></a></li>
+      <li class="actif"><a class="chap-link" href="#" onclick="go('ch4');return false;"><span class="sym" aria-hidden="true">Ph</span><span class="no">4</span><span class="ti">La lumière, un flux de photons</span><span class="st st-actif">Rédigé</span></a></li>
+      <li class="actif"><a class="chap-link" href="#" onclick="go('ch5');return false;"><span class="sym" aria-hidden="true">Lu</span><span class="no">5</span><span class="ti">La lunette astronomique</span><span class="st st-actif">Rédigé</span></a></li>
+      <li class="actif"><a class="chap-link" href="#" onclick="go('ch6');return false;"><span class="sym" aria-hidden="true">Di</span><span class="no">6</span><span class="ti">Interférences et diffraction</span><span class="st st-actif">Rédigé</span></a></li>
+      <li class="actif"><a class="chap-link" href="#" onclick="go('ch7');return false;"><span class="sym" aria-hidden="true">Do</span><span class="no">7</span><span class="ti">Propagation des ondes et effet Doppler</span><span class="st st-actif">Rédigé</span></a></li>
       <li class="verrou"><a class="chap-link"><span class="sym" aria-hidden="true">RC</span><span class="no" aria-hidden="true"></span><span class="ti">Dynamique du dipôle RC</span><span class="st st-verrou">À venir</span></a></li>
     </ul>
   </div>
@@ -747,7 +746,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
   </nav>
 
   <section class="part" id="c1-video">
-<h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3z"/></svg>Le cours en vidéo<small>Tout le chapitre, de zéro au bac, puis trois exercices corrigés</small></h2>
+<h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3z"/></svg>Le cours en vidéo<small>Tout le chapitre, puis trois exercices corrigés</small></h2>
 <div class="prose">
 <p>Une vidéo d'environ trente-cinq minutes qui reprend <strong>tout le chapitre depuis le début</strong> : les rappels, la liaison polarisée, les acides et les bases de Brønsted, les couples et les réactions acide-base, le pH, la dilution et le TP 1, puis la question des réactions totales ou limitées. Elle se termine par <strong>trois exercices corrigés</strong> : un simple, un plus difficile et un type bac.</p>
 <p>Avant chaque correction, la vidéo <strong>s'arrête d'elle-même</strong> pour te laisser chercher sur une feuille (bouton <span aria-hidden="true">⏸</span> en bas à droite pour désactiver ces arrêts). Les chapitres, sous l'image, permettent de revoir un passage, et un quiz t'attend sous la vidéo.</p>
@@ -757,7 +756,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
 
   <!-- ========== RAPPELS ========== -->
   <section class="part" id="s-rappels">
-    <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Rappels lycée<small>Tout ce qu'il faut avoir en tête avant d'attaquer : du collège à la 1ère</small></h2>
+    <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Rappels lycée<small>Du collège à la 1ère</small></h2>
     <div class="prose">
 
       <details class="rap"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 C8 8.5 6 11.5 6 14.5a6 6 0 0 0 12 0C18 11.5 16 8.5 12 3Z"/></svg>Acide, basique, neutre : ce que tu sais depuis le collège<span class="lvlmini">Collège</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
@@ -2462,7 +2461,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
   <section class="part" id="s-qcm">
     <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2A2.6 2.6 0 0 1 14.6 10c0 1.7-2.6 2.1-2.6 3.8"/><circle cx="12" cy="17.3" r=".9" fill="currentColor"/></svg>QCM express<small>Trois séries de sept questions : cinq minutes chacune</small></h2>
     <div class="prose">
-      <p>À faire dans le bus, la veille d'une interro, ou juste après avoir lu le cours. Une seule tentative par question : la bonne réponse s'affiche en vert, la tienne en rouge si elle était fausse, et l'explication apparaît dessous. Le bouton <em>Recommencer</em> remet la série à zéro.</p>
+      <p>Une seule tentative par question : la bonne réponse s'affiche en vert, la tienne en rouge si elle était fausse, et l'explication apparaît dessous. Le bouton <em>Recommencer</em> remet la série à zéro.</p>
 
       <h3 style="margin-top:22px">Série 1 · Acides, bases, couples</h3>
       <div class="qcm-serie">
@@ -2779,7 +2778,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
   </nav>
 
 <section class="part" id="c2-video">
-<h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3z"/></svg>Le cours en vidéo<small>Tout le chapitre, de zéro au bac, puis trois exercices corrigés</small></h2>
+<h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3z"/></svg>Le cours en vidéo<small>Tout le chapitre, puis trois exercices corrigés</small></h2>
 <div class="prose">
 <p>Une vidéo d'environ quarante minutes qui reprend <strong>tout le chapitre depuis le début</strong> : la couleur et l'absorbance, la loi de Beer-Lambert, le spectre UV-visible, le dosage par étalonnage, la conductivité et la loi de Kohlrausch, les unités, la spectroscopie infrarouge. Elle se termine par <strong>trois exercices corrigés</strong> : un simple, un plus difficile et un type bac.</p>
 <p>Avant chaque correction, la vidéo <strong>s'arrête d'elle-même</strong> pour te laisser chercher sur une feuille (bouton <span aria-hidden="true">⏸</span> en bas à droite pour désactiver ces arrêts). Les chapitres, sous l'image, permettent de revoir un passage, et un quiz t'attend sous la vidéo.</p>
@@ -4803,7 +4802,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
     <a href="#c3-fiche">Fiche mémo</a>
   </nav>
 <section class="part" id="c3-video">
-<h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3z"/></svg>Le cours en vidéo<small>Tout le chapitre, de zéro au bac, puis trois exercices corrigés</small></h2>
+<h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3z"/></svg>Le cours en vidéo<small>Tout le chapitre, puis trois exercices corrigés</small></h2>
 <div class="prose">
 <p>Une vidéo d'une demi-heure qui reprend <strong>tout le chapitre depuis le début</strong> : les rappels, le titrage et l'équivalence, la composition du bécher, le titre massique et la densité, puis les trois façons de repérer l'équivalence (couleur, pH, conductivité) et le TP 4. Elle se termine par <strong>trois exercices corrigés</strong> : un simple, un plus difficile et un type bac.</p>
 <p>Avant chaque correction, la vidéo <strong>s'arrête d'elle-même</strong> pour te laisser chercher sur une feuille (bouton <span aria-hidden="true">⏸</span> en bas à droite pour désactiver ces arrêts). Les chapitres, sous l'image, permettent de revoir un passage, et un quiz t'attend sous la vidéo.</p>
@@ -5874,7 +5873,7 @@ for i in range(0, 41):
     <a href="#c4-fiche">Fiche mémo</a>
   </nav>
 <section class="part" id="c4-video">
-<h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3z"/></svg>Le cours en vidéo<small>Tout le chapitre, de zéro au bac, puis trois exercices corrigés</small></h2>
+<h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3z"/></svg>Le cours en vidéo<small>Tout le chapitre, puis trois exercices corrigés</small></h2>
 <div class="prose">
 <p>Une vidéo d'une demi-heure qui reprend <strong>tout le chapitre depuis le début</strong> : l'onde et le photon, les niveaux d'énergie, l'effet photoélectrique, les cellules et leur rendement. Elle se termine par <strong>trois exercices corrigés</strong> : un simple, un plus difficile et un type bac.</p>
 <p>Avant chaque correction, la vidéo <strong>s'arrête d'elle-même</strong> pour te laisser chercher sur une feuille (bouton <span aria-hidden="true">⏸</span> en bas à droite pour désactiver ces arrêts). Les chapitres, sous l'image, permettent de revoir un passage, et un quiz t'attend sous la vidéo.</p>
@@ -6878,7 +6877,7 @@ function maj(){
     <a href="#c5-fiche">Fiche mémo</a>
   </nav>
 <section class="part" id="c5-video">
-<h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3z"/></svg>Le cours en vidéo<small>Tout le chapitre, de zéro au bac, puis trois exercices corrigés</small></h2>
+<h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3z"/></svg>Le cours en vidéo<small>Tout le chapitre, puis trois exercices corrigés</small></h2>
 <div class="prose">
 <p>Une vidéo d'environ 25 minutes qui reprend <strong>tout le chapitre depuis le début</strong> : la lentille convergente et la construction d'une image, la relation de conjugaison, l'œil et les petits angles, puis l'objectif, l'oculaire, le réglage afocal, le faisceau émergent, le grossissement et sa démonstration, les lunettes du commerce et le TP 7. Elle se termine par <strong>trois exercices corrigés</strong> : un simple, un plus difficile et un type bac.</p>
 <p>Avant chaque correction, la vidéo <strong>s'arrête d'elle-même</strong> pour te laisser chercher sur une feuille (bouton <span aria-hidden="true">⏸</span> en bas à droite pour désactiver ces arrêts). Les chapitres, sous l'image, permettent de revoir un passage, et un quiz t'attend sous la vidéo.</p>
@@ -7894,7 +7893,7 @@ function maj(){
     <a href="#c6-fiche">Fiche mémo</a>
   </nav>
 <section class="part" id="c6-video">
-<h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3z"/></svg>Le cours en vidéo<small>Tout le chapitre, de zéro au bac, puis trois exercices corrigés</small></h2>
+<h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3z"/></svg>Le cours en vidéo<small>Tout le chapitre, puis trois exercices corrigés</small></h2>
 <div class="prose">
 <p>Une vidéo d'environ 37 minutes qui reprend <strong>tout le chapitre depuis le début</strong> : les rappels sur les ondes, la diffraction (le phénomène, ses conditions, l'angle θ = λ/a, la mesure de la tache centrale et la démonstration de L = 2λD/a, l'exploitation d'une série de mesures), puis les interférences (superposition, différence de marche, fentes d'Young et interfrange i = λD/a) et leurs conséquences concrètes. Elle se termine par <strong>trois exercices corrigés</strong> : un simple, un plus difficile et un type bac.</p>
 <p>Avant chaque correction, la vidéo <strong>s'arrête d'elle-même</strong> pour te laisser chercher sur une feuille (bouton <span aria-hidden="true">⏸</span> en bas à droite pour désactiver ces arrêts). Les chapitres, sous l'image, permettent de revoir un passage, et un quiz t'attend sous la vidéo.</p>
@@ -10287,7 +10286,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
 
   <!-- ===== Méthode ECE ===== -->
   <section class="part" id="t-methode">
-    <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>L'épreuve ECE, mode d'emploi<small>1 h, seul·e face au sujet, savoir ce qu'on attend de toi enlève la moitié du stress</small></h2>
+    <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>L'épreuve ECE, mode d'emploi<small>1 h, en trois temps : proposer, mettre en œuvre, exploiter</small></h2>
     <div class="prose">
       <p>L'ECE dure <strong>1 heure</strong> et suit presque toujours le même scénario en trois actes, annoncés par les verbes du sujet :</p>
       <ul>
@@ -10311,7 +10310,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
 
   <!-- ===== Verrerie ===== -->
   <section class="part" id="t-verrerie">
-    <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3v6l-5.5 10.5A1.8 1.8 0 0 0 5.6 22h12.8a1.8 1.8 0 0 0 1.6-2.5L14.5 9V3"/><path d="M7.5 3h9"/></svg>La verrerie : qui fait quoi<small>Choisir la bonne pièce est souvent LA question piégée du protocole</small></h2>
+    <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3v6l-5.5 10.5A1.8 1.8 0 0 0 5.6 22h12.8a1.8 1.8 0 0 0 1.6-2.5L14.5 9V3"/><path d="M7.5 3h9"/></svg>La verrerie : qui fait quoi</h2>
     <div class="prose">
       <details class="rap"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16"/><path d="M6 21V10h4v11M14 21V6h4v15"/></svg>La planche : 6 pièces, 3 niveaux de précision<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
       <div class="fig">
@@ -10674,7 +10673,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
   </section>
   <!-- ===== Mesures électriques ===== -->
   <section class="part" id="t-elec">
-    <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 13h6l-1 9 8-11h-6z"/></svg>Mesures électriques<small>Brancher un multimètre sans griller le fusible : le geste de base de tous les TP d'élec</small></h2>
+    <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 13h6l-1 9 8-11h-6z"/></svg>Mesures électriques</h2>
     <div class="prose">
       <details class="rap"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 15l2.5-6 2 4.5L14.5 9"/></svg>Ampèremètre en série, voltmètre en dérivation<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
       <div class="fig">
@@ -10721,7 +10720,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
 
   <!-- ===== Latis Pro ===== -->
   <section class="part" id="t-latis">
-    <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="14" rx="2"/><path d="M6 13c1.5-4 3-4 4.5 0s3 4 4.5 0 2-2.5 3-1.5"/><path d="M9 21h6"/></svg>Latis Pro : le tutoriel<small>Le logiciel d'acquisition et de traitement du labo, apprivoisé une bonne fois pour toutes</small></h2>
+    <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="14" rx="2"/><path d="M6 13c1.5-4 3-4 4.5 0s3 4 4.5 0 2-2.5 3-1.5"/><path d="M9 21h6"/></svg>Latis Pro : le tutoriel<small>Le logiciel d'acquisition et de traitement des mesures</small></h2>
     <div class="prose">
 
       <p>Latis Pro pilote l'interface <strong>Sysam SP5</strong> posée sur la paillasse : elle mesure jusqu'à huit tensions à la fois sur ses entrées <span class="m">EA0</span> à <span class="m">EA7</span>, et le logiciel affiche, mesure et modélise ce qu'elle a capté. Tout le reste n'est que du glisser-déposer : dans Latis Pro, <strong>on ne tape presque jamais un nom de courbe, on la traîne à la souris</strong> vers l'endroit qui doit la recevoir. Les douze fiches ci-dessous suivent l'ordre réel d'un TP : régler, acquérir, afficher, mesurer, calculer, modéliser.</p>
@@ -11245,7 +11244,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
   </section>
 
   <section class="part" id="t-exploit">
-    <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20V9M12 20V4M18 20v-8"/></svg>Exploiter et conclure<small>La dernière partie de tout TP, et souvent la plus payante en points</small></h2>
+    <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20V9M12 20V4M18 20v-8"/></svg>Exploiter et conclure</h2>
     <div class="prose">
       <details class="rap"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>Chiffres significatifs, incertitude, conclusion<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
       <ul>
@@ -11586,11 +11585,9 @@ function centre(el){ var r = el.getBoundingClientRect(); return [r.left + r.widt
   });
   var leg = document.createElement("p");
   leg.className = "mo-leg";
-  leg.textContent = ouverts + (ouverts > 1 ? " chapitres ouverts" : " chapitre ouvert") + " sur " + n
-    + ". Chaque raie est un chapitre : touche une raie allumée pour l’ouvrir.";
+  leg.textContent = "Chaque raie est un chapitre : touche une raie allumée pour l’ouvrir.";
   w.appendChild(bande); w.appendChild(leg);
-  var p = hero.querySelector("p");
-  hero.insertBefore(w, p ? p.nextSibling : null);
+  hero.insertBefore(w, hero.querySelector(".el-stats"));
 })();
 
 /* ---------- D. onglets et changement de page ---------- */

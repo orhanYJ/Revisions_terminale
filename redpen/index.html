@@ -273,7 +273,7 @@ if ("serviceWorker" in navigator) {
 
 <section class="card" data-tags="mode d'emploi méthode niveau cecrl">
   <h2>Le principe</h2>
-  <p class="intro-lede">Ce site part d'un constat simple : à ton niveau, l'anglais ne se joue plus sur les bases mais sur la <b>précision</b>. Chaque fiche suit le même schéma : une <b>formule</b>, des <b>copies corrigées</b> (✗ la faute typique → ✓ la version juste), puis la <b>nuance</b> que le correcteur attend à l'écrit comme à l'oral.</p>
+  <p class="intro-lede">Chaque fiche suit le même schéma : une <b>formule</b>, des <b>copies corrigées</b> (✗ la faute typique → ✓ la version juste), puis la <b>nuance</b> que le correcteur attend à l'écrit comme à l'oral.</p>
   <ul class="ex">
     <li><b>✗ / ✓</b> : les paires corrigées montrent la faute réelle d'un francophone, pas une faute inventée.</li>
     <li><b>Badges</b>: <span class="badge b1">B1+</span> à consolider, <span class="badge b2">B2</span> le cœur du travail, <span class="badge c1">C1</span> ce qui fait la différence au bac et à l'ACL.</li>
@@ -286,7 +286,7 @@ if ("serviceWorker" in navigator) {
 
 <section class="card" data-tags="cecrl b1 b2 c1 progression carte">
   <h2>La carte B1 → C1</h2>
-  <p>Ce que le CECRL attend concrètement en grammaire, niveau par niveau. Tout ce qui est listé ici est traité dans les onglets.</p>
+  <p>Ce que le CECRL attend en grammaire, niveau par niveau.</p>
   <div class="level-grid">
     <div class="level-cell">
       <h3>B1+ <span class="badge b1">consolider</span></h3>
@@ -329,7 +329,7 @@ if ("serviceWorker" in navigator) {
     <li><b>Session 1-2</b>, Onglet <b>Pièges des francophones</b> : éliminer les fautes qui signalent immédiatement un niveau B1.</li>
     <li><b>Session 3-5</b>, <b>Temps &amp; aspect</b> : le present perfect et les temps du récit, jusqu'à l'automatisme.</li>
     <li><b>Session 6-9</b>, <b>Structures avancées</b> : une structure C1 à la fois, en l'utilisant le jour même dans une phrase à toi.</li>
-    <li><b>Session 10+</b> — <b>Précision</b> puis <b>Style C1</b>, avec les exercices en fin de chaque session.</li>
+    <li><b>Session 10+</b>, <b>Précision</b> puis <b>Style C1</b>, avec les exercices en fin de chaque session.</li>
     <li><b>Avant chaque essay</b>, relire l'onglet <b>L'Essay</b>, calibré sur le barème BFI officiel (Key Points) et les copies exemplaires corrigées : le barème, paraphrase vs analyse, le paragraphe PEAL, puis la checklist de relecture une fois la copie finie.</li>
   </ul>
   <p class="small">Règle d'or : chaque fiche lue = trois phrases personnelles écrites avec la structure. La grammaire ne se retient qu'en production.</p>
@@ -2528,10 +2528,10 @@ function renderSeries(){
   });
 }
 function updateScore(){
-  quizScore.textContent = "Score : " + state.good + " / " + state.done + (state.done < state.total ? "  ·  " + (state.total - state.done) + " restantes" : "  ·  série terminée !");
+  quizScore.textContent = "Score : " + state.good + " / " + state.done + (state.done < state.total ? "  ·  " + (state.total - state.done) + " restantes" : "  ·  série terminée");
   if(state.done === state.total && state.total > 0){
     var pct = Math.round(100 * state.good / state.total);
-    quizScore.textContent += pct >= 80 ? " 🎉" : (pct >= 60 ? " 👍" : " — à retravailler, retourne voir les fiches.");
+    quizScore.textContent += "  ·  " + pct + " %" + (pct < 60 ? ", à retravailler : revoir les fiches" : "");
   }
 }
 quizSelect.addEventListener("change", renderSeries);

@@ -57,7 +57,7 @@ CHAINES["s4-integr"] = { t: "Pourquoi le travail intègre… et comment ce pouvo
 ] };
 
 CH.s4 = {
-  chapo: "Livreurs à vélo payés à la course, cadres en télétravail deux jours par semaine, intérimaires dans les entrepôts, jeunes en alternance : le travail a beaucoup changé. Ce chapitre définit précisément travail, emploi et chômage, apprend à juger de la qualité d’un emploi, retrace le passage du taylorisme au post-taylorisme, montre ce que le numérique transforme et pose une question décisive : le travail intègre-t-il encore ?",
+  chapo: "Livreurs à vélo payés à la course, cadres en télétravail deux jours par semaine, intérimaires dans les entrepôts, jeunes en alternance : le travail a beaucoup changé. Intègre-t-il encore ?",
   essentiel: [
     "Le <b>travail</b> est une activité de production de biens et de services, rémunérée ou non ; l’<b>emploi</b> est un travail rémunéré, exercé sous un <b>statut</b> (salarié ou non-salarié). Les <b>actifs</b> sont les personnes en emploi et les chômeurs ; les autres sont <b>inactifs</b>. Halo autour du chômage, sous-emploi et micro-entreprise rendent les <b>frontières</b> incertaines.",
     "La <b>qualité de l’emploi</b> se juge sur six descripteurs : conditions de travail, salaire, sécurité économique, horizon de carrière, potentiel de formation, variété des tâches. Elle est très inégale selon la catégorie, l’âge et le sexe.",

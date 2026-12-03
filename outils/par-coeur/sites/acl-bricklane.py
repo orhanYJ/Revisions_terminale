@@ -161,5 +161,5 @@ def extraire(html):
     vus = {u["id"] for u in unites}
     assert set("ch%d" % c for c in cit) <= vus, "citations d'un chapitre sans scènes"
     liens.append({"ancre": "#citations-banque > h2[data-lang=en]", "unite": "ch1", "texte": "Learn these quotations by heart",
-                  "sous": "Apprendre par cœur : des cartes qui reviennent jusqu'à ce que tu les saches"})
+                  "sous": "Apprendre par cœur : citation, locuteur, chapitre"})
     return {"nom": NOM, "liens": liens, "unites": unites}

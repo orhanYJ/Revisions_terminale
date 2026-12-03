@@ -705,7 +705,7 @@ table.t th{background:transparent;border-bottom:3px double var(--filet2);color:v
 <script src="../commun/compte/compte.js?v=749b491d"></script>
 <!-- compte:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
-<script src="par-coeur.js?v=21eade6c" defer></script>
+<script src="par-coeur.js?v=8233352d" defer></script>
 <!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=10" defer></script>
@@ -769,7 +769,7 @@ window.HLP = { ENTREES: [], ANIMS: {} };
       '<text x="24" y="30.5" text-anchor="middle" font-size="' + (n.length > 2 ? 15 : 18) + '" fill="currentColor" style="font-family:var(--titre)">' + n + '</text></svg>';
   }
   H.CHIFFRES = { I: chiffre("I"), II: chiffre("II"), III: chiffre("III") };
-  H.ACCUEIL_INTRO = "La spécialité HLP fait travailler ensemble un professeur de lettres et un professeur de philosophie sur les mêmes questions. En Terminale, le premier semestre s’intitule « La recherche de soi » et couvre la période qui va du romantisme au XX<sup>e</sup> siècle ; le second, « L’Humanité en question », porte sur le monde contemporain. Ce livre en réunit les six entrées : pour chacune, un cours, des textes clés du domaine public analysés, des animations qui montrent un raisonnement ou un texte pas à pas, un sujet type bac corrigé, les annales, un QCM, des cartes mémoire et une fiche à imprimer.";
+  H.ACCUEIL_INTRO = "La spécialité HLP fait travailler ensemble un professeur de lettres et un professeur de philosophie sur les mêmes questions. En Terminale, le premier semestre s’intitule « La recherche de soi » et couvre la période qui va du romantisme au XX<sup>e</sup> siècle ; le second, « L’Humanité en question », porte sur le monde contemporain.";
   H.ACCUEIL_BAS = '<div class="carte lecture" style="margin-top:26px"><p class="surtitre">À savoir pour 2027</p><p style="margin:.2em 0">Une nouvelle note de service (11 septembre 2026) définit l’épreuve à partir de la session 2027 : 4 heures, un texte, une question d’<b>interprétation</b> et un <b>essai</b>, notés chacun sur 10, sur deux copies séparées. Comme depuis 2024, tout le programme de Terminale peut tomber : prépare les six entrées. <a href="#epreuve">Tout savoir sur l’épreuve →</a></p></div>';
   H.PIED = "Ex libris · HLP Terminale · Contenu original rédigé à partir du programme officiel (BO spécial n° 8 du 25 juillet 2019) et de la note de service du 11 septembre 2026. Extraits d’œuvres du domaine public d’après Wikisource ; œuvres protégées seulement résumées ou citées brièvement. Fonctionne hors connexion.";
   H.TITRES = { accueil: "Accueil", s2: "Semestre 2", epreuve: "L’épreuve", atelier: "Atelier de lecture", qui: "Qui a écrit ?", frise: "Frise", notions: "Tableau des notions", entrainement: "Entraînement", ressources: "Ressources" };
@@ -784,7 +784,7 @@ window.HLP = { ENTREES: [], ANIMS: {} };
     { t: "Ressources : programme, annales, textes", c: "Ressources", h: "#ressources", x: "eduscol programme wikisource gallica annales youtube manuels" }
   ];
 
-  H.S2_CHAPO = "Le second semestre porte sur la période contemporaine (XX<sup>e</sup>-XXI<sup>e</sup> siècles). Pour chaque entrée : le cours complet quand il est rédigé, et sinon les questions que pose le programme officiel, les œuvres qu’il cite et les sujets déjà tombés.";
+  H.S2_CHAPO = "Le second semestre porte sur la période contemporaine (XX<sup>e</sup>-XXI<sup>e</sup> siècles).";
   H.S2 = [
     { num: "I", titre: "Création, continuités et ruptures", accroche: "Avant-gardes, manifestes, « fin de l’art » : y a-t-il des ruptures radicales ?",
       resume: "Le XX<sup>e</sup> siècle est une ère de ruptures : expressionnisme, futurisme, Dada, surréalisme multiplient les manifestes ; la philosophie parle d’une « crise de la rationalité » ; radio et cinéma transforment la culture. Mais l’ancien subsiste à côté du nouveau, en accord ou en tension.",
@@ -3191,7 +3191,7 @@ Object.assign(HLP.ANIMS, {
     ] }
 });
 
-HLP.EPREUVE = `<header class="page-entete"><p class="surtitre">Méthode</p><h1>L’épreuve écrite de HLP</h1><p class="chapo">Quatre heures, un texte, deux questions, deux correcteurs. Voici le format officiel en vigueur pour la session 2027, la méthode de chaque exercice et une copie commentée sur un vrai sujet.</p></header>
+HLP.EPREUVE = `<header class="page-entete"><p class="surtitre">Méthode</p><h1>L’épreuve écrite de HLP</h1></header>
 <div class="lecture entre">
 <section id="ep-format"><h2>Le format officiel (session 2027)</h2>
 <p class="lettrine">La note de service du 11 septembre 2026 (BO spécial n° 4 du 17 septembre 2026) définit l’épreuve « à compter de la session 2027 » ; elle remplace celle du 11 février 2020.</p>
@@ -3339,7 +3339,7 @@ HLP.EPREUVE = `<header class="page-entete"><p class="surtitre">Méthode</p><h1>L
 </section>
 </div>`;
 
-HLP.RESSOURCES = `<header class="page-entete"><p class="surtitre">Pour aller chercher</p><h1>Ressources</h1><p class="chapo">Des liens vérifiés en novembre 2026. Les textes officiels font foi ; le reste aide à réviser.</p></header>
+HLP.RESSOURCES = `<header class="page-entete"><p class="surtitre">Pour aller chercher</p><h1>Ressources</h1></header>
 <div class="lecture entre">
 <section><h2>Textes officiels</h2><ul class="puces">
 <li><a href="https://eduscol.education.fr/document/24331/download" rel="noopener" target="_blank">Programme d’HLP de Terminale</a> (Éduscol, PDF), et sa version au <a href="https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/92/0/spe255_annexe_1158920.pdf" rel="noopener" target="_blank">BO spécial n° 8 du 25 juillet 2019</a>. La bibliographie indicative de la fin est une mine.</li>
@@ -3705,7 +3705,7 @@ HLP.VIDEOS = {
     var coin = function (c) { return '<svg class="coin ' + c + '" viewBox="0 0 30 30" aria-hidden="true">' + D.COIN + "</svg>"; };
     var h = '<section class="frontispice">' + coin("a") + coin("b") + coin("c") + coin("d") +
       '<p class="f-haut">Humanités · Littérature · Philosophie</p><h1>Ex libris</h1>' +
-      '<p class="f-sous">ou l’art de se chercher dans les livres. Cours complet de la spécialité, classe de Terminale.</p>' + D.EMBLEME +
+      D.EMBLEME +
       '<div class="f-imp">Session MMXXVII</div><div class="rang"><a class="btn plein" href="#e1">Ouvrir le premier livre</a><a class="btn" href="#epreuve">L’épreuve</a></div></section>';
     h += '<div class="lecture"><p class="lettrine" style="margin-top:22px">' + D.ACCUEIL_INTRO + "</p></div>";
     h += '<section class="semestre"><h2>Semestre 1 : La recherche de soi <small>du romantisme au XX<sup>e</sup> siècle</small></h2><div class="grille g3">';
@@ -3735,7 +3735,7 @@ HLP.VIDEOS = {
   function onglets(e) { return (video(e) ? [["video", "▶ Vidéo"]] : []).concat(ONGLETS); }
   function videoHTML(e) {
     var v = video(e);
-    return '<div class="lecture"><p class="non-imp">Toute l’entrée en vidéo' + (v.min ? " (environ " + v.min + " min)" : "") + " : le cours, les textes, la méthode de l’épreuve et un sujet corrigé, avec un arrêt « À toi » avant chaque correction. Le quiz est sous la vidéo.</p></div>" +
+    return '<div class="lecture"><p class="non-imp">' + (v.min ? "Environ " + v.min + " min. " : "") + "La vidéo s’arrête avant chaque correction (« À toi »). Le quiz est sous la vidéo.</p></div>" +
       '<div class="video-c non-imp"><iframe src="serie/' + v.code + '.html?embed=1" title="Entrée ' + e.num + " — " + esc(e.titre) + ' : le cours en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + v.code + '"></iframe></div>';
   }
   function pageEntree(e, sous) {
@@ -3860,7 +3860,7 @@ HLP.VIDEOS = {
     return h + "</div>";
   };
   PAGES.notions = function () {
-    var h = '<header class="page-entete"><p class="surtitre">Outils</p><h1>Tableau des notions</h1><p class="chapo">Les mots qu’un correcteur attend, avec leur définition et la distinction qui les rend utiles dans une copie.</p></header>';
+    var h = '<header class="page-entete"><p class="surtitre">Outils</p><h1>Tableau des notions</h1></header>';
     h += '<div class="lecture"><label class="sr" for="filtre-n">Filtrer les notions</label><input id="filtre-n" class="champ" type="search" placeholder="Filtrer (ex. sincérité, sublime…)" autocomplete="off">' +
       '<div class="rang" role="group" aria-label="Entrée"><button class="puce-f" data-fn="" aria-pressed="true">Toutes</button><button class="puce-f" data-fn="e1" aria-pressed="false">Éducation</button><button class="puce-f" data-fn="e2" aria-pressed="false">Sensibilité</button><button class="puce-f" data-fn="e3" aria-pressed="false">Moi</button>' + boutonsS2() + '</div><div class="notion-l" id="liste-n"></div></div>';
     return h;
@@ -3912,10 +3912,10 @@ HLP.VIDEOS = {
     x.classList.toggle("calques-p", $(".puce-f[data-cal='p']").getAttribute("aria-pressed") === "true");
   }
   PAGES.qui = function () {
-    return '<header class="page-entete"><p class="surtitre">Jeu de mémoire</p><h1>Qui a écrit ?</h1><p class="chapo">Une citation exacte, quatre auteurs. Le jour de l’épreuve, une citation bien attribuée vaut plus qu’une longue paraphrase.</p></header><div class="lecture" id="qui-zone"></div>';
+    return '<header class="page-entete"><p class="surtitre">Jeu de mémoire</p><h1>Qui a écrit ?</h1><p class="chapo">Une citation exacte, quatre auteurs.</p></header><div class="lecture" id="qui-zone"></div>';
   };
   PAGES.entrainement = function () {
-    return '<header class="page-entete"><p class="surtitre">Révisions</p><h1>Entraînement</h1><p class="chapo">Un QCM tiré au hasard dans les six entrées des deux semestres, puis toutes les cartes mémoire mélangées.</p></header>' +
+    return '<header class="page-entete"><p class="surtitre">Révisions</p><h1>Entraînement</h1></header>' +
       '<div class="lecture"><h2>QCM mélangé</h2><div id="qcm-zone"></div>' + ORN + '<h2>Cartes mémoire</h2><div class="rang" role="group" aria-label="Type de cartes"><button class="puce-f" data-fct="" aria-pressed="true">Toutes</button><button class="puce-f" data-fct="notion" aria-pressed="false">Notions</button><button class="puce-f" data-fct="citation" aria-pressed="false">Citations</button><button class="puce-f" data-fct="date" aria-pressed="false">Dates & œuvres</button></div><div id="fc-zone"></div></div>';
   };
 

@@ -1,5 +1,5 @@
 var EPREUVE = '' +
-'<header class="tete"><span class="kick">Boîte à outils</span><h1>L’épreuve écrite et la méthode</h1><p class="chapo">Ce qui t’attend en juin 2027, d’après la note de service du 11 septembre 2026 qui s’applique à partir de la session 2027, et comment t’y prendre, étape par étape.</p></header>' +
+'<header class="tete"><span class="kick">Boîte à outils</span><h1>L’épreuve écrite et la méthode</h1><p class="chapo">D’après la note de service du 11 septembre 2026, applicable à partir de la session 2027.</p></header>' +
 
 '<h2 class="sec"><span class="n">1</span>Le format officiel</h2>' +
 '<div class="tbl"><table><tbody>' +
@@ -57,7 +57,7 @@ var EPREUVE = '' +
 '<p>Si tu passes au second groupe en SES : 30 minutes de préparation, 20 minutes d’épreuve, sur le même programme que l’écrit. Tu choisis entre deux sujets. La question principale, sur 10 points, s’appuie sur deux documents courts ; trois questions simples sur 10 points suivent : deux de connaissances (6 points) dans deux champs différents et une de savoir-faire sur un document (4 points).</p>';
 
 var OUTILS = '' +
-'<header class="tete"><span class="kick">Boîte à outils</span><h1>Savoir-faire quantitatifs</h1><p class="chapo">Le programme exige de savoir calculer, lire et interpréter une série d’outils. Chacun est expliqué ici avec un vrai chiffre, et la calculatrice te sert de vérification. Le jour du bac, la calculatrice est interdite : apprends les ordres de grandeur.</p></header>' +
+'<header class="tete"><span class="kick">Boîte à outils</span><h1>Savoir-faire quantitatifs</h1><p class="chapo">Le programme exige de savoir calculer, lire et interpréter ces outils. Le jour du bac, la calculatrice est interdite : apprends les ordres de grandeur.</p></header>' +
 '<h2 class="sec"><span class="n">⚙</span>La calculatrice de savoir-faire</h2>' +
 '<p>Taux de variation, coefficient multiplicateur et indice sont trois façons de dire la même chose. Change une valeur : tout se recalcule, avec la phrase à écrire dans ta copie.</p>' +
 '<div data-calc></div>' +

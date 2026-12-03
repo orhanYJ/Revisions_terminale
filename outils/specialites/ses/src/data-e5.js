@@ -122,7 +122,7 @@ ANIMS["e5-choc"] = {
 };
 
 CH.e5 = {
-  chapo: "Une monnaie pour 21 pays, une Banque centrale indépendante, mais 21 budgets nationaux tenus par des règles communes : la zone euro est une construction unique au monde. Ce chapitre explique ce que le marché unique a changé, comment Bruxelles surveille la concurrence, et pourquoi piloter la conjoncture à plusieurs est si difficile.",
+  chapo: "La zone euro : une monnaie pour 21 pays, une Banque centrale indépendante, mais 21 budgets nationaux tenus par des règles communes.",
   essentiel: [
     "L’<b>intégration européenne</b> repose sur le <b>marché unique</b> (1993 : libre circulation des biens, services, capitaux et personnes) et sur la <b>zone euro</b> (1999 ; 21 pays depuis 2026). Le marché unique stimule la croissance par la concurrence, les économies d’échelle et les échanges.",
     "La <b>politique européenne de la concurrence</b> sanctionne les ententes et les abus de position dominante, contrôle les fusions et les aides d’État, au profit des consommateurs ; elle est critiquée pour freiner l’émergence de « champions » européens.",

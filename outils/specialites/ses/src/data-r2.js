@@ -116,7 +116,7 @@ ANIMS["r2-passager"] = {
 };
 
 CH.r2 = {
-  chapo: "Le climat se réchauffe, des espèces disparaissent, l’air de certaines villes est irrespirable : ces faits ne deviennent des priorités politiques qu’au terme de luttes entre acteurs. Ce chapitre explique comment l’environnement devient un problème public, à quelles échelles on agit, avec quels instruments, et pourquoi les accords mondiaux sont si difficiles.",
+  chapo: "Le climat se réchauffe, des espèces disparaissent, l’air de certaines villes est irrespirable : ces faits ne deviennent des priorités politiques qu’au terme de luttes entre acteurs.",
   essentiel: [
     "Une question environnementale devient un <b>problème public</b> quand des <b>acteurs</b> (scientifiques, ONG, mouvements citoyens, partis, entreprises, pouvoirs publics) la font reconnaître et l’inscrivent à l’<b>agenda politique</b>, entre <b>coopération et conflit</b>.",
     "L’action publique pour l’environnement articule plusieurs <b>échelles</b> : locale, nationale, européenne et mondiale.",

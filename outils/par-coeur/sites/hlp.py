@@ -584,5 +584,5 @@ def extraire(html):
     liens = []
     for u in unites[:6]:
         liens.append({"ancre": '.onglets:has(> a.actif[href="#' + u["id"] + '/cartes"]) + .entre > #fc-zone', "unite": u["id"], "place": "avant",
-                      "texte": "Apprendre cette entrée par cœur", "sous": "Notions, auteurs, citations, repères : des cartes qui reviennent jusqu'à ce que tu les saches"})
+                      "texte": "Apprendre cette entrée par cœur", "sous": "Notions, auteurs, citations, repères"})
     return {"nom": NOM, "liens": liens, "unites": unites}

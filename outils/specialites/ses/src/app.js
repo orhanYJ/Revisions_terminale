@@ -564,21 +564,20 @@
     return '<svg class="spark" viewBox="0 0 64 22" aria-hidden="true"><path d="' + d + '" fill="none" stroke="var(--corail)" stroke-width="1.8"/></svg>';
   }
   function vueAccueil() {
-    var h = '<div class="une"><div class="reg reg-h"><span>Le magazine de révision de SES</span><span>N° spécial · Terminale 2026-2027</span></div><p class="mast">Faits <i>&amp;</i> Courbes</p><div class="reg"><span>Spécialité SES</span><span>Programme 2019 · bac 2027</span></div>' +
-      '<p class="chapo">Le programme de SES décrypté comme un magazine de données : des chiffres vérifiés, des mécanismes qui se déroulent sous tes yeux, et tout ce qu\'il faut pour la copie.</p></div>';
+    var h = '<div class="une"><div class="reg reg-h"><span>Le magazine de révision de SES</span><span>N° spécial · Terminale 2026-2027</span></div><p class="mast">Faits <i>&amp;</i> Courbes</p><div class="reg"><span>Spécialité SES</span><span>Programme 2019 · bac 2027</span></div>' + '</div>';
     var flash = [];
     Object.keys(QS).forEach(function (id) { if (CH[id] && CH[id].chiffres && QS[id].statut === "red") CH[id].chiffres.forEach(function (c) { flash.push('<a class="tk" href="#' + id + '"><b>' + c.n + "</b> " + esc(texteDe(c.l)) + "</a>"); }); });
     if (flash.length) h += '<div class="ticker" aria-label="En chiffres"><span class="tk-t">En chiffres</span><div class="tk-fen"><div class="tk-piste">' + flash.join("") + '<span class="tk-dup" aria-hidden="true">' + flash.join("") + "</span></div></div></div>";
     h += '<div class="chiffres">' + ACCUEIL.chiffres.map(function (c) { return '<div class="chiffre"><b>' + c.n + "</b><span>" + c.l + "</span><small>" + c.s + "</small></div>"; }).join("") + "</div>";
     h += '<div class="acces"><a href="#entrainement">' + ic("cible") + 'Entraînement<small>QCM mélangé, cartes, auteurs</small></a><a href="#epreuve">' + ic("epreuve") + 'L\'épreuve<small>Format 2027 et méthode</small></a><a href="#outils">' + ic("calc") + 'Calculatrice<small>Taux, coefficient, indice</small></a></div>';
-    h += '<h2 class="sec"><span class="n">Sommaire</span>Les douze dossiers du programme</h2><p>Douze questions dans trois champs, chacune traitée comme un dossier de magazine : l\'essentiel, le cours, des mécanismes animés, des chiffres sourcés, un quiz, des cartes et des sujets corrigés.</p>';
+    h += '<h2 class="sec"><span class="n">Sommaire</span>Les douze dossiers du programme</h2>';
     PROG.forEach(function (c) {
       h += '<section class="champ"><h3>' + esc(c.nom) + "</h3><div class=\"qs\">";
       c.qs.forEach(function (q) {
         var red = q.statut === "red";
         h += '<a class="qc' + (red ? " red" : " bt") + '" href="#' + q.id + '"><span class="qc-n" aria-hidden="true">' + NUMQ[q.id] + "</span>" + (ICQ[q.id] ? ic(ICQ[q.id], "qc-ic") : "") +
-          '<span class="pastille' + (red ? " ok" : " bt") + '">' + (red ? "Dossier complet" : "Bientôt") + "</span> " + (q.ecrit ? "" : '<span class="pastille non">Hors écrit</span>') +
-          '<span class="qt">' + esc(q.titre) + '</span><span class="qd">' + q.objectifs.length + " objectifs d'apprentissage" + (red ? " · cours, quiz, cartes, sujets corrigés" : " · notions listées") + "</span></a>";
+          (red ? "" : '<span class="pastille bt">Bientôt</span> ') + (q.ecrit ? "" : '<span class="pastille non">Hors écrit</span>') +
+          '<span class="qt">' + esc(q.titre) + '</span><span class="qd">' + q.objectifs.length + " objectifs d'apprentissage" + (red ? "" : " · notions listées") + "</span></a>";
       });
       h += "</div></section>";
     });
@@ -604,7 +603,7 @@
     if (sous === "") {
       if (!q.ecrit) h += '<div class="attn"><p>La note de service du 11 septembre 2026 ne retient pas cette question parmi celles qui peuvent faire l\'objet d\'un sujet écrit (ni de l\'oral de contrôle). Elle reste au programme et ton professeur la traite' + (ch.horsEcrit ? " : " + ch.horsEcrit : " ; elle éclaire d\'autres chapitres et peut servir au Grand oral") + '. Les exercices de ce chapitre entraînent la méthode du bac.</p></div>';
       var vi = VIDEOS[q.id] && VIDEOS[q.id].dispo ? VIDEOS[q.id] : null;
-      if (vi) h += '<a class="video-ban" href="#' + q.id + '/video"><span class="vb-ic" aria-hidden="true">▶</span><span><b>Le chapitre en vidéo</b><small>Tout le cours, les mécanismes, les graphiques et des sujets corrigés · ' + vi.min + ' min</small></span></a>';
+      if (vi) h += '<a class="video-ban" href="#' + q.id + '/video"><span class="vb-ic" aria-hidden="true">▶</span><span><b>Le chapitre en vidéo</b><small>' + vi.min + ' min</small></span></a>';
       h += '<section class="essentiel"><span class="kick">L\'essentiel en 5 lignes</span><ol>' + ch.essentiel.map(function (l) { return "<li><span>" + l + "</span></li>"; }).join("") + "</ol></section>";
       if (ch.chiffres) h += '<div class="chiffres">' + ch.chiffres.map(function (c) { return '<div class="chiffre"><b>' + c.n + "</b><span>" + c.l + "</span><small>" + c.s + "</small></div>"; }).join("") + "</div>";
       h += '<h2 class="sec"><span class="n">BO</span>Ce que le programme attend</h2><ol class="objs">' + ch.objectifs.map(function (o) {
@@ -654,7 +653,7 @@
   function vueEpreuve() { return { titre: "L'épreuve", html: EPREUVE }; }
   function vueOutils() { return { titre: "Savoir-faire", html: OUTILS }; }
   function vueRessources() {
-    var h = '<header class="tete"><span class="kick">Boîte à outils</span><h1>Ressources vérifiées</h1><p class="chapo">Des liens testés en novembre 2026. Les sources officielles d\'abord, puis les sites des académies, les données, les manuels et les vidéos.</p></header>';
+    var h = '<header class="tete"><span class="kick">Boîte à outils</span><h1>Ressources</h1></header>';
     RESSOURCES.forEach(function (g) {
       h += '<h2 class="sec">' + esc(g.t) + '</h2><ul class="res-l">' + g.l.map(function (r) {
         return '<li><a href="' + esc(r.u) + '" target="_blank" rel="noopener">' + esc(r.n) + "</a>" + (r.b ? '<span class="badge">' + esc(r.b) + "</span>" : "") + "<p>" + r.d + "</p></li>";
@@ -663,7 +662,7 @@
     return { titre: "Ressources", html: h };
   }
   function vueAuteurs() {
-    var h = '<header class="tete"><span class="kick">Boîte à outils</span><h1>Les auteurs du programme</h1><p class="chapo">Qui a dit quoi : les attributions exactes, à citer dans tes copies. Entraîne-toi ensuite à les relier à leurs idées.</p></header>';
+    var h = '<header class="tete"><span class="kick">Boîte à outils</span><h1>Les auteurs du programme</h1></header>';
     h += '<div class="btns"><a class="btn p" href="#entrainement/relier">Jouer : relie l\'auteur à sa théorie</a></div>';
     Object.keys(QS).filter(function (id) { return AUTEURS.some(function (a) { return a.ch === id; }); }).forEach(function (id) {
       var q = QS[id];
@@ -677,7 +676,7 @@
   }
   function vueEntrainement(sous) {
     var tabs = [["", "Quiz mélangé"], ["cartes", "Toutes les cartes"], ["relier", "Relier les auteurs"]];
-    var h = '<header class="tete"><span class="kick">Boîte à outils</span><h1>Entraînement</h1><p class="chapo">Se tester est la meilleure façon de retenir. Mélange les chapitres pour forcer ta mémoire à chercher.</p></header>' +
+    var h = '<header class="tete"><span class="kick">Boîte à outils</span><h1>Entraînement</h1></header>' +
       '<nav class="onglets">' + tabs.map(function (t) { return '<a href="#entrainement' + (t[0] ? "/" + t[0] : "") + '"' + (sous === t[0] ? ' class="act"' : "") + ">" + t[1] + "</a>"; }).join("") + "</nav>";
     if (sous === "relier") h += '<div class="q-carte" data-relier></div>';
     else h += '<div class="seg" id="choix">' + Object.keys(QS).filter(function (id) { return CH[id] && QS[id].statut === "red"; }).map(function (id) { return '<button class="act" data-c="' + id + '">' + esc(QS[id].court) + "</button>"; }).join("") + '</div><div id="ze"></div>';

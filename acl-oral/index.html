@@ -64,7 +64,7 @@
     color:var(--ember);border:1px solid var(--line);border-radius:3px;padding:1px 5px;
     margin-left:6px;vertical-align:middle}
   .tagsoon{font-family:'JetBrains Mono';font-size:8.5px;letter-spacing:.1em;border:1px solid var(--line);
-    border-radius:3px;padding:1px 4px;color:var(--ash-dim);margin-left:auto}
+    border-radius:3px;padding:1px 4px;color:var(--ash-dim);margin-left:auto;white-space:nowrap}
 
   main{flex:1;min-width:0;max-width:940px;margin:0 auto;padding:0 0 140px}
   .pad,.body{padding:0 60px}
@@ -327,7 +327,7 @@
 <script src="../commun/compte/compte.js?v=749b491d"></script>
 <!-- compte:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
-<script src="par-coeur.js?v=1983f47e" defer></script>
+<script src="par-coeur.js?v=90f71a28" defer></script>
 <!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=10" defer></script>
@@ -359,9 +359,9 @@
     <div class="navlink" data-s="darkness"><span class="n">P1</span> Darkness : Byron</div>
     <div class="navlink" data-s="eve"><span class="n">P2</span> Eve to Her Daughters: Wright</div>
     <div class="navlink" data-s="morning"><span class="n">P3</span> Morning in the Burned House: Atwood</div>
-    <div class="navlink soon"><span class="n">P4</span> The Hollow Men <span class="tagsoon">à venir</span></div>
-    <div class="navlink soon"><span class="n">P5</span> The Second Coming <span class="tagsoon">à venir</span></div>
-    <div class="navlink soon"><span class="n">P6</span> The Unknown Citizen <span class="tagsoon">à venir</span></div>
+    <div class="navlink soon"><span class="n">P4</span> The Hollow Men <span class="tagsoon"><span data-lang="fr">à venir</span><span data-lang="en">to come</span></span></div>
+    <div class="navlink soon"><span class="n">P5</span> The Second Coming <span class="tagsoon"><span data-lang="fr">à venir</span><span data-lang="en">to come</span></span></div>
+    <div class="navlink soon"><span class="n">P6</span> The Unknown Citizen <span class="tagsoon"><span data-lang="fr">à venir</span><span data-lang="en">to come</span></span></div>
     <a class="navlink ext" href="../acl-oral-1984/"><span class="n">R1</span> 1984 : Orwell <span class="tagout">site ↗</span></a>
     <a class="navlink ext" href="../acl-oral-butler/"><span class="n">R2</span> Parable of the Sower <span class="tagout">site ↗</span></a>
   </nav>
@@ -379,21 +379,17 @@
 <path d="M124 292h152v16H124z"/>
 <circle cx="200" cy="206" r="58" stroke-dasharray="3 9" stroke-width="1.5" opacity=".6"/>
 </svg>
-        <div class="eyebrow"><span data-lang="fr">Outil de révision, oral uniquement</span><span data-lang="en">Revision tool : oral exam only</span></div>
-        <h2><span data-lang="fr">Réviser la <em>dystopie</em></span><span data-lang="en">Revising <em>dystopia</em></span></h2>
-        <div class="dek"><span data-lang="fr">Un corpus qui se répond : deux romans, six poèmes, huit enjeux. L'oral n'évalue pas une œuvre isolée : il évalue ta capacité à les faire dialoguer autour d'un seul enjeu.</span><span data-lang="en">A corpus in dialogue with itself: two novels, six poems, eight issues. The oral does not test a single work in isolation: it tests your ability to make them speak to one another around one issue.</span></div>
+        <div class="eyebrow"><span data-lang="fr">Oral d'ACL, Synoptic Topic</span><span data-lang="en">ACL oral, Synoptic Topic</span></div>
+        <h2><span data-lang="fr">La <em>dystopie</em></span><span data-lang="en"><em>Dystopia</em></span></h2>
+        <div class="dek"><span data-lang="fr">Deux romans, six poèmes, huit key issues.</span><span data-lang="en">Two novels, six poems, eight key issues.</span></div>
       </div>
       <div class="pad">
         <h3><span data-lang="fr">Ce que tu prépares</span><span data-lang="en">What you are preparing for</span></h3>
         <div class="rubric"><span data-lang="fr">5 min de présentation + 10 min de dialogue · une key issue</span><span data-lang="en">5-min presentation + 10-min dialogue · one key issue</span></div>
         <p class="big" data-lang="fr">Le jour de l'oral, on te donne <strong>une</strong> des 8 key issues. En 5 minutes, tu dois construire une réponse argumentée qui mobilise <strong>le corpus</strong>, pas réciter une fiche. Puis 10 minutes de dialogue où l'examinateur te pousse vers les œuvres que tu n'as pas citées, te demande de nuancer, de comparer.</p><p class="big" data-lang="en">On the day, you are given <strong>one</strong> of the 8 key issues. In 5 minutes you must build an argued response that draws on <strong>the whole corpus</strong>, not recite a memorised sheet. Then 10 minutes of dialogue in which the examiner pushes you towards the works you did not cite, and asks you to qualify and compare.</p>
 
-        <div class="panel ember">
-          <h4><span data-lang="fr">La logique de ce site</span><span data-lang="en">How this site works</span></h4>
-          <p style="margin-bottom:0" data-lang="fr">Chaque œuvre est analysée <strong>de fond en comble</strong>, mais toujours orientée vers l'oral : non pas « voici un commentaire de <span class="cite">Darkness</span> », mais « voici comment <span class="cite">Darkness</span> te sert à traiter <span class="term">Violence &amp; threat</span>, comment il dialogue avec <span class="cite">1984</span>, et quelle thèse tu peux en tirer ». L'analyse littéraire est là, dense, mais mise au service de la performance orale.</p><p style="margin-bottom:0" data-lang="en">Every work is analysed <strong>in depth</strong>, but always oriented towards the oral: not "here is a commentary on <span class="cite">Darkness</span>", but "here is how <span class="cite">Darkness</span> helps you tackle <span class="term">Violence &amp; threat</span>, how it speaks to <span class="cite">1984</span>, and what thesis you can draw from it". The literary analysis is here, dense, but placed at the service of oral performance.</p>
-        </div>
 
-        <h3><span data-lang="fr">Le corpus, en un coup d'œil</span><span data-lang="en">The corpus at a glance</span></h3>
+        <h3><span data-lang="fr">Le corpus</span><span data-lang="en">The corpus</span></h3>
         <table>
           <tr><th><span data-lang="fr">Œuvre</span><span data-lang="en">Work</span></th><th><span data-lang="fr">Auteur · date</span><span data-lang="en">Author · date</span></th><th><span data-lang="fr">Nervure dystopique</span><span data-lang="en">Dystopian core</span></th></tr>
           <tr><td><strong>1984</strong></td><td>Orwell · 1949</td><td><span data-lang="fr">Totalitarisme, surveillance, langage-prison</span><span data-lang="en">Totalitarianism, surveillance, language as prison</span></td></tr>
@@ -408,7 +404,7 @@
 
         <div class="panel gold">
           <h5><span data-lang="fr">État d'avancement</span><span data-lang="en">Progress</span></h5>
-          <p style="margin-bottom:0" data-lang="fr">Trois poèmes sont analysés intégralement : <span class="cite">Darkness</span>, <span class="cite">Eve to Her Daughters</span> et <span class="cite">Morning in the Burned House</span>. Les deux romans, <span class="cite">1984</span> et <span class="cite">Parable of the Sower</span>, ont chacun leur site (liens dans le menu). Les trois autres poèmes s'ajouteront au fur et à mesure. Clique sur une œuvre dans le menu pour commencer.</p><p style="margin-bottom:0" data-lang="en">Three poems are fully analysed: <span class="cite">Darkness</span>, <span class="cite">Eve to Her Daughters</span> and <span class="cite">Morning in the Burned House</span>. The two novels, <span class="cite">1984</span> and <span class="cite">Parable of the Sower</span>, each have their own site (links in the menu). The other three poems will be added over time. Click a work in the menu to begin.</p>
+          <p style="margin-bottom:0" data-lang="fr">Analysés : <span class="cite">Darkness</span>, <span class="cite">Eve to Her Daughters</span>, <span class="cite">Morning in the Burned House</span>. Les deux romans, <span class="cite">1984</span> et <span class="cite">Parable of the Sower</span>, ont chacun leur site (liens dans le menu). À venir : <span class="cite">The Hollow Men</span>, <span class="cite">The Second Coming</span>, <span class="cite">The Unknown Citizen</span>.</p><p style="margin-bottom:0" data-lang="en">Analysed: <span class="cite">Darkness</span>, <span class="cite">Eve to Her Daughters</span>, <span class="cite">Morning in the Burned House</span>. The two novels, <span class="cite">1984</span> and <span class="cite">Parable of the Sower</span>, each have their own site (links in the menu). To come: <span class="cite">The Hollow Men</span>, <span class="cite">The Second Coming</span>, <span class="cite">The Unknown Citizen</span>.</p>
         </div>
       </div>
     </section>
@@ -426,7 +422,6 @@
 </svg>
         <div class="eyebrow"><span data-lang="fr">Le cadre</span><span data-lang="en">The framework</span></div>
         <h2><span data-lang="fr">Méthode de <em>l'oral</em></span><span data-lang="en">Oral <em>method</em></span></h2>
-        <div class="dek"><span data-lang="fr">Cinq minutes, c'est court. Rien n'est laissé au hasard : une thèse, deux mouvements, un corpus qui se répond.</span><span data-lang="en">Five minutes is short. Nothing is left to chance: one thesis, two movements, a corpus that answers itself.</span></div>
       </div>
       <div class="pad">
         <h3><span data-lang="fr">Le format</span><span data-lang="en">The format</span></h3>
@@ -471,10 +466,9 @@
 </svg>
         <div class="eyebrow"><span data-lang="fr">Le cadre</span><span data-lang="en">The framework</span></div>
         <h2><span data-lang="fr">Les huit <em>key issues</em></span><span data-lang="en">The eight <em>key issues</em></span></h2>
-        <div class="dek"><span data-lang="fr">Chaque enjeu est un sujet d'oral possible. La compétence : savoir, pour chacun, quelles œuvres mobiliser et comment les faire se répondre.</span><span data-lang="en">Each issue is a possible oral topic. The skill: knowing, for each one, which works to mobilise and how to make them answer one another.</span></div>
+        <div class="dek"><span data-lang="fr">Chaque enjeu est un sujet d'oral possible.</span><span data-lang="en">Each issue is a possible oral topic.</span></div>
       </div>
       <div class="pad">
-        <p class="big" data-lang="fr">Voici les huit enjeux du thème synoptique. Pour chacun, les œuvres les plus fortes sont indiquées : cette carte se précisera œuvre par œuvre au fil des analyses.</p><p class="big" data-lang="en">Here are the eight issues of the synoptic topic. For each, the strongest works are indicated: this map will sharpen work by work as the analyses grow.</p>
         <table>
           <tr><th>#</th><th>Key issue</th><th><span data-lang="fr">En une phrase</span><span data-lang="en">In one line</span></th><th><span data-lang="fr">Œuvres pivots</span><span data-lang="en">Pivot works</span></th></tr>
           <tr><td>1</td><td><strong>Power &amp; control</strong></td><td><span data-lang="fr">L'autorité, l'État, la coercition, la domination.</span><span data-lang="en">Authority, the state, coercion, domination.</span></td><td>1984 · Auden</td></tr>
@@ -506,14 +500,13 @@
 </svg>
         <div class="eyebrow"><span data-lang="fr">Le cadre, outil transversal</span><span data-lang="en">The framework, cross-cutting tool</span></div>
         <h2><span data-lang="fr">Thèses <em>transversales</em></span><span data-lang="en">Cross-cutting <em>theses</em></span></h2>
-        <div class="dek"><span data-lang="fr">L'oral ne récompense pas l'analyse d'une œuvre isolée, mais ta capacité à défendre une <em>idée</em> qui traverse le corpus. Voici cinq thèses solides, chacune articulée sur deux ou trois œuvres, plus un tableau qui les fait dialoguer d'un coup d'œil.</span><span data-lang="en">The oral does not reward the analysis of a single work, but your ability to defend an <em>idea</em> that runs across the corpus. Here are five solid theses, each built on two or three works, plus a table that makes them speak to one another at a glance.</span></div>
       </div>
 
       <div class="body">
 
-        <h3>1 · <span data-lang="fr">Le corpus d'un coup d'œil</span><span data-lang="en">The corpus at a glance</span></h3>
+        <h3>1 · <span data-lang="fr">Tableau comparatif</span><span data-lang="en">Comparison table</span></h3>
         <div class="rubric"><span data-lang="fr">Cinq axes de comparaison sur les trois poèmes analysés</span><span data-lang="en">Five axes of comparison across the three analysed poems</span></div>
-        <p data-lang="fr">Ce tableau croise <span class="cite">Darkness</span>, <span class="cite">Eve to Her Daughters</span> et <span class="cite">Morning in the Burned House</span> sur les axes qui reviennent le plus souvent à l'oral. Il te sert à répondre vite quand l'examinateur te pousse à comparer, et il nourrit directement les thèses ci-dessous.</p><p data-lang="en">This table crosses <span class="cite">Darkness</span>, <span class="cite">Eve to Her Daughters</span> and <span class="cite">Morning in the Burned House</span> on the axes that recur most often in the oral. It lets you answer quickly when the examiner pushes you to compare, and it feeds directly into the theses below.</p>
+        <p data-lang="fr">Ce tableau croise <span class="cite">Darkness</span>, <span class="cite">Eve to Her Daughters</span> et <span class="cite">Morning in the Burned House</span> sur les axes qui reviennent le plus souvent à l'oral.</p><p data-lang="en">This table crosses <span class="cite">Darkness</span>, <span class="cite">Eve to Her Daughters</span> and <span class="cite">Morning in the Burned House</span> on the axes that recur most often in the oral.</p>
         <div class="compare-wrap">
         <table class="compare">
           <thead>
@@ -641,9 +634,9 @@
       </div>
 
       <div class="foot">
-        <span data-lang="fr">Thèses transversales · outil de synthèse pour l'oral BFI (Synoptic Topic : dystopie).<br>
-        Ces thèses sont des propositions de travail construites à partir des trois poèmes analysés, à enrichir avec les œuvres à venir et à confronter à ton cours.</span><span data-lang="en">Cross-cutting theses · synthesis tool for the BFI oral (Synoptic Topic: dystopia).<br>
-        These theses are working proposals built from the three analysed poems, to be enriched with the works to come and checked against your course.</span>
+        <span data-lang="fr">Thèses transversales · Synoptic Topic : dystopie.<br>
+        Propositions d'interprétation construites sur les trois poèmes analysés.</span><span data-lang="en">Cross-cutting theses · Synoptic Topic: dystopia.<br>
+        Interpretive proposals built on the three analysed poems.</span>
       </div>
     </section>
 
@@ -660,12 +653,11 @@
 </svg>
         <div class="eyebrow"><span data-lang="fr">Le cadre, outil transversal</span><span data-lang="en">The framework, cross-cutting tool</span></div>
         <h2><span data-lang="fr">Ponts entre <em>œuvres</em></span><span data-lang="en">Bridges between <em>works</em></span></h2>
-        <div class="dek"><span data-lang="fr">Trois poèmes, trois fins du monde qui se répondent. Cet onglet réunit les liaisons directes du triangle <span class="cite">Darkness</span> · <span class="cite">Eve</span> · <span class="cite">Morning</span>, chacune travaillée dans les deux sens : ce qui les rapproche, ce qui les oppose, et la formule prête pour l'oral.</span><span data-lang="en">Three poems, three ends of the world that answer one another. This tab gathers the direct links of the triangle <span class="cite">Darkness</span> · <span class="cite">Eve</span> · <span class="cite">Morning</span>; each worked in both directions: what draws them together, what sets them apart, and the ready formula for the oral.</span></div>
       </div>
 
       <div class="body">
 
-        <h3>1 · <span data-lang="fr">Le triangle, d'un coup d'œil</span><span data-lang="en">The triangle at a glance</span></h3>
+        <h3>1 · <span data-lang="fr">Le triangle</span><span data-lang="en">The triangle</span></h3>
         <div class="rubric"><span data-lang="fr">Trois apocalypses : cosmique, technologique, intime</span><span data-lang="en">Three apocalypses: cosmic, technological, intimate</span></div>
         <div class="triwrap">
           <svg viewBox="0 0 640 420" class="tri" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Triangle Darkness Eve Morning">
@@ -697,7 +689,7 @@
             </g>
           </svg>
         </div>
-        <p data-lang="fr">Les trois poèmes disent une fin du monde, mais chacun à sa manière : Byron l'imagine <strong>cosmique et subie</strong> (nul n'est coupable), Wright la montre <strong>technologique et causée</strong> (l'homme en est l'auteur), Atwood la vit <strong>intime et existentielle</strong> (le deuil d'une seule personne). Chaque arête du triangle est une comparaison exploitable à l'oral. Voici les trois, développées.</p><p data-lang="en">The three poems all speak an end of the world, but each in its own way: Byron imagines it <strong>cosmic and suffered</strong> (no one is to blame), Wright shows it <strong>technological and caused</strong> (man is its author), Atwood lives it <strong>intimate and existential</strong> (the grief of a single person). Each edge of the triangle is a comparison you can use in the oral. Here are the three, developed.</p>
+        <p data-lang="fr">Les trois poèmes disent une fin du monde, mais chacun à sa manière : Byron l'imagine <strong>cosmique et subie</strong> (nul n'est coupable), Wright la montre <strong>technologique et causée</strong> (l'homme en est l'auteur), Atwood la vit <strong>intime et existentielle</strong> (le deuil d'une seule personne). Chaque arête du triangle est une comparaison exploitable à l'oral.</p><p data-lang="en">The three poems all speak an end of the world, but each in its own way: Byron imagines it <strong>cosmic and suffered</strong> (no one is to blame), Wright shows it <strong>technological and caused</strong> (man is its author), Atwood lives it <strong>intimate and existential</strong> (the grief of a single person). Each edge of the triangle is a comparison you can use in the oral.</p>
 
         <h3>2 · <span data-lang="fr">Les trois liaisons</span><span data-lang="en">The three links</span></h3>
         <div class="rubric"><span data-lang="fr">Chacune : ce qui rapproche · ce qui oppose · la formule d'oral</span><span data-lang="en">Each one: what draws together · what sets apart · the oral formula</span></div>
@@ -744,8 +736,8 @@
 
       <div class="foot">
         <span data-lang="fr">Ponts entre œuvres · triangle poétique du corpus (Synoptic Topic : dystopie).<br>
-        Les liaisons vers les romans (1984, Parable of the Sower) s'ajouteront ici une fois ces œuvres étudiées.</span><span data-lang="en">Bridges between works · the corpus's poetic triangle (Synoptic Topic: dystopia).<br>
-        Links to the novels (1984, Parable of the Sower) will be added here once those works are studied.</span>
+        Les ponts entre <em>1984</em> et les poèmes sont sur le site de <em>1984</em>.</span><span data-lang="en">Bridges between works · the corpus's poetic triangle (Synoptic Topic: dystopia).<br>
+        The bridges between <em>1984</em> and the poems are on the <em>1984</em> site.</span>
       </div>
     </section>
 
@@ -769,7 +761,7 @@
 
         <!-- CONTEXTE -->
         <h3>1 · <span data-lang="fr">Contexte : « l'année sans été »</span><span data-lang="en">Context: "the Year Without a Summer"</span></h3>
-        <div class="rubric"><span data-lang="fr">Pourquoi ce poème existe, et pourquoi ça change tout</span><span data-lang="en">Why this poem exists, and why it changes everything</span></div>
+        <div class="rubric"><span data-lang="fr">Villa Diodati, juillet 1816</span><span data-lang="en">Villa Diodati, July 1816</span></div>
         <p data-lang="fr"><span class="cite">Darkness</span> est écrit en juillet 1816, à la villa Diodati, au bord du lac Léman, où Byron séjourne avec les Shelley. Cet été-là n'a pas eu lieu : en avril 1815, le volcan <strong>Tambora</strong> (Indonésie) est entré dans la plus violente éruption de l'histoire enregistrée. Ses cendres, dispersées dans la haute atmosphère, ont voilé le soleil sur l'hémisphère nord pendant des mois. 1816 est restée dans les mémoires comme <strong>« the Year Without a Summer »</strong> : récoltes gelées en juin, famines, ciel obscurci en plein jour, neige rouge.</p><p data-lang="en"><span class="cite">Darkness</span> was written in July 1816 at the Villa Diodati, on the shore of Lake Geneva, where Byron was staying with the Shelleys. That summer never came: in April 1815 the volcano <strong>Tambora</strong> (Indonesia) erupted in the most violent explosion in recorded history. Its ash, spread through the upper atmosphere, veiled the sun across the northern hemisphere for months. 1816 is remembered as <strong>"the Year Without a Summer"</strong>: crops frozen in June, famine, skies darkened at midday, red snow.</p>
         <p data-lang="fr">Ce détail n'est pas anecdotique : c'est la clé de lecture. <span class="cite">Darkness</span> n'est pas une pure fantaisie gothique : c'est une <strong>extrapolation</strong> d'un phénomène réel. Byron prend une anomalie climatique vécue et la pousse jusqu'à son terme absolu : et si le soleil ne revenait <em>jamais</em> ? En cela, le poème est étonnamment moderne : il fonctionne comme la science-fiction climatique fonctionnera plus tard, en durcissant le présent jusqu'à la catastrophe. <strong>C'est ton meilleur pont vers Butler</strong>, dont la dystopie naît, elle aussi, d'un effondrement environnemental extrapolé.</p><p data-lang="en">This detail is not incidental: it is the key to reading the poem. <span class="cite">Darkness</span> is not pure Gothic fantasy: it is an <strong>extrapolation</strong> from a real phenomenon. Byron takes a lived climate anomaly and pushes it to its absolute limit: what if the sun <em>never</em> returned? In this the poem is strikingly modern: it works the way climate science-fiction later would, by hardening the present into catastrophe. <strong>This is your best bridge to Butler</strong>, whose dystopia also grows from an extrapolated environmental collapse.</p>
         <div class="panel gold">
@@ -799,7 +791,7 @@
 
         <!-- ANALYSE LINEAIRE -->
         <h3>4 · <span data-lang="fr">Analyse détaillée, palier par palier</span><span data-lang="en">Detailed analysis, stage by stage</span></h3>
-        <div class="rubric"><span data-lang="fr">Procédés, citations, effets : le matériau brut de ton essay comme de ton oral</span><span data-lang="en">Devices, quotations, effects: the raw material for your essay and your oral</span></div>
+        <div class="rubric"><span data-lang="fr">Procédés, citations, effets</span><span data-lang="en">Devices, quotations, effects</span></div>
 
         <h4><span data-lang="fr">Palier I : L'extinction cosmique</span><span data-lang="en">Stage I : Cosmic extinction</span> <span class="vref">v. 1–8</span></h4>
         <p data-lang="fr">Le poème s'ouvre sur l'un des vers les plus célèbres de Byron :</p><p data-lang="en">The poem opens on one of Byron's most famous lines:</p>
@@ -884,7 +876,7 @@
 
         <!-- BRIDGES -->
         <h3>7 · <span data-lang="fr">Ponts vers les autres œuvres</span><span data-lang="en">Bridges to the other works</span></h3>
-        <div class="rubric"><span data-lang="fr">Le cœur de l'oral : faire dialoguer, pas juxtaposer</span><span data-lang="en">The heart of the oral: connect, don't juxtapose</span></div>
+        <div class="rubric"><span data-lang="fr">Faire dialoguer, pas juxtaposer</span><span data-lang="en">Connect, don't juxtapose</span></div>
         <div class="seealso" onclick="goTab('bridges')"><span class="ar">⇄</span> <span data-lang="fr">Vois aussi l'onglet <b>Ponts entre œuvres</b> pour le triangle complet Darkness · Eve · Morning, avec les formules d'opposition prêtes pour l'oral.</span><span data-lang="en">See also the <b>Bridges between works</b> tab for the full Darkness · Eve · Morning triangle, with the contrast formulas ready for the oral.</span></div>
 
         <div class="bridge">
@@ -1000,7 +992,7 @@
 
       </div>
       <div class="foot">
-        <span data-lang="fr">Darkness · Lord Byron · 1816 · domaine public. Analyse construite pour l'oral BFI (Synoptic Topic : dystopie).<br>Les rattachements aux key issues et les ponts entre œuvres sont des propositions de travail, à confronter à ton cours.</span><span data-lang="en">Darkness · Lord Byron · 1816 · public domain. Analysis built for the BFI oral (Synoptic Topic: dystopia).<br>The key-issue pairings and the bridges between works are working proposals, to be checked against your course.</span>
+        <span data-lang="fr">Darkness · Lord Byron · 1816 · domaine public. Analyse pour l'oral BFI (Synoptic Topic : dystopie).<br>Les rattachements aux key issues et les ponts entre œuvres sont des propositions d'interprétation.</span><span data-lang="en">Darkness · Lord Byron · 1816 · public domain. Analysis for the BFI oral (Synoptic Topic: dystopia).<br>The key-issue pairings and the bridges between works are interpretive proposals.</span>
         <div class="reviewed"><button data-id="darkness"><span class="off"><span data-lang="fr">Marquer ce poème comme révisé</span><span data-lang="en">Mark this poem as reviewed</span></span><span class="onl"><span data-lang="fr">Révisé ✓ (annuler)</span><span data-lang="en">Reviewed ✓ (undo)</span></span></button></div>
       </div>
     </section>
@@ -1036,12 +1028,8 @@
 
         <!-- TEXTE (bloc à compléter par l'élève) -->
         <h3>2 · <span data-lang="fr">Le texte</span><span data-lang="en">The text</span></h3>
-        <div class="rubric"><span data-lang="fr">Poème sous droits (Judith Wright, 1966), emplacement prêt pour ton texte personnel</span><span data-lang="en">Poem in copyright (Judith Wright, 1966): slot ready for your own text</span></div>
-        <div class="panel blood">
-          <h5><span data-lang="fr">Pourquoi ce bloc est vide</span><span data-lang="en">Why this block is empty</span></h5>
-          <p style="margin-bottom:0" data-lang="fr"><span class="cite">Eve to Her Daughters</span> est encore protégé par le droit d'auteur, il n'est donc pas reproduit intégralement ici. Le bloc ci-dessous est prêt à recevoir le texte : ouvre ce fichier dans un éditeur, trouve le repère <span class="vref">COLLE-EVE-ICI</span> dans le script en bas de page, et colle-y le poème depuis ton recueil. Il s'affichera numéroté, avec les vers-pivots surlignés, exactement comme Byron. En attendant, toute l'analyse ci-dessous cite les vers exacts, donc tu peux réviser sans le bloc.</p><p style="margin-bottom:0" data-lang="en"><span class="cite">Eve to Her Daughters</span> is still under copyright, so it is not reproduced in full here. The block below is ready to receive the text: open this file in an editor, find the marker <span class="vref">COLLE-EVE-ICI</span> in the script at the foot of the page, and paste the poem there from your anthology. It will display numbered, with the pivot lines highlighted, exactly like Byron. Meanwhile, all the analysis below cites the exact lines, so you can revise without the block.</p>
-        </div>
-        <div class="poem" id="evebox"><div class="vln"><span class="ln">—</span><span style="color:var(--ash-dim);font-style:italic"><span data-lang="fr">Le texte s'affichera ici une fois collé (voir repère COLLE-EVE-ICI dans le code).</span><span data-lang="en">The text will appear here once pasted (see marker COLLE-EVE-ICI in the code).</span></span></div></div>
+        <div class="rubric"><span data-lang="fr">Poème sous droits (Judith Wright, 1966) : texte non reproduit ; l'analyse cite les vers exacts</span><span data-lang="en">Poem in copyright (Judith Wright, 1966): text not reproduced; the analysis quotes the exact lines</span></div>
+        <div class="poem" id="evebox" hidden></div>
 
         <!-- STRUCTURE -->
         <h3>3 · <span data-lang="fr">Structure : un monologue en trois temps</span><span data-lang="en">Structure: a monologue in three stages</span></h3>
@@ -1167,9 +1155,9 @@
 
       </div>
       <div class="foot">
-        <span data-lang="fr">Eve to Her Daughters · Judith Wright · 1966. Œuvre sous droits : le texte intégral n'est pas reproduit ici (bloc à compléter par tes soins).<br>
-        Les rattachements aux key issues et les ponts entre œuvres sont des propositions de travail, à confronter à ton cours.</span><span data-lang="en">Eve to Her Daughters · Judith Wright · 1966. Work in copyright: the full text is not reproduced here (block for you to complete).<br>
-        The key-issue pairings and the bridges between works are working proposals, to be checked against your course.</span>
+        <span data-lang="fr">Eve to Her Daughters · Judith Wright · 1966. Œuvre sous droits : le texte intégral n'est pas reproduit ici.<br>
+        Les rattachements aux key issues et les ponts entre œuvres sont des propositions d'interprétation.</span><span data-lang="en">Eve to Her Daughters · Judith Wright · 1966. Work in copyright: the full text is not reproduced here.<br>
+        The key-issue pairings and the bridges between works are interpretive proposals.</span>
         <div class="reviewed"><button data-id="eve"><span class="off"><span data-lang="fr">Marquer ce poème comme révisé</span><span data-lang="en">Mark this poem as reviewed</span></span><span class="onl"><span data-lang="fr">Révisé ✓ (annuler)</span><span data-lang="en">Reviewed ✓ (undo)</span></span></button></div>
       </div>
     </section>
@@ -1204,12 +1192,8 @@
 
         <!-- 2 TEXTE -->
         <h3>2 · <span data-lang="fr">Le texte</span><span data-lang="en">The text</span></h3>
-        <div class="rubric"><span data-lang="fr">Poème sous droits (Atwood, 1995), emplacement prêt pour ton texte personnel</span><span data-lang="en">Poem in copyright (Atwood, 1995): slot ready for your own text</span></div>
-        <div class="panel">
-          <h5><span data-lang="fr">Pourquoi ce bloc est vide</span><span data-lang="en">Why this block is empty</span></h5>
-          <p style="margin-bottom:0" data-lang="fr"><span class="cite">Morning in the Burned House</span> est protégé par le droit d'auteur (Margaret Atwood, 1995), il n'est donc pas reproduit intégralement ici. Le bloc ci-dessous est prêt à recevoir le texte : ouvre ce fichier dans un éditeur, trouve le repère <span class="vref">COLLE-MORNING-ICI</span> dans le script en bas de page, et colle-y le poème depuis ton recueil. Il s'affichera numéroté, avec les vers-pivots surlignés, comme Byron. En attendant, toute l'analyse ci-dessous cite les vers exacts, donc tu peux réviser sans le bloc.</p><p style="margin-bottom:0" data-lang="en"><span class="cite">Morning in the Burned House</span> is under copyright (Margaret Atwood, 1995), so it is not reproduced in full here. The block below is ready to receive the text: open this file in an editor, find the marker <span class="vref">COLLE-MORNING-ICI</span> in the script at the foot of the page, and paste the poem there from your anthology. It will display numbered, with the pivot lines highlighted, like Byron. Meanwhile, all the analysis below cites the exact lines, so you can revise without the block.</p>
-        </div>
-        <div class="poem" id="morningbox"><div class="vln"><span class="ln">—</span><span style="color:var(--ash-dim);font-style:italic"><span data-lang="fr">Le texte s'affichera ici une fois collé (voir repère COLLE-MORNING-ICI dans le code).</span><span data-lang="en">The text will appear here once pasted (see marker COLLE-MORNING-ICI in the code).</span></span></div></div>
+        <div class="rubric"><span data-lang="fr">Poème sous droits (Atwood, 1995) : texte non reproduit ; l'analyse cite les vers exacts</span><span data-lang="en">Poem in copyright (Atwood, 1995): text not reproduced; the analysis quotes the exact lines</span></div>
+        <div class="poem" id="morningbox" hidden></div>
 
         <!-- 3 STRUCTURE -->
         <h3>3 · <span data-lang="fr">Structure : la descente dans la maison-cendre</span><span data-lang="en">Structure: the descent into the ash-house</span></h3>
@@ -1351,9 +1335,9 @@
       </div>
 
       <div class="foot">
-        <span data-lang="fr">Morning in the Burned House · Margaret Atwood · 1995. Œuvre sous droits : le texte intégral n'est pas reproduit ici (bloc à compléter par tes soins).<br>
-        Les rattachements aux key issues et les ponts entre œuvres sont des propositions de travail, à confronter à ton cours.</span><span data-lang="en">Morning in the Burned House · Margaret Atwood · 1995. Work in copyright: the full text is not reproduced here (block for you to complete).<br>
-        The key-issue pairings and the bridges between works are working proposals, to be checked against your course.</span>
+        <span data-lang="fr">Morning in the Burned House · Margaret Atwood · 1995. Œuvre sous droits : le texte intégral n'est pas reproduit ici.<br>
+        Les rattachements aux key issues et les ponts entre œuvres sont des propositions d'interprétation.</span><span data-lang="en">Morning in the Burned House · Margaret Atwood · 1995. Work in copyright: the full text is not reproduced here.<br>
+        The key-issue pairings and the bridges between works are interpretive proposals.</span>
         <div class="reviewed"><button data-id="morning"><span class="off"><span data-lang="fr">Marquer ce poème comme révisé</span><span data-lang="en">Mark this poem as reviewed</span></span><span class="onl"><span data-lang="fr">Révisé ✓ (annuler)</span><span data-lang="en">Reviewed ✓ (undo)</span></span></button></div>
       </div>
     </section>

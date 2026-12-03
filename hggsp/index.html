@@ -551,7 +551,7 @@ h1.titre{position:relative}
 <script src="../commun/compte/compte.js?v=749b491d"></script>
 <!-- compte:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
-<script src="par-coeur.js?v=375a2ee7" defer></script>
+<script src="par-coeur.js?v=f468d955" defer></script>
 <!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=10" defer></script>
@@ -4883,7 +4883,7 @@ var VIDEOS = {
         });
       }
     });
-    h += '<h2>À venir</h2>';
+    if (THEMES.some(function (t) { return t.statut !== "redige"; })) h += '<h2>À venir</h2>';
     THEMES.forEach(function (t) { if (t.statut !== "redige") h += '<a href="#' + t.id + '" data-r="' + t.id + '">' + ic("th" + t.n) + '<span>Thème ' + t.n + '</span><span class="bt">BIENTÔT</span></a>'; });
     h += '<h2>Préparer le bac</h2><a href="#epreuve" data-r="epreuve">' + ic("stylo") + 'L\'épreuve</a><a href="#entrainement" data-r="entrainement">' + ic("cible") + 'Entraînement</a><a href="#ressources" data-r="ressources">' + ic("livre") + 'Ressources</a>';
     $("#nav").innerHTML = h;
@@ -4963,7 +4963,7 @@ var VIDEOS = {
     var h = '<div class="page large">';
     h += '<section class="une"><svg class="radar" viewBox="0 0 260 260" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="130" cy="130" r="40"/><circle cx="130" cy="130" r="80"/><circle cx="130" cy="130" r="120"/><path d="M130 0V260M0 130H260"/></g><g class="balai"><path d="M130 130L130 10A120 120 0 0 1 233 70Z" fill="currentColor" opacity=".35"/></g>' + [[178, 88], [92, 70], [206, 168], [64, 150], [150, 214], [110, 116]].map(function (p, i) { return '<circle class="blip" style="animation-delay:' + (i * 1) + 's" cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="#FF5B49"/>'; }).join("") + '</svg>';
     h += '<span class="classif">DOSSIER CLASSÉ · HGGSP · TERMINALE</span><h1>Ligne <i>rouge</i></h1>';
-    h += '<p>' + typo("Histoire-géographie, géopolitique et sciences politiques : le programme de spécialité de Terminale, thème par thème, avec des cours rédigés, des frises et des cartes interactives, des sujets corrigés et de quoi t'entraîner.") + '</p></section>';
+    h += '<p>' + typo("Histoire-géographie, géopolitique et sciences politiques.") + '</p></section>';
     h += '<div class="raccourcis"><a href="#t2">' + ic("th2") + 'Thème 2 (écrit chaque année)</a><a href="#t5">' + ic("th5") + 'Thème 5 (écrit chaque année)</a><a href="#epreuve">' + ic("stylo") + 'L\'épreuve</a><a href="#entrainement">' + ic("cible") + 'S\'entraîner</a><a href="#ressources">' + ic("livre") + 'Ressources</a></div>';
     h += '<div class="alerte"><b>Bac 2027 :</b> ' + typo("l'écrit porte sur les thèmes 2, 4, 5 et 6 (rotation fixée par la note de service du 11 septembre 2026). Les thèmes 1 et 3 ne sont pas à l'écrit en 2027, mais ils restent au programme, au Grand oral, et reviennent à l'écrit en 2028.") + '</div>';
     h += '<h2 class="sec"><span class="n">00</span>La carte du programme</h2><div class="programme">';
@@ -5442,10 +5442,10 @@ var VIDEOS = {
         x += '<h2 class="sec"><span class="n">◎</span>Cartes du thème</h2>' + D.cartes.map(function (c, k) { return carteHTML(c, id + "-c" + k); }).join("");
       } else if (o === "anims") {
         var la = animsDuTheme(t);
-        x += '<h2 class="sec"><span class="n">▶</span>Animations du thème</h2><p style="font:15px var(--sans)">' + typo("Chaque animation se joue étape par étape : lecture, pause, étape précédente ou suivante. Les dates s'affichent au télétype, la légende explique ce qui se passe.") + '</p>';
+        x += '<h2 class="sec"><span class="n">▶</span>Animations du thème</h2>';
         x += la.length ? la.map(function (a, k) { return '<p class="etiq" style="margin:22px 0 -8px"><a href="#' + a[0] + '">' + CHAPS[a[0]].code + ' →</a></p>' + animHTML(a[1], id + "-an" + k); }).join("") : '<p>Aucune animation pour ce thème.</p>';
       } else if (o === "debats") {
-        x += '<h2 class="sec"><span class="n">⇄</span>Repères de débat</h2><p style="font:15px var(--sans)">' + typo("Des arguments contradictoires, utiles pour une partie dialectique de dissertation ou pour l'échange du Grand oral.") + '</p>';
+        x += '<h2 class="sec"><span class="n">⇄</span>Repères de débat</h2>';
         D.debats.forEach(function (d) { x += '<div class="carte-p"><h3 style="margin-top:0">' + typo(d.q) + '</h3><div class="debat"><div class="col pour"><h4>Oui, car…</h4><ul>' + d.pour.map(function (a) { return '<li>' + typo(a) + '</li>'; }).join("") + '</ul></div><div class="col contre"><h4>Non, car…</h4><ul>' + d.contre.map(function (a) { return '<li>' + typo(a) + '</li>'; }).join("") + '</ul></div></div><div class="bilan"><b>Pour trancher :</b> ' + typo(d.bilan) + '</div></div>'; });
       } else {
         var S = D.dissert, E = D.etude;
@@ -5481,7 +5481,7 @@ var VIDEOS = {
     var pair = { t1: 1, t2: 1, t3: 1, t5: 1 }, imp = { t2: 1, t4: 1, t5: 1, t6: 1 };
     THEMES.forEach(function (t) { h += '<tr><td><a href="#' + t.id + '">' + t.n + '. ' + typo(t.titre) + '</a></td><td class="' + (imp[t.id] ? "oui" : "non") + '">' + (imp[t.id] ? "oui" : "—") + '</td><td class="' + (pair[t.id] ? "oui" : "non") + '">' + (pair[t.id] ? "oui" : "—") + '</td></tr>'; });
     h += '</tbody></table></div><p style="font:14px var(--sans);color:var(--encre2)">' + typo("Les thèmes 2 et 5 tombent chaque année. Tous les thèmes restent au programme de l'année et peuvent servir au Grand oral.") + '</p>';
-    h += '<h2 class="sec"><span class="n">02</span>La dissertation, pas à pas</h2><div class="carte-p"><ol class="etapes">' + E.dissert.map(function (e) { return '<li><b>' + e[0] + '</b>' + typo(e[1]) + '</li>'; }).join("") + '</ol></div>';
+    h += '<h2 class="sec"><span class="n">02</span>La dissertation</h2><div class="carte-p"><ol class="etapes">' + E.dissert.map(function (e) { return '<li><b>' + e[0] + '</b>' + typo(e[1]) + '</li>'; }).join("") + '</ol></div>';
     h += '<h2 class="sec"><span class="n">03</span>Une introduction modèle, commentée</h2><p style="font:15px var(--sans)">Sujet : « ' + typo(S.s) + ' » (bac 2025). Chaque bloc est commenté.</p><div class="annot">';
     var segs = [["Accroche", "Le 24 octobre 1648, à Münster et à Osnabrück, les diplomates de presque toute l'Europe signent les traités qui mettent fin à la guerre de Trente Ans. Près de quatre siècles plus tard, le 10 octobre 2025, un cessez-le-feu est conclu à Gaza après deux ans de guerre, sans qu'aucun accord de paix ne soit signé. Entre ces deux dates, la manière de faire la paix a profondément changé.", "Deux faits datés qui encadrent la période et posent déjà un contraste : traité contre simple cessez-le-feu."],
       ["Définitions", "La paix peut se définir a minima comme l'absence de guerre, mais une paix durable suppose un règlement politique accepté, des garanties et la justice. La « construire », c'est mobiliser des acteurs (États, diplomates, organisations internationales, médiateurs) et des outils (traités, sécurité collective, opérations de paix, justice).", "Chaque mot du sujet est défini, y compris le verbe « construire », souvent oublié."],
@@ -5498,8 +5498,7 @@ var VIDEOS = {
 
   /* ---------------- ressources ---------------- */
   function pageRessources() {
-    var h = '<div class="page"><div class="fil"><a href="#accueil">Programme</a> · Ressources</div><h1 class="titre">Ressources vérifiées<span class="ligne-rouge"></span></h1>';
-    h += '<p style="font:15px var(--sans)">' + typo("Chaque lien a été vérifié en novembre 2026. Les sites officiels d'abord, puis les ressources de professeurs et de géopolitique.") + '</p>';
+    var h = '<div class="page"><div class="fil"><a href="#accueil">Programme</a> · Ressources</div><h1 class="titre">Ressources<span class="ligne-rouge"></span></h1>';
     RESSOURCES.forEach(function (g, k) {
       h += '<h2 class="sec"><span class="n">' + String(k + 1).padStart(2, "0") + '</span>' + typo(g.t) + '</h2><div class="carte-p"><ul class="liens" style="padding-left:18px;margin:0">';
       g.l.forEach(function (l) { h += '<li><a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + typo(l[0]) + '</a><small>' + typo(l[2]) + '</small></li>'; });

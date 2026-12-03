@@ -73,7 +73,7 @@ CHAINES["e1-rebond"] = { t: "L’effet rebond", e: [
 ] };
 
 CH.e1 = {
-  chapo: "Pourquoi la production française a-t-elle été multipliée par 8,6 depuis 1950 ? Grâce au travail et au capital, mais surtout au progrès technique. Ce chapitre explique d’où il vient, ce qu’il détruit, qui il enrichit et s’il peut rendre la croissance compatible avec la planète.",
+  chapo: "Pourquoi la production française a-t-elle été multipliée par 8,6 depuis 1950 ? Grâce au travail et au capital, mais surtout au progrès technique.",
   essentiel: [
     "La croissance est l’augmentation durable de la production, mesurée par le taux de variation du PIB en volume. Elle vient de l’accumulation des facteurs (travail, capital) et surtout de la hausse de la <b>productivité globale des facteurs</b> (PGF), qui reflète le progrès technique.",
     "Le progrès technique est <b>endogène</b> : il résulte de l’innovation, produite par des investissements (R&D, capital humain, infrastructures) que la croissance elle-même finance (Romer, Lucas, Barro).",

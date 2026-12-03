@@ -25,7 +25,7 @@ var PAGES = (function () {
 <h2>Ce que l'on trouve dans les sujets</h2>
 <p>Sur les sujets de 2024 à 2026 publiés par l'APMEP, presque chaque sujet contient : un exercice de <b>probabilités</b> (arbre, loi binomiale), un exercice de <b>géométrie dans l'espace</b>, un exercice sur les <b>suites</b> (récurrence, limite, algorithme de seuil en Python), un exercice sur les <b>fonctions</b> (limites, dérivée, convexité, logarithme, équation différentielle). Les questions de type <b>vrai/faux à justifier</b> sont fréquentes : une réponse non justifiée ne rapporte rien.</p>
 
-<h2>La méthode, pas à pas</h2>
+<h2>La méthode</h2>
 <ol>
 <li><b>Lire tout le sujet (10 minutes).</b> Repère les quatre thèmes et les questions que tu sais faire. Commence par l'exercice où tu es le plus à l'aise.</li>
 <li><b>Gérer le temps.</b> Compte environ 50 minutes par exercice, et garde 15 minutes pour relire. Un exercice sur 4 points mérite moins de temps qu'un exercice sur 8.</li>
@@ -90,7 +90,7 @@ def seuil():
     ]]
   ];
   function ressources() {
-    var h = '<div class="fil"><a href="#accueil">Accueil</a> › Préparer le bac</div><h1>Ressources</h1><p>Chaque lien a été vérifié. Les manuels payants (Hachette, Nathan, Hatier, Bordas…) ne sont pas listés : ton lycée t\'en prête souvent un.</p>';
+    var h = '<div class="fil"><a href="#accueil">Accueil</a> › Préparer le bac</div><h1>Ressources</h1><p>Les manuels payants (Hachette, Nathan, Hatier, Bordas…) ne sont pas listés : ton lycée t\'en prête souvent un.</p>';
     RESS.forEach(function (g) {
       h += "<h2>" + g[0] + "</h2>";
       g[1].forEach(function (r) { h += '<div class="annale"><b><a href="' + r[1] + '" target="_blank" rel="noopener">' + r[0] + "</a></b><br>" + r[2] + "</div>"; });

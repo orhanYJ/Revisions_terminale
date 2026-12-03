@@ -54,7 +54,7 @@ CHAINES["s3-declass"] = { t: "Le déclassement intergénérationnel (Peugny)", e
 ] };
 
 CH.s3 = {
-  chapo: "Un fils d’ouvrier devient-il plus souvent cadre qu’il y a quarante ans ? La société française est-elle plus « ouverte » ? Pour répondre, les sociologues construisent des tables de mobilité. Ce chapitre apprend à les fabriquer, à les lire sans se tromper de sens, à distinguer mobilité observée et fluidité, et à expliquer la mobilité par la structure des emplois, l’École et la famille.",
+  chapo: "Un fils d’ouvrier devient-il plus souvent cadre qu’il y a quarante ans ? La société française est-elle plus « ouverte » ? Pour répondre, les sociologues construisent des tables de mobilité.",
   essentiel: [
     "La <b>mobilité sociale intergénérationnelle</b> compare la position sociale d’un individu à celle de ses parents. Ne la confonds pas avec la mobilité <b>professionnelle</b> (au cours de la carrière) ni avec la mobilité <b>géographique</b>.",
     "La <b>table de mobilité</b> croise origine (catégorie du père ou de la mère) et position (catégorie de l’individu). On en tire une <b>table de destinée</b> (lecture en ligne : que deviennent les enfants d’une origine ?) et une <b>table de recrutement</b> (lecture en colonne : d’où viennent les membres d’un groupe ?).",
