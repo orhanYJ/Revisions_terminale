@@ -102,7 +102,7 @@
 .mat-site:active{background:var(--doux)}
 
 /* commencer : collé en bas de l'écran, toujours à portée du pouce */
-.ap-go{position:fixed;left:0;right:0;bottom:0;z-index:3;max-width:none!important;padding:10px 16px max(12px,env(safe-area-inset-bottom));
+.ap-go{position:fixed;left:0;right:0;bottom:calc(var(--ap-nav-h) + max(0px,env(safe-area-inset-bottom)));z-index:3;max-width:none!important;padding:10px 16px 10px;
   background:linear-gradient(to top,var(--fond2) 55%,color-mix(in srgb,var(--fond2) 0%,transparent))}
 .ap-go .btn{display:flex;max-width:640px;margin:0 auto;min-height:62px}
 .ap-libre{margin-top:14px}
@@ -120,7 +120,7 @@
 .seg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:color-mix(in srgb,var(--encre) 6%,transparent);align-self:flex-start}
 .seg button{border:0;background:none;border-radius:9px;padding:6px 14px;font-weight:700;color:var(--encre2)}
 .seg button.on{background:var(--fond);color:var(--encre);box-shadow:0 2px 8px -3px var(--ap-ombre-c)}
-.compte-pq{border-top:1px solid var(--ligne)}
+
 .cpt-btn{border:1px solid var(--ligne);box-shadow:none;border-radius:12px;font-weight:700}
 .cpt-btn:active:not(:disabled){transform:scale(.97);box-shadow:none}
 .cpt-prim{background:var(--encre);color:var(--fond);border-color:var(--encre)}
@@ -279,9 +279,30 @@
   .ap-detail li:nth-child(2){animation-delay:.08s}.ap-detail li:nth-child(3){animation-delay:.16s}.ap-detail li:nth-child(n+4){animation-delay:.24s}
 }
 
+/* ---------- onglets du bas ---------- */
+.voile{--ap-nav-h:64px}
+.ap-cale{height:calc(var(--ap-nav-h) - 40px)}
+.ap-nav{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:center;gap:4px;max-width:none!important;
+  padding:6px 10px max(6px,env(safe-area-inset-bottom));background:var(--fond);border-top:1px solid var(--ligne);box-shadow:0 -6px 20px -14px var(--ap-ombre-c)}
+.ap-on{flex:1;max-width:180px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:14px;background:none;
+  color:var(--encre2);font:inherit;font-size:.74rem;font-weight:800;letter-spacing:.01em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ap-on svg{width:22px;height:22px}
+.ap-on.on{color:var(--acc);background:color-mix(in srgb,var(--acc) 11%,transparent)}
+.ap-on:active{transform:scale(.96)}
+.ap-on:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ap-pc{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;width:100%;margin:2px 0 14px;padding:14px 16px;text-align:left;font:inherit;color:var(--encre);cursor:pointer;
+  background:color-mix(in srgb,var(--acc) 9%,var(--fond));border:1.5px dashed color-mix(in srgb,var(--acc) 55%,transparent);border-radius:20px}
+.ap-pc .pc-t{font-family:var(--f-titre);font-weight:800;font-size:1.05rem;flex:1}
+.ap-pc small{order:3;flex-basis:100%;color:var(--encre2);font-weight:600;font-size:.84rem}
+.ap-pc .chev{width:20px;height:20px;color:var(--acc)}
+.semaine.plein{margin-top:4px}
+.sem-tete{padding:14px 16px}
+.sem-tete .sem-t b{font-size:1.35rem}
+
 /* ---------- Mon parcours ---------- */
 .parcours{display:flex;flex-direction:column;gap:14px}
 .parcours.premiere{background:var(--fond);border:1px solid var(--ligne);border-radius:24px;padding:16px;box-shadow:var(--ombre);margin-bottom:14px}
+.profil .parcours.premiere{background:none;border:0;border-radius:0;padding:0;box-shadow:none;margin:0}
 .parcours .pc-t{font-family:var(--f-titre);font-size:1.15rem}
 .parcours p{margin:-6px 0 0;color:var(--encre2);font-weight:600;font-size:.88rem}
 .pc-specs{display:flex;flex-wrap:wrap;gap:8px}
@@ -292,6 +313,3 @@
 .pc-sec{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:9px 12px;border-radius:14px;border:1px solid var(--ligne);background:var(--fond2);color:var(--encre);font:inherit;cursor:pointer}
 .pc-sec small{color:var(--encre2);font-weight:600;font-size:.76rem}
 .pc-sec.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--fond));box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
-.p-parcours>summary{cursor:pointer;display:flex;flex-direction:column;gap:2px;list-style:none}
-.p-parcours>summary::-webkit-details-marker{display:none}
-.p-parcours[open]>summary{margin-bottom:10px}
