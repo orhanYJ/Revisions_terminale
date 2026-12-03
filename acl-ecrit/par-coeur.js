@@ -32,7 +32,7 @@
   var COULEURS = {"fond": "var(--page, #FBF9F3)", "fond2": "var(--page-2, #F2EEE3)", "encre": "var(--ink, #1E2330)", "encre2": "var(--ink-2, #5B6272)", "trait": "var(--cloth, #16233F)", "acc": "var(--cloth, #16233F)", "acc-fonce": "#7A5B1C", "sur-acc": "var(--gilt-2, #E6CB8B)", "vert": "#2F6A4F", "rouge": "var(--ribbon, #8E2436)"};
   var POLICES = {"texte": "var(--body, 'Spectral', Georgia, serif)", "titre": "var(--display, 'EB Garamond', Georgia, serif)"};
   var BOUTON = {"avant": "#btn-search", "classe": "", "libelle": "Par cœur"};
-  var LIENS = [{"ancre": "#outils-glossaire > h2[data-lang=en]", "unite": "outils", "texte": "Learn these terms by heart", "sous": "Apprendre par cœur : terme → définition, et à l'envers"}, {"ancre": "#outils-verbes > h2[data-lang=en]", "unite": "outils", "texte": "Learn these verbs by heart", "sous": "Apprendre par cœur : des cartes qui reviennent jusqu'à ce que tu les saches"}, {"ancre": "#methode-commentary > h2[data-lang=en]", "unite": "methode", "texte": "Learn the method by heart", "sous": "Apprendre par cœur : étapes, PEA, PEEL, pièges, amorces"}, {"ancre": "#methode-essay > h2[data-lang=en]", "unite": "methode", "texte": "Learn the method by heart", "sous": "Apprendre par cœur : étapes, PEA, PEEL, pièges, amorces"}];
+  var LIENS = [{"ancre": "#outils-glossaire > h2[data-lang=en]", "unite": "outils", "texte": "Learn these terms by heart", "sous": "Apprendre par cœur : terme → définition, et à l'envers"}, {"ancre": "#outils-verbes > h2[data-lang=en]", "unite": "outils", "texte": "Learn these verbs by heart", "sous": "Apprendre par cœur : verbe → sens"}, {"ancre": "#methode-commentary > h2[data-lang=en]", "unite": "methode", "texte": "Learn the method by heart", "sous": "Apprendre par cœur : étapes, PEA, PEEL, pièges, amorces"}, {"ancre": "#methode-essay > h2[data-lang=en]", "unite": "methode", "texte": "Learn the method by heart", "sous": "Apprendre par cœur : étapes, PEA, PEEL, pièges, amorces"}];
   var CSS_HOTE = ".tools .pq-ouvrir{display:inline-flex;align-items:center;gap:6px}.tools .pq-ouvrir svg{width:1.2em;height:1.2em}.tools .pq-ouvrir .pq-pastille{top:-3px;right:-5px;background:var(--gilt,#C4A052);color:var(--cloth-2,#0E1729);box-shadow:0 0 0 2px var(--cloth-2,#0E1729)}@media(max-width:699px){.tools .pq-ouvrir>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.tools .pq-ouvrir{padding:6px 6px}.tools .pq-ouvrir svg{width:1.25rem;height:1.25rem}}.pq-lien{position:relative;max-width:var(--measure,40rem);margin:14px 0 20px;padding:12px 16px 12px 52px;border:1px solid var(--rule,#DCD5C4);border-left:2px solid var(--cloth,#16233F);border-radius:2px;background:#fff;box-shadow:0 1px 2px rgba(22,35,63,.06);color:var(--ink,#1E2330);font-family:var(--display,Georgia,serif);font-size:1.08rem;font-weight:500;line-height:1.3}.pq-lien:active{transform:none;box-shadow:0 1px 2px rgba(22,35,63,.06)}.pq-lien:hover{border-color:var(--gilt,#C4A052);border-left-color:var(--cloth,#16233F)}.pq-lien .pq-i{position:absolute;left:14px;top:-1px;width:24px;height:calc(100% + 1px);border-radius:0;background:none;color:var(--ribbon,#8E2436)}.pq-lien .pq-i::before{content:\"\";position:absolute;left:3px;right:3px;top:0;bottom:8px;background:var(--ribbon,#8E2436)}.pq-lien .pq-i::after{content:\"\";position:absolute;left:3px;right:3px;bottom:0;height:9px;background:linear-gradient(135deg,var(--ribbon,#8E2436) 50%,transparent 50%) left/50% 100% no-repeat,linear-gradient(225deg,var(--ribbon,#8E2436) 50%,transparent 50%) right/50% 100% no-repeat}.pq-lien .pq-i svg{display:none}.pq-lien small{font-family:var(--body,Georgia,serif);font-size:.86rem;font-style:italic;color:var(--ink-2,#5B6272);opacity:1;margin-top:2px}";
   var MASCOTTE = {"nom": "Quarto", "svg": "<svg viewBox=\"0 0 120 132\" aria-hidden=\"true\"><ellipse class=\"m-ombre\" cx=\"60\" cy=\"127\" rx=\"46\" ry=\"4\"/><path class=\"m-plat\" d=\"M6 104 L60 112 L114 104 L114 120 L60 126 L6 120 Z\"/><path class=\"m-page\" d=\"M10 98 Q34 92 60 102 L60 118 Q34 110 10 115 Z\"/><path class=\"m-page\" d=\"M110 98 Q86 92 60 102 L60 118 Q86 110 110 115 Z\"/><path class=\"m-ligne\" d=\"M17 101 Q34 97 52 103 M17 106 Q34 102 52 108 M68 103 Q86 97 103 101 M68 108 Q86 102 103 106\"/><path class=\"m-signet\" d=\"M63 116 L63 131 L66.5 127.5 L70 131 L70 115 Z\"/><g class=\"m-ver\"><circle class=\"m-corps\" cx=\"58\" cy=\"98\" r=\"11\"/><circle class=\"m-corps\" cx=\"51\" cy=\"86\" r=\"12.5\"/><circle class=\"m-corps\" cx=\"54\" cy=\"72\" r=\"14\"/><path class=\"m-anneau\" d=\"M49 95 q9 5 18 0 M41 83 q10 6 21 0 M43 68 q11 6 23 0\"/><circle class=\"m-tete\" cx=\"67\" cy=\"50\" r=\"22\"/><ellipse class=\"m-joue\" cx=\"52\" cy=\"61\" rx=\"4.5\" ry=\"2.6\"/><ellipse class=\"m-joue\" cx=\"84\" cy=\"61\" rx=\"4.5\" ry=\"2.6\"/><g class=\"b-yeux\"><circle class=\"m-pup\" cx=\"60\" cy=\"51\" r=\"3.6\"/><circle class=\"m-pup\" cx=\"77\" cy=\"51\" r=\"3.6\"/><circle class=\"m-reflet\" cx=\"61.3\" cy=\"49.6\" r=\"1.2\"/><circle class=\"m-reflet\" cx=\"78.3\" cy=\"49.6\" r=\"1.2\"/><\/g><path class=\"b-yeux-joie\" d=\"M54.5 53 q5.5 -6.5 11 0 M71.5 53 q5.5 -6.5 11 0\"/><path class=\"b-yeux-dort\" d=\"M54.5 51 q5.5 4.5 11 0 M71.5 51 q5.5 4.5 11 0\"/><g class=\"m-lunettes\"><circle cx=\"60\" cy=\"51\" r=\"8.2\"/><circle cx=\"77\" cy=\"51\" r=\"8.2\"/><path d=\"M68.2 50 q0.3 -2 0.6 0 M51.8 50 L46 47.5 M85.2 50 L88.5 47\"/><\/g><path class=\"b-bouche b-sourire\" d=\"M63 62 q5 4.5 10 0\"/><path class=\"b-bouche b-ouverte\" d=\"M62 60.5 q6 10 12 0 z\"/><path class=\"b-bouche b-moue\" d=\"M63 65 q5 -4 10 0\"/><g class=\"b-fete\"><path class=\"m-plume\" d=\"M86 46 C90 30 100 16 114 6 C111 20 104 34 90 47 Z\"/><path class=\"m-tige\" d=\"M84 50 L108 13\"/><path class=\"m-barbe\" d=\"M94 34 l5 -1 M98 28 l5 -1.5 M102 22 l4.5 -1.5\"/><\/g><\/g><g class=\"b-zzz\"><text x=\"32\" y=\"36\">z<\/text><text x=\"23\" y=\"25\">z<\/text><text x=\"14\" y=\"14\">z<\/text><\/g><\/svg>"};
   var REGLAGES = null;
@@ -359,11 +359,11 @@
   }
   function message(nd, pro) {
     var h = new Date().getHours(), pr = window.Compte && Compte.profil() ? Compte.profil().nom : "";
-    var salut = (h < 12 ? "Bonjour" : h < 18 ? "Salut" : "Bonsoir") + (pr ? " " + pr : "") + " !";
-    if (!vues(CARTES).length) return salut + " Je suis " + NOM_MASCOTTE + ". Ici, on apprend par cœur ce qu'il faut savoir sans réfléchir le jour du bac. Commence par le premier paquet : quelques cartes, cinq minutes.";
-    if (nd) return salut + " " + pluriel(nd, "carte t'attend", "cartes t'attendent") + " aujourd'hui. Les revoir maintenant, c'est ce qui les fait rester.";
-    if (pro) return salut + " Rien à revoir pour l'instant. Un paquet de plus ?";
-    return "Tu as vu toutes les cartes de ce site. Reviens quand elles seront dues, ou entraîne-toi librement.";
+    var salut = (h >= 5 && h < 18 ? "Bonjour" : "Bonsoir") + (pr ? " " + pr : "") + ".";
+    if (!vues(CARTES).length) return salut + " Moi, c'est " + NOM_MASCOTTE + ". Un paquet : quelques cartes à lire, à reconnaître, puis à retrouver de tête. Elles reviennent ensuite le lendemain, puis de plus en plus espacées.";
+    if (nd) return salut + " " + pluriel(nd, "carte à revoir", "cartes à revoir") + " aujourd'hui.";
+    if (pro) return salut + " Rien à revoir pour l'instant.";
+    return "Toutes les cartes de ce site sont vues. Elles reviendront quand elles seront dues.";
   }
   function accueil() {
     S = null;
@@ -872,7 +872,7 @@
       if (passe) champ.placeholder = "—";
       son("tourne");
       $("rep").innerHTML = (res === "exact" ? '' : '<p class="pq-ctx">' + (bon ? "La réponse exacte :" : "La bonne réponse :") + '</p>') + '<div class="r">' + r + '</div>' + xHTML(k, ouvrir) + frHTML(k, ouvrir);
-      $("retour").innerHTML = retourHTML(bon ? "ok" : "ko", res === "exact" ? "Exact !" : res === "presque" ? "Presque (petite faute)" : passe ? "À retenir" : "Pas tout à fait",
+      $("retour").innerHTML = retourHTML(bon ? "ok" : "ko", res === "exact" ? "Exact" : res === "presque" ? "Presque (petite faute)" : passe ? "À retenir" : "Pas tout à fait",
         res === "presque" ? '<p class="pq-ctx">Compté juste. Regarde l\'orthographe exacte sur la carte.</p>' :
         ouvrir ? '<p class="pq-ctx">Carte difficile : relis la réponse et le détail, elle reviendra demain.</p>' : '');
       colorer(); reagir(bon);
@@ -1104,7 +1104,7 @@
     enregistrer();
     return g;
   }
-  var BRAVO = ["Exact !", "Bien vu !", "Parfait !", "Nickel !", "Bravo !", "Impeccable !"];
+  var BRAVO = ["Exact", "Juste", "Bonne réponse"];
   function retourHTML(c, t, corps) {
     return '<div class="retour ' + c + '" role="status"><div class="r-tete">' + bristol(c === "ok" ? "joie" : "triste", 44, "mini", S && S.site) + '<b>' + t + '</b></div>' + (corps || "") + '</div>';
   }
@@ -1118,13 +1118,13 @@
   }
 
   function bilan() {
-    var bonus = { apprendre: 20, revision: 10, libre: 0, repasse: 0, dose: 20, difficiles: 0 }[S.type], titreB = "Séance terminée !", sous = "", suite = "";
+    var bonus = { apprendre: 20, revision: 10, libre: 0, repasse: 0, dose: 20, difficiles: 0 }[S.type], titreB = "Séance terminée", sous = "", suite = "";
     chrono();
     if (S.type === "dose") {   /* appli : titre selon la dose du jour */
       var tt = APPLI_TITRE(S); titreB = tt[0]; sous = tt[1];
       suite = '<button class="btn large" id="b-dose">Encore 5 minutes</button>';
     } else if (S.type === "apprendre") {
-      titreB = "Paquet appris !";
+      titreB = "Paquet appris";
       sous = "Ces cartes reviendront demain, puis de plus en plus espacées.";
       var nx = S.u ? premierNonFait(S.u) : prochainPaquet();
       if (nx) { S.suite = nx; suite = '<button class="btn large" id="b-suite">Paquet suivant</button>'; }
@@ -1174,7 +1174,7 @@
   function montrerNiveau(n) {
     var o = document.createElement("div");
     o.className = "niveau-up"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Niveau supérieur");
-    o.innerHTML = '<div class="nu-carte">' + bristol("joie", 130, "fete", S && S.site) + '<div class="etape">Niveau supérieur !</div><div class="nu-n">' + n + '</div><p class="nu-t">' + esc(titre(n)) + '</p><button class="btn large acc">Continuer</button></div>';
+    o.innerHTML = '<div class="nu-carte">' + bristol("joie", 130, "fete", S && S.site) + '<div class="etape">Niveau supérieur</div><div class="nu-n">' + n + '</div><p class="nu-t">' + esc(titre(n)) + '</p><button class="btn large acc">Continuer</button></div>';
     voile.appendChild(o);
     son("niveau"); confettis(110); vibre([20, 60, 20]);
     var b = o.querySelector("button"); b.focus(); b.onclick = function () { o.remove(); };
@@ -1260,7 +1260,7 @@
           if (el.__pqLien && el.__pqLien.isConnected) return;
           var b = document.createElement("button");
           b.type = "button"; b.className = "pq-lien";
-          b.innerHTML = '<span class="pq-i">' + IC.cartes + '</span><span>' + esc(l.texte) + '<small>' + esc(l.sous || "Des cartes qui reviennent jusqu'à ce que tu les saches") + '</small></span>';
+          b.innerHTML = '<span class="pq-i">' + IC.cartes + '</span><span>' + esc(l.texte) + '<small>' + esc(l.sous || "Cartes à réviser, à intervalles espacés") + '</small></span>';
           b.onclick = function () { ouvrir(l.unite); };
           if (l.place === "avant") el.parentNode.insertBefore(b, el);
           else if (l.place === "dans") el.appendChild(b);

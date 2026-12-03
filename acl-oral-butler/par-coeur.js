@@ -359,11 +359,11 @@
   }
   function message(nd, pro) {
     var h = new Date().getHours(), pr = window.Compte && Compte.profil() ? Compte.profil().nom : "";
-    var salut = (h < 12 ? "Bonjour" : h < 18 ? "Salut" : "Bonsoir") + (pr ? " " + pr : "") + " !";
-    if (!vues(CARTES).length) return salut + " Je suis " + NOM_MASCOTTE + ". Ici, on apprend par cœur ce qu'il faut savoir sans réfléchir le jour du bac. Commence par le premier paquet : quelques cartes, cinq minutes.";
-    if (nd) return salut + " " + pluriel(nd, "carte t'attend", "cartes t'attendent") + " aujourd'hui. Les revoir maintenant, c'est ce qui les fait rester.";
-    if (pro) return salut + " Rien à revoir pour l'instant. Un paquet de plus ?";
-    return "Tu as vu toutes les cartes de ce site. Reviens quand elles seront dues, ou entraîne-toi librement.";
+    var salut = (h >= 5 && h < 18 ? "Bonjour" : "Bonsoir") + (pr ? " " + pr : "") + ".";
+    if (!vues(CARTES).length) return salut + " Moi, c'est " + NOM_MASCOTTE + ". Un paquet : quelques cartes à lire, à reconnaître, puis à retrouver de tête. Elles reviennent ensuite le lendemain, puis de plus en plus espacées.";
+    if (nd) return salut + " " + pluriel(nd, "carte à revoir", "cartes à revoir") + " aujourd'hui.";
+    if (pro) return salut + " Rien à revoir pour l'instant.";
+    return "Toutes les cartes de ce site sont vues. Elles reviendront quand elles seront dues.";
   }
   function accueil() {
     S = null;
@@ -872,7 +872,7 @@
       if (passe) champ.placeholder = "—";
       son("tourne");
       $("rep").innerHTML = (res === "exact" ? '' : '<p class="pq-ctx">' + (bon ? "La réponse exacte :" : "La bonne réponse :") + '</p>') + '<div class="r">' + r + '</div>' + xHTML(k, ouvrir) + frHTML(k, ouvrir);
-      $("retour").innerHTML = retourHTML(bon ? "ok" : "ko", res === "exact" ? "Exact !" : res === "presque" ? "Presque (petite faute)" : passe ? "À retenir" : "Pas tout à fait",
+      $("retour").innerHTML = retourHTML(bon ? "ok" : "ko", res === "exact" ? "Exact" : res === "presque" ? "Presque (petite faute)" : passe ? "À retenir" : "Pas tout à fait",
         res === "presque" ? '<p class="pq-ctx">Compté juste. Regarde l\'orthographe exacte sur la carte.</p>' :
         ouvrir ? '<p class="pq-ctx">Carte difficile : relis la réponse et le détail, elle reviendra demain.</p>' : '');
       colorer(); reagir(bon);
@@ -1104,7 +1104,7 @@
     enregistrer();
     return g;
   }
-  var BRAVO = ["Exact !", "Bien vu !", "Parfait !", "Nickel !", "Bravo !", "Impeccable !"];
+  var BRAVO = ["Exact", "Juste", "Bonne réponse"];
   function retourHTML(c, t, corps) {
     return '<div class="retour ' + c + '" role="status"><div class="r-tete">' + bristol(c === "ok" ? "joie" : "triste", 44, "mini", S && S.site) + '<b>' + t + '</b></div>' + (corps || "") + '</div>';
   }
@@ -1118,13 +1118,13 @@
   }
 
   function bilan() {
-    var bonus = { apprendre: 20, revision: 10, libre: 0, repasse: 0, dose: 20, difficiles: 0 }[S.type], titreB = "Séance terminée !", sous = "", suite = "";
+    var bonus = { apprendre: 20, revision: 10, libre: 0, repasse: 0, dose: 20, difficiles: 0 }[S.type], titreB = "Séance terminée", sous = "", suite = "";
     chrono();
     if (S.type === "dose") {   /* appli : titre selon la dose du jour */
       var tt = APPLI_TITRE(S); titreB = tt[0]; sous = tt[1];
       suite = '<button class="btn large" id="b-dose">Encore 5 minutes</button>';
     } else if (S.type === "apprendre") {
-      titreB = "Paquet appris !";
+      titreB = "Paquet appris";
       sous = "Ces cartes reviendront demain, puis de plus en plus espacées.";
       var nx = S.u ? premierNonFait(S.u) : prochainPaquet();
       if (nx) { S.suite = nx; suite = '<button class="btn large" id="b-suite">Paquet suivant</button>'; }
@@ -1174,7 +1174,7 @@
   function montrerNiveau(n) {
     var o = document.createElement("div");
     o.className = "niveau-up"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Niveau supérieur");
-    o.innerHTML = '<div class="nu-carte">' + bristol("joie", 130, "fete", S && S.site) + '<div class="etape">Niveau supérieur !</div><div class="nu-n">' + n + '</div><p class="nu-t">' + esc(titre(n)) + '</p><button class="btn large acc">Continuer</button></div>';
+    o.innerHTML = '<div class="nu-carte">' + bristol("joie", 130, "fete", S && S.site) + '<div class="etape">Niveau supérieur</div><div class="nu-n">' + n + '</div><p class="nu-t">' + esc(titre(n)) + '</p><button class="btn large acc">Continuer</button></div>';
     voile.appendChild(o);
     son("niveau"); confettis(110); vibre([20, 60, 20]);
     var b = o.querySelector("button"); b.focus(); b.onclick = function () { o.remove(); };
@@ -1260,7 +1260,7 @@
           if (el.__pqLien && el.__pqLien.isConnected) return;
           var b = document.createElement("button");
           b.type = "button"; b.className = "pq-lien";
-          b.innerHTML = '<span class="pq-i">' + IC.cartes + '</span><span>' + esc(l.texte) + '<small>' + esc(l.sous || "Des cartes qui reviennent jusqu'à ce que tu les saches") + '</small></span>';
+          b.innerHTML = '<span class="pq-i">' + IC.cartes + '</span><span>' + esc(l.texte) + '<small>' + esc(l.sous || "Cartes à réviser, à intervalles espacés") + '</small></span>';
           b.onclick = function () { ouvrir(l.unite); };
           if (l.place === "avant") el.parentNode.insertBefore(b, el);
           else if (l.place === "dans") el.appendChild(b);
