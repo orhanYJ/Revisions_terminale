@@ -572,7 +572,8 @@ Une <b>implémentation</b> est une façon concrète de réaliser cette interface
     { id: "i5", t: "Tableau ou liste chaînée : comparer les coûts", h: `
 <div class="tab-wrap"><table><tr><th>opération</th><th>tableau dynamique (<code>list</code> de Python)</th><th>liste chaînée</th></tr>
 <tr><td>lire ou modifier l’élément d’indice <i>i</i></td><td>constant : <code>t[i]</code></td><td>linéaire (suivre <i>i</i> liens)</td></tr>
-<tr><td>ajouter / retirer à la fin</td><td>constant (en moyenne) : <code>append</code>, <code>pop()</code></td><td>linéaire, ou constant avec une référence vers la queue</td></tr>
+<tr><td>ajouter à la fin</td><td>constant (en moyenne) : <code>append</code></td><td>linéaire, ou constant avec une référence vers la queue</td></tr>
+<tr><td>retirer à la fin</td><td>constant : <code>pop()</code></td><td>linéaire, même avec une référence vers la queue : il faut retrouver l’avant-dernier maillon</td></tr>
 <tr><td>ajouter / retirer au début</td><td>linéaire : <code>insert(0, x)</code>, <code>pop(0)</code> décalent tout</td><td>constant</td></tr>
 <tr><td>longueur</td><td>constant : <code>len(t)</code></td><td>linéaire (ou constant si on tient un compteur)</td></tr></table></div>
 <p>Aucune structure n’est meilleure partout : on choisit selon les opérations les plus fréquentes. Pour une file d’attente de 100 000 clients, défiler avec <code>pop(0)</code> décale 99 999 éléments à chaque client servi ; avec une liste chaînée, rien n’est décalé.</p>` },

@@ -199,6 +199,20 @@ META = {
         tags=["NSI", "NSI terminale", "spécialité NSI", "bac NSI", "programmation orientée objet", "POO", "Python",
               "classe", "objet", "instance", "attribut", "méthode", "constructeur", "__init__", "self",
               "encapsulation", "épreuve pratique NSI", "exercices corrigés"]),
+    "nsi-ch3": dict(
+        titre_yt="Listes, piles, files : le cours complet de NSI Terminale (LIFO, FIFO, listes chaînées) | Bac NSI",
+        sous="pile · file · liste chaînée", img="nsi-ch3-pile-file.jpg", gros="LIFO / FIFO",
+        accroche="Le bouton retour de ton navigateur, le Ctrl+Z et la file d'attente d'une imprimante cachent trois structures "
+                 "de données que le bac adore. Tu sauras les implémenter en Python, choisir la bonne et éviter les pièges classiques.",
+        pill2="+ 3 exercices corrigés",
+        exos_txt="trois exercices corrigés : prédire la sortie d'un programme, un sujet d'épreuve pratique "
+                 "(le bon parenthésage) et un exercice type bac (l'historique d'un navigateur)",
+        exos=["Exercice 1 : prédire la sortie d'une boucle sur une liste chaînée.",
+              "Exercice 2, épreuve pratique : vérifier le bon parenthésage d'une expression avec une pile.",
+              "Exercice 3, type bac : l'historique d'un navigateur avec deux piles (visiter, retour, avancer, coût)."],
+        tags=["NSI", "NSI terminale", "bac NSI", "structures de données", "pile", "file", "liste chaînée", "LIFO", "FIFO",
+              "type abstrait", "interface et implémentation", "Python", "notation polonaise inverse",
+              "épreuve pratique NSI", "révisions bac", "cours NSI", "informatique lycée"]),
     "ses-e2": dict(
         titre_yt="Commerce international et chaînes de valeur · Cours complet + sujets corrigés | SES Terminale",
         sous="Ricardo · HOS · compétitivité · protectionnisme", img="e2-elephant.jpg", gros="Le commerce",
