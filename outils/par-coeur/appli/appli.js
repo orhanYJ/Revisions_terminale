@@ -373,6 +373,7 @@
     ecran.scrollTop = gardeScroll ? y : 0;
     gardeScroll = false;
     if (window.Compte) Compte.carte(ecran.querySelector(".compte-pq"));
+    if (window.RTInstall) RTInstall.carte(ecran.querySelector(".inst-pq"));
     var cb = ecran.querySelector("[data-a=son]"); if (cb) cb.onchange = function () { etat.son = cb.checked; enregistrer(); };
     var fi = ecran.querySelector("[data-a=importer]"); if (fi) fi.onchange = function () { importer(fi.files[0]); };
     brancherRappel(); brancherSemaine(); synchroRappel();
@@ -392,6 +393,7 @@
       '<p class="p-commun">Niveau, série et cartes sont les mêmes que dans « Par cœur » de chaque site.</p></div>' +
       '<h2 class="sec">Mon parcours' + (parcours() ? ' <small>' + esc(resumeParcours()) + '</small>' : '') + '</h2><div class="profil">' + parcoursHTML(!parcours()) + '</div>' +
       (window.Compte ? '<h2 class="sec">Compte</h2><div class="profil compte-pq"></div>' : '') +
+      (window.RTInstall ? '<h2 class="sec">Installer l\'application</h2><div class="profil inst-pq"></div>' : '') +
       '<h2 class="sec">Réglages</h2><div class="profil">' +
       '<label class="champ">Date des épreuves<input type="date" data-a="epreuve" value="' + esc(dateEpreuve()) + '"><small>Sert à répartir les cartes nouvelles jusque-là. Fin juin par défaut.</small></label>' +
       '<div class="champ">Affichage<div class="seg" role="radiogroup" aria-label="Affichage">' + [["auto", "Auto"], ["clair", "Clair"], ["sombre", "Sombre"]].map(function (t) {

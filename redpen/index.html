@@ -293,10 +293,13 @@ if ("serviceWorker" in navigator) {
 <link rel="stylesheet" href="motion.css?v=1">
 <script src="motion.js?v=1" defer></script>
 <!-- mouvement:fin -->
+<!-- compte:debut — connexion et synchronisation (../commun/compte/ ; outils/compte/build.py) ; à conserver lors des mises à jour -->
+<script src="../commun/compte/compte.js?v=749b491d"></script>
+<!-- compte:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=10" defer></script>
 <!-- assistant:fin -->
-<!-- retour:debut --><script src="../commun/retour.js?v=7ebfa49d" data-site="redpen" data-dans="#themeToggle" data-ou="avant" defer></script><!-- retour:fin -->
+<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=27ff9be7" data-site="redpen" data-dans="#themeToggle" data-ou="avant" defer></script><!-- retour:fin -->
 </head>
 <body class="dark">
 
