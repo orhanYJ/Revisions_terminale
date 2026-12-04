@@ -347,7 +347,7 @@
     s += foret + t(195, 296, "UNE MÊME FORÊT", "lbl-f", "middle", "font-size:12px");
     function legende(id, titre, l1, l2, dessin) { return k(id, dessin + t(380, 120, titre, "lbl-f", null, "font-size:13px") + t(380, 146, l1, "lbl") + (l2 ? t(380, 164, l2, "lbl") : "")); }
     s += legende("res", "UNE RESSOURCE", "bois de marine, combustible", "(ordonnance de Colbert, 1669)", "<path d='M372,270h90l-14,22h-62z' fill='var(--acier)'/><path d='M410,270V214M410,220l26,24h-26M410,218l-22,26h22' fill='var(--papier)' stroke='var(--acier)' stroke-width='2'/>");
-    s += legende("pay", "UN PAYSAGE À ADMIRER", "Fontainebleau : « réserve artistique »", "(13 avril 1861)", rect(20, 100, 345, 175, "none", " stroke='var(--kraft-f)' stroke-width='6'"));
+    s += legende("pay", "UN PAYSAGE À ADMIRER", "Fontainebleau : « réserve artistique »", "(13 août 1861)", rect(20, 100, 345, 175, "none", " stroke='var(--kraft-f)' stroke-width='6'"));
     s += legende("sauv", "UNE NATURE SAUVAGE", "Yellowstone, premier parc national", "(1er mars 1872)", rect(470, 226, 70, 26, "var(--papier)", " stroke='var(--encre)' stroke-width='1.5'") + ligne(505, 252, 505, 280, "var(--encre)", " stroke-width='3'") + t(505, 244, "PARC", "sch-pt", "middle"));
     s += legende("alerte", "UN MILIEU MENACÉ", "Carson, Printemps silencieux (1962)", "conférence de Stockholm (1972)", "<path d='M505,212l30,52h-60z' fill='var(--rouge)'/>" + t(505, 256, "!", "lbl-f", "middle", "fill:var(--sur-rouge);stroke:none;font-size:22px"));
     s += legende("dur", "UN BIEN À TRANSMETTRE", "développement durable", "(rapport Brundtland, 1987)", "<path d='M480,240a26,26 0 1 1 26,26' fill='none' stroke='var(--ok)' stroke-width='4'/>" + "<path d='M498,258l10,8l-10,8z' fill='var(--ok)'/>");
@@ -357,7 +357,7 @@
       scene: { w: 640, h: 320, svg: s },
       etapes: [
         { date: "1669", titre: "Une ressource", texte: "Pour l'État de Colbert, la forêt fournit le bois des navires du roi et le combustible : on règle les coupes pour préserver la ressource.", montre: ["res"], accent: ["res"] },
-        { date: "13 avril 1861", titre: "Un paysage", texte: "À la demande des peintres de Barbizon, un décret crée en forêt de Fontainebleau une « réserve artistique » : l'une des premières protections d'un paysage pour sa beauté.", montre: ["pay"], cache: ["res"], accent: ["pay"] },
+        { date: "13 août 1861", titre: "Un paysage", texte: "À la demande des peintres de Barbizon, un décret crée en forêt de Fontainebleau une « réserve artistique » : l'une des premières protections d'un paysage pour sa beauté.", montre: ["pay"], cache: ["res"], accent: ["pay"] },
         { date: "1er mars 1872", titre: "La nature sauvage", texte: "Aux États-Unis, la wilderness doit être préservée de l'exploitation : Yellowstone devient le premier parc national du monde, en écartant les Amérindiens.", montre: ["sauv"], cache: ["pay"], accent: ["sauv"] },
         { date: "1962-1972", titre: "Un milieu menacé", texte: "Rachel Carson dénonce les pesticides (1962) ; la conférence de Stockholm (1972), première grande conférence mondiale sur l'environnement, crée le PNUE.", montre: ["alerte"], cache: ["sauv"], accent: ["alerte"] },
         { date: "1987", titre: "Un bien à transmettre", texte: "Le rapport Brundtland définit le développement durable : répondre aux besoins du présent sans compromettre ceux des générations futures.", montre: ["dur"], cache: ["alerte"], accent: ["dur"] },

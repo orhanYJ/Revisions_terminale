@@ -73,7 +73,7 @@ for n in [2, 10, 100, 1000]:
     print(n, "personnes :", cles_symetriques(n), "clés secrètes, ou", 2 * n, "clés en asymétrique")`, { out: "2 personnes : 1 clés secrètes, ou 4 clés en asymétrique\n10 personnes : 45 clés secrètes, ou 20 clés en asymétrique\n100 personnes : 4950 clés secrètes, ou 200 clés en asymétrique\n1000 personnes : 499500 clés secrètes, ou 2000 clés en asymétrique" });
 
 C("cr-rsa", String.raw`
-# RSA « jouet » : de très petits nombres, pour voir le principe (jamais pour de vrai !)
+# RSA « jouet » : de très petits nombres, pour voir le principe (jamais en pratique)
 p, q = 61, 53                   # deux nombres premiers, gardés secrets
 n = p * q                       # 3233 : public
 phi = (p - 1) * (q - 1)         # 3120 : secret
@@ -307,7 +307,7 @@ CH.push({
 
     { id: "i2", t: "Le chiffrement symétrique : César", h: `
 <div class="boite def"><div class="lab">"""définition"""</div><p>Un chiffrement est <b>symétrique</b> quand la <b>même clé</b> sert à chiffrer et à déchiffrer. Les deux correspondants doivent donc partager cette clé, et la garder secrète.</p></div>
-<p>Le plus ancien exemple connu : le <b>chiffre de César</b>, que Suétone attribue à Jules César : chaque lettre est remplacée par celle qui se trouve 3 rangs plus loin dans l’alphabet (A → D, B → E… Z → C). La clé est le décalage.</p>
+<p>Un exemple ancien : le <b>chiffre de César</b>, que Suétone attribue à Jules César : chaque lettre est remplacée par celle qui se trouve 3 rangs plus loin dans l’alphabet (A → D, B → E… Z → C). La clé est le décalage.</p>
 [[cr-cesar]]
 <p>Exécute-le pas à pas : regarde l’indice <code>i</code> de chaque lettre et le modulo 26 qui fait revenir Z sur C.</p>
 [[w-trace|cr-tr-cesar]]
@@ -342,7 +342,7 @@ CH.push({
 <div class="boite histoire"><div class="lab"># git log --histoire</div><p><span class="commit">1976 <b>·</b></span> Whitfield Diffie et Martin Hellman publient l’idée de la cryptographie à clé publique et une méthode pour fabriquer un secret commun à travers un canal espionné. <span class="commit">1977 <b>·</b></span> Rivest, Shamir et Adleman proposent RSA. (Des chercheurs du renseignement britannique avaient trouvé des idées voisines quelques années plus tôt, restées secrètes jusqu’en 1997.)</p></div>` },
 
     { id: "i5", t: "Échanger une clé symétrique grâce à l’asymétrique", h: `
-<p>On combine le meilleur des deux : l’asymétrique pour partager un secret, le symétrique pour tout le reste. C’est le <b>chiffrement hybride</b>, au cœur de la capacité du programme :</p>
+<p>On combine le meilleur des deux : l’asymétrique pour partager un secret, le symétrique pour tout le reste. C’est le <b>chiffrement hybride</b>, que le programme demande de décrire :</p>
 <ol><li>le serveur possède une paire de clés ; il donne sa <b>clé publique</b> au client ;</li>
 <li>le client tire au hasard une <b>clé de session</b> symétrique ;</li>
 <li>il la <b>chiffre avec la clé publique</b> du serveur et l’envoie ;</li>
@@ -420,7 +420,7 @@ CH.push({
     { q: "Combien de clés différentes (non nulles) le chiffre de César offre-t-il ?", c: ["3", "25", "26 × 26", "2¹²⁸"], a: 1, e: "Les décalages de 1 à 25 ; un décalage de 26 redonne le texte.", ref: "i2" },
     { q: "Quelle méthode casse une substitution lettre à lettre ?", c: ["Le hachage", "L’analyse des fréquences", "Le routage", "Le tri fusion"], a: 1, e: "La lettre la plus fréquente du cryptogramme code souvent E.", ref: "i2" },
     { q: "Que vaut <code>12 ^ 10</code> en Python ?", c: ["22", "6", "2", "120"], a: 1, e: "1100 ⊕ 1010 = 0110 = 6.", ref: "i3" },
-    { q: "Pourquoi le XOR convient-il au chiffrement symétrique ?", c: ["Il est irréversible", "(m ⊕ k) ⊕ k = m : la même clé chiffre et déchiffre", "Il compresse le message", "Il ne demande pas de clé"], a: 1, e: "C’est sa propriété clé.", ref: "i3" },
+    { q: "Pourquoi le XOR convient-il au chiffrement symétrique ?", c: ["Il est irréversible", "(m ⊕ k) ⊕ k = m : la même clé chiffre et déchiffre", "Il compresse le message", "Il ne demande pas de clé"], a: 1, e: "C’est ce qui définit le chiffrement symétrique.", ref: "i3" },
     { q: "AES est…", c: ["un chiffrement asymétrique", "le standard actuel de chiffrement symétrique", "une autorité de certification", "un protocole de routage"], a: 1, e: "Advanced Encryption Standard (2001), blocs de 128 bits.", ref: "i3" },
     { q: "Combien faut-il de clés secrètes pour que 10 personnes puissent chacune communiquer en privé avec chaque autre en symétrique ?", c: ["10", "20", "45", "100"], a: 2, e: "10 × 9 / 2 = 45 : une par paire.", ref: "i3" },
     { q: "Pour envoyer un message confidentiel à Bob en asymétrique, Alice le chiffre avec…", c: ["sa propre clé privée", "la clé publique de Bob", "la clé privée de Bob", "sa propre clé publique"], a: 1, e: "Seul Bob, avec sa clé privée, pourra le déchiffrer.", ref: "i4" },

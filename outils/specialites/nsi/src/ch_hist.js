@@ -334,7 +334,7 @@ CH.push({
 <li><b>1958</b> : <b>Jack Kilby</b> (Texas Instruments) réalise le premier <b>circuit intégré</b> (plusieurs composants sur une seule puce) ; Robert Noyce en propose une version au silicium en 1959.</li>
 <li><b>1965</b> : <b>Gordon Moore</b> observe que le nombre de transistors par puce double à intervalle régulier (il fixe ce rythme à environ deux ans en 1975) : la « loi de Moore », une observation, pas une loi physique.</li>
 <li><b>1971</b> : <b>Intel 4004</b>, premier <b>microprocesseur</b> commercialisé : tout le processeur sur une puce, 2 300 transistors.</li>
-<li><b>1973</b> : en France, le <b>Micral N</b> (société R2E, conçu par François Gernelle), est le premier micro-ordinateur commercial à microprocesseur. Puis l’Apple II (1977), l’IBM PC (1981), le Macintosh (1984) mettent l’ordinateur sur les bureaux et dans les foyers.</li>
+<li><b>1973</b> : en France, le <b>Micral N</b> (société R2E, conçu par François Gernelle) est le premier micro-ordinateur commercial à microprocesseur. Puis l’Apple II (1977), l’IBM PC (1981), le Macintosh (1984) mettent l’ordinateur sur les bureaux et dans les foyers.</li>
 <li><b>2007</b> : l’iPhone popularise le <b>smartphone</b> ; ses composants sont réunis sur un <b>système sur puce</b> (SoC : processeur, mémoire, radio, graphisme), au programme de Terminale.</li></ul>
 [[hist-moore]]
 <p>Le calcul donne environ 77 milliards de transistors en 2021 : c’est l’ordre de grandeur des plus grosses puces grand public de cette année-là (57 milliards pour l’Apple M1 Max, 2021). La loi de Moore a tenu un demi-siècle ; elle ralentit depuis les années 2010, la gravure approchant des limites physiques.</p>` },

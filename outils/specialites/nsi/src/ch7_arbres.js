@@ -624,7 +624,7 @@ CH.push({
         { q: "À l’oral : combien de comparaisons au plus pour une recherche ? Que se passe-t-il si l’on insère les clés dans l’ordre croissant ?", c: `<p>Au plus la hauteur de l’arbre. Clés insérées triées : chaque nouvelle clé va à droite de la précédente, l’arbre est un peigne de hauteur <i>n</i> et la recherche devient linéaire, comme dans une liste.</p>` }
       ] }
   ],
-  ecrit: { titre: "Arbres d’expressions arithmétiques", points: "≈ 6 points · 45 min", note: "Exercice inventé pour le site, au format de l’épreuve écrite. On utilise la classe <code>Noeud</code> du cours.",
+  ecrit: { titre: "Arbres d’expressions arithmétiques", points: "≈ 6 points · 45 min", note: "Exercice inventé pour le site, au format de l’épreuve écrite. On utilise la classe <code>Noeud</code> du chapitre.",
     enonce: `<p>On représente une expression arithmétique par un arbre binaire : les feuilles portent des nombres, les nœuds internes un opérateur parmi <code>+ - * /</code>. On étudie l’expression <b>2 × (5 + 3) − 4</b>.</p>`,
     questions: [
       { q: "Dessiner l’arbre de cette expression. Quelle est sa racine ? Combien a-t-il de feuilles ?", pts: "1 pt", c: `<p>La dernière opération effectuée est la soustraction : c’est la racine. Sous-arbre gauche : × (feuille 2, et + avec les feuilles 5 et 3) ; sous-arbre droit : la feuille 4. Quatre feuilles : 2, 5, 3, 4.</p><pre class="mono petit">        −

@@ -649,7 +649,7 @@ CH.push({
     "Répondre aux causes typiques de bugs listées par le programme : typage, effets de bord non désirés, débordements dans les tableaux, instruction conditionnelle non exhaustive, choix des inégalités, comparaisons et calculs entre flottants, mauvais nommage des variables.",
     "Prolonger le travail de Première : spécification, assertions, documentation, construction de jeux de tests ; apprendre à anticiper ses erreurs."
   ],
-  intro: `<div class="boite ex"><div class="lab"># pourquoi ce chapitre compte double</div><p>Il est transversal : il sert dans tous les autres chapitres, et c’est le cœur de la <b>partie pratique</b> (1 h sur machine) : écrire une fonction, la tester avec des assertions, trouver et corriger un bug, expliquer son code à l’examinateur.</p></div>`,
+  intro: `<div class="boite ex"><div class="lab"># place dans l’épreuve</div><p>Il est transversal : il sert dans tous les autres chapitres, et il correspond à la <b>partie pratique</b> (1 h sur machine) : écrire une fonction, la tester avec des assertions, trouver et corriger un bug, expliquer son code à l’examinateur.</p></div>`,
   idees: [
     { id: "i1", t: "Pourquoi découper un programme en modules", h: `
 <p>Un programme de plusieurs milliers de lignes dans un seul fichier devient illisible. On le découpe en <b>modules</b> : des fichiers <code>.py</code> qui regroupent des fonctions (ou des classes) sur un même thème. Avantages : chaque module se comprend, se teste et se corrige seul ; on le <b>réutilise</b> dans d’autres programmes ; plusieurs personnes travaillent en parallèle.</p>
@@ -668,7 +668,7 @@ CH.push({
 
     { id: "i3", t: "API et documentation : lire avant d’appeler", h: `
 <div class="boite def"><div class="lab">"""définition"""</div><p>Une <b>API</b> (<i>Application Programming Interface</i>) est l’ensemble des fonctions, classes et constantes qu’un module (ou un service) met à disposition, avec leur <b>contrat</b> : paramètres attendus, valeur renvoyée, erreurs possibles. On s’en sert sans connaître le code qui est derrière.</p></div>
-<p>Lire la documentation évite des erreurs bêtes. Exemple classique : <code>random.randint(a, b)</code> peut renvoyer <code>b</code>, alors que <code>range(a, b)</code> s’arrête avant <code>b</code>.</p>
+<p>Lire la documentation évite des erreurs. Exemple classique : <code>random.randint(a, b)</code> peut renvoyer <code>b</code>, alors que <code>range(a, b)</code> s’arrête avant <code>b</code>.</p>
 [[c4-randint]]
 <p>La documentation d’une fonction Python est sa <b>docstring</b>, la chaîne placée juste sous le <code>def</code>. <code>help(fonction)</code> l’affiche dans la console ; elle est aussi rangée dans <code>fonction.__doc__</code>.</p>
 [[c4-doc]]

@@ -75,7 +75,7 @@ $$E(M_n)=\mu,\qquad V(M_n)=\frac Vn,\qquad\sigma(M_n)=\frac{\sigma}{\sqrt n}.$$[
 <p><b>Espérance.</b> Par linéarité de l'espérance : $E(X)=E(X_1)+\dots+E(X_n)=np$.</p>
 <p><b>Variance.</b> Les épreuves étant indépendantes, les variables $X_1$, …, $X_n$ sont indépendantes ; par additivité de la variance : $V(X)=V(X_1)+\dots+V(X_n)=np(1-p)$.</p>
 <p><b>Écart type.</b> $\sigma(X)=\sqrt{np(1-p)}$. CQFD.</p>
-<p class="stylo">Avec la formule $\sum k\binom nkp^k(1-p)^{n-k}$, le calcul direct serait bien plus long : c'est toute la force de la décomposition en somme.</p>` },
+<p class="stylo">Avec la formule $\sum k\binom nkp^k(1-p)^{n-k}$, le calcul direct serait bien plus long : d'où l'intérêt de la décomposition en somme.</p>` },
     { bo: false, t: "Linéarité de l'espérance sur un univers fini", h: R`
 <p>Sur un univers fini $\Omega=\{\omega_1;\dots;\omega_N\}$, l'espérance est la moyenne des valeurs sur les issues, pondérée par leurs probabilités : $E(X)=\sum_jX(\omega_j)P(\{\omega_j\})$ (on regroupe les issues qui donnent la même valeur pour retrouver la formule usuelle).</p>
 <p>Alors $E(X+Y)=\sum_j(X(\omega_j)+Y(\omega_j))P(\{\omega_j\})=\sum_jX(\omega_j)P(\{\omega_j\})+\sum_jY(\omega_j)P(\{\omega_j\})=E(X)+E(Y)$. De même $E(aX)=aE(X)$.</p>` },
@@ -129,7 +129,7 @@ for n in [1, 4, 25, 100, 400]:
     { t: "Calculer une variance", h: R`
 <ol><li>Décompose : $Z=a(X+Y)+b$ par exemple.</li><li>Vérifie (ou cite l'énoncé) que les variables sont <b>indépendantes</b>.</li><li>$V(Z)=a^2(V(X)+V(Y))$ : les constantes additives disparaissent, les coefficients passent au carré.</li><li>Pour l'écart type, prends la racine <b>à la fin</b>.</li></ol>` },
     { t: "Étudier la moyenne d'un échantillon", h: R`
-<p>Repère $n$, $\mu=E(X_1)$ et $V=V(X_1)$. Écris $E(M_n)=\mu$ et $V(M_n)=\frac Vn$ en citant la linéarité et l'indépendance. C'est presque toujours la question qui précède l'inégalité de concentration (chapitre 15).</p>` },
+<p>Repère $n$, $\mu=E(X_1)$ et $V=V(X_1)$. Écris $E(M_n)=\mu$ et $V(M_n)=\frac Vn$ en citant la linéarité et l'indépendance. C'est souvent la question qui précède l'inégalité de concentration (chapitre 15).</p>` },
     { t: "Interpréter une espérance", h: R`
 <p>« Sur un grand nombre de répétitions, la valeur moyenne de $X$ est proche de $E(X)$ ». Exemple : $E(Y)=-1{,}25$ : en répondant au hasard à beaucoup de QCM de ce type, on perdrait en moyenne $1{,}25$ point par QCM.</p>` }
   ],

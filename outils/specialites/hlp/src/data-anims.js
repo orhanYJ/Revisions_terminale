@@ -69,7 +69,7 @@ Object.assign(HLP.ANIMS, {
       { montre: ["b"], legende: "<b>Une joie sans cause apparente.</b> La sensation précède la compréhension." },
       { montre: ["c"], legende: "<b>Le moi se sent autre :</b> « J’avais cessé de me sentir médiocre, contingent, mortel »." },
       { montre: ["d"], legende: "<b>L’échec de la répétition.</b> Boire encore ne sert à rien : la vertu du breuvage diminue." },
-      { montre: ["e"], legende: "<b>Le déplacement décisif :</b> la vérité n’est pas dans l’objet mais dans la mémoire du sujet." },
+      { montre: ["e"], legende: "<b>Le déplacement :</b> la vérité n’est pas dans l’objet mais dans la mémoire du sujet." },
       { montre: ["f"], legende: "<b>Un travail intérieur.</b> Le souvenir remonte lentement, sans qu’on sache encore lequel." },
       { montre: ["g"], legende: "<b>La révélation</b> est soudaine : c’est le propre de la mémoire involontaire." },
       { montre: ["h"], legende: "<b>Tout un monde renaît :</b> c’est le point de départ de Combray, et de toute la Recherche." }

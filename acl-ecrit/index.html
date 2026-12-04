@@ -61,7 +61,7 @@ requestAnimationFrame(function (t) { t0 = avant = t; requestAnimationFrame(image
 }
 function lancer() { sonder(1500, 1800); sonder(6000, 1800); }
 if (document.readyState === "complete") lancer(); else window.addEventListener("load", lancer);
-})();</script><!-- leger:fin -->
+})();</script><!-- leger:fin --><!-- reserve:debut --><style>html:not(.reserve) .reserve-seul{display:none!important}</style><script>(function(){var r=false;try{r=localStorage.getItem("hub-reserve")==="1"}catch(e){}window.RESERVE=r;if(r)document.documentElement.classList.add("reserve")})()</script><!-- reserve:fin -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ACL Écrit — British Literature · BFI</title>
 <meta name="apple-mobile-web-app-title" content="ACL Écrit">
@@ -754,7 +754,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
     <li data-lang="en"><b>Fence-sitting</b>: an essay without a stance is an essay without a top mark. Commit to a reading, then qualify it.</li>
   </ul>
 </div>
-<div class="pane" id="methode-modeles" data-route="methode/modeles" data-fr="Essays modèles" data-en="Model essays">
+<div class="pane reserve-seul" id="methode-modeles" data-route="methode/modeles" data-fr="Essays modèles" data-en="Model essays">
 <h2 data-lang="fr">Essays modèles</h2><h2 data-lang="en">Model essays</h2>
 
   <p data-lang="fr">[fiche N] : fiche n° N de la banque de citations de <em>Dancing at Lughnasa</em>.</p>
@@ -987,7 +987,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
   </div>
 
 </div>
-<div class="pane" id="atelier-lughnasa" data-route="atelier/lughnasa" data-fr="Lughnasa réécrit" data-en="Lughnasa rewritten">
+<div class="pane reserve-seul" id="atelier-lughnasa" data-route="atelier/lughnasa" data-fr="Lughnasa réécrit" data-en="Lughnasa rewritten">
 <div class="leaf" data-route="atelier/lughnasa/question" data-fr="Décomposer la question" data-en="Unpacking the question">
 <h2 data-lang="fr">Décomposer la question</h2><h2 data-lang="en">Unpacking the question</h2>
 <div class="card">
@@ -1187,7 +1187,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
 </div>
 
 </div>
-<div class="pane" id="atelier-bricklane" data-route="atelier/bricklane" data-fr="Brick Lane réécrit" data-en="Brick Lane rewritten">
+<div class="pane reserve-seul" id="atelier-bricklane" data-route="atelier/bricklane" data-fr="Brick Lane réécrit" data-en="Brick Lane rewritten">
 <h2 data-lang="fr">Brick Lane réécrit</h2><h2 data-lang="en">Brick Lane rewritten</h2>
   <div class="placeholder">
     <span class="eyebrow" data-lang="fr">Question : « Is it fair to say that Nazneen is a victim of fate in the first four chapters of Brick Lane? »</span>
@@ -1326,7 +1326,9 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
 
-  var areasEl = $$('.area');
+  /* espace réservé : sans le mot de passe, les parties marquées reserve-seul n'existent pas pour le routeur, le sommaire et la recherche */
+  function vis(el) { return window.RESERVE === true || !el.classList.contains('reserve-seul'); }
+  var areasEl = $$('.area').filter(vis);
   var edge = $('#edge');
   var sheet = $('#sheet');
   var sheetBody = $('#sheet-body');
@@ -1337,7 +1339,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
   var IDX = null;
 
   function label(el) { return el.getAttribute('data-' + LANG) || el.getAttribute('data-fr') || ''; }
-  function kids(el, cls) { return $$(':scope > .' + cls, el); }
+  function kids(el, cls) { return $$(':scope > .' + cls, el).filter(vis); }
 
   /* ---------- carte du site ---------- */
   function areaByRoute(r) {
@@ -1508,6 +1510,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
         if (n.getAttribute('data-lang') !== LANG) { n.parentNode.removeChild(n); }
       });
       $$('textarea', c).forEach(function (n) { n.parentNode.removeChild(n); });
+      if (window.RESERVE !== true) { $$('.reserve-seul', c).forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); }); }
       var txt = (c.textContent || '').replace(/\s+/g, ' ').trim();
       $$('textarea.cit', o.el).forEach(function (a) { if (a.value) txt += ' ' + a.value.replace(/\s+/g, ' '); });
       return { route: o.route, path: o.path, txt: txt, low: fold(txt) };

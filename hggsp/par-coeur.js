@@ -28,7 +28,7 @@
   /* ---------- CONFIG (propre à chaque site, écrit par outils/par-coeur/build.py) ---------- */
   var SITE = "hggsp";
   var NOM = "HGGSP";
-  var DONNEES = "par-coeur-data.js?v=bcd3490b";
+  var DONNEES = "par-coeur-data.js?v=dc6f2d12";
   var COULEURS = {"fond": "var(--papier, #F8F3E6)", "fond2": "var(--papier2, #F1E8D4)", "encre": "light-dark(#1C1C1E, #DCE3E8)", "encre2": "light-dark(#5B5446, #93A3AF)", "trait": "var(--ligne, #CDBB95)", "acc": "light-dark(#1C1C1E, #DCE3E8)", "acc-fonce": "light-dark(#B3241B, #FF5B49)", "sur-acc": "var(--papier, #F8F3E6)", "vert": "var(--ok, #2F6B3B)", "rouge": "light-dark(#B3241B, #FF5B49)"};
   var POLICES = {"texte": "var(--sans, 'Helvetica Neue', Arial, system-ui, sans-serif)", "titre": "var(--titre, 'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue', Arial, sans-serif)"};
   var BOUTON = {"avant": "header.top #theme-btn", "classe": "pq-crise", "libelle": "Par cœur"};

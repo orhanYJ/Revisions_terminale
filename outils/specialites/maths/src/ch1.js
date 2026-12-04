@@ -38,13 +38,13 @@ var CH1 = {
 alors $P(n)$ est vraie pour tout entier $n\geq n_0$.[/]
 <div data-anim="propagation"></div>
 <div data-w="dominos"></div>
-<p><b>Pourquoi ça marche ?</b> $P(n_0)$ est vraie ; l'hérédité appliquée à $k=n_0$ donne $P(n_0+1)$ ; appliquée à $k=n_0+1$, elle donne $P(n_0+2)$… On atteint ainsi n'importe quel entier en un nombre fini d'étapes. C'est une propriété fondamentale de l'ensemble $\N$ : on l'admet (en mathématiques, c'est un axiome).</p>
+<p><b>Pourquoi ça marche ?</b> $P(n_0)$ est vraie ; l'hérédité appliquée à $k=n_0$ donne $P(n_0+1)$ ; appliquée à $k=n_0+1$, elle donne $P(n_0+2)$… On atteint ainsi n'importe quel entier en un nombre fini d'étapes. C'est une propriété de l'ensemble $\N$ : on l'admet (en mathématiques, c'est un axiome).</p>
 [ex|Les deux étapes sont indispensables]
-<ul><li><b>Hérédité sans initialisation</b>. $P(n)$ : « $2^n$ est divisible par $3$ ». Si $2^k=3m$, alors $2^{k+1}=2\times3m=3\times(2m)$ : l'hérédité est vraie ! Mais $P(0)$ est fausse ($2^0=1$), et en fait $P(n)$ n'est jamais vraie.</li>
+<ul><li><b>Hérédité sans initialisation</b>. $P(n)$ : « $2^n$ est divisible par $3$ ». Si $2^k=3m$, alors $2^{k+1}=2\times3m=3\times(2m)$ : l'hérédité est vraie. Mais $P(0)$ est fausse ($2^0=1$), et en fait $P(n)$ n'est jamais vraie.</li>
 <li><b>Initialisation sans hérédité</b>. $n^2+n+41$ est un nombre premier pour $n=0,1,\dots,39$. Mais pour $n=40$ : $40^2+40+41=1681=41^2$, qui n'est pas premier. Quarante vérifications ne font pas une preuve.</li></ul>[/]
 [hist|Une idée ancienne]Le programme le rappelle : le raisonnement par récurrence a été formalisé par Pascal, puis surtout par Peano et ses collaborateurs à la fin du XIX<sup>e</sup> siècle ; on en trouve des anticipations chez al-Karaji, As-Samaw'al, Fibonacci et Maurolico.[/]` },
     { id: "rediger", titre: "Rédiger une récurrence : le modèle", html: R`
-<p>Au bac, la rédaction compte : le correcteur cherche les quatre étapes. Voici un modèle à reproduire.</p>
+<p>Au bac, la rédaction compte : le correcteur cherche les quatre étapes.</p>
 [ex|Une formule explicite]Soit $(u_n)$ définie par $u_0=1$ et $u_{n+1}=2u_n+3$. Montrons que pour tout $n\in\N$, $u_n=2^{n+2}-3$.
 <p><b>Propriété.</b> Pour tout $n\in\N$, on note $P(n)$ : « $u_n=2^{n+2}-3$ ».</p>
 <p><b>Initialisation.</b> Pour $n=0$ : $u_0=1$ et $2^{0+2}-3=4-3=1$. Donc $P(0)$ est vraie.</p>
@@ -69,7 +69,7 @@ $$1+3+\dots+(2k-1)+(2k+1)=k^2+2k+1=(k+1)^2.$$</p>
 <p>Avec le symbole somme, on écrit $\sum_{k=1}^{n}(2k-1)=n^2$. Le programme permet d'utiliser ce symbole pour abréger, mais sa manipulation pour démontrer des égalités n'est pas un objectif : en cas de doute, écris la somme avec des pointillés.</p>
 [prop|Somme des carrés]Pour tout $n\geq1$ : $1^2+2^2+\dots+n^2=\frac{n(n+1)(2n+1)}{6}$. (Démonstration dans l'onglet Démonstrations.)[/]` },
     { id: "inegalites", titre: "Récurrence et inégalités : encadrer, montrer la monotonie", html: R`
-<p>C'est l'usage le plus fréquent au bac : la suite est définie par $u_{n+1}=f(u_n)$ et on demande de montrer, par exemple, $0\leq u_n\leq u_{n+1}\leq2$. L'outil clé est la <b>croissance de $f$</b> : une fonction croissante conserve l'ordre.</p>
+<p>C'est l'usage le plus fréquent au bac : la suite est définie par $u_{n+1}=f(u_n)$ et on demande de montrer, par exemple, $0\leq u_n\leq u_{n+1}\leq2$. L'outil est la <b>croissance de $f$</b> : une fonction croissante conserve l'ordre.</p>
 [prop|Fonction croissante et inégalités]Si $f$ est croissante sur un intervalle $I$ et si $a\leq b$ sont dans $I$, alors $f(a)\leq f(b)$. On « applique $f$ » à une inégalité sans changer son sens.[/]
 [ex|Une suite bornée et croissante]Soit $u_0=1$ et $u_{n+1}=\sqrt{u_n+2}$. Montrons que pour tout $n\in\N$ : $0\leq u_n\leq u_{n+1}\leq2$.
 <p>On note $f(x)=\sqrt{x+2}$, définie et croissante sur $[-2;+\infty[$ (composée de $x\mapsto x+2$ et de la racine, toutes deux croissantes).</p>
@@ -80,7 +80,7 @@ Comme $0\leq\sqrt2$, on obtient $0\leq u_{k+1}\leq u_{k+2}\leq2$ : c'est $P(k+1)
 <p><b>Conclusion.</b> Pour tout $n$, $0\leq u_n\leq u_{n+1}\leq2$ : la suite est croissante et majorée par $2$ (on verra au chapitre 2 qu'elle converge, ici vers $2$).</p>[/]
 <div data-w="toile"></div>
 [thm|Inégalité de Bernoulli]Pour tout réel $a\geq0$ et tout entier $n\in\N$ : $$(1+a)^n\geq1+na.$$[/]
-<p>Elle est démontrée par récurrence dans l'onglet <b>Démonstrations</b> (démonstration exigible). Elle dit que $(1+a)^n$ grandit au moins comme une suite arithmétique : par exemple $1{,}05^{20}\geq1+20\times0{,}05=2$ (en réalité $1{,}05^{20}\approx2{,}65$). C'est la clé de la limite de $q^n$ quand $q>1$ (chapitre 2).</p>
+<p>Elle est démontrée par récurrence dans l'onglet <b>Démonstrations</b> (démonstration exigible). Elle dit que $(1+a)^n$ grandit au moins comme une suite arithmétique : par exemple $1{,}05^{20}\geq1+20\times0{,}05=2$ (en réalité $1{,}05^{20}\approx2{,}65$). Elle sert à établir la limite de $q^n$ quand $q>1$ (chapitre 2).</p>
 [meth|Encadrer sans croissance de $f$]Si $f$ n'est pas monotone, on travaille directement sur l'expression : par exemple pour $u_{k+1}=0{,}5u_k+1$ et l'hypothèse $u_k\leq2$, on multiplie par $0{,}5>0$ puis on ajoute $1$ : $u_{k+1}\leq0{,}5\times2+1=2$.[/]` },
     { id: "limites", titre: "Ce que la récurrence ne fait pas", html: R`
 <ul><li>Elle ne <b>trouve</b> pas la formule : il faut la deviner (calcul des premiers termes, tableur, Python) ou qu'elle soit donnée par l'énoncé. Elle sert à la <b>prouver</b>.</li>
@@ -92,7 +92,7 @@ Comme $0\leq\sqrt2$, on obtient $0\leq u_{k+1}\leq u_{k+2}\leq2$ : c'est $P(k+1)
   pieges: [
     { t: "Supposer ce qu'on veut démontrer", h: R`Écrire dans l'hérédité « supposons que $P(n)$ est vraie pour tout $n$ ». On suppose $P(k)$ pour <b>un</b> entier $k$ fixé.` },
     { t: "L'hérédité qui n'utilise pas l'hypothèse", h: R`Si ton calcul de $P(k+1)$ n'utilise jamais $P(k)$, ce n'est pas une récurrence (soit une preuve directe était possible, soit il y a une erreur).` },
-    { t: "Oublier l'initialisation", h: R`Sans elle, on peut « démontrer » des choses fausses (voir « $2^n$ divisible par $3$ »). Elle rapporte des points même si elle est facile : écris-la.` },
+    { t: "Oublier l'initialisation", h: R`Sans elle, on peut « démontrer » des choses fausses (voir « $2^n$ divisible par $3$ »). Elle rapporte des points même quand elle est immédiate : écris-la.` },
     { t: "Le mauvais rang de départ", h: R`$2^n\geq n^2$ est faux pour $n=3$ ($8<9$) et vrai pour $n\geq4$ : on initialise à $n_0=4$, pas à $0$.` },
     { t: "Inégalité multipliée par un négatif", h: R`Dans l'hérédité, multiplier par un nombre négatif <b>renverse</b> l'inégalité ; appliquer une fonction <b>décroissante</b> aussi.` },
     { t: "Confondre $u_{k+1}$ et $u_k+1$", h: R`$u_{k+1}$ est le terme de rang $k+1$ ; $u_k+1$ est le terme de rang $k$ augmenté de $1$.` }
@@ -139,7 +139,7 @@ print(L)
 print([2**(k + 2) - 3 for k in range(7)])`,
       sortie: `[1, 5, 13, 29, 61, 125, 253]
 [1, 5, 13, 29, 61, 125, 253]`,
-      apres: R`<p>Les deux listes coïncident : on conjecture $u_n=2^{n+2}-3$, puis on le <b>démontre</b> par récurrence (partie 2 du cours).</p>` },
+      apres: R`<p>Les deux listes coïncident : on conjecture $u_n=2^{n+2}-3$, puis on le <b>démontre</b> par récurrence (partie 2).</p>` },
     { t: "Le piège d'Euler : vrai 40 fois, puis faux", avant: R`<p>On cherche le premier entier $n$ pour lequel $n^2+n+41$ n'est pas premier.</p>`,
       code: `def est_premier(p):
     if p < 2:
@@ -207,12 +207,12 @@ def seuil():
 <li>Soit $f(x)=0{,}8x+3$, croissante sur $\R$ (coefficient $0{,}8>0$). <b>Initialisation</b> : $a_0=5$, $a_1=7$, et $5\leq5\leq7\leq15$. <b>Hérédité</b> : si $5\leq a_k\leq a_{k+1}\leq15$, alors $f(5)\leq f(a_k)\leq f(a_{k+1})\leq f(15)$, soit $7\leq a_{k+1}\leq a_{k+2}\leq15$, d'où $5\leq a_{k+1}\leq a_{k+2}\leq15$. <b>Conclusion</b> par récurrence.</li>
 <li>$v_{n+1}=a_{n+1}-15=0{,}8a_n-12=0{,}8(a_n-15)=0{,}8v_n$ : géométrique de raison $0{,}8$, de premier terme $v_0=-10$. Donc $v_n=-10\times0{,}8^n$ et $a_n=15-10\times0{,}8^n$.</li>
 <li>Condition de boucle : <code>a &lt;= 14</code> ; mise à jour : <code>a = 0.8 * a + 3</code>. La fonction renvoie $11$ : $a_{10}\approx13{,}93$ et $a_{11}\approx14{,}14$ (car $0{,}8^{10}\approx0{,}107$ et $0{,}8^{11}\approx0{,}086$). La chaîne dépasse $14$ milliers au bout de $11$ mois.</li></ol>
-<p class="stylo">Méthode bac : la question 2 se rédige comme le modèle du cours ; la question 3 est la technique de Première « suite auxiliaire ».</p>` }
+<p class="stylo">Méthode bac : la question 2 se rédige comme le modèle de la partie 2 ; la question 3 est la technique de Première « suite auxiliaire ».</p>` }
   ],
   annales: [
     { ref: "Bac 2026, Métropole, 17 juin 2026 (sujet 2), exercice 2, partie A", url: "https://www.apmep.fr/IMG/pdf/BAC_generale_specialite_J2_2026-06-17_Metropole_FK-v4.pdf", h: R`Pollution d'un bassin : $V_{n+1}=0{,}995V_n+6$, $V_0=0$. Programme Python à compléter, puis « montrer par récurrence que $V_n\leq V_{n+1}\leq1200$ », puis convergence et limite.` },
     { ref: "Bac 2026, Métropole, 16 juin 2026 (sujet 1), exercice 3, partie B", url: "https://www.apmep.fr/IMG/pdf/BAC_General_Specialite_Sujet_J1_metropole_FK-v2.pdf", h: R`Refroidissement d'une pièce : $u_{n+1}=0{,}965u_n+0{,}35+0{,}07\,\e^{-0{,}1n}$. Montrer par récurrence que $u_n>10$, puis la convergence.` },
-    { ref: "Bac 2025, Métropole, 17 juin 2025 (sujet 1), exercice 4, partie A", url: "https://www.apmep.fr/IMG/pdf/Metro_J1_17_06_2025_DV.pdf", h: R`Posidonie : $u_{n+1}=-0{,}02u_n^2+1{,}3u_n$, $u_0=1$. Démontrer que $1\leq u_n\leq u_{n+1}\leq20$ (avec $h$ croissante), puis convergence, limite $15$ et algorithme de seuil. Cette suite est dans la toile d'araignée du cours.` }
+    { ref: "Bac 2025, Métropole, 17 juin 2025 (sujet 1), exercice 4, partie A", url: "https://www.apmep.fr/IMG/pdf/Metro_J1_17_06_2025_DV.pdf", h: R`Posidonie : $u_{n+1}=-0{,}02u_n^2+1{,}3u_n$, $u_0=1$. Démontrer que $1\leq u_n\leq u_{n+1}\leq20$ (avec $h$ croissante), puis convergence, limite $15$ et algorithme de seuil. Cette suite peut se tracer dans la toile d'araignée de la partie 4.` }
   ],
   retenir: R`
 [thm|Principe de récurrence]Si $P(n_0)$ est vraie et si, pour tout $k\geq n_0$, $P(k)\Rightarrow P(k+1)$, alors $P(n)$ est vraie pour tout $n\geq n_0$.[/]
@@ -232,7 +232,7 @@ def seuil():
     { q: R`Pour passer de $1+3+\dots+(2k-1)$ à la somme au rang $k+1$, on ajoute :`, c: [R`$2k-1$`, R`$2k+1$`, R`$2k+3$`, R`$k+1$`], r: 1, e: R`Le terme de rang $k+1$ est $2(k+1)-1=2k+1$.`, ref: "sommes" },
     { q: R`$f$ est croissante sur $[0;2]$ et $0\leq u_k\leq2$. On peut en déduire :`, c: [R`$0\leq f(u_k)\leq2$`, R`$f(0)\leq f(u_k)\leq f(2)$`, R`$f(2)\leq f(u_k)\leq f(0)$`, R`$u_k\leq f(u_k)$`], r: 1, e: R`Une fonction croissante conserve l'ordre. Il faut ensuite comparer $f(0)$ et $f(2)$ aux bornes voulues.`, ref: "inegalites" },
     { q: R`L'inégalité de Bernoulli affirme que pour $a\geq0$ et $n\in\N$ :`, c: [R`$(1+a)^n\leq1+na$`, R`$(1+a)^n\geq1+na$`, R`$(1+a)^n\geq1+a^n$`, R`$(1+a)^n=1+na$`], r: 1, e: R`Exemple : $1{,}05^{20}\approx2{,}65\geq2$. Démonstration exigible, par récurrence.`, ref: "inegalites" },
-    { q: R`Dans la démonstration de Bernoulli, l'étape clé de l'hérédité est :`, c: [R`multiplier $(1+a)^k\geq1+ka$ par $1+a$, qui est positif`, R`ajouter $a$ aux deux membres`, R`utiliser la dérivée de $x\mapsto(1+x)^n$`, R`élever au carré`], r: 0, e: R`$(1+a)^{k+1}\geq(1+ka)(1+a)=1+(k+1)a+ka^2\geq1+(k+1)a$. Multiplier par un positif conserve le sens.`, ref: "inegalites" },
+    { q: R`Dans la démonstration de Bernoulli, l'étape décisive de l'hérédité est :`, c: [R`multiplier $(1+a)^k\geq1+ka$ par $1+a$, qui est positif`, R`ajouter $a$ aux deux membres`, R`utiliser la dérivée de $x\mapsto(1+x)^n$`, R`élever au carré`], r: 0, e: R`$(1+a)^{k+1}\geq(1+ka)(1+a)=1+(k+1)a+ka^2\geq1+(k+1)a$. Multiplier par un positif conserve le sens.`, ref: "inegalites" },
     { q: R`$2^n\geq n^2$ est vraie pour $n\geq4$. Pour la démontrer par récurrence, on initialise à :`, c: ["$n=0$", "$n=3$", "$n=4$", "$n=5$"], r: 2, e: R`Elle est fausse pour $n=3$ ($8<9$) : on initialise au premier rang de la propriété annoncée, $n_0=4$.`, ref: "pieges" },
     { q: R`Soit $f(x)=1+\frac1x$, décroissante sur $]0;+\infty[$, et $u_{n+1}=f(u_n)$. En général, la suite $(u_n)$ :`, c: ["est croissante", "est décroissante", "n'est pas monotone : ses termes oscillent", "est constante"], r: 2, e: R`Une fonction décroissante inverse l'ordre à chaque étape : les termes sont alternativement au-dessus et en dessous de la limite (nombre d'or).`, ref: "inegalites" },
     { q: R`Une récurrence permet :`, c: ["de trouver une formule", "de prouver une formule conjecturée", "de prouver une propriété pour tout réel $x$", "de prouver qu'une propriété est fausse"], r: 1, e: R`On conjecture (calculs, Python), puis on prouve par récurrence. Pour réfuter, un contre-exemple suffit.`, ref: "limites" }

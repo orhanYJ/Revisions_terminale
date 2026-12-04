@@ -28,7 +28,7 @@
   /* ---------- CONFIG (propre à chaque site, écrit par outils/par-coeur/build.py) ---------- */
   var SITE = "ses";
   var NOM = "SES";
-  var DONNEES = "par-coeur-data.js?v=7971d589";
+  var DONNEES = "par-coeur-data.js?v=34acfbdd";
   var COULEURS = {"fond": "var(--carte, #FFFDF8)", "fond2": "var(--papier, #F6F3EC)", "encre": "var(--pq-encre, #14232B)", "encre2": "var(--pq-encre2, #56636B)", "trait": "var(--ligne, #DDD5C7)", "acc": "var(--canard, #0B5563)", "acc-fonce": "var(--canard-f, #073E49)", "sur-acc": "var(--carte, #FFFDF8)", "vert": "var(--pq-vert, #2E7D4F)", "rouge": "var(--corail-t, #B9381F)"};
   var POLICES = {"texte": "var(--texte, system-ui, sans-serif)", "titre": "var(--titre, 'Arial Narrow', sans-serif)"};
   var BOUTON = {"avant": "header.haut #b-q", "classe": "ib pq-ses", "libelle": "Par cœur", "flottant": "right:16px;bottom:90px"};

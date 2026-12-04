@@ -1,0 +1,31 @@
+rules_version = '2';
+// Règles de Cloud Firestore du projet revisions-terminale-4d225.
+// À coller dans la console Firebase : Firestore Database → Règles → Publier.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Progression synchronisée : chaque compte ne lit et n'écrit que ses propres données.
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.uid == uid;
+    }
+
+    // Commentaires (commentaire.html) : tout le monde peut en envoyer un, personne ne peut les lire
+    // ni les modifier depuis les sites. Lecture dans la console Firebase seulement.
+    match /commentaires/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['type', 'site', 'endroit', 'message', 'contact', 'depuis', 'date'])
+        && request.resource.data.keys().hasAll(['type', 'message', 'date'])
+        && request.resource.data.type in ['erreur', 'suggestion', 'autre']
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 2000
+        && request.resource.data.get('site', '') is string && request.resource.data.get('site', '').size() <= 40
+        && request.resource.data.get('endroit', '') is string && request.resource.data.get('endroit', '').size() <= 200
+        && request.resource.data.get('contact', '') is string && request.resource.data.get('contact', '').size() <= 120
+        && request.resource.data.get('depuis', '') is string && request.resource.data.get('depuis', '').size() <= 200
+        && request.resource.data.date == request.time;
+      allow read, update, delete: if false;
+    }
+  }
+}
