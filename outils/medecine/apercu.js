@@ -1,5 +1,6 @@
 /* Aperçu des leçons d'un chapitre : une capture pleine page par leçon, thèmes clair et sombre, 390 px.
-   Usage : python3 outils/medecine/build.py && node outils/medecine/apercu.js <id> [dossier]
+   Usage : python3 outils/medecine/build.py && POULS_MDP='…' node outils/medecine/apercu.js <id> [dossier]
+   (Pouls est verrouillé : le mot de passe est lu dans POULS_MDP, jamais écrit dans un fichier)
    (sert medecine/ lui-même sur un port libre ; Playwright préinstallé). */
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -20,7 +21,9 @@ const srv = http.createServer((q, r) => {
     p.on('pageerror', e => errs.push(e.message));
     await p.goto(`http://localhost:${port}/`);
     await p.evaluate(t => localStorage.setItem('pouls', JSON.stringify({ app: 'pouls', cartes: {}, theme: t })), theme);
-    await p.reload(); await p.waitForTimeout(300);
+    await p.reload();
+    await p.waitForSelector('#verrou'); await p.fill('#vr-mdp', process.env.POULS_MDP || '');
+    await p.click('#verrou button[type=submit]'); await p.waitForFunction(() => window.CHAP, null, { timeout: 20000 });
     const n = await p.evaluate(id => CHAP[id].lecons.length, id);
     for (let i = 0; i < n; i++) {
       await p.evaluate(([id, i]) => ouvrirLecture(CHAP[id].lecons[i]), [id, i]);

@@ -27,22 +27,25 @@ CHAPITRES.forEach(function (c) {
   });
 });
 /* Texte brut des leçons (recherche) et lexique : fichiers à part, chargés au premier besoin et précachés.
-   FICHIERS = {recherche: "lecons/recherche.json?v=…", lexique: "lecons/lexique.json?v=…"}, posé par build.py. */
+   FICHIERS = {recherche: "lecons/recherche.bin?v=…", lexique: "lecons/lexique.bin?v=…"}, posé par build.py. */
+/* Fichiers chiffrés (AES-GCM, 12 octets d'IV puis le chiffré) avec la clé de la construction, POULS_CLE, posée par le verrou. */
+function lireChiffre(url) {
+  return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+    .then(function (b) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: new Uint8Array(b, 0, 12) }, window.POULS_CLE, new Uint8Array(b, 12)); })
+    .then(function (p) { return JSON.parse(new TextDecoder().decode(p)); });
+}
 var charges = {};
 function charger(nom) {
-  if (!charges[nom]) charges[nom] = fetch(FICHIERS[nom]).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  if (!charges[nom]) charges[nom] = lireChiffre(FICHIERS[nom])
     .catch(function (e) { delete charges[nom]; throw e; });
   return charges[nom];
 }
 function texteDe(l) { return l.t || ""; }
-/* Le HTML des leçons est chargé chapitre par chapitre (lecons/<id>.json), précaché par le service worker. */
+/* Le HTML des leçons est chargé chapitre par chapitre (lecons/<id>.bin, chiffré), précaché par le service worker. */
 var chargements = {};
 function chargerChapitre(c) {
   if (c.lecons.every(function (l) { return typeof l.html === "string"; })) return Promise.resolve();
-  if (!chargements[c.id]) chargements[c.id] = fetch("lecons/" + c.id + ".json?v=" + c.v).then(function (r) {
-    if (!r.ok) throw new Error(r.status);
-    return r.json();
-  }).then(function (t) { c.lecons.forEach(function (l, i) { l.html = t[i]; }); })
+  if (!chargements[c.id]) chargements[c.id] = lireChiffre("lecons/" + c.id + ".bin?v=" + c.v).then(function (t) { c.lecons.forEach(function (l, i) { l.html = t[i]; }); })
     .catch(function (e) { delete chargements[c.id]; throw e; });
   return chargements[c.id];
 }
@@ -742,8 +745,14 @@ function rendreProfil() {
     '<li><b>Le contenu</b> : le début de la première année de santé, commun à toutes les facultés (biologie cellulaire, biochimie, anatomie et physiologie, chimie générale et organique). Il ne remplace pas les cours de faculté.</li></ol></details>' +
     '<details class="carte aide" style="margin-top:14px"><summary><h2>Changer de téléphone</h2></summary><p>Exporter la progression, puis importer le fichier sur l\'autre téléphone.</p>' +
     '<div class="actions"><button class="btn sec" id="exporter">Exporter ma progression</button><button class="btn sec" id="charger">Importer un fichier</button></div>' +
-    '<p class="petit muted" id="msg-imp" style="margin:10px 0 0" aria-live="polite"></p></details>';
+    '<p class="petit muted" id="msg-imp" style="margin:10px 0 0" aria-live="polite"></p></details>' +
+    '<details class="carte aide" style="margin-top:14px"><summary><h2>Accès</h2></summary><p>Pouls est ouvert sur cet appareil sans redemander le mot de passe. La progression reste enregistrée.</p>' +
+    '<div class="actions"><button class="btn sec" id="verrouiller">Verrouiller sur cet appareil</button></div></details>';
   document.getElementById("v-profil").innerHTML = h;
+  document.getElementById("verrouiller").onclick = function () {
+    if (!confirm("Verrouiller Pouls ? Le mot de passe sera redemandé à la prochaine ouverture.")) return;
+    (window.poulsOublier ? window.poulsOublier() : Promise.resolve()).then(function () { location.reload(); });
+  };
   document.getElementById("exporter").onclick = function () { Stockage.exporter(etat); annonce("Progression exportée."); };
   document.getElementById("charger").onclick = function () { document.getElementById("f-import").click(); };
   document.getElementById("son").onchange = function () { etat.son = this.checked; enregistrer(); if (this.checked) son("ok"); };
