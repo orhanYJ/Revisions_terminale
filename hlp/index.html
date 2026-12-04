@@ -3807,7 +3807,7 @@ HLP.VIDEOS = {
   }
 
   PAGES.s2 = function () {
-    var h = '<header class="page-entete"><p class="surtitre">Semestre 2 · Période contemporaine</p><h1>L’Humanité en question</h1></header><div class='lecture entre'>";
+    var h = '<header class="page-entete"><p class="surtitre">Semestre 2 · Période contemporaine</p><h1>L’Humanité en question</h1></header>' + "<div class='lecture entre'>";
     D.S2.forEach(function (p) {
       var x = ecrite2(p.num);
       if (x) h += '<a class="entree-c" href="#' + x.id + '" style="margin:14px 0"><span class="chiffre">' + D.CHIFFRES[x.num] + '</span><h3>' + x.titre + "</h3><p>" + (x.accroche || p.accroche) + '</p><span class="etat tag">Rédigé · ouvrir le cours</span></a>';
