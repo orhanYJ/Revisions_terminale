@@ -564,11 +564,11 @@ def extraire(html):
     for u in unites:
         cid = u["id"]
         liens.append({"ancre": (LIEN_CH % cid) + " .cinq", "unite": cid, "place": "apres",
-                      "texte": "Apprendre ce chapitre par cœur", "sous": "Définitions, théorèmes, formules et méthodes, en cartes qui reviennent"})
+                      "texte": "Apprendre ce chapitre par cœur"})
         liens.append({"ancre": '[data-cartes="%s"]' % cid, "unite": cid, "place": "avant",
-                      "texte": "Apprendre ces cartes par cœur", "sous": "Avec les énoncés du cours, et des révisions espacées"})
+                      "texte": "Apprendre ces cartes par cœur"})
         liens.append({"ancre": (LIEN_CH % cid) + " .fiche", "unite": cid, "place": "avant",
-                      "texte": "Apprendre ce chapitre par cœur", "sous": "Les énoncés à savoir, en cartes qui reviennent"})
+                      "texte": "Apprendre ce chapitre par cœur"})
     liens.append({"ancre": '#main:has(.onglets a.on[href="#entrainement/cartes"]) .filtres', "place": "avant",
-                  "texte": "Tout le programme par cœur", "sous": "Les quinze chapitres, en révisions espacées"})
+                  "texte": "Tout le programme par cœur"})
     return {"nom": NOM, "css": CSS, "liens": liens, "unites": unites}

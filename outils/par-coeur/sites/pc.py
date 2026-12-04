@@ -292,8 +292,7 @@ def extraire(html):
         groupes, un = [("Définitions", definitions(page, cid))], []
         cours = page.find(id=("s-cours" if cid == "ch1" else "c" + cid[2:] + "-cours"))
         if cours and groupes[0][1]:
-            liens.append({"ancre": "#" + cours["id"] + " > h2", "unite": cid, "texte": "Apprendre les définitions par cœur",
-                          "sous": "Les définitions du chapitre, puis ses formules, en cartes qui reviennent"})
+            liens.append({"ancre": "#" + cours["id"] + " > h2", "unite": cid, "texte": "Apprendre les définitions par cœur"})
         for gr in bloc.select("h3.fx-gr"):
             grille = gr.find_next_sibling("div", class_="fx-grille")
             fx = []

@@ -1249,7 +1249,7 @@
           if (el.__pqLien && el.__pqLien.isConnected) return;
           var b = document.createElement("button");
           b.type = "button"; b.className = "pq-lien";
-          b.innerHTML = '<span class="pq-i">' + IC.cartes + '</span><span>' + esc(l.texte) + '<small>' + esc(l.sous || "Cartes à réviser, à intervalles espacés") + '</small></span>';
+          b.innerHTML = '<span class="pq-i">' + IC.cartes + '</span><span>' + esc(l.texte) + '</span>';
           b.onclick = function () { ouvrir(l.unite); };
           if (l.place === "avant") el.parentNode.insertBefore(b, el);
           else if (l.place === "dans") el.appendChild(b);

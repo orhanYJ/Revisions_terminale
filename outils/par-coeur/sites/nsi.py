@@ -381,9 +381,9 @@ def extraire(html):
         unites.append({"id": c["id"], "titre": c["titre"], "court": COURTS.get(c["id"], c["titre"]), "paquets": paquets(groupes)})
         premiere = c["idees"][0]["id"]
         liens.append({"ancre": "#%s-%s" % (c["id"], premiere), "unite": c["id"], "place": "avant",
-                      "texte": "Apprendre ce chapitre par cœur", "sous": "Vocabulaire, coûts, syntaxe et dates, en cartes qui reviennent"})
+                      "texte": "Apprendre ce chapitre par cœur"})
         liens.append({"ancre": '[data-fc="%s"]' % c["id"], "unite": c["id"], "place": "avant",
-                      "texte": "Apprendre ces cartes par cœur", "sous": "Les mêmes cartes, en séances espacées jusqu’à ce que tu les saches"})
+                      "texte": "Apprendre ces cartes par cœur"})
     # nom de fichier du chapitre (comme dans l'explorateur du site) au-dessus de son titre dans le parcours
     fichiers = {c["id"]: c.get("fichier") for c in d["CH"]}
     css = "\n".join('#u-%s .u-t b::before{content:"%s"}' % (i, f) for i, f in fichiers.items() if f)

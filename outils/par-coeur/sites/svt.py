@@ -935,9 +935,9 @@ def extraire(html):
     for u in ids:
         # dans « Réviser cette unité », après le bouton du QCM (sélecteur simple d'abord)
         liens.append({"ancre": "section.revbloc button[onclick=\"go('qcm-%s')\"]" % u, "unite": u,
-                      "texte": "Apprendre ce chapitre par cœur", "sous": "Les cartes de cette page, à revoir jusqu'à les savoir", "place": "apres"})
+                      "texte": "Apprendre ce chapitre par cœur", "place": "apres"})
     for u in ids:
         # en haut de la page, sous la carte mentale (:has, pris en charge par les navigateurs actuels)
         liens.append({"ancre": 'details.cmini:has(.cm[data-page="%s"])' % u, "unite": u,
-                      "texte": "Apprendre ce chapitre par cœur", "sous": "Définitions, exemples et mécanismes de cette page, en cartes qui reviennent", "place": "apres"})
+                      "texte": "Apprendre ce chapitre par cœur", "place": "apres"})
     return {"nom": NOM, "liens": liens, "unites": unites}

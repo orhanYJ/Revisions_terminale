@@ -464,8 +464,7 @@ def extraire(html):
                 u = chapitre(code, C, COURT.get(code, nom))
                 unites.append(u)
                 liens.append({"ancre": ".chap-root:has(#ess-" + code + ") h1.hero-title", "unite": u["id"], "place": "dans",
-                              "texte": "Apprendre ce chapitre par cœur",
-                              "sous": "Dates, définitions, chiffres, exemples : des cartes qui reviennent"})
+                              "texte": "Apprendre ce chapitre par cœur"})
             # l'oral du thème, après ses chapitres
             th = next((t for t in syl if t.get("fait") and t["subject"] == subj and t["theme"][0].split(":")[0] == re.split(r" —|:", theme["name"])[0]), None)
             D = th and ORAL.get(th["id"])
@@ -473,8 +472,7 @@ def extraire(html):
                 u = oral(th, D)
                 unites.append(u)
                 liens.append({"ancre": ".oral-page:has([id^=\"oral-" + th["id"] + "-\"]) .chap-hero > .hero-cartouche", "unite": u["id"],
-                              "place": "apres", "texte": "Apprendre l'oral par cœur",
-                              "sous": "Jugements, plans, définitions, questions du jury"})
+                              "place": "apres", "texte": "Apprendre l'oral par cœur"})
     vues, doublons = set(), []
     for u in unites:   # un terme défini deux fois (deux groupes de vocabulaire) : on garde la première carte
         for p in u["paquets"]:
@@ -488,5 +486,5 @@ def extraire(html):
         u["paquets"] = [p for p in u["paquets"] if p["cartes"]]
     dates_triables([k for u in unites for p in u["paquets"] for k in p["cartes"] if "_iv" in k])
     # accès général : barre latérale (ordinateur, tiroir du téléphone), sous le bouton « Practice »
-    liens.append({"ancre": ".sidebar .train-btn", "place": "apres", "texte": "Par cœur", "sous": "Dates, définitions, exemples, oral"})
+    liens.append({"ancre": ".sidebar .train-btn", "place": "apres", "texte": "Par cœur"})
     return {"nom": NOM, "liens": liens, "unites": unites}

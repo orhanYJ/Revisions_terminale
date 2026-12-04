@@ -1,6 +1,6 @@
-var CACHE = 'maths-v27';
+var CACHE = 'maths-v28';
 var PREFIXE = 'maths-';   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
-var ASSETS = [/* compte */ '../commun/compte/compte.js?v=749b491d', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assistant.js?v=10', 'carnet-math.woff2', /* par-coeur */ './par-coeur.js?v=5f95e3da', './par-coeur-data.js?v=0a654005'];
+var ASSETS = [/* compte */ '../commun/compte/compte.js?v=749b491d', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assistant.js?v=10', 'carnet-math.woff2', /* par-coeur */ './par-coeur.js?v=a2f4732e', './par-coeur-data.js?v=0a654005'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
