@@ -148,7 +148,7 @@ ANIMS["e4-contagion"] = {
 
 CH.e4 = {
   horsEcrit: "elle éclaire la conjoncture, le chômage conjoncturel (É3) et la politique monétaire (É5), et peut servir au Grand oral",
-  chapo: "Un jeudi d’octobre 1929, un lundi de septembre 2008 : en quelques jours, la finance s’effondre et entraîne l’économie entière.",
+  chapo: "Octobre 1929, septembre 2008 : deux krachs boursiers suivis d’une crise bancaire, puis d’une récession.",
   essentiel: [
     "Les crises de <b>1929</b> et de <b>2008</b> partagent les mêmes étapes : effondrement boursier, faillites bancaires en chaîne, chute du PIB et hausse du chômage.",
     "Une <b>bulle spéculative</b> se forme quand le prix d’un actif s’écarte durablement de sa valeur fondamentale, sous l’effet de <b>comportements mimétiques</b> et de <b>prophéties autoréalisatrices</b> ; elle finit par éclater (krach).",
@@ -188,7 +188,7 @@ CH.e4 = {
       '<p>Deux mécanismes alimentent la bulle :</p>' +
       '<ul><li><b>Le comportement mimétique</b> : faute d’information sûre, chacun imite les autres ; si tout le monde achète, c’est sans doute qu’il faut acheter. Keynes comparait la Bourse à un concours de beauté où il faut deviner, non le plus beau visage, mais celui que les autres vont choisir.</li><li><b>La prophétie autoréalisatrice</b> : une croyance provoque elle-même sa réalisation. Si tout le monde pense que le prix va monter et achète, le prix monte. La notion vient du sociologue Robert K. Merton (1948).</li></ul>' +
       '<div data-chain="e4-bulle"></div>' +
-      '<p>Le crédit joue souvent un rôle clé : on achète en empruntant, en espérant revendre plus cher. Quand les prix baissent, les emprunteurs doivent vendre pour rembourser, ce qui accélère le krach.</p>' +
+      '<p>Le crédit est souvent en cause : on achète en empruntant, en espérant revendre plus cher. Quand les prix baissent, les emprunteurs doivent vendre pour rembourser, ce qui accélère le krach.</p>' +
       '<div class="ex"><p>La bulle internet : l’indice Nasdaq, riche en valeurs technologiques, atteint son sommet le 10 mars 2000, porté par des entreprises sans bénéfices dont on attendait des profits futurs considérables ; il perd environ 78 % jusqu’en octobre 2002.</p></div>' +
       '<div class="ex src"><p>La « tulipomanie » : dans les Provinces-Unies (actuels Pays-Bas), des bulbes de tulipes rares s’échangent à des prix extravagants, avant un effondrement en février 1637. Exemple classique, dont l’ampleur réelle est discutée par les historiens.</p></div>' },
 

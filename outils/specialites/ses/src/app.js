@@ -606,7 +606,7 @@
       h += '<section class="essentiel"><span class="kick">L\'essentiel en 5 lignes</span><ol>' + ch.essentiel.map(function (l) { return "<li><span>" + l + "</span></li>"; }).join("") + "</ol></section>";
       if (ch.chiffres) h += '<div class="chiffres">' + ch.chiffres.map(function (c) { return '<div class="chiffre"><b>' + c.n + "</b><span>" + c.l + "</span><small>" + c.s + "</small></div>"; }).join("") + "</div>";
       h += '<h2 class="sec"><span class="n">BO</span>Ce que le programme attend</h2><ol class="objs">' + ch.objectifs.map(function (o) {
-        return "<li>" + o.clair + '<span class="bo">Texte officiel : « ' + esc(o.bo) + " »</span>" + (o.voir ? ' <a href="#' + q.id + ":" + o.voir + '">→ voir le cours</a>' : "") + "</li>";
+        return "<li>" + o.clair + '<span class="bo">Texte officiel : « ' + esc(o.bo) + " »</span>" + (o.voir ? ' <a href="#' + q.id + ":" + o.voir + '">Revoir le paragraphe</a>' : "") + "</li>";
       }).join("") + "</ol>";
       h += '<h4>Notions à savoir définir</h4><div class="notions">' + ch.notions.map(function (n) { return "<span>" + esc(n) + "</span>"; }).join("") + "</div>";
       ch.sections.forEach(function (s, i) {
@@ -715,7 +715,7 @@
     else if (r.page === "auteurs") v = vueAuteurs();
     else if (r.page === "entrainement") v = vueEntrainement(r.sous);
     else { v = vueAccueil(); r.page = "accueil"; }
-    app.innerHTML = '<div class="vue">' + v.html + '<footer class="pied">Faits &amp; Courbes · site de révision indépendant, contenu original rédigé d\'après le programme officiel. Les chiffres sont datés et sourcés ; vérifie toujours avec ton cours. Les sujets marqués « inventé pour le site » ne sont pas des annales.</footer></div>';
+    app.innerHTML = '<div class="vue">' + v.html + '<footer class="pied">Faits &amp; Courbes · site de révision indépendant, contenu original rédigé d\'après le programme officiel. Les chiffres sont datés et sourcés. Les sujets marqués « inventé pour le site » ne sont pas des annales.</footer></div>';
     monter(app);
     if (v.apres) v.apres(app);
     if (mouvement()) {

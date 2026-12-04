@@ -65,7 +65,7 @@ CHAINES["s5-nms"] = { t: "Des conflits du travail aux nouveaux enjeux de mobilis
 ] };
 
 CH.s5 = {
-  chapo: "Voter, adhérer à un parti, militer dans un syndicat, donner du temps à une association, boycotter une marque, signer une pétition en ligne : l’engagement politique prend bien des formes. Pourquoi s’engager quand on pourrait laisser les autres agir à sa place ? Qui s’engage, et comment les causes, les acteurs et les modes d’action ont-ils changé ?",
+  chapo: "Voter, militer, s’engager dans une association, boycotter, signer une pétition : l’engagement politique prend plusieurs formes. Pourquoi s’engager quand d’autres peuvent agir à sa place, et qui s’engage ?",
   essentiel: [
     "L’<b>engagement politique</b> désigne toutes les formes de participation à la vie publique : <b>vote</b>, <b>militantisme</b> (partis, syndicats), <b>engagement associatif</b>, <b>consommation engagée</b> (boycott, achat responsable). Le vote devient <b>intermittent</b> : en 2022, 47,2 % des inscrits ont voté à certains tours seulement, 37,0 % à tous (Insee).",
     "Le <b>paradoxe de l’action collective</b> (Olson, 1965) : un individu rationnel a intérêt à laisser les autres se mobiliser pour un bien collectif dont il profitera de toute façon (passager clandestin).",
