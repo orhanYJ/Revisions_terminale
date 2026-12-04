@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commentaire · Révisions Terminale</title>
+<meta name="description" content="Signaler une erreur ou proposer une amélioration des sites de révision.">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--fond:#F7F4EE;--carte:#FFFFFF;--encre:#1E2230;--encre2:#555B6E;--ligne:#E3DDD2;--acc:#2D5BD3;--acc-t:#FFFFFF;--ok:#1E7F4F;--ko:#B3261E;--champ:#FBFAF7}
+@media (prefers-color-scheme:dark){:root{--fond:#14161F;--carte:#1D202C;--encre:#EEF0F6;--encre2:#A9AEC0;--ligne:#2E3242;--acc:#8EAAFF;--acc-t:#14161F;--ok:#6FD3A0;--ko:#FF8A80;--champ:#171A24}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:720px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 18px}
+form,.merci{background:var(--carte);border:1px solid var(--ligne);border-radius:14px;padding:16px 18px;margin:14px 0}
+fieldset{border:0;margin:0 0 16px;padding:0}
+legend,label{display:block;font-weight:600;margin:0 0 6px}
+.facult{font-weight:400;color:var(--encre2);font-size:.9em}
+.types{display:flex;flex-wrap:wrap;gap:8px}
+.types label{margin:0;font-weight:500}
+.types input{position:absolute;opacity:0;pointer-events:none}
+.types span{display:inline-block;padding:7px 14px;border:1px solid var(--ligne);border-radius:999px;cursor:pointer;background:var(--champ)}
+.types input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--acc-t)}
+.types input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.bloc{margin:0 0 16px}
+select,input[type=text],textarea{width:100%;font:inherit;color:inherit;background:var(--champ);border:1px solid var(--ligne);border-radius:10px;padding:9px 11px}
+textarea{min-height:150px;resize:vertical}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.aide{color:var(--encre2);font-size:.9em;margin:4px 0 0}
+.compte{text-align:right;color:var(--encre2);font-size:.85em}
+.piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button{font:inherit;font-weight:600;background:var(--acc);color:var(--acc-t);border:0;border-radius:10px;padding:10px 20px;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+.etat{margin:10px 0 0;min-height:1.4em}
+.etat.ko{color:var(--ko)}
+.merci h2{font-size:1.1rem;margin:0 0 6px;color:var(--ok)}
+.merci p{margin:6px 0}
+.note{color:var(--encre2);font-size:.9em}
+a{color:var(--acc);font-weight:600}
+.retour{display:inline-block;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Envoyer un commentaire</h1>
+
+<form id="f" novalidate>
+  <fieldset>
+    <legend>C'est…</legend>
+    <div class="types">
+      <label><input type="radio" name="type" value="erreur" checked><span>Une erreur</span></label>
+      <label><input type="radio" name="type" value="suggestion"><span>Une suggestion</span></label>
+      <label><input type="radio" name="type" value="autre"><span>Autre chose</span></label>
+    </div>
+  </fieldset>
+
+  <div class="bloc">
+    <label for="site">Matière</label>
+    <select id="site" name="site">
+      <option value="">Tous les sites</option>
+      <option value="accueil">Page d'accueil</option>
+      <option value="svt">SVT</option>
+      <option value="pc">Physique-chimie</option>
+      <option value="maths">Maths</option>
+      <option value="ses">SES</option>
+      <option value="hggsp">HGGSP</option>
+      <option value="hlp">HLP</option>
+      <option value="nsi">NSI</option>
+      <option value="philo">Philosophie</option>
+      <option value="dnl">DNL histoire-géo</option>
+      <option value="acl-ecrit">ACL écrit</option>
+      <option value="acl-lughnasa">ACL écrit · Dancing at Lughnasa</option>
+      <option value="acl-bricklane">ACL écrit · Brick Lane</option>
+      <option value="acl-oral">ACL oral</option>
+      <option value="acl-oral-1984">ACL oral · 1984</option>
+      <option value="acl-oral-butler">ACL oral · Parable of the Sower</option>
+      <option value="italien">Italien</option>
+      <option value="redpen">The Red Pen</option>
+      <option value="vocab">Wordsmith</option>
+      <option value="par-coeur">Par cœur</option>
+    </select>
+  </div>
+
+  <div class="bloc">
+    <label for="endroit">Où exactement ? <span class="facult">(facultatif)</span></label>
+    <input type="text" id="endroit" name="endroit" maxlength="200" placeholder="Chapitre, page, question…">
+  </div>
+
+  <div class="bloc">
+    <label for="message">Ton message</label>
+    <textarea id="message" name="message" maxlength="2000" required></textarea>
+    <div class="compte"><span id="n">0</span> / 2000</div>
+  </div>
+
+  <div class="bloc">
+    <label for="contact">Pour avoir une réponse <span class="facult">(facultatif)</span></label>
+    <input type="text" id="contact" name="contact" maxlength="120" autocomplete="email" placeholder="Adresse e-mail">
+    <p class="aide">Laisse vide pour rester anonyme.</p>
+  </div>
+
+  <div class="piege" aria-hidden="true"><label for="site_web">Site web</label><input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
+
+  <button type="submit" id="envoyer">Envoyer</button>
+  <p class="etat" id="etat" role="status"></p>
+  <p class="note">Le message est lu seulement par l'auteur des sites. Voir <a href="confidentialite.html#commentaires">Confidentialité</a>.</p>
+</form>
+
+<div class="merci" id="merci" hidden>
+  <h2>Merci, c'est envoyé.</h2>
+  <p id="merci-t">Le message a bien été reçu.</p>
+  <p><button type="button" id="autre">Écrire un autre commentaire</button></p>
+</div>
+
+<a class="retour" href="./">Toutes les matières</a>
+</main>
+<script>
+(function () {
+  var PROJET = "revisions-terminale-4d225";
+  var URL_COMMIT = "https://firestore.googleapis.com/v1/projects/" + PROJET + "/databases/(default)/documents:commit";
+  var f = document.getElementById("f"), msg = document.getElementById("message"), n = document.getElementById("n");
+  var etat = document.getElementById("etat"), btn = document.getElementById("envoyer");
+  var sel = document.getElementById("site");
+
+  // Espace réservé ouvert sur cet appareil : on peut aussi viser Pouls ou CDM.
+  var reserve = false;
+  try { reserve = localStorage.getItem("hub-reserve") === "1"; } catch (e) {}
+  if (reserve) {
+    [["medecine", "Pouls"], ["cdm", "CDM"]].forEach(function (o) {
+      var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op);
+    });
+  }
+
+  // Matière choisie d'après la page d'où l'on vient (?site=… ou adresse précédente).
+  var depuis = "";
+  var q = new URLSearchParams(location.search);
+  var choix = q.get("site");
+  try {
+    if (document.referrer) {
+      var r = new URL(document.referrer);
+      if (r.origin === location.origin) {
+        depuis = (r.pathname + r.hash).slice(0, 200);
+        if (!choix) {
+          var base = location.pathname.replace(/[^/]*$/, "");
+          var reste = r.pathname.indexOf(base) === 0 ? r.pathname.slice(base.length) : "";
+          choix = reste.split("/")[0] || (reste === "" || reste === "index.html" ? "accueil" : "");
+        }
+      }
+    }
+  } catch (e) {}
+  if (choix && sel.querySelector('option[value="' + choix.replace(/[^a-z0-9-]/g, "") + '"]')) sel.value = choix;
+
+  msg.addEventListener("input", function () { n.textContent = msg.value.length; });
+
+  function id20() {
+    var a = new Uint8Array(20), c = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789", s = "";
+    crypto.getRandomValues(a);
+    for (var i = 0; i < a.length; i++) s += c[a[i] % c.length];
+    return s;
+  }
+  function chaine(v, max) { return { stringValue: String(v || "").trim().slice(0, max) }; }
+
+  var envoyes = 0;
+  f.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    etat.className = "etat"; etat.textContent = "";
+    var texte = msg.value.trim();
+    if (!texte) { etat.className = "etat ko"; etat.textContent = "Écris d'abord ton message."; msg.focus(); return; }
+    if (document.getElementById("site_web").value) { fini(); return; }
+    if (envoyes >= 5) { etat.className = "etat ko"; etat.textContent = "Tu as déjà envoyé plusieurs messages. Réessaie plus tard."; return; }
+    var type = (f.querySelector('input[name="type"]:checked') || {}).value || "autre";
+    var nom = "projects/" + PROJET + "/databases/(default)/documents/commentaires/" + id20();
+    var corps = { writes: [{
+      update: { name: nom, fields: {
+        type: chaine(type, 20),
+        site: chaine(sel.value, 40),
+        endroit: chaine(document.getElementById("endroit").value, 200),
+        message: chaine(texte, 2000),
+        contact: chaine(document.getElementById("contact").value, 120),
+        depuis: chaine(depuis, 200)
+      } },
+      currentDocument: { exists: false },
+      updateTransforms: [{ fieldPath: "date", setToServerValue: "REQUEST_TIME" }]
+    }] };
+    btn.disabled = true; etat.textContent = "Envoi…";
+    fetch(URL_COMMIT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps), cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); envoyes++; fini(); })
+      .catch(function () {
+        btn.disabled = false;
+        etat.className = "etat ko";
+        etat.textContent = navigator.onLine === false
+          ? "Pas de connexion. Ton message est gardé ici : réessaie quand tu seras en ligne."
+          : "L'envoi n'a pas marché. Réessaie dans un moment.";
+      });
+  });
+
+  function fini() {
+    var avecContact = document.getElementById("contact").value.trim() !== "";
+    document.getElementById("merci-t").textContent = avecContact ? "Le message a bien été reçu. L'auteur pourra te répondre à l'adresse indiquée." : "Le message a bien été reçu.";
+    f.hidden = true; document.getElementById("merci").hidden = false;
+    btn.disabled = false; etat.textContent = "";
+  }
+  document.getElementById("autre").addEventListener("click", function () {
+    msg.value = ""; n.textContent = "0"; document.getElementById("endroit").value = "";
+    document.getElementById("merci").hidden = true; f.hidden = false; msg.focus();
+  });
+})();
+</script>
+</body>
+</html>
