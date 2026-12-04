@@ -349,10 +349,10 @@
   function message(nd, pro) {
     var h = new Date().getHours(), pr = window.Compte && Compte.profil() ? Compte.profil().nom : "";
     var salut = (h >= 5 && h < 18 ? "Bonjour" : "Bonsoir") + (pr ? " " + pr : "") + ".";
-    if (!vues(CARTES).length) return salut + " Moi, c'est " + NOM_MASCOTTE + ". Un paquet : quelques cartes à lire, à reconnaître, puis à retrouver de tête. Elles reviennent ensuite le lendemain, puis de plus en plus espacées.";
+    if (!vues(CARTES).length) return salut + " " + pluriel(CARTES.length, "carte") + " à découvrir.";
     if (nd) return salut + " " + pluriel(nd, "carte à revoir", "cartes à revoir") + " aujourd'hui.";
     if (pro) return salut + " Rien à revoir pour l'instant.";
-    return "Toutes les cartes de ce site sont vues. Elles reviendront quand elles seront dues.";
+    return "Toutes les cartes de ce site sont vues.";
   }
   function accueil() {
     S = null;
@@ -367,7 +367,7 @@
     h += '<div class="actions">';
     if (nd) h += '<button class="btn grand acc" data-a="reviser">' + IC.boucle + '<span>Réviser <small>' + pluriel(Math.min(nd, PAQUET_REV), "carte") + (nd > PAQUET_REV ? ' sur ' + nd : '') + '</small></span></button>';
     if (pro) h += '<button class="btn grand ' + (nd ? '' : 'acc') + '" data-a="apprendre" data-u="' + pro.u.n + '" data-p="' + pro.n + '">' + IC.plus + '<span>Apprendre <small>' + esc(pro.u.court) + ' · ' + esc(pro.titre) + '</small></span></button>';
-    if (nv >= 4) h += '<button class="btn grand" data-a="libre">' + IC.de + '<span>Entraînement libre <small>sans toucher aux boîtes</small></span></button>';
+    if (nv >= 4) h += '<button class="btn grand" data-a="libre">' + IC.de + '<span>Entraînement libre <small>boîtes inchangées</small></span></button>';
     var ndif = cartesDifficiles().length;
     if (ndif >= 3) h += '<button class="btn grand" data-a="difficiles">' + IC.cible + '<span>Mes cartes difficiles <small>' + pluriel(ndif, "carte ratée plusieurs fois", "cartes ratées plusieurs fois") + (ndif > LIBRE_N ? ' · ' + LIBRE_N + ' par séance' : '') + '</small></span></button>';
     h += '</div>';
@@ -380,8 +380,8 @@
       '<div class="p-niv">' + bristol("joie", 64) + '<div><b>Niveau ' + n + ' · ' + esc(titre(n)) + '</b><div class="jauge"><i style="width:' + Math.round((etat.xp - bas) / (haut - bas) * 100) + '%"></i></div><small>' + (etat.xp - bas) + ' / ' + (haut - bas) + ' XP · série de ' + pluriel(serie(), "semaine") + '</small></div></div>' +
       '<label class="ligne"><input type="checkbox" data-a="son"' + (etat.son !== false ? ' checked' : '') + '> Sons et vibrations</label>' +
       (window.Compte ? '<div class="compte-pq"></div>' : '') +
-      '<details><summary>Comment ça marche</summary><p>Un paquet = quelques cartes nouvelles : tu les découvres, tu les reconnais parmi d\'autres, puis tu les retrouves de tête. Ensuite chaque carte revient le lendemain, puis à 3, 7, 14, 30 et 60 jours si tu la sais ; une carte ratée revient le lendemain. Elle est acquise à partir de la boîte 4. Pas de séance obligatoire : les cartes dues t\'attendent.</p>' +
-      '<p>Ta progression est enregistrée sur ce téléphone et partagée entre tous les sites de révision : un seul niveau, une seule série. Pour la retrouver sur un autre appareil, connecte-toi avec Google (carte « Compte ») ; sans compte, enregistre-la dans un fichier, puis ouvre ce fichier sur l\'autre appareil.</p>' +
+      '<details><summary>Comment ça marche</summary><p>Un paquet = quelques cartes nouvelles : tu les découvres, tu les reconnais parmi d\'autres, puis tu les retrouves de tête. Ensuite chaque carte revient le lendemain, puis à 3, 7, 14, 30 et 60 jours si tu la sais ; une carte ratée revient le lendemain. Elle est acquise à partir de la boîte 4. Pas de séance obligatoire.</p>' +
+      '<p>Progression commune à tous les sites de révision : un seul niveau, une seule série. Sur un autre appareil : connexion Google (carte « Compte »), ou fichier enregistré ici puis rouvert là-bas.</p>' +
       '<div class="ligne-btn"><button class="btn petit" data-a="exporter">Enregistrer ma progression</button><label class="btn petit">Reprendre une progression<input type="file" accept=".json,application/json" data-a="importer" hidden></label></div></details>' +
       (stockageOk ? '' : '<p class="alerte">Ce navigateur refuse l\'enregistrement : ta progression sera perdue en fermant la page.</p>') + '</div>';
     ecran.innerHTML = h;
@@ -771,7 +771,7 @@
       '<div class="carte decouvre">' + ctx(k) + '<div class="q">' + k.q + '</div>' + (k.cit ? '<blockquote class="cit">' + esc(k.cit) + '</blockquote>' : '') +
       '<div class="r">' + k.r + '</div>' + (k.pts ? '<ul class="pts">' + k.pts.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul>' : '') +
       (k.x ? '<div class="x">' + k.x + '</div>' : '') + frHTML(k) + '</div>' +
-      '<p class="astuce">Lis la carte, redis-la dans ta tête. Tu vas la retrouver juste après.</p>' + pied(bouton("cont", "J'ai lu"));
+      '<p class="astuce">Lis la carte, redis-la dans ta tête.</p>' + pied(bouton("cont", "J'ai lu"));
     surClic("cont", function () { S.xp += 1; etat.xp += 1; chrono("decouvre"); activite(k.site, true, true); suivant(); });
   }
 
@@ -824,7 +824,7 @@
      la réponse, son détail et le français restent ouverts, avec un bouton « Continuer » */
   function aideDifficile(k) {
     ecran.querySelectorAll(".carte details").forEach(function (d) { d.open = true; });
-    $("retour").innerHTML = retourHTML("ko", "Carte difficile", '<p class="pq-ctx">Prends le temps de relire la réponse' + (k.x || k.fr ? ' et le détail' : '') + ', redis-la dans ta tête : elle reviendra demain.</p>');
+    $("retour").innerHTML = retourHTML("ko", "Carte difficile", '<p class="pq-ctx">Relis la réponse' + (k.x || k.fr ? ' et le détail' : '') + ' : elle reviendra demain.</p>');
     colorer(); animer(ecran.querySelector(".retour .bristol"), "secoue");
     var a = ecran.querySelector(".astuce"); if (a) a.textContent = "Une carte ratée plusieurs fois : la relire maintenant, c'est ce qui la fait tenir.";
     $("btns").innerHTML = bouton("cont", "Continuer");
@@ -963,7 +963,7 @@
     var k = CARTE[it.id];
     ecran.innerHTML = entete(it, "expliquer " + compte("points")) +
       '<div class="carte flash" id="flash">' + ctx(k) + '<div class="q">' + k.q + '</div><p class="qq">' + esc(k.qq || "Explique, avec les points clés.") + '</p><div id="rep"></div></div>' +
-      '<p class="astuce">Réponds dans ta tête, à voix haute ou au brouillon, puis compare point par point.</p>' + pied(bouton("voir", "Voir les points clés"));
+      '<p class="astuce">Réponds, puis compare point par point.</p>' + pied(bouton("voir", "Voir les points clés"));
     surClic("voir", function () {
       son("tourne");
       $("rep").innerHTML = '<div class="r">' + k.r + '</div><ul class="pts coche">' + k.pts.map(function (x, i) {
@@ -975,7 +975,7 @@
         var n = ecran.querySelectorAll(".pts input:checked").length, bon = n >= Math.ceil(k.pts.length * .7);
         ecran.querySelectorAll(".pts input").forEach(function (c) { c.disabled = true; });
         var g = noter(it, bon, 8);
-        $("retour").innerHTML = retourHTML(bon ? "ok" : "ko", n + " point" + (n > 1 ? "s" : "") + " sur " + k.pts.length, bon ? "" : '<p class="petit">Elle reviendra vite : relis les points oubliés.</p>');
+        $("retour").innerHTML = retourHTML(bon ? "ok" : "ko", n + " point" + (n > 1 ? "s" : "") + " sur " + k.pts.length, bon ? "" : '<p class="petit">Elle reviendra vite.</p>');
         colorer(); reagir(bon);
         $("btns").innerHTML = bouton("cont", "Continuer");
         surClic("cont", suivant);
@@ -1114,7 +1114,7 @@
       suite = '<button class="btn large" id="b-dose">Encore 5 minutes</button>';
     } else if (S.type === "apprendre") {
       titreB = "Paquet appris";
-      sous = "Ces cartes reviendront demain, puis de plus en plus espacées.";
+      sous = "Cartes à revoir demain.";
       var nx = S.u ? premierNonFait(S.u) : prochainPaquet();
       if (nx) { S.suite = nx; suite = '<button class="btn large" id="b-suite">Paquet suivant</button>'; }
     } else if (S.type === "revision") {
@@ -1123,11 +1123,11 @@
       if (reste) suite = '<button class="btn large" id="b-encore">Encore ' + Math.min(PAQUET_REV, reste) + '</button>';
     } else if (S.type === "difficiles") {
       titreB = S.imposee ? "Cartes fragiles revues" : "Cartes difficiles revues";
-      sous = "Tes boîtes n'ont pas bougé ; une carte ratée revient dès demain. Une carte cesse d'être difficile quand tu la réussis au moins aussi souvent que tu la rates.";
+      sous = "Boîtes inchangées ; une carte ratée revient demain.";
       if (!S.imposee && cartesDifficiles(S.u ? cartesU(S.u) : null).length >= 3) suite = '<button class="btn large" id="b-diff">Encore un tour</button>';
     } else {
       titreB = "Entraînement terminé";
-      sous = "Tes boîtes n'ont pas bougé ; les cartes ratées reviendront dès demain.";
+      sous = "Boîtes inchangées ; cartes ratées à revoir demain.";
       if (S.type === "libre") suite = '<button class="btn large" id="b-libre">Encore un tour</button>';
     }
     etat.seances = (etat.seances || 0) + 1;

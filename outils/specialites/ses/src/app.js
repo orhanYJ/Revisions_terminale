@@ -383,8 +383,7 @@
     function etape() {
       if (i >= liste.length) {
         var pc = Math.round(100 * bons / liste.length);
-        el.innerHTML = '<div class="q-carte"><span class="kick c">' + esc(titre) + '</span><div class="score">' + bons + " / " + liste.length + "</div><p>" +
-          (pc >= 80 ? "Très solide. Passe aux sujets type bac." : pc >= 50 ? "Bonne base : reprends les paragraphes ci-dessous." : "Relis le cours, puis refais le quiz : c'est en se testant qu'on retient.") + "</p>" +
+        el.innerHTML = '<div class="q-carte"><span class="kick c">' + esc(titre) + '</span><div class="score">' + bons + " / " + liste.length + "</div>" +
           (rates.length ? "<h4>À revoir</h4><ul>" + rates.map(function (q) { return '<li><a href="' + lienIdee(q) + '">' + esc(q.q) + "</a></li>"; }).join("") + "</ul>" : "") +
           '<div class="btns"><button class="btn p" data-a="re">Refaire (nouvel ordre)</button></div></div>';
         $('[data-a="re"]', el).onclick = function () { monterQuiz(el, questions, titre); };
@@ -569,7 +568,7 @@
     Object.keys(QS).forEach(function (id) { if (CH[id] && CH[id].chiffres && QS[id].statut === "red") CH[id].chiffres.forEach(function (c) { flash.push('<a class="tk" href="#' + id + '"><b>' + c.n + "</b> " + esc(texteDe(c.l)) + "</a>"); }); });
     if (flash.length) h += '<div class="ticker" aria-label="En chiffres"><span class="tk-t">En chiffres</span><div class="tk-fen"><div class="tk-piste">' + flash.join("") + '<span class="tk-dup" aria-hidden="true">' + flash.join("") + "</span></div></div></div>";
     h += '<div class="chiffres">' + ACCUEIL.chiffres.map(function (c) { return '<div class="chiffre"><b>' + c.n + "</b><span>" + c.l + "</span><small>" + c.s + "</small></div>"; }).join("") + "</div>";
-    h += '<div class="acces"><a href="#entrainement">' + ic("cible") + 'Entraînement<small>QCM mélangé, cartes, auteurs</small></a><a href="#epreuve">' + ic("epreuve") + 'L\'épreuve<small>Format 2027 et méthode</small></a><a href="#outils">' + ic("calc") + 'Calculatrice<small>Taux, coefficient, indice</small></a></div>';
+    h += '<div class="acces"><a href="#entrainement">' + ic("cible") + 'Entraînement</a><a href="#epreuve">' + ic("epreuve") + 'L\'épreuve</a><a href="#outils">' + ic("calc") + 'Calculatrice</a></div>';
     h += '<h2 class="sec"><span class="n">Sommaire</span>Les douze dossiers du programme</h2>';
     PROG.forEach(function (c) {
       h += '<section class="champ"><h3>' + esc(c.nom) + "</h3><div class=\"qs\">";
@@ -581,7 +580,7 @@
       });
       h += "</div></section>";
     });
-    h += '<div class="def"><b>Ce qui tombe à l\'écrit en 2027.</b> La note de service du 11 septembre 2026 liste neuf questions évaluables. Trois questions du programme ne sont pas évaluées à l\'écrit : crises financières, action de l\'École et justice sociale. Elles restent au programme, éclairent les autres chapitres et peuvent nourrir ton Grand oral. <a href="#epreuve">Voir l\'épreuve</a>.</div>';
+    h += '<div class="def"><b>Ce qui tombe à l\'écrit en 2027.</b> La note de service du 11 septembre 2026 liste neuf questions évaluables. Trois questions du programme ne sont pas évaluées à l\'écrit : crises financières, action de l\'École et justice sociale. Elles restent au programme et peuvent servir au Grand oral. <a href="#epreuve">Voir l\'épreuve</a>.</div>';
     return { titre: "Accueil", html: h };
   }
 
@@ -601,7 +600,7 @@
   function vueChapitre(q, sous) {
     var ch = CH[q.id], h = enteteChap(q, ch, sous);
     if (sous === "") {
-      if (!q.ecrit) h += '<div class="attn"><p>La note de service du 11 septembre 2026 ne retient pas cette question parmi celles qui peuvent faire l\'objet d\'un sujet écrit (ni de l\'oral de contrôle). Elle reste au programme et ton professeur la traite' + (ch.horsEcrit ? " : " + ch.horsEcrit : " ; elle éclaire d\'autres chapitres et peut servir au Grand oral") + '. Les exercices de ce chapitre entraînent la méthode du bac.</p></div>';
+      if (!q.ecrit) h += '<div class="attn"><p>La note de service du 11 septembre 2026 ne retient pas cette question parmi celles qui peuvent faire l\'objet d\'un sujet écrit (ni de l\'oral de contrôle). Elle reste au programme' + (ch.horsEcrit ? " : " + ch.horsEcrit : " et peut servir au Grand oral") + '.</p></div>';
       var vi = VIDEOS[q.id] && VIDEOS[q.id].dispo ? VIDEOS[q.id] : null;
       if (vi) h += '<a class="video-ban" href="#' + q.id + '/video"><span class="vb-ic" aria-hidden="true">▶</span><span><b>Le chapitre en vidéo</b><small>' + vi.min + ' min</small></span></a>';
       h += '<section class="essentiel"><span class="kick">L\'essentiel en 5 lignes</span><ol>' + ch.essentiel.map(function (l) { return "<li><span>" + l + "</span></li>"; }).join("") + "</ol></section>";
@@ -620,14 +619,12 @@
       h += '<article class="fiche"><span class="kick">Fiche · ' + esc(q.champ) + '</span><h2>' + esc(q.titre) + "</h2>" + ch.retenir +
         "<h3>Mécanismes à savoir dérouler</h3>" + ch.chainesFiche.map(function (id) { return '<div class="fchaine"><b>' + esc(CHAINES[id].t) + " :</b> " + esc(texteChaine(CHAINES[id])) + "</div>"; }).join("") + "</article>";
     } else if (sous === "video" && VIDEOS[q.id] && VIDEOS[q.id].dispo) {
-      h += '<div class="video-c"><iframe src="serie/' + VIDEOS[q.id].code + '.html?embed=1" title="' + esc(q.code + " — " + q.titre) + ' : le chapitre en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + VIDEOS[q.id].code + '"></iframe></div>' +
-        '<p class="src-l">Les fiches, le quiz et les cartes du chapitre sont dans les autres onglets.</p>';
+      h += '<div class="video-c"><iframe src="serie/' + VIDEOS[q.id].code + '.html?embed=1" title="' + esc(q.code + " — " + q.titre) + ' : le chapitre en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + VIDEOS[q.id].code + '"></iframe></div>';
     } else if (sous === "quiz") {
       h += '<div id="zq"></div>';
     } else if (sous === "cartes") {
       h += '<div id="zc"></div>';
     } else if (sous === "bac") {
-      h += '<p>Chaque sujet indique son origine : sujet officiel (référence exacte) ou sujet inventé pour le site. Essaie d\'abord, puis ouvre le corrigé.</p>';
       ch.bac.forEach(function (b, i) {
         h += '<article class="exo" id="' + q.id + "-bac-" + i + '"><div class="et"><span class="pastille ok">' + esc(b.type) + '</span><span class="pastille' + (b.officiel ? " bt" : "") + '">' + esc(b.origine) + "</span></div><h3>" + esc(b.t) + '</h3><div class="enon">' + b.enonce + "</div>" +
           (b.methode ? '<details class="pli"><summary>La méthode</summary><div>' + b.methode + "</div></details>" : "") +
@@ -643,8 +640,8 @@
   function vueBientot(q) {
     var h = '<header class="tete"><span class="kick">' + esc(q.champ) + " · " + esc(q.code) + '</span><h1>' + esc(q.titre) + '</h1><div class="meta"><span class="pastille bt">Bientôt</span>' +
       (q.ecrit ? '<span class="pastille ok">Évaluable à l\'écrit</span>' : '<span class="pastille non">Non évalué à l\'écrit (session 2027)</span>') + "</div></header>";
-    h += "<p class=\"lede\">Ce chapitre sera rédigé au fil de l'année. En attendant, voici exactement ce que le programme officiel attend : c'est la liste de contrôle de tes révisions.</p>";
-    if (!q.ecrit) h += '<div class="attn"><p>Cette question n\'est pas dans la liste des questions évaluables de la note de service du 11 septembre 2026 (annexe I) : elle ne peut pas faire l\'objet d\'un sujet écrit ni de l\'oral de contrôle. Elle reste au programme : ton professeur la traite, et elle peut servir au Grand oral.</p></div>';
+    h += "<p class=\"lede\">Ce chapitre sera rédigé au fil de l'année.</p>";
+    if (!q.ecrit) h += '<div class="attn"><p>Cette question n\'est pas dans la liste des questions évaluables de la note de service du 11 septembre 2026 (annexe I) : elle ne peut pas faire l\'objet d\'un sujet écrit ni de l\'oral de contrôle. Elle reste au programme et peut servir au Grand oral.</p></div>';
     h += '<h2 class="sec"><span class="n">BO</span>Objectifs d\'apprentissage</h2><ol class="objs">' + q.objectifs.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ol>";
     h += '<h2 class="sec"><span class="n">N</span>Notions à savoir définir et illustrer</h2><div class="notions">' + q.notions.map(function (n) { return "<span>" + esc(n) + "</span>"; }).join("") + "</div>";
     if (q.liens) h += '<h2 class="sec"><span class="n">↗</span>Ce que tu sais déjà</h2><p>' + q.liens + "</p>";

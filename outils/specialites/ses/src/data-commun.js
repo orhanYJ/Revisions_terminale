@@ -173,7 +173,7 @@ var AUTEURS = [
 
 var RESSOURCES = [
   { t: "Les textes officiels", l: [
-    { n: "Programme de SES de terminale (arrêté du 19 juillet 2019)", u: "https://eduscol.education.fr/document/23155/download", b: "PDF officiel", d: "Les douze questions et leurs objectifs d’apprentissage, plus la liste des savoir-faire quantitatifs exigibles. C’est la liste de contrôle de tes révisions." },
+    { n: "Programme de SES de terminale (arrêté du 19 juillet 2019)", u: "https://eduscol.education.fr/document/23155/download", b: "PDF officiel", d: "Les douze questions et leurs objectifs d’apprentissage, plus la liste des savoir-faire quantitatifs exigibles." },
     { n: "Note de service du 11 septembre 2026 : l’épreuve de SES à partir de la session 2027", u: "https://www.education.gouv.fr/bo/2026/Special4/MENE2622656N", b: "BO spécial n° 4", d: "Format de l’épreuve (dissertation ou épreuve composée), barème 3,5 / 5,5 / 9 + 2 points de langue, liste des neuf questions évaluables." },
     { n: "Bulletin officiel spécial n° 4 du 17 septembre 2026 (PDF complet)", u: "https://www.education.gouv.fr/sites/default/files/document/20260917boenjsspe4pdf-520753.pdf", b: "PDF", d: "Contient aussi la note sur le Grand oral à partir de 2027 (20 minutes, coefficient 8)." },
     { n: "Eduscol : programmes et ressources en SES (voie générale et technologique)", u: "https://eduscol.education.gouv.fr/5838/programmes-et-ressources-en-sciences-economiques-et-sociales-voie-gt", d: "La page du ministère qui rassemble programmes, ressources d’accompagnement et liens vers les partenaires." }
@@ -209,8 +209,8 @@ var RESSOURCES = [
     { n: "CEPII", u: "https://www.cepii.fr/", d: "Centre français de recherche en économie internationale : analyses et bases de données sur le commerce mondial." }
   ] },
   { t: "Manuels", l: [
-    { n: "Lelivrescolaire.fr · SES Première (2019)", u: "https://www.lelivrescolaire.fr/manuels/sciences-economiques-et-sociales-1re-2019", b: "consultable en ligne", d: "Manuel complet consultable en ligne, utile pour les rappels de Première (marché, monnaie, socialisation). Nous n’avons pas trouvé de manuel de Terminale chez cet éditeur." },
-    { n: "Bordas · Passard & Perl, SES Terminale (édition 2025)", u: "https://www.editions-bordas.fr/ouvrage/passard-perl-ses-tle-manuel-de-leleve-ed-2025-9782047407134.html", b: "payant", d: "Manuel de Terminale conforme au programme. Les autres grands éditeurs (Nathan, Hatier, Magnard, Belin) publient aussi un manuel de Terminale : demande lequel ton lycée utilise." }
+    { n: "Lelivrescolaire.fr · SES Première (2019)", u: "https://www.lelivrescolaire.fr/manuels/sciences-economiques-et-sociales-1re-2019", b: "consultable en ligne", d: "Manuel complet consultable en ligne, utile pour les rappels de Première (marché, monnaie, socialisation)." },
+    { n: "Bordas · Passard & Perl, SES Terminale (édition 2025)", u: "https://www.editions-bordas.fr/ouvrage/passard-perl-ses-tle-manuel-de-leleve-ed-2025-9782047407134.html", b: "payant", d: "Manuel de Terminale conforme au programme. Les autres grands éditeurs (Nathan, Hatier, Magnard, Belin) publient aussi un manuel de Terminale." }
   ] },
   { t: "Annales", l: [
     { n: "L’Étudiant : sujets et corrigés du bac SES 2026", u: "https://www.letudiant.fr/bac/corriges-du-bac/article/sujets-et-corriges-bac-ses-2026.html", d: "Les deux jours de la session 2026, avec des corrigés proposés par des professeurs." },
