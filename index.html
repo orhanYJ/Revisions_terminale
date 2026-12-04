@@ -266,8 +266,14 @@ html.leger #fond{transition-duration:.8s}
 .puces a img{width:30px;height:30px;border-radius:8px}
 .puces a small{color:#8D929B;font-size:12.5px}
 .puces a:hover,.puces a:focus-visible{border-color:var(--p,#C2410C);outline:none;transform:translateY(-1px)}
-.astuce{margin-top:30px;padding:15px 17px;border:1px dashed #2E333C;border-radius:14px;color:#A9ADB5;font-size:14px}
-.astuce b{color:#ECEAE4}
+.installer{margin-top:18px;padding:16px 18px;background:#181B21;border:1px solid #2A2E36;border-radius:16px;color:#C9CCD2;font-size:14.5px;line-height:1.5}
+.installer h3{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#ECEAE4;margin-bottom:6px}
+.installer ul{margin:8px 0 0;padding-left:18px}
+.installer li{margin-top:4px}
+.installer b{color:#ECEAE4}
+.installer li.ici{color:#ECEAE4}
+#installer-btn{margin-top:12px;font:inherit;font-weight:700;color:#111;background:#F3EFE6;border:0;border-radius:12px;padding:9px 15px;cursor:pointer}
+#installer-btn:focus-visible{outline:2px solid #F3EFE6;outline-offset:2px}
 footer{margin-top:22px;color:#6F747D;font-size:13px}
 footer a{color:inherit}
 
@@ -330,6 +336,15 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
 
 <section class="direct" id="direct">
   <h2>Accès direct</h2>
+  <div class="installer" id="installer">
+    <h3>Applis à installer sur le téléphone</h3>
+    <p>Chaque matière s'installe à part, avec son icône sur l'écran d'accueil. Elle s'ouvre en plein écran et fonctionne sans connexion.</p>
+    <ul>
+      <li data-os="android"><b>Android</b> (Chrome) : ouvre la matière, menu <b>⋮</b>, puis « Installer l'application ».</li>
+      <li data-os="ios"><b>iPhone</b> (Safari) : ouvre la matière, bouton <b>Partager</b>, puis « Sur l'écran d'accueil ».</li>
+    </ul>
+    <button type="button" id="installer-btn" hidden>Installer cette page d'accueil</button>
+  </div>
   <div class="groupe"><h3>Toutes les matières</h3><div class="puces">
     <a href="par-coeur/" style="--p:#FF6FA3"><img src="par-coeur/icon-192.png" alt="">Par cœur <small>Cartes de révision</small></a>
   </div></div>
@@ -362,7 +377,6 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
   <div class="groupe"><h3>Après le bac</h3><div class="puces">
     <a href="medecine/" style="--p:#4FD1C5"><img src="medecine/icon-192.png" alt="">Pouls <small>Première année de santé</small></a>
   </div></div>
-  <p class="astuce"><b>Sur le téléphone :</b> menu du navigateur, « Ajouter à l'écran d'accueil ».</p>
   <footer>Révisions Terminale · gratuit, sans publicité · <a href="apropos.html">À propos</a> · <a href="confidentialite.html">Confidentialité</a></footer>
 </section>
 
@@ -998,6 +1012,17 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
   ciel.lancer();
   window.addEventListener('resize',rendre);
   window.addEventListener('hashchange',function(){var h=location.hash.slice(1);APPS.forEach(function(a,k){if(a.id===h&&k!==idx)aller(k);});});
+})();
+</script>
+<script>
+/* Encart « Applis à installer » : met en avant le geste du téléphone, bouton direct quand Chrome le permet */
+(function(){
+  var ua=navigator.userAgent, os=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"ios":(/Android/.test(ua)?"android":"");
+  if(os){var li=document.querySelector('#installer li[data-os="'+os+'"]');if(li){li.classList.add("ici");li.parentNode.insertBefore(li,li.parentNode.firstChild);}}
+  var ev=null,b=document.getElementById("installer-btn");
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;b.hidden=false;});
+  b.addEventListener("click",function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(){ev=null;b.hidden=true;});});
+  window.addEventListener("appinstalled",function(){b.hidden=true;});
 })();
 </script>
 </body>
