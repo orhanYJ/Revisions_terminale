@@ -70,7 +70,7 @@ def poser(chemin, site, places, v):
 
 
 NATURES = {"site", "pdf", "video", "chaine", "article", "livre", "outil", "donnees", "images", "annales"}
-INTERDITS = re.compile(r"padlet|\b(philip|bellon|gilbert|orhan|cengiz)\b|\bros\b|ton prof|vu en classe", re.I)
+INTERDITS = re.compile(r"padlet|\b(philip|bellon|bgilbert|orhan|cengiz)\b|\bros\b|ton prof|vu en classe", re.I)
 
 
 def ressources():

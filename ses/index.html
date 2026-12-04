@@ -614,7 +614,7 @@ html.mo .tk-fen{overflow:hidden}
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=10" defer></script>
 <!-- assistant:fin -->
-<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=27ff9be7" data-site="ses" data-dans="#lat .nav" data-ou="debut" defer></script><!-- retour:fin -->
+<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=5fa48df1" data-site="ses" data-dans="#lat .nav" data-ou="debut" defer></script><!-- retour:fin -->
 </head>
 <body>
 <header class="haut"><button class="ib" id="b-menu" aria-label="Ouvrir le sommaire" aria-expanded="false" aria-controls="lat"></button><a class="logo" href="#accueil">Faits <i>&amp;</i> Courbes</a><button class="ib" id="b-q" aria-label="Rechercher"></button><button class="ib" id="b-th" aria-label="Basculer entre thème clair et sombre"></button></header>
@@ -1019,20 +1019,57 @@ var RESSOURCES = [
     { n: "Programme de SES de terminale (arrêté du 19 juillet 2019)", u: "https://eduscol.education.fr/document/23155/download", b: "PDF officiel", d: "Les douze questions et leurs objectifs d’apprentissage, plus la liste des savoir-faire quantitatifs exigibles." },
     { n: "Note de service du 11 septembre 2026 : l’épreuve de SES à partir de la session 2027", u: "https://www.education.gouv.fr/bo/2026/Special4/MENE2622656N", b: "BO spécial n° 4", d: "Format de l’épreuve (dissertation ou épreuve composée), barème 3,5 / 5,5 / 9 + 2 points de langue, liste des neuf questions évaluables." },
     { n: "Bulletin officiel spécial n° 4 du 17 septembre 2026 (PDF complet)", u: "https://www.education.gouv.fr/sites/default/files/document/20260917boenjsspe4pdf-520753.pdf", b: "PDF", d: "Contient aussi la note sur le Grand oral à partir de 2027 (20 minutes, coefficient 8)." },
-    { n: "Eduscol : programmes et ressources en SES (voie générale et technologique)", u: "https://eduscol.education.gouv.fr/5838/programmes-et-ressources-en-sciences-economiques-et-sociales-voie-gt", d: "La page du ministère qui rassemble programmes, ressources d’accompagnement et liens vers les partenaires." }
+    { n: "Eduscol : programmes et ressources en SES (voie générale et technologique)", u: "https://eduscol.education.gouv.fr/5838/programmes-et-ressources-en-sciences-economiques-et-sociales-voie-gt", d: "La page du ministère qui rassemble programmes, ressources d’accompagnement et liens vers les partenaires." },
+    { n: "Calendrier 2027 des épreuves du baccalauréat", u: "https://www.education.gouv.fr/bo/2026/Special2/MENE2622686N", b: "BO spécial n° 2", d: "BO spécial n° 2 du 25 août 2026 : dates de la session 2027, dont les écrits de spécialité du 16 au 18 juin 2027." }
+  ] },
+  { t: "Annales", l: [
+    { n: "Brevet, Bac et CAP : les sujets des examens 2026", u: "https://www.education.gouv.fr/brevet-bac-et-cap-les-sujets-des-examens-2026-504911", b: "sujets officiels", d: "Les sujets officiels de SES de la session 2026 (jours 1 et 2, Métropole, centres étrangers, outre-mer), publiés par le ministère." },
+    { n: "Eduscol : annales des épreuves du baccalauréat des voies générale et technologique", u: "https://eduscol.education.gouv.fr/5199/annales-des-epreuves-du-baccalaureat-des-voies-generale-et-technologique", b: "sujets officiels", d: "Page officielle des sujets des épreuves écrites de spécialité des sessions passées." },
+    { n: "Lumni : spécialité SES, sujets et corrigés du bac 2026", u: "https://www.lumni.fr/article/specialite-ses-sujets-et-corriges-bac-2026", d: "Dissertation et épreuve composée de juin 2026, avec leurs corrigés, sur la plateforme de l’audiovisuel public." },
+    { n: "Lumni : spécialité SES, sujets et corrigés du bac 2025", u: "https://www.lumni.fr/article/specialite-ses-sujets-et-corriges-bac-2025", d: "Les sujets de la session 2025 et leurs corrigés." },
+    { n: "L’Étudiant : sujets et corrigés du bac SES 2026", u: "https://www.letudiant.fr/bac/corriges-du-bac/article/sujets-et-corriges-bac-ses-2026.html", d: "Les deux jours de la session 2026, avec des corrigés proposés par des professeurs." }
   ] },
   { t: "Sites de cours de référence", l: [
     { n: "SES-ENS (ENS de Lyon)", u: "https://ses.ens-lyon.fr/", d: "Site de ressources scientifiques pour les SES, issu d’une convention entre les ENS et le ministère : dossiers d’universitaires, actualité de la recherche." },
     { n: "Melchior", u: "https://www.melchior.fr/", b: "gratuit", d: "Plus de 10 000 ressources pédagogiques gratuites en SES et en économie, en partenariat avec l’Éducation nationale : notions, études de cas, exercices." },
     { n: "Collège de France : Campus de l’innovation pour les lycées", u: "https://www.college-de-france.fr/fr/le-college/campus-de-innovation-pour-les-lycees", d: "Partenariat avec le ministère : ressources et rencontres avec des chercheurs, notamment en SES." },
     { n: "Citéco, la Cité de l’économie", u: "https://www.citeco.fr/", d: "Musée et site de la Banque de France : fiches et animations sur la monnaie, la croissance, le commerce." },
-    { n: "APSES (Association des professeurs de SES)", u: "https://www.apses.org/", d: "Actualité de la discipline, sujets et réactions aux épreuves." }
+    { n: "APSES (Association des professeurs de SES)", u: "https://www.apses.org/", d: "Actualité de la discipline, sujets et réactions aux épreuves." },
+    { n: "Lumni : SES en Terminale", u: "https://www.lumni.fr/lycee/terminale/sciences-economiques-et-sociales", b: "gratuit", d: "Leçons, vidéos et quiz de l’audiovisuel public, classés en sciences économiques, sociologie et science politique, regards croisés." },
+    { n: "Lumni : Révisions Bac SES", u: "https://www.lumni.fr/dossier/revisions-bac-economie", b: "gratuit", d: "Dossier de révision de la spécialité en Terminale : vidéos, quiz et articles sur les notions du programme." },
+    { n: "Lumni : Les clés de l’éco", u: "https://www.lumni.fr/dossier/les-cles-de-l-eco", b: "gratuit", d: "Vidéos courtes sur la croissance, le marché concurrentiel, la création monétaire et le financement de l’économie." },
+    { n: "Insee : définitions", u: "https://www.insee.fr/fr/metadonnees/definitions", d: "Les définitions officielles des concepts de la statistique publique : PIB, chômage au sens du BIT, niveau de vie, PCS…" }
+  ] },
+  { t: "Manuels", l: [
+    { n: "Lelivrescolaire.fr · SES Première (2019)", u: "https://www.lelivrescolaire.fr/manuels/sciences-economiques-et-sociales-1re-2019", b: "consultable en ligne", d: "Manuel complet consultable en ligne, utile pour les rappels de Première (marché, monnaie, socialisation)." }
   ] },
   { t: "Sites des académies", l: [
     { n: "SES · académie d’Aix-Marseille", u: "https://www.pedagogie.ac-aix-marseille.fr/jcms/c_10418932/fr/accueil-ses", d: "Site disciplinaire académique." },
     { n: "SES · académie de Toulouse", u: "https://pedagogie.ac-toulouse.fr/ses/", d: "Rubrique « Enseigner » avec des ressources par niveau, dont la spécialité de terminale, la méthodologie et l’oral." },
     { n: "SES · académie de Nancy-Metz", u: "https://sites.ac-nancy-metz.fr/ses/wordpress/", d: "Sélection de ressources numériques pour les SES." },
     { n: "SES · académie de Besançon", u: "https://ses.ac-besancon.fr/", d: "Ressources pour la classe, présentation des épreuves." }
+  ] },
+  { t: "Vidéos", l: [
+    { n: "Dessine-moi l’éco", u: "https://www.youtube.com/user/dessinemoileco", b: "YouTube", d: "Courtes vidéos dessinées sur les notions d’économie (dette, chômage, monopoles, confiance)." },
+    { n: "Les Bons Profs", u: "https://www.youtube.com/@LesBonsProfs", b: "YouTube", d: "Cours vidéo par des enseignants, dont des chapitres de SES et des conseils de méthode." },
+    { n: "Comment les gains de productivité permettent la croissance ?", u: "https://www.youtube.com/watch?v=5Vf66mDRMps", b: "YouTube", d: "Les Bons Profs. Productivité globale des facteurs, progrès technique et croissance (chapitre É1)." },
+    { n: "Comment assurer la soutenabilité de la croissance ? 1/2", u: "https://www.youtube.com/watch?v=HLdYn2qyTOw", b: "YouTube", d: "Les Bons Profs. Les capitaux naturel, physique, humain et institutionnel, et la question de leur substituabilité (chapitres É1 et R2)." },
+    { n: "Comment expliquer l’internationalisation des échanges ?", u: "https://www.youtube.com/watch?v=YDhsPcr-8mo", b: "YouTube", d: "Les Bons Profs. Les déterminants des échanges internationaux (chapitre É2)." },
+    { n: "Les conséquences du libre échange", u: "https://www.youtube.com/watch?v=hGK9u55B3jE", b: "YouTube", d: "Les Bons Profs. Effets du libre-échange dans les pays d’origine et d’accueil (chapitre É2)." },
+    { n: "Comment lutter contre le chômage ?", u: "https://www.youtube.com/watch?v=GuKEujWlkY4", b: "YouTube", d: "Les Bons Profs. Les politiques de lutte contre le chômage (chapitre É3)." },
+    { n: "Dessine-moi l’éco : le Quantitative Easing", u: "https://www.youtube.com/watch?v=8NSCwGxXplQ", b: "YouTube", d: "Dessine-moi l’éco. Le rachat massif de titres par une banque centrale, expliqué en dessin (chapitre É5)." },
+    { n: "Dessine-moi l’éco : Le rôle de la Banque Centrale Européenne face à la crise de la dette", u: "https://www.youtube.com/watch?v=cejxjT_4GA4", b: "YouTube", d: "Dessine-moi l’éco. La BCE pendant la crise des dettes publiques de la zone euro (chapitre É5)." },
+    { n: "Quels facteurs expliquent la reproduction sociale ?", u: "https://www.youtube.com/watch?v=0yCf6ysgpvM", b: "YouTube", d: "Les Bons Profs. Capital culturel et stratégies des familles, d’après Bourdieu et Boudon (chapitres S2 et S3)." },
+    { n: "Lire une table de mobilité en effectifs", u: "https://www.youtube.com/watch?v=6nwFEd7hF8g", b: "YouTube", d: "Les Bons Profs. Méthode de lecture d’une table de mobilité sociale (chapitre S3)." },
+    { n: "Quels sont les facteurs qui permettent la mobilite sociale ?", u: "https://www.youtube.com/watch?v=QQzQlLnDUVw", b: "YouTube", d: "Les Bons Profs. Les facteurs de la mobilité sociale (chapitre S3)." },
+    { n: "Heu?reka", u: "https://www.youtube.com/@Heu7reka", b: "YouTube", d: "Chaîne de vulgarisation économique : monnaie, banques, marchés financiers, crises." }
+  ] },
+  { t: "Cours et analyses de chercheurs", l: [
+    { n: "Collège de France : Esther Duflo, Pauvreté et politiques publiques", u: "https://www.college-de-france.fr/fr/chaire/esther-duflo-pauvrete-et-politiques-publiques-chaire-statutaire", d: "Page de la chaire de l’économiste, prix Nobel 2019 : cours et séminaires en vidéo sur la pauvreté et l’évaluation des politiques." },
+    { n: "Collège de France : Philippe Aghion, Économie des institutions, de l’innovation et de la croissance", u: "https://www.college-de-france.fr/fr/chaire/philippe-aghion-economie-des-institutions-de-innovation-et-de-la-croissance-chaire-statutaire", d: "Page de la chaire : cours en vidéo sur l’innovation, la destruction créatrice et la croissance." },
+    { n: "La Vie des idées", u: "https://laviedesidees.fr/", b: "gratuit", d: "Revue en ligne du Collège de France : essais et recensions de chercheurs en économie, sociologie et science politique." },
+    { n: "OFCE (Observatoire français des conjonctures économiques)", u: "https://ife.eco/ofce/", d: "Organisme de prévision et d’évaluation des politiques publiques : notes sur la conjoncture, le chômage, la politique budgétaire." },
+    { n: "Haut-commissariat à la stratégie et au plan", u: "https://www.strategie-plan.gouv.fr/", d: "Rapports et notes publics sur l’emploi, l’éducation, les inégalités, l’environnement et la croissance." }
   ] },
   { t: "Les données utilisées sur ce site", l: [
     { n: "Insee : évolution du PIB et de ses composantes, 1950-2025", u: "https://www.insee.fr/fr/statistiques/2830613", b: "données", d: "Taux de croissance annuels et niveaux du PIB en volume (base 2020), mai 2026." },
@@ -1049,19 +1086,17 @@ var RESSOURCES = [
     { n: "Banque centrale européenne : taux directeurs", u: "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.fr.html", b: "données", d: "Historique des taux de la facilité de dépôt, des opérations principales de refinancement et de la facilité de prêt marginal." },
     { n: "Insee : comptes des administrations publiques en 2025", u: "https://www.insee.fr/fr/statistiques/8956575", b: "données", d: "Déficit public de 5,1 % du PIB et dette de 115,6 % du PIB en 2025 (première estimation, mars 2026)." },
     { n: "Service-public.fr : montant du SMIC", u: "https://www.service-public.fr/particuliers/vosdroits/F2300", d: "Montants horaire, mensuel et annuel du salaire minimum en vigueur." },
-    { n: "CEPII", u: "https://www.cepii.fr/", d: "Centre français de recherche en économie internationale : analyses et bases de données sur le commerce mondial." }
+    { n: "CEPII", u: "https://www.cepii.fr/", d: "Centre français de recherche en économie internationale : analyses et bases de données sur le commerce mondial." },
+    { n: "Y. Xing et N. Detert, How the iPhone Widens the United States Trade Deficit with the People’s Republic of China", u: "https://www.adb.org/publications/how-iphone-widens-united-states-trade-deficit-peoples-republic-china", b: "étude", d: "ADBI Working Paper n° 257, décembre 2010 : la valeur ajoutée chinoise dans l’iPhone (en anglais)." }
   ] },
-  { t: "Manuels", l: [
-    { n: "Lelivrescolaire.fr · SES Première (2019)", u: "https://www.lelivrescolaire.fr/manuels/sciences-economiques-et-sociales-1re-2019", b: "consultable en ligne", d: "Manuel complet consultable en ligne, utile pour les rappels de Première (marché, monnaie, socialisation)." },
-    { n: "Bordas · Passard & Perl, SES Terminale (édition 2025)", u: "https://www.editions-bordas.fr/ouvrage/passard-perl-ses-tle-manuel-de-leleve-ed-2025-9782047407134.html", b: "payant", d: "Manuel de Terminale conforme au programme. Les autres grands éditeurs (Nathan, Hatier, Magnard, Belin) publient aussi un manuel de Terminale." }
-  ] },
-  { t: "Annales", l: [
-    { n: "L’Étudiant : sujets et corrigés du bac SES 2026", u: "https://www.letudiant.fr/bac/corriges-du-bac/article/sujets-et-corriges-bac-ses-2026.html", d: "Les deux jours de la session 2026, avec des corrigés proposés par des professeurs." },
-    { n: "digiSchool : annales du bac SES", u: "https://www.digischool.fr/lycee/annales/terminale-generale/ses", d: "Sujets officiels des sessions précédentes et corrigés." }
-  ] },
-  { t: "Vidéos", l: [
-    { n: "Dessine-moi l’éco", u: "https://www.youtube.com/user/dessinemoileco", b: "YouTube", d: "Courtes vidéos dessinées sur les notions d’économie (dette, chômage, monopoles, confiance)." },
-    { n: "Les Bons Profs", u: "https://www.youtube.com/@LesBonsProfs", b: "YouTube", d: "Cours vidéo par des enseignants, dont des chapitres de SES et des conseils de méthode." }
+  { t: "Autres données et statistiques", l: [
+    { n: "Eurostat : base de données", u: "https://ec.europa.eu/eurostat/fr/web/main/data/database", b: "données", d: "Statistiques officielles de l’Union européenne : PIB, chômage, inégalités, commerce, émissions, comparables d’un pays à l’autre." },
+    { n: "Banque mondiale : PIB par habitant ($ US constants de 2015)", u: "https://donnees.banquemondiale.org/indicateur/NY.GDP.PCAP.KD", b: "données", d: "Série par pays depuis 1960, pour comparer les niveaux de vie et la croissance dans le monde." },
+    { n: "World Inequality Database", u: "https://wid.world/fr/accueil/", b: "données", d: "Base en accès libre d’un consortium de chercheurs : répartition des revenus et des patrimoines dans le monde." },
+    { n: "Our World in Data : CO₂ and Greenhouse Gas Emissions", u: "https://ourworldindata.org/co2-and-greenhouse-gas-emissions", b: "données", d: "Émissions de gaz à effet de serre par pays et par habitant, graphiques et données téléchargeables (en anglais)." },
+    { n: "Observatoire des inégalités", u: "https://www.inegalites.fr/", d: "Organisme indépendant : état des lieux chiffré des inégalités de revenus, d’éducation, d’emploi et des discriminations." },
+    { n: "SDES : statistique publique de l’énergie, des transports, du logement et de l’environnement", u: "https://www.statistiques.developpement-durable.gouv.fr/", b: "données", d: "Service statistique du ministère chargé de l’environnement : émissions, énergie, état de l’environnement en France." },
+    { n: "notre-environnement", u: "https://www.notre-environnement.gouv.fr/", d: "Portail public d’information sur l’environnement : climat, biodiversité, pollutions, indicateurs du développement durable." }
   ] }
 ];
 

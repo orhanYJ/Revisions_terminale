@@ -617,7 +617,7 @@ h1.titre{position:relative}
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=10" defer></script>
 <!-- assistant:fin -->
-<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=27ff9be7" data-site="hggsp" data-dans="#nav &gt; h2" data-ou="avant" defer></script><!-- retour:fin -->
+<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=5fa48df1" data-site="hggsp" data-dans="#nav &gt; h2" data-ou="avant" defer></script><!-- retour:fin -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -786,38 +786,92 @@ var EPREUVE = {
   idees: ["Le droit international peut-il protéger la haute mer ? (traité BBNJ)", "L'espace va-t-il devenir un champ de bataille ?", "SpaceX : une entreprise peut-elle devenir une puissance ?", "La guerre est-elle encore la continuation de la politique par d'autres moyens ?", "L'ONU peut-elle encore faire la paix ?", "Pourquoi la paix israélo-palestinienne a-t-elle échoué depuis Oslo ?"]
 };
 
-/* ===== Ressources vérifiées (novembre 2026) ===== */
+/* ===== Ressources vérifiées (décembre 2026) ===== */
 var RESSOURCES = [
-  { t: "Textes officiels", l: [
-    ["Programme de terminale HGGSP (annexe de l'arrêté du 19 juillet 2019)", "https://eduscol.education.fr/document/23650/download", "PDF Eduscol : la structure exacte des six thèmes et les jalons."],
-    ["Note de service de l'épreuve, session 2027 et suivantes", "https://www.education.gouv.fr/bo/2026/Special4/MENE2622655N", "BO spécial n° 4 du 17 septembre 2026 : format, échelles de notation, rotation des thèmes."],
+  { t: "Programme et épreuve", l: [
+    ["Programme de terminale HGGSP (annexe de l'arrêté du 19 juillet 2019)", "https://eduscol.education.fr/document/23650/download", "PDF Eduscol : la structure exacte des six thèmes, axes, objets de travail conclusifs et jalons."],
+    ["Bulletin officiel spécial n° 4 du 17 septembre 2026", "https://www.education.gouv.fr/sites/default/files/document/20260917boenjsspe4pdf-520753.pdf", "PDF : note de service de l'épreuve d'HGGSP dès la session 2027 (format, notation, rotation des thèmes) et celle du Grand oral."],
     ["Calendrier des épreuves écrites, session 2027", "https://www.education.gouv.fr/sites/default/files/document/annexe-iii-session-2027-calendrier-des-epreuves-ecrites-du-baccalaureat-general-519826.pdf", "Annexe III du BO spécial n° 2 du 25 août 2026."]
   ] },
-  { t: "Ressources d'accompagnement (Eduscol, enseignement de défense)", l: [
-    ["Bibliographie et ressources du thème 1", "https://eduscol.education.fr/document/44395/download", "Lectures conseillées, dossiers sur l'espace et les océans."],
-    ["Bibliographie et ressources du thème 2", "https://eduscol.education.fr/document/44389/download", "Clausewitz, terrorisme, Westphalie, ONU : les ouvrages de référence."],
-    ["CNES : dossiers Géoimage par programme scolaire", "https://cnes.fr/projets/geoimage/dossiers-programmes-scolaires", "Images satellites commentées, dont un dossier « océans et espace »."]
+  { t: "Ressources d'accompagnement (Eduscol)", l: [
+    ["Histoire et mémoires : ressource d'accompagnement du thème 3", "https://eduscol.education.fr/document/38909/download", "PDF Eduscol de 47 pages : sens du thème, notions, points de connaissance et pistes pour chaque axe et l'objet conclusif."],
+    ["Bibliographie et ressources du thème 1", "https://eduscol.education.fr/document/44395/download", "PDF de 13 pages (enseignement de défense) : espace, océans, ambitions russes, rivalités en Afrique, OTAN."],
+    ["Bibliographie et ressources du thème 2", "https://eduscol.education.fr/document/44389/download", "PDF de 14 pages : Clausewitz, guerre de Sept Ans, campagnes napoléoniennes, guerres irrégulières, Westphalie, ONU."],
+    ["Bibliographie et ressources du thème 3", "https://eduscol.education.fr/document/44383/download", "PDF de 3 pages : mémoires de la Première Guerre mondiale à la guerre d'Algérie, mémoire de la Shoah, lieux de mémoire."],
+    ["Bibliographie et ressources du thème 4", "https://eduscol.education.fr/document/44377/download", "PDF de 3 pages : les Invalides, un drapeau rendu au Sénégal, des militaires au service du patrimoine."],
+    ["Bibliographie et ressources du thème 5", "https://eduscol.education.fr/document/44371/download", "PDF de 3 pages : exploiter et protéger les milieux, le changement climatique sous l'angle historique et géopolitique."],
+    ["Bibliographie et ressources du thème 6", "https://eduscol.education.fr/document/44365/download", "PDF de 6 pages : renseignement soviétique et américain, Chine et technologie, stratégies cyber, cyberdéfense des armées."]
   ] },
-  { t: "Sites d'enseignants et d'académies", l: [
+  { t: "Sujets et annales", l: [
+    ["Sujet de métropole 2026, jour 1", "https://www.education.gouv.fr/sites/default/files/document/baccalaureat-general-2026-histoire-geographie-geopolitique-et-sciences-politiques-517592.pdf", "Sujet officiel (PDF) : dissertations sur les acteurs des mémoires et les formes de la guerre, étude critique sur les États-Unis et l'environnement."],
+    ["Sujet de métropole 2026, jour 2", "https://www.education.gouv.fr/sites/default/files/document/baccalaureat-general-2026-histoire-geographie-geopolitique-et-sciences-politiques-517778.pdf", "Sujet officiel (PDF) du 17 juin 2026 : dissertations sur l'État et l'environnement, la résolution des conflits ; étude critique sur l'espace et les océans."],
+    ["Sujets du bac HGGSP Terminale 2025", "https://ent2d.ac-bordeaux.fr/disciplines/histoire-geographie/2025/06/18/sujets-du-bac-hggsp-terminale-2025/", "Site d'histoire-géographie de l'académie de Bordeaux : les deux sujets de métropole de juin 2025 en PDF."],
+    ["Sujets et corrigés du bac HGGSP 2026 (L'Étudiant)", "https://www.letudiant.fr/bac/corriges-du-bac/article/sujets-et-corriges-bac-hggsp-2026.html", "Les sujets de juin 2026 et des corrigés de professeurs."]
+  ] },
+  { t: "Sites d'enseignants et d'associations", l: [
     ["Abracadabra HG : thème 1", "https://www.abracadabrahg.com/th1-de-nouveaux-espaces-de-conquete", "Cours et documents d'un professeur, par jalon."],
-    ["Géographie-histoire.info : HGGSP Terminale", "https://www.geographie-histoire.info/terminales-g-2019-geopolitique", "Fiches et ressources classées par thème."]
+    ["Géographie-histoire.info : HGGSP Terminale", "https://www.geographie-histoire.info/terminales-g-2019-geopolitique", "Fiches et ressources classées par thème."],
+    ["Les Clionautes", "https://www.clionautes.org/", "Association de professeurs d'histoire-géographie : comptes rendus de livres, dossiers et actualité des programmes et des examens."],
+    ["APHG (Association des professeurs d'histoire et de géographie)", "https://www.aphg.fr/", "Association fondée en 1910 : actualité de l'enseignement, des programmes et des épreuves."]
   ] },
-  { t: "Comprendre la géopolitique", l: [
+  { t: "Vidéos et podcasts", l: [
     ["Le Dessous des cartes (Arte)", "https://www.arte.tv/fr/videos/RC-014036/le-dessous-des-cartes/", "Épisodes d'environ 12 minutes, uniquement avec des cartes."],
+    ["La course à l'espace des années 1950 à aujourd'hui", "https://www.youtube.com/watch?v=XmO7SkV0wI8", "Lumni, série Géopoliticus (3 min) : le premier jalon de l'axe 1 du thème 1."],
+    ["Chine : la mer, la puissance et le (non) droit", "https://www.youtube.com/watch?v=KMkQkOKPCJ0", "Le Dessous des cartes, Arte (12 min) : l'objet conclusif du thème 1, la Chine en mer."],
+    ["Le modèle de Clausewitz et la théorie de la guerre", "https://www.youtube.com/watch?v=NtF7NufSalM", "Lumni, série Géopoliticus (4 min) : la guerre, « continuation de la politique » (thème 2, axe 1)."],
+    ["Les guerres irrégulières : de la guérilla au terrorisme", "https://www.youtube.com/watch?v=ywlciADY_Pg", "Lumni, série Géopoliticus (4 min) : de la guérilla au terrorisme, le second jalon de l'axe 1 du thème 2."],
+    ["ONU : un système à revoir ?", "https://www.youtube.com/watch?v=TEjAtdHGGNM", "Le Dessous des cartes, Arte (12 min) : le système des Nations unies et ses limites (thème 2, axe 2)."],
+    ["Spécial Israël-Palestine : combien de guerres ?", "https://www.youtube.com/watch?v=Dife2nFTUes", "Le Dessous des cartes, Arte (12 min) : les guerres successives du conflit israélo-palestinien (objet conclusif du thème 2)."],
+    ["L'autorité sans État : les Palestiniens depuis l'entre-deux-guerres", "https://www.youtube.com/watch?v=ncTe5Xt58RA", "Collège de France (41 min) : intervention d'Henry Laurens, titulaire de la chaire d'histoire contemporaine du monde arabe (thème 2)."],
+    ["Guerre d'Algérie, vers l'apaisement des mémoires", "https://www.youtube.com/watch?v=MddkHQycSjk", "Lumni, série Décod'Actu (3 min) : les mémoires de la guerre d'Algérie (thème 3, axe 1)."],
+    ["Le génocide des Tutsis du Rwanda", "https://www.youtube.com/watch?v=8FZca35-weA", "Nota Bene avec l'EHESS (20 min) : le génocide de 1994, contexte du jalon sur les tribunaux gacaca (thème 3)."],
+    ["Le tourisme culturel : entre valorisation et protection", "https://www.youtube.com/watch?v=kAOwfb_Qies", "Lumni, série Géopoliticus (4 min) : reprend l'intitulé d'un jalon du thème 4 (Venise)."],
+    ["Restitution des œuvres à l'Afrique : où en est-on ?", "https://www.youtube.com/watch?v=9FnHy0YuqGs", "Lumni, série Géopoliticus (4 min) : le patrimoine comme objet diplomatique (thème 4)."],
+    ["Climat : où en serons-nous en 2055 ?", "https://www.youtube.com/watch?v=vcyIfoOcotI", "Le Dessous des cartes, Arte, une leçon de géopolitique (16 min) : le climat, enjeu des relations internationales (thème 5)."],
+    ["COP31 : la nouvelle ère de l'électrique ?", "https://www.youtube.com/watch?v=fnLlBS5fWHw", "L'Essentiel du Dessous des cartes, Arte (3 min 30) : la négociation climatique de la COP31 (thème 5)."],
+    ["Les services secrets pendant la guerre froide", "https://www.youtube.com/watch?v=FQbe5adnC3M", "Lumni, série Géopoliticus (4 min) : renseignement soviétique et américain (thème 6, axe 2)."],
+    ["Cyberdéfense, nouvelle arme géopolitique", "https://www.youtube.com/watch?v=zulYEkSPDAg", "Lumni, série Géopoliticus (4 min) : l'objet conclusif du thème 6."],
+    ["Géopolitique des câbles sous-marins", "https://www.youtube.com/watch?v=Yx5GvSX_GUw", "Lumni, série Géopoliticus (3 min 30) : le cyberespace entre réseaux et territoires (thème 6)."],
+    ["Soft power : la guerre des universités", "https://www.youtube.com/watch?v=EOg5GvMELts", "Le Dessous des cartes, Arte (12 min) : universités, étudiants internationaux et puissance (thème 6, jalon sur l'Inde)."],
+    ["Le Cours de l'histoire (France Culture)", "https://www.radiofrance.fr/franceculture/podcasts/le-cours-de-l-histoire", "Émission d'histoire de France Culture : séries d'épisodes avec des historiens, en podcast gratuit."]
+  ] },
+  { t: "Sources savantes et encyclopédies", l: [
     ["Diploweb", "https://www.diploweb.com/", "Revue de géopolitique en accès libre : articles, cartes, entretiens."],
     ["Les clés du Moyen-Orient", "https://www.lesclesdumoyenorient.com/", "Encyclopédie en ligne sur le Moyen-Orient : chronologies, portraits, analyses (objet de travail conclusif du thème 2)."],
-    ["Agence spatiale européenne (ESA)", "https://www.esa.int/", "Station spatiale, Ariane, débris spatiaux : données et dossiers à jour."],
+    ["EHNE, Encyclopédie d'histoire numérique de l'Europe", "https://ehne.fr/fr", "Notices d'historiens en accès libre : guerres, traces et mémoires, paix, patrimoine, environnement en Europe."],
+    ["Cultures & Conflits", "https://journals.openedition.org/conflits/", "Revue de sciences sociales en accès libre sur OpenEdition : guerres, terrorisme, violence politique, sécurité."],
+    ["Encyclopédie multimédia de la Shoah", "https://encyclopedia.ushmm.org/fr", "Musée commémoratif américain de l'Holocauste, en français : articles, cartes, photos et témoignages (objet conclusif du thème 3)."],
+    ["Mémorial de la Shoah", "https://www.memorialdelashoah.org/", "Musée et centre de documentation à Paris : expositions, archives et ressources sur le génocide des Juifs et des Tsiganes."],
+    ["Justice compromise : l'héritage des tribunaux communautaires gacaca du Rwanda", "https://www.hrw.org/fr/report/2011/05/31/justice-compromise/lheritage-des-tribunaux-communautaires-gacaca-du-rwanda", "Rapport de Human Rights Watch du 31 mai 2011 sur le bilan des gacaca ; source du site (thème 3)."],
+    ["Décision n° 2012-647 DC du 28 février 2012", "https://www.conseil-constitutionnel.fr/decision/2012/2012647DC.htm", "Le Conseil constitutionnel censure la loi réprimant la contestation des génocides reconnus par la loi ; source du site (thème 3)."]
+  ] },
+  { t: "Institutions et textes de référence", l: [
+    ["Charte des Nations Unies (version intégrale)", "https://www.un.org/fr/about-us/un-charter/full-text", "Texte de la Charte de 1945 : buts de l'ONU, Conseil de sécurité, chapitre VII sur l'usage de la force."],
+    ["Convention des Nations Unies sur le droit de la mer", "https://www.un.org/depts/los/convention_agreements/texts/unclos/unclos_f.pdf", "Texte de la convention de Montego Bay (10 décembre 1982) : mer territoriale, zone économique exclusive, haute mer, Zone."],
+    ["Accord sur la biodiversité marine des zones ne relevant pas de la juridiction nationale (BBNJ)", "https://www.un.org/bbnj/fr", "Page de l'ONU sur le traité sur la haute mer adopté en 2023 : texte, signataires, conférence."],
+    ["Traité sur l'espace extra-atmosphérique (1967)", "https://www.unoosa.org/oosa/fr/ourwork/spacelaw/treaties/outerspacetreaty.html", "Bureau des affaires spatiales de l'ONU : le traité qui interdit l'appropriation nationale de l'espace et de la Lune."],
+    ["Station spatiale internationale (ESA)", "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/International_Space_Station", "Agence spatiale européenne : modules, partenaires et missions de l'ISS (thème 1, axe 2) ; source d'un schéma du site."],
     ["Autorité internationale des fonds marins (AIFM)", "https://www.isa.org.jm/", "Contrats d'exploration, négociation du code minier."],
     ["SHOM", "https://www.shom.fr/", "Service hydrographique de la Marine : espaces maritimes français, limites, cartes."],
-    ["Inventaire forestier (IGN)", "https://inventaire-forestier.ign.fr/", "Les chiffres officiels de la forêt française (surface, essences, mortalité) : thème 5."],
-    ["Copernicus, service changement climatique", "https://climate.copernicus.eu/", "Températures mondiales et européennes, bilans annuels (2024 année record) : thème 5."],
-    ["NOAA : courbe de Keeling", "https://gml.noaa.gov/ccgg/trends/", "La concentration de CO₂ mesurée à Mauna Loa, mise à jour chaque mois : thème 5."],
-    ["CCNUCC (convention sur le climat)", "https://unfccc.int/", "Textes des accords, calendrier et décisions des COP : thème 5."]
+    ["Tribunal pénal international pour l'ex-Yougoslavie (TPIY)", "https://www.icty.org/fr", "Site du tribunal de l'ONU (1993-2017) : affaires, jugements et chiffres clés (thème 3, axe 2)."],
+    ["Affaire Al Mahdi (Cour pénale internationale)", "https://www.icc-cpi.int/fr/mali/al-mahdi", "Fiche de l'affaire jugée en 2016 pour la destruction des mausolées de Tombouctou (thème 4) ; source du site."],
+    ["Patrimoine mondial (Unesco)", "https://www.unesco.org/fr/world-heritage", "Page de l'Unesco sur la convention de 1972 et la Liste du patrimoine mondial ; source des dates d'inscription du site."],
+    ["Mission Bassin Minier", "https://www.missionbassinminier.org/", "Structure qui accompagne le Bassin minier du Nord-Pas-de-Calais, inscrit au patrimoine mondial en 2012 ; source du site (thème 4)."],
+    ["CCNUCC (convention sur le climat)", "https://unfccc.int/", "Textes des accords, calendrier et décisions des COP : thème 5 ; source du site."],
+    ["ANSSI (cyber.gouv.fr)", "https://cyber.gouv.fr/", "Agence nationale de la sécurité des systèmes d'information : menaces, publications, organisation de la cyberdéfense française ; source du site (thème 6)."]
   ] },
-  { t: "Annales et révisions", l: [
-    ["Spécialité HGGSP : programme et épreuve (Annabac)", "https://www.annabac.com/page/specialite-hggsp-en-tle-le-programme", "Présentation du programme ; annales sur abonnement pour une partie."],
-    ["Schoolmouv : bac de spécialité HGGSP", "https://www.schoolmouv.fr/baccalaureat/hggsp", "Format de l'épreuve et conseils de révision."],
-    ["Sujets et corrigés du bac HGGSP 2026 (L'Étudiant)", "https://www.letudiant.fr/bac/corriges-du-bac/article/sujets-et-corriges-bac-hggsp-2026.html", "Les sujets de juin 2026 et des corrigés de professeurs."]
+  { t: "Cartes et données", l: [
+    ["Natural Earth", "https://www.naturalearthdata.com/", "Données cartographiques du domaine public aux échelles 1:10m, 1:50m et 1:110m : fond (1:50m) de toutes les cartes du site."],
+    ["CNES : dossiers Géoimage par programme scolaire", "https://cnes.fr/geoimage/dossiers-programmes-scolaires", "Images satellites commentées, dont un dossier « océans et espace »."],
+    ["Cartographie du Monde diplomatique", "https://www.monde-diplomatique.fr/cartes/", "Cartes classées par thème et par région ; une partie est en accès libre."],
+    ["Submarine Cable Map (TeleGeography)", "https://www.submarinecablemap.com/", "Carte interactive des câbles sous-marins et de leurs points d'atterrissement ; source des chiffres du site sur les câbles (thème 6)."],
+    ["Inventaire forestier (IGN)", "https://inventaire-forestier.ign.fr/", "Les chiffres officiels de la forêt française (surface, essences, mortalité) : thème 5 ; source du graphique du site."],
+    ["Copernicus, service changement climatique", "https://climate.copernicus.eu/", "Températures mondiales et européennes, bilans annuels (2024 année record) : thème 5."],
+    ["NOAA : courbe de Keeling", "https://gml.noaa.gov/ccgg/trends/", "La concentration de CO₂ mesurée à Mauna Loa, mise à jour chaque mois : thème 5 ; source du graphique du site."],
+    ["Literacy rates among adults (Our World in Data)", "https://ourworldindata.org/grapher/literacy-rate", "Taux d'alphabétisation des adultes par pays, d'après l'Unesco ; source de la carte du site sur l'alphabétisation (thème 6)."],
+    ["IIE Open Doors", "https://www.opendoorsdata.org/", "Données annuelles sur les étudiants étrangers aux États-Unis ; source du site pour les étudiants indiens (thème 6)."],
+    ["SIPRI Military Expenditure Database", "https://www.sipri.org/databases/milex", "Institut de Stockholm : dépenses militaires de chaque pays depuis 1949, mises à jour chaque année."],
+    ["UCDP, Uppsala Conflict Data Program", "https://ucdp.uu.se/", "Base de données des conflits armés depuis 1946 : cartes, fiches par pays, nombre de morts (thème 2)."]
   ] }
 ];
 var MANUELS = "Manuels de spécialité HGGSP de Terminale (programme 2020) : Hachette, Hatier, Nathan, Magnard, Belin, entre autres. Ils sont payants et réservés aux établissements.";

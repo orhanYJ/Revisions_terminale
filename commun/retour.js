@@ -14,6 +14,8 @@
    l'installation du site en application (bouton de Chrome quand il le permet, sinon le geste du téléphone).
    Les applis qui ont déjà un onglet Profil (Wordsmith, Pouls : STYLES[site].install) reçoivent seulement la carte
    d'installation, sous le lien ; l'appli « Par cœur » l'affiche elle-même par window.RTInstall.carte(élément).
+   Le lien « Ressources » (sites qui ont un fichier commun/ressources/<site>.json, table RES posée par l'installateur)
+   ouvre le même panneau, élargi : liens externes vérifiés, par groupes, filtrables (outils/ressources/CAHIER.md).
    L'événement beforeinstallprompt est capté tôt par un petit script du bloc retour (window.__installer).
    Source : outils/retour/retour.js, installé par outils/retour/installer.py. */
 (function () {
@@ -30,6 +32,10 @@
   var T = "Toutes les matières", L = "<span class='l'>" + T + "</span>";
   var P = '<svg class="g" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3.5" r="2.5" fill="currentColor"/><path fill="currentColor" d="M1.2 11.4C1.5 8.6 3.5 6.9 6 6.9s4.5 1.7 4.8 4.5z"/></svg>';
   var LP = "<span class='l'>Profil</span>";
+  var R = '<svg class="g" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M1 2.2C2.6 1.6 4.3 1.7 5.5 2.6v8.2C4.3 10 2.6 9.9 1 10.5zM11 2.2C9.4 1.6 7.7 1.7 6.5 2.6v8.2c1.2-.8 2.9-.9 4.5-.3z"/></svg>';
+  var LR = "<span class='l'>Ressources</span>";
+  /* versions des fichiers de ressources (empreintes), posées par outils/retour/installer.py */
+  var RES = {"acl-bricklane": "6dc5c5f6", "acl-ecrit": "cffa6f39", "acl-lughnasa": "61ba77f3", "acl-oral": "2417fa19", "acl-oral-1984": "e7f1495f", "acl-oral-butler": "9e9b4c3c", "dnl": "2418b1a5", "italien": "2b4aaf79", "medecine": "41e98ddd", "pc": "d7f93d18", "philo": "3a59687d", "redpen": "2b335fab", "svt": "b3f78a82", "vocab": "c3f2426b"};
   /* lien en ligne de menu (pleine largeur) ; lien en bouton d'une barre (dans une rangée flex) */
   var LIGNE = "display:block;margin:0", BOUTON = "display:block;margin:0;flex:none";
 
@@ -86,7 +92,7 @@
         "a:hover,a:focus-visible{background:var(--bg3,#F1EEE2)}" },
     /* l'index des chapitres (replié sous « Indice dei capitoli » sur téléphone) */
     italien: { html: '<span class="tri" aria-hidden="true"><b></b><b></b><b></b></span><span class="l">Tutte le materie</span>', hote: "display:block;margin:4px 0 0", acc: "var(--verde,#1B7A43)",
-      p: P + '<span class="l">Il mio profilo</span>',
+      p: P + '<span class="l">Il mio profilo</span>', r: R + '<span class="l">Risorse</span>',
       css: "a{display:flex;gap:8px;padding:6px 8px;border-radius:6px;font-size:.88rem;font-weight:600;color:var(--verde-s,#0E5A30);background:var(--verde-c,#E4F0E5);border:1px solid rgba(27,122,67,.22)}" +
         ".tri{display:inline-flex;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.1)}.tri b{width:5px;height:12px;background:#fff}.tri b:first-child{background:var(--verde,#1B7A43)}.tri b:last-child{background:var(--rosso,#C0182E)}" +
         ".g{width:12px;height:12px}a+a{margin-top:4px}a:hover,a:focus-visible{border-color:var(--verde,#1B7A43)}" },
@@ -132,6 +138,9 @@
       ".in{margin-top:14px;padding:14px 16px;background:var(--surface,#fff);border:1px solid var(--ligne,#DCE4EA);border-radius:var(--r,14px);box-shadow:var(--ombre,none);color:var(--texte,#0B2A3C)}" +
       ".in-titre{font:800 .84rem/1.2 var(--titre,system-ui,sans-serif);letter-spacing:.06em;text-transform:uppercase}.in p,.in li{color:var(--texte2,#566E7D)}" +
       ".in-btn{font:800 .84rem/1 var(--titre,system-ui,sans-serif);letter-spacing:.06em;text-transform:uppercase;background:var(--pri,#0067B1);color:#fff;border:0;border-radius:10px;padding:12px 16px}" };
+  /* Wordsmith, Pouls : le lien Ressources sous « Toutes les matières », en carte comme lui */
+  STYLES.vocab.css += "a+a{margin-top:10px}";
+  STYLES.medecine.css += "a+a{margin-top:10px}";
   var ST = STYLES[site] || STYLES._defaut;
 
   function fabriquer(st) {
@@ -139,15 +148,18 @@
     h.className = "rt-retour";
     h.style.cssText = (s.getAttribute("data-marge") ? "display:block;margin:" + s.getAttribute("data-marge") : (st.hote || STYLES._defaut.hote)) + ";position:relative";
     var r = h.attachShadow({ mode: "open" });
-    var profil = !st.install && !ST.sansProfil;
+    var profil = !st.install && !ST.sansProfil, res = !!RES[site];
+    var lienR = st.r || (st.p ? st.p.split(P).join(R).split(LP).join(LR) : st.html.split(G).join(R).split(L).join(LR));
     r.innerHTML = "<style>a{display:inline-flex;align-items:center;gap:7px;box-sizing:border-box;text-decoration:none;white-space:nowrap;cursor:pointer;color:inherit;" +
       "-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s,color .2s,box-shadow .2s,transform .2s}" +
       "a:focus-visible{outline:2px solid currentColor;outline-offset:2px}.g{display:block;flex:none}i,b{font-style:normal}.l{overflow:hidden;text-overflow:ellipsis}" +
       (st.install ? INST.css : "") + st.css + "</style><a href='" + base + "' title='" + T + "' aria-label='Revenir à Révisions Terminale : toutes les matières'>" + st.html + "</a>" +
       (profil ? "<a href='#profil' class='pf' role='button' aria-haspopup='dialog' title='Profil : compte et installation' aria-label='Profil : compte et installation de l&#39;appli'>" +
         (st.p || st.html.split(G).join(P).split(L).join(LP)) + "</a>" : "") +
+      (res ? "<a href='#ressources' class='rs' role='button' aria-haspopup='dialog' title='Ressources : programme, sujets, vidéos, sources' aria-label='Ressources : programme, sujets, vidéos, sources'>" + lienR + "</a>" : "") +
       (st.install ? "<div class='in'></div>" : "");
     if (profil) r.querySelector(".pf").addEventListener("click", function (e) { e.preventDefault(); FEUILLE.ouvrir(this); });
+    if (res) r.querySelector(".rs").addEventListener("click", function (e) { e.preventDefault(); FEUILLE.ouvrir(this, "rs"); });
     if (st.install) INST.carte(r.querySelector(".in"), { titre: true });
     return h;
   }
@@ -214,7 +226,7 @@
 
   /* ---------- panneau « Profil » : compte et installation ---------- */
   var FEUILLE = (function () {
-    var hote = null, r = null, retourFocus = null, ouverte = false;
+    var hote = null, r = null, retourFocus = null, ouverte = false, mode = "pf", donnees = null, filtre = "", groupe = -1;
     function couleur(v) {
       var e = document.createElement("i");
       e.style.cssText = "position:absolute;visibility:hidden;color:" + v;
@@ -275,17 +287,31 @@
       ".cpt-prim .cpt-g{background:#fff;border-radius:50%;padding:2px}.cpt-danger{margin-top:8px}" +
       ".cpt-plus{margin-top:10px}.cpt-plus summary,.in-autres summary{font-size:.86rem;font-weight:700;cursor:pointer}.cpt-err{margin:10px 0 0;font-weight:700;font-size:.88rem}" +
       ".in-titre{display:none}.in-ici{font-weight:600}.in-ici b,.in li b{color:var(--pf-encre)}" +
-      ".liens{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.9rem}";
+      ".liens{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.9rem}" +
+      /* ressources */
+      ".v-rs,:host(.rs) .v-pf{display:none}:host(.rs) .v-rs{display:block}" +
+      ":host(.rs) .feuille{max-height:min(92vh,900px)}@media (min-width:640px){:host(.rs) .feuille{width:min(760px,calc(100vw - 48px))}}" +
+      ".rs-outils{position:sticky;top:0;z-index:1;margin:0 -20px;padding:10px 20px 8px;background:var(--pf-fond)}" +
+      ".rs-q{width:100%;font:inherit;font-size:1rem;padding:9px 12px;border:1.5px solid color-mix(in srgb,var(--pf-encre) 25%,transparent);border-radius:10px;background:transparent;color:inherit}" +
+      ".rs-puces{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}.rs-puces::-webkit-scrollbar{display:none}" +
+      ".rs-puce{flex:none;font:inherit;font-size:.8rem;font-weight:700;padding:5px 11px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--pf-encre) 22%,transparent);background:transparent;color:inherit;cursor:pointer}" +
+      ".rs-puce[aria-pressed=true]{background:var(--pf-acc);border-color:var(--pf-acc);color:var(--pf-sur)}" +
+      ".rs-g{padding:12px 0 4px}.rs-g h3{margin:0 0 4px;font:inherit;font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.75}" +
+      ".rs-g ul{list-style:none;margin:0;padding:0}.rs-g li{padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--pf-encre) 9%,transparent)}.rs-g li:last-child{border-bottom:0}" +
+      ".rs-g a{color:inherit;font-weight:700;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--pf-acc) 70%,transparent);text-underline-offset:3px;overflow-wrap:anywhere}" +
+      ".rs-d{margin:3px 0 0;font-size:.88rem}.rs-m{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font-size:.74rem;opacity:.7}" +
+      ".rs-k{font-weight:800;letter-spacing:.06em;text-transform:uppercase}.rs-s{font-weight:800;color:var(--pf-acc)}" +
+      ".rs-vide{padding:18px 0;opacity:.75}";
     function construire() {
       hote = document.createElement("rt-profil");
       r = hote.attachShadow({ mode: "open" });
       r.innerHTML = "<style>" + CSS + INST.css + "</style><div class='voile'></div>" +
         "<section class='feuille' role='dialog' aria-modal='true' aria-labelledby='pf-t'>" +
         "<header><h2 id='pf-t'>Profil</h2><button type='button' class='x' aria-label='Fermer'>✕</button></header>" +
-        "<div class='corps'><div class='bloc cpt-zone'></div>" +
+        "<div class='corps'><div class='v-rs'></div><div class='v-pf'><div class='bloc cpt-zone'></div>" +
         "<div class='bloc'><b class='sec'>Installer l'application</b><div class='inst'></div></div>" +
         "<div class='bloc liens'><a href='" + base + "commentaire.html?site=" + encodeURIComponent(site) + "'>Envoyer un commentaire</a>" +
-        "<a href='" + base + "apropos.html'>À propos</a></div></div></section>";
+        "<a href='" + base + "apropos.html'>À propos</a></div></div></div></section>";
       r.querySelector(".x").addEventListener("click", fermer);
       r.querySelector(".voile").addEventListener("click", fermer);
       r.addEventListener("keydown", function (e) {
@@ -312,17 +338,72 @@
       sc.onerror = function () { z.innerHTML = "<p class='cpt-txt'>Le compte n'a pas pu être chargé (hors connexion ?).</p>"; };
       document.head.appendChild(sc);
     }
-    function ouvrir(depuis) {
+    var NATURE = { site: "Site", pdf: "PDF", video: "Vidéo", chaine: "Chaîne", article: "Article", livre: "Livre",
+      outil: "Outil", donnees: "Données", images: "Images", annales: "Annales" };
+    function esc(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+    function sansAccent(x) { return String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+    function hoteDe(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } }
+    function listeRs() {
+      var z = r.querySelector(".rs-liste"), mots = sansAccent(filtre).split(/\s+/).filter(Boolean), n = 0, h = "";
+      donnees.groupes.forEach(function (g, i) {
+        if (groupe >= 0 && groupe !== i) return;
+        var l = g.l.filter(function (e) {
+          var x = sansAccent(e.t + " " + (e.d || "") + " " + hoteDe(e.u) + " " + (NATURE[e.k] || ""));
+          return mots.every(function (m) { return x.indexOf(m) >= 0; });
+        });
+        if (!l.length) return;
+        n += l.length;
+        h += "<section class='rs-g'><h3>" + esc(g.t) + "</h3><ul>" + l.map(function (e) {
+          return "<li><a href='" + esc(e.u) + "' target='_blank' rel='noopener'>" + esc(e.t) + "</a>" +
+            (e.d ? "<p class='rs-d'>" + esc(e.d) + "</p>" : "") +
+            "<div class='rs-m'>" + (NATURE[e.k] ? "<span class='rs-k'>" + NATURE[e.k] + "</span>" : "") + "<span>" + esc(hoteDe(e.u)) + "</span>" +
+            (e.s ? "<span class='rs-s'>Source du site</span>" : "") + "</div></li>";
+        }).join("") + "</ul></section>";
+      });
+      z.innerHTML = n ? h : "<p class='rs-vide'>Aucune ressource ne correspond.</p>";
+    }
+    function ressources() {
+      var v = r.querySelector(".v-rs");
+      if (donnees) return;
+      v.innerHTML = "<p class='rs-vide'>Chargement…</p>";
+      fetch(base + "commun/ressources/" + site + ".json?v=" + RES[site]).then(function (x) {
+        if (!x.ok) throw new Error(x.status);
+        return x.json();
+      }).then(function (d) {
+        donnees = d;
+        var total = d.groupes.reduce(function (s, g) { return s + g.l.length; }, 0);
+        v.innerHTML = "<div class='rs-outils'><input class='rs-q' type='search' placeholder='Chercher parmi " + total + " ressources' aria-label='Chercher une ressource'>" +
+          "<div class='rs-puces' role='group' aria-label='Groupes'><button type='button' class='rs-puce' data-g='-1' aria-pressed='true'>Tout</button>" +
+          d.groupes.map(function (g, i) { return "<button type='button' class='rs-puce' data-g='" + i + "' aria-pressed='false'>" + esc(g.t) + "</button>"; }).join("") +
+          "</div></div><div class='rs-liste'></div>";
+        v.querySelector(".rs-q").addEventListener("input", function () { filtre = this.value; listeRs(); });
+        v.querySelector(".rs-puces").addEventListener("click", function (e) {
+          var b = e.target.closest(".rs-puce");
+          if (!b) return;
+          groupe = +b.getAttribute("data-g");
+          [].forEach.call(this.children, function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+          listeRs();
+          r.querySelector(".corps").scrollTop = 0;
+        });
+        listeRs();
+      }).catch(function () {
+        v.innerHTML = "<p class='rs-vide'>Les ressources n'ont pas pu être chargées (hors connexion ?).</p>";
+      });
+    }
+    function ouvrir(depuis, m) {
       if (!hote || !hote.isConnected) construire();
       if (ouverte) return;
       ouverte = true;
+      mode = m === "rs" ? "rs" : "pf";
+      hote.classList.toggle("rs", mode === "rs");
+      r.querySelector("#pf-t").textContent = mode === "rs" ? "Ressources" : "Profil";
       retourFocus = depuis || null;
       hote.style.cssText = teintes();
       var calme = document.documentElement.classList.contains("leger") || matchMedia("(prefers-reduced-motion: reduce)").matches;
       hote.classList.toggle("sans-anim", calme);
       hote.classList.add("ouverte");
-      compte();
-      INST.carte(r.querySelector(".inst"));
+      if (mode === "rs") ressources();
+      else { compte(); INST.carte(r.querySelector(".inst")); }
       try { history.pushState({ rtProfil: 1 }, ""); } catch (e) {}
       requestAnimationFrame(function () { requestAnimationFrame(function () { hote.classList.add("vue"); }); });
       setTimeout(function () { r.querySelector(".x").focus(); }, 30);
