@@ -452,7 +452,7 @@
         essais++;
         if (sel.getAttribute("data-g") === b.getAttribute("data-d")) {
           sel.classList.remove("sel"); sel.classList.add("ok"); b.classList.add("ok"); sel = null; trouves++;
-          if (trouves === lot.length) $(".rel-fin", el).innerHTML = '<div class="q-exp"><b class="v">Bravo !</b> ' + trouves + " paires en " + essais + " essais. Revois les fiches des auteurs dans <a href=\"#auteurs\">Les auteurs</a>.</div>";
+          if (trouves === lot.length) $(".rel-fin", el).innerHTML = '<div class="q-exp"><b class="v">' + trouves + " paires en " + essais + " essais.</b></div>";
         } else { b.classList.add("ko"); setTimeout(function () { b.classList.remove("ko"); }, 400); }
       }
     });

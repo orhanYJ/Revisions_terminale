@@ -57,8 +57,8 @@ const OralItem = ({ it, FR, ouvert, basculer }) => {
         basculer: () => { if (t >= ORAL_MAX) { setT(0); setOn(true); } else setOn(o => !o); },
         remettre: () => { setOn(false); setT(0); } }),
       React.createElement("p", { className: "or-conseil" }, FR
-        ? "Ne lis pas : développe chaque puce avec tes mots, en 10 à 20 secondes. Le temps conseillé est donné pour chaque partie ; pendant l'entraînement, la partie où tu devrais en être s'allume." + (it.kind === "issue" ? " Chaque partie finit par un bilan (⚖) qui répond à la question : « assess » se tient tout au long du développement, pas seulement en conclusion." : "")
-        : "Don't read: develop each bullet point in your own words, in 10 to 20 seconds. A suggested time is given for each part; while you practise, the part you should be on lights up." + (it.kind === "issue" ? " Each part ends with an assessment (⚖) that answers the question: keep assessing throughout, not only in the conclusion." : "")),
+        ? "Chaque puce se développe en 10 à 20 secondes." + (it.kind === "issue" ? " Chaque partie finit par un bilan (⚖) qui répond à la question : « assess » se tient tout au long du développement, pas seulement en conclusion." : "")
+        : "Each bullet point takes 10 to 20 seconds to develop." + (it.kind === "issue" ? " Each part ends with an assessment (⚖) that answers the question: keep assessing throughout, not only in the conclusion." : "")),
       React.createElement("div", { className: "or-secs" }, L.sections.map((s, k) => React.createElement("div", { key: k, className: "or-sec" + (k === actif ? " on" : "") + (k === 0 && it.kind === "term" ? " definition" : "") },
         React.createElement("div", { className: "or-sec-h" },
           React.createElement("span", { className: "or-sec-t" }, s.t),
@@ -67,9 +67,6 @@ const OralItem = ({ it, FR, ouvert, basculer }) => {
       L.discours && React.createElement("button", { className: "or-jury-btn or-disc-btn", onClick: () => setDisc(d => !d), "aria-expanded": disc },
         (disc ? "▲ " : "▼ ") + (FR ? "📝 Le discours rédigé (≈ " : "📝 The written speech (≈ ") + oralMin(Math.round(oralMots(it.en.discours || L.discours) / 140 * 60 / 10) * 10) + (FR ? " à voix haute)" : " out loud)")),
       disc && L.discours && React.createElement("div", { className: "or-disc" },
-        React.createElement("p", { className: "or-disc-n" }, FR
-          ? "Un exemple de ce que donnent les notes une fois développées à voix haute. À lire pour comprendre l'enchaînement, pas à apprendre par cœur."
-          : "An example of the notes developed out loud. Read it to see how the ideas link up, not to learn it by heart."),
         L.discours.map((b, k) => React.createElement("div", { key: k, className: "or-disc-b" },
           React.createElement("div", { className: "or-disc-t" }, b.t),
           b.p.split("\n\n").map((x, i) => React.createElement("p", { key: i }, glT(x)))))),
@@ -100,17 +97,17 @@ function OralTab({ code, themeId, lang }) {
     React.createElement("div", { className: "or-intro" },
       React.createElement("div", { className: "or-kicker" }, FR ? "L'oral de DNL" : "The DNL oral"),
       React.createElement("h2", null, FR ? th.theme[1] : th.theme[0]),
-      React.createElement("p", { className: "or-chap" }, FR ? "Toutes les key issues et tous les key terms du thème, d'après la liste officielle. Les pastilles indiquent les chapitres à mobiliser." : "All the key issues and key terms of the theme, from the official list. The badges show which chapters to draw on."),
+      React.createElement("p", { className: "or-chap" }, FR ? "Les pastilles indiquent les chapitres à mobiliser." : "The badges show which chapters to draw on."),
       React.createElement("p", null, FR
-        ? "À l'oral (coefficient 10) : 20 minutes de préparation, puis 5 minutes d'exposé sur une key issue tirée au sort, 5 minutes de questions, et 5 minutes sur un key term ; le tirage croise l'histoire et la géographie. Chaque réponse ci-dessous est un jeu de notes à puces, à développer en anglais en 4 min 30 (5 minutes au maximum), avec un temps conseillé par partie."
-        : "At the oral (coefficient 10): 20 minutes of preparation, then a 5-minute presentation on a key issue drawn at random, 5 minutes of questions, and 5 minutes on a key term; the draw crosses history and geography. Each answer below is a set of bullet-point notes, to develop in English in 4 min 30 (5 minutes at most), with a suggested time for each part."),
+        ? "À l'oral (coefficient 10) : 20 minutes de préparation, puis 5 minutes d'exposé sur une key issue tirée au sort, 5 minutes de questions, et 5 minutes sur un key term ; le tirage croise l'histoire et la géographie. Chaque réponse : 4 min 30 visées, 5 minutes au maximum."
+        : "At the oral (coefficient 10): 20 minutes of preparation, then a 5-minute presentation on a key issue drawn at random, 5 minutes of questions, and 5 minutes on a key term; the draw crosses history and geography. Each answer: 4 min 30 aimed at, 5 minutes at most."),
       React.createElement("button", { className: "or-tirer", onClick: tirer }, FR ? "🎲 Tirer un sujet au sort" : "🎲 Draw a topic at random"),
       tirage && React.createElement("div", { className: "or-tirage" },
         tirage.map((it, i) => React.createElement("div", { key: i },
           React.createElement("span", { className: "or-kind " + it.kind }, it.kind === "issue" ? "Key Issue" : "Key Term"),
           React.createElement("b", null, it.q),
           FR && React.createElement("em", null, it.q_fr))),
-        React.createElement("p", null, FR ? "Prépare-les en 20 minutes sans regarder les réponses, puis retrouve-les dans la page Oral du thème concerné. Le tirage ne porte que sur les questions déjà rédigées." : "Prepare them in 20 minutes without looking at the answers, then find them on the Oral page of the theme concerned. The draw only uses the questions already written."))),
+        React.createElement("p", null, FR ? "20 minutes de préparation, sans les réponses. Le tirage ne porte que sur les questions déjà rédigées." : "20 minutes of preparation, without the answers. The draw only uses the questions already written."))),
     [data.issues.length ? bloc("Key Issues", data.issues) : null, data.terms.length ? bloc("Key Terms", data.terms) : null].filter(Boolean).map((x, i) => React.createElement(React.Fragment, { key: i }, x)),
     React.createElement("details", { className: "or-syll" },
       React.createElement("summary", null, FR ? "La liste officielle complète (tous les thèmes)" : "The full official list (all themes)"),

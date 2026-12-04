@@ -71,7 +71,7 @@ HLP.EPREUVE = `<header class="page-entete"><p class="surtitre">Méthode</p><h1>L
 </ul></section>
 
 <section id="ep-copie"><h2>Copie modèle commentée</h2>
-<p>Sujet réel : <b>bac 2025, métropole, jour 1</b> (17 juin 2025). Le texte de Condorcet est du domaine public. La copie ci-dessous a été <b>rédigée pour le site</b> ; ce n’est ni une copie d’élève ni un corrigé officiel. Les commentaires de marge expliquent ce qui rapporte des points.</p>
+<p>Sujet réel : <b>bac 2025, métropole, jour 1</b> (17 juin 2025). Le texte de Condorcet est du domaine public. Copie <b>rédigée pour le site</b> : ni une copie d’élève ni un corrigé officiel.</p>
 <div class="sujet"><div class="en-tete-bac">Baccalauréat 2025 · HLP · Métropole, jour 1</div>
 <ol class="lignes">
 <li>Les premiers sentiments auxquels il faut exercer l’âme des enfants, et sur lesquels</li>
@@ -149,7 +149,7 @@ HLP.EPREUVE = `<header class="page-entete"><p class="surtitre">Méthode</p><h1>L
 HLP.RESSOURCES = `<header class="page-entete"><p class="surtitre">Pour aller chercher</p><h1>Ressources</h1></header>
 <div class="lecture entre">
 <section><h2>Textes officiels</h2><ul class="puces">
-<li><a href="https://eduscol.education.fr/document/24331/download" rel="noopener" target="_blank">Programme d’HLP de Terminale</a> (Éduscol, PDF), et sa version au <a href="https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/92/0/spe255_annexe_1158920.pdf" rel="noopener" target="_blank">BO spécial n° 8 du 25 juillet 2019</a>. La bibliographie indicative de la fin est une mine.</li>
+<li><a href="https://eduscol.education.fr/document/24331/download" rel="noopener" target="_blank">Programme d’HLP de Terminale</a> (Éduscol, PDF), et sa version au <a href="https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/92/0/spe255_annexe_1158920.pdf" rel="noopener" target="_blank">BO spécial n° 8 du 25 juillet 2019</a>.</li>
 <li><a href="https://www.education.gouv.fr/sites/default/files/document/20260917boenjsspe4pdf-520753.pdf" rel="noopener" target="_blank">BO spécial n° 4 du 17 septembre 2026</a> (PDF) : note de service de l’épreuve d’HLP pour la session 2027, avec l’échelle de notation, et celle du Grand oral. <a href="https://www.education.gouv.fr/bo/2026/Hebdo4/MENE2622659N" rel="noopener" target="_blank">Version en ligne de la note HLP</a>.</li>
 <li><a href="https://eduscol.education.fr/document/52920/download" rel="noopener" target="_blank">Définition de l’épreuve, version consolidée d’août 2024</a> (Éduscol, PDF) : le texte en vigueur jusqu’à la session 2026.</li>
 <li><a href="https://eduscol.education.fr/document/24361/download" rel="noopener" target="_blank">Sujet zéro n° 2 commenté</a> (Rivière, lettre à Artaud, 1924) : un modèle officiel d’attentes.</li>
@@ -160,17 +160,17 @@ HLP.RESSOURCES = `<header class="page-entete"><p class="surtitre">Pour aller che
 <section><h2>Sites d’académies</h2><ul class="puces">
 <li><a href="https://pedagogie.ac-montpellier.fr/specialite-humanites-litterature-et-philosophie-textes-officiels-et-ressources" rel="noopener" target="_blank">Académie de Montpellier : textes officiels et ressources HLP</a> (sujets zéro, recommandations, formation).</li>
 <li><a href="https://pedagogie.ac-montpellier.fr/recueils-des-sujets-de-hlp" rel="noopener" target="_blank">Académie de Montpellier : recueils des sujets de HLP</a>.</li>
-<li><a href="https://pedagogie.ac-montpellier.fr/sites/default/files/2025-01/PropositionGrilleEvaluationHLP.pdf" rel="noopener" target="_blank">Proposition de grille d’aide à l’évaluation</a> (Montpellier, PDF) : pour s’auto-évaluer.</li>
+<li><a href="https://pedagogie.ac-montpellier.fr/sites/default/files/2025-01/PropositionGrilleEvaluationHLP.pdf" rel="noopener" target="_blank">Proposition de grille d’aide à l’évaluation</a> (Montpellier, PDF).</li>
 </ul></section>
 <section><h2>Annales</h2><ul class="puces">
 <li><a href="https://www.sujetdebac.fr/annales/specialites/spe-humanites-litterature-philo/" rel="noopener" target="_blank">Sujetdebac.fr : sujets officiels de HLP de 2021 à 2026</a>, classés par session et par centre (quelques corrigés).</li>
 <li>Les sujets de métropole de 2022 à 2026 qui portent sur le semestre 1 sont résumés dans la page <a href="#epreuve">L’épreuve</a>.</li>
 </ul></section>
 <section><h2>Lire les textes (domaine public)</h2><ul class="puces">
-<li><a href="https://fr.wikisource.org/wiki/Wikisource:Accueil" rel="noopener" target="_blank">Wikisource</a> : Rousseau, Kant (trad. Barni), Condorcet, Lamartine, Hugo, Baudelaire, Rimbaud, Flaubert, Proust, Bergson… Tous les extraits de ce site y ont été vérifiés.</li>
+<li><a href="https://fr.wikisource.org/wiki/Wikisource:Accueil" rel="noopener" target="_blank">Wikisource</a> : Rousseau, Kant (trad. Barni), Condorcet, Lamartine, Hugo, Baudelaire, Rimbaud, Flaubert, Proust, Bergson…</li>
 <li><a href="https://www.bnf.fr/fr/gallica-la-bibliotheque-numerique-de-la-bnf-et-de-ses-partenaires" rel="noopener" target="_blank">Gallica, la bibliothèque numérique de la BnF</a> : éditions originales, manuscrits, gravures (accès gratuit pour le domaine public).</li>
 </ul></section>
-<section><h2>Manuels</h2><p>Plusieurs éditeurs ont publié un manuel d’HLP de Terminale pour le programme de 2019 (par exemple Hachette ou Nathan, 2020, cités dans les listes de fournitures de lycées). Nous n’avons trouvé <b>aucun manuel d’HLP de Terminale consultable gratuitement en ligne</b> : les versions numériques sont réservées aux établissements qui les ont adoptées. Les anthologies de poche (Classiques Garnier, GF, Folio) et Wikisource suffisent pour les textes.</p></section>
+<section><h2>Manuels</h2><p>Plusieurs éditeurs ont publié un manuel d’HLP de Terminale pour le programme de 2019 (par exemple Hachette ou Nathan, 2020, cités dans les listes de fournitures de lycées). Leurs versions numériques sont réservées aux établissements qui les ont adoptées. Les anthologies de poche (Classiques Garnier, GF, Folio) et Wikisource suffisent pour les textes.</p></section>
 <section><h2>Vidéos et audio</h2><ul class="puces">
 <li><a href="https://www.radiofrance.fr/franceculture/podcasts/les-chemins-de-la-philosophie" rel="noopener" target="_blank">France Culture, « Les Chemins de la philosophie »</a> : des séries d’émissions sur Rousseau, Kant, Bergson, Freud…</li>
 <li><a href="https://www.lumni.fr/lycee/terminale" rel="noopener" target="_blank">Lumni, Terminale</a> : vidéos éducatives de l’audiovisuel public.</li>
@@ -178,5 +178,5 @@ HLP.RESSOURCES = `<header class="page-entete"><p class="surtitre">Pour aller che
 <li><a href="https://www.youtube.com/@LAntiseche" rel="noopener" target="_blank">L’Antisèche (YouTube)</a> : méthodologie et organisation des révisions.</li>
 <li><a href="https://www.youtube.com/@CyrusNorth" rel="noopener" target="_blank">Cyrus North (YouTube)</a> : vulgarisation philosophique.</li>
 <li><a href="https://www.schoolmouv.fr/baccalaureat/hlp" rel="noopener" target="_blank">SchoolMouv, HLP</a> : fiches et méthodes (une partie est payante).</li>
-</ul><p class="petit mute">Aucune chaîne YouTube consacrée spécifiquement à l’HLP n’a pu être recommandée avec certitude : les chaînes ci-dessus couvrent la méthode et la philosophie.</p></section>
+</ul></section>
 </div>`;

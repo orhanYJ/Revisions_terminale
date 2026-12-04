@@ -135,7 +135,7 @@ HLP.ENTREES.push({
     "Dater l’école gratuite, obligatoire et laïque de la Révolution : le plan de Condorcet n’a pas été appliqué ; ce sont les lois Ferry de 1881-1882.",
     "Plaquer des citations sans les expliquer : une citation de Kant ou de Rousseau doit être reliée au texte du sujet, pas récitée."
   ],
-  textesIntro: "Six textes du domaine public, cités d’après les éditions de Wikisource (orthographe modernisée quand elle est ancienne). Lis l’extrait à voix haute, puis repère ce qui est dit et comment c’est dit.",
+  textesIntro: "Six textes du domaine public, cités d’après les éditions de Wikisource (orthographe modernisée quand elle est ancienne).",
   textes: [
     { id: "t1-1", auteur: "Montaigne", oeuvre: "Essais, I, 26, « De l’institution des enfants »", ref: "1580 (texte de 1595), orthographe modernisée",
       extrait: "Je voudrais aussi qu’on fût soigneux de lui choisir un conducteur qui eût plutôt la tête bien faite que bien pleine, et qu’on y requît tous les deux, mais plus les mœurs et l’entendement que la science.",
