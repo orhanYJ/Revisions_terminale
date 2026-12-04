@@ -634,7 +634,7 @@ CH.push({
     { t: "Oublier l’arête retour d’un graphe non orienté", h: `<p>Ajouter <code>b</code> aux voisins de <code>a</code> sans ajouter <code>a</code> aux voisins de <code>b</code> crée un graphe orienté sans le vouloir : les parcours depuis <code>b</code> ne voient plus <code>a</code>.</p>` },
     { t: "Confondre file et pile", h: `<p>Largeur ↔ <b>file</b> (<code>pop(0)</code>), profondeur ↔ <b>pile</b> (<code>pop()</code>). Changer l’un pour l’autre change complètement l’ordre de visite, et seul le parcours en largeur donne des plus courts chemins.</p>` },
     { t: "Croire qu’un graphe est connexe", h: `<p>Un parcours depuis un sommet n’atteint que sa « composante ». Pour traiter tous les sommets (détection de cycle, par exemple), on relance un parcours depuis chaque sommet non encore visité.</p>` },
-    { t: "Sortir des limites d’une grille", h: `<p>Pour un labyrinthe en grille, l’indice −1 est accepté par Python (il désigne la dernière ligne !) : il faut tester <code>0 &lt;= l &lt; nb_lignes</code>, pas seulement <code>l &lt; nb_lignes</code>. Voir l’exercice pratique 2.</p>` }
+    { t: "Sortir des limites d’une grille", h: `<p>Pour un labyrinthe en grille, l’indice −1 est accepté par Python (il désigne la dernière ligne) : il faut tester <code>0 &lt;= l &lt; nb_lignes</code>, pas seulement <code>l &lt; nb_lignes</code>. Voir l’exercice pratique 2.</p>` }
   ],
   retenir: `
 <h2>Vocabulaire</h2>
@@ -693,7 +693,7 @@ Source[0,  0,  0,  1,   0 ]</pre>` },
     methode: `<p>Pour un exercice de graphes : dessine le graphe, écris les deux représentations proprement (en-têtes de lignes et de colonnes pour la matrice), et pour un parcours, fais un tableau de l’état de la file (ou de la pile) et des sommets marqués à chaque étape.</p>` },
   qcm: [
     { q: "Dans un graphe non orienté, le degré d’un sommet est…", c: ["sa distance au départ", "son nombre de voisins", "son numéro", "le nombre de cycles qui le contiennent"], a: 1, e: "Nombre d’arêtes qui le touchent.", ref: "i1" },
-    { q: "Un réseau d’abonnements (je suis quelqu’un qui ne me suit pas forcément) se modélise par…", c: ["un graphe non orienté", "un graphe orienté", "un arbre binaire", "une file"], a: 1, e: "La relation n’est pas symétrique : arcs orientés.", ref: "i2" },
+    { q: "Un réseau d’abonnements (je peux suivre quelqu’un qui ne me suit pas) se modélise par…", c: ["un graphe non orienté", "un graphe orienté", "un arbre binaire", "une file"], a: 1, e: "La relation n’est pas symétrique : arcs orientés.", ref: "i2" },
     { q: "La matrice d’adjacence d’un graphe non orienté est toujours…", c: ["triangulaire", "symétrique", "remplie de 1", "de taille 2 × 2"], a: 1, e: "S’il y a une arête de i à j, il y en a une de j à i.", ref: "i3" },
     { q: "Combien de cases a la matrice d’adjacence d’un graphe à 100 sommets ?", c: ["100", "200", "1 000", "10 000"], a: 3, e: "n² = 100 × 100.", ref: "i3" },
     { q: "Dans <code>g = {\"A\": [\"B\", \"C\"], \"B\": [\"A\"], \"C\": [\"A\"]}</code>, quel est le degré de A ?", c: ["1", "2", "3", "0"], a: 1, e: "Longueur de la liste des voisins de A.", ref: "i4" },

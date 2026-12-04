@@ -443,7 +443,7 @@ CH.push({
     { id: "i6", t: "Comparer : le même compte bancaire dans les trois paradigmes", h: `
 <p>Version impérative : un état global modifié par des procédures.</p>
 [[para-compte-imp]]
-<p>Version fonctionnelle : une fonction pure calcule le nouveau solde à partir de l’ancien et d’une opération ; l’historique est un tuple qu’on ne modifie jamais. Bonus : on peut <b>rejouer</b> l’historique jusqu’à n’importe quel moment.</p>
+<p>Version fonctionnelle : une fonction pure calcule le nouveau solde à partir de l’ancien et d’une opération ; l’historique est un tuple qu’on ne modifie jamais. On peut aussi <b>rejouer</b> l’historique jusqu’à n’importe quel moment.</p>
 [[para-compte-fonc]]
 <p>Version objet : voir l’idée précédente.</p>
 <div class="tab-wrap"><table><tr><th></th><th>impératif</th><th>fonctionnel</th><th>objet</th></tr>

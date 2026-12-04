@@ -51,7 +51,7 @@ var PAGE_EPREUVE = {
 <li><b>Répartir le temps.</b> Environ 1 h par exercice, proportionnellement aux points, et 20 à 30 min de relecture. Ne reste jamais bloqué plus de 5 min sur une question : les questions suivantes sont souvent faisables en admettant le résultat d’avant.</li>
 <li><b>Questions « que renvoie / qu’affiche ».</b> Fais un tableau des variables à chaque tour de boucle ou dessine la pile des appels (chapitre 2). Écris le résultat <b>et</b> la justification.</li>
 <li><b>Questions de code.</b> Recopie la signature (<code>def f(t, x):</code>), indente nettement (des traits verticaux aident), réutilise les fonctions déjà définies dans le sujet, respecte l’interface imposée (pile, file, classe) et n’importe pas de bibliothèque que l’énoncé n’autorise pas.</li>
-<li><b>Questions de justification.</b> Une phrase complète avec le vocabulaire exact : « cas de base », « appel récursif », « LIFO », « clé primaire », « coût linéaire ». Depuis 2027, l’orthographe, la syntaxe, le lexique et l’organisation du propos valent 2 points.</li>
+<li><b>Questions de justification.</b> Une phrase complète avec le vocabulaire exact : « cas de base », « appel récursif », « LIFO », « clé primaire », « coût linéaire ». À partir de la session 2027, l’orthographe, la syntaxe, le lexique et l’organisation du propos valent 2 points.</li>
 <li><b>Relecture.</b> Un <code>return</code> mal placé (dans la boucle), un <code>self</code> oublié, un cas vide non traité : ce sont les erreurs qui coûtent le plus de points.</li>
 </ol>
 

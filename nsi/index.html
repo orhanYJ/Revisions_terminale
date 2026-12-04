@@ -773,7 +773,7 @@ html.mo .code>.fondu-d{transition:opacity .25s}
 <script src="../commun/compte/compte.js?v=749b491d"></script>
 <!-- compte:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
-<script src="par-coeur.js?v=6f5e96c2" defer></script>
+<script src="par-coeur.js?v=3b7aefd9" defer></script>
 <!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=10" defer></script>
@@ -2007,7 +2007,7 @@ Un <b>attribut</b> est une variable attachée à un objet ; une <b>méthode</b> 
       { q: "Écrire la méthode <code>sortir(self, immat)</code> qui libère la place du véhicule dont l’immatriculation est <code>immat</code> et renvoie True, ou renvoie False s’il n’est pas dans le parking.", pts: "1,5 pt", c: `<p>Piège : une place libre vaut <code>None</code>, et <code>None.immat</code> lève une <code>AttributeError</code>. Il faut tester <code>v is not None</code> <b>avant</b> <code>v.immat</code> (le <code>and</code> s’arrête au premier faux).</p>[[c1-ecrit-corr]]` },
       { q: `On écrit <code>v = Vehicule("AB-123-CD", "voiture")</code>, puis <code>p.garer(v)</code>, puis <code>v.categorie = "moto"</code>. Le véhicule garé est-il modifié ? Expliquer.`, pts: "1 pt", c: `<p>Oui. La liste <code>p.places</code> contient une <b>référence</b> vers l’objet <code>v</code>, pas une copie : modifier l’objet par <code>v</code> modifie le véhicule garé (mutation partagée).</p>` }
     ],
-    methode: `<p>À l’écrit : recopie la signature (<code>def garer(self, vehicule):</code>), indente proprement, n’oublie ni <code>self</code> ni <code>self.</code> devant les attributs, et place le <code>return</code> « échec » après la boucle. Quand une méthode existe déjà (<code>nb_libres</code>), l’énoncé attend que tu la réutilises.</p>` },
+    methode: `<p>À l’écrit : recopie la signature (<code>def garer(self, vehicule):</code>), indente proprement, mets <code>self</code> en premier paramètre et <code>self.</code> devant les attributs, et place le <code>return</code> « échec » après la boucle. Quand une méthode existe déjà (<code>nb_libres</code>), l’énoncé attend que tu la réutilises.</p>` },
   qcm: [
     { q: "Dans <code>c = Compte(\"Ada\", 100)</code>, que désigne <code>c</code> ?", c: ["La classe Compte", "Un objet (une instance) de la classe Compte", "Une méthode", "Le constructeur"], a: 1, e: "<code>Compte(…)</code> crée une instance ; <code>c</code> contient une référence vers cet objet.", ref: "i2" },
     { q: "Quel est le rôle de la méthode <code>__init__</code> ?", c: ["Afficher l’objet", "Initialiser les attributs d’un objet qui vient d’être créé", "Supprimer l’objet", "Comparer deux objets"], a: 1, e: "Elle est appelée automatiquement à l’instanciation et crée les attributs avec <code>self.x = …</code>.", ref: "i3" },
@@ -2645,7 +2645,7 @@ CH.push({
   qcm: [
     { q: "Qu’est-ce qu’une fonction récursive ?", c: ["Une fonction qui contient une boucle", "Une fonction qui s’appelle elle-même", "Une fonction sans paramètre", "Une fonction qui renvoie une liste"], a: 1, e: "Elle résout un problème en s’appelant sur une donnée plus petite.", ref: "i1" },
     { q: "Que manque-t-il le plus souvent à une fonction récursive qui ne s’arrête pas ?", c: ["Un print", "Un cas de base atteignable", "Une boucle for", "Une variable globale"], a: 1, e: "Sans cas de base atteint, les appels s’enchaînent jusqu’à la RecursionError.", ref: "i2" },
-    { q: "Que vaut <code>factorielle(4)</code> avec la définition du cours ?", c: ["4", "10", "24", "120"], a: 2, e: "4 × 3 × 2 × 1 = 24.", ref: "i2" },
+    { q: "Que vaut <code>factorielle(4)</code> avec la définition du chapitre ?", c: ["4", "10", "24", "120"], a: 2, e: "4 × 3 × 2 × 1 = 24.", ref: "i2" },
     { q: "Lors de l’appel <code>factorielle(3)</code>, combien de cadres la pile contient-elle au maximum ?", c: ["1", "3", "4", "6"], a: 2, e: "factorielle(3), (2), (1) et (0) sont en attente en même temps : 4 cadres.", ref: "i3" },
     { q: "Que contient un cadre de la pile d’exécution ?", c: ["Le code source du programme", "Les paramètres et variables locales d’un appel en cours", "Toutes les variables globales", "Le résultat final"], a: 1, e: "Chaque appel a son propre cadre ; les variables de deux appels sont distinctes.", ref: "i3" },
     { q: "Quelle est la limite par défaut du nombre d’appels imbriqués en Python ?", c: ["100", "1 000", "65 536", "Il n’y en a pas"], a: 1, e: "<code>sys.getrecursionlimit()</code> renvoie 1000 ; au-delà : RecursionError.", ref: "i4" },
@@ -3302,7 +3302,7 @@ Une <b>implémentation</b> est une façon concrète de réaliser cette interface
     { t: "Perdre la tête de la liste en la parcourant", h: `[[c3-p-tete]]<p>En déplaçant <code>lst.tete</code> pour avancer, on détruit la liste. Il faut une variable de parcours : <code>m = lst.tete</code> puis <code>m = m.suivant</code>.</p>` },
     { t: "Inverser les opérandes en dépilant", h: `[[c3-p-ordre]]<p>Le premier dépilé est le dernier empilé : pour <code>a - b</code>, on dépile d’abord <code>b</code>.</p>` },
     { t: "Oublier de mettre à jour la queue d’une file chaînée", h: `<p>Dans <code>enfiler</code>, il faut relier l’ancien dernier maillon au nouveau (<code>self.queue.suivant = m</code>) <b>et</b> déplacer la référence <code>self.queue</code>. Quand la file devient vide, la tête et la queue doivent toutes deux valoir <code>None</code>.</p>` },
-    { t: "Utiliser les opérations d’une implémentation au lieu de l’interface", h: `<p>Si l’énoncé donne une interface (<code>empiler</code>, <code>depiler</code>, <code>est_vide</code>), n’écris pas <code>p.contenu[-1]</code> ou <code>len(p.contenu)</code> : tu supposerais une implémentation particulière, et la réponse est comptée fausse.</p>` }
+    { t: "Utiliser les opérations d’une implémentation au lieu de l’interface", h: `<p>Si l’énoncé donne une interface (<code>empiler</code>, <code>depiler</code>, <code>est_vide</code>), n’écris pas <code>p.contenu[-1]</code> ou <code>len(p.contenu)</code> : tu supposerais une implémentation particulière, que l’énoncé ne donne pas.</p>` }
   ],
   retenir: `
 <h2>Les trois structures</h2>
@@ -4044,7 +4044,7 @@ CH.push({
     "Répondre aux causes typiques de bugs listées par le programme : typage, effets de bord non désirés, débordements dans les tableaux, instruction conditionnelle non exhaustive, choix des inégalités, comparaisons et calculs entre flottants, mauvais nommage des variables.",
     "Prolonger le travail de Première : spécification, assertions, documentation, construction de jeux de tests ; apprendre à anticiper ses erreurs."
   ],
-  intro: `<div class="boite ex"><div class="lab"># pourquoi ce chapitre compte double</div><p>Il est transversal : il sert dans tous les autres chapitres, et c’est le cœur de la <b>partie pratique</b> (1 h sur machine) : écrire une fonction, la tester avec des assertions, trouver et corriger un bug, expliquer son code à l’examinateur.</p></div>`,
+  intro: `<div class="boite ex"><div class="lab"># place dans l’épreuve</div><p>Il est transversal : il sert dans tous les autres chapitres, et il correspond à la <b>partie pratique</b> (1 h sur machine) : écrire une fonction, la tester avec des assertions, trouver et corriger un bug, expliquer son code à l’examinateur.</p></div>`,
   idees: [
     { id: "i1", t: "Pourquoi découper un programme en modules", h: `
 <p>Un programme de plusieurs milliers de lignes dans un seul fichier devient illisible. On le découpe en <b>modules</b> : des fichiers <code>.py</code> qui regroupent des fonctions (ou des classes) sur un même thème. Avantages : chaque module se comprend, se teste et se corrige seul ; on le <b>réutilise</b> dans d’autres programmes ; plusieurs personnes travaillent en parallèle.</p>
@@ -4063,7 +4063,7 @@ CH.push({
 
     { id: "i3", t: "API et documentation : lire avant d’appeler", h: `
 <div class="boite def"><div class="lab">"""définition"""</div><p>Une <b>API</b> (<i>Application Programming Interface</i>) est l’ensemble des fonctions, classes et constantes qu’un module (ou un service) met à disposition, avec leur <b>contrat</b> : paramètres attendus, valeur renvoyée, erreurs possibles. On s’en sert sans connaître le code qui est derrière.</p></div>
-<p>Lire la documentation évite des erreurs bêtes. Exemple classique : <code>random.randint(a, b)</code> peut renvoyer <code>b</code>, alors que <code>range(a, b)</code> s’arrête avant <code>b</code>.</p>
+<p>Lire la documentation évite des erreurs. Exemple classique : <code>random.randint(a, b)</code> peut renvoyer <code>b</code>, alors que <code>range(a, b)</code> s’arrête avant <code>b</code>.</p>
 [[c4-randint]]
 <p>La documentation d’une fonction Python est sa <b>docstring</b>, la chaîne placée juste sous le <code>def</code>. <code>help(fonction)</code> l’affiche dans la console ; elle est aussi rangée dans <code>fonction.__doc__</code>.</p>
 [[c4-doc]]
@@ -5239,7 +5239,7 @@ CH.push({
 <p>La <b>puissance rapide</b> du chapitre Récursivité suit le même schéma : a<sup>n</sup> se déduit de a<sup>n//2</sup>, un seul sous-problème deux fois plus petit.</p>` },
 
     { id: "i3", t: "Fusionner deux listes triées", h: `
-<p>Le cœur du tri fusion est une opération simple : <b>fusionner</b> deux listes déjà triées en une seule liste triée. On compare les deux éléments « en tête », on prend le plus petit, on avance dans la liste d’où il vient, et on recommence. Quand une liste est épuisée, on recopie le reste de l’autre.</p>
+<p>Le tri fusion repose sur une opération simple : <b>fusionner</b> deux listes déjà triées en une seule liste triée. On compare les deux éléments « en tête », on prend le plus petit, on avance dans la liste d’où il vient, et on recommence. Quand une liste est épuisée, on recopie le reste de l’autre.</p>
 [[dpr-fusion]]
 <p>Chaque comparaison place un élément définitivement : fusionner deux listes de longueurs <i>p</i> et <i>q</i> demande <b>au plus <i>p</i> + <i>q</i> − 1 comparaisons</b>. La fusion est donc de coût <b>linéaire</b>. Le test <code>a[i] &lt;= b[j]</code> (et non <code>&lt;</code>) garde dans l’ordre d’origine deux éléments égaux : le tri est dit <b>stable</b>.</p>
 <p>Dans l’animation, choisis « une fusion pas à pas » : les deux têtes sont comparées, la plus petite descend dans le résultat.</p>
@@ -5261,7 +5261,7 @@ CH.push({
 [[dpr-cout]]
 <div class="tab-wrap"><table><tr><th>n</th><th>tri fusion (mesuré)</th><th>n log₂ n</th><th>tri par insertion, liste à l’envers</th></tr>
 <tr><td>8</td><td>12</td><td>24</td><td>28</td></tr><tr><td>1 024</td><td>5 120</td><td>10 240</td><td>523 776</td></tr><tr><td>1 048 576</td><td>10 485 760</td><td>20 971 520</td><td>environ 550 milliards</td></tr></table></div>
-<p>Pour un million d’éléments, l’écart est d’un facteur 50 000 : à un milliard de comparaisons par seconde, le tri fusion prend une centième de seconde, le tri par insertion plus de 9 minutes. Le prix à payer : le tri fusion (dans cette version) <b>crée de nouvelles listes</b>, donc utilise de la mémoire supplémentaire proportionnelle à <i>n</i>.</p>
+<p>Pour un million d’éléments, l’écart est d’un facteur 50 000 : à un milliard de comparaisons par seconde, le tri fusion prend un centième de seconde, le tri par insertion plus de 9 minutes. Le prix à payer : le tri fusion (dans cette version) <b>crée de nouvelles listes</b>, donc utilise de la mémoire supplémentaire proportionnelle à <i>n</i>.</p>
 <div class="boite hp"><div class="lab"># pour aller plus loin</div><p>Aucun tri par comparaisons ne peut faire mieux que de l’ordre de <i>n</i> log₂ <i>n</i> comparaisons dans le pire cas : le tri fusion est optimal de ce point de vue. Le tri de Python (<code>sorted</code>, <code>list.sort</code>), appelé Timsort (Tim Peters, 2002), est un tri fusion amélioré qui profite des morceaux déjà triés.</p></div>` },
 
     { id: "i6", t: "Faire tourner une image d’un quart de tour", h: `
@@ -5287,7 +5287,7 @@ CH.push({
 <tr><td>puissance rapide</td><td>n // 2</td><td>1 appel</td><td>1 ou 2 multiplications</td><td>log₂ n</td></tr>
 <tr><td>tri fusion</td><td>milieu</td><td>2 moitiés</td><td>fusion (linéaire)</td><td>n log₂ n</td></tr>
 <tr><td>rotation d’image</td><td>4 quarts</td><td>4 quarts</td><td>permutation des quarts</td><td>n² log₂ n, mémoire constante</td></tr></table></div>
-<div class="boite hp"><div class="lab"># pour aller plus loin</div><p>Autres « diviser pour régner » célèbres : le <b>tri rapide</b> (<i>quicksort</i>, Tony Hoare, 1959-1961), qui partage la liste autour d’un pivot ; la multiplication rapide de grands entiers de <b>Karatsuba</b> (1960) ; la transformée de Fourier rapide (Cooley et Tukey, 1965), au cœur de la compression du son et des images.</p></div>` }
+<div class="boite hp"><div class="lab"># pour aller plus loin</div><p>Autres « diviser pour régner » célèbres : le <b>tri rapide</b> (<i>quicksort</i>, Tony Hoare, 1959-1961), qui partage la liste autour d’un pivot ; la multiplication rapide de grands entiers de <b>Karatsuba</b> (1960) ; la transformée de Fourier rapide (Cooley et Tukey, 1965), utilisée dans la compression du son et des images.</p></div>` }
   ],
   pieges: [
     { t: "Oublier de recopier le reste dans la fusion", h: `[[dpr-p-reste]]<p>La boucle s’arrête dès qu’<b>une</b> liste est épuisée : 5 et 9 sont perdus. Il faut ajouter <code>a[i:]</code> et <code>b[j:]</code> (l’un des deux est vide).</p>` },
@@ -5332,7 +5332,7 @@ CH.push({
       ] }
   ],
   ecrit: { titre: "Fusion récursive et inversions", points: "≈ 6 points · 45 min", note: "Exercice inventé pour le site, au format de l’épreuve écrite.",
-    enonce: `<p>Dans une liste <code>t</code>, une <b>inversion</b> est un couple d’indices (<i>i</i>, <i>j</i>) avec <i>i</i> &lt; <i>j</i> et <code>t[i] &gt; t[j]</code>. Le nombre d’inversions mesure le « désordre » d’une liste (il sert par exemple à comparer deux classements). On utilise la fonction <code>fusion</code> et le tri fusion du cours.</p>`,
+    enonce: `<p>Dans une liste <code>t</code>, une <b>inversion</b> est un couple d’indices (<i>i</i>, <i>j</i>) avec <i>i</i> &lt; <i>j</i> et <code>t[i] &gt; t[j]</code>. Le nombre d’inversions mesure le « désordre » d’une liste (il sert par exemple à comparer deux classements). On utilise la fonction <code>fusion</code> et le tri fusion du chapitre.</p>`,
     questions: [
       { q: "Donner les inversions de <code>[3, 1, 4, 2]</code>. Combien une liste de <i>n</i> éléments distincts rangés dans l’ordre décroissant en compte-t-elle ?", pts: "1 pt", c: `<p>(3, 1), (3, 2), (4, 2) : <b>3 inversions</b> (on cite les valeurs). Dans l’ordre décroissant, tous les couples sont inversés : <i>n</i>(<i>n</i> − 1)/2 (10 pour <i>n</i> = 5).</p>` },
       { q: "Écrire une version <b>récursive</b> <code>fusion_rec(a, b)</code> de la fusion de deux listes triées (sans boucle).", pts: "1,5 pt", c: `<p>Cas de base : si une liste est vide, renvoyer l’autre. Sinon, le plus petit des deux premiers éléments vient en tête, suivi de la fusion du reste : <code>[a[0]] + fusion_rec(a[1:], b)</code> ou <code>[b[0]] + fusion_rec(a, b[1:])</code>.</p>` },
@@ -5352,10 +5352,10 @@ CH.push({
     { q: "Combien d’appels à <code>tri_fusion</code> pour une liste de 8 éléments ?", c: ["8", "15", "16", "24"], a: 1, e: "1 + 2 + 4 + 8 = 15 = 2n − 1.", ref: "i4" },
     { q: "Quel est le coût du tri fusion dans le pire des cas ?", c: ["De l’ordre de n", "De l’ordre de n log₂ n", "De l’ordre de n²", "De l’ordre de 2ⁿ"], a: 1, e: "log₂ n niveaux, au plus n comparaisons par niveau.", ref: "i5" },
     { q: "Combien de niveaux de fusion pour trier 1 024 éléments ?", c: ["2", "10", "512", "1 024"], a: 1, e: "2¹⁰ = 1 024 : on divise par deux 10 fois avant d’atteindre des listes d’un élément.", ref: "i5" },
-    { q: "Quel est l’inconvénient de la version du cours du tri fusion par rapport au tri par insertion ?", c: ["Il est plus lent sur les grandes listes", "Il utilise de la mémoire supplémentaire (nouvelles listes)", "Il ne marche pas avec des doublons", "Il ne trie que des entiers"], a: 1, e: "Les découpages et les fusions créent de nouvelles listes, de taille totale proportionnelle à n.", ref: "i5" },
+    { q: "Quel est l’inconvénient de la version du tri fusion vue dans ce chapitre par rapport au tri par insertion ?", c: ["Il est plus lent sur les grandes listes", "Il utilise de la mémoire supplémentaire (nouvelles listes)", "Il ne marche pas avec des doublons", "Il ne trie que des entiers"], a: 1, e: "Les découpages et les fusions créent de nouvelles listes, de taille totale proportionnelle à n.", ref: "i5" },
     { q: "Après un quart de tour horaire d’une image n × n, que vaut le pixel nouveau[i][j] ?", c: ["ancien[j][i]", "ancien[n − 1 − j][i]", "ancien[i][n − 1 − j]", "ancien[n − 1 − i][n − 1 − j]"], a: 1, e: "La colonne de gauche, lue de bas en haut, devient la ligne du haut.", ref: "i6" },
-    { q: "Pourquoi la rotation d’image du cours a-t-elle un coût en mémoire (quasi) constant ?", c: ["Elle utilise une seconde image plus petite", "Elle échange les pixels sur place, avec une seule variable auxiliaire", "Elle ne traite qu’un quart de l’image", "Elle compresse l’image"], a: 1, e: "Seule la pile d’appels grandit, de log₂ n + 1 cadres au plus.", ref: "i6" },
-    { q: "Lequel de ces algorithmes n’est PAS un « diviser pour régner » ?", c: ["Le tri fusion", "La recherche dichotomique", "Le tri par sélection", "La puissance rapide"], a: 2, e: "Le tri par sélection cherche le minimum et le place, n fois : aucune division en sous-problèmes indépendants.", ref: "i7" }
+    { q: "Pourquoi la rotation d’image de ce chapitre a-t-elle un coût en mémoire (quasi) constant ?", c: ["Elle utilise une seconde image plus petite", "Elle échange les pixels sur place, avec une seule variable auxiliaire", "Elle ne traite qu’un quart de l’image", "Elle compresse l’image"], a: 1, e: "Seule la pile d’appels grandit, de log₂ n + 1 cadres au plus.", ref: "i6" },
+    { q: "Lequel de ces algorithmes n’est pas un « diviser pour régner » ?", c: ["Le tri fusion", "La recherche dichotomique", "Le tri par sélection", "La puissance rapide"], a: 2, e: "Le tri par sélection cherche le minimum et le place, n fois : aucune division en sous-problèmes indépendants.", ref: "i7" }
   ],
   cartes: [
     { r: "Diviser pour régner", v: "Diviser en sous-problèmes du même type, plus petits et indépendants ; les résoudre (récursivement) ; combiner leurs solutions." },
@@ -5901,7 +5901,7 @@ CH.push({
 <p>Signes qui doivent t’alerter à l’écrit : « nombre minimal / maximal », « meilleur », « nombre de façons », une fonction récursive à <b>plusieurs appels</b> dont les arguments se recoupent, une question « que peut-on reprocher à cette fonction ? ».</p>` }
   ],
   pieges: [
-    { t: "Un dictionnaire comme valeur par défaut", h: `[[dyn-p-defaut]]<p>La valeur par défaut <code>memo={}</code> est créée <b>une seule fois</b>, à la définition de la fonction : elle est partagée par tous les appels suivants. Ici c’est sans danger (les valeurs de Fibonacci ne changent pas), mais si la fonction a d’autres paramètres (les pièces !), les résultats d’un appel pollueront le suivant. Écris <code>memo=None</code> puis <code>if memo is None: memo = {}</code>, ou passe le dictionnaire explicitement.</p>` },
+    { t: "Un dictionnaire comme valeur par défaut", h: `[[dyn-p-defaut]]<p>La valeur par défaut <code>memo={}</code> est créée <b>une seule fois</b>, à la définition de la fonction : elle est partagée par tous les appels suivants. Ici c’est sans danger (les valeurs de Fibonacci ne changent pas), mais si la fonction a d’autres paramètres (les pièces), les résultats d’un appel pollueront le suivant. Écris <code>memo=None</code> puis <code>if memo is None: memo = {}</code>, ou passe le dictionnaire explicitement.</p>` },
     { t: "Remplir le tableau dans le mauvais ordre", h: `[[dyn-p-ordre]]<p>En partant de <code>k = n</code>, on utilise <code>f[k − 1]</code> et <code>f[k − 2]</code> qui valent encore 0. Dans la méthode ascendante, l’ordre de remplissage est <b>imposé</b> par les dépendances.</p>` },
     { t: "Créer une table avec [[0] * m] * n", h: `[[dyn-p-copie]]<p>Le <code>* 2</code> recopie la <b>référence</b> à la même liste : modifier une case modifie toute la colonne. Pour une table, utilise toujours une liste en compréhension.</p>` },
     { t: "Oublier le décalage d’indice entre la table et le mot", h: `<p>La table L a <i>n</i> + 1 lignes : la ligne <i>i</i> correspond aux <i>i</i> premières lettres, dont la dernière est <code>a[i - 1]</code>. Comparer <code>a[i]</code> et <code>b[j]</code> décale tout (et provoque un <code>IndexError</code> à la dernière ligne).</p>` },
@@ -6373,7 +6373,7 @@ CH.push({
 <p>Comptons les comparaisons de caractères sur un texte de 59 000 caractères (une phrase répétée 1 000 fois), pour un motif court qui apparaît et pour un motif plus long qui n’apparaît pas :</p>
 [[txt-compte]]
 <div class="tab-wrap"><table><tr><th>motif</th><th>naïf</th><th>Horspool</th></tr><tr><td>« roman » (5 caractères)</td><td>64 996</td><td>18 000</td></tr><tr><td>« Stendhal paru en 1831 » (21 caractères)</td><td>78 980</td><td>4 001</td></tr></table></div>
-<p>Le naïf fait toujours un peu plus de <i>n</i> comparaisons ; Horspool en fait de l’ordre de <i>n</i> / <i>m</i> quand les sauts sont grands : <b>plus le motif est long, plus il va vite</b>. C’est contre-intuitif et c’est le point à retenir. Mais il existe des cas défavorables, pour les deux algorithmes :</p>
+<p>Le naïf fait toujours un peu plus de <i>n</i> comparaisons ; Horspool en fait de l’ordre de <i>n</i> / <i>m</i> quand les sauts sont grands : <b>plus le motif est long, plus il va vite</b>. C’est le point à retenir. Mais il existe des cas défavorables, pour les deux algorithmes :</p>
 [[txt-pire]]
 <p>Le programme précise que l’étude du coût ne peut pas être exigée : on retient seulement que le pire cas reste de l’ordre de <i>n</i> × <i>m</i>, mais qu’en pratique (textes, ADN avec des motifs assez longs) Boyer-Moore est bien plus rapide.</p>` },
 
@@ -6426,11 +6426,11 @@ CH.push({
       ] }
   ],
   ecrit: { titre: "Un gène dans une séquence d’ADN", points: "≈ 6 points · 45 min", note: "Exercice inventé pour le site, au format de l’épreuve écrite.",
-    enonce: `<p>On cherche le motif <code>GCAGAGAG</code> dans la séquence <code>GCATCGCAGAGAGTATACAGTACG</code> (24 caractères) avec l’algorithme de Boyer-Moore dans la version de Horspool : comparaison de droite à gauche, puis décalage lu dans une table selon le caractère du texte situé sous la dernière case du motif. On utilise les fonctions <code>table_decalage</code> et <code>horspool</code> du cours.</p>`,
+    enonce: `<p>On cherche le motif <code>GCAGAGAG</code> dans la séquence <code>GCATCGCAGAGAGTATACAGTACG</code> (24 caractères) avec l’algorithme de Boyer-Moore dans la version de Horspool : comparaison de droite à gauche, puis décalage lu dans une table selon le caractère du texte situé sous la dernière case du motif. On utilise les fonctions <code>table_decalage</code> et <code>horspool</code> du chapitre.</p>`,
     questions: [
       { q: "Construire la table de décalage du motif. Que vaut le décalage pour T ?", pts: "1 pt", c: `<p><i>m</i> = 8. Indices 0 à 6 : G(0) → 7, C(1) → 6, A(2) → 5, G(3) → 4, A(4) → 3, G(5) → 2, A(6) → 1. Dernières valeurs : <b>G → 2, C → 6, A → 1</b>. T n’est pas dans le motif : décalage <b>8</b>.</p>` },
       { q: "Dérouler l’algorithme : pour chaque position de la fenêtre, indiquer le caractère sous la dernière case, le résultat de la comparaison et le décalage.", pts: "2 pts", c: `<p><i>i</i> = 0 : fenêtre GCATCGCA ; dernière case A ≠ G, échec immédiat ; sous la fin « A » → décalage 1.<br><i>i</i> = 1 : CATCGCAG ; G = G, A = A, puis C ≠ G : échec ; « G » → 2.<br><i>i</i> = 3 : TCGCAGAG ; G, A, G, A correspondent, puis C ≠ G : échec ; « G » → 2.<br><i>i</i> = 5 : GCAGAGAG ; les 8 caractères correspondent : <b>occurrence en 5</b> ; « G » → 2.<br><i>i</i> = 7 : AGAGAGTA ; A ≠ G : échec ; « A » → 1.<br><i>i</i> = 8 : GAGAGTAT ; T ≠ G : échec ; « T » → 8.<br><i>i</i> = 16 : ACAGTACG ; G = G, puis C ≠ A : échec ; « G » → 2.<br><i>i</i> = 18 &gt; 24 − 8 = 16 : fin.</p>` },
-      { q: "Combien de positions de fenêtre et de comparaisons de caractères ? Comparer avec l’algorithme naïf.", pts: "1 pt", c: `<p>7 positions de fenêtre et 1 + 3 + 5 + 8 + 1 + 1 + 2 = <b>21 comparaisons</b>. L’algorithme naïf essaie les 17 positions et fait 30 comparaisons (on le vérifie en exécutant les deux fonctions du cours).</p>[[txt-ecrit-corr]]` },
+      { q: "Combien de positions de fenêtre et de comparaisons de caractères ? Comparer avec l’algorithme naïf.", pts: "1 pt", c: `<p>7 positions de fenêtre et 1 + 3 + 5 + 8 + 1 + 1 + 2 = <b>21 comparaisons</b>. L’algorithme naïf essaie les 17 positions et fait 30 comparaisons (on le vérifie en exécutant les deux fonctions du chapitre).</p>[[txt-ecrit-corr]]` },
       { q: "Pourquoi ne met-on pas le dernier caractère du motif dans la table ?", pts: "1 pt", c: `<p>Sa distance à la fin du motif est 0 : la fenêtre ne bougerait plus quand ce caractère se trouve sous la dernière case (boucle infinie).</p>` },
       { q: "Expliquer pourquoi l’algorithme est d’autant plus efficace que le motif est long.", pts: "1 pt", c: `<p>Quand le caractère sous la dernière case n’apparaît pas dans le motif, la fenêtre saute de <i>m</i> cases d’un coup : avec un long motif, on examine une petite fraction des caractères du texte (environ <i>n</i>/<i>m</i> dans le meilleur cas). Le naïf, lui, regarde au moins chaque caractère une fois.</p>` }
     ],
@@ -7447,7 +7447,7 @@ CH.push({
     { id: "i6", t: "Comparer : le même compte bancaire dans les trois paradigmes", h: `
 <p>Version impérative : un état global modifié par des procédures.</p>
 [[para-compte-imp]]
-<p>Version fonctionnelle : une fonction pure calcule le nouveau solde à partir de l’ancien et d’une opération ; l’historique est un tuple qu’on ne modifie jamais. Bonus : on peut <b>rejouer</b> l’historique jusqu’à n’importe quel moment.</p>
+<p>Version fonctionnelle : une fonction pure calcule le nouveau solde à partir de l’ancien et d’une opération ; l’historique est un tuple qu’on ne modifie jamais. On peut aussi <b>rejouer</b> l’historique jusqu’à n’importe quel moment.</p>
 [[para-compte-fonc]]
 <p>Version objet : voir l’idée précédente.</p>
 <div class="tab-wrap"><table><tr><th></th><th>impératif</th><th>fonctionnel</th><th>objet</th></tr>
@@ -7883,7 +7883,7 @@ CH.push({
 <li><b>1958</b> : <b>Jack Kilby</b> (Texas Instruments) réalise le premier <b>circuit intégré</b> (plusieurs composants sur une seule puce) ; Robert Noyce en propose une version au silicium en 1959.</li>
 <li><b>1965</b> : <b>Gordon Moore</b> observe que le nombre de transistors par puce double à intervalle régulier (il fixe ce rythme à environ deux ans en 1975) : la « loi de Moore », une observation, pas une loi physique.</li>
 <li><b>1971</b> : <b>Intel 4004</b>, premier <b>microprocesseur</b> commercialisé : tout le processeur sur une puce, 2 300 transistors.</li>
-<li><b>1973</b> : en France, le <b>Micral N</b> (société R2E, conçu par François Gernelle), est le premier micro-ordinateur commercial à microprocesseur. Puis l’Apple II (1977), l’IBM PC (1981), le Macintosh (1984) mettent l’ordinateur sur les bureaux et dans les foyers.</li>
+<li><b>1973</b> : en France, le <b>Micral N</b> (société R2E, conçu par François Gernelle) est le premier micro-ordinateur commercial à microprocesseur. Puis l’Apple II (1977), l’IBM PC (1981), le Macintosh (1984) mettent l’ordinateur sur les bureaux et dans les foyers.</li>
 <li><b>2007</b> : l’iPhone popularise le <b>smartphone</b> ; ses composants sont réunis sur un <b>système sur puce</b> (SoC : processeur, mémoire, radio, graphisme), au programme de Terminale.</li></ul>
 [[hist-moore]]
 <p>Le calcul donne environ 77 milliards de transistors en 2021 : c’est l’ordre de grandeur des plus grosses puces grand public de cette année-là (57 milliards pour l’Apple M1 Max, 2021). La loi de Moore a tenu un demi-siècle ; elle ralentit depuis les années 2010, la gravure approchant des limites physiques.</p>` },
@@ -10230,7 +10230,7 @@ for n in [2, 10, 100, 1000]:
     print(n, "personnes :", cles_symetriques(n), "clés secrètes, ou", 2 * n, "clés en asymétrique")`, { out: "2 personnes : 1 clés secrètes, ou 4 clés en asymétrique\n10 personnes : 45 clés secrètes, ou 20 clés en asymétrique\n100 personnes : 4950 clés secrètes, ou 200 clés en asymétrique\n1000 personnes : 499500 clés secrètes, ou 2000 clés en asymétrique" });
 
 C("cr-rsa", String.raw`
-# RSA « jouet » : de très petits nombres, pour voir le principe (jamais pour de vrai !)
+# RSA « jouet » : de très petits nombres, pour voir le principe (jamais en pratique)
 p, q = 61, 53                   # deux nombres premiers, gardés secrets
 n = p * q                       # 3233 : public
 phi = (p - 1) * (q - 1)         # 3120 : secret
@@ -10464,7 +10464,7 @@ CH.push({
 
     { id: "i2", t: "Le chiffrement symétrique : César", h: `
 <div class="boite def"><div class="lab">"""définition"""</div><p>Un chiffrement est <b>symétrique</b> quand la <b>même clé</b> sert à chiffrer et à déchiffrer. Les deux correspondants doivent donc partager cette clé, et la garder secrète.</p></div>
-<p>Le plus ancien exemple connu : le <b>chiffre de César</b>, que Suétone attribue à Jules César : chaque lettre est remplacée par celle qui se trouve 3 rangs plus loin dans l’alphabet (A → D, B → E… Z → C). La clé est le décalage.</p>
+<p>Un exemple ancien : le <b>chiffre de César</b>, que Suétone attribue à Jules César : chaque lettre est remplacée par celle qui se trouve 3 rangs plus loin dans l’alphabet (A → D, B → E… Z → C). La clé est le décalage.</p>
 [[cr-cesar]]
 <p>Exécute-le pas à pas : regarde l’indice <code>i</code> de chaque lettre et le modulo 26 qui fait revenir Z sur C.</p>
 [[w-trace|cr-tr-cesar]]
@@ -10499,7 +10499,7 @@ CH.push({
 <div class="boite histoire"><div class="lab"># git log --histoire</div><p><span class="commit">1976 <b>·</b></span> Whitfield Diffie et Martin Hellman publient l’idée de la cryptographie à clé publique et une méthode pour fabriquer un secret commun à travers un canal espionné. <span class="commit">1977 <b>·</b></span> Rivest, Shamir et Adleman proposent RSA. (Des chercheurs du renseignement britannique avaient trouvé des idées voisines quelques années plus tôt, restées secrètes jusqu’en 1997.)</p></div>` },
 
     { id: "i5", t: "Échanger une clé symétrique grâce à l’asymétrique", h: `
-<p>On combine le meilleur des deux : l’asymétrique pour partager un secret, le symétrique pour tout le reste. C’est le <b>chiffrement hybride</b>, au cœur de la capacité du programme :</p>
+<p>On combine le meilleur des deux : l’asymétrique pour partager un secret, le symétrique pour tout le reste. C’est le <b>chiffrement hybride</b>, que le programme demande de décrire :</p>
 <ol><li>le serveur possède une paire de clés ; il donne sa <b>clé publique</b> au client ;</li>
 <li>le client tire au hasard une <b>clé de session</b> symétrique ;</li>
 <li>il la <b>chiffre avec la clé publique</b> du serveur et l’envoie ;</li>
@@ -10577,7 +10577,7 @@ CH.push({
     { q: "Combien de clés différentes (non nulles) le chiffre de César offre-t-il ?", c: ["3", "25", "26 × 26", "2¹²⁸"], a: 1, e: "Les décalages de 1 à 25 ; un décalage de 26 redonne le texte.", ref: "i2" },
     { q: "Quelle méthode casse une substitution lettre à lettre ?", c: ["Le hachage", "L’analyse des fréquences", "Le routage", "Le tri fusion"], a: 1, e: "La lettre la plus fréquente du cryptogramme code souvent E.", ref: "i2" },
     { q: "Que vaut <code>12 ^ 10</code> en Python ?", c: ["22", "6", "2", "120"], a: 1, e: "1100 ⊕ 1010 = 0110 = 6.", ref: "i3" },
-    { q: "Pourquoi le XOR convient-il au chiffrement symétrique ?", c: ["Il est irréversible", "(m ⊕ k) ⊕ k = m : la même clé chiffre et déchiffre", "Il compresse le message", "Il ne demande pas de clé"], a: 1, e: "C’est sa propriété clé.", ref: "i3" },
+    { q: "Pourquoi le XOR convient-il au chiffrement symétrique ?", c: ["Il est irréversible", "(m ⊕ k) ⊕ k = m : la même clé chiffre et déchiffre", "Il compresse le message", "Il ne demande pas de clé"], a: 1, e: "C’est ce qui définit le chiffrement symétrique.", ref: "i3" },
     { q: "AES est…", c: ["un chiffrement asymétrique", "le standard actuel de chiffrement symétrique", "une autorité de certification", "un protocole de routage"], a: 1, e: "Advanced Encryption Standard (2001), blocs de 128 bits.", ref: "i3" },
     { q: "Combien faut-il de clés secrètes pour que 10 personnes puissent chacune communiquer en privé avec chaque autre en symétrique ?", c: ["10", "20", "45", "100"], a: 2, e: "10 × 9 / 2 = 45 : une par paire.", ref: "i3" },
     { q: "Pour envoyer un message confidentiel à Bob en asymétrique, Alice le chiffre avec…", c: ["sa propre clé privée", "la clé publique de Bob", "la clé privée de Bob", "sa propre clé publique"], a: 1, e: "Seul Bob, avec sa clé privée, pourra le déchiffrer.", ref: "i4" },
@@ -11234,7 +11234,7 @@ CH.push({
         { q: "À l’oral : combien de comparaisons au plus pour une recherche ? Que se passe-t-il si l’on insère les clés dans l’ordre croissant ?", c: `<p>Au plus la hauteur de l’arbre. Clés insérées triées : chaque nouvelle clé va à droite de la précédente, l’arbre est un peigne de hauteur <i>n</i> et la recherche devient linéaire, comme dans une liste.</p>` }
       ] }
   ],
-  ecrit: { titre: "Arbres d’expressions arithmétiques", points: "≈ 6 points · 45 min", note: "Exercice inventé pour le site, au format de l’épreuve écrite. On utilise la classe <code>Noeud</code> du cours.",
+  ecrit: { titre: "Arbres d’expressions arithmétiques", points: "≈ 6 points · 45 min", note: "Exercice inventé pour le site, au format de l’épreuve écrite. On utilise la classe <code>Noeud</code> du chapitre.",
     enonce: `<p>On représente une expression arithmétique par un arbre binaire : les feuilles portent des nombres, les nœuds internes un opérateur parmi <code>+ - * /</code>. On étudie l’expression <b>2 × (5 + 3) − 4</b>.</p>`,
     questions: [
       { q: "Dessiner l’arbre de cette expression. Quelle est sa racine ? Combien a-t-il de feuilles ?", pts: "1 pt", c: `<p>La dernière opération effectuée est la soustraction : c’est la racine. Sous-arbre gauche : × (feuille 2, et + avec les feuilles 5 et 3) ; sous-arbre droit : la feuille 4. Quatre feuilles : 2, 5, 3, 4.</p><pre class="mono petit">        −
@@ -11921,7 +11921,7 @@ CH.push({
     { t: "Oublier l’arête retour d’un graphe non orienté", h: `<p>Ajouter <code>b</code> aux voisins de <code>a</code> sans ajouter <code>a</code> aux voisins de <code>b</code> crée un graphe orienté sans le vouloir : les parcours depuis <code>b</code> ne voient plus <code>a</code>.</p>` },
     { t: "Confondre file et pile", h: `<p>Largeur ↔ <b>file</b> (<code>pop(0)</code>), profondeur ↔ <b>pile</b> (<code>pop()</code>). Changer l’un pour l’autre change complètement l’ordre de visite, et seul le parcours en largeur donne des plus courts chemins.</p>` },
     { t: "Croire qu’un graphe est connexe", h: `<p>Un parcours depuis un sommet n’atteint que sa « composante ». Pour traiter tous les sommets (détection de cycle, par exemple), on relance un parcours depuis chaque sommet non encore visité.</p>` },
-    { t: "Sortir des limites d’une grille", h: `<p>Pour un labyrinthe en grille, l’indice −1 est accepté par Python (il désigne la dernière ligne !) : il faut tester <code>0 &lt;= l &lt; nb_lignes</code>, pas seulement <code>l &lt; nb_lignes</code>. Voir l’exercice pratique 2.</p>` }
+    { t: "Sortir des limites d’une grille", h: `<p>Pour un labyrinthe en grille, l’indice −1 est accepté par Python (il désigne la dernière ligne) : il faut tester <code>0 &lt;= l &lt; nb_lignes</code>, pas seulement <code>l &lt; nb_lignes</code>. Voir l’exercice pratique 2.</p>` }
   ],
   retenir: `
 <h2>Vocabulaire</h2>
@@ -11980,7 +11980,7 @@ Source[0,  0,  0,  1,   0 ]</pre>` },
     methode: `<p>Pour un exercice de graphes : dessine le graphe, écris les deux représentations proprement (en-têtes de lignes et de colonnes pour la matrice), et pour un parcours, fais un tableau de l’état de la file (ou de la pile) et des sommets marqués à chaque étape.</p>` },
   qcm: [
     { q: "Dans un graphe non orienté, le degré d’un sommet est…", c: ["sa distance au départ", "son nombre de voisins", "son numéro", "le nombre de cycles qui le contiennent"], a: 1, e: "Nombre d’arêtes qui le touchent.", ref: "i1" },
-    { q: "Un réseau d’abonnements (je suis quelqu’un qui ne me suit pas forcément) se modélise par…", c: ["un graphe non orienté", "un graphe orienté", "un arbre binaire", "une file"], a: 1, e: "La relation n’est pas symétrique : arcs orientés.", ref: "i2" },
+    { q: "Un réseau d’abonnements (je peux suivre quelqu’un qui ne me suit pas) se modélise par…", c: ["un graphe non orienté", "un graphe orienté", "un arbre binaire", "une file"], a: 1, e: "La relation n’est pas symétrique : arcs orientés.", ref: "i2" },
     { q: "La matrice d’adjacence d’un graphe non orienté est toujours…", c: ["triangulaire", "symétrique", "remplie de 1", "de taille 2 × 2"], a: 1, e: "S’il y a une arête de i à j, il y en a une de j à i.", ref: "i3" },
     { q: "Combien de cases a la matrice d’adjacence d’un graphe à 100 sommets ?", c: ["100", "200", "1 000", "10 000"], a: 3, e: "n² = 100 × 100.", ref: "i3" },
     { q: "Dans <code>g = {\"A\": [\"B\", \"C\"], \"B\": [\"A\"], \"C\": [\"A\"]}</code>, quel est le degré de A ?", c: ["1", "2", "3", "0"], a: 1, e: "Longueur de la liste des voisins de A.", ref: "i4" },
@@ -12149,7 +12149,7 @@ var PAGE_EPREUVE = {
 <li><b>Répartir le temps.</b> Environ 1 h par exercice, proportionnellement aux points, et 20 à 30 min de relecture. Ne reste jamais bloqué plus de 5 min sur une question : les questions suivantes sont souvent faisables en admettant le résultat d’avant.</li>
 <li><b>Questions « que renvoie / qu’affiche ».</b> Fais un tableau des variables à chaque tour de boucle ou dessine la pile des appels (chapitre 2). Écris le résultat <b>et</b> la justification.</li>
 <li><b>Questions de code.</b> Recopie la signature (<code>def f(t, x):</code>), indente nettement (des traits verticaux aident), réutilise les fonctions déjà définies dans le sujet, respecte l’interface imposée (pile, file, classe) et n’importe pas de bibliothèque que l’énoncé n’autorise pas.</li>
-<li><b>Questions de justification.</b> Une phrase complète avec le vocabulaire exact : « cas de base », « appel récursif », « LIFO », « clé primaire », « coût linéaire ». Depuis 2027, l’orthographe, la syntaxe, le lexique et l’organisation du propos valent 2 points.</li>
+<li><b>Questions de justification.</b> Une phrase complète avec le vocabulaire exact : « cas de base », « appel récursif », « LIFO », « clé primaire », « coût linéaire ». À partir de la session 2027, l’orthographe, la syntaxe, le lexique et l’organisation du propos valent 2 points.</li>
 <li><b>Relecture.</b> Un <code>return</code> mal placé (dans la boucle), un <code>self</code> oublié, un cas vide non traité : ce sont les erreurs qui coûtent le plus de points.</li>
 </ol>
 

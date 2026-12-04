@@ -626,7 +626,7 @@ Une <b>implémentation</b> est une façon concrète de réaliser cette interface
     { t: "Perdre la tête de la liste en la parcourant", h: `[[c3-p-tete]]<p>En déplaçant <code>lst.tete</code> pour avancer, on détruit la liste. Il faut une variable de parcours : <code>m = lst.tete</code> puis <code>m = m.suivant</code>.</p>` },
     { t: "Inverser les opérandes en dépilant", h: `[[c3-p-ordre]]<p>Le premier dépilé est le dernier empilé : pour <code>a - b</code>, on dépile d’abord <code>b</code>.</p>` },
     { t: "Oublier de mettre à jour la queue d’une file chaînée", h: `<p>Dans <code>enfiler</code>, il faut relier l’ancien dernier maillon au nouveau (<code>self.queue.suivant = m</code>) <b>et</b> déplacer la référence <code>self.queue</code>. Quand la file devient vide, la tête et la queue doivent toutes deux valoir <code>None</code>.</p>` },
-    { t: "Utiliser les opérations d’une implémentation au lieu de l’interface", h: `<p>Si l’énoncé donne une interface (<code>empiler</code>, <code>depiler</code>, <code>est_vide</code>), n’écris pas <code>p.contenu[-1]</code> ou <code>len(p.contenu)</code> : tu supposerais une implémentation particulière, et la réponse est comptée fausse.</p>` }
+    { t: "Utiliser les opérations d’une implémentation au lieu de l’interface", h: `<p>Si l’énoncé donne une interface (<code>empiler</code>, <code>depiler</code>, <code>est_vide</code>), n’écris pas <code>p.contenu[-1]</code> ou <code>len(p.contenu)</code> : tu supposerais une implémentation particulière, que l’énoncé ne donne pas.</p>` }
   ],
   retenir: `
 <h2>Les trois structures</h2>

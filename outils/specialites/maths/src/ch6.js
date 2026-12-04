@@ -36,7 +36,7 @@ var CH6 = {
 <div data-anim="regle"></div>
 [prop|Conséquences]Pour $a>0$, $b>0$ et $n\in\Z$ : $$\ln\frac1a=-\ln a,\qquad\ln\frac ab=\ln a-\ln b,\qquad\ln(a^n)=n\ln a,\qquad\ln\sqrt a=\frac12\ln a.$$[/]
 [ex|Calculs]$\ln8=\ln(2^3)=3\ln2\approx2{,}079$ ; $\ln\frac{1}{\e^2}=-2$ ; $\ln\sqrt\e=\frac12$ ; $\e^{2\ln3}=\left(\e^{\ln3}\right)^2=9$ ; $\ln12-\ln3=\ln4=2\ln2$.[/]
-[piege|Il n'y a pas de formule pour une somme]<span class="rature">$\ln(a+b)=\ln a+\ln b$</span> est faux : $\ln(1+1)=\ln2\approx0{,}69$ alors que $\ln1+\ln1=0$. Et <span class="rature">$\ln(a)\times\ln(b)=\ln(ab)$</span> aussi.[/]` },
+[piege|Il n'y a pas de formule pour une somme]<span class="rature">$\ln(a+b)=\ln a+\ln b$</span> est faux : $\ln(1+1)=\ln2\approx0{,}69$ alors que $\ln1+\ln1=0$. De même, <span class="rature">$\ln(a)\times\ln(b)=\ln(ab)$</span> est faux.[/]` },
     { id: "equations", titre: "Équations, inéquations, seuils", html: R`
 [prop|Comparer]Pour $a>0$ et $b>0$ : $\ln a=\ln b\iff a=b$ et $\ln a<\ln b\iff a<b$. Le signe : $\ln x<0$ sur $]0;1[$, $\ln1=0$, $\ln x>0$ sur $]1;+\infty[$.[/]
 [meth|Résoudre une équation avec ln]

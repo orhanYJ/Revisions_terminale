@@ -180,5 +180,12 @@
  },
  "ses": {
   "e1|auteur|Donella et Dennis Meadows, Jørgen Randers, William Behrens": "e1|auteur|Donella Meadows (dir.)"
+ },
+ "maths": {
+  "ch7|prop|Un taux d'accroissement": "ch7|prop|Un taux d'accroissement célèbre"
+ },
+ "hlp": {
+  "cit|jetaisdevenuunproblemeamoimeme": "cit|jesuisdevenupourmoimemeuneenigme",
+  "e5|rep|1755|Rousseau, Discours sur l’origine de l’inégalité : ": "e5|rep|1755|Rousseau, Discours sur l’origine de l’inégalité."
  }
 }

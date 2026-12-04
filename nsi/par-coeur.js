@@ -28,7 +28,7 @@
   /* ---------- CONFIG (propre à chaque site, écrit par outils/par-coeur/build.py) ---------- */
   var SITE = "nsi";
   var NOM = "NSI";
-  var DONNEES = "par-coeur-data.js?v=e8ac2b85";
+  var DONNEES = "par-coeur-data.js?v=ca1d7004";
   var COULEURS = {"fond": "var(--bg2, #FFFEF8)", "fond2": "var(--bg, #F8F6EC)", "encre": "var(--pqn-encre, #1D2346)", "encre2": "var(--pqn-encre2, #565B73)", "trait": "var(--ligne2, #C7C2AC)", "acc": "var(--accent, #1F3A9E)", "acc-fonce": "var(--k-kw, #9A2F12)", "sur-acc": "var(--sur-accent, #FFFFFF)", "vert": "var(--k-str, #17733F)", "rouge": "var(--pqn-rouge, #B3261E)"};
   var POLICES = {"texte": "var(--sans, system-ui, sans-serif)", "titre": "var(--mono, ui-monospace, Menlo, Consolas, monospace)"};
   var BOUTON = {"avant": "header.barre .btn-cherche", "classe": "pq-nsi", "libelle": "Par cœur", "flottant": "right:16px;bottom:44px"};
