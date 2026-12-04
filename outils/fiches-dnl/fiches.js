@@ -129,7 +129,7 @@ module.exports = {
   },
   H3: {
     frise: [
-      ["1937", "Japan attacks southern China: war begins in Asia", "Le Japon attaque la Chine du Sud : la guerre commence en Asie"],
+      ["1937", "Japan attacks China: war begins in Asia", "Le Japon attaque la Chine : la guerre commence en Asie"],
       ["1 Sept. 1939", "Germany invades Poland", "L'Allemagne envahit la Pologne"],
       ["18 June 1940", "De Gaulle's appeal from London", "Appel du général de Gaulle depuis Londres"],
       ["22 June 1940", "Armistice at Rethondes", "Armistice de Rethondes"],
