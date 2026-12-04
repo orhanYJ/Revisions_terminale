@@ -1,0 +1,214 @@
+{
+  "groupes": [
+    {
+      "t": "Programme et épreuve",
+      "l": [
+        {
+          "t": "Nouveaux programmes italien lycée – BO n°22 du 29 mai 2025",
+          "u": "https://www.pedagogie.ac-nice.fr/italien/2025/06/05/nouveaux-programmes-italien-lycee-bo-n22-du-29-mai-2025/",
+          "d": "Site pédagogique d'italien de l'académie de Nice : programme du lycée en PDF, exemples de mise en œuvre, application en terminale à la rentrée 2026.",
+          "k": "site"
+        },
+        {
+          "t": "L'attestation de langues vivantes",
+          "u": "https://www.pedagogie.ac-nice.fr/italien/2023/03/02/lattestation-de-langues-vivantes/",
+          "d": "Attestation remise à tous les candidats au bac depuis 2023 : niveau du CECRL, de A1 à C2, dans chacune des quatre activités langagières.",
+          "k": "site"
+        },
+        {
+          "t": "Cadre Européen et descripteurs de capacités",
+          "u": "https://www.pedagogie.ac-nice.fr/italien/2012/01/20/cadre-europeen/",
+          "d": "Le CECRL, son volume complémentaire de 2018, les descripteurs en un coup d'œil et la version italienne, Quadro Europeo Comune di Riferimento per le Lingue.",
+          "k": "site"
+        }
+      ]
+    },
+    {
+      "t": "Sujets et annales",
+      "l": [
+        {
+          "t": "Sujets baccalauréat général et technologique",
+          "u": "https://www.pedagogie.ac-nice.fr/italien/2014/01/14/sujets-baccalaureat/",
+          "d": "Sujets d'italien LV1 et LV2 du bac général et technologique de 2013 à 2020, avec corrigés pour la plupart des sessions.",
+          "k": "annales"
+        }
+      ]
+    },
+    {
+      "t": "Grammaire de référence",
+      "l": [
+        {
+          "t": "La grammatica italiana",
+          "u": "https://www.treccani.it/enciclopedia/elenco-opere/La_grammatica_italiana/",
+          "d": "Grammaire en ligne de l'Istituto della Enciclopedia Italiana (Treccani, 2012), en entrées alphabétiques : formes, emplois et doutes courants.",
+          "k": "site"
+        },
+        {
+          "t": "Congiuntivo (La grammatica italiana)",
+          "u": "https://www.treccani.it/enciclopedia/congiuntivo_(La-grammatica-italiana)/",
+          "d": "Les quatre temps du subjonctif, ses emplois en subordonnée et en proposition indépendante, son rôle dans le periodo ipotetico (Treccani, 2012).",
+          "k": "site"
+        },
+        {
+          "t": "Periodo ipotetico (Enciclopedia dell'Italiano)",
+          "u": "https://www.treccani.it/enciclopedia/periodo-ipotetico_(Enciclopedia-dell'Italiano)/",
+          "d": "Article de Michele Prandi (Treccani, 2011) : les trois types, réalité, possibilité et irréalité, avec les temps de la protase et de l'apodose.",
+          "k": "article"
+        },
+        {
+          "t": "Concordanza dei tempi (Enciclopedia dell'Italiano)",
+          "u": "https://www.treccani.it/enciclopedia/concordanza-dei-tempi_(Enciclopedia-dell'Italiano)/",
+          "d": "Article de Riccardo Cimaglia (Treccani, 2010) : simultanéité, antériorité, postériorité, tableaux de correspondance au subjonctif et au conditionnel.",
+          "k": "article"
+        },
+        {
+          "t": "Passato remoto (Enciclopedia dell'Italiano)",
+          "u": "https://www.treccani.it/enciclopedia/passato-remoto_(Enciclopedia-dell'Italiano)/",
+          "d": "Article d'Eva Wiberg (Treccani, 2011) : formes régulières et irrégulières, emploi narratif, usage différent au Nord, au Centre et au Sud.",
+          "k": "article"
+        },
+        {
+          "t": "Discorso indiretto (Enciclopedia dell'Italiano)",
+          "u": "https://www.treccani.it/enciclopedia/discorso-indiretto_(Enciclopedia-dell'Italiano)/",
+          "d": "Article de Magda Mandelli (Treccani, 2010) : verbes introducteurs, changements de personnes, de temps et de lieux, concordance des temps.",
+          "k": "article"
+        },
+        {
+          "t": "Enciclopedia dell'Italiano",
+          "u": "https://www.treccani.it/enciclopedia/elenco-opere/Enciclopedia_dell'Italiano/",
+          "d": "Encyclopédie de la langue italienne publiée par Treccani en 2010 et 2011 : grammaire, lexique et histoire de la langue, articles signés.",
+          "k": "site"
+        },
+        {
+          "t": "Consulenza Linguistica",
+          "u": "https://accademiadellacrusca.it/it/consulenza",
+          "d": "Réponses de l'Accademia della Crusca aux questions des lecteurs sur la grammaire et l'usage, classées par thèmes et mots-clés.",
+          "k": "site"
+        },
+        {
+          "t": "Lingua italiana (Treccani)",
+          "u": "https://www.treccani.it/magazine/lingua_italiana/",
+          "d": "Rubrique de Treccani sur la langue : articles, questions-réponses de grammaire et de lexique (Treccani risponde), liste de néologismes.",
+          "k": "site"
+        }
+      ]
+    },
+    {
+      "t": "Dictionnaires et conjugaison",
+      "l": [
+        {
+          "t": "Vocabolario Treccani",
+          "u": "https://www.treccani.it/vocabolario/",
+          "d": "Dictionnaire monolingue de la langue italienne de l'Istituto della Enciclopedia Italiana, consultable gratuitement par mot.",
+          "k": "outil"
+        },
+        {
+          "t": "Sinonimi e contrari (Treccani)",
+          "u": "https://www.treccani.it/sinonimi/",
+          "d": "Dictionnaire des synonymes et des contraires de l'Istituto della Enciclopedia Italiana, en accès gratuit.",
+          "k": "outil"
+        },
+        {
+          "t": "Garzanti Linguistica",
+          "u": "https://www.garzantilinguistica.it/",
+          "d": "Dictionnaire de la langue italienne Garzanti en ligne, avec synonymes, fiches de grammaire et conjugaison des verbes.",
+          "k": "outil"
+        },
+        {
+          "t": "Dizionario italiano De Mauro",
+          "u": "https://dizionario.internazionale.it/",
+          "d": "Dictionnaire de Tullio De Mauro hébergé par Internazionale : plus de 160 000 entrées et tableaux morphologiques.",
+          "k": "outil"
+        },
+        {
+          "t": "Dictionnaire Italien-Français en ligne",
+          "u": "https://www.larousse.fr/dictionnaires/italien-francais",
+          "d": "Dictionnaire bilingue Larousse de l'italien vers le français, en accès gratuit, avec traducteur et conjugueur.",
+          "k": "outil"
+        },
+        {
+          "t": "Coniugazione verbi italiani",
+          "u": "https://www.coniugazione.it/",
+          "d": "Conjugaison complète des verbes italiens, réguliers et irréguliers, à tous les modes et à tous les temps.",
+          "k": "outil"
+        },
+        {
+          "t": "Italian verb conjugation (Reverso Conjugator)",
+          "u": "https://conjugator.reverso.net/conjugation-italian.html",
+          "d": "Conjugueur italien de Reverso : indicatif, congiuntivo, condizionale, passato prossimo, verbes irréguliers rangés par modèles.",
+          "k": "outil"
+        }
+      ]
+    },
+    {
+      "t": "Écouter et lire",
+      "l": [
+        {
+          "t": "RaiPlay Sound",
+          "u": "https://www.raiplaysound.it/",
+          "d": "Plateforme de la RAI : radios publiques italiennes en direct, podcasts et livres audio en écoute libre.",
+          "k": "site"
+        },
+        {
+          "t": "Ad alta voce (Rai Radio 3)",
+          "u": "https://www.raiplaysound.it/programmi/adaltavoce",
+          "d": "Romans et nouvelles lus en épisodes par des actrices et acteurs italiens, des Promessi sposi à Pinocchio.",
+          "k": "chaine"
+        },
+        {
+          "t": "La lingua batte (Rai Radio 3)",
+          "u": "https://www.raiplaysound.it/programmi/lalinguabatte",
+          "d": "Émission de Rai Radio 3 sur la langue italienne : congiuntivo, ponctuation, anglicismes, évolution de l'usage.",
+          "k": "chaine"
+        },
+        {
+          "t": "Radio3 Mondo (Rai Radio 3)",
+          "u": "https://www.raiplaysound.it/programmi/radio3mondo",
+          "d": "Revue quotidienne de la presse étrangère en italien, suivie d'entretiens sur l'actualité internationale.",
+          "k": "chaine"
+        },
+        {
+          "t": "RaiNews",
+          "u": "https://www.rainews.it/",
+          "d": "Site d'information de la RAI : journaux télévisés, dont le Tg1, articles et vidéos d'actualité en italien.",
+          "k": "site"
+        },
+        {
+          "t": "Easy Italian",
+          "u": "https://www.youtube.com/@EasyItalian",
+          "d": "Interviews de passants à Milan et dans d'autres villes d'Italie, sous-titrées en italien et en anglais (projet Easy Languages).",
+          "k": "chaine"
+        },
+        {
+          "t": "Podcast Italiano",
+          "u": "https://www.podcastitaliano.com/",
+          "d": "Podcasts et vidéos en italien pour apprenants, sur la langue et la culture italiennes.",
+          "k": "site"
+        },
+        {
+          "t": "Liber Liber",
+          "u": "https://liberliber.it/",
+          "d": "Bibliothèque numérique italienne : livres et livres audio d'œuvres du domaine public, sous licences libres.",
+          "k": "site"
+        },
+        {
+          "t": "Wikisource in italiano",
+          "u": "https://it.wikisource.org/wiki/Pagina_principale",
+          "d": "Bibliothèque libre de textes italiens du domaine public, transcrits et relus par des bénévoles.",
+          "k": "site"
+        }
+      ]
+    },
+    {
+      "t": "S'exercer",
+      "l": [
+        {
+          "t": "Impariamo l'italiano",
+          "u": "https://www.impariamoitaliano.com/",
+          "d": "Exercices en ligne de grammaire, de lexique et d'expressions idiomatiques pour apprenants étrangers, avec ressources audio et vidéo.",
+          "k": "outil"
+        }
+      ]
+    }
+  ]
+}
