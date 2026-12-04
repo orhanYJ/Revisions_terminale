@@ -2301,7 +2301,7 @@ const H1Factors = ({ lang }) => {
               React.createElement("strong", null, FR ? "Limite: " : "Limit: "), FR ? f.limFr : f.limEn)));
       }),
       React.createElement("div", { style: { marginTop: 14, fontSize: 12.5, color: "#6f6857" } },
-        done + (FR ? " / 9 facteurs pondérés" : " / 9 factors weighed")))));
+        done + (FR ? " / 9 facteurs pondérés" : " / 9 factors weighed"))));
 };
 
 /* 5 — Points de vigilance */
@@ -6786,7 +6786,7 @@ const TrainRun = ({ FR, items, onBack }) => {
             (FR ? "Revoir " : "Review ") + (m.p ? (FR ? "la fiche 1re " : "1re recap ") + m.p.slice(2) : (FR ? "le chapitre " : "chapter ") + m.c))))) :
         React.createElement("div", { className: "tr-note" }, FR ? "Sans faute." : "Perfect."),
       React.createElement("div", { className: "tr-row" },
-        React.createElement("button", { className: "tr-btn", onClick: onBack }, FR ? "Nouvelle série" : "New series"))));
+        React.createElement("button", { className: "tr-btn", onClick: onBack }, FR ? "Nouvelle série" : "New series")));
   }
   const answered = q.kind === "order" ? res.length > pos : pick !== null;
   return React.createElement("div", null,
@@ -6833,7 +6833,7 @@ const TrainQuiz = ({ FR }) => {
     row(FR ? "Longueur" : "Length", [10, 20, "all"].map(s => trainChip(size === s, s === "all" ? (FR ? "Tout" : "All") : String(s), () => setSize(s), String(s)))),
     React.createElement("div", { className: "tr-avail" }, avail),
     React.createElement("button", { className: "tr-btn full", disabled: !n, onClick: () => { const items = trainSeries(scope, type, size); if (items.length) setRun({ k: Date.now(), items: items }); } },
-      n ? (FR ? "Commencer la série" : "Start the series") : (FR ? "Aucune question pour ce choix" : "No question for this choice"))));
+      n ? (FR ? "Commencer la série" : "Start the series") : (FR ? "Aucune question pour ce choix" : "No question for this choice")));
 };
 
 /* page Entraînement */

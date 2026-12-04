@@ -769,9 +769,8 @@ window.HLP = { ENTREES: [], ANIMS: {} };
       '<text x="24" y="30.5" text-anchor="middle" font-size="' + (n.length > 2 ? 15 : 18) + '" fill="currentColor" style="font-family:var(--titre)">' + n + '</text></svg>';
   }
   H.CHIFFRES = { I: chiffre("I"), II: chiffre("II"), III: chiffre("III") };
-  H.ACCUEIL_INTRO = "La spécialité HLP fait travailler ensemble un professeur de lettres et un professeur de philosophie sur les mêmes questions. En Terminale, le premier semestre s’intitule « La recherche de soi » et couvre la période qui va du romantisme au XX<sup>e</sup> siècle ; le second, « L’Humanité en question », porte sur le monde contemporain.";
-  H.ACCUEIL_BAS = '<div class="carte lecture" style="margin-top:26px"><p class="surtitre">À savoir pour 2027</p><p style="margin:.2em 0">Une nouvelle note de service (11 septembre 2026) définit l’épreuve à partir de la session 2027 : 4 heures, un texte, une question d’<b>interprétation</b> et un <b>essai</b>, notés chacun sur 10, sur deux copies séparées. Comme depuis 2024, tout le programme de Terminale peut tomber : prépare les six entrées. <a href="#epreuve">Tout savoir sur l’épreuve →</a></p></div>';
-  H.PIED = "Ex libris · HLP Terminale · Contenu original rédigé à partir du programme officiel (BO spécial n° 8 du 25 juillet 2019) et de la note de service du 11 septembre 2026. Extraits d’œuvres du domaine public d’après Wikisource ; œuvres protégées seulement résumées ou citées brièvement. Fonctionne hors connexion.";
+  H.ACCUEIL_BAS = '<div class="carte lecture" style="margin-top:26px"><p class="surtitre">À savoir pour 2027</p><p style="margin:.2em 0">Une nouvelle note de service (11 septembre 2026) définit l’épreuve à partir de la session 2027 : 4 heures, un texte, une question d’<b>interprétation</b> et un <b>essai</b>, notés chacun sur 10, sur deux copies séparées. Comme depuis 2024, tout le programme de Terminale peut tomber. <a href="#epreuve">L’épreuve →</a></p></div>';
+  H.PIED = "Ex libris · HLP Terminale · Contenu original rédigé à partir du programme officiel (BO spécial n° 8 du 25 juillet 2019) et de la note de service du 11 septembre 2026. Extraits d’œuvres du domaine public d’après Wikisource ; œuvres protégées seulement résumées ou citées brièvement.";
   H.TITRES = { accueil: "Accueil", s2: "Semestre 2", epreuve: "L’épreuve", atelier: "Atelier de lecture", qui: "Qui a écrit ?", frise: "Frise", notions: "Tableau des notions", entrainement: "Entraînement", ressources: "Ressources" };
   H.PAGES_IDX = [
     { t: "Format de l’épreuve écrite (session 2027)", c: "L’épreuve", h: "#epreuve", g: "ep-format", x: "4 heures coefficient 16 deux questions interprétation essai 10 points copies séparées note de service 2026 programme limitatif" },
@@ -784,7 +783,6 @@ window.HLP = { ENTREES: [], ANIMS: {} };
     { t: "Ressources : programme, annales, textes", c: "Ressources", h: "#ressources", x: "eduscol programme wikisource gallica annales youtube manuels" }
   ];
 
-  H.S2_CHAPO = "Le second semestre porte sur la période contemporaine (XX<sup>e</sup>-XXI<sup>e</sup> siècles).";
   H.S2 = [
     { num: "I", titre: "Création, continuités et ruptures", accroche: "Avant-gardes, manifestes, « fin de l’art » : y a-t-il des ruptures radicales ?",
       resume: "Le XX<sup>e</sup> siècle est une ère de ruptures : expressionnisme, futurisme, Dada, surréalisme multiplient les manifestes ; la philosophie parle d’une « crise de la rationalité » ; radio et cinéma transforment la culture. Mais l’ancien subsiste à côté du nouveau, en accord ou en tension.",
@@ -1074,7 +1072,7 @@ HLP.ENTREES.push({
     "Dater l’école gratuite, obligatoire et laïque de la Révolution : le plan de Condorcet n’a pas été appliqué ; ce sont les lois Ferry de 1881-1882.",
     "Plaquer des citations sans les expliquer : une citation de Kant ou de Rousseau doit être reliée au texte du sujet, pas récitée."
   ],
-  textesIntro: "Six textes du domaine public, cités d’après les éditions de Wikisource (orthographe modernisée quand elle est ancienne). Lis l’extrait à voix haute, puis repère ce qui est dit et comment c’est dit.",
+  textesIntro: "Six textes du domaine public, cités d’après les éditions de Wikisource (orthographe modernisée quand elle est ancienne).",
   textes: [
     { id: "t1-1", auteur: "Montaigne", oeuvre: "Essais, I, 26, « De l’institution des enfants »", ref: "1580 (texte de 1595), orthographe modernisée",
       extrait: "Je voudrais aussi qu’on fût soigneux de lui choisir un conducteur qui eût plutôt la tête bien faite que bien pleine, et qu’on y requît tous les deux, mais plus les mœurs et l’entendement que la science.",
@@ -2648,7 +2646,7 @@ HLP.ENTREES.push({
 HLP.ATELIER = [
   { court: "Lamartine, « Le Lac »", titre: "Lamartine, « Le Lac » (strophes 1-2, 6 et 8)", ref: "Méditations poétiques, 1820, texte de l’édition originale (où le poème s’intitule « Le Lac de B*** »), orthographe modernisée",
     mouvements: ["1. La condition humaine : un temps sans escale", "2. Le retour au lac, sans elle", "3. La voix de l’aimée : prière au temps"],
-    aide: "Touche un passage surligné pour lire la note. Commence par le premier vers.",
+    aide: "",
     segs: [
       { t: "Ainsi, toujours poussés vers de nouveaux rivages,", m: 1, p: 1, titre: "Une entrée au milieu d’une pensée", n: "« Ainsi » enchaîne sur une réflexion déjà commencée : le poème s’ouvre comme une méditation en cours. Le participe passif « poussés » fait des hommes des objets emportés, sans prise sur leur destin." },
       "\n",
@@ -2679,7 +2677,7 @@ HLP.ATELIER = [
     bilan: "<p>Le poème passe d’une méditation générale (« nous ») à une expérience personnelle (« je viens seul »), puis à la voix de l’absente : la sensibilité romantique fait de la nature un témoin et du temps un adversaire. À retenir pour une interprétation : relie toujours un procédé (apostrophe, personnification, rythme) à l’effet qu’il produit sur le sens.</p>" },
   { court: "Baudelaire, « Correspondances »", titre: "Baudelaire, « Correspondances »", ref: "Les Fleurs du mal, 1857 (texte de 1861), sonnet complet",
     mouvements: ["1. La nature, un temple de symboles", "2. L’unité profonde des sensations", "3. Deux familles de parfums"],
-    aide: "Touche un vers surligné. Observe comment le sonnet passe d’une idée générale à des exemples sensibles.",
+    aide: "Le sonnet passe d’une idée générale à des exemples sensibles.",
     segs: [
       { t: "La Nature est un temple où de vivants piliers\nLaissent parfois sortir de confuses paroles ;", m: 1, p: 1, titre: "Métaphore filée du temple", n: "La majuscule de « Nature » et l’image du temple sacralisent le monde. Les arbres deviennent des « piliers » « vivants » qui parlent : mais leurs paroles sont « confuses », il faut les déchiffrer." },
       "\n",
@@ -2725,7 +2723,7 @@ HLP.ATELIER = [
     bilan: "<p>Le texte va de la définition (ce que sont les Lumières) à l’appel (la devise), puis au diagnostic (pourquoi on reste mineur). Pour une interprétation philosophique : suis l’ordre des raisons, nomme les concepts (minorité, autonomie, tutelle) et montre comment l’ironie sert l’argument.</p>" },
   { court: "Rimbaud, lettre du voyant", titre: "Rimbaud, lettre à Paul Demeny (extraits)", ref: "15 mai 1871",
     mouvements: ["1. « Je est un autre »", "2. Se connaître pour se travailler", "3. Se faire voyant"],
-    aide: "Une lettre-manifeste : repère comment la grammaire, les images et la ponctuation disent un moi dédoublé.",
+    aide: "Une lettre-manifeste : la grammaire, les images et la ponctuation disent un moi dédoublé.",
     segs: [
       { t: "Car Je est un autre.", m: 1, p: 1, titre: "Une faute volontaire", n: "« Je est » au lieu de « je suis » : le pronom est traité comme un nom, à la troisième personne. Le moi devient un objet dont on parle, étranger à lui-même." },
       " ",
@@ -3264,7 +3262,7 @@ HLP.EPREUVE = `<header class="page-entete"><p class="surtitre">Méthode</p><h1>L
 </ul></section>
 
 <section id="ep-copie"><h2>Copie modèle commentée</h2>
-<p>Sujet réel : <b>bac 2025, métropole, jour 1</b> (17 juin 2025). Le texte de Condorcet est du domaine public. La copie ci-dessous a été <b>rédigée pour le site</b> ; ce n’est ni une copie d’élève ni un corrigé officiel. Les commentaires de marge expliquent ce qui rapporte des points.</p>
+<p>Sujet réel : <b>bac 2025, métropole, jour 1</b> (17 juin 2025). Le texte de Condorcet est du domaine public. Copie <b>rédigée pour le site</b> : ni une copie d’élève ni un corrigé officiel.</p>
 <div class="sujet"><div class="en-tete-bac">Baccalauréat 2025 · HLP · Métropole, jour 1</div>
 <ol class="lignes">
 <li>Les premiers sentiments auxquels il faut exercer l’âme des enfants, et sur lesquels</li>
@@ -3342,7 +3340,7 @@ HLP.EPREUVE = `<header class="page-entete"><p class="surtitre">Méthode</p><h1>L
 HLP.RESSOURCES = `<header class="page-entete"><p class="surtitre">Pour aller chercher</p><h1>Ressources</h1></header>
 <div class="lecture entre">
 <section><h2>Textes officiels</h2><ul class="puces">
-<li><a href="https://eduscol.education.fr/document/24331/download" rel="noopener" target="_blank">Programme d’HLP de Terminale</a> (Éduscol, PDF), et sa version au <a href="https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/92/0/spe255_annexe_1158920.pdf" rel="noopener" target="_blank">BO spécial n° 8 du 25 juillet 2019</a>. La bibliographie indicative de la fin est une mine.</li>
+<li><a href="https://eduscol.education.fr/document/24331/download" rel="noopener" target="_blank">Programme d’HLP de Terminale</a> (Éduscol, PDF), et sa version au <a href="https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/92/0/spe255_annexe_1158920.pdf" rel="noopener" target="_blank">BO spécial n° 8 du 25 juillet 2019</a>.</li>
 <li><a href="https://www.education.gouv.fr/sites/default/files/document/20260917boenjsspe4pdf-520753.pdf" rel="noopener" target="_blank">BO spécial n° 4 du 17 septembre 2026</a> (PDF) : note de service de l’épreuve d’HLP pour la session 2027, avec l’échelle de notation, et celle du Grand oral. <a href="https://www.education.gouv.fr/bo/2026/Hebdo4/MENE2622659N" rel="noopener" target="_blank">Version en ligne de la note HLP</a>.</li>
 <li><a href="https://eduscol.education.fr/document/52920/download" rel="noopener" target="_blank">Définition de l’épreuve, version consolidée d’août 2024</a> (Éduscol, PDF) : le texte en vigueur jusqu’à la session 2026.</li>
 <li><a href="https://eduscol.education.fr/document/24361/download" rel="noopener" target="_blank">Sujet zéro n° 2 commenté</a> (Rivière, lettre à Artaud, 1924) : un modèle officiel d’attentes.</li>
@@ -3353,17 +3351,17 @@ HLP.RESSOURCES = `<header class="page-entete"><p class="surtitre">Pour aller che
 <section><h2>Sites d’académies</h2><ul class="puces">
 <li><a href="https://pedagogie.ac-montpellier.fr/specialite-humanites-litterature-et-philosophie-textes-officiels-et-ressources" rel="noopener" target="_blank">Académie de Montpellier : textes officiels et ressources HLP</a> (sujets zéro, recommandations, formation).</li>
 <li><a href="https://pedagogie.ac-montpellier.fr/recueils-des-sujets-de-hlp" rel="noopener" target="_blank">Académie de Montpellier : recueils des sujets de HLP</a>.</li>
-<li><a href="https://pedagogie.ac-montpellier.fr/sites/default/files/2025-01/PropositionGrilleEvaluationHLP.pdf" rel="noopener" target="_blank">Proposition de grille d’aide à l’évaluation</a> (Montpellier, PDF) : pour s’auto-évaluer.</li>
+<li><a href="https://pedagogie.ac-montpellier.fr/sites/default/files/2025-01/PropositionGrilleEvaluationHLP.pdf" rel="noopener" target="_blank">Proposition de grille d’aide à l’évaluation</a> (Montpellier, PDF).</li>
 </ul></section>
 <section><h2>Annales</h2><ul class="puces">
 <li><a href="https://www.sujetdebac.fr/annales/specialites/spe-humanites-litterature-philo/" rel="noopener" target="_blank">Sujetdebac.fr : sujets officiels de HLP de 2021 à 2026</a>, classés par session et par centre (quelques corrigés).</li>
 <li>Les sujets de métropole de 2022 à 2026 qui portent sur le semestre 1 sont résumés dans la page <a href="#epreuve">L’épreuve</a>.</li>
 </ul></section>
 <section><h2>Lire les textes (domaine public)</h2><ul class="puces">
-<li><a href="https://fr.wikisource.org/wiki/Wikisource:Accueil" rel="noopener" target="_blank">Wikisource</a> : Rousseau, Kant (trad. Barni), Condorcet, Lamartine, Hugo, Baudelaire, Rimbaud, Flaubert, Proust, Bergson… Tous les extraits de ce site y ont été vérifiés.</li>
+<li><a href="https://fr.wikisource.org/wiki/Wikisource:Accueil" rel="noopener" target="_blank">Wikisource</a> : Rousseau, Kant (trad. Barni), Condorcet, Lamartine, Hugo, Baudelaire, Rimbaud, Flaubert, Proust, Bergson…</li>
 <li><a href="https://www.bnf.fr/fr/gallica-la-bibliotheque-numerique-de-la-bnf-et-de-ses-partenaires" rel="noopener" target="_blank">Gallica, la bibliothèque numérique de la BnF</a> : éditions originales, manuscrits, gravures (accès gratuit pour le domaine public).</li>
 </ul></section>
-<section><h2>Manuels</h2><p>Plusieurs éditeurs ont publié un manuel d’HLP de Terminale pour le programme de 2019 (par exemple Hachette ou Nathan, 2020, cités dans les listes de fournitures de lycées). Nous n’avons trouvé <b>aucun manuel d’HLP de Terminale consultable gratuitement en ligne</b> : les versions numériques sont réservées aux établissements qui les ont adoptées. Les anthologies de poche (Classiques Garnier, GF, Folio) et Wikisource suffisent pour les textes.</p></section>
+<section><h2>Manuels</h2><p>Plusieurs éditeurs ont publié un manuel d’HLP de Terminale pour le programme de 2019 (par exemple Hachette ou Nathan, 2020, cités dans les listes de fournitures de lycées). Leurs versions numériques sont réservées aux établissements qui les ont adoptées. Les anthologies de poche (Classiques Garnier, GF, Folio) et Wikisource suffisent pour les textes.</p></section>
 <section><h2>Vidéos et audio</h2><ul class="puces">
 <li><a href="https://www.radiofrance.fr/franceculture/podcasts/les-chemins-de-la-philosophie" rel="noopener" target="_blank">France Culture, « Les Chemins de la philosophie »</a> : des séries d’émissions sur Rousseau, Kant, Bergson, Freud…</li>
 <li><a href="https://www.lumni.fr/lycee/terminale" rel="noopener" target="_blank">Lumni, Terminale</a> : vidéos éducatives de l’audiovisuel public.</li>
@@ -3371,7 +3369,7 @@ HLP.RESSOURCES = `<header class="page-entete"><p class="surtitre">Pour aller che
 <li><a href="https://www.youtube.com/@LAntiseche" rel="noopener" target="_blank">L’Antisèche (YouTube)</a> : méthodologie et organisation des révisions.</li>
 <li><a href="https://www.youtube.com/@CyrusNorth" rel="noopener" target="_blank">Cyrus North (YouTube)</a> : vulgarisation philosophique.</li>
 <li><a href="https://www.schoolmouv.fr/baccalaureat/hlp" rel="noopener" target="_blank">SchoolMouv, HLP</a> : fiches et méthodes (une partie est payante).</li>
-</ul><p class="petit mute">Aucune chaîne YouTube consacrée spécifiquement à l’HLP n’a pu être recommandée avec certitude : les chaînes ci-dessus couvrent la méthode et la philosophie.</p></section>
+</ul></section>
 </div>`;
 
 /* ---------- Vidéos des entrées (lecteur hlp/serie/<code>.html, généré par outils/serie-philo/generer.py) ----------
@@ -3707,7 +3705,6 @@ HLP.VIDEOS = {
       '<p class="f-haut">Humanités · Littérature · Philosophie</p><h1>Ex libris</h1>' +
       D.EMBLEME +
       '<div class="f-imp">Session MMXXVII</div><div class="rang"><a class="btn plein" href="#e1">Ouvrir le premier livre</a><a class="btn" href="#epreuve">L’épreuve</a></div></section>';
-    h += '<div class="lecture"><p class="lettrine" style="margin-top:22px">' + D.ACCUEIL_INTRO + "</p></div>";
     h += '<section class="semestre"><h2>Semestre 1 : La recherche de soi <small>du romantisme au XX<sup>e</sup> siècle</small></h2><div class="grille g3">';
     ordre().forEach(function (e) {
       if (sem(e) === 1) h += '<a class="entree-c" href="#' + e.id + '"><span class="chiffre">' + D.CHIFFRES[e.num] + '</span><h3>' + e.titre + "</h3><p>" + e.accroche + '</p><span class="etat tag ' + e.id + '">Rédigé</span></a>';
@@ -3723,7 +3720,7 @@ HLP.VIDEOS = {
       ["qui", "guillemets", "Qui a écrit ?", "Une citation, quatre auteurs"], ["frise", "sablier", "La frise", "Des Lumières à nos jours"],
       ["notions", "constellation", "Les notions", "Définitions et distinctions"], ["entrainement", "cible", "Entraînement", "QCM mélangé et cartes"],
       ["ressources", "livres", "Ressources", "Programme, annales, textes"], ["s2", "eclipse", "Semestre 2", "Ce qui t’attend"]].forEach(function (x) {
-      h += '<a href="#' + x[0] + '">' + ico(x[1]) + "<b>" + x[2] + "</b><small>" + x[3] + "</small></a>";
+      h += '<a href="#' + x[0] + '">' + ico(x[1]) + "<b>" + x[2] + "</b></a>";
     });
     h += "</div>" + D.ACCUEIL_BAS;
     return h;
@@ -3735,7 +3732,7 @@ HLP.VIDEOS = {
   function onglets(e) { return (video(e) ? [["video", "▶ Vidéo"]] : []).concat(ONGLETS); }
   function videoHTML(e) {
     var v = video(e);
-    return '<div class="lecture"><p class="non-imp">' + (v.min ? "Environ " + v.min + " min. " : "") + "La vidéo s’arrête avant chaque correction (« À toi »). Le quiz est sous la vidéo.</p></div>" +
+    return (v.min ? '<div class="lecture"><p class="non-imp">Environ ' + v.min + " min.</p></div>" : "") +
       '<div class="video-c non-imp"><iframe src="serie/' + v.code + '.html?embed=1" title="Entrée ' + e.num + " — " + esc(e.titre) + ' : le cours en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + v.code + '"></iframe></div>';
   }
   function pageEntree(e, sous) {
@@ -3747,8 +3744,8 @@ HLP.VIDEOS = {
     else if (sous === "video") h += videoHTML(e);
     else if (sous === "textes") h += textesHTML(e);
     else if (sous === "sujet") h += sujetHTML(e);
-    else if (sous === "qcm") h += '<p class="lecture">' + (["zéro", "Une", "Deux", "Trois", "Quatre", "Cinq", "Six", "Sept", "Huit", "Neuf", "Dix", "Onze", "Douze", "Treize", "Quatorze", "Quinze", "Seize", "Dix-sept", "Dix-huit", "Dix-neuf", "Vingt"][e.qcm.length] || e.qcm.length) + ' questions sur les idées du cours. Chaque réponse est expliquée, avec un lien pour revoir le paragraphe.</p><div id="qcm-zone"></div>';
-    else if (sous === "cartes") h += '<p class="lecture">Touche la carte pour la retourner. Les citations sont exactes, avec leur référence.</p><div id="fc-zone"></div>';
+    else if (sous === "qcm") h += '<p class="lecture">' + (["zéro", "Une", "Deux", "Trois", "Quatre", "Cinq", "Six", "Sept", "Huit", "Neuf", "Dix", "Onze", "Douze", "Treize", "Quatorze", "Quinze", "Seize", "Dix-sept", "Dix-huit", "Dix-neuf", "Vingt"][e.qcm.length] || e.qcm.length) + ' questions.</p><div id="qcm-zone"></div>';
+    else if (sous === "cartes") h += '<p class="lecture">Touche la carte pour la retourner.</p><div id="fc-zone"></div>';
     else if (sous === "fiche") h += ficheHTML(e);
     h += "</div>";
     return h;
@@ -3798,7 +3795,7 @@ HLP.VIDEOS = {
       h += "<h3>Plan détaillé</h3><ol class='plan-l'>" + c.plan.map(function (p) { return "<li><b>" + p[0] + "</b>" + p[1] + "</li>"; }).join("") + "</ol>";
       h += "<h3>Conclusion rédigée</h3><div class='redige'>" + c.concl + "</div>";
     });
-    if (e.annales && e.annales.length) h += ORN + "<h2>Déjà tombé au bac</h2><p class='mute petit'>Sujets officiels de métropole liés à cette entrée, relevés sur les sujets publiés.</p><ul class='puces'>" +
+    if (e.annales && e.annales.length) h += ORN + "<h2>Déjà tombé au bac</h2><p class='mute petit'>Sujets officiels de métropole.</p><ul class='puces'>" +
       e.annales.map(function (a) { return "<li><b>" + a[0] + "</b> — " + a[1] + "<br><i>" + a[2] + "</i></li>"; }).join("") + "</ul>";
     if (e.entrainement && e.entrainement.length) h += "<h2>Autres sujets d’essai, avec des pistes</h2>" +
       e.entrainement.map(function (x) { return '<details class="pli"><summary>' + x[0] + '</summary><div class="dedans">' + x[1] + "</div></details>"; }).join("");
@@ -3810,7 +3807,7 @@ HLP.VIDEOS = {
   }
 
   PAGES.s2 = function () {
-    var h = '<header class="page-entete"><p class="surtitre">Semestre 2 · Période contemporaine</p><h1>L’Humanité en question</h1><p class="chapo">' + D.S2_CHAPO + "</p></header><div class='lecture entre'>";
+    var h = '<header class="page-entete"><p class="surtitre">Semestre 2 · Période contemporaine</p><h1>L’Humanité en question</h1></header><div class='lecture entre'>";
     D.S2.forEach(function (p) {
       var x = ecrite2(p.num);
       if (x) h += '<a class="entree-c" href="#' + x.id + '" style="margin:14px 0"><span class="chiffre">' + D.CHIFFRES[x.num] + '</span><h3>' + x.titre + "</h3><p>" + (x.accroche || p.accroche) + '</p><span class="etat tag">Rédigé · ouvrir le cours</span></a>';
@@ -3847,7 +3844,7 @@ HLP.VIDEOS = {
     return per;
   }
   PAGES.frise = function () {
-    var h = '<header class="page-entete"><p class="surtitre">Repères</p><h1>La frise, des Lumières à nos jours</h1><p class="chapo">La période de référence du semestre 1 va « du romantisme au XX<sup>e</sup> siècle », celle du semestre 2 couvre les XX<sup>e</sup> et XXI<sup>e</sup> siècles. Ces repères permettent de situer un texte inconnu le jour de l’épreuve.</p></header>';
+    var h = '<header class="page-entete"><p class="surtitre">Repères</p><h1>La frise, des Lumières à nos jours</h1><p class="chapo">La période de référence du semestre 1 va « du romantisme au XX<sup>e</sup> siècle », celle du semestre 2 couvre les XX<sup>e</sup> et XXI<sup>e</sup> siècles.</p></header>';
     h += '<div class="rang" role="group" aria-label="Filtrer"><button class="puce-f" data-ff="" aria-pressed="true">Tout</button><button class="puce-f" data-ff="e1" aria-pressed="false">Éducation</button><button class="puce-f" data-ff="e2" aria-pressed="false">Sensibilité</button><button class="puce-f" data-ff="e3" aria-pressed="false">Moi</button><button class="puce-f" data-ff="e4" aria-pressed="false">Création</button><button class="puce-f" data-ff="e5" aria-pressed="false">Violence</button><button class="puce-f" data-ff="e6" aria-pressed="false">Limites</button><button class="puce-f" data-ff="hist" aria-pressed="false">Histoire</button></div>';
     h += '<div data-anim="frise-mouvements"></div>';
     h += '<div class="frise lecture" id="frise">';
@@ -3894,7 +3891,7 @@ HLP.VIDEOS = {
   function remplirAtelier(i) {
     var t = D.ATELIER[i], z = $("#atelier-zone"); if (!z) return;
     var h = "<h2>" + t.titre + '</h2><p class="ref">' + t.ref + "</p>";
-    h += '<p class="mute petit">' + t.aide + "</p>";
+    if (t.aide) h += '<p class="mute petit">' + t.aide + "</p>";
     h += '<div class="legende-m">' + t.mouvements.map(function (m, k) { return '<span><i style="background:var(--t-m' + (k + 1) + ')"></i>' + m + "</span>"; }).join("") + "</div>";
     h += '<div class="atelier-txt" id="at-txt">';
     t.segs.forEach(function (s, k) {
@@ -3912,7 +3909,7 @@ HLP.VIDEOS = {
     x.classList.toggle("calques-p", $(".puce-f[data-cal='p']").getAttribute("aria-pressed") === "true");
   }
   PAGES.qui = function () {
-    return '<header class="page-entete"><p class="surtitre">Jeu de mémoire</p><h1>Qui a écrit ?</h1><p class="chapo">Une citation exacte, quatre auteurs.</p></header><div class="lecture" id="qui-zone"></div>';
+    return '<header class="page-entete"><p class="surtitre">Jeu de mémoire</p><h1>Qui a écrit ?</h1></header><div class="lecture" id="qui-zone"></div>';
   };
   PAGES.entrainement = function () {
     return '<header class="page-entete"><p class="surtitre">Révisions</p><h1>Entraînement</h1></header>' +
@@ -3924,9 +3921,8 @@ HLP.VIDEOS = {
     var i = 0, bons = 0, q = questions;
     function rendre() {
       if (i >= q.length) {
-        zone.innerHTML = ty('<div class="qcm"><p class="surtitre">Résultat</p><p class="score">' + bons + " / " + q.length + "</p><p>" +
-          (bons === q.length ? "Parfait. Passe aux cartes mémoire pour fixer les citations." : bons >= q.length * 0.7 ? "Solide. Relis les paragraphes des questions manquées." : "Reprends le cours, puis recommence : les explications te guident.") +
-          '</p><div class="bas"><button class="btn plein" data-qcm-re>Recommencer</button></div></div>');
+        zone.innerHTML = ty('<div class="qcm"><p class="surtitre">Résultat</p><p class="score">' + bons + " / " + q.length + "</p>" +
+          '<div class="bas"><button class="btn plein" data-qcm-re>Recommencer</button></div></div>');
         return;
       }
       var x = q[i], ordre = melange(x.c.map(function (c, k) { return k; }));
