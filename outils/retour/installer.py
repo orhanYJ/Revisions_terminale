@@ -1,4 +1,4 @@
-"""Pose le lien « Toutes les matières » (retour à la page d'accueil commune) sur la page d'accueil de chaque site.
+"""Pose le lien « Toutes les matières » (retour à la page d'accueil commune) et le lien « Profil » (compte, installation de l'appli) dans la navigation de chaque site.
 
 Copie outils/retour/retour.js dans commun/retour.js (habillage propre à chaque site : table STYLES du script), puis écrit dans chaque page (et dans les gabarits des
 sites générés, pour qu'une reconstruction le garde) le bloc :
@@ -43,6 +43,10 @@ SITES = {
     "par-coeur": ("#par-coeur >>> .barre .pastilles", "apres", "outils/par-coeur/appli/page.html"),
 }
 
+# capte tôt la proposition d'installation de Chrome (le bouton « Installer » du panneau Profil s'en sert)
+CAPTE = ('addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;'
+         'dispatchEvent(new Event("installer-pret"))})')
+
 BLOC = re.compile(r"<!-- retour:debut -->.*?<!-- retour:fin -->\n?", re.S)
 
 
@@ -53,7 +57,7 @@ def attr(sel):
 def poser(chemin, site, places, v):
     t = open(chemin, encoding="utf-8").read()
     deux = ' data-dans2="%s" data-ou2="%s"' % (attr(places[2]), places[3]) if len(places) > 2 else ""
-    bloc = ('<!-- retour:debut --><script src="../commun/retour.js?v=%s" data-site="%s" data-dans="%s" data-ou="%s"%s defer></script>'
+    bloc = ('<!-- retour:debut --><script>' + CAPTE + '</script><script src="../commun/retour.js?v=%s" data-site="%s" data-dans="%s" data-ou="%s"%s defer></script>'
             '<!-- retour:fin -->\n' % (v, site, attr(places[0]), places[1], deux))
     t2 = BLOC.sub("", t)
     assert t2.count("</head>") == 1, chemin
