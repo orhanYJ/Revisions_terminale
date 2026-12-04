@@ -32,7 +32,7 @@
   var COULEURS = {"fond": "var(--panel, #FFFDF8)", "fond2": "var(--paper, #F7F4EC)", "encre": "var(--ink, #17281E)", "encre2": "var(--ink-2, #5E7263)", "trait": "var(--ink-3, #8A9B8C)", "acc": "var(--leaf, #2F7D52)", "acc-fonce": "var(--leaf-2, #1F5C3B)", "sur-acc": "var(--panel, #FFFDF8)", "vert": "var(--leaf-2, #1F5C3B)", "rouge": "var(--pq-rouge, #A8452B)"};
   var POLICES = {"texte": "var(--sans, system-ui, sans-serif)", "titre": "var(--serif, Georgia, serif)"};
   var BOUTON = {"apres": "header.top .searchwrap", "classe": "iconbtn pq-svt", "libelle": "Par cœur", "flottant": "right:16px;bottom:96px"};
-  var LIENS = [{"ancre": "section.revbloc button[onclick=\"go('qcm-t1u1')\"]", "unite": "t1u1", "texte": "Apprendre ce chapitre par cœur", "sous": "Les cartes de cette page, à revoir jusqu'à les savoir", "place": "apres"}, {"ancre": "section.revbloc button[onclick=\"go('qcm-t1u2')\"]", "unite": "t1u2", "texte": "Apprendre ce chapitre par cœur", "sous": "Les cartes de cette page, à revoir jusqu'à les savoir", "place": "apres"}, {"ancre": "section.revbloc button[onclick=\"go('qcm-t1u2b')\"]", "unite": "t1u2b", "texte": "Apprendre ce chapitre par cœur", "sous": "Les cartes de cette page, à revoir jusqu'à les savoir", "place": "apres"}, {"ancre": "section.revbloc button[onclick=\"go('qcm-t1u3')\"]", "unite": "t1u3", "texte": "Apprendre ce chapitre par cœur", "sous": "Les cartes de cette page, à revoir jusqu'à les savoir", "place": "apres"}, {"ancre": "section.revbloc button[onclick=\"go('qcm-t2')\"]", "unite": "t2", "texte": "Apprendre ce chapitre par cœur", "sous": "Les cartes de cette page, à revoir jusqu'à les savoir", "place": "apres"}, {"ancre": "section.revbloc button[onclick=\"go('qcm-t2b')\"]", "unite": "t2b", "texte": "Apprendre ce chapitre par cœur", "sous": "Les cartes de cette page, à revoir jusqu'à les savoir", "place": "apres"}, {"ancre": "section.revbloc button[onclick=\"go('qcm-t3')\"]", "unite": "t3", "texte": "Apprendre ce chapitre par cœur", "sous": "Les cartes de cette page, à revoir jusqu'à les savoir", "place": "apres"}, {"ancre": "section.revbloc button[onclick=\"go('qcm-t3b')\"]", "unite": "t3b", "texte": "Apprendre ce chapitre par cœur", "sous": "Les cartes de cette page, à revoir jusqu'à les savoir", "place": "apres"}, {"ancre": "section.revbloc button[onclick=\"go('qcm-t4')\"]", "unite": "t4", "texte": "Apprendre ce chapitre par cœur", "sous": "Les cartes de cette page, à revoir jusqu'à les savoir", "place": "apres"}, {"ancre": "details.cmini:has(.cm[data-page=\"t1u1\"])", "unite": "t1u1", "texte": "Apprendre ce chapitre par cœur", "sous": "Définitions, exemples et mécanismes de cette page, en cartes qui reviennent", "place": "apres"}, {"ancre": "details.cmini:has(.cm[data-page=\"t1u2\"])", "unite": "t1u2", "texte": "Apprendre ce chapitre par cœur", "sous": "Définitions, exemples et mécanismes de cette page, en cartes qui reviennent", "place": "apres"}, {"ancre": "details.cmini:has(.cm[data-page=\"t1u2b\"])", "unite": "t1u2b", "texte": "Apprendre ce chapitre par cœur", "sous": "Définitions, exemples et mécanismes de cette page, en cartes qui reviennent", "place": "apres"}, {"ancre": "details.cmini:has(.cm[data-page=\"t1u3\"])", "unite": "t1u3", "texte": "Apprendre ce chapitre par cœur", "sous": "Définitions, exemples et mécanismes de cette page, en cartes qui reviennent", "place": "apres"}, {"ancre": "details.cmini:has(.cm[data-page=\"t2\"])", "unite": "t2", "texte": "Apprendre ce chapitre par cœur", "sous": "Définitions, exemples et mécanismes de cette page, en cartes qui reviennent", "place": "apres"}, {"ancre": "details.cmini:has(.cm[data-page=\"t2b\"])", "unite": "t2b", "texte": "Apprendre ce chapitre par cœur", "sous": "Définitions, exemples et mécanismes de cette page, en cartes qui reviennent", "place": "apres"}, {"ancre": "details.cmini:has(.cm[data-page=\"t3\"])", "unite": "t3", "texte": "Apprendre ce chapitre par cœur", "sous": "Définitions, exemples et mécanismes de cette page, en cartes qui reviennent", "place": "apres"}, {"ancre": "details.cmini:has(.cm[data-page=\"t3b\"])", "unite": "t3b", "texte": "Apprendre ce chapitre par cœur", "sous": "Définitions, exemples et mécanismes de cette page, en cartes qui reviennent", "place": "apres"}, {"ancre": "details.cmini:has(.cm[data-page=\"t4\"])", "unite": "t4", "texte": "Apprendre ce chapitre par cœur", "sous": "Définitions, exemples et mécanismes de cette page, en cartes qui reviennent", "place": "apres"}];
+  var LIENS = [{"ancre": "section.revbloc button[onclick=\"go('qcm-t1u1')\"]", "unite": "t1u1", "texte": "Apprendre ce chapitre par cœur", "place": "apres"}, {"ancre": "section.revbloc button[onclick=\"go('qcm-t1u2')\"]", "unite": "t1u2", "texte": "Apprendre ce chapitre par cœur", "place": "apres"}, {"ancre": "section.revbloc button[onclick=\"go('qcm-t1u2b')\"]", "unite": "t1u2b", "texte": "Apprendre ce chapitre par cœur", "place": "apres"}, {"ancre": "section.revbloc button[onclick=\"go('qcm-t1u3')\"]", "unite": "t1u3", "texte": "Apprendre ce chapitre par cœur", "place": "apres"}, {"ancre": "section.revbloc button[onclick=\"go('qcm-t2')\"]", "unite": "t2", "texte": "Apprendre ce chapitre par cœur", "place": "apres"}, {"ancre": "section.revbloc button[onclick=\"go('qcm-t2b')\"]", "unite": "t2b", "texte": "Apprendre ce chapitre par cœur", "place": "apres"}, {"ancre": "section.revbloc button[onclick=\"go('qcm-t3')\"]", "unite": "t3", "texte": "Apprendre ce chapitre par cœur", "place": "apres"}, {"ancre": "section.revbloc button[onclick=\"go('qcm-t3b')\"]", "unite": "t3b", "texte": "Apprendre ce chapitre par cœur", "place": "apres"}, {"ancre": "section.revbloc button[onclick=\"go('qcm-t4')\"]", "unite": "t4", "texte": "Apprendre ce chapitre par cœur", "place": "apres"}, {"ancre": "details.cmini:has(.cm[data-page=\"t1u1\"])", "unite": "t1u1", "texte": "Apprendre ce chapitre par cœur", "place": "apres"}, {"ancre": "details.cmini:has(.cm[data-page=\"t1u2\"])", "unite": "t1u2", "texte": "Apprendre ce chapitre par cœur", "place": "apres"}, {"ancre": "details.cmini:has(.cm[data-page=\"t1u2b\"])", "unite": "t1u2b", "texte": "Apprendre ce chapitre par cœur", "place": "apres"}, {"ancre": "details.cmini:has(.cm[data-page=\"t1u3\"])", "unite": "t1u3", "texte": "Apprendre ce chapitre par cœur", "place": "apres"}, {"ancre": "details.cmini:has(.cm[data-page=\"t2\"])", "unite": "t2", "texte": "Apprendre ce chapitre par cœur", "place": "apres"}, {"ancre": "details.cmini:has(.cm[data-page=\"t2b\"])", "unite": "t2b", "texte": "Apprendre ce chapitre par cœur", "place": "apres"}, {"ancre": "details.cmini:has(.cm[data-page=\"t3\"])", "unite": "t3", "texte": "Apprendre ce chapitre par cœur", "place": "apres"}, {"ancre": "details.cmini:has(.cm[data-page=\"t3b\"])", "unite": "t3b", "texte": "Apprendre ce chapitre par cœur", "place": "apres"}, {"ancre": "details.cmini:has(.cm[data-page=\"t4\"])", "unite": "t4", "texte": "Apprendre ce chapitre par cœur", "place": "apres"}];
   var CSS_HOTE = "@font-face{font-family:\"PQ Caveat\";src:url(\"serie/fonts/caveat-700-latin.woff2\") format(\"woff2\");font-weight:700;font-display:swap}@font-face{font-family:\"PQ Caveat\";src:url(\"serie/fonts/caveat-500-latin.woff2\") format(\"woff2\");font-weight:500;font-display:swap}:root{--pq-rouge:#A8452B;--pq-epingle:#B8452E;--pq-scotch:rgba(212,222,150,.62);--pq-ombre:rgba(40,52,30,.16)}html[data-theme=\"dark\"]{--pq-rouge:#EFA086;--pq-epingle:#E0745A;--pq-scotch:rgba(150,170,70,.42);--pq-ombre:rgba(0,0,0,.42)}header.top .pq-ouvrir{position:relative;color:var(--leaf-2)}header.top .pq-ouvrir svg{width:18px;height:18px}header.top .pq-ouvrir>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}html[data-theme=\"dark\"] header.top .pq-ouvrir{color:var(--leaf)}header.top .pq-ouvrir .pq-pastille{top:-5px;right:-6px;background:var(--leaf);color:var(--panel);box-shadow:0 0 0 2px var(--paper)}@media (min-width:1001px){header.top .pq-ouvrir{width:auto;display:inline-flex;align-items:center;gap:7px;padding:0 14px 0 12px;font:600 14px/1 var(--sans)}header.top .pq-ouvrir>span{position:static;width:auto;height:auto;clip:auto;overflow:visible}}@media (max-width:440px){header.top .searchwrap{flex:0 0 38px;max-width:38px}header.top #q{padding:0;color:transparent;height:38px;border-radius:13px}header.top .searchwrap svg{left:50%;transform:translate(-50%,-50%)}}@media (max-width:400px){header.top .searchwrap{display:none}header.top .pq-ouvrir{margin-left:auto}}.pq-lien.pq-lien{position:relative;margin:16px 0 18px;padding:13px 16px 13px 14px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:6px;background:var(--panel);color:var(--ink);font-family:var(--sans);font-weight:600;box-shadow:0 1px 2px var(--pq-ombre),0 10px 22px -14px var(--pq-ombre);transform:rotate(-.4deg);transition:transform .2s,box-shadow .2s}.pq-lien.pq-lien:hover{transform:rotate(0) translateY(-1px);box-shadow:0 2px 4px var(--pq-ombre),0 14px 26px -14px var(--pq-ombre)}.pq-lien.pq-lien:active{transform:scale(.99)}.pq-lien.pq-lien::before{content:\"\";position:absolute;left:50%;top:-6px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8 0 18%,var(--pq-epingle) 24%);box-shadow:0 2px 3px var(--pq-ombre)}.pq-lien.pq-lien .pq-i{border-radius:50% 8% 50% 8%;background:var(--leaf);color:var(--panel)}.pq-lien.pq-lien small{font-weight:400;color:var(--ink-2);opacity:1}section.revbloc .pq-lien.pq-lien{margin-top:12px}@media (prefers-reduced-motion:reduce){.pq-lien.pq-lien{transition:none}}";
   var MASCOTTE = {"nom": "Mélano", "svg": "<svg viewBox=\"0 0 120 132\" aria-hidden=\"true\"><ellipse class=\"m-ombre\" cx=\"60\" cy=\"126\" rx=\"30\" ry=\"4\"/><g class=\"m-corps\"><g class=\"m-pattes\"><path d=\"M47 84 q-13 2 -20 12 l-5 6\"/><path d=\"M46 92 q-11 7 -14 18 l-3 7\"/><path d=\"M50 100 q-6 9 -7 19 l-1 6\"/><path d=\"M73 84 q13 2 20 12 l5 6\"/><path d=\"M74 92 q11 7 14 18 l3 7\"/><path d=\"M70 100 q6 9 7 19 l1 6\"/><\/g><g class=\"m-ailes\"><g class=\"m-aile-g\"><path class=\"m-aile\" d=\"M50 72 C34 62 10 58 6 68 C2 78 22 86 50 80 Z\"/><path class=\"m-nervure\" d=\"M48 75 C34 71 18 69 9 70 M44 78 C32 78 20 79 13 77\"/><\/g><g class=\"m-aile-d\"><path class=\"m-aile\" d=\"M70 72 C86 62 110 58 114 68 C118 78 98 86 70 80 Z\"/><path class=\"m-nervure\" d=\"M72 75 C86 71 102 69 111 70 M76 78 C88 78 100 79 107 77\"/><\/g><\/g><ellipse class=\"m-abdomen\" cx=\"60\" cy=\"102\" rx=\"16\" ry=\"18\"/><path class=\"m-bande\" d=\"M45.5 98 q14.5 6 29 0\"/><path class=\"m-bande\" d=\"M46.5 107 q13.5 5.5 27 0\"/><path class=\"m-bande\" d=\"M50 115 q10 4 20 0\"/><ellipse class=\"m-thorax\" cx=\"60\" cy=\"80\" rx=\"17\" ry=\"11\"/><g class=\"m-antennes\"><path d=\"M53 29 q-4 -11 -13 -15\"/><path d=\"M67 29 q4 -11 13 -15\"/><path class=\"m-soie\" d=\"M44 17 l-3 -4 M47 21 l-4 -2 M76 17 l3 -4 M73 21 l4 -2\"/><\/g><circle class=\"m-tete\" cx=\"60\" cy=\"51\" r=\"24\"/><ellipse class=\"m-oeil\" cx=\"44.5\" cy=\"48\" rx=\"11\" ry=\"13\"/><ellipse class=\"m-oeil\" cx=\"75.5\" cy=\"48\" rx=\"11\" ry=\"13\"/><g class=\"b-yeux\"><circle class=\"m-pupille\" cx=\"46\" cy=\"50\" r=\"4.6\"/><circle class=\"m-pupille\" cx=\"74\" cy=\"50\" r=\"4.6\"/><circle class=\"m-reflet\" cx=\"47.8\" cy=\"47.6\" r=\"1.8\"/><circle class=\"m-reflet\" cx=\"75.8\" cy=\"47.6\" r=\"1.8\"/><\/g><path class=\"b-yeux-joie\" d=\"M38 51 q6.5 -8 13 0 M69 51 q6.5 -8 13 0\"/><path class=\"b-yeux-dort\" d=\"M38 48 q6.5 6 13 0 M69 48 q6.5 6 13 0\"/><ellipse class=\"m-joue\" cx=\"41\" cy=\"63\" rx=\"4.2\" ry=\"2.4\"/><ellipse class=\"m-joue\" cx=\"79\" cy=\"63\" rx=\"4.2\" ry=\"2.4\"/><path class=\"b-bouche b-sourire\" d=\"M54 63 q6 5 12 0\"/><path class=\"b-bouche b-ouverte\" d=\"M53 61.5 q7 10 14 0 z\"/><path class=\"b-bouche b-moue\" d=\"M54 66 q6 -4 12 0\"/><g class=\"b-fete m-loupe\"><path class=\"m-manche\" d=\"M103 104 l10 13\"/><circle class=\"m-verre\" cx=\"97\" cy=\"96\" r=\"10\"/><path class=\"m-eclat\" d=\"M92 91 q3 -3 7 -2\"/><path class=\"m-tient\" d=\"M75 96 q10 2 17 0\"/><\/g><\/g><g class=\"b-zzz\"><text x=\"88\" y=\"26\">z<\/text><text x=\"97\" y=\"16\">z<\/text><text x=\"105\" y=\"8\">z<\/text><\/g><\/svg>"};
   var REGLAGES = null;
@@ -360,10 +360,10 @@
   function message(nd, pro) {
     var h = new Date().getHours(), pr = window.Compte && Compte.profil() ? Compte.profil().nom : "";
     var salut = (h >= 5 && h < 18 ? "Bonjour" : "Bonsoir") + (pr ? " " + pr : "") + ".";
-    if (!vues(CARTES).length) return salut + " Moi, c'est " + NOM_MASCOTTE + ". Un paquet : quelques cartes à lire, à reconnaître, puis à retrouver de tête. Elles reviennent ensuite le lendemain, puis de plus en plus espacées.";
+    if (!vues(CARTES).length) return salut + " " + pluriel(CARTES.length, "carte") + " à découvrir.";
     if (nd) return salut + " " + pluriel(nd, "carte à revoir", "cartes à revoir") + " aujourd'hui.";
     if (pro) return salut + " Rien à revoir pour l'instant.";
-    return "Toutes les cartes de ce site sont vues. Elles reviendront quand elles seront dues.";
+    return "Toutes les cartes de ce site sont vues.";
   }
   function accueil() {
     S = null;
@@ -378,7 +378,7 @@
     h += '<div class="actions">';
     if (nd) h += '<button class="btn grand acc" data-a="reviser">' + IC.boucle + '<span>Réviser <small>' + pluriel(Math.min(nd, PAQUET_REV), "carte") + (nd > PAQUET_REV ? ' sur ' + nd : '') + '</small></span></button>';
     if (pro) h += '<button class="btn grand ' + (nd ? '' : 'acc') + '" data-a="apprendre" data-u="' + pro.u.n + '" data-p="' + pro.n + '">' + IC.plus + '<span>Apprendre <small>' + esc(pro.u.court) + ' · ' + esc(pro.titre) + '</small></span></button>';
-    if (nv >= 4) h += '<button class="btn grand" data-a="libre">' + IC.de + '<span>Entraînement libre <small>sans toucher aux boîtes</small></span></button>';
+    if (nv >= 4) h += '<button class="btn grand" data-a="libre">' + IC.de + '<span>Entraînement libre <small>boîtes inchangées</small></span></button>';
     var ndif = cartesDifficiles().length;
     if (ndif >= 3) h += '<button class="btn grand" data-a="difficiles">' + IC.cible + '<span>Mes cartes difficiles <small>' + pluriel(ndif, "carte ratée plusieurs fois", "cartes ratées plusieurs fois") + (ndif > LIBRE_N ? ' · ' + LIBRE_N + ' par séance' : '') + '</small></span></button>';
     h += '</div>';
@@ -391,8 +391,8 @@
       '<div class="p-niv">' + bristol("joie", 64) + '<div><b>Niveau ' + n + ' · ' + esc(titre(n)) + '</b><div class="jauge"><i style="width:' + Math.round((etat.xp - bas) / (haut - bas) * 100) + '%"></i></div><small>' + (etat.xp - bas) + ' / ' + (haut - bas) + ' XP · série de ' + pluriel(serie(), "semaine") + '</small></div></div>' +
       '<label class="ligne"><input type="checkbox" data-a="son"' + (etat.son !== false ? ' checked' : '') + '> Sons et vibrations</label>' +
       (window.Compte ? '<div class="compte-pq"></div>' : '') +
-      '<details><summary>Comment ça marche</summary><p>Un paquet = quelques cartes nouvelles : tu les découvres, tu les reconnais parmi d\'autres, puis tu les retrouves de tête. Ensuite chaque carte revient le lendemain, puis à 3, 7, 14, 30 et 60 jours si tu la sais ; une carte ratée revient le lendemain. Elle est acquise à partir de la boîte 4. Pas de séance obligatoire : les cartes dues t\'attendent.</p>' +
-      '<p>Ta progression est enregistrée sur ce téléphone et partagée entre tous les sites de révision : un seul niveau, une seule série. Pour la retrouver sur un autre appareil, connecte-toi avec Google (carte « Compte ») ; sans compte, enregistre-la dans un fichier, puis ouvre ce fichier sur l\'autre appareil.</p>' +
+      '<details><summary>Comment ça marche</summary><p>Un paquet = quelques cartes nouvelles : tu les découvres, tu les reconnais parmi d\'autres, puis tu les retrouves de tête. Ensuite chaque carte revient le lendemain, puis à 3, 7, 14, 30 et 60 jours si tu la sais ; une carte ratée revient le lendemain. Elle est acquise à partir de la boîte 4. Pas de séance obligatoire.</p>' +
+      '<p>Progression commune à tous les sites de révision : un seul niveau, une seule série. Sur un autre appareil : connexion Google (carte « Compte »), ou fichier enregistré ici puis rouvert là-bas.</p>' +
       '<div class="ligne-btn"><button class="btn petit" data-a="exporter">Enregistrer ma progression</button><label class="btn petit">Reprendre une progression<input type="file" accept=".json,application/json" data-a="importer" hidden></label></div></details>' +
       (stockageOk ? '' : '<p class="alerte">Ce navigateur refuse l\'enregistrement : ta progression sera perdue en fermant la page.</p>') + '</div>';
     ecran.innerHTML = h;
@@ -782,7 +782,7 @@
       '<div class="carte decouvre">' + ctx(k) + '<div class="q">' + k.q + '</div>' + (k.cit ? '<blockquote class="cit">' + esc(k.cit) + '</blockquote>' : '') +
       '<div class="r">' + k.r + '</div>' + (k.pts ? '<ul class="pts">' + k.pts.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul>' : '') +
       (k.x ? '<div class="x">' + k.x + '</div>' : '') + frHTML(k) + '</div>' +
-      '<p class="astuce">Lis la carte, redis-la dans ta tête. Tu vas la retrouver juste après.</p>' + pied(bouton("cont", "J'ai lu"));
+      '<p class="astuce">Lis la carte, redis-la dans ta tête.</p>' + pied(bouton("cont", "J'ai lu"));
     surClic("cont", function () { S.xp += 1; etat.xp += 1; chrono("decouvre"); activite(k.site, true, true); suivant(); });
   }
 
@@ -835,7 +835,7 @@
      la réponse, son détail et le français restent ouverts, avec un bouton « Continuer » */
   function aideDifficile(k) {
     ecran.querySelectorAll(".carte details").forEach(function (d) { d.open = true; });
-    $("retour").innerHTML = retourHTML("ko", "Carte difficile", '<p class="pq-ctx">Prends le temps de relire la réponse' + (k.x || k.fr ? ' et le détail' : '') + ', redis-la dans ta tête : elle reviendra demain.</p>');
+    $("retour").innerHTML = retourHTML("ko", "Carte difficile", '<p class="pq-ctx">Relis la réponse' + (k.x || k.fr ? ' et le détail' : '') + ' : elle reviendra demain.</p>');
     colorer(); animer(ecran.querySelector(".retour .bristol"), "secoue");
     var a = ecran.querySelector(".astuce"); if (a) a.textContent = "Une carte ratée plusieurs fois : la relire maintenant, c'est ce qui la fait tenir.";
     $("btns").innerHTML = bouton("cont", "Continuer");
@@ -974,7 +974,7 @@
     var k = CARTE[it.id];
     ecran.innerHTML = entete(it, "expliquer " + compte("points")) +
       '<div class="carte flash" id="flash">' + ctx(k) + '<div class="q">' + k.q + '</div><p class="qq">' + esc(k.qq || "Explique, avec les points clés.") + '</p><div id="rep"></div></div>' +
-      '<p class="astuce">Réponds dans ta tête, à voix haute ou au brouillon, puis compare point par point.</p>' + pied(bouton("voir", "Voir les points clés"));
+      '<p class="astuce">Réponds, puis compare point par point.</p>' + pied(bouton("voir", "Voir les points clés"));
     surClic("voir", function () {
       son("tourne");
       $("rep").innerHTML = '<div class="r">' + k.r + '</div><ul class="pts coche">' + k.pts.map(function (x, i) {
@@ -986,7 +986,7 @@
         var n = ecran.querySelectorAll(".pts input:checked").length, bon = n >= Math.ceil(k.pts.length * .7);
         ecran.querySelectorAll(".pts input").forEach(function (c) { c.disabled = true; });
         var g = noter(it, bon, 8);
-        $("retour").innerHTML = retourHTML(bon ? "ok" : "ko", n + " point" + (n > 1 ? "s" : "") + " sur " + k.pts.length, bon ? "" : '<p class="petit">Elle reviendra vite : relis les points oubliés.</p>');
+        $("retour").innerHTML = retourHTML(bon ? "ok" : "ko", n + " point" + (n > 1 ? "s" : "") + " sur " + k.pts.length, bon ? "" : '<p class="petit">Elle reviendra vite.</p>');
         colorer(); reagir(bon);
         $("btns").innerHTML = bouton("cont", "Continuer");
         surClic("cont", suivant);
@@ -1125,7 +1125,7 @@
       suite = '<button class="btn large" id="b-dose">Encore 5 minutes</button>';
     } else if (S.type === "apprendre") {
       titreB = "Paquet appris";
-      sous = "Ces cartes reviendront demain, puis de plus en plus espacées.";
+      sous = "Cartes à revoir demain.";
       var nx = S.u ? premierNonFait(S.u) : prochainPaquet();
       if (nx) { S.suite = nx; suite = '<button class="btn large" id="b-suite">Paquet suivant</button>'; }
     } else if (S.type === "revision") {
@@ -1134,11 +1134,11 @@
       if (reste) suite = '<button class="btn large" id="b-encore">Encore ' + Math.min(PAQUET_REV, reste) + '</button>';
     } else if (S.type === "difficiles") {
       titreB = S.imposee ? "Cartes fragiles revues" : "Cartes difficiles revues";
-      sous = "Tes boîtes n'ont pas bougé ; une carte ratée revient dès demain. Une carte cesse d'être difficile quand tu la réussis au moins aussi souvent que tu la rates.";
+      sous = "Boîtes inchangées ; une carte ratée revient demain.";
       if (!S.imposee && cartesDifficiles(S.u ? cartesU(S.u) : null).length >= 3) suite = '<button class="btn large" id="b-diff">Encore un tour</button>';
     } else {
       titreB = "Entraînement terminé";
-      sous = "Tes boîtes n'ont pas bougé ; les cartes ratées reviendront dès demain.";
+      sous = "Boîtes inchangées ; cartes ratées à revoir demain.";
       if (S.type === "libre") suite = '<button class="btn large" id="b-libre">Encore un tour</button>';
     }
     etat.seances = (etat.seances || 0) + 1;
@@ -1149,7 +1149,7 @@
     var taux = S.total ? Math.round(S.bons / S.total * 100) : 100;
     var depart = nAp > nAv ? 0 : Math.max(0, Math.round((S.xpAvant - bas) / (haut - bas) * 100));
     if (APPLI) { var plus = -1; Object.keys(S.parSite).forEach(function (s) { var x = S.parSite[s].total + S.parSite[s].neuves; if (x > plus) { plus = x; S.site = s; } }); }
-    ecran.innerHTML = '<div class="bilan">' + bristol("joie", 130, "fete", S.site) + '<h1>' + titreB + '</h1><p class="muted">' + esc(sous) + '</p>' +
+    ecran.innerHTML = '<div class="bilan">' + bristol("joie", 130, "fete", S.site) + '<h1>' + titreB + '</h1>' + (sous ? '<p class="muted">' + esc(sous) + '</p>' : '') +
       '<div class="gains"><div class="gain g1"><span>XP GAGNÉS</span><b>' + IC.eclair + '<span id="g-xp">0</span></b></div>' +
       '<div class="gain g2"><span>RÉUSSITE</span><b>' + taux + ' %</b></div>' +
       '<div class="gain g3"><span>MEILLEURE SÉRIE</span><b>' + IC.feu + S.comboMax + '</b></div></div>' +
@@ -1260,7 +1260,7 @@
           if (el.__pqLien && el.__pqLien.isConnected) return;
           var b = document.createElement("button");
           b.type = "button"; b.className = "pq-lien";
-          b.innerHTML = '<span class="pq-i">' + IC.cartes + '</span><span>' + esc(l.texte) + '<small>' + esc(l.sous || "Cartes à réviser, à intervalles espacés") + '</small></span>';
+          b.innerHTML = '<span class="pq-i">' + IC.cartes + '</span><span>' + esc(l.texte) + '</span>';
           b.onclick = function () { ouvrir(l.unite); };
           if (l.place === "avant") el.parentNode.insertBefore(b, el);
           else if (l.place === "dans") el.appendChild(b);

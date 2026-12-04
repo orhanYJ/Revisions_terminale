@@ -243,7 +243,7 @@ if ("serviceWorker" in navigator) {
   <div class="eyebrow">Grammaire &amp; syntaxe anglaises</div>
   <h1>The Red Pen, <em id="editionName">night edition</em></h1>
   <hr class="filet-titre">
-  <div class="sub">B1 → C1 · fiches, copies corrigées &amp; exercices auto-corrigés</div>
+  <div class="sub">B1 → C1</div>
 </header>
 
 <div class="bar">
@@ -271,22 +271,8 @@ if ("serviceWorker" in navigator) {
 <!-- ============================================================ TAB 0 : VUE D'ENSEMBLE -->
 <div class="panel active" id="t0">
 
-<section class="card" data-tags="mode d'emploi méthode niveau cecrl">
-  <h2>Le principe</h2>
-  <p class="intro-lede">Chaque fiche suit le même schéma : une <b>formule</b>, des <b>copies corrigées</b> (✗ la faute typique → ✓ la version juste), puis la <b>nuance</b> que le correcteur attend à l'écrit comme à l'oral.</p>
-  <ul class="ex">
-    <li><b>✗ / ✓</b> : les paires corrigées montrent la faute réelle d'un francophone, pas une faute inventée.</li>
-    <li><b>Badges</b>: <span class="badge b1">B1+</span> à consolider, <span class="badge b2">B2</span> le cœur du travail, <span class="badge c1">C1</span> ce qui fait la différence au bac et à l'ACL.</li>
-    <li><b>Fiches repliables</b>, dans chaque onglet, les fiches sont fermées par défaut : la liste des titres sert de sommaire, on ouvre ce qu'on travaille (ou « Tout déplier »).</li>
-    <li><b>Recherche</b> : la loupe en haut cherche dans toutes les fiches à la fois (« wish », « inversion », « since »…).</li>
-    <li><b>Exercices</b>, dernier onglet : séries auto-corrigées par thème, avec explication à chaque réponse.</li>
-  </ul>
-  <div class="tip ecrit">pour l'ACL écrite et les essays, l'onglet <b>Style C1</b> est celui qui rapporte le plus de points par minute de travail.</div>
-</section>
-
 <section class="card" data-tags="cecrl b1 b2 c1 progression carte">
   <h2>La carte B1 → C1</h2>
-  <p>Ce que le CECRL attend en grammaire, niveau par niveau.</p>
   <div class="level-grid">
     <div class="level-cell">
       <h3>B1+ <span class="badge b1">consolider</span></h3>
@@ -322,18 +308,6 @@ if ("serviceWorker" in navigator) {
   <div class="tip oral">le jury n'attend pas zéro faute : il attend des structures B2/C1 <i>tentées et globalement réussies</i>. Preuve au barème BFI : une copie exemplaire a décroché le palier maximal (KP 20) malgré quelques fautes occasionnelles ; la langue ne bloque que si elle gêne la communication. À l'inverse, un anglais parfait qui raconte au lieu d'analyser plafonne à 14/20.</div>
 </section>
 
-<section class="card" data-tags="méthode travail plan sessions">
-  <h2>Comment travailler</h2>
-  <p>Par sessions, dans cet ordre de rentabilité :</p>
-  <ul class="ex">
-    <li><b>Session 1-2</b>, Onglet <b>Pièges des francophones</b> : éliminer les fautes qui signalent immédiatement un niveau B1.</li>
-    <li><b>Session 3-5</b>, <b>Temps &amp; aspect</b> : le present perfect et les temps du récit, jusqu'à l'automatisme.</li>
-    <li><b>Session 6-9</b>, <b>Structures avancées</b> : une structure C1 à la fois, en l'utilisant le jour même dans une phrase à toi.</li>
-    <li><b>Session 10+</b>, <b>Précision</b> puis <b>Style C1</b>, avec les exercices en fin de chaque session.</li>
-    <li><b>Avant chaque essay</b>, relire l'onglet <b>L'Essay</b>, calibré sur le barème BFI officiel (Key Points) et les copies exemplaires corrigées : le barème, paraphrase vs analyse, le paragraphe PEAL, puis la checklist de relecture une fois la copie finie.</li>
-  </ul>
-  <p class="small">Règle d'or : chaque fiche lue = trois phrases personnelles écrites avec la structure. La grammaire ne se retient qu'en production.</p>
-</section>
 </div>
 
 <!-- ============================================================ TAB 1 : TEMPS & ASPECT -->
@@ -1674,7 +1648,6 @@ bitterly + disappointed, opposed, cold      widely + accepted, read, criticised<
     <li>The overlapping dialogue, where one character's <i>"there's no need"</i> collides with another's sentence, <b>enacts on stage the very silencing</b> the question asks about.</li>
     <li>The recipe works in reverse too: start from the effect, then anchor it, <i>What makes the scene so unsettling is a single stage direction: she <b>"cries"</b>.</i></li>
   </ul>
-  <p class="small">Comment trouver quoi dire d'un procédé ? C'est l'objet des cinq fiches suivantes : faire parler un mot, interroger la citation, monter les étages de l'analyse, zoomer, doser.</p>
   <div class="tip ecrit">quota personnel : dans chaque paragraphe, au moins <b>deux procédés nommés</b> (techniques théâtrales, figures, choix de temps, sons, mise en page…). Zéro procédé nommé = paragraphe narratif = plafond 14.</div>
 </section>
 <section class="card" id="essay-mot" data-tags="interpréter un mot close reading connotation substitution son position champ lexical faire parler dénotation">
@@ -2443,7 +2416,7 @@ function runSearch(){
     c.classList.toggle("hidden-by-search", !match);
     if(match){ count++; c.classList.remove("collapsed"); var hh=c.querySelector("h2"); if(hh) hh.setAttribute("aria-expanded","true"); }
   });
-  searchStatus.textContent = count + " fiche" + (count>1?"s":"") + " trouvée" + (count>1?"s":"") + " pour « " + searchInput.value.trim() + " », dans tous les onglets. Effacer la recherche pour revenir à la navigation normale.";
+  searchStatus.textContent = count + " fiche" + (count>1?"s":"") + " trouvée" + (count>1?"s":"") + " pour « " + searchInput.value.trim() + " », dans tous les onglets.";
   searchStatus.classList.add("show");
   document.querySelectorAll(".group-head, .panel-tools").forEach(function(t){ t.style.display = "none"; });
 }
@@ -2531,7 +2504,7 @@ function updateScore(){
   quizScore.textContent = "Score : " + state.good + " / " + state.done + (state.done < state.total ? "  ·  " + (state.total - state.done) + " restantes" : "  ·  série terminée");
   if(state.done === state.total && state.total > 0){
     var pct = Math.round(100 * state.good / state.total);
-    quizScore.textContent += "  ·  " + pct + " %" + (pct < 60 ? ", à retravailler : revoir les fiches" : "");
+    quizScore.textContent += "  ·  " + pct + " %" + (pct < 60 ? ", à retravailler" : "");
   }
 }
 quizSelect.addEventListener("change", renderSeries);

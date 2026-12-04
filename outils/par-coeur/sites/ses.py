@@ -294,7 +294,6 @@ def extraire(html):
         if u.get("ancre"):
             liens.append({"ancre": u.pop("ancre"), "unite": u["id"], "texte": u.pop("lien"), "place": "avant"})
     # accès général (barre latérale : ordinateur, tiroir du téléphone), sous « Savoir-faire et calculatrice »
-    liens.append({"ancre": ".lat .nav a[data-r=\"outils\"]", "place": "apres", "texte": "Par cœur",
-                  "sous": "Notions, auteurs, chiffres, formules"})
+    liens.append({"ancre": ".lat .nav a[data-r=\"outils\"]", "place": "apres", "texte": "Par cœur"})
     liens.append({"ancre": "main div.calc", "unite": "sf", "place": "avant", "texte": "Apprendre les formules par cœur"})
     return {"nom": NOM, "liens": liens, "unites": unites}

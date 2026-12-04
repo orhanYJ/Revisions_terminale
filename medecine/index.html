@@ -1305,7 +1305,7 @@ function compter(el, de, a, ms) {
 function messageGlobule(dues, pro) {
   var h = new Date().getHours(), s = serie(), xp = etat.xp || 0, n = niveau(xp), reste = seuil(n + 1) - xp;
   var salut = h >= 5 && h < 18 ? "Bonjour." : "Bonsoir.";
-  if (!nbLecons()) return "Moi, c'est Globule. Une leçon : le cours, ses cartes et deux ou trois QCM. Pas de séance imposée, les cartes attendent.";
+  if (!nbLecons()) return "Une leçon : le cours, ses cartes et deux ou trois QCM.";
   var m = [];
   if (dues.length) m.push(salut + " " + pluriel(dues.length, "carte à revoir", "cartes à revoir") + ".");
   if (s >= 2) m.push("Série : " + s + " semaines d'affilée.");
@@ -1395,9 +1395,9 @@ function rendreAccueil() {
     h += '<div class="jour"><h1 id="t-accueil">Toutes les leçons sont vues</h1><p>Restent les révisions et les examens de chapitre.</p></div>';
   }
   if (dues.length) {
-    h += '<div class="carte revoir">' + ic("cerveau") + '<div class="l-txt"><b>' + pluriel(dues.length, "carte à revoir", "cartes à revoir") + '</b><span>' + (dues.length > 20 ? 'Par paquets de 20.' : 'Quelques minutes.') + '</span></div><button class="btn safran" data-reviser>Réviser</button></div>';
+    h += '<div class="carte revoir">' + ic("cerveau") + '<div class="l-txt"><b>' + pluriel(dues.length, "carte à revoir", "cartes à revoir") + '</b>' + (dues.length > 20 ? '<span>Par paquets de 20.</span>' : '') + '</div><button class="btn safran" data-reviser>Réviser</button></div>';
   } else if (vues.length >= 4) {
-    h += '<div class="carte revoir">' + ic("cible") + '<div class="l-txt"><b>Rien à revoir pour l\'instant</b><span>Cartes et vrai / faux, sans toucher à tes boîtes.</span></div><button class="btn sec" data-libre>S\'entraîner</button></div>';
+    h += '<div class="carte revoir">' + ic("cible") + '<div class="l-txt"><b>Rien à revoir pour l\'instant</b><span>Cartes et vrai / faux, boîtes inchangées.</span></div><button class="btn sec" data-libre>S\'entraîner</button></div>';
   }
   h += '<div class="seg mats" role="group" aria-label="Matière">' + ORDRE_MAT.map(function (m) {
     return '<button data-mat="' + m + '" aria-pressed="' + ((etat.mat || "bc") === m) + '">' + esc(MAT[m].court) + '</button>';
@@ -1497,7 +1497,7 @@ function ouvrirDepartExamen(cid) {
     '<h3>' + esc(c.titre) + '</h3>' +
     '<p>' + c.examen.length + ' QCM type concours : cinq propositions, de une à cinq vraies. Barème : 1 point sans erreur, 0,5 pour une erreur, 0,2 pour deux, 0 au-delà.</p>' +
     (e ? '<p class="muted petit">Meilleur score : ' + fmt(e.best) + ' / ' + c.examen.length + ' ' + etoiles(e.et) + '</p>' : '') +
-    (faits < c.lecons.length ? '<p class="muted petit">Conseil : finis d\'abord les leçons du chapitre (' + faits + ' / ' + c.lecons.length + ').</p>' : '') +
+    (faits < c.lecons.length ? '<p class="muted petit">Leçons du chapitre faites : ' + faits + ' / ' + c.lecons.length + '.</p>' : '') +
     '<div class="actions"><button class="btn large" id="d-go">' + (e ? "Repasser l'examen" : "Passer l'examen") + '</button></div></div>');
   document.getElementById("d-go").onclick = function () { fermerModale(); setTimeout(function () { demarrerExamen(c); }, 30); };
 }
@@ -1561,7 +1561,6 @@ function rendreBiblio() {
           }).join("") + '</ul></details>';
       });
     });
-    h += '<p class="petit muted">Le cours se relit librement ici. Pour apprendre avec les cartes et les QCM, passe par l\'onglet Apprendre.</p>';
   }
   el.innerHTML = h;
   el.querySelectorAll("[data-lire]").forEach(function (b) { b.onclick = function () { ouvrirLecture(LECON[b.getAttribute("data-lire")]); }; });
@@ -1574,7 +1573,7 @@ function rendreLexique(cible) {
   var tous = Object.keys(LEX).map(function (id) { return LEX[id]; }).sort(function (a, b) { return cleTri(a.mot) < cleTri(b.mot) ? -1 : 1; });
   var liste = q ? tous.filter(function (e) { return norm(e.mot + " " + (e.mots || []).join(" ") + " " + e.def).indexOf(q) >= 0; }) : tous;
   var lettres = []; tous.forEach(function (e) { var L = cleTri(e.mot).charAt(0).toUpperCase(); if (lettres.indexOf(L) < 0) lettres.push(L); });
-  var h = '<p class="petit muted">' + pluriel(tous.length, "mot") + ' · les mots soulignés dans les leçons ouvrent leur définition d\'un appui.</p>';
+  var h = '<p class="petit muted">' + pluriel(tous.length, "mot") + ' · un mot souligné dans une leçon ouvre sa définition.</p>';
   if (!q) h += '<div class="lettres">' + lettres.map(function (L) { return '<a href="#lx-' + L + '">' + L + '</a>'; }).join("") + '</div>';
   var lettre = "";
   h += liste.length ? liste.map(function (e) {
@@ -1644,12 +1643,12 @@ function rendreProfil() {
     '<h2>Réglages</h2><div class="carte reglage"><label class="actif" style="margin-top:0"><input type="checkbox" id="son"' + (etat.son === false ? '' : ' checked') + '> Sons et vibrations</label></div>' +
     '<details class="carte aide" style="margin-top:14px"><summary><h2>Comment ça marche</h2></summary><ol class="methode">' +
     '<li><b>Une leçon</b> (5 à 15 minutes) : les bases du lycée à avoir en tête, le cours à lire, l\'essentiel en quelques phrases, puis ses cartes et deux ou trois QCM.</li>' +
-    '<li><b>Les cartes</b> : une question, tu réponds dans ta tête, tu retournes la carte, tu dis honnêtement si tu savais. C\'est se forcer à retrouver qui fixe la mémoire, pas relire.</li>' +
-    '<li><b>Les révisions</b> : chaque carte revient après 1, 3, 7, 14, 30 puis 60 jours, juste avant que tu l\'oublies. Une erreur la fait revenir le lendemain. Pas besoin de venir tous les jours : les cartes attendent.</li>' +
+    '<li><b>Les cartes</b> : une question, tu réponds dans ta tête, tu retournes la carte, tu dis si tu savais.</li>' +
+    '<li><b>Les révisions</b> : chaque carte revient après 1, 3, 7, 14, 30 puis 60 jours. Une erreur la fait revenir le lendemain. Pas de séance quotidienne : les cartes attendent.</li>' +
     '<li><b>Les QCM</b> sont au format des concours de santé : cinq propositions, de une à cinq vraies, 1 point sans erreur, 0,5 avec une erreur, 0,2 avec deux, 0 au-delà.</li>' +
     '<li><b>L\'examen</b> de fin de chapitre : une dizaine de QCM sur tout le chapitre, noté en étoiles.</li>' +
     '<li><b>Le contenu</b> : le début de la première année de santé, commun à toutes les facultés (biologie cellulaire, biochimie, anatomie et physiologie, chimie générale et organique). Il ne remplace pas les cours de faculté.</li></ol></details>' +
-    '<details class="carte aide" style="margin-top:14px"><summary><h2>Changer de téléphone</h2></summary><p>Ta progression s\'enregistre toute seule sur cet appareil. Pour la retrouver ailleurs, exporte-la ici puis importe le fichier sur l\'autre téléphone.</p>' +
+    '<details class="carte aide" style="margin-top:14px"><summary><h2>Changer de téléphone</h2></summary><p>Exporter la progression, puis importer le fichier sur l\'autre téléphone.</p>' +
     '<div class="actions"><button class="btn sec" id="exporter">Exporter ma progression</button><button class="btn sec" id="charger">Importer un fichier</button></div>' +
     '<p class="petit muted" id="msg-imp" style="margin:10px 0 0" aria-live="polite"></p></details>';
   document.getElementById("v-profil").innerHTML = h;
@@ -1796,7 +1795,7 @@ function etPrerequis() {
   var c = S.l.ch;
   corps.innerHTML = entete(nomSeance() + ' · Avant de commencer') +
     '<p class="consigne">Les bases du lycée à avoir en tête</p>' +
-    '<p class="muted" style="margin:-6px 0 14px">Pour « ' + esc(c.titre) + ' ». Si un point ne te dit plus rien, relis-le deux fois : la suite s\'appuie dessus.</p>' +
+    '<p class="muted" style="margin:-6px 0 14px">Pour « ' + esc(c.titre) + ' ».</p>' +
     '<ul class="prereq">' + c.prerequis.map(function (p) {
       return '<li><b>' + esc(p.t) + '</b>' + esc(p.x) + (p.site ? '<br><a href="../' + p.site + '/" target="_blank" rel="noopener">Revoir sur le site ' + (p.site === "svt" ? "SVT" : "de physique-chimie") + ' ↗</a>' : '') + '</li>';
     }).join("") + '</ul>' +
@@ -1853,7 +1852,7 @@ function etCarte(it) {
     son("tourne");
     var f = document.getElementById("flash"); f.classList.remove("tourne"); void f.offsetWidth; f.classList.add("tourne");
     document.getElementById("f-rep").innerHTML = '<div class="f-r">' + esc(k.r) + '</div>';
-    corps.querySelector(".astuce").textContent = "Sois honnête : une carte « pas sue » revient plus vite, c'est fait pour.";
+    corps.querySelector(".astuce").textContent = "Une carte « pas sue » revient plus vite.";
     document.getElementById("btns").innerHTML = '<button class="btn ko" id="non">Pas su</button><button class="btn ok" id="oui">Je savais</button>';
     document.getElementById("oui").onclick = function () { repondreCarte(it, true, this); };
     document.getElementById("non").onclick = function () { repondreCarte(it, false, this); };
@@ -1926,7 +1925,7 @@ function etQCM(it) {
     majCombo(); enregistrer();
     document.getElementById("retour").innerHTML = retourHTML(bon ? "ok" : pts ? "presque" : "ko",
       bon ? pick(BRAVO) : disc === 1 ? "Une erreur : 0,5 point" : disc === 2 ? "Deux erreurs : 0,2 point" : disc + " erreurs : 0 point",
-      '<p class="petit">Relis les explications sous chaque proposition.</p>');
+      '<p class="petit">Explications sous chaque proposition.</p>');
     colorerPied(); reagir(bon);
     document.body.classList.remove("sans-ia");
     document.getElementById("btns").innerHTML = bouton("cont", "Continuer");
@@ -1994,7 +1993,7 @@ function bilan() {
     etat.lecons[l.id] = { d: aujourdhui(), n: (deja ? etat.lecons[l.id].n : 0) + 1 };
     bonus = deja ? 5 : 20;
     titreB = deja ? "Leçon refaite" : "Leçon terminée";
-    sous = "« " + l.titre + " » : ses cartes reviendront demain, puis de plus en plus espacées.";
+    sous = "« " + l.titre + " » : cartes à revoir demain.";
     var nx = prochaineLecon();
     if (nx) btnSuite = '<button class="btn sec" id="b-suite">Leçon suivante</button>';
     S.suite = nx;
@@ -2007,7 +2006,7 @@ function bilan() {
     bonus = 10 + et * 10;
     titreB = et >= 2 ? "Examen réussi" : "Examen terminé";
     sous = "Note : " + fmt(S.points) + " / " + sur + " points" + (record && e.n > 1 ? " · nouveau record" : "") + ".";
-    extraHTML = '<div style="font-size:2rem;margin:6px 0">' + etoiles(et) + '</div>' + (et < 2 ? '<p class="petit muted">Deux étoiles à partir de 65 %, trois à partir de 85 %. Relis les leçons où tu as hésité, puis repasse-le dans quelques jours.</p>' : '');
+    extraHTML = '<div style="font-size:2rem;margin:6px 0">' + etoiles(et) + '</div>' + (et < 2 ? '<p class="petit muted">Deux étoiles à partir de 65 %, trois à partir de 85 %.</p>' : '');
   } else if (S.type === "revision") {
     bonus = 10;
     var reste = cartesDues().length;
@@ -2015,7 +2014,7 @@ function bilan() {
     if (reste) btnSuite = '<button class="btn sec" id="b-encore">Encore ' + Math.min(PAQUET, reste) + '</button>';
   } else {
     titreB = "Entraînement terminé";
-    sous = "Tes boîtes n'ont pas bougé ; les cartes ratées reviendront dès demain.";
+    sous = "Boîtes inchangées ; cartes ratées à revoir demain.";
     btnSuite = '<button class="btn sec" id="b-libre">Encore un tour</button>';
   }
   etat.seances = (etat.seances || 0) + 1;

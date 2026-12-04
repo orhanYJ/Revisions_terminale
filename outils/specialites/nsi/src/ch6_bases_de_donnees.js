@@ -402,7 +402,7 @@ CH.push({
     "Construire des requêtes d’interrogation avec SELECT, FROM, WHERE, JOIN ; de mise à jour avec INSERT, UPDATE, DELETE.",
     "Limite du programme : DISTINCT, ORDER BY et les fonctions d’agrégation sont utilisables, mais <b>pas</b> GROUP BY ni HAVING."
   ],
-  intro: `<div class="boite ex"><div class="lab"># la base d’exemple de tout le chapitre</div><p>Une petite bibliothèque, en trois tables. Les clés primaires sont soulignées, les clés étrangères précédées de <code>#</code>. Tous les résultats affichés ont été obtenus en exécutant les requêtes avec SQLite.</p>` + bibTable("Auteur") + bibTable("Livre") + bibTable("Emprunt") + `<details class="repli"><summary>Le script SQL qui crée cette base</summary><div class="corps">[[c6-schema]]</div></details></div>`,
+  intro: `<div class="boite ex"><div class="lab"># la base d’exemple de tout le chapitre</div><p>Une petite bibliothèque, en trois tables. Les clés primaires sont soulignées, les clés étrangères précédées de <code>#</code>.</p>` + bibTable("Auteur") + bibTable("Livre") + bibTable("Emprunt") + `<details class="repli"><summary>Le script SQL qui crée cette base</summary><div class="corps">[[c6-schema]]</div></details></div>`,
   idees: [
     { id: "i1", t: "Pourquoi une base de données ?", h: `
 <p>En Première, tu as manipulé des données en table : un fichier CSV lu en Python. Cela devient insuffisant dès que les données sont <b>nombreuses</b> (des millions de lignes), <b>partagées</b> (plusieurs programmes ou utilisateurs en même temps), <b>liées</b> entre elles (un livre et son auteur), et qu’elles doivent rester <b>cohérentes</b> et <b>durables</b> malgré les pannes.</p>
@@ -527,7 +527,7 @@ CH.push({
         { q: "À l’oral : que se passe-t-il pour un livre dont l’auteur n’est pas dans la table ?", c: `<p>Il n’apparaît pas dans le résultat (comme avec <code>JOIN</code> en SQL). Dans une vraie base, la contrainte de référence empêche d’ailleurs ce cas.</p>` }
       ] }
   ],
-  ecrit: { titre: "La base d’un ciné-club", points: "≈ 6 points · 45 min", note: "Exercice inventé pour le site, au format de l’épreuve écrite. Tous les résultats ont été vérifiés avec SQLite.",
+  ecrit: { titre: "La base d’un ciné-club", points: "≈ 6 points · 45 min", note: "Exercice inventé pour le site, au format de l’épreuve écrite.",
     enonce: `<p>Un ciné-club gère sa programmation avec trois relations :</p><p class="mono petit">Realisateur(<u>id_real</u>, nom, pays)<br>Film(<u>id_film</u>, titre, annee, #id_real)<br>Seance(<u>id_seance</u>, #id_film, salle, jour)</p><details class="repli"><summary>Le contenu de la base</summary><div class="corps">[[c6-cine]]</div></details>`,
     questions: [
       { q: "Donner la clé primaire et la ou les clés étrangères de la relation Seance. À quoi sert <code>id_film</code> ?", pts: "0,5 pt", c: `<p>Clé primaire : <code>id_seance</code>. Clé étrangère : <code>id_film</code>, qui fait référence à <code>Film.id_film</code> : elle indique quel film est projeté.</p>` },

@@ -54,7 +54,7 @@
   function onglets(c) { return (video(c) ? [["video", "▶ Vidéo"]] : []).concat(ONGLETS); }
   function pageVideo(c) {
     var v = video(c);
-    return '<p class="no-print">' + (v.min ? "Environ " + v.min + " min. " : "") + 'La vidéo s\'arrête avant chaque correction (« À toi »). Le quiz est sous la vidéo.</p>' +
+    return (v.min ? '<p class="no-print">Environ ' + v.min + ' min.</p>' : "") +
       '<div class="video-c"><iframe src="serie/' + v.code + '.html?embed=1" title="Chapitre ' + c.num + " — " + esc(c.titre) + ' : le cours en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + v.code + '"></iframe></div>';
   }
   function enteteCh(c, onglet) {
@@ -84,7 +84,7 @@
     return h;
   }
   function pageDemos(c) {
-    var h = "<p>Le programme liste des <b>démonstrations exigibles</b> (marquées <span class=\"tag bo\">BO</span>) : on peut te demander de les refaire au bac ou au Grand oral. Les autres sont là pour comprendre. Essaie d'abord seul, puis ouvre la rédaction.</p>";
+    var h = "<p>Le programme liste des <b>démonstrations exigibles</b> (marquées <span class=\"tag bo\">BO</span>) : on peut te demander de les refaire au bac ou au Grand oral.</p>";
     c.demos.forEach(function (d) {
       h += '<details class="demo"><summary><span class="st">' + F(d.t) + '</span>' + (d.bo ? '<span class="tag bo">BO</span>' : '<span class="tag inv">pour comprendre</span>') + '</summary><div class="dd">' + riche(d.h) + "</div></details>";
     });
@@ -104,13 +104,13 @@
   }
   var NIV = { 1: ["n1", "Application"], 2: ["n2", "Approfondissement"], 3: ["n3", "Type bac"] };
   function pageExos(c) {
-    var h = "<p>Trois niveaux : <span class=\"niv n1\">Application</span> <span class=\"niv n2\">Approfondissement</span> <span class=\"niv n3\">Type bac</span>. Ces exercices sont <b>inventés pour le site</b> ; chaque résultat numérique a été recalculé par un programme. Cherche au brouillon avant d'ouvrir le corrigé.</p>";
+    var h = "<p>Trois niveaux : <span class=\"niv n1\">Application</span> <span class=\"niv n2\">Approfondissement</span> <span class=\"niv n3\">Type bac</span>. Exercices inventés pour le site.</p>";
     c.exos.forEach(function (e, i) {
       h += '<div class="exo"><h4><span class="niv ' + NIV[e.niv][0] + '">' + NIV[e.niv][1] + "</span> Exercice " + (i + 1) + (e.t ? " · " + F(e.t) : "") + "</h4>" + riche(e.enonce) +
         '<details><summary><span class="st">Corrigé détaillé</span></summary><div class="dd corr">' + riche(e.corrige) + "</div></details></div>";
     });
     if (c.annales && c.annales.length) {
-      h += "<h2>Dans les vrais sujets du bac</h2><p>Exercices d'annales officielles qui portent sur ce chapitre (sujets et corrigés gratuits sur le site de l'APMEP). Vérifiés sur les sujets eux-mêmes.</p>";
+      h += "<h2>Dans les vrais sujets du bac</h2><p>Sujets et corrigés gratuits sur le site de l'APMEP.</p>";
       c.annales.forEach(function (a) {
         h += '<div class="annale"><b>' + esc(a.ref) + "</b><br>" + F(a.h) + (a.url ? '<br><a href="' + a.url + '" target="_blank" rel="noopener">Ouvrir le sujet (PDF, APMEP)</a>' : "") + "</div>";
       });
@@ -120,8 +120,8 @@
   function pageRetenir(c) {
     return '<div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px"><button class="btn plein" type="button" data-imprime>' + ic("print") + ' Imprimer la fiche</button></div><div class="fiche"><h2 style="margin-top:.4em">À retenir — ' + esc(c.titre) + "</h2>" + riche(c.retenir) + "</div>";
   }
-  function pageQCM(c) { return '<p>' + c.qcm.length + ' questions. Après chaque réponse : l\'explication, et un lien pour revoir le paragraphe du cours.</p><div data-qcm="' + c.id + '"></div>'; }
-  function pageCartes(c) { return '<p>' + c.cartes.length + ' cartes. Touche la carte pour la retourner. « À revoir » la remet plus loin dans le paquet.</p><div data-cartes="' + c.id + '"></div>'; }
+  function pageQCM(c) { return '<p>' + c.qcm.length + ' questions.</p><div data-qcm="' + c.id + '"></div>'; }
+  function pageCartes(c) { return '<p>' + c.cartes.length + ' cartes. Touche la carte pour la retourner.</p><div data-cartes="' + c.id + '"></div>'; }
 
   function pageBientot(c) {
     var h = enteteCh(c, "");
@@ -146,7 +146,6 @@
     parties.forEach(function (p) {
       h += '<div class="carte-prog"><h3>' + ic(PARTIE_IC[p] || "courbe") + " " + esc(p) + '</h3><div class="grille-ch">' + CH.filter(function (c) { return c.partie === p; }).map(carteCh).join("") + "</div></div>";
     });
-    h += '<div class="boite meth"><span class="lab">Comment utiliser CQFD</span><div class="corps"><ol><li>Lis <b>L\'essentiel en 5 lignes</b>, puis le cours, crayon en main : refais les exemples.</li><li>Refais les <b>démonstrations</b> marquées BO sans regarder.</li><li>Fais les exercices dans l\'ordre des niveaux, puis le <b>vrai sujet</b> cité.</li><li>Termine par le <b>QCM</b> et les <b>flashcards</b> ; reviens-y quelques jours plus tard.</li></ol></div></div>';
     return h;
   }
 
@@ -155,7 +154,7 @@
   var PARTIE_IC = { "Analyse": "courbe", "Algèbre et géométrie": "cube", "Probabilités": "de" };
 
   function pageEntrainement(sous) {
-    var h = '<div class="fil"><a href="#accueil">Accueil</a></div><h1>Entraînement</h1><p>Questions et cartes de tous les chapitres, mélangées. Choisis un chapitre pour cibler.</p>';
+    var h = '<div class="fil"><a href="#accueil">Accueil</a></div><h1>Entraînement</h1>';
     h += '<nav class="onglets"><a href="#entrainement"' + (sous !== "cartes" ? ' class="on"' : "") + '>QCM mélangé</a><a href="#entrainement/cartes"' + (sous === "cartes" ? ' class="on"' : "") + ">Flashcards</a></nav>";
     h += '<div class="filtres" data-filtre><button type="button" class="on" data-f="tout">Tous</button>' + REDIGES.map(function (c) { return '<button type="button" data-f="' + c.id + '">' + c.num + ". " + esc(c.court) + "</button>"; }).join("") + "</div>";
     h += sous === "cartes" ? '<div data-cartes="tout"></div>' : '<div data-qcm="tout"></div>';
@@ -174,7 +173,7 @@
     var i = 0, bons = 0, rep = false;
     function rendu() {
       if (i >= liste.length) {
-        el.innerHTML = '<div class="qcm"><div class="haut">Terminé</div><div class="score">' + bons + " / " + liste.length + '</div><p>' + (bons === liste.length ? "Parfait. Reviens dans quelques jours pour vérifier que c'est durable." : bons >= liste.length * 0.7 ? "Bien. Relis les paragraphes des questions manquées." : "Reprends le cours des questions manquées, puis recommence.") + '</p><div class="bas"><button class="btn plein" type="button" data-re>Recommencer</button></div></div>';
+        el.innerHTML = '<div class="qcm"><div class="haut">Terminé</div><div class="score">' + bons + " / " + liste.length + '</div><div class="bas"><button class="btn plein" type="button" data-re>Recommencer</button></div></div>';
         $("[data-re]", el).onclick = function () { i = 0; bons = 0; if (el.getAttribute("data-qcm") === "tout") liste = melange(liste); rendu(); };
         return;
       }

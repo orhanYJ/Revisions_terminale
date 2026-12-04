@@ -28,11 +28,11 @@
   /* ---------- CONFIG (propre à chaque site, écrit par outils/par-coeur/build.py) ---------- */
   var SITE = "dnl";
   var NOM = "Histoire-géo (DNL)";
-  var DONNEES = "par-coeur-data.js?v=d1999df6";
+  var DONNEES = "par-coeur-data.js?v=7dd5616d";
   var COULEURS = {"fond": "#FBF8F0", "fond2": "var(--paper, #F2ECDE)", "encre": "var(--ink, #1F2433)", "encre2": "#5A5241", "trait": "var(--line-2, #B9AB89)", "acc": "var(--slate, #17233F)", "acc-fonce": "var(--hist, #8E2F2A)", "sur-acc": "#F6F1E4", "vert": "var(--geo, #2C5F5B)", "rouge": "#9E2B25"};
   var POLICES = {"texte": "'Inter', system-ui, sans-serif", "titre": "'Cormorant Garamond', Georgia, 'Times New Roman', serif"};
   var BOUTON = {"avant": ".mobile-bar .lang-mob", "classe": "pq-atlas", "libelle": "Par cœur"};
-  var LIENS = [{"ancre": ".chap-root:has(#ess-H1) h1.hero-title", "unite": "h1", "place": "dans", "texte": "Apprendre ce chapitre par cœur", "sous": "Dates, définitions, chiffres, exemples : des cartes qui reviennent"}, {"ancre": ".chap-root:has(#ess-H2) h1.hero-title", "unite": "h2", "place": "dans", "texte": "Apprendre ce chapitre par cœur", "sous": "Dates, définitions, chiffres, exemples : des cartes qui reviennent"}, {"ancre": ".chap-root:has(#ess-H3) h1.hero-title", "unite": "h3", "place": "dans", "texte": "Apprendre ce chapitre par cœur", "sous": "Dates, définitions, chiffres, exemples : des cartes qui reviennent"}, {"ancre": ".oral-page:has([id^=\"oral-h-t1-\"]) .chap-hero > .hero-cartouche", "unite": "oral-h-t1", "place": "apres", "texte": "Apprendre l'oral par cœur", "sous": "Jugements, plans, définitions, questions du jury"}, {"ancre": ".chap-root:has(#ess-G1) h1.hero-title", "unite": "g1", "place": "dans", "texte": "Apprendre ce chapitre par cœur", "sous": "Dates, définitions, chiffres, exemples : des cartes qui reviennent"}, {"ancre": ".sidebar .train-btn", "place": "apres", "texte": "Par cœur", "sous": "Dates, définitions, exemples, oral"}];
+  var LIENS = [{"ancre": ".chap-root:has(#ess-H1) h1.hero-title", "unite": "h1", "place": "dans", "texte": "Apprendre ce chapitre par cœur"}, {"ancre": ".chap-root:has(#ess-H2) h1.hero-title", "unite": "h2", "place": "dans", "texte": "Apprendre ce chapitre par cœur"}, {"ancre": ".chap-root:has(#ess-H3) h1.hero-title", "unite": "h3", "place": "dans", "texte": "Apprendre ce chapitre par cœur"}, {"ancre": ".oral-page:has([id^=\"oral-h-t1-\"]) .chap-hero > .hero-cartouche", "unite": "oral-h-t1", "place": "apres", "texte": "Apprendre l'oral par cœur"}, {"ancre": ".chap-root:has(#ess-G1) h1.hero-title", "unite": "g1", "place": "dans", "texte": "Apprendre ce chapitre par cœur"}, {"ancre": ".oral-page:has([id^=\"oral-g-t1-\"]) .chap-hero > .hero-cartouche", "unite": "oral-g-t1", "place": "apres", "texte": "Apprendre l'oral par cœur"}, {"ancre": ".sidebar .train-btn", "place": "apres", "texte": "Par cœur"}];
   var CSS_HOTE = ".mobile-bar .pq-ouvrir{flex:none;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 9px;margin-left:auto;border:1px solid rgba(184,146,79,.7);border-radius:14px;background:rgba(184,146,79,.14);color:#F2ECDE;font:600 12px/1 'Inter',system-ui,sans-serif;letter-spacing:.01em;cursor:pointer;white-space:nowrap}.mobile-bar .pq-ouvrir svg{width:15px;height:15px;color:#D9B56E}.mobile-bar .pq-ouvrir .pq-pastille{background:#B8924F;color:#17233F;box-shadow:0 0 0 2px #17233F}.mobile-bar .pq-ouvrir+.lang-mob{margin-left:8px}@media (max-width:560px){.mobile-bar .pq-ouvrir{width:34px;padding:0;justify-content:center}.mobile-bar .pq-ouvrir span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.mobile-bar:has(.mb-code .compass) .pq-ouvrir{width:auto;padding:0 9px}.mobile-bar:has(.mb-code .compass) .pq-ouvrir span{position:static;width:auto;height:auto;overflow:visible;clip:auto}}@media (max-width:374px){.mobile-bar{gap:8px}.mobile-bar:has(.mb-code .compass) .pq-ouvrir{width:34px;padding:0}.mobile-bar:has(.mb-code .compass) .pq-ouvrir span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}.pq-lien{border:1px solid #B9AB89;border-left:4px solid #8E2F2A;border-radius:4px;background:#FBF8F0;color:#1F2433;box-shadow:0 1px 0 rgba(23,35,63,.06),0 6px 14px -10px rgba(23,35,63,.5);font-family:'Inter',system-ui,sans-serif}.pq-lien:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(23,35,63,.06)}.pq-lien .pq-i{border-radius:50%;background:#17233F;color:#D9B56E;box-shadow:inset 0 0 0 2px #17233F,inset 0 0 0 3px #B8924F}.hero-title .pq-lien{margin:12px 0 2px;font-size:14px;line-height:1.3;font-weight:600;letter-spacing:0;text-transform:none}.hero-title .pq-lien small{font-size:12px}.oral-page .chap-hero>.pq-lien{max-width:560px}.sidebar .pq-lien{width:calc(100% - 4px);margin:4px 2px 4px;padding:9px 11px;gap:9px;border:1px solid #B8924F;border-radius:6px;background:rgba(184,146,79,.10);color:#F2ECDE;box-shadow:none;font-size:13px}.sidebar .pq-lien:hover{background:rgba(184,146,79,.24)}.sidebar .pq-lien .pq-i{width:26px;height:26px;background:none;box-shadow:none;color:#D9B56E}.sidebar .pq-lien .pq-i svg{width:18px;height:18px}.sidebar .pq-lien small{font-size:11px;opacity:.7}";
   var MASCOTTE = {"nom": "Caret", "svg": "<svg viewBox=\"0 0 120 132\" aria-hidden=\"true\"><defs><clipPath id=\"pq-caret-globe\"><circle cx=\"60\" cy=\"86\" r=\"32.5\"/><\/clipPath><\/defs><ellipse class=\"m-ombre\" cx=\"60\" cy=\"126\" rx=\"36\" ry=\"4\"/><g class=\"m-corps\"><ellipse class=\"m-peau\" cx=\"43\" cy=\"117\" rx=\"10\" ry=\"6.5\"/><ellipse class=\"m-peau\" cx=\"77\" cy=\"117\" rx=\"10\" ry=\"6.5\"/><path class=\"m-peau m-nageoire-g\" d=\"M31 80 C17 74 5 84 6 97 C17 97 27 92 35 87 Z\"/><path class=\"m-peau m-nageoire-d\" d=\"M89 80 C103 74 115 84 114 97 C103 97 93 92 85 87 Z\"/><circle class=\"m-globe\" cx=\"60\" cy=\"86\" r=\"34\"/><g clip-path=\"url(#pq-caret-globe)\"><g class=\"m-terres\"><path class=\"m-terre\" d=\"M28 72 q7 -7 15 -3 q6 4 2 10 q-5 3 -6 9 q-1 6 -6 5 q-5 -3 -4 -10 q-6 -4 -1 -11z\"/><path class=\"m-terre\" d=\"M62 92 q8 -5 14 0 q4 7 -3 12 q-5 4 -6 9 q-6 -1 -6 -9 q-4 -7 1 -12z\"/><path class=\"m-terre\" d=\"M74 68 q6 -3 10 1 q1 5 -5 6 q-6 0 -5 -7z\"/><path class=\"m-terre\" d=\"M96 72 q7 -7 15 -3 q6 4 2 10 q-5 3 -6 9 q-1 6 -6 5 q-5 -3 -4 -10 q-6 -4 -1 -11z\"/><path class=\"m-terre\" d=\"M130 92 q8 -5 14 0 q4 7 -3 12 q-5 4 -6 9 q-6 -1 -6 -9 q-4 -7 1 -12z\"/><path class=\"m-terre\" d=\"M142 68 q6 -3 10 1 q1 5 -5 6 q-6 0 -5 -7z\"/><\/g><g class=\"m-grat\"><ellipse cx=\"60\" cy=\"86\" rx=\"13\" ry=\"34\"/><ellipse cx=\"60\" cy=\"86\" rx=\"25\" ry=\"34\"/><path d=\"M60 52 V120\"/><path d=\"M31 69 Q60 75 89 69\"/><path d=\"M31 103 Q60 109 89 103\"/><\/g><path class=\"m-equateur\" d=\"M26 86 Q60 92 94 86\"/><\/g><circle class=\"m-cercle\" cx=\"60\" cy=\"86\" r=\"34\"/><path class=\"m-cou\" d=\"M48 58 Q60 66 72 58 L70 50 L50 50 Z\"/><ellipse class=\"m-peau m-tete\" cx=\"60\" cy=\"40\" rx=\"24\" ry=\"21\"/><path class=\"m-ecaille\" d=\"M49 24 q11 -6 22 0\"/><g class=\"b-yeux\"><ellipse class=\"m-blanc\" cx=\"50\" cy=\"40\" rx=\"6.4\" ry=\"7.4\"/><ellipse class=\"m-blanc\" cx=\"70\" cy=\"40\" rx=\"6.4\" ry=\"7.4\"/><circle class=\"m-pup\" cx=\"51.2\" cy=\"41.5\" r=\"3.6\"/><circle class=\"m-pup\" cx=\"71.2\" cy=\"41.5\" r=\"3.6\"/><circle class=\"m-reflet\" cx=\"52.6\" cy=\"39.6\" r=\"1.2\"/><circle class=\"m-reflet\" cx=\"72.6\" cy=\"39.6\" r=\"1.2\"/><\/g><path class=\"b-yeux-joie\" d=\"M43.5 42 q6.5 -8 13 0M63.5 42 q6.5 -8 13 0\"/><path class=\"b-yeux-dort\" d=\"M43.5 40 q6.5 6 13 0M63.5 40 q6.5 6 13 0\"/><ellipse class=\"m-joue\" cx=\"40.5\" cy=\"49\" rx=\"4.6\" ry=\"2.6\"/><ellipse class=\"m-joue\" cx=\"79.5\" cy=\"49\" rx=\"4.6\" ry=\"2.6\"/><path class=\"b-sourire m-bouche\" d=\"M53.5 51 q6.5 6 13 0\"/><path class=\"b-ouverte\" d=\"M52 50 q8 12 16 0z\"/><path class=\"b-moue m-bouche\" d=\"M54 54.5 q6 -4.5 12 0\"/><g class=\"b-fete m-fanion\"><path class=\"m-hampe\" d=\"M108 98 V52\"/><path class=\"m-drapeau\" d=\"M108 53 L119 57.5 L108 62 Z\"/><circle class=\"m-pommeau\" cx=\"108\" cy=\"51\" r=\"2\"/><\/g><\/g><g class=\"b-zzz\"><text x=\"88\" y=\"26\">z<\/text><text x=\"96\" y=\"16\">z<\/text><text x=\"104\" y=\"7\">z<\/text><\/g><\/svg>"};
   var REGLAGES = null;
@@ -360,10 +360,10 @@
   function message(nd, pro) {
     var h = new Date().getHours(), pr = window.Compte && Compte.profil() ? Compte.profil().nom : "";
     var salut = (h >= 5 && h < 18 ? "Bonjour" : "Bonsoir") + (pr ? " " + pr : "") + ".";
-    if (!vues(CARTES).length) return salut + " Moi, c'est " + NOM_MASCOTTE + ". Un paquet : quelques cartes à lire, à reconnaître, puis à retrouver de tête. Elles reviennent ensuite le lendemain, puis de plus en plus espacées.";
+    if (!vues(CARTES).length) return salut + " " + pluriel(CARTES.length, "carte") + " à découvrir.";
     if (nd) return salut + " " + pluriel(nd, "carte à revoir", "cartes à revoir") + " aujourd'hui.";
     if (pro) return salut + " Rien à revoir pour l'instant.";
-    return "Toutes les cartes de ce site sont vues. Elles reviendront quand elles seront dues.";
+    return "Toutes les cartes de ce site sont vues.";
   }
   function accueil() {
     S = null;
@@ -378,7 +378,7 @@
     h += '<div class="actions">';
     if (nd) h += '<button class="btn grand acc" data-a="reviser">' + IC.boucle + '<span>Réviser <small>' + pluriel(Math.min(nd, PAQUET_REV), "carte") + (nd > PAQUET_REV ? ' sur ' + nd : '') + '</small></span></button>';
     if (pro) h += '<button class="btn grand ' + (nd ? '' : 'acc') + '" data-a="apprendre" data-u="' + pro.u.n + '" data-p="' + pro.n + '">' + IC.plus + '<span>Apprendre <small>' + esc(pro.u.court) + ' · ' + esc(pro.titre) + '</small></span></button>';
-    if (nv >= 4) h += '<button class="btn grand" data-a="libre">' + IC.de + '<span>Entraînement libre <small>sans toucher aux boîtes</small></span></button>';
+    if (nv >= 4) h += '<button class="btn grand" data-a="libre">' + IC.de + '<span>Entraînement libre <small>boîtes inchangées</small></span></button>';
     var ndif = cartesDifficiles().length;
     if (ndif >= 3) h += '<button class="btn grand" data-a="difficiles">' + IC.cible + '<span>Mes cartes difficiles <small>' + pluriel(ndif, "carte ratée plusieurs fois", "cartes ratées plusieurs fois") + (ndif > LIBRE_N ? ' · ' + LIBRE_N + ' par séance' : '') + '</small></span></button>';
     h += '</div>';
@@ -391,8 +391,8 @@
       '<div class="p-niv">' + bristol("joie", 64) + '<div><b>Niveau ' + n + ' · ' + esc(titre(n)) + '</b><div class="jauge"><i style="width:' + Math.round((etat.xp - bas) / (haut - bas) * 100) + '%"></i></div><small>' + (etat.xp - bas) + ' / ' + (haut - bas) + ' XP · série de ' + pluriel(serie(), "semaine") + '</small></div></div>' +
       '<label class="ligne"><input type="checkbox" data-a="son"' + (etat.son !== false ? ' checked' : '') + '> Sons et vibrations</label>' +
       (window.Compte ? '<div class="compte-pq"></div>' : '') +
-      '<details><summary>Comment ça marche</summary><p>Un paquet = quelques cartes nouvelles : tu les découvres, tu les reconnais parmi d\'autres, puis tu les retrouves de tête. Ensuite chaque carte revient le lendemain, puis à 3, 7, 14, 30 et 60 jours si tu la sais ; une carte ratée revient le lendemain. Elle est acquise à partir de la boîte 4. Pas de séance obligatoire : les cartes dues t\'attendent.</p>' +
-      '<p>Ta progression est enregistrée sur ce téléphone et partagée entre tous les sites de révision : un seul niveau, une seule série. Pour la retrouver sur un autre appareil, connecte-toi avec Google (carte « Compte ») ; sans compte, enregistre-la dans un fichier, puis ouvre ce fichier sur l\'autre appareil.</p>' +
+      '<details><summary>Comment ça marche</summary><p>Un paquet = quelques cartes nouvelles : tu les découvres, tu les reconnais parmi d\'autres, puis tu les retrouves de tête. Ensuite chaque carte revient le lendemain, puis à 3, 7, 14, 30 et 60 jours si tu la sais ; une carte ratée revient le lendemain. Elle est acquise à partir de la boîte 4. Pas de séance obligatoire.</p>' +
+      '<p>Progression commune à tous les sites de révision : un seul niveau, une seule série. Sur un autre appareil : connexion Google (carte « Compte »), ou fichier enregistré ici puis rouvert là-bas.</p>' +
       '<div class="ligne-btn"><button class="btn petit" data-a="exporter">Enregistrer ma progression</button><label class="btn petit">Reprendre une progression<input type="file" accept=".json,application/json" data-a="importer" hidden></label></div></details>' +
       (stockageOk ? '' : '<p class="alerte">Ce navigateur refuse l\'enregistrement : ta progression sera perdue en fermant la page.</p>') + '</div>';
     ecran.innerHTML = h;
@@ -782,7 +782,7 @@
       '<div class="carte decouvre">' + ctx(k) + '<div class="q">' + k.q + '</div>' + (k.cit ? '<blockquote class="cit">' + esc(k.cit) + '</blockquote>' : '') +
       '<div class="r">' + k.r + '</div>' + (k.pts ? '<ul class="pts">' + k.pts.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul>' : '') +
       (k.x ? '<div class="x">' + k.x + '</div>' : '') + frHTML(k) + '</div>' +
-      '<p class="astuce">Lis la carte, redis-la dans ta tête. Tu vas la retrouver juste après.</p>' + pied(bouton("cont", "J'ai lu"));
+      '<p class="astuce">Lis la carte, redis-la dans ta tête.</p>' + pied(bouton("cont", "J'ai lu"));
     surClic("cont", function () { S.xp += 1; etat.xp += 1; chrono("decouvre"); activite(k.site, true, true); suivant(); });
   }
 
@@ -835,7 +835,7 @@
      la réponse, son détail et le français restent ouverts, avec un bouton « Continuer » */
   function aideDifficile(k) {
     ecran.querySelectorAll(".carte details").forEach(function (d) { d.open = true; });
-    $("retour").innerHTML = retourHTML("ko", "Carte difficile", '<p class="pq-ctx">Prends le temps de relire la réponse' + (k.x || k.fr ? ' et le détail' : '') + ', redis-la dans ta tête : elle reviendra demain.</p>');
+    $("retour").innerHTML = retourHTML("ko", "Carte difficile", '<p class="pq-ctx">Relis la réponse' + (k.x || k.fr ? ' et le détail' : '') + ' : elle reviendra demain.</p>');
     colorer(); animer(ecran.querySelector(".retour .bristol"), "secoue");
     var a = ecran.querySelector(".astuce"); if (a) a.textContent = "Une carte ratée plusieurs fois : la relire maintenant, c'est ce qui la fait tenir.";
     $("btns").innerHTML = bouton("cont", "Continuer");
@@ -974,7 +974,7 @@
     var k = CARTE[it.id];
     ecran.innerHTML = entete(it, "expliquer " + compte("points")) +
       '<div class="carte flash" id="flash">' + ctx(k) + '<div class="q">' + k.q + '</div><p class="qq">' + esc(k.qq || "Explique, avec les points clés.") + '</p><div id="rep"></div></div>' +
-      '<p class="astuce">Réponds dans ta tête, à voix haute ou au brouillon, puis compare point par point.</p>' + pied(bouton("voir", "Voir les points clés"));
+      '<p class="astuce">Réponds, puis compare point par point.</p>' + pied(bouton("voir", "Voir les points clés"));
     surClic("voir", function () {
       son("tourne");
       $("rep").innerHTML = '<div class="r">' + k.r + '</div><ul class="pts coche">' + k.pts.map(function (x, i) {
@@ -986,7 +986,7 @@
         var n = ecran.querySelectorAll(".pts input:checked").length, bon = n >= Math.ceil(k.pts.length * .7);
         ecran.querySelectorAll(".pts input").forEach(function (c) { c.disabled = true; });
         var g = noter(it, bon, 8);
-        $("retour").innerHTML = retourHTML(bon ? "ok" : "ko", n + " point" + (n > 1 ? "s" : "") + " sur " + k.pts.length, bon ? "" : '<p class="petit">Elle reviendra vite : relis les points oubliés.</p>');
+        $("retour").innerHTML = retourHTML(bon ? "ok" : "ko", n + " point" + (n > 1 ? "s" : "") + " sur " + k.pts.length, bon ? "" : '<p class="petit">Elle reviendra vite.</p>');
         colorer(); reagir(bon);
         $("btns").innerHTML = bouton("cont", "Continuer");
         surClic("cont", suivant);
@@ -1125,7 +1125,7 @@
       suite = '<button class="btn large" id="b-dose">Encore 5 minutes</button>';
     } else if (S.type === "apprendre") {
       titreB = "Paquet appris";
-      sous = "Ces cartes reviendront demain, puis de plus en plus espacées.";
+      sous = "Cartes à revoir demain.";
       var nx = S.u ? premierNonFait(S.u) : prochainPaquet();
       if (nx) { S.suite = nx; suite = '<button class="btn large" id="b-suite">Paquet suivant</button>'; }
     } else if (S.type === "revision") {
@@ -1134,11 +1134,11 @@
       if (reste) suite = '<button class="btn large" id="b-encore">Encore ' + Math.min(PAQUET_REV, reste) + '</button>';
     } else if (S.type === "difficiles") {
       titreB = S.imposee ? "Cartes fragiles revues" : "Cartes difficiles revues";
-      sous = "Tes boîtes n'ont pas bougé ; une carte ratée revient dès demain. Une carte cesse d'être difficile quand tu la réussis au moins aussi souvent que tu la rates.";
+      sous = "Boîtes inchangées ; une carte ratée revient demain.";
       if (!S.imposee && cartesDifficiles(S.u ? cartesU(S.u) : null).length >= 3) suite = '<button class="btn large" id="b-diff">Encore un tour</button>';
     } else {
       titreB = "Entraînement terminé";
-      sous = "Tes boîtes n'ont pas bougé ; les cartes ratées reviendront dès demain.";
+      sous = "Boîtes inchangées ; cartes ratées à revoir demain.";
       if (S.type === "libre") suite = '<button class="btn large" id="b-libre">Encore un tour</button>';
     }
     etat.seances = (etat.seances || 0) + 1;
@@ -1149,7 +1149,7 @@
     var taux = S.total ? Math.round(S.bons / S.total * 100) : 100;
     var depart = nAp > nAv ? 0 : Math.max(0, Math.round((S.xpAvant - bas) / (haut - bas) * 100));
     if (APPLI) { var plus = -1; Object.keys(S.parSite).forEach(function (s) { var x = S.parSite[s].total + S.parSite[s].neuves; if (x > plus) { plus = x; S.site = s; } }); }
-    ecran.innerHTML = '<div class="bilan">' + bristol("joie", 130, "fete", S.site) + '<h1>' + titreB + '</h1><p class="muted">' + esc(sous) + '</p>' +
+    ecran.innerHTML = '<div class="bilan">' + bristol("joie", 130, "fete", S.site) + '<h1>' + titreB + '</h1>' + (sous ? '<p class="muted">' + esc(sous) + '</p>' : '') +
       '<div class="gains"><div class="gain g1"><span>XP GAGNÉS</span><b>' + IC.eclair + '<span id="g-xp">0</span></b></div>' +
       '<div class="gain g2"><span>RÉUSSITE</span><b>' + taux + ' %</b></div>' +
       '<div class="gain g3"><span>MEILLEURE SÉRIE</span><b>' + IC.feu + S.comboMax + '</b></div></div>' +
@@ -1260,7 +1260,7 @@
           if (el.__pqLien && el.__pqLien.isConnected) return;
           var b = document.createElement("button");
           b.type = "button"; b.className = "pq-lien";
-          b.innerHTML = '<span class="pq-i">' + IC.cartes + '</span><span>' + esc(l.texte) + '<small>' + esc(l.sous || "Cartes à réviser, à intervalles espacés") + '</small></span>';
+          b.innerHTML = '<span class="pq-i">' + IC.cartes + '</span><span>' + esc(l.texte) + '</span>';
           b.onclick = function () { ouvrir(l.unite); };
           if (l.place === "avant") el.parentNode.insertBefore(b, el);
           else if (l.place === "dans") el.appendChild(b);

@@ -83,7 +83,7 @@ function verifierRappel() {
       var p = (v.heure || "18:30").split(":"), m = (+p[0] || 0) * 60 + (+p[1] || 0);
       if (now.getHours() * 60 + now.getMinutes() < m) { db.close(); return; }
       var n = +v.dues || 0;
-      var corps = n > 0 ? "Ta dose du jour t'attend : " + n + (n > 1 ? " cartes à revoir." : " carte à revoir.") : "Ta dose du jour t'attend : quelques minutes de cartes.";
+      var corps = n > 0 ? "Dose du jour : " + n + (n > 1 ? " cartes à revoir." : " carte à revoir.") : "Dose du jour pas encore faite.";
       v.notifie = j;
       return ecrireRappel(db, v).then(function () {
         db.close();

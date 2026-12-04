@@ -3384,8 +3384,8 @@ function messageBlot(nv, rv, fini, gn) {
   var h = new Date().getHours(), s = serie(), xp = etat.xp || 0, n = niveau(xp), reste = seuil(n + 1) - xp;
   var pr = window.Compte && Compte.profil() ? Compte.profil().nom : "";
   var salut = (h >= 5 && h < 18 ? "Bonjour" : "Bonsoir") + (pr ? " " + pr : "") + ".";
-  if (!etat.seances) return "Moi, c'est Blot. Chaque jour : " + etat.parJour + " mots nouveaux, puis les révisions des jours précédents.";
-  if (fini) return "Séance du jour faite. La prochaine est demain.";
+  if (!etat.seances) return "Chaque jour : " + etat.parJour + " mots nouveaux, puis les révisions.";
+  if (fini) return s >= 2 ? "Série : " + s + " jours d'affilée." : reste + " XP avant le niveau " + (n + 1) + ".";
   var m = [];
   if (s >= 2) m.push(salut + " Série : " + s + " jours d'affilée.");
   if (rv.length >= 8) m.push(salut + " " + rv.length + " mots à réviser aujourd'hui.");
@@ -3472,16 +3472,16 @@ function rendreJour() {
     '<div class="bulle" role="status">' + esc(messageBlot(nv, rv, fini, gn)) + '</div></div>' +
     '<div class="jour">' +
     '<h1 id="t-jour">' + (fini ? "Séance du jour faite" : "Ta séance du jour") + '</h1>' +
-    '<p>' + (fini ? "Les mots vus reviennent après 1, 3, 7, 14 puis 30 jours." : esc(programme)) + '</p>' +
+    (fini || !programme ? '' : '<p>' + esc(programme) + '</p>') +
     '<div class="compteurs">' +
     '<div><b>' + nv.length + '</b><span>' + (GRAM.length ? 'mots' : 'nouveaux') + '</span></div>' +
     (GRAM.length ? '<div><b>' + gn.length + '</b><span>grammaire</span></div>' : '') +
     '<div><b>' + nrv + '</b><span>à revoir</span></div>' +
     '<div><b>' + (nv.length || nrv || gn.length ? minutes : 0) + '</b><span>minutes</span></div></div>' +
     (nv.length || nrv || gn.length ? '<button class="btn large" data-go>Commencer</button>'
-      : (fini ? '<div class="fait">✓ Reviens demain pour continuer ta série.</div>' : (!restants ? '<div class="fait">Tous les mots ont été vus : continue les révisions chaque jour.</div>' : ''))) +
+      : (fini ? '<div class="fait">✓ Prochaine séance demain.</div>' : (!restants ? '<div class="fait">Tous les mots ont été vus.</div>' : ''))) +
     (!stockageOk ? '<div class="alerte" role="status">Ce navigateur refuse l\'enregistrement (navigation privée ?) : ta progression sera perdue à la fermeture.</div>' : '') +
-    '</div>' + (vusLibres().length >= 4 || gramVus().length >= 2 ? '<div class="carte libre">' + ic("cible") + '<div class="l-txt"><b>Entraînement libre</b><span>Revois ' + (gramVus().length ? 'des mots et de la grammaire déjà vus' : '10 mots déjà vus') + ', sans toucher à ta séance du jour.</span></div><button class="btn sec" data-libre>Réviser</button></div>' : '') +
+    '</div>' + (vusLibres().length >= 4 || gramVus().length >= 2 ? '<div class="carte libre">' + ic("cible") + '<div class="l-txt"><b>Entraînement libre</b><span>' + (gramVus().length ? 'Mots et grammaire déjà vus' : '10 mots déjà vus') + ', hors séance du jour.</span></div><button class="btn sec" data-libre>Réviser</button></div>' : '') +
     cheminHTML(fini);
   document.getElementById("v-jour").innerHTML = h;
   document.querySelectorAll("#v-jour [data-go]").forEach(function (b) { b.onclick = demarrer; });
@@ -3643,25 +3643,25 @@ function activerNotif(box) {
   }
   if (!("Notification" in window) || !navigator.serviceWorker) {
     box.checked = false;
-    msgRappel("Ce navigateur ne gère pas les notifications : ajoute plutôt le rappel à ton agenda.");
+    msgRappel("Ce navigateur ne gère pas les notifications : utilise l'agenda.");
     return;
   }
   Notification.requestPermission().then(function (p) {
     if (p !== "granted") {
       box.checked = false;
-      msgRappel("Notifications refusées. Tu peux les autoriser dans les réglages du navigateur, ou passer par l'agenda.");
+      msgRappel("Notifications refusées (réglages du navigateur). L'agenda reste possible.");
       return;
     }
     r.notif = true; enregistrer();
     navigator.serviceWorker.ready.then(function (reg) {
       reg.showNotification("Wordsmith", { body: "Rappel activé : notification vers " + r.heure + " si la séance n'est pas faite.", icon: "icon-192.png", badge: "icon-192.png", tag: "rappel" }).catch(function () {});
       if (!reg.periodicSync) {
-        msgRappel("Notifications autorisées. Ce navigateur ne réveille pas l'appli quand elle est fermée : pour un rappel sûr, ajoute-le aussi à ton agenda.");
+        msgRappel("Notifications autorisées, mais pas appli fermée sur ce navigateur : utilise aussi l'agenda.");
         return;
       }
       var essai = function () {
         return reg.periodicSync.register("wordsmith-rappel", { minInterval: 6 * 3600 * 1000 }).then(function () {
-          msgRappel("C'est réglé. Le téléphone vérifie de temps en temps, appli fermée ; c'est lui qui choisit le moment exact, donc l'agenda reste le plus précis.");
+          msgRappel("Notifications activées. Le téléphone choisit le moment exact : l'agenda est plus précis.");
         });
       };
       (navigator.permissions ? navigator.permissions.query({ name: "periodic-background-sync" }) : Promise.resolve({ state: "granted" }))
@@ -3670,7 +3670,7 @@ function activerNotif(box) {
           return essai();
         })
         .catch(function () {
-          msgRappel("Notifications autorisées, mais pour qu'elles arrivent appli fermée, installe Wordsmith sur l'écran d'accueil (Chrome, Android). En attendant, l'agenda fait le travail.");
+          msgRappel("Notifications autorisées. Appli fermée : installer Wordsmith sur l'écran d'accueil (Chrome, Android), ou utiliser l'agenda.");
         });
     });
   });
@@ -3680,15 +3680,14 @@ function rappelHTML() {
   return '<h2 id="rappel">Rappel quotidien</h2><div class="carte reglage rappel">' +
     '<label class="titre-r" for="r-heure">Heure du rappel</label>' +
     '<input type="time" id="r-heure" class="champ-heure" value="' + esc(r.heure) + '">' +
-    '<p class="petit muted" style="margin:10px 0 0">Le plus sûr : un rappel dans ton agenda, qui sonne chaque jour à cette heure.</p>' +
     '<div class="actions"><button class="btn sec" id="r-google">Ajouter à Google Agenda</button><button class="btn sec" id="r-ics">Autre agenda (iPhone…)</button></div>' +
     (notifOk ? '<label class="actif"><input type="checkbox" id="r-notif"' + (r.notif && Notification.permission === "granted" ? ' checked' : '') + '> Notifications de l\'appli</label>' : '') +
-    '<p class="petit muted" id="r-msg" style="margin:8px 0 0" aria-live="polite">' + (notifOk ? 'Sur Android, l\'appli installée peut aussi te prévenir si la séance du jour n\'est pas faite.' : '') + '</p></div>';
+    '<p class="petit muted" id="r-msg" style="margin:8px 0 0" aria-live="polite">' + (notifOk ? 'Android, appli installée : notification si la séance du jour n\'est pas faite.' : '') + '</p></div>';
 }
 function brancherRappel() {
   var h = document.getElementById("r-heure");
   if (!h) return;
-  h.onchange = function () { if (/^\d\d:\d\d$/.test(h.value)) { reglesRappel().heure = h.value; enregistrer(); msgRappel("Heure enregistrée : " + h.value + ". Si tu l'as déjà mis dans ton agenda, change-la là-bas aussi."); } };
+  h.onchange = function () { if (/^\d\d:\d\d$/.test(h.value)) { reglesRappel().heure = h.value; enregistrer(); msgRappel("Heure enregistrée : " + h.value + ". À changer aussi dans l'agenda."); } };
   document.getElementById("r-google").onclick = agendaGoogle;
   document.getElementById("r-ics").onclick = agendaIcs;
   var n = document.getElementById("r-notif");
@@ -3748,19 +3747,19 @@ function rendreProgres() {
     [3, 5, 8].map(function (k) { return '<button data-par="' + k + '" aria-pressed="' + (etat.parJour === k) + '">' + k + '</button>'; }).join("") +
     '</div>' + (GRAM.length ? '<label class="titre-r" id="l-gram" style="display:block;margin-top:14px">Points de grammaire par jour</label><div class="seg" role="group" aria-labelledby="l-gram">' +
     [0, 1, 2].map(function (k) { return '<button data-gpar="' + k + '" aria-pressed="' + (gramParJour() === k) + '">' + k + '</button>'; }).join("") + '</div>' : '') +
-    '<p class="petit muted" style="margin:8px 0 0">' + MOTS.length + ' mots en tout : à 5 par jour, de quoi tenir ' + Math.round(MOTS.length / 5 / 30) + ' mois. Compte 10 à 15 minutes par jour.</p>' +
+    '<p class="petit muted" style="margin:8px 0 0">' + MOTS.length + ' mots : environ ' + Math.round(MOTS.length / 5 / 30) + ' mois à 5 par jour.</p>' +
     '<label class="actif"><input type="checkbox" id="son"' + (etat.son === false ? '' : ' checked') + '> Sons et vibrations</label></div>' +
     rappelHTML() +
     '<details class="carte aide" style="margin-top:14px"><summary><h2>Comment ça marche</h2></summary><ol class="methode">' +
     '<li><b>Découvrir</b> : la définition en anglais, les mots qui vont avec, deux exemples, le piège. Le français reste caché.</li>' +
     '<li><b>Comprendre</b> : retrouver le bon sens du mot dans une phrase.</li>' +
-    '<li><b>Retrouver</b> : écrire le mot dans une phrase à trous. Le produire soi-même fixe bien mieux que le reconnaître.</li>' +
+    '<li><b>Retrouver</b> : écrire le mot dans une phrase à trous.</li>' +
     '<li><b>Revoir</b> : après les mots du jour, les anciens reviennent après 1, 3, 7, 14 puis 30 jours. Une erreur fait revenir le mot le lendemain.</li>' +
     '<li><b>L\'employer</b> : au bout de quelques révisions, tu écris ta propre phrase.</li>' +
     '<li><b>La grammaire</b> : chaque jour, un point après tes mots (la règle, le piège, puis trois exercices : choisir, trouver la faute, écrire). Il revient ensuite en révision, comme un mot.</li>' +
-    '<li><b>Progresser</b> : chaque bonne réponse rapporte des XP ; les niveaux habillent Blot, les badges récompensent la régularité.</li></ol></details>' +
+    '<li><b>Progresser</b> : chaque bonne réponse rapporte des XP ; les niveaux habillent Blot.</li></ol></details>' +
     (window.Compte ? '<div class="carte compte-ws" id="compte-ws" style="margin-top:14px"></div>' : '') +
-    '<details class="carte aide" style="margin-top:14px"><summary><h2>Changer de téléphone sans compte</h2></summary><p>Ta progression s\'enregistre toute seule sur cet appareil. Sans compte, tu peux aussi l\'exporter ici puis importer le fichier sur l\'autre téléphone.</p>' +
+    '<details class="carte aide" style="margin-top:14px"><summary><h2>Changer de téléphone sans compte</h2></summary><p>Exporter la progression, puis importer le fichier sur l\'autre téléphone.</p>' +
     '<div class="actions"><button class="btn sec" id="exporter">Exporter ma progression</button><button class="btn sec" id="charger">Importer un fichier</button></div>' +
     '<p class="petit muted" id="msg-imp" style="margin:10px 0 0" aria-live="polite"></p></details>';
   document.getElementById("v-progres").innerHTML = h;
@@ -3815,7 +3814,7 @@ function rendreMots() {
   if (!v.querySelector("#filtre")) {
     v.innerHTML = '<h2 id="t-mots" style="margin-top:6px">Les listes</h2>' +
       '<label class="sr" for="filtre">Chercher un mot</label><input id="filtre" class="filtre" type="search" placeholder="Chercher un mot (anglais ou français)…" autocomplete="off" autocapitalize="off" spellcheck="false">' +
-      '<div id="listes"></div><p class="petit muted">Touche un mot pour ouvrir sa fiche. Les pastilles montrent sa boîte de révision (5 = acquis pour longtemps). Une liste mise en pause ne donne plus de mots nouveaux ; ses mots déjà vus continuent d\'être révisés.</p>';
+      '<div id="listes"></div><p class="petit muted">Pastilles : boîte de révision du mot. Liste décochée : plus de mots nouveaux, révisions maintenues.</p>';
     var f = v.querySelector("#filtre");
     f.value = filtre;
     f.addEventListener("input", function () { filtre = f.value; rendreListes(); });
@@ -3829,8 +3828,7 @@ function rendreListes() {
     var mots = q ? l.mots.filter(function (m) { return norm(m.w + " " + m.fr + " " + m.def).indexOf(q) >= 0; }) : l.mots;
     if (q && !mots.length) return;
     var vus = l.mots.filter(function (m) { return etat.mots[m.id]; }).length, off = !!etat.off[l.id];
-    h += '<details class="carte liste"' + (q ? ' open' : '') + '><summary><div class="liste-t"><b>' + esc(l.titre) + '</b><small>' + vus + ' / ' + l.mots.length + ' vus</small></div>' +
-      '<p class="petit muted" style="margin:4px 0 0">' + esc(l.sous) + '</p></summary>' +
+    h += '<details class="carte liste"' + (q ? ' open' : '') + '><summary><div class="liste-t"><b>' + esc(l.titre) + '</b><small>' + vus + ' / ' + l.mots.length + ' vus</small></div></summary>' +
       '<label class="actif"><input type="checkbox" data-liste="' + l.id + '"' + (off ? '' : ' checked') + '> Mots nouveaux de cette liste dans mes séances</label>' +
       '<ul class="mots">' +
       mots.map(function (m) {
@@ -4013,7 +4011,7 @@ function etape() {
     S.transition = false;
     var n = S.file.length - S.finNouveaux;
     corps.innerHTML = '<div class="bilan">' + blot("joie", 130, "fete") + '<h1>' + (S.nGn && !S.nNv ? "Grammaire du jour : faite" : S.nGn ? "Mots et grammaire du jour : faits" : "Mots du jour : faits") + '</h1>' +
-      '<p class="muted">Révisions : ' + pluriel(n, "exercice") + ' sur les jours précédents.</p></div>' +
+      '<p class="muted">Révisions : ' + pluriel(n, "exercice") + '.</p></div>' +
       '<div class="pied"><button class="btn large" id="suite">Commencer les révisions</button></div>';
     son("badge");
     document.getElementById("suite").onclick = etape;
@@ -4032,7 +4030,7 @@ function entete(it, nom) {
 }
 
 var BRAVO = ["Exact", "Juste", "Bonne réponse"];
-var ZUT = ["Pas tout à fait", "Presque…", "Pas grave, il reviendra", "On le retient pour la prochaine fois"];
+var ZUT = ["Pas tout à fait", "Non"];
 function retourHTML(classe, titreTxt, corpsTxt) {
   var humeur = classe === "ok" ? "joie" : (classe === "ko" ? "triste" : "");
   return '<div class="retour ' + classe + '" role="status"><div class="r-tete">' + blot(humeur, 46, "mini") + '<b class="titre">' + titreTxt + '</b></div>' + corpsTxt + '</div>';
@@ -4156,7 +4154,7 @@ function exoPhrase(it) {
       (present ? '' : '<p>Formes attendues : ' + esc(m.formes.join(", ")) + '.</p>') +
       '<p>1. Le sens est-il bien « ' + esc(m.def) + ' » ?<br>2. La construction est-elle juste (' + esc(m.col[0]) + '…) ?<br>3. Le piège est-il évité ?</p>' +
       '<p class="phrase-ok">Exemple : ' + surligne(m.ex[1] || m.ex[0]) + '</p>' +
-      '<p class="petit muted">Un doute ? Le bouton rond « Demander à une IA », en bas, peut corriger ta phrase.</p>');
+      '<p class="petit muted">Le bouton « Demander à une IA » peut corriger ta phrase.</p>');
     colorerPied();
     document.getElementById("btns").innerHTML = '<button class="btn sec" id="non">À revoir</button><button class="btn ok" id="oui">Ma phrase est juste</button>';
     document.getElementById("oui").onclick = function () { etat.phrases = (etat.phrases || 0) + 1; noter(it, present); if (present) son("ok"); suivant(); };
@@ -4300,7 +4298,7 @@ function piedG(verif) {
 }
 /* fin d'un exercice : explication, puis note ; une réponse écrite jugée fausse
    laisse le choix « J'avais bon » (formulation juste non prévue) */
-var ZUT_G = ["Pas tout à fait", "Pas grave, on la revoit", "Ce n'est pas ça", "On la retient pour la prochaine fois"];
+var ZUT_G = ["Pas tout à fait", "Ce n'est pas ça"];
 function finirGram(it, bon, corpsTxt, o) {
   o = o || {};
   var p = GPAR_ID[it.g], x = p.exos[it.x];
@@ -4433,8 +4431,7 @@ function rendreGram() {
   var ouverts = {};
   v.querySelectorAll("details[data-th]").forEach(function (d) { if (d.open) ouverts[d.getAttribute("data-th")] = 1; });
   var h = '<h2 id="t-gram" style="margin-top:6px">La grammaire</h2>' +
-    '<div class="carte g-intro"><p>Un point nouveau par jour dans la séance (règle, piège, trois exercices), puis en révision comme les mots.</p>' +
-    '<div class="jauge"><i style="width:' + Math.round(vus / GRAM.length * 100) + '%"></i></div>' +
+    '<div class="carte g-intro"><div class="jauge"><i style="width:' + Math.round(vus / GRAM.length * 100) + '%"></i></div>' +
     '<p class="petit muted" style="margin:8px 0 0">' + vus + ' / ' + GRAM.length + ' points vus · ' + acquis + ' acquis' + (prochain ? ' · prochain : ' + esc(prochain.titre) : '') + '</p></div>';
   Object.keys(GRAM_THEMES).forEach(function (th) {
     var pts = GRAM.filter(function (p) { return p.theme === th; });
@@ -4447,7 +4444,6 @@ function rendreGram() {
         return '<li><button class="mot-li" data-g="' + p.id + '"><span class="pastilles" aria-label="boîte ' + b + ' sur 5">' + pp + '</span><b>' + esc(p.titre) + '</b><span class="fr">' + esc(p.niv) + '</span></button></li>';
       }).join("") + '</ul></details>';
   });
-  h += '<p class="petit muted">Touche un point pour relire sa fiche ou t\'entraîner dessus, même s\'il n\'est pas encore arrivé dans tes séances.</p>';
   v.innerHTML = h;
   v.querySelectorAll("[data-g]").forEach(function (b) { b.onclick = function () { ouvrirFicheG(b.getAttribute("data-g")); }; });
 }
@@ -4511,7 +4507,7 @@ function bilanLibre() {
   var taux = S.total ? Math.round(S.bons / S.total * 100) : 100;
   var acc = ACCESSOIRES.filter(function (a) { return a.niv > nAvant && a.niv <= nApres; })[0];
   corps.innerHTML = '<div class="bilan">' + blot("joie", 130, "fete") +
-    '<h1>Entraînement terminé</h1><p class="muted" style="margin:0">Tes boîtes de révision n\'ont pas bougé : ta séance du jour reste la même.</p>' +
+    '<h1>Entraînement terminé</h1><p class="muted" style="margin:0">Boîtes de révision inchangées.</p>' +
     '<div class="gains"><div class="gain g1"><span>XP GAGNÉS</span><b>' + ic("goutte") + '<span id="g-xp" style="all:unset">0</span></b></div>' +
     '<div class="gain g2"><span>RÉUSSITE</span><b>' + taux + ' %</b></div>' +
     '<div class="gain g3"><span>MEILLEURE SÉRIE</span><b>' + ic("feu") + S.comboMax + '</b></div></div>' +
@@ -4549,7 +4545,7 @@ function bilan() {
     '<div class="jauge"><i id="g-jauge" style="width:' + depart + '%"></i></div>' +
     (badges.length ? '<div class="nouv-badges">' + badges.map(function (b) { return badgeHTML(b, true, true); }).join("") + '</div>' : '') +
     (S.rates.length ? '<div class="carte revient"><b>Ils reviendront demain :</b> ' + S.rates.map(esc).join(", ") + '</div>' : '') +
-    (!dejaFini && !(etat.rappel && (etat.rappel.agenda || etat.rappel.notif)) ? '<div class="carte revient">Pour ne pas casser ta série : <button class="lien-r" id="b-rappel">règle un rappel quotidien</button>.</div>' : '') +
+    (!dejaFini && !(etat.rappel && (etat.rappel.agenda || etat.rappel.notif)) ? '<div class="carte revient"><button class="lien-r" id="b-rappel">Régler un rappel quotidien</button></div>' : '') +
     '</div><div class="pied"><button class="btn large safran" id="b-fin">Continuer</button></div>';
   compter(document.getElementById("g-xp"), 0, S.xp, 1100);
   setTimeout(function () { var g = document.getElementById("g-jauge"); if (g) g.style.width = Math.round((etat.xp - bas) / (haut - bas) * 100) + "%"; }, 350);

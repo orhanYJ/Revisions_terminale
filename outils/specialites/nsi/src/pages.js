@@ -63,10 +63,9 @@ var PAGE_EPREUVE = {
 <li><b>Prépare-toi à expliquer</b>, c’est une partie de la note. Questions typiques d’un examinateur : quels sont les paramètres et leurs types ? que renvoie la fonction ? écris sa docstring ; la fonction est-elle récursive, quel est son cas de base ? pourquoi la boucle se termine-t-elle ? pourquoi <code>for</code> plutôt que <code>while</code> ? quelle différence entre <code>/</code> et <code>//</code>, entre <code>==</code> et <code>is</code>, entre <code>sorted(t)</code> et <code>t.sort()</code> ? que représente <code>self</code> ? quel est le coût ?</li>
 <li><b>Autonomie</b> : cherche d’abord seul, mais si tu es bloqué, demande à l’examinateur plutôt que de perdre tout le temps restant.</li>
 </ol>
-<p>Pour t’entraîner : les exercices « type épreuve pratique » de chaque chapitre, puis la banque officielle et les sites d’exercices de la page <a href="#ressources">Ressources</a>.</p>
 
 <h2>Copie modèle commentée</h2>
-<p class="muet">Exercice inventé pour le site (4 points), suivi d’une copie rédigée et des remarques d’un correcteur.</p>
+<p class="muet">Exercice inventé pour le site (4 points).</p>
 <div class="exo"><div class="tete"><span class="t">sujet · récursivité</span><span class="etiq a">4 points</span></div><div class="corps">
 <p>On considère la fonction suivante, où <code>t</code> est une liste d’entiers et <code>i</code> un indice.</p>[[ep-mystere|nosortie]]
 <ol><li>Que renvoie <code>mystere([4, 7, 2, 9, 6], 0)</code> ? Détailler les appels. <span class="bareme">(1 pt)</span></li>
@@ -86,12 +85,12 @@ var PAGE_EPREUVE = {
 <ul><li>Tu présentes au jury <b>deux questions</b> adossées à tes deux spécialités (une par spécialité, ou transversales). Le jury en choisit une.</li>
 <li><b>Premier temps (10 min)</b>, debout : tu expliques pourquoi tu as choisi cette question, puis tu la développes et tu y réponds. Tu peux préparer un support pendant les 20 minutes ; il n’est pas évalué.</li>
 <li><b>Second temps (10 min)</b> : échange avec le jury (deux professeurs, dont l’un représente une de tes spécialités), qui peut t’interroger sur tout le programme de cycle terminal de tes spécialités, en lien avec ta question.</li></ul>
-<p>Pistes de questions en NSI, à construire avec ton professeur : « Un programme peut-il détecter tous les bugs d’un autre programme ? » (calculabilité, problème de l’arrêt) ; « Comment un GPS trouve-t-il un itinéraire ? » (graphes, recherche de chemin) ; « Pourquoi le cadenas HTTPS protège-t-il un paiement en ligne ? » (chiffrement symétrique et asymétrique) ; « La récursivité, élégance ou danger ? » (pile d’exécution, coût) ; « Comment une base de données gère-t-elle des millions d’accès en même temps ? » (SGBD).</p>`
+<p>Pistes de questions en NSI : « Un programme peut-il détecter tous les bugs d’un autre programme ? » (calculabilité, problème de l’arrêt) ; « Comment un GPS trouve-t-il un itinéraire ? » (graphes, recherche de chemin) ; « Pourquoi le cadenas HTTPS protège-t-il un paiement en ligne ? » (chiffrement symétrique et asymétrique) ; « La récursivité, élégance ou danger ? » (pile d’exécution, coût) ; « Comment une base de données gère-t-elle des millions d’accès en même temps ? » (SGBD).</p>`
 };
 
 var PAGE_RESSOURCES = {
   titre: "Ressources",
-  sous: "Les liens s’ouvrent dans un nouvel onglet.",
+  sous: "",
   html: `
 <h2>Textes officiels</h2>
 <ul class="liens">
@@ -111,9 +110,9 @@ var PAGE_RESSOURCES = {
 </ul>
 <h2>S’entraîner à programmer</h2>
 <ul class="liens">
-<li><a href="https://codex.forge.apps.education.fr/" target="_blank" rel="noopener">CodEx : le code par les exercices</a> <span class="gratuit">gratuit</span><br><span class="src">exercices Python et SQL corrigés, écrits par des professeurs, sans inscription, exécutés dans le navigateur ; idéal pour la partie pratique</span></li>
+<li><a href="https://codex.forge.apps.education.fr/" target="_blank" rel="noopener">CodEx : le code par les exercices</a> <span class="gratuit">gratuit</span><br><span class="src">exercices Python et SQL corrigés, écrits par des professeurs, sans inscription, exécutés dans le navigateur</span></li>
 <li><a href="https://www.france-ioi.org/" target="_blank" rel="noopener">France-IOI</a> <span class="gratuit">gratuit</span><br><span class="src">parcours progressif d’algorithmique avec correction automatique</span></li>
-<li><a href="https://pythontutor.com/" target="_blank" rel="noopener">Python Tutor</a> <span class="gratuit">gratuit</span><br><span class="src">dessine les variables, les objets, les références et la pile des appels : parfait pour les chapitres 1 et 2</span></li>
+<li><a href="https://pythontutor.com/" target="_blank" rel="noopener">Python Tutor</a> <span class="gratuit">gratuit</span><br><span class="src">dessine les variables, les objets, les références et la pile des appels</span></li>
 </ul>
 <h2>Cours en ligne de professeurs</h2>
 <ul class="liens">
@@ -129,7 +128,6 @@ var PAGE_RESSOURCES = {
 <li><a href="https://docs.python.org/fr/3/library/doctest.html" target="_blank" rel="noopener">Le module doctest</a> <span class="gratuit">gratuit</span></li>
 </ul>
 <h2>Manuels</h2>
-<p>Aucun manuel de NSI de Terminale entièrement consultable gratuitement en ligne n’a été trouvé ; ton établissement peut te donner accès à une version numérique par l’ENT.</p>
 <ul class="liens">
 <li><b>Spécialité NSI Terminale, 24 leçons avec exercices corrigés</b> (Ellipses), T. Balabonski, S. Conchon, J.-C. Filliâtre, K. Nguyen <span class="payant">payant</span><br><span class="src">édition 2024, ISBN 978-2-340-09653-0 ; cours complet et exigeant, écrit par des enseignants-chercheurs</span></li>
 <li><b>Numérique et sciences informatiques, spécialité Terminale</b> (Hachette Éducation) <span class="payant">payant</span><br><span class="src">manuel scolaire, souvent disponible en version numérique par l’ENT de l’établissement</span></li>

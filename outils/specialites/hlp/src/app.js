@@ -75,7 +75,6 @@
       '<p class="f-haut">Humanités · Littérature · Philosophie</p><h1>Ex libris</h1>' +
       D.EMBLEME +
       '<div class="f-imp">Session MMXXVII</div><div class="rang"><a class="btn plein" href="#e1">Ouvrir le premier livre</a><a class="btn" href="#epreuve">L’épreuve</a></div></section>';
-    h += '<div class="lecture"><p class="lettrine" style="margin-top:22px">' + D.ACCUEIL_INTRO + "</p></div>";
     h += '<section class="semestre"><h2>Semestre 1 : La recherche de soi <small>du romantisme au XX<sup>e</sup> siècle</small></h2><div class="grille g3">';
     ordre().forEach(function (e) {
       if (sem(e) === 1) h += '<a class="entree-c" href="#' + e.id + '"><span class="chiffre">' + D.CHIFFRES[e.num] + '</span><h3>' + e.titre + "</h3><p>" + e.accroche + '</p><span class="etat tag ' + e.id + '">Rédigé</span></a>';
@@ -91,7 +90,7 @@
       ["qui", "guillemets", "Qui a écrit ?", "Une citation, quatre auteurs"], ["frise", "sablier", "La frise", "Des Lumières à nos jours"],
       ["notions", "constellation", "Les notions", "Définitions et distinctions"], ["entrainement", "cible", "Entraînement", "QCM mélangé et cartes"],
       ["ressources", "livres", "Ressources", "Programme, annales, textes"], ["s2", "eclipse", "Semestre 2", "Ce qui t’attend"]].forEach(function (x) {
-      h += '<a href="#' + x[0] + '">' + ico(x[1]) + "<b>" + x[2] + "</b><small>" + x[3] + "</small></a>";
+      h += '<a href="#' + x[0] + '">' + ico(x[1]) + "<b>" + x[2] + "</b></a>";
     });
     h += "</div>" + D.ACCUEIL_BAS;
     return h;
@@ -103,7 +102,7 @@
   function onglets(e) { return (video(e) ? [["video", "▶ Vidéo"]] : []).concat(ONGLETS); }
   function videoHTML(e) {
     var v = video(e);
-    return '<div class="lecture"><p class="non-imp">' + (v.min ? "Environ " + v.min + " min. " : "") + "La vidéo s’arrête avant chaque correction (« À toi »). Le quiz est sous la vidéo.</p></div>" +
+    return (v.min ? '<div class="lecture"><p class="non-imp">Environ ' + v.min + " min.</p></div>" : "") +
       '<div class="video-c non-imp"><iframe src="serie/' + v.code + '.html?embed=1" title="Entrée ' + e.num + " — " + esc(e.titre) + ' : le cours en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + v.code + '"></iframe></div>';
   }
   function pageEntree(e, sous) {
@@ -115,8 +114,8 @@
     else if (sous === "video") h += videoHTML(e);
     else if (sous === "textes") h += textesHTML(e);
     else if (sous === "sujet") h += sujetHTML(e);
-    else if (sous === "qcm") h += '<p class="lecture">' + (["zéro", "Une", "Deux", "Trois", "Quatre", "Cinq", "Six", "Sept", "Huit", "Neuf", "Dix", "Onze", "Douze", "Treize", "Quatorze", "Quinze", "Seize", "Dix-sept", "Dix-huit", "Dix-neuf", "Vingt"][e.qcm.length] || e.qcm.length) + ' questions sur les idées du cours. Chaque réponse est expliquée, avec un lien pour revoir le paragraphe.</p><div id="qcm-zone"></div>';
-    else if (sous === "cartes") h += '<p class="lecture">Touche la carte pour la retourner. Les citations sont exactes, avec leur référence.</p><div id="fc-zone"></div>';
+    else if (sous === "qcm") h += '<p class="lecture">' + (["zéro", "Une", "Deux", "Trois", "Quatre", "Cinq", "Six", "Sept", "Huit", "Neuf", "Dix", "Onze", "Douze", "Treize", "Quatorze", "Quinze", "Seize", "Dix-sept", "Dix-huit", "Dix-neuf", "Vingt"][e.qcm.length] || e.qcm.length) + ' questions.</p><div id="qcm-zone"></div>';
+    else if (sous === "cartes") h += '<p class="lecture">Touche la carte pour la retourner.</p><div id="fc-zone"></div>';
     else if (sous === "fiche") h += ficheHTML(e);
     h += "</div>";
     return h;
@@ -166,7 +165,7 @@
       h += "<h3>Plan détaillé</h3><ol class='plan-l'>" + c.plan.map(function (p) { return "<li><b>" + p[0] + "</b>" + p[1] + "</li>"; }).join("") + "</ol>";
       h += "<h3>Conclusion rédigée</h3><div class='redige'>" + c.concl + "</div>";
     });
-    if (e.annales && e.annales.length) h += ORN + "<h2>Déjà tombé au bac</h2><p class='mute petit'>Sujets officiels de métropole liés à cette entrée, relevés sur les sujets publiés.</p><ul class='puces'>" +
+    if (e.annales && e.annales.length) h += ORN + "<h2>Déjà tombé au bac</h2><p class='mute petit'>Sujets officiels de métropole.</p><ul class='puces'>" +
       e.annales.map(function (a) { return "<li><b>" + a[0] + "</b> — " + a[1] + "<br><i>" + a[2] + "</i></li>"; }).join("") + "</ul>";
     if (e.entrainement && e.entrainement.length) h += "<h2>Autres sujets d’essai, avec des pistes</h2>" +
       e.entrainement.map(function (x) { return '<details class="pli"><summary>' + x[0] + '</summary><div class="dedans">' + x[1] + "</div></details>"; }).join("");
@@ -178,7 +177,7 @@
   }
 
   PAGES.s2 = function () {
-    var h = '<header class="page-entete"><p class="surtitre">Semestre 2 · Période contemporaine</p><h1>L’Humanité en question</h1><p class="chapo">' + D.S2_CHAPO + "</p></header><div class='lecture entre'>";
+    var h = '<header class="page-entete"><p class="surtitre">Semestre 2 · Période contemporaine</p><h1>L’Humanité en question</h1></header>' + "<div class='lecture entre'>";
     D.S2.forEach(function (p) {
       var x = ecrite2(p.num);
       if (x) h += '<a class="entree-c" href="#' + x.id + '" style="margin:14px 0"><span class="chiffre">' + D.CHIFFRES[x.num] + '</span><h3>' + x.titre + "</h3><p>" + (x.accroche || p.accroche) + '</p><span class="etat tag">Rédigé · ouvrir le cours</span></a>';
@@ -215,7 +214,7 @@
     return per;
   }
   PAGES.frise = function () {
-    var h = '<header class="page-entete"><p class="surtitre">Repères</p><h1>La frise, des Lumières à nos jours</h1><p class="chapo">La période de référence du semestre 1 va « du romantisme au XX<sup>e</sup> siècle », celle du semestre 2 couvre les XX<sup>e</sup> et XXI<sup>e</sup> siècles. Ces repères permettent de situer un texte inconnu le jour de l’épreuve.</p></header>';
+    var h = '<header class="page-entete"><p class="surtitre">Repères</p><h1>La frise, des Lumières à nos jours</h1><p class="chapo">La période de référence du semestre 1 va « du romantisme au XX<sup>e</sup> siècle », celle du semestre 2 couvre les XX<sup>e</sup> et XXI<sup>e</sup> siècles.</p></header>';
     h += '<div class="rang" role="group" aria-label="Filtrer"><button class="puce-f" data-ff="" aria-pressed="true">Tout</button><button class="puce-f" data-ff="e1" aria-pressed="false">Éducation</button><button class="puce-f" data-ff="e2" aria-pressed="false">Sensibilité</button><button class="puce-f" data-ff="e3" aria-pressed="false">Moi</button><button class="puce-f" data-ff="e4" aria-pressed="false">Création</button><button class="puce-f" data-ff="e5" aria-pressed="false">Violence</button><button class="puce-f" data-ff="e6" aria-pressed="false">Limites</button><button class="puce-f" data-ff="hist" aria-pressed="false">Histoire</button></div>';
     h += '<div data-anim="frise-mouvements"></div>';
     h += '<div class="frise lecture" id="frise">';
@@ -262,7 +261,7 @@
   function remplirAtelier(i) {
     var t = D.ATELIER[i], z = $("#atelier-zone"); if (!z) return;
     var h = "<h2>" + t.titre + '</h2><p class="ref">' + t.ref + "</p>";
-    h += '<p class="mute petit">' + t.aide + "</p>";
+    if (t.aide) h += '<p class="mute petit">' + t.aide + "</p>";
     h += '<div class="legende-m">' + t.mouvements.map(function (m, k) { return '<span><i style="background:var(--t-m' + (k + 1) + ')"></i>' + m + "</span>"; }).join("") + "</div>";
     h += '<div class="atelier-txt" id="at-txt">';
     t.segs.forEach(function (s, k) {
@@ -280,7 +279,7 @@
     x.classList.toggle("calques-p", $(".puce-f[data-cal='p']").getAttribute("aria-pressed") === "true");
   }
   PAGES.qui = function () {
-    return '<header class="page-entete"><p class="surtitre">Jeu de mémoire</p><h1>Qui a écrit ?</h1><p class="chapo">Une citation exacte, quatre auteurs.</p></header><div class="lecture" id="qui-zone"></div>';
+    return '<header class="page-entete"><p class="surtitre">Jeu de mémoire</p><h1>Qui a écrit ?</h1></header><div class="lecture" id="qui-zone"></div>';
   };
   PAGES.entrainement = function () {
     return '<header class="page-entete"><p class="surtitre">Révisions</p><h1>Entraînement</h1></header>' +
@@ -292,9 +291,8 @@
     var i = 0, bons = 0, q = questions;
     function rendre() {
       if (i >= q.length) {
-        zone.innerHTML = ty('<div class="qcm"><p class="surtitre">Résultat</p><p class="score">' + bons + " / " + q.length + "</p><p>" +
-          (bons === q.length ? "Parfait. Passe aux cartes mémoire pour fixer les citations." : bons >= q.length * 0.7 ? "Solide. Relis les paragraphes des questions manquées." : "Reprends le cours, puis recommence : les explications te guident.") +
-          '</p><div class="bas"><button class="btn plein" data-qcm-re>Recommencer</button></div></div>');
+        zone.innerHTML = ty('<div class="qcm"><p class="surtitre">Résultat</p><p class="score">' + bons + " / " + q.length + "</p>" +
+          '<div class="bas"><button class="btn plein" data-qcm-re>Recommencer</button></div></div>');
         return;
       }
       var x = q[i], ordre = melange(x.c.map(function (c, k) { return k; }));

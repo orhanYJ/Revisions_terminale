@@ -1,7 +1,7 @@
 HLP.ATELIER = [
   { court: "Lamartine, « Le Lac »", titre: "Lamartine, « Le Lac » (strophes 1-2, 6 et 8)", ref: "Méditations poétiques, 1820, texte de l’édition originale (où le poème s’intitule « Le Lac de B*** »), orthographe modernisée",
     mouvements: ["1. La condition humaine : un temps sans escale", "2. Le retour au lac, sans elle", "3. La voix de l’aimée : prière au temps"],
-    aide: "Touche un passage surligné pour lire la note. Commence par le premier vers.",
+    aide: "",
     segs: [
       { t: "Ainsi, toujours poussés vers de nouveaux rivages,", m: 1, p: 1, titre: "Une entrée au milieu d’une pensée", n: "« Ainsi » enchaîne sur une réflexion déjà commencée : le poème s’ouvre comme une méditation en cours. Le participe passif « poussés » fait des hommes des objets emportés, sans prise sur leur destin." },
       "\n",
@@ -32,7 +32,7 @@ HLP.ATELIER = [
     bilan: "<p>Le poème passe d’une méditation générale (« nous ») à une expérience personnelle (« je viens seul »), puis à la voix de l’absente : la sensibilité romantique fait de la nature un témoin et du temps un adversaire. À retenir pour une interprétation : relie toujours un procédé (apostrophe, personnification, rythme) à l’effet qu’il produit sur le sens.</p>" },
   { court: "Baudelaire, « Correspondances »", titre: "Baudelaire, « Correspondances »", ref: "Les Fleurs du mal, 1857 (texte de 1861), sonnet complet",
     mouvements: ["1. La nature, un temple de symboles", "2. L’unité profonde des sensations", "3. Deux familles de parfums"],
-    aide: "Touche un vers surligné. Observe comment le sonnet passe d’une idée générale à des exemples sensibles.",
+    aide: "Le sonnet passe d’une idée générale à des exemples sensibles.",
     segs: [
       { t: "La Nature est un temple où de vivants piliers\nLaissent parfois sortir de confuses paroles ;", m: 1, p: 1, titre: "Métaphore filée du temple", n: "La majuscule de « Nature » et l’image du temple sacralisent le monde. Les arbres deviennent des « piliers » « vivants » qui parlent : mais leurs paroles sont « confuses », il faut les déchiffrer." },
       "\n",
@@ -78,7 +78,7 @@ HLP.ATELIER = [
     bilan: "<p>Le texte va de la définition (ce que sont les Lumières) à l’appel (la devise), puis au diagnostic (pourquoi on reste mineur). Pour une interprétation philosophique : suis l’ordre des raisons, nomme les concepts (minorité, autonomie, tutelle) et montre comment l’ironie sert l’argument.</p>" },
   { court: "Rimbaud, lettre du voyant", titre: "Rimbaud, lettre à Paul Demeny (extraits)", ref: "15 mai 1871",
     mouvements: ["1. « Je est un autre »", "2. Se connaître pour se travailler", "3. Se faire voyant"],
-    aide: "Une lettre-manifeste : repère comment la grammaire, les images et la ponctuation disent un moi dédoublé.",
+    aide: "Une lettre-manifeste : la grammaire, les images et la ponctuation disent un moi dédoublé.",
     segs: [
       { t: "Car Je est un autre.", m: 1, p: 1, titre: "Une faute volontaire", n: "« Je est » au lieu de « je suis » : le pronom est traité comme un nom, à la troisième personne. Le moi devient un objet dont on parle, étranger à lui-même." },
       " ",

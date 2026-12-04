@@ -1,4 +1,4 @@
-var CACHE = "redpen-v7";
+var CACHE = "redpen-v8";
 var PREFIXE = "redpen-";   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
 var ASSETS = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png"];
 

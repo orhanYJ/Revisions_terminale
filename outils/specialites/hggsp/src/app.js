@@ -135,11 +135,6 @@
       h += '</div></div>';
     });
     h += '</div>';
-    h += '<h2 class="sec"><span class="n">01</span>Comment utiliser ce site</h2><div class="carte-p"><ol class="etapes">';
-    h += '<li><b>Lis l\'essentiel, puis le cours</b>' + typo("Chaque idée porte un exemple daté et chiffré : c'est lui qui fera la différence dans ta copie.") + '</li>';
-    h += '<li><b>Teste-toi tout de suite</b>' + typo("QCM et cartes mémoire en bas de chaque chapitre ; une erreur renvoie au paragraphe à revoir.") + '</li>';
-    h += '<li><b>Entraîne-toi sur des sujets</b>' + typo("Chaque dossier de thème contient une dissertation et une étude critique corrigées, avec la méthode.") + '</li>';
-    h += '<li><b>Imprime les fiches « À retenir »</b>' + typo("Une page par chapitre, pour réviser sans écran.") + '</li></ol></div>';
     h += '</div>';
     APP.innerHTML = h;
   }
@@ -160,11 +155,11 @@
     var h = '<div class="page"><div class="fil"><a href="#accueil">Programme</a> · Thème ' + t.n + '</div>';
     h += '<h1 class="titre">' + typo(t.titre) + '<span class="ligne-rouge"></span></h1>';
     h += '<div class="rangee" style="margin:6px 0 14px"><span class="tampon gris">Bientôt</span><span class="tampon ' + (t.ecrit27 ? "" : "gris") + '">' + (t.ecrit27 ? "Écrit 2027" : "Hors écrit 2027") + '</span></div>';
-    h += '<div class="alerte acier">' + typo("Le cours de ce thème sera rédigé au fil de l'année. En attendant, voici ce que dit le programme officiel : ce sont les jalons que ton professeur doit traiter, et les mots exacts à connaître.") + '</div>';
+    h += '<div class="alerte acier">' + typo("Le cours de ce thème sera rédigé au fil de l'année.") + '</div>';
     h += '<div class="carte-p onglet" data-onglet="Objectif du thème"><p>' + typo(t.obj) + '</p><p style="font:600 14px var(--sans);margin:0">' + typo(t.ecrit) + '</p></div>';
     h += '<h2 class="sec"><span class="n">01</span>Structure officielle (' + t.h + ')</h2>' + structureHTML(t, false);
     h += '<h2 class="sec"><span class="n">02</span>Notions à maîtriser</h2><div class="puces">' + t.notions.map(function (n) { return '<span>' + typo(n) + '</span>'; }).join("") + '</div>';
-    h += '<p style="font:13px var(--sans);color:var(--encre2);margin-top:8px">Notions liées aux jalons du programme, à définir avec précision dans tes copies.</p></div>';
+    h += '</div>';
     APP.innerHTML = h;
   }
 
@@ -178,7 +173,7 @@
     h += '<div class="carte-p onglet essentiel note-s" data-onglet="Note de synthèse"><dl class="memo"><dt>Objet</dt><dd>' + typo(c.t) + '</dd><dt>Réf.</dt><dd>' + c.code + '</dd><dt>Classement</dt><dd><b>L\'essentiel en 5 lignes</b></dd></dl><ol>' + c.ess.map(function (e) { return '<li>' + typo(e) + '</li>'; }).join("") + '</ol></div>';
     var vid = typeof VIDEOS !== "undefined" && VIDEOS[id];
     if (vid && (vid.dispo || /[?&]video\b/.test(location.search))) {
-      h += '<div class="video-b no-print"><button class="video-btn" aria-expanded="false" data-code="' + vid.code + '"><span class="vb-ic">' + ic("lire") + '</span><span class="vb-t"><b>Vidéo du chapitre</b><small>Le chapitre en ' + vid.min + ' min · cartes animées, dissertation et étude critique corrigées</small></span></button><div class="video-c" hidden></div></div>';
+      h += '<div class="video-b no-print"><button class="video-btn" aria-expanded="false" data-code="' + vid.code + '"><span class="vb-ic">' + ic("lire") + '</span><span class="vb-t"><b>Vidéo du chapitre</b><small>' + vid.min + ' min</small></span></button><div class="video-c" hidden></div></div>';
     }
     h += '<details class="pli attendu no-print"><summary>Ce que le programme attend</summary><div class="corps"><ul>' + c.att.map(function (e) { return '<li>' + typo(e) + '</li>'; }).join("") + '</ul></div></details>';
     h += '<nav class="sommaire no-print" aria-label="Sommaire">' + c.secs.map(function (s, k) { return '<a href="#' + id + '@s' + (k + 1) + '">' + (k + 1) + '. ' + typo(s.t) + '</a>'; }).join("") + '<a href="#' + id + '@qcm">QCM</a><a href="#' + id + '@fiche">À retenir</a></nav>';
@@ -233,7 +228,7 @@
     var k = 0, score = 0;
     function rendu() {
       if (k >= qs.length) {
-        zone.innerHTML = '<div class="qcm"><div class="fin"><div class="etiq">Résultat</div><div class="score">' + score + ' / ' + qs.length + '</div><p style="font:15px var(--sans)">' + (score === qs.length ? "Sans faute. Passe aux cartes mémoire ou à un sujet." : score >= qs.length * .7 ? "Bien. Revois les paragraphes des questions manquées." : "Relis le cours, puis recommence : c'est en se trompant qu'on retient.") + '</p><button class="btn plein" id="q-re">Recommencer (ordre mélangé)</button></div></div>';
+        zone.innerHTML = '<div class="qcm"><div class="fin"><div class="etiq">Résultat</div><div class="score">' + score + ' / ' + qs.length + '</div><button class="btn plein" id="q-re">Recommencer (ordre mélangé)</button></div></div>';
         $("#q-re", zone).addEventListener("click", function () { qs = melange(liste); k = 0; score = 0; rendu(); });
         return;
       }
@@ -636,7 +631,7 @@
     THEMES.forEach(function (t) { h += '<tr><td><a href="#' + t.id + '">' + t.n + '. ' + typo(t.titre) + '</a></td><td class="' + (imp[t.id] ? "oui" : "non") + '">' + (imp[t.id] ? "oui" : "—") + '</td><td class="' + (pair[t.id] ? "oui" : "non") + '">' + (pair[t.id] ? "oui" : "—") + '</td></tr>'; });
     h += '</tbody></table></div><p style="font:14px var(--sans);color:var(--encre2)">' + typo("Les thèmes 2 et 5 tombent chaque année. Tous les thèmes restent au programme de l'année et peuvent servir au Grand oral.") + '</p>';
     h += '<h2 class="sec"><span class="n">02</span>La dissertation</h2><div class="carte-p"><ol class="etapes">' + E.dissert.map(function (e) { return '<li><b>' + e[0] + '</b>' + typo(e[1]) + '</li>'; }).join("") + '</ol></div>';
-    h += '<h2 class="sec"><span class="n">03</span>Une introduction modèle, commentée</h2><p style="font:15px var(--sans)">Sujet : « ' + typo(S.s) + ' » (bac 2025). Chaque bloc est commenté.</p><div class="annot">';
+    h += '<h2 class="sec"><span class="n">03</span>Une introduction modèle, commentée</h2><p style="font:15px var(--sans)">Sujet : « ' + typo(S.s) + ' » (bac 2025).</p><div class="annot">';
     var segs = [["Accroche", "Le 24 octobre 1648, à Münster et à Osnabrück, les diplomates de presque toute l'Europe signent les traités qui mettent fin à la guerre de Trente Ans. Près de quatre siècles plus tard, le 10 octobre 2025, un cessez-le-feu est conclu à Gaza après deux ans de guerre, sans qu'aucun accord de paix ne soit signé. Entre ces deux dates, la manière de faire la paix a profondément changé.", "Deux faits datés qui encadrent la période et posent déjà un contraste : traité contre simple cessez-le-feu."],
       ["Définitions", "La paix peut se définir a minima comme l'absence de guerre, mais une paix durable suppose un règlement politique accepté, des garanties et la justice. La « construire », c'est mobiliser des acteurs (États, diplomates, organisations internationales, médiateurs) et des outils (traités, sécurité collective, opérations de paix, justice).", "Chaque mot du sujet est défini, y compris le verbe « construire », souvent oublié."],
       ["Problématique", "Comment, depuis le XVIIe siècle, les États et la communauté internationale ont-ils cherché à construire une paix durable, et pourquoi cette construction reste-t-elle inachevée ?", "Une vraie question, avec une tension (chercher / inachevée), qui annonce le fil rouge."],
@@ -645,7 +640,7 @@
     h += '</div><p style="font:15px var(--sans);margin-top:10px"><a href="#t2:sujets">Lire le corrigé complet (plan détaillé, conclusion) →</a></p>';
     h += '<h2 class="sec"><span class="n">04</span>L\'étude critique de document(s)</h2><div class="carte-p"><ol class="etapes">' + E.etude.map(function (e) { return '<li><b>' + e[0] + '</b>' + typo(e[1]) + '</li>'; }).join("") + '</ol><p style="font:15px var(--sans);margin:0">Une étude corrigée par thème : ' + THEMES.filter(function (t) { return DOSSIERS[t.id] && DOSSIERS[t.id].etude; }).map(function (t) { return '<a href="#' + t.id + ':sujets">' + typo(DOSSIERS[t.id].etude.titre) + ' (thème ' + t.n + ')</a>'; }).join(" ; ") + '.</p></div>';
     h += '<h2 class="sec"><span class="n">05</span>Le Grand oral</h2><div class="carte-p"><p style="font:15.5px/1.55 var(--sans)">' + typo(E.grandOral) + '</p><h3>Des idées de questions</h3><ul style="font:15px/1.5 var(--sans);padding-left:18px">' + E.idees.map(function (i) { return '<li>' + typo(i) + '</li>'; }).join("") + '</ul></div>';
-    h += '<h2 class="sec"><span class="n">06</span>Sujets tombés récemment</h2><div class="carte-p"><ul class="liens" style="padding-left:18px">' + SUJETS_TOMBES.map(function (s) { return '<li><b>' + typo(s[2]) + '</b><small>' + s[0] + ' · ' + s[1] + ' · <a href="#' + s[3] + '">thème ' + s[3].slice(1) + '</a></small></li>'; }).join("") + '</ul><p style="font:13px var(--sans);color:var(--encre2);margin:0">Sujets de métropole (Eduscol, Géoconfluences). En 2025, la liste des thèmes évaluables n\'était pas celle qui s\'applique à partir de 2027 ; pour les énoncés complets, voir les annales dans la page Ressources.</p></div>';
+    h += '<h2 class="sec"><span class="n">06</span>Sujets tombés récemment</h2><div class="carte-p"><ul class="liens" style="padding-left:18px">' + SUJETS_TOMBES.map(function (s) { return '<li><b>' + typo(s[2]) + '</b><small>' + s[0] + ' · ' + s[1] + ' · <a href="#' + s[3] + '">thème ' + s[3].slice(1) + '</a></small></li>'; }).join("") + '</ul><p style="font:13px var(--sans);color:var(--encre2);margin:0">Sujets de métropole (Eduscol, Géoconfluences). En 2025, la liste des thèmes évaluables n\'était pas celle qui s\'applique à partir de 2027.</p></div>';
     h += '</div>';
     APP.innerHTML = h;
   }
@@ -666,7 +661,6 @@
   function pageEntrainement() {
     var portees = [["tout", "Tout"]].concat(TH_RED.map(function (t) { return [t, "Thème " + t.slice(1)]; }), ORDRE.map(function (c) { return [c, CHAPS[c].code.replace(" · ", " ").replace("OBJET CONCLUSIF", "OBJET CONCL.")]; }));
     var h = '<div class="page"><div class="fil"><a href="#accueil">Programme</a> · Entraînement</div><h1 class="titre">Entraînement<span class="ligne-rouge"></span></h1>';
-    h += '<p style="font:15px var(--sans)">' + typo("Choisis ce que tu veux réviser, puis le mode. Chaque série de QCM tire 15 questions au hasard ; chaque erreur te renvoie au paragraphe du cours.") + '</p>';
     h += '<div class="carte-p onglet" data-onglet="1. Ce que tu révises"><div class="puces" id="portee">' + portees.map(function (p, i) { return '<button class="btn petit" data-p="' + p[0] + '" aria-pressed="' + (i === 0) + '" style="border-radius:999px;' + (i === 0 ? "background:var(--encre);color:var(--papier)" : "") + '">' + p[1] + '</button>'; }).join("") + '</div></div>';
     h += '<div class="onglets" role="tablist" style="margin-top:20px"><button role="tab" data-o="qcm" aria-selected="true">QCM mélangé</button><button role="tab" data-o="fc" aria-selected="false">Cartes mémoire</button></div><div class="carte-p" id="zone-e"></div></div>';
     APP.innerHTML = h;

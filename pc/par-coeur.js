@@ -32,7 +32,7 @@
   var COULEURS = {"fond": "var(--surface, #FFFFFF)", "fond2": "var(--bg, #FBF8F4)", "encre": "var(--ink, #24170C)", "encre2": "var(--ink-2, #5C4A39)", "trait": "var(--ink, #24170C)", "acc": "var(--orange, #E45C10)", "acc-fonce": "var(--orange-deep, #A33E00)", "sur-acc": "var(--surface, #FFFFFF)", "vert": "var(--ok, #2E7D32)", "rouge": "var(--ko, #B3261E)"};
   var POLICES = {"texte": "var(--f-sans, system-ui, sans-serif)", "titre": "var(--f-cond, var(--f-sans, system-ui, sans-serif))"};
   var BOUTON = {"avant": "#btnCherche", "classe": "btn-theme btn-cherche", "libelle": "Par cœur"};
-  var LIENS = [{"ancre": "#s-cours > h2", "unite": "ch1", "texte": "Apprendre les définitions par cœur", "sous": "Les définitions du chapitre, puis ses formules, en cartes qui reviennent"}, {"ancre": "#c2-cours > h2", "unite": "ch2", "texte": "Apprendre les définitions par cœur", "sous": "Les définitions du chapitre, puis ses formules, en cartes qui reviennent"}, {"ancre": "#c3-cours > h2", "unite": "ch3", "texte": "Apprendre les définitions par cœur", "sous": "Les définitions du chapitre, puis ses formules, en cartes qui reviennent"}, {"ancre": "#c4-cours > h2", "unite": "ch4", "texte": "Apprendre les définitions par cœur", "sous": "Les définitions du chapitre, puis ses formules, en cartes qui reviennent"}, {"ancre": "#c5-cours > h2", "unite": "ch5", "texte": "Apprendre les définitions par cœur", "sous": "Les définitions du chapitre, puis ses formules, en cartes qui reviennent"}, {"ancre": "#c6-cours > h2", "unite": "ch6", "texte": "Apprendre les définitions par cœur", "sous": "Les définitions du chapitre, puis ses formules, en cartes qui reviennent"}, {"ancre": "#c7-cours > h2", "unite": "ch7", "texte": "Apprendre les définitions par cœur", "sous": "Les définitions du chapitre, puis ses formules, en cartes qui reviennent"}, {"ancre": "#s-formules .fx-intro", "unite": "ch1", "texte": "Apprendre ces formules par cœur"}, {"ancre": "#c2-formules .fx-intro", "unite": "ch2", "texte": "Apprendre ces formules par cœur"}, {"ancre": "#c3-formules .fx-intro", "unite": "ch3", "texte": "Apprendre ces formules par cœur"}, {"ancre": "#c4-formules .fx-intro", "unite": "ch4", "texte": "Apprendre ces formules par cœur"}, {"ancre": "#c5-formules .fx-intro", "unite": "ch5", "texte": "Apprendre ces formules par cœur"}, {"ancre": "#c6-formules .fx-intro", "unite": "ch6", "texte": "Apprendre ces formules par cœur"}, {"ancre": "#c7-formules .fx-intro", "unite": "ch7", "texte": "Apprendre ces formules par cœur"}];
+  var LIENS = [{"ancre": "#s-cours > h2", "unite": "ch1", "texte": "Apprendre les définitions par cœur"}, {"ancre": "#c2-cours > h2", "unite": "ch2", "texte": "Apprendre les définitions par cœur"}, {"ancre": "#c3-cours > h2", "unite": "ch3", "texte": "Apprendre les définitions par cœur"}, {"ancre": "#c4-cours > h2", "unite": "ch4", "texte": "Apprendre les définitions par cœur"}, {"ancre": "#c5-cours > h2", "unite": "ch5", "texte": "Apprendre les définitions par cœur"}, {"ancre": "#c6-cours > h2", "unite": "ch6", "texte": "Apprendre les définitions par cœur"}, {"ancre": "#c7-cours > h2", "unite": "ch7", "texte": "Apprendre les définitions par cœur"}, {"ancre": "#s-formules .fx-intro", "unite": "ch1", "texte": "Apprendre ces formules par cœur"}, {"ancre": "#c2-formules .fx-intro", "unite": "ch2", "texte": "Apprendre ces formules par cœur"}, {"ancre": "#c3-formules .fx-intro", "unite": "ch3", "texte": "Apprendre ces formules par cœur"}, {"ancre": "#c4-formules .fx-intro", "unite": "ch4", "texte": "Apprendre ces formules par cœur"}, {"ancre": "#c5-formules .fx-intro", "unite": "ch5", "texte": "Apprendre ces formules par cœur"}, {"ancre": "#c6-formules .fx-intro", "unite": "ch6", "texte": "Apprendre ces formules par cœur"}, {"ancre": "#c7-formules .fx-intro", "unite": "ch7", "texte": "Apprendre ces formules par cœur"}];
   var CSS_HOTE = "@media (max-width:400px){header{gap:6px}header .pq-ouvrir{padding-left:7px;padding-right:7px}header #btnTheme{padding-left:9px;padding-right:9px}}@media (max-width:359px){header{gap:3px;padding-left:10px;padding-right:10px}header .brand{gap:6px}header #btnTheme{padding-left:6px;padding-right:6px;letter-spacing:0}}.pq-lien{border:1.5px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow);font-family:var(--f-sans);transition:border-color .2s}.pq-lien:hover{border-color:var(--orange)}.pq-lien:active{transform:scale(.99);box-shadow:var(--shadow)}.pq-lien .pq-i{border-radius:50%;color:#fff;background:radial-gradient(circle at 34% 30%,color-mix(in srgb,var(--orange) 50%,#fff),var(--orange) 55%,color-mix(in srgb,var(--orange) 72%,#000));box-shadow:0 3px 9px -2px color-mix(in srgb,var(--orange) 60%,transparent)}html[data-theme=sombre] .pq-lien .pq-i{color:#1B1A1E}.pq-lien small{color:var(--ink-2);opacity:1}";
   var MASCOTTE = {"nom": "Bromo", "svg": "<svg viewBox=\"0 0 120 132\" aria-hidden=\"true\"><ellipse class=\"m-ombre\" cx=\"60\" cy=\"127\" rx=\"38\" ry=\"3.5\"/><g class=\"b-corps\"><path class=\"m-baton\" d=\"M18 114 H102\"/><circle class=\"m-atome\" cx=\"14\" cy=\"114\" r=\"8.5\"/><circle class=\"m-atome\" cx=\"106\" cy=\"114\" r=\"8.5\"/><circle class=\"m-reflet\" cx=\"11\" cy=\"111\" r=\"2.4\"/><circle class=\"m-reflet\" cx=\"103\" cy=\"111\" r=\"2.4\"/><path class=\"m-queue-bord\" d=\"M78 101 C98 106 110 88 101 77 C94 69 83 74 86 82 C88 87 95 86 94 81\"/><path class=\"m-queue\" d=\"M78 101 C98 106 110 88 101 77 C94 69 83 74 86 82 C88 87 95 86 94 81\"/><path class=\"m-peau\" d=\"M37 108 C31 90 42 75 60 75 C78 75 89 90 83 108 Z\"/><path class=\"m-ventre\" d=\"M48 108 C46 95 52 86 60 86 C68 86 74 95 72 108 Z\"/><path class=\"m-hexa\" d=\"M60 91 l4.3 2.5 v5 l-4.3 2.5 l-4.3 -2.5 v-5 Z M60 101 v4\"/><path class=\"m-peau\" d=\"M38 109 C40 104 49 104 51 109 C51 113 38 113 38 109 Z\"/><path class=\"m-peau\" d=\"M69 109 C71 104 80 104 82 109 C82 113 69 113 69 109 Z\"/><path class=\"m-peau\" d=\"M25 63 C23 45 39 33 60 19 C81 33 97 45 95 63 C93 80 79 89 60 89 C41 89 27 80 25 63 Z\"/><path class=\"m-crete\" d=\"M60 21 C55 31 53 40 55 49\"/><ellipse class=\"m-luisant\" cx=\"47\" cy=\"39\" rx=\"8\" ry=\"3.6\" transform=\"rotate(-35 47 39)\"/><circle class=\"m-tourelle\" cx=\"37\" cy=\"58\" r=\"13\"/><circle class=\"m-tourelle\" cx=\"83\" cy=\"58\" r=\"13\"/><g class=\"b-yeux\"><circle class=\"m-blanc\" cx=\"37\" cy=\"58\" r=\"7.6\"/><circle class=\"m-blanc\" cx=\"83\" cy=\"58\" r=\"7.6\"/><circle class=\"m-pup\" cx=\"39\" cy=\"59\" r=\"3.9\"/><circle class=\"m-pup\" cx=\"81\" cy=\"59\" r=\"3.9\"/><circle class=\"m-eclat\" cx=\"40.4\" cy=\"57.4\" r=\"1.3\"/><circle class=\"m-eclat\" cx=\"82.4\" cy=\"57.4\" r=\"1.3\"/><\/g><path class=\"b-yeux-joie\" d=\"M30 60 q7 -8 14 0M76 60 q7 -8 14 0\"/><path class=\"b-yeux-dort\" d=\"M30 58 q7 5 14 0M76 58 q7 5 14 0\"/><ellipse class=\"m-joue\" cx=\"30\" cy=\"73\" rx=\"4.6\" ry=\"2.8\"/><ellipse class=\"m-joue\" cx=\"90\" cy=\"73\" rx=\"4.6\" ry=\"2.8\"/><path class=\"m-trait b-sourire\" d=\"M45 75 q15 9 30 0\"/><path class=\"b-ouverte\" d=\"M45 74 q15 15 30 0 z\"/><path class=\"m-trait b-moue\" d=\"M47 80 q13 -6 26 0\"/><g class=\"b-fete\"><path class=\"m-sangle\" d=\"M27 44 Q60 25 93 44\"/><rect class=\"m-verre\" x=\"39\" y=\"27\" width=\"18\" height=\"12\" rx=\"5\"/><rect class=\"m-verre\" x=\"63\" y=\"27\" width=\"18\" height=\"12\" rx=\"5\"/><path class=\"m-pont\" d=\"M57 33 h6\"/><\/g><\/g><g class=\"b-zzz\"><text x=\"96\" y=\"30\">z<\/text><text x=\"104\" y=\"19\">z<\/text><text x=\"111\" y=\"10\">z<\/text><\/g><\/svg>"};
   var REGLAGES = { cles: ["pc-identite", "pc-mode"], appliquer: function (chg) {
@@ -370,10 +370,10 @@
   function message(nd, pro) {
     var h = new Date().getHours(), pr = window.Compte && Compte.profil() ? Compte.profil().nom : "";
     var salut = (h >= 5 && h < 18 ? "Bonjour" : "Bonsoir") + (pr ? " " + pr : "") + ".";
-    if (!vues(CARTES).length) return salut + " Moi, c'est " + NOM_MASCOTTE + ". Un paquet : quelques cartes à lire, à reconnaître, puis à retrouver de tête. Elles reviennent ensuite le lendemain, puis de plus en plus espacées.";
+    if (!vues(CARTES).length) return salut + " " + pluriel(CARTES.length, "carte") + " à découvrir.";
     if (nd) return salut + " " + pluriel(nd, "carte à revoir", "cartes à revoir") + " aujourd'hui.";
     if (pro) return salut + " Rien à revoir pour l'instant.";
-    return "Toutes les cartes de ce site sont vues. Elles reviendront quand elles seront dues.";
+    return "Toutes les cartes de ce site sont vues.";
   }
   function accueil() {
     S = null;
@@ -388,7 +388,7 @@
     h += '<div class="actions">';
     if (nd) h += '<button class="btn grand acc" data-a="reviser">' + IC.boucle + '<span>Réviser <small>' + pluriel(Math.min(nd, PAQUET_REV), "carte") + (nd > PAQUET_REV ? ' sur ' + nd : '') + '</small></span></button>';
     if (pro) h += '<button class="btn grand ' + (nd ? '' : 'acc') + '" data-a="apprendre" data-u="' + pro.u.n + '" data-p="' + pro.n + '">' + IC.plus + '<span>Apprendre <small>' + esc(pro.u.court) + ' · ' + esc(pro.titre) + '</small></span></button>';
-    if (nv >= 4) h += '<button class="btn grand" data-a="libre">' + IC.de + '<span>Entraînement libre <small>sans toucher aux boîtes</small></span></button>';
+    if (nv >= 4) h += '<button class="btn grand" data-a="libre">' + IC.de + '<span>Entraînement libre <small>boîtes inchangées</small></span></button>';
     var ndif = cartesDifficiles().length;
     if (ndif >= 3) h += '<button class="btn grand" data-a="difficiles">' + IC.cible + '<span>Mes cartes difficiles <small>' + pluriel(ndif, "carte ratée plusieurs fois", "cartes ratées plusieurs fois") + (ndif > LIBRE_N ? ' · ' + LIBRE_N + ' par séance' : '') + '</small></span></button>';
     h += '</div>';
@@ -401,8 +401,8 @@
       '<div class="p-niv">' + bristol("joie", 64) + '<div><b>Niveau ' + n + ' · ' + esc(titre(n)) + '</b><div class="jauge"><i style="width:' + Math.round((etat.xp - bas) / (haut - bas) * 100) + '%"></i></div><small>' + (etat.xp - bas) + ' / ' + (haut - bas) + ' XP · série de ' + pluriel(serie(), "semaine") + '</small></div></div>' +
       '<label class="ligne"><input type="checkbox" data-a="son"' + (etat.son !== false ? ' checked' : '') + '> Sons et vibrations</label>' +
       (window.Compte ? '<div class="compte-pq"></div>' : '') +
-      '<details><summary>Comment ça marche</summary><p>Un paquet = quelques cartes nouvelles : tu les découvres, tu les reconnais parmi d\'autres, puis tu les retrouves de tête. Ensuite chaque carte revient le lendemain, puis à 3, 7, 14, 30 et 60 jours si tu la sais ; une carte ratée revient le lendemain. Elle est acquise à partir de la boîte 4. Pas de séance obligatoire : les cartes dues t\'attendent.</p>' +
-      '<p>Ta progression est enregistrée sur ce téléphone et partagée entre tous les sites de révision : un seul niveau, une seule série. Pour la retrouver sur un autre appareil, connecte-toi avec Google (carte « Compte ») ; sans compte, enregistre-la dans un fichier, puis ouvre ce fichier sur l\'autre appareil.</p>' +
+      '<details><summary>Comment ça marche</summary><p>Un paquet = quelques cartes nouvelles : tu les découvres, tu les reconnais parmi d\'autres, puis tu les retrouves de tête. Ensuite chaque carte revient le lendemain, puis à 3, 7, 14, 30 et 60 jours si tu la sais ; une carte ratée revient le lendemain. Elle est acquise à partir de la boîte 4. Pas de séance obligatoire.</p>' +
+      '<p>Progression commune à tous les sites de révision : un seul niveau, une seule série. Sur un autre appareil : connexion Google (carte « Compte »), ou fichier enregistré ici puis rouvert là-bas.</p>' +
       '<div class="ligne-btn"><button class="btn petit" data-a="exporter">Enregistrer ma progression</button><label class="btn petit">Reprendre une progression<input type="file" accept=".json,application/json" data-a="importer" hidden></label></div></details>' +
       (stockageOk ? '' : '<p class="alerte">Ce navigateur refuse l\'enregistrement : ta progression sera perdue en fermant la page.</p>') + '</div>';
     ecran.innerHTML = h;
@@ -792,7 +792,7 @@
       '<div class="carte decouvre">' + ctx(k) + '<div class="q">' + k.q + '</div>' + (k.cit ? '<blockquote class="cit">' + esc(k.cit) + '</blockquote>' : '') +
       '<div class="r">' + k.r + '</div>' + (k.pts ? '<ul class="pts">' + k.pts.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul>' : '') +
       (k.x ? '<div class="x">' + k.x + '</div>' : '') + frHTML(k) + '</div>' +
-      '<p class="astuce">Lis la carte, redis-la dans ta tête. Tu vas la retrouver juste après.</p>' + pied(bouton("cont", "J'ai lu"));
+      '<p class="astuce">Lis la carte, redis-la dans ta tête.</p>' + pied(bouton("cont", "J'ai lu"));
     surClic("cont", function () { S.xp += 1; etat.xp += 1; chrono("decouvre"); activite(k.site, true, true); suivant(); });
   }
 
@@ -845,7 +845,7 @@
      la réponse, son détail et le français restent ouverts, avec un bouton « Continuer » */
   function aideDifficile(k) {
     ecran.querySelectorAll(".carte details").forEach(function (d) { d.open = true; });
-    $("retour").innerHTML = retourHTML("ko", "Carte difficile", '<p class="pq-ctx">Prends le temps de relire la réponse' + (k.x || k.fr ? ' et le détail' : '') + ', redis-la dans ta tête : elle reviendra demain.</p>');
+    $("retour").innerHTML = retourHTML("ko", "Carte difficile", '<p class="pq-ctx">Relis la réponse' + (k.x || k.fr ? ' et le détail' : '') + ' : elle reviendra demain.</p>');
     colorer(); animer(ecran.querySelector(".retour .bristol"), "secoue");
     var a = ecran.querySelector(".astuce"); if (a) a.textContent = "Une carte ratée plusieurs fois : la relire maintenant, c'est ce qui la fait tenir.";
     $("btns").innerHTML = bouton("cont", "Continuer");
@@ -984,7 +984,7 @@
     var k = CARTE[it.id];
     ecran.innerHTML = entete(it, "expliquer " + compte("points")) +
       '<div class="carte flash" id="flash">' + ctx(k) + '<div class="q">' + k.q + '</div><p class="qq">' + esc(k.qq || "Explique, avec les points clés.") + '</p><div id="rep"></div></div>' +
-      '<p class="astuce">Réponds dans ta tête, à voix haute ou au brouillon, puis compare point par point.</p>' + pied(bouton("voir", "Voir les points clés"));
+      '<p class="astuce">Réponds, puis compare point par point.</p>' + pied(bouton("voir", "Voir les points clés"));
     surClic("voir", function () {
       son("tourne");
       $("rep").innerHTML = '<div class="r">' + k.r + '</div><ul class="pts coche">' + k.pts.map(function (x, i) {
@@ -996,7 +996,7 @@
         var n = ecran.querySelectorAll(".pts input:checked").length, bon = n >= Math.ceil(k.pts.length * .7);
         ecran.querySelectorAll(".pts input").forEach(function (c) { c.disabled = true; });
         var g = noter(it, bon, 8);
-        $("retour").innerHTML = retourHTML(bon ? "ok" : "ko", n + " point" + (n > 1 ? "s" : "") + " sur " + k.pts.length, bon ? "" : '<p class="petit">Elle reviendra vite : relis les points oubliés.</p>');
+        $("retour").innerHTML = retourHTML(bon ? "ok" : "ko", n + " point" + (n > 1 ? "s" : "") + " sur " + k.pts.length, bon ? "" : '<p class="petit">Elle reviendra vite.</p>');
         colorer(); reagir(bon);
         $("btns").innerHTML = bouton("cont", "Continuer");
         surClic("cont", suivant);
@@ -1135,7 +1135,7 @@
       suite = '<button class="btn large" id="b-dose">Encore 5 minutes</button>';
     } else if (S.type === "apprendre") {
       titreB = "Paquet appris";
-      sous = "Ces cartes reviendront demain, puis de plus en plus espacées.";
+      sous = "Cartes à revoir demain.";
       var nx = S.u ? premierNonFait(S.u) : prochainPaquet();
       if (nx) { S.suite = nx; suite = '<button class="btn large" id="b-suite">Paquet suivant</button>'; }
     } else if (S.type === "revision") {
@@ -1144,11 +1144,11 @@
       if (reste) suite = '<button class="btn large" id="b-encore">Encore ' + Math.min(PAQUET_REV, reste) + '</button>';
     } else if (S.type === "difficiles") {
       titreB = S.imposee ? "Cartes fragiles revues" : "Cartes difficiles revues";
-      sous = "Tes boîtes n'ont pas bougé ; une carte ratée revient dès demain. Une carte cesse d'être difficile quand tu la réussis au moins aussi souvent que tu la rates.";
+      sous = "Boîtes inchangées ; une carte ratée revient demain.";
       if (!S.imposee && cartesDifficiles(S.u ? cartesU(S.u) : null).length >= 3) suite = '<button class="btn large" id="b-diff">Encore un tour</button>';
     } else {
       titreB = "Entraînement terminé";
-      sous = "Tes boîtes n'ont pas bougé ; les cartes ratées reviendront dès demain.";
+      sous = "Boîtes inchangées ; cartes ratées à revoir demain.";
       if (S.type === "libre") suite = '<button class="btn large" id="b-libre">Encore un tour</button>';
     }
     etat.seances = (etat.seances || 0) + 1;
@@ -1159,7 +1159,7 @@
     var taux = S.total ? Math.round(S.bons / S.total * 100) : 100;
     var depart = nAp > nAv ? 0 : Math.max(0, Math.round((S.xpAvant - bas) / (haut - bas) * 100));
     if (APPLI) { var plus = -1; Object.keys(S.parSite).forEach(function (s) { var x = S.parSite[s].total + S.parSite[s].neuves; if (x > plus) { plus = x; S.site = s; } }); }
-    ecran.innerHTML = '<div class="bilan">' + bristol("joie", 130, "fete", S.site) + '<h1>' + titreB + '</h1><p class="muted">' + esc(sous) + '</p>' +
+    ecran.innerHTML = '<div class="bilan">' + bristol("joie", 130, "fete", S.site) + '<h1>' + titreB + '</h1>' + (sous ? '<p class="muted">' + esc(sous) + '</p>' : '') +
       '<div class="gains"><div class="gain g1"><span>XP GAGNÉS</span><b>' + IC.eclair + '<span id="g-xp">0</span></b></div>' +
       '<div class="gain g2"><span>RÉUSSITE</span><b>' + taux + ' %</b></div>' +
       '<div class="gain g3"><span>MEILLEURE SÉRIE</span><b>' + IC.feu + S.comboMax + '</b></div></div>' +
@@ -1270,7 +1270,7 @@
           if (el.__pqLien && el.__pqLien.isConnected) return;
           var b = document.createElement("button");
           b.type = "button"; b.className = "pq-lien";
-          b.innerHTML = '<span class="pq-i">' + IC.cartes + '</span><span>' + esc(l.texte) + '<small>' + esc(l.sous || "Cartes à réviser, à intervalles espacés") + '</small></span>';
+          b.innerHTML = '<span class="pq-i">' + IC.cartes + '</span><span>' + esc(l.texte) + '</span>';
           b.onclick = function () { ouvrir(l.unite); };
           if (l.place === "avant") el.parentNode.insertBefore(b, el);
           else if (l.place === "dans") el.appendChild(b);

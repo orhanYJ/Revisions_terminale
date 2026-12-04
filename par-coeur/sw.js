@@ -2,8 +2,8 @@
    Page : réseau d'abord (une nouvelle version arrive dès le prochain lancement), cache en secours.
    Le reste : cache d'abord. Les cartes de chaque matière (../<site>/par-coeur-data.js?v=…, adresse versionnée) et les
    polices des sites ne sont pas précachées : elles entrent dans le cache la première fois que la matière est choisie. */
-var CACHE = "par-coeur-v16";
-var ASSETS = [/* compte */ '../commun/compte/compte.js?v=749b491d', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, "./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "par-coeur.js?v=5ed96320", "polices/bricolage-grotesque-latin-600-normal.woff2", "polices/bricolage-grotesque-latin-800-normal.woff2", "polices/figtree-latin-400-italic.woff2", "polices/figtree-latin-400-normal.woff2", "polices/figtree-latin-600-normal.woff2", "polices/figtree-latin-800-normal.woff2"];
+var CACHE = "par-coeur-v18";
+var ASSETS = [/* compte */ '../commun/compte/compte.js?v=749b491d', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, "./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "par-coeur.js?v=458b15f7", "polices/bricolage-grotesque-latin-600-normal.woff2", "polices/bricolage-grotesque-latin-800-normal.woff2", "polices/figtree-latin-400-italic.woff2", "polices/figtree-latin-400-normal.woff2", "polices/figtree-latin-600-normal.woff2", "polices/figtree-latin-800-normal.woff2"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(
@@ -83,7 +83,7 @@ function verifierRappel() {
       var p = (v.heure || "18:30").split(":"), m = (+p[0] || 0) * 60 + (+p[1] || 0);
       if (now.getHours() * 60 + now.getMinutes() < m) { db.close(); return; }
       var n = +v.dues || 0;
-      var corps = n > 0 ? "Ta dose du jour t'attend : " + n + (n > 1 ? " cartes à revoir." : " carte à revoir.") : "Ta dose du jour t'attend : quelques minutes de cartes.";
+      var corps = n > 0 ? "Dose du jour : " + n + (n > 1 ? " cartes à revoir." : " carte à revoir.") : "Dose du jour pas encore faite.";
       v.notifie = j;
       return ecrireRappel(db, v).then(function () {
         db.close();

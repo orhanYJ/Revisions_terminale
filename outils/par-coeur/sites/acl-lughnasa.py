@@ -205,9 +205,7 @@ def extraire(html):
             "paquets": paquets([("Quotations", cit[a]), ("Who says it?", qui[a])]),
         })
     liens = [
-        {"ancre": "#citations-citations > h2[data-lang=en]", "unite": "cit-act1", "texte": "Learn these quotations by heart",
-         "sous": "Apprendre par cœur : citation, locuteur, moment"},
-        {"ancre": "#texte-deroule > h2[data-lang=en]", "unite": "moments", "texte": "Learn the key moments by heart",
-         "sous": "Apprendre par cœur la suite de la pièce, acte par acte"},
+        {"ancre": "#citations-citations > h2[data-lang=en]", "unite": "cit-act1", "texte": "Learn these quotations by heart"},
+        {"ancre": "#texte-deroule > h2[data-lang=en]", "unite": "moments", "texte": "Learn the key moments by heart"},
     ]
     return {"nom": NOM, "liens": liens, "unites": unites}

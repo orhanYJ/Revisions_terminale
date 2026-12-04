@@ -420,7 +420,7 @@ CH.push({
     "Identifier, suivant le protocole de routage utilisé, la route empruntée par un paquet.",
     "Le programme précise : « en mode débranché, les tables de routage étant données, on se réfère au nombre de sauts (protocole RIP) ou au coût des routes (protocole OSPF) » ; « le lien avec les algorithmes de recherche de chemin sur un graphe est mis en évidence »."
   ],
-  intro: `<div class="boite ex"><div class="lab"># un grand classique de l’écrit</div><p>Presque chaque session propose un exercice de routage : un schéma de réseau, des tables à compléter pour RIP, des coûts à calculer pour OSPF, la route d’un paquet, puis « la liaison X tombe : que devient la route ? ». Méthode et modèle dans l’onglet exercices.</p></div>`,
+  intro: `<div class="boite ex"><div class="lab"># un grand classique de l’écrit</div><p>Presque chaque session propose un exercice de routage : un schéma de réseau, des tables à compléter pour RIP, des coûts à calculer pour OSPF, la route d’un paquet, puis « la liaison X tombe : que devient la route ? ».</p></div>`,
   idees: [
     { id: "i1", t: "Rappels : paquets, adresses, routeurs", h: `
 <p>En Première, tu as vu qu’un message est découpé en <b>paquets</b> ; chaque paquet IP porte l’adresse IP de son expéditeur et celle de son destinataire. Une adresse comme <code>192.168.2.17/24</code> se lit en deux parties : les 24 premiers bits désignent le <b>réseau</b> (<code>192.168.2.0/24</code>), le reste désigne la <b>machine</b> dans ce réseau.</p>

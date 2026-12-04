@@ -288,7 +288,6 @@ CH.push({
   attendus: [
     "Situer dans le temps les principaux événements de l’histoire de l’informatique et leurs protagonistes (BO).",
     "Identifier l’évolution des rôles relatifs des logiciels et des matériels (BO).",
-    "Ces repères complètent ceux de Première et se construisent avec les autres chapitres : sur ce site, ils sont aussi dans les encadrés <code># git log --histoire</code> de chaque chapitre.",
     "À l’écrit, l’histoire apparaît surtout en introduction d’un exercice ou en question de culture ; au Grand oral, elle donne du relief à une question."
   ],
   idees: [
@@ -319,7 +318,7 @@ CH.push({
 <li><b>1939-1945</b> : à Bletchley Park, Turing et ses collègues cassent les messages chiffrés par la machine allemande Enigma, en s’aidant de machines électromécaniques (les « bombes »).</li>
 <li><b>1948</b> : Shannon fonde la <b>théorie de l’information</b> et popularise le mot <b>bit</b> (<i>binary digit</i>).</li>
 <li><b>1950</b> : Turing propose son « jeu de l’imitation » (le test de Turing) pour se demander si une machine peut penser.</li></ul>
-<div class="boite ex"><div class="lab"># le prix Turing</div><p>Depuis 1966, l’association ACM décerne chaque année le <b>prix Turing</b>, souvent présenté comme le « Nobel de l’informatique ». Des lauréats que tu croises dans ce site : Dijkstra (1972), Knuth (1974), Codd (1981, bases de données), Cerf et Kahn (2004, TCP/IP), Barbara Liskov (2008), Berners-Lee (2016, le Web).</p></div>` },
+<div class="boite ex"><div class="lab"># le prix Turing</div><p>Depuis 1966, l’association ACM décerne chaque année le <b>prix Turing</b>, souvent présenté comme le « Nobel de l’informatique ». Quelques lauréats : Dijkstra (1972), Knuth (1974), Codd (1981, bases de données), Cerf et Kahn (2004, TCP/IP), Barbara Liskov (2008), Berners-Lee (2016, le Web).</p></div>` },
 
     { id: "i4", t: "Les premiers ordinateurs (1941-1949)", h: `
 <ul><li><b>1941</b> : <b>Konrad Zuse</b> fait fonctionner à Berlin le <b>Z3</b>, calculateur électromécanique (à relais) programmable, piloté par un film perforé.</li>

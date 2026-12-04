@@ -156,10 +156,8 @@ def extraire(html):
             ]),
         })
         liens.append({"ancre": "#%s > h2[data-lang=en]" % pane["id"], "unite": "ch%d" % ch,
-                      "texte": "Learn this chapter by heart",
-                      "sous": "Apprendre par cœur : moments clés, citations, qui parle"})
+                      "texte": "Learn this chapter by heart"})
     vus = {u["id"] for u in unites}
     assert set("ch%d" % c for c in cit) <= vus, "citations d'un chapitre sans scènes"
-    liens.append({"ancre": "#citations-banque > h2[data-lang=en]", "unite": "ch1", "texte": "Learn these quotations by heart",
-                  "sous": "Apprendre par cœur : citation, locuteur, chapitre"})
+    liens.append({"ancre": "#citations-banque > h2[data-lang=en]", "unite": "ch1", "texte": "Learn these quotations by heart"})
     return {"nom": NOM, "liens": liens, "unites": unites}

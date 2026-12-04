@@ -106,13 +106,13 @@ var EPREUVE = {
   ],
   etude: [
     ["Lire le titre et la consigne", "Le titre donne le sujet ; la consigne oriente ton plan. Souvent, elle annonce deux ou trois axes : suis-les."],
-    ["Présenter le document", "Nature (discours, traité, carte, article…), auteur et sa fonction, date et contexte, destinataire, intention. C'est déjà de l'esprit critique."],
+    ["Présenter le document", "Nature (discours, traité, carte, article…), auteur et sa fonction, date et contexte, destinataire, intention."],
     ["Problématiser", "Une question qui relie le document à l'enjeu du thème."],
     ["Analyser en paragraphes", "Pour chaque idée : cite brièvement le document (entre guillemets, avec la ligne), explique, puis apporte une connaissance extérieure qui éclaire ou contredit le passage."],
     ["Porter un regard critique", "Qui parle, pour qui, pour quoi faire ? Ce que le document montre, ce qu'il tait, ce qui a changé depuis. Ce n'est pas « critiquer » l'auteur, c'est mesurer la portée et les limites du document."],
     ["Conclure", "Réponds à la problématique et dis ce que le document apporte à la compréhension du sujet."]
   ],
-  grandOral: "Grand oral (nouvelle note de service applicable dès la session 2027) : coefficient 8, 20 minutes de préparation puis 20 minutes d'épreuve. Tu présentes au jury deux questions adossées à tes deux spécialités ; il en choisit une. Premier temps (10 min, debout) : tu expliques pourquoi tu as choisi la question, puis tu la développes et tu y réponds. Second temps (10 min) : échange avec le jury, qui peut t'interroger sur tout le programme du cycle terminal de tes spécialités en lien avec ta question. Chaque thème, axe, objet de travail conclusif et jalon du programme peut servir de support : le thème 1, absent de l'écrit en 2027, reste un excellent terrain pour le Grand oral.",
+  grandOral: "Grand oral (nouvelle note de service applicable dès la session 2027) : coefficient 8, 20 minutes de préparation puis 20 minutes d'épreuve. Tu présentes au jury deux questions adossées à tes deux spécialités ; il en choisit une. Premier temps (10 min, debout) : tu expliques pourquoi tu as choisi la question, puis tu la développes et tu y réponds. Second temps (10 min) : échange avec le jury, qui peut t'interroger sur tout le programme du cycle terminal de tes spécialités en lien avec ta question. Chaque thème, axe, objet de travail conclusif et jalon du programme peut servir de support, y compris le thème 1, absent de l'écrit en 2027.",
   idees: ["Le droit international peut-il protéger la haute mer ? (traité BBNJ)", "L'espace va-t-il devenir un champ de bataille ?", "SpaceX : une entreprise peut-elle devenir une puissance ?", "La guerre est-elle encore la continuation de la politique par d'autres moyens ?", "L'ONU peut-elle encore faire la paix ?", "Pourquoi la paix israélo-palestinienne a-t-elle échoué depuis Oslo ?"]
 };
 
@@ -133,7 +133,7 @@ var RESSOURCES = [
     ["Géographie-histoire.info : HGGSP Terminale", "https://www.geographie-histoire.info/terminales-g-2019-geopolitique", "Fiches et ressources classées par thème."]
   ] },
   { t: "Comprendre la géopolitique", l: [
-    ["Le Dessous des cartes (Arte)", "https://www.arte.tv/fr/videos/RC-014036/le-dessous-des-cartes/", "Épisodes d'environ 12 minutes, uniquement avec des cartes : idéal pour réviser et pour le croquis."],
+    ["Le Dessous des cartes (Arte)", "https://www.arte.tv/fr/videos/RC-014036/le-dessous-des-cartes/", "Épisodes d'environ 12 minutes, uniquement avec des cartes."],
     ["Diploweb", "https://www.diploweb.com/", "Revue de géopolitique en accès libre : articles, cartes, entretiens."],
     ["Les clés du Moyen-Orient", "https://www.lesclesdumoyenorient.com/", "Encyclopédie en ligne sur le Moyen-Orient : chronologies, portraits, analyses (objet de travail conclusif du thème 2)."],
     ["Agence spatiale européenne (ESA)", "https://www.esa.int/", "Station spatiale, Ariane, débris spatiaux : données et dossiers à jour."],
@@ -150,7 +150,7 @@ var RESSOURCES = [
     ["Sujets et corrigés du bac HGGSP 2026 (L'Étudiant)", "https://www.letudiant.fr/bac/corriges-du-bac/article/sujets-et-corriges-bac-hggsp-2026.html", "Les sujets de juin 2026 et des corrigés de professeurs."]
   ] }
 ];
-var MANUELS = "Manuels de spécialité HGGSP de Terminale (programme 2020) : Hachette, Hatier, Nathan, Magnard, Belin, entre autres. Ils sont payants et réservés aux établissements ; nous n'avons pas trouvé de manuel d'HGGSP de Terminale consultable gratuitement en ligne. Demande à ton professeur l'accès au manuel numérique de ton lycée.";
+var MANUELS = "Manuels de spécialité HGGSP de Terminale (programme 2020) : Hachette, Hatier, Nathan, Magnard, Belin, entre autres. Ils sont payants et réservés aux établissements.";
 
 /* Sujets tombés en métropole (sujets officiels publiés par Eduscol, relevés par Géoconfluences) */
 var SUJETS_TOMBES = [

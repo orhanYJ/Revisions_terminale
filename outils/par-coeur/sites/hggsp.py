@@ -415,12 +415,12 @@ def extraire(html):
             u = chapitre(cid, C, th, deja, frise)
             unites.append(u)
             liens.append({"ancre": ".page:has(#" + cid + "-s1) > .note-s", "unite": cid, "place": "apres",
-                          "texte": "Apprendre ce chapitre par cœur", "sous": "Notions, dates, acteurs, exemples : des cartes qui reviennent"})
+                          "texte": "Apprendre ce chapitre par cœur"})
         if th["id"] in DOSSIERS:
             u = dossier(th, DOSSIERS[th["id"]], fc_theme, frise)
             unites.append(u)
             liens.append({"ancre": 'body:has(#nav a.actif[data-r="' + th["id"] + '"]) #zone-t', "unite": u["id"], "place": "avant",
-                          "texte": "Apprendre le dossier par cœur", "sous": "Frise, notions, problématique et plan du thème"})
+                          "texte": "Apprendre le dossier par cœur"})
     toutes = [k for u in unites for p in u["paquets"] for k in p["cartes"]]
     # « que s'est-il passé ? » seulement quand la date ne désigne qu'un événement sur tout le site
     evs = {}

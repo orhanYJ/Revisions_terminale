@@ -712,7 +712,7 @@ html.mo .code>.fondu-d{transition:opacity .25s}
 <script src="../commun/compte/compte.js?v=749b491d"></script>
 <!-- compte:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
-<script src="par-coeur.js?v=51f62e81" defer></script>
+<script src="par-coeur.js?v=6f5e96c2" defer></script>
 <!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=10" defer></script>
@@ -4085,7 +4085,7 @@ CH.push({
 <li><b>Localiser</b> : afficher les valeurs intermédiaires (<code>print</code>), ou exécuter <b>pas à pas</b> avec le débogueur de ton éditeur (Thonny, par exemple, montre la pile et les variables) ou dans <a href="https://pythontutor.com/" target="_blank" rel="noopener">Python Tutor</a>.</li>
 <li><b>Comprendre</b> avant de corriger : formuler pourquoi le programme fait ce qu’il fait.</li>
 <li><b>Corriger</b>, puis relancer <b>tous</b> les tests (une correction peut en casser une autre).</li></ol>
-<p>Exécuter pas à pas, c’est regarder le programme ligne après ligne avec l’état de ses variables. Compare la version boguée et la version corrigée de la recherche dichotomique (idée 8, « choix des inégalités »), puis le débordement de tableau : chaque étape ci-dessous vient de la vraie exécution du code par Python.</p>
+<p>Exécuter pas à pas, c’est regarder le programme ligne après ligne avec l’état de ses variables. Compare la version boguée et la version corrigée de la recherche dichotomique (idée 8, « choix des inégalités »), puis le débordement de tableau.</p>
 [[w-trace|c4-tr-bug,c4-tr-ok,c4-tr-index]]
 <p>Expliquer son code ligne par ligne à quelqu’un, ou même à un objet posé sur le bureau, fait souvent apparaître l’erreur : c’est la méthode du « canard en plastique » (<i>rubber duck debugging</i>). C’est aussi exactement ce que demande l’examinateur pendant la partie pratique.</p>
 <div class="boite histoire"><div class="lab"># git log --histoire</div><p><span class="commit">09/09/1947 <b>·</b></span> Sur le calculateur Harvard Mark II, l’équipe où travaille Grace Hopper trouve un papillon de nuit coincé dans un relais et le colle dans le cahier de bord avec la mention « First actual case of bug being found ». Le mot <i>bug</i> désignait déjà un défaut technique avant cette date, mais l’anecdote l’a rendu célèbre en informatique.</p></div>` }
@@ -7776,7 +7776,6 @@ CH.push({
   attendus: [
     "Situer dans le temps les principaux événements de l’histoire de l’informatique et leurs protagonistes (BO).",
     "Identifier l’évolution des rôles relatifs des logiciels et des matériels (BO).",
-    "Ces repères complètent ceux de Première et se construisent avec les autres chapitres : sur ce site, ils sont aussi dans les encadrés <code># git log --histoire</code> de chaque chapitre.",
     "À l’écrit, l’histoire apparaît surtout en introduction d’un exercice ou en question de culture ; au Grand oral, elle donne du relief à une question."
   ],
   idees: [
@@ -7807,7 +7806,7 @@ CH.push({
 <li><b>1939-1945</b> : à Bletchley Park, Turing et ses collègues cassent les messages chiffrés par la machine allemande Enigma, en s’aidant de machines électromécaniques (les « bombes »).</li>
 <li><b>1948</b> : Shannon fonde la <b>théorie de l’information</b> et popularise le mot <b>bit</b> (<i>binary digit</i>).</li>
 <li><b>1950</b> : Turing propose son « jeu de l’imitation » (le test de Turing) pour se demander si une machine peut penser.</li></ul>
-<div class="boite ex"><div class="lab"># le prix Turing</div><p>Depuis 1966, l’association ACM décerne chaque année le <b>prix Turing</b>, souvent présenté comme le « Nobel de l’informatique ». Des lauréats que tu croises dans ce site : Dijkstra (1972), Knuth (1974), Codd (1981, bases de données), Cerf et Kahn (2004, TCP/IP), Barbara Liskov (2008), Berners-Lee (2016, le Web).</p></div>` },
+<div class="boite ex"><div class="lab"># le prix Turing</div><p>Depuis 1966, l’association ACM décerne chaque année le <b>prix Turing</b>, souvent présenté comme le « Nobel de l’informatique ». Quelques lauréats : Dijkstra (1972), Knuth (1974), Codd (1981, bases de données), Cerf et Kahn (2004, TCP/IP), Barbara Liskov (2008), Berners-Lee (2016, le Web).</p></div>` },
 
     { id: "i4", t: "Les premiers ordinateurs (1941-1949)", h: `
 <ul><li><b>1941</b> : <b>Konrad Zuse</b> fait fonctionner à Berlin le <b>Z3</b>, calculateur électromécanique (à relais) programmable, piloté par un film perforé.</li>
@@ -8355,7 +8354,7 @@ CH.push({
     "Construire des requêtes d’interrogation avec SELECT, FROM, WHERE, JOIN ; de mise à jour avec INSERT, UPDATE, DELETE.",
     "Limite du programme : DISTINCT, ORDER BY et les fonctions d’agrégation sont utilisables, mais <b>pas</b> GROUP BY ni HAVING."
   ],
-  intro: `<div class="boite ex"><div class="lab"># la base d’exemple de tout le chapitre</div><p>Une petite bibliothèque, en trois tables. Les clés primaires sont soulignées, les clés étrangères précédées de <code>#</code>. Tous les résultats affichés ont été obtenus en exécutant les requêtes avec SQLite.</p>` + bibTable("Auteur") + bibTable("Livre") + bibTable("Emprunt") + `<details class="repli"><summary>Le script SQL qui crée cette base</summary><div class="corps">[[c6-schema]]</div></details></div>`,
+  intro: `<div class="boite ex"><div class="lab"># la base d’exemple de tout le chapitre</div><p>Une petite bibliothèque, en trois tables. Les clés primaires sont soulignées, les clés étrangères précédées de <code>#</code>.</p>` + bibTable("Auteur") + bibTable("Livre") + bibTable("Emprunt") + `<details class="repli"><summary>Le script SQL qui crée cette base</summary><div class="corps">[[c6-schema]]</div></details></div>`,
   idees: [
     { id: "i1", t: "Pourquoi une base de données ?", h: `
 <p>En Première, tu as manipulé des données en table : un fichier CSV lu en Python. Cela devient insuffisant dès que les données sont <b>nombreuses</b> (des millions de lignes), <b>partagées</b> (plusieurs programmes ou utilisateurs en même temps), <b>liées</b> entre elles (un livre et son auteur), et qu’elles doivent rester <b>cohérentes</b> et <b>durables</b> malgré les pannes.</p>
@@ -8480,7 +8479,7 @@ CH.push({
         { q: "À l’oral : que se passe-t-il pour un livre dont l’auteur n’est pas dans la table ?", c: `<p>Il n’apparaît pas dans le résultat (comme avec <code>JOIN</code> en SQL). Dans une vraie base, la contrainte de référence empêche d’ailleurs ce cas.</p>` }
       ] }
   ],
-  ecrit: { titre: "La base d’un ciné-club", points: "≈ 6 points · 45 min", note: "Exercice inventé pour le site, au format de l’épreuve écrite. Tous les résultats ont été vérifiés avec SQLite.",
+  ecrit: { titre: "La base d’un ciné-club", points: "≈ 6 points · 45 min", note: "Exercice inventé pour le site, au format de l’épreuve écrite.",
     enonce: `<p>Un ciné-club gère sa programmation avec trois relations :</p><p class="mono petit">Realisateur(<u>id_real</u>, nom, pays)<br>Film(<u>id_film</u>, titre, annee, #id_real)<br>Seance(<u>id_seance</u>, #id_film, salle, jour)</p><details class="repli"><summary>Le contenu de la base</summary><div class="corps">[[c6-cine]]</div></details>`,
     questions: [
       { q: "Donner la clé primaire et la ou les clés étrangères de la relation Seance. À quoi sert <code>id_film</code> ?", pts: "0,5 pt", c: `<p>Clé primaire : <code>id_seance</code>. Clé étrangère : <code>id_film</code>, qui fait référence à <code>Film.id_film</code> : elle indique quel film est projeté.</p>` },
@@ -9955,7 +9954,7 @@ CH.push({
     "Identifier, suivant le protocole de routage utilisé, la route empruntée par un paquet.",
     "Le programme précise : « en mode débranché, les tables de routage étant données, on se réfère au nombre de sauts (protocole RIP) ou au coût des routes (protocole OSPF) » ; « le lien avec les algorithmes de recherche de chemin sur un graphe est mis en évidence »."
   ],
-  intro: `<div class="boite ex"><div class="lab"># un grand classique de l’écrit</div><p>Presque chaque session propose un exercice de routage : un schéma de réseau, des tables à compléter pour RIP, des coûts à calculer pour OSPF, la route d’un paquet, puis « la liaison X tombe : que devient la route ? ». Méthode et modèle dans l’onglet exercices.</p></div>`,
+  intro: `<div class="boite ex"><div class="lab"># un grand classique de l’écrit</div><p>Presque chaque session propose un exercice de routage : un schéma de réseau, des tables à compléter pour RIP, des coûts à calculer pour OSPF, la route d’un paquet, puis « la liaison X tombe : que devient la route ? ».</p></div>`,
   idees: [
     { id: "i1", t: "Rappels : paquets, adresses, routeurs", h: `
 <p>En Première, tu as vu qu’un message est découpé en <b>paquets</b> ; chaque paquet IP porte l’adresse IP de son expéditeur et celle de son destinataire. Une adresse comme <code>192.168.2.17/24</code> se lit en deux parties : les 24 premiers bits désignent le <b>réseau</b> (<code>192.168.2.0/24</code>), le reste désigne la <b>machine</b> dans ce réseau.</p>
@@ -11953,7 +11952,7 @@ Source[0,  0,  0,  1,   0 ]</pre>` },
 
 /* Carte du programme de Terminale (arrêté du 19/07/2019, BO spécial n° 8 du 25/07/2019), reformulé. */
 var PROG = [
-  { n: "01", t: "Histoire de l’informatique", intro: "Rubrique transversale : les repères historiques se construisent dans chacune des cinq autres rubriques. Sur ce site, le chapitre « Histoire de l’informatique » rassemble les repères, et les encadrés <code># git log --histoire</code> les rappellent dans chaque chapitre.",
+  { n: "01", t: "Histoire de l’informatique", intro: "Rubrique transversale : les repères historiques se construisent dans chacune des cinq autres rubriques.",
     items: [
       { ch: "hist", id: "histoire", t: "Événements clés de l’histoire de l’informatique",
         contenus: "Repères qui complètent ceux de Première : machine universelle (1936), premiers ordinateurs (1948), Internet (depuis 1969), diversification des machines.",
@@ -12101,10 +12100,9 @@ var PAGE_EPREUVE = {
 <li><b>Prépare-toi à expliquer</b>, c’est une partie de la note. Questions typiques d’un examinateur : quels sont les paramètres et leurs types ? que renvoie la fonction ? écris sa docstring ; la fonction est-elle récursive, quel est son cas de base ? pourquoi la boucle se termine-t-elle ? pourquoi <code>for</code> plutôt que <code>while</code> ? quelle différence entre <code>/</code> et <code>//</code>, entre <code>==</code> et <code>is</code>, entre <code>sorted(t)</code> et <code>t.sort()</code> ? que représente <code>self</code> ? quel est le coût ?</li>
 <li><b>Autonomie</b> : cherche d’abord seul, mais si tu es bloqué, demande à l’examinateur plutôt que de perdre tout le temps restant.</li>
 </ol>
-<p>Pour t’entraîner : les exercices « type épreuve pratique » de chaque chapitre, puis la banque officielle et les sites d’exercices de la page <a href="#ressources">Ressources</a>.</p>
 
 <h2>Copie modèle commentée</h2>
-<p class="muet">Exercice inventé pour le site (4 points), suivi d’une copie rédigée et des remarques d’un correcteur.</p>
+<p class="muet">Exercice inventé pour le site (4 points).</p>
 <div class="exo"><div class="tete"><span class="t">sujet · récursivité</span><span class="etiq a">4 points</span></div><div class="corps">
 <p>On considère la fonction suivante, où <code>t</code> est une liste d’entiers et <code>i</code> un indice.</p>[[ep-mystere|nosortie]]
 <ol><li>Que renvoie <code>mystere([4, 7, 2, 9, 6], 0)</code> ? Détailler les appels. <span class="bareme">(1 pt)</span></li>
@@ -12124,12 +12122,12 @@ var PAGE_EPREUVE = {
 <ul><li>Tu présentes au jury <b>deux questions</b> adossées à tes deux spécialités (une par spécialité, ou transversales). Le jury en choisit une.</li>
 <li><b>Premier temps (10 min)</b>, debout : tu expliques pourquoi tu as choisi cette question, puis tu la développes et tu y réponds. Tu peux préparer un support pendant les 20 minutes ; il n’est pas évalué.</li>
 <li><b>Second temps (10 min)</b> : échange avec le jury (deux professeurs, dont l’un représente une de tes spécialités), qui peut t’interroger sur tout le programme de cycle terminal de tes spécialités, en lien avec ta question.</li></ul>
-<p>Pistes de questions en NSI, à construire avec ton professeur : « Un programme peut-il détecter tous les bugs d’un autre programme ? » (calculabilité, problème de l’arrêt) ; « Comment un GPS trouve-t-il un itinéraire ? » (graphes, recherche de chemin) ; « Pourquoi le cadenas HTTPS protège-t-il un paiement en ligne ? » (chiffrement symétrique et asymétrique) ; « La récursivité, élégance ou danger ? » (pile d’exécution, coût) ; « Comment une base de données gère-t-elle des millions d’accès en même temps ? » (SGBD).</p>`
+<p>Pistes de questions en NSI : « Un programme peut-il détecter tous les bugs d’un autre programme ? » (calculabilité, problème de l’arrêt) ; « Comment un GPS trouve-t-il un itinéraire ? » (graphes, recherche de chemin) ; « Pourquoi le cadenas HTTPS protège-t-il un paiement en ligne ? » (chiffrement symétrique et asymétrique) ; « La récursivité, élégance ou danger ? » (pile d’exécution, coût) ; « Comment une base de données gère-t-elle des millions d’accès en même temps ? » (SGBD).</p>`
 };
 
 var PAGE_RESSOURCES = {
   titre: "Ressources",
-  sous: "Les liens s’ouvrent dans un nouvel onglet.",
+  sous: "",
   html: `
 <h2>Textes officiels</h2>
 <ul class="liens">
@@ -12149,9 +12147,9 @@ var PAGE_RESSOURCES = {
 </ul>
 <h2>S’entraîner à programmer</h2>
 <ul class="liens">
-<li><a href="https://codex.forge.apps.education.fr/" target="_blank" rel="noopener">CodEx : le code par les exercices</a> <span class="gratuit">gratuit</span><br><span class="src">exercices Python et SQL corrigés, écrits par des professeurs, sans inscription, exécutés dans le navigateur ; idéal pour la partie pratique</span></li>
+<li><a href="https://codex.forge.apps.education.fr/" target="_blank" rel="noopener">CodEx : le code par les exercices</a> <span class="gratuit">gratuit</span><br><span class="src">exercices Python et SQL corrigés, écrits par des professeurs, sans inscription, exécutés dans le navigateur</span></li>
 <li><a href="https://www.france-ioi.org/" target="_blank" rel="noopener">France-IOI</a> <span class="gratuit">gratuit</span><br><span class="src">parcours progressif d’algorithmique avec correction automatique</span></li>
-<li><a href="https://pythontutor.com/" target="_blank" rel="noopener">Python Tutor</a> <span class="gratuit">gratuit</span><br><span class="src">dessine les variables, les objets, les références et la pile des appels : parfait pour les chapitres 1 et 2</span></li>
+<li><a href="https://pythontutor.com/" target="_blank" rel="noopener">Python Tutor</a> <span class="gratuit">gratuit</span><br><span class="src">dessine les variables, les objets, les références et la pile des appels</span></li>
 </ul>
 <h2>Cours en ligne de professeurs</h2>
 <ul class="liens">
@@ -12167,7 +12165,6 @@ var PAGE_RESSOURCES = {
 <li><a href="https://docs.python.org/fr/3/library/doctest.html" target="_blank" rel="noopener">Le module doctest</a> <span class="gratuit">gratuit</span></li>
 </ul>
 <h2>Manuels</h2>
-<p>Aucun manuel de NSI de Terminale entièrement consultable gratuitement en ligne n’a été trouvé ; ton établissement peut te donner accès à une version numérique par l’ENT.</p>
 <ul class="liens">
 <li><b>Spécialité NSI Terminale, 24 leçons avec exercices corrigés</b> (Ellipses), T. Balabonski, S. Conchon, J.-C. Filliâtre, K. Nguyen <span class="payant">payant</span><br><span class="src">édition 2024, ISBN 978-2-340-09653-0 ; cours complet et exigeant, écrit par des enseignants-chercheurs</span></li>
 <li><b>Numérique et sciences informatiques, spécialité Terminale</b> (Hachette Éducation) <span class="payant">payant</span><br><span class="src">manuel scolaire, souvent disponible en version numérique par l’ENT de l’établissement</span></li>
@@ -12493,7 +12490,7 @@ var TRACES = {"c1-tr-self": {"etapes": [{"l": 1, "p": [{"f": "programme principa
       '<a class="btn" href="#entrainement">' + ic("cible") + "S’entraîner</a></div></div>" +
       '<div class="terminal" aria-label="Exemple de session Python"><div class="tete"><i></i><i></i><i></i><span>bac : python3</span></div><pre>' + term + "</pre></div></div>";
     h += '<div class="chiffres"><div><b>' + CH.length + '</b><span>chapitres rédigés</span></div><div><b>' + nbQ + '</b><span>questions de QCM</span></div><div><b>' + nbC + '</b><span>cartes mémoire</span></div><div><b>' + Object.keys(CODE).filter(function (k) { return CODE[k].run !== false; }).length + '</b><span>extraits de code exécutés et vérifiés</span></div></div>';
-    h += "<h2>Les chapitres</h2><p class=\"muet\">Rangés par rubrique du programme. Chaque chapitre se lit seul : suis l’ordre de ton professeur.</p>";
+    h += "<h2>Les chapitres</h2>";
     groupes().forEach(function (g) {
       h += '<div class="dossier-acc mono"><span class="n">' + g.n + '</span> ' + g.dossier + '/ <span class="muet">— ' + esc(g.titre) + "</span></div><div class=\"grille\">";
       g.ch.forEach(function (c) {
@@ -12501,7 +12498,7 @@ var TRACES = {"c1-tr-self": {"etapes": [{"l": 1, "p": [{"f": "programme principa
       });
       h += "</div>";
     });
-    h += "<h2>Carte du programme</h2><p class=\"muet\">Les six rubriques officielles du programme de Terminale" + (toutRedige() ? "." : ". Ce qui n’est pas encore rédigé est marqué « bientôt », avec ce que le programme demande.") + "</p>";
+    h += "<h2>Carte du programme</h2>" + (toutRedige() ? "" : "<p class=\"muet\">Ce qui n’est pas encore rédigé est marqué « bientôt », avec ce que le programme demande.</p>");
     PROG.forEach(function (r) {
       h += '<div class="rubrique"><div class="tete"><span class="n">' + r.n + "</span>" + esc(r.t) + "</div>";
       r.items.forEach(function (it) {
@@ -12510,7 +12507,7 @@ var TRACES = {"c1-tr-self": {"etapes": [{"l": 1, "p": [{"f": "programme principa
       });
       h += "</div>";
     });
-    h += '<h2>Accès rapide</h2><div class="grille"><a class="carte-ch" href="#epreuve"><span class="fic">epreuve.md</span><span class="nom">L’épreuve</span><span class="desc">Écrit de 3 h 30, partie pratique d’1 h : format 2027, méthode, copie commentée, Grand oral.</span></a><a class="carte-ch" href="#entrainement"><span class="fic">entrainement.py</span><span class="nom">Entraînement</span><span class="desc">QCM mélangé de tous les chapitres et toutes les cartes mémoire.</span></a><a class="carte-ch" href="#ressources"><span class="fic">ressources.url</span><span class="nom">Ressources</span><span class="desc">Programme officiel, banque de l’épreuve pratique, annales, exercices en ligne, vidéos.</span></a></div>';
+    h += '<h2>Accès rapide</h2><div class="grille"><a class="carte-ch" href="#epreuve"><span class="fic">epreuve.md</span><span class="nom">L’épreuve</span></a><a class="carte-ch" href="#entrainement"><span class="fic">entrainement.py</span><span class="nom">Entraînement</span></a><a class="carte-ch" href="#ressources"><span class="fic">ressources.url</span><span class="nom">Ressources</span></a></div>';
     h += pied();
     return h;
   }
@@ -12523,7 +12520,7 @@ var TRACES = {"c1-tr-self": {"etapes": [{"l": 1, "p": [{"f": "programme principa
   function sousDe(c) { return video(c) ? [SOUS[0], ["video", "vidéo"]].concat(SOUS.slice(1)) : SOUS; }
   function videoHTML(c) {
     var v = video(c);
-    return '<p class="muet no-print">' + (v.min ? "Environ " + v.min + " min. " : "") + "La vidéo s’arrête avant chaque correction (« À toi »). Le quiz est sous la vidéo.</p>" +
+    return (v.min ? '<p class="muet no-print">Environ ' + v.min + " min.</p>" : "") +
       '<div class="video-c no-print"><iframe src="serie/' + v.code + '.html?embed=1" title="Chapitre ' + c.n + " — " + esc(c.titre) + ' : le cours en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + v.code + '"></iframe></div>';
   }
   function pageChapitre(c, r) {
@@ -12559,12 +12556,12 @@ var TRACES = {"c1-tr-self": {"etapes": [{"l": 1, "p": [{"f": "programme principa
     return h;
   }
   function exosHTML(c) {
-    var h = "<h2>Prédis la sortie</h2><p class=\"muet\">Lis le programme sans l’exécuter, écris sur papier ce qu’il affiche, puis ouvre la réponse. C’est exactement ce qu’on te demande à l’écrit.</p>";
+    var h = "<h2>Prédis la sortie</h2>";
     c.predis.forEach(function (p, k) {
       h += '<div class="exo"><div class="tete"><span class="t">prédis_' + (k + 1) + ".py</span>" + (p.niv ? '<span class="etiq">' + p.niv + "</span>" : "") + '</div><div class="corps">' + (p.q ? "<p>" + p.q + "</p>" : "") + codeHTML(p.code, "nosortie") +
         '<details class="reponse"><summary>Afficher la sortie et l’explication</summary><div class="corps">' + sortieSeule(p.code) + "<p>" + p.rep + "</p></div></details></div></div>";
     });
-    h += "<h2>Type épreuve pratique</h2><p class=\"muet\">Format de la partie pratique : un programme fourni, des questions où l’on programme, teste, corrige un bug et explique son code à l’examinateur. Exercices inventés pour le site, sur ce modèle.</p>";
+    h += "<h2>Type épreuve pratique</h2><p class=\"muet\">Exercices inventés pour le site, au format de la partie pratique.</p>";
     c.ep.forEach(function (e, k) { h += exoHTML(e, "pratique_" + (k + 1) + ".py", '<span class="etiq v">≈ 1 h · sur machine</span>'); });
     h += "<h2>Type épreuve écrite</h2>";
     h += exoHTML(c.ecrit, "ecrit.pdf", '<span class="etiq a">' + esc(c.ecrit.points || "") + "</span>");
@@ -12666,9 +12663,8 @@ var TRACES = {"c1-tr-self": {"etapes": [{"l": 1, "p": [{"f": "programme principa
 
   /* ---------- programme ---------- */
   function pageProgramme(r) {
-    var h = invite("", "less programme.txt") + "<h1>Carte du programme</h1><p class=\"soustitre\">Programme de Terminale (arrêté du 19/07/2019, BO spécial n° 8 du 25/07/2019), en six rubriques. Le BO précise qu’il « ne constitue pas un plan de cours » : chaque professeur choisit sa progression.</p>";
-    if (toutRedige()) h += '<div class="boite def"><div class="lab"># légende</div><p><span class="etiq v">rédigé</span> chaque point du programme renvoie à son chapitre complet sur le site.</p></div>';
-    else h += '<div class="boite def"><div class="lab"># légende</div><p><span class="etiq v">rédigé</span> chapitre complet sur le site · <span class="etiq">bientôt</span> pas encore rédigé : tu trouves déjà ce que le programme demande (contenus, capacités, commentaires officiels reformulés) et ce qu’il faut avoir revu avant.</p></div>';
+    var h = invite("", "less programme.txt") + "<h1>Carte du programme</h1><p class=\"soustitre\">Programme de Terminale (arrêté du 19/07/2019, BO spécial n° 8 du 25/07/2019).</p>";
+    if (!toutRedige()) h += '<div class="boite def"><div class="lab"># légende</div><p><span class="etiq v">rédigé</span> chapitre complet sur le site · <span class="etiq">bientôt</span> pas encore rédigé : tu trouves déjà ce que le programme demande (contenus, capacités, commentaires officiels reformulés) et ce qu’il faut avoir revu avant.</p></div>';
     PROG.forEach(function (rb) {
       h += '<div class="rubrique"><div class="tete"><span class="n">' + rb.n + "</span>" + esc(rb.t) + "</div>";
       if (rb.intro) h += '<div style="padding:8px 14px" class="petit muet">' + rb.intro + "</div>";
@@ -12690,7 +12686,7 @@ var TRACES = {"c1-tr-self": {"etapes": [{"l": 1, "p": [{"f": "programme principa
 
   /* ---------- entraînement ---------- */
   function pageEntrainement(r) {
-    var h = invite("", "python3 entrainement.py") + "<h1>Entraînement</h1><p class=\"soustitre\">QCM de 15 questions tirées au hasard dans les " + CH.length + " chapitres, et toutes les cartes mémoire.</p>";
+    var h = invite("", "python3 entrainement.py") + "<h1>Entraînement</h1>";
     h += '<nav class="onglets"><a href="#entrainement" class="' + (r.sous !== "cartes" ? "on" : "") + '"><span class="x">▸</span>qcm mélangé</a><a href="#entrainement/cartes" class="' + (r.sous === "cartes" ? "on" : "") + '"><span class="x">·</span>toutes les cartes</a></nav>';
     if (r.sous === "cartes") h += '<div data-fc="tout"></div>';
     else {

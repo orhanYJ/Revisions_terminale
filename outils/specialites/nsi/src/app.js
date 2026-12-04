@@ -296,7 +296,7 @@
       '<a class="btn" href="#entrainement">' + ic("cible") + "S’entraîner</a></div></div>" +
       '<div class="terminal" aria-label="Exemple de session Python"><div class="tete"><i></i><i></i><i></i><span>bac : python3</span></div><pre>' + term + "</pre></div></div>";
     h += '<div class="chiffres"><div><b>' + CH.length + '</b><span>chapitres rédigés</span></div><div><b>' + nbQ + '</b><span>questions de QCM</span></div><div><b>' + nbC + '</b><span>cartes mémoire</span></div><div><b>' + Object.keys(CODE).filter(function (k) { return CODE[k].run !== false; }).length + '</b><span>extraits de code exécutés et vérifiés</span></div></div>';
-    h += "<h2>Les chapitres</h2><p class=\"muet\">Rangés par rubrique du programme. Chaque chapitre se lit seul : suis l’ordre de ton professeur.</p>";
+    h += "<h2>Les chapitres</h2>";
     groupes().forEach(function (g) {
       h += '<div class="dossier-acc mono"><span class="n">' + g.n + '</span> ' + g.dossier + '/ <span class="muet">— ' + esc(g.titre) + "</span></div><div class=\"grille\">";
       g.ch.forEach(function (c) {
@@ -304,7 +304,7 @@
       });
       h += "</div>";
     });
-    h += "<h2>Carte du programme</h2><p class=\"muet\">Les six rubriques officielles du programme de Terminale" + (toutRedige() ? "." : ". Ce qui n’est pas encore rédigé est marqué « bientôt », avec ce que le programme demande.") + "</p>";
+    h += "<h2>Carte du programme</h2>" + (toutRedige() ? "" : "<p class=\"muet\">Ce qui n’est pas encore rédigé est marqué « bientôt », avec ce que le programme demande.</p>");
     PROG.forEach(function (r) {
       h += '<div class="rubrique"><div class="tete"><span class="n">' + r.n + "</span>" + esc(r.t) + "</div>";
       r.items.forEach(function (it) {
@@ -313,7 +313,7 @@
       });
       h += "</div>";
     });
-    h += '<h2>Accès rapide</h2><div class="grille"><a class="carte-ch" href="#epreuve"><span class="fic">epreuve.md</span><span class="nom">L’épreuve</span><span class="desc">Écrit de 3 h 30, partie pratique d’1 h : format 2027, méthode, copie commentée, Grand oral.</span></a><a class="carte-ch" href="#entrainement"><span class="fic">entrainement.py</span><span class="nom">Entraînement</span><span class="desc">QCM mélangé de tous les chapitres et toutes les cartes mémoire.</span></a><a class="carte-ch" href="#ressources"><span class="fic">ressources.url</span><span class="nom">Ressources</span><span class="desc">Programme officiel, banque de l’épreuve pratique, annales, exercices en ligne, vidéos.</span></a></div>';
+    h += '<h2>Accès rapide</h2><div class="grille"><a class="carte-ch" href="#epreuve"><span class="fic">epreuve.md</span><span class="nom">L’épreuve</span></a><a class="carte-ch" href="#entrainement"><span class="fic">entrainement.py</span><span class="nom">Entraînement</span></a><a class="carte-ch" href="#ressources"><span class="fic">ressources.url</span><span class="nom">Ressources</span></a></div>';
     h += pied();
     return h;
   }
@@ -326,7 +326,7 @@
   function sousDe(c) { return video(c) ? [SOUS[0], ["video", "vidéo"]].concat(SOUS.slice(1)) : SOUS; }
   function videoHTML(c) {
     var v = video(c);
-    return '<p class="muet no-print">' + (v.min ? "Environ " + v.min + " min. " : "") + "La vidéo s’arrête avant chaque correction (« À toi »). Le quiz est sous la vidéo.</p>" +
+    return (v.min ? '<p class="muet no-print">Environ ' + v.min + " min.</p>" : "") +
       '<div class="video-c no-print"><iframe src="serie/' + v.code + '.html?embed=1" title="Chapitre ' + c.n + " — " + esc(c.titre) + ' : le cours en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + v.code + '"></iframe></div>';
   }
   function pageChapitre(c, r) {
@@ -362,12 +362,12 @@
     return h;
   }
   function exosHTML(c) {
-    var h = "<h2>Prédis la sortie</h2><p class=\"muet\">Lis le programme sans l’exécuter, écris sur papier ce qu’il affiche, puis ouvre la réponse. C’est exactement ce qu’on te demande à l’écrit.</p>";
+    var h = "<h2>Prédis la sortie</h2>";
     c.predis.forEach(function (p, k) {
       h += '<div class="exo"><div class="tete"><span class="t">prédis_' + (k + 1) + ".py</span>" + (p.niv ? '<span class="etiq">' + p.niv + "</span>" : "") + '</div><div class="corps">' + (p.q ? "<p>" + p.q + "</p>" : "") + codeHTML(p.code, "nosortie") +
         '<details class="reponse"><summary>Afficher la sortie et l’explication</summary><div class="corps">' + sortieSeule(p.code) + "<p>" + p.rep + "</p></div></details></div></div>";
     });
-    h += "<h2>Type épreuve pratique</h2><p class=\"muet\">Format de la partie pratique : un programme fourni, des questions où l’on programme, teste, corrige un bug et explique son code à l’examinateur. Exercices inventés pour le site, sur ce modèle.</p>";
+    h += "<h2>Type épreuve pratique</h2><p class=\"muet\">Exercices inventés pour le site, au format de la partie pratique.</p>";
     c.ep.forEach(function (e, k) { h += exoHTML(e, "pratique_" + (k + 1) + ".py", '<span class="etiq v">≈ 1 h · sur machine</span>'); });
     h += "<h2>Type épreuve écrite</h2>";
     h += exoHTML(c.ecrit, "ecrit.pdf", '<span class="etiq a">' + esc(c.ecrit.points || "") + "</span>");
@@ -469,9 +469,8 @@
 
   /* ---------- programme ---------- */
   function pageProgramme(r) {
-    var h = invite("", "less programme.txt") + "<h1>Carte du programme</h1><p class=\"soustitre\">Programme de Terminale (arrêté du 19/07/2019, BO spécial n° 8 du 25/07/2019), en six rubriques. Le BO précise qu’il « ne constitue pas un plan de cours » : chaque professeur choisit sa progression.</p>";
-    if (toutRedige()) h += '<div class="boite def"><div class="lab"># légende</div><p><span class="etiq v">rédigé</span> chaque point du programme renvoie à son chapitre complet sur le site.</p></div>';
-    else h += '<div class="boite def"><div class="lab"># légende</div><p><span class="etiq v">rédigé</span> chapitre complet sur le site · <span class="etiq">bientôt</span> pas encore rédigé : tu trouves déjà ce que le programme demande (contenus, capacités, commentaires officiels reformulés) et ce qu’il faut avoir revu avant.</p></div>';
+    var h = invite("", "less programme.txt") + "<h1>Carte du programme</h1><p class=\"soustitre\">Programme de Terminale (arrêté du 19/07/2019, BO spécial n° 8 du 25/07/2019).</p>";
+    if (!toutRedige()) h += '<div class="boite def"><div class="lab"># légende</div><p><span class="etiq v">rédigé</span> chapitre complet sur le site · <span class="etiq">bientôt</span> pas encore rédigé : tu trouves déjà ce que le programme demande (contenus, capacités, commentaires officiels reformulés) et ce qu’il faut avoir revu avant.</p></div>';
     PROG.forEach(function (rb) {
       h += '<div class="rubrique"><div class="tete"><span class="n">' + rb.n + "</span>" + esc(rb.t) + "</div>";
       if (rb.intro) h += '<div style="padding:8px 14px" class="petit muet">' + rb.intro + "</div>";
@@ -493,7 +492,7 @@
 
   /* ---------- entraînement ---------- */
   function pageEntrainement(r) {
-    var h = invite("", "python3 entrainement.py") + "<h1>Entraînement</h1><p class=\"soustitre\">QCM de 15 questions tirées au hasard dans les " + CH.length + " chapitres, et toutes les cartes mémoire.</p>";
+    var h = invite("", "python3 entrainement.py") + "<h1>Entraînement</h1>";
     h += '<nav class="onglets"><a href="#entrainement" class="' + (r.sous !== "cartes" ? "on" : "") + '"><span class="x">▸</span>qcm mélangé</a><a href="#entrainement/cartes" class="' + (r.sous === "cartes" ? "on" : "") + '"><span class="x">·</span>toutes les cartes</a></nav>';
     if (r.sous === "cartes") h += '<div data-fc="tout"></div>';
     else {

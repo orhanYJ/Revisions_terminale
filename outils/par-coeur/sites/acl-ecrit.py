@@ -228,13 +228,9 @@ def extraire(html):
          "paquets": paquets(outils(soup))},
     ]
     liens = [
-        {"ancre": "#outils-glossaire > h2[data-lang=en]", "unite": "outils", "texte": "Learn these terms by heart",
-         "sous": "Apprendre par cœur : terme → définition, et à l'envers"},
-        {"ancre": "#outils-verbes > h2[data-lang=en]", "unite": "outils", "texte": "Learn these verbs by heart",
-         "sous": "Apprendre par cœur : verbe → sens"},
-        {"ancre": "#methode-commentary > h2[data-lang=en]", "unite": "methode", "texte": "Learn the method by heart",
-         "sous": "Apprendre par cœur : étapes, PEA, PEEL, pièges, amorces"},
-        {"ancre": "#methode-essay > h2[data-lang=en]", "unite": "methode", "texte": "Learn the method by heart",
-         "sous": "Apprendre par cœur : étapes, PEA, PEEL, pièges, amorces"},
+        {"ancre": "#outils-glossaire > h2[data-lang=en]", "unite": "outils", "texte": "Learn these terms by heart"},
+        {"ancre": "#outils-verbes > h2[data-lang=en]", "unite": "outils", "texte": "Learn these verbs by heart"},
+        {"ancre": "#methode-commentary > h2[data-lang=en]", "unite": "methode", "texte": "Learn the method by heart"},
+        {"ancre": "#methode-essay > h2[data-lang=en]", "unite": "methode", "texte": "Learn the method by heart"},
     ]
     return {"nom": NOM, "liens": liens, "unites": unites}
