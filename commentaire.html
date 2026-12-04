@@ -103,7 +103,7 @@ a{color:var(--acc);font-weight:600}
 
   <button type="submit" id="envoyer">Envoyer</button>
   <p class="etat" id="etat" role="status"></p>
-  <p class="note">Le message est lu seulement par l'auteur des sites. Voir <a href="confidentialite.html#commentaires">Confidentialité</a>.</p>
+  <p class="note">Le message est chiffré sur ton appareil : seul l'auteur des sites peut le lire. Voir <a href="confidentialite.html#commentaires">Confidentialité</a>.</p>
 </form>
 
 <div class="merci" id="merci" hidden>
@@ -158,7 +158,32 @@ a{color:var(--acc);font-weight:600}
     for (var i = 0; i < a.length; i++) s += c[a[i] % c.length];
     return s;
   }
-  function chaine(v, max) { return { stringValue: String(v || "").trim().slice(0, max) }; }
+  function b64(buf) { var u = new Uint8Array(buf), s = ""; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
+  function deb64(s) { var t = atob(s), u = new Uint8Array(t.length); for (var i = 0; i < t.length; i++) u[i] = t.charCodeAt(i); return u; }
+  function court(v, max) { return String(v || "").trim().slice(0, max); }
+
+  // Le message est chiffré sur l'appareil avant l'envoi : une clé AES neuve chiffre le contenu,
+  // la clé publique de l'espace réservé chiffre cette clé. Seul l'espace réservé peut le lire.
+  var clePub = null;
+  function cle() {
+    if (clePub) return clePub;
+    clePub = fetch("medecine/acces.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("cle"); return r.json(); })
+      .then(function (a) { return crypto.subtle.importKey("spki", deb64(a.publique), { name: "RSA-OAEP", hash: "SHA-256" }, false, ["encrypt"]); });
+    clePub.catch(function () { clePub = null; });
+    return clePub;
+  }
+  function chiffrer(obj) {
+    var S = crypto.subtle, iv = crypto.getRandomValues(new Uint8Array(12)), aes;
+    return S.generateKey({ name: "AES-GCM", length: 256 }, true, ["encrypt"]).then(function (k) {
+      aes = k;
+      return S.encrypt({ name: "AES-GCM", iv: iv }, k, new TextEncoder().encode(JSON.stringify(obj)));
+    }).then(function (c) {
+      return Promise.all([cle(), S.exportKey("raw", aes)]).then(function (r) {
+        return S.encrypt({ name: "RSA-OAEP" }, r[0], r[1]).then(function (k) { return { k: b64(k), iv: b64(iv), c: b64(c) }; });
+      });
+    });
+  }
 
   var envoyes = 0;
   f.addEventListener("submit", function (ev) {
@@ -168,22 +193,26 @@ a{color:var(--acc);font-weight:600}
     if (!texte) { etat.className = "etat ko"; etat.textContent = "Écris d'abord ton message."; msg.focus(); return; }
     if (document.getElementById("site_web").value) { fini(); return; }
     if (envoyes >= 5) { etat.className = "etat ko"; etat.textContent = "Tu as déjà envoyé plusieurs messages. Réessaie plus tard."; return; }
+    if (!(window.crypto && crypto.subtle)) { etat.className = "etat ko"; etat.textContent = "Ce navigateur ne permet pas l'envoi."; return; }
     var type = (f.querySelector('input[name="type"]:checked') || {}).value || "autre";
-    var nom = "projects/" + PROJET + "/databases/(default)/documents/commentaires/" + id20();
-    var corps = { writes: [{
-      update: { name: nom, fields: {
-        type: chaine(type, 20),
-        site: chaine(sel.value, 40),
-        endroit: chaine(document.getElementById("endroit").value, 200),
-        message: chaine(texte, 2000),
-        contact: chaine(document.getElementById("contact").value, 120),
-        depuis: chaine(depuis, 200)
-      } },
-      currentDocument: { exists: false },
-      updateTransforms: [{ fieldPath: "date", setToServerValue: "REQUEST_TIME" }]
-    }] };
+    var contenu = {
+      type: court(type, 20),
+      site: court(sel.value, 40),
+      endroit: court(document.getElementById("endroit").value, 200),
+      message: court(texte, 2000),
+      contact: court(document.getElementById("contact").value, 120),
+      depuis: court(depuis, 200)
+    };
     btn.disabled = true; etat.textContent = "Envoi…";
-    fetch(URL_COMMIT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps), cache: "no-store" })
+    chiffrer(contenu).then(function (x) {
+      var nom = "projects/" + PROJET + "/databases/(default)/documents/commentaires/" + id20();
+      var corps = { writes: [{
+        update: { name: nom, fields: { k: { stringValue: x.k }, iv: { stringValue: x.iv }, c: { stringValue: x.c } } },
+        currentDocument: { exists: false },
+        updateTransforms: [{ fieldPath: "date", setToServerValue: "REQUEST_TIME" }]
+      }] };
+      return fetch(URL_COMMIT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps), cache: "no-store" });
+    })
       .then(function (r) { if (!r.ok) throw new Error(String(r.status)); envoyes++; fini(); })
       .catch(function () {
         btn.disabled = false;
