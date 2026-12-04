@@ -28,7 +28,7 @@
   /* ---------- CONFIG (propre à chaque site, écrit par outils/par-coeur/build.py) ---------- */
   var SITE = "acl-oral-butler";
   var NOM = "Parable of the Sower";
-  var DONNEES = "par-coeur-data.js?v=052b91c4";
+  var DONNEES = "par-coeur-data.js?v=e0e1cc28";
   var COULEURS = {"fond": "var(--char-2, #1b1815)", "fond2": "var(--char, #12100e)", "encre": "var(--ash, #ded3c9)", "encre2": "var(--ash-dim, #9a8f84)", "trait": "var(--line, #332c25)", "acc": "var(--ember, #d5642a)", "acc-fonce": "var(--ember-soft, #e89a5c)", "sur-acc": "var(--char, #12100e)", "vert": "#9ccc83", "rouge": "#f07f86"};
   var POLICES = {"texte": "'Spectral', Georgia, serif", "titre": "'Cormorant Garamond', Georgia, serif"};
   var BOUTON = {"apres": ".mtoggle", "classe": "pq-acl", "libelle": "Par cœur", "flottant": "right:16px;top:16px"};

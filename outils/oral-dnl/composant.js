@@ -65,7 +65,7 @@ const OralItem = ({ it, FR, ouvert, basculer }) => {
           React.createElement("span", { className: "or-sec-d" }, "≈ " + oralMin(s.d), React.createElement("small", null, oralMmss(bornes[k][0]) + " → " + oralMmss(bornes[k][1])))),
         React.createElement("ul", null, s.pts.map((p, i) => React.createElement("li", { key: i, className: /^(Judgement|Jugement|In short|En bref)\s*:/.test(p) ? "jug" : /^(Assessment|Bilan)\s*:/.test(p) ? "bilan" : null }, glT(p))))))),
       L.discours && React.createElement("button", { className: "or-jury-btn or-disc-btn", onClick: () => setDisc(d => !d), "aria-expanded": disc },
-        (disc ? "▲ " : "▼ ") + (FR ? "📝 Le discours rédigé (≈ " : "📝 The written speech (≈ ") + oralMin(Math.round(oralMots(it.en.discours || L.discours) / 140 * 60 / 10) * 10) + (FR ? " à voix haute)" : " out loud)")),
+        (disc ? "▲ " : "▼ ") + (FR ? "Le discours rédigé (≈ " : "The written speech (≈ ") + oralMin(Math.round(oralMots(it.en.discours || L.discours) / 140 * 60 / 10) * 10) + (FR ? " à voix haute)" : " out loud)")),
       disc && L.discours && React.createElement("div", { className: "or-disc" },
         L.discours.map((b, k) => React.createElement("div", { key: k, className: "or-disc-b" },
           React.createElement("div", { className: "or-disc-t" }, b.t),
@@ -101,7 +101,7 @@ function OralTab({ code, themeId, lang }) {
       React.createElement("p", null, FR
         ? "À l'oral (coefficient 10) : 20 minutes de préparation, puis 5 minutes d'exposé sur une key issue tirée au sort, 5 minutes de questions, et 5 minutes sur un key term ; le tirage croise l'histoire et la géographie. Chaque réponse : 4 min 30 visées, 5 minutes au maximum."
         : "At the oral (coefficient 10): 20 minutes of preparation, then a 5-minute presentation on a key issue drawn at random, 5 minutes of questions, and 5 minutes on a key term; the draw crosses history and geography. Each answer: 4 min 30 aimed at, 5 minutes at most."),
-      React.createElement("button", { className: "or-tirer", onClick: tirer }, FR ? "🎲 Tirer un sujet au sort" : "🎲 Draw a topic at random"),
+      React.createElement("button", { className: "or-tirer", onClick: tirer }, FR ? "Tirer un sujet au sort" : "Draw a topic at random"),
       tirage && React.createElement("div", { className: "or-tirage" },
         tirage.map((it, i) => React.createElement("div", { key: i },
           React.createElement("span", { className: "or-kind " + it.kind }, it.kind === "issue" ? "Key Issue" : "Key Term"),

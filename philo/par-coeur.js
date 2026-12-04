@@ -28,7 +28,7 @@
   /* ---------- CONFIG (propre à chaque site, écrit par outils/par-coeur/build.py) ---------- */
   var SITE = "philo";
   var NOM = "Philosophie";
-  var DONNEES = "par-coeur-data.js?v=ef456e18";
+  var DONNEES = "par-coeur-data.js?v=144b149b";
   var COULEURS = {"fond": "var(--paper, #FAF7EE)", "fond2": "var(--ivory, #F3EFE4)", "encre": "var(--ink, #1C2438)", "encre2": "var(--ink-soft, #37405A)", "trait": "var(--rule, #C9C0AA)", "acc": "var(--saffron, #C8811F)", "acc-fonce": "var(--saffron-deep, #A8681A)", "sur-acc": "var(--ink, #1C2438)", "vert": "var(--teal, #2F6B63)", "rouge": "var(--crimson, #8F3A2F)"};
   var POLICES = {"texte": "'Archivo', system-ui, sans-serif", "titre": "'Spectral', Georgia, serif"};
   var BOUTON = {"avant": "#root > .wrap", "classe": "pq-philo", "libelle": "Par cœur"};

@@ -28,7 +28,7 @@
   /* ---------- CONFIG (propre à chaque site, écrit par outils/par-coeur/build.py) ---------- */
   var SITE = "svt";
   var NOM = "SVT";
-  var DONNEES = "par-coeur-data.js?v=caf3aff1";
+  var DONNEES = "par-coeur-data.js?v=e9f5054b";
   var COULEURS = {"fond": "var(--panel, #FFFDF8)", "fond2": "var(--paper, #F7F4EC)", "encre": "var(--ink, #17281E)", "encre2": "var(--ink-2, #5E7263)", "trait": "var(--ink-3, #8A9B8C)", "acc": "var(--leaf, #2F7D52)", "acc-fonce": "var(--leaf-2, #1F5C3B)", "sur-acc": "var(--panel, #FFFDF8)", "vert": "var(--leaf-2, #1F5C3B)", "rouge": "var(--pq-rouge, #A8452B)"};
   var POLICES = {"texte": "var(--sans, system-ui, sans-serif)", "titre": "var(--serif, Georgia, serif)"};
   var BOUTON = {"apres": "header.top .searchwrap", "classe": "iconbtn pq-svt", "libelle": "Par cœur", "flottant": "right:16px;bottom:96px"};

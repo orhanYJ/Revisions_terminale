@@ -189,11 +189,11 @@ main{max-width:940px;margin:0 auto;padding:34px 22px 90px}
 /* notes & tips */
 .note{background:var(--note-bg);border:1px solid var(--note-bd);border-radius:10px;
   padding:11px 17px;margin:14px 0;font-size:.93rem;color:var(--text-soft)}
-.note::before{content:"⚠ Nuance : ";font-weight:700;color:var(--accent-vif)}
+.note::before{content:"Nuance : ";font-weight:700;color:var(--accent-vif)}
 .tip{border:1px dashed var(--line);border-radius:10px;padding:10px 16px;margin:14px 0;font-size:.9rem;color:var(--text-soft)}
 .tip::before{font-weight:700;color:var(--accent-vif)}
-.tip.oral::before{content:"🎙 À l'oral : "}
-.tip.ecrit::before{content:"✒ À l'écrit : "}
+.tip.oral::before{content:"À l'oral : "}
+.tip.ecrit::before{content:"À l'écrit : "}
 
 /* tableaux */
 table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.92rem}
@@ -320,7 +320,7 @@ if ("serviceWorker" in navigator) {
       <button data-tab="t6">Exercices</button>
     </nav>
     <div class="bar-tools">
-      <div class="searchbox">🔍<input type="search" id="searchInput" placeholder="wish, inversion, since…" aria-label="Recherche transversale"><button id="searchClear" type="button" title="Effacer">✕</button></div>
+      <div class="searchbox"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;color:var(--muted)"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" id="searchInput" placeholder="wish, inversion, since…" aria-label="Recherche transversale"><button id="searchClear" type="button" title="Effacer">✕</button></div>
       <button id="themeToggle" type="button" title="Basculer nuit / jour" aria-label="Basculer entre le thème nuit et le thème clair">☀</button>
     </div>
   </div>
@@ -366,7 +366,7 @@ if ("serviceWorker" in navigator) {
       </ul>
     </div>
   </div>
-  <div class="tip oral">le jury n'attend pas zéro faute : il attend des structures B2/C1 <i>tentées et globalement réussies</i>. Preuve au barème BFI : une copie exemplaire a décroché le palier maximal (KP 20) malgré quelques fautes occasionnelles ; la langue ne bloque que si elle gêne la communication. À l'inverse, un anglais parfait qui raconte au lieu d'analyser plafonne à 14/20.</div>
+  <div class="tip oral">le jury n'attend pas zéro faute : il attend des structures B2/C1 <i>tentées et globalement réussies</i>. D'après le barème BFI, une copie exemplaire a décroché le palier maximal (KP 20) malgré quelques fautes occasionnelles ; la langue ne bloque que si elle gêne la communication. À l'inverse, un anglais parfait qui raconte au lieu d'analyser plafonne à 14/20.</div>
 </section>
 
 </div>
@@ -395,7 +395,7 @@ présent continu   →  en ce moment, temporaire, en évolution (now, these days
   <h2>Present perfect vs prétérit <span class="badge b1">B1+</span></h2>
   <p>L'erreur n°1 des francophones, parce que le passé composé français traduit <i>les deux</i>. Le critère n'est pas la forme française mais le <b>lien avec le présent</b>.</p>
   <span class="formula">Prétérit  →  moment PASSÉ, coupé du présent (yesterday, in 2020, when I was 10)
-Present perfect  →  bilan AU PRÉSENT, moment non précisé (ever, never, yet, already, just, so far)</span>
+Present perfect  →  bilan au présent, moment non précisé (ever, never, yet, already, just, so far)</span>
   <ul class="pairs">
     <li class="w">I <span class="err">have seen</span> this film last week. <span class="why">« last week » = moment daté → prétérit</span></li>
     <li class="r">I <span class="fix">saw</span> this film last week.</li>
@@ -405,12 +405,12 @@ Present perfect  →  bilan AU PRÉSENT, moment non précisé (ever, never, yet,
     <li class="r">It's the first time I<span class="fix">'ve seen</span> this.</li>
   </ul>
   <div class="note">« <b>been</b> to » vs « <b>gone</b> to » : <i>She has been to London</i> (elle y est allée et en est revenue, expérience) / <i>She has gone to London</i> (elle y est encore).</div>
-  <div class="tip oral">dès qu'une question commence par <b>Have you ever…?</b>, la réponse détaillée bascule au prétérit : <i>Yes, I have. I went there in 2023.</i> Ce basculement est un vrai marqueur B2.</div>
+  <div class="tip oral">dès qu'une question commence par <b>Have you ever…?</b>, la réponse détaillée bascule au prétérit : <i>Yes, I have. I went there in 2023.</i> Ce basculement est un marqueur du niveau B2.</div>
 </section>
 
 <section class="card" id="pp-continu" data-tags="present perfect continuous continu been doing for since durée résultat">
   <h2>Present perfect simple ou continu ? <span class="badge b2">B2</span></h2>
-  <span class="formula">have + V-en        →  RÉSULTAT, bilan chiffré (how many? done ✔)
+  <span class="formula">have + V-en        →  RÉSULTAT, bilan chiffré (how many? done)
 have been + V-ing  →  ACTIVITÉ, durée, traces visibles (how long? encore chaud)</span>
   <ul class="ex">
     <li>I<b>'ve written</b> three pages. <span class="tr">→ résultat : 3 pages posées</span></li>
@@ -432,7 +432,7 @@ have been + V-ing  →  ACTIVITÉ, durée, traces visibles (how long? encore cha
 By the time + prétérit, … had (already) + V-en</span>
   <ul class="ex">
     <li>When I arrived, the film <b>had</b> already <b>started</b>. <span class="tr">→ raté le début</span></li>
-    <li>When I arrived, the film <b>started</b>. <span class="tr">→ il a commencé à mon arrivée : sens différent !</span></li>
+    <li>When I arrived, the film <b>started</b>. <span class="tr">→ il a commencé à mon arrivée : sens différent</span></li>
     <li>She told me she <b>had never seen</b> the sea.</li>
   </ul>
   <ul class="pairs">
@@ -457,7 +457,7 @@ past perfect         →  le flash-back</span>
     <li class="w">While I <span class="err">walked</span> home, my phone rang. <span class="why">while + action-cadre → continu</span></li>
     <li class="r">While I <span class="fix">was walking</span> home, my phone rang.</li>
   </ul>
-  <div class="tip ecrit">ouvrir un paragraphe narratif par deux lignes de past continuous (le décor) avant le premier prétérit simple : effet cinéma immédiat, très valorisé.</div>
+  <div class="tip ecrit">ouvrir un paragraphe narratif par deux lignes de past continuous (le décor) avant le premier prétérit simple : le décor est posé avant l'action.</div>
 </section>
 
 <section class="card" id="futurs" data-tags="futur will going to present continuous arrangement décision prédiction">
@@ -474,10 +474,10 @@ present simple  →  horaire officiel (train, programme)</span>
     <li>Look at those clouds: it<b>'s going to</b> rain. <span class="tr">indice visible</span></li>
   </ul>
   <ul class="pairs">
-    <li class="w">Tonight I <span class="err">will see</span> my grandmother, it's planned since Monday. <span class="why">arrangement fixé → continu (+ faute sur since !)</span></li>
+    <li class="w">Tonight I <span class="err">will see</span> my grandmother, it's planned since Monday. <span class="why">arrangement fixé → continu (+ faute sur since)</span></li>
     <li class="r">Tonight I<span class="fix">'m seeing</span> my grandmother: it<span class="fix">'s been</span> planned since Monday.</li>
   </ul>
-  <div class="note">après <b>when / as soon as / until / before / if</b> en subordonnée de temps : présent, jamais will. <i>I'll call you when I <b>arrive</b></i> (<span class="err">when I will arrive</span> est LA faute de francophone).</div>
+  <div class="note">après <b>when / as soon as / until / before / if</b> en subordonnée de temps : présent, jamais will. <i>I'll call you when I <b>arrive</b></i> (<span class="err">when I will arrive</span> est la faute typique du francophone).</div>
 </section>
 
 <section class="card" id="futur-c1" data-tags="future perfect future continuous will have done will be doing horizon">
@@ -486,7 +486,7 @@ present simple  →  horaire officiel (train, programme)</span>
 will have + V-en   →  bilan atteint à une échéance (by 2030, by then, by the time)</span>
   <ul class="ex">
     <li>This time next week, I<b>'ll be lying</b> on a beach.</li>
-    <li>By the end of Terminale, I<b>'ll have taken</b> five coefficient-20 exams.</li>
+    <li>By the end of Terminale, I<b>'ll have taken</b> all my final exams.</li>
     <li>By 2050, sea levels <b>will have risen</b> significantly.</li>
   </ul>
   <div class="tip ecrit">dans un essay prospectif, une phrase en <i>by + date, X will have + V-en</i> est un signal C1 quasi automatique. À placer dans les conclusions.</div>
@@ -566,7 +566,7 @@ get used to + V-ing →  s'habituer à (processus)</span>
 </section>
 <section class="card" id="mixtes" data-tags="conditionnel mixte mixed conditional regret conséquence présente">
   <h2>Les conditionnels mixtes <span class="badge c1">C1</span></h2>
-  <p>La vraie vie mélange les temps : une cause passée a des conséquences présentes, ou l'inverse. Structure très rentable en essay argumentatif.</p>
+  <p>La vraie vie mélange les temps : une cause passée a des conséquences présentes, ou l'inverse. Structure utile en essay argumentatif.</p>
   <span class="formula">passé → présent : If + past perfect, would + V
    If I had listened in class, I wouldn't be so lost now.
 présent → passé : If + prétérit, would have + V-en
@@ -575,7 +575,7 @@ présent → passé : If + prétérit, would have + V-en
     <li>If the law <b>had been passed</b> earlier, teenagers <b>would sleep</b> better today.</li>
     <li>If he <b>weren't</b> so stubborn, he <b>would have apologised</b> by now.</li>
   </ul>
-  <div class="tip ecrit">dans un paragraphe sur les conséquences d'un fait historique ou d'une politique publique, un conditionnel mixte bien construit vaut son pesant de points.</div>
+  <div class="tip ecrit">dans un paragraphe sur les conséquences d'un fait historique ou d'une politique publique, un conditionnel mixte bien construit montre la maîtrise des temps.</div>
 </section>
 <section class="card" id="cond-inverses" data-tags="inversion conditionnelle had i known were i should you formel sans if">
   <h2>Conditionnels inversés : Had I known… <span class="badge c1">C1</span></h2>
@@ -586,7 +586,7 @@ If you should need…  →  Should you need…  (éventualité polie)</span>
   <ul class="ex">
     <li><b>Had</b> the government <b>acted</b> sooner, the crisis might have been avoided.</li>
     <li><b>Were</b> such a ban <b>to be introduced</b>, enforcement would prove difficult.</li>
-    <li><b>Should</b> you <b>have</b> any questions, do not hesitate to contact me. <span class="tr">→ formule d'email parfaite</span></li>
+    <li><b>Should</b> you <b>have</b> any questions, do not hesitate to contact me. <span class="tr">→ formule d'email courante</span></li>
   </ul>
   <ul class="pairs">
     <li class="w"><span class="err">Had I would have known</span>, I would have come. <span class="why">l'inversion remplace if, elle ne s'y ajoute pas</span></li>
@@ -615,14 +615,14 @@ It's (high) time + prétérit →  il est temps que    (It's time we left.)</spa
   <h2>Les conditions sans if <span class="badge c1">C1</span></h2>
   <span class="formula">provided (that) / providing / on condition that  →  à condition que (plus strict que if)
 as long as / so long as                          →  tant que, du moment que
-in case + présent                                →  au cas où (précaution, PAS hypothèse)
+in case + présent                                →  au cas où (précaution, pas hypothèse)
 suppose / supposing…?                            →  et si… ? (invite à imaginer)
 but for + NOM / if it weren't (hadn't been) for  →  sans, n'était… (irréel)
 otherwise                                        →  sinon (après une condition implicite)</span>
   <ul class="ex">
     <li>You can borrow it <b>provided you return it</b> by Friday.</li>
-    <li>Take an umbrella <b>in case it rains</b>. <span class="tr">≠ if it rains : on le prend AVANT de savoir</span></li>
-    <li><b>But for</b> her intervention, the project <b>would have failed</b>. <span class="tr">= sans elle ; ultra-condensé, très écrit</span></li>
+    <li>Take an umbrella <b>in case it rains</b>. <span class="tr">≠ if it rains : on le prend avant de savoir</span></li>
+    <li><b>But for</b> her intervention, the project <b>would have failed</b>. <span class="tr">= sans elle ; condensé, très écrit</span></li>
     <li><b>Suppose</b> the ban had worked, <b>what then?</b></li>
   </ul>
   <ul class="pairs">
@@ -674,7 +674,7 @@ They believe she left.       →  She is believed to have left.
     <li class="w">It <span class="err">is said that he to be</span> rich. <span class="why">deux structures mélangées</span></li>
     <li class="r"><span class="fix">It is said that he is</span> rich. / <span class="fix">He is said to be</span> rich.</li>
   </ul>
-  <div class="tip ecrit"><i>is said to / is thought to</i> est l'outil parfait pour rapporter une idée sans la prendre à son compte, exactement ce qu'on attend dans un essay équilibré.</div>
+  <div class="tip ecrit"><i>is said to / is thought to</i> sert à rapporter une idée sans la prendre à son compte, exactement ce qu'on attend dans un essay équilibré.</div>
 </section>
 <section class="card" id="causatif" data-tags="causatif have something done get someone to make let faire faire">
   <h2>Le causatif : faire faire <span class="badge b2">B2</span></h2>
@@ -682,15 +682,15 @@ They believe she left.       →  She is believed to have left.
 get + objet + V-en    →  idem, plus oral / avec effort    I got my phone fixed.
 have + personne + V   →  charger qqn de                    I had him check the file.
 get + personne + to V →  convaincre qqn de                 I got him to help me.
-make + personne + V   →  obliger (sans to !)               She made me redo it.
-let + personne + V    →  autoriser (sans to !)             Let him go.</span>
+make + personne + V   →  obliger (sans to)                 She made me redo it.
+let + personne + V    →  autoriser (sans to)               Let him go.</span>
   <ul class="pairs">
     <li class="w">I <span class="err">cut my hair</span> yesterday. <span class="why">= tu as pris les ciseaux toi-même…</span></li>
     <li class="r">I <span class="fix">had my hair cut</span> yesterday.</li>
     <li class="w">She made me <span class="err">to apologise</span>. <span class="why">make + base verbale</span></li>
     <li class="r">She made me <span class="fix">apologise</span>.</li>
   </ul>
-  <div class="note">au passif, make récupère son to : <i>I was made <b>to</b> apologise.</i> — subtilité C1 très appréciée.</div>
+  <div class="note">au passif, make récupère son to : <i>I was made <b>to</b> apologise.</i> : subtilité de niveau C1.</div>
 </section>
 <section class="card" id="discours" data-tags="discours rapporté reported speech backshift reporting verbs deny admit accuse suggest">
   <h2>Discours rapporté &amp; verbes introducteurs <span class="badge b2">B2</span></h2>
@@ -721,7 +721,7 @@ can → could · may → might · here → there · tomorrow → the next day</s
   <h3>1. Déterminative vs appositive</h3>
   <ul class="ex">
     <li>The students <b>who cheated</b> were punished. <span class="tr">seulement ceux-là, pas de virgules, that possible</span></li>
-    <li>My brother, <b>who lives in Rome</b>, is a chef. <span class="tr">info bonus: virgules obligatoires, jamais that</span></li>
+    <li>My brother, <b>who lives in Rome</b>, is a chef. <span class="tr">information en plus : virgules obligatoires, jamais that</span></li>
   </ul>
   <ul class="pairs">
     <li class="w">My mother, <span class="err">that</span> is a doctor, works nights. <span class="why">that interdit entre virgules</span></li>
@@ -737,7 +737,7 @@ can → could · may → might · here → there · tomorrow → the next day</s
     <li>She has three brothers, <b>all of whom</b> are engineers. <span class="tr">quantifieur + of whom/which</span></li>
     <li>The data, <b>much of which</b> is unreliable, must be checked.</li>
   </ul>
-  <div class="note">omission du pronom : possible uniquement quand il est <b>objet</b>; <i>the film (that) I saw</i> ✓, mais <i>the man <span class="err">Ø</span> lives here</i> ✗ (sujet → who obligatoire).</div>
+  <div class="note">omission du pronom : possible uniquement quand il est <b>objet</b>; <i>the film (that) I saw</i> ✓, mais <i>the man <span class="err">Ø</span> lives here</i> ✗ (sujet → pronom obligatoire : who ou that).</div>
 </section>
 <section class="card" id="participiales" data-tags="participiales participle clauses having done seen from being réduites">
   <h2>Propositions participiales <span class="badge c1">C1</span></h2>
@@ -749,10 +749,10 @@ Not + V-ing      →  négation                Not knowing what to say, I stayed
   <ul class="ex">
     <li><b>Written</b> in 1949, the novel still feels topical. <span class="tr">= As it was written…</span></li>
     <li><b>Having grown up</b> bilingual, she switches effortlessly.</li>
-    <li>The law came into force in June, <b>triggering</b> immediate protests. <span class="tr">conséquence en fin de phrase : très élégant</span></li>
+    <li>The law came into force in June, <b>triggering</b> immediate protests. <span class="tr">conséquence en fin de phrase</span></li>
   </ul>
   <ul class="pairs">
-    <li class="w"><span class="err">Walking</span> to school, the rain started. <span class="why">participe pendu : ce n'est pas la pluie qui marche !</span></li>
+    <li class="w"><span class="err">Walking</span> to school, the rain started. <span class="why">participe pendu : ce n'est pas la pluie qui marche</span></li>
     <li class="r"><span class="fix">Walking to school, I got caught</span> in the rain. / <span class="fix">As I was walking</span> to school, the rain started.</li>
   </ul>
   <div class="note">règle d'or anti-« dangling participle » : le sujet sous-entendu du participe doit être le sujet de la principale.</div>
@@ -760,9 +760,9 @@ Not + V-ing      →  négation                Not knowing what to say, I stayed
 <section class="card" id="questions-indirectes" data-tags="questions indirectes indirect questions word order do you know where whether embedded ordre des mots">
   <h2>Questions indirectes : l'ordre des mots piégé <span class="badge b2">B2</span></h2>
   <p>Dès qu'une question est enchâssée (après <i>I wonder, do you know, tell me, the question is</i>…), elle <b>perd</b> son inversion et son auxiliaire do :</p>
-  <span class="formula">Where does he live?   →   I wonder where he lives.        (do dispara\u00eet)
-Is it true?           →   She asked whether/if it was true.  (inversion dispara\u00eet)
-What is the answer?   →   Nobody knows what the answer is.   (verbe repouss\u00e9 \u00e0 la fin)</span>
+  <span class="formula">Where does he live?   →   I wonder where he lives.        (do disparaît)
+Is it true?           →   She asked whether/if it was true.  (inversion disparaît)
+What is the answer?   →   Nobody knows what the answer is.   (verbe repoussé à la fin)</span>
   <ul class="pairs">
     <li class="w">I don't know <span class="err">what is the answer</span>. <span class="why">l'inversion ne survit pas à l'enchâssement</span></li>
     <li class="r">I don't know <span class="fix">what the answer is</span>.</li>
@@ -771,7 +771,7 @@ What is the answer?   →   Nobody knows what the answer is.   (verbe repouss\u0
     <li class="w">The question is <span class="err">how can we solve</span> it. <span class="why">même règle après the question is</span></li>
     <li class="r">The question is <span class="fix">how we can solve</span> it.</li>
   </ul>
-  <div class="tip ecrit">tournures d'essay dérivées, très rentables : <i>What remains unclear is <b>how the law will be enforced</b>. · The real issue is <b>whether education can compete</b>.</i> — la question indirecte devient sujet ou attribut.</div>
+  <div class="tip ecrit">tournures d'essay dérivées : <i>What remains unclear is <b>how the law will be enforced</b>. · The real issue is <b>whether education can compete</b>.</i> La question indirecte devient sujet ou attribut.</div>
 </section>
 
 <section class="card" id="it-anticipation" data-tags="it anticipation extraposition the fact that it is worth noting there is no denying dummy subject sujet postiche">
@@ -784,7 +784,7 @@ The fact that + PROPOSITION    →  quand une proposition doit rester sujet</spa
   <ul class="ex">
     <li><b>It is worth noting that</b> the two studies used different methods.</li>
     <li><b>There is no denying that</b> attitudes have shifted.</li>
-    <li><b>The fact that</b> sales rose despite the ban <b>undermines</b> the official narrative. <span class="tr">proposition-sujet + verbe fort : phrase d'essay parfaite</span></li>
+    <li><b>The fact that</b> sales rose despite the ban <b>undermines</b> the official narrative. <span class="tr">proposition-sujet + verbe fort : phrase d'essay type</span></li>
     <li><b>It remains to be seen whether</b> the measure will survive. </li>
   </ul>
   <ul class="pairs">
@@ -799,7 +799,7 @@ The fact that + PROPOSITION    →  quand une proposition doit rester sujet</spa
 <div class="group-head"><span>L'emphase</span></div>
 <section class="card" id="inversion" data-tags="inversion emphatique never not only little did no sooner hardly rarely seldom under no circumstances only">
   <h2>L'inversion emphatique <span class="badge c1">C1</span></h2>
-  <p>Quand une phrase commence par un adverbe négatif ou restrictif, sujet et auxiliaire s'inversent comme dans une question. C'est <b>LA</b> structure signal C1.</p>
+  <p>Quand une phrase commence par un adverbe négatif ou restrictif, sujet et auxiliaire s'inversent comme dans une question. C'est une structure caractéristique du niveau C1.</p>
   <span class="formula">Never / Rarely / Seldom / Little / At no point / Under no circumstances
 Not only … but (also) · No sooner … than · Hardly/Scarcely … when
 Only then / Only after … / Not until …          + AUX + SUJET + V</span>
@@ -807,7 +807,7 @@ Only then / Only after … / Not until …          + AUX + SUJET + V</span>
     <li><b>Never have I seen</b> such dedication.</li>
     <li><b>Not only does</b> the law protect minors, <b>but it also</b> reassures parents.</li>
     <li><b>No sooner had</b> she arrived <b>than</b> the phone rang.</li>
-    <li><b>Little did they know</b> what awaited them. <span class="tr">tournure narrative culte</span></li>
+    <li><b>Little did they know</b> what awaited them. <span class="tr">tournure narrative figée</span></li>
     <li><b>Only after the war did</b> the truth emerge. <span class="tr">l'inversion porte sur la principale</span></li>
     <li><b>Under no circumstances should</b> this data be shared.</li>
   </ul>
@@ -817,7 +817,7 @@ Only then / Only after … / Not until …          + AUX + SUJET + V</span>
     <li class="w">Never <span class="err">I have</span> seen that. <span class="why">c'est l'auxiliaire qui passe devant</span></li>
     <li class="r">Never <span class="fix">have I</span> seen that.</li>
   </ul>
-  <div class="tip oral">en prendre deux à l'avance pour tout oral : <i>Not only… but also…</i> pour un argument double, <i>Never have I…</i> pour une expérience personnelle. Effet garanti.</div>
+  <div class="tip oral">en prendre deux à l'avance pour tout oral : <i>Not only… but also…</i> pour un argument double, <i>Never have I…</i> pour une expérience personnelle.</div>
 </section>
 <section class="card" id="clivees" data-tags="cleft phrases clivées it is that what is all emphase focus">
   <h2>Phrases clivées : mettre le projecteur <span class="badge c1">C1</span></h2>
@@ -848,7 +848,7 @@ whatever / no matter + NOM  →  Whatever the outcome, … / No matter how late 
     <li><b>Surprising as it may seem</b>, the ban increased night-time gaming.</li>
     <li><b>Try as she might</b>, she could not forget. <span class="tr">tournure figée narrative : « elle avait beau essayer »</span></li>
     <li><b>Much as</b> I admire the argument, I remain unconvinced.</li>
-    <li><b>However compelling</b> the evidence, some will never be persuaded. <span class="tr">verbe même omis : ultra-condensé</span></li>
+    <li><b>However compelling</b> the evidence, some will never be persuaded. <span class="tr">verbe même omis : condensé</span></li>
     <li><b>Whatever</b> its flaws, the law sent a clear signal.</li>
   </ul>
   <ul class="pairs">
@@ -865,14 +865,14 @@ whatever / no matter + NOM  →  Whatever the outcome, … / No matter how late 
 <div class="group-head"><span>Les modaux</span></div>
 <section class="card" id="modaux-deduction" data-tags="modaux déduction must have can't have might could may probabilité passé">
   <h2>Modaux de déduction <span class="badge b2">B2</span></h2>
-  <p>Exprimer un degré de certitude sur le présent ou le passé, indispensable en commentaire (« le personnage a dû comprendre que… »).</p>
+  <p>Exprimer un degré de certitude sur le présent ou le passé, nécessaire en commentaire (« le personnage a dû comprendre que… »).</p>
   <span class="formula">PRÉSENT                          PASSÉ
 must + V     (j'en suis sûr)     must have + V-en
 can't + V    (impossible)        can't/couldn't have + V-en
 may/might/could + V (peut-être)  may/might/could have + V-en</span>
   <ul class="ex">
     <li>The lights are off: they <b>must be</b> out. / they <b>must have left</b>.</li>
-    <li>He <b>can't have written</b> this alone. <span class="tr">le contraire de must have est can't have, PAS mustn't have</span></li>
+    <li>He <b>can't have written</b> this alone. <span class="tr">le contraire de must have est can't have, pas mustn't have</span></li>
     <li>She <b>might have missed</b> the train.</li>
   </ul>
   <ul class="pairs">
@@ -934,12 +934,12 @@ Toujours to V : decide, manage, refuse, afford, expect, hope, promise, agree, of
 <section class="card" id="verb-patterns" data-tags="constructions verbales want him to let make help see hear object infinitive perception">
   <h2>Constructions verbales à objet <span class="badge b2">B2</span></h2>
   <span class="formula">want / expect / would like / ask + OBJET + to V
-   I want you to listen.   (jamais « I want that you listen » !)
+   I want you to listen.   (jamais « I want that you listen »)
 verbes de perception + OBJET + V (action complète) ou V-ing (en cours)
    I saw him leave.  /  I saw him leaving.
 help + OBJET + (to) V        →  les deux sont corrects</span>
   <ul class="pairs">
-    <li class="w">I want <span class="err">that you come</span> with me. <span class="why">LE calque français par excellence</span></li>
+    <li class="w">I want <span class="err">that you come</span> with me. <span class="why">calque du français très fréquent</span></li>
     <li class="r">I want <span class="fix">you to come</span> with me.</li>
     <li class="w">She heard the door <span class="err">to slam</span>. <span class="why">perception → base ou V-ing</span></li>
     <li class="r">She heard the door <span class="fix">slam</span>.</li>
@@ -1019,10 +1019,10 @@ AVEC the : pluriels et formes composées (the USA, the Netherlands, the Alps),
 <div class="group-head"><span>Adjectifs & pronoms</span></div>
 <section class="card" id="ed-ing" data-tags="adjectifs ed ing bored boring interested interesting participes adjectivaux">
   <h2>Adjectifs en -ed vs -ing <span class="badge b1">B1+</span></h2>
-  <span class="formula">-ED   →  ce que JE ressens        (bored, interested, confused, exhausted)
--ING  →  ce que la chose PROVOQUE (boring, interesting, confusing, exhausting)</span>
+  <span class="formula">-ED   →  ce que je ressens        (bored, interested, confused, exhausted)
+-ING  →  ce que la chose provoque (boring, interesting, confusing, exhausting)</span>
   <ul class="pairs">
-    <li class="w">I am <span class="err">boring</span> in this class. <span class="why">= je suis ennuyeux (à fréquenter) !</span></li>
+    <li class="w">I am <span class="err">boring</span> in this class. <span class="why">= je suis ennuyeux (à fréquenter)</span></li>
     <li class="r">I am <span class="fix">bored</span> in this class. / This class is <span class="fix">boring</span>.</li>
     <li class="w">The news was <span class="err">shocked</span>. <span class="why">la nouvelle provoque le choc</span></li>
     <li class="r">The news was <span class="fix">shocking</span>. Everyone was <span class="fix">shocked</span>.</li>
@@ -1032,8 +1032,8 @@ AVEC the : pluriels et formes composées (the USA, the Netherlands, the Alps),
 </section>
 <section class="card" id="as-like" data-tags="as like comme comparaison fonction as if as though such as">
   <h2>As vs like : les deux « comme » <span class="badge b2">B2</span></h2>
-  <span class="formula">like + NOM        →  ressemblance (il n'est PAS la chose)   He fought like a lion.
-as + NOM          →  fonction, r\u00f4le (il EST la chose)        He works as a waiter.
+  <span class="formula">like + NOM        →  ressemblance (il n'est pas la chose)   He fought like a lion.
+as + NOM          →  fonction, rôle (il est la chose)        He works as a waiter.
 as + PROPOSITION  →  comme (conjonction)                     as I said, as we know
 as if / as though + proposition  →  comme si</span>
   <ul class="ex">
@@ -1063,16 +1063,16 @@ as if / as though + proposition  →  comme si</span>
     <li class="r">They looked at <span class="fix">each other</span> and smiled.</li>
   </ul>
   <h3>2. Le « on » français</h3>
-  <span class="formula">you        →  on g\u00e9n\u00e9ral, oral (You never know.)
-one        →  on tr\u00e8s formel (One might argue that\u2026)
-we / they  →  on = nous / on = les gens, les autorit\u00e9s (They raised taxes again.)
+  <span class="formula">you        →  on général, oral (You never know.)
+one        →  on très formel (One might argue that…)
+we / they  →  on = nous / on = les gens, les autorités (They raised taxes again.)
 passif     →  la vraie solution d'essay : English is spoken here.</span>
   <div class="note"><b>they</b> singulier est désormais standard pour une personne de genre non précisé : <i>Every student should bring <b>their</b> notes</i>, accepté à tous les niveaux d'examen.</div>
 </section>
 <section class="card" id="genitif" data-tags="génitif possession 's of double génitif a friend of mine noms composés">
   <h2>La possession : 's, of, et le génitif double <span class="badge b2">B2</span></h2>
-  <span class="formula">'s   →  possesseur ANIM\u00c9 (personnes, animaux, groupes humains, temps)
-of   →  possesseur INANIM\u00c9 ou syntagme long
+  <span class="formula">'s   →  possesseur ANIMÉ (personnes, animaux, groupes humains, temps)
+of   →  possesseur INANIMÉ ou syntagme long
 NOM + NOM  →  le premier nom devient adjectif (a car door, a two-hour exam)</span>
   <ul class="ex">
     <li>my sister<b>'s</b> flat · the government<b>'s</b> decision · today<b>'s</b> paper · a week<b>'s</b> delay</li>
@@ -1092,7 +1092,7 @@ NOM + NOM  →  le premier nom devient adjectif (a car door, a two-hour exam)</s
   <h2>La négation avancée <span class="badge b2">B2</span></h2>
   <h3>1. No vs not</h3>
   <ul class="ex">
-    <li><b>no + nom</b> (déterminant) : <i>There is <b>no</b> evidence.</i> — plus percutant que <i>There isn't any evidence.</i></li>
+    <li><b>no + nom</b> (déterminant) : <i>There is <b>no</b> evidence.</i>, plus net que <i>There isn't any evidence.</i></li>
     <li><b>not</b> nie un élément : <i><b>Not</b> everyone agrees. · <b>Not</b> a word was said.</i></li>
   </ul>
   <h3>2. La double négation interdite</h3>
@@ -1108,14 +1108,14 @@ NOM + NOM  →  le premier nom devient adjectif (a car door, a two-hour exam)</s
     <li><b>neither… nor</b> : <i>The law satisfied <b>neither</b> parents <b>nor</b> teenagers.</i></li>
     <li><b>nor</b> en relance (avec inversion) : <i>She didn't apologise. <b>Nor did</b> he.</i></li>
   </ul>
-  <div class="tip ecrit">le <i>no + nom</i> en tête de phrase est une arme rhétorique : <i><b>No law</b> can enforce sleep. <b>No amount of</b> campaigning will change that.</i></div>
+  <div class="tip ecrit">le <i>no + nom</i> en tête de phrase est un procédé rhétorique : <i><b>No law</b> can enforce sleep. <b>No amount of</b> campaigning will change that.</i></div>
 </section>
 
 <section class="card" id="ordre-mots" data-tags="ordre des mots adverbe place mid-position always never fréquence enough quite adjectifs ordre">
   <h2>Place de l'adverbe et ordre des mots <span class="badge b2">B2</span></h2>
   <h3>1. La position médiane</h3>
-  <span class="formula">adverbes de fréquence et de degré : APRÈS be, AVANT les autres verbes,
-APRÈS le premier auxiliaire   (always, never, often, usually, probably, hardly)</span>
+  <span class="formula">adverbes de fréquence et de degré : après be, avant les autres verbes,
+après le premier auxiliaire   (always, never, often, usually, probably, hardly)</span>
   <ul class="ex">
     <li>She <b>is always</b> late. · She <b>always arrives</b> late. · She <b>has always been</b> late.</li>
   </ul>
@@ -1134,7 +1134,7 @@ APRÈS le premier auxiliaire   (always, never, often, usually, probably, hardly)
 <section class="card" id="ellipse" data-tags="ellipse substitution so do i neither do i i think so if so one ones do so tag reprises">
   <h2>Ellipse &amp; substitution : parler léger <span class="badge c1">C1</span></h2>
   <p>Ne pas répéter : c'est l'un des réflexes les plus « natifs » qui soient.</p>
-  <span class="formula">So do I. / Neither do I.      →  moi aussi / moi non plus (auxiliaire adapté !)
+  <span class="formula">So do I. / Neither do I.      →  moi aussi / moi non plus (auxiliaire adapté)
 I think so. / I'm afraid not. →  reprend toute une proposition
 If so, … / If not, …          →  si c'est le cas / sinon
 one / ones                    →  remplace un nom      do so  →  remplace un verbe formel</span>
@@ -1173,7 +1173,7 @@ twice / three times + as … as        →  multiplicateur
 by far the + superlatif              →  de loin le plus
 not nearly as … as  ·  nowhere near as … as  ·  just as … as</span>
   <ul class="ex">
-    <li><b>The more</b> we scroll, <b>the less</b> we sleep. <span class="tr">structure en or pour un essay</span></li>
+    <li><b>The more</b> we scroll, <b>the less</b> we sleep. <span class="tr">structure utile en essay</span></li>
     <li>British teens spend almost <b>twice as much</b> time on screens <b>as</b> a decade ago.</li>
     <li>It is <b>by far the most</b> convincing argument.</li>
     <li>The sequel is <b>nowhere near as</b> good <b>as</b> the original.</li>
@@ -1192,7 +1192,7 @@ not nearly as … as  ·  nowhere near as … as  ·  just as … as</span>
 <div class="group-head"><span>Les calques du français</span></div>
 <section class="card" id="calques" data-tags="calques i am agree explain me discuss about depend of married with despite of enter in">
   <h2>Les calques qui trahissent immédiatement <span class="badge b1">B1+</span></h2>
-  <p>Chacune de ces fautes est un décalque mot à mot du français. Une seule suffit à dater une copie « B1 ». À éradiquer en priorité absolue.</p>
+  <p>Chacune de ces fautes est un décalque mot à mot du français. Une seule suffit à faire paraître une copie de niveau B1.</p>
   <ul class="pairs">
     <li class="w">I <span class="err">am agree</span> with you. <span class="why">agree est un verbe, pas un adjectif</span></li>
     <li class="r">I <span class="fix">agree</span> with you.</li>
@@ -1223,7 +1223,7 @@ not nearly as … as  ·  nowhere near as … as  ·  just as … as</span>
     <li class="w">You <span class="err">have reason</span>, it's true. <span class="why">avoir raison = be right</span></li>
     <li class="r">You<span class="fix">'re right</span>, it's true.</li>
   </ul>
-  <div class="tip ecrit">au moment de la relecture, chasser exactement ces dix structures avant tout le reste : c'est le meilleur ratio effort/note qui existe.</div>
+  <div class="tip ecrit">au moment de la relecture, chasser ces dix structures avant tout le reste.</div>
 </section>
 <section class="card" id="since-for" data-tags="since for ago during while pendant depuis il y a temps durée">
   <h2>Since, for, ago, during, while <span class="badge b1">B1+</span></h2>
@@ -1243,7 +1243,7 @@ during + NOM     (during the war)        ·  while + PROPOSITION (while I was ou
 </section>
 <section class="card" id="despite" data-tags="despite in spite of although even though whereas however concession opposition">
   <h2>La concession : despite, although &amp; co <span class="badge b2">B2</span></h2>
-  <span class="formula">despite / in spite of + NOM ou V-ing     (jamais « despite of » !)
+  <span class="formula">despite / in spite of + NOM ou V-ing     (jamais « despite of »)
 although / even though + PROPOSITION
 whereas / while       →  contraste entre deux faits
 however / nevertheless →  adverbes, entre deux phrases</span>
@@ -1259,7 +1259,7 @@ however / nevertheless →  adverbes, entre deux phrases</span>
 </section>
 <section class="card" id="prepositions" data-tags="prépositions in at on arrive on the bus at night in the morning on tv interested in good at">
   <h2>Prépositions : les combinaisons à fixer <span class="badge b2">B2</span></h2>
-  <span class="formula">arrive IN + ville/pays · arrive AT + lieu précis (jamais « arrive to » !)
+  <span class="formula">arrive IN + ville/pays · arrive AT + lieu précis (jamais « arrive to »)
 ON the bus/train/plane  ·  IN the car/taxi
 AT night · IN the morning · ON Monday morning · AT the weekend (brit.)
 ON TV · ON the phone · ON the Internet  ·  IN the picture</span>
@@ -1278,7 +1278,7 @@ ON TV · ON the phone · ON the Internet  ·  IN the picture</span>
 </section>
 <section class="card" id="prep-ing" data-tags="préposition ing after before without instead of interested in doing infinitive but à">
   <h2>Après une préposition : toujours V-ing <span class="badge b2">B2</span></h2>
-  <span class="formula">TOUTE préposition + verbe  →  V-ing
+  <span class="formula">toute préposition + verbe  →  V-ing
 after, before, without, instead of, by, in spite of, interested in, tired of,
 thank you for, what about, be used to, look forward to, object to</span>
   <ul class="pairs">
@@ -1289,7 +1289,7 @@ thank you for, what about, be used to, look forward to, object to</span>
     <li class="w">Instead of <span class="err">complain</span>, do something. <span class="why">of + V-ing</span></li>
     <li class="r">Instead of <span class="fix">complaining</span>, do something.</li>
   </ul>
-  <div class="note">le piège suprême : dans <i>look forward to</i>, <i>be used to</i>, <i>object to</i>, ce <b>to est une préposition</b>, pas la marque de l'infinitif → <i>I object to <b>being</b> treated like this.</i></div>
+  <div class="note">piège fréquent : dans <i>look forward to</i>, <i>be used to</i>, <i>object to</i>, ce <b>to est une préposition</b>, pas la marque de l'infinitif → <i>I object to <b>being</b> treated like this.</i></div>
 </section>
 <div class="group-head"><span>Mots confondus</span></div>
 <section class="card" id="make-do" data-tags="make do say tell remind remember borrow lend bring take win earn beat verbes confondus">
@@ -1339,7 +1339,7 @@ thank you for, what about, be used to, look forward to, object to</span>
   <p>Certains adjectifs ont <b>deux</b> adverbes : la forme nue (même sens) et la forme en -ly (sens décalé). Les confondre inverse le sens de la phrase :</p>
   <table>
     <tr><th>Paire</th><th>Forme nue</th><th>Forme en -ly</th></tr>
-    <tr><td><b>hard / hardly</b></td><td>She works <b>hard</b>. <span class="tr">dur</span></td><td>She <b>hardly</b> works. <span class="tr">à peine !</span></td></tr>
+    <tr><td><b>hard / hardly</b></td><td>She works <b>hard</b>. <span class="tr">dur</span></td><td>She <b>hardly</b> works. <span class="tr">à peine</span></td></tr>
     <tr><td><b>late / lately</b></td><td>He arrived <b>late</b>. <span class="tr">en retard</span></td><td>He's been tired <b>lately</b>. <span class="tr">ces derniers temps</span></td></tr>
     <tr><td><b>near / nearly</b></td><td>Come <b>near</b>. <span class="tr">près</span></td><td>It's <b>nearly</b> done. <span class="tr">presque</span></td></tr>
     <tr><td><b>high / highly</b></td><td>Prices rose <b>high</b>. <span class="tr">haut</span></td><td>a <b>highly</b> effective law <span class="tr">hautement</span></td></tr>
@@ -1347,7 +1347,7 @@ thank you for, what about, be used to, look forward to, object to</span>
     <tr><td><b>free / freely</b></td><td>Children travel <b>free</b>. <span class="tr">gratuitement</span></td><td>He spoke <b>freely</b>. <span class="tr">librement</span></td></tr>
   </table>
   <ul class="pairs">
-    <li class="w">She <span class="err">hardly</span> studied all weekend for this exam. <span class="why">si elle a bossé dur : hard !</span></li>
+    <li class="w">She <span class="err">hardly</span> studied all weekend for this exam. <span class="why">si elle a travaillé dur : hard</span></li>
     <li class="r">She studied <span class="fix">hard</span> all weekend for this exam.</li>
     <li class="w">I've seen him <span class="err">late</span>. <span class="why">« récemment » → lately</span></li>
     <li class="r">I've seen him a lot <span class="fix">lately</span>.</li>
@@ -1359,7 +1359,7 @@ thank you for, what about, be used to, look forward to, object to</span>
   <table>
     <tr><th>Duo</th><th>Distinction</th></tr>
     <tr><td><b>in the end / at the end</b></td><td>in the end = finalement (après tout ça) · at the end <b>of</b> = à la fin de qqch : <i><b>In the end</b>, she resigned. · <b>At the end of</b> the play, she resigns.</i></td></tr>
-    <tr><td><b>at last / finally / eventually</b></td><td>at last = enfin ! (soulagement) · finally = en dernier lieu / enfin · eventually = au bout du compte (long processus, PAS « éventuellement »)</td></tr>
+    <tr><td><b>at last / finally / eventually</b></td><td>at last = enfin ! (soulagement) · finally = en dernier lieu / enfin · eventually = au bout du compte (long processus, pas « éventuellement »)</td></tr>
     <tr><td><b>at first / firstly</b></td><td>at first = au début (contraste avec la suite) · firstly = premièrement (liste)</td></tr>
     <tr><td><b>in time / on time</b></td><td>in time = à temps (pas trop tard) · on time = à l'heure (pile)</td></tr>
     <tr><td><b>by / until</b></td><td>by = au plus tard (échéance) · until = jusqu'à (durée) : <i>Finish it <b>by</b> Monday. Wait <b>until</b> Monday.</i></td></tr>
@@ -1380,7 +1380,7 @@ thank you for, what about, be used to, look forward to, object to</span>
     <tr><th>Mot</th><th>Sens réel</th><th>Pour dire le mot français…</th></tr>
     <tr><td><b>actually</b></td><td>en fait, en réalité</td><td>actuellement → <b>currently, at the moment</b></td></tr>
     <tr><td><b>eventually</b></td><td>finalement, à terme</td><td>éventuellement → <b>possibly, if need be</b></td></tr>
-    <tr><td><b>assist</b></td><td>aider</td><td>assister à → <b>attend</b> (transitif direct !)</td></tr>
+    <tr><td><b>assist</b></td><td>aider</td><td>assister à → <b>attend</b> (transitif direct)</td></tr>
     <tr><td><b>resume</b></td><td>reprendre</td><td>résumer → <b>summarise, sum up</b></td></tr>
     <tr><td><b>sensible</b></td><td>raisonnable</td><td>sensible → <b>sensitive</b></td></tr>
     <tr><td><b>library</b></td><td>bibliothèque</td><td>librairie → <b>bookshop</b></td></tr>
@@ -1415,7 +1415,7 @@ homework · knowledge · progress · equipment · feedback · money · bread
 </section>
 <section class="card" id="orthographe" data-tags="orthographe spelling misspelling adress wich exemple developp langage británique américain colour center">
   <h2>Orthographe : les mots que les francophones écrivent mal <span class="badge b1">B1+</span></h2>
-  <p>Le top des fautes d'orthographe induites par le français, chacune coûte cher parce qu'elle saute aux yeux :</p>
+  <p>Le top des fautes d'orthographe induites par le français, chacune se repère tout de suite :</p>
   <table>
     <tr><th>✗ Faux</th><th>✓ Juste</th><th>Le piège</th></tr>
     <tr><td>adress</td><td><b>address</b></td><td>deux d (≠ adresse)</td></tr>
@@ -1446,7 +1446,7 @@ homework · knowledge · progress · equipment · feedback · money · bread
   <h2>Monter en gamme sur les connecteurs <span class="badge c1">C1</span></h2>
   <p>Remplacer les connecteurs B1 usés par leurs équivalents C1, sans en saturer la copie (un connecteur riche par paragraphe suffit).</p>
   <table>
-    <tr><th>Fonction</th><th>B1 (usé)</th><th>B2/C1 (payant)</th></tr>
+    <tr><th>Fonction</th><th>B1 (usé)</th><th>B2/C1</th></tr>
     <tr><td>Addition</td><td>and, also</td><td><b>furthermore, moreover, what is more, in addition to + V-ing</b></td></tr>
     <tr><td>Opposition</td><td>but</td><td><b>however, nevertheless, yet, conversely, on the contrary, albeit</b></td></tr>
     <tr><td>Cause</td><td>because</td><td><b>since, as, owing to, on account of, insofar as</b></td></tr>
@@ -1479,12 +1479,12 @@ This is not to say that…        ·  admittedly · by and large</span>
     <li><b>To some extent</b>, the ban has worked, <b>though</b> enforcement remains patchy.</li>
     <li><b>While it is true that</b> awareness matters, <b>it could be argued that</b> regulation achieves more.</li>
   </ul>
-  <div class="tip ecrit">le combo concession + contre-attaque (<i>Admittedly…, However…</i>) est le squelette du paragraphe argumentatif parfait en A-Level comme au BFI.</div>
+  <div class="tip ecrit">le combo concession + contre-attaque (<i>Admittedly…, However…</i>) est le squelette du paragraphe argumentatif, en A-Level comme au BFI.</div>
 </section>
 
 <section class="card" id="nominalisation" data-tags="nominalisation nominalization style académique the analysis of failure growth implementation">
   <h2>La nominalisation : condenser l'idée <span class="badge c1">C1</span></h2>
-  <p>Transformer verbes et adjectifs en noms densifie la phrase, signature du style académique anglais.</p>
+  <p>Transformer verbes et adjectifs en noms densifie la phrase, trait du style académique anglais.</p>
   <ul class="ex">
     <li>Because they <b>failed to act</b> quickly, the crisis worsened. → <b>Their failure to act</b> quickly worsened the crisis.</li>
     <li>When the law <b>was implemented</b>, people protested. → <b>The implementation of the law</b> sparked protests.</li>
@@ -1509,7 +1509,7 @@ awareness, scarcity, reluctance, refusal, denial, withdrawal, emphasis</span>
   </table>
   <ul class="ex">
     <li><b>Contractions</b> : normales à l'oral et dans un dialogue ; à éviter dans un essay formel (<i>do not, cannot, it is</i>).</li>
-    <li><b>Phrasal verbs</b> : parfaits à l'oral (ils font natif), à remplacer par leur équivalent latin à l'écrit académique.</li>
+    <li><b>Phrasal verbs</b> : naturels à l'oral (ils font natif), à remplacer par leur équivalent latin à l'écrit académique.</li>
   </ul>
   <div class="tip oral">le mouvement inverse compte aussi : à l'oral, un <i>turn out, end up, come up with</i> bien placé sonne bien plus authentique que leurs équivalents savants.</div>
 </section>
@@ -1539,13 +1539,13 @@ very + nom          →  « même »                  (the very idea, this very 
     <li>There is no reason <b>whatsoever</b> to panic.</li>
     <li>That is the <b>very</b> question the novel raises.</li>
   </ul>
-  <div class="note">le <i>do</i> emphatique est idéal en concession orale : <i>I <b>do</b> see your point; however…</i> — poli, nuancé, C1.</div>
+  <div class="note">le <i>do</i> emphatique est idéal en concession orale : <i>I <b>do</b> see your point; however…</i> : poli et nuancé.</div>
 </section>
 
 <section class="card" id="ponctuation" data-tags="ponctuation punctuation virgule semicolon deux-points tiret oxford comma guillemets">
   <h2>Ponctuation anglaise : les différences avec le français <span class="badge b2">B2</span></h2>
   <ul class="ex">
-    <li><b>Pas d'espace</b> avant <code>: ; ? !</code> — contrairement au français.</li>
+    <li><b>Pas d'espace</b> avant <code>: ; ? !</code>, contrairement au français.</li>
     <li><b>Virgule après le connecteur initial</b> : <i>However, the results…</i> / <i>Moreover, …</i></li>
     <li><b>Point-virgule</b> entre deux phrases liées sans conjonction : <i>The ban was popular; enforcement was another matter.</i></li>
     <li><b>Comma splice interdit</b> : deux phrases complètes ne se collent pas avec une simple virgule.</li>
@@ -1560,10 +1560,10 @@ very + nom          →  « même »                  (the very idea, this very 
 
 <section class="card" id="oral-c1" data-tags="oral fluency fillers reformulation gagner du temps what i mean is as far as i know spoken">
   <h2>Boîte à outils pour l'oral <span class="badge b2">B2</span></h2>
-  <h3>1. Gagner du temps avec élégance</h3>
+  <h3>1. Gagner du temps</h3>
   <ul class="ex">
     <li><i>That's a good question. · Let me think. · Well, the way I see it, … · It's hard to say, but…</i></li>
-    <li><i>How shall I put it? · What I mean is… · To put it another way, …</i> <span class="tr">reformulation = compétence évaluée !</span></li>
+    <li><i>How shall I put it? · What I mean is… · To put it another way, …</i> <span class="tr">reformulation = compétence évaluée</span></li>
   </ul>
   <h3>2. Structurer sans réciter</h3>
   <ul class="ex">
@@ -1574,7 +1574,7 @@ very + nom          →  « même »                  (the very idea, this very 
   <h3>3. Réagir dans l'entretien</h3>
   <ul class="ex">
     <li><i>I see what you mean, but… · That's a fair point, although… · I hadn't thought of it that way.</i></li>
-    <li><i>If I understood your question correctly, you're asking whether…</i> <span class="tr">reformuler la question du jury : or massif</span></li>
+    <li><i>If I understood your question correctly, you're asking whether…</i> <span class="tr">reformuler la question du jury</span></li>
   </ul>
   <div class="tip oral">une hésitation en anglais (<i>well, actually, let me see</i>) est notée comme de l'aisance ; une hésitation en français (« euh… ») est notée comme un trou. Ne jamais repasser au français pour hésiter.</div>
 </section>
@@ -1602,7 +1602,7 @@ very + nom          →  « même »                  (the very idea, this very 
   <ul class="pairs">
     <li class="w">The study <span class="err">does</span> an important question. <span class="why">raise a question</span></li>
     <li class="r">The study <span class="fix">raises</span> an important question.</li>
-    <li class="w">We must <span class="err">find a balance</span>. <span class="why">correct mais fade : strike est la collocation reine</span></li>
+    <li class="w">We must <span class="err">find a balance</span>. <span class="why">correct mais fade : strike est la collocation attendue</span></li>
     <li class="r">We must <span class="fix">strike a balance</span> between safety and freedom.</li>
   </ul>
 </section>
@@ -1612,7 +1612,7 @@ very + nom          →  « même »                  (the very idea, this very 
   <h3>1. Les intensifieurs assortis (très ≠ very partout)</h3>
   <span class="formula">highly + effective, unlikely, controversial, influential
 deeply + rooted, concerned, flawed, moving
-utterly + absurd, different, devastating (adjectifs extr\u00eames)
+utterly + absurd, different, devastating (adjectifs extrêmes)
 entirely / wholly + convincing, dependent, new
 bitterly + disappointed, opposed, cold      widely + accepted, read, criticised</span>
   <ul class="pairs">
@@ -1626,7 +1626,7 @@ bitterly + disappointed, opposed, cold      widely + accepted, read, criticised<
     <li>It is <b>not uncommon</b> for teenagers to… <span class="tr">= c'est fréquent</span></li>
     <li>The results were <b>hardly surprising</b>. <span class="tr">= tout sauf surprenants</span></li>
     <li>Winning three prizes is <b>no small achievement</b>. <span class="tr">= un exploit</span></li>
-    <li>The law was <b>not without merit</b>. <span class="tr">double négation rhétorique : concession élégante</span></li>
+    <li>The law was <b>not without merit</b>. <span class="tr">double négation rhétorique : concession nuancée</span></li>
   </ul>
   <div class="note">l'understatement est un marqueur culturel autant que grammatical : dans une copie, une litote bien placée (<i>no small irony</i>) sonne plus « anglais » que dix superlatifs.</div>
 </section>
@@ -1671,18 +1671,18 @@ bitterly + disappointed, opposed, cold      widely + accepted, read, criticised<
     <li><b>17 → 20</b> : la finesse, accueillir l'ambiguïté du texte au lieu de la simplifier, tisser argument et citations en une seule étoffe, et une langue qui a du relief.</li>
   </ul>
   <div class="note">l'expression n'est qu'<b>un</b> critère parmi six (connaissance, compréhension, analyse, jugement, structure, langue). Une copie exemplaire a atteint KP 20 <i>avec</i> quelques fautes d'anglais occasionnelles : elles ne bloquent pas tant qu'elles ne gênent pas la communication. À l'inverse, un anglais parfait qui raconte l'intrigue plafonne à 14.</div>
-  <div class="tip ecrit">l'épreuve attend <b>trois essays complets</b> : une copie courte ou en notes tombe automatiquement au palier 5, quelle que soit sa qualité. La gestion du temps est un critère invisible mais impitoyable.</div>
+  <div class="tip ecrit">l'épreuve attend <b>trois essays complets</b> : une copie courte ou en notes relève du palier 5, quelle que soit sa qualité. La gestion du temps compte donc dans la note.</div>
 </section>
 <section class="card" id="essay-focus" data-tags="question focus définir les termes hors sujet drifting définition key words sujet reformuler">
   <h2>Ne jamais lâcher la question <span class="badge b2">B2</span></h2>
-  <p>Deux copies exemplaires ont perdu des points pour la même raison : la dérive. L'une glissait de « places » vers « settings » sans jamais définir le premier ; le barème prévoit même le cas de <i>l'excellent essay qui ne répond pas à la question posée</i>, plafonné très bas. Trois verrous :</p>
+  <p>Deux copies exemplaires ont perdu des points pour la même raison : la dérive. L'une glissait de « places » vers « settings » sans jamais définir le premier ; le barème prévoit même le cas de <i>l'excellent essay qui ne répond pas à la question posée</i>, plafonné au palier 11. Trois verrous :</p>
   <h3>1. Définir les termes dès l'intro</h3>
   <ul class="ex">
     <li><i>Although we can try to set objective criteria of happiness, such as freedom or wealth, <b>happiness can ultimately only be measured by</b> the satisfaction an individual expresses.</i> <span class="tr">geste salué par les correcteurs : le mot-clé du sujet est problématisé avant d'être utilisé</span></li>
     <li>Formules : <i>By "resilience", I understand not mere survival but… · The question hinges on what counts as…</i></li>
   </ul>
   <h3>2. Recycler les mots du sujet aux points stratégiques</h3>
-  <p>Topic sentence et phrase-bilan de <b>chaque</b> paragraphe doivent contenir un mot-clé du sujet (ou son écho direct). Si un paragraphe entier peut se lire sans rappeler la question, il est hors sujet, même s'il est brillant.</p>
+  <p>Topic sentence et phrase-bilan de <b>chaque</b> paragraphe doivent contenir un mot-clé du sujet (ou son écho direct). Si un paragraphe entier peut se lire sans rappeler la question, il est hors sujet, même s'il est bon.</p>
   <h3>3. La question comme filtre de sélection</h3>
   <ul class="pairs">
     <li class="w"><span class="err">Another interesting theme in the play is time.</span> <span class="why">intéressant ≠ pertinent : dérive classique</span></li>
@@ -1693,7 +1693,7 @@ bitterly + disappointed, opposed, cold      widely + accepted, read, criticised<
 <div class="group-head"><span>Interpréter : le cœur du métier</span></div>
 <section class="card" id="essay-paraphrase" data-tags="paraphrase analyse narration narrative close reading procédé effet frontière barème raconter">
   <h2>Paraphrase vs analyse : la frontière du barème <span class="badge b2">B2</span></h2>
-  <p>C'est LE critère qui sépare 14 de 17. Le test est simple : ta phrase pourrait-elle être écrite par quelqu'un qui a seulement <b>lu le résumé</b> de l'œuvre ? Si oui, c'est de la narration.</p>
+  <p>C'est le critère qui sépare 14 de 17. Le test est simple : ta phrase pourrait-elle être écrite par quelqu'un qui a seulement <b>lu le résumé</b> de l'œuvre ? Si oui, c'est de la narration.</p>
   <ul class="pairs">
     <li class="w"><span class="err">Then the heroine leaves her husband and goes back to her village, which shows she is unhappy.</span> <span class="why">récit + conclusion évidente = paraphrase</span></li>
     <li class="r">Her return is narrated in <span class="fix">a single, clipped sentence: a brutal economy which mirrors</span> how little the marriage now weighs.</li>
@@ -1714,25 +1714,25 @@ bitterly + disappointed, opposed, cold      widely + accepted, read, criticised<
 <section class="card" id="essay-mot" data-tags="interpréter un mot close reading connotation substitution son position champ lexical faire parler dénotation">
   <h2>Faire parler un mot : la mécanique de l'interprétation <span class="badge c1">C1</span></h2>
   <p>L'interprétation n'est pas un don, c'est un <b>interrogatoire</b>. Face à un mot du texte, cinq questions le font parler, presque toujours dans cet ordre :</p>
-  <span class="formula">1. CONNOTATION   →  qu'\u00e9voque ce mot au-del\u00e0 de son sens ? (registre, \u00e9motion, monde social)
-2. SUBSTITUTION  →  quel mot banal aurait dit "la m\u00eame chose" ? Que perd-on en l'y mettant ?
-3. SON &amp; RYTHME  →  le mot est-il doux, dur, long, coup\u00e9 ? Le son joue-t-il le sens ?
-4. POSITION      →  d\u00e9but/fin de phrase ou de vers, isol\u00e9, r\u00e9p\u00e9t\u00e9, retard\u00e9 ?
-5. ABSENCE       →  qu'est-ce que le texte \u00e9vite de dire ici ? Quel mot attendu manque ?</span>
+  <span class="formula">1. CONNOTATION   →  qu'évoque ce mot au-delà de son sens ? (registre, émotion, monde social)
+2. SUBSTITUTION  →  quel mot banal aurait dit "la même chose" ? Que perd-on en l'y mettant ?
+3. SON &amp; RYTHME  →  le mot est-il doux, dur, long, coupé ? Le son joue-t-il le sens ?
+4. POSITION      →  début/fin de phrase ou de vers, isolé, répété, retardé ?
+5. ABSENCE       →  qu'est-ce que le texte évite de dire ici ? Quel mot attendu manque ?</span>
   <p>Démonstration complète sur une ligne inventée, <i>« the garden was quietly dying »</i>, en interrogeant <b>quietly</b> :</p>
   <ul class="ex">
-    <li><b>Connotation</b>, quietly appartient au monde du domestique et de la politesse : la mort est décrite avec le vocabulaire du salon.</li>
-    <li><b>Substitution</b>, <i>slowly dying</i> aurait été neutre (une durée) ; <i>quietly</i> ajoute une idée terrible : personne ne proteste, pas même le jardin.</li>
-    <li><b>Son</b>, deux syllabes feutrées qui étouffent le verbe <i>dying</i> qu'elles précèdent : la phrase fait ce qu'elle dit.</li>
+    <li><b>Connotation</b> : quietly appartient au monde du domestique et de la politesse : la mort est décrite avec le vocabulaire du salon.</li>
+    <li><b>Substitution</b> : <i>slowly dying</i> aurait été neutre (une durée) ; <i>quietly</i> ajoute une idée terrible : personne ne proteste, pas même le jardin.</li>
+    <li><b>Son</b> : deux syllabes feutrées qui étouffent le verbe <i>dying</i> qu'elles précèdent : la phrase fait ce qu'elle dit.</li>
     <li><b>Position</b> : l'adverbe s'interpose entre <i>was</i> et <i>dying</i>, retardant d'un souffle le mot fatal.</li>
-    <li><b>Absence</b> ; aucun agent, aucun coupable : le passif du sens sans passif de la forme. Qui tue le jardin ? Le texte se tait, et ce silence <b>est</b> le sujet.</li>
+    <li><b>Absence</b> : aucun agent, aucun coupable : le passif du sens sans passif de la forme. Qui tue le jardin ? Le texte se tait, et ce silence <b>est</b> le sujet.</li>
   </ul>
   <p>En copie, on ne déroule évidemment pas les cinq : on garde <b>la question qui a donné la meilleure réponse</b> :</p>
   <ul class="pairs">
     <li class="w"><span class="err">The word "quietly" shows that the garden is dying slowly.</span> <span class="why">substitution ratée : quietly ≠ slowly, et « shows that » + évidence</span></li>
     <li class="r">Everything hangs on <span class="fix">"quietly"</span>: where "slowly" would merely measure the death, "quietly" <span class="fix">makes it unprotested</span>, nature no longer even resists.</li>
   </ul>
-  <div class="tip ecrit">le test de substitution est l'outil le plus rentable des cinq : il transforme mécaniquement une observation en interprétation, puisqu'il répond d'avance à la question « pourquoi CE mot ? ». À dégainer dès qu'un mot semble important sans qu'on sache dire pourquoi.</div>
+  <div class="tip ecrit">le test de substitution est le plus utile des cinq : il transforme mécaniquement une observation en interprétation, puisqu'il répond d'avance à la question « pourquoi ce mot ? ». À employer dès qu'un mot semble important sans qu'on sache dire pourquoi.</div>
 </section>
 <section class="card" id="essay-questions" data-tags="questions citation interroger qui parle à qui rythme écho silence grille close reading interrogatoire">
   <h2>La grille d'interrogatoire d'une citation <span class="badge b2">B2</span></h2>
@@ -1747,17 +1747,17 @@ bitterly + disappointed, opposed, cold      widely + accepted, read, criticised<
     <tr><td><b>À quoi cela fait-il écho ?</b></td><td>reprise d'un mot ou d'une image d'ailleurs dans l'œuvre</td><td><i>The image recalls the opening scene, but inverted: …</i></td></tr>
     <tr><td><b>Qu'attendait-on à la place ?</b></td><td>l'horizon d'attente déjoué (genre, situation, personnage)</td><td><i>Where a declaration of love should stand, we find…</i></td></tr>
   </table>
-  <div class="note">la question « qui parle ? » est la plus négligée et la plus payante au théâtre : une même phrase est sincère, ironique ou manipulatrice selon la bouche qui la prononce et l'oreille qui l'écoute, et le dramaturge a choisi les deux.</div>
+  <div class="note">la question « qui parle ? » est la plus négligée et la plus utile au théâtre : une même phrase est sincère, ironique ou manipulatrice selon la bouche qui la prononce et l'oreille qui l'écoute, et le dramaturge a choisi les deux.</div>
   <div class="tip ecrit">au brouillon, ne pas rédiger : noter la citation + la question qui mord + trois mots de réponse. La rédaction vient ensuite, déjà orientée.</div>
 </section>
 <section class="card" id="essay-etages" data-tags="observation interprétation étages so what effet sens échelle monter analyse profondeur">
   <h2>L'échelle de l'analyse : monter d'étage en étage <span class="badge b2">B2</span></h2>
   <p>Toute analyse a quatre étages. Les copies à 11 restent au rez-de-chaussée ; les copies à 17+ montent jusqu'en haut, et c'est l'étage atteint qui fait la note, pas le nombre de citations :</p>
-  <span class="formula">\u00c9tage 0: OBSERVATION   « The sentence is very short. »            (constat)
-\u00c9tage 1: TECHNIQUE     « This clipped, verbless sentence\u2026 »        (proc\u00e9d\u00e9 nomm\u00e9)
-\u00c9tage 2: EFFET LOCAL   « \u2026freezes the narrative mid-breath\u2026 »     (ce que \u00e7a fait ici)
-\u00c9tage 3: SENS          « \u2026as if grief had suspended time itself\u2026 » (ce que \u00e7a signifie)
-\u00c9tage 4: QUESTION      « \u2026which is why "resilience" here is not recovery but endurance. »</span>
+  <span class="formula">Étage 0: OBSERVATION   « The sentence is very short. »            (constat)
+Étage 1: TECHNIQUE     « This clipped, verbless sentence… »        (procédé nommé)
+Étage 2: EFFET LOCAL   « …freezes the narrative mid-breath… »     (ce que ça fait ici)
+Étage 3: SENS          « …as if grief had suspended time itself… » (ce que ça signifie)
+Étage 4: QUESTION      « …which is why "resilience" here is not recovery but endurance. »</span>
   <p>L'ascenseur entre les étages, c'est le <b>test du « so what? »</b> : après chaque phrase d'analyse, se demander « et alors ? ». Tant qu'une réponse existe, on n'est pas en haut.</p>
   <ul class="ex">
     <li><i>The poet repeats "home" four times.</i> — so what? → <i>Each repetition strips the word of warmth.</i> — so what? → <i>By the last line, "home" names exactly what the speaker no longer has: repetition has become dispossession.</i> <span class="tr">deux « so what? » = deux étages gravis</span></li>
@@ -1766,16 +1766,16 @@ bitterly + disappointed, opposed, cold      widely + accepted, read, criticised<
     <li class="w">There is an enjambment in line 4. <span class="err">Then, in line 6, there is a metaphor. Also, we can see an alliteration.</span> <span class="why">trois observations au rez-de-chaussée : aucune ne monte</span></li>
     <li class="r">The enjambment of line 4 <span class="fix">spills the sentence over the line-break exactly as the river spills its banks, form rehearsing the flood the poem fears.</span> <span class="why">une seule observation, montée jusqu'au sens</span></li>
   </ul>
-  <div class="tip ecrit">règle d'or issue du barème : les « promising moments of analysis » qui restent aux étages 0-1 sont la signature des copies à 11. Mieux vaut trois procédés menés à l'étage 4 que dix laissés au rez-de-chaussée.</div>
+  <div class="tip ecrit">d'après le barème, les « promising moments of analysis » qui restent aux étages 0-1 sont la signature des copies à 11. Mieux vaut trois procédés menés à l'étage 4 que dix laissés au rez-de-chaussée.</div>
 </section>
 <section class="card" id="essay-concentrer" data-tags="concentrer analyse sélectivité zoom moins de citations profondeur telling detail hiérarchiser couper">
   <h2>Concentrer l'analyse : la structure en zoom <span class="badge c1">C1</span></h2>
   <p>Le barème récompense le « telling use of detail » : le détail <i>parlant</i>, choisi, pas le balayage exhaustif. Concentrer, c'est accepter de <b>sacrifier</b> : deux à trois citations par paragraphe, dont <b>une seule creusée à fond</b>.</p>
   <p>Le paragraphe concentré suit un mouvement de caméra :</p>
   <span class="formula">PLAN LARGE   →  l'affirmation (topic sentence)
-ZOOM SC\u00c8NE   →  un moment pr\u00e9cis du texte, situ\u00e9 en une phrase
-ZOOM MOT     →  la micro-citation interrog\u00e9e (l'\u00e9tage 4 se joue ici)
-PLAN LARGE   →  retour \u00e0 la question, enrichi de ce que le mot a livr\u00e9</span>
+ZOOM SCÈNE   →  un moment précis du texte, situé en une phrase
+ZOOM MOT     →  la micro-citation interrogée (l'étage 4 se joue ici)
+PLAN LARGE   →  retour à la question, enrichi de ce que le mot a livré</span>
   <ul class="ex">
     <li><b>Large</b>: Emancipation, in the play, is always paid for in silence.</li>
     <li><b>Scène</b>: Nowhere is this clearer than in the final kitchen scene, when the sisters' quarrel collapses.</li>
@@ -1785,8 +1785,8 @@ PLAN LARGE   →  retour \u00e0 la question, enrichi de ce que le mot a livr\u00
   <p>Et pour choisir <b>quoi</b> couper, trois critères de tri au brouillon :</p>
   <ul class="ex">
     <li><b>Rendement</b> : cette citation permet-elle d'atteindre l'étage 4, ou plafonne-t-elle à « ça montre que » ?</li>
-    <li><b>Angle</b>, apporte-t-elle autre chose que la précédente, ou répète-t-elle la même preuve ?</li>
-    <li><b>Question</b>, contient-elle (ou touche-t-elle) un mot-clé du sujet ?</li>
+    <li><b>Angle</b> : apporte-t-elle autre chose que la précédente, ou répète-t-elle la même preuve ?</li>
+    <li><b>Question</b> : contient-elle (ou touche-t-elle) un mot-clé du sujet ?</li>
   </ul>
   <ul class="pairs">
     <li class="w"><span class="err">Cinq citations par paragraphe, une ligne de commentaire chacune.</span> <span class="why">couverture sans profondeur : le correcteur lit « thorough but flat »</span></li>
@@ -1805,8 +1805,8 @@ PLAN LARGE   →  retour \u00e0 la question, enrichi de ce que le mot a livr\u00
   <p>Règle d'ancrage : une lecture symbolique n'est recevable que si <b>deux indices textuels au moins</b> la portent (répétition, champ lexical, position, écho). Un seul indice = hypothèse ; on la module.</p>
   <h3>2. Le dosage grammatical de la certitude</h3>
   <span class="formula">certitude forte  →  the metaphor makes clear / insists / leaves no doubt
-lecture propos\u00e9e →  suggests / hints at / invites the reader to see\u2026
-hypoth\u00e8se        →  may suggest / could be read as / it is tempting to see\u2026</span>
+lecture proposée →  suggests / hints at / invites the reader to see…
+hypothèse        →  may suggest / could be read as / it is tempting to see…</span>
   <p>Les trois niveaux dans une même copie prouvent que tu sais <b>ce que tu sais</b> : c'est de l'honnêteté critique, pas de la faiblesse.</p>
   <h3>3. L'ambiguïté assumée : le geste du palier 20</h3>
   <p>Quand deux lectures coexistent, ne pas trancher de force : le barème valorise celui qui manie « les questions complexes et les ambiguïtés sans réduire le texte ».</p>
@@ -1821,12 +1821,12 @@ hypoth\u00e8se        →  may suggest / could be read as / it is tempting to se
 </section>
 <section class="card" id="essay-vocab-critique" data-tags="vocabulaire critique critical vocabulary stagecraft parataxis foil caesura enjambment pathetic fallacy imagery motif foreshadowing free indirect speech dramatic irony">
   <h2>Le vocabulaire critique attendu <span class="badge c1">C1</span></h2>
-  <p>Le barème mentionne explicitement le « critical vocabulary » ; les meilleures copies en font un usage naturel. L'essentiel par genre :</p>
+  <p>Le barème mentionne explicitement le « critical vocabulary » ; les meilleures copies en font un usage naturel. Par genre :</p>
   <h3>Théâtre (drama)</h3>
   <table>
     <tr><th>Terme</th><th>Sens &amp; usage</th></tr>
     <tr><td><b>stagecraft</b></td><td>tout ce qui relève de la scène (décor, objets, mouvements) : <i>Beckett's stagecraft traps the couple in separate spaces.</i></td></tr>
-    <tr><td><b>stage directions</b></td><td>les didascalies, mine d'or analytique : <i>the stage directions indicate that she "cries".</i></td></tr>
+    <tr><td><b>stage directions</b></td><td>les didascalies, riches à analyser : <i>the stage directions indicate that she "cries".</i></td></tr>
     <tr><td><b>overlapping dialogue / parataxis</b></td><td>répliques qui se chevauchent / phrases juxtaposées sans liens : <i>the parataxis mirrors the chaos of her life.</i></td></tr>
     <tr><td><b>foil</b></td><td>personnage-repoussoir qui en éclaire un autre : <i>Joyce acts as a foil to Marlene.</i></td></tr>
     <tr><td><b>dramatic irony</b></td><td>le public sait ce que le personnage ignore.</td></tr>
@@ -1863,71 +1863,71 @@ the scene enacts / mirrors / echoes / annuls / lays bare</span>
 
   <h3>1. Affirmer, du neutre au massif</h3>
   <span class="formula">states / notes / observes / points out   →  neutre, factuel
-argues / contends / maintains            →  position d\u00e9fendue avec raisons
-asserts / insists                        →  affirmation appuy\u00e9e (voire trop)
-claims                                   →  \u26a0 affirme SANS convaincre : tu doutes
-shows / demonstrates / establishes / proves →  d\u00e9montr\u00e9, dossier \u00e0 l'appui</span>
+argues / contends / maintains            →  position défendue avec raisons
+asserts / insists                        →  affirmation appuyée (voire trop)
+claims                                   →  affirme sans convaincre : tu doutes
+shows / demonstrates / establishes / proves →  démontré, dossier à l'appui</span>
   <div class="note">le piège n°1 : <b>claims n'est pas neutre</b>. <i>The author claims that…</i> = « il prétend que » : tu signales ton scepticisme. Pour rester neutre : <i>states, argues</i>. Deuxième piège : <b>proves</b> est presque toujours trop fort pour un texte littéraire ; garder <i>suggests / shows</i>.</div>
 
   <h3>2. Suggérer : l'implicite</h3>
   <span class="formula">suggests        →  le passe-partout de l'implicite
-implies         →  sous-entend logiquement (\u26a0 c'est l'AUTEUR qui implies, le LECTEUR qui infers)
+implies         →  sous-entend logiquement (attention : c'est l'auteur qui implies, le lecteur qui infers)
 hints at        →  effleure, laisse deviner
-intimates       →  glisse discr\u00e8tement (tr\u00e8s soutenu)
-insinuates      →  sous-entend avec malveillance (p\u00e9joratif)</span>
+intimates       →  glisse discrètement (très soutenu)
+insinuates      →  sous-entend avec malveillance (péjoratif)</span>
   <ul class="pairs">
     <li class="w">The reader <span class="err">implies</span> that the narrator is lying. <span class="why">le lecteur déduit : infers</span></li>
     <li class="r">The text <span class="fix">implies</span>, and the reader <span class="fix">infers</span>: that the narrator is lying.</li>
   </ul>
 
   <h3>3. Révéler, voulu ou malgré soi</h3>
-  <span class="formula">reveals / discloses     →  d\u00e9voile (acte pouvant \u00eatre volontaire)
-exposes / lays bare     →  met \u00e0 nu, souvent ce qu'on cachait
-betrays                 →  trahit MALGR\u00c9 SOI (le mot en dit plus que le locuteur ne veut)
-gives away              →  laisse \u00e9chapper (plus oral)</span>
+  <span class="formula">reveals / discloses     →  dévoile (acte pouvant être volontaire)
+exposes / lays bare     →  met à nu, souvent ce qu'on cachait
+betrays                 →  trahit malgré soi (le mot en dit plus que le locuteur ne veut)
+gives away              →  laisse échapper (plus oral)</span>
   <ul class="ex">
-    <li>Her cheerful tone <b>betrays</b> a deeper unease. <span class="tr">elle ne voulait pas le montrer, betrays est LE verbe du subtexte</span></li>
+    <li>Her cheerful tone <b>betrays</b> a deeper unease. <span class="tr">elle ne voulait pas le montrer, betrays est le verbe du subtexte</span></li>
   </ul>
 
   <h3>4. Représenter &amp; incarner</h3>
-  <span class="formula">depicts / portrays      →  repr\u00e9sente, brosse (visuel)
-presents / casts X as   →  pr\u00e9sente sous un jour choisi (cadrage de l'auteur)
+  <span class="formula">depicts / portrays      →  représente, brosse (visuel)
+presents / casts X as   →  présente sous un jour choisi (cadrage de l'auteur)
 renders / captures      →  restitue avec justesse
-embodies                →  incarne (un personnage incarne une id\u00e9e)
-epitomises / encapsulates →  condense parfaitement, r\u00e9sume en un point
-symbolises / stands for →  vaut pour autre chose (signe \u2192 sens)</span>
+embodies                →  incarne (un personnage incarne une idée)
+epitomises / encapsulates →  condense parfaitement, résume en un point
+symbolises / stands for →  vaut pour autre chose (signe → sens)</span>
   <div class="note">différence utile : <b>embodies</b> = l'idée faite chair (Marlene <i>embodies</i> l'individualisme des années 80) ; <b>epitomises</b> = l'exemple parfait qui résume (this scene <i>epitomises</i> the whole play) ; <b>symbolises</b> = renvoi codé (the bag <i>symbolises</i> consumerism), trois relations différentes au sens.</div>
 
   <h3>5. Souligner &amp; mettre en avant</h3>
-  <span class="formula">emphasises / stresses         →  insiste (g\u00e9n\u00e9ral)
-highlights / underlines / underscores →  met en lumi\u00e8re, souligne
-foregrounds                   →  place au premier plan (terme critique chic)
+  <span class="formula">emphasises / stresses         →  insiste (général)
+highlights / underlines / underscores →  met en lumière, souligne
+foregrounds                   →  place au premier plan (terme critique)
 draws attention to            →  attire l'attention sur</span>
 
   <h3>6. Critiquer &amp; attaquer</h3>
   <span class="formula">questions / challenges      →  met en question, conteste
-criticises / denounces / condemns →  \u00e9chelle de virulence croissante
-satirises                   →  attaque PAR le rire, avec un but moral
-mocks / ridicules           →  moque (sans forc\u00e9ment de projet moral)
-undermines / subverts       →  sape / renverse de l'int\u00e9rieur (subverts = retourne les codes)
-debunks                     →  d\u00e9monte un mythe</span>
+criticises / denounces / condemns →  échelle de virulence croissante
+satirises                   →  attaque par le rire, avec un but moral
+mocks / ridicules           →  moque (sans forcément de projet moral)
+undermines / subverts       →  sape / renverse de l'intérieur (subverts = retourne les codes)
+debunks                     →  démonte un mythe</span>
   <ul class="pairs">
     <li class="w">Swift <span class="err">mocks</span> society in A Modest Proposal. <span class="why">vrai mais faible : le rire y a un but moral</span></li>
     <li class="r">Swift <span class="fix">satirises</span> a society that treats the poor as commodities.</li>
   </ul>
 
   <h3>7. Créer un effet &amp; le faire monter</h3>
-  <span class="formula">creates / generates / builds  →  installe (une atmosph\u00e8re, une tension)
+  <span class="formula">creates / generates / builds  →  installe (une atmosphère, une tension)
 heightens / intensifies / amplifies →  fait monter d'un cran
 evokes / conjures up          →  fait surgir (image, souvenir, monde)
-elicits                       →  provoque (une r\u00e9action chez le lecteur)</span>
+elicits                       →  provoque (une réaction chez le lecteur)</span>
 
   <h3>8. Annoncer, refléter, transformer</h3>
-  <span class="formula">foreshadows / prefigures / heralds  →  annonce discr\u00e8tement la suite
-mirrors / echoes / parallels        →  refl\u00e8te / fait \u00e9cho / suit un trac\u00e9 parall\u00e8le
+  <span class="formula">foreshadows / prefigures / heralds  →  annonce discrètement la suite
+mirrors / echoes / parallels        →  reflète / fait écho / suit un tracé parallèle
 juxtaposes / contrasts X with Y     →  met en regard
-undercuts                            →  sape ce qui pr\u00e9c\u00e8de (l'ironie structurelle)
-subverts / inverts / distorts       →  retourne les attentes / inverse / d\u00e9forme</span>
+undercuts                            →  sape ce qui précède (l'ironie structurelle)
+subverts / inverts / distorts       →  retourne les attentes / inverse / déforme</span>
   <ul class="ex">
     <li>The pastoral opening <b>is undercut by</b> a single dissonant image: the "quietly dying" garden.</li>
     <li>The final scene <b>mirrors</b> the first, <b>but inverted</b>: the same table, the seats now empty.</li>
@@ -1935,7 +1935,7 @@ subverts / inverts / distorts       →  retourne les attentes / inverse / d\u00
 
   <h3>9. Concéder (pour l'auteur comme pour toi)</h3>
   <span class="formula">concedes / acknowledges / admits / grants  →  du plus argumentatif au plus factuel
-recognises                                  →  reconna\u00eet (neutre)</span>
+recognises                                  →  reconnaît (neutre)</span>
 
   <div class="tip ecrit">gamme de précision : une copie forte utilise 10-15 verbes différents, jamais deux fois le même dans un paragraphe. Ton kit minimal à automatiser : <b>suggests · conveys · betrays · epitomises · foregrounds · undercuts · foreshadows · satirises · echoes · concedes</b>.</div>
 </section>
@@ -1944,12 +1944,12 @@ recognises                                  →  reconna\u00eet (neutre)</span>
   <h2>Adverbes &amp; adjectifs du regard critique <span class="badge c1">C1</span></h2>
   <p>Autour du verbe d'analyse, deux familles de mots portent ton jugement :</p>
   <h3>1. Les adverbes de lecture : HOW le texte fait ce qu'il fait</h3>
-  <span class="formula">subtly / overtly            →  discr\u00e8tement / ouvertement
-implicitly / explicitly     →  \u00e0 mots couverts / en toutes lettres
-ironically / paradoxically  →  signalent un renversement (\u00e0 justifier !)
-deliberately / pointedly    →  \u00e0 dessein / de fa\u00e7on appuy\u00e9e et cibl\u00e9e
-tellingly / significantly / strikingly →  \u00e9tiquettes de pertinence : « notez ce d\u00e9tail »
-repeatedly / consistently   →  \u00e0 chaque occurrence (preuve par la r\u00e9currence)</span>
+  <span class="formula">subtly / overtly            →  discrètement / ouvertement
+implicitly / explicitly     →  à mots couverts / en toutes lettres
+ironically / paradoxically  →  signalent un renversement (à justifier)
+deliberately / pointedly    →  à dessein / de façon appuyée et ciblée
+tellingly / significantly / strikingly →  étiquettes de pertinence : « notez ce détail »
+repeatedly / consistently   →  à chaque occurrence (preuve par la récurrence)</span>
   <ul class="ex">
     <li><b>Tellingly</b>, the mother is never named. <span class="tr">l'adverbe promet que le détail est signifiant : la phrase suivante doit payer cette promesse</span></li>
     <li>The play ends, <b>pointedly</b>, on the youngest sister's silence.</li>
@@ -1966,7 +1966,7 @@ repeatedly / consistently   →  \u00e0 chaque occurrence (preuve par la r\u00e9
   </table>
   <ul class="pairs">
     <li class="w">The scene is <span class="err">very sad and very strong</span>. <span class="why">jugement sans grain : vocabulaire B1</span></li>
-    <li class="r">The scene is all the more <span class="fix">poignant</span> for being so <span class="fix">understated</span>. <span class="why">all the more… for + V-ing : structure en prime</span></li>
+    <li class="r">The scene is all the more <span class="fix">poignant</span> for being so <span class="fix">understated</span>. <span class="why">all the more… for + V-ing : structure de niveau C1</span></li>
     <li class="w">This is an <span class="err">interesting</span> passage. <span class="why">interesting ne dit rien : intéressant en quoi ?</span></li>
     <li class="r">This is an <span class="fix">unsettling</span> passage, comic in form, cruel in content.</li>
   </ul>
@@ -1976,11 +1976,11 @@ repeatedly / consistently   →  \u00e0 chaque occurrence (preuve par la r\u00e9
 <section class="card" id="essay-citations" data-tags="citations quote embedding integrate analyse reporting verbs conveys epitomises colon that">
   <h2>Intégrer et analyser une citation <span class="badge c1">C1</span></h2>
   <p>Trois branchements grammaticaux possibles, la citation doit <b>se fondre dans ta syntaxe</b> :</p>
-  <span class="formula">1. that + citation fondue    →  Orwell warns that the past "…" (pas de virgule !)
+  <span class="formula">1. that + citation fondue    →  Orwell warns that the past "…" (pas de virgule)
 2. deux-points d'annonce      →  The tone darkens: "…"
 3. fragment intégré           →  The "…" of the opening line establishes…</span>
   <ul class="ex">
-    <li>Le fragment intégré doit rester <b>grammatical</b> : si la citation dit « I was afraid », on écrit <i>the narrator admits to being "afraid"</i> — on adapte la phrase, jamais la citation.</li>
+    <li>Le fragment intégré doit rester <b>grammatical</b> : si la citation dit « I was afraid », on écrit <i>the narrator admits to being "afraid"</i> : on adapte la phrase, jamais la citation.</li>
     <li>Modifier une citation : crochets et points de suspension, <i>she recalls "run[ning] barefoot" through the fields · "the garden […] was gone"</i>.</li>
   </ul>
   <p>Puis l'analyse, avec des verbes qui portent un jugement :</p>
@@ -1999,8 +1999,8 @@ engagé      →  epitomises, encapsulates, underscores, betrays, foreshadows</s
     <li class="w">Marlene is materialistic. <span class="err">For example she carries "a bright carrier bag".</span> <span class="why">décor : la citation répète l'idée sans rien prouver</span></li>
     <li class="r">Marlene enters <span class="fix">"carrying a bright carrier bag" — and it is the adjective that does the work:</span> her happiness is literally a matter of surface and shine.</li>
   </ul>
-  <p>D'où l'arme des grandes copies : la <b>micro-citation</b> ; un seul mot cité, analysé à fond (<i>everything hangs on that "perhaps"</i>). Deux mots commentés de près valent mieux que quatre lignes recopiées.</p>
-  <div class="tip ecrit">la formule reine de l'analyse : <b>procédé + citation courte + verbe riche + effet</b>. <i>The anaphora of "dire" underscores the narrator's desperate need to speak.</i> Une phrase, quatre points de méthode.</div>
+  <p>D'où la <b>micro-citation</b> : un seul mot cité, analysé à fond (<i>everything hangs on that "perhaps"</i>). Deux mots commentés de près valent mieux que quatre lignes recopiées.</p>
+  <div class="tip ecrit">la phrase d'analyse type : <b>procédé + citation courte + verbe riche + effet</b>. <i>The anaphora of "dire" underscores the narrator's desperate need to speak.</i> Une phrase, quatre points de méthode.</div>
 </section>
 <section class="card" id="essay-personnel" data-tags="réponse personnelle personal response judgement jugement what strikes me arguably i would argue sensibilité">
   <h2>La réponse personnelle : le critère oublié <span class="badge c1">C1</span></h2>
@@ -2016,7 +2016,7 @@ I would argue that…             ·  The detail I find most revealing is…
 To my mind, the real question the play asks is…
 X is often read as… , yet the text seems to me to resist that reading.</span>
   <ul class="ex">
-    <li>La dernière formule est la plus puissante : elle montre que tu connais la lecture standard <b>et</b> que tu la discutes, exactement le geste attendu au palier 20.</li>
+    <li>La dernière formule va le plus loin : elle montre que tu connais la lecture standard <b>et</b> que tu la discutes, exactement le geste attendu au palier 20.</li>
     <li>Une réponse personnelle peut aussi passer par la sensibilité au détail : choisir un mot minuscule du texte et lui faire porter l'argument (<i>everything hangs on that "perhaps"</i>).</li>
   </ul>
   <div class="tip ecrit">une à deux prises de position personnelles par essay suffisent, idéalement une dans le paragraphe le plus fort, une en conclusion. Au-delà, l'effet s'inverse.</div>
@@ -2032,7 +2032,7 @@ L, Link       →  retour à la question : It is therefore clear that… / Such 
   <p>Le même paragraphe, version modèle (sujet : la régulation des écrans) :</p>
   <ul class="ex">
     <li><b>P</b>: Regulation alone rarely changes teenage behaviour.</li>
-    <li><b>E</b>, A case in point is the Chinese gaming curfew: a study of some seven billion hours of playtime found no significant drop in heavy gaming.</li>
+    <li><b>E</b>: A case in point is the Chinese gaming curfew: a study of some seven billion hours of playtime found no significant drop in heavy gaming.</li>
     <li><b>A</b>: What this suggests is that teenagers adapt faster than lawmakers legislate; banning a platform merely displaces the behaviour, thereby leaving the underlying habit untouched.</li>
     <li><b>L</b>: Legal measures, however well-intentioned, are therefore unlikely to succeed on their own.</li>
   </ul>
@@ -2056,20 +2056,20 @@ L, Link       →  retour à la question : It is therefore clear that… / Such 
   <span class="formula">This essay will argue that…            (annonce assumée, standard A-Level)
 While X, this essay contends that…     (concession + thèse en une phrase)
 It will be argued that…                (passif impersonnel, très formel)</span>
-  <h3>Définir les termes du sujet : le réflexe qui paie</h3>
+  <h3>Définir les termes du sujet</h3>
   <p>Les correcteurs BFI le saluent explicitement dans les meilleures copies (« defined terms ») et le sanctionnent en creux dans les autres. Avant d'utiliser le mot-clé du sujet, on le problématise en une phrase :</p>
   <ul class="ex">
     <li><i>Although objective criteria of happiness can be proposed (freedom, wealth) <b>happiness can ultimately only be measured by</b> what the character herself expresses.</i></li>
     <li><i>By "resilience", I understand <b>not mere survival but</b> the capacity to transform loss into speech.</i></li>
   </ul>
-  <p class="small">Sortie d'intro : la thèse est la voie haute, mais reformuler le sujet en question directe (<i>How, then, does Churchill portray women's happiness?</i>) est aussi une sortie validée par les copies au palier 17+ — à condition que la vraie thèse arrive dès le premier paragraphe.</p>
+  <p class="small">Sortie d'intro : la thèse est la voie haute, mais reformuler le sujet en question directe (<i>How, then, does Churchill portray women's happiness?</i>) est aussi une sortie validée par les copies au palier 17+, à condition que la vraie thèse arrive dès le premier paragraphe.</p>
   <ul class="pairs">
     <li class="w"><span class="err">In this essay I am going to talk about the screens.</span> <span class="why">talk about + article fautif + aucun angle</span></li>
     <li class="r"><span class="fix">This essay will argue that regulation, though necessary, cannot succeed without education.</span></li>
     <li class="w"><span class="err">Since the dawn of time</span>, technology has changed our lives. <span class="why">cliché grandiose : à bannir des copies</span></li>
     <li class="r"><span class="fix">Over the past decade</span>, smartphones have reshaped how teenagers sleep, study and socialise.</li>
   </ul>
-  <div class="note">la thèse « concession + contention » (<i>While it is true that…, this essay will contend that…</i>) annonce d'emblée une copie nuancée : c'est la formule la plus rentable qui existe.</div>
+  <div class="note">la thèse « concession + contention » (<i>While it is true that…, this essay will contend that…</i>) annonce d'emblée une copie nuancée.</div>
 </section>
 <section class="card" id="essay-conclusion" data-tags="essay conclusion to conclude on balance ultimately ouverture synthèse">
   <h2>Conclure sans « To conclude » <span class="badge b2">B2</span></h2>
@@ -2088,7 +2088,7 @@ Reprise   →  nominalisation + modal : The failure of X … would indicate that
     <li class="w"><span class="err">In conclusion, I have shown</span> my three arguments. <span class="why">on ne récite pas le plan</span></li>
     <li class="r"><span class="fix">The evidence examined here suggests that</span> environment, not exhortation, is what shifts teenage habits.</li>
   </ul>
-  <div class="tip ecrit">interdiction personnelle : jamais deux fois le même connecteur de conclusion dans l'année. Alterner <i>On balance / Ultimately / All things considered / In the final analysis</i>.</div>
+  <div class="tip ecrit">varier les connecteurs de conclusion d'un essay à l'autre : alterner <i>On balance / Ultimately / All things considered / In the final analysis</i>.</div>
 </section>
 <section class="card" id="essay-structure-fr" data-tags="structure française annonce de plan to answer this question i will first french style forward thrust signposting liste">
   <h2>Désapprendre les réflexes français <span class="badge b2">B2</span></h2>
@@ -2107,7 +2107,7 @@ It is precisely this ambiguity that the final scene exploits…</span>
   <h3>3. Le signposting lourd</h3>
   <ul class="pairs">
     <li class="w"><span class="err">In this second part, we will now analyse</span> the theme of freedom. <span class="why">échafaudage visible</span></li>
-    <li class="r"><span class="fix">Freedom, though, comes at a price the play refuses to hide.</span> <span class="why">la transition EST la topic sentence</span></li>
+    <li class="r"><span class="fix">Freedom, though, comes at a price the play refuses to hide.</span> <span class="why">la transition est la topic sentence</span></li>
   </ul>
   <div class="note">le « nous » académique français (<i>we will see that…</i>) n'existe pas dans l'essay anglais : soit l'impersonnel (<i>the play suggests</i>), soit un <i>I</i> critique assumé (<i>I would argue</i>).</div>
 </section>
@@ -2168,7 +2168,7 @@ X stems from Y  ·  X is rooted in Y  ·  X arises from Y</span>
   </ul>
   <h3>3. Le but</h3>
   <span class="formula">in order to / so as to + V   ·   so that + S + can/will   ·   with a view to + V-ing
-négation : so as not to + V   (jamais « for not » !)</span>
+négation : so as not to + V   (jamais « for not »)</span>
   <ul class="pairs">
     <li class="w">He whispered <span class="err">for not to wake</span> the baby. <span class="why">le but négatif = so as not to / in order not to</span></li>
     <li class="r">He whispered <span class="fix">so as not to wake</span> the baby.</li>
@@ -2222,7 +2222,7 @@ namely / in particular            →  préciser         Take X: …  →  attaq
 </section>
 <section class="card" id="essay-bannies" data-tags="phrases à bannir according to me nowadays more and more as we can see i will talk about last but not least clichés">
   <h2>Les phrases à bannir (et leurs remplaçantes) <span class="badge b2">B2</span></h2>
-  <p>Chaque formule de gauche coûte des points par sa seule présence. La colonne de droite dit la même chose, un niveau au-dessus.</p>
+  <p>Les formules de gauche passent mal à l'écrit. La colonne de droite dit la même chose, un niveau au-dessus.</p>
   <ul class="pairs">
     <li class="w"><span class="err">According to me</span>, … <span class="why">according to = source externe uniquement</span></li>
     <li class="r"><span class="fix">In my view</span>, … / <span class="fix">To my mind</span>, … / <span class="fix">Arguably</span>, …</li>
@@ -2246,14 +2246,14 @@ namely / in particular            →  préciser         Take X: …  →  attaq
 <div class="group-head"><span>Boucler</span></div>
 <section class="card" id="essay-checklist" data-tags="checklist relecture proofreading essay vérification s accords virgules calques connecteurs">
   <h2>La checklist de relecture (5 minutes, dans cet ordre) <span class="badge b2">B2</span></h2>
-  <p>À la fin de chaque essay, cinq balayages rapides ; un objectif par passage, jamais tout à la fois :</p>
+  <p>À la fin de chaque essay, six balayages rapides ; un objectif par passage, jamais tout à la fois :</p>
   <ul class="ex">
-    <li><b>1. Les -s</b> ; chaque verbe au présent avec sujet singulier : <i>the author suggest<b>s</b>, this show<b>s</b></i>. Puis les faux pluriels : <i>informations, advices, researches</i> → tout au singulier.</li>
+    <li><b>1. Les -s</b> : chaque verbe au présent avec sujet singulier : <i>the author suggest<b>s</b>, this show<b>s</b></i>. Puis les faux pluriels : <i>informations, advices, researches</i> → tout au singulier.</li>
     <li><b>2. Les temps</b> : l'œuvre au présent, l'histoire au prétérit, le débat au present perfect. Chercher chaque <i>since/for/ago</i> et vérifier le temps qui l'accompagne.</li>
-    <li><b>3. Les calques</b>, scanner les dix suspects : <i>am agree · explain me · discuss about · depend of · despite of · want that · in a first time · according to me · the + généralité · when + will</i>.</li>
-    <li><b>4. La ponctuation</b>, pas de virgule seule entre deux phrases complètes (comma splice) ; virgule après les connecteurs en tête (<i>However, …</i>) ; pas d'espace avant <code>: ; ? !</code></li>
-    <li><b>5. Le niveau</b> ; la copie contient-elle au moins : une inversion, une clivée, un conditionnel élaboré, deux connecteurs C1, un this + nom-résumé ? S'il en manque, une phrase se réécrit en deux minutes.</li>
-    <li><b>6. La profondeur</b> : chaque paragraphe a-t-il UNE citation menée jusqu'à l'étage du sens (so what? × 2) ? Un paragraphe où tout reste au constat se renforce en creusant son meilleur mot, pas en ajoutant une citation.</li>
+    <li><b>3. Les calques</b> : scanner les dix suspects : <i>am agree · explain me · discuss about · depend of · despite of · want that · in a first time · according to me · the + généralité · when + will</i>.</li>
+    <li><b>4. La ponctuation</b> : pas de virgule seule entre deux phrases complètes (comma splice) ; virgule après les connecteurs en tête (<i>However, …</i>) ; pas d'espace avant <code>: ; ? !</code></li>
+    <li><b>5. Le niveau</b> : la copie contient-elle au moins : une inversion, une clivée, un conditionnel élaboré, deux connecteurs C1, un this + nom-résumé ? S'il en manque, une phrase se réécrit en deux minutes.</li>
+    <li><b>6. La profondeur</b> : chaque paragraphe a-t-il une citation menée jusqu'à l'étage du sens (so what? × 2) ? Un paragraphe où tout reste au constat se renforce en creusant son meilleur mot, pas en ajoutant une citation.</li>
   </ul>
   <div class="tip ecrit">relire <b>à rebours</b>, dernière phrase vers la première, pour les balayages 1 et 3 : privé du sens global, l'œil ne voit plus que la grammaire.</div>
 </section>
@@ -2263,7 +2263,7 @@ namely / in particular            →  préciser         Take X: …  →  attaq
 <div class="panel" id="t6">
 <section class="card" data-tags="exercices quiz entraînement qcm">
   <h2>Séries auto-corrigées</h2>
-  <p>Choisis une série, réponds, et lis <b>chaque explication</b>, y compris quand tu as juste : c'est là que la règle se fixe. Le score se remet à zéro quand tu changes de série ou recharges la page.</p>
+  <p>Choisis une série et réponds. Le score se remet à zéro quand tu changes de série ou recharges la page.</p>
   <div class="quiz-controls">
     <label for="quizSelect" class="small">Série :</label>
     <select id="quizSelect"></select>
@@ -2315,7 +2315,7 @@ var QUIZ = [
  {q:"Sorry, tomorrow I ___ come to training.", o:["won't can","won't be able to","can't to","will can't"], a:1, e:"Deux modaux ne se suivent jamais → will be able to."},
  {q:"Please remember ___ the door when you leave.", o:["locking","to lock","lock","having locked"], a:1, e:"remember to + V = penser à faire (futur) ; remember + V-ing = se souvenir d'avoir fait."},
  {q:"I'll never forget ___ the Northern Lights for the first time.", o:["to see","seeing","see","that I see"], a:1, e:"Souvenir marquant → forget + V-ing."},
- {q:"My parents want ___ harder this year.", o:["that I work","me to work","me working","that I will work"], a:1, e:"want + objet + to V. « Want that » n'existe pas : c'est LE calque à bannir."},
+ {q:"My parents want ___ harder this year.", o:["that I work","me to work","me working","that I will work"], a:1, e:"want + objet + to V. « Want that » n'existe pas : calque à éviter."},
  {q:"___ people attended the meeting, so it was cancelled.", o:["A few","Few","Little","A little"], a:1, e:"Sens négatif (presque personne) → few sans article. A few = quelques (positif)."},
  {q:"___ my friends has ever been to Japan.", o:["None of","No of","Any of","Neither"], a:0, e:"none of + groupe. (Neither = aucun des deux seulement.)"},
  {q:"She ___ to the cinema.", o:["goes rarely","rarely goes","goes rare","rare goes"], a:1, e:"Adverbe de fréquence en position médiane : avant le verbe lexical."},
@@ -2324,7 +2324,7 @@ var QUIZ = [
  {q:"He's ___ interesting speaker that nobody checks their phone.", o:["a so","such an","so an","such"], a:1, e:"such + article + (adj) + nom : such an interesting speaker that…"}
 ]},
 { name: "Pièges de francophones", qs: [
- {q:"I completely ___ with your analysis.", o:["am agree","agree","am agreeing to","agree to"], a:1, e:"agree est un verbe : I agree. « I am agree » est le calque n°1 du français."},
+ {q:"I completely ___ with your analysis.", o:["am agree","agree","am agreeing to","agree to"], a:1, e:"agree est un verbe : I agree. « I am agree » est le calque le plus fréquent."},
  {q:"Could you ___ this rule?", o:["explain me","explain to me","explain me to","explain"], a:3, e:"explain + chose (+ to sb) : Could you explain this rule (to me)? Jamais « explain me »."},
  {q:"Everything ___ the weather.", o:["depends of","depends on","depends to","is depending of"], a:1, e:"depend ON, toujours."},
  {q:"We ___ politics for hours last night.", o:["discussed about","discussed","have discussed about","discussed on"], a:1, e:"discuss est transitif direct : discuss sth (last night → prétérit)."},
@@ -2350,16 +2350,16 @@ var QUIZ = [
  {q:"The law failed___ it was never properly enforced.", o:[", ",": ","; ","… "], a:2, e:"Deux propositions complètes liées sans conjonction → point-virgule (la virgule seule = comma splice)."},
  {q:"a slow, ___ steady, recovery", o:["albeit","although","despite","whereas"], a:0, e:"albeit + adjectif/syntagme (pas de proposition) : très C1."},
  {q:"___ are the days when students wrote everything by hand.", o:["Gone","Going","Went","Go"], a:0, e:"Fronting figé : Gone are the days when… (inversion stylistique)."},
- {q:"Admittedly, screens are useful. ___, their overuse harms sleep.", o:["Nevertheless","Moreover","Therefore","Namely"], a:0, e:"Concession puis opposition : Admittedly… Nevertheless… — le squelette du paragraphe parfait."},
+ {q:"Admittedly, screens are useful. ___, their overuse harms sleep.", o:["Nevertheless","Moreover","Therefore","Namely"], a:0, e:"Concession puis opposition : Admittedly… Nevertheless… : le squelette du paragraphe de concession."},
  {q:"What ___ is consistency, not talent.", o:["matters","does it matter","it matters","matter"], a:0, e:"Pseudo-clivée : What matters is… (What + verbe + is)."}
 ]},
 { name: "Rédiger l'essay", qs: [
  {q:"La meilleure topic sentence :", o:["In this paragraph I will talk about regulation.","Regulation alone rarely changes teenage behaviour.","Now let's see the second argument.","There are many things to say about regulation."], a:1, e:"Une topic sentence est une mini-thèse discutable, jamais une annonce de plan."},
- {q:"___, screens are useful; however, their overuse harms sleep.", o:["Admittedly","Moreover","Namely","Hence"], a:0, e:"Concéder puis retourner : Admittedly… However… — le squelette du paragraphe de concession."},
- {q:"In chapter two, Winston ___ against the Party.", o:["rebelled","rebels","has rebelled","was rebelling"], a:1, e:"Ce qui se passe DANS l'œuvre s'analyse au présent simple (literary present)."},
+ {q:"___, screens are useful; however, their overuse harms sleep.", o:["Admittedly","Moreover","Namely","Hence"], a:0, e:"Concéder puis retourner : Admittedly… However… : le squelette du paragraphe de concession."},
+ {q:"In chapter two, Winston ___ against the Party.", o:["rebelled","rebels","has rebelled","was rebelling"], a:1, e:"Ce qui se passe dans l'œuvre s'analyse au présent simple (literary present)."},
  {q:"Critics ___ that the ending is ambiguous.", o:["argued since decades","have long argued","are arguing since long","argue since a long time"], a:1, e:"Débat critique toujours ouvert → present perfect : Critics have long argued…"},
- {q:"Blue light delays melatonin release, ___ postponing sleep.", o:["for","thereby","that's why","so that"], a:1, e:"thereby + V-ing : conséquence élégante en fin de phrase."},
- {q:"___ solving the problem, the ban made it worse.", o:["Far from","Instead","Despite of","Rather"], a:0, e:"Far from + V-ing = loin de résoudre… : renversement très C1."},
+ {q:"Blue light delays melatonin release, ___ postponing sleep.", o:["for","thereby","that's why","so that"], a:1, e:"thereby + V-ing : conséquence en fin de phrase."},
+ {q:"___ solving the problem, the ban made it worse.", o:["Far from","Instead","Despite of","Rather"], a:0, e:"Far from + V-ing = loin de résoudre… : renversement de niveau C1."},
  {q:"He whispered ___ wake the baby.", o:["for not to","so as not to","to not for","for don't"], a:1, e:"But négatif : so as not to / in order not to. Jamais « for not »."},
  {q:"The number of students ___ doubled since 2020.", o:["have","has","are","were"], a:1, e:"the number of + pluriel → verbe au singulier (≠ a number of → pluriel)."},
  {q:"One of the main reasons ___ economic.", o:["are","is","were","be"], a:1, e:"Le sujet réel est one → singulier."},
@@ -2373,35 +2373,35 @@ var QUIZ = [
  {q:"Ce qui sépare surtout une copie à 14 d'une copie à 17 :", o:["Le nombre de citations","Analyser au lieu de raconter, et hiérarchiser","La longueur de la copie","Un anglais sans aucune faute"], a:1, e:"Le barème est explicite : à 14, la copie « tends to the narrative » ; à 17, close reading, sélectivité et réponse personnelle."},
  {q:"Une copie brillante mais courte / en notes (3e essay sacrifié) :", o:["Perd 2 points","Est notée normalement","Tombe au palier 5","Est annulée"], a:2, e:"Le barème réserve le Key Point 5 aux copies brèves ou en notes : trois essays complets sont attendus."},
  {q:"Des fautes d'anglais occasionnelles qui ne gênent pas la communication :", o:["Interdisent le palier 20","N'empêchent pas le palier 20","Font perdre 5 points","Sont ignorées totalement"], a:1, e:"Une copie exemplaire a atteint KP 20 malgré des « occasional language errors » : la langue n'est qu'un critère parmi six."},
- {q:"Phrase d'ANALYSE (et non de paraphrase) :", o:["Then Marlene visits her sister and they argue.","At the end, the heroine cries, which shows she is sad.","The clipped stage direction (she \"cries\") undercuts the whole facade of success.","The play is about women and work."], a:2, e:"Procédé nommé (stage direction) + micro-citation + effet (undercuts the facade) : la recette complète."},
+ {q:"Phrase d'analyse (et non de paraphrase) :", o:["Then Marlene visits her sister and they argue.","At the end, the heroine cries, which shows she is sad.","The clipped stage direction (she \"cries\") undercuts the whole facade of success.","The play is about women and work."], a:2, e:"Procédé nommé (stage direction) + micro-citation + effet (undercuts the facade) : la recette complète."},
  {q:"Un \"foil\" est :", o:["Un retournement final","Un personnage-repoussoir qui en éclaire un autre","Une didascalie","Une métaphore filée"], a:1, e:"Foil = personnage construit en contraste pour révéler un autre (Joyce est le foil de Marlene)."},
  {q:"La \"pathetic fallacy\" désigne :", o:["Un argument fallacieux","La nature qui reflète l'émotion des personnages","Un personnage pathétique","Une erreur de l'auteur"], a:1, e:"Pathetic fallacy : le paysage porte l'émotion, the storm performs the mourning."},
  {q:"Une \"caesura\" est :", o:["Une coupe au milieu du vers","La dernière strophe","Une rime interne","Un vers trop long"], a:0, e:"Césure : pause marquée au cœur du vers, à relier à un effet (the caesura breaks the line as grief breaks the speech)."},
  {q:"Début d'essay à éviter absolument :", o:["While few would deny that…","To answer this question, I will first show X, secondly Y, finally Z.","Rarely has a technology been so…","In the 1980s, when the play was written…"], a:1, e:"L'annonce de plan mécanique est le « French style » que les correcteurs repèrent immédiatement : la thèse doit contenir le plan sans l'annoncer."},
  {q:"\"There is an alliteration in line 3.\", le problème :", o:["L'allitération n'existe pas en anglais","Il faut citer la ligne entière","Le procédé est nommé mais sans effet ni lien à la question","Il fallait dire assonance"], a:2, e:"Un terme technique seul ne vaut rien : procédé → effet → question, toujours."},
  {q:"Le sujet porte sur \"places\". Pour éviter la dérive :", o:["Parler de tous les thèmes","Définir \"places\" en intro et le recycler dans chaque topic sentence","Remplacer par \"settings\" partout","L'éviter pour ne pas se répéter"], a:1, e:"Une copie exemplaire a perdu des points exactement là-dessus : définir le terme, puis le faire réapparaître aux points stratégiques."},
- {q:"Citation-PREUVE (vs décor) :", o:["She is rich, for example she has money.","Her entrance \"carrying a bright carrier bag\" makes happiness a matter of surface: the adjective does the work.","As the text says: [4 lignes recopiées].","The author uses many quotes."], a:1, e:"Si l'argument survit à la suppression de la citation, elle était décorative. Ici, l'analyse naît DE la citation."},
+ {q:"Citation-preuve (vs décor) :", o:["She is rich, for example she has money.","Her entrance \"carrying a bright carrier bag\" makes happiness a matter of surface: the adjective does the work.","As the text says: [4 lignes recopiées].","The author uses many quotes."], a:1, e:"Si l'argument survit à la suppression de la citation, elle était décorative. Ici, l'analyse naît de la citation."},
  {q:"La \"réponse personnelle\" que récompense le barème :", o:["I really liked this scene.","In my opinion the book is interesting.","What strikes me most is how laughter itself becomes the trap.","Everyone agrees the ending is sad."], a:2, e:"Personnel = un jugement interprétatif assumé et argumentable, pas un avis de spectateur."}
 ]},
 { name: "Interprétation & close reading", qs: [
- {q:"Le \"test de substitution\" consiste à :", o:["Remplacer la citation par une paraphrase","Imaginer le mot banal que l'auteur n'a PAS choisi, et mesurer la différence","Changer les mots de la citation","Traduire le mot en français"], a:1, e:"Comparer le mot choisi au mot attendu répond d'avance à la question « pourquoi CE mot ? » : c'est l'interprétation instantanée."},
+ {q:"Le \"test de substitution\" consiste à :", o:["Remplacer la citation par une paraphrase","Imaginer le mot banal que l'auteur n'a pas choisi, et mesurer la différence","Changer les mots de la citation","Traduire le mot en français"], a:1, e:"Comparer le mot choisi au mot attendu répond d'avance à la question « pourquoi ce mot ? »."},
  {q:"Dans \"the garden was quietly dying\", l'interprétation la plus riche de \"quietly\" :", o:["Le jardin meurt lentement","Le jardin meurt sans que personne ne proteste : pas même lui","Le jardin est silencieux","L'auteur aime les adverbes"], a:1, e:"quietly ≠ slowly : l'adverbe ne mesure pas la mort, il la rend consentie ; c'est ce que révèle la substitution."},
  {q:"Le \"so what?\" test sert à :", o:["Vérifier l'orthographe","Monter d'un étage à chaque réponse, jusqu'au sens","Raccourcir la copie","Trouver plus de citations"], a:1, e:"Tant qu'on peut répondre à « et alors ? », l'analyse n'est pas finie : chaque réponse gravit un étage."},
  {q:"Étage 0 (simple observation) :", o:["The clipped sentence freezes the narrative.","The sentence is very short.","Brevity here enacts shock.","The verbless fragment suspends time."], a:1, e:"« The sentence is very short » constate sans nommer ni interpréter : c'est le rez-de-chaussée."},
  {q:"Meilleure répartition des citations dans un paragraphe :", o:["Cinq citations, une ligne chacune","Aucune citation, que des idées","Deux citations : une d'appui, une creusée à fond","Dix micro-citations"], a:2, e:"Le barème récompense le « telling use of detail » : profondeur sur une citation > couverture superficielle."},
  {q:"La structure en zoom d'un paragraphe concentré :", o:["Mot → scène → large → mot","Large → scène → mot → large","Scène → scène → scène","Large → large → mot"], a:1, e:"Plan large (affirmation) → zoom scène → zoom mot (l'analyse profonde) → retour large (la question)."},
  {q:"Une lecture symbolique est recevable si :", o:["Elle est originale","Au moins deux indices textuels la portent","Le professeur l'a dite","Le symbole est universel"], a:1, e:"Un indice = hypothèse (à moduler avec may/could) ; deux indices ou plus = lecture défendable."},
- {q:"Verbe pour une HYPOTHÈSE de lecture :", o:["makes clear","proves","could be read as","leaves no doubt"], a:2, e:"Doser la certitude : makes clear / suggests / could be read as, trois niveaux à faire coexister dans la copie."},
+ {q:"Verbe pour une hypothèse de lecture :", o:["makes clear","proves","could be read as","leaves no doubt"], a:2, e:"Doser la certitude : makes clear / suggests / could be read as, trois niveaux à faire coexister dans la copie."},
  {q:"Face à deux lectures contradictoires d'une scène, le geste « palier 20 » :", o:["Trancher au hasard","Les ignorer toutes les deux","Montrer que le texte soutient les deux et refuse de choisir","Dire qu'on ne peut pas savoir"], a:2, e:"L'ambiguïté maîtrisée s'analyse (« the text sustains both readings ») ; l'ambiguïté subie abdique (« we cannot know »)."},
  {q:"La question d'interrogatoire la plus négligée au théâtre :", o:["Quel est le rythme ?","Qui parle, et à qui ?","Y a-t-il une métaphore ?","Combien de lignes ?"], a:1, e:"Une même réplique est sincère, ironique ou manipulatrice selon le locuteur et le destinataire, choisis par le dramaturge."},
  {q:"\"What the speech never mentions is precisely…\" exploite :", o:["La répétition","Le silence du texte (ce qui n'est pas dit)","La ponctuation","Le titre"], a:1, e:"L'absence (euphémismes, ellipses, sujets évités) est souvent le cœur du texte."},
  {q:"\"There is a metaphor in line 6. Also an alliteration.\", le défaut :", o:["Trop de vocabulaire technique","Des observations juxtaposées qui ne montent jamais vers le sens","Les lignes ne sont pas citées","Il fallait commencer par l'allitération"], a:1, e:"Trois constats au rez-de-chaussée valent moins qu'un seul procédé mené jusqu'à l'étage du sens."}
 ]},
 { name: "Verbes d'analyse & lexique critique", qs: [
- {q:"\"The author ___ that the reform was inevitable\", pour signaler ton SCEPTICISME :", o:["states","argues","claims","notes"], a:2, e:"claims = affirme sans convaincre : c'est le seul verbe de la liste qui porte un doute."},
+ {q:"\"The author ___ that the reform was inevitable\", pour signaler ton scepticisme :", o:["states","argues","claims","notes"], a:2, e:"claims = affirme sans convaincre : c'est le seul verbe de la liste qui porte un doute."},
  {q:"C'est l'auteur qui ___, c'est le lecteur qui ___ :", o:["infers / implies","implies / infers","claims / implies","infers / suggests"], a:1, e:"L'auteur sous-entend (implies), le lecteur déduit (infers) : le duo piège par excellence."},
- {q:"\"Her cheerful tone ___ a deeper unease\" (malgré elle) :", o:["shows","reveals","betrays","states"], a:2, e:"betrays = trahit involontairement : LE verbe du subtexte."},
- {q:"Swift attaque par le rire AVEC un but moral :", o:["mocks","ridicules","satirises","laughs at"], a:2, e:"satirise = moquer pour corriger ; mock/ridicule = moquer, sans projet moral nécessaire."},
+ {q:"\"Her cheerful tone ___ a deeper unease\" (malgré elle) :", o:["shows","reveals","betrays","states"], a:2, e:"betrays = trahit involontairement : le verbe du subtexte."},
+ {q:"Swift attaque par le rire avec un but moral :", o:["mocks","ridicules","satirises","laughs at"], a:2, e:"satirise = moquer pour corriger ; mock/ridicule = moquer, sans projet moral nécessaire."},
  {q:"Marlene ___ the individualism of the 1980s (elle l'incarne) :", o:["symbolises","embodies","epitomises","stands for"], a:1, e:"embodies = l'idée faite personnage ; epitomises = l'exemple qui résume ; symbolises = le renvoi codé."},
  {q:"Verbe trop fort pour un texte littéraire :", o:["suggests","proves","conveys","evokes"], a:1, e:"Un texte littéraire ne \"prouve\" presque jamais : suggests / shows suffisent et restent défendables."},
  {q:"\"The pastoral opening is ___ by a dissonant image\" (sapé de l'intérieur) :", o:["undercut","highlighted","echoed","heralded"], a:0, e:"undercuts = sape ce qui précède : l'ironie structurelle."},
@@ -2409,11 +2409,11 @@ var QUIZ = [
  {q:"Un personnage tiraillé entre deux sentiments est ___ ; un texte à double lecture est ___ :", o:["ambiguous / ambivalent","ambivalent / ambiguous","both ambiguous","both ambivalent"], a:1, e:"ambivalent = deux émotions contraires (personne) ; ambiguous = deux lectures (texte)."},
  {q:"\"___, the mother is never named\" ; l'adverbe qui promet un détail signifiant :", o:["Basically","Tellingly","Luckily","Mostly"], a:1, e:"Tellingly / significantly / strikingly étiquettent le détail comme parlant, à charge de le prouver ensuite."},
  {q:"Remplacer \"very sad and very strong\" :", o:["extremely sad and strong","all the more poignant for being so understated","sadder and stronger","very very moving"], a:1, e:"Adjectifs à grain fin (poignant, understated) + structure all the more… for."},
- {q:"Mettre au premier plan (terme critique) :", o:["foregrounds","backgrounds","enlightens","increases"], a:0, e:"foregrounds = place au premier plan : le verbe chic de la mise en avant."}
+ {q:"Mettre au premier plan (terme critique) :", o:["foregrounds","backgrounds","enlightens","increases"], a:0, e:"foregrounds = place au premier plan."}
 ]},
 { name: "Nouveaux pièges & précision", qs: [
  {q:"I don't know what ___.", o:["is the answer","the answer is","does the answer","is it the answer"], a:1, e:"Question enchâssée : l'inversion disparaît → what the answer is."},
- {q:"Take an umbrella ___ it rains.", o:["if","in case","unless","when"], a:1, e:"Précaution prise AVANT de savoir → in case + présent (≠ if)."},
+ {q:"Take an umbrella ___ it rains.", o:["if","in case","unless","when"], a:1, e:"Précaution prise avant de savoir → in case + présent (≠ if)."},
  {q:"___ her intervention, the project would have failed.", o:["Without that","But for","Despite","Unless"], a:1, e:"But for + nom = sans… (irréel) : équivalent condensé de if it hadn't been for."},
  {q:"This documentary is ___ ; I was ___ .", o:["fascinated / fascinating","fascinating / fascinated","fascinate / fascinated","fascinating / fascinating"], a:1, e:"-ing = ce que la chose provoque ; -ed = ce que je ressens."},
  {q:"___ I said earlier, the context matters.", o:["Like","As","Such as","So"], a:1, e:"Devant une proposition, l'écrit soigné exige as (like + nom)."},
@@ -2436,7 +2436,7 @@ var QUIZ = [
  {q:"You ___ told me: I would have helped!", o:["can have","could have","must have","may have"], a:1, e:"could have + V-en = reproche / occasion manquée : tu aurais pu me le dire."},
  {q:"She's not used to ___ criticised in public.", o:["be","being","been","have been"], a:1, e:"be used to + V-ing, ici au passif gérondif : being criticised."},
  {q:"Rarely ___ such a moving performance.", o:["I have seen","have I seen","I saw","did I see it"], a:1, e:"Rarely en tête → inversion : have I seen."},
- {q:"The teacher made us ___ the whole essay.", o:["to rewrite","rewrite","rewriting","rewrote"], a:1, e:"make + objet + base verbale sans to. (Au passif : we were made TO rewrite.)"},
+ {q:"The teacher made us ___ the whole essay.", o:["to rewrite","rewrite","rewriting","rewrote"], a:1, e:"make + objet + base verbale sans to. (Au passif, to revient : we were made to rewrite.)"},
  {q:"___ anyone call, please take a message.", o:["If","Should","Would","Had"], a:1, e:"Should + sujet + base = éventualité formelle (= If anyone should call)."},
  {q:"Hardly ___ the door when the alarm went off.", o:["I had opened","had I opened","I opened","did I opened"], a:1, e:"Hardly + past perfect inversé + when : Hardly had I opened…"},
  {q:"Most ___ time online is spent on three apps.", o:["of teenagers'","teenagers","of the teenagers","teenager"], a:0, e:"most of + déterminant (ici le génitif teenagers') : most of teenagers' time."},
