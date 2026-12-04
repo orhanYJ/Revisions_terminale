@@ -1,0 +1,469 @@
+{
+ "groupes": [
+  {
+   "t": "Programme et épreuve",
+   "l": [
+    {
+     "t": "Programme de physique-chimie de terminale générale",
+     "u": "https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/92/9/spe249_annexe_1158929.pdf",
+     "d": "Annexe du Bulletin officiel spécial n° 8 du 25 juillet 2019 : notions, capacités exigibles et capacités expérimentales de la spécialité.",
+     "k": "pdf",
+     "s": true
+    },
+    {
+     "t": "Bulletin officiel spécial n° 4 du 17 septembre 2026",
+     "u": "https://www.education.gouv.fr/sites/default/files/document/bulletin-officiel-special-ndeg-4-du-17-septembre-2026-523116.pdf",
+     "d": "Note de service du 11 septembre 2026 (p. 126 et suivantes) : épreuve dès 2027, écrit de 3 h 30, ECE d'une heure, maîtrise de la langue.",
+     "k": "pdf"
+    },
+    {
+     "t": "Évaluation des compétences expérimentales des épreuves de physique-chimie et de SVT du baccalauréat général, session 2026",
+     "u": "https://sites.ac-nancy-metz.fr/physique/wp_local/news2/images/2026_ece_bcg.pdf",
+     "d": "Note de service du 11 décembre 2025 (copie de l'académie de Nancy-Metz) : banque nationale de situations, choix académique, calendrier de l'ECE.",
+     "k": "pdf"
+    },
+    {
+     "t": "Mesure et incertitudes au lycée",
+     "u": "https://eduscol.education.fr/document/7067/download",
+     "d": "Ressource Eduscol (groupe IREM de l'Université de Paris) : variabilité de la mesure, incertitude-type, comparaison à une valeur de référence, histogrammes en Python.",
+     "k": "pdf"
+    }
+   ]
+  },
+  {
+   "t": "Sujets et annales",
+   "l": [
+    {
+     "t": "Sujets de bac par centre d'examen",
+     "u": "https://www.labolycee.org/centres",
+     "d": "Labolycée, association de professeurs : sujets de spécialité physique-chimie et corrigés classés par centre d'examen et par année.",
+     "k": "annales",
+     "s": true
+    },
+    {
+     "t": "Acide-Base : exercices corrigés",
+     "u": "https://www.labolycee.org/themas/acide-base?cursus=tale-specialite-physique-chimie",
+     "d": "Labolycée : exercices de bac corrigés sur les couples acide-base, le pH et les réactions acide-base (chapitre 1).",
+     "k": "annales"
+    },
+    {
+     "t": "Spectroscopie : exercices corrigés",
+     "u": "https://www.labolycee.org/themas/spectroscopie?cursus=tale-specialite-physique-chimie",
+     "d": "Labolycée : exercices de bac corrigés sur les spectres infrarouges et UV-visible (chapitre 2).",
+     "k": "annales"
+    },
+    {
+     "t": "Beer-Lambert : exercices corrigés",
+     "u": "https://www.labolycee.org/themas/beer-lambert?cursus=tale-specialite-physique-chimie",
+     "d": "Labolycée : exercices de bac corrigés sur l'absorbance, la loi de Beer-Lambert et le dosage par étalonnage (chapitre 2).",
+     "k": "annales"
+    },
+    {
+     "t": "Titrage pH-métrique : exercices corrigés",
+     "u": "https://www.labolycee.org/themas/titrage-ph-metrique?cursus=tale-specialite-physique-chimie",
+     "d": "Labolycée : exercices de bac corrigés sur les titrages suivis au pH-mètre, l'équivalence et la méthode des tangentes (chapitre 3).",
+     "k": "annales"
+    },
+    {
+     "t": "Titrage conductimétrique : exercices corrigés",
+     "u": "https://www.labolycee.org/themas/titrage-conductimetrique?cursus=tale-specialite-physique-chimie",
+     "d": "Labolycée : exercices de bac corrigés sur les titrages suivis par conductimétrie et la loi de Kohlrausch (chapitre 3).",
+     "k": "annales"
+    },
+    {
+     "t": "Effet photoélectrique : exercices corrigés",
+     "u": "https://www.labolycee.org/themas/effet-photoelectrique?cursus=tale-specialite-physique-chimie",
+     "d": "Labolycée : exercices de bac corrigés sur le photon, l'effet photoélectrique et le rendement des cellules (chapitre 4).",
+     "k": "annales"
+    },
+    {
+     "t": "Lunette astronomique : exercices corrigés",
+     "u": "https://www.labolycee.org/themas/lunette-astronomique?cursus=tale-specialite-physique-chimie",
+     "d": "Labolycée : exercices de bac corrigés sur la lunette afocale, l'image intermédiaire et le grossissement (chapitre 5).",
+     "k": "annales"
+    },
+    {
+     "t": "Diffraction : exercices corrigés",
+     "u": "https://www.labolycee.org/themas/diffraction?cursus=tale-specialite-physique-chimie",
+     "d": "Labolycée : exercices de bac corrigés sur la diffraction par une fente ou un fil et la relation θ = λ/a (chapitre 6).",
+     "k": "annales",
+     "s": true
+    },
+    {
+     "t": "Interférences : exercices corrigés",
+     "u": "https://www.labolycee.org/themas/interferences?cursus=tale-specialite-physique-chimie",
+     "d": "Labolycée : exercices de bac corrigés sur les interférences, la différence de marche et les fentes d'Young (chapitre 6).",
+     "k": "annales"
+    },
+    {
+     "t": "Intensité sonore : exercices corrigés",
+     "u": "https://www.labolycee.org/themas/intensite-sonore?cursus=tale-specialite-physique-chimie",
+     "d": "Labolycée : exercices de bac corrigés sur l'intensité sonore, le niveau en décibels et l'atténuation (chapitre 7).",
+     "k": "annales",
+     "s": true
+    },
+    {
+     "t": "Effet Doppler : exercices corrigés",
+     "u": "https://www.labolycee.org/themas/effet-doppler?cursus=tale-specialite-physique-chimie",
+     "d": "Labolycée : exercices de bac corrigés sur l'effet Doppler, les radars, l'échographie et le décalage spectral (chapitre 7).",
+     "k": "annales",
+     "s": true
+    }
+   ]
+  },
+  {
+   "t": "Manuels et cours en ligne",
+   "l": [
+    {
+     "t": "Physique-Chimie Terminale Spécialité",
+     "u": "https://www.lelivrescolaire.fr/manuels/physique-chimie-terminale-2020",
+     "d": "Manuel Lelivrescolaire consultable gratuitement en ligne : activités, cours, bilans, QCM et exercices de chaque chapitre.",
+     "k": "livre",
+     "s": true
+    },
+    {
+     "t": "Modélisation des transformations acide-base : cours",
+     "u": "https://www.lelivrescolaire.fr/page/12506635",
+     "d": "Lelivrescolaire, chapitre 1, p. 23 à 25 : couples acide-base, transfert d'ion hydrogène, définition du pH.",
+     "k": "site",
+     "s": true
+    },
+    {
+     "t": "Analyse physique d'un système chimique : cours",
+     "u": "https://www.lelivrescolaire.fr/page/13949694",
+     "d": "Lelivrescolaire, chapitre 2, p. 44 à 46 : spectroscopies, absorbance, conductance et conductivité, dosages par étalonnage.",
+     "k": "site",
+     "s": true
+    },
+    {
+     "t": "Méthode de suivi d'un titrage : cours",
+     "u": "https://www.lelivrescolaire.fr/page/14183862",
+     "d": "Lelivrescolaire, chapitre 3, p. 66 à 68 : titrages suivis par pH-métrie et par conductimétrie, repérage de l'équivalence.",
+     "k": "site",
+     "s": true
+    },
+    {
+     "t": "Effet photoélectrique et enjeux énergétiques : cours",
+     "u": "https://www.lelivrescolaire.fr/page/16365225",
+     "d": "Lelivrescolaire, chapitre 20, p. 535-536 : photon, effet photoélectrique, cellules photovoltaïques et rendement.",
+     "k": "site",
+     "s": true
+    },
+    {
+     "t": "Lunette astronomique : cours",
+     "u": "https://www.lelivrescolaire.fr/page/16318226",
+     "d": "Lelivrescolaire, chapitre 19, p. 517 à 519 : modèle de la lunette afocale, image intermédiaire, grossissement.",
+     "k": "site",
+     "s": true
+    },
+    {
+     "t": "Interférences et diffraction : cours",
+     "u": "https://www.lelivrescolaire.fr/page/16299953",
+     "d": "Lelivrescolaire, chapitre 18, p. 496 à 499 : diffraction, angle caractéristique, conditions d'interférences, interfrange.",
+     "k": "site",
+     "s": true
+    },
+    {
+     "t": "Propagation des ondes : cours",
+     "u": "https://www.lelivrescolaire.fr/page/15997929",
+     "d": "Lelivrescolaire, chapitre 17, p. 470 à 472 : intensité et niveau sonores, atténuation, effet Doppler.",
+     "k": "site",
+     "s": true
+    },
+    {
+     "t": "Formules",
+     "u": "https://www.lelivrescolaire.fr/page/16018263",
+     "d": "Lelivrescolaire, p. 614 à 619 : pages de formules à la fin du manuel de terminale.",
+     "k": "site"
+    },
+    {
+     "t": "Incertitudes et chiffres significatifs",
+     "u": "https://www.lelivrescolaire.fr/page/18322037",
+     "d": "Lelivrescolaire, fiche méthode p. 598 : incertitudes de mesure et nombre de chiffres significatifs d'un résultat.",
+     "k": "site"
+    },
+    {
+     "t": "Fiche sur la mesure d'un pH",
+     "u": "https://culturesciences.chimie.ens.fr/thematiques/chimie-experimentale/techniques-d-analyse/fiche-sur-la-mesure-d-un-ph",
+     "d": "CultureSciences-Chimie (ENS), 2002 : principe de la mesure du pH à l'électrode de verre et étalonnage du pH-mètre.",
+     "k": "article"
+    }
+   ]
+  },
+  {
+   "t": "Vidéos",
+   "l": [
+    {
+     "t": "TRANSFORMATIONS ACIDE - BASE Cours complet Terminale spécialité",
+     "u": "https://www.youtube.com/watch?v=sQ9-pbUgh0M",
+     "d": "Paul Olivier (11 min 47) : couples acide-base, réactions acide-base et pH (chapitre 1).",
+     "k": "video"
+    },
+    {
+     "t": "Cours Acide Base et pH : Essentiel en 5 minutes - Terminale - BAC",
+     "u": "https://www.youtube.com/watch?v=aE9iLeQNu7I",
+     "d": "Florence Raffin (4 min 19) : résumé des définitions acide, base, couple et pH (chapitre 1).",
+     "k": "video"
+    },
+    {
+     "t": "ABSORBANCE, CONDUCTIVITÉ, DOSAGE PAR ÉTALONNAGE Cours complet Terminale spécialité",
+     "u": "https://www.youtube.com/watch?v=ya47lZ0nayk",
+     "d": "Paul Olivier (13 min 12) : loi de Beer-Lambert, loi de Kohlrausch et dosages par étalonnage (chapitre 2).",
+     "k": "video"
+    },
+    {
+     "t": "Spectroscopie infrarouge (IR) Méthode | Physique Chimie",
+     "u": "https://www.youtube.com/watch?v=6f9Um65CRHU",
+     "d": "Paul Olivier (5 min 25) : lecture d'un spectre infrarouge et identification des liaisons à l'aide d'une table (chapitre 2).",
+     "k": "video"
+    },
+    {
+     "t": "LES TITRAGES Cours complet ! (pH-métrique, Conductimétrique) Terminale spécialité",
+     "u": "https://www.youtube.com/watch?v=pHBQVqAHp2o",
+     "d": "Paul Olivier (20 min 44) : titrages pH-métrique et conductimétrique, équivalence, exploitation des courbes (chapitre 3).",
+     "k": "video"
+    },
+    {
+     "t": "Comment réaliser un titrage pH-métrique ? , geste ECE (Editions Bordas)",
+     "u": "https://www.youtube.com/watch?v=eKgS_JMWgoY",
+     "d": "Nicolas Braneyre pour les éditions Bordas (5 min 14) : montage et gestes d'un titrage pH-métrique en ECE.",
+     "k": "video"
+    },
+    {
+     "t": "EFFET PHOTOÉLECTRIQUE Explications + Exercice Terminale Spécialité",
+     "u": "https://www.youtube.com/watch?v=TbOVWSokZgA",
+     "d": "Paul Olivier (5 min 35) : énergie du photon, travail d'extraction et énergie cinétique des électrons (chapitre 4).",
+     "k": "video"
+    },
+    {
+     "t": "La Dualité Onde-Corpuscule",
+     "u": "https://www.youtube.com/watch?v=iRIJLMstfx4",
+     "d": "ScienceEtonnante (21 min 35) : vulgarisation de la dualité onde-corpuscule de la lumière et de la matière.",
+     "k": "video"
+    },
+    {
+     "t": "LUNETTE ASTRONOMIQUE AFOCALE Fiche de révision Terminale spécialité",
+     "u": "https://www.youtube.com/watch?v=Cpwk-nf1dXM",
+     "d": "Paul Olivier (10 min 28) : construction des rayons, image intermédiaire et grossissement de la lunette afocale (chapitre 5).",
+     "k": "video"
+    },
+    {
+     "t": "DIFFRACTION & INTERFÉRENCES Cours complet Terminale spécialité",
+     "u": "https://www.youtube.com/watch?v=Tg0RmgjIb9I",
+     "d": "Paul Olivier (15 min 24) : diffraction, θ = λ/a, interférences constructives et destructives, interfrange (chapitre 6).",
+     "k": "video"
+    },
+    {
+     "t": "La Plus Belle Expérience de la Physique",
+     "u": "https://www.youtube.com/watch?v=zPolTp0ddRg",
+     "d": "ScienceEtonnante (15 min 30), 2018 : l'expérience des fentes de Young, avec la lumière puis avec des particules.",
+     "k": "video"
+    },
+    {
+     "t": "INTENSITÉ SONORE & NIVEAU D'INTENSITÉ SONORE Terminale Spécialité | Physique",
+     "u": "https://www.youtube.com/watch?v=k6gbKWBeetk",
+     "d": "Paul Olivier (6 min 04) : intensité sonore, niveau en décibels et calculs associés (chapitre 7).",
+     "k": "video"
+    },
+    {
+     "t": "Comprendre L'EFFET DOPPLER Cours complet ! Terminale spécialité",
+     "u": "https://www.youtube.com/watch?v=lSi2Vk8j3Tk",
+     "d": "Paul Olivier (16 min 59) : décalage Doppler, démonstration de la formule et mesure de vitesse (chapitre 7).",
+     "k": "video"
+    },
+    {
+     "t": "51 Peg b, ou l'histoire d'une découverte exceptionnelle",
+     "u": "https://www.youtube.com/watch?v=EpZ18eXGK54",
+     "d": "Université de Genève (1 h 53) : récit de la découverte de la première exoplanète autour d'une étoile de type solaire.",
+     "k": "video"
+    }
+   ]
+  },
+  {
+   "t": "Sources savantes et historiques",
+   "l": [
+    {
+     "t": "On a Heuristic Point of View about the Creation and Conversion of Light",
+     "u": "https://en.wikisource.org/wiki/Translation:On_a_Heuristic_Point_of_View_about_the_Creation_and_Conversion_of_Light",
+     "d": "Albert Einstein, Annalen der Physik, 1905 : l'hypothèse des quanta de lumière et l'explication de l'effet photoélectrique (traduction anglaise, Wikisource).",
+     "k": "article"
+    },
+    {
+     "t": "Albert Einstein, Facts",
+     "u": "https://www.nobelprize.org/prizes/physics/1921/einstein/facts/",
+     "d": "Fondation Nobel : prix Nobel de physique 1921 décerné à Einstein pour sa découverte de la loi de l'effet photoélectrique.",
+     "k": "site"
+    },
+    {
+     "t": "The Bakerian Lecture. Experiments and Calculations Relative to Physical Optics",
+     "u": "https://zenodo.org/records/1432310",
+     "d": "Thomas Young, Philosophical Transactions of the Royal Society, 1804 : expériences d'interférences de la lumière (numérisation sur Zenodo).",
+     "k": "article"
+    },
+    {
+     "t": "Über das farbige Licht der Doppelsterne und einiger anderer Gestirne des Himmels",
+     "u": "https://de.wikisource.org/wiki/%C3%9Cber_das_farbige_Licht_der_Doppelsterne_und_einiger_anderer_Gestirne_des_Himmels",
+     "d": "Christian Doppler, 1842 : le mémoire qui énonce l'effet Doppler (texte allemand et scan de l'original, Wikisource).",
+     "k": "article"
+    },
+    {
+     "t": "Christian Andreas Doppler",
+     "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Doppler/",
+     "d": "MacTutor, Université de St Andrews : biographie de Doppler et contexte de son mémoire de 1842.",
+     "k": "site"
+    },
+    {
+     "t": "Armand-Hippolyte-Louis Fizeau",
+     "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Fizeau/",
+     "d": "MacTutor, Université de St Andrews : biographie de Fizeau, dont son explication de 1848 du décalage des raies lumineuses.",
+     "k": "site"
+    },
+    {
+     "t": "A Jupiter-mass companion to a solar-type star",
+     "u": "https://doi.org/10.1038/378355a0",
+     "d": "Michel Mayor et Didier Queloz, Nature 378, 1995 : découverte de 51 Pegasi b par la mesure des vitesses radiales (effet Doppler).",
+     "k": "article"
+    },
+    {
+     "t": "The Nobel Prize in Physics 2019",
+     "u": "https://www.nobelprize.org/prizes/physics/2019/summary/",
+     "d": "Fondation Nobel : prix 2019 attribué en partie à Michel Mayor et Didier Queloz pour la découverte d'une exoplanète.",
+     "k": "site"
+    },
+    {
+     "t": "Premier spectre d'une exoplanète dans le domaine visible",
+     "u": "https://www.eso.org/public/france/news/eso1517/",
+     "d": "Communiqué de l'ESO, 22 avril 2015 : spectre de la lumière réfléchie par 51 Pegasi b, obtenu avec le spectrographe HARPS.",
+     "k": "article"
+    }
+   ]
+  },
+  {
+   "t": "Schémas, images et cartes",
+   "l": [
+    {
+     "t": "Wikimedia Commons",
+     "u": "https://commons.wikimedia.org/wiki/Main_Page",
+     "d": "Médiathèque libre : photos de matériel de laboratoire, portraits de savants et schémas, avec auteur et licence de chaque fichier.",
+     "k": "images",
+     "s": true
+    },
+    {
+     "t": "Category:Photoelectric effect",
+     "u": "https://commons.wikimedia.org/wiki/Category:Photoelectric_effect",
+     "d": "Wikimedia Commons : schémas et illustrations libres de l'effet photoélectrique.",
+     "k": "images"
+    },
+    {
+     "t": "Category:Refracting telescopes",
+     "u": "https://commons.wikimedia.org/wiki/Category:Refracting_telescopes",
+     "d": "Wikimedia Commons : photos et schémas de lunettes astronomiques, dont les grandes lunettes d'observatoire.",
+     "k": "images"
+    },
+    {
+     "t": "Category:Doppler effect",
+     "u": "https://commons.wikimedia.org/wiki/Category:Doppler_effect",
+     "d": "Wikimedia Commons : schémas et animations libres de l'effet Doppler.",
+     "k": "images"
+    },
+    {
+     "t": "NASA Image and Video Library",
+     "u": "https://images.nasa.gov/",
+     "d": "Photothèque de la NASA : images du Soleil, des planètes et des nébuleuses, le plus souvent du domaine public.",
+     "k": "images",
+     "s": true
+    }
+   ]
+  },
+  {
+   "t": "Outils et données",
+   "l": [
+    {
+     "t": "Solutions acido-basiques",
+     "u": "https://phet.colorado.edu/fr/simulations/acid-base-solutions",
+     "d": "Simulation PhET (Université du Colorado) : acides forts et faibles, mesure du pH, espèces présentes en solution.",
+     "k": "outil"
+    },
+    {
+     "t": "Laboratoire Loi de Beer-Lambert",
+     "u": "https://phet.colorado.edu/fr/simulations/beers-law-lab",
+     "d": "Simulation PhET : absorbance selon la concentration, la longueur de cuve et la longueur d'onde.",
+     "k": "outil"
+    },
+    {
+     "t": "Effet Photoélectrique",
+     "u": "https://phet.colorado.edu/fr/simulations/photoelectric",
+     "d": "Simulation PhET : électrons arrachés à une plaque métallique selon la longueur d'onde et l'intensité de la lumière.",
+     "k": "outil"
+    },
+    {
+     "t": "Modèle de l'atome d'hydrogène",
+     "u": "https://phet.colorado.edu/fr/simulations/models-of-the-hydrogen-atom",
+     "d": "Simulation PhET : niveaux d'énergie, absorption et émission de photons par l'atome d'hydrogène.",
+     "k": "outil"
+    },
+    {
+     "t": "Optique géométrique",
+     "u": "https://phet.colorado.edu/fr/simulations/geometric-optics",
+     "d": "Simulation PhET : formation de l'image par une lentille, rayons particuliers, position de l'objet et de l'image.",
+     "k": "outil"
+    },
+    {
+     "t": "Interférences",
+     "u": "https://phet.colorado.edu/fr/simulations/wave-interference",
+     "d": "Simulation PhET : ondes à la surface de l'eau, son et lumière, interférences à deux sources et diffraction par une fente.",
+     "k": "outil"
+    },
+    {
+     "t": "Ripple Tank Simulation",
+     "u": "https://www.falstad.com/ripple/",
+     "d": "Cuve à ondes de Paul Falstad : diffraction, fentes d'Young, effet Doppler, réglages de longueur d'onde et d'obstacles.",
+     "k": "outil"
+    },
+    {
+     "t": "The Doppler Effect & Sonic Boom",
+     "u": "https://ophysics.com/w11.html",
+     "d": "oPhysics : source en mouvement, fronts d'onde resserrés devant elle, passage du mur du son (en anglais).",
+     "k": "outil"
+    },
+    {
+     "t": "GeoGebra Classic",
+     "u": "https://www.geogebra.org/classic",
+     "d": "Logiciel de mathématiques en ligne : tracer des sinusoïdes et leur somme avec des curseurs.",
+     "k": "outil"
+    },
+    {
+     "t": "Basthon Notebook",
+     "u": "https://notebook.basthon.fr/",
+     "d": "Carnet Jupyter en Python qui s'exécute dans le navigateur, sans installation ni compte.",
+     "k": "outil"
+    },
+    {
+     "t": "Ethanol : spectre infrarouge",
+     "u": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C64175&Type=IR-SPEC&Index=1",
+     "d": "NIST Chemistry WebBook : spectre infrarouge mesuré de l'éthanol, avec ses conditions d'enregistrement.",
+     "k": "donnees"
+    },
+    {
+     "t": "Acetic acid : spectre infrarouge",
+     "u": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C64197&Type=IR-SPEC&Index=1",
+     "d": "NIST Chemistry WebBook : spectre infrarouge mesuré de l'acide éthanoïque, avec ses conditions d'enregistrement.",
+     "k": "donnees"
+    },
+    {
+     "t": "NIST Atomic Spectra Database Lines Form",
+     "u": "https://physics.nist.gov/PhysRefData/ASD/lines_form.html",
+     "d": "Base du NIST : longueurs d'onde des raies et niveaux d'énergie des atomes, dont l'hydrogène et le sodium.",
+     "k": "donnees",
+     "s": true
+    },
+    {
+     "t": "51 Peg b, NASA Exoplanet Archive",
+     "u": "https://exoplanetarchive.ipac.caltech.edu/overview/51%20Peg%20b",
+     "d": "NASA Exoplanet Archive : paramètres orbitaux et physiques publiés pour 51 Pegasi b et méthode de sa découverte.",
+     "k": "donnees"
+    }
+   ]
+  }
+ ]
+}

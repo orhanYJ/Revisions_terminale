@@ -1,0 +1,485 @@
+{
+  "groupes": [
+    {
+      "t": "Programme et épreuve",
+      "l": [
+        {
+          "t": "Programme de sciences de la vie et de la Terre de terminale générale",
+          "u": "https://eduscol.education.fr/document/23284/download",
+          "d": "Annexe de l'arrêté publié au Bulletin officiel spécial n° 8 du 25 juillet 2019 : thèmes, notions et capacités exigibles de la spécialité.",
+          "k": "pdf"
+        },
+        {
+          "t": "Programme de sciences de la vie et de la Terre de première générale",
+          "u": "https://eduscol.education.fr/document/23281/download",
+          "d": "Programme officiel de la spécialité en première : base des rappels (mitose, réplication, expression des gènes, enzymes, immunité).",
+          "k": "pdf"
+        },
+        {
+          "t": "Bulletin officiel spécial n° 4 du 17 septembre 2026",
+          "u": "https://www.education.gouv.fr/sites/default/files/document/20260917boenjsspe4pdf-520753.pdf",
+          "d": "Contient la note de service du 11 septembre 2026 sur l'épreuve de SVT dès 2027 : écrit sur 15 (exercices de 6 et 7 points, 2 points de langue) et ECE sur 5.",
+          "k": "pdf"
+        },
+        {
+          "t": "Épreuve pratique d'évaluation des compétences expérimentales en sciences de la vie et de la Terre (SVT)",
+          "u": "https://eduscol.education.fr/document/47336/download",
+          "d": "Guide Eduscol de l'ECE, mise à jour 2025 : déroulement d'une heure, banque nationale de situations, grille d'évaluation.",
+          "k": "pdf"
+        },
+        {
+          "t": "Génétique et évolution : ressource d'accompagnement du programme de terminale",
+          "u": "https://eduscol.education.fr/document/23302/download",
+          "d": "Fiche Eduscol sur le thème 1 : clone, brassages, transferts horizontaux, endosymbiose, sélection, dérive, hérédité non fondée sur l'ADN.",
+          "k": "pdf"
+        }
+      ]
+    },
+    {
+      "t": "Sujets et annales",
+      "l": [
+        {
+          "t": "Baccalauréat général, spécialité SVT, session 2025, épreuve du mercredi 18 juin 2025",
+          "u": "https://eduscol.education.fr/document/66440/download",
+          "d": "Sujet officiel 25-SVTJ2ME1 publié sur Eduscol ; son exercice 2, « Génétique et robe claire d'un poulain », porte sur les brassages.",
+          "k": "annales"
+        },
+        {
+          "t": "Baccalauréat général, spécialité SVT, session 2025, épreuve du mercredi 10 septembre 2025",
+          "u": "https://eduscol.education.fr/document/68423/download",
+          "d": "Sujet officiel 25-SVTJ2ME3 ; exercice 2 sur les effets de l'araignée crabe sur la reproduction de la biscutelle commune.",
+          "k": "annales"
+        },
+        {
+          "t": "Baccalauréat général, spécialité SVT, session 2026, jour 1 (26-SVTJ1AN1)",
+          "u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-svt-j1an1-127724.pdf",
+          "d": "Sujet officiel de 2026 ; exercice 1 sur 7 points : « La reproduction sexuée, une source de diversité ».",
+          "k": "annales"
+        }
+      ]
+    },
+    {
+      "t": "Manuels et cours en ligne",
+      "l": [
+        {
+          "t": "Sciences de la vie et de la Terre, Terminale, site élève",
+          "u": "https://lyceen.nathan.fr/9782091729312",
+          "d": "Ressources en accès libre du manuel Nathan de terminale, classées par chapitre : bilans et fiches « retenir ».",
+          "k": "site",
+          "s": true
+        },
+        {
+          "t": "Manuel de SVT Terminale (enseignement de spécialité), collection Baude/Jusserand",
+          "u": "https://editions-bordas.fr/manuel-baude-jusserand-svt-terminale.html",
+          "d": "Page de l'éditeur Bordas : présentation du manuel, exercices type bac corrigés et préparation à l'ECE.",
+          "k": "livre",
+          "s": true
+        },
+        {
+          "t": "Prédiction des génotypes dans deux populations touchées par la drépanocytose en utilisant la loi de Hardy-Weinberg",
+          "u": "https://eduscol.education.fr/document/23320/download",
+          "d": "Activité Eduscol de terminale : fréquences alléliques et génotypiques, écarts à l'équilibre expliqués par la sélection et la dérive.",
+          "k": "pdf"
+        },
+        {
+          "t": "L'essentiel sur le modèle de Hardy-Weinberg appliqué à l'évolution biologique",
+          "u": "https://eduscol.education.fr/document/25510/download",
+          "d": "Ressource Eduscol de l'enseignement scientifique : conditions de l'équilibre, causes d'écart (mutation, sélection, dérive, migration).",
+          "k": "pdf"
+        },
+        {
+          "t": "L'évolution de la biodiversité génétique : le principe de Hardy-Weinberg",
+          "u": "https://planet-vie.ens.fr/node/2091",
+          "d": "Article de Planet-Vie (ENS) de Karim Zayana, 2021 : démonstration du principe, hypothèses de panmixie et de pangamie.",
+          "k": "article"
+        },
+        {
+          "t": "La dérive génétique",
+          "u": "https://planet-vie.ens.fr/node/1209",
+          "d": "Article de Planet-Vie (ENS) : la dérive comme variation aléatoire des fréquences alléliques, plus forte dans les petites populations.",
+          "k": "article"
+        },
+        {
+          "t": "Le tri sur la diversité : dérive et sélection",
+          "u": "https://planet-vie.ens.fr/node/1393",
+          "d": "Article de Planet-Vie (ENS) : comparaison de la dérive et de la sélection naturelle, théorie neutraliste de Kimura.",
+          "k": "article"
+        },
+        {
+          "t": "Les endosymbioses dans l'histoire évolutive des Eucaryotes",
+          "u": "https://planet-vie.ens.fr/thematiques/evolution/histoire-de-l-evolution/les-endosymbioses-dans-l-histoire-evolutive-des",
+          "d": "Article de Planet-Vie (ENS) : arguments de l'origine bactérienne des mitochondries et des plastes, transferts de gènes vers le noyau.",
+          "k": "article"
+        },
+        {
+          "t": "Symbiose et évolution : à l'origine de la cellule eucaryote",
+          "u": "https://www.encyclopedie-environnement.org/symbiose-evolution-lorigine-de-cellule-eucaryote.htm",
+          "d": "Article de l'Encyclopédie de l'environnement : alpha-protéobactérie, cyanobactérie et scénarios d'origine de la cellule eucaryote.",
+          "k": "article"
+        },
+        {
+          "t": "Les relations interspécifiques",
+          "u": "https://planet-vie.ens.fr/thematiques/ecologie/relations-interspecifiques/les-relations-interspecifiques",
+          "d": "Article de Planet-Vie (ENS) : mutualisme, symbiose, parasitisme et commensalisme définis et comparés.",
+          "k": "article"
+        },
+        {
+          "t": "Microbiote humain et santé",
+          "u": "https://planet-vie.ens.fr/thematiques/sante/microbiote-humain-et-sante",
+          "d": "Article de Planet-Vie (ENS) : composition du microbiote intestinal et relation symbiotique avec l'hôte humain.",
+          "k": "article"
+        },
+        {
+          "t": "Les syncytines : des protéines d'enveloppe rétrovirales capturées au profit du développement placentaire",
+          "u": "https://www.ipubli.inserm.fr/handle/10608/7512",
+          "d": "Article en français d'Anne Dupressoir et Thierry Heidmann, Médecine/Sciences, 2011, vol. 27, n° 2, p. 163-169, en libre accès.",
+          "k": "article"
+        }
+      ]
+    },
+    {
+      "t": "Vidéos",
+      "l": [
+        {
+          "t": "COURS DE TERMINALE SPÉCIALITÉ SVT : CHAP.1: STABILITÉ GÉNÉTIQUE ET ÉVOLUTION CLONALE",
+          "u": "https://www.youtube.com/watch?v=4UJbyApHaYk",
+          "d": "Chaîne Bio Logique, 9 min : premier chapitre du thème « Génétique et évolution », stabilité génétique et évolution clonale.",
+          "k": "video"
+        },
+        {
+          "t": "Méiose et brassages génétiques [SVT²-révisions BAC]",
+          "u": "https://www.youtube.com/watch?v=2CQKsUzT4uw",
+          "d": "Tania Louis, docteure en biologie, 8 min de révision : méiose et brassages génétiques.",
+          "k": "video"
+        },
+        {
+          "t": "Les accidents de la méiose : trisomie et monosomie",
+          "u": "https://www.youtube.com/watch?v=othzduT0jMo",
+          "d": "Chaîne Mon Cours De SVT, 8 min : anomalies de la méiose à l'origine de trisomies et de monosomies.",
+          "k": "video"
+        },
+        {
+          "t": "LES FAMILLES MULTIGÉNIQUES - #3 TSPÉ SVT",
+          "u": "https://www.youtube.com/watch?v=Un8cGgp-fck",
+          "d": "Chaîne SVTimeToLearn, 7 min : formation des familles multigéniques, programme de spécialité de terminale.",
+          "k": "video"
+        },
+        {
+          "t": "Le séquençage du génome",
+          "u": "https://www.youtube.com/watch?v=TCnG7R50IlU",
+          "d": "Vidéo de l'Inserm, 4 min : comment on lit la séquence d'un génome.",
+          "k": "video"
+        },
+        {
+          "t": "COURS DE TERMINALE SPÉCIALITÉ SVT : CHAP.3: LA COMPLEXIFICATION DES GÉNOMES",
+          "u": "https://www.youtube.com/watch?v=-34LUTT5oT4",
+          "d": "Chaîne Bio Logique, 15 min : chapitre « La complexification des génomes », transferts horizontaux et endosymbioses.",
+          "k": "video"
+        },
+        {
+          "t": "TRANSFERTS HORIZONTAUX ET ENDOSYMBIOSE - #9 TSPÉ SVT",
+          "u": "https://www.youtube.com/watch?v=yHp3HoqGzSA",
+          "d": "Chaîne SVTimeToLearn, 9 min : transferts horizontaux de gènes et endosymbiose, programme de spécialité de terminale.",
+          "k": "video"
+        },
+        {
+          "t": "Eléments génétiques mobiles et capture de gènes d'origine virale",
+          "u": "https://www.youtube.com/watch?v=EFJoRPnYuws",
+          "d": "Conférence de Thierry Heidmann à l'Académie des sciences, 29 min : éléments mobiles et capture de gènes viraux.",
+          "k": "video"
+        },
+        {
+          "t": "Rétrovirus et génome humain : une histoire évolutive",
+          "u": "https://www.youtube.com/watch?v=S2HDRrhreX4",
+          "d": "Chaîne Numérique APBG (Association des professeurs de biologie et géologie), 20 min : rétrovirus et histoire du génome humain.",
+          "k": "video"
+        },
+        {
+          "t": "COURS DE TERMINALE SPÉCIALITÉ SVT : CHAP.4: L'ÉVOLUTION DES GÉNOMES",
+          "u": "https://www.youtube.com/watch?v=T-lZB6r1s2s",
+          "d": "Chaîne Bio Logique, 17 min : chapitre « L'évolution des génomes » au sein des populations.",
+          "k": "video"
+        },
+        {
+          "t": "La dérive génétique, le goulot d'étranglement et l'effet fondateur",
+          "u": "https://www.youtube.com/watch?v=p-ExyEcFxP4",
+          "d": "Khan Academy Francophone, 10 min : dérive génétique, goulot d'étranglement et effet fondateur.",
+          "k": "video"
+        },
+        {
+          "t": "Denisova : quel héritage génétique ?",
+          "u": "https://www.youtube.com/watch?v=4o7k30i-mDU",
+          "d": "Reportage du Blob (Universcience), 6 min : héritage génétique laissé par les Dénisoviens.",
+          "k": "video"
+        },
+        {
+          "t": "Les Dénisoviens, groupe frère des Néandertaliens",
+          "u": "https://www.youtube.com/watch?v=GOnyegD7dvw",
+          "d": "Conférence du Musée de l'Homme, 1 h 43 : les Dénisoviens, groupe frère des Néandertaliens.",
+          "k": "video"
+        },
+        {
+          "t": "Spéciation et extinction chez les Hominines (1)",
+          "u": "https://www.youtube.com/watch?v=QiX4xHqukIo",
+          "d": "Cours de Jean-Jacques Hublin au Collège de France (2021-2022), 1 h 36 : spéciation et extinction chez les hominines.",
+          "k": "video"
+        },
+        {
+          "t": "Corpus : Au cœur des organes. Le microbiote intestinal",
+          "u": "https://www.youtube.com/watch?v=42UgTEpRIpc",
+          "d": "Série Corpus de l'Inserm, 5 min : le microbiote intestinal, au cœur des organes.",
+          "k": "video"
+        },
+        {
+          "t": "Les mondes minuscules : le ver de Roscoff, habitant du littoral",
+          "u": "https://www.youtube.com/watch?v=Z2r5I-0LSVk",
+          "d": "France TV, ICI Normandie, 2 min : le ver de Roscoff (Symsagittifera roscoffensis), habitant du littoral.",
+          "k": "video"
+        },
+        {
+          "t": "Richard Dawkins : L'évolution de l'espèce, le phénotype étendu",
+          "u": "https://www.youtube.com/watch?v=nnOF0oy_URQ",
+          "d": "Le Blob (Universcience), 2 min : la notion de phénotype étendu proposée par Richard Dawkins.",
+          "k": "video"
+        },
+        {
+          "t": "L'apprentissage du chant chez l'oiseau : l'importance des influences sociales",
+          "u": "https://www.youtube.com/watch?v=rzvrlKYiwNs",
+          "d": "Intervention de Martine Hausberger au Collège de France, 37 min : rôle des influences sociales dans l'apprentissage du chant.",
+          "k": "video"
+        }
+      ]
+    },
+    {
+      "t": "Sources savantes",
+      "l": [
+        {
+          "t": "Gene frequency in small populations of mutant Drosophila",
+          "u": "https://doi.org/10.1111/j.1558-5646.1956.tb02864.x",
+          "d": "Peter Buri, Evolution, 1956, vol. 10, p. 367-402 : l'expérience des 107 populations de drosophiles qui montre la dérive.",
+          "k": "article"
+        },
+        {
+          "t": "Mendelian proportions in a mixed population",
+          "u": "https://doi.org/10.1126/science.28.706.49",
+          "d": "G. H. Hardy, Science, 10 juillet 1908 : la note à l'origine de la loi de Hardy-Weinberg.",
+          "k": "article"
+        },
+        {
+          "t": "Phylogenetic classification and the universal tree",
+          "u": "https://doi.org/10.1126/science.284.5423.2124",
+          "d": "W. Ford Doolittle, Science, 1999 : les transferts horizontaux transforment l'arbre du vivant en réseau.",
+          "k": "article"
+        },
+        {
+          "t": "Uprooting the tree of life",
+          "u": "https://doi.org/10.1038/scientificamerican0200-90",
+          "d": "W. Ford Doolittle, Scientific American, février 2000 : version grand public du réseau du vivant.",
+          "k": "article"
+        },
+        {
+          "t": "Syncytin is a captive retroviral envelope protein involved in human placental morphogenesis",
+          "u": "https://doi.org/10.1038/35001608",
+          "d": "Mi et al., Nature, 2000 : découverte de la syncytine 1, issue d'un rétrovirus endogène et exprimée dans le placenta.",
+          "k": "article"
+        },
+        {
+          "t": "Genomewide screening for fusogenic human endogenous retrovirus envelopes identifies syncytin 2, a gene conserved on primate evolution",
+          "u": "https://doi.org/10.1073/pnas.2132646100",
+          "d": "Blaise, de Parseval, Bénit et Heidmann, PNAS, 2003 : identification de la syncytine 2, d'origine rétrovirale différente.",
+          "k": "article"
+        },
+        {
+          "t": "On the origin of mitosing cells",
+          "u": "https://doi.org/10.1016/0022-5193(67)90079-3",
+          "d": "Lynn Sagan (Margulis), Journal of Theoretical Biology, 1967 : l'article fondateur de la théorie endosymbiotique.",
+          "k": "article"
+        },
+        {
+          "t": "The significance of pneumococcal types",
+          "u": "https://doi.org/10.1017/S0022172400031879",
+          "d": "Frederick Griffith, Journal of Hygiene, 1928 : l'expérience des pneumocoques qui révèle la transformation bactérienne.",
+          "k": "article"
+        },
+        {
+          "t": "Forty years of erratic insecticide resistance evolution in the mosquito Culex pipiens",
+          "u": "https://doi.org/10.1371/journal.pgen.0030205",
+          "d": "Labbé et al., PLoS Genetics, 2007, en libre accès : suivi des allèles de résistance de Culex pipiens dans la région de Montpellier.",
+          "k": "article"
+        },
+        {
+          "t": "The complete mitochondrial DNA genome of an unknown hominin from southern Siberia",
+          "u": "https://doi.org/10.1038/nature08976",
+          "d": "Krause et al., Nature, 2010 : l'ADN mitochondrial de la phalange de Denisova révèle une lignée humaine inconnue.",
+          "k": "article"
+        },
+        {
+          "t": "Genetic history of an archaic hominin group from Denisova Cave in Siberia",
+          "u": "https://doi.org/10.1038/nature09710",
+          "d": "Reich et al., Nature, 2010 : génome nucléaire des Dénisoviens et trace de leur ADN chez les Mélanésiens.",
+          "k": "article"
+        },
+        {
+          "t": "The chimerical and multifaceted marine acoel Symsagittifera roscoffensis: from photosymbiosis to brain regeneration",
+          "u": "https://doi.org/10.3389/fmicb.2014.00498",
+          "d": "Bailly et al., Frontiers in Microbiology, 2014, en libre accès : biologie du ver de Roscoff et de son algue symbiotique.",
+          "k": "article"
+        },
+        {
+          "t": "Cultures in chimpanzees",
+          "u": "https://doi.org/10.1038/21415",
+          "d": "Whiten, Goodall, McGrew, Nishida et al., Nature, 1999 : 39 comportements transmis socialement qui varient d'une communauté à l'autre.",
+          "k": "article"
+        },
+        {
+          "t": "Dynamic horizontal cultural transmission of humpback whale song at the ocean basin scale",
+          "u": "https://doi.org/10.1016/j.cub.2011.03.019",
+          "d": "Garland et al., Current Biology, 2011 : propagation des chants des baleines à bosse d'ouest en est à travers le Pacifique Sud.",
+          "k": "article"
+        }
+      ]
+    },
+    {
+      "t": "Schémas, images et cartes",
+      "l": [
+        {
+          "t": "Wikimedia Commons",
+          "u": "https://commons.wikimedia.org/wiki/Main_Page",
+          "d": "Médiathèque libre de la fondation Wikimedia ; licence et auteur indiqués sur la page de chaque image.",
+          "k": "images",
+          "s": true
+        },
+        {
+          "t": "Category:Meiosis",
+          "u": "https://commons.wikimedia.org/wiki/Category:Meiosis",
+          "d": "Schémas, micrographies et animations libres de la méiose sur Wikimedia Commons.",
+          "k": "images"
+        },
+        {
+          "t": "Category:Chromosomal crossover",
+          "u": "https://commons.wikimedia.org/wiki/Category:Chromosomal_crossover",
+          "d": "Schémas libres du crossing-over et de la recombinaison sur Wikimedia Commons.",
+          "k": "images"
+        },
+        {
+          "t": "Category:Endosymbiosis",
+          "u": "https://commons.wikimedia.org/wiki/Category:Endosymbiosis",
+          "d": "Schémas libres de l'endosymbiose primaire et secondaire sur Wikimedia Commons.",
+          "k": "images"
+        },
+        {
+          "t": "Les endosymbioses à l'origine des plastes chez les Eucaryotes",
+          "u": "https://planet-vie.ens.fr/mediatheque/les-endosymbioses-a-l-origine-des-plastes-chez-les-eucaryotes",
+          "d": "Schéma de la médiathèque de Planet-Vie (ENS) : endosymbiose primaire d'une cyanobactérie puis endosymbioses secondaires.",
+          "k": "images"
+        },
+        {
+          "t": "iNaturalist",
+          "u": "https://www.inaturalist.org",
+          "d": "Observations naturalistes photographiées, avec licence par photo : ver de Roscoff, gammare, jardinier satiné, baleine à bosse.",
+          "k": "images",
+          "s": true
+        },
+        {
+          "t": "SMART - Servier Medical Art",
+          "u": "https://smart.servier.com",
+          "d": "Banque d'environ 3 000 dessins médicaux et biologiques de Servier sous licence CC BY 4.0.",
+          "k": "images"
+        },
+        {
+          "t": "Bioicons",
+          "u": "https://bioicons.com",
+          "d": "Plus de 2 800 icônes scientifiques sous licences CC0, CC BY-SA ou MIT, dont génétique et microbiologie.",
+          "k": "images"
+        }
+      ]
+    },
+    {
+      "t": "Outils et données",
+      "l": [
+        {
+          "t": "Geniegen 2",
+          "u": "https://www.pedagogie.ac-nice.fr/svt/productions/geniegen2/",
+          "d": "Logiciel en ligne de l'académie de Nice : banque de séquences, alignement, comparaison, enzymes de restriction.",
+          "k": "outil",
+          "s": true
+        },
+        {
+          "t": "National Center for Biotechnology Information (NCBI)",
+          "u": "https://www.ncbi.nlm.nih.gov/",
+          "d": "Bases de données américaines de séquences et de gènes, dont le génome humain en libre accès.",
+          "k": "donnees",
+          "s": true
+        },
+        {
+          "t": "ERVW-1 (syncytine 1) dans la base Gene du NCBI",
+          "u": "https://www.ncbi.nlm.nih.gov/gene/30816",
+          "d": "Fiche du gène ERVW-1, « endogenous retrovirus group W member 1, envelope » : localisation, séquences, expression.",
+          "k": "donnees",
+          "s": true
+        },
+        {
+          "t": "ERVFRD-1 (syncytine 2) dans la base Gene du NCBI",
+          "u": "https://www.ncbi.nlm.nih.gov/gene/405754",
+          "d": "Fiche du gène ERVFRD-1, « endogenous retrovirus group FRD member 1, envelope » : localisation, séquences, expression.",
+          "k": "donnees",
+          "s": true
+        },
+        {
+          "t": "BLAST: Basic Local Alignment Search Tool",
+          "u": "https://blast.ncbi.nlm.nih.gov/Blast.cgi",
+          "d": "Outil du NCBI qui compare une séquence d'ADN ou de protéine à toutes les séquences publiées.",
+          "k": "outil"
+        },
+        {
+          "t": "Clustal Omega (Job Dispatcher, EMBL-EBI)",
+          "u": "https://www.ebi.ac.uk/jdispatcher/msa/clustalo",
+          "d": "Alignement multiple de séquences en ligne de l'Institut européen de bio-informatique.",
+          "k": "outil"
+        },
+        {
+          "t": "Ensembl",
+          "u": "https://www.ensembl.org",
+          "d": "Navigateur de génomes (EMBL-EBI et Wellcome Sanger) : gènes, transcrits et comparaisons entre espèces.",
+          "k": "donnees"
+        },
+        {
+          "t": "UniProt",
+          "u": "https://www.uniprot.org",
+          "d": "Base de référence des séquences et fonctions des protéines, dont les globines et les syncytines.",
+          "k": "donnees"
+        },
+        {
+          "t": "Libmol",
+          "u": "https://libmol.org",
+          "d": "Visualiseur de molécules en ligne : protéines et acides nucléiques en trois dimensions.",
+          "k": "outil"
+        },
+        {
+          "t": "Dérive génétique, modèle diploïde",
+          "u": "https://www.pedagogie.ac-nice.fr/svt/productions/derive-diplo/",
+          "d": "Modélisation en ligne de l'académie de Nice : nombre d'individus, allèles, fréquence initiale et mutation réglables.",
+          "k": "outil"
+        },
+        {
+          "t": "Edu'modèles",
+          "u": "https://www.pedagogie.ac-nice.fr/svt/productions/edumodeles/",
+          "d": "Application de modélisation en ligne de l'académie de Nice (P. Cosentino) : modèles multi-agents et modèles analytiques.",
+          "k": "outil"
+        },
+        {
+          "t": "Modélisation de la fréquence de deux allèles avec Edumodèle, version pas à pas",
+          "u": "https://svt.site.ac-strasbourg.fr/dossiers/enseigner-avec-le-numerique/modelisation/item/415-edumodele-pas-a-pas",
+          "d": "Activité de l'académie de Strasbourg : construire pas à pas un modèle de dérive avec Edu'modèles.",
+          "k": "outil"
+        },
+        {
+          "t": "RCSB Protein Data Bank",
+          "u": "https://www.rcsb.org",
+          "d": "Banque mondiale des structures 3D de protéines et d'acides nucléiques, dont l'hémoglobine et la myoglobine.",
+          "k": "donnees"
+        }
+      ]
+    }
+  ]
+}

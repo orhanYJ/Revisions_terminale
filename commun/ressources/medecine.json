@@ -1,0 +1,405 @@
+{
+ "groupes": [
+  {
+   "t": "Études de santé",
+   "l": [
+    {
+     "t": "Études supérieures - La licence portail santé remplacera les PASS/LAS dès la rentrée 2027",
+     "u": "https://www.service-public.gouv.fr/particuliers/actualites/A18890",
+     "d": "Service-public.fr, 3 novembre 2026 : le décret du 23 octobre 2026 et la licence portail santé à la rentrée 2027.",
+     "k": "site"
+    },
+    {
+     "t": "La réforme de la première année : vers une simplification de l'accès aux études de santé",
+     "u": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-04/dp---la-r-forme-de-la-premi-re-ann-e-vers-une-simplification-de-l-acc-s-aux-tudes-de-sant--40000.pdf",
+     "d": "Dossier de presse du ministère de l'Enseignement supérieur, 17 avril 2026, présentant la nouvelle première année d'accès aux études de santé.",
+     "k": "pdf"
+    },
+    {
+     "t": "Études de santé : médecine, pharmacie, maïeutique, odontologie",
+     "u": "https://www.onisep.fr/formation/les-principaux-domaines-de-formation/les-etudes-de-sante",
+     "d": "Onisep, 5 octobre 2026 : filières médecine, pharmacie, odontologie, maïeutique, kinésithérapie et voies d'accès.",
+     "k": "site"
+    },
+    {
+     "t": "Études de santé : publication du décret pour revenir à la voie unique pour la première année",
+     "u": "https://www.vidal.fr/actualites/38496-etudes-de-sante-publication-du-decret-pour-revenir-a-la-voie-unique-pour-la-premiere-annee.html",
+     "d": "Vidal, dépêche AFP du 25 octobre 2026 sur le décret qui remplace PASS et LAS par une voie unique.",
+     "k": "article"
+    }
+   ]
+  },
+  {
+   "t": "Manuels et cours en ligne",
+   "l": [
+    {
+     "t": "Anatomy and Physiology 2e",
+     "u": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+     "d": "OpenStax, manuel universitaire en anglais, gratuit et sous licence CC BY : tissus, os, cœur, respiration, reins.",
+     "k": "livre"
+    },
+    {
+     "t": "Biology 2e",
+     "u": "https://openstax.org/details/books/biology-2e",
+     "d": "OpenStax, manuel universitaire de biologie en anglais, gratuit : cellule, membranes, métabolisme, macromolécules biologiques.",
+     "k": "livre"
+    },
+    {
+     "t": "Chemistry 2e",
+     "u": "https://openstax.org/details/books/chemistry-2e",
+     "d": "OpenStax, manuel de chimie générale en anglais, gratuit : atome, classification, liaisons, géométrie des molécules.",
+     "k": "livre"
+    },
+    {
+     "t": "Organic Chemistry",
+     "u": "https://openstax.org/details/books/organic-chemistry",
+     "d": "OpenStax, manuel de chimie organique en anglais, gratuit : nomenclature, stéréochimie, effets électroniques, réactions.",
+     "k": "livre"
+    },
+    {
+     "t": "Atlas of Plant and Animal Histology",
+     "u": "https://mmegias.webs.uvigo.es/02-english/index.html",
+     "d": "Université de Vigo : atlas d'histologie et de biologie cellulaire, photographies de microscopie commentées et schémas des organites.",
+     "k": "site"
+    },
+    {
+     "t": "Les mitochondries",
+     "u": "https://planet-vie.ens.fr/thematiques/cellules-et-molecules/organisations-cellulaires/les-mitochondries",
+     "d": "Planet-Vie (ENS) : structure de la mitochondrie, membranes, ADN mitochondrial et production d'ATP.",
+     "k": "site"
+    },
+    {
+     "t": "Chemistry LibreTexts",
+     "u": "https://chem.libretexts.org/",
+     "d": "Bibliothèque universitaire libre de cours de chimie en anglais, générale, organique et biochimie.",
+     "k": "site"
+    }
+   ]
+  },
+  {
+   "t": "Vidéos",
+   "l": [
+    {
+     "t": "MOOC côté cours : Qu'est-ce qu'une cellule",
+     "u": "https://www.youtube.com/watch?v=VDEfZh9lmi0",
+     "d": "Inserm, série MOOC côté cours : organisation générale de la cellule eucaryote et de ses compartiments.",
+     "k": "video"
+    },
+    {
+     "t": "MOOC côté cours : La membrane de la cellule",
+     "u": "https://www.youtube.com/watch?v=KjY6ruVXoG4",
+     "d": "Inserm, série MOOC côté cours : composition et organisation de la membrane plasmique.",
+     "k": "video"
+    },
+    {
+     "t": "MOOC côté cours : Le transport direct au travers des membranes",
+     "u": "https://www.youtube.com/watch?v=r95CItpZ61g",
+     "d": "Inserm, série MOOC côté cours : passage des molécules à travers la membrane plasmique.",
+     "k": "video"
+    },
+    {
+     "t": "MOOC côté cours : L'appareil de Golgi, le transport vésiculaire",
+     "u": "https://www.youtube.com/watch?v=CxgM4WqjpOI",
+     "d": "Inserm, série MOOC côté cours : appareil de Golgi et trafic des vésicules dans la cellule.",
+     "k": "video"
+    },
+    {
+     "t": "MOOC côté cours : Les microtubules",
+     "u": "https://www.youtube.com/watch?v=86ts4RjitYE",
+     "d": "Inserm, série MOOC côté cours : microtubules, une des familles de filaments du cytosquelette.",
+     "k": "video"
+    },
+    {
+     "t": "MOOC : Les filaments d’actine",
+     "u": "https://www.youtube.com/watch?v=G2s4ApgTHaU",
+     "d": "Inserm, série MOOC : les filaments d'actine du cytosquelette.",
+     "k": "video"
+    },
+    {
+     "t": "MOOC côté cours : Les jonctions entre cellules",
+     "u": "https://www.youtube.com/watch?v=0RuLD1EfVhc",
+     "d": "Inserm, série MOOC côté cours : les jonctions qui relient les cellules voisines.",
+     "k": "video"
+    },
+    {
+     "t": "Au coeur des organes : La respiration cellulaire",
+     "u": "https://www.youtube.com/watch?v=inddRD24G3w",
+     "d": "Inserm, série Au coeur des organes : la respiration cellulaire dans la mitochondrie.",
+     "k": "video"
+    },
+    {
+     "t": "Au coeur des organes : Coeur et vaisseaux",
+     "u": "https://www.youtube.com/watch?v=rBZyKYoh2BU",
+     "d": "Inserm, série Au coeur des organes : le cœur et les vaisseaux sanguins.",
+     "k": "video"
+    },
+    {
+     "t": "Au coeur des organes : La respiration",
+     "u": "https://www.youtube.com/watch?v=tYTbbPSGIHk",
+     "d": "Inserm, série Au coeur des organes : l'appareil respiratoire et la respiration.",
+     "k": "video"
+    },
+    {
+     "t": "Au coeur des organes : L'excrétion urinaire",
+     "u": "https://www.youtube.com/watch?v=6akQn0hZfuc",
+     "d": "Inserm, série Au coeur des organes : les reins et l'excrétion urinaire.",
+     "k": "video"
+    },
+    {
+     "t": "COURS DE BIOCHIMIE: LES ACIDES AMINÉS",
+     "u": "https://www.youtube.com/watch?v=AaQck4hwZNQ",
+     "d": "Chaîne Bio Logique : cours de biochimie consacré aux acides aminés.",
+     "k": "video"
+    },
+    {
+     "t": "Cinétique enzymatique | Equation Michaelis Menten",
+     "u": "https://www.youtube.com/watch?v=izyTvW6v8l4",
+     "d": "Chaîne Biochimie Facile : cinétique enzymatique et équation de Michaelis-Menten.",
+     "k": "video"
+    },
+    {
+     "t": "Anatomie 3D  la révolution cardiaque : la révolution cardiaque en 3D temps réél",
+     "u": "https://www.youtube.com/watch?v=ndGq3YfL5WA",
+     "d": "Chaîne Anatomie 3D Lyon : la révolution cardiaque montrée sur un modèle en trois dimensions.",
+     "k": "video"
+    },
+    {
+     "t": "Le coude : mouvements, ostéologie",
+     "u": "https://www.youtube.com/watch?v=DWp1AoNiGNE",
+     "d": "Chaîne Anatomie 3D Lyon : os et mouvements de l'articulation du coude en trois dimensions.",
+     "k": "video"
+    },
+    {
+     "t": "Anatomie et physiologie rénale",
+     "u": "https://www.youtube.com/watch?v=S5-PCIIiF0E",
+     "d": "Société française d'anesthésie et de réanimation (SFAR) : anatomie et physiologie du rein.",
+     "k": "video"
+    },
+    {
+     "t": "Comment déterminer la géométrie d'une molécule ? | 1ère spé | Physique-Chimie",
+     "u": "https://www.youtube.com/watch?v=ZuuauzLJXsw",
+     "d": "Chaîne Paul Olivier, niveau première spécialité physique-chimie : géométrie des molécules à partir du schéma de Lewis.",
+     "k": "video"
+    },
+    {
+     "t": "Les règles de priorité Cahn, Ingold et Prelog (CIP)",
+     "u": "https://www.youtube.com/watch?v=gztk1xJQgpE",
+     "d": "Chaîne OrgaChim Fr : règles de priorité CIP utilisées pour les configurations R/S et Z/E.",
+     "k": "video"
+    },
+    {
+     "t": "Effets électroniques 2 : l'effet mésomère",
+     "u": "https://www.youtube.com/watch?v=xgWyuOqCzoY",
+     "d": "Chaîne OrgaChim Fr : l'effet mésomère en chimie organique.",
+     "k": "video"
+    }
+   ]
+  },
+  {
+   "t": "Ouvrages de référence",
+   "l": [
+    {
+     "t": "Molecular Biology of the Cell",
+     "u": "https://wwnorton.com/books/9780393884821",
+     "d": "Bruce Alberts et coauteurs, W. W. Norton : ouvrage de référence de biologie cellulaire et moléculaire, en anglais.",
+     "k": "livre",
+     "s": true
+    },
+    {
+     "t": "Lehninger Principles of Biochemistry, 8th Edition",
+     "u": "https://www.macmillanlearning.com/college/us/product/Lehninger-Principles-of-Biochemistry/p/1319228003",
+     "d": "Macmillan Learning, 8e édition : ouvrage de référence de biochimie, acides aminés, protéines, glucides, lipides, enzymes.",
+     "k": "livre",
+     "s": true
+    },
+    {
+     "t": "Human Anatomy & Physiology",
+     "u": "https://www.pearson.com/en-us/subject-catalog/p/human-anatomy--physiology/P200000007004",
+     "d": "Elaine Marieb et Katja Hoehn, Pearson, 11e édition : manuel d'anatomie et de physiologie humaines en anglais.",
+     "k": "livre",
+     "s": true
+    },
+    {
+     "t": "Guyton and Hall Textbook of Medical Physiology - 15th Edition",
+     "u": "https://shop.elsevier.com/books/guyton-and-hall-textbook-of-medical-physiology/hall/978-0-443-11101-3",
+     "d": "John E. Hall et Michael E. Hall, Elsevier, 15e édition : traité de physiologie médicale, cœur, respiration, reins.",
+     "k": "livre",
+     "s": true
+    },
+    {
+     "t": "Les cours de Paul Arnaud - Cours de Chimie organique - 21e édition",
+     "u": "https://www.dunod.com/sciences-techniques/cours-paul-arnaud-cours-chimie-organique-cours-avec-350-questions-et-exercices-0",
+     "d": "Dunod, 2025, par Brigitte Jamart, Jacques Bodiguel et Nicolas Brosse : cours avec 350 questions et exercices corrigés.",
+     "k": "livre",
+     "s": true
+    },
+    {
+     "t": "Chimie organique",
+     "u": "https://www.mollat.com/livres/1433407/chimie-organique",
+     "d": "Clayden, Greeves, Warren et Wothers, traduction française chez De Boeck (2002), fiche de la librairie Mollat.",
+     "k": "livre",
+     "s": true
+    },
+    {
+     "t": "Traité de chimie organique",
+     "u": "https://www.mollat.com/livres/1431794/kurt-peter-christian-vollhardt-traite-de-chimie-organique",
+     "d": "K. Peter C. Vollhardt et Neil E. Schore, traduction de Paul Depovere, De Boeck supérieur (2015), fiche de la librairie Mollat.",
+     "k": "livre",
+     "s": true
+    },
+    {
+     "t": "TA2 Viewer",
+     "u": "https://ta2viewer.openanatomy.org/",
+     "d": "Consultation en ligne de la Terminologia Anatomica (2e édition), nomenclature anatomique internationale en latin et en anglais.",
+     "k": "outil",
+     "s": true
+    },
+    {
+     "t": "IUPAC Nomenclature Home Page",
+     "u": "https://iupac.qmul.ac.uk/",
+     "d": "Recommandations de nomenclature de l'UICPA (IUPAC) en chimie organique et biochimie, version en ligne de l'université Queen Mary.",
+     "k": "site",
+     "s": true
+    },
+    {
+     "t": "Nomenclature of Organic Chemistry. IUPAC Recommendations and Preferred Names 2013 (Blue Book)",
+     "u": "https://iupac.qmul.ac.uk/BlueBook/",
+     "d": "Le « Blue Book » de l'UICPA : règles officielles pour nommer les composés organiques, en anglais.",
+     "k": "site",
+     "s": true
+    }
+   ]
+  },
+  {
+   "t": "Schémas, images et cartes",
+   "l": [
+    {
+     "t": "Wikimedia Commons",
+     "u": "https://commons.wikimedia.org/wiki/Main_Page",
+     "d": "Médiathèque libre : photographies de microscopie et schémas sous licence libre, auteur et licence indiqués pour chaque fichier.",
+     "k": "images",
+     "s": true
+    },
+    {
+     "t": "Category:Human heart",
+     "u": "https://commons.wikimedia.org/wiki/Category:Human_heart",
+     "d": "Wikimedia Commons : schémas et photographies du cœur humain, sous licence libre.",
+     "k": "images"
+    },
+    {
+     "t": "Category:Nephrons",
+     "u": "https://commons.wikimedia.org/wiki/Category:Nephrons",
+     "d": "Wikimedia Commons : schémas du néphron et de ses segments, sous licence libre.",
+     "k": "images"
+    },
+    {
+     "t": "Category:Gray's Anatomy plates",
+     "u": "https://commons.wikimedia.org/wiki/Category:Gray%27s_Anatomy_plates",
+     "d": "Wikimedia Commons : planches de l'édition de 1918 du Gray's Anatomy, dans le domaine public.",
+     "k": "images"
+    },
+    {
+     "t": "Servier Medical Art",
+     "u": "https://smart.servier.com",
+     "d": "Servier : banque de dessins médicaux (cellules, organes, anatomie) sous licence CC BY 4.0.",
+     "k": "images"
+    },
+    {
+     "t": "The human subcellular proteome",
+     "u": "https://www.proteinatlas.org/humanproteome/subcellular",
+     "d": "Human Protein Atlas : localisation des protéines humaines dans les compartiments cellulaires, images de microscopie à fluorescence.",
+     "k": "images"
+    },
+    {
+     "t": "The Cell Image Library",
+     "u": "https://www.cellimagelibrary.org/",
+     "d": "Banque publique d'images et de vidéos de cellules en microscopie optique et électronique.",
+     "k": "images"
+    }
+   ]
+  },
+  {
+   "t": "Outils et données",
+   "l": [
+    {
+     "t": "PubMed",
+     "u": "https://pubmed.ncbi.nlm.nih.gov/",
+     "d": "Base bibliographique de la Bibliothèque nationale de médecine des États-Unis : résumés d'articles de recherche biomédicale.",
+     "k": "outil"
+    },
+    {
+     "t": "UniProtKB P69905 : Hemoglobin subunit alpha",
+     "u": "https://www.uniprot.org/uniprotkb/P69905/entry",
+     "d": "UniProt : fiche de la chaîne alpha de l'hémoglobine humaine, séquence, structure et fonction.",
+     "k": "donnees"
+    },
+    {
+     "t": "RCSB PDB - 1MBN",
+     "u": "https://www.rcsb.org/structure/1MBN",
+     "d": "Protein Data Bank : structure tridimensionnelle de la myoglobine, visualisable en ligne.",
+     "k": "donnees"
+    },
+    {
+     "t": "RCSB PDB - 4HHB",
+     "u": "https://www.rcsb.org/structure/4HHB",
+     "d": "Protein Data Bank : structure de la désoxyhémoglobine humaine, exemple de structure quaternaire.",
+     "k": "donnees"
+    },
+    {
+     "t": "Molecule of the Month : Myoglobin",
+     "u": "https://pdb101.rcsb.org/motm/1",
+     "d": "PDB-101, rubrique Molecule of the Month : la myoglobine, première structure de protéine déterminée.",
+     "k": "article"
+    },
+    {
+     "t": "Molecule of the Month : Hemoglobin",
+     "u": "https://pdb101.rcsb.org/motm/41",
+     "d": "PDB-101, rubrique Molecule of the Month : l'hémoglobine, ses quatre chaînes et la fixation du dioxygène.",
+     "k": "article"
+    },
+    {
+     "t": "Molecule of the Month : ATP Synthase",
+     "u": "https://pdb101.rcsb.org/motm/72",
+     "d": "PDB-101, rubrique Molecule of the Month : l'ATP synthase de la membrane interne mitochondriale.",
+     "k": "article"
+    },
+    {
+     "t": "PubChem",
+     "u": "https://pubchem.ncbi.nlm.nih.gov/",
+     "d": "NCBI : base de données de molécules, formules, structures en trois dimensions et propriétés chimiques.",
+     "k": "donnees"
+    },
+    {
+     "t": "ChEBI",
+     "u": "https://www.ebi.ac.uk/chebi/",
+     "d": "EMBL-EBI : dictionnaire des entités chimiques d'intérêt biologique, structures et nomenclature.",
+     "k": "donnees"
+    },
+    {
+     "t": "MolView",
+     "u": "https://molview.org/",
+     "d": "Outil en ligne pour dessiner une molécule et la voir en trois dimensions.",
+     "k": "outil"
+    },
+    {
+     "t": "Ptable",
+     "u": "https://ptable.com/",
+     "d": "Tableau périodique interactif : propriétés des éléments, configurations électroniques, isotopes.",
+     "k": "outil"
+    },
+    {
+     "t": "VSEPR",
+     "u": "https://phet.colorado.edu/fr/simulations/molecule-shapes",
+     "d": "Simulation PhET (université du Colorado) en français : géométrie des molécules selon la méthode VSEPR.",
+     "k": "outil"
+    },
+    {
+     "t": "Transport membranaire",
+     "u": "https://phet.colorado.edu/fr/simulations/membrane-transport",
+     "d": "Simulation PhET en français : diffusion, canaux et transport des solutés à travers la membrane.",
+     "k": "outil"
+    }
+   ]
+  }
+ ]
+}
