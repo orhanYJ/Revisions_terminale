@@ -16,7 +16,7 @@
      "k": "pdf"
     },
     {
-     "t": "Les études de santé",
+     "t": "Études de santé : médecine, pharmacie, maïeutique, odontologie",
      "u": "https://www.onisep.fr/formation/les-principaux-domaines-de-formation/les-etudes-de-sante",
      "d": "Onisep, 5 octobre 2026 : filières médecine, pharmacie, odontologie, maïeutique, kinésithérapie et voies d'accès.",
      "k": "site"
@@ -26,12 +26,6 @@
      "u": "https://www.vidal.fr/actualites/38496-etudes-de-sante-publication-du-decret-pour-revenir-a-la-voie-unique-pour-la-premiere-annee.html",
      "d": "Vidal, dépêche AFP du 25 octobre 2026 sur le décret qui remplace PASS et LAS par une voie unique.",
      "k": "article"
-    },
-    {
-     "t": "Études de santé : la réforme PASS/LAS remplacée par une licence santé en 2027",
-     "u": "https://www.cidj.com/s-orienter/apres-le-bac/etudes-de-sante-la-reforme-passlas-remplacee-par-une-licence-sante-en-2027",
-     "d": "CIDJ : calendrier de la réforme et organisation de la licence santé pour les bacheliers de 2027.",
-     "k": "site"
     }
    ]
   },
@@ -176,12 +170,6 @@
      "k": "video"
     },
     {
-     "t": "Apprendre l'anatomie grâce à la 3D",
-     "u": "https://www.youtube.com/watch?v=ygDa4QREuD4",
-     "d": "Chaîne Anatomie 3D Lyon : présentation de l'apprentissage de l'anatomie par des modèles en trois dimensions.",
-     "k": "video"
-    },
-    {
      "t": "Anatomie et physiologie rénale",
      "u": "https://www.youtube.com/watch?v=S5-PCIIiF0E",
      "d": "Société française d'anesthésie et de réanimation (SFAR) : anatomie et physiologie du rein.",
@@ -255,7 +243,7 @@
     {
      "t": "Traité de chimie organique",
      "u": "https://www.mollat.com/livres/1431794/kurt-peter-christian-vollhardt-traite-de-chimie-organique",
-     "d": "K. Peter C. Vollhardt et Neil Schore, traduction française de Paul Depovere chez De Boeck, fiche de la librairie Mollat.",
+     "d": "K. Peter C. Vollhardt et Neil E. Schore, traduction de Paul Depovere, De Boeck supérieur (2015), fiche de la librairie Mollat.",
      "k": "livre",
      "s": true
     },
@@ -317,7 +305,7 @@
      "k": "images"
     },
     {
-     "t": "The Human Protein Atlas : subcellular section",
+     "t": "The human subcellular proteome",
      "u": "https://www.proteinatlas.org/humanproteome/subcellular",
      "d": "Human Protein Atlas : localisation des protéines humaines dans les compartiments cellulaires, images de microscopie à fluorescence.",
      "k": "images"
@@ -358,27 +346,21 @@
      "k": "donnees"
     },
     {
-     "t": "PDB-101",
-     "u": "https://pdb101.rcsb.org/",
-     "d": "Portail pédagogique de la Protein Data Bank : structures de protéines expliquées et illustrées, en anglais.",
-     "k": "site"
-    },
-    {
      "t": "Molecule of the Month : Myoglobin",
      "u": "https://pdb101.rcsb.org/motm/1",
-     "d": "PDB-101, David Goodsell : la myoglobine, première structure de protéine déterminée.",
+     "d": "PDB-101, rubrique Molecule of the Month : la myoglobine, première structure de protéine déterminée.",
      "k": "article"
     },
     {
      "t": "Molecule of the Month : Hemoglobin",
      "u": "https://pdb101.rcsb.org/motm/41",
-     "d": "PDB-101, David Goodsell : l'hémoglobine, ses quatre chaînes et la fixation du dioxygène.",
+     "d": "PDB-101, rubrique Molecule of the Month : l'hémoglobine, ses quatre chaînes et la fixation du dioxygène.",
      "k": "article"
     },
     {
      "t": "Molecule of the Month : ATP Synthase",
      "u": "https://pdb101.rcsb.org/motm/72",
-     "d": "PDB-101, David Goodsell : l'ATP synthase de la membrane interne mitochondriale.",
+     "d": "PDB-101, rubrique Molecule of the Month : l'ATP synthase de la membrane interne mitochondriale.",
      "k": "article"
     },
     {
@@ -406,15 +388,9 @@
      "k": "outil"
     },
     {
-     "t": "Forme des molécules",
+     "t": "VSEPR",
      "u": "https://phet.colorado.edu/fr/simulations/molecule-shapes",
      "d": "Simulation PhET (université du Colorado) en français : géométrie des molécules selon la méthode VSEPR.",
-     "k": "outil"
-    },
-    {
-     "t": "Créer une molécule",
-     "u": "https://phet.colorado.edu/fr/simulations/build-a-molecule",
-     "d": "Simulation PhET en français : assembler des atomes pour construire des molécules simples.",
      "k": "outil"
     },
     {
