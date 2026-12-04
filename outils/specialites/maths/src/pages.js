@@ -10,7 +10,7 @@ var PAGES = (function () {
   var EPREUVE = String.raw`
 <div class="fil"><a href="#accueil">Accueil</a> › Préparer le bac</div>
 <h1>L'épreuve de spécialité</h1>
-<p>Ce qui suit est tiré du texte officiel qui définit l'épreuve : note de service du 11 septembre 2026, publiée au <b>Bulletin officiel spécial n° 4 du 17 septembre 2026</b> (même numéro que les autres épreuves de spécialité, qui s'appliquent à compter de la session 2027).</p>
+<p>Source : note de service du 11 septembre 2026, publiée au <b>Bulletin officiel spécial n° 4 du 17 septembre 2026</b> (même numéro que les autres épreuves de spécialité, qui s'appliquent à compter de la session 2027).</p>
 <div class="tab-wrap"><table>
 <tr><th>Durée</th><td>4 heures, épreuve écrite.</td></tr>
 <tr><th>Coefficient</th><td>16 (sur un total de 100 au baccalauréat général), comme chaque épreuve de spécialité.</td></tr>
@@ -20,7 +20,7 @@ var PAGES = (function () {
 <tr><th>Calculatrice</th><td>Le sujet précise si elle est autorisée, « dans les conditions précisées par les textes en vigueur » : en pratique, calculatrice avec <b>mode examen</b> activé, ou calculatrice « type collège » sans mémoire.</td></tr>
 <tr><th>Oral de contrôle</th><td>Au second groupe : 20 minutes de préparation, 20 minutes d'entretien sur au moins deux questions de parties différentes du programme ; calculatrice autorisée.</td></tr>
 </table></div>
-<div class="boite piege"><span class="lab">À ne pas confondre</span><div class="corps"><p>La partie « automatismes » sans calculatrice, sous forme de QCM, appartient à l'<b>épreuve anticipée de mathématiques</b> passée en fin de Première, pas à l'épreuve de spécialité de Terminale. Les automatismes restent indispensables : ils font gagner du temps partout.</p><p>Nouveau programme : un programme de Terminale rénové a été publié au BO du 2 avril 2026, mais il n'entre en application qu'à la rentrée 2027. <b>Pour le bac 2027, c'est le programme de 2019 qui s'applique</b> : celui de ce site.</p></div></div>
+<div class="boite piege"><span class="lab">À ne pas confondre</span><div class="corps"><p>La partie « automatismes » sans calculatrice, sous forme de QCM, appartient à l'<b>épreuve anticipée de mathématiques</b> passée en fin de Première, pas à l'épreuve de spécialité de Terminale.</p><p>Nouveau programme : un programme de Terminale rénové a été publié au BO du 2 avril 2026, mais il n'entre en application qu'à la rentrée 2027. <b>Pour le bac 2027, c'est le programme de 2019 qui s'applique</b> : celui de ce site.</p></div></div>
 
 <h2>Ce que l'on trouve dans les sujets</h2>
 <p>Sur les sujets de 2024 à 2026 publiés par l'APMEP, presque chaque sujet contient : un exercice de <b>probabilités</b> (arbre, loi binomiale), un exercice de <b>géométrie dans l'espace</b>, un exercice sur les <b>suites</b> (récurrence, limite, algorithme de seuil en Python), un exercice sur les <b>fonctions</b> (limites, dérivée, convexité, logarithme, équation différentielle). Les questions de type <b>vrai/faux à justifier</b> sont fréquentes : une réponse non justifiée ne rapporte rien.</p>
@@ -59,7 +59,7 @@ def seuil():
 <ul><li><b>Coefficient 8</b> ; 20 minutes de préparation, 20 minutes d'épreuve ; aucun matériel hormis de quoi écrire (un tableau peut être disponible).</li>
 <li>Tu présentes au jury <b>deux questions</b> adossées à tes deux spécialités (une par spécialité, ou transversales) ; le jury en choisit une.</li>
 <li><b>Premier temps (10 min)</b>, debout : tu expliques pourquoi tu as choisi la question, tu la développes et tu y réponds. <b>Second temps (10 min)</b> : échange avec le jury, qui peut t'interroger sur tout le programme du cycle terminal de tes spécialités, en lien avec ta question.</li></ul>
-<div class="boite meth"><span class="lab">Des idées de questions en maths</span><div class="corps"><ul><li>Peut-on démontrer une infinité de résultats en deux lignes ? (la récurrence)</li><li>Comment une calculatrice trouve-t-elle $\sqrt2$ ? (dichotomie, méthode de Héron)</li><li>Pourquoi l'exponentielle finit-elle toujours par dépasser les puissances ? (croissances comparées)</li><li>Combien de mots de passe faut-il essayer pour en casser un ? (dénombrement)</li><li>Une suite peut-elle modéliser une population ou une épidémie ? (suites $u_{n+1}=f(u_n)$)</li></ul><p>Choisis une question qui t'intéresse vraiment, et prépare un exemple chiffré que tu sais refaire au tableau.</p></div></div>`;
+<div class="boite meth"><span class="lab">Des idées de questions en maths</span><div class="corps"><ul><li>Peut-on démontrer une infinité de résultats en deux lignes ? (la récurrence)</li><li>Comment une calculatrice trouve-t-elle $\sqrt2$ ? (dichotomie, méthode de Héron)</li><li>Pourquoi l'exponentielle finit-elle toujours par dépasser les puissances ? (croissances comparées)</li><li>Combien de mots de passe faut-il essayer pour en casser un ? (dénombrement)</li><li>Une suite peut-elle modéliser une population ou une épidémie ? (suites $u_{n+1}=f(u_n)$)</li></ul></div></div>`;
 
   var RESS = [
     ["Textes officiels", [
@@ -68,7 +68,7 @@ def seuil():
       ["BO spécial n° 4 du 17 septembre 2026 (PDF)", "https://www.education.gouv.fr/sites/default/files/document/20260917boenjsspe4pdf-520753.pdf", "Définition des épreuves à compter de la session 2027 : épreuve de spécialité mathématiques (4 h, quatre exercices), Grand oral, maîtrise de la langue."]
     ]],
     ["Annales officielles et corrigés", [
-      ["APMEP : annales de Terminale générale", "https://www.apmep.fr/Annales-Terminale-Generale", "Tous les sujets du bac depuis des décennies, avec corrigés gratuits rédigés par des professeurs. La référence."],
+      ["APMEP : annales de Terminale générale", "https://www.apmep.fr/Annales-Terminale-Generale", "Tous les sujets du bac depuis des décennies, avec corrigés gratuits rédigés par des professeurs."],
       ["APMEP : sujets 2026", "https://www.apmep.fr/Annee-2026", "Métropole, centres étrangers, Asie, Polynésie, Amérique du Nord, Antilles-Guyane…"],
       ["APMEP : sujets 2025", "https://www.apmep.fr/Annee-2025", "Les sujets 2025 avec leurs corrigés."],
       ["APMEP : exercices regroupés par type", "https://www.apmep.fr/Les-exercices-regroupes-par-type", "Pour travailler un thème précis d'annales en annales."]
@@ -83,19 +83,19 @@ def seuil():
       ["Hedacademy sur YouTube", "https://www.youtube.com/@hedacademy", "Exercices corrigés au tableau, du calcul de base au bac."]
     ]],
     ["S'exercer et programmer", [
-      ["MathALÉA (CoopMaths)", "https://coopmaths.fr/alea/", "Exercices générés aléatoirement, avec correction : idéal pour les automatismes."],
+      ["MathALÉA (CoopMaths)", "https://coopmaths.fr/alea/", "Exercices générés aléatoirement, avec correction."],
       ["Basthon : Python dans le navigateur", "https://basthon.fr/", "Pour tester les programmes Python du site sans rien installer."],
       ["GeoGebra Calculatrice", "https://www.geogebra.org/calculator", "Tracer une courbe, une suite, une tangente, pour vérifier une conjecture."],
       ["Site de mathématiques de l'académie de Nancy-Metz", "https://sites.ac-nancy-metz.fr/mathematiques/", "Actualités officielles du bac, textes, ressources des professeurs."]
     ]]
   ];
   function ressources() {
-    var h = '<div class="fil"><a href="#accueil">Accueil</a> › Préparer le bac</div><h1>Ressources</h1><p>Les manuels payants (Hachette, Nathan, Hatier, Bordas…) ne sont pas listés : ton lycée t\'en prête souvent un.</p>';
+    var h = '<div class="fil"><a href="#accueil">Accueil</a> › Préparer le bac</div><h1>Ressources</h1>';
     RESS.forEach(function (g) {
       h += "<h2>" + g[0] + "</h2>";
       g[1].forEach(function (r) { h += '<div class="annale"><b><a href="' + r[1] + '" target="_blank" rel="noopener">' + r[0] + "</a></b><br>" + r[2] + "</div>"; });
     });
-    h += '<h2>À propos de ce site</h2><p>Contenu original, rédigé d\'après le programme officiel ; les exercices sont inventés pour le site (signalé à chaque fois) et leurs résultats recalculés par programme ; les références d\'annales renvoient aux sujets officiels publiés par l\'APMEP. Les formules sont affichées en MathML, avec une police mathématique réduite tirée de STIX Two Math (licence SIL Open Font License 1.1, fichier <code>OFL-STIX.txt</code>).</p>';
+    h += '<h2>À propos de ce site</h2><p>Exercices inventés pour le site (signalé à chaque fois). Annales : sujets officiels publiés par l\'APMEP. Les formules sont affichées en MathML, avec une police mathématique réduite tirée de STIX Two Math (licence SIL Open Font License 1.1, fichier <code>OFL-STIX.txt</code>).</p>';
     return h;
   }
   return {
