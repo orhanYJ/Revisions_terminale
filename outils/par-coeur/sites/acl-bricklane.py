@@ -138,6 +138,10 @@ def citations(soup):
 
 def extraire(html):
     soup = soupe(html)
+    # espace réservé : les passages masqués sans mot de passe restent dans les cartes, à l'identique
+    for s in soup.select("span.reserve-seul"):
+        if s.get("class") == ["reserve-seul"]:
+            s.unwrap()
     cit = citations(soup)
     unites, liens = [], []
     for pane in soup.select("div.pane[id^=chapitres-ch]"):
