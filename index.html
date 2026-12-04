@@ -83,6 +83,9 @@ html.leger #fond{transition-duration:.8s}
 .m-choix button:focus-visible{outline:2px solid var(--ca);outline-offset:1px}
 .m-res{margin-top:4px;padding-top:4px;border-top:1px solid #2A2E36}
 .m-res .m-lien{color:#8B9099;font-size:13px}
+.m-ic{width:26px;height:26px;flex:none;display:grid;place-items:center;border-radius:7px;background:#2A2E36;color:#ECEAE4}.m-ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.m-nb{margin-left:auto;min-width:20px;padding:1px 6px;border-radius:99px;background:#F2B544;color:#14161B;font-size:12px;font-weight:700;text-align:center}
+.menu-b{position:relative}.menu-b.a-lire::after{content:"";position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;background:#F2B544}
 #m-form{display:flex;flex-wrap:wrap;gap:6px;padding:4px 6px 6px}
 #m-mdp{flex:1;min-width:0;font:inherit;font-size:15px;padding:8px 10px;border-radius:8px;border:1px solid #3A3F49;background:#101217;color:#F3EFE6}
 #m-mdp:focus{outline:none;border-color:var(--ca)}
@@ -1121,7 +1124,7 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
   function idb(mode,fn){return new Promise(function(ok,ko){var q=indexedDB.open("pouls-cle",1);q.onupgradeneeded=function(){q.result.createObjectStore("k");};q.onerror=function(){ko(q.error);};
     q.onsuccess=function(){var db=q.result,tx=db.transaction("k",mode),r=fn(tx.objectStore("k"));tx.oncomplete=function(){db.close();ok(r&&r.result);};tx.onerror=tx.onabort=function(){db.close();ko(tx.error);};};});}
   if(RESERVE){
-    res.innerHTML='<a class="m-app" href="cdm/"><img src="cdm/icon-192.png" alt="">CDM</a><a class="m-app" href="medecine/"><img src="medecine/icon-192.png" alt="">Pouls</a><button type="button" class="m-lien" id="m-fermer">Fermer l\u2019espace réservé</button>';
+    res.innerHTML='<a class="m-app" href="cdm/"><img src="cdm/icon-192.png" alt="">CDM</a><a class="m-app" href="medecine/"><img src="medecine/icon-192.png" alt="">Pouls</a><a class="m-app" href="commentaires-recus.html"><span class="m-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span>Commentaires<span class="m-nb" id="m-nb" hidden></span></a><button type="button" class="m-lien" id="m-fermer">Fermer l\u2019espace réservé</button>';
     document.getElementById("m-fermer").addEventListener("click",function(){
       try{localStorage.removeItem("hub-reserve");}catch(e){}
       var fin=function(){location.hash="";location.reload();};
@@ -1131,6 +1134,16 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
     if(dir){var g=document.createElement("div");g.className="groupe";
       g.innerHTML='<h3>Espace réservé</h3><div class="puces"><a href="cdm/" style="--p:#E8A34F"><img src="cdm/icon-192.png" alt="">Le modèle australien <small>CDM</small></a><a href="medecine/" style="--p:#4FD1C5"><img src="medecine/icon-192.png" alt="">Pouls <small>Première année de santé</small></a></div>';
       dir.parentNode.insertBefore(g,dir);}
+    /* commentaires reçus depuis la dernière lecture (commentaires-recus.html) */
+    var vu=0;try{vu=Number(localStorage.getItem("hub-commentaires-vu")||0);}catch(e){}
+    fetch("https://firestore.googleapis.com/v1/projects/revisions-terminale-4d225/databases/(default)/documents:runQuery",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({structuredQuery:{from:[{collectionId:"commentaires"}],select:{fields:[{fieldPath:"date"}]},
+        where:{fieldFilter:{field:{fieldPath:"date"},op:"GREATER_THAN",value:{timestampValue:new Date(vu).toISOString()}}},limit:100}})})
+    .then(function(r){return r.ok?r.json():[];}).then(function(l){
+      var n=l.filter(function(x){return x.document;}).length;if(!n)return;
+      var nb=document.getElementById("m-nb");nb.textContent=n>99?"99+":n;nb.hidden=false;b.classList.add("a-lire");
+      b.setAttribute("aria-label","Menu, "+n+(n>1?" nouveaux commentaires":" nouveau commentaire"));
+    }).catch(function(){});
     return;
   }
   rb.addEventListener("click",function(){f.hidden=!f.hidden;rb.setAttribute("aria-expanded",!f.hidden);if(!f.hidden)ch.focus();});

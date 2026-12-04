@@ -11,21 +11,19 @@ service cloud.firestore {
         && request.auth.uid == uid;
     }
 
-    // Commentaires (commentaire.html) : tout le monde peut en envoyer un, personne ne peut les lire
-    // ni les modifier depuis les sites. Lecture dans la console Firebase seulement.
+    // Commentaires (commentaire.html) : chiffrés sur l'appareil qui les envoie (AES-GCM, clé chiffrée
+    // par la clé publique RSA de medecine/acces.json). Lisibles par tous, mais seule la clé privée de
+    // l'espace réservé les déchiffre (commentaires-recus.html). Ni modification ni suppression depuis les sites.
     match /commentaires/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['type', 'site', 'endroit', 'message', 'contact', 'depuis', 'date'])
-        && request.resource.data.keys().hasAll(['type', 'message', 'date'])
-        && request.resource.data.type in ['erreur', 'suggestion', 'autre']
-        && request.resource.data.message is string
-        && request.resource.data.message.size() > 0
-        && request.resource.data.message.size() <= 2000
-        && request.resource.data.get('site', '') is string && request.resource.data.get('site', '').size() <= 40
-        && request.resource.data.get('endroit', '') is string && request.resource.data.get('endroit', '').size() <= 200
-        && request.resource.data.get('contact', '') is string && request.resource.data.get('contact', '').size() <= 120
-        && request.resource.data.get('depuis', '') is string && request.resource.data.get('depuis', '').size() <= 200
+      allow create: if request.resource.data.keys().hasOnly(['k', 'iv', 'c', 'date'])
+        && request.resource.data.keys().hasAll(['k', 'iv', 'c', 'date'])
+        && request.resource.data.k is string && request.resource.data.k.size() == 512
+        && request.resource.data.iv is string && request.resource.data.iv.size() == 16
+        && request.resource.data.c is string && request.resource.data.c.size() > 0
+        && request.resource.data.c.size() <= 12000
         && request.resource.data.date == request.time;
-      allow read, update, delete: if false;
+      allow read: if true;
+      allow update, delete: if false;
     }
   }
 }
