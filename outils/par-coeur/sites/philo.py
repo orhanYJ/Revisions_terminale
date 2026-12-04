@@ -175,7 +175,7 @@ CONCEPTS = {"lallegoriedelacaverne", "lecalemoietlesurmoi", "ladialectiquedumait
 # notion choisie à la main quand les mots de la citation trompent le rangement automatique
 NOTION_FORCEE = {
     "Sur le plus beau trône": "conscience", "La chouette de Minerve": "temps", "Ce qui ne me tue pas": "bonheur",
-    "Le voile d'ignorance": "justice", "L'âme est la prison du corps": "etat", "Visible et invisible": "etat",
+    "Le voile d'ignorance": "justice", "L'âme, prison du corps": "etat", "Invisible : le détenu": "etat",
     "Le plus court chemin de soi": "conscience", "La seule raison légitime d'user": "liberte",
     "Un prince doit savoir": "etat", "Suis-je un homme qui a rêvé": "verite", "Retire-toi en toi-même": "conscience",
     "Aime, et fais ce que tu veux": "devoir", "La connaissance de l'homme ne peut aller": "verite",
