@@ -30,6 +30,7 @@ const OralChrono = ({ FR, t, on, basculer, remettre }) => {
     React.createElement("button", { onClick: basculer }, on ? "⏸ Pause" : fini ? (FR ? "↺ Recommencer" : "↺ Start again") : t === 0 ? (FR ? "▶ S'entraîner (4 min 30)" : "▶ Practise (4 min 30)") : (FR ? "▶ Reprendre" : "▶ Resume")),
     t > 0 && !fini && React.createElement("button", { className: "ghost", onClick: remettre, "aria-label": FR ? "Remettre à zéro" : "Reset" }, "↺"));
 };
+/* discours rédigé et fiche PDF (qui le porte au dos) : espace réservé seulement (window.RESERVE, 04/12/2026) */
 const OralItem = ({ it, FR, ouvert, basculer }) => {
   const L = FR ? it.fr : it.en, total = oralDuree(L);
   const [jury, setJury] = React.useState(false), [disc, setDisc] = React.useState(false), [t, setT] = React.useState(0), [on, setOn] = React.useState(false);
@@ -64,13 +65,13 @@ const OralItem = ({ it, FR, ouvert, basculer }) => {
           React.createElement("span", { className: "or-sec-t" }, s.t),
           React.createElement("span", { className: "or-sec-d" }, "≈ " + oralMin(s.d), React.createElement("small", null, oralMmss(bornes[k][0]) + " → " + oralMmss(bornes[k][1])))),
         React.createElement("ul", null, s.pts.map((p, i) => React.createElement("li", { key: i, className: /^(Judgement|Jugement|In short|En bref)\s*:/.test(p) ? "jug" : /^(Assessment|Bilan)\s*:/.test(p) ? "bilan" : null }, glT(p))))))),
-      L.discours && React.createElement("button", { className: "or-jury-btn or-disc-btn", onClick: () => setDisc(d => !d), "aria-expanded": disc },
+      window.RESERVE && L.discours && React.createElement("button", { className: "or-jury-btn or-disc-btn reserve-seul", onClick: () => setDisc(d => !d), "aria-expanded": disc },
         (disc ? "▲ " : "▼ ") + (FR ? "Le discours rédigé (≈ " : "The written speech (≈ ") + oralMin(Math.round(oralMots(it.en.discours || L.discours) / 140 * 60 / 10) * 10) + (FR ? " à voix haute)" : " out loud)")),
-      disc && L.discours && React.createElement("div", { className: "or-disc" },
+      window.RESERVE && disc && L.discours && React.createElement("div", { className: "or-disc reserve-seul" },
         L.discours.map((b, k) => React.createElement("div", { key: k, className: "or-disc-b" },
           React.createElement("div", { className: "or-disc-t" }, b.t),
           b.p.split("\n\n").map((x, i) => React.createElement("p", { key: i }, glT(x)))))),
-      L.discours && React.createElement("a", { className: "or-jury-btn or-pdf", href: "fiches/oral/" + it.id + "-" + (FR ? "fr" : "en") + ".pdf", target: "_blank", rel: "noopener",
+      window.RESERVE && L.discours && React.createElement("a", { className: "or-jury-btn or-pdf reserve-seul", href: "fiches/oral/" + it.id + "-" + (FR ? "fr" : "en") + ".pdf", target: "_blank", rel: "noopener",
         title: FR ? "Fiche A4 recto-verso : les notes et les réponses courtes au jury, puis le discours rédigé" : "Double-sided A4 sheet: the notes and short jury answers, then the written speech" },
         FR ? "⎙ Fiche PDF recto-verso" : "⎙ Double-sided PDF sheet"),
       React.createElement("button", { className: "or-jury-btn", onClick: () => setJury(j => !j) }, (jury ? "▲ " : "▼ ") + (FR ? "Questions possibles du jury" : "Possible questions from the jury")),
