@@ -37,7 +37,8 @@ def mdp(question, deux_fois=False):
         m = getpass.getpass(question)
         if deux_fois and getpass.getpass("Encore une fois : ") != m: sys.exit("Les deux saisies diffèrent.")
     m = norm(m)
-    if len(m) < 12: sys.exit("Mot de passe trop court (12 caractères au moins).")
+    if len(m) < 4: sys.exit("Mot de passe trop court (4 caractères au moins).")
+    if len(m) < 12: print("Attention : un mot de passe court se devine vite à partir de acces.json.")
     return m
 
 def cle_mdp(m, sel, it):
