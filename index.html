@@ -211,6 +211,7 @@ html.leger #fond{transition-duration:.8s}
 .f-acle .nom{font-family:"H Spectral",Georgia,serif;font-style:italic;font-weight:500}
 .f-aclo .nom{font-family:"H Grotesk",var(--sys);font-weight:700;letter-spacing:-.02em}
 .f-it .nom{font-family:"H Garamond",Georgia,serif;font-style:italic}
+.f-cdm .nom{font-family:"H Spectral",Georgia,serif;font-style:italic;font-weight:500;font-size:10.5cqw}
 .f-pouls .nom{font-family:"H Archivo",system-ui,sans-serif;font-weight:800;font-size:14cqw;letter-spacing:.02em;text-transform:uppercase}
 .f-pq .nom{font-family:"H Bricolage","H Grotesk",var(--sys);font-weight:800;letter-spacing:-.025em}
 @keyframes cli{50%{opacity:0}}
@@ -540,6 +541,16 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
         '<g class="bat"><path d="M214 222c-17-11-27-20-27-31 0-8 6-14 13-14 6 0 11 3 14 8 3-5 8-8 14-8 7 0 13 6 13 14 0 11-10 20-27 31z" fill="currentColor"/></g>'+
         '<text x="200" y="384" text-anchor="middle" font-family="H Bricolage,H Grotesk,sans-serif" font-weight="800" font-size="26" fill="'+a.ink+'" letter-spacing="1">10 À 30 MIN PAR JOUR</text></svg>';
     },
+    ecran:function(a){
+      var o='';[0,1,2].forEach(function(i){o+='<circle class="onde vb" style="--de:'+i+'s;transform-origin:200px 180px" cx="200" cy="180" r="110" fill="none" stroke="currentColor" stroke-width="2.5"/>';});
+      return '<svg viewBox="0 0 400 400" aria-hidden="true">'+o+
+        '<rect x="148" y="78" width="104" height="200" rx="18" fill="'+a.ink+'" fill-opacity=".1" stroke="'+a.ink+'" stroke-width="6"/>'+
+        '<rect x="160" y="96" width="80" height="160" rx="6" fill="#1B1622"/>'+
+        '<path d="M214 140a26 26 0 1 1-22-30 20 20 0 0 0 22 30z" fill="currentColor"/>'+
+        '<g class="bat"><circle cx="246" cy="92" r="13" fill="#E8473F"/></g>'+
+        '<text x="200" y="232" text-anchor="middle" font-family="H Spectral,Georgia,serif" font-weight="600" font-size="34" fill="'+a.ink+'">16</text>'+
+        '<text x="200" y="350" text-anchor="middle" font-family="H Spectral,Georgia,serif" font-style="italic" font-size="26" fill="'+a.ink+'">London · Canberra</text></svg>';
+    },
     pouls:function(a){
       var ecg='M16 250H118l18-44 22 98 28-168 26 140 16-26h140';
       return '<svg viewBox="0 0 400 400" aria-hidden="true">'+
@@ -729,6 +740,16 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
       '<rect class="f" x="8" y="8" width="48" height="50" rx="6"/><path class="a" d="M15 20l4 4 7-8M15 34l4 4 7-8" stroke-width="2.4"/><path d="M31 21h18M31 35h14M31 49h16" opacity=".6"/><rect x="14" y="44" width="10" height="10" rx="2" opacity=".6"/>',
       '<g class="retourne"><rect class="f" x="14" y="8" width="36" height="48" rx="6" stroke-width="2"/></g>'+tx(32,40,'?',20,'ta')
     ],
+    cdm:[
+      '<rect class="f" x="20" y="6" width="24" height="52" rx="5" stroke-width="1.8"/><path class="af" d="M36 24a8 8 0 1 1-7-9 6 6 0 0 0 7 9z"/><circle class="af c" cx="42" cy="8" r="3"/>',
+      '<path class="f" d="M24 62V22h16v40z"/><path class="f" d="M22 22l10-14 10 14z"/><circle class="ff" cx="32" cy="32" r="5"/><path class="a rv" style="transform-origin:32px 32px" d="M32 32v-4" stroke-width="1.6"/><path d="M26 44h12M26 52h12" opacity=".6"/>',
+      '<path class="af p" d="M18 12l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z"/><path class="af p d2" d="M44 22l1.6 4 4 .6-3 2.6.8 4-3.4-2-3.4 2 .8-4-3-2.6 4-.6z"/><path class="af p" d="M30 40l1.6 4 4 .6-3 2.6.8 4-3.4-2-3.4 2 .8-4-3-2.6 4-.6z"/><circle class="ff c" cx="50" cy="50" r="2"/><circle class="ff" cx="40" cy="36" r="1.5"/>',
+      '<path class="f" d="M12 14h40v40H12z"/><path d="M12 24h40M12 34h40M12 44h40M22 14v40M32 14v40M42 14v40"/><path class="a" d="M8 14h48M16 6v8M48 6v8" stroke-width="2"/>',
+      '<g class="o"><rect class="f" x="14" y="10" width="26" height="12" rx="3" transform="rotate(-35 27 16)"/><path class="a" d="M30 24l20 20" stroke-width="4"/></g><path class="f" d="M8 56h30v4H8z"/>',
+      '<rect class="f" x="10" y="6" width="44" height="52" rx="4"/><rect class="afs" x="18" y="34" width="6" height="16"/><rect class="afs" x="29" y="26" width="6" height="24"/><rect class="afs" x="40" y="40" width="6" height="10"/><path d="M18 16h28M18 22h20" opacity=".6"/>',
+      '<path class="f" d="M6 44h52v8H6zM6 44V30M58 44v-8"/><path class="f" d="M10 30h20v14H10z"/>'+tx(44,24,'z',10,'o')+tx(52,14,'z',7,'o d2'),
+      '<circle class="f" cx="32" cy="32" r="24" stroke-width="2"/><path class="a" d="M15 15l34 34" stroke-width="3"/>'+tx(32,38,'16',16,'ta')
+    ],
     medecine:[
       '<g class="p"><path class="f" d="M31 58C16 50 7 38 9 26c1-8 8-13 15-12 3-6 10-8 15-5 6-3 14 0 16 8 4 11-4 27-24 41z" stroke-width="1.8"/><path class="a" d="M21 31c4 6 10 10 18 10M33 22v17" stroke-width="1.6"/></g><path d="M25 14c0-6 2-10 6-12M36 9c1-5 4-7 8-7M44 12c4-3 8-3 12 0"/>',
       '<ellipse class="af" cx="22" cy="22" rx="16" ry="12"/><ellipse class="ff" cx="22" cy="22" rx="7.5" ry="5" opacity=".22"/><circle class="ff" cx="17" cy="21" r="1.7"/><circle class="ff" cx="27" cy="21" r="1.7"/><path d="M18 27c2 2 6 2 8 0" stroke-width="1.4"/><ellipse class="af" cx="45" cy="40" rx="13" ry="9" transform="rotate(-25 45 40)" opacity=".8"/><ellipse class="ff" cx="45" cy="40" rx="6" ry="3.6" transform="rotate(-25 45 40)" opacity=".2"/><ellipse class="af" cx="20" cy="51" rx="10" ry="7" transform="rotate(15 20 51)" opacity=".6"/>',
@@ -769,9 +790,10 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
     {id:'vocab',f:'vocab',mat:'Vocabulaire anglais',nom:'Wordsmith',m:'stylo',c1:'#22142f',c2:'#3b2257',ink:'#F7F0E6',acc:'#E3A03A',glow:'#F0B453',fond:'#3b2257',forme:[7,2.3,.12]},
     {id:'italien',f:'it',mat:'Italien LVB',nom:'La Grammatica',m:'ruban',c1:'#F7F2E5',c2:'#D3E4D2',ink:'#1E3A2B',acc:'#1F7A4D',glow:'#6FD39A',fond:'#12452E',forme:[9,2.2,.1]}
   ];
-  /* Espace réservé (menu ⋯) : Pouls n'apparaît que sur un appareil où le mot de passe a été donné.
+  /* Espace réservé (menu ⋯) : CDM et Pouls n'apparaissent que sur un appareil où le mot de passe a été donné (aucune mention de l'un ou l'autre sinon).
      Le drapeau hub-reserve ne fait qu'afficher la carte : le contenu de Pouls reste chiffré (clé dans IndexedDB pouls-cle). */
   var RESERVE=false;try{RESERVE=localStorage.getItem('hub-reserve')==='1';}catch(e){}
+  if(RESERVE)APPS.push({id:'cdm',f:'cdm',mat:'CDM · BFI',nom:'Le modèle australien',m:'ecran',c1:'#26202E',c2:'#3A2F45',ink:'#F3EADD',acc:'#E8A34F',glow:'#E8A34F',fond:'#322A3B',forme:[8,2.3,.11]});
   if(RESERVE)APPS.push({id:'medecine',f:'pouls',mat:'Santé · après le bac',nom:'Pouls',m:'pouls',c1:'#F2F5F8',c2:'#D7E6F2',ink:'#0B2A3C',acc:'#0067B1',glow:'#5AB0F0',fond:'#0B3558',forme:[9,2.1,.1]});
   var N=APPS.length;
   var reduit=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1098,7 +1120,7 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
   function idb(mode,fn){return new Promise(function(ok,ko){var q=indexedDB.open("pouls-cle",1);q.onupgradeneeded=function(){q.result.createObjectStore("k");};q.onerror=function(){ko(q.error);};
     q.onsuccess=function(){var db=q.result,tx=db.transaction("k",mode),r=fn(tx.objectStore("k"));tx.oncomplete=function(){db.close();ok(r&&r.result);};tx.onerror=tx.onabort=function(){db.close();ko(tx.error);};};});}
   if(RESERVE){
-    res.innerHTML='<a class="m-app" href="medecine/"><img src="medecine/icon-192.png" alt="">Pouls</a><button type="button" class="m-lien" id="m-fermer">Fermer l\u2019espace réservé</button>';
+    res.innerHTML='<a class="m-app" href="cdm/"><img src="cdm/icon-192.png" alt="">CDM</a><a class="m-app" href="medecine/"><img src="medecine/icon-192.png" alt="">Pouls</a><button type="button" class="m-lien" id="m-fermer">Fermer l\u2019espace réservé</button>';
     document.getElementById("m-fermer").addEventListener("click",function(){
       try{localStorage.removeItem("hub-reserve");}catch(e){}
       var fin=function(){location.hash="";location.reload();};
@@ -1106,7 +1128,7 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
     });
     var dir=document.querySelector("#direct footer");
     if(dir){var g=document.createElement("div");g.className="groupe";
-      g.innerHTML='<h3>Espace réservé</h3><div class="puces"><a href="medecine/" style="--p:#4FD1C5"><img src="medecine/icon-192.png" alt="">Pouls <small>Première année de santé</small></a></div>';
+      g.innerHTML='<h3>Espace réservé</h3><div class="puces"><a href="cdm/" style="--p:#E8A34F"><img src="cdm/icon-192.png" alt="">Le modèle australien <small>CDM</small></a><a href="medecine/" style="--p:#4FD1C5"><img src="medecine/icon-192.png" alt="">Pouls <small>Première année de santé</small></a></div>';
       dir.parentNode.insertBefore(g,dir);}
     return;
   }
