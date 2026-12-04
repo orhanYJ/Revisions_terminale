@@ -2,6 +2,67 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<!-- leger:debut --><style>html.leger *,html.leger *::before,html.leger *::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;scroll-behavior:auto!important}</style><script>(function () {
+var R = document.documentElement, ls = null;
+try { ls = window.localStorage; } catch (e) {}
+function lire(k) { try { return ls ? ls.getItem(k) : null; } catch (e) { return null; } }
+function ecrire(k, v) { try { if (ls) ls.setItem(k, v); } catch (e) {} }
+var url = (location.search.match(/[?&]anim=(leger|plein)/) || [])[1];
+var choix = url || lire("animations");
+var L = { actif: false, mode: choix === "leger" || choix === "plein" ? choix : "auto" };
+window.LEGER = L;
+var mm = window.matchMedia ? window.matchMedia.bind(window) : null, suivis = [];
+if (mm) {
+window.matchMedia = function (q) {
+var reel = mm(q);
+if (!/prefers-reduced-motion/.test(q)) return reel;
+var reduire = !/no-preference/.test(q), o = {
+media: reel.media, onchange: null,
+addEventListener: function (t, f) { if (t === "change") suivis.push([o, f]); if (reel.addEventListener) reel.addEventListener(t, f); },
+removeEventListener: function (t, f) { suivis = suivis.filter(function (s) { return s[1] !== f; }); if (reel.removeEventListener) reel.removeEventListener(t, f); },
+addListener: function (f) { o.addEventListener("change", f); },
+removeListener: function (f) { o.removeEventListener("change", f); },
+dispatchEvent: function () { return false; }
+};
+Object.defineProperty(o, "matches", { get: function () { return L.actif ? reduire : reel.matches; } });
+return o;
+};
+}
+L.passer = function (garder) {
+if (L.actif) return;
+L.actif = true;
+R.classList.add("leger");
+R.classList.remove("mo");
+if (garder) ecrire("animations-auto", "leger");
+suivis.forEach(function (s) {
+try {
+var ev = { matches: s[0].matches, media: s[0].media };
+if (typeof s[1] === "function") s[1](ev); else if (s[1] && s[1].handleEvent) s[1].handleEvent(ev);
+} catch (e) {}
+});
+};
+var faible = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+if (L.mode === "leger" || (L.mode === "auto" && (lire("animations-auto") === "leger" || faible))) { L.passer(L.mode === "auto"); return; }
+if (L.mode !== "auto" || !window.requestAnimationFrame) return;
+var moyens = 0;
+function sonder(attente, duree) {
+setTimeout(function () {
+if (L.actif || document.hidden) return;
+if (mm && mm("(prefers-reduced-motion: reduce)").matches) return;
+var n = 0, lents = 0, t0 = 0, avant = 0;
+function image(t) {
+var dt = t - avant; avant = t; n++; if (dt > 34) lents++;
+if (t - t0 < duree) { requestAnimationFrame(image); return; }
+var moy = (t - t0) / Math.max(1, n);
+if (n > 3 && (moy > 40 || lents / n > 0.4)) L.passer(true);
+else if (n > 3 && (moy > 22 || lents / n > 0.2)) { if (++moyens >= 2) L.passer(true); }
+}
+requestAnimationFrame(function (t) { t0 = avant = t; requestAnimationFrame(image); });
+}, attente);
+}
+function lancer() { sonder(1500, 1800); sonder(6000, 1800); }
+if (document.readyState === "complete") lancer(); else window.addEventListener("load", lancer);
+})();</script><!-- leger:fin -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>import bac — NSI Terminale</title>
 <meta name="apple-mobile-web-app-title" content="NSI">
