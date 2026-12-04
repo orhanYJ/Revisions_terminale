@@ -116,7 +116,7 @@ print(log(0.01) / log(0.8))`, sortie: `21
   ],
   exos: [
     { niv: 1, t: "Calculs et équations", enonce: R`<ol><li>Simplifier : $A=\ln(\e^3)$, $B=\e^{2\ln3}$, $C=\ln\frac1{\e^2}$, $D=\ln\sqrt\e$, $E=\ln12-\ln3-\ln4$.</li><li>Résoudre : $\e^{2x}=7$ ; $\ln(x)=-1$ ; $\ln x+\ln(x-1)=\ln6$.</li></ol>`,
-      corrige: R`<ol><li>$A=3$ ; $B=9$ ; $C=-2$ ; $D=\frac12$ ; $E=\ln\frac{12}{3\times4}=\ln1=0$.</li><li>$2x=\ln7$, $x=\frac{\ln7}2\approx0{,}973$ ; $x=\e^{-1}=\frac1\e$ ; $x=3$ (voir le cours : $x=-2$ est hors du domaine $x>1$).</li></ol>` },
+      corrige: R`<ol><li>$A=3$ ; $B=9$ ; $C=-2$ ; $D=\frac12$ ; $E=\ln\frac{12}{3\times4}=\ln1=0$.</li><li>$2x=\ln7$, $x=\frac{\ln7}2\approx0{,}973$ ; $x=\e^{-1}=\frac1\e$ ; $x=3$ (voir la partie « Équations, inéquations, seuils » : $x=-2$ est hors du domaine $x>1$).</li></ol>` },
     { niv: 1, t: "Seuils", enonce: R`<ol><li>Plus petit entier $n$ tel que $2^n>1000$.</li><li>Plus petit entier $n$ tel que $\left(\frac12\right)^n<10^{-3}$.</li><li>Une substance a une concentration $c(t)=5\e^{-0{,}2t}$ (mg/L, $t$ en heures). À partir de quand $c(t)<1$ ?</li></ol>`,
       corrige: R`<ol><li>$n\ln2>\ln1000$, $n>\frac{\ln1000}{\ln2}\approx9{,}97$ : $n=10$ ($2^{10}=1024$).</li><li>$n\ln\frac12<\ln10^{-3}$ ; $\ln\frac12<0$ donc $n>\frac{\ln10^{-3}}{\ln0{,}5}\approx9{,}97$ : $n=10$.</li><li>$\e^{-0{,}2t}<\frac15\iff-0{,}2t<\ln\frac15=-\ln5\iff t>5\ln5\approx8{,}05$ h, soit environ $8$ h $03$ min.</li></ol>` },
     { niv: 2, t: "Une inégalité", enonce: R`<p>Soit $f(x)=x-\ln x$ sur $]0;+\infty[$.</p><ol><li>Étudier les variations de $f$.</li><li>En déduire que $\ln x\leq x-1$ pour tout $x>0$. Retrouver ce résultat par la concavité.</li></ol>`,

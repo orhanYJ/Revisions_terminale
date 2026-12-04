@@ -1,6 +1,6 @@
-var CACHE = 'hlp-v39';
+var CACHE = 'hlp-v42';
 var PREFIXE = 'hlp-';   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
-var ASSETS = [/* compte */ '../commun/compte/compte.js?v=749b491d', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assistant.js?v=10', 'polices/ebg.woff2', 'polices/ebg-it.woff2', 'polices/titrage.woff2', /* par-coeur */ './par-coeur.js?v=9fd8478d', './par-coeur-data.js?v=0137820e'];
+var ASSETS = [/* compte */ '../commun/compte/compte.js?v=749b491d', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assistant.js?v=10', 'polices/ebg.woff2', 'polices/ebg-it.woff2', 'polices/titrage.woff2', /* par-coeur */ './par-coeur.js?v=c72ce49c', './par-coeur-data.js?v=ff921921'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(

@@ -75,7 +75,7 @@
     ["Est-on toujours maître de soi ? (essai philosophique)", p("Je crois décider de mes actes et de mes pensées ; mais j’ai des rêves, des lapsus, des passions.",
       "Descartes : la pensée m’appartient, c’est même la seule certitude.",
       "Mais Rimbaud (« On me pense »), Nietzsche, Freud (« pas maître dans sa propre maison »), Maupassant (<i>Le Horla</i>) montrent un moi dépossédé.",
-      "La maîtrise de soi n’est pas un fait mais une tâche : Bergson, la liberté quand nos actes « émanent de notre personnalité entière » ; Nietzsche, « deviens celui que tu es ».")]
+      "La maîtrise de soi n’est pas un fait mais une tâche : Bergson, la liberté quand nos actes « émanent de notre personnalité entière » ; Nietzsche, « Tu dois devenir celui que tu es ».")]
   ]);
 
   poser("e4", "entrainement", [

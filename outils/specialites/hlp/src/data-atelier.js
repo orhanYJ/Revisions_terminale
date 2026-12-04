@@ -61,7 +61,7 @@ HLP.ATELIER = [
       " ",
       { t: "La minorité consiste dans l’incapacité où il est de se servir de son intelligence sans être dirigé par autrui.", m: 1, titre: "Définition du terme clé", n: "La minorité n’est pas un âge mais une incapacité : penser seulement sous direction. On reconnaît la distinction autonomie / hétéronomie." },
       " ",
-      { t: "Il doit s’imputer à lui-même cette minorité, quand elle n’a pas pour cause le manque d’intelligence, mais l’absence de la résolution et du courage nécessaires pour user de son esprit sans être guidé par un autre.", m: 1, p: 1, titre: "Distinction décisive", n: "Construction « non pas… mais » : la cause n’est pas intellectuelle mais morale (résolution, courage). D’où la responsabilité." },
+      { t: "Il doit s’imputer à lui-même cette minorité, quand elle n’a pas pour cause le manque d’intelligence, mais l’absence de la résolution et du courage nécessaires pour user de son esprit sans être guidé par un autre.", m: 1, p: 1, titre: "La distinction", n: "Construction « non pas… mais » : la cause n’est pas intellectuelle mais morale (résolution, courage). D’où la responsabilité." },
       " ",
       { t: "Sapere aude, aie le courage de te servir de ta propre intelligence !", m: 2, p: 1, titre: "Un impératif", n: "La devise latine (Horace) est traduite au tutoiement et à l’impératif : la définition devient un appel adressé à chaque lecteur." },
       " voilà donc la devise des lumières.\n",

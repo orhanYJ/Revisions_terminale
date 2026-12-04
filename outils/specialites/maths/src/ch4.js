@@ -41,8 +41,7 @@ $$(v\circ u)'=(v'\circ u)\times u',\quad\text{soit}\quad\left(v(u(x))\right)'=v'
 <ul><li>$f(x)=(3x+1)^5$ : $f'(x)=5\times3\times(3x+1)^4=15(3x+1)^4$.</li>
 <li>$g(x)=\sqrt{x^2+1}$ : $g'(x)=\frac{2x}{2\sqrt{x^2+1}}=\frac{x}{\sqrt{x^2+1}}$.</li>
 <li>$h(x)=\e^{-x^2}$ : $h'(x)=-2x\,\e^{-x^2}$.</li>
-<li>$k(x)=\e^{2x}(x-1)^3$ : produit, puis composées : $k'(x)=2\e^{2x}(x-1)^3+\e^{2x}\times3(x-1)^2=\e^{2x}(x-1)^2(2x+1)$.</li></ul>
-Chaque formule a été contrôlée numériquement (taux d'accroissement).[/]
+<li>$k(x)=\e^{2x}(x-1)^3$ : produit, puis composées : $k'(x)=2\e^{2x}(x-1)^3+\e^{2x}\times3(x-1)^2=\e^{2x}(x-1)^2(2x+1)$.</li></ul>[/]
 [meth|Repérer la structure]Avant de dériver, demande-toi quelle est la <b>dernière opération</b> : une somme, un produit, un quotient ou une composée ? Puis dérive de l'extérieur vers l'intérieur.[/]` },
     { id: "seconde", titre: "Dérivée seconde", html: R`
 [def|Dérivée seconde]Si $f'$ est elle-même dérivable, sa dérivée est la <b>dérivée seconde</b> de $f$, notée $f''$.[/]
@@ -86,7 +85,7 @@ D'après le corollaire du TVI, l'équation $f(x)=0$ admet une unique solution $\
     { t: "Oublier le $u'$", h: R`$\left(\e^{3x^2}\right)'=6x\,\e^{3x^2}$, pas $\e^{3x^2}$. La dérivée d'une composée contient toujours la dérivée de l'intérieur.` },
     { t: "Confondre convexe et croissante", h: R`$x\mapsto\e^{-x}$ est convexe et décroissante. La convexité concerne la courbure ($f''$), pas le sens de variation ($f'$).` },
     { t: "Lire la convexité sur le mauvais graphique", h: R`Sur la courbe de $f'$ : $f$ convexe là où $f'$ <b>croît</b>. Sur la courbe de $f''$ : là où $f''$ est <b>positive</b>.` },
-    { t: "TVI sans continuité ou sans « strictement »", h: R`Au bac, chaque hypothèse est un point : « continue », « strictement croissante », « $k$ compris entre $f(a)$ et $f(b)$ ».` },
+    { t: "TVI sans continuité ou sans « strictement »", h: R`Au bac, chaque hypothèse compte : « continue », « strictement croissante », « $k$ compris entre $f(a)$ et $f(b)$ ».` },
     { t: "Encadrement mal donné", h: R`« Valeur approchée à $10^{-2}$ près » : donne un encadrement d'amplitude $0{,}01$ (par exemple $0{,}34<\alpha<0{,}35$), en vérifiant les signes aux bornes.` }
   ],
   demos: [
@@ -96,7 +95,7 @@ $$g(x)=f(x)-\left[f'(a)(x-a)+f(a)\right].$$</p>
 <p>$g$ est dérivable et $g'(x)=f'(x)-f'(a)$.</p>
 <p>Comme $f''\geq0$, $f'$ est croissante sur $I$. Donc : si $x\leq a$, $f'(x)\leq f'(a)$ et $g'(x)\leq0$ ; si $x\geq a$, $g'(x)\geq0$.</p>
 <p>$g$ est donc décroissante puis croissante : elle admet un minimum en $a$, qui vaut $g(a)=f(a)-f(a)=0$. Ainsi $g(x)\geq0$ pour tout $x\in I$ : la courbe est au-dessus de la tangente en $a$. Ceci pour tout $a\in I$.</p>
-<p class="stylo">La structure « étudier la différence $g$, dériver, trouver son minimum » est à connaître : elle sert pour toutes les inégalités.</p>` },
+<p class="stylo">La structure « étudier la différence $g$, dériver, trouver son minimum » est à connaître : elle sert pour beaucoup d'inégalités.</p>` },
     { bo: false, t: "Une dérivée de composée sur un exemple : $(\\e^{u})'=u'\\e^{u}$", h: R`
 <p>Pour $h\neq0$ : $\frac{\e^{u(x+h)}-\e^{u(x)}}{h}=\frac{\e^{u(x+h)}-\e^{u(x)}}{u(x+h)-u(x)}\times\frac{u(x+h)-u(x)}{h}$ (quand $u(x+h)\neq u(x)$). Le second facteur tend vers $u'(x)$ ; le premier est un taux d'accroissement de $\exp$ en $u(x)$, il tend vers $\e^{u(x)}$. D'où $(\e^u)'=u'\e^u$. <span class="tag hp">pour comprendre</span> : la formule générale est admise.</p>` },
     { bo: false, t: "TVI par dichotomie", h: R`
@@ -192,7 +191,7 @@ def encadre(a, b):
     { q: R`La dérivée de $x\mapsto(3x+1)^5$ est :`, c: [R`$5(3x+1)^4$`, R`$15(3x+1)^4$`, R`$3(3x+1)^5$`, R`$15(3x+1)^5$`], r: 1, e: R`$(u^n)'=nu'u^{n-1}$ : $5\times3\times(3x+1)^4$.`, ref: "composee" },
     { q: R`$f''\geq0$ sur $I$ signifie que :`, c: ["$f$ est croissante", "$f$ est positive", "$f$ est convexe : sa courbe est au-dessus de ses tangentes", "$f$ est concave"], r: 2, e: R`$f''\geq0$ ⟺ $f'$ croissante ⟺ convexe.`, ref: "convexite" },
     { q: R`Pour $f(x)=x^4$, en $x=0$ :`, c: ["il y a un point d'inflexion car $f''(0)=0$", "il n'y a pas de point d'inflexion : $f''$ ne change pas de signe", "$f$ n'est pas dérivable", "$f$ est concave"], r: 1, e: R`$f''(x)=12x^2\geq0$ : $f$ est convexe sur $\R$, pas d'inflexion.`, ref: "convexite" },
-    { q: R`L'inégalité $\e^x\geq x+1$ pour tout réel $x$ découle de :`, c: ["la concavité de $\\exp$", "la convexité de $\\exp$ et sa tangente en $0$", "du TVI", "de la croissance de $\\exp$ seulement"], r: 1, e: R`Courbe convexe au-dessus de sa tangente en $0$, $y=x+1$.`, ref: "convexite" },
+    { q: R`L'inégalité $\e^x\geq x+1$ pour tout réel $x$ découle de :`, c: ["la concavité de $\\exp$", "la convexité de $\\exp$ et sa tangente en $0$", "le TVI", "la croissance de $\\exp$ seulement"], r: 1, e: R`Courbe convexe au-dessus de sa tangente en $0$, $y=x+1$.`, ref: "convexite" },
     { q: R`Sur la courbe de $f'$, $f$ est convexe là où :`, c: ["$f'$ est positive", "$f'$ est croissante", "$f'$ s'annule", "$f'$ est négative"], r: 1, e: R`Convexe ⟺ $f'$ croissante. Le signe de $f'$ donne les variations de $f$.`, ref: "convexite" },
     { q: R`Toute fonction dérivable est continue. La réciproque :`, c: ["est vraie", "est fausse : $|x|$ est continue en $0$ sans y être dérivable", "est vraie pour les polynômes seulement", "n'a pas de sens"], r: 1, e: R`$x\mapsto|x|$ a un « coin » en $0$.`, ref: "continuite" },
     { q: R`$f$ continue sur $[0;2]$, $f(0)=-1$, $f(2)=3$. Alors :`, c: ["$f(x)=1$ a exactement une solution dans $[0;2]$", "$f(x)=1$ a au moins une solution dans $[0;2]$", "$f(x)=4$ a une solution dans $[0;2]$", "$f$ est croissante"], r: 1, e: R`TVI : au moins une. Pour « exactement une », il faut la stricte monotonie.`, ref: "tvi" },

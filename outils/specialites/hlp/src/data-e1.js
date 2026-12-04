@@ -1,7 +1,7 @@
 HLP.ENTREES.push({
   id: "e1", num: "I",
   titre: "Éducation, transmission et émancipation",
-  accroche: "Des Lumières à l’école de la République : former un esprit libre, entre héritage et rupture.",
+  accroche: "Des Lumières à l’école de la République : que transmettre, et comment former le jugement ?",
   chapo: "Que faut-il transmettre à un enfant pour qu’il devienne libre ? Depuis Rousseau, Kant et Condorcet, éduquer ne veut plus dire remplir une mémoire mais former un jugement, au risque de produire des esprits qui rompront avec ce qu’on leur a appris.",
   essentiel: [
     "Au XVIII<sup>e</sup> siècle, les Lumières rompent avec l’éducation humaniste : <b>les choses avant les mots</b>, l’utile avant l’érudition, et une attention nouvelle à l’enfant (Rousseau, <i>Émile</i>, 1762).",

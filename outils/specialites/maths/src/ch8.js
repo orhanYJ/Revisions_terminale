@@ -46,7 +46,7 @@ var CH8 = {
 <tr><td>$u'\e^u$</td><td>$\e^u$</td><td></td></tr>
 <tr><td>$(v'\circ u)\times u'$</td><td>$v\circ u$</td><td></td></tr></table></div>
 [meth|Ajuster une constante multiplicative]Si on reconnaît « presque » $u'$, on multiplie et on divise : pour $x(x^2+1)^3$, $u=x^2+1$, $u'=2x$, donc $x(x^2+1)^3=\frac12u'u^3$ et une primitive est $\frac12\times\frac{u^4}4=\frac{(x^2+1)^4}8$.[/]
-[ex|Six primitives (chacune vérifiée en dérivant)]
+[ex|Six primitives]
 <ul><li>$2x\e^{x^2}$ : $\e^{x^2}$.</li><li>$\frac{2x}{x^2+1}$ : $\ln(x^2+1)$.</li><li>$\cos(2x)$ : $\frac12\sin(2x)$.</li><li>$\frac{1}{2x+1}$ sur $\left]-\frac12;+\infty\right[$ : $\frac12\ln(2x+1)$.</li><li>$\frac{x}{\sqrt{x^2+1}}$ : $\sqrt{x^2+1}$.</li><li>$\sin x\cos x$ : $\frac{\sin^2x}2$ (forme $u'u$ avec $u=\sin$).</li></ul>[/]
 [piege|Pas de « primitive d'un produit »]Une primitive de $fg$ n'est <b>pas</b> le produit des primitives. On cherche une forme du tableau, ou (chapitre 9) une intégration par parties.[/]` },
     { id: "yay", titre: "L'équation $y'=ay$", html: R`
@@ -106,7 +106,7 @@ def euler(a, b, y0, h, n):
 print(euler(-0.5, 1, 0, 0.5, 8))
 print(2 - 2 * exp(-2))`, sortie: `[0, 0.5, 0.875, 1.1562, 1.3672, 1.5254, 1.644, 1.733, 1.7998]
 1.7293294335267746`,
-      apres: R`<p>En $x=4$ : Euler donne $1{,}80$, la vraie valeur est $1{,}73$. Avec un pas plus petit, l'écart diminue (voir l'animation du cours).</p>` },
+      apres: R`<p>En $x=4$ : Euler donne $1{,}80$, la vraie valeur est $1{,}73$. Avec un pas plus petit, l'écart diminue (voir l'exemple de la partie « La méthode d'Euler »).</p>` },
     { bo: true, t: "Méthode d'Euler pour $y'=y$ : une approximation de $\\e$", code: `y = 1
 h = 0.01
 for k in range(100):
@@ -125,18 +125,18 @@ print(y)`, sortie: `2.704813829421526` }
     { niv: 1, t: "Primitives", enonce: R`<p>Déterminer une primitive de chaque fonction sur l'intervalle indiqué.</p><ol><li>$f(x)=4x^3-6x+1$ sur $\R$</li><li>$g(x)=\frac1{x^3}$ sur $]0;+\infty[$</li><li>$h(x)=\e^{-2x}$ sur $\R$</li><li>$k(x)=\frac{3}{3x+1}$ sur $\left]-\frac13;+\infty\right[$</li><li>$m(x)=\sin(3x)$ sur $\R$</li></ol>`,
       corrige: R`<ol><li>$x^4-3x^2+x$.</li><li>$x^{-3}$ a pour primitive $\frac{x^{-2}}{-2}=-\frac1{2x^2}$.</li><li>$-\frac12\e^{-2x}$.</li><li>Forme $\frac{u'}u$ : $\ln(3x+1)$.</li><li>$-\frac13\cos(3x)$.</li></ol>` },
     { niv: 1, t: "Équations différentielles", enonce: R`<ol><li>Résoudre $y'=3y$ avec $y(0)=2$.</li><li>Résoudre $y'=-2y+6$ avec $y(0)=1$.</li></ol>`,
-      corrige: R`<ol><li>$y=C\e^{3x}$, $C=2$ : $y(x)=2\e^{3x}$.</li><li>Constante : $-\frac6{-2}=3$. $y=C\e^{-2x}+3$, et $y(0)=C+3=1$, $C=-2$ : $y(x)=3-2\e^{-2x}$ (vérifié en remplaçant dans l'équation).</li></ol>` },
+      corrige: R`<ol><li>$y=C\e^{3x}$, $C=2$ : $y(x)=2\e^{3x}$.</li><li>Constante : $-\frac6{-2}=3$. $y=C\e^{-2x}+3$, et $y(0)=C+3=1$, $C=-2$ : $y(x)=3-2\e^{-2x}$ (on le vérifie en remplaçant dans l'équation).</li></ol>` },
     { niv: 2, t: "Formes composées", enonce: R`<p>Primitives de : $f(x)=x\e^{x^2}$ ; $g(x)=\frac{x}{x^2+4}$ ; $h(x)=\frac{\e^x}{(\e^x+1)^2}$ ; $k(x)=\cos x\sin^2x$.</p>`,
       corrige: R`<p>$f$ : $\frac12\e^{x^2}$ ; $g$ : $\frac12\ln(x^2+4)$ ; $h$ : forme $\frac{u'}{u^2}$ avec $u=\e^x+1$ : $-\frac1{\e^x+1}$ ; $k$ : forme $u'u^2$ avec $u=\sin x$ : $\frac{\sin^3x}3$.</p>` },
     { niv: 2, t: "Solution particulière donnée", enonce: R`<p>$(E)$ : $y'=2y-4x$.</p><ol><li>Montrer que $g(x)=2x+1$ est solution de $(E)$.</li><li>En déduire toutes les solutions, puis celle qui vaut $0$ en $0$.</li></ol>`,
       corrige: R`<ol><li>$g'(x)=2$ et $2g(x)-4x=4x+2-4x=2$. ✓</li><li>$y=2x+1+C\e^{2x}$ ; $y(0)=1+C=0$, $C=-1$ : $y(x)=2x+1-\e^{2x}$.</li></ol>` },
     { niv: 3, t: "Le café refroidit (type bac)", enonce: R`<p>On note $T(t)$ la température d'un café, en $^\circ$C, $t$ minutes après l'avoir servi. On admet que $T$ est solution de $(E)$ : $y'=-0{,}1y+2$ et que $T(0)=90$.</p><ol><li>Déterminer la solution constante de $(E)$ et l'interpréter.</li><li>Déterminer $T(t)$.</li><li>Calculer $T(10)$ arrondi au dixième, et la limite de $T$ en $+\infty$.</li><li>Au bout de combien de temps le café sera-t-il en dessous de $30\,^\circ$C ? Donner la durée en minutes et secondes, puis le premier nombre entier de minutes qui convient.</li><li>Écrire un programme Python appliquant la méthode d'Euler avec un pas de $0{,}1$ pour estimer $T(10)$.</li></ol>`,
-      corrige: R`<ol><li>$0=-0{,}1k+2$ : $k=20$, la température de la pièce (équilibre).</li><li>$T(t)=20+C\e^{-0{,}1t}$ et $T(0)=20+C=90$ : $T(t)=20+70\e^{-0{,}1t}$.</li><li>$T(10)=20+70\e^{-1}\approx45{,}8\,^\circ$C. $\e^{-0{,}1t}\to0$ donc $T\to20$.</li><li>$70\e^{-0{,}1t}<10\iff\e^{-0{,}1t}<\frac17\iff t>10\ln7\approx19{,}46$, soit environ $19$ min $28$ s : en minutes entières, le café est sous $30\,^\circ$C au bout de $20$ minutes (à $19$ minutes, il est encore à $T(19)\approx30{,}5\,^\circ$C).</li><li><code>T = 90</code>, puis <code>for k in range(100): T = T + 0.1*(-0.1*T + 2)</code>, puis <code>print(T)</code> : on obtient environ $45{,}6$ (calcul refait en Python), proche de la valeur exacte $45{,}75$.</li></ol>` }
+      corrige: R`<ol><li>$0=-0{,}1k+2$ : $k=20$, la température de la pièce (équilibre).</li><li>$T(t)=20+C\e^{-0{,}1t}$ et $T(0)=20+C=90$ : $T(t)=20+70\e^{-0{,}1t}$.</li><li>$T(10)=20+70\e^{-1}\approx45{,}8\,^\circ$C. $\e^{-0{,}1t}\to0$ donc $T\to20$.</li><li>$70\e^{-0{,}1t}<10\iff\e^{-0{,}1t}<\frac17\iff t>10\ln7\approx19{,}46$, soit environ $19$ min $28$ s : en minutes entières, le café est sous $30\,^\circ$C au bout de $20$ minutes (à $19$ minutes, il est encore à $T(19)\approx30{,}5\,^\circ$C).</li><li><code>T = 90</code>, puis <code>for k in range(100): T = T + 0.1*(-0.1*T + 2)</code>, puis <code>print(T)</code> : on obtient environ $45{,}6$, proche de la valeur exacte $45{,}75$.</li></ol>` }
   ],
   annales: [
     { ref: "Bac 2026, Métropole, 17 juin 2026 (sujet 2), exercice 2, partie B", url: "https://www.apmep.fr/IMG/pdf/BAC_generale_specialite_J2_2026-06-17_Metropole_FK-v4.pdf", h: R`$y'=-0{,}005y+6$, $v(0)=0$ : solutions, $v(t)=1200\left(1-\e^{-0{,}005t}\right)$, limite, seuil de $50$ litres (contrôle : $t\approx8{,}51$ h, soit $8$ h $31$ min).` },
-    { ref: "Bac 2026, Métropole, 16 juin 2026 (sujet 1), exercice 3, partie A", url: "https://www.apmep.fr/IMG/pdf/BAC_General_Specialite_Sujet_J1_metropole_FK-v2.pdf", h: R`Chauffage : $y'=-0{,}035y+0{,}91$, $T(0)=18$, $T(t)=26-8\e^{-0{,}035t}$ ; la pièce atteint $20\,^\circ$C après environ $82$ minutes (contrôle : $1$ h $22$ min).` },
-    { ref: "Bac 2025, Métropole, 18 juin 2025 (sujet 2), exercice 4, partie B, question 1", url: "https://www.apmep.fr/IMG/pdf/Metropole__spe_J2_18_06_2025_DV_2.pdf", h: R`$y'+0{,}6y=\e^{-0{,}6t}$ avec la solution particulière $t\e^{-0{,}6t}$ : traité dans le cours.` },
+    { ref: "Bac 2026, Métropole, 16 juin 2026 (sujet 1), exercice 3, partie A", url: "https://www.apmep.fr/IMG/pdf/BAC_General_Specialite_Sujet_J1_metropole_FK-v2.pdf", h: R`Chauffage : $y'=-0{,}035y+0{,}91$, $T(0)=18$, $T(t)=26-8\e^{-0{,}035t}$, $t$ en dizaines de minutes ; la pièce atteint $20\,^\circ$C après environ $82$ minutes (contrôle : $1$ h $22$ min).` },
+    { ref: "Bac 2025, Métropole, 18 juin 2025 (sujet 2), exercice 4, partie B, question 1", url: "https://www.apmep.fr/IMG/pdf/Metropole__spe_J2_18_06_2025_DV_2.pdf", h: R`$y'+0{,}6y=\e^{-0{,}6t}$ avec la solution particulière $t\e^{-0{,}6t}$ : c'est l'exemple de la partie 5.` },
     { ref: "Bac 2025, Centres étrangers, 13 juin 2025 (sujet 2), exercice 2, partie C", url: "https://www.apmep.fr/IMG/pdf/Etranger_spe_J2_13_06_2025_DV.pdf", h: R`Réécrire $\frac1{1+\e^{-0{,}2x}}=\frac{\e^{0{,}2x}}{1+\e^{0{,}2x}}$, puis en trouver une primitive (forme $\frac{u'}u$ : $5\ln\left(1+\e^{0{,}2x}\right)$) pour une valeur moyenne.` }
   ],
   retenir: R`

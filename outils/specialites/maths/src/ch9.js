@@ -50,7 +50,7 @@ var CH9 = {
     { id: "ipp", titre: "Intégration par parties", html: R`
 [thm|Intégration par parties]Si $u$ et $v$ sont dérivables sur $[a;b]$, à dérivées continues : $$\int_a^bu(x)v'(x)\,dx=\left[u(x)v(x)\right]_a^b-\int_a^bu'(x)v(x)\,dx.$$ (Démonstration exigible.)[/]
 [meth|Choisir $u$ et $v'$]On dérive ce qui se simplifie en dérivant (un polynôme, $\ln x$) et on primitive ce qui se primitive facilement ($\e^x$, $\sin$, $\cos$).[/]
-[ex|Trois calculs (vérifiés numériquement)]
+[ex|Trois calculs]
 <ul><li>$\int_0^1x\e^x\,dx$ : $u=x$, $v'=\e^x$ ; $=\left[x\e^x\right]_0^1-\int_0^1\e^x\,dx=\e-(\e-1)=1$.</li>
 <li>$\int_1^{\e}\ln x\,dx$ : $u=\ln x$, $v'=1$, $v=x$ ; $=\left[x\ln x\right]_1^{\e}-\int_1^{\e}1\,dx=\e-(\e-1)=1$.</li>
 <li>$\int_0^\pi x\sin x\,dx$ : $u=x$, $v'=\sin x$, $v=-\cos x$ ; $=\left[-x\cos x\right]_0^\pi+\int_0^\pi\cos x\,dx=\pi+0=\pi$. (L'affirmation 3 du sujet de Polynésie du 16 juin 2026, qui annonçait $-\pi$, était donc fausse.)</li></ul>[/]` },
@@ -130,7 +130,7 @@ print(s, log(2))`, sortie: `0.6928972430599386 0.6931471805599453`,
     { niv: 1, t: "Aire et valeur moyenne", enonce: R`<ol><li>Calculer l'aire du domaine compris entre les courbes de $f(x)=x$ et $g(x)=x^2$ sur $[0;1]$.</li><li>Calculer la valeur moyenne de $\sin$ sur $[0;\pi]$.</li></ol>`,
       corrige: R`<ol><li>Sur $[0;1]$, $x\geq x^2$ : aire $=\int_0^1(x-x^2)\,dx=\frac12-\frac13=\frac16$ u.a.</li><li>$\frac1\pi\int_0^\pi\sin x\,dx=\frac2\pi\approx0{,}637$.</li></ol>` },
     { niv: 2, t: "Intégrations par parties", enonce: R`<p>Calculer : $\int_0^1x\e^{-x}\,dx$ ; $\int_1^{\e}x\ln x\,dx$.</p>`,
-      corrige: R`<ul><li>$u=x$, $v'=\e^{-x}$, $v=-\e^{-x}$ : $\left[-x\e^{-x}\right]_0^1+\int_0^1\e^{-x}\,dx=-\e^{-1}+\left(1-\e^{-1}\right)=1-\frac2\e\approx0{,}264$.</li><li>$u=\ln x$, $v'=x$, $v=\frac{x^2}2$ : $\left[\frac{x^2}2\ln x\right]_1^{\e}-\int_1^{\e}\frac x2\,dx=\frac{\e^2}2-\frac{\e^2-1}4=\frac{\e^2+1}4\approx2{,}097$.</li></ul><p class="stylo">Contrôle : méthode des milieux avec $10\,000$ bandes, mêmes valeurs à $10^{-8}$ près.</p>` },
+      corrige: R`<ul><li>$u=x$, $v'=\e^{-x}$, $v=-\e^{-x}$ : $\left[-x\e^{-x}\right]_0^1+\int_0^1\e^{-x}\,dx=-\e^{-1}+\left(1-\e^{-1}\right)=1-\frac2\e\approx0{,}264$.</li><li>$u=\ln x$, $v'=x$, $v=\frac{x^2}2$ : $\left[\frac{x^2}2\ln x\right]_1^{\e}-\int_1^{\e}\frac x2\,dx=\frac{\e^2}2-\frac{\e^2-1}4=\frac{\e^2+1}4\approx2{,}097$.</li></ul>` },
     { niv: 2, t: "Encadrer", enonce: R`<p>Montrer que pour $x\in[0;1]$, $\frac{1}{2}\leq\frac{1}{1+x^2}\leq1$, et en déduire un encadrement de $J=\int_0^1\frac1{1+x^2}\,dx$.</p>`,
       corrige: R`<p>$1\leq1+x^2\leq2$ sur $[0;1]$ ; la fonction inverse est décroissante sur $]0;+\infty[$ : $\frac12\leq\frac1{1+x^2}\leq1$. En intégrant sur $[0;1]$ : $\frac12\leq J\leq1$. <span class="tag hp">Pour aller plus loin</span> En fait $J=\frac\pi4\approx0{,}785$ (fonction arctangente, hors programme).</p>` },
     { niv: 3, t: "Aire sous $x\\e^{-x}$ (type bac)", enonce: R`<p>Soit $f(x)=x\e^{-x}$ sur $[0;+\infty[$.</p><ol><li>Montrer que $F(x)=-(x+1)\e^{-x}$ est une primitive de $f$.</li><li>Calculer l'aire $\mathcal{A}$ du domaine sous la courbe entre $x=0$ et $x=3$ (valeur exacte, puis approchée à $10^{-3}$).</li><li>En déduire la valeur moyenne de $f$ sur $[0;3]$.</li><li>Pour $t>0$, on pose $A(t)=\int_0^tf(x)\,dx$. Calculer $\lim_{t\to+\infty}A(t)$ et interpréter.</li></ol>`,
