@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Transfert · Révisions Terminale</title>
+<style>
+:root{--fond:#F7F4EE;--encre:#1E2230;--encre2:#555B6E;--acc:#2D5BD3}
+@media (prefers-color-scheme:dark){:root{--fond:#14161B;--encre:#ECEAE4;--encre2:#A9AEC0;--acc:#8EAAFF}}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--fond);color:var(--encre);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px 16px;box-sizing:border-box;text-align:center}
+main{max-width:440px}
+p{margin:.6em 0}
+.petit{color:var(--encre2);font-size:.92rem}
+a{color:var(--acc);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<p><b>Transfert de ta progression</b></p>
+<p id="m">En cours…</p>
+<p class="petit" id="p" hidden></p>
+<p><a id="suite" href="./" hidden>Continuer</a></p>
+</main>
+<script>
+/* Reçoit la progression envoyée par l'ancienne adresse (orhanyj.github.io/Revisions_terminale, voir
+   outils/demenagement/sw-bloc.js) : #z=<gzip en base64url> ou #j=<JSON en base64url>, puis &vers=<chemin>.
+   Une donnée absente ici est copiée ; présente des deux côtés, on garde celle qui a le plus d'XP (ou la plus longue). */
+(function () {
+  var m = document.getElementById("m"), p = document.getElementById("p"), suite = document.getElementById("suite");
+  var h = new URLSearchParams(location.hash.slice(1));
+  var vers = h.get("vers") || "/";
+  if (!/^\/[^\/\\]/.test(vers) && vers !== "/") vers = "/";
+  history.replaceState(null, "", location.pathname);
+  suite.href = vers;
+
+  function deb64(s) {
+    s = s.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var t = atob(s), u = new Uint8Array(t.length);
+    for (var i = 0; i < t.length; i++) u[i] = t.charCodeAt(i);
+    return u;
+  }
+  function lire() {
+    if (h.get("j")) return Promise.resolve(new TextDecoder().decode(deb64(h.get("j"))));
+    if (h.get("z") && window.DecompressionStream)
+      return new Response(new Blob([deb64(h.get("z"))]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+    return Promise.reject(new Error("vide"));
+  }
+  function poids(v) {
+    try { var o = JSON.parse(v); if (o && typeof o.xp === "number") return [1, o.xp, v.length]; } catch (e) {}
+    return [0, 0, v.length];
+  }
+  function meilleur(a, b) {
+    var x = poids(a), y = poids(b);
+    if (x[0] && y[0]) return y[1] > x[1] || (y[1] === x[1] && y[2] > x[2]);
+    return y[2] > x[2];
+  }
+  function fin(texte, bon) {
+    m.textContent = texte;
+    suite.hidden = false;
+    if (bon) setTimeout(function () { location.replace(vers); }, 1800);
+  }
+
+  lire().then(function (t) {
+    var d = JSON.parse(t), ls = (d && d.ls) || {}, n = 0, gardes = 0;
+    Object.keys(ls).forEach(function (k) {
+      var v = ls[k];
+      if (typeof v !== "string") return;
+      try {
+        var ici = localStorage.getItem(k);
+        if (ici === null || (ici !== v && meilleur(ici, v))) { localStorage.setItem(k, v); n++; }
+        else if (ici !== v) gardes++;
+      } catch (e) {}
+    });
+    try { localStorage.setItem("transfert-fait", new Date().toISOString()); } catch (e) {}
+    p.hidden = false;
+    p.textContent = "Si tu avais installé une appli sur ton téléphone, installe-la de nouveau depuis cette adresse. Pouls et l'espace réservé redemandent le mot de passe une fois ; un compte Google, une nouvelle connexion.";
+    fin(n || gardes ? "Ta progression est à la nouvelle adresse." : "Rien à transférer.", true);
+  }).catch(function () {
+    fin("Le transfert n'a pas pu se faire sur ce navigateur. Avec un compte Google, ta progression revient à la connexion ; sinon, utilise « Exporter » dans le profil de l'appli.", false);
+  });
+})();
+</script>
+</body>
+</html>
