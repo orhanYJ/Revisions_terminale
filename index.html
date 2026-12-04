@@ -66,6 +66,27 @@ html.leger #fond{transition-duration:.8s}
 .liste{color:#D9D6CF;text-decoration:none;font-size:13.5px;border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:7px 14px;background:rgba(255,255,255,.04);
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .4s,background .4s;white-space:nowrap}
 .liste:hover,.liste:focus-visible{border-color:var(--ca);background:rgba(255,255,255,.08);outline:none}
+.barre-d{display:flex;align-items:center;gap:8px}
+.menu-b{width:34px;height:34px;flex:none;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.16);border-radius:99px;background:rgba(255,255,255,.04);color:#D9D6CF;cursor:pointer;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .4s,background .4s}
+.menu-b svg{width:18px;height:18px;fill:currentColor}
+.menu-b:hover,.menu-b:focus-visible,.menu-b[aria-expanded="true"]{border-color:var(--ca);background:rgba(255,255,255,.08);outline:none}
+.menu{position:absolute;z-index:20;top:calc(54px + env(safe-area-inset-top));right:14px;width:min(250px,calc(100vw - 28px));padding:6px;background:rgba(22,24,30,.96);
+  border:1px solid #2E323B;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.5);font-size:14.5px}
+.menu[hidden]{display:none}
+.menu>a,.m-lien{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:9px;color:#ECEAE4;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer}
+.menu>a:hover,.menu>a:focus-visible,.m-lien:hover,.m-lien:focus-visible{background:rgba(255,255,255,.07);outline:none}
+.m-res{margin-top:4px;padding-top:4px;border-top:1px solid #2A2E36}
+.m-res .m-lien{color:#8B9099;font-size:13px}
+#m-form{display:flex;flex-wrap:wrap;gap:6px;padding:4px 6px 6px}
+#m-mdp{flex:1;min-width:0;font:inherit;font-size:15px;padding:8px 10px;border-radius:8px;border:1px solid #3A3F49;background:#101217;color:#F3EFE6}
+#m-mdp:focus{outline:none;border-color:var(--ca)}
+#m-form button{font:inherit;font-weight:700;padding:0 12px;border-radius:8px;border:0;background:#ECEAE4;color:#14161B;cursor:pointer}
+#m-msg{flex-basis:100%;margin:0;min-height:0;color:#FF8A80;font-size:13px}
+#m-msg:empty{display:none}
+.m-app{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:9px;color:#ECEAE4;text-decoration:none;font-weight:600}
+.m-app img{width:26px;height:26px;border-radius:7px}
+.m-app:hover,.m-app:focus-visible{background:rgba(255,255,255,.07);outline:none}
 
 .scene{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;min-height:0}
 .piste{position:absolute;inset:0;perspective:1300px;transition:opacity 1.5s ease,transform 1.6s cubic-bezier(.2,.8,.2,1),filter 1.4s ease}
@@ -322,8 +343,23 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
 <main class="vitrine">
   <header class="barre">
     <a class="marque" href="./"><img src="icon-192.png" alt=""><span>Révisions Terminale</span></a>
-    <a class="liste" href="#direct">Toutes les matières ↓</a>
+    <div class="barre-d"><a class="liste" href="#direct">Toutes les matières ↓</a><button type="button" class="menu-b" id="menu-b" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button></div>
   </header>
+  <div class="menu" id="menu" hidden>
+    <a href="#direct" data-ferme>Toutes les matières</a>
+    <a href="apropos.html">À propos</a>
+    <a href="confidentialite.html">Confidentialité</a>
+    <div class="m-res" id="m-res">
+      <button type="button" class="m-lien" id="m-res-b" aria-expanded="false">Espace réservé</button>
+      <form id="m-form" hidden autocomplete="on">
+        <input type="text" name="username" value="Espace réservé" autocomplete="username" hidden>
+        <label class="sr" for="m-mdp">Mot de passe</label>
+        <input id="m-mdp" type="password" placeholder="Mot de passe" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false">
+        <button type="submit">OK</button>
+        <p id="m-msg" role="alert"></p>
+      </form>
+    </div>
+  </div>
   <section class="scene" id="scene" aria-roledescription="carrousel" aria-label="Les matières">
     <div class="piste debut" id="piste"></div>
     <button type="button" class="fl g" id="prec" aria-label="Matière précédente">‹</button>
@@ -725,6 +761,10 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
     {id:'vocab',f:'vocab',mat:'Vocabulaire anglais',nom:'Wordsmith',m:'stylo',c1:'#22142f',c2:'#3b2257',ink:'#F7F0E6',acc:'#E3A03A',glow:'#F0B453',fond:'#3b2257',forme:[7,2.3,.12]},
     {id:'italien',f:'it',mat:'Italien LVB',nom:'La Grammatica',m:'ruban',c1:'#F7F2E5',c2:'#D3E4D2',ink:'#1E3A2B',acc:'#1F7A4D',glow:'#6FD39A',fond:'#12452E',forme:[9,2.2,.1]}
   ];
+  /* Espace réservé (menu ⋯) : Pouls n'apparaît que sur un appareil où le mot de passe a été donné.
+     Le drapeau hub-reserve ne fait qu'afficher la carte : le contenu de Pouls reste chiffré (clé dans IndexedDB pouls-cle). */
+  var RESERVE=false;try{RESERVE=localStorage.getItem('hub-reserve')==='1';}catch(e){}
+  if(RESERVE)APPS.push({id:'medecine',f:'pouls',mat:'Santé · après le bac',nom:'Pouls',m:'pouls',c1:'#F2F5F8',c2:'#D7E6F2',ink:'#0B2A3C',acc:'#0067B1',glow:'#5AB0F0',fond:'#0B3558',forme:[9,2.1,.1]});
   var N=APPS.length;
   var reduit=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var piste=document.getElementById('piste'),scene=document.getElementById('scene'),dock=document.getElementById('dock'),
@@ -1019,6 +1059,50 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
   window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;b.hidden=false;});
   b.addEventListener("click",function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(){ev=null;b.hidden=true;});});
   window.addEventListener("appinstalled",function(){b.hidden=true;});
+})();
+</script>
+<script>
+/* ---------- menu ⋯ et espace réservé ---------- */
+(function(){
+  var b=document.getElementById("menu-b"),m=document.getElementById("menu"),rb=document.getElementById("m-res-b"),f=document.getElementById("m-form"),
+      ch=document.getElementById("m-mdp"),msg=document.getElementById("m-msg"),res=document.getElementById("m-res");
+  var RESERVE=false;try{RESERVE=localStorage.getItem("hub-reserve")==="1";}catch(e){}
+  function ouvrir(o){m.hidden=!o;b.setAttribute("aria-expanded",o);if(!o){f.hidden=true;rb.setAttribute("aria-expanded","false");msg.textContent="";ch.value="";}}
+  b.addEventListener("click",function(e){e.stopPropagation();ouvrir(m.hidden);});
+  document.addEventListener("click",function(e){if(!m.hidden&&!m.contains(e.target))ouvrir(false);});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden){ouvrir(false);b.focus();}});
+  m.querySelectorAll("[data-ferme]").forEach(function(a){a.addEventListener("click",function(){ouvrir(false);});});
+  function idb(mode,fn){return new Promise(function(ok,ko){var q=indexedDB.open("pouls-cle",1);q.onupgradeneeded=function(){q.result.createObjectStore("k");};q.onerror=function(){ko(q.error);};
+    q.onsuccess=function(){var db=q.result,tx=db.transaction("k",mode),r=fn(tx.objectStore("k"));tx.oncomplete=function(){db.close();ok(r&&r.result);};tx.onerror=tx.onabort=function(){db.close();ko(tx.error);};};});}
+  if(RESERVE){
+    res.innerHTML='<a class="m-app" href="medecine/"><img src="medecine/icon-192.png" alt="">Pouls</a><button type="button" class="m-lien" id="m-fermer">Fermer l\u2019espace réservé</button>';
+    document.getElementById("m-fermer").addEventListener("click",function(){
+      try{localStorage.removeItem("hub-reserve");}catch(e){}
+      var fin=function(){location.hash="";location.reload();};
+      try{idb("readwrite",function(s){s["delete"]("privee");}).then(fin,fin);}catch(e){fin();}
+    });
+    var dir=document.querySelector("#direct footer");
+    if(dir){var g=document.createElement("div");g.className="groupe";
+      g.innerHTML='<h3>Espace réservé</h3><div class="puces"><a href="medecine/" style="--p:#4FD1C5"><img src="medecine/icon-192.png" alt="">Pouls <small>Première année de santé</small></a></div>';
+      dir.parentNode.insertBefore(g,dir);}
+    return;
+  }
+  rb.addEventListener("click",function(){f.hidden=!f.hidden;rb.setAttribute("aria-expanded",!f.hidden);if(!f.hidden)ch.focus();});
+  function b64(s){var t=atob(s),u=new Uint8Array(t.length);for(var i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u;}
+  f.addEventListener("submit",function(e){
+    e.preventDefault();var S=window.crypto&&crypto.subtle,v=ch.value.trim().toLowerCase();
+    if(!v)return;if(!S){msg.textContent="Navigateur non pris en charge.";return;}
+    if(v.normalize)v=v.normalize("NFC");msg.textContent="";f.querySelector("button").disabled=true;
+    var P;
+    fetch("medecine/acces.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(p){P=p;
+      return S.importKey("raw",new TextEncoder().encode(v),"PBKDF2",false,["deriveKey"]);})
+    .then(function(k){return S.deriveKey({name:"PBKDF2",salt:b64(P.sel),iterations:P.iter,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["decrypt"]);})
+    .then(function(k){return S.decrypt({name:"AES-GCM",iv:b64(P.iv)},k,b64(P.chiffre));})
+    .then(function(d){return S.importKey("pkcs8",d,{name:"RSA-OAEP",hash:"SHA-256"},false,["decrypt"]);})
+    .then(function(cle){return idb("readwrite",function(s){s.put(cle,"privee");});})
+    .then(function(){try{localStorage.setItem("hub-reserve","1");}catch(x){}location.hash="medecine";location.reload();})
+    .catch(function(){f.querySelector("button").disabled=false;msg.textContent="Mot de passe incorrect.";ch.select();});
+  });
 })();
 </script>
 </body>

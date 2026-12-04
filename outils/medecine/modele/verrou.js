@@ -82,7 +82,9 @@
       var cle;
       depuisMdp(ch.value).then(function (k) {
         cle = k;
-        return v.querySelector("#vr-garder").checked ? garderCle(k) : null;
+        if (!v.querySelector("#vr-garder").checked) return null;
+        try { localStorage.setItem("hub-reserve", "1"); } catch (x) {}   /* Pouls apparaît aussi sur la page d'accueil commune */
+        return garderCle(k);
       }).then(function () { return ouvrir(cle); }).catch(function () {
         bt.disabled = false; bt.textContent = "Ouvrir";
         msg.textContent = cle ? "Pouls n'a pas pu s'ouvrir. Recharge la page." : "Mot de passe incorrect.";

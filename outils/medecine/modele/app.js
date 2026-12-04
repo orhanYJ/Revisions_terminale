@@ -751,6 +751,7 @@ function rendreProfil() {
   document.getElementById("v-profil").innerHTML = h;
   document.getElementById("verrouiller").onclick = function () {
     if (!confirm("Verrouiller Pouls ? Le mot de passe sera redemandé à la prochaine ouverture.")) return;
+    try { localStorage.removeItem("hub-reserve"); } catch (e) {}   /* retire aussi Pouls de la page d'accueil commune */
     (window.poulsOublier ? window.poulsOublier() : Promise.resolve()).then(function () { location.reload(); });
   };
   document.getElementById("exporter").onclick = function () { Stockage.exporter(etat); annonce("Progression exportée."); };

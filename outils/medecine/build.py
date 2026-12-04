@@ -103,6 +103,8 @@ def main():
     bloc = chiffrer(js.encode("utf-8"))
     env = {"cle": enveloppe, "iv": B64(bloc[:12]), "app": B64(bloc[12:])}
     privee = json.load(open(os.path.join(ICI, "cle", "privee.json")))
+    # pour l'espace réservé de la page d'accueil commune (menu ⋯), qui déverrouille Pouls sur l'appareil
+    json.dump(privee, open(os.path.join(med, "acces.json"), "w"))
     boot = "var POULS_ENV = " + json.dumps(env) + ";\nvar POULS_PRIVEE = " + json.dumps(privee) + ";\n" + lire("verrou.js")
     html = lire("tete.html").replace("/*CSS*/", css, 1).replace("/*JS*/", boot, 1)
     sortie = os.path.join(RACINE, "medecine", "index.html")
