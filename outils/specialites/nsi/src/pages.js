@@ -94,31 +94,44 @@ var PAGE_RESSOURCES = {
   html: `
 <h2>Textes officiels</h2>
 <ul class="liens">
-<li><a href="https://eduscol.education.fr/document/30010/download" target="_blank" rel="noopener">Programme de NSI de Terminale (PDF, Eduscol)</a> <span class="gratuit">gratuit</span><br><span class="src">annexe de l’arrêté du 19/07/2019, BO spécial n° 8 du 25/07/2019 : les six rubriques, contenus, capacités, commentaires</span></li>
+<li><a href="https://eduscol.education.fr/document/30010/download" target="_blank" rel="noopener">Programme de NSI de Terminale (PDF, Eduscol)</a> <span class="gratuit">gratuit</span><br><span class="src">annexe de l’arrêté du 19/07/2019, BO spécial n° 8 du 25/07/2019 : les six rubriques, contenus, capacités, commentaires ; source du site</span></li>
 <li><a href="https://eduscol.education.fr/document/30007/download" target="_blank" rel="noopener">Programme de NSI de Première (PDF, Eduscol)</a> <span class="gratuit">gratuit</span><br><span class="src">les notions à connaître et mobiliser</span></li>
-<li><a href="https://eduscol.education.gouv.fr/2068/programmes-et-ressources-en-numerique-et-sciences-informatiques-voie-g" target="_blank" rel="noopener">Eduscol : programmes et ressources en NSI</a> <span class="gratuit">gratuit</span><br><span class="src">ressources d’accompagnement officielles, sujets zéro</span></li>
-<li><a href="https://www.education.gouv.fr/bo/2026/Special4/MENE2622643N" target="_blank" rel="noopener">Note de service du 11/09/2026 : épreuve de NSI à partir de 2027</a><br><span class="src">BO spécial n° 4 du 17/09/2026</span></li>
-<li><a href="https://www.education.gouv.fr/bo/2026/Hebdo38/MENE2624043N" target="_blank" rel="noopener">Note de service du 21/09/2026 : partie pratique de NSI à partir de 2027</a><br><span class="src">BO n° 38 du 8/10/2026 : banque de sujets, choix des sujets, fiche d’évaluation</span></li>
-<li><a href="https://www.education.gouv.fr/bo/2026/Special4/MENE2622694N" target="_blank" rel="noopener">Note de service du 10/09/2026 : le Grand oral à partir de 2027</a></li>
+<li><a href="https://eduscol.education.gouv.fr/5823/programmes-et-ressources-en-numerique-et-sciences-informatiques-voie-g" target="_blank" rel="noopener">Eduscol : programmes et ressources en NSI</a> <span class="gratuit">gratuit</span><br><span class="src">ressources d’accompagnement officielles, sujets zéro</span></li>
+<li><a href="https://www.education.gouv.fr/bo/2026/Special4/MENE2622643N" target="_blank" rel="noopener">Note de service du 11/09/2026 : épreuve de NSI à partir de 2027</a><br><span class="src">BO spécial n° 4 du 17/09/2026 ; source du site</span></li>
+<li><a href="https://www.education.gouv.fr/bo/2026/Hebdo38/MENE2624043N" target="_blank" rel="noopener">Note de service du 21/09/2026 : partie pratique de NSI à partir de 2027</a><br><span class="src">BO n° 38 du 8/10/2026 : banque de sujets, choix des sujets, fiche d’évaluation ; source du site</span></li>
+<li><a href="https://www.education.gouv.fr/bo/2026/Special4/MENE2622694N" target="_blank" rel="noopener">Note de service du 10/09/2026 : le Grand oral à partir de 2027</a><br><span class="src">source du site</span></li>
+<li><a href="https://www.education.gouv.fr/bo/2026/Special2/MENE2622686N" target="_blank" rel="noopener">Calendrier 2027 des épreuves du baccalauréat</a><br><span class="src">BO spécial n° 2 du 25/08/2026 : dates de la session 2027, dont les écrits de spécialité du 16 au 18 juin 2027</span></li>
 <li><a href="https://sujets.examens-concours.gouv.fr/delos/public/bgt/nsi" target="_blank" rel="noopener">Banque nationale des sujets de la partie pratique</a><br><span class="src">adresse donnée par la note de service ; publiée au plus tard le 24 mars de chaque session</span></li>
 </ul>
-<h2>Annales de l’écrit</h2>
+<h2>Annales de l’écrit et de la pratique</h2>
 <ul class="liens">
+<li><a href="https://www.education.gouv.fr/brevet-bac-et-cap-les-sujets-des-examens-2026-504911" target="_blank" rel="noopener">Brevet, Bac et CAP : les sujets des examens 2026</a> <span class="gratuit">gratuit</span><br><span class="src">ministère de l’Éducation nationale : sujets officiels de la session 2026 en PDF, classés par zone</span></li>
+<li><a href="https://eduscol.education.gouv.fr/5199/annales-des-epreuves-du-baccalaureat-des-voies-generale-et-technologique" target="_blank" rel="noopener">Eduscol : annales des épreuves du baccalauréat des voies générale et technologique</a> <span class="gratuit">gratuit</span><br><span class="src">sujets officiels des épreuves écrites de spécialité des sessions passées</span></li>
 <li><a href="https://sti.eduscol.education.fr/print/18214" target="_blank" rel="noopener">Eduscol STI : sujets officiels 2025 (centres étrangers, jours 1 et 2)</a> <span class="gratuit">gratuit</span><br><span class="src">sujets officiels ; les corrigés y sont réservés aux enseignants pendant un an</span></li>
 <li><a href="https://pixees.fr/informatiquelycee/term/" target="_blank" rel="noopener">Pixees : sujets des épreuves écrites de 2021 à 2026</a> <span class="gratuit">gratuit</span><br><span class="src">tous les sujets classés par année et par centre</span></li>
+<li><a href="https://www.lumni.fr/article/specialite-nsi-sujets-et-corriges-bac-2026" target="_blank" rel="noopener">Lumni : spécialité NSI, sujets et corrigés du bac 2026</a> <span class="gratuit">gratuit</span><br><span class="src">les sujets de l’écrit de juin 2026 et leurs corrigés, sur la plateforme de l’audiovisuel public</span></li>
 <li><a href="https://www.sujetdebac.fr/annales/specialites/spe-numerique-informatique/" target="_blank" rel="noopener">Sujetdebac : annales de NSI</a> <span class="gratuit">gratuit</span><br><span class="src">site non officiel ; vérifie l’année et le format de chaque sujet</span></li>
+<li><a href="https://nsi.enseigne.ac-lyon.fr/spip/IMG/pdf/irem_-_ep_2026.pdf" target="_blank" rel="noopener">IREM de Lyon : épreuve pratique de NSI, juin 2026 (PDF)</a> <span class="gratuit">gratuit</span><br><span class="src">sujets retenus, barème par compétences (programmation, compréhension, autonomie, oral) et questions possibles à l’oral ; source du site</span></li>
 </ul>
 <h2>S’entraîner à programmer</h2>
 <ul class="liens">
 <li><a href="https://codex.forge.apps.education.fr/" target="_blank" rel="noopener">CodEx : le code par les exercices</a> <span class="gratuit">gratuit</span><br><span class="src">exercices Python et SQL corrigés, écrits par des professeurs, sans inscription, exécutés dans le navigateur</span></li>
 <li><a href="https://www.france-ioi.org/" target="_blank" rel="noopener">France-IOI</a> <span class="gratuit">gratuit</span><br><span class="src">parcours progressif d’algorithmique avec correction automatique</span></li>
 <li><a href="https://pythontutor.com/" target="_blank" rel="noopener">Python Tutor</a> <span class="gratuit">gratuit</span><br><span class="src">dessine les variables, les objets, les références et la pile des appels</span></li>
+<li><a href="https://castor-informatique.fr/" target="_blank" rel="noopener">Concours Castor informatique</a> <span class="gratuit">gratuit</span><br><span class="src">concours gratuit de découverte de l’informatique, inscription par les enseignants ; accès aux sujets des années passées</span></li>
+<li><a href="https://algorea.org/" target="_blank" rel="noopener">Concours Algoréa</a> <span class="gratuit">gratuit</span><br><span class="src">concours de programmation en plusieurs tours, en Python ou par blocs, avec entraînement en ligne</span></li>
+<li><a href="https://pix.fr/" target="_blank" rel="noopener">Pix</a> <span class="gratuit">gratuit</span><br><span class="src">service public d’évaluation et de certification des compétences numériques</span></li>
+<li><a href="https://basthon.fr/" target="_blank" rel="noopener">Basthon</a> <span class="gratuit">gratuit</span><br><span class="src">console et carnets Python dans le navigateur, sans installation</span></li>
+<li><a href="https://capytale2.ac-paris.fr/" target="_blank" rel="noopener">Capytale</a> <span class="gratuit">gratuit</span><br><span class="src">service de l’Éducation nationale pour programmer en Python dans le navigateur ; accès par l’ENT de l’établissement</span></li>
+<li><a href="https://thonny.org/" target="_blank" rel="noopener">Thonny</a> <span class="gratuit">gratuit</span><br><span class="src">environnement Python pour débuter, avec un débogueur qui montre les appels et les variables pas à pas</span></li>
 </ul>
-<h2>Cours en ligne de professeurs</h2>
+<h2>Cours en ligne</h2>
 <ul class="liens">
 <li><a href="https://glassus.github.io/terminale_nsi/" target="_blank" rel="noopener">Cours de Terminale NSI d’un professeur de lycée (glassus.github.io)</a> <span class="gratuit">gratuit</span><br><span class="src">tout le programme, exercices corrigés, sujets de la banque pratique commentés</span></li>
 <li><a href="https://fjunier.forge.apps.education.fr/tnsi/" target="_blank" rel="noopener">Progression de Terminale NSI d’un professeur de lycée (forge.apps.education.fr)</a> <span class="gratuit">gratuit</span><br><span class="src">progression complète, synthèses de cours</span></li>
 <li><a href="https://www.zonensi.fr/NSI/Terminale/home/" target="_blank" rel="noopener">ZoneNSI : Terminale</a> <span class="gratuit">gratuit</span></li>
+<li><a href="https://www.fun-mooc.fr/fr/cours/numerique-et-sciences-informatiques-les-fondamentaux/" target="_blank" rel="noopener">FUN MOOC : NSI, les fondamentaux</a> <span class="gratuit">gratuit</span><br><span class="src">cours en ligne gratuit : données, algorithmique, programmation, architecture, réseaux, systèmes d’exploitation</span></li>
+<li><a href="https://pixees.fr/informatiquelycee/" target="_blank" rel="noopener">Pixees : informatique au lycée</a> <span class="gratuit">gratuit</span><br><span class="src">cours de Première et de Terminale NSI, activités et sujets d’épreuves</span></li>
 </ul>
 <h2>Documentation de Python (en français)</h2>
 <ul class="liens">
@@ -126,6 +139,35 @@ var PAGE_RESSOURCES = {
 <li><a href="https://docs.python.org/fr/3/tutorial/errors.html" target="_blank" rel="noopener">Tutoriel : erreurs et exceptions</a> <span class="gratuit">gratuit</span></li>
 <li><a href="https://docs.python.org/fr/3/tutorial/modules.html" target="_blank" rel="noopener">Tutoriel : les modules</a> <span class="gratuit">gratuit</span></li>
 <li><a href="https://docs.python.org/fr/3/library/doctest.html" target="_blank" rel="noopener">Le module doctest</a> <span class="gratuit">gratuit</span></li>
+<li><a href="https://docs.python.org/fr/3/tutorial/datastructures.html" target="_blank" rel="noopener">Tutoriel : structures de données</a> <span class="gratuit">gratuit</span><br><span class="src">listes utilisées comme piles et files, tuples, ensembles, dictionnaires</span></li>
+<li><a href="https://docs.python.org/fr/3/library/sqlite3.html" target="_blank" rel="noopener">Le module sqlite3</a> <span class="gratuit">gratuit</span><br><span class="src">interroger une base SQLite depuis Python</span></li>
+<li><a href="https://docs.python.org/fr/3/library/sys.html" target="_blank" rel="noopener">Le module sys</a> <span class="gratuit">gratuit</span><br><span class="src">dont sys.setrecursionlimit, la limite de profondeur des appels récursifs</span></li>
+</ul>
+<h2>Bases de données et SQL</h2>
+<ul class="liens">
+<li><a href="https://www.sqlite.org/lang.html" target="_blank" rel="noopener">SQLite : le langage SQL compris par SQLite</a> <span class="gratuit">gratuit</span><br><span class="src">documentation officielle de SELECT, INSERT, UPDATE, DELETE, CREATE TABLE (en anglais)</span></li>
+<li><a href="https://sql.sh/" target="_blank" rel="noopener">SQL.sh : cours et tutoriels sur le langage SQL</a> <span class="gratuit">gratuit</span><br><span class="src">une page par commande, avec exemples de requêtes et de jointures</span></li>
+<li><a href="https://notebook.basthon.fr/?kernel=sql" target="_blank" rel="noopener">Basthon : carnet SQL</a> <span class="gratuit">gratuit</span><br><span class="src">écrire et exécuter des requêtes SQL dans le navigateur, sans installation</span></li>
+</ul>
+<h2>Algorithmes, réseaux et sécurité</h2>
+<ul class="liens">
+<li><a href="https://visualgo.net/en" target="_blank" rel="noopener">VisuAlgo</a> <span class="gratuit">gratuit</span><br><span class="src">animations des structures de données et des algorithmes : tris, arbres binaires de recherche, parcours de graphes, plus courts chemins (en anglais)</span></li>
+<li><a href="https://www.cs.usfca.edu/~galles/visualization/Algorithms.html" target="_blank" rel="noopener">Data Structure Visualization (université de San Francisco)</a> <span class="gratuit">gratuit</span><br><span class="src">piles, files, arbres, tables de hachage, graphes animés pas à pas (en anglais)</span></li>
+<li><a href="https://interstices.info/le-plus-court-chemin/" target="_blank" rel="noopener">Interstices : Le plus court chemin</a> <span class="gratuit">gratuit</span><br><span class="src">l’algorithme de Dijkstra, celui qu’utilise le protocole de routage OSPF</span></li>
+<li><a href="https://interstices.info/le-hachage/" target="_blank" rel="noopener">Interstices : Le hachage</a> <span class="gratuit">gratuit</span><br><span class="src">à quoi servent les fonctions de hachage et comment elles fonctionnent</span></li>
+<li><a href="https://interstices.info/nombres-premiers-et-cryptologie-lalgorithme-rsa/" target="_blank" rel="noopener">Interstices : Nombres premiers et cryptologie, l’algorithme RSA</a> <span class="gratuit">gratuit</span><br><span class="src">principe du chiffrement asymétrique RSA</span></li>
+<li><a href="https://interstices.info/verifier-la-securite-de-nos-communications/" target="_blank" rel="noopener">Interstices : Vérifier la sécurité de nos communications</a> <span class="gratuit">gratuit</span><br><span class="src">protocoles d’authentification, attaque de l’homme du milieu sur le protocole de Needham-Schroeder</span></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc1058" target="_blank" rel="noopener">RFC 1058 : Routing Information Protocol</a> <span class="gratuit">gratuit</span><br><span class="src">le texte de référence du protocole RIP, 1988 (en anglais)</span></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc2328" target="_blank" rel="noopener">RFC 2328 : OSPF Version 2</a> <span class="gratuit">gratuit</span><br><span class="src">le texte de référence du protocole OSPF, 1998 (en anglais)</span></li>
+<li><a href="https://secnumacademie.gouv.fr/" target="_blank" rel="noopener">SecNumacadémie</a> <span class="gratuit">gratuit</span><br><span class="src">cours en ligne gratuit de l’ANSSI sur la sécurité du numérique</span></li>
+</ul>
+<h2>Histoire et sources</h2>
+<ul class="liens">
+<li><a href="https://interstices.info/alan-turing-du-calculable-a-lindecidable/" target="_blank" rel="noopener">Interstices : Alan Turing, du calculable à l’indécidable</a> <span class="gratuit">gratuit</span><br><span class="src">la machine de Turing et les limites du calcul</span></li>
+<li><a href="https://interstices.info/" target="_blank" rel="noopener">Interstices</a> <span class="gratuit">gratuit</span><br><span class="src">revue en ligne de culture scientifique en informatique, publiée par Inria : articles écrits par des chercheurs</span></li>
+<li><a href="https://www.college-de-france.fr/fr/chaire/gerard-berry-algorithmes-machines-et-langages-chaire-statutaire" target="_blank" rel="noopener">Collège de France : Gérard Berry, Algorithmes, machines et langages</a> <span class="gratuit">gratuit</span><br><span class="src">page de la chaire : cours en vidéo sur les algorithmes, les machines et les langages de programmation</span></li>
+<li><a href="https://computerhistory.org/" target="_blank" rel="noopener">Computer History Museum</a> <span class="gratuit">gratuit</span><br><span class="src">musée de l’histoire de l’informatique (Californie) : collections, chronologies et expositions en ligne (en anglais)</span></li>
+<li><a href="https://github.com/python/cpython/blob/main/Objects/stringlib/fastsearch.h" target="_blank" rel="noopener">CPython : Objects/stringlib/fastsearch.h</a> <span class="gratuit">gratuit</span><br><span class="src">la recherche de sous-chaîne de Python, mélange de Boyer-Moore et de Horspool ; source du site</span></li>
 </ul>
 <h2>Manuels</h2>
 <ul class="liens">
@@ -135,8 +177,12 @@ var PAGE_RESSOURCES = {
 <h2>Vidéos</h2>
 <ul class="liens">
 <li><a href="https://www.youtube.com/watch?v=pg5YeSsOLZU" target="_blank" rel="noopener">Récursivité : NSI Terminale</a> · Les Bons Profs (7 min)</li>
-<li><a href="https://www.youtube.com/watch?v=Ft2yeWCPCQY" target="_blank" rel="noopener">Récursivité, calcul de puissance, appels visualisés avec Thonny</a> · Cédric Gerland (10 min)</li>
-<li><a href="https://www.youtube.com/watch?v=0r-pSf3PwVQ" target="_blank" rel="noopener">Les structures de données : pile, file et liste</a> · NovelClass (5 min)</li>
-<li><a href="https://www.youtube.com/watch?v=e6HTG-mXFg8" target="_blank" rel="noopener">Le vocabulaire de la programmation orientée objet</a> · École Hexagone (6 min)</li>
+<li><a href="https://www.youtube.com/watch?v=Ft2yeWCPCQY" target="_blank" rel="noopener">Algorithmique - Récursivité - Les fonctions récursives - Applications Python - Calcul de puissance</a> · Cédric Gerland (10 min)</li>
+<li><a href="https://www.youtube.com/watch?v=0r-pSf3PwVQ" target="_blank" rel="noopener">LES STRUCTURES DE DONNÉES : PILE, FILE et LISTE - NSI Terminale</a> · NovelClass (5 min)</li>
+<li><a href="https://www.youtube.com/watch?v=e6HTG-mXFg8" target="_blank" rel="noopener">NSI Terminale : Le vocabulaire de la programmation orientée objet</a> · École Hexagone (6 min)</li>
+<li><a href="https://www.youtube.com/watch?v=7g1SfsZehlQ" target="_blank" rel="noopener">Les arbres binaires - Épisode 4 - Arbres binaires de recherche BST - Application avec Python</a> · Cédric Gerland</li>
+<li><a href="https://www.youtube.com/watch?v=5NbsGRKm6fY" target="_blank" rel="noopener">Le routage dynamique : OSPF – ch 4.3 (2/3)</a> · MOOC NSI</li>
+<li><a href="https://www.youtube.com/watch?v=13O1qhX4Bqo" target="_blank" rel="noopener">Calculabilité : le problème de l’arrêt</a> · Professeur Karré</li>
+<li><a href="https://www.youtube.com/@moocnsi" target="_blank" rel="noopener">MOOC NSI : Numérique et Sciences Informatiques</a> · chaîne YouTube<br><span class="src">les vidéos du cours en ligne NSI : données, programmation, architecture, réseaux</span></li>
 </ul>`
 };
