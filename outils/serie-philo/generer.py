@@ -32,6 +32,9 @@ import asyncio, hashlib, importlib, json, os, re, subprocess, sys, wave
 
 import numpy as np
 
+# volume du souffle des transitions entre parties (0,55 avant le 05/12/2026 ; Cengiz : « le swoosh est beaucoup trop fort »)
+SOUFFLE = 0.15
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(1, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "serie-pc"))
 sys.path.insert(2, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "serie-acl"))
@@ -529,7 +532,7 @@ def generer(nom_module):
         s = musique.souffle() if nom == "souffle" else musique.cloche()
         i = max(0, int(inst * SR))
         j = min(n, i + len(s))
-        fx[i:j] += s[:j - i] * (0.55 if nom == "souffle" else 0.35)
+        fx[i:j] += s[:j - i] * (SOUFFLE if nom == "souffle" else 0.35)
     pm = pv + mus * g + fx
     pm *= 0.95 / max(1e-9, np.abs(pm).max())
     # saturation douce : environ 3 dB de volume en plus, utile sur un haut-parleur de téléphone
