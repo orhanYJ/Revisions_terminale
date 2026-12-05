@@ -129,7 +129,12 @@
   "G1|ex|V|With its long coastline and huge EEZ, France has a special responsibility for protecting the sea, which it does not always carry through": "G1|ex|V.3|With its long coastline and huge EEZ, France has a special responsibility for protecting the sea",
   "G1|ex|V|France has built a fast-growing network of marine protected areas, mostly overseas, where almost all its maritime space lies": "G1|ex|V.3|France has built a fast-growing network of marine protected areas, mostly overseas: 23.5% of its waters in 2019",
   "G1|ex|V|In globalisation, maritime areas are at once a space of circulation, an economic stake and a strategic stake": "G1|ex|V.3|In globalisation, maritime areas are at once a space of circulation, an economic stake and a strategic stake",
-  "G1|ex|V|France is a great maritime power by its space and its navy, but only a middle-ranking one by its ports and its industry: it stands between power and fear of decline": "G1|ex|V.3|France is a great maritime power, but it stands between power and fear of decline"
+  "G1|ex|V|France is a great maritime power by its space and its navy, but only a middle-ranking one by its ports and its industry: it stands between power and fear of decline": "G1|ex|V.3|France is a great maritime power, but it stands between power and fear of decline",
+  "G1|chiffre|Russian icebreakers, of which eight are nuclear (2026)": "G1|chiffre|Russian icebreakers, of which seven are nuclear",
+  "G1|chiffre|Icebreakers of Denmark, in charge of Greenland's defence (January 2025)": "G1|chiffre|Icebreakers of Denmark, in charge of Greenland's defence, since 2010",
+  "G1|ex|II|Where two EEZs meet, the boundary must be negotiated, and sharing the sea can divide even allies": "G1|ex|II.1|Where two EEZs meet, the boundary is drawn halfway, and delimiting it can cause disputes even between allies",
+  "G1|date|The X-Press Pearl catches fire and sinks off Colombo": "G1|date|The X-Press Pearl sinks off Colombo",
+  "G1|chiffre|Coastline of mainland France": "G1|chiffre|Coastline of France (one common estimate)"
  },
  "philo": {
   "cours|prose|La liberté absolue : Descartes": "cours|prose|La liberté absolue — Descartes",

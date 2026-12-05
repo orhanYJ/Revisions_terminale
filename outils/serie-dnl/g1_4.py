@@ -42,10 +42,10 @@ def hbarres(cats, c, xmax, w_px, ep=34):
     return el
 
 
-# brise-glace (The Guardian, 30 janvier 2025)
+# brise-glace (The Guardian, 30 janvier 2025 ; nucléaires : huit en 2026)
 BRISE_GLACE = [("Russia: at least 50", 50, "ca"), ("Russia, able to work in the Arctic: at least 13", 13, "ca"),
-               ("Russia, nuclear: 7", 7, "ca"), ("China, suited to the Arctic: 4", 4, "or"),
-               ("Denmark: none since 2010", 0, "el")]
+               ("Russia, nuclear: 8 (2026)", 8, "ca"), ("China, suited to the Arctic: 4", 4, "or"),
+               ("Denmark: none (January 2025)", 0, "el")]
 
 SCENES = [
     # ================================================================ ouverture
@@ -164,7 +164,7 @@ SCENES = [
 
     # ================================================================ III.1.3 : les contraintes
     dict(id="contraintes", chap="III.1 · What holds them back", fond="guerre", humeur="tension",
-         retenir="Constraints: unpredictable seas, a severe climate, high costs, no infrastructure. Open only in late summer; expensive icebreakers. NWP: no big markets, no ports of call (“a very risky area for navigating”, Ikävalko). Greenland: no big roads, no trains (“it's going to cost a lot of money”, Clemensen, Royal Arctic Line).",
+         retenir="Constraints: unpredictable seas, a severe climate, high costs, no infrastructure. Open only in late summer; expensive icebreakers. NWP: no big markets, no ports of call (“a very risky area for navigating”, Ikävalko). Greenland: no big roads, no trains (“it's going to cost a lot of money”, Clemensen, Royal Arctic Line, Greenland's national shipping company).",
          beats=[
         "{obs}Idea three. And yet, the Arctic still has many obstacles. Four of them. "
         "{obs.1}Unpredictable seas. {obs.2}A severe climate. {obs.3}High costs. {obs.4}And a lack of infrastructure.",
@@ -172,11 +172,11 @@ SCENES = [
         "{ete.1}And expensive icebreakers must clear the way for the other ships.",
         "{-ete}{vide}Along the Northwest Passage, there are no big markets, and no ports of call, to refuel or to repair. "
         "Think about what that means for a ship: if something breaks, there is nowhere to stop. And no big market means no cargo to load or unload on the way. "
-        "{vide.1}For Johanna Ikävalko, of the Arctic Centre, it remains…",
+        "{vide.1}For Johanna Ikävalko, director of the Arctic Centre, it remains…",
         "{-vide}",
         ("C", "a very risky area for navigating", "c_ika"),
         "{-c_ika}{grl}The example: Greenland. {grl.1}The island has no big road network, and no trains. "
-        "{grl.2}So everything travels by sea or by air. And the man who runs Royal Arctic Line, Greenland's only shipping company, Niels Clemensen, warns:",
+        "{grl.2}So everything travels by sea or by air. And the man who runs Royal Arctic Line, Greenland's national shipping company, Niels Clemensen, warns:",
         "{-grl}",
         ("C", "it's going to cost a lot of money", "c_cle"),
         "{-c_cle}{li3}This shows that the lack of infrastructure makes Arctic development expensive.",
@@ -188,12 +188,12 @@ SCENES = [
                     etape="Expensive icebreakers must clear the way for the other ships", x=170, y=200, w=940),
         "vide": dict(type="note", terme="Along the Northwest Passage", cles=["markets", "ports of call"],
                      t="No big markets, and no ports of call to refuel or repair.",
-                     etape="Johanna Ikävalko, Arctic Centre", x=170, y=200, w=940),
-        "c_ika": dict(type="cit", a="Johanna Ikävalko", o="Arctic Centre", x=200, y=210, w=880),
+                     etape="Johanna Ikävalko, director of the Arctic Centre", x=170, y=200, w=940),
+        "c_ika": dict(type="cit", a="Johanna Ikävalko", o="director of the Arctic Centre", x=200, y=210, w=880),
         "grl": dict(type="liste", titre="Greenland", items=[
             "No big road network, and no trains", "Everything travels by sea or by air"], x=150, y=150, w=980),
         "li3": dict(type="mot", t="Expensive to develop", g="the lack of infrastructure makes the Arctic costly", y=250, taille=96),
-        "c_cle": dict(type="cit", a="Niels Clemensen", o="head of Royal Arctic Line, Greenland's only shipping company", x=200, y=210, w=880),
+        "c_cle": dict(type="cit", a="Niels Clemensen", o="head of Royal Arctic Line, Greenland's national shipping company", x=200, y=210, w=880),
     }),
 
     # ================================================================ à toi (rapide)
@@ -253,21 +253,21 @@ SCENES = [
 
     # ================================================================ III.1.5 : les brise-glace
     dict(id="briseglace", chap="III.1 · The icebreaker race", fond="nuit", humeur="tension",
-         retenir="Icebreakers command access to the Arctic (routes, search and rescue, minerals). Russia: at least 50, at least 13 for the Arctic, 7 nuclear, bases near Murmansk. China: 4 suited to the Arctic. Denmark: none since 2010, yet responsible for Greenland's defence; Trump does not rule out force (The Guardian, 30 January 2025).",
+         retenir="Icebreakers command access to the Arctic (routes, search and rescue, minerals). Russia: at least 50, at least 13 for the Arctic, 8 nuclear in 2026, bases near Murmansk. China: 4 suited to the Arctic. Denmark: none in January 2025, yet responsible for Greenland's defence; Trump does not rule out force (The Guardian, 30 January 2025).",
          beats=[
         "{def4}Idea five. In the Arctic, owning icebreakers {!commands access}commands access to everything: "
         "{def4.1}from shipping routes, to search and rescue, to minerals. So icebreakers have become a new front in the competition between the great powers. "
         "Why? Remember the constraint: the routes are open only in late summer, and icebreakers must clear the way. "
         "So whoever has the icebreakers decides who gets through, and when. In the Arctic, the icebreaker is the key to the door.",
         "{-def4}{grc}So the race is on, and it has a target: Greenland. {grc.1}It lies on the route of the Northwest Passage. "
-        "{grc.2}Denmark is responsible for its defence… but has had no icebreaker since 2010. "
+        "{grc.2}Denmark is responsible for its defence… but in January 2025, it had no icebreaker at all. "
         "{grc.3}And Donald Trump has not ruled out using military force to get it.",
-        "{-grc}And at the Arctic Centre, this warning:",
+        "{-grc}And Johanna Ikävalko, director of the Arctic Centre, gives this warning:",
         ("C", "the world order will actually start to evolve from the Arctic", "c_ord"),
         "{-c_ord}{bg}Now the example: Russia. The figures, reported by The Guardian, on the thirtieth of January 2025. "
         "{bg.1}Russia has at least fifty icebreakers. {bg.2}At least thirteen of them can operate in the Arctic, "
-        "{bg.3}and seven are nuclear. {bg.4}China has four icebreakers suited to the Arctic. "
-        "{bg.5}And Denmark, as we saw: none.",
+        "{bg.3}and seven of them were nuclear: there are eight in 2026. {bg.4}China has four icebreakers suited to the Arctic. "
+        "{bg.5}And Denmark, in January 2025: none.",
         "{-bg}{ark}So Russia dominates. Here is one of its nuclear icebreakers, in the ice. "
         "{ark.1}And Russia has more: a network of ports and military bases.",
         "{-ark}{mu}Look at the map: the military bases near Murmansk, at the western end of the Northern Sea Route. "
@@ -276,16 +276,16 @@ SCENES = [
         "def4": dict(type="def", cles=["access", "front"], terme="Icebreakers, a new front of power",
                      t="Owning icebreakers commands access to everything in the Arctic.",
                      etape="Shipping routes · search and rescue · minerals", x=170, y=200, w=940),
-        "bg": dict(type="graphe", titre="Icebreakers (The Guardian, 30 January 2025)", x=120, y=110, w=1040, h=520,
+        "bg": dict(type="graphe", titre="Icebreakers (The Guardian, 30 January 2025; nuclear: 2026)", x=120, y=110, w=1040, h=520,
                    ax=dict(x=[0, 100], y=[0.3, 5.7], gx=[], gy=[], lx="", ly=""), el=hbarres(BRISE_GLACE, "ca", 100, 1040)),
         "ark": dict(type="tableau", img="g1-e4-arktika", de=[1.0, .5, .55], a=[1.25, .55, .55],
                     legende="A Russian nuclear icebreaker · photo Abarinov, Wikimedia Commons, public domain"),
         "mu": dict(type="tableau", img="g1-carte-arctic-en", de=[1.3, .45, .55], a=[2.6, .39, .54],
                    legende=CARTE_LEG.format(ARCTIQUE + " · Murmansk")),
         "grc": dict(type="liste", titre="Greenland, a target", items=[
-            "On the route of the Northwest Passage", "Denmark, responsible for its defence: no icebreaker since 2010",
+            "On the route of the Northwest Passage", "Denmark, responsible for its defence: no icebreaker in January 2025",
             "Trump has not ruled out using military force to get it (The Guardian, 30 January 2025)"], x=150, y=150, w=980),
-        "c_ord": dict(type="cit", a="The Arctic Centre", o="The Guardian, 30 January 2025", x=200, y=210, w=880),
+        "c_ord": dict(type="cit", a="Johanna Ikävalko", o="director of the Arctic Centre · The Guardian, 30 January 2025", x=200, y=210, w=880),
     }),
 
     # ================================================================ III.1.6 : l'environnement et les peuples
@@ -393,7 +393,7 @@ SCENES = [
         "{mod.2}Part one, reasons to agree: a major short cut, up to two weeks between Europe and Asia, of interest especially for China; "
         "the development of remote regions, with ports and jobs; and massive reserves of ores and fuels for Canada, Russia, Norway and the USA.",
         "{mod.3}Part two, reasons to disagree: no markets and no ports of call, as Greenland, without roads or trains, shows; "
-        "open only in late summer, with icebreakers that Denmark does not even have; contested sovereignty, with Canada's claim, and Trump and Greenland; "
+        "open only in late summer, with icebreakers that Denmark did not even have in January 2025; contested sovereignty, with Canada's claim, and Trump and Greenland; "
         "a gold rush that could raise tensions, with Russia's icebreakers, at least fifty, and its bases near Murmansk; "
         "and fragile ecosystems and indigenous communities.",
         "{mod.4}Conclusion: the view is only partly valid. The benefits are mostly future and uncertain, while the constraints are present. "
@@ -451,9 +451,9 @@ QUIZ = [
          r=["China provides funding and technology, Russia provides access", "Russia provides funding, China provides access",
             "China provides icebreakers, Russia provides ports", "Both provide warships"], ok=0, voir="nsr2",
          ex="A potential alliance that worries the USA, which may build up its forces “just in case”."),
-    dict(q="How many icebreakers has Denmark, responsible for Greenland's defence, had since 2010?",
+    dict(q="How many icebreakers did Denmark, responsible for Greenland's defence, have in January 2025?",
          r=["None", "Four", "Thirteen", "At least fifty"], ok=0, voir="bg",
-         ex="Russia has at least 50 (at least 13 for the Arctic, 7 nuclear); China has 4 suited to the Arctic."),
+         ex="Russia has at least 50 (at least 13 for the Arctic, 8 nuclear in 2026); China has 4 suited to the Arctic."),
     dict(q="How do Canada and the USA disagree about the Northwest Passage?",
          r=["Canada says it is Canadian waters; the USA sees an international strait", "The USA claims it; Canada sees an international strait",
             "Both claim it is Russian", "They agree it is part of the high seas"], ok=0, voir="st",

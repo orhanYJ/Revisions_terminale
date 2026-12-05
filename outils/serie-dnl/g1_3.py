@@ -117,18 +117,18 @@ SCENES = [
 
     # ================================================================ II.1.1 : la ZEE
     dict(id="zee", chap="II.1 · Exclusive economic zones", fond="nuit", humeur="lumiere",
-         retenir="EEZ (key term): 200 nautical miles from the shore, the coastal state controls the resources. Created by UNCLOS, Montego Bay, 1982. France: 10.7 million km², 62% in the Pacific, 40% for French Polynesia.",
+         retenir="EEZ (key term): 200 nautical miles from the shore, the coastal state controls the resources. Created by UNCLOS, signed at Montego Bay in 1982, in force since 1994. France: 10.7 million km², 62% in the Pacific, about 45% for French Polynesia.",
          beats=[
         "{def1}Idea one. An exclusive economic zone gives a coastal state sole rights over the resources of the sea, "
         "up to {!two hundred nautical miles}two hundred nautical miles from its shore. "
         "That is the key term: a band of sea where the coastal government has jurisdiction over the exploration and exploitation of marine resources.",
         "{def1.1}Where do EEZs come from? From the United Nations Convention on the Law of the Sea, UNCLOS, "
-        "signed in 1982 at Montego Bay, in Jamaica. Since then, coastal countries have the sole rights "
+        "signed in 1982 at Montego Bay, in Jamaica. Since it came into force, in 1994, coastal countries have the sole rights "
         "to all the resources of the waters, and of the seabed, of their EEZ.",
         "{-def1}{fr1}Now the example. France. Look at all these orange circles: they are French EEZs, two hundred nautical miles "
         "around French territories, on every ocean.",
         "{-fr1}{fr2}And look where most of them are: in the Pacific. "
-        "French Polynesia alone accounts for forty per cent of the French EEZ.",
+        "French Polynesia alone accounts for about forty-five per cent of the French EEZ.",
         "{-fr2}{fr3}In all, about ten point seven million square kilometres, the second largest EEZ in the world, "
         "sixty-two per cent of it in the Pacific. "
         "{fr3.1}This shows that a few overseas islands can give a state command over a huge sea.",
@@ -136,12 +136,12 @@ SCENES = [
     ], vis={
         "def1": dict(type="def", cles=["200", "resources", "jurisdiction"], terme="Key term · Exclusive Economic Zone (EEZ)",
                      t="A band of 200 nautical miles from the shore, in which the coastal government has jurisdiction over marine resources.",
-                     etape="Created by UNCLOS, the UN Convention on the Law of the Sea, signed at Montego Bay (Jamaica) in 1982", x=170, y=190, w=940),
+                     etape="Created by UNCLOS, the UN Convention on the Law of the Sea, signed at Montego Bay (Jamaica) in 1982, in force since 1994", x=170, y=190, w=940),
         "fr1": dict(type="tableau", img="g1-carte-monde-en", de=[1.0, .5, .5], a=[1.06, .5, .42],
                     legende=CARTE_LEG.format("French maritime power")),
         "fr2": dict(type="tableau", img="g1-carte-monde-en", de=[1.3, .3, .45], a=[2.0, .2, .45],
                     legende=CARTE_LEG.format("French maritime power · French Polynesia")),
-        "fr3": dict(type="mot", t="10.7 million km²", g="France's EEZ, the second in the world · 62% in the Pacific · 40% French Polynesia", y=250, taille=96),
+        "fr3": dict(type="mot", t="10.7 million km²", g="France's EEZ, the second in the world · 62% in the Pacific · about 45% French Polynesia", y=250, taille=96),
     }),
 
     # ================================================================ II.1.2 : les zones du droit de la mer
@@ -181,27 +181,27 @@ SCENES = [
 
     # ================================================================ II.1.3 : délimiter, Jersey
     dict(id="jersey", chap="II.1 · Where two EEZs meet", fond="guerre", humeur="tension",
-         retenir="Overlapping EEZs: an equidistant line, halfway between the coasts. Delimiting can divide even allies: Jersey, May 2021 (90% of its electricity through three cables from France; HMS Severn and HMS Tamar).",
+         retenir="Overlapping EEZs: a boundary to negotiate, often near the halfway line (UNCLOS, article 74: an 'equitable solution'). Sharing the sea can divide even allies: Jersey, May 2021, a row over access to fishing waters (95% of its electricity through three cables from France; HMS Severn and HMS Tamar).",
          beats=[
-        "{def2}Idea three. Where two EEZs overlap, UNCLOS calls for an {!equidistant line}equidistant line between the coasts, "
-        "splitting the shared gulf or strait down the middle. {def2.1}Simple on paper. But EEZs are a stake of power for states, "
-        "and delimiting them can cause disputes… even between allies.",
-        "{-def2}{jer}The example: Jersey, a British Channel Island. "
+        "{def2}Idea three. Where two EEZs overlap, the states must {!agree on a boundary}agree on a boundary that gives an equitable solution: that is article seventy-four of UNCLOS. "
+        "In practice, they often start from a line halfway between the coasts, then adjust it. {def2.1}But EEZs are a stake of power for states. "
+        "And sharing the sea, its limits and access to its resources, can cause disputes… even between allies.",
+        "{-def2}{jer}The example: Jersey, a British Channel Island. Here, the row was not about a boundary line, but about access to fishing waters. "
         "{jer.1}After Brexit, under the EU–UK trade deal, French boats had to show a history of fishing in an area to get a licence for Jersey's waters. "
         "{jer.2}In May 2021, in this fishing-licence row, France threatened to cut off the island's electricity. "
-        "And that is a real threat: ninety per cent of it comes through three undersea cables from France.",
+        "And that is a real threat: ninety-five per cent of it comes through three undersea cables from France.",
         "{jer.3}At sea, two French vessels, and two Royal Navy patrol boats, HMS Severn and HMS Tamar, patrolled the island's waters. "
         "Between two allies.",
-        "{-jer}{li2}This shows that sea limits can divide even allies.",
+        "{-jer}{li2}This shows that sharing the sea can divide even allies.",
     ], vis={
-        "def2": dict(type="def", cles=["equidistant", "middle", "allies"], terme="When two EEZs overlap",
-                     t="UNCLOS calls for an equidistant line between the coasts, splitting the gulf or strait down the middle.",
-                     etape="EEZs are a stake of power: delimiting them can cause disputes, even between allies", x=170, y=200, w=940),
-        "jer": dict(type="liste", titre="Jersey, May 2021", items=[
+        "def2": dict(type="def", cles=["agree", "halfway", "allies"], terme="When two EEZs overlap",
+                     t="Overlapping EEZs: a boundary to negotiate, often near the halfway line (UNCLOS, article 74: an equitable solution).",
+                     etape="EEZs are a stake of power: sharing the sea, its limits and access to its resources, can divide even allies", x=170, y=200, w=940),
+        "jer": dict(type="liste", titre="Jersey, May 2021 · a row over fishing access", items=[
             "After Brexit: French boats need a history of fishing to get a licence",
-            "France threatens to cut off the island's electricity: 90% via three undersea cables from France",
+            "France threatens to cut off the island's electricity: 95% via three undersea cables from France",
             "Two French vessels, two Royal Navy patrol boats (HMS Severn, HMS Tamar)"], x=150, y=150, w=980),
-        "li2": dict(type="mot", t="Even allies", g="Sea limits can divide even allies", y=260, taille=110),
+        "li2": dict(type="mot", t="Even allies", g="Sharing the sea can divide even allies", y=260, taille=110),
     }),
 
     # ================================================================ II.1.4 : la haute mer
@@ -251,7 +251,7 @@ SCENES = [
 
     # ================================================================ II.2.2 : les canaux
     dict(id="canaux", chap="II.2 · Canals, the short cuts", fond="nuit", humeur="lumiere",
-         retenir="Suez: 193 km, opened 1869, no locks (13–15 hours), 12% of world trade, 1.03 billion tons (2019), about $10 billion for Egypt (2023). Panama: 1914. Without Suez: 6,000 extra miles round the Cape.",
+         retenir="Suez: 193 km, opened 1869, no locks (13–15 hours), 12% of world trade, 1.03 billion tons (2019), about $10 billion for Egypt (2023), revenue about doubled since the 2015 expansion. Panama: 1914. Without Suez: 6,000 extra miles round the Cape.",
          beats=[
         "{def5}Idea two. Canals are {!man-made short cuts}man-made short cuts that save thousands of miles. "
         "And that makes their control a major stake of power.",
@@ -260,7 +260,7 @@ SCENES = [
         "{suz.2}It is the longest canal in the world without locks, thirteen to fifteen hours to cross, so it can even take aircraft carriers.",
         "{suz.3}About twelve per cent of world trade passes through it each year: one point zero three billion tons of cargo in 2019, "
         "four times more than the Panama Canal. {suz.4}It earned Egypt about ten billion dollars in 2023, "
-        "and the expansion completed in 2015 doubled its revenue.",
+        "and its revenue has about doubled since the expansion of 2015.",
         "{-suz}{rt}On the map, the other great canal: Panama, opened in 1914, forty-five years after Suez, and much shorter. "
         "It links the Pacific and the Atlantic.",
         "{-rt}{dist}{dist.1}{dist.2}How many miles do they save? In nautical miles. {dist.3}{dist.4}{dist.5}Rotterdam to Singapore: "
@@ -277,7 +277,7 @@ SCENES = [
             "193 km through Egypt, opened in 1869: Mediterranean ↔ Red Sea",
             "The longest canal without locks: 13–15 hours to cross",
             "About 12% of world trade · 1.03 billion tons in 2019, four times Panama",
-            "About $10 billion for Egypt in 2023 · revenue doubled by the 2015 expansion"], x=150, y=140, w=980),
+            "About $10 billion for Egypt in 2023 · revenue about doubled since the 2015 expansion"], x=150, y=140, w=980),
         "rt": dict(type="tableau", img="g1-carte-routes-en", de=[1.0, .45, .45], a=[1.5, .37, .38],
                    legende=CARTE_LEG.format("the maritimisation of the global economy")),
         "dist": dict(type="graphe", titre="Distances in nautical miles: through the canal / without it", x=180, y=110, w=920, h=520,
@@ -287,16 +287,16 @@ SCENES = [
 
     # ================================================================ II.2.2 (suite) : Nasser
     dict(id="nasser", chap="II.2 · A canal fought over", fond="guerre", humeur="tension",
-         retenir="1956: Nasser nationalises the Suez Canal → the Suez Crisis, closed for a year. 1967–1975: closed for eight years after the 1967 war.",
+         retenir="1956: Nasser nationalises the Suez Canal → the Suez Crisis, closed from November 1956 to April 1957, about five months. 1967–1975: closed for eight years after the 1967 war.",
          beats=[
         "{fz}{fz.1}And because a canal is so vital, it is fought over. The example: the Suez Canal again. "
         "In 1869, it opens. {fz.2}In 1956, Nasser nationalises it. "
-        "That sparks the Suez Crisis, and the canal is closed for a year. "
+        "That sparks the Suez Crisis: ships are sunk in the canal, and it stays closed until April 1957, about five months. "
         "{fz.3}Then the 1967 war closes it for eight years, until 1975. {fz.4}And in 2021, the Ever Given, for six days.",
         "{-fz}{li5}This shows that a canal is so vital to world trade that its control is fought over.",
     ], vis={
         "fz": dict(type="frise", items=[
-            dict(nom="Suez opens", d=1869, q="Mediterranean ↔ Red Sea"), dict(nom="Nasser", d=1956, q="nationalised: closed a year"),
+            dict(nom="Suez opens", d=1869, q="Mediterranean ↔ Red Sea"), dict(nom="Nasser", d=1956, q="Suez Crisis: closed 5 months"),
             dict(nom="1967 war", d=1967, q="closed for 8 years"), dict(nom="Ever Given", d=2021, q="blocked 6 days")]),
         "li5": dict(type="mot", t="Fought over", g="A canal is so vital that its control is fought over", y=260, taille=110),
     }),
@@ -312,8 +312,8 @@ SCENES = [
         "to eighty-four thousand four hundred and fifty-six in 2017. "
         "{ech.2}The regional scale, East Asia: China and Japan rely on it for eighty per cent of their oil imports. "
         "{ech.3}And the national scale: China's oil. China calls this dependence its main geopolitical choke-point challenge.",
-        "{-ech}{sg}At its southern end, Singapore, the world's second container port: thirty-three point six seven million TEUs in 2018. "
-        "{sg.1}And next to it, two more giants: Port Klang, thirteenth in the world, and Tanjung Pelepas, nineteenth.",
+        "{-ech}{sg}At its southern end, Singapore, the world's second container port: thirty-three point six seven million TEUs in 2017. "
+        "{sg.1}And next to it, two more giants that same year: Port Klang, thirteenth in the world, and Tanjung Pelepas, nineteenth.",
         "{mk2}The example, in figures. {mk2.1}Every day, more than two hundred vessels pass through the strait. "
         "{mk2.2}They carry twenty-nine per cent of all the oil transported by sea, {mk2.3}twenty-five per cent of the world's traded goods, "
         "{mk2.4}and about sixty per cent of China's entire oil supply. "
@@ -457,23 +457,23 @@ SCENES = [
 
     # ================================================================ II.3.1 : la pollution
     dict(id="pollution", chap="II.3 · Shipping and pollution", fond="nuit", humeur="calme",
-         retenir="Shipping: 3% of greenhouse-gas emissions, but far less CO2 per kg carried than any other means of transport. Still a risk: the X-Press Pearl, off Colombo, June 2021. The CMA CGM Notre Dame runs on LNG.",
+         retenir="Shipping: 3% of greenhouse-gas emissions, but far less CO2 per tonne-kilometre than any other means of transport. Still a risk: the X-Press Pearl, off Colombo, May–June 2021. The CMA CGM Notre Dame runs on LNG.",
          beats=[
         "{pc}Part two point three: the challenge of sustainability. Idea one. The shipping industry accounts for {!three per cent}three per cent of greenhouse-gas emissions. "
-        "{pc.1}And yet it emits far less CO2 per kilo transported than any other means of transport.",
+        "{pc.1}And yet it emits far less CO2 per tonne-kilometre than any other means of transport.",
         "{-pc}{amel}{amel.1}Sea transport has become more fuel efficient, safer and cheaper. But it can still improve. "
         "Minimise pollution in ports, for workers and residents. {amel.2}Make oil tankers safer, to avoid oil spills. "
         "{amel.3}Develop new green fuels, green methanol, hydrogen. {amel.4}And recycle ships.",
-        "{-amel}{xp}{xp.1}The example: Colombo, in Sri Lanka, June 2021. The container ship X-Press Pearl catches fire and sinks offshore, "
+        "{-amel}{xp}{xp.1}The example: Colombo, in Sri Lanka, May and June 2021. The container ship X-Press Pearl catches fire on the twentieth of May, and sinks offshore on the second of June, "
         "{xp.2}spilling chemicals and plastic pellets on the coast. {xp.3}This shows that a single ship can still cause serious pollution.",
         "{-xp}{lng}Also: the CMA CGM Notre Dame, built in 2026, runs on liquefied natural gas, less polluting than heavy fuel oil.",
     ], vis={
-        "pc": dict(type="mot", t="3%", g="shipping's share of greenhouse-gas emissions · far less CO2 per kg than any other transport", y=230, taille=170),
+        "pc": dict(type="mot", t="3%", g="shipping's share of greenhouse-gas emissions · far less CO2 per tonne-km than any other transport", y=230, taille=170),
         "amel": dict(type="liste", titre="Four ways to make shipping cleaner", items=[
             "Minimise pollution in ports, for workers and residents", "Make oil tankers safer, to avoid oil spills",
             "New green fuels: green methanol, hydrogen", "Recycle ships"], x=170, y=150, w=940),
-        "xp": dict(type="liste", titre="Colombo, Sri Lanka, June 2021", items=[
-            "The container ship X-Press Pearl catches fire and sinks offshore",
+        "xp": dict(type="liste", titre="Colombo, Sri Lanka, May–June 2021", items=[
+            "The container ship X-Press Pearl catches fire (20 May) and sinks offshore (2 June)",
             "Chemicals and plastic pellets spill on the coast",
             "→ a single ship can still cause serious pollution"], marques=["1", "2", "→"], x=150, y=170, w=980),
         "lng": dict(type="tag", t="Also: the CMA CGM Notre Dame (2026) runs on LNG", x=170, y=560, w=760, style="plus"),
@@ -562,7 +562,7 @@ SCENES = [
 
     # ================================================================ récap
     dict(id="recap", chap="Recap", fond="nuit", humeur="calme", beats=[
-        "{carte}Let's sum up. {carte.1}The EEZs: two hundred nautical miles of resources for the coastal state, since UNCLOS in 1982; "
+        "{carte}Let's sum up. {carte.1}The EEZs: two hundred nautical miles of resources for the coastal state, under UNCLOS, signed in 1982; "
         "France has the second largest, ten point seven million square kilometres. "
         "{carte.2}The choke points: Suez, about twelve per cent of world trade; Malacca, at three scales; Hormuz, a fifth of the world's oil; "
         "and Bab el-Mandeb, where the Houthi attacks sent ships round the Cape. "
@@ -573,7 +573,7 @@ SCENES = [
         ("P", 2.0),
     ], vis={
         "carte": dict(type="carte", centre="EEZs · CHOKE POINTS · HIGH SEAS", branches=[
-            dict(t="II.1 · EEZs", items=["200 nm · UNCLOS 1982", "France: 10.7 M km²", "Jersey, May 2021"]),
+            dict(t="II.1 · EEZs", items=["200 nm · UNCLOS 1982", "France: 10.7 M km²", "Jersey, May 2021: fishing access"]),
             dict(t="II.2 · Choke points", items=["Suez 12% · Malacca", "Hormuz: 1/5 of oil", "Houthis → the Cape"]),
             dict(t="II.1 · High seas", items=["no state owns them", "weak control", "the Wei-Yu 18"]),
             dict(t="II.3 · Sustainability", items=["shipping: 3% of GHG", "MPAs 8.4% → 11%", "BBNJ: in force 2026"])]),
@@ -590,7 +590,7 @@ QUIZ = [
          ex="An EEZ gives control over resources, not over passage."),
     dict(q="What did France threaten to do in the Jersey fishing row of May 2021?",
          r=["Cut off the island's electricity", "Close the Channel Tunnel", "Ban British ships from Calais", "Send its aircraft carrier"], ok=0, voir="jer",
-         ex="90% of Jersey's electricity comes through three undersea cables from France."),
+         ex="95% of Jersey's electricity comes through three undersea cables from France."),
     dict(q="What share of world trade passes through the Suez Canal each year?",
          r=["About 12%", "About 50%", "About 80%", "About 3%"], ok=0, voir="suz",
          ex="1.03 billion tons of cargo in 2019, four times more than the Panama Canal."),

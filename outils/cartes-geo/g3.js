@@ -76,7 +76,7 @@ const C = { zee: "#2b8bc0", base: "#8E2F2A", ext: "#B8924F", port: "#17233F", pe
       [[165.6, -21], -60, 14], [[166, -22.5], 110, 15], [[167.5, -21.6], 40, 13], [[-176.6, -13.6], -70, 12], [[55.6, -21.3], 10, 14], [[55.4, -21.3], 120, 12],
       [[40.3, -21.8], 130, 13], [[69.6, -49.3], -110, 13], [[69.6, -49.3], 60, 12], [[51.8, -46.4], 190, 13], [[51.9, -46.4], -60, 12], [[77.5, -37.8], -70, 12]];
     EXT.forEach(([ll, a, l]) => { s += fleche(ll, a, l, ROUGE); });
-    const terr = [[[-150, -24], FR ? "Polynésie française (40 % de la ZEE)" : "French Polynesia (40% of the EEZ)", -48, 26, "start"],
+    const terr = [[[-150, -24], FR ? "Polynésie française (45 % de la ZEE)" : "French Polynesia (45% of the EEZ)", -48, 26, "start"],
       [[167, -21.3], FR ? "Nouvelle-Calédonie" : "New Caledonia", 4, 34, "middle"], [[-177, -13.3], FR ? "Wallis-et-Futuna" : "Wallis and Futuna", -10, -4, "end"],
       [[-109.2, 10.3], "Clipperton", 0, -14, "middle"], [[55.5, -21.1], FR ? "La Réunion" : "Réunion", 14, 4, "start"], [[45.15, -12.8], "Mayotte", -8, -2, "end"],
       [[54.5, -15.9], "Tromelin", 10, -4, "start"], [[40.3, -21.6], FR ? "îles Éparses" : "Scattered Islands", -12, 6, "end"],
@@ -93,7 +93,7 @@ const C = { zee: "#2b8bc0", base: "#8E2F2A", ext: "#B8924F", port: "#17233F", pe
     s += o.texte([-3, 56.5], -6, -10, FR ? "ROYAUME-UNI" : "UNITED KINGDOM", { t: 9, a: "end", c: "#4f5f1c", ls: .6 });
     s += o.poly(d3.range(0, 361, 15).map(a => [52 + 9 * Math.cos(a * Math.PI / 180), 9 + 5 * Math.sin(a * Math.PI / 180)]).reverse(), 'fill="none" stroke="#b5652a" stroke-width="1.4" stroke-dasharray="4 3"');
     s += o.texte([60, 4], 6, 6, FR ? "opération Atalanta (piraterie)" : "Operation Atalanta (piracy)", { t: 9.5, i: true, c: "#b5652a" });
-    s += o.point([40.5, -10.5], 3.4, 'fill="#b5652a" stroke="#fff"') + o.texte([40.5, -10.5], -7, -3, FR ? "gaz du Mozambique (Total)" : "Mozambique gas (Total)", { t: 9.5, c: "#b5652a", a: "end" });
+    s += o.point([40.5, -10.5], 3.4, 'fill="#b5652a" stroke="#fff"') + o.texte([40.5, -10.5], -7, -3, FR ? "gaz du Mozambique (TotalEnergies)" : "Mozambique gas (TotalEnergies)", { t: 9.5, c: "#b5652a", a: "end" });
     s += o.texte([-28, -28], 0, 0, FR ? "OCÉAN ATLANTIQUE" : "ATLANTIC OCEAN", { t: 9.5, a: "middle", c: "#5c8db0", i: true, ls: 1 });
     s += o.texte([88, -28], 0, 0, FR ? "OCÉAN INDIEN" : "INDIAN OCEAN", { t: 9.5, a: "middle", c: "#5c8db0", i: true, ls: 1 });
     s += o.texte([-128, 22], 0, 0, FR ? "OCÉAN PACIFIQUE" : "PACIFIC OCEAN", { t: 9.5, a: "middle", c: "#5c8db0", i: true, ls: 1 });

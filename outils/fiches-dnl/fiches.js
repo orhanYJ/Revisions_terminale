@@ -264,7 +264,7 @@ module.exports = {
       cles: [],
       reperes: [
         ["Three routes: the Northern Sea Route (along Russia), the Northwest Passage (Canadian archipelago), the Transpolar Sea Route (future).", "Trois routes : la route maritime du Nord (le long de la Russie), le passage du Nord-Ouest (archipel canadien), la route transpolaire (à venir)."],
-        ["Open only a short time in late summer; expensive icebreakers: Russia at least 50, China 4, Denmark none since 2010.", "Ouvertes peu de temps à la fin de l'été ; des brise-glace coûteux : la Russie au moins 50, la Chine 4, le Danemark aucun depuis 2010."],
+        ["Open only a short time in late summer; expensive icebreakers: Russia at least 50, China 4, Denmark none in January 2025.", "Ouvertes peu de temps à la fin de l'été ; des brise-glace coûteux : la Russie au moins 50, la Chine 4, le Danemark aucun en janvier 2025."],
         ["Canada claims the Northwest Passage as Canadian waters; Greenland lies on its route.", "Le Canada revendique le passage du Nord-Ouest comme eaux canadiennes ; le Groenland est sur sa route."]
       ],
       note: ["Azimuthal polar projection, Natural Earth; routes simplified.", "Projection polaire azimutale, Natural Earth ; tracés simplifiés."]
@@ -275,7 +275,7 @@ module.exports = {
       reperes: [
         ["China's nine-dash line (approximate) against the claims of Vietnam, the Philippines, Malaysia, Brunei and Taiwan.", "La ligne en neuf traits chinoise (approchée) face aux revendications du Vietnam, des Philippines, de la Malaisie, de Brunei et de Taïwan."],
         ["Paracels, Spratlys (Fiery Cross, artificial and militarised), Scarborough Shoal; the 2016 ruling in favour of the Philippines.", "Paracels, Spratleys (Fiery Cross, artificielle et militarisée), récif de Scarborough ; la sentence de 2016 en faveur des Philippines."],
-        ["About 3 million km², more than US$5 trillion of trade a year; five maritime entries lead into it.", "Environ 3 millions de km², plus de 5 000 milliards de dollars d'échanges par an ; cinq entrées maritimes y mènent."]
+        ["About 3.5 million km², more than US$5 trillion of trade a year; five maritime entries lead into it.", "Environ 3,5 millions de km², plus de 5 000 milliards de dollars d'échanges par an ; cinq entrées maritimes y mènent."]
       ],
       note: ["Mercator projection, Natural Earth; the nine-dash line is approximate.", "Projection de Mercator, Natural Earth ; la ligne en neuf traits est approchée."]
     }, {
@@ -292,9 +292,9 @@ module.exports = {
       titre: ["France, a great maritime power", "La France, une grande puissance maritime"],
       cles: [],
       reperes: [
-        ["EEZ of 10.7 million km², the 2nd in the world: 62% in the Pacific, 40% for French Polynesia alone; 97% of the maritime space is overseas.", "ZEE de 10,7 millions de km², la 2e du monde : 62 % dans le Pacifique, 40 % pour la seule Polynésie ; 97 % de l'espace maritime est outre-mer."],
+        ["EEZ of 10.7 million km², the 2nd in the world: 62% in the Pacific, about 45% for French Polynesia alone; 97% of the maritime space is overseas.", "ZEE de 10,7 millions de km², la 2e du monde : 62 % dans le Pacifique, environ 45 % pour la seule Polynésie ; 97 % de l'espace maritime est outre-mer."],
         ["Bases on every ocean and abroad (Djibouti, Abu Dhabi); a nuclear aircraft carrier, 4 SSBNs, 5 SSNs.", "Des bases sur tous les océans et à l'étranger (Djibouti, Abou Dhabi) ; un porte-avions nucléaire, 4 SNLE, 5 SNA."],
-        ["EXTRAPLAC: requests to extend the continental shelf; Atalanta against piracy; Total's gas off Mozambique.", "EXTRAPLAC : demandes d'extension du plateau continental ; Atalanta contre la piraterie ; le gaz de Total au large du Mozambique."]
+        ["EXTRAPLAC: requests to extend the continental shelf; Atalanta against piracy; TotalEnergies' gas off Mozambique.", "EXTRAPLAC : demandes d'extension du plateau continental ; Atalanta contre la piraterie ; le gaz de TotalEnergies au large du Mozambique."]
       ],
       note: ["After a map by the French Navy and the Ministry for the Overseas (2019); EEZ approximated by 200-nautical-mile circles.", "D'après une carte de la Marine nationale et du ministère des Outre-mer (2019) ; ZEE approchée par des cercles de 200 milles."]
     }, {
