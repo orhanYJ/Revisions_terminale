@@ -39,7 +39,7 @@
   };
 })();
 /* demenagement:fin */
-const CACHE = 'pc-v89';
+const CACHE = 'pc-v90';
 const PREFIXE = 'pc-';   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
 /* Les animations (anim/*.html) sont des pages à part : elles ont leur propre
    entrée de cache, pour ne jamais écraser la page d'accueil. */
@@ -49,7 +49,7 @@ const ASSETS = [/* compte */ '../commun/compte/compte.js?v=749b491d', '../commun
   './polices/plex-sans-400.woff2', './polices/plex-sans-400i.woff2', './polices/plex-sans-600.woff2', './polices/plex-sans-700.woff2',
   './polices/plex-cond-500.woff2', './polices/plex-cond-700.woff2', './polices/plex-mono-400.woff2', './polices/plex-mono-600.woff2',
   './polices/instrument-serif.woff2', './polices/instrument-serif-i.woff2', './polices/space-grotesk-400.woff2', './polices/space-grotesk-500.woff2',
-  './polices/space-grotesk-700.woff2', './polices/jb-mono-400.woff2', './polices/jb-mono-600.woff2', './serie/fonts/stixtwotext-400-latin.woff2', './serie/fonts/stixtwotext-400-greek.woff2', './serie/fonts/stixtwotext-400-it-latin.woff2', './serie/fonts/stixtwotext-400-it-greek.woff2', /* par-coeur */ './par-coeur.js?v=356b6209', './par-coeur-data.js?v=b353f0e8'].concat(ANIMS.map(function (a) { return './anim/' + a + '.html'; }));
+  './polices/space-grotesk-700.woff2', './polices/jb-mono-400.woff2', './polices/jb-mono-600.woff2', './serie/fonts/stixtwotext-400-latin.woff2', './serie/fonts/stixtwotext-400-greek.woff2', './serie/fonts/stixtwotext-400-it-latin.woff2', './serie/fonts/stixtwotext-400-it-greek.woff2', /* par-coeur */ './par-coeur.js?v=48eaa51e', './par-coeur-data.js?v=b353f0e8'].concat(ANIMS.map(function (a) { return './anim/' + a + '.html'; }));
 
 self.addEventListener('install', function (e) {
   e.waitUntil(

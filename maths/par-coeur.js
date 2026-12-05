@@ -1272,6 +1272,8 @@
     placer(); placerLiens();
     var attenteMaj = 0;
     new MutationObserver(function () {
+      /* les liens sont posés dans le même rendu que le contenu (sans quoi ils surgissent après coup et la page saute) */
+      placerLiens();
       if (attenteMaj) return;
       attenteMaj = setTimeout(function () { attenteMaj = 0; placer(); placerLiens(); }, 250);
     }).observe(document.body, { childList: true, subtree: true });
