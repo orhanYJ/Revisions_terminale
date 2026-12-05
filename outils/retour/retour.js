@@ -107,8 +107,8 @@
         "font:400 1.08rem/1.2 var(--titre,'Lilita',system-ui,sans-serif);letter-spacing:.01em;color:var(--texte,#2B1F3D)}" +
         ".ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;background:var(--pri,#7B4FD6);color:#fff}.g{width:14px;height:14px}" +
         ".ch{margin-left:auto;font-size:1.5rem;line-height:1;color:var(--texte2,#6B5F7A)}a:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ligne,#EADBC3)}a:hover,a:focus-visible{border-color:var(--pri,#7B4FD6)}" +
-        ".in{margin-top:14px;padding:14px 16px;background:var(--surface,#fff);border:var(--b,2.5px) solid var(--ligne,#EADBC3);border-radius:var(--r,18px);box-shadow:0 4px 0 var(--ligne,#EADBC3);color:var(--texte,#2B1F3D)}" +
-        ".in-titre{font:400 1.12rem/1.2 var(--titre,'Lilita',system-ui,sans-serif);letter-spacing:.01em}.in p,.in li{color:var(--texte2,#6B5F7A)}" +
+        ".in{margin-top:14px;color:var(--texte,#2B1F3D)}.in-btn{width:100%;justify-content:center}" +
+        ".in p{color:var(--texte2,#6B5F7A)}" +
         ".in-btn{font:400 1.02rem/1 var(--titre,'Lilita',system-ui,sans-serif);letter-spacing:.02em;background:var(--pri,#7B4FD6);color:#fff;border:var(--b,2.5px) solid var(--trait,#2B1F3D);border-radius:14px;padding:11px 16px;box-shadow:0 4px 0 var(--trait,#2B1F3D)}" +
         ".in-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--trait,#2B1F3D)}" },
     "par-coeur": { html: G, hote: BOUTON, sansProfil: true,
@@ -135,8 +135,8 @@
       "font:800 .84rem/1.2 var(--titre,system-ui,sans-serif);letter-spacing:.06em;text-transform:uppercase;color:var(--texte,#0B2A3C)}" +
       ".ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--pri,#0067B1);color:#fff}.g{width:14px;height:14px}" +
       ".ch{margin-left:auto;font-size:1.5rem;line-height:1;font-weight:400;color:var(--texte2,#566E7D)}a:hover,a:focus-visible{border-color:var(--pri,#0067B1)}" +
-      ".in{margin-top:14px;padding:14px 16px;background:var(--surface,#fff);border:1px solid var(--ligne,#DCE4EA);border-radius:var(--r,14px);box-shadow:var(--ombre,none);color:var(--texte,#0B2A3C)}" +
-      ".in-titre{font:800 .84rem/1.2 var(--titre,system-ui,sans-serif);letter-spacing:.06em;text-transform:uppercase}.in p,.in li{color:var(--texte2,#566E7D)}" +
+      ".in{margin-top:14px;color:var(--texte,#0B2A3C)}.in-btn{width:100%;justify-content:center}" +
+      ".in p{color:var(--texte2,#566E7D)}" +
       ".in-btn{font:800 .84rem/1 var(--titre,system-ui,sans-serif);letter-spacing:.06em;text-transform:uppercase;background:var(--pri,#0067B1);color:#fff;border:0;border-radius:10px;padding:12px 16px}" };
   /* Wordsmith, Pouls : le lien Ressources sous « Toutes les matières », en carte comme lui */
   STYLES.vocab.css += "a+a{margin-top:10px}";
@@ -160,14 +160,13 @@
       (st.install ? "<div class='in'></div>" : "");
     if (profil) r.querySelector(".pf").addEventListener("click", function (e) { e.preventDefault(); FEUILLE.ouvrir(this); });
     if (res) r.querySelector(".rs").addEventListener("click", function (e) { e.preventDefault(); FEUILLE.ouvrir(this, "rs"); });
-    if (st.install) INST.carte(r.querySelector(".in"), { titre: true });
+    if (st.install) INST.carte(r.querySelector(".in"));
     return h;
   }
 
   /* ---------- installation du site en application ---------- */
   var INST = (function () {
     var ev = window.__installer || null, faite = false, cartes = [];
-    var nom = (document.querySelector('meta[name="apple-mobile-web-app-title"]') || {}).content || "";
     function signaler() { cartes = cartes.filter(function (c) { return c.el.isConnected; }); cartes.forEach(function (c) { rendre(c.el, c.o); }); }
     window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); ev = e; signaler(); });
     window.addEventListener("installer-pret", function () { ev = window.__installer || ev; signaler(); });
@@ -181,23 +180,18 @@
       return /Android/.test(u) ? "android" : "ordi";
     }
     var GESTES = {
-      ios: "<b>iPhone, iPad</b> : dans Safari, bouton Partager (carré et flèche), puis « Sur l'écran d'accueil ».",
-      android: "<b>Android</b> : dans Chrome, menu ⋮, puis « Installer l'application » (ou « Ajouter à l'écran d'accueil »).",
-      ordi: "<b>Ordinateur</b> : dans Chrome ou Edge, icône d'installation à droite de la barre d'adresse."
+      ios: "Dans Safari : bouton Partager, puis « Sur l'écran d'accueil ».",
+      android: "Dans Chrome : menu ⋮, puis « Installer l'application ».",
+      ordi: "Dans Chrome ou Edge : icône d'installation à droite de la barre d'adresse."
     };
-    function q(x) { return nom ? "« " + nom + " »" : x; }
     function rendre(el, o) {
-      var h = o.titre ? "<b class='in-titre'>Installer l'application</b>" : "", ici = os();
-      if (dedans()) h += "<p>Tu es dans l'appli " + q("") + ", installée sur cet appareil.</p>";
-      else if (faite) h += "<p>Appli " + q("") + " installée : son icône est sur l'écran d'accueil.</p>";
-      else {
-        h += "<p>Une icône " + q("") + " sur l'écran d'accueil ; l'appli s'ouvre en plein écran, même hors connexion." + (site === "par-coeur" ? "" : " Chaque matière s'installe à part.") + "</p>";
-        if (ev) h += "<button type='button' class='in-btn' data-in='installer'>Installer " + q("l'appli") + "</button>";
-        else h += "<p class='in-ici'>" + GESTES[ici] + "</p>";
-        h += "<details class='in-autres'><summary>Sur un autre appareil</summary><ul>" +
-          ["ios", "android", "ordi"].filter(function (k) { return ev || k !== ici; }).map(function (k) { return "<li>" + GESTES[k] + "</li>"; }).join("") + "</ul></details>";
-      }
-      el.innerHTML = h;
+      var fini = dedans() || faite, bloc = el.closest && el.closest(".bloc");
+      if (bloc) bloc.hidden = dedans();
+      if (dedans()) { el.innerHTML = ""; el.hidden = true; return; }
+      el.hidden = false;
+      el.innerHTML = fini ? "<p class='in-ok'>Application installée.</p>" :
+        "<button type='button' class='in-btn' data-in='installer'>Installer l'application</button>" +
+        "<p class='in-ici'" + (o.geste ? "" : " hidden") + ">" + GESTES[os()] + "</p>";
     }
     function carte(el, o) {
       if (!el) return;
@@ -206,20 +200,20 @@
         cartes.push({ el: el, o: o });
         el.addEventListener("click", function (e) {
           var b = e.target.closest && e.target.closest("[data-in=installer]");
-          if (!b || !ev) return;
+          if (!b) return;
+          if (!ev) { o.geste = true; rendre(el, o); return; }
           var x = ev; ev = null;
           try {
             x.prompt();
             x.userChoice.then(function (c) { if (c && c.outcome === "accepted") faite = true; signaler(); }, signaler);
-          } catch (err) { signaler(); }
+          } catch (err) { o.geste = true; signaler(); }
         });
       }
       el.classList.add("in");
       rendre(el, o);
     }
-    var css = ".in{font-size:.92rem;line-height:1.5}.in-titre{display:block}.in p{margin:6px 0 0}.in ul{margin:6px 0 0;padding-left:1.15em}.in li{margin-top:4px}" +
-      ".in-btn{display:inline-flex;align-items:center;margin-top:10px;font:inherit;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}" +
-      ".in-autres{margin-top:8px}.in-autres summary{cursor:pointer;font-size:.86rem;font-weight:700}";
+    var css = ".in{font-size:.92rem;line-height:1.5}.in[hidden],.in-ici[hidden]{display:none}.in p{margin:8px 0 0}.in-ok{font-weight:700}" +
+      ".in-btn{display:inline-flex;align-items:center;font:inherit;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}";
     return { carte: carte, dedans: dedans, css: css };
   })();
   window.RTInstall = { carte: INST.carte, dedans: INST.dedans };
@@ -285,8 +279,8 @@
       ".cpt-btn,.in-btn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 14px;border:1.5px solid color-mix(in srgb,var(--pf-encre) 25%,transparent);border-radius:12px;background:transparent;color:inherit;font-weight:700;font-size:.9rem;cursor:pointer}" +
       ".cpt-btn:disabled{opacity:.5;cursor:default}.cpt-prim,.in-btn{background:var(--pf-acc);border-color:var(--pf-acc);color:var(--pf-sur)}" +
       ".cpt-prim .cpt-g{background:#fff;border-radius:50%;padding:2px}.cpt-danger{margin-top:8px}" +
-      ".cpt-plus{margin-top:10px}.cpt-plus summary,.in-autres summary{font-size:.86rem;font-weight:700;cursor:pointer}.cpt-err{margin:10px 0 0;font-weight:700;font-size:.88rem}" +
-      ".in-titre{display:none}.in-ici{font-weight:600}.in-ici b,.in li b{color:var(--pf-encre)}" +
+      ".cpt-plus{margin-top:10px}.cpt-plus summary{font-size:.86rem;font-weight:700;cursor:pointer}.cpt-err{margin:10px 0 0;font-weight:700;font-size:.88rem}" +
+      ".in-ici{font-weight:600}.bloc[hidden]{display:none}" +
       ".liens{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.9rem}" +
       /* ressources */
       ".v-rs,:host(.rs) .v-pf{display:none}:host(.rs) .v-rs{display:block}" +
@@ -309,7 +303,7 @@
         "<section class='feuille' role='dialog' aria-modal='true' aria-labelledby='pf-t'>" +
         "<header><h2 id='pf-t'>Profil</h2><button type='button' class='x' aria-label='Fermer'>✕</button></header>" +
         "<div class='corps'><div class='v-rs'></div><div class='v-pf'><div class='bloc cpt-zone'></div>" +
-        "<div class='bloc'><b class='sec'>Installer l'application</b><div class='inst'></div></div>" +
+        "<div class='bloc'><div class='inst'></div></div>" +
         "<div class='bloc liens'><a href='" + base + "commentaire.html?site=" + encodeURIComponent(site) + "'>Envoyer un commentaire</a>" +
         "<a href='" + base + "apropos.html'>À propos</a></div></div></div></section>";
       r.querySelector(".x").addEventListener("click", fermer);
