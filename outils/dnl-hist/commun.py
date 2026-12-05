@@ -64,8 +64,9 @@ def remplacer_idees(code, partie, idees):
         # retouches facultatives du texte d'explication : [(ancien, nouveau)], ancien présent une seule fois
         for champ, cible in (("text_sub", ancienne), ("fr_text_sub", ancienne.setdefault("fr", {}))):
             for a, b in nv.get(champ, []):
-                assert cible["text"].count(a) == 1, "texte introuvable : " + a[:60]
-                cible["text"] = cible["text"].replace(a, b)
+                n = cible["text"].count(a)
+                assert n == 1 or (n == 0 and (not b or b in cible["text"])), "texte introuvable : " + a[:60]
+                cible["text"] = cible["text"].replace(a, b)   # rejouable : déjà fait si absent
         ancienne["title"] = nv["title"]
         ancienne["example"] = nv["example"]
         ancienne.setdefault("fr", {})
