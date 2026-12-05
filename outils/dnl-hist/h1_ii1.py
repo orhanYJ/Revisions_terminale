@@ -6,9 +6,9 @@ from commun import remplacer_idees
 IDEES = [
     {
         "title": "The United States was fully engaged in the world economy but absent from its politics: “independent internationalism”, not isolationism",
-        "example": "The Dawes Plan, 1924: American money was put at the start of the reparations chain, with an international loan of 800 million marks to Germany, while Washington stayed out of the League and signed no alliance. This shows that America's ties to Europe were financial, not political, so they could be cut overnight.\nAlso: when the money went home in 1930, nothing political was left behind.",
+        "example": "The Dawes Plan, 1924: American money was put at the start of the reparations chain, while Washington stayed out of the League and signed no alliance. This shows ties to Europe that were financial, not political, and could be cut overnight.\nAlso: when the money went home in 1930, nothing political remained.",
         "fr_title": "Les États-Unis sont pleinement engagés dans l'économie mondiale mais absents de sa politique : de l'« internationalisme indépendant », pas de l'isolationnisme",
-        "fr_ex": "Le plan Dawes, 1924 : l'argent américain est injecté en amont de la chaîne des réparations, avec un emprunt international de 800 millions de marks à l'Allemagne, alors que Washington reste hors de la SDN et ne signe aucune alliance. Cela montre que les liens de l'Amérique avec l'Europe sont financiers, pas politiques, et peuvent donc être coupés du jour au lendemain.\nAussi : quand l'argent rentre au pays en 1930, rien de politique ne reste derrière.",
+        "fr_ex": "Le plan Dawes, 1924 : l'argent américain est injecté en amont de la chaîne des réparations, alors que Washington reste hors de la SDN et ne signe aucune alliance. Cela montre des liens avec l'Europe financiers, pas politiques, qui peuvent être coupés du jour au lendemain.\nAussi : quand l'argent rentre au pays en 1930, rien de politique ne reste.",
     },
     {
         "title": "Faced with the crisis, the United States turned to protectionism: shutting out foreign goods promised recovery, against the advice of economists",
@@ -18,9 +18,9 @@ IDEES = [
     },
     {
         "title": "Protectionism spread by retaliation, and the great powers turned their empires into closed trading blocs: the world market broke up into rival zones",
-        "example": "The Ottawa Conference, 1932: Britain and its dominions cut tariffs for each other and kept them high for everyone else, the system of “imperial preference”. This shows that free trade, the pillar of the 1919 liberal order, gave way to rival imperial blocs.\nAlso: Canada, America's closest trading partner, retaliated in May 1930, before the American tariff was even signed.",
+        "example": "The Ottawa Conference, 1932: Britain and its dominions cut tariffs for each other and kept them high for everyone else, the system of “imperial preference”. This shows that free trade, the pillar of the 1919 liberal order, gave way to rival imperial blocs.\nAlso: Canada retaliated in May 1930, before the American tariff was even signed.",
         "fr_title": "Le protectionnisme se propage par représailles, et les grandes puissances font de leurs empires des blocs commerciaux fermés : le marché mondial éclate en zones rivales",
-        "fr_ex": "La conférence d'Ottawa, 1932 : le Royaume-Uni et ses dominions baissent leurs tarifs entre eux et les maintiennent élevés pour tous les autres, c'est la « préférence impériale ». Cela montre que le libre-échange, pilier de l'ordre libéral de 1919, cède la place à des blocs impériaux rivaux.\nAussi : le Canada, premier partenaire commercial des États-Unis, riposte dès mai 1930, avant même la signature du tarif américain.",
+        "fr_ex": "La conférence d'Ottawa, 1932 : le Royaume-Uni et ses dominions baissent leurs tarifs entre eux et les maintiennent élevés pour tous les autres, c'est la « préférence impériale ». Cela montre que le libre-échange, pilier de l'ordre libéral de 1919, cède la place à des blocs impériaux rivaux.\nAussi : le Canada riposte dès mai 1930, avant même la signature du tarif américain.",
         "text_sub": [("A cartoon answers the question: \"I'm not sure we nailed it, pal.\" ", "")],
         "fr_text_sub": [("Un dessin répond à la question : « Je ne suis pas sûr qu'on ait réussi, mon vieux. » ", "")],
     },
