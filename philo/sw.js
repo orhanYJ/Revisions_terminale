@@ -49,7 +49,7 @@ const CORE = [/* compte */ '../commun/compte/compte.js?v=749b491d', '../commun/c
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png"
-, /* par-coeur */ './par-coeur.js?v=ae038c96', './par-coeur-data.js?v=144b149b'];
+, /* par-coeur */ './par-coeur.js?v=00bdc543', './par-coeur-data.js?v=144b149b'];
 
 // Installation : pré-cache des ressources de base.
 self.addEventListener("install", function (event) {
