@@ -4462,11 +4462,11 @@ const G2Navy = ({ lang }) => {
         d.map((r, i) => e("g", { key: i },
           e("text", { x: 104, y: 18 + i * 22, textAnchor: "end", fontSize: 11.5, fontWeight: r[0] === "France" ? 700 : 500, fill: "#17233F" }, r[FR ? 1 : 0]),
           e("rect", { x: 110, y: 7 + i * 22, width: r[2] / 12000, height: 14, fill: r[0] === "France" ? "#8E2F2A" : r[0] === "China" ? "#b3402f" : "#1c4f7c", opacity: r[0] === "China" ? .75 : 1 }),
-          e("text", { x: 116 + r[2] / 12000, y: 18 + i * 22, fontSize: 10.5, fill: "#17233F" }, (r[2] >= 1e6 ? (FR ? "≈ " + String(r[2] / 1e6).replace(".", ",") + " Mt" : "≈ " + r[2] / 1e6 + " Mt") : nf(r[2]) + " t")))))),
+          e("text", { x: 116 + r[2] / 12000, y: 18 + i * 22, fontSize: 10.5, fill: "#17233F" }, (r[2] >= 1e6 ? (FR ? "≈ " + (r[2] / 1e6).toFixed(1).replace(".", ",") + " Mt" : "≈ " + (r[2] / 1e6).toFixed(1) + " Mt") : nf(r[2]) + " t")))))),
       e("div", { style: { fontSize: 12.5, marginTop: 6, color: "#17233F" } }, FR ? "Nombre de navires : la Chine en a le plus (plus de 370), contre environ 290 pour l'US Navy." : "Number of ships: China has the most (more than 370), against about 290 for the US Navy."),
       e("div", { style: { display: "flex", flexWrap: "wrap", gap: "4px 14px", fontSize: 12.5, marginTop: 8, color: "#17233F" } },
         e("b", { style: { width: "100%" } }, FR ? "L'US Navy en chiffres (2023)" : "The US Navy by the numbers (2023)"),
-        us.map((u, i) => e("span", { key: i }, u[0] + " : ", e("b", null, u[1])))),
+        us.map((u, i) => e("span", { key: i }, u[0] + (FR ? "\u00a0: " : ": "), e("b", null, u[1])))),
       e("div", { style: { fontSize: 11.5, color: H2C.mute, marginTop: 6 } }, FR
         ? "Sources : étude Defense Shipbuilding 2026 (Euronaval, d'après la revue Flottes de combat) ; Council on Foreign Relations (IISS, Département de la Défense) pour l'US Navy en chiffres. Budget de base 2023 de la marine et des Marines : 244 milliards de dollars."
         : "Sources: Defense Shipbuilding 2026 study (Euronaval, data from the review Flottes de combat); Council on Foreign Relations (IISS, US Department of Defense) for the US Navy by the numbers. 2023 base budget of the Navy and Marines: $244 billion.")));
