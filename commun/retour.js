@@ -287,8 +287,10 @@
       ":host(.rs) .feuille{max-height:min(92vh,900px)}@media (min-width:640px){:host(.rs) .feuille{width:min(760px,calc(100vw - 48px))}}" +
       ".rs-outils{position:sticky;top:0;z-index:1;margin:0 -20px;padding:10px 20px 8px;background:var(--pf-fond)}" +
       ".rs-q{width:100%;font:inherit;font-size:1rem;padding:9px 12px;border:1.5px solid color-mix(in srgb,var(--pf-encre) 25%,transparent);border-radius:10px;background:transparent;color:inherit}" +
-      ".rs-puces{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}.rs-puces::-webkit-scrollbar{display:none}" +
-      ".rs-puce{flex:none;font:inherit;font-size:.8rem;font-weight:700;padding:5px 11px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--pf-encre) 22%,transparent);background:transparent;color:inherit;cursor:pointer}" +
+      /* groupes sur plusieurs lignes : tous visibles, aucun coupé au bord ; sur téléphone, l'en-tête n'est plus collant (trop haut) */
+      ".rs-puces{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 2px}" +
+      "@media (max-width:639px){.rs-outils{position:static}}" +
+      ".rs-puce{flex:none;font:inherit;font-size:.8rem;font-weight:700;line-height:1.25;padding:5px 11px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--pf-encre) 22%,transparent);background:transparent;color:inherit;cursor:pointer}" +
       ".rs-puce[aria-pressed=true]{background:var(--pf-acc);border-color:var(--pf-acc);color:var(--pf-sur)}" +
       ".rs-g{padding:12px 0 4px}.rs-g h3{margin:0 0 4px;font:inherit;font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.75}" +
       ".rs-g ul{list-style:none;margin:0;padding:0}.rs-g li{padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--pf-encre) 9%,transparent)}.rs-g li:last-child{border-bottom:0}" +

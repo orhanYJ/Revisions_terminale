@@ -57,8 +57,7 @@ CONFIG = {
         "box-shadow:0 1px 0 rgba(23,35,63,.06),0 6px 14px -10px rgba(23,35,63,.5);font-family:'Inter',system-ui,sans-serif}"
         ".pq-lien:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(23,35,63,.06)}"
         ".pq-lien .pq-i{border-radius:50%;background:#17233F;color:#D9B56E;box-shadow:inset 0 0 0 2px #17233F,inset 0 0 0 3px #B8924F}"
-        ".hero-title .pq-lien{margin:12px 0 2px;font-size:14px;line-height:1.3;font-weight:600;letter-spacing:0;text-transform:none}"
-        ".hero-title .pq-lien small{font-size:12px}"
+        ".tab-body>.pq-lien{margin:4px 0 12px;font-size:14px;line-height:1.3;font-weight:600}"
         ".oral-page .chap-hero>.pq-lien{max-width:560px}"
         # barre latérale (ordinateur, et tiroir du téléphone) : comme le bouton « Practice »
         ".sidebar .pq-lien{width:calc(100% - 4px);margin:4px 2px 4px;padding:9px 11px;gap:9px;border:1px solid #B8924F;border-radius:6px;"
@@ -463,7 +462,7 @@ def extraire(html):
                     continue   # chapitre en attente : aucune carte
                 u = chapitre(code, C, COURT.get(code, nom))
                 unites.append(u)
-                liens.append({"ancre": ".chap-root:has(#ess-" + code + ") h1.hero-title", "unite": u["id"], "place": "dans",
+                liens.append({"ancre": ".tab-body > #ess-" + code, "unite": u["id"], "place": "avant",   # onglet Cours seulement
                               "texte": "Apprendre ce chapitre par cœur"})
             # l'oral du thème, après ses chapitres
             th = next((t for t in syl if t.get("fait") and t["subject"] == subj and t["theme"][0].split(":")[0] == re.split(r" —|:", theme["name"])[0]), None)
