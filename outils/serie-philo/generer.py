@@ -323,7 +323,7 @@ def generer(nom_module):
     for sc in ep.SCENES:
         t0 = t
         hu = sc.get("humeur", HUMEUR_DEFAUT)
-        if site == "dnl" and not ep.CODE.startswith("g"):   # vidéos d'histoire : leur propre musique (salon, archives, marche)
+        if site == "dnl":   # vidéos DNL, histoire et géographie (G1 depuis le 05/12/2026, Cengiz) : salon, archives, marche
             hu = musique.humeur_dnl(hu, sc.get("fond", "nuit"), ep.CODE)
         humeurs.append((t0 if humeurs else 0.0, hu))
         mots_sc = []          # (instant, mot) dits par le narrateur dans la scène
@@ -474,7 +474,7 @@ def generer(nom_module):
         # thèmes qui tournent, DNL salon / archives / marche) : une humeur par chapitre, fondu enchaîné de 2,5 s
         mus = np.zeros(n)
         poids_total = np.zeros(n)
-        if site == "svt" or (site == "dnl" and ep.CODE.startswith("g")):     # géographie DNL (G1, 03/12/2026) : les thèmes lo-fi aussi
+        if site == "svt":
             # SVT (10/11/2026) : musique lo-fi, cinq thèmes originaux qui tournent d'une partie à l'autre
             # (musique.lofi), chacun bouclé sur la durée de sa partie seulement
             boucles = {}

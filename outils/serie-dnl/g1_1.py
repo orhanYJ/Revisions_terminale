@@ -26,7 +26,7 @@ PRONONCIATION = {"TEUs": "tee-ee-yous", "TEU": "tee-ee-you", "CMA": "C M A", "CG
                  "Havre": "Ahv-ruh", "Valemax": "Vah-lay-max", "Hedland": "Hed-land", "Maersk": "Mairsk",
                  "COSCO": "Cosco", "Klang": "Klahng", "Irina": "Ee-ree-na", "Barbie": "Bar-bee",
                  "Ki-moon": "Kee-moon", "Ningbo-Zhoushan": "Ning-bo Joe-shahn", "el-Mandeb": "el Man-deb",
-                 "Hapag-Lloyd": "Hah-pahg Loyd", "HMM": "H M M", "Rodolphe": "Roh-dolf", "Jacques": "Zhahk"}
+                 "Hapag-Lloyd": "Hah-pahg Loyd", "ANL": "A N L", "APL": "A P L", "Delmas": "Del-mahs", "HMM": "H M M", "Rodolphe": "Roh-dolf", "Jacques": "Zhahk"}
 
 MAP_ROUTES = "Map: shipping routes · Natural Earth data"
 
@@ -234,34 +234,34 @@ SCENES = [
 
     # ================================================================ I.1.5 les armateurs
     dict(id="armateurs", chap="A handful of giants", fond="nuit", humeur="tension",
-         retenir="An oligopoly. 2026: MSC 20.1% of capacity, Maersk 14.1%, CMA CGM 12.7%, COSCO 11.1%. CMA CGM (Marseille, 1978, Jacques Saadé) is third in the world.",
+         retenir="An oligopoly. November 2026 (Alphaliner): MSC 21.5% of capacity, Maersk 13.5%, CMA CGM 12.9%, COSCO 10.7%; together about 59%. CMA CGM (Marseille, founded as CMA in 1978 by Jacques Saadé) is third in the world.",
          beats=[
         "{q6}And who runs these ships? A handful of companies.",
         "{-q6}{def3}Container shipping is an {!oligopoly}oligopoly: it is concentrated in a few giant companies, European and Asian. "
         "{def3.1}They order the giant ships, and they design the routes.",
-        "{-def3}{gc}Here are the four largest, in 2026. {gc.1}MSC, from Switzerland: six point one million TEUs, twenty point one per cent of the world's capacity. "
-        "{gc.2}Maersk, from Denmark: four point two eight million, fourteen point one per cent. "
-        "{gc.3}CMA CGM, from France: three point eight seven million, twelve point seven per cent. "
-        "{gc.4}And COSCO Shipping, from China: three point three six million, eleven point one per cent. "
-        "Add them up: four companies, more than half of the world's capacity. "
+        "{-def3}{gc}Here are the four largest, in November 2026. {gc.1}MSC, from Switzerland: seven point four eight million TEUs, twenty-one point five per cent of the world's capacity. "
+        "{gc.2}Maersk, from Denmark: four point seven one million, thirteen point five per cent. "
+        "{gc.3}CMA CGM, from France: four point four eight million, twelve point nine per cent. "
+        "{gc.4}And COSCO Shipping, from China: three point seven million, ten point seven per cent. "
+        "Add them up: four companies, about fifty-nine per cent of the world's capacity. More than half. "
         "Then come Hapag-Lloyd, ONE, Evergreen, HMM, Yang Ming and ZIM.",
         "{-gc}{cma}Let's zoom in on number three. CMA CGM, based in Marseille: France's leading container shipping company. "
-        "It was created in 1978 by Jacques Saadé, through a series of mergers, and it is now third in the world. "
-        "{cma.1}His son, Rodolphe Saadé, chairman and CEO, wants more: to make it the second-largest shipping line by 2027. "
+        "Jacques Saadé founded the CMA in 1978. It became CMA CGM in 1996, when it merged with the CGM, and then it grew by buying other lines: Delmas, ANL, APL. It is now third in the world. "
+        "{cma.1}The founder's son, Rodolphe Saadé, chairman and CEO, wants more: to make it the second-largest shipping line by 2027. "
         "This shows that a few giant firms dominate… and compete for the top.",
     ], vis={
         "q6": dict(type="question", t="Who runs the ships?"),
         "def3": dict(type="def", cles=["oligopoly", "few"], terme="An oligopoly",
                      t="Container shipping is concentrated in a few giant companies, European and Asian.",
                      etape="They order the giant ships and design the routes.", x=170, y=200, w=940),
-        "gc": dict(type="graphe", titre="The four largest container shipping companies, 2026 (million TEUs)", x=150, y=120, w=980, h=500,
-                   ax=dict(x=[0, 9], y=[0, 5], gx=[0, 2, 4, 6, 8], gy=[], lx="million TEUs", ly=""),
-                   el=[dict(type="droite", pts=[[0, 4], [6.10, 4]], c="el", ep=40, lbl="MSC (Switzerland) · 20.1%", lp=[7.55, 4]),
-                       dict(type="droite", pts=[[0, 3], [4.28, 3]], c="vert", ep=40, lbl="Maersk (Denmark) · 14.1%", lp=[5.75, 3]),
-                       dict(type="droite", pts=[[0, 2], [3.87, 2]], c="sa", ep=40, lbl="CMA CGM (France) · 12.7%", lp=[5.4, 2]),
-                       dict(type="droite", pts=[[0, 1], [3.36, 1]], c="or", ep=40, lbl="COSCO (China) · 11.1%", lp=[4.75, 1])]),
+        "gc": dict(type="graphe", titre="The four largest container shipping companies, November 2026 (million TEUs, Alphaliner)", x=150, y=120, w=980, h=500,
+                   ax=dict(x=[0, 12], y=[0, 5], gx=[0, 2, 4, 6, 8, 10, 12], gy=[], lx="million TEUs", ly=""),
+                   el=[dict(type="droite", pts=[[0, 4], [7.48, 4]], c="el", ep=40, lbl="MSC (Switzerland) · 21.5%", lp=[9.41, 4]),
+                       dict(type="droite", pts=[[0, 3], [4.71, 3]], c="vert", ep=40, lbl="Maersk (Denmark) · 13.5%", lp=[6.67, 3]),
+                       dict(type="droite", pts=[[0, 2], [4.48, 2]], c="sa", ep=40, lbl="CMA CGM (France) · 12.9%", lp=[6.52, 2]),
+                       dict(type="droite", pts=[[0, 1], [3.70, 1]], c="or", ep=40, lbl="COSCO (China) · 10.7%", lp=[5.55, 1])]),
         "cma": dict(type="note", terme="CMA CGM · Marseille", cles=["1978", "third"],
-                    t="Created in 1978 by Jacques Saadé through a series of mergers: France's leading container shipping company, third in the world.",
+                    t="Founded as CMA by Jacques Saadé in 1978; CMA CGM since its merger with the CGM in 1996, then bigger through takeovers (Delmas, ANL, APL). France's leading container shipping company, third in the world.",
                     etape="Rodolphe Saadé, chairman and CEO: the world's second shipping line by 2027?", x=170, y=190, w=940),
     }),
 
@@ -318,7 +318,7 @@ SCENES = [
         "{st.2}Then it moves to the estuary of the Yangtze, at Waigaoqiao. "
         "{st.3}And then it goes offshore, to the reclaimed islands of Yangshan, to receive ships with a draft of up to about sixteen metres.",
         "{-st}{ph3}Here is Yangshan: a deep-water harbour, built on islands reclaimed from the sea.",
-        "{-ph3}{ph4}And here is its link to the mainland: the Donghai Bridge, the world's longest sea bridge. "
+        "{-ph3}{ph4}And here is its link to the mainland: the Donghai Bridge, a thirty-two-kilometre sea bridge. "
         "Yangshan is partnered with twenty-two ports along the Yangtze, sixteen of them in the Yangtze River Delta. "
         "This shows that ports move offshore to receive the giant ships.",
     ], vis={
@@ -372,7 +372,7 @@ SCENES = [
         "And it shaped the New International Division of Labour. "
         "{-def4}{nidl}{nidl.g}In the developed world: the offices and the headquarters. "
         "{nidl.d}Close to the ports of less developed countries: the factories, to take advantage of cheaper labour. "
-        "Think of Unilever, H&M or Apple: for these three, the factories are in Asia. The result is the maritimisation of whole economies.",
+        "Think of Unilever, H&M or Apple: their headquarters are in the developed world, and Apple and H&M have their goods made in their suppliers' factories, close to the ports of Asia. The result is the maritimisation of whole economies.",
         "{-nidl}{gca}Here is the example. {gca.g}Australia loads the most seaborne cargo in the world: about one point five billion tons in 2023, "
         "mainly iron ore and coal… and much of it is bound for China. "
         "{gca.d}And China discharges the most: about two point six billion tons. Those are UNCTAD figures, published in 2025. "
@@ -383,7 +383,7 @@ SCENES = [
                      etape="Ships carry raw materials and semi-processed goods to production hubs, then finished products to consumers.",
                      x=170, y=200, w=940),
         "nidl": dict(type="cols", g="Developed world", gq="offices and headquarters", d="Less developed countries",
-                     dq="factories close to the ports: cheaper labour (Unilever, H&M, Apple in Asia)", vs="↔",
+                     dq="factories close to the ports: cheaper labour (suppliers of Apple and H&M in Asia)", vs="↔",
                      repere="the New International Division of Labour (NIDL)"),
         "gca": dict(type="cols", g="Australia · loads the most", gq="≈ 1.5 billion tons (2023): iron ore and coal, much of it for China",
                     d="China · discharges the most", dq="≈ 2.6 billion tons (2023)", vs="→", repere="UNCTAD, 2025"),
@@ -523,7 +523,7 @@ QUIZ = [
          ex="Gigantism lowers the cost per container, but the giants need deep ports."),
     dict(q="Which company is third in the world for container shipping?",
          r=["CMA CGM (France)", "MSC (Switzerland)", "Maersk (Denmark)", "COSCO (China)"], ok=0, voir="gc",
-         ex="Created in 1978 by Jacques Saadé in Marseille; MSC is first, Maersk second."),
+         ex="Founded as CMA by Jacques Saadé in Marseille in 1978, CMA CGM since 1996; MSC is first, Maersk second."),
     dict(q="In 2024, which port became the first to handle 50 million TEUs in a year?",
          r=["Shanghai", "Singapore", "Rotterdam", "Ningbo"], ok=0, voir="map4",
          ex="Shanghai overtook Singapore in 2010; Rotterdam, the first European port, was only 11th in 2018."),
