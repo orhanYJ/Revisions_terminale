@@ -23,14 +23,14 @@ def typo_fr(t):
     return t
 
 
-INTERDITS = ("Mme ", "M. Ros", "Orhan", "in class", "en classe", "the course", "le cours", "orksheet", "DBQ",
+INTERDITS = ("Mme ", "M. Ros", "Orhan", "in class", "en classe", "the course", r"\ble cours\b(?! normal| de )", "orksheet", "DBQ",
              "below", "ci-dessous", "diapositive", "slide")
 
 
 def verifier_texte(t):
     assert "\u2014" not in t, "tiret cadratin : " + t[:80]
     for interdit in INTERDITS:
-        assert interdit not in t, "mention interdite « " + interdit + " » : " + t[:80]
+        assert not re.search(interdit, t), "mention interdite « " + interdit + " » : " + t[:80]
 
 
 def _bornes_const(html, code):
@@ -61,6 +61,11 @@ def remplacer_idees(code, partie, idees):
         if cle_nouvelle != cle_ancienne:
             # garde la plus ancienne clé connue (chaîne de renommages)
             table[cle_nouvelle] = table.pop(cle_ancienne, cle_ancienne)
+        # retouches facultatives du texte d'explication : [(ancien, nouveau)], ancien présent une seule fois
+        for champ, cible in (("text_sub", ancienne), ("fr_text_sub", ancienne.setdefault("fr", {}))):
+            for a, b in nv.get(champ, []):
+                assert cible["text"].count(a) == 1, "texte introuvable : " + a[:60]
+                cible["text"] = cible["text"].replace(a, b)
         ancienne["title"] = nv["title"]
         ancienne["example"] = nv["example"]
         ancienne.setdefault("fr", {})
