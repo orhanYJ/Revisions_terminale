@@ -23,7 +23,7 @@ def typo_fr(t):
     return t
 
 
-INTERDITS = ("Mme ", "M. Ros", "Orhan", "in class", "en classe", "the course", r"\ble cours\b(?! normal| de )", "orksheet", "DBQ",
+INTERDITS = ("Mme ", "M. Ros", "Orhan", r"\bin class\b(?!es)", r"\ben classe\b(?!s)", "the course", r"\ble cours\b(?! normal| de )", "orksheet", "DBQ",
              "below", "ci-dessous", "diapositive", "slide")
 
 
@@ -73,6 +73,11 @@ def remplacer_idees(code, partie, idees):
                 n = cible["text"].count(a)
                 assert n == 1 or (n == 0 and (not b or b in cible["text"])), "texte introuvable : " + a[:60]
                 cible["text"] = cible["text"].replace(a, b)   # rejouable : déjà fait si absent
+        # explication réécrite en entier (facultatif) : mêmes faits, sans renvoi à un document ni à la page
+        if "text" in nv:
+            verifier_texte(nv["text"]); verifier_texte(nv["fr_text"])
+            ancienne["text"] = nv["text"]
+            ancienne["fr"]["text"] = typo_fr(nv["fr_text"])
         ancienne["title"] = nv["title"]
         ancienne["example"] = nv["example"]
         ancienne.setdefault("fr", {})
