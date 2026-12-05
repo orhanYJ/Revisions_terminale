@@ -63,7 +63,6 @@
   "H2|ex|II.1|Censorship removes every criticism, and even rewrites the past": "H2|ex|II.1|Censorship removes every criticism — and even rewrites the past",
   "H2|ex|III.1|Case study 1. Abyssinia: Mussolini used Rome's past to justify a new empire": "H2|ex|III.1|Case study 1 — Abyssinia: Mussolini used Rome's past to justify a new empire",
   "H2|ex|III.1|Case study 2. Nanjing: aggression grew because nobody stopped it": "H2|ex|III.1|Case study 2 — Nanjing: aggression grew because nobody stopped it",
-  "H2|ex|III.2|Case study 3. Appeasement (key term): accepting the aggressors' demands in order to avoid war": "H2|ex|III.2|Case study 3 — Appeasement (key term): accepting the aggressors' demands in order to avoid war",
   "H3|chiffre|Deaths in the 200 days of Operation Barbarossa: a thousand an hour": "H3|chiffre|Deaths in the 200 days of Operation Barbarossa — a thousand an hour",
   "H3|chiffre|French divisions in 1940: none left in 1942": "H3|chiffre|French divisions in 1940 — none left in 1942",
   "H3|ex|I.1|Jews were persecuted, dispossessed, then deported, by the occupier and by Vichy": "H3|ex|I.1|Jews were persecuted, dispossessed, then deported — by the occupier and by Vichy",
@@ -134,7 +133,14 @@
   "G1|chiffre|Icebreakers of Denmark, in charge of Greenland's defence (January 2025)": "G1|chiffre|Icebreakers of Denmark, in charge of Greenland's defence, since 2010",
   "G1|ex|II|Where two EEZs meet, the boundary must be negotiated, and sharing the sea can divide even allies": "G1|ex|II.1|Where two EEZs meet, the boundary is drawn halfway, and delimiting it can cause disputes even between allies",
   "G1|date|The X-Press Pearl catches fire and sinks off Colombo": "G1|date|The X-Press Pearl sinks off Colombo",
-  "G1|chiffre|Coastline of mainland France": "G1|chiffre|Coastline of France (one common estimate)"
+  "G1|chiffre|Coastline of mainland France": "G1|chiffre|Coastline of France (one common estimate)",
+  "H2|ex|III.2|Collective security was only as strong as the great powers' will: when Britain and France would not act, the League could only watch": "H2|ex|III.2|A divided Europe, and a League that saw, heard and said nothing",
+  "H2|ex|III.2|The strongest democracy stayed out: Roosevelt was more willing than Congress, but neutrality laws left Britain and France to face the dictators alone": "H2|ex|III.2|American isolationism kept the strongest democracy out of Europe's crises",
+  "H2|ex|III.2|To contain Germany, Britain and France courted Mussolini: the calculation made them soft on Italian aggression, and it failed anyway": "H2|ex|III.2|The Stresa Front: Britain and France tried to keep Italy on their side against Germany",
+  "H2|ex|III.2|Germany rearmed in open breach of Versailles, and the democracies, instead of resisting, negotiated limits that legitimised the breach": "H2|ex|III.2|Germany broke the Treaty of Versailles openly, by massive rearmament",
+  "H2|ex|III.2|Appeasement (key term): rather than risk war, Britain and France accepted the aggressors' demands, and gave up the order they had built in 1919": "H2|ex|III.2|Case study 3 — Appeasement (key term): accepting the aggressors' demands in order to avoid war",
+  "H2|ex|III.2|Discredited today, appeasement was popular and seemed rational at the time: war-weary, overstretched and fearful of communism, the democracies had reasons to wait": "H2|ex|III.2|Discredited today, appeasement was popular and seemed pragmatic at the time",
+  "H2|ex|III.2|Munich was both the peak and the failure of appeasement: peace was bought by sacrificing a small democracy, and Hitler's promise did not last six months": "H2|ex|III.2|Munich, 1938: the democracies gave Hitler the Sudetenland without asking the Czechs"
  },
  "philo": {
   "cours|prose|La liberté absolue : Descartes": "cours|prose|La liberté absolue — Descartes",
