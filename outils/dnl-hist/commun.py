@@ -56,6 +56,12 @@ def remplacer_idees(code, partie, idees):
             verifier_texte(nv[champ])
         assert nv["example"].count("This shows") == 1 and nv["fr_ex"].count("Cela montre") == 1, nv["title"][:60]
         assert nv["example"].count("\n") == nv["fr_ex"].count("\n") <= 1, "ligne Also / Aussi : " + nv["title"][:60]
+        # exemple court, facile à retenir : le précis va dans l'explication (Cengiz, 05/12/2026)
+        lignes = nv["example"].split("\n")
+        assert len(lignes[0].split()) <= 48, "exemple trop long (%d mots) : %s" % (len(lignes[0].split()), nv["title"][:60])
+        assert len(lignes) == 1 or len(lignes[1].split()) <= 16, "ligne Also trop longue : " + nv["title"][:60]
+        assert len(nv["title"].split()) <= 32, "idée trop longue : " + nv["title"][:60]
+        assert not re.search(r"\b1[89]\d\d\b", nv["title"] + nv["fr_title"]), "date dans l'idée : " + nv["title"][:60]
         cle_ancienne = code + "|ex|" + partie + "|" + ancienne["title"]
         cle_nouvelle = code + "|ex|" + partie + "|" + nv["title"]
         if cle_nouvelle != cle_ancienne:
@@ -72,6 +78,9 @@ def remplacer_idees(code, partie, idees):
         ancienne.setdefault("fr", {})
         ancienne["fr"]["title"] = typo_fr(nv["fr_title"])
         ancienne["fr"]["ex"] = typo_fr(nv["fr_ex"])
+    if os.environ.get("DNL_ESSAI"):
+        print(code, partie, ": essai réussi,", len(idees), "idées (rien n'est écrit)")
+        return
     neuf = json.dumps(C, ensure_ascii=False)
     html = html[:deb] + neuf + html[fin:]
     open(PAGE, "w", encoding="utf-8").write(html)
