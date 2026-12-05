@@ -130,7 +130,7 @@ SCENES = [
         "{p1.3}Hubs, like Shanghai. {p1.4}Choke points: about twelve per cent of world trade through the Suez Canal. "
         "{p1.5}And resources: about thirty per cent of the world's oil and gas comes from offshore fields.",
         "{-p1}{p2}Part two turns the question round. {p2.1}Transnational companies design the value chains: "
-        "Apple, H&M and Unilever keep their headquarters in the developed world and often their factories close to the ports of Asia. "
+        "Apple, H&M and Unilever keep their headquarters in the developed world, while the factories of their suppliers often stand close to the ports of Asia. "
         "{p2.2}States draw the routes: China's Belt and Road, down to Peru. "
         "{p2.3}The law of the sea decides who owns the resources: two hundred nautical miles of EEZ. "
         "{p2.4}And other networks: finance, air and land transport, digital networks. Even the Internet travels through submarine cables. So the sea is everywhere… but who decides?",
@@ -351,22 +351,23 @@ SCENES = [
          retenir="Key term in five steps: definition (30 s) · origins (50 s) · key features (90 s) · debates and limits (60 s) · links (40 s). EEZ: 200 nautical miles, UNCLOS, Montego Bay, 1982.",
          beats=[
         "{kt2}And now a key term: Exclusive Economic Zones. Five minutes, in five steps. "
-        "{kt2.1}Definition, to know by heart. Exclusive Economic Zones are bands extending two hundred nautical miles from the shore, "
+        "{kt2.1}Definition, to know by heart. Exclusive Economic Zones are bands extending two hundred nautical miles from the coast, "
         "in which the coastal government has jurisdiction over the exploration and exploitation of marine resources. "
-        "{kt2.2}Origins: they were created by the United Nations Convention on the Law of the Sea, signed at Montego Bay, in Jamaica, in 1982.",
+        "{kt2.2}Origins: they were created by the United Nations Convention on the Law of the Sea, signed at Montego Bay, in Jamaica, in 1982, and in force since 1994.",
         "{kt2.3}Key features. The state controls fishing, mining and oil… but it cannot forbid legal passage. The CMA CGM Notre Dame sails freely through dozens of EEZs; a foreign trawler may not fish in them without permission. "
-        "And where two EEZs overlap, the boundary is an equidistant line, halfway between the coasts.",
-        "{kt2.4}Debates and limits. Delimiting them causes disputes, even between allies. Jersey, May 2021: in a post-Brexit row over fishing licences, "
-        "France threatened to cut off the island's electricity, ninety per cent of which comes through three undersea cables from France. "
+        "And where two EEZs overlap, the states must agree on a boundary that gives an equitable solution: that is article seventy-four of the convention. "
+        "In practice, they often start from a line halfway between the coasts, then adjust it.",
+        "{kt2.4}Debates and limits. Sharing the sea, its limits and the access to its resources, can divide even allies. Jersey, May 2021: in a post-Brexit row over fishing licences, "
+        "France threatened to cut off the island's electricity, ninety-five per cent of which comes through three undersea cables from France. "
         "And beyond the EEZs lie the high seas, where no state rules… and control is weak.",
         "{kt2.5}Links. France: about ten point seven million square kilometres of EEZ, the second in the world, thanks to its overseas territories. "
         "And the South China Sea, where holding islands means claiming EEZs around them… and so their resources.",
     ], vis={
         "kt2": dict(type="liste", titre="Key term · Exclusive Economic Zones", items=[
             "Definition (30 s): 200 nautical miles where the coastal state controls the resources",
-            "Origins (50 s): UNCLOS, signed at Montego Bay, 1982",
-            "Key features (90 s): resources, not passage · a halfway line where two EEZs meet",
-            "Debates and limits (60 s): disputes even between allies (Jersey, 2021) · the high seas beyond",
+            "Origins (50 s): UNCLOS, signed at Montego Bay, 1982 · in force 1994",
+            "Key features (90 s): resources, not passage · overlapping EEZs: a boundary to negotiate, often near the halfway line",
+            "Debates and limits (60 s): sharing the sea divides even allies (Jersey fishing licences, 2021) · the high seas beyond",
             "Links (40 s): France, 10.7 million km² · the South China Sea"], x=110, y=110, w=1060),
     }),
 

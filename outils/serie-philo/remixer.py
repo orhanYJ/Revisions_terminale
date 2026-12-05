@@ -13,6 +13,9 @@ Le .data.js reste identique par ailleurs : une vidéo MP4 déjà rendue garde so
 import hashlib, importlib, json, os, re, subprocess, sys, wave
 import numpy as np
 
+# volume du souffle des transitions entre parties (0,55 avant le 05/12/2026 ; Cengiz : « le swoosh est beaucoup trop fort »)
+SOUFFLE = 0.15
+
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.normpath(os.path.join(ICI, "..", ".."))
 sys.path.insert(0, ICI)
@@ -72,7 +75,7 @@ def remixer(nom_module):
     for inst, nom in bruit:
         s = musique.souffle() if nom == "souffle" else musique.cloche()
         i = max(0, int(inst * SR)); j = min(n, i + len(s))
-        fx[i:j] += s[:j - i] * (0.55 if nom == "souffle" else 0.35)
+        fx[i:j] += s[:j - i] * (SOUFFLE if nom == "souffle" else 0.35)
     pm = pv + mus * g + fx
     pm *= 0.95 / max(1e-9, np.abs(pm).max())
     pm = np.tanh(1.4 * pm) / np.tanh(1.4)

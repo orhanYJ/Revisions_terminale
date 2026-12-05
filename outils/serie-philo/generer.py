@@ -32,6 +32,9 @@ import asyncio, hashlib, importlib, json, os, re, subprocess, sys, wave
 
 import numpy as np
 
+# volume du souffle des transitions entre parties (0,55 avant le 05/12/2026 ; Cengiz : « le swoosh est beaucoup trop fort »)
+SOUFFLE = 0.15
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(1, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "serie-pc"))
 sys.path.insert(2, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "serie-acl"))
@@ -323,7 +326,7 @@ def generer(nom_module):
     for sc in ep.SCENES:
         t0 = t
         hu = sc.get("humeur", HUMEUR_DEFAUT)
-        if site == "dnl" and not ep.CODE.startswith("g"):   # vidéos d'histoire : leur propre musique (salon, archives, marche)
+        if site == "dnl":   # vidéos DNL, histoire et géographie (G1 depuis le 05/12/2026, Cengiz) : salon, archives, marche
             hu = musique.humeur_dnl(hu, sc.get("fond", "nuit"), ep.CODE)
         humeurs.append((t0 if humeurs else 0.0, hu))
         mots_sc = []          # (instant, mot) dits par le narrateur dans la scène
@@ -474,7 +477,7 @@ def generer(nom_module):
         # thèmes qui tournent, DNL salon / archives / marche) : une humeur par chapitre, fondu enchaîné de 2,5 s
         mus = np.zeros(n)
         poids_total = np.zeros(n)
-        if site == "svt" or (site == "dnl" and ep.CODE.startswith("g")):     # géographie DNL (G1, 03/12/2026) : les thèmes lo-fi aussi
+        if site == "svt":
             # SVT (10/11/2026) : musique lo-fi, cinq thèmes originaux qui tournent d'une partie à l'autre
             # (musique.lofi), chacun bouclé sur la durée de sa partie seulement
             boucles = {}
@@ -529,7 +532,7 @@ def generer(nom_module):
         s = musique.souffle() if nom == "souffle" else musique.cloche()
         i = max(0, int(inst * SR))
         j = min(n, i + len(s))
-        fx[i:j] += s[:j - i] * (0.55 if nom == "souffle" else 0.35)
+        fx[i:j] += s[:j - i] * (SOUFFLE if nom == "souffle" else 0.35)
     pm = pv + mus * g + fx
     pm *= 0.95 / max(1e-9, np.abs(pm).max())
     # saturation douce : environ 3 dB de volume en plus, utile sur un haut-parleur de téléphone

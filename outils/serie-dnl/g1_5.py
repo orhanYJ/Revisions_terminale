@@ -23,7 +23,7 @@ RYTHME = "vivant"
 PRONONCIATION = {"Spratly": "Sprat-lee", "Hainan": "Hi-nan", "Paracel": "Para-sell", "Senkaku": "Sen-kah-koo", "Diaoyu": "Dyow-yoo",
                  "Huizhou": "Hway-joe", "Palawan": "Pa-lah-wan", "Luzon": "Loo-zon", "Sunda": "Soon-da",
                  "Malacca": "Ma-lacka", "Hormuz": "Hor-mooz", "Brunei": "Broo-nye", "Karish": "Ka-reesh", "Qana": "Ka-nah",
-                 "Novatek": "No-va-tek", "Eni": "Eh-nee", "Sakamoto Shigeki": "Sa-ka-mo-to Shi-geh-kee",
+                 "QatarEnergy": "Ka-tar Energy", "TotalEnergies": "Total Energies", "Eni": "Eh-nee", "Sakamoto Shigeki": "Sa-ka-mo-to Shi-geh-kee",
                  "Sigonella": "See-go-nella", "Souda": "Soo-da", "Chinhae": "Chin-hey", "Sasebo": "Sa-seh-bo",
                  "Yokosuka": "Yo-koss-ka", "Djibouti": "Ji-boo-tee", "Guantanamo": "Gwan-tah-na-mo", "Okinawa": "Oh-ki-nah-wa",
                  "EEZ": "E E Z", "EEZs": "E E Zs", "UNCLOS": "Un-klos"}
@@ -31,29 +31,26 @@ PRONONCIATION = {"Spratly": "Sprat-lee", "Hainan": "Hi-nan", "Paracel": "Para-se
 CARTE_SCS = "Map: Territorial claims in the South China Sea · Natural Earth data"
 CARTE_BASES = "Map: American sea power: US Navy forward deployed bases · Natural Earth data"
 
-# les dix plus grandes marines par tonnage (composant G2Navy du chapitre ; Council on Foreign Relations)
-MARINES = [("USA", 3415893), ("Russia", 845730), ("China", 708886), ("Japan", 413800), ("UK", 367850),
-           ("France", 319195), ("India", 317725), ("S. Korea", 178710), ("Italy", 173549), ("Taiwan", 151662)]
-COUL = {"USA": "el", "China": "sa", "France": "te"}
-ETIQ = {"USA": [1, 3.72], "Russia": [2.05, 1.32], "China": [3.0, 1.0], "France": [6, 0.62]}
+# tonnage des bâtiments de combat au 1er janvier 2026 (revue Flottes de combat ; Euronaval, Defense Shipbuilding 2026)
+MARINES = [("USA", 3100000, "≈ 3.1 million t"), ("China", 1400000, "≈ 1.4 million t"),
+           ("UK", 324185, "324,185 t"), ("France", 259801, "259,801 t")]
+COUL = {"USA": "el", "China": "sa", "UK": "iv2", "France": "te"}
 
 
 def barres_marines():
-    """Barres verticales (droites épaisses) en millions de tonnes ; noms sous l'axe d'abord, puis les barres ; tonnage exact de quatre barres."""
-    noms = [dict(type="texte", x=i, y=(-0.22 if i % 2 else -0.52), t=nom, c="iv") for i, (nom, t) in enumerate(MARINES, start=1)]
+    """Barres verticales (droites épaisses) en millions de tonnes ; noms sous l'axe d'abord, puis les barres, chacune avec son tonnage."""
+    noms = [dict(type="texte", x=i, y=-0.25, t=nom, c="iv") for i, (nom, t, e) in enumerate(MARINES, start=1)]
     barres = []
-    for i, (nom, t) in enumerate(MARINES, start=1):
-        d = dict(type="droite", pts=[[i, 0.03], [i, max(0.04, t / 1e6 - 0.03)]], c=COUL.get(nom, "iv2"), ep=34, dur=0.8)
-        if nom in ETIQ:
-            d.update(lbl=f"{t:,} t", lp=ETIQ[nom])
-        barres.append(d)
-    return noms + barres      # repères : noms {gn.1}…{gn.10}, barres {gn.11} (USA) … {gn.20} (Taiwan)
+    for i, (nom, t, e) in enumerate(MARINES, start=1):
+        barres.append(dict(type="droite", pts=[[i, 0.03], [i, max(0.04, t / 1e6 - 0.03)]], c=COUL.get(nom, "iv2"), ep=60, dur=0.8,
+                           lbl=e, lp=[i, t / 1e6 + 0.32]))
+    return noms + barres      # repères : noms {gn.1}…{gn.4}, barres {gn.5} (USA) … {gn.8} (France)
 
 
 SCENES = [
     # ================================================================ ouverture
     dict(id="ouverture", chap="Opening", fond="nuit", humeur="mystere", carton=False, beats=[
-        "{ph0}The twenty-first of March, 2021. In the Spratly Islands, in the South China Sea, "
+        "{ph0}March 2021. In the Spratly Islands, in the South China Sea, "
         "about two hundred and twenty Chinese fishing vessels moor in military formation. "
         "They are inside the exclusive economic zone of the Philippines. And they are not ordinary fishermen: "
         "they are China's maritime militia.",
@@ -104,7 +101,7 @@ SCENES = [
         "{def1}Idea one. In the South China Sea, China claims almost all the sea inside its nine-dash line, "
         "{def1.1}against the claims of its neighbours.",
         "{-def1}{rivaux}Look who else is there. {rivaux.1}Vietnam. {rivaux.2}The Philippines. {rivaux.3}Malaysia. "
-        "{rivaux.4}Brunei. {rivaux.5}And Taiwan. Their claims overlap China's, over the Paracels, the Spratlys and Scarborough Shoal.",
+        "{rivaux.4}Brunei. {rivaux.5}And Taiwan, which claims the same islands as China. Rival claims to the islands, over the Paracels, the Spratlys and Scarborough Shoal.",
         ("P", 0.6),
         "{-rivaux}Why does it matter so much to Beijing? Because the sea is the gateway to China. "
         "{portes}Five maritime entries lead into the South China Sea and East Asia. {portes.1}The Taiwan Strait. {portes.2}The Luzon Strait. "
@@ -123,7 +120,7 @@ SCENES = [
                      t="China's claim, in the name of historical rights, over most of the South China Sea.",
                      etape="… against the claims of its neighbours", x=170, y=200, w=940),
         "rivaux": dict(type="liste", titre="The other claimants", items=[
-            "Vietnam", "The Philippines", "Malaysia", "Brunei", "Taiwan"], x=330, y=110, w=620),
+            "Vietnam", "The Philippines", "Malaysia", "Brunei", "Taiwan (the same claims as China)"], x=330, y=110, w=620),
         "portes": dict(type="liste", titre="Five maritime entries into the South China Sea", cles=["approaches"], items=[
             "The Taiwan Strait", "The Luzon Strait", "The passages through the Philippines", "The Strait of Malacca",
             "The Sunda Strait"], x=200, y=110, w=880),
@@ -137,14 +134,14 @@ SCENES = [
 
     # ================================================================ IV.1, idée 2 : tous les enjeux
     dict(id="enjeux", chap="IV.1 · Every stake in one sea", fond="aube", humeur="lumiere",
-         retenir="The South China Sea: about 3 million km² · more than US$5 trillion of trade a year · fish, coral reefs · oil and gas · the approaches to China. Example: the Huizhou 19-6 oilfield (2025, 100 million tons).",
+         retenir="The South China Sea: about 3.5 million km² · more than US$5 trillion of trade a year · fish, coral reefs · oil and gas · the approaches to China. Example: the Huizhou 19-6 oilfield (2025, more than 100 million tonnes of oil in place).",
          beats=[
         "Idea two. Why fight over this sea? {enj}Because it concentrates {!every maritime stake}every maritime stake at once. "
         "{enj.1}A trade route: one of the busiest in the world, between the Strait of Malacca and the ports of East Asia. "
         "{enj.2}Fish: it is an important source of fish, and it shelters some of the world's biggest coral reefs. "
         "{enj.3}Oil and gas: it lies on lucrative hydrocarbon deposits. "
         "{enj.4}And military control of the approaches to China.",
-        "{-enj}{chiffre}Some figures. The sea covers roughly three million square kilometres. "
+        "{-enj}{chiffre}Some figures. The sea covers about three and a half million square kilometres. "
         "{chiffre.1}And more than five trillion dollars of trade pass through the region every year.",
         "{-chiffre}{prud}Careful with that figure. Another estimate gives three point five trillion dollars, "
         "through the Strait of Malacca and across the South China Sea. {prud.1}The estimates differ according to the source, "
@@ -153,7 +150,7 @@ SCENES = [
         "up to two hundred nautical miles. {zee.2}And an EEZ means the resources of the sea: its fish, its oil, its gas.",
         ("P", 0.5),
         "{-zee}{huiz}The example: the Huizhou nineteen-six oilfield, off southern China. "
-        "{huiz.1}China found it in 2025: a field of a hundred million tons, in the undisputed part of its EEZ.",
+        "{huiz.1}China found it in 2025: a field of more than a hundred million tonnes of oil in place, in the undisputed part of its EEZ.",
         "{-huiz}{lien2}This shows that the seabed of the region holds real wealth, "
         "{lien2.1}which makes every disputed island, and every EEZ, worth fighting for.",
     ], vis={
@@ -161,7 +158,7 @@ SCENES = [
             "Trade: one of the world's busiest routes, Malacca → the ports of East Asia",
             "Fish, and some of the world's biggest coral reefs", "Oil and gas: lucrative hydrocarbon deposits",
             "Military control of the approaches to China"], x=150, y=130, w=980),
-        "chiffre": dict(type="mot", t="≈ 3 million km²", g="more than US$5 trillion of trade through the region each year", y=250, taille=96),
+        "chiffre": dict(type="mot", t="≈ 3.5 million km²", g="more than US$5 trillion of trade through the region each year", y=250, taille=96),
         "prud": dict(type="note", terme="Watch out", cles=["source"],
                      t="Another estimate: $3.5 trillion through the Strait of Malacca and across the South China Sea.",
                      etape="The estimates differ by source and by what they count: quote the source", x=170, y=200, w=940),
@@ -170,7 +167,7 @@ SCENES = [
             x=170, y=180, w=940),
         "huiz": dict(type="def", cles=["oilfield", "undisputed"], terme="Example · the Huizhou 19-6 oilfield",
                      t="Off southern China: an oilfield found in 2025.",
-                     etape="100 million tons · in the undisputed part of China's EEZ", x=170, y=200, w=940),
+                     etape="More than 100 million tonnes of oil in place · in the undisputed part of China's EEZ", x=170, y=200, w=940),
         "lien2": dict(type="note", terme="This shows that…", cles=["wealth", "worth"],
                       t="The seabed of the region holds real wealth…",
                       etape="… so every disputed island and EEZ is worth fighting for", x=170, y=200, w=940),
@@ -178,20 +175,20 @@ SCENES = [
 
     # ================================================================ IV.1, idée 3 : la force contre le droit
     dict(id="force", chap="IV.1 · Force against law", fond="guerre", humeur="tension",
-         retenir="12 July 2016: the arbitral tribunal, in the case brought by the Philippines, rejects the nine-dash line; China ignores it. Example: Whitsun Reef, 21 March 2021, about 220 militia vessels in the Philippines' EEZ.",
+         retenir="12 July 2016: the arbitral tribunal, in the case brought by the Philippines, rejects the nine-dash line; China ignores it. Example: Whitsun Reef, March 2021, about 220 militia vessels in the Philippines' EEZ.",
          beats=[
         "{arb}Idea three. In the South China Sea, China imposes the rule of force where international law has ruled against it. "
         "First, the law. {arb.1}On the twelfth of July 2016, an arbitral tribunal, in a case brought by the Philippines, "
         "rejected China's nine-dash line. That is {!arbitration}arbitration: a dispute settled by a tribunal.",
-        "{-arb}Why a tribunal? Because the sea has a law. {unclos}{unclos.1}Since 1982, the UN Convention on the Law of the Sea, "
-        "signed at Montego Bay, has guided sovereignty over waters: it created the EEZs, bands of two hundred nautical miles. "
+        "{-arb}Why a tribunal? Because the sea has a law. {unclos}{unclos.1}The UN Convention on the Law of the Sea, signed at Montego Bay in 1982, "
+        "has guided sovereignty over waters since it came into force in 1994: it created the EEZs, bands of two hundred nautical miles from the coast. "
         "{unclos.2}And in its EEZ, a coastal state has the sole rights to all the resources of the waters and the seabed. "
         "So a line drawn on the sea is never just a line: it decides who owns the fish, the oil and the gas.",
         "{-unclos}{loi}But China ignores the ruling. {loi.d}It keeps its claims, it builds, it sends its boats. "
         "Hence the warning of The Diplomat, in 2021: {loi.1}if China is allowed to change the situation by force, "
         "the South China Sea will be governed by the rule of force, rather than the rule of law.",
         "{-loi}{m5}Now the example, back on the map. Whitsun Reef, in the Spratly Islands. "
-        "The twenty-first of March 2021: about two hundred and twenty Chinese fishing vessels moor in military formation "
+        "In March 2021, about two hundred and twenty Chinese fishing vessels moor in military formation "
         "in the Philippines' EEZ, about a hundred and seventy-five nautical miles west of Palawan.",
         "{-m5}{mil}These boats are China's {!maritime militia}maritime militia: fishing boats used as a paramilitary force. "
         "{mil.1}The Philippines protested. But they could not remove them.",
@@ -203,7 +200,7 @@ SCENES = [
                     t="An arbitral tribunal, in a case brought by the Philippines, rejects China's nine-dash line.",
                     etape="Arbitration: the settlement of a dispute by a tribunal", x=170, y=200, w=940),
         "unclos": dict(type="liste", titre="The law of the sea · UNCLOS, 1982", cles=["sovereignty", "sole"], items=[
-            "Signed at Montego Bay: it creates the EEZs, 200 nautical miles from the shore",
+            "Signed at Montego Bay in 1982, in force since 1994: the EEZs, 200 nautical miles from the coast",
             "In its EEZ, the coastal state has the sole rights to all the resources of the waters and the seabed"],
             x=150, y=170, w=980),
         "loi": dict(type="cols", g="The law", gq="the 2016 ruling rejects the nine-dash line", d="Force",
@@ -212,7 +209,7 @@ SCENES = [
         "m5": dict(type="tableau", img="g1-carte-scs-en", de=[1.3, .52, .5], a=[2.5, .55, .56], legende=CARTE_SCS),
         "mil": dict(type="def", cles=["paramilitary"], terme="Key word · maritime militia",
                     t="Fishing boats used as a paramilitary force.",
-                    etape="Whitsun Reef, 21 March 2021: ≈ 220 vessels · the Philippines protest, but cannot remove them", x=170, y=200, w=940),
+                    etape="Whitsun Reef, March 2021: ≈ 220 vessels · the Philippines protest, but cannot remove them", x=170, y=200, w=940),
         "lien3": dict(type="mot", t="Force, not law", g="This shows that force, not law, decides at sea", y=260, taille=100),
     }),
 
@@ -222,7 +219,7 @@ SCENES = [
          beats=[
         "{glo}Idea four. The South China Sea dispute has become global, {glo.1}as distant powers defend the freedom of navigation there.",
         "{-glo}{ldn}Freedom of navigation: {ldn.1}the right of all ships to sail on the high seas and through straits. "
-        "{ldn.2}Remember episode three: beyond the EEZs, the high seas belong to no state, and that is where this freedom applies.",
+        "{ldn.2}Remember episode three: beyond the EEZs, the high seas belong to no state. This freedom applies there, and it also applies inside the EEZs.",
         "{-ldn}A Japanese professor, Sakamoto Shigeki, wrote it in The Diplomat in 2021: the South China Sea is no longer just a regional issue. "
         "{sak}{sak.1}The countries that oppose China's actions defend the freedom of navigation, and the peaceful resolution of disputes, "
         "in what they call a Free and Open Indo-Pacific. {sak.2}And European navies join them.",
@@ -238,7 +235,7 @@ SCENES = [
                     etape="… as distant powers defend the freedom of navigation there", x=170, y=200, w=940),
         "ldn": dict(type="def", cles=["straits"], terme="Key word · freedom of navigation",
                     t="The right of all ships to sail on the high seas and through straits.",
-                    etape="Beyond the EEZs, the high seas belong to no state", x=170, y=200, w=940),
+                    etape="On the high seas, and also inside the EEZs (UNCLOS, article 58)", x=170, y=200, w=940),
         "sak": dict(type="liste", titre="Sakamoto Shigeki, The Diplomat, 2021", cles=["regional", "freedom", "European"], items=[
             "Opponents of China defend the freedom of navigation and the peaceful resolution of disputes",
             "A “Free and Open Indo-Pacific”: European navies join them"], x=170, y=170, w=940),
@@ -252,19 +249,21 @@ SCENES = [
 
     # ================================================================ IV.1, idée 5 : un accord Israël-Liban
     dict(id="accord", chap="IV.1 · Settled by agreement", fond="aube", humeur="calme",
-         retenir="Maritime borders can be settled by agreement. Example: Israel and Lebanon, technically at war, agree on their maritime border in 2022 (Line 23): Karish to Israel, Qana (Block 9: Eni, Total, Novatek) to Lebanon.",
+         retenir="Maritime borders can be settled by agreement. Example: Israel and Lebanon, technically at war, agree on their maritime border in 2022 (Line 23): Karish to Israel, Qana (Block 9: TotalEnergies, Eni, QatarEnergy) to Lebanon, Israel being compensated for its share.",
          beats=[
         "{acc}Idea five, and a change of tone. Maritime borders can also be {!settled by agreement}settled by agreement, "
         "{acc.1}which opens the way to the shared exploitation of resources. Even between enemies.",
-        "{-acc}{mil2}How do you share a sea? {mil2.1}When two EEZs overlap, the law of the sea calls for an equidistant line between the coasts: "
-        "the boundary is drawn halfway. {mil2.2}But delimiting it is a stake of power, and it can cause disputes, even between allies: "
+        "{-acc}{mil2}How do you share a sea? {mil2.1}When two EEZs overlap, the states must agree on a boundary that gives an equitable solution: "
+        "that is article seventy-four of the convention. In practice, they often start from a line halfway between the coasts, then adjust it. "
+        "{mil2.2}But sharing the sea, its limits and the access to its resources, is a stake of power. It can divide even allies: "
         "think of Jersey and the fishing row of episode three. So what happens between enemies?",
         "{-mil2}The case: Israel and Lebanon, in the Mediterranean. Two countries technically at war. "
         "Their claims at sea overlapped. {lignes}{lignes.1}Lebanon had a formal claim, called Line twenty-three. "
         "{lignes.2}And a maximalist claim, Line twenty-nine. {lignes.3}Both overlapped Israel's line. "
         "{lignes.4}In 2022, they ended their long dispute: the agreement follows Line twenty-three.",
         "{-lignes}{gaz}And the gas is shared out. {gaz.g}Israel keeps full rights over the Karish gas field. "
-        "{gaz.d}Lebanon keeps Qana, in its Block nine, licensed to Eni, Total and Novatek. "
+        "{gaz.d}Lebanon keeps Qana, in its Block nine, licensed to TotalEnergies, Eni and QatarEnergy; "
+        "Israel is compensated for its share of the field. "
         "The agreement opens the door to offshore energy exploration.",
         "{-gaz}{lien5}This shows that delimiting the sea can let even enemies exploit its resources.",
         ("P", 0.6),
@@ -274,14 +273,14 @@ SCENES = [
         "acc": dict(type="def", cles=["agreement", "shared"], terme="Idea 5",
                     t="Maritime borders can also be settled by agreement…",
                     etape="… which opens the way to the shared exploitation of resources", x=170, y=200, w=940),
-        "mil2": dict(type="liste", titre="Sharing a sea", cles=["equidistant", "disputes"], items=[
-            "Two EEZs overlap → an equidistant line, halfway between the coasts",
-            "Delimiting an EEZ: a stake of power, disputes even between allies"], x=150, y=170, w=980),
+        "mil2": dict(type="liste", titre="Sharing a sea", cles=["equitable", "allies"], items=[
+            "Overlapping EEZs: a boundary to negotiate, often near the halfway line (UNCLOS, article 74)",
+            "Sharing the sea, its limits and access to its resources: a stake of power, even between allies"], x=150, y=170, w=980),
         "lignes": dict(type="liste", titre="Israel and Lebanon · the Mediterranean", items=[
             "Lebanon's formal claim: Line 23", "Lebanon's maximalist claim: Line 29", "Both overlap Israel's line",
             "2022: the agreement follows Line 23"], x=170, y=150, w=940),
         "gaz": dict(type="cols", g="Israel", gq="full rights over the Karish gas field", d="Lebanon",
-                    dq="Qana, in its Block 9, licensed to Eni, Total and Novatek", vs="+"),
+                    dq="Qana, in its Block 9 (TotalEnergies, Eni, QatarEnergy); Israel compensated for its share", vs="+"),
         "lien5": dict(type="note", terme="This shows that…", cles=["enemies", "resources"],
                       t="Delimiting the sea can let even enemies exploit its resources.",
                       etape="Two countries technically at war, one maritime border", x=170, y=200, w=940),
@@ -373,35 +372,36 @@ SCENES = [
 
     # ================================================================ IV.2, idée 3 : la hiérarchie des marines
     dict(id="hierarchie", chap="IV.2 · The ranking of navies", fond="aube", humeur="tension",
-         retenir="Navies by tonnage: USA 3,415,893 t · Russia 845,730 · China 708,886 · … France 6th, 319,195. China's sea power rises fast, but the US Navy still weighs almost five times more.",
+         retenir="Warships by tonnage, 1 January 2026: USA ≈ 3.1 million t · China ≈ 1.4 million t, now 2nd, and 1st by number of ships · UK 324,185 t · France 259,801 t, 2nd in Europe. The US Navy still weighs more than twice China's navy.",
          beats=[
         "{gn}Idea three. The hierarchy of navies is dominated by the United States, but China's sea power is rising fast. "
-        "Here are the world's largest navies, by tonnage. {gn.1}{gn.2}{gn.3}{gn.4}{gn.5}{gn.6}{gn.7}{gn.8}{gn.9}{gn.10}{gn.11}The United States: three million, four hundred and fifteen thousand, "
-        "eight hundred and ninety-three tonnes. Far ahead of everyone.",
-        "{gn.12}Then Russia: eight hundred and forty-five thousand, seven hundred and thirty. "
-        "{gn.13}And China: seven hundred and eight thousand, eight hundred and eighty-six. "
-        "{gn.14}Then Japan, {gn.15}and the United Kingdom. {gn.16}Then France, sixth: three hundred and nineteen thousand, one hundred and ninety-five tonnes. "
-        "Keep that one for the next episode. {gn.17}Then India, {gn.18}South Korea, {gn.19}Italy {gn.20}and Taiwan.",
-        "So the ranking is very unequal: the United States far ahead, then Russia and China, "
+        "Here are four navies, by the tonnage of their warships, on the first of January 2026. {gn.1}{gn.2}{gn.3}{gn.4}{gn.5}The United States: about three point one million tonnes. "
+        "Far ahead of everyone.",
+        "{gn.6}Then China: about one point four million tonnes. It is now the second navy in the world by tonnage, "
+        "and the first by number of ships: more than three hundred and seventy, against about two hundred and ninety for the United States. "
+        "{gn.7}Further down, the United Kingdom: three hundred and twenty-four thousand, one hundred and eighty-five tonnes. "
+        "{gn.8}And France: two hundred and fifty-nine thousand, eight hundred and one tonnes, the second navy in Europe, behind the Royal Navy. "
+        "Keep that one for the next episode.",
+        "So the ranking is very unequal: the United States far ahead, China now second and growing fast, then Russia, "
         "then Japan, the United Kingdom, France and India.",
         "{-gn}{chine}But one line is moving fast. China's sea power is growing, {chine.1}with its navy and its artificial islands, "
         "and it challenges American command of the seas of East Asia.",
-        "{-chine}The example brings us back to the South China Sea. {cmp}There, China, the third navy in the world by tonnage, "
+        "{-chine}The example brings us back to the South China Sea. {cmp}There, China, now the second navy in the world by tonnage, "
         "backs its artificial islands with a fast-growing fleet. "
-        "{cmp.d}But the US Navy still weighs almost five times more.",
+        "{cmp.d}But the US Navy still weighs more than twice as much.",
         "{-cmp}{lien8}This shows that China challenges American command of the sea in its own region, {!without matching it}without matching it.",
         ("P", 0.6),
         "{-lien8}",
     ], vis={
-        "gn": dict(type="graphe", titre="The world's largest navies by tonnage (Council on Foreign Relations)", x=140, y=120, w=1000, h=540,
+        "gn": dict(type="graphe", titre="Warship tonnage, 1 January 2026 (Flottes de combat; Euronaval)", x=140, y=120, w=1000, h=540,
                    marges=[96, 26, 40, 74],
-                   ax=dict(x=[0.4, 10.6], y=[0, 4.0], gx=[], gy=[1, 2, 3], lx="", ly="million tonnes"),
+                   ax=dict(x=[0.4, 4.6], y=[0, 4.0], gx=[], gy=[1, 2, 3], lx="", ly="million tonnes"),
                    el=barres_marines()),
         "chine": dict(type="def", cles=["growing", "artificial", "command"], terme="Watch this line",
                       t="China's sea power is growing fast…",
                       etape="… with its navy and its artificial islands: it challenges American command of the seas of East Asia", x=170, y=200, w=940),
-        "cmp": dict(type="cols", g="China", gq="3rd navy · 708,886 t · a fast-growing fleet behind its artificial islands",
-                    d="USA", dq="1st navy · 3,415,893 t · almost five times more", vs="vs"),
+        "cmp": dict(type="cols", g="China", gq="2nd navy by tonnage · ≈ 1.4 million t · 1st by number of ships (370+) · a fast-growing fleet",
+                    d="USA", dq="1st navy · ≈ 3.1 million t · more than twice China's tonnage", vs="vs"),
         "lien8": dict(type="note", terme="This shows that…", cles=["challenges", "matching"],
                       t="China challenges American command of the sea in its own region…",
                       etape="… without matching it", x=170, y=200, w=940),
@@ -485,7 +485,7 @@ SCENES = [
         "{carte.2}The stakes: a route of more than five trillion dollars a year, fish, oil and gas, the approaches to China. "
         "{carte.3}Force against law: the 2016 ruling ignored, the two hundred and twenty militia vessels of 2021, a dispute gone global with the Quad… "
         "but an agreement between Israel and Lebanon in 2022. "
-        "{carte.4}And sea power: the US Navy and its bases far ahead, three point four million tonnes, and China rising behind.",
+        "{carte.4}And sea power: the US Navy and its bases far ahead, about three point one million tonnes, and China, now second, rising behind.",
         ("P", 4.0),
         "{-carte}{fin}Next episode: France, a great maritime power. The second largest EEZ in the world… and a fear of decline.",
         ("P", 2.0),
@@ -494,7 +494,7 @@ SCENES = [
             dict(t="IV.1 · The claims", items=["the nine-dash line", "Paracels · Spratlys · Scarborough", "Fiery Cross Reef"]),
             dict(t="The stakes", items=["> US$5 trillion of trade a year", "fish · oil and gas", "Huizhou 19-6 (2025)"]),
             dict(t="Force or agreement", items=["12 July 2016 ruling ignored", "220 militia vessels (2021) · the Quad", "Israel–Lebanon, 2022"]),
-            dict(t="IV.2 · Sea power", items=["11 carriers · bases: Bahrain, Guam", "USA 3,415,893 t", "China 3rd, rising"])]),
+            dict(t="IV.2 · Sea power", items=["11 carriers · bases: Bahrain, Guam", "USA ≈ 3.1 million t", "China 2nd, rising"])]),
         "fin": dict(type="mot", t="Next: France at sea", g="Episode 6 · France, a great maritime power", y=270, taille=72),
     }),
 ]
@@ -528,13 +528,13 @@ QUIZ = [
             "a state with the largest merchant fleet", "a state with no land border", "a state that owns a choke point"], ok=0, voir="mp",
          ex="Overseas bases, such as Bahrain near Hormuz, let it exert influence far away."),
     dict(q="Roughly how many times heavier is the US Navy than China's navy, by tonnage?",
-         r=["Almost five times", "Twice", "Ten times", "They are about equal"], ok=0, voir="cmp",
-         ex="3,415,893 tonnes against 708,886: China challenges American command of the sea in East Asia without matching it."),
+         r=["More than twice", "Almost five times", "Ten times", "They are about equal"], ok=0, voir="cmp",
+         ex="About 3.1 million tonnes against 1.4 million (1 January 2026): China is now second, and first by number of ships, but it does not match the US Navy."),
 ]
 
 CREDITS = [
     "Maps: “Territorial claims in the South China Sea” and “American sea power: US Navy forward deployed bases”, drawn from Natural Earth data (public domain); nine-dash line approximate.",
     "Photos (Wikimedia Commons): Fiery Cross Reef, 2020, SkySat, CC BY 2.0 · a US Navy aircraft carrier at sea, U.S. Naval Forces Central Command/U.S. Fifth Fleet, CC BY 2.0 · USS Ronald Reagan at Yokosuka, Josephus37, CC BY-SA 4.0.",
-    "Navy tonnages: Council on Foreign Relations (IISS, US Department of Defense). Essay and DBQ model answers written for this video.",
+    "Warship tonnages on 1 January 2026: Flottes de combat; Euronaval, Defense Shipbuilding 2026. US Navy personnel and budget: Council on Foreign Relations. Essay and DBQ model answers written for this video.",
     "Music: original. Voice: synthetic.",
 ]

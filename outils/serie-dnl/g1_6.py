@@ -29,7 +29,7 @@ PRONONCIATION = {"Réunion": "Ray-oo-nyon", "Guadeloupe": "Gwad-loop", "Mayotte"
                  "Le Havre": "Le Ahvr", "Marseille": "Mar-say", "Marseille-Fos": "Mar-say Foss", "Fos": "Foss",
                  "Scandola": "Scan-do-la", "Corse-du-Sud": "Corss du Sood", "Suffren": "Soo-fren", "Saadé": "Sa-day",
                  "CMA CGM": "C M A, C G M", "EXTRAPLAC": "Extra-plack", "Mozambique": "Mo-zam-beek", "Aden": "Ay-den",
-                 "Atalanta": "Ata-lanta", "Busan": "Boo-san", "Ningbo": "Ning-bo", "Qingdao": "Ching-dow",
+                 "Atalanta": "Ata-lanta", "TotalEnergies": "Total Energies", "Busan": "Boo-san", "Ningbo": "Ning-bo", "Qingdao": "Ching-dow",
                  "EEZ": "E E Z", "EEZs": "E E Zs"}
 
 CARTE_MONDE = "Map: France, a great maritime power · Natural Earth data"
@@ -136,7 +136,7 @@ SCENES = [
 
     # ================================================================ V.1, idée 2 : la marine
     dict(id="marine", chap="V.1 · A first-rank navy", fond="guerre", humeur="tension",
-         retenir="A navy of the first rank: a nuclear-powered aircraft carrier (only the USA also has one), 4 SSBNs for nuclear deterrence, 5 attack submarines, the Suffren. 6th navy by tonnage (319,195 t). Example: the Charles de Gaulle in Libya, 2011.",
+         retenir="A navy of the first rank: a nuclear-powered aircraft carrier (only the USA also has one), 4 SSBNs for nuclear deterrence, 5 attack submarines, the Suffren. 2nd navy in Europe, behind the Royal Navy (259,801 t of warships, 1 January 2026). Example: the Charles de Gaulle in Libya, 2011.",
          beats=[
         "{nav}Idea two. France has a navy of the first rank. {nav.1}It is the only power, with the United States, "
         "to have a nuclear-powered aircraft carrier. {nav.2}It has four ballistic missile submarines, which carry nuclear deterrence. "
@@ -144,8 +144,8 @@ SCENES = [
         "{nav.3}And it has five attack submarines. The nuclear attack submarine Suffren is the first of a new generation.",
         "{-nav}{vocab}Two words for your essays. {vocab.1}An SSBN is a ballistic missile submarine: it carries nuclear deterrence. "
         "{vocab.2}And nuclear deterrence means preventing an attack by the threat of nuclear retaliation.",
-        "{-vocab}{rang}By tonnage, the French navy is the sixth in the world: three hundred and nineteen thousand, one hundred and ninety-five tonnes. "
-        "You saw it in the last episode, behind the United States, Russia, China, Japan and the United Kingdom.",
+        "{-vocab}{rang}By tonnage, the French navy is the second in Europe, behind the Royal Navy: two hundred and fifty-nine thousand, eight hundred and one tonnes "
+        "of warships, on the first of January 2026. You saw it in the last episode.",
         "{-rang}{ph1}The example: the Charles de Gaulle, France's nuclear-powered aircraft carrier. "
         "{ph1.1}It was used in Libya in 2011: its aircraft struck land targets from the sea.",
         "{-ph1}{lien2}This shows that France belongs to {!the small club}the small club of navies able to project power far from home.",
@@ -161,7 +161,7 @@ SCENES = [
         "vocab": dict(type="liste", titre="Key words", cles=["SSBN", "deterrence"], items=[
             "SSBN: a ballistic missile submarine, which carries nuclear deterrence",
             "Nuclear deterrence: preventing attack by the threat of nuclear retaliation"], x=170, y=180, w=940),
-        "rang": dict(type="mot", t="6th navy in the world", g="by tonnage · 319,195 tonnes", y=250, taille=88),
+        "rang": dict(type="mot", t="2nd navy in Europe", g="behind the Royal Navy · 259,801 t of warships (1 January 2026)", y=250, taille=88),
         "ph1": dict(type="tableau", img="g1-e6-charles-de-gaulle", de=[1.05, .5, .5], a=[1.4, .55, .45],
                     legende="The aircraft carrier Charles de Gaulle, 2024 · photo Matgrt, CC BY 4.0 (Wikimedia Commons)"),
         "lien2": dict(type="note", terme="This shows that…", cles=["club", "far from home"],
@@ -174,13 +174,14 @@ SCENES = [
 
     # ================================================================ V.1, idée 3 : CMA CGM et le pavillon
     dict(id="cmacgm", chap="V.1 · CMA CGM and the flag", fond="aube", humeur="lumiere",
-         retenir="CMA CGM, 3rd container shipping company in the world, headquarters in Marseille: French by its headquarters more than by its ships. Example: the CMA CGM Notre Dame, built in China; many ships sail under other flags.",
+         retenir="CMA CGM, 3rd container shipping company in the world, headquarters in Marseille: French by its headquarters more than by its ships. Example: its ships are built in Asia and most sail under foreign flags; the CMA CGM Notre Dame and its nine sister ships, under the French flag, are the exception.",
          beats=[
-        "{cma}Idea three. France has a shipping company of world rank: CMA CGM. {cma.1}Jacques Saadé created it in 1978. "
-        "Today it is the third container shipping company in the world, and its headquarters is in Marseille.",
+        "{cma}Idea three. France has a shipping company of world rank: CMA CGM. {cma.1}Jacques Saadé founded the CMA in 1978; "
+        "it became CMA CGM in 1996, by merging with the CGM, then grew by buying other companies. Today it is the third container shipping company in the world, and its headquarters is in Marseille.",
         "{-cma}{ph2}Here is the example. In Marseille, the CMA CGM tower dominates the port.",
-        "{-ph2}{pav}But look at the ships. The CMA CGM Notre Dame, one of the biggest container ships in the world, was built in China. "
-        "{pav.1}And many of the company's ships sail under other flags. A {!flag}flag is the nationality under which a ship is registered.",
+        "{-ph2}{pav}But look at the ships. They are built in Asia. "
+        "{pav.1}And most of them sail under foreign flags. A {!flag}flag is the nationality under which a ship is registered. "
+        "The exception: the CMA CGM Notre Dame, built in China, and its nine sister ships sail under the French flag.",
         "{-pav}{fr}So what is French about CMA CGM? {fr.g}Its headquarters and its decision centres, much more than "
         "{fr.d}the flag of its ships, its crews or its capital. Globalisation blurs the nationality of shipping.",
         "{-fr}{lien3}This shows that a shipping company's nationality now lies in {!its headquarters}its headquarters, rather than in its ships.",
@@ -189,12 +190,12 @@ SCENES = [
     ], vis={
         "cma": dict(type="def", cles=["third", "Marseille"], terme="Idea 3 · the merchant navy",
                     t="CMA CGM: the third container shipping company in the world, with its headquarters in Marseille.",
-                    etape="Created by Jacques Saadé in 1978", x=170, y=200, w=940),
+                    etape="Jacques Saadé founds the CMA in 1978 · CMA CGM since 1996", x=170, y=200, w=940),
         "ph2": dict(type="tableau", img="g1-e6-cmacgm", de=[1.0, .5, .5], a=[1.3, .5, .4],
                     legende="Marseille: the CMA CGM tower above the port · photo Jeanne Menjoulet, CC BY 2.0 (Wikimedia Commons)"),
-        "pav": dict(type="def", cles=["China", "flags"], terme="Example · the ships of CMA CGM",
-                    t="The CMA CGM Notre Dame was built in China; many ships sail under other flags.",
-                    etape="Flag: the nationality under which a ship is registered", x=170, y=200, w=940),
+        "pav": dict(type="def", cles=["Asia", "flags"], terme="Example · the ships of CMA CGM",
+                    t="Its ships are built in Asia; most sail under foreign flags.",
+                    etape="Flag: the nationality under which a ship is registered · the exception: the CMA CGM Notre Dame, French flag", x=170, y=200, w=940),
         "fr": dict(type="cols", g="French by…", gq="its headquarters and decision centres, in Marseille",
                    d="Not so much by…", dq="the flag of its ships, its crews, its capital", vs="≠"),
         "lien3": dict(type="note", terme="This shows that…", cles=["headquarters"],
@@ -204,9 +205,9 @@ SCENES = [
 
     # ================================================================ V.1, idée 4 : les chantiers
     dict(id="chantiers", chap="V.1 · Shipyards", fond="aube", humeur="calme",
-         retenir="French shipbuilding has declined to the benefit of Asian shipyards (South Korea, then China), but survives in niches of excellence. Example: Saint-Nazaire, Chantiers de l'Atlantique, more than 3,000 employees, the biggest cruise ships in the world.",
+         retenir="French shipbuilding has declined to the benefit of Asian shipyards (Japan, then South Korea, then China), but survives in niches of excellence. Example: Saint-Nazaire, Chantiers de l'Atlantique, more than 3,000 employees, the biggest cruise ships in the world.",
          beats=[
-        "Idea four. {chx}{chx.1}French shipbuilding has declined, to the benefit of Asian shipyards: first South Korea, then China. "
+        "Idea four. {chx}{chx.1}French shipbuilding has declined, to the benefit of Asian shipyards: first Japan, then South Korea, then China. "
         "{chx.2}But it survives in niches of excellence: very large cruise ships, and military vessels.",
         "{-chx}{ph3}The example: Saint-Nazaire. Here are the Chantiers de l'Atlantique, "
         "one of the world's largest shipyards. {ph3.1}More than three thousand employees build the biggest cruise ships in the world. "
@@ -217,7 +218,7 @@ SCENES = [
         "{-also4}",
     ], vis={
         "chx": dict(type="liste", titre="Idea 4 · French shipbuilding", cles=["declined", "niches"], items=[
-            "Declined, to the benefit of Asian shipyards: South Korea, then China",
+            "Declined, to the benefit of Asian shipyards: Japan, then South Korea, then China",
             "Survives in niches of excellence: very large cruise ships, military vessels"], x=170, y=180, w=940),
         "ph3": dict(type="tableau", img="g1-e6-saint-nazaire", de=[1.0, .5, .5], a=[1.35, .58, .55],
                     legende="Saint-Nazaire: the Chantiers de l'Atlantique, aerial view · photo Jibi44, CC BY-SA 4.0 (Wikimedia Commons)"),
@@ -277,8 +278,9 @@ SCENES = [
         "{ge.11}Then shipbuilding and naval activities, forty-two thousand. {ge.12}Recreational boating, about forty thousand. "
         "{ge.13}Commercial ports, thirty-nine thousand. {ge.14}Defence and state action at sea, thirty thousand. "
         "{ge.15}Oil, twenty-nine thousand. {ge.16}Maritime transport, twenty-two thousand.",
-        "And the activities of the future? {ge.17}Marine renewable energies: only eight hundred. {ge.18}Marine minerals: seven hundred. "
-        "They still weigh very little.",
+        "And the activities of the future? {ge.17}Marine renewable energies: only eight hundred, in 2017. "
+        "By 2024, there were about eight thousand two hundred and fifty full-time jobs, mostly in offshore wind. "
+        "{ge.18}Marine minerals: seven hundred. Still small, next to three hundred thousand.",
         "{-ge}{imp}The example. France is the third European country for fishing. The French eat thirty-four kilos of seafood "
         "per person per year. But seafood imports reach six billion euros, {imp.d}against one point six billion of exports.",
         "{-imp}{lien7}This shows that the sea feeds the French economy, {!but France depends on others}but that France depends on other countries for its seafood.",
@@ -299,17 +301,17 @@ SCENES = [
 
     # ================================================================ V.2, idée 1 : la deuxième ZEE
     dict(id="zee", chap="V.2 · The second EEZ", fond="nuit", humeur="lumiere",
-         retenir="An EEZ of about 10.7 million km², the second in the world: 62% in the Pacific, 40% for French Polynesia alone. EXTRAPLAC: extending the continental shelf beyond 200 nautical miles. Also: the Channel and the Mediterranean, on the first shipping route in the world.",
+         retenir="An EEZ of about 10.7 million km², the second in the world: 62% in the Pacific, about 45% for French Polynesia alone. EXTRAPLAC: extending the continental shelf beyond 200 nautical miles (rights over the seabed, not the fish). Also: the Channel and the Mediterranean, on the first shipping route in the world.",
          beats=[
         "Part two: the geostrategic stakes. {zz}Idea one. Thanks to its overseas territories, France has an EEZ of about ten point seven million "
         "square kilometres, {zz.1}the second in the world. That is how it can claim to be {!the second maritime power}\"the second maritime power in the world\".",
         "{-zz}{pac}Where is it? {pac.1}Sixty-two per cent of the French EEZ lies in the Pacific. "
-        "{pac.2}And French Polynesia alone accounts for forty per cent.",
+        "{pac.2}And French Polynesia alone accounts for about forty-five per cent.",
         "{-pac}{m6}The example: French Polynesia, in the South Pacific. Look at all these circles: around each island, two hundred nautical miles of EEZ. "
         "{m6.1}And the red arrows? They are the extension claims of the {!EXTRAPLAC}EXTRAPLAC programme.",
         "{-m6}{xp}EXTRAPLAC asks for the extension of the continental shelf, beyond two hundred nautical miles. "
-        "{xp.1}It is a territorial stake: the question is the appropriation of the resources of the sea. "
-        "Fishing, and potential seabed minerals and energy.",
+        "{xp.1}It is a territorial stake: rights over the seabed and its subsoil, their minerals and hydrocarbons. "
+        "Not over the water, or the fish above: they remain the high seas. Fishing depends on the EEZ.",
         "{-xp}{lien8}This shows that the distant overseas territories make France {!the second EEZ in the world}the second EEZ in the world.",
         ("P", 0.5),
         "{-lien8}{m7}Also, closer to home: the Channel and the Mediterranean. Here, the French EEZ includes the first shipping route in the world, "
@@ -320,14 +322,14 @@ SCENES = [
                    t="Thanks to its overseas territories, France has an EEZ of about 10.7 million km²…",
                    etape="… the second in the world: “the second maritime power in the world”", x=170, y=200, w=940),
         "pac": dict(type="liste", titre="Where is the French EEZ?", cles=["Pacific", "Polynesia"], items=[
-            "62% of it lies in the Pacific", "French Polynesia alone: 40%"], x=330, y=170, w=620),
+            "62% of it lies in the Pacific", "French Polynesia alone: about 45%"], x=330, y=170, w=620),
         "m6": dict(type="tableau", img="g1-carte-monde-en", de=[2.2, .14, .45], a=[2.8, .12, .5], legende=CARTE_MONDE),
-        "xp": dict(type="def", cles=["continental shelf", "resources"], terme="Key word · EXTRAPLAC",
+        "xp": dict(type="def", cles=["continental shelf", "seabed"], terme="Key word · EXTRAPLAC",
                    t="The French programme to extend the continental shelf beyond 200 nautical miles.",
-                   etape="A territorial stake: appropriating fish, and potential seabed minerals and energy", x=170, y=200, w=940),
+                   etape="Rights over the seabed and subsoil (minerals, hydrocarbons), not over the water or its fish", x=170, y=200, w=940),
         "lien8": dict(type="note", terme="This shows that…", cles=["distant", "second"],
                       t="The distant overseas territories make France the second EEZ in the world.",
-                      etape="French Polynesia: 40% of the French EEZ", x=170, y=200, w=940),
+                      etape="French Polynesia: about 45% of the French EEZ", x=170, y=200, w=940),
         "m7": dict(type="tableau", img="g1-carte-monde-en", de=[2.0, .48, .2], a=[2.6, .48, .17], legende=CARTE_MONDE),
     }),
 
@@ -378,12 +380,12 @@ SCENES = [
 
     # ================================================================ V.2, idées 3 et 4 : l'énergie et les ports
     dict(id="energie", chap="V.2 · Energy and ports", fond="aube", humeur="mystere",
-         retenir="No significant offshore fossil-fuel reserves: the stake is to secure supplies by sea (Mozambique Channel: Total, first gas operator in Africa; the Scattered Islands' EEZ promising for gas) and to develop marine renewable energies. Ports modernised by the State and local authorities: Fos 4XL.",
+         retenir="No significant offshore fossil-fuel reserves: the stake is to secure supplies by sea (Mozambique Channel: TotalEnergies, first gas operator in Africa; the Scattered Islands' EEZ promising for gas) and to develop marine renewable energies (offshore wind already produces). Ports modernised by the State and local authorities: Fos 4XL.",
          beats=[
         "{en}Idea three: energy. {en.1}France has no significant offshore fossil-fuel reserves. "
-        "{en.2}So the real stake is to secure its energy supplies by sea. {en.3}And marine renewable energies? A potential to develop. "
-        "Remember: only eight hundred direct jobs.",
-        "{-en}{m9}The example: the Mozambique Channel. Off Mozambique, the French company Total, "
+        "{en.2}So the real stake is to secure its energy supplies by sea. {en.3}And marine renewable energies? Offshore wind already produces electricity; "
+        "tides, waves and the heat of the sea are still a potential. Remember: about eight thousand jobs in 2024, still a small sector.",
+        "{-en}{m9}The example: the Mozambique Channel. Off Mozambique, the French company TotalEnergies, "
         "the first gas operator in Africa, is developing huge gas reserves. {m9.1}And close by, the Scattered Islands: "
         "their French EEZ is promising for gas.",
         "{-m9}{lien10}This shows that France's energy stake at sea is {!to secure its supplies}to secure its supplies.",
@@ -399,11 +401,11 @@ SCENES = [
     ], vis={
         "en": dict(type="liste", titre="Idea 3 · the energy stake", cles=["no", "secure", "renewable"], items=[
             "No significant offshore fossil-fuel reserves", "The real stake: securing energy supplies by sea",
-            "Marine renewable energies: a potential to develop"], x=150, y=150, w=980),
+            "Marine renewables: offshore wind already produces; tides, waves, ocean heat still a potential"], x=150, y=150, w=980),
         "m9": dict(type="tableau", img="g1-carte-monde-en", de=[2.3, .57, .45], a=[2.9, .57, .5], legende=CARTE_MONDE),
         "lien10": dict(type="note", terme="This shows that…", cles=["secure"],
                        t="France's energy stake at sea is to secure its supplies.",
-                       etape="Mozambique Channel: Total, first gas operator in Africa · the Scattered Islands' EEZ", x=170, y=200, w=940),
+                       etape="Mozambique Channel: TotalEnergies, first gas operator in Africa · the Scattered Islands' EEZ", x=170, y=200, w=940),
         "mod": dict(type="liste", titre="Idea 4 · modernising the ports", cles=["competitive", "cruise", "military"], items=[
             "Projects financed by the State and local authorities: stay competitive in globalisation",
             "Diversify activities: cruise tourism", "Maintain naval military-industrial complexes"], x=150, y=150, w=980),
@@ -416,9 +418,9 @@ SCENES = [
 
     # ================================================================ V.3, idées 1 et 2 : protéger la mer
     dict(id="proteger", chap="V.3 · Protecting the sea", fond="aube", humeur="calme",
-         retenir="About 4,000 km of coastline and an EEZ of nearly 11 million km²: a special responsibility (Scandola reserve, Corsica). Marine protected areas: 0.3% of French waters in 2006 → 23.5% in July 2019, 546 MPAs, 97% of the maritime space overseas (Natural Park of the Coral Sea, 2014).",
+         retenir="More than 5,000 km of coastline in mainland France and an EEZ of nearly 11 million km²: a special responsibility (Scandola reserve, Corsica). Marine protected areas: 0.3% of French waters in 2006 → 23.5% in July 2019, 546 MPAs, 97% of the maritime space overseas (Natural Park of the Coral Sea, 2014).",
          beats=[
-        "Part three: managing the sea. {resp}Idea one. With about four thousand kilometres of coastline, and an EEZ of nearly eleven million square kilometres, "
+        "Part three: managing the sea. {resp}Idea one. With more than five thousand kilometres of coastline in mainland France, and an EEZ of nearly eleven million square kilometres, "
         "France has a special responsibility for protecting the sea. {resp.1}Protected areas preserve fragile coasts and seabeds.",
         "{-resp}{con}A sign of it: in July 2018, MPs voted to write the preservation of the seas and oceans into Article thirty-four of the Constitution. "
         "{con.1}But careful: the constitutional reform that carried this amendment was never completed.",
@@ -438,8 +440,8 @@ SCENES = [
         ("P", 0.5),
         "{-lien13}",
     ], vis={
-        "resp": dict(type="def", cles=["4,000", "11 million", "responsibility"], terme="Idea 1 · a special responsibility",
-                     t="About 4,000 km of coastline, an EEZ of nearly 11 million km²: France must protect the sea.",
+        "resp": dict(type="def", cles=["5,000", "11 million", "responsibility"], terme="Idea 1 · a special responsibility",
+                     t="More than 5,000 km of coastline in mainland France, an EEZ of nearly 11 million km²: France must protect the sea.",
                      etape="Protected areas preserve fragile coasts and seabeds", x=170, y=200, w=940),
         "con": dict(type="note", terme="July 2018 · Article 34 of the Constitution", cles=["never completed"],
                     t="MPs voted to write the preservation of the seas and oceans into the Constitution…",
@@ -589,12 +591,12 @@ QUIZ = [
     dict(q="Why is CMA CGM “French”?",
          r=["Because of its headquarters and decision centres, in Marseille", "Because all its ships sail under the French flag",
             "Because all its ships are built in Saint-Nazaire", "Because its capital is entirely French"], ok=0, voir="fr",
-         ex="Its ships are built in China and many sail under other flags: globalisation blurs the nationality of shipping."),
+         ex="Its ships are built in Asia and most sail under foreign flags (the CMA CGM Notre Dame and its sister ships, French-flagged, are the exception): globalisation blurs the nationality of shipping."),
     dict(q="What is the size and world rank of the French EEZ?",
          r=["About 10.7 million km², the second in the world", "About 3 million km², the tenth in the world",
             "About 10.7 million km², the first in the world", "About 4,000 km², the second in the world"], ok=0, voir="zz",
          ex="Thanks to its overseas territories; 62% of it lies in the Pacific."),
-    dict(q="Which territory alone gives France 40% of its EEZ?",
+    dict(q="Which territory alone gives France about 45% of its EEZ?",
          r=["French Polynesia", "New Caledonia", "Réunion", "French Guiana"], ok=0, voir="m6",
          ex="The distant overseas territories make France the second EEZ in the world."),
     dict(q="Which port is the home port of the Charles de Gaulle and the most active French arsenal?",
@@ -611,6 +613,6 @@ QUIZ = [
 CREDITS = [
     "Maps: “France, a great maritime power”, “Ports, naval bases and shipyards of mainland France” and “Maritime areas in globalisation”, drawn from Natural Earth data (public domain); French EEZ shown as approximate 200-nautical-mile circles.",
     "Photos (Wikimedia Commons): the aircraft carrier Charles de Gaulle, Matgrt, CC BY 4.0 · the CMA CGM tower in Marseille, Jeanne Menjoulet, CC BY 2.0 · the Chantiers de l'Atlantique, Saint-Nazaire, Jibi44, CC BY-SA 4.0 · the military port of Toulon, Jesfr, CC BY-SA 3.0 · the Scandola nature reserve, Jean-Pol Grandmont, CC BY 3.0.",
-    "Maritime jobs: Mer et Marine (2017) and gouvernement.fr (2018). Marine protected areas: French Ministry for the Ecological Transition (July 2019). Navy tonnage: Council on Foreign Relations. Essay model paragraph written for this video.",
+    "Maritime jobs: Mer et Marine (2017) and gouvernement.fr (2018). Marine protected areas: French Ministry for the Ecological Transition (July 2019). Navy tonnage: Flottes de combat; Euronaval, Defense Shipbuilding 2026 (1 January 2026). Essay model paragraph written for this video.",
     "Music: original. Voice: synthetic.",
 ]

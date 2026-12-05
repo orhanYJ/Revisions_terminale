@@ -88,7 +88,7 @@ SCENES = [
         "inaugurated in November 2024 in the presence of Xi Jinping. This shows that China designs new routes to secure its supplies.",
         "{-cz}{res}The sea is also a reservoir. {res.1}About thirty per cent of the world's oil and gas comes from offshore fields, "
         "in ever deeper and riskier waters, as Deepwater Horizon showed in 2010. "
-        "{res.2}Fish: in 2022, China harvested eighty-eight point six million tonnes, seventy-five point four of them from aquaculture. "
+        "{res.2}Fish: in 2022, China harvested eighty-eight point six million tonnes of fish, seafood and seaweed, seventy-five point four of them from aquaculture. "
         "{res.3}And the Internet itself lies on the seabed, in submarine cables.",
         ("P", 1.0),
     ], vis={
@@ -102,7 +102,7 @@ SCENES = [
             "Chancay, Peru: 60% COSCO, November 2024 · China designs its routes"], x=130, y=140, w=1020),
         "res": dict(type="liste", titre="A reservoir and a network", items=[
             "≈ 30% of world oil and gas offshore · Deepwater Horizon (2010)",
-            "Fish: China, 88.6 Mt in 2022, 75.4 Mt from aquaculture",
+            "Fish, seafood and seaweed: China, 88.6 Mt in 2022, 75.4 Mt from aquaculture",
             "Submarine cables carry the global Internet"], x=130, y=130, w=1020),
     }),
 
@@ -110,10 +110,10 @@ SCENES = [
     dict(id="p2", chap="II. Geostrategic importance of maritime areas", fond="nuit", humeur="tension",
          retenir="EEZ: 200 nautical miles, UNCLOS, Montego Bay, 1982 · Jersey, May 2021 · Ever Given, 23 March 2021, six days · Suez ≈ 12% of world trade · Malacca 23.7, Hormuz 20.9 million barrels a day (2023) · Houthis, late 2023 · piracy peak, 668 in 2011 · 30% of the ocean protected by 2030 · BBNJ, 2023.",
          beats=[
-        "{eez}Part two: why the seas have become strategic. First, the {!EEZ}. A band of two hundred nautical miles, where the coastal state controls the resources. "
+        "{eez}Part two: why the seas have become strategic. First, the {!EEZ}. A band of two hundred nautical miles from the coast, where the coastal state controls the resources. "
         "It comes from the UN Convention on the Law of the Sea, signed at Montego Bay, in 1982.",
-        "{-eez}{zz}Beyond it, the high seas, which belong to no state. And where two EEZs meet, the line is drawn halfway… and delimiting it can cause disputes. "
-        "Jersey, May 2021: in the post-Brexit fishing row, France threatened to cut off the island's electricity. This shows that sea limits can divide even allies.",
+        "{-eez}{zz}Beyond it, the high seas, which belong to no state. Where two EEZs overlap, the states must agree on a boundary, often starting from a line halfway between the coasts. "
+        "And sharing the sea can cause rows. Jersey, May 2021: in the post-Brexit row over fishing licences, France threatened to cut off the island's electricity. This shows that sharing the sea can divide even allies.",
         "{-zz}{cm}Second, the choke points. Narrow, crowded passages on the great shipping routes, natural straits or man-made canals. Close one, and world trade suffers.",
         "{-cm}{f2}The figures. {f2.1}The Suez Canal carries about twelve per cent of world trade. "
         "{f2.2}On the twenty-third of March 2021, the Ever Given blocked it for six days. "
@@ -121,17 +121,17 @@ SCENES = [
         "{f2.4}Oil in 2023: twenty-three point seven million barrels a day through Malacca, twenty point nine through Hormuz. "
         "{f2.5}From late 2023, the Houthi attacks near Bab el-Mandeb sent ships round the Cape of Good Hope. "
         "{f2.6}And piracy peaked at six hundred and sixty-eight incidents in 2011, then fell, without disappearing.",
-        "{-f2}{dur}Third, sustainability. {dur.1}Shipping makes up three per cent of greenhouse-gas emissions… but it emits far less CO2 per kilo carried than any other transport. "
+        "{-f2}{dur}Third, sustainability. {dur.1}Shipping makes up three per cent of greenhouse-gas emissions… but it emits far less CO2 per tonne-kilometre than any other transport. "
         "{dur.2}The target: protect thirty per cent of the ocean by 2030, set at COP15, in 2022. "
         "{dur.3}And the high seas treaty, the BBNJ agreement, adopted in 2023, in force since January 2026.",
         ("P", 1.0),
     ], vis={
         "eez": dict(type="def", terme="Exclusive Economic Zone (EEZ)", cles=["200", "resources"],
-                    t="A band of 200 nautical miles from the shore, in which the coastal state controls the resources.",
+                    t="A band of 200 nautical miles from the coast, in which the coastal state controls the resources.",
                     etape="UNCLOS · Montego Bay · 1982", x=170, y=170, w=940),
-        "zz": dict(type="note", terme="Halfway… and a row", cles=["halfway", "allies"],
-                   t="Where two EEZs meet, the line is drawn halfway. Jersey, May 2021: France threatened to cut off the island's electricity.",
-                   etape="This shows that sea limits can divide even allies", x=170, y=170, w=940),
+        "zz": dict(type="note", terme="A boundary to negotiate… and a row", cles=["halfway", "allies"],
+                   t="Overlapping EEZs: a boundary to negotiate, often near the halfway line. Jersey, May 2021: a row over fishing licences; France threatened to cut off the island's electricity.",
+                   etape="This shows that sharing the sea can divide even allies", x=170, y=170, w=940),
         "cm": dict(type="tableau", img="g1-carte-choke-en", de=[1.3, .5, .43], a=[1.5, .6, .43], legende=CARTE_CHOKE),
         "f2": dict(type="liste", titre="Part II · the choke points", items=[
             "Suez: ≈ 12% of world trade", "Ever Given, 23 March 2021: six days blocked",
@@ -139,14 +139,14 @@ SCENES = [
             "Late 2023: Houthi attacks → the Cape of Good Hope", "Piracy: peak of 668 incidents in 2011"],
             x=130, y=80, w=1020),
         "dur": dict(type="liste", titre="Sustainability", items=[
-            "Shipping: 3% of emissions, but the least CO2 per kilo carried",
+            "Shipping: 3% of emissions, but the least CO2 per tonne-kilometre",
             "30% of the ocean protected by 2030 (COP15, 2022)",
             "High seas treaty (BBNJ): adopted 2023, in force January 2026"], x=130, y=130, w=1020),
     }),
 
     # ================================================================ partie III  (III.1.1 – III.2.2)
     dict(id="p3", chap="III. New shipping routes: the Arctic", fond="nuit", humeur="mystere",
-         retenir="Three Arctic routes: Northern Sea Route (Russia), Northwest Passage (Canada), Transpolar (future) · up to two weeks saved · open only in late summer · Russia: 50+ icebreakers, 7 nuclear · Denmark: none since 2010 · the claim is only partly valid today.",
+         retenir="Three Arctic routes: Northern Sea Route (Russia), Northwest Passage (Canada), Transpolar (future) · up to two weeks saved · open only in late summer · Russia: 50+ icebreakers, 8 nuclear in 2026 · Denmark: none in January 2025 · the claim is only partly valid today.",
          beats=[
         "{ar}Part three: the Arctic. {!The Arctic}, the polar region around the North Pole, whose snow and ice cover varies with the seasons. "
         "Global warming melts the ice and opens three routes. Along Russia, the Northern Sea Route. Through the Canadian islands, the Northwest Passage. "
@@ -155,7 +155,7 @@ SCENES = [
         "Plus ores and fuels. {ab.d}The constraints: ice, cold, high costs. The routes open only in late summer, behind expensive icebreakers, "
         "with no big markets and no ports of call.",
         "{-ab}{ri}And a rivalry. A region of cooperation becomes an area of competition between the USA, China and Russia. "
-        "{ri.1}Russia has at least fifty icebreakers, seven of them nuclear. {ri.2}Denmark, in charge of Greenland's defence, has had none since 2010. "
+        "{ri.1}Russia has at least fifty icebreakers, eight of them nuclear in 2026. {ri.2}Denmark, in charge of Greenland's defence, had none at all in January 2025. "
         "{ri.3}In January 2025, Donald Trump did not rule out force to get Greenland. "
         "{ri.4}And Canada says the Northwest Passage is Canadian water, while the United States sees an international strait.",
         "{-ri}{ju}The verdict: the benefits are real, but mostly future. The constraints are already here. So the claim that the benefits far outweigh the constraints is only partly valid today.",
@@ -164,7 +164,7 @@ SCENES = [
         "ab": dict(type="cols", g="Benefits", gq="a short cut · up to two weeks saved · ores and fuels",
                    d="Constraints", dq="ice and cold · late summer only · icebreakers · no ports of call", vs="vs"),
         "ri": dict(type="liste", titre="From cooperation to competition", items=[
-            "Russia: 50+ icebreakers, 7 nuclear", "Denmark: no icebreaker since 2010",
+            "Russia: 50+ icebreakers, 8 nuclear (2026)", "Denmark: no icebreaker (January 2025)",
             "January 2025: Trump does not rule out force for Greenland",
             "Northwest Passage: Canadian waters, or an international strait?"], x=130, y=120, w=1020),
         "ju": dict(type="note", terme="The verdict", cles=["future", "already", "partly"],
@@ -174,21 +174,21 @@ SCENES = [
 
     # ================================================================ partie IV  (IV.1.1 – IV.2.3)
     dict(id="p4", chap="IV. Conflict at sea and sea power", fond="guerre", humeur="tension",
-         retenir="Nine-dash line · Fiery Cross Reef · ruling of 12 July 2016 ignored · 220 militia vessels, March 2021 · the Quad · Israel–Lebanon, 2022 · maritime power · US Navy: 11 carriers, 3.4 Mt, almost five times China.",
+         retenir="Nine-dash line · Fiery Cross Reef · ruling of 12 July 2016 ignored · 220 militia vessels, March 2021 · the Quad · Israel–Lebanon, 2022 · maritime power · US Navy: 11 carriers, ≈ 3.1 Mt of warships, more than twice China · China: 2nd by tonnage, 1st by number of ships.",
          beats=[
         "{sc}Part four: conflict at sea. The South China Sea. China claims almost all of it, inside its nine-dash line, "
-        "against Vietnam, the Philippines, Malaysia, Brunei and Taiwan.",
+        "against Vietnam, the Philippines, Malaysia and Brunei. And Taiwan has rival claims to the islands.",
         "{-sc}{f4}Four facts. {f4.1}On Fiery Cross Reef, in the Spratly Islands, China has built a militarised artificial island. "
         "{f4.2}On the twelfth of July 2016, an arbitral tribunal rejected the nine-dash line… and China ignored it. "
         "{f4.3}In March 2021, about two hundred and twenty Chinese militia vessels moored in the Philippines' EEZ. "
         "{f4.4}And the dispute has gone global: the Quad, Japan, the USA, Australia and India, puts forward a Free and Open Indo-Pacific. "
         "This shows that force, not law, often decides at sea.",
         "{-f4}{lib}But not always. In 2022, Israel and Lebanon, two countries technically at war, agreed on their maritime border: "
-        "Karish for Israel, Qana for Lebanon. This shows that delimiting the sea can let even enemies exploit its resources.",
+        "Karish for Israel, Qana for Lebanon, Israel being compensated for its share. This shows that delimiting the sea can let even enemies exploit its resources.",
         "{-lib}{mp}Behind it all, sea power. {!Maritime power}: a state able to control its coast and to exert influence on near and far countries.",
         "{-mp}{ba}Look at the map: American bases ring the world, from Bahrain to Guam. {ba.1}The US Navy has eleven aircraft carriers. "
-        "{ba.2}It weighs three point four million tonnes, almost five times China's navy, the third in the world. "
-        "{ba.3}But China's sea power is rising fast.",
+        "{ba.2}Its warships weigh about three point one million tonnes, more than twice China's navy. "
+        "{ba.3}But China's sea power is rising fast: its navy is now the second in the world by tonnage, and the first by number of ships.",
         ("P", 1.0),
     ], vis={
         "sc": dict(type="tableau", img="g1-carte-scs-en", de=[1.7, .5, .42], a=[2.2, .49, .45], legende=CARTE_SCS),
@@ -198,7 +198,7 @@ SCENES = [
             "March 2021: ≈ 220 militia vessels in the Philippines' EEZ",
             "The Quad: Japan, USA, Australia, India · a Free and Open Indo-Pacific"], x=130, y=110, w=1020, bande=True),
         "lib": dict(type="note", terme="But cooperation is possible", cles=["2022", "enemies"],
-                    t="Israel–Lebanon, 2022: two countries technically at war agree on their sea border. Karish for Israel, Qana for Lebanon.",
+                    t="Israel–Lebanon, 2022: two countries technically at war agree on their sea border. Karish for Israel; Lebanon keeps Qana, Israel being compensated for its share.",
                     etape="This shows that delimiting the sea can let even enemies exploit its resources", x=170, y=170, w=940),
         "mp": dict(type="def", terme="Maritime power", cles=["control", "influence"],
                    t="A state able to control its coast and to exert influence on both nearby and far countries.",
@@ -208,11 +208,11 @@ SCENES = [
 
     # ================================================================ partie V  (V.1.1 – V.3.4)
     dict(id="p5", chap="V. France: a great maritime power", fond="aube", humeur="lumiere",
-         retenir="Second EEZ in the world: 10.7 million km², 62% in the Pacific, 40% French Polynesia, 97% overseas · nuclear carrier, 4 + 5 submarines · CMA CGM, third in the world · Saint-Nazaire · 66 ports, Marseille 53rd · 2.5% of GDP · 23.5% of waters protected (2019) · between power and fear of decline.",
+         retenir="Second EEZ in the world: 10.7 million km², 62% in the Pacific, 45% French Polynesia, 97% overseas · nuclear carrier, 4 + 5 submarines · CMA CGM, third in the world · Saint-Nazaire · 66 ports, Marseille 53rd · 2.5% of GDP · 23.5% of waters protected (2019) · between power and fear of decline.",
          beats=[
         "{mo}Part five: France. Here is the map of its maritime power, in three verbs: control, secure, appropriate.",
         "{-mo}{f5}The strengths. {f5.1}The second EEZ in the world: ten point seven million square kilometres, sixty-two per cent of it in the Pacific, "
-        "forty per cent for French Polynesia alone. {f5.2}And ninety-seven per cent of the French maritime space lies overseas. "
+        "forty-five per cent for French Polynesia alone. {f5.2}And ninety-seven per cent of the French maritime space lies overseas. "
         "{f5.3}A navy of the first rank: a nuclear-powered aircraft carrier, the Charles de Gaulle, which only France and the United States have, "
         "four ballistic missile submarines and five attack submarines. "
         "{f5.4}CMA CGM, in Marseille, the third container shipping company in the world. "
@@ -225,7 +225,7 @@ SCENES = [
     ], vis={
         "mo": dict(type="tableau", img="g1-carte-monde-en", de=[1.5, .45, .36], a=[1.6, .5, .36], legende=CARTE_MONDE),
         "f5": dict(type="liste", titre="France · the strengths", items=[
-            "2nd EEZ: 10.7 million km² · 62% Pacific · 40% French Polynesia", "97% of the maritime space overseas",
+            "2nd EEZ: 10.7 million km² · 62% Pacific · 45% French Polynesia", "97% of the maritime space overseas",
             "Nuclear carrier Charles de Gaulle · 4 SSBNs + 5 attack submarines",
             "CMA CGM, Marseille: 3rd in the world", "Saint-Nazaire: the biggest cruise ships"], x=130, y=90, w=1020),
         "me": dict(type="tableau", img="g1-carte-metro-en", de=[1.6, .48, .26], a=[1.6, .55, .52], legende=CARTE_METRO),
@@ -236,7 +236,7 @@ SCENES = [
 
     # ================================================================ synthèse  (V.3.3)
     dict(id="synth", chap="The theme on one map", fond="nuit", humeur="calme",
-         retenir="Maritime areas are at once a space of circulation, an economic stake and a strategic stake — a ready-made plan.",
+         retenir="Maritime areas are at once a space of circulation, an economic stake and a strategic stake: a ready-made plan.",
          beats=[
         "{sy}The whole theme fits on one map, in three layers. {sy.1}A space of circulation: maritime highways between the three centres, "
         "and the Arctic routes as the ice melts. {sy.2}Economic stakes: fishing grounds, offshore oil and gas, and the great ports, mostly Chinese. "
@@ -329,7 +329,7 @@ SCENES = [
         "{qz.6}And how big is the French EEZ?",
         ("P", 4.0),
         "{-qz}{rp}Time's up. The answers. {rp.1}Eighty per cent. {rp.2}Two hundred nautical miles, created by UNCLOS, signed at Montego Bay in 1982. "
-        "{rp.3}Malacca: twenty-three point seven million barrels a day. {rp.4}Russia: at least fifty icebreakers, seven of them nuclear. "
+        "{rp.3}Malacca: twenty-three point seven million barrels a day. {rp.4}Russia: at least fifty icebreakers, eight of them nuclear. "
         "{rp.5}It rejected China's nine-dash line, and China ignored it. "
         "{rp.6}Ten point seven million square kilometres: the second in the world.",
     ], vis={
@@ -338,7 +338,7 @@ SCENES = [
             "The most icebreakers?", "The ruling of 12 July 2016?", "The French EEZ?"], x=170, y=80, w=940),
         "rp": dict(type="liste", titre="The answers", items=[
             "80%", "200 nautical miles · UNCLOS, Montego Bay, 1982", "Malacca: 23.7 million barrels a day",
-            "Russia: 50+, seven of them nuclear", "It rejected the nine-dash line; China ignored it",
+            "Russia: 50+, eight of them nuclear", "It rejected the nine-dash line; China ignored it",
             "10.7 million km², the 2nd in the world"], x=170, y=80, w=940),
     }),
 
@@ -371,7 +371,7 @@ QUIZ = [
     dict(q="Which choke point carried the most oil in 2023?", r=["The Suez Canal", "The Strait of Hormuz", "The Panama Canal",
          "The Strait of Malacca"], ok=3, voir="f2", ex="Malacca 23.7 million barrels a day, ahead of Hormuz, 20.9."),
     dict(q="Which country dominates the Arctic with its icebreakers?", r=["Russia", "Denmark", "China", "Canada"], ok=0, voir="ri",
-         ex="Russia has at least 50 icebreakers, seven of them nuclear; Denmark has had none since 2010."),
+         ex="Russia has at least 50 icebreakers, eight of them nuclear in 2026; Denmark had none in January 2025."),
     dict(q="What happened on 12 July 2016?", r=["China built Fiery Cross Reef", "An arbitral ruling rejected the nine-dash line",
          "Israel and Lebanon signed a border agreement", "The Ever Given blocked Suez"], ok=1, voir="f4",
          ex="The tribunal, in the case brought by the Philippines, rejected the line; China ignored the ruling."),
@@ -390,6 +390,6 @@ QUIZ = [
 CREDITS = [
     "Content: DNL Geography, Theme 1 · Maritime Areas and Geopolitics at the Heart of a Globalised World.",
     "Quiz questions written for this video.",
-    "Maps: drawn for this series from Natural Earth data (public domain); oil data: U.S. Energy Information Administration (2023).",
+    "Maps: drawn for this series from Natural Earth data (public domain); oil data: U.S. Energy Information Administration (2023); piracy: French Ministry of the Armed Forces.",
     "Music: original. Voice: synthetic (generated locally with Qwen3-TTS).",
 ]
