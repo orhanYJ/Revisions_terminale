@@ -2,5 +2,4 @@
 # Notes de travail et outils de fabrication : rien de tout cela n'est utile aux pages.
 exclude:
   - CLAUDE.md
-  - README.md
   - outils/
