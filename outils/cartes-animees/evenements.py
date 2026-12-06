@@ -1,5 +1,5 @@
 """Ce que dit la voix des cartes animées : la date, le titre, puis une phrase courte sur l'événement (sans les
-explications, demande de Cengiz du 26/10/2026). Clé : début du titre français de la scène ; valeur : (fr, en)."""
+explications, demande du père du 26/10/2026). Clé : début du titre français de la scène ; valeur : (fr, en)."""
 
 EVT = {
     "H3": {

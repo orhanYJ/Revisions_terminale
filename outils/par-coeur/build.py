@@ -65,7 +65,7 @@ def verifier(site, donnees):
                     assert ch in CHAMPS, "%s : champ inconnu « %s » (%r)" % (site, ch, k["k"])
 
 
-CHAMPS = {"k", "t", "q", "qq", "r", "x", "g", "fr", "inv", "qqi", "date", "dl", "ev", "cit", "pts", "qc", "rc"}
+CHAMPS = {"k", "t", "q", "qq", "r", "x", "g", "fr", "inv", "qqi", "date", "dl", "ev", "cit", "pts", "qc", "rc", "rs", "xrs"}
 
 
 def skin(nom):

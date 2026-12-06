@@ -21,8 +21,20 @@
   function entree(id) { for (var i = 0; i < D.ENTREES.length; i++) if (D.ENTREES[i].id === id) return D.ENTREES[i]; return null; }
   /* Semestre d'une entrée : champ sem (1 par défaut, 2 pour « L'Humanité en question »). */
   function sem(e) { return e.sem === 2 ? 2 : 1; }
-  function ecrite2(num) { for (var i = 0; i < D.ENTREES.length; i++) if (sem(D.ENTREES[i]) === 2 && D.ENTREES[i].num === num) return D.ENTREES[i]; return null; }
-  function ordre() { return D.ENTREES.slice().sort(function (a, b) { return sem(a) - sem(b) || ["I", "II", "III"].indexOf(a.num) - ["I", "II", "III"].indexOf(b.num); }); }
+  function rang(a, b) { return sem(a) - sem(b) || ["I", "II", "III"].indexOf(a.num) - ["I", "II", "III"].indexOf(b.num); }
+  function ordre() { return D.ENTREES.slice().sort(rang); }
+  /* Sommaire : les entrées publiées et les entrées « en travaux » (HLP.TRAVAUX, posé par build.py : id, sem, num, titre),
+     chacune à sa place ; puis, au semestre 2, les entrées non rédigées décrites par HLP.S2 (« Bientôt »). */
+  function plan() { return D.ENTREES.concat(D.TRAVAUX || []).sort(rang); }
+  function prevu2(num) { return plan().some(function (e) { return sem(e) === 2 && e.num === num; }); }
+  function sommaire(s) {
+    var l = plan().filter(function (e) { return sem(e) === s; });
+    if (s === 2) D.S2.forEach(function (p) { if (!prevu2(p.num)) l.push({ bientot: true, sem: 2, num: p.num, titre: p.titre, accroche: p.accroche }); });
+    return l.sort(rang);
+  }
+  /* La page « Semestre 2 » n'existe que si elle montre quelque chose : une entrée publiée ou une entrée « Bientôt ». */
+  function pageS2() { return sommaire(2).some(function (e) { return !e.enTravaux; }); }
+  var TRAVAUX_L = '<span class="bientot">En travaux</span>';
   var COURT = { e1: "Éducation", e2: "Sensibilité", e3: "Moi", e4: "Création", e5: "Violence", e6: "Limites" };
   function court(id) { if (COURT[id]) return COURT[id]; var x = entree(id); return x ? (x.court || x.titre) : id; }
   function boutonsS2() {
@@ -37,13 +49,13 @@
   function construireMenu() {
     var h = '<div class="m-tete">' + D.LOGO + '<div><b>Ex libris</b><small>HLP · Terminale</small></div></div>';
     h += '<a href="#accueil" data-r="accueil">' + ico("lune") + "Accueil</a>";
-    h += "<h6>Semestre 1 · La recherche de soi</h6>";
-    ordre().forEach(function (e) { if (sem(e) === 1) h += '<a href="#' + e.id + '" data-r="' + e.id + '"><span class="num">' + e.num + "</span>" + e.titre + "</a>"; });
-    h += "<h6>Semestre 2 · L’Humanité en question</h6>";
-    D.S2.forEach(function (p) {
-      var e = ecrite2(p.num);
-      h += e ? '<a href="#' + e.id + '" data-r="' + e.id + '"><span class="num">' + e.num + "</span>" + e.titre + "</a>"
-        : '<a href="#s2" data-r="s2-' + p.num + '"><span class="num">' + p.num + "</span>" + p.titre + '<span class="bientot">Bientôt</span></a>';
+    [1, 2].forEach(function (s) {
+      h += "<h6>" + NOM_SEM[s] + "</h6>";
+      sommaire(s).forEach(function (e) {
+        h += e.enTravaux ? '<a class="travaux" aria-disabled="true"><span class="num">' + e.num + "</span>" + e.titre + TRAVAUX_L + "</a>"
+          : e.bientot ? '<a href="#s2" data-r="s2-' + e.num + '"><span class="num">' + e.num + "</span>" + e.titre + '<span class="bientot">Bientôt</span></a>'
+          : '<a href="#' + e.id + '" data-r="' + e.id + '"><span class="num">' + e.num + "</span>" + e.titre + "</a>";
+      });
     });
     h += "<h6>Méthode & outils</h6>";
     [["epreuve", "plume", "L’épreuve"], ["atelier", "loupe", "Atelier de lecture"], ["qui", "guillemets", "Qui a écrit ?"], ["frise", "sablier", "Frise des repères"],
@@ -58,7 +70,7 @@
   }
   $("#btn-menu").addEventListener("click", function () { ouvrirMenu(!menu.classList.contains("ouvert")); });
   voileM.addEventListener("click", function () { ouvrirMenu(false); });
-  menu.addEventListener("click", function (e) { if (e.target.closest("a")) ouvrirMenu(false); });
+  menu.addEventListener("click", function (e) { if (e.target.closest("a[href]")) ouvrirMenu(false); });
 
   /* ---------- thème (non mémorisé) ---------- */
   $("#btn-theme").addEventListener("click", function () {
@@ -74,27 +86,28 @@
     var h = '<section class="frontispice">' + coin("a") + coin("b") + coin("c") + coin("d") +
       '<p class="f-haut">Humanités · Littérature · Philosophie</p><h1>Ex libris</h1>' +
       D.EMBLEME +
-      '<div class="f-imp">Session MMXXVII</div><div class="rang"><a class="btn plein" href="#e1">Ouvrir le premier livre</a><a class="btn" href="#epreuve">L’épreuve</a></div></section>';
+      '<div class="f-imp">Session MMXXVII</div><div class="rang"><a class="btn plein" href="#' + ordre()[0].id + '">Ouvrir le premier livre</a><a class="btn" href="#epreuve">L’épreuve</a></div></section>';
     h += '<section class="semestre"><h2>Semestre 1 : La recherche de soi <small>du romantisme au XX<sup>e</sup> siècle</small></h2><div class="grille g3">';
-    ordre().forEach(function (e) {
-      if (sem(e) === 1) h += '<a class="entree-c" href="#' + e.id + '"><span class="chiffre">' + D.CHIFFRES[e.num] + '</span><h3>' + e.titre + "</h3><p>" + e.accroche + '</p><span class="etat tag ' + e.id + '">Rédigé</span></a>';
-    });
+    sommaire(1).forEach(function (e) { h += carteEntree(e); });
     h += '</div></section><section class="semestre"><h2>Semestre 2 : L’Humanité en question <small>période contemporaine (XX<sup>e</sup>-XXI<sup>e</sup> siècles)</small></h2><div class="grille g3">';
-    D.S2.forEach(function (p) {
-      var e = ecrite2(p.num);
-      h += e ? '<a class="entree-c" href="#' + e.id + '"><span class="chiffre">' + D.CHIFFRES[e.num] + '</span><h3>' + e.titre + "</h3><p>" + (e.accroche || p.accroche) + '</p><span class="etat tag ' + e.id + '">Rédigé</span></a>'
-        : '<a class="entree-c bientot" href="#s2"><span class="chiffre">' + D.CHIFFRES[p.num] + '</span><h3>' + p.titre + "</h3><p>" + p.accroche + '</p><span class="etat tag">Bientôt</span></a>';
-    });
+    sommaire(2).forEach(function (e) { h += carteEntree(e); });
     h += "</div></section>" + ORN + "<h2>Accès rapide</h2><div class='acces'>";
     [["epreuve", "plume", "L’épreuve", "Format 2027, méthode, copie commentée"], ["atelier", "loupe", "Atelier de lecture", "Surligne les procédés d’un texte"],
       ["qui", "guillemets", "Qui a écrit ?", "Une citation, quatre auteurs"], ["frise", "sablier", "La frise", "Des Lumières à nos jours"],
       ["notions", "constellation", "Les notions", "Définitions et distinctions"], ["entrainement", "cible", "Entraînement", "QCM mélangé et cartes"],
       ["ressources", "livres", "Ressources", "Programme, annales, textes"], ["s2", "eclipse", "Semestre 2", "Ce qui t’attend"]].forEach(function (x) {
-      h += '<a href="#' + x[0] + '">' + ico(x[1]) + "<b>" + x[2] + "</b></a>";
+      if (x[0] !== "s2" || pageS2()) h += '<a href="#' + x[0] + '">' + ico(x[1]) + "<b>" + x[2] + "</b></a>";
     });
     h += "</div>" + D.ACCUEIL_BAS;
     return h;
   };
+
+  /* Carte d'une entrée sur l'accueil : publiée (lien), « Bientôt » (lien vers la page du semestre 2) ou « En travaux » (sans lien). */
+  function carteEntree(e) {
+    if (e.enTravaux) return '<div class="entree-c travaux" aria-disabled="true"><span class="chiffre">' + D.CHIFFRES[e.num] + '</span><h3>' + e.titre + '</h3><span class="etat tag">En travaux</span></div>';
+    if (e.bientot) return '<a class="entree-c bientot" href="#s2"><span class="chiffre">' + D.CHIFFRES[e.num] + '</span><h3>' + e.titre + "</h3><p>" + e.accroche + '</p><span class="etat tag">Bientôt</span></a>';
+    return '<a class="entree-c" href="#' + e.id + '"><span class="chiffre">' + D.CHIFFRES[e.num] + '</span><h3>' + e.titre + "</h3><p>" + e.accroche + '</p><span class="etat tag ' + e.id + '">Rédigé</span></a>';
+  }
 
   var ONGLETS = [["", "Cours"], ["textes", "Textes clés"], ["sujet", "Sujet type bac"], ["qcm", "QCM"], ["cartes", "Cartes mémoire"], ["fiche", "À retenir"]];
   /* vidéo de l'entrée (HLP.VIDEOS, src/videos.js) : onglet et bandeau, seulement une fois publiée (dispo) */
@@ -178,12 +191,12 @@
 
   PAGES.s2 = function () {
     var h = '<header class="page-entete"><p class="surtitre">Semestre 2 · Période contemporaine</p><h1>L’Humanité en question</h1></header>' + "<div class='lecture entre'>";
-    D.S2.forEach(function (p) {
-      var x = ecrite2(p.num);
-      if (x) h += '<a class="entree-c" href="#' + x.id + '" style="margin:14px 0"><span class="chiffre">' + D.CHIFFRES[x.num] + '</span><h3>' + x.titre + "</h3><p>" + (x.accroche || p.accroche) + '</p><span class="etat tag">Rédigé · ouvrir le cours</span></a>';
+    sommaire(2).forEach(function (x) {
+      if (x.enTravaux) h += '<div class="entree-c travaux" aria-disabled="true" style="margin:14px 0"><span class="chiffre">' + D.CHIFFRES[x.num] + '</span><h3>' + x.titre + '</h3><span class="etat tag">En travaux</span></div>';
+      else if (!x.bientot) h += '<a class="entree-c" href="#' + x.id + '" style="margin:14px 0"><span class="chiffre">' + D.CHIFFRES[x.num] + '</span><h3>' + x.titre + "</h3><p>" + x.accroche + '</p><span class="etat tag">Rédigé · ouvrir le cours</span></a>';
     });
     D.S2.forEach(function (e) {
-      if (ecrite2(e.num)) return;
+      if (prevu2(e.num)) return;
       h += '<section class="carte"><p class="surtitre">Entrée ' + e.num + " · Bientôt</p><h2 style='margin-top:0'>" + e.titre + "</h2><p>" + e.resume + "</p><h3>Les questions du programme</h3><ul class='puces'>" +
         e.questions.map(function (q) { return "<li><i>" + q + "</i></li>"; }).join("") + "</ul><h3>Œuvres citées par la bibliographie officielle (extraits)</h3><p class='petit'>" + e.oeuvres + "</p>" +
         (e.annales ? "<h3>Déjà tombé au bac</h3><p class='petit'>" + e.annales + "</p>" : "") + "</section>";
@@ -215,7 +228,9 @@
   }
   PAGES.frise = function () {
     var h = '<header class="page-entete"><p class="surtitre">Repères</p><h1>La frise, des Lumières à nos jours</h1><p class="chapo">La période de référence du semestre 1 va « du romantisme au XX<sup>e</sup> siècle », celle du semestre 2 couvre les XX<sup>e</sup> et XXI<sup>e</sup> siècles.</p></header>';
-    h += '<div class="rang" role="group" aria-label="Filtrer"><button class="puce-f" data-ff="" aria-pressed="true">Tout</button><button class="puce-f" data-ff="e1" aria-pressed="false">Éducation</button><button class="puce-f" data-ff="e2" aria-pressed="false">Sensibilité</button><button class="puce-f" data-ff="e3" aria-pressed="false">Moi</button><button class="puce-f" data-ff="e4" aria-pressed="false">Création</button><button class="puce-f" data-ff="e5" aria-pressed="false">Violence</button><button class="puce-f" data-ff="e6" aria-pressed="false">Limites</button><button class="puce-f" data-ff="hist" aria-pressed="false">Histoire</button></div>';
+    h += '<div class="rang" role="group" aria-label="Filtrer"><button class="puce-f" data-ff="" aria-pressed="true">Tout</button>' +
+      ordre().map(function (x) { return '<button class="puce-f" data-ff="' + x.id + '" aria-pressed="false">' + court(x.id) + "</button>"; }).join("") +
+      '<button class="puce-f" data-ff="hist" aria-pressed="false">Histoire</button></div>';
     h += '<div data-anim="frise-mouvements"></div>';
     h += '<div class="frise lecture" id="frise">';
     friseComplete().forEach(function (p) {
@@ -229,7 +244,8 @@
   PAGES.notions = function () {
     var h = '<header class="page-entete"><p class="surtitre">Outils</p><h1>Tableau des notions</h1></header>';
     h += '<div class="lecture"><label class="sr" for="filtre-n">Filtrer les notions</label><input id="filtre-n" class="champ" type="search" placeholder="Filtrer (ex. sincérité, sublime…)" autocomplete="off">' +
-      '<div class="rang" role="group" aria-label="Entrée"><button class="puce-f" data-fn="" aria-pressed="true">Toutes</button><button class="puce-f" data-fn="e1" aria-pressed="false">Éducation</button><button class="puce-f" data-fn="e2" aria-pressed="false">Sensibilité</button><button class="puce-f" data-fn="e3" aria-pressed="false">Moi</button>' + boutonsS2() + '</div><div class="notion-l" id="liste-n"></div></div>';
+      '<div class="rang" role="group" aria-label="Entrée"><button class="puce-f" data-fn="" aria-pressed="true">Toutes</button>' +
+      ordre().filter(function (x) { return sem(x) === 1; }).map(function (x) { return '<button class="puce-f" data-fn="' + x.id + '" aria-pressed="false">' + court(x.id) + "</button>"; }).join("") + boutonsS2() + '</div><div class="notion-l" id="liste-n"></div></div>';
     return h;
   };
   function toutesNotions() {
@@ -383,7 +399,7 @@
     });
     D.NOTIONS.forEach(function (n) { INDEX.push({ t: brut(n.n), c: "Tableau des notions", h: "#notions", x: brut(n.d + " " + n.dist + " " + n.a) }); });
     D.FRISE.forEach(function (p) { p.evts.forEach(function (ev) { INDEX.push({ t: ev[0] + " — " + brut(ev[1]).slice(0, 80), c: "Frise · " + brut(p.nom), h: "#frise", x: brut(ev[1]) }); }); });
-    D.S2.forEach(function (e) { if (!ecrite2(e.num)) INDEX.push({ t: e.titre, c: "Semestre 2 · Bientôt", h: "#s2", x: brut(e.resume + " " + e.questions.join(" ")) }); });
+    D.S2.forEach(function (e) { if (!prevu2(e.num)) INDEX.push({ t: e.titre, c: "Semestre 2 · Bientôt", h: "#s2", x: brut(e.resume + " " + e.questions.join(" ")) }); });
     D.QUI.forEach(function (q) { INDEX.push({ t: "« " + brut(q.c) + " »", c: "Citation · " + q.a, h: "#qui", x: q.a + " " + q.o }); });
     D.PAGES_IDX.forEach(function (p) { INDEX.push(p); });
     INDEX.forEach(function (it) { it.n = norm(it.t + " " + it.c + " " + it.x); it.nt = norm(it.t); });
@@ -445,7 +461,7 @@
   function suite() {
     var l = [["accueil", "Frontispice"]];
     ordre().forEach(function (e) { l.push([e.id, e.titre]); });
-    if (D.S2.some(function (p) { return !ecrite2(p.num); })) l.push(["s2", "Semestre 2"]);
+    if (D.S2.some(function (p) { return !prevu2(p.num); })) l.push(["s2", "Semestre 2"]);
     [["epreuve", "L’épreuve"], ["atelier", "Atelier de lecture"], ["qui", "Qui a écrit ?"], ["frise", "La frise"], ["notions", "Tableau des notions"], ["entrainement", "Entraînement"], ["ressources", "Ressources"]].forEach(function (x) { l.push(x); });
     return l;
   }
@@ -480,7 +496,7 @@
     var e = entree(r), html;
     $$("iframe[data-serie]", main).forEach(function (fr) { try { fr.contentWindow.postMessage({ type: "serie-pause" }, "*"); } catch (x) {} });
     if (e) html = pageEntree(e, onglets(e).some(function (o) { return o[0] === sous; }) ? sous : "");
-    else if (PAGES[r]) html = PAGES[r]();
+    else if (PAGES[r] && (r !== "s2" || pageS2())) html = PAGES[r]();
     else { r = "accueil"; html = PAGES.accueil(); }
     main.innerHTML = ty(html) + '<div aria-hidden="true">' + D.CUL + "</div>" + folio(e ? e.id : r) + '<footer class="pied">' + D.PIED + "</footer>";
     orner();

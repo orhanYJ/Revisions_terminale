@@ -1,11 +1,11 @@
 # DNL histoire : le schéma idée / exemple (05/12/2026)
 
-Même schéma que la géographie (`outils/dnl-geo/CAHIER_IDEE_EXEMPLE.md`), adapté à l'histoire d'après les remarques de Cengiz
+Même schéma que la géographie (`outils/dnl-geo/CAHIER_IDEE_EXEMPLE.md`), adapté à l'histoire d'après les remarques du père
 du 05/12/2026 sur le pilote (H2 III.2, H1 II.1, H3 II.2).
 
 ## L'idée (`title` / `fr.title`)
 - Une phrase qu'on peut affirmer telle quelle en tête d'un paragraphe d'essay, et que l'exemple démontre aussitôt.
-- **Ni date, ni événement, ni bataille, ni traité, ni conférence** (Cengiz : « une idée ne doit pas contenir de date,
+- **Ni date, ni événement, ni bataille, ni traité, ni conférence** (le père : « une idée ne doit pas contenir de date,
   d'événement ») : pas « Munich », « Stalingrad », « Barbarossa », « from 1934 », « in 1941 », « Versailles », « Before the
   Crash ». Un phénomène, un mécanisme, un rapport de force, un choix politique. Les acteurs (États, dirigeants, régimes,
   institutions) restent permis : « Britain and France courted Mussolini », « the League », « Roosevelt ».
@@ -17,7 +17,7 @@ du 05/12/2026 sur le pilote (H2 III.2, H1 II.1, H3 II.2).
 ## L'exemple (`example` / `fr.ex`)
 - Le cas nommé (lieu, date, acteur, événement) et **un ou deux faits** qui prouvent, puis **une seule** phrase
   « This shows… » / « Cela montre… ». Au plus une ligne « Also: » / « Aussi : », courte, sans phrase de lien.
-- **Court et facile à retenir** (Cengiz, 05/12/2026 : « pas les exemples plus précis, surtout pas, ça devient inretenable pour
+- **Court et facile à retenir** (le père, 05/12/2026 : « pas les exemples plus précis, surtout pas, ça devient inretenable pour
   un essai ; des explications un peu plus précises ») : 48 mots au plus avant la ligne « Also », 16 au plus pour celle-ci
   (contrôlé par `commun.py`). Un chiffre ou deux, pas une série de chiffres ni une chronologie.
 
@@ -34,7 +34,7 @@ du 05/12/2026 sur le pilote (H2 III.2, H1 II.1, H3 II.2).
 
 ## Le plan
 - **Les sous-parties restent** (I.1, I.2…) : en histoire ce sont des arguments d'essay, et les notes d'oral et les vidéos y
-  renvoient (Cengiz, 05/12/2026 : « garde les sous-parties »).
+  renvoient (le père, 05/12/2026 : « garde les sous-parties »).
 
 ## Ce qui reste
 - Le texte d'explication garde tous ses faits ; les renvois à des documents en sont retirés (`text_sub`). Essai sans écrire : `DNL_ESSAI=1 python3 outils/dnl-hist/<script>.py` ; lecture d'une partie : `python3 outils/dnl-hist/voir.py H2 I.1`.

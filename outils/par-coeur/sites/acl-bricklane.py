@@ -13,7 +13,7 @@ Les citations sont celles du site, déjà courtes (choix expliqué dans la banqu
 """
 import re
 from commun import html_de, paquets
-from _acl import txt, config, soupe, net, sans_guillemets, phrases, sans_prefixe, lang, court, verifier_cit
+from _acl import txt, config, soupe, net, sans_guillemets, phrases, sans_prefixe, lang, court, verifier_cit, sans_reserve
 
 NOM = "Brick Lane"
 SOURCE = "acl-bricklane/index.html"
@@ -51,7 +51,9 @@ def cle_scene(pe, fortes):
     return cle.rstrip(" :;,") if cle.rstrip()[-1] in ".!?" else cle.rstrip(" :;,") + "."
 
 
-def scenes(pane, ch):
+def scenes(pane, ch, visibles):
+    """visibles : pour chaque scène (id du volet, rang), le texte anglais et le paragraphe français tels
+    que la page les montre sans le mot de passe de l'espace réservé (lus avant le « unwrap » d'extraire)."""
     cartes = []
     en = pane.select("p.scene[data-lang=en]")
     fr = pane.select("p.scene[data-lang=fr]")
@@ -68,7 +70,8 @@ def scenes(pane, ch):
         corps_fr = re.sub(r'^<p[^>]*>\s*<span class="vref">.*?</span>\s*', "", str(pf), flags=re.S)
         corps_fr = re.sub(r"</p>\s*$", "", corps_fr).strip()
         ou = "Ch. %d, scene %d" % (ch, i)
-        cartes.append({
+        vis_en, vis_fr, reserve = visibles[(pane["id"], i)]
+        carte = {
             "k": "ch%d|scene|%s" % (ch, titre),
             "t": "Key moment · scene %d" % i,
             "q": titre,
@@ -80,7 +83,19 @@ def scenes(pane, ch):
             "date": ch + i / 100,
             "dl": ou,
             "ev": court(titre, 70),
-        })
+        }
+        if reserve:
+            # espace réservé : ce que la scène « montre » (la réponse) est une phrase d'analyse masquée
+            # sur la page -> carte réservée ; sinon, le détail complet est retiré sans mot de passe et le
+            # français ne garde que ce que la page montre à tous
+            if net(cle).rstrip(".") not in vis_en:
+                carte["rs"] = 1
+            else:
+                carte["xrs"] = 1
+                vf = re.sub(r'^<p[^>]*>\s*<span class="vref">.*?</span>\s*', "", str(vis_fr), flags=re.S)
+                vf = re.sub(r"</p>\s*$", "", vf).strip()
+                carte["fr"] = "<p><b>" + vref_fr + "</b> " + vf + "</p>"
+        cartes.append(carte)
     return cartes
 
 
@@ -106,12 +121,15 @@ def citations(soup):
         copie = html_de(micros[1].select_one("em")) if len(micros) > 1 and micros[1].select_one("em") else ""
         an_en = sans_prefixe(txt(el.select_one(".analyse p[data-lang=en]")), "Analysis.")
         an_fr = sans_prefixe(txt(el.select_one(".analyse p[data-lang=fr]")), "Analyse.")
+        # espace réservé : la phrase modèle et l'analyse (masquées sur la page sans mot de passe) ne vont
+        # que dans le détail, retiré sans mot de passe (« xrs ») ; le français garde la localisation
         x = ("<p><b>The words.</b> " + mots + "</p>" if mots else "") + \
             ("<p><b>In an essay.</b> <em>" + copie + "</em></p>" if copie else "") + \
-            "<p>" + phrases(an_en, 2) + "</p>"
-        fr = "<p><b>" + t_fr + "</b> : " + loc_fr + "</p><p>" + phrases(an_fr, 1) + "</p>"
+            "<p>" + phrases(an_en, 2) + "</p>" + \
+            ("<p><i>En français :</i> " + phrases(an_fr, 1) + "</p>" if an_fr else "")
+        fr = "<p><b>" + t_fr + "</b> : " + loc_fr + "</p>"
         lieu_court = loc_en.split(";")[0].rstrip(".")
-        carte = {"k": "cit|" + num + "|" + t_en, "t": "Quotation", "q": t_en, "x": x, "fr": fr}
+        carte = {"k": "cit|" + num + "|" + t_en, "t": "Quotation", "q": t_en, "x": x, "xrs": 1, "fr": fr}
         if num in SANS_CIT:
             carte.update({"qq": SANS_CIT[num][0], "r": SANS_CIT[num][1],
                           "x": '<p class="pq-ctx">' + loc_en + "</p>" + x})
@@ -138,6 +156,14 @@ def citations(soup):
 
 def extraire(html):
     soup = soupe(html)
+    # ce que la page montre à tous, scène par scène (avant de remettre les passages réservés dans le texte)
+    visibles = {}
+    for pane in soup.select("div.pane[id^=chapitres-ch]"):
+        en = pane.select("p.scene[data-lang=en]")
+        fr = pane.select("p.scene[data-lang=fr]")
+        for i, (pe, pf) in enumerate(zip(en, fr), 1):
+            visibles[(pane["id"], i)] = (net(sans_reserve(pe).get_text()), sans_reserve(pf),
+                                         bool(pe.select(".reserve-seul") or pf.select(".reserve-seul")))
     # espace réservé : les passages masqués sans mot de passe restent dans les cartes, à l'identique
     for s in soup.select("span.reserve-seul"):
         if s.get("class") == ["reserve-seul"]:
@@ -156,7 +182,7 @@ def extraire(html):
             "paquets": paquets([
                 ("Quotations", c["cit"]),
                 ("Who says it?", c["qui"]),
-                ("Key moments", scenes(pane, ch)),
+                ("Key moments", scenes(pane, ch, visibles)),
             ]),
         })
         liens.append({"ancre": "#%s > h2[data-lang=en]" % pane["id"], "unite": "ch%d" % ch,

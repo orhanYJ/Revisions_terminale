@@ -528,3 +528,11 @@ html.mo .tk-fen{overflow:hidden}
 .video-ban b{display:block;font-family:var(--titre);font-stretch:condensed;font-size:19px}
 .video-ban small{display:block;font-size:13.5px;opacity:.85;line-height:1.35}
 .video-ban:hover{filter:brightness(1.08)}
+/* chapitres « En travaux » (EN_TRAVAUX de build.py) : entrée sans lien */
+.nav a.off{color:var(--encre2);cursor:default}
+.nav a.off:hover{background:none}
+.nav a.off .pc{color:var(--encre2)}
+.nav a.off .bt{white-space:nowrap}
+.qc.off{cursor:default}
+.qc.off:hover,html.mo .qc.off:hover{border-color:var(--ligne);transform:none}
+.qc.off .qt{color:var(--encre2);padding-right:62px}

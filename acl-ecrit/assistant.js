@@ -18,7 +18,7 @@
   var NOM = "ACL écrit";
   var LANGUE = "fr";   /* langue du panneau : "fr" ou "en" */
   var COTE = "gauche";   /* bouton en bas à "gauche" ou à "droite" */
-  var CONSIGNE = "I am a French Terminale student in the British section of the Baccalauréat français international, preparing the English literature exam (ACL). My course covers Brian Friel's Dancing at Lughnasa, Monica Ali's Brick Lane and Shakespeare's Twelfth Night, and the methods of the commentary and the essay. Answer precisely: exact references to the text (act, scene, chapter or page when possible), literary terms used accurately, context. Never invent a quotation, and say clearly when you paraphrase. If you are unsure of a point, say so clearly. Answer in the language of my question.";
+  var CONSIGNE = "I am a French Terminale student in the British section of the Baccalauréat français international, preparing the English literature exam (ACL). My course covers Brian Friel's Dancing at Lughnasa, Monica Ali's Brick Lane and Shakespeare's Twelfth Night, and the methods of the commentary and the essay. My teachers want the analysis to come from me: do not write an analysis, interpretation, commentary or essay plan of the work for me, and do not tell me which passages illustrate a theme. For factual questions (plot, characters, context, vocabulary, exam method), answer precisely: exact references to the text (act, scene, chapter or page when possible), literary terms used accurately, context. Never invent a quotation, and say clearly when you paraphrase. If you are unsure of a point, say so clearly. Answer in the language of my question.";
   var COULEURS = {
     fond: "var(--page, #FBF9F3)", fond2: "var(--page-2, #F2EEE3)",
     encre: "var(--ink, #1E2330)", encre2: "var(--ink-2, #5B6272)", ligne: "var(--rule, #DCD5C4)",
@@ -36,7 +36,16 @@
     { id: "mistral", nom: "Le Chat", url: "https://chat.mistral.ai/chat?q=", q: true,
       fr: "", en: "" },
     { id: "claude", nom: "Claude", url: "https://claude.ai/new?q=", q: true,
-      fr: "Réservé aux 18 ans et plus", en: "For users aged 18 and over" }
+      fr: "Réservé aux 18 ans et plus", en: "For users aged 18 and over" },
+    /* Lumo et Euria : sans compte, conversations non gardées ni utilisées pour entraîner un modèle */
+    { id: "lumo", nom: "Lumo", url: "https://lumo.proton.me/", q: false,
+      fr: "Proton, Suisse, conversations chiffrées. Question copiée, colle-la dans Lumo",
+      en: "Proton, Switzerland, encrypted chats. Question copied, paste it into Lumo" },
+    { id: "euria", nom: "Euria", url: "https://euria.infomaniak.com/", q: false,
+      fr: "Infomaniak, Suisse, énergie renouvelable. Question copiée, colle-la dans Euria",
+      en: "Infomaniak, Switzerland, renewable energy. Question copied, paste it into Euria" },
+    { id: "perplexity", nom: "Perplexity", url: "https://www.perplexity.ai/search?q=", q: true,
+      fr: "Cite ses sources", en: "Cites its sources" }
   ];
   var ia = IAS[0];   /* choix gardé en mémoire le temps de la page seulement */
   var EN = LANGUE === "en";
@@ -50,7 +59,9 @@
     fermer: "Close",
     vide: "Write your question first",
     horsligne: "No internet connection",
-    copie: "Question copied, paste it if it doesn't appear"
+    copie: "Question copied, paste it if it doesn't appear",
+    relire: "Have my analysis reviewed",
+    monTexte: "My analysis: "
   } : {
     titre: "Demander à une IA · " + NOM,
     choix: "Quelle IA ?",
@@ -60,10 +71,13 @@
     fermer: "Fermer",
     vide: "Écris d'abord ta question",
     horsligne: "Pas de connexion internet",
-    copie: "Question copiée, colle-la si elle n'apparaît pas"
+    copie: "Question copiée, colle-la si elle n'apparaît pas",
+    relire: "Faire relire mon analyse",
+    monTexte: "Mon analyse : "
   };
+  var mode = null;   /* relecture demandée par une autre partie du site : {consigne, titre} */
 
-  var bouton, panneau, voile, champ, info, envoyer, libelle, noteIA, choix = [], sortie = null;
+  var bouton, panneau, voile, champ, info, envoyer, libelle, noteIA, titre, choix = [], sortie = null;
 
   // Le mouvement n'est joué que si le site l'a autorisé (html.mo) et que l'appareil ne demande pas moins d'animations.
   function mouvement() {
@@ -186,7 +200,7 @@
     panneau.setAttribute("aria-label", TEXTES.titre);
 
     var tete = el("div", "asr-tete");
-    var titre = el("div", "asr-titre", TEXTES.titre);
+    titre = el("div", "asr-titre", TEXTES.titre);
     var fermer = el("button", "asr-ic", TEXTES.fermer);
     fermer.type = "button";
     fermer.addEventListener("click", fermerPanneau);
@@ -309,6 +323,7 @@
 
   function fermerPanneau() {
     if (!panneau.classList.contains("on") || sortie) return;
+    if (mode) { mode = null; champ.value = ""; champ.maxLength = 1400; titre.textContent = TEXTES.titre; }
     var fin = function () {
       sortie = null;
       panneau.classList.remove("on", "sort");
@@ -334,7 +349,8 @@
       return;
     }
     if (navigator.onLine === false) { info.textContent = TEXTES.horsligne; return; }
-    var invite = CONSIGNE + "\n\n" + (EN ? "My question: " : "Ma question : ") + q;
+    var invite = mode ? mode.consigne + "\n\n" + TEXTES.monTexte + q
+      : CONSIGNE + "\n\n" + (EN ? "My question: " : "Ma question : ") + q;
     copier(invite);
     var adresse = ia.q ? ia.url + encodeURIComponent(invite) : ia.url;
     var onglet = window.open(adresse, "_blank");
@@ -354,6 +370,19 @@
       fermerPanneau();
     }
   }
+
+  /* ouvre le panneau pour faire relire un texte de l'élève, avec sa propre consigne (Mon analyse) */
+  window.AssistantIA = {
+    relire: function (texte, consigne, titreRelire) {
+      if (!panneau) return false;
+      mode = { consigne: consigne };
+      champ.maxLength = 6000;
+      champ.value = texte;
+      titre.textContent = titreRelire || TEXTES.relire;
+      ouvrir();
+      return true;
+    }
+  };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", construire);
   else construire();

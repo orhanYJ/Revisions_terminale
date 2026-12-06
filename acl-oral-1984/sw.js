@@ -41,9 +41,9 @@
 /* demenagement:fin */
 // Network-first for pages, cache-first for static assets.
 // The page must never go stale: a published change has to appear on next load.
-const CACHE = 'orwell-v43';
+const CACHE = 'orwell-v46';
 const PREFIXE = 'orwell-';   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
-const ASSETS = [/* analyse */ '../commun/analyse/analyse.js?v=1c4d9b26' /* fin analyse */, /* compte */ '../commun/compte/compte.js?v=dee2d30d', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', './index.html', './manifest.json', './icon-192.png', './icon-512.png', /* par-coeur */ './par-coeur.js?v=fd91269b', './par-coeur-data.js?v=1ac01ca2'];
+const ASSETS = [/* analyse */ '../commun/analyse/analyse.js?v=b6de9967' /* fin analyse */, /* compte */ '../commun/compte/compte.js?v=dee2d30d', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', './index.html', './manifest.json', './icon-192.png', './icon-512.png', /* par-coeur */ './par-coeur.js?v=d6ae51eb', './par-coeur-data.js?v=42582ba7'];
 
 self.addEventListener('install', e => {
   e.waitUntil(

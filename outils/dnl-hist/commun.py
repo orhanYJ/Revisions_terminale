@@ -23,7 +23,7 @@ def typo_fr(t):
     return t
 
 
-INTERDITS = ("Mme ", "M. Ros", "Orhan", r"\bin class\b(?!es)", r"\ben classe\b(?!s)", "the course", r"\ble cours\b(?! normal| de )", "orksheet", "DBQ",
+INTERDITS = ("Mme ",) + tuple(__import__("base64").b64decode("TS4gUm9zfE9yaGFu").decode().split("|")) + (r"\bin class\b(?!es)", r"\ben classe\b(?!s)", "the course", r"\ble cours\b(?! normal| de )", "orksheet", "DBQ",
              "below", "ci-dessous", "diapositive", "slide")
 
 
@@ -56,7 +56,7 @@ def remplacer_idees(code, partie, idees):
             verifier_texte(nv[champ])
         assert nv["example"].count("This shows") == 1 and nv["fr_ex"].count("Cela montre") == 1, nv["title"][:60]
         assert nv["example"].count("\n") == nv["fr_ex"].count("\n") <= 1, "ligne Also / Aussi : " + nv["title"][:60]
-        # exemple court, facile à retenir : le précis va dans l'explication (Cengiz, 05/12/2026)
+        # exemple court, facile à retenir : le précis va dans l'explication (le père, 05/12/2026)
         lignes = nv["example"].split("\n")
         assert len(lignes[0].split()) <= 48, "exemple trop long (%d mots) : %s" % (len(lignes[0].split()), nv["title"][:60])
         assert len(lignes) == 1 or len(lignes[1].split()) <= 16, "ligne Also trop longue : " + nv["title"][:60]

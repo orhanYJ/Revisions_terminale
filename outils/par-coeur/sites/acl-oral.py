@@ -13,7 +13,7 @@ que le site cite déjà.
 import re
 from bs4 import BeautifulSoup
 from commun import paquets
-from _acloral import CONFIG as _CONFIG, CSS_DETAIL, txt, en, fr, e, phrases, qcard, detail_citation, fr_citation, cit_html, court
+from _acloral import CONFIG as _CONFIG, CSS_DETAIL, txt, en, fr, e, phrases, qcard, detail_citation, fr_citation, cit_html, court, sans_variantes, reserve
 
 NOM = "ACL oral · Dystopie"
 SOURCE = "acl-oral/index.html"
@@ -73,8 +73,11 @@ def ref_en(sid, ref):
 
 
 def extraire(html):
-    soup = BeautifulSoup(html, "html.parser")
+    soup = sans_variantes(BeautifulSoup(html, "html.parser"))
     unites = []
+    # espace réservé (« rs » : carte réservée ; « xrs » : détail réservé) : la « nervure dystopique » des œuvres,
+    # les œuvres pivots des key issues, la structure commentée des poèmes, l'analyse des citations, les thèses
+    # et les ponts sont masqués sur le site sans le mot de passe
 
     # --- le cadre de l'oral
     oeuvres = []
@@ -90,6 +93,7 @@ def extraire(html):
             "r": e(auteur), "inv": True, "qqi": "Which work?", "x": "<p>Dystopian core: " + e(en(tds[2])) + ".</p>",
             "fr": e(fr(tds[2])), "g": "oeuvre", "date": an, "dl": str(an), "ev": titre, "qc": titre, "rc": auteur,
         })
+        reserve(oeuvres[-1])
     issues = []
     for tr in soup.select("#issues table tr")[1:]:
         tds = tr.find_all("td")
@@ -98,7 +102,7 @@ def extraire(html):
             "k": "issue|" + nom, "t": "Key issue", "q": e(ligne), "qq": "Which key issue?",
             "r": "<b>" + e(nom) + "</b>", "inv": True, "qqi": "Define it in one line.",
             "x": "<p>Key issue n° " + txt(tds[0]) + " · pivot works: " + e(txt(tds[3])) + ".</p>", "fr": e(fr(tds[2])),
-            "g": "issue", "qc": ligne, "rc": nom,
+            "g": "issue", "qc": ligne, "rc": nom, "xrs": 1,
         })
     meth = [
         {"k": "methode|format", "t": "L’épreuve", "q": "The oral: the format?", "qq": "How long, and on what?",
@@ -136,21 +140,24 @@ def extraire(html):
                 pts.append("<b>" + e(en(tds[0])) + "</b> (" + e(ou) + "): " + e(phrases(en(tds[2]), 1, 150)))
         cartes = [{
             "k": sid + "|structure", "t": "Structure", "q": "The structure of <i>" + e(titre) + "</i>", "qq": "Name the stages, in order.",
-            "r": e(resume), "pts": pts,
+            "r": e(resume), "pts": pts, "rs": 1,
         }]
         for i, q in enumerate(sec.select(".qcard")):
             f = qcard(q)
             ref = ref_en(sid, f["ref"])
-            cartes.append({
+            # l'intitulé visible sans l'espace réservé (certains intitulés de fiche sont une analyse masquée)
+            ref_v = ref_en(sid, f["ref_vis"]).rstrip(" ·") or ref
+            cartes.append(reserve({
                 "k": sid + "|cit|" + f["cit"][:48], "t": "Citation",
-                "q": e(auteur) + ", <i>" + e(titre) + "</i> · " + e(ref), "qq": "Complete the quotation.", "cit": f["cit"],
-                "r": "<i>" + e(titre) + "</i> · " + e(ref), "x": detail_citation(f), "fr": fr_citation(f),
-            })
+                "q": e(auteur) + ", <i>" + e(titre) + "</i> · " + e(ref_v), "qq": "Complete the quotation.", "cit": f["cit"],
+                "r": "<i>" + e(titre) + "</i> · " + e(ref_v),
+                "x": ('<p class="pq-ctx">' + e(ref) + "</p>" if ref_v != ref else "") + detail_citation(f), "fr": fr_citation(f),
+            }))
             if i in QUEL[sid]:
                 quel.append({
                     "k": "quel|" + f["cit"][:48], "t": "Quel poème ?", "q": cit_html(f["cit"]), "qq": "Which poem, and where?",
-                    "r": "<i>" + e(titre) + "</i> (" + e(auteur) + ") · " + e(ref),
-                    "x": "<p>" + e(f["procede"]) + "</p>", "g": "poeme", "qc": court(f["cit"]), "rc": titre + " · " + ref,
+                    "r": "<i>" + e(titre) + "</i> (" + e(auteur) + ") · " + e(ref_v),
+                    "x": "<p>" + e(f["procede"]) + "</p>", "xrs": 1, "g": "poeme", "qc": court(f["cit"]), "rc": titre + " · " + ref_v,
                 })
         unites.append({
             "id": sid, "titre": titre + ", " + auteur, "court": titre,
@@ -166,7 +173,7 @@ def extraire(html):
         lbl, enonce = en(t.select_one(".lbl")), en(t.find("blockquote"))
         theses.append({
             "k": "these|" + lbl, "t": "Thèse", "q": e(lbl), "qq": "The thesis, and how the poems support it?",
-            "r": e(enonce), "pts": pts, "fr": e(fr(t.select_one(".lbl"))) + " : " + e(fr(t.find("blockquote"))),
+            "r": e(enonce), "pts": pts, "fr": e(fr(t.select_one(".lbl"))) + " : " + e(fr(t.find("blockquote"))), "rs": 1,
         })
     ponts = []
     for b, pts in zip(soup.select("#bridges .bridge"), PONTS):
@@ -176,7 +183,7 @@ def extraire(html):
         ponts.append({
             "k": "pont|" + oeuvres_b, "t": "Pont", "q": e(oeuvres_b) + " <small>" + e(en(to)) + "</small>",
             "qq": "The contrast formula, and the points to make?", "r": e(sp["en"]), "pts": pts,
-            "fr": e(sp["fr"]),
+            "fr": e(sp["fr"]), "rs": 1,
         })
     unites.append({
         "id": "theses", "titre": "Cross-cutting theses and bridges between the poems", "court": "Thèses et ponts",

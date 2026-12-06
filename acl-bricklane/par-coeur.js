@@ -28,7 +28,7 @@
   /* ---------- CONFIG (propre à chaque site, écrit par outils/par-coeur/build.py) ---------- */
   var SITE = "acl-bricklane";
   var NOM = "Brick Lane";
-  var DONNEES = "par-coeur-data.js?v=da15af05";
+  var DONNEES = "par-coeur-data.js?v=34f46d9c";
   var COULEURS = {"fond": "var(--page, #FBF9F3)", "fond2": "var(--page-2, #F2EEE3)", "encre": "var(--ink, #1E2330)", "encre2": "var(--ink-2, #5B6272)", "trait": "var(--cloth, #16233F)", "acc": "var(--cloth, #16233F)", "acc-fonce": "#7A5B1C", "sur-acc": "var(--gilt-2, #E6CB8B)", "vert": "#2F6A4F", "rouge": "var(--ribbon, #8E2436)"};
   var POLICES = {"texte": "var(--body, 'Spectral', Georgia, serif)", "titre": "var(--display, 'EB Garamond', Georgia, serif)"};
   var BOUTON = {"avant": "#btn-search", "classe": "", "libelle": "Par cœur"};
@@ -128,13 +128,27 @@
       s.onload = function () {
         var D = window.PAR_COEUR_DATA && window.PAR_COEUR_DATA[src.site];
         if (!D) return erreur();
-        DATA[src.site] = D; styleSite(D);
+        DATA[src.site] = filtrerReserve(D); styleSite(D);
         if (--reste === 0 && !rate) { preparer(); fin(); }
       };
       s.onerror = erreur;
       document.head.appendChild(s);
     });
     function erreur() { if (rate) return; rate = true; (ko || erreurChargement)(); }
+  }
+  /* sans l'espace réservé : les cartes « rs » (analyse rédigée) disparaissent, le détail des cartes « xrs » aussi */
+  function reserveOuverte() { try { return !!window.RESERVE || localStorage.getItem("hub-reserve") === "1"; } catch (e) { return !!window.RESERVE; } }
+  function filtrerReserve(D) {
+    if (reserveOuverte() || D.filtre) return D;
+    D.unites = D.unites.filter(function (u) {
+      u.paquets = u.paquets.filter(function (p) {
+        p.cartes = p.cartes.filter(function (k) { if (k.xrs) { delete k.x; delete k.xfr; } return !k.rs; });
+        return p.cartes.length > 0;
+      });
+      return u.paquets.length > 0;
+    });
+    D.filtre = true;
+    return D;
   }
   function erreurChargement() { ecran.innerHTML = '<div class="vide"><p>Les cartes n\'ont pas pu être chargées. Vérifie la connexion</p><button class="btn" data-a="fermer">' + (APPLI ? "Revenir" : "Fermer") + '</button></div>'; }
   function charger(fin) { chargerSites(SOURCES.map(function (s) { return s.site; }), fin); }

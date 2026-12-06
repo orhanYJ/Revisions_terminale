@@ -197,11 +197,11 @@ window.HLP = { ENTREES: [], ANIMS: {} };
     { c: "On ne naît pas femme : on le devient.", a: "Beauvoir", o: "Le Deuxième Sexe, t. II", d: "1949", e: "L’éducation façonne les rôles." },
     { c: "La modernité, c’est le transitoire, le fugitif, le contingent", a: "Baudelaire", o: "Le Peintre de la vie moderne", d: "1863", e: "Moitié de l’art." },
     { c: "Le rêve est une seconde vie.", a: "Nerval", o: "Aurélia", d: "1855", e: "Incipit du récit." },
-    { c: "Il faut être absolument moderne.", a: "Rimbaud", o: "Une saison en enfer, « Adieu »", d: "1873", e: "La modernité comme devoir." },
-    { c: "Nous voulons démolir les musées, les bibliothèques", a: "Marinetti", o: "Manifeste du futurisme", d: "1909", e: "La table rase des avant-gardes." },
-    { c: "À la fin tu es las de ce monde ancien", a: "Apollinaire", o: "« Zone », Alcools", d: "1913", e: "Premier vers du recueil." },
-    { c: "Mais le nouveau existe bien, sans être en progrès. Il est tout dans la surprise.", a: "Apollinaire", o: "« L’Esprit nouveau et les poètes »", d: "1918", e: "Nouveau ≠ progrès." },
-    { c: "Nous autres, civilisations, nous savons maintenant que nous sommes mortelles.", a: "Valéry", o: "« La Crise de l’esprit »", d: "1919", e: "Après la Grande Guerre." },
-    { c: "La belle antiquité fut toujours vénérable ; / Mais je ne crus jamais qu’elle fût adorable.", a: "Perrault", o: "Le Siècle de Louis le Grand", d: "1687", e: "La querelle des Anciens et des Modernes." }
+    { travaux: ["e4"], c: "Il faut être absolument moderne.", a: "Rimbaud", o: "Une saison en enfer, « Adieu »", d: "1873", e: "La modernité comme devoir." },
+    { travaux: ["e4"], c: "Nous voulons démolir les musées, les bibliothèques", a: "Marinetti", o: "Manifeste du futurisme", d: "1909", e: "La table rase des avant-gardes." },
+    { travaux: ["e4"], c: "À la fin tu es las de ce monde ancien", a: "Apollinaire", o: "« Zone », Alcools", d: "1913", e: "Premier vers du recueil." },
+    { travaux: ["e4"], c: "Mais le nouveau existe bien, sans être en progrès. Il est tout dans la surprise.", a: "Apollinaire", o: "« L’Esprit nouveau et les poètes »", d: "1918", e: "Nouveau ≠ progrès." },
+    { travaux: ["e4"], c: "Nous autres, civilisations, nous savons maintenant que nous sommes mortelles.", a: "Valéry", o: "« La Crise de l’esprit »", d: "1919", e: "Après la Grande Guerre." },
+    { travaux: ["e4"], c: "La belle antiquité fut toujours vénérable ; / Mais je ne crus jamais qu’elle fût adorable.", a: "Perrault", o: "Le Siècle de Louis le Grand", d: "1687", e: "La querelle des Anciens et des Modernes." }
   ];
 })(window.HLP);

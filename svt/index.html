@@ -1262,10 +1262,10 @@ html[data-theme="dark"] .cm{--cm-etoile:#F08DB8}
 <script src="../commun/compte/compte.js?v=dee2d30d"></script>
 <!-- compte:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
-<script src="par-coeur.js?v=7819da83" defer></script>
+<script src="par-coeur.js?v=af0a8815" defer></script>
 <!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
-<script src="assistant.js?v=12" defer></script>
+<script src="assistant.js?v=13" defer></script>
 <!-- assistant:fin -->
 <!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=f40f9f85" data-site="svt" data-dans="#side" data-ou="debut" defer></script><!-- retour:fin -->
 </head>
@@ -6967,7 +6967,7 @@ function avancement(){
   const themes = afaire.filter(x => !/[A-C]$/.test(x));
   const venir = parts.concat(themes.length ? [(themes.length > 1 ? "thèmes " : "thème ") + lst(themes)] : []);
   return "<b>Rédigé :</b> " + (fait.length ? fait.join(" ; ") : "rien pour l'instant") + "." +
-    (venir.length ? " <b>À venir :</b> " + venir.join(" ; ") + "." : "") +
+    (venir.length ? " <b>En travaux :</b> " + venir.join(" ; ") + "." : "") +
     " Les rappels de Première sont complets.";
 }
 function pageAccueil(){
@@ -7045,7 +7045,7 @@ function pageListe(kind, seul){
       const carte = c => {
         const etat = (c.kind==="p" || c.html
           ? '<span style="color:var(--leaf-2);font-weight:600">' + (c.kind==="p" ? "Fiche complète" : "Cours complet") + '</span>'
-          : '<span style="color:var(--bark);font-weight:600">Objectifs + rappels 1ère</span>')
+          : '<span style="color:var(--bark);font-weight:600">En travaux</span>')
           + (QCM[c.id] ? ' <span class="pastille">QCM</span>' : '')
           + (typeof REDAC !== "undefined" && REDAC[c.id] ? ' <span class="pastille">Rédaction</span>' : '');
         return `<button class="card" style="--c:${th.color}" onclick="go('${c.id}')">
@@ -7138,7 +7138,7 @@ function pageChapitre(c){
     } else {
       h += `<div class="soon">
       ${spec("seedling")}
-      <b>À venir</b></div>`;
+      <b>En travaux</b></div>`;
     }
   } else {
     if(c.notions) h += '<div class="notions">'+c.notions.map(n=>'<span class="notion">'+n+'</span>').join("")+'</div>';

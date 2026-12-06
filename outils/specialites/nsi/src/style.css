@@ -691,3 +691,18 @@ html.mo .code>.fondu-d{transition:opacity .25s}
 .bandeau-video:hover{border-color:var(--bleu)}
 .bandeau-video .bv-ic{color:var(--bleu)}
 @media print{.video-c,.bandeau-video{display:none}}
+/* chapitres « En travaux » (CH_TRAVAUX) : à leur place, sans lien */
+.lat span.travaux{display:flex;align-items:center;gap:8px;min-height:44px;padding-right:10px;border-radius:8px;color:var(--encre3);cursor:default}
+.lat span.travaux svg{width:18px;height:18px;flex:none;color:var(--encre3);opacity:.7}
+.lat span.travaux .nf{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.etq-travaux{margin-left:auto;flex:none;font-family:var(--mono);font-size:.68rem;line-height:1.5;border:1px solid var(--ligne2);border-radius:999px;padding:0 7px;color:var(--encre3);white-space:nowrap}
+.carte-ch.travaux{border-style:dashed;box-shadow:none;background:transparent;cursor:default;color:var(--encre2)}
+.carte-ch.travaux:hover{border-color:var(--ligne)}
+html.mo .carte-ch.travaux:hover{transform:none}
+.carte-ch.travaux .fic{color:var(--encre3)}
+.carte-ch.travaux:hover .fic::before{opacity:0}
+.carte-ch.travaux .pied{color:var(--encre3)}
+.item-prog>.off{display:flex;flex-wrap:wrap;align-items:center;gap:10px;row-gap:2px;min-height:48px;padding:6px 14px;color:var(--encre2);cursor:default}
+.item-prog>.off .ti{flex:1 1 13em;min-width:0}
+.item-prog>.off>.mono{margin-left:auto}
+.item-prog .st.tr{color:var(--encre3);border-color:var(--ligne2);border-style:dashed}

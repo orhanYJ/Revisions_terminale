@@ -77,6 +77,8 @@ small,.petit{font-size:.86em}
 .menu a:hover{background:var(--surface2)}
 .menu a.actif{background:var(--surface2);box-shadow:inset 3px 0 0 var(--cuivre)}
 .menu a .num{font-family:var(--titre);color:var(--cuivre);width:20px;text-align:center;flex:none}
+.menu a.travaux{color:var(--encre2);cursor:default}
+.menu a.travaux:hover{background:transparent}
 .menu a .bientot{margin-left:auto;font-family:var(--ui);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--encre2);border:1px solid var(--filet2);border-radius:20px;padding:1px 7px}
 
 /* ---------- page ---------- */
@@ -175,6 +177,11 @@ table.t th{font-family:var(--ui);font-size:.74rem;letter-spacing:.08em;text-tran
 .entree-c .etat{display:inline-block;margin-top:8px}
 .entree-c.bientot{box-shadow:none;background:transparent;border-style:dashed}
 .entree-c.bientot .chiffre{color:var(--encre2)}
+/* entrée « En travaux » : à sa place, sans lien */
+.entree-c.travaux{box-shadow:none;background:transparent;border-style:dashed;cursor:default;min-height:0}
+.entree-c.travaux:hover{border-color:var(--filet)}
+.entree-c.travaux .chiffre{color:var(--encre2)}
+.entree-c.travaux h3{color:var(--encre2)}
 .acces{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:640px){.acces{grid-template-columns:repeat(4,1fr)}}
 .acces a{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:14px;border:1px solid var(--filet);background:var(--surface);text-decoration:none;color:var(--encre);min-height:96px}
@@ -351,6 +358,7 @@ table.t th{font-family:var(--ui);font-size:.74rem;letter-spacing:.08em;text-tran
   html.mo .ciel .halo{animation:respire 6s ease-in-out infinite}
   @keyframes respire{0%,100%{opacity:.55}50%{opacity:.9}}
   html.mo .entree-c:hover{transform:translateY(-2px)}
+  html.mo .entree-c.travaux:hover{transform:none}
   html.mo .joue .trace{stroke-dasharray:var(--l,600);animation:trace 1.6s cubic-bezier(.4,.1,.2,1) both;animation-delay:var(--d,0s)}
   @keyframes trace{from{stroke-dashoffset:var(--l,600)}to{stroke-dashoffset:0}}
   html.mo .joue .apparait{animation:fondu .7s ease both;animation-delay:var(--d,0s)}

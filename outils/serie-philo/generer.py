@@ -32,7 +32,7 @@ import asyncio, hashlib, importlib, json, os, re, subprocess, sys, wave
 
 import numpy as np
 
-# volume du souffle des transitions entre parties (0,55 avant le 05/12/2026 ; Cengiz : « le swoosh est beaucoup trop fort »)
+# volume du souffle des transitions entre parties (0,55 avant le 05/12/2026 ; le père : « le swoosh est beaucoup trop fort »)
 SOUFFLE = 0.15
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -65,7 +65,7 @@ ECART = {"H": 0.38, "C": 0.95, "F": 0.95}       # silence après un passage
 
 
 def _ecart_vivant(v, lu, k):
-    """RYTHME = "vivant" dans un script (SVT, demande de Cengiz du 10/11/2026 : « un rythme vivant ») : le silence après
+    """RYTHME = "vivant" dans un script (SVT, demande du père du 10/11/2026 : « un rythme vivant ») : le silence après
     un passage du narrateur dépend de la façon dont la phrase finit, au lieu d'un écart fixe ; légère variation
     déterministe (k = rang du passage) pour éviter un tempo de métronome."""
     if v != "H":
@@ -235,7 +235,7 @@ def generer(nom_module):
     os.makedirs(os.path.join(SORTIE, "voix"), exist_ok=True)
 
     # 1. enregistrer tous les passages manquants
-    # VOIX_VIVANTE = True dans un script (physique-chimie, 11/11/2026, Cengiz : « rends-la plus vivante, avec plus
+    # VOIX_VIVANTE = True dans un script (physique-chimie, 11/11/2026, le père : « rends-la plus vivante, avec plus
     # d'intonations ») : la voix clonée dit le passage phrase par phrase, trois prises par phrase, et garde la plus
     # expressive parmi les prises sans mot parti dans l'aigu (voix_qwen.dire, phrases=True). Clé de cache distincte.
     vivante = bool(getattr(ep, "VOIX_VIVANTE", False))
@@ -326,7 +326,7 @@ def generer(nom_module):
     for sc in ep.SCENES:
         t0 = t
         hu = sc.get("humeur", HUMEUR_DEFAUT)
-        if site == "dnl":   # vidéos DNL, histoire et géographie (G1 depuis le 05/12/2026, Cengiz) : salon, archives, marche
+        if site == "dnl":   # vidéos DNL, histoire et géographie (G1 depuis le 05/12/2026, le père) : salon, archives, marche
             hu = musique.humeur_dnl(hu, sc.get("fond", "nuit"), ep.CODE)
         humeurs.append((t0 if humeurs else 0.0, hu))
         mots_sc = []          # (instant, mot) dits par le narrateur dans la scène
@@ -473,7 +473,7 @@ def generer(nom_module):
     pv *= 0.89 / max(crete, 1e-9)   # brouillon muet : crête nulle
     tt = np.arange(n) / SR
     if site in ("pc", "svt", "dnl"):
-        # musiques propres à ces sites, choisies avec Cengiz dans leurs sessions (PC « labo », SVT lo-fi en cinq
+        # musiques propres à ces sites, choisies avec le père dans leurs sessions (PC « labo », SVT lo-fi en cinq
         # thèmes qui tournent, DNL salon / archives / marche) : une humeur par chapitre, fondu enchaîné de 2,5 s
         mus = np.zeros(n)
         poids_total = np.zeros(n)

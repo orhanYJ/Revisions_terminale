@@ -114,7 +114,7 @@ def main():
     open(sortie, "w", encoding="utf-8").write(html)
     # service worker : liste de précache et nom de cache tirés du contenu (plus de numéro à monter à la main)
     imgs = sorted(f for f in os.listdir(os.path.join(med, "img"))) if os.path.isdir(os.path.join(med, "img")) else []
-    assets = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "assistant.js?v=12"] + \
+    assets = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "assistant.js?v=13"] + \
         ["polices/" + f for f in sorted(os.listdir(os.path.join(med, "polices"))) if f.endswith(".woff2")] + \
         ["lecons/%s.bin?v=%s" % (c["id"], c["v"]) for c in chaps] + list(fichiers.values()) + ["img/" + f for f in imgs]
     h = hashlib.sha1(html.encode("utf-8"))

@@ -1,7 +1,7 @@
 """Voix de la série par clonage local (Qwen3-TTS, modèle Base, licence Apache 2.0, gratuit et sans limite).
 
 Chaque voix part d'un court enregistrement de référence (voix_ref/*.wav, voix de synthèse créées pour la série,
-choisies par Cengiz le 30/10/2026) : le timbre reste exactement le même d'un passage et d'un épisode à l'autre.
+choisies par le père le 30/10/2026) : le timbre reste exactement le même d'un passage et d'un épisode à l'autre.
 Le modèle ne donne pas l'instant des mots : la reconnaissance vocale (faster-whisper) les retrouve, puis on les
 recale sur le texte lu. Un passage mal dit (transcription trop éloignée du texte) est refait avec une autre graine.
 
@@ -221,7 +221,7 @@ def prise_phrase(ph, voix, langue, i=0, series=None, graine=None):
 
 
 def _dire_phrases(texte, voix, langue):
-    """Voix « vivante » (11/11/2026, Cengiz : « rends-la plus vivante, avec plus d'intonations ») : la voix clonée
+    """Voix « vivante » (11/11/2026, le père : « rends-la plus vivante, avec plus d'intonations ») : la voix clonée
     dérape surtout dans les longs passages (un mot isolé part dans l'aigu, à 135-176 % du registre) ; dite phrase par
     phrase, elle reste juste. Trois prises par phrase en un seul appel (lot : environ 1,4 fois le temps d'une prise),
     une deuxième série si aucune n'est propre ; on garde, parmi les prises sans dérapage, la plus expressive
@@ -254,11 +254,11 @@ def dire(texte, voix, chemin, tempo=1.0, langue="fr", phrases=False):
     m = _charger()
     p = _prompt(voix)
     # Chaque prise est jugée sur deux plans : la justesse (reconnaissance vocale) et l'intonation (prosodie.py :
-    # une prise monocorde est refaite, demande de Cengiz du 06/11/2026 : « une voix naturelle, des intonations,
+    # une prise monocorde est refaite, demande du père du 06/11/2026 : « une voix naturelle, des intonations,
     # moins de robotisme »). On garde la prise juste la plus vivante ; au plus quatre prises.
     import prosodie
     reg = registre(voix)
-    # Défauts de voix (10/11/2026, Cengiz : « souvent elle vrille, elle prononce mal, elle fait des trucs haut et
+    # Défauts de voix (10/11/2026, le père : « souvent elle vrille, elle prononce mal, elle fait des trucs haut et
     # robotique ») : une prise trop haute, qui décroche, qui bafouille après le dernier mot ou au débit anormal passe
     # après toutes les prises propres, et on tente jusqu'à six prises tant qu'aucune n'est propre. Un passage écarté
     # par controle_voix.py --rejeter repart avec d'autres graines (nombre de rejets déjà faits).
