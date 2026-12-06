@@ -37,16 +37,15 @@
       fr: "", en: "" },
     { id: "claude", nom: "Claude", url: "https://claude.ai/new?q=", q: true,
       fr: "Réservé aux 18 ans et plus", en: "For users aged 18 and over" },
-    /* plus respectueuses : sans compte, conversations non gardées ni utilisées pour entraîner un modèle */
+    /* Lumo et Euria : sans compte, conversations non gardées ni utilisées pour entraîner un modèle */
     { id: "lumo", nom: "Lumo", url: "https://lumo.proton.me/", q: false,
       fr: "Proton, Suisse, conversations chiffrées. Question copiée, colle-la dans Lumo",
       en: "Proton, Switzerland, encrypted chats. Question copied, paste it into Lumo" },
     { id: "euria", nom: "Euria", url: "https://euria.infomaniak.com/", q: false,
       fr: "Infomaniak, Suisse, énergie renouvelable. Question copiée, colle-la dans Euria",
       en: "Infomaniak, Switzerland, renewable energy. Question copied, paste it into Euria" },
-    { id: "duck", nom: "Duck.ai", url: "https://duck.ai/", q: false,
-      fr: "DuckDuckGo, anonyme. Question copiée, colle-la dans Duck.ai",
-      en: "DuckDuckGo, anonymous. Question copied, paste it into Duck.ai" }
+    { id: "perplexity", nom: "Perplexity", url: "https://www.perplexity.ai/search?q=", q: true,
+      fr: "Cite ses sources", en: "Cites its sources" }
   ];
   var ia = IAS[0];   /* choix gardé en mémoire le temps de la page seulement */
   var EN = LANGUE === "en";
