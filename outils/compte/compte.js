@@ -106,11 +106,11 @@
   function messageErreur(e) {
     var c = (e && e.code) || "";
     if (c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request" || c === "auth/user-cancelled") return "";
-    if (c === "auth/popup-blocked") return "La fenêtre de connexion a été bloquée. Autorise les fenêtres pop-up pour ce site, puis réessaie.";
-    if (c === "auth/network-request-failed" || (e && e.message === "reseau")) return "Pas de connexion internet : réessaie quand tu auras du réseau.";
-    if (c === "auth/unauthorized-domain") return "Cette adresse n'est pas autorisée dans Firebase (domaines autorisés).";
+    if (c === "auth/popup-blocked") return "Fenêtre de connexion bloquée. Autorise les pop-up pour ce site, puis réessaie";
+    if (c === "auth/network-request-failed" || (e && e.message === "reseau")) return "Pas de connexion internet";
+    if (c === "auth/unauthorized-domain") return "Cette adresse n'est pas autorisée dans Firebase (domaines autorisés)";
     if (c === "auth/operation-not-supported-in-this-environment" || c === "auth/web-storage-unsupported")
-      return "La connexion ne marche pas ici. Ouvre le site dans Chrome (pas en navigation privée), connecte-toi, puis reviens dans l'appli.";
+      return "La connexion ne marche pas ici. Ouvre le site dans Chrome (pas en navigation privée), connecte-toi, puis reviens dans l'appli";
     return "La connexion a échoué" + (c ? " (" + c + ")" : "") + ". Réessaie.";
   }
 
@@ -152,7 +152,7 @@
         });
     }).then(function () { return SIMU ? null : lib.deleteUser(u); })
       .then(function () { E.enCours = 0; oublier(); E.erreur = ""; signaler(); return true; })
-      .catch(function (e) { E.enCours = 0; E.erreur = (e && e.code) ? messageErreur(e) : "La suppression a échoué. Réessaie."; signaler(); return false; });
+      .catch(function (e) { E.enCours = 0; E.erreur = (e && e.code) ? messageErreur(e) : "La suppression a échoué, réessaie"; signaler(); return false; });
   }
   function utilisateurSimule() {
     return { uid: SIMU.uid, email: SIMU.email, displayName: SIMU.nom || "", photoURL: SIMU.photo || "", getIdToken: function () { return Promise.resolve("simulation"); } };
@@ -284,8 +284,8 @@
       signaler();
     }).catch(function (e) {
       E.enCours = Math.max(0, E.enCours - 1);
-      if (e && e.status === 401) { E.erreur = "Ta session a expiré : déconnecte-toi puis reconnecte-toi."; }
-      else if (e && e.status === 403) { E.erreur = "La base en ligne a refusé l'accès (règles de sécurité)."; }
+      if (e && e.status === 401) { E.erreur = "Session expirée : déconnecte-toi puis reconnecte-toi"; }
+      else if (e && e.status === 403) { E.erreur = "La base en ligne a refusé l'accès (règles de sécurité)"; }
       else if (e && e.status) { E.erreur = "La synchronisation a échoué (erreur " + e.status + "). Elle sera retentée."; }
       else { E.horsLigne = true; }
       signaler();
@@ -384,22 +384,22 @@
         (session.photo && d.photo !== session.photo ? '<button type="button" class="cpt-btn" data-cpt="photo-google">Photo Google</button>' : '') +
         (d.photo ? '<button type="button" class="cpt-btn" data-cpt="sans-photo">Sans photo</button>' : '') + '</div></div>' +
         '<label class="cpt-champ">Prénom ou pseudo<input type="text" maxlength="30" autocomplete="nickname" data-cpt-nom value="' + esc(d.nom) + '"></label>' +
-        '<p class="cpt-txt">Ton nom et ta photo s\'affichent sur tes appareils, dans les sites de révision ; ils ne sont montrés à personne d\'autre.</p>' +
+        '<p class="cpt-txt">Visibles seulement sur tes appareils</p>' +
         '<div class="cpt-act"><button type="button" class="cpt-btn" data-cpt="annuler-profil">Annuler</button><button type="button" class="cpt-btn cpt-prim" data-cpt="enregistrer-profil">Enregistrer</button></div>';
     } else if ((E.statut === "deconnecte" || E.statut === "connexion") && el.__consent) {
       h = '<b class="cpt-titre">Avant de te connecter</b><ul class="cpt-liste">' +
-        '<li>Ta progression (cartes, mots, XP, réglages) sera enregistrée en ligne, chez Google Firebase, en Europe, pour la retrouver sur tes autres appareils.</li>' +
-        '<li>Ton compte est lié à ton adresse e-mail Google. Le responsable du site peut voir la liste des comptes (adresses e-mail), pas ce que tu révises.</li>' +
-        '<li>Rien n\'est vendu ni partagé, il n\'y a pas de publicité. Tu peux tout supprimer à tout moment, ici même.</li></ul>' +
+        '<li>Ta progression, tes analyses écrites et tes réglages sont enregistrés en ligne (Google Firebase, en Europe)</li>' +
+        '<li>Le compte est lié à ton adresse e-mail Google, que le responsable du site peut voir</li>' +
+        '<li>Ni publicité ni revente. Tout se supprime ici même</li></ul>' +
         '<p class="cpt-txt"><a class="cpt-lien" href="' + esc(CONFIDENTIALITE) + '" target="_blank" rel="noopener">Lire la page de confidentialité</a></p>' +
         '<div class="cpt-act"><button type="button" class="cpt-btn" data-cpt="annuler">Annuler</button>' +
         '<button type="button" class="cpt-btn cpt-prim" data-cpt="connecter"' + (E.statut === "connexion" ? ' disabled' : '') + '>' + G + (E.statut === "connexion" ? 'Connexion…' : 'J\'accepte et je me connecte') + '</button></div>';
     } else if (E.statut === "deconnecte") {
-      h = '<div class="cpt-tete">' + G + '<div><b class="cpt-titre">Compte</b><p class="cpt-txt">Connecte-toi avec Google pour retrouver ta progression sur tous tes appareils : téléphone, tablette, ordinateur.</p></div></div>' +
+      h = '<div class="cpt-tete">' + G + '<div><b class="cpt-titre">Compte</b><p class="cpt-txt">Ta progression sur tous tes appareils</p></div></div>' +
         '<div class="cpt-act"><button type="button" class="cpt-btn cpt-prim" data-cpt="ouvrir">' + G + 'Se connecter avec Google</button></div>';
     } else {
-      var etat = E.statut === "attente" ? "Reconnexion…" : E.enCours ? "Synchronisation…" : E.horsLigne ? "Hors ligne : ce sera synchronisé au retour du réseau." :
-        E.derniere ? "Synchronisé à " + heure(E.derniere) + "." : "Connecté.";
+      var etat = E.statut === "attente" ? "Reconnexion…" : E.enCours ? "Synchronisation…" : E.horsLigne ? "Hors ligne, synchronisation au retour du réseau" :
+        E.derniere ? "Synchronisé à " + heure(E.derniere) : "Connecté";
       var p = profil();
       h = '<div class="cpt-tete">' + avatar(p) +
         '<div><b class="cpt-titre">' + esc((p && p.nom) || "Connecté") + '</b><p class="cpt-txt">' + esc(E.email) + '</p></div></div>' +
@@ -407,7 +407,7 @@
         '<div class="cpt-act"><button type="button" class="cpt-btn" data-cpt="synchro"' + (E.statut !== "connecte" ? ' disabled' : '') + '>Synchroniser maintenant</button>' +
         '<button type="button" class="cpt-btn" data-cpt="profil"' + (E.statut !== "connecte" ? ' disabled' : '') + '>Modifier mon profil</button>' +
         '<button type="button" class="cpt-btn" data-cpt="deconnecter">Se déconnecter</button></div>' +
-        '<details class="cpt-plus"><summary>Supprimer mon compte</summary><p class="cpt-txt">Efface ton compte et ta progression en ligne. Ce qui est enregistré sur cet appareil reste.</p>' +
+        '<details class="cpt-plus"><summary>Supprimer mon compte</summary><p class="cpt-txt">Efface ton compte et tes données en ligne. Ce qui est sur cet appareil reste</p>' +
         '<button type="button" class="cpt-btn cpt-danger" data-cpt="supprimer"' + (E.statut !== "connecte" ? ' disabled' : '') + '>Supprimer définitivement</button></details>' +
         '<p class="cpt-txt">' + lien + '</p>';
     }

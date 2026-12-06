@@ -118,7 +118,7 @@
       enregistrer();
       majTitre(z);
       z.etat.innerHTML = bi("Enregistré sur cet appareil", "Saved on this device") +
-        (window.Compte && Compte.etat && Compte.etat().statut === "connecte" ? bi(" et sur ton compte", " and to your account") : "") + ".";
+        (window.Compte && Compte.etat && Compte.etat().statut === "connecte" ? bi(" et sur ton compte", " and to your account") : "");
     }
     z.ta.addEventListener("input", function () {
       ajuster();
