@@ -12,7 +12,7 @@ Ce que l'élève veut retenir : « des citations ou des moments clés ».
 import re
 from bs4 import BeautifulSoup
 from commun import paquets
-from _acloral import CONFIG as _CONFIG, CSS_DETAIL, txt, en, fr, e, phrases, qcard, detail_citation, fr_citation, cit_html, court
+from _acloral import CONFIG as _CONFIG, CSS_DETAIL, txt, en, fr, e, phrases, qcard, detail_citation, fr_citation, cit_html, court, sans_variantes, reserve
 
 NOM = "1984"
 SOURCE = "acl-oral-1984/index.html"
@@ -49,7 +49,9 @@ def place(v):
 
 
 def extraire(html):
-    soup = BeautifulSoup(html, "html.parser")
+    soup = sans_variantes(BeautifulSoup(html, "html.parser"))
+    # espace réservé (« rs » : carte réservée ; « xrs » : détail réservé) : la structure commentée, l'analyse
+    # des citations, le rôle des personnages, les intitulés analytiques et les ponts sont masqués sur le site
     sec = {s["id"]: s for s in soup.select("main section")}
 
     # --- l'intrigue : trois parties, huit passages localisés
@@ -60,7 +62,7 @@ def extraire(html):
         "k": "p2|structure", "t": "Structure",
         "q": "The three parts of the novel", "qq": "Name each part and what is at stake in it.",
         "r": "A relentless curve, from the awakening of revolt to its total crushing.", "pts": pts,
-        "x": "<p>The novel refuses the heroic pattern: Winston’s revolt leads only to his surrender.</p>",
+        "x": "<p>The novel refuses the heroic pattern: Winston’s revolt leads only to his surrender.</p>", "rs": 1,
     }]
     for d in soup.select("#p2 .memq .q"):
         v = txt(d.select_one(".v"))
@@ -77,12 +79,12 @@ def extraire(html):
     cits, qui = [], []
     for i, q in enumerate(sec["p8"].select(".qcard")):
         f = qcard(q)
-        cits.append({
+        cits.append(reserve({
             "k": "p8|cit|" + f["cit"][:48], "t": "Citation",
             "q": e(LOCUTEURS[i]), "qq": "Complete the quotation.", "cit": f["cit"],
             "r": e(f["ref"] if f["ref"].startswith("P") else re.sub(r"^[^·]*·\s*", "", f["ref"])),
             "x": detail_citation(f), "fr": fr_citation(f),
-        })
+        }))
         if i in QUI_P8:
             qui.append({
                 "k": "qui|" + f["cit"][:48], "t": "Qui le dit ?",
@@ -94,7 +96,7 @@ def extraire(html):
         cits.append({
             "k": "autre|cit|" + c, "t": "Citation",
             "q": e(qui_l), "qq": "Complete the quotation.", "cit": c,
-            "r": e(ou or qui_l), "x": "<p>" + e(montre) + "</p>",
+            "r": e(ou or qui_l), "x": "<p>" + e(montre) + "</p>", "xrs": 1,
         })
         qui.append({
             "k": "qui|" + c, "t": "Qui le dit ?",
@@ -111,8 +113,10 @@ def extraire(html):
             "k": "p3|" + nom, "t": "Mécanisme",
             "q": e(nom), "qq": "What does it do?", "r": e(role), "inv": True, "qqi": "Which mechanism of the novel?",
             "x": "<p>" + e(phrases(en(p.find("p", attrs={"data-lang": "en"})), 2, 380)) + "</p>",
-            "fr": e(fr(p.find("h5"))), "g": "concept", "qc": nom, "rc": role,
+            "fr": e(fr(p.find("h5"))), "g": "concept", "qc": nom, "rc": role, "xrs": 1,
         })
+        if p.find("h5").select_one(".reserve-seul"):
+            concepts[-1]["rs"] = 1   # l'intitulé (« Language as prison »…) est une analyse masquée
     persos = []
     for p in sec["p4"].select(".panel"):
         h = p.find("h5")
@@ -123,7 +127,7 @@ def extraire(html):
             "q": e(nom), "qq": "What does this character embody?", "r": e(role[:1].upper() + role[1:]),
             "inv": True, "qqi": "Which character?",
             "x": "<p>" + e(phrases(en(p.find("p", attrs={"data-lang": "en"})), 2, 380)) + "</p>",
-            "fr": e(fr(h).lstrip("— ")), "g": "perso", "qc": nom, "rc": role[:1].upper() + role[1:],
+            "fr": e(fr(h).lstrip("— ")), "g": "perso", "qc": nom, "rc": role[:1].upper() + role[1:], "rs": 1,
         })
     ponts = []
     for b in sec["p7"].select(".bridge"):
@@ -135,7 +139,7 @@ def extraire(html):
         ponts.append({
             "k": "p7|" + vers, "t": "Pont",
             "q": e(vers), "qq": "The contrast, in one formula?", "r": e(formule),
-            "x": "<p>" + e(phrases(avant, 2, 380)) + "</p>",
+            "x": "<p>" + e(phrases(avant, 2, 380)) + "</p>", "rs": 1,
         })
 
     unites = [
