@@ -61,7 +61,7 @@ requestAnimationFrame(function (t) { t0 = avant = t; requestAnimationFrame(image
 }
 function lancer() { sonder(1500, 1800); sonder(6000, 1800); }
 if (document.readyState === "complete") lancer(); else window.addEventListener("load", lancer);
-})();</script><!-- leger:fin --><!-- reserve:debut --><style>html:not(.reserve) .reserve-seul{display:none!important}</style><script>(function(){var r=false;try{r=localStorage.getItem("hub-reserve")==="1"}catch(e){}window.RESERVE=r;if(r)document.documentElement.classList.add("reserve")})()</script><!-- reserve:fin -->
+})();</script><!-- leger:fin --><!-- reserve:debut --><style>html:not(.reserve) .reserve-seul{display:none!important}</style><script>(function(){var r=false;try{r=localStorage.getItem("hub-reserve")==="1"}catch(e){}window.RESERVE=r;if(r)document.documentElement.classList.add("reserve")})()</script><!-- reserve:fin --><style id="reserve-site">html.reserve .sans-reserve{display:none!important}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ACL Écrit — British Literature · BFI</title>
 <!-- apercu:debut -->
@@ -906,7 +906,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
 </div>
 </section>
 <section class="area" data-route="atelier" data-fr="Atelier" data-en="Workshop">
-<div class="pane" id="atelier-bilan" data-route="atelier/bilan" data-fr="Le bilan" data-en="The verdict">
+<div class="pane reserve-seul" id="atelier-bilan" data-route="atelier/bilan" data-fr="Le bilan" data-en="The verdict">
 <h2 data-lang="fr">Le bilan</h2><h2 data-lang="en">The verdict</h2>
   <p data-lang="fr">Deux vraies copies d'élève, rédigées en <b>deux heures, en temps limité</b>, en Première. <em>Dancing at Lughnasa</em> : 11/20, palier KP11. <em>Brick Lane</em> : 13/20, palier KP14. Les notes portées en haut de chaque copie (B1− puis 16/20, B2− puis 20/20) sont les notes de <b>langue (LVA)</b>, pas de littérature.</p>
   <p data-lang="en">Two real student essays, written <b>under timed conditions, two hours each</b>, in Year 12. <em>Dancing at Lughnasa</em>: 11/20, band KP11. <em>Brick Lane</em>: 13/20, band KP14. The marks at the top of each script (B1− then 16/20, B2− then 20/20) are the <b>language (LVA)</b> marks, not the literature ones.</p>
@@ -1000,6 +1000,80 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
     <span class="mn-label" data-lang="en">Order of battle</span>
     <p data-lang="fr">Les défauts <b>1</b> et <b>2</b> sont mécaniques : une règle chacun, applicables dès la prochaine copie, et ils valent probablement deux points à eux seuls. Les défauts <b>3</b> et <b>6</b> sont ce qui sépare 13 de 17 : ils demandent de l'entraînement, pas une règle. Le <b>5</b> se travaille citation par citation.</p>
     <p data-lang="en">Flaws <b>1</b> and <b>2</b> are mechanical: one rule each, applicable from your next essay onwards, and probably worth two marks between them. Flaws <b>3</b> and <b>6</b> are what separates 13 from 17: they need practice, not a rule. Flaw <b>5</b> is worked quotation by quotation.</p>
+  </div>
+
+</div>
+<div class="pane sans-reserve" id="atelier-defauts" data-route="atelier/defauts" data-fr="Les six défauts" data-en="The six flaws">
+<h2 data-lang="fr">Les six défauts, par ordre de coût</h2><h2 data-lang="en">The six flaws, in order of cost</h2>
+
+  <div class="margin-note">
+    <span class="mn-label" data-lang="fr">La langue n'est pas le plafond</span>
+    <span class="mn-label" data-lang="en">Language is not the ceiling</span>
+    <p data-lang="fr">Dans le pack d'exemplars du BFI, l'essay noté 19/20 comporte des fautes d'anglais, ce que l'examinateur relève explicitement comme la preuve qu'on atteint le haut du barème sans expression parfaite. Ce qui sépare un essay de KP11 ou KP14 d'un essay de KP17, ce sont six habitudes de raisonnement, toutes identifiables et toutes réparables.</p>
+    <p data-lang="en">In the BFI exemplar pack, the essay awarded 19/20 contains errors of English, which the examiner explicitly notes as proof that the top band is reachable without perfect expression. What separates a KP11 or KP14 essay from a KP17 one is six habits of reasoning, all identifiable and all fixable.</p>
+  </div>
+
+  <div class="tbl-wrap"><table>
+    <tbody><tr>
+      <th data-lang="fr">Le défaut</th><th data-lang="en">The flaw</th>
+      <th data-lang="fr">Le commentaire type en marge</th><th data-lang="en">The typical margin comment</th>
+      <th data-lang="fr">Le geste correctif</th><th data-lang="en">The corrective move</th>
+    </tr>
+    <tr>
+      <td data-lang="fr"><b>1. Prêter des pensées à l'auteur</b><br>« Friel wants to show that… », « Ali believes that… »</td>
+      <td data-lang="en"><b>1. Ascribing thoughts to the author</b><br>"Friel wants to show that…", "Ali believes that…"</td>
+      <td data-lang="fr">« Don't ascribe ideas to the author » · « Don't make assumptions about what the author thinks! »</td>
+      <td data-lang="en">"Don't ascribe ideas to the author" · "Don't make assumptions about what the author thinks!"</td>
+      <td data-lang="fr">Sujet grammatical : <b>la pièce</b>, <b>la scène</b>, <b>le texte</b>, jamais l'écrivain. « The play stages… », « The scene withholds… »</td>
+      <td data-lang="en">Grammatical subject: <b>the play</b>, <b>the scene</b>, <b>the text</b>, never the writer. "The play stages…", "The scene withholds…"</td>
+    </tr>
+    <tr>
+      <td data-lang="fr"><b>2. « Society »</b><br>« Society forbids women to… »</td>
+      <td data-lang="en"><b>2. "Society"</b><br>"Society forbids women to…"</td>
+      <td data-lang="fr">« SOCIETY is a meaningless word » · « Don't write about SOCIETY. There is no monolithic thing like that. »</td>
+      <td data-lang="en">"SOCIETY is a meaningless word" · "Don't write about SOCIETY. There is no monolithic thing like that."</td>
+      <td data-lang="fr">Remplace par <b>un agent nommé</b> : Kate, Father Carlin, la paroisse, les voisines de Ballybeg, l'usine de gants.</td>
+      <td data-lang="en">Replace with <b>a named agent</b>: Kate, Father Carlin, the parish, the Ballybeg neighbours, the glove factory.</td>
+    </tr>
+    <tr>
+      <td data-lang="fr"><b>3. Ne pas répondre aux mots de la question</b><br>Un sujet en « How far… » sans qu'aucun paragraphe ne mesure le « how far ».</td>
+      <td data-lang="en"><b>3. Not answering the words of the question</b><br>A "How far…" question, and no paragraph weighs the "how far".</td>
+      <td data-lang="fr">« Make sure you take all the words from the question explicitly into account, otherwise you end up a bit off topic. »</td>
+      <td data-lang="en">"Make sure you take all the words from the question explicitly into account, otherwise you end up a bit off topic."</td>
+      <td data-lang="fr">Cinq minutes de décomposition avant d'écrire : chaque mot de la question t'engage à quelque chose de précis.</td>
+      <td data-lang="en">Five minutes of unpacking before you write: every word of the question commits you to something specific.</td>
+    </tr>
+    <tr>
+      <td data-lang="fr"><b>4. Affirmer au lieu de démontrer</b></td>
+      <td data-lang="en"><b>4. Asserting instead of demonstrating</b></td>
+      <td data-lang="fr">« HOW? WHEN? » · « strong and imprecise assertion. Be more careful » · « you're jumping to conclusions as if this were explicit »</td>
+      <td data-lang="en">"HOW? WHEN?" · "strong and imprecise assertion. Be more careful" · "you're jumping to conclusions as if this were explicit"</td>
+      <td data-lang="fr">Une affirmation forte réclame la phrase suivante : le mécanisme. Pas « la société l'empêche », mais <b>qui</b>, <b>par quel moyen</b>, <b>à quel moment de la pièce</b>.</td>
+      <td data-lang="en">A strong claim demands the next sentence: the mechanism. Not "society prevents her", but <b>who</b>, <b>by what means</b>, <b>at what point in the play</b>.</td>
+    </tr>
+    <tr>
+      <td data-lang="fr"><b>5. Citer sans analyser les mots</b><br>La citation est recopiée, puis la phrase suivante passe à l'idée d'après.</td>
+      <td data-lang="en"><b>5. Quoting without analysing the words</b><br>The quotation is copied out, then the next sentence moves on to the next idea.</td>
+      <td data-lang="fr">« Interesting wording that ought to be analysed » · « in your analysis of quotes, take all words into account, especially the ones that seem the most deliberate »</td>
+      <td data-lang="en">"Interesting wording that ought to be analysed" · "in your analysis of quotes, take all words into account, especially the ones that seem the most deliberate"</td>
+      <td data-lang="fr">Choisis <b>deux mots</b> dans la citation et demande : pourquoi celui-là et pas son synonyme ?</td>
+      <td data-lang="en">Pick <b>two words</b> in the quotation and ask: why this one and not its synonym?</td>
+    </tr>
+    <tr>
+      <td data-lang="fr"><b>6. Tout est binaire</b><br>Oppression / libération, victime / héroïne.</td>
+      <td data-lang="en"><b>6. Everything is binary</b><br>Oppression / liberation, victim / heroine.</td>
+      <td data-lang="fr">« Avoid black on white simplistic thinking, focus on ambiguity instead » · « that's true but not all! »</td>
+      <td data-lang="en">"Avoid black on white simplistic thinking, focus on ambiguity instead" · "that's true but not all!"</td>
+      <td data-lang="fr">La formule à installer : <b>« Read one way… Read another… The play declines to settle it. »</b> C'est le geste qui sépare KP14 de KP20.</td>
+      <td data-lang="en">The formula to install: <b>"Read one way… Read another… The play declines to settle it."</b> That is the move separating KP14 from KP20.</td>
+    </tr>
+  </tbody></table></div>
+
+  <div class="method-note">
+    <span class="mn-label" data-lang="fr">L'ordre de bataille</span>
+    <span class="mn-label" data-lang="en">Order of battle</span>
+    <p data-lang="fr">Les défauts <b>1</b> et <b>2</b> sont mécaniques : une règle chacun, applicables dès le prochain essay, et ils valent probablement deux points à eux seuls. Les défauts <b>3</b> et <b>6</b> sont ce qui sépare KP14 de KP17 : ils demandent de l'entraînement, pas une règle. Le <b>5</b> se travaille citation par citation.</p>
+    <p data-lang="en">Flaws <b>1</b> and <b>2</b> are mechanical: one rule each, applicable from your next essay onwards, and probably worth two marks between them. Flaws <b>3</b> and <b>6</b> are what separates KP14 from KP17: they need practice, not a rule. Flaw <b>5</b> is worked quotation by quotation.</p>
   </div>
 
 </div>
@@ -1208,8 +1282,8 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
   <div class="placeholder">
     <span class="eyebrow" data-lang="fr">Question : « Is it fair to say that Nazneen is a victim of fate in the first four chapters of Brick Lane? »</span>
     <span class="eyebrow" data-lang="en">Question: "Is it fair to say that Nazneen is a victim of fate in the first four chapters of Brick Lane?"</span>
-    <p data-lang="fr">En travaux. Copie de 13/20, palier KP14.</p>
-    <p data-lang="en">Work in progress. A 13/20 script, band KP14.</p>
+    <p data-lang="fr">En travaux</p>
+    <p data-lang="en">Work in progress</p>
   </div>
 </div>
 <div class="pane" id="atelier-exercices" data-route="atelier/exercices" data-fr="Exercices ciblés" data-en="Targeted drills">
@@ -1343,7 +1417,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
 
   /* espace réservé : sans le mot de passe, les parties marquées reserve-seul n'existent pas pour le routeur, le sommaire et la recherche */
-  function vis(el) { return window.RESERVE === true || !el.classList.contains('reserve-seul'); }
+  function vis(el) { return window.RESERVE === true ? !el.classList.contains('sans-reserve') : !el.classList.contains('reserve-seul'); }
   var areasEl = $$('.area').filter(vis);
   var edge = $('#edge');
   var sheet = $('#sheet');
@@ -1526,7 +1600,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
         if (n.getAttribute('data-lang') !== LANG) { n.parentNode.removeChild(n); }
       });
       $$('textarea', c).forEach(function (n) { n.parentNode.removeChild(n); });
-      if (window.RESERVE !== true) { $$('.reserve-seul', c).forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); }); }
+      $$(window.RESERVE === true ? '.sans-reserve' : '.reserve-seul', c).forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
       var txt = (c.textContent || '').replace(/\s+/g, ' ').trim();
       $$('textarea.cit', o.el).forEach(function (a) { if (a.value) txt += ' ' + a.value.replace(/\s+/g, ' '); });
       return { route: o.route, path: o.path, txt: txt, low: fold(txt) };

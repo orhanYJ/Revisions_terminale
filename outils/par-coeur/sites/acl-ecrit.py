@@ -6,7 +6,7 @@ Deux unités :
   pièges classiques), les amorces de phrases. Les listes deviennent des cartes « points clés ».
 - « Critical toolkit » : les verbes d'analyse (nuance -> verbes) et le glossaire critique
   (terme -> définition, posée aussi à l'envers : définition -> terme).
-L'Atelier (copies d'élève réécrites) n'est pas repris : ce n'est pas un savoir à apprendre par cœur.
+L'Atelier n'est pas repris : ce n'est pas un savoir à apprendre par cœur.
 Contenu en anglais (langue de l'épreuve), traduction du site dans le volet « En français ».
 """
 import re
