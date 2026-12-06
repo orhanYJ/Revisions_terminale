@@ -56,6 +56,18 @@
   /* ---------- programme ---------- */
   var QS = {};
   PROG.forEach(function (c) { c.qs.forEach(function (q) { q.champ = c.nom; q.champId = c.id; QS[q.id] = q; }); });
+  /* chapitre « En travaux » (EN_TRAVAUX de build.py) : entrée sans lien, contenu absent de la page */
+  function enTravaux(id) { return !!(QS[id] && QS[id].statut === "travaux"); }
+  /* les liens internes vers un chapitre en travaux (cours, épreuve, savoir-faire) deviennent du texte simple */
+  function sansLiensTravaux(racine) {
+    $$('a[href^="#"]', racine).forEach(function (a) {
+      var m = decodeURIComponent(a.getAttribute("href").slice(1)).match(/^[^:/]+/);
+      if (!m || !enTravaux(m[0])) return;
+      var s = document.createElement("span");
+      s.className = a.className; s.innerHTML = a.innerHTML;
+      a.parentNode.insertBefore(s, a); a.parentNode.removeChild(a);
+    });
+  }
 
   /* ---------- couches (menu, recherche) : bouton retour du téléphone ---------- */
   var couche = null, apres = null;
@@ -100,6 +112,7 @@
     PROG.forEach(function (c) {
       h += '<div class="nav-t">' + esc(c.nom) + "</div>";
       c.qs.forEach(function (q) {
+        if (q.statut === "travaux") { h += '<a class="off" aria-disabled="true"><span class="pc">' + esc(q.code) + "</span>" + esc(q.court) + '<span class="bt">En travaux</span></a>'; return; }
         h += '<a href="#' + q.id + '" data-r="' + q.id + '"><span class="pc">' + esc(q.code) + "</span>" + esc(q.court) + (q.statut === "bt" ? '<span class="bt">Bientôt</span>' : "") + "</a>";
       });
     });
@@ -574,6 +587,11 @@
       h += '<section class="champ"><h3>' + esc(c.nom) + "</h3><div class=\"qs\">";
       c.qs.forEach(function (q) {
         var red = q.statut === "red";
+        if (q.statut === "travaux") {
+          h += '<div class="qc bt off"><span class="qc-n" aria-hidden="true">' + NUMQ[q.id] + "</span>" + (ICQ[q.id] ? ic(ICQ[q.id], "qc-ic") : "") +
+            '<span class="pastille bt">En travaux</span> ' + (q.ecrit ? "" : '<span class="pastille non">Hors écrit</span>') + '<span class="qt">' + esc(q.titre) + "</span></div>";
+          return;
+        }
         h += '<a class="qc' + (red ? " red" : " bt") + '" href="#' + q.id + '"><span class="qc-n" aria-hidden="true">' + NUMQ[q.id] + "</span>" + (ICQ[q.id] ? ic(ICQ[q.id], "qc-ic") : "") +
           (red ? "" : '<span class="pastille bt">Bientôt</span> ') + (q.ecrit ? "" : '<span class="pastille non">Hors écrit</span>') +
           '<span class="qt">' + esc(q.titre) + '</span><span class="qd">' + q.objectifs.length + " objectifs d'apprentissage" + (red ? "" : " · notions listées") + "</span></a>";
@@ -708,6 +726,7 @@
   function rendre() {
     var r = lireRoute(), v;
     if (r.page === "recherche") { history.replaceState(null, "", "#accueil"); r = lireRoute(); setTimeout(function () { ouvrir("srch"); $("#sq").focus(); }, 0); }
+    if (enTravaux(r.page)) { try { history.replaceState(null, "", "#accueil"); } catch (e) { } r = lireRoute(); }
     if (QS[r.page]) v = QS[r.page].statut === "red" && CH[r.page] ? vueChapitre(QS[r.page], r.sous) : vueBientot(QS[r.page]);
     else if (r.page === "epreuve") v = vueEpreuve();
     else if (r.page === "outils") v = vueOutils();
@@ -716,6 +735,7 @@
     else if (r.page === "entrainement") v = vueEntrainement(r.sous);
     else { v = vueAccueil(); r.page = "accueil"; }
     app.innerHTML = '<div class="vue">' + v.html + '<footer class="pied">Faits &amp; Courbes · site de révision indépendant, contenu original rédigé d\'après le programme officiel. Les chiffres sont datés et sourcés. Les sujets marqués « inventé pour le site » ne sont pas des annales.</footer></div>';
+    sansLiensTravaux(app);
     monter(app);
     if (v.apres) v.apres(app);
     if (mouvement()) {
@@ -757,7 +777,7 @@
       ch.bac.forEach(function (b, i) { aj(b.t, q.court + " · sujet", "#" + id + "/bac", texteDe(b.enonce)); });
       aj("À retenir : " + q.court, q.court + " · fiche", "#" + id + "/fiche", texteDe(ch.retenir));
     });
-    PROG.forEach(function (c) { c.qs.forEach(function (q) { if (q.statut !== "red") aj(q.titre, "Bientôt · " + c.nom, "#" + q.id, q.objectifs.join(" ") + " " + q.notions.join(" ")); }); });
+    PROG.forEach(function (c) { c.qs.forEach(function (q) { if (q.statut !== "red" && q.statut !== "travaux") aj(q.titre, "Bientôt · " + c.nom, "#" + q.id, q.objectifs.join(" ") + " " + q.notions.join(" ")); }); });
     AUTEURS.forEach(function (a) { aj(a.n, "Auteur · " + [a.ch].concat(a.aussi || []).map(function (c) { return QS[c].court; }).join(" · "), "#auteurs", texteDe(a.l)); });
     var tmp = document.createElement("div");
     [["#epreuve", "L'épreuve", EPREUVE], ["#outils", "Savoir-faire", OUTILS]].forEach(function (p) {
@@ -826,6 +846,7 @@
     $("#voile").onclick = function () { fermer(); };
     $("#lat").addEventListener("click", function (e) {
       var a = e.target.closest("a"); if (!a || couche !== "menu") return;
+      if (!a.hasAttribute("href")) { e.preventDefault(); return; }
       e.preventDefault(); fermer(a.getAttribute("href"));
     });
     function ouvrirRech() { ouvrir("srch"); var i = $("#sq"); i.focus(); if (i.value) i.select(); chercher(i.value); }

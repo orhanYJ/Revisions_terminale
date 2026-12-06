@@ -18,6 +18,22 @@
   function sans(s) { return String(s).replace(/<[^>]+>/g, ""); }
   function norm(s) { return sans(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’']/g, " "); }
   function theme(id) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i]; return null; }
+  /* thème « En travaux » (EN_TRAVAUX de build.py) : entrée sans lien ; ses chapitres et son dossier ne sont pas dans la page.
+     Vrai pour « t4 » comme pour « t4-a1 ». */
+  function enTravaux(h) { var t = theme(String(h).split("-")[0]); return !!(t && t.statut === "travaux"); }
+  /* les liens internes vers un thème en travaux (épreuve, renvois d'un cours) deviennent du texte simple */
+  function sansLiensTravaux(racine) {
+    if (!racine.querySelectorAll) return;
+    var l = $$('a[href^="#"]', racine);
+    if (racine.matches && racine.matches('a[href^="#"]')) l.push(racine);
+    l.forEach(function (a) {
+      var h = decodeURIComponent(a.getAttribute("href").slice(1)).split(/[@:]/)[0];
+      if (!enTravaux(h) || !a.parentNode) return;
+      var s = document.createElement("span");
+      s.className = a.className; s.innerHTML = a.innerHTML;
+      a.parentNode.insertBefore(s, a); a.parentNode.removeChild(a);
+    });
+  }
   function ic(n, cl) { return '<svg class="ic ' + (cl || "") + '" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
   function melange(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   var MO = function () { return document.documentElement.classList.contains("mo"); };
@@ -35,10 +51,12 @@
           var lib = k === 0 ? "Introduction" : (k === 3 ? "Objet conclusif" : "Axe " + k);
           h += '<a class="sous" href="#' + b.ch + '" data-r="' + b.ch + '"><span class="num">' + (k === 0 ? "IN" : k === 3 ? "OC" : "A" + k) + '</span>' + lib + '</a>';
         });
+      } else if (t.statut === "travaux") {
+        h += '<h2>Thème ' + t.n + '</h2><a class="off" aria-disabled="true">' + ic("th" + t.n) + '<span>' + typo(t.titre.split(" :")[0]) + '</span><span class="bt">En travaux</span></a>';
       }
     });
-    if (THEMES.some(function (t) { return t.statut !== "redige"; })) h += '<h2>À venir</h2>';
-    THEMES.forEach(function (t) { if (t.statut !== "redige") h += '<a href="#' + t.id + '" data-r="' + t.id + '">' + ic("th" + t.n) + '<span>Thème ' + t.n + '</span><span class="bt">BIENTÔT</span></a>'; });
+    if (THEMES.some(function (t) { return t.statut !== "redige" && t.statut !== "travaux"; })) h += '<h2>À venir</h2>';
+    THEMES.forEach(function (t) { if (t.statut !== "redige" && t.statut !== "travaux") h += '<a href="#' + t.id + '" data-r="' + t.id + '">' + ic("th" + t.n) + '<span>Thème ' + t.n + '</span><span class="bt">BIENTÔT</span></a>'; });
     h += '<h2>Préparer le bac</h2><a href="#epreuve" data-r="epreuve">' + ic("stylo") + 'L\'épreuve</a><a href="#entrainement" data-r="entrainement">' + ic("cible") + 'Entraînement</a><a href="#ressources" data-r="ressources">' + ic("livre") + 'Ressources</a>';
     $("#nav").innerHTML = h;
     $("#nav-fermer").addEventListener("click", fermerNav);
@@ -73,6 +91,7 @@
     if (h.indexOf("@") > 0) { cible = h.split("@")[1]; h = h.split("@")[0]; }
     if (h.indexOf(":") > 0) { onglet = h.split(":")[1]; h = h.split(":")[0]; }
     fermerNav();
+    if (enTravaux(h)) { try { history.replaceState(null, "", "#accueil"); } catch (e) {} h = "accueil"; cible = onglet = null; }
     var base = h;
     if (cible && PAGE === h + ":" + (onglet || "")) { allerA(h, cible); return; }
     PAGE = h + ":" + (onglet || "");
@@ -118,11 +137,17 @@
     h += '<section class="une"><svg class="radar" viewBox="0 0 260 260" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="130" cy="130" r="40"/><circle cx="130" cy="130" r="80"/><circle cx="130" cy="130" r="120"/><path d="M130 0V260M0 130H260"/></g><g class="balai"><path d="M130 130L130 10A120 120 0 0 1 233 70Z" fill="currentColor" opacity=".35"/></g>' + [[178, 88], [92, 70], [206, 168], [64, 150], [150, 214], [110, 116]].map(function (p, i) { return '<circle class="blip" style="animation-delay:' + (i * 1) + 's" cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="#FF5B49"/>'; }).join("") + '</svg>';
     h += '<span class="classif">DOSSIER CLASSÉ · HGGSP · TERMINALE</span><h1>Ligne <i>rouge</i></h1>';
     h += '<p>' + typo("Histoire-géographie, géopolitique et sciences politiques.") + '</p></section>';
-    h += '<div class="raccourcis"><a href="#t2">' + ic("th2") + 'Thème 2 (écrit chaque année)</a><a href="#t5">' + ic("th5") + 'Thème 5 (écrit chaque année)</a><a href="#epreuve">' + ic("stylo") + 'L\'épreuve</a><a href="#entrainement">' + ic("cible") + 'S\'entraîner</a><a href="#ressources">' + ic("livre") + 'Ressources</a></div>';
+    h += '<div class="raccourcis">' + ["t2", "t5"].filter(function (id) { return !enTravaux(id); }).map(function (id) { return '<a href="#' + id + '">' + ic("th" + id.slice(1)) + 'Thème ' + id.slice(1) + ' (écrit chaque année)</a>'; }).join("") + '<a href="#epreuve">' + ic("stylo") + 'L\'épreuve</a><a href="#entrainement">' + ic("cible") + 'S\'entraîner</a><a href="#ressources">' + ic("livre") + 'Ressources</a></div>';
     h += '<div class="alerte"><b>Bac 2027 :</b> ' + typo("l'écrit porte sur les thèmes 2, 4, 5 et 6 (rotation fixée par la note de service du 11 septembre 2026). Les thèmes 1 et 3 ne sont pas à l'écrit en 2027, mais ils restent au programme, au Grand oral, et reviennent à l'écrit en 2028.") + '</div>';
     h += '<h2 class="sec"><span class="n">00</span>La carte du programme</h2><div class="programme">';
     THEMES.forEach(function (t) {
       var red = t.statut === "redige";
+      if (t.statut === "travaux") {
+        h += '<div class="carte-p onglet dossier off" data-onglet="Thème ' + t.n + ' · ' + t.h + '"><span class="tampon gris">En travaux</span>';
+        h += '<div class="tete">' + ic("th" + t.n, "th") + '<div><h3>' + typo(t.titre) + '</h3><div class="ecr">Écrit 2027 : <b class="' + (t.ecrit27 ? "oui" : "non") + '">' + (t.ecrit27 ? "oui" : "non") + '</b></div></div></div>';
+        h += '<div class="puces">' + [t.intro].concat(t.axes, [t.otc]).map(function (b, k) { return '<span>' + (k === 0 ? "Introduction" : (k === t.axes.length + 1 ? "Objet conclusif" : "Axe " + k)) + '</span>'; }).join("") + '</div></div>';
+        return;
+      }
       h += '<div class="carte-p onglet dossier" data-onglet="Thème ' + t.n + ' · ' + t.h + '">';
       h += '<span class="tampon ' + (red ? "" : "gris") + '">' + (red ? "Rédigé" : "Bientôt") + '</span>';
       h += '<a class="tete" href="#' + t.id + '" style="text-decoration:none;color:inherit">' + ic("th" + t.n, "th") + '<div><h3>' + typo(t.titre) + '</h3><div class="ecr">Écrit 2027 : <b class="' + (t.ecrit27 ? "oui" : "non") + '">' + (t.ecrit27 ? "oui" : "non") + '</b></div></div></a>';
@@ -702,7 +727,7 @@
       DOSSIERS[t].notions.forEach(function (n) { INDEX.push({ t: n[0], s: "Notion · thème " + t.slice(1), x: n[1], h: "#" + t + ":plan" }); });
       DOSSIERS[t].frise.forEach(function (e) { INDEX.push({ t: e[3] + " (" + e[1] + ")", s: "Frise · thème " + t.slice(1), x: e[4], h: "#" + t + ":frise" }); });
     });
-    THEMES.forEach(function (t) { INDEX.push({ t: "Thème " + t.n + " · " + t.titre, s: t.statut === "redige" ? "Dossier" : "Bientôt", x: t.obj + " " + [t.intro].concat(t.axes, [t.otc]).map(function (b) { return b.t + " " + b.j.join(" "); }).join(" "), h: "#" + t.id }); });
+    THEMES.forEach(function (t) { if (t.statut === "travaux") return; INDEX.push({ t: "Thème " + t.n + " · " + t.titre, s: t.statut === "redige" ? "Dossier" : "Bientôt", x: t.obj + " " + [t.intro].concat(t.axes, [t.otc]).map(function (b) { return b.t + " " + b.j.join(" "); }).join(" "), h: "#" + t.id }); });
     INDEX.push({ t: "L'épreuve écrite", s: "Bac", x: "durée 4 heures coefficient 16 dissertation étude critique grand oral thèmes évaluables 2027", h: "#epreuve" });
     INDEX.forEach(function (e) { e.n = norm(e.t + " " + e.x); e.nt = norm(e.t); });
   }
@@ -746,6 +771,9 @@
 
   /* ---------------- démarrage ---------------- */
   function demarrer() {
+    if ("MutationObserver" in window) new MutationObserver(function (recs) {
+      recs.forEach(function (r) { Array.prototype.forEach.call(r.addedNodes, function (n) { if (n.nodeType === 1) sansLiensTravaux(n); }); });
+    }).observe(APP, { childList: true, subtree: true });
     construireNav();
     $("#menu-btn").addEventListener("click", ouvrirNav);
     $("#voile-nav").addEventListener("click", fermerNav);
