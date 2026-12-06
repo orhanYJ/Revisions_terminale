@@ -90,6 +90,33 @@ def scenes(pane, ch, visibles):
             # français ne garde que ce que la page montre à tous
             if net(cle).rstrip(".") not in vis_en:
                 carte["rs"] = 1
+                # carte publique jumelle : ce qui se passe dans la scène, tel que la page le montre à tous
+                fait = vis_en
+                for debut in ("Scene %d" % i, titre + "."):
+                    if fait.startswith(debut):
+                        fait = fait[len(debut):].strip()
+                ph = re.split(r"(?<=[.!?])\s+(?=[A-Z“\"])", fait)
+                r = ph[0]
+                for x in ph[1:]:
+                    if len(r) + len(x) > 230:
+                        break
+                    r += " " + x
+                vf = re.sub(r'^<p[^>]*>\s*<span class="vref">.*?</span>\s*', "", str(vis_fr), flags=re.S)
+                vf = re.sub(r"</p>\s*$", "", vf).strip()
+                cartes.append({
+                    "k": "ch%d|fait|%s" % (ch, titre),
+                    "t": "Key moment · scene %d" % i,
+                    "q": titre,
+                    "qq": "What happens in this scene?",
+                    "r": r.strip(),
+                    "g": "fait",
+                    "fr": "<p><b>" + vref_fr + "</b> " + vf + "</p>",
+                    "date": ch + i / 100,
+                    "dl": ou,
+                    "ev": court(titre, 70),
+                })
+                if r != fait:
+                    cartes[-1]["x"] = "<p>" + fait + "</p>"
             else:
                 carte["xrs"] = 1
                 vf = re.sub(r'^<p[^>]*>\s*<span class="vref">.*?</span>\s*', "", str(vis_fr), flags=re.S)

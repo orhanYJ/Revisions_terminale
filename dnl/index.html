@@ -6948,7 +6948,11 @@ const TrainingPage = ({ lang }) => {
         tab === "quiz" ? React.createElement(TrainQuiz, { FR: FR }) :
         tab === "pdf" ? React.createElement(TrainFiches, { FR: FR, lang: lang }) :
           React.createElement("div", { className: "tr-help" },
-            React.createElement("p", null, FR ? "En travaux" : "Work in progress")))));
+            React.createElement("p", null, tab === "essay"
+              ? (FR ? "En travaux. Format officiel : une partie « Explain », une partie « Assess / How far »."
+                    : "Work in progress. Official format: an “Explain” part, an “Assess / How far” part.")
+              : (FR ? "En travaux. Format officiel : question a) « How useful… », puis question b)."
+                    : "Work in progress. Official format: question a) “How useful…”, then question b)."))))));
 };
 
 function App(
