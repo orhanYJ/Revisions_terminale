@@ -473,7 +473,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
 <!-- compte:debut — connexion et synchronisation (../commun/compte/ ; outils/compte/build.py) ; à conserver lors des mises à jour -->
 <script src="../commun/compte/compte.js?v=dee2d30d"></script>
 <!-- compte:fin -->
-<!-- analyse:debut --><script src="../commun/analyse/analyse.js?v=1c4d9b26" data-site="acl-lughnasa" defer></script><!-- analyse:fin -->
+<!-- analyse:debut --><script src="../commun/analyse/analyse.js?v=b6de9967" data-site="acl-lughnasa" defer></script><!-- analyse:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
 <script src="par-coeur.js?v=581af9e0" defer></script>
 <!-- par-coeur:fin -->
@@ -2099,7 +2099,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
       }
       var b = document.createElement('button'); b.type = 'button';
       b.innerHTML = '<span class="n">' + x.n + '</span><span class="t">' + x[L] + '<span class="d">' +
-        (x.dispo ? x.p : (L === 'fr' ? 'à venir' : 'coming soon')) + '</span></span>';
+        (x.dispo ? x.p : (L === 'fr' ? 'En travaux' : 'Work in progress')) + '</span></span>';
       b.disabled = !x.dispo;
       if (x.dispo) b.onclick = function () { charger(x.code); };
       b._code = x.code;

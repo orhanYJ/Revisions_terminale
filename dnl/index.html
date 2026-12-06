@@ -1236,7 +1236,7 @@ html.mo .scrim.show{animation:mo-fadein .28s ease both}
 <script src="../commun/compte/compte.js?v=dee2d30d"></script>
 <!-- compte:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
-<script src="par-coeur.js?v=35db640a" defer></script>
+<script src="par-coeur.js?v=a2db4429" defer></script>
 <!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=12" defer></script>
@@ -2722,7 +2722,7 @@ const H2_GRID = [
 
 const H2Cell = ({ v, FR, quiz }) => {
   const [shown, setShown] = useState(false);
-  if (!v) return React.createElement("td", { style: { padding: "7px 9px", color: "#9a917b", fontStyle: "italic", fontSize: 12, background: "#F1ECDF" } }, FR ? "à venir (II / III)" : "to come (II / III)");
+  if (!v) return React.createElement("td", { style: { padding: "7px 9px", color: "#9a917b", fontStyle: "italic", fontSize: 12, background: "#F1ECDF" } }, FR ? "En travaux" : "Work in progress");
   const txt = FR ? v[1] : v[0];
   if (quiz && !shown) return React.createElement("td", { style: { padding: "7px 9px", background: "#fff" } },
     React.createElement("button", { onClick: () => setShown(true), style: { width: "100%", border: "1px dashed " + H2C.gold, borderRadius: 4, padding: "8px 6px", fontSize: 12, color: H2C.gold, background: "#FBF8F0" } }, FR ? "Réciter, puis toucher" : "Recite, then tap"));
@@ -2749,9 +2749,7 @@ const H2Grid = ({ lang }) => {
             React.createElement("tr", null, React.createElement("td", { colSpan: 4, style: { background: H2C.parch, color: H2C.navy, textAlign: "center", fontSize: 11, letterSpacing: ".12em", fontWeight: 700, padding: "6px", borderTop: "1px solid #cdc4ae" } }, FR ? blk[1] : blk[0])),
             blk[2].map((row, ri) => React.createElement("tr", { key: ri, style: { borderTop: "1px solid #e3dccb" } },
               React.createElement("td", { style: { padding: "7px 9px", fontWeight: 600, color: H2C.navy, fontSize: 12.5, verticalAlign: "top" } }, FR ? row[1] : row[0]),
-              [2, 3, 4].map(c => React.createElement(H2Cell, { key: c, v: row[c], FR: FR, quiz: quiz }))))))))),
-      h2p(FR ? "Les cases « à venir (II / III) » renvoient aux parties II et III du chapitre."
-             : "Cells marked “to come (II / III)” refer to Parts II and III of the chapter.")));
+              [2, 3, 4].map(c => React.createElement(H2Cell, { key: c, v: row[c], FR: FR, quiz: quiz })))))))))));
 };
 
 /* 5 — Points de vigilance */
@@ -3062,8 +3060,8 @@ const H2_IDEO = [
     ["Marxism itself: no private property, no profit, no classes", "Le marxisme lui-même : ni propriété privée, ni profit, ni classes"]],
   [["Limits of control", "Limites du contrôle"],
     ["Had to deal with the Pope and keep the king", "Doit composer avec le pape et garder le roi"],
-    ["— to come (Part II)", "— à venir (partie II)"],
-    ["— to come (Part II)", "— à venir (partie II)"]]];
+    ["Work in progress", "En travaux"],
+    ["Work in progress", "En travaux"]]];
 const H2Ideo = ({ lang }) => {
   const FR = lang === "fr"; const L = FR ? 1 : 0;
   const heads = [["FASCISM", "FASCISME", H2C.fas], ["NAZISM", "NAZISME", H2C.naz], ["STALINISM", "STALINISME", H2C.sta]];
@@ -5110,7 +5108,7 @@ const avancement = FR => {
     if (vides.length) restes.push(nom + ", " + (FR ? (vides.length > 1 ? "thèmes " : "thème ") : (vides.length > 1 ? "themes " : "theme ")) + nums(vides));
   });
   const total = ORAL_SYLLABUS.length, n = total - ORAL_SYLLABUS.filter(th => !themeEcrit(th).length).length;
-  return { n: n, total: total, txt: (FR ? "Rédigé : " : "Written: ") + (faits.join(FR ? " ; " : "; ") || "—") + "." + (restes.length ? (FR ? " À venir : " : " To come: ") + restes.join(FR ? " ; " : "; ") + "." : "") };
+  return { n: n, total: total, txt: (FR ? "Rédigé : " : "Written: ") + (faits.join(FR ? " ; " : "; ") || "—") + "." + (restes.length ? (FR ? " En travaux : " : " Work in progress: ") + restes.join(FR ? " ; " : "; ") + "." : "") };
 };
 const coupeTheme = lab => {
   const m = lab.match(/^(Th[eè]me \d+(?:\s*\([^)]*\))?)\s*[:.—–-]\s*(.*)$/);
@@ -5170,7 +5168,7 @@ const Home = ({ lang, go, openSearch, openGloss, openTrain }) => {
                       React.createElement("span", { className: "tc-code" }, c[0]),
                       React.createElement("span", { className: "tc-title" }, title),
                       ok ? React.createElement(Icon, { name: "check", size: 14, className: "tc-state" })
-                         : React.createElement("span", { className: "tc-state soon" }, FR ? "à venir" : "to come")));
+                         : React.createElement("span", { className: "tc-state soon" }, FR ? "En travaux" : "Work in progress")));
                 })),
               React.createElement(OralBouton, { id: oralThemeId(subj, t), FR: FR })));
         }).concat(absents(subj).map(th => {
@@ -5180,7 +5178,7 @@ const Home = ({ lang, go, openSearch, openGloss, openTrain }) => {
             React.createElement("div", { className: "tc-body" },
               React.createElement("div", { className: "tc-num" }, num),
               React.createElement("h3", { className: "tc-name" }, name),
-              React.createElement("p", { className: "tc-vide" }, FR ? "à venir" : "to come")));
+              React.createElement("p", { className: "tc-vide" }, FR ? "En travaux" : "Work in progress")));
         }))))), React.createElement(PremBand, { lang: lang }));
 };
 
@@ -5545,7 +5543,7 @@ function ChapterPending({ data, accent, lang }) {
     React.createElement("div", { className: "pending-note" },
       React.createElement(Icon, { name: "quill", size: 22, className: "pending-ico" }),
       React.createElement("div", null,
-        React.createElement("strong", null, FR ? "Pas encore rédigé." : "Not written yet."))),
+        React.createElement("strong", null, FR ? "En travaux" : "Work in progress"))),
     issues.length ? React.createElement("div", { className: "ki-block" },
       React.createElement("div", { className: "ki-head " + accent },
         React.createElement(Icon, { name: "target", size: 18 }), FR ? "Key Issues : problématiques d'oral" : "Key Issues: oral topics"),
@@ -5652,7 +5650,7 @@ function SerieDNL({ code, lang }) {
       React.createElement("span", { className: "serie-n" }, e.n),
       vf ? React.createElement("span", { className: "serie-t" }, e.ft || e.fr || e.t)
          : React.createElement("span", { className: "serie-t" }, e.t, FR && React.createElement("small", null, e.fr)),
-      React.createElement("span", { className: "serie-d" }, c ? ((vf ? e.fmin : e.min) ? (vf ? e.fmin : e.min) + " min" : "") : (FR || vf ? "à venir" : "coming soon"))); })),
+      React.createElement("span", { className: "serie-d" }, c ? ((vf ? e.fmin : e.min) ? (vf ? e.fmin : e.min) + " min" : "") : (FR || vf ? "En travaux" : "Work in progress"))); })),
     cur && React.createElement("iframe", { ref: ref, key: cur, src: "serie/" + cur + ".html?embed=1", title: vf || FR ? "Vidéo du chapitre" : "Chapter video",
       style: { width: "100%", height: h, border: 0, display: "block", background: "transparent", marginTop: 12 }, allow: "fullscreen; autoplay", allowFullScreen: true }));
 }
@@ -5749,7 +5747,7 @@ function Chapter({
     const isOpen = fiche || !!open[i];
     const ni = sec.ideas.length, ns = nSchemas(sec);
     const meta = ni ? (ni + (FR ? (ni > 1 ? " idées" : " idée") : (ni > 1 ? " ideas" : " idea")) + (ns ? " · " + ns + (FR ? (ns > 1 ? " schémas" : " schéma") : (ns > 1 ? " figures" : " figure")) : ""))
-      : (FR ? "à venir · documents" : "to come · documents");
+      : (FR ? "En travaux" : "Work in progress");
     return React.createElement("div", { className: "section fold" + (isOpen ? " open" : "") + (ni ? "" : " pending"), key: i },
       React.createElement("button", { className: "section-head fold-head", onClick: () => setOpen(o => Object.assign({}, o, { [i]: !o[i] })), "aria-expanded": isOpen },
         React.createElement("span", { className: "section-num" }, sec.num),
@@ -5956,7 +5954,7 @@ function OralTab({ code, themeId, lang }) {
       ["hist", "geo"].map(sub => React.createElement("div", { key: sub, className: "or-syll-sub" },
         React.createElement("h4", null, sub === "hist" ? (FR ? "Histoire" : "History") : (FR ? "Géographie" : "Geography")),
         ORAL_SYLLABUS.filter(t => t.subject === sub).map(t => React.createElement("div", { key: t.id, className: "or-syll-th" + (t.fait ? " fait" : "") },
-          React.createElement("div", { className: "or-syll-t" }, FR ? t.theme[1] : t.theme[0], React.createElement("span", null, t.fait ? (FR ? "traité" : "taught") : (FR ? "à venir" : "to come"))),
+          React.createElement("div", { className: "or-syll-t" }, FR ? t.theme[1] : t.theme[0], React.createElement("span", null, t.fait ? (FR ? "traité" : "taught") : (FR ? "En travaux" : "Work in progress"))),
           t.issues.length ? React.createElement("ul", null, t.issues.map((q, i) => React.createElement("li", { key: i }, q))) : React.createElement("p", { className: "or-none" }, FR ? "Pas de key issue dans la liste." : "No key issue in the list."),
           React.createElement("p", { className: "or-terms" }, React.createElement("b", null, FR ? "Key Terms : " : "Key Terms: "), t.terms.length ? t.terms.join(" · ") : (FR ? "aucun dans la liste" : "none in the list"))))))));
 }
@@ -5990,7 +5988,7 @@ function Placeholder({
     className: "soon-title"
   }, name), React.createElement("div", {
     className: "soon-msg"
-  }, lang === "fr" ? "Pas encore rédigé." : "Not written yet."));
+  }, lang === "fr" ? "En travaux" : "Work in progress"));
 }
 // ============ INDEX DE RECHERCHE (construit une fois) ============
 const norm = s => (s || "").toString().toLowerCase()
@@ -6928,13 +6926,9 @@ const TrainFiches = ({ FR, lang }) => React.createElement("div", null,
     const lien = (lg, txt) => React.createElement("a", { key: lg, className: "tr-pdf" + (lg === lang ? " on" : ""), href: "fiches/" + code + "-" + lg + ".pdf", target: "_blank", rel: "noopener" }, txt);
     return React.createElement("div", { key: code, className: "tr-fiche" },
       React.createElement("span", { className: "tr-fcode" }, code),
-      React.createElement("span", { className: "tr-ftitre" }, titre, vide && React.createElement("span", { className: "tr-fpart" }, FR ? "partielle" : "partial")),
+      React.createElement("span", { className: "tr-ftitre" }, titre, vide && React.createElement("span", { className: "tr-fpart" }, FR ? "En travaux" : "Work in progress")),
       React.createElement("span", { className: "tr-flinks" }, lien("fr", "PDF FR"), lien("en", "PDF EN")));
-  })),
-  FICHES_PDF.some(code => CHAPTERS[code].sections.some(s => s.num !== "✓" && !(s.ideas || []).length)) && React.createElement("div", { className: "tr-help" },
-    React.createElement("p", null, FR
-      ? "« Partielle » : chapitre pas encore entièrement rédigé."
-      : "“Partial”: chapter not fully written yet.")));
+  })));
 const TRAIN_TABS = [["quiz", "Quiz", "Quiz"], ["pdf", "PDF sheets", "Fiches PDF"], ["essay", "Essays", "Essais"], ["dbq", "DBQ", "DBQ"]];
 const TrainingPage = ({ lang }) => {
   const FR = lang === "fr";
@@ -6948,17 +6942,13 @@ const TrainingPage = ({ lang }) => {
         React.createElement("div", null,
           React.createElement("h1", { className: "hero-title" }, FR ? "Entraînement" : "Practice")))),
     React.createElement("div", { className: "tr-tabs", role: "tablist" }, TRAIN_TABS.map(t => React.createElement("button", { key: t[0], role: "tab", "aria-selected": tab === t[0], className: "tr-tab" + (tab === t[0] ? " on" : ""), onClick: () => setTab(t[0]) },
-      t[1 + L], soon(t[0]) && React.createElement("span", { className: "tr-soon" }, FR ? "à venir" : "to come")))),
+      t[1 + L], soon(t[0]) && React.createElement("span", { className: "tr-soon" }, FR ? "En travaux" : "Work in progress")))),
     React.createElement("div", { className: "schema tr-card" },
       React.createElement("div", { className: "schema-body" },
         tab === "quiz" ? React.createElement(TrainQuiz, { FR: FR }) :
         tab === "pdf" ? React.createElement(TrainFiches, { FR: FR, lang: lang }) :
           React.createElement("div", { className: "tr-help" },
-            React.createElement("p", null, tab === "essay"
-              ? (FR ? "Pas encore rédigé. Format officiel : une partie « Explain », une partie « Assess / How far »."
-                    : "Not written yet. Official format: an “Explain” part, an “Assess / How far” part.")
-              : (FR ? "Pas encore rédigé. Format officiel : question a) « How useful… », puis question b)."
-                    : "Not written yet. Official format: question a) “How useful…”, then question b)."))))));
+            React.createElement("p", null, FR ? "En travaux" : "Work in progress")))));
 };
 
 function App(
