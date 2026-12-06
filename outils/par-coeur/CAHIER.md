@@ -83,3 +83,8 @@ Les noms de couleurs internes (`--fond`, `--encre`, `--acc`, `--vert`, `--rouge`
 ## Compte rendu
 
 Fichiers créés ; nombre de cartes par unité et par type ; poids de `par-coeur-data.js` ; l'identité et la mascotte en deux phrases ; les chemins de deux ou trois captures ; les erreurs du site repérées ; ce qui n'a pas pu être fait.
+
+
+## Cartes réservées (06/12/2026)
+
+`"rs": 1` : carte invisible sans l'espace réservé (`hub-reserve`), par exemple une carte d'analyse d'ACL. `"xrs": 1` : la carte reste, mais son détail `x` (et `xfr`) est retiré sans l'espace réservé. Le moteur les filtre au chargement (`filtrerReserve`). Ne jamais changer la clé `k` pour cela.
