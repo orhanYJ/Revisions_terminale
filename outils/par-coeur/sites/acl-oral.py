@@ -146,18 +146,20 @@ def extraire(html):
             f = qcard(q)
             ref = ref_en(sid, f["ref"])
             # l'intitulé visible sans l'espace réservé (certains intitulés de fiche sont une analyse masquée)
-            ref_v = ref_en(sid, f["ref_vis"]).rstrip(" ·") or ref
+            ref_v = ref_en(sid, f["ref_vis"]).rstrip(" ·")
+            apres = " · " + e(ref_v) if ref_v else ""
             cartes.append(reserve({
                 "k": sid + "|cit|" + f["cit"][:48], "t": "Citation",
-                "q": e(auteur) + ", <i>" + e(titre) + "</i> · " + e(ref_v), "qq": "Complete the quotation.", "cit": f["cit"],
-                "r": "<i>" + e(titre) + "</i> · " + e(ref_v),
+                "q": e(auteur) + ", <i>" + e(titre) + "</i>" + apres, "qq": "Complete the quotation.", "cit": f["cit"],
+                "r": "<i>" + e(titre) + "</i>" + apres,
                 "x": ('<p class="pq-ctx">' + e(ref) + "</p>" if ref_v != ref else "") + detail_citation(f), "fr": fr_citation(f),
             }))
             if i in QUEL[sid]:
                 quel.append({
-                    "k": "quel|" + f["cit"][:48], "t": "Quel poème ?", "q": cit_html(f["cit"]), "qq": "Which poem, and where?",
-                    "r": "<i>" + e(titre) + "</i> (" + e(auteur) + ") · " + e(ref_v),
-                    "x": "<p>" + e(f["procede"]) + "</p>", "xrs": 1, "g": "poeme", "qc": court(f["cit"]), "rc": titre + " · " + ref_v,
+                    "k": "quel|" + f["cit"][:48], "t": "Quel poème ?", "q": cit_html(f["cit"]), "qq": "Which poem, and where?" if ref_v else "Which poem?",
+                    "r": "<i>" + e(titre) + "</i> (" + e(auteur) + ")" + apres,
+                    "x": "<p>" + e(f["procede"]) + "</p>", "xrs": 1, "g": "poeme", "qc": court(f["cit"]),
+                    "rc": titre + (" · " + ref_v if ref_v else ""),
                 })
         unites.append({
             "id": sid, "titre": titre + ", " + auteur, "court": titre,

@@ -28,7 +28,7 @@
   /* ---------- CONFIG (propre à chaque site, écrit par outils/par-coeur/build.py) ---------- */
   var SITE = "acl-oral-1984";
   var NOM = "1984";
-  var DONNEES = "par-coeur-data.js?v=42582ba7";
+  var DONNEES = "par-coeur-data.js?v=bcfcf1c3";
   var COULEURS = {"fond": "var(--char-2, #1b1815)", "fond2": "var(--char, #12100e)", "encre": "var(--ash, #ded3c9)", "encre2": "var(--ash-dim, #9a8f84)", "trait": "var(--line, #332c25)", "acc": "var(--ember, #d5642a)", "acc-fonce": "var(--ember-soft, #e89a5c)", "sur-acc": "var(--char, #12100e)", "vert": "#9ccc83", "rouge": "#f07f86"};
   var POLICES = {"texte": "'Spectral', Georgia, serif", "titre": "'Cormorant Garamond', Georgia, serif"};
   var BOUTON = {"apres": ".mtoggle", "classe": "pq-acl", "libelle": "Par cœur", "flottant": "right:16px;top:16px"};

@@ -82,6 +82,8 @@ def visible(el):
             x.replace_with(x["data-variante"])
         else:
             x.decompose()
+    for x in c.select(".rs-titre"):   # intitulé masqué sans changer le texte de l'élément (empreinte de « Mon analyse »)
+        x.decompose()
     return txt(c)
 
 
@@ -152,7 +154,8 @@ def qcard(q):
         ref_el = src
     ref = en(ref_el) or txt(ref_el)
     ref_fr = fr(ref_el) or ref
-    ref_vis = visible(langue(ref_el, "en")) or visible(ref_el)
+    masque = any(c in (ref_el.get("class") or []) for c in ("reserve-seul", "rs-titre"))
+    ref_vis = "" if masque else (visible(langue(ref_el, "en")) or visible(ref_el))
     ps_en = [txt(p) for p in q.find_all("p", attrs={"data-lang": "en"}) if not p.find_parent(class_="qoral")]
     ps_fr = [txt(p) for p in q.find_all("p", attrs={"data-lang": "fr"}) if not p.find_parent(class_="qoral")]
     oral = q.select_one(".qoral")
