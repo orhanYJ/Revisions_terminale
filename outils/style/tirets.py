@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Remplace les tirets cadratins d'incise (« — ») des textes des sites par la ponctuation ordinaire.
 
-Demande de l'élève (03/12/2026) : les tirets cadratins font « texte d'IA ». Règles :
+Demande d'Orhan (03/12/2026) : les tirets cadratins font « texte d'IA ». Règles :
 - seuls les tirets entourés d'espaces (« mot — mot ») sont touchés ; « O—H », « —CHO », une case « — » restent ;
 - jamais dans une citation (entre « », “ ”, ou dans un élément de classe cite / quote), ni dans une réplique de
   dialogue (entre » et «), ni en tête de segment (attribution « — Auteur »), ni après une ponctuation (« chemins. —

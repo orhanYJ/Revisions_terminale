@@ -115,7 +115,7 @@ function OralTab({ code, themeId, lang }) {
       ["hist", "geo"].map(sub => React.createElement("div", { key: sub, className: "or-syll-sub" },
         React.createElement("h4", null, sub === "hist" ? (FR ? "Histoire" : "History") : (FR ? "Géographie" : "Geography")),
         ORAL_SYLLABUS.filter(t => t.subject === sub).map(t => React.createElement("div", { key: t.id, className: "or-syll-th" + (t.fait ? " fait" : "") },
-          React.createElement("div", { className: "or-syll-t" }, FR ? t.theme[1] : t.theme[0], React.createElement("span", null, t.fait ? (FR ? "traité" : "taught") : (FR ? "En travaux" : "Work in progress"))),
+          React.createElement("div", { className: "or-syll-t" }, FR ? t.theme[1] : t.theme[0], React.createElement("span", null, t.fait ? (FR ? "traité" : "taught") : (FR ? "à venir" : "to come"))),
           t.issues.length ? React.createElement("ul", null, t.issues.map((q, i) => React.createElement("li", { key: i }, q))) : React.createElement("p", { className: "or-none" }, FR ? "Pas de key issue dans la liste." : "No key issue in the list."),
           React.createElement("p", { className: "or-terms" }, React.createElement("b", null, FR ? "Key Terms : " : "Key Terms: "), t.terms.length ? t.terms.join(" · ") : (FR ? "aucun dans la liste" : "none in the list"))))))));
 }

@@ -14,7 +14,7 @@ import traces
 # mais n'est pas publié : ni cours, ni exercices, ni QCM, ni cartes, ni animations, ni traces, ni recherche, ni
 # entraînement. L'explorateur, l'accueil et la carte du programme les montrent à leur place, avec l'étiquette
 # « En travaux », sans lien. Pour remettre un chapitre en ligne, retirer son identifiant de cette liste et relancer build.py.
-EN_TRAVAUX = ["ch8", "dyn", "texte", "calc", "para", "soc", "proc", "rout", "crypto"]
+EN_TRAVAUX = ["dpr", "hist", "ch7", "ch8", "dyn", "texte", "calc", "para", "soc", "proc", "rout", "crypto"]
 
 ICI = pathlib.Path(__file__).resolve().parent
 SRC = ICI / "src"

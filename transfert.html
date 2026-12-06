@@ -26,8 +26,8 @@ a{color:var(--acc);font-weight:600}
 <p><a id="suite" href="./" hidden>Continuer</a></p>
 </main>
 <script>
-/* Reçoit la progression envoyée par l'ancienne adresse (orhanyj.github.io/Revisions_terminale, voir
-   outils/demenagement/sw-bloc.js) : #z=<gzip en base64url> ou #j=<JSON en base64url>, puis &vers=<chemin>.
+/* Reçoit la progression envoyée par l'ancienne adresse (voir
+   le bloc « demenagement » des sw.js) : #z=<gzip en base64url> ou #j=<JSON en base64url>, puis &vers=<chemin>.
    Une donnée absente ici est copiée ; présente des deux côtés, on garde celle qui a le plus d'XP (ou la plus longue). */
 (function () {
   var m = document.getElementById("m"), p = document.getElementById("p"), suite = document.getElementById("suite");

@@ -1,4 +1,4 @@
-"""Mesure de l'intonation d'un passage de voix (contrôle du « robotisme », demande du père du 06/11/2026).
+"""Mesure de l'intonation d'un passage de voix (contrôle du « robotisme », demande de Cengiz du 06/11/2026).
 
 Trois indicateurs, calculés sur l'audio :
 - relief : écart-type de la hauteur (F0) en demi-tons sur les trames voisées — une voix plate, monocorde, est sous ~2 ;
@@ -59,7 +59,7 @@ if __name__ == "__main__":
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# Dérapages de la voix clonée (10/11/2026, le père : « souvent elle vrille, elle prononce mal, elle fait des trucs haut
+# Dérapages de la voix clonée (10/11/2026, Cengiz : « souvent elle vrille, elle prononce mal, elle fait des trucs haut
 # et robotique ») : le modèle part parfois dans l'aigu, ou glisse brutalement. On mesure la hauteur par fenêtres de
 # 0,25 s et on compare au registre du narrateur (médiane de toute la vidéo, ou du passage à défaut).
 def profil(a, sr):
@@ -105,7 +105,7 @@ def anomalies(a, sr, registre=None, seuil=1.65, duree=0.5):
 
 
 def mots_aigus(a, sr, mots, registre, seuil=1.3):
-    """Mots qui sautent dans l'aigu (11/11/2026, défaut signalé par le père au ch. 5 : « passe », « foyer » à 150 %
+    """Mots qui sautent dans l'aigu (11/11/2026, défaut signalé par Cengiz au ch. 5 : « passe », « foyer » à 150 %
     au milieu d'une phrase, « Comment » à 145 %) : hauteur médiane du mot au-delà de 130 % du registre du narrateur.
     mots : [(début, fin, mot)] en secondes. Renvoie [(mot, pourcentage)]."""
     import librosa
@@ -125,7 +125,7 @@ def mots_aigus(a, sr, mots, registre, seuil=1.3):
     return res
 
 
-# --- Défauts de voix (demande du père du 10/11/2026 : « souvent elle vrille, elle prononce mal, elle fait des trucs
+# --- Défauts de voix (demande de Cengiz du 10/11/2026 : « souvent elle vrille, elle prononce mal, elle fait des trucs
 # haut et robotique ») : mesures complémentaires, comparées à la voix de référence du passage.
 _REF_HZ = {}
 

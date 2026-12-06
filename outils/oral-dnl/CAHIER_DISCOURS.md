@@ -1,6 +1,6 @@
 # Onglet Oral DNL — discours rédigé dépliable (17/11/2026)
 
-Demande du père (17/11/2026) : sous les notes à puces de chaque key issue et de chaque key term, un **discours rédigé**,
+Demande de Cengiz (17/11/2026) : sous les notes à puces de chaque key issue et de chaque key term, un **discours rédigé**,
 dépliable (fermé par défaut), qui montre comment les notes se développent à l'oral. « Assure-toi que le discours est cohérent ;
 ce n'est pas une thèse à défendre, mais une explication objective. »
 

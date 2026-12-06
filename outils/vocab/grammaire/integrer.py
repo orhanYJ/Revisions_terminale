@@ -14,7 +14,7 @@ from programme import P, THEMES  # noqa: E402
 
 SORTIE = os.path.join(ICI, "..", "..", "..", "vocab", "grammaire.js")
 ORDRE = ["choix", "choix", "choix", "faute", "faute", "forme", "forme", "reecrire"]
-INTERDITS = re.compile(r"\b(" + __import__("base64").b64decode("b3JoYW58Y2VuZ2l6").decode() + r"|ton cours|ta prof|ton prof|en classe|le manuel|wordsmith)\b", re.I)
+INTERDITS = re.compile(r"\b(orhan|cengiz|ton cours|ta prof|ton prof|en classe|le manuel|wordsmith)\b", re.I)
 PROG = {x[0]: x for x in P}
 
 

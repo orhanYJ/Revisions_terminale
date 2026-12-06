@@ -1,4 +1,4 @@
-"""Scènes de la carte animée H3 « World War Two » (cours du professeur de DNL, tout le chapitre : introduction à III.3, jusqu'en octobre 1943).
+"""Scènes de la carte animée H3 « World War Two » (cours de M. Ros, tout le chapitre : introduction à III.3, jusqu'en octobre 1943).
 Contenu : celui des chapitres du site (la balise [hors], si on la remet, s'affiche « complément »).
 Caméra : [longitude, latitude, zoom] (zoom 1 = globe entier dans la hauteur de la carte).
 st : couleurs cumulatives par pièce, [remplissage, couleur des hachures] (None = rien).
