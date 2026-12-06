@@ -39,7 +39,7 @@
   };
 })();
 /* demenagement:fin */
-var CACHE = 'italien-v11';
+var CACHE = 'italien-v12';
 var PREFIXE = 'italien-';   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
 var ASSETS = [/* compte */ '../commun/compte/compte.js?v=dee2d30d', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 

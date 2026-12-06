@@ -39,7 +39,7 @@
   };
 })();
 /* demenagement:fin */
-const CACHE = 'pc-v94';
+const CACHE = 'pc-v95';
 const PREFIXE = 'pc-';   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
 /* Les animations (anim/*.html) sont des pages à part : elles ont leur propre
    entrée de cache, pour ne jamais écraser la page d'accueil. */

@@ -41,7 +41,7 @@
 /* demenagement:fin */
 // Service worker — L'Index raisonné (PWA)
 // Stratégie : réseau d'abord pour la page (HTML), cache d'abord pour les assets.
-const CACHE = "philo-v100";
+const CACHE = "philo-v101";
 const PREFIXE = "philo-";   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
 const CORE = [/* compte */ '../commun/compte/compte.js?v=dee2d30d', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, 
   "./",

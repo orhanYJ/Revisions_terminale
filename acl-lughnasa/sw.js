@@ -39,7 +39,7 @@
   };
 })();
 /* demenagement:fin */
-const CACHE = 'acl-lughnasa-v48';
+const CACHE = 'acl-lughnasa-v49';
 const PREFIXE = 'acl-lughnasa-';   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
 const ASSETS = [/* analyse */ '../commun/analyse/analyse.js?v=b6de9967' /* fin analyse */, /* compte */ '../commun/compte/compte.js?v=dee2d30d', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', './index.html', './manifest.json', './icon-192.png', './icon-512.png', /* par-coeur */ './par-coeur.js?v=581af9e0', './par-coeur-data.js?v=0740d36f'];
 self.addEventListener('install', e => {
