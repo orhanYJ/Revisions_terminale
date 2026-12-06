@@ -73,7 +73,7 @@ doute sur un fait du cours, le vérifier ; corriger et signaler. Ne rien invente
 `python3 outils/medecine/verifier.py [id …]` : champs, nombre de cartes et de QCM, 5 propositions dont au
 moins une vraie, explication de chaque fausse, taille des leçons, HTML équilibré. Doit finir sans erreur.
 
-## Format des leçons, version 2 (décision d'Orhan, 01/12/2026)
+## Format des leçons, version 2 (décision de l'élève, 01/12/2026)
 
 > « Il manque cruellement d'illustrations : les images, les schémas, c'est très important, au moins sur ce que
 > je n'ai pas vu en Terminale. Évite absolument les gros textes compacts. Des mots-clés, des listes, des
@@ -89,7 +89,7 @@ reste, reformulé en éléments courts. Ce qui change, c'est la forme.
 - Mots-clés du cours en `<strong>` ; pas de phrases d'introduction ni de transition (« Voyons maintenant… »).
 - Titre de leçon inchangé (il sert d'identifiant à la progression), sauf nécessité.
 
-**Illustrations : au moins deux par leçon, trois ou plus quand le sujet s'y prête** (Orhan, après le pilote du cœur : « tu peux même ajouter un peu plus de schémas »), en priorité sur ce qui n'est pas au
+**Illustrations : au moins deux par leçon, trois ou plus quand le sujet s'y prête** (l'élève, après le pilote du cœur : « tu peux même ajouter un peu plus de schémas »), en priorité sur ce qui n'est pas au
 programme de Terminale. Schéma qui montre le phénomène (structure légendée, trajet, cycle, comparaison,
 graphe), pas une décoration.
 - Schéma SVG dessiné : `<figure class="schema"><svg viewBox="0 0 340 H" role="img" aria-label="…">…</svg>
@@ -144,7 +144,7 @@ Mêmes règles que ci-dessus (format version 2, au moins deux illustrations par 
 
 ## Lexique (mots surlignés et index, 02/12/2026)
 
-Demande d'Orhan : « comme en SVT, un index avec la définition des mots surlignés ». Un fichier par matière,
+Demande de l'élève : « comme en SVT, un index avec la définition des mots surlignés ». Un fichier par matière,
 `outils/medecine/lexique/<mat>.json` : une liste d'entrées
 
 ```json

@@ -70,7 +70,9 @@ def poser(chemin, site, places, v):
 
 
 NATURES = {"site", "pdf", "video", "chaine", "article", "livre", "outil", "donnees", "images", "annales"}
-INTERDITS = re.compile(r"padlet|\b(philip|bellon|bgilbert|orhan|cengiz)\b|\bros\b|ton prof|vu en classe", re.I)
+# noms à ne jamais publier, encodés pour ne pas les écrire en clair dans le dépôt
+NOMS = __import__("base64").b64decode("cGhpbGlwfGJlbGxvbnxiZ2lsYmVydHxvcmhhbnxjZW5naXo=").decode()
+INTERDITS = re.compile(r"padlet|\b(" + NOMS + r")\b|\bros\b|ton prof|vu en classe", re.I)
 
 
 def ressources():

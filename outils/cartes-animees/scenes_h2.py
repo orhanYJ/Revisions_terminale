@@ -1,4 +1,4 @@
-"""Scènes de la carte animée H2 « Totalitarian Regimes » (cours de M. Ros, introduction à III.3, jusqu'au 3 septembre 1939).
+"""Scènes de la carte animée H2 « Totalitarian Regimes » (cours du professeur de DNL, introduction à III.3, jusqu'au 3 septembre 1939).
 Même format que scenes_h3.py.
 """
 import scenes_h3 as base

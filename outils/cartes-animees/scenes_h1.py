@@ -1,4 +1,4 @@
-"""Scènes de la carte animée H1 « The Wall Street Crash and its Impact » (cours de M. Ros, parties I et II).
+"""Scènes de la carte animée H1 « The Wall Street Crash and its Impact » (cours du professeur de DNL, parties I et II).
 Même format que scenes_h3.py.
 """
 import scenes_h3 as base

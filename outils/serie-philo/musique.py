@@ -128,7 +128,7 @@ def reel(duree):
 
 
 # ---------------------------------------------------------------------------------------------
-# Musique des vidéos d'histoire (DNL, 11/2026, choisie par Cengiz : « combine les trois, elles vont bien ensemble ») :
+# Musique des vidéos d'histoire (DNL, 11/2026, choisie par le père : « combine les trois, elles vont bien ensemble ») :
 # trois couleurs en ré mineur, composées ici, qui se relaient selon l'humeur de la scène.
 #   salon    : piano feutré, contrebasse pincée, balais, craquement de 78 tours (l'entre-deux-guerres)
 #   archives : violoncelle et alto tenus, notes de piano, tic-tac d'horloge (le ton du documentaire)
@@ -358,7 +358,7 @@ def enveloppe(duree, paroles, haut=1.0, bas=0.11, attaque=0.25, relache=0.9):
 # =====================================================================================================================
 # Identités sonores des spécialités publiques : maths, SES, HGGSP (10/11/2026)
 # =====================================================================================================================
-# Demande de Cengiz : « change la musique de fond, ça devient vraiment répétitif ; une musique pour chaque spé ».
+# Demande du père : « change la musique de fond, ça devient vraiment répétitif ; une musique pour chaque spé ».
 # Trois propositions par site, au choix du pilote (STYLES : maths1-3, ses1-3, hggsp1-3 ; celle qui sert est STYLE[site],
 # en fin de fichier ; piste(…, style=…) en force une autre). Propositions 1 (les deux autres sont décrites plus bas) :
 #   maths  : piano feutré, marimba / pizzicato discrets, motifs minimalistes additifs, modes lumineux (ré dorien,
@@ -2157,7 +2157,7 @@ STYLE = {"maths": "maths3", "ses": "ses2", "hggsp": "hggsp2", "hlp": "hlp3", "ns
          "philo": "philo1", "pc": "pc1", "svt": "svt1", "dnl": "dnl1", "acl-lughnasa": "lughnasa1"}
 
 # ---------------------------------------------------------------------------------------------------------------
-# Musique « labo » des vidéos de physique-chimie (11/2026, demande de Cengiz : « change de musique de fond, c'est tout
+# Musique « labo » des vidéos de physique-chimie (11/2026, demande du père : « change de musique de fond, c'est tout
 # le temps la même chose ») : une identité sonore propre à la matière, composée ici. Marimba en modulation de fréquence,
 # basse synthétique, nappe large, pulsation douce (grosse caisse feutrée, charleston léger) et petites bulles qui
 # montent, comme dans une solution. Quatre variantes (les humeurs des scripts), même instrumentation.
@@ -2272,7 +2272,7 @@ def labo(duree, humeur="lumiere"):
     return out[:int(duree * SR)]
 
 # ===================================================================================================
-# MUSIQUE LO-FI (vidéos SVT, 10/11/2026). Demande de Cengiz : « changer la musique de fond, c'est tout le temps la
+# MUSIQUE LO-FI (vidéos SVT, 10/11/2026). Demande du père : « changer la musique de fond, c'est tout le temps la
 # même chose, la même que Philo » ; parmi trois propositions (documentaire, lo-fi, pizzicato), il a choisi la lo-fi.
 # Cinq thèmes originaux qui alternent d'une partie à l'autre : piano électrique (synthèse FM), piano feutré, guitare
 # pincée, kalimba ou vibraphone en solo, accords de septième, basse ronde, batterie feutrée et « swinguée », son
@@ -3756,7 +3756,7 @@ STYLES.update({
 
 
 # ------------------------------------------------------------------------- nsi5 : synthwave × électro minimale
-# Choix de Cengiz (17/11/2026) : « la 1 et la 4, un mélange ; plusieurs variantes, du plus synthé au plus électro,
+# Choix du père (17/11/2026) : « la 1 et la 4, un mélange ; plusieurs variantes, du plus synthé au plus électro,
 # sans trop pencher pour un des deux ». Chaque partie de la vidéo prend un dosage (« lead » du style, jamais le même
 # que la partie précédente, donc réparti à parts égales sur la vidéo) :
 #   synth     : arpèges en doubles croches, basse en octaves, nappe de scies, grosse caisse 1 et 3, caisse « gated » 2 et 4 ;
@@ -3920,7 +3920,7 @@ STYLES["nsi5"] = dict(couches=_couches_nsi5, mesure=_mesure_nsi5, phrase=_phrase
                       transpos=(0, 2, -2, 3, -3, 5), dbpm=3, coeur=("nappe", "arp"), options=("lead", "shaker", "accords"))
 
 
-# Choix de Cengiz (17/11/2026) : HLP = quatuor à cordes (hlp3) ; NSI = le mélange « côté électro » (5c de l'aperçu) :
+# Choix du père (17/11/2026) : HLP = quatuor à cordes (hlp3) ; NSI = le mélange « côté électro » (5c de l'aperçu) :
 # toutes les parties au dosage electro, les variantes d'une partie à l'autre restant la tonalité, le tempo, la texture
 # et les timbres de l'arpège et des accords.
 STYLES["nsi5c"] = dict(STYLES["nsi5"], leads=("electro",), banque="nsi5")

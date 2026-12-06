@@ -1,6 +1,6 @@
 # DNL géographie : le schéma idée / exemple (04/12/2026)
 
-Remplace le cahier du 01/12/2026, dont la réécriture de G1 n'avait pas convaincu Cengiz (idées qui étaient déjà des exemples,
+Remplace le cahier du 01/12/2026, dont la réécriture de G1 n'avait pas convaincu le père (idées qui étaient déjà des exemples,
 exemples bourrés de chiffres, idées qui se répétaient, nuance perdue). Règles tirées de ses remarques du 04/12/2026, après
 la partie pilote sur les choke points (« C'est vraiment parfait »).
 
@@ -32,7 +32,7 @@ est-ce que le paragraphe tient ? »
   mention du cours, de la classe ou du professeur.
 
 ## Le plan
-- **Un thème de géographie = ses grandes parties (I, II, III…), sans sous-parties** (Cengiz, 04/12/2026 : « 1, 2, 3, 4, 5, ça
+- **Un thème de géographie = ses grandes parties (I, II, III…), sans sous-parties** (le père, 04/12/2026 : « 1, 2, 3, 4, 5, ça
   suffit largement » ; une sous-partie comme « The Northwest Passage » est un exemple en elle-même). Champ `num` = « I », « II »…
 - Les schémas, cartes et études de documents se rangent **après l'idée qu'ils illustrent** (champ `schemas` de l'idée), plus
   à la fin de la partie.
@@ -47,7 +47,7 @@ est-ce que le paragraphe tient ? »
   cadratin d'incise, pas de phrase d'accroche.
 
 ## Comment G1 a été refait (04/12/2026)
-Écrit par une seule main, partie par partie (pas de sous-agents), d'après le pilote validé ; Cengiz relit et corrige. Les
+Écrit par une seule main, partie par partie (pas de sous-agents), d'après le pilote validé ; le père relit et corrige. Les
 quatorze sous-parties sont devenues cinq parties (I : 18 idées, II : 14, III : 7, IV : 8, V : 14) ; trois paires d'idées qui se
 répétaient ont été fusionnées (définition de la mondialisation et poids du commerce maritime ; ouverture des routes arctiques
 et présentation du passage du Nord-Ouest ; ressources halieutiques et poids de l'économie maritime en France).

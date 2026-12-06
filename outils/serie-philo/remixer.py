@@ -13,7 +13,7 @@ Le .data.js reste identique par ailleurs : une vidéo MP4 déjà rendue garde so
 import hashlib, importlib, json, os, re, subprocess, sys, wave
 import numpy as np
 
-# volume du souffle des transitions entre parties (0,55 avant le 05/12/2026 ; Cengiz : « le swoosh est beaucoup trop fort »)
+# volume du souffle des transitions entre parties (0,55 avant le 05/12/2026 ; le père : « le swoosh est beaucoup trop fort »)
 SOUFFLE = 0.15
 
 ICI = os.path.dirname(os.path.abspath(__file__))

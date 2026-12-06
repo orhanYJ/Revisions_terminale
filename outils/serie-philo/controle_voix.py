@@ -1,4 +1,4 @@
-"""Contrôle des défauts de voix d'un épisode, passage par passage (demande de Cengiz du 10/11/2026 : « vérifie bien sur
+"""Contrôle des défauts de voix d'un épisode, passage par passage (demande du père du 10/11/2026 : « vérifie bien sur
 les voix qu'il n'y a pas de bugs de voix, souvent elle vrille, elle prononce mal, elle fait des trucs haut et robotique »).
 
 Usage (depuis la racine du dépôt, après ou pendant l'enregistrement de la voix) :
