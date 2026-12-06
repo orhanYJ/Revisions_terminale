@@ -180,16 +180,16 @@
       return /Android/.test(u) ? "android" : "ordi";
     }
     var GESTES = {
-      ios: "Dans Safari : bouton Partager, puis « Sur l'écran d'accueil ».",
-      android: "Dans Chrome : menu ⋮, puis « Installer l'application ».",
-      ordi: "Dans Chrome ou Edge : icône d'installation à droite de la barre d'adresse."
+      ios: "Dans Safari : bouton Partager, puis « Sur l'écran d'accueil »",
+      android: "Dans Chrome : menu ⋮, puis « Installer l'application »",
+      ordi: "Dans Chrome ou Edge : icône d'installation à droite de la barre d'adresse"
     };
     function rendre(el, o) {
       var fini = dedans() || faite, bloc = el.closest && el.closest(".bloc");
       if (bloc) bloc.hidden = dedans();
       if (dedans()) { el.innerHTML = ""; el.hidden = true; return; }
       el.hidden = false;
-      el.innerHTML = fini ? "<p class='in-ok'>Application installée.</p>" :
+      el.innerHTML = fini ? "<p class='in-ok'>Application installée</p>" :
         "<button type='button' class='in-btn' data-in='installer'>Installer l'application</button>" +
         "<p class='in-ici'" + (o.geste ? "" : " hidden") + ">" + GESTES[os()] + "</p>";
     }
