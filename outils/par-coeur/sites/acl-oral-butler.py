@@ -11,7 +11,7 @@ Rien n'est inventé : toutes les phrases viennent du site (abrégées au plus).
 import re
 from bs4 import BeautifulSoup
 from commun import paquets
-from _acloral import CONFIG as _CONFIG, CSS_DETAIL, txt, en, fr, e, phrases, qcard, detail_citation, fr_citation, cit_html, court, sans_variantes, reserve, visible
+from _acloral import CONFIG as _CONFIG, CSS_DETAIL, txt, en, fr, e, phrases, qcard, detail_citation, fr_citation, cit_html, court, sans_variantes, reserve, visible, langue
 
 NOM = "Parable of the Sower"
 SOURCE = "acl-oral-butler/index.html"
@@ -85,8 +85,12 @@ def scene(c, cid, n):
     idx = c.select_one('.sceneidx a[href="#%s-s%d"]' % (cid, n))   # le titre de l'index des scènes, plus parlant
     if idx:
         titre, titre_fr = en(idx), fr(idx)
+        # le titre tel que la page le montre sans l'espace réservé (certains titres d'analyse sont remplacés)
+        titre_vu, titre_fr_vu = visible(langue(idx, "en")), visible(langue(idx, "fr"))
+    else:
+        titre_vu, titre_fr_vu = decoupe(ps[("brief", "en")], True)[0], titre_fr
     _, plein = decoupe(ps[("full", "en")])
-    return titre, bref, titre_fr, bref_fr, plein, bref_vu, bref_fr_vu
+    return titre, bref, titre_fr, bref_fr, plein, bref_vu, bref_fr_vu, titre_vu, titre_fr_vu
 
 
 def etiquette(ref, n):
@@ -105,25 +109,27 @@ def extraire(html):
     annees = []
     for tr in soup.select("#hub table.tbl tr")[1:]:
         tds = tr.find_all("td")
-        annees.append((txt(tds[0]), txt(tds[1]), en(tds[2]), fr(tds[2])))
+        annees.append((txt(tds[0]), txt(tds[1]), visible(langue(tds[2], "en")), visible(langue(tds[2], "fr")), en(tds[2])))
     for c in soup.select("main section[id^=ch]"):
         cid = c["id"]
         n = int(cid[2:])
-        titre = en(c.select_one("h2"))
-        titre_fr = fr(c.select_one("h2"))
+        titre_plein = en(c.select_one("h2"))
+        titre = visible(langue(c.select_one("h2"), "en"))   # sans l'espace réservé, certains titres de chapitre sont remplacés
+        titre_fr = visible(langue(c.select_one("h2"), "fr"))
         date, dates = date_chapitre(en(c.select_one(".eyebrow")))
         court_t = "Ch. %d · %s" % (n, titre)
         # moments clés
         moments, noms = [], []
         for sn in MOMENTS[n]:
-            t, bref, t_fr, bref_fr, plein, bref_vu, bref_fr_vu = scene(c, cid, sn)
+            t_plein, bref, t_fr_plein, bref_fr, plein, bref_vu, bref_fr_vu, t, t_fr = scene(c, cid, sn)
             noms.append(t)
-            assert bref_vu and bref_fr_vu, (cid, sn)
+            assert bref_vu and bref_fr_vu and t and t_fr, (cid, sn)
             moments.append({
                 "k": cid + "|m|s%d" % sn, "t": "Moment clé",
                 "q": e(t), "qq": "What happens?",
                 "r": e(bref_vu), "xrs": 1,
-                "x": ("<p>" + e(bref) + "</p>" if bref != bref_vu else "") + "<p>" + e(phrases(plein, 2, 400)) + "</p>" +
+                "x": ("<p><b>" + e(t_plein) + ".</b></p>" if t_plein != t else "") +
+                     ("<p>" + e(bref) + "</p>" if bref != bref_vu else "") + "<p>" + e(phrases(plein, 2, 400)) + "</p>" +
                      ("<p><i>En français :</i> " + e(bref_fr) + "</p>" if bref_fr != bref_fr_vu else ""),
                 "fr": "<p><b>" + e(t_fr) + ".</b> " + e(bref_fr_vu) + "</p>",
                 "g": "moment", "date": round(date + sn / 1e6, 6), "dl": "Ch. %d" % n, "ev": t if len(t) <= 70 else t[:68] + "…",
@@ -160,6 +166,8 @@ def extraire(html):
             "r": "<b>" + e(titre) + "</b>", "inv": True, "qqi": "Which chapter, and when?",
             "x": "<p>Key moments: " + " · ".join(e(x) for x in noms) + ".</p>",
             "fr": "<p>" + e(titre_fr) + "</p>",
+            **({"x": "<p>Key moments: " + " · ".join(e(x) for x in noms) + ".</p><p><b>" + e(titre_plein) + "</b></p>", "xrs": 1}
+               if titre_plein != titre else {}),
             "g": "chapitre", "date": date, "dl": "Ch. %d" % n, "ev": titre, "qc": "Chapter %d" % n, "rc": titre,
         }))
         chapitres.append({
@@ -169,12 +177,13 @@ def extraire(html):
         })
     # l'arc : une carte par année (mouvement) puis ses chapitres
     groupes = []
-    for an, chs, mvt, mvt_fr in annees:
+    for an, chs, mvt, mvt_fr, mvt_plein in annees:
         a, b = [int(x) for x in re.findall(r"\d+", chs)]
         cartes = [{
             "k": "arc|an|" + an, "t": "Année",
-            "q": "%s · chapters %d–%d" % (an, a, b), "qq": "The movement of that year?",
+            "q": "%s · chapters %d–%d" % (an, a, b), "qq": "What happens that year?",
             "r": e(mvt), "fr": e(mvt_fr), "g": "annee", "qc": "%s (ch. %d–%d)" % (an, a, b), "rc": court(mvt),
+            **({"x": "<p>" + e(mvt_plein) + "</p>", "xrs": 1} if mvt_plein != mvt else {}),
         }] + [k for (n, k) in arc if a <= n <= b]
         groupes.append(("%s · chapters %d–%d" % (an, a, b), cartes))
     unites = [{

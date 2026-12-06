@@ -12,7 +12,7 @@ Ce que l'élève veut retenir : « des citations ou des moments clés ».
 import re
 from bs4 import BeautifulSoup
 from commun import paquets
-from _acloral import CONFIG as _CONFIG, CSS_DETAIL, txt, en, fr, e, phrases, qcard, detail_citation, fr_citation, cit_html, court, sans_variantes, reserve
+from _acloral import CONFIG as _CONFIG, CSS_DETAIL, txt, en, fr, e, phrases, qcard, detail_citation, fr_citation, cit_html, court, sans_variantes, reserve, visible, langue
 
 NOM = "1984"
 SOURCE = "acl-oral-1984/index.html"
@@ -24,9 +24,9 @@ AUTRES = [
      "By seizing memory, the Party removes every point of comparison, and so every possible critique.", "p3"),
     ("Syme will be vaporized", "Winston, about Syme", "P1 ch.5",
      "Syme is too intelligent: the Party dislikes those who see clearly.", "p4"),
-    ("a boot stamping on a human face — for ever", "O’Brien’s doctrine", "P3",
+    ("a boot stamping on a human face — for ever", "O’Brien, to Winston", "P3",
      "The symbol of power as an end in itself.", "p6"),
-    ("You do not exist", "O’Brien, making the Party a deity", "",
+    ("You do not exist", "O’Brien, to Winston", "",
      "O’Brien makes the Party a deity: the will to control ends by trying to usurp God’s place.", "p7"),
     ("He loved Big Brother.", "The novel’s last sentence", "P3 ch.6",
      "Not an ironic twist but the logical outcome of the whole book: the defeat is total.", "p2"),
@@ -66,14 +66,17 @@ def extraire(html):
     }]
     for d in soup.select("#p2 .memq .q"):
         v = txt(d.select_one(".v"))
-        quoi = en(d)
+        quoi = visible(langue(d, "en"))   # sans les intitulés d'analyse masqués (« the illusion of refuge »…)
+        complet = en(d)
         intrigue.append({
             "k": "p2|repere|" + v, "t": "Passage clé",
-            "q": e(v), "qq": "What happens there?", "r": e(quoi), "fr": e(fr(d)),
+            "q": e(v), "qq": "What happens there?", "r": e(quoi), "fr": e(visible(langue(d, "fr"))),
             "inv": True, "qqi": "Where in the novel?",
             "g": "repere", "date": place(v), "dl": v, "ev": quoi if len(quoi) <= 80 else quoi[:78] + "…",
             "qc": v, "rc": court(quoi),
         })
+        if complet != quoi:
+            intrigue[-1].update({"x": "<p>" + e(complet) + "</p>", "xrs": 1})
 
     # --- les citations
     cits, qui = [], []
@@ -82,14 +85,14 @@ def extraire(html):
         cits.append(reserve({
             "k": "p8|cit|" + f["cit"][:48], "t": "Citation",
             "q": e(LOCUTEURS[i]), "qq": "Complete the quotation.", "cit": f["cit"],
-            "r": e(f["ref"] if f["ref"].startswith("P") else re.sub(r"^[^·]*·\s*", "", f["ref"])),
+            "r": e(f["ref_vis"] if f["ref_vis"].startswith("P") else re.sub(r"^[^·]*·\s*", "", f["ref_vis"])),
             "x": detail_citation(f), "fr": fr_citation(f),
         }))
         if i in QUI_P8:
             qui.append({
                 "k": "qui|" + f["cit"][:48], "t": "Qui le dit ?",
                 "q": cit_html(f["cit"]), "qq": "Who says it?", "r": e(QUI_P8[i]),
-                "x": "<p>" + e(f["ref"]) + ".</p>", "g": "qui", "qc": court(f["cit"]), "rc": QUI_P8[i],
+                "x": "<p>" + e(f["ref_vis"]) + ".</p>", "g": "qui", "qc": court(f["cit"]), "rc": QUI_P8[i],
             })
     for c, qui_l, ou, montre, s in AUTRES:
         assert c.rstrip(".") in txt(sec[s]), "citation absente du site : " + c
@@ -117,6 +120,13 @@ def extraire(html):
         })
         if p.find("h5").select_one(".reserve-seul"):
             concepts[-1]["rs"] = 1   # l'intitulé (« Language as prison »…) est une analyse masquée
+            # sa jumelle visible sans l'espace réservé : ce qu'est le mécanisme dans le roman, sans analyse
+            concepts.append({
+                "k": "p3|fait|" + nom, "t": "Mécanisme",
+                "q": e(nom), "qq": "What is it in the novel?",
+                "r": e(phrases(visible(p.find("p", attrs={"data-lang": "en"})), 2, 320)),
+                "fr": e(phrases(visible(p.find("p", attrs={"data-lang": "fr"})), 2, 320)), "g": "concept-fait",
+            })
     persos = []
     for p in sec["p4"].select(".panel"):
         h = p.find("h5")
@@ -128,6 +138,13 @@ def extraire(html):
             "inv": True, "qqi": "Which character?",
             "x": "<p>" + e(phrases(en(p.find("p", attrs={"data-lang": "en"})), 2, 380)) + "</p>",
             "fr": e(fr(h).lstrip("— ")), "g": "perso", "qc": nom, "rc": role[:1].upper() + role[1:], "rs": 1,
+        })
+        # jumelle visible sans l'espace réservé : qui est le personnage, sans le rôle qu'on lui prête
+        persos.append({
+            "k": "p4|fait|" + nom, "t": "Personnage",
+            "q": e(nom), "qq": "Who is this character?",
+            "r": e(phrases(visible(p.find("p", attrs={"data-lang": "en"})), 3, 420)),
+            "fr": e(phrases(visible(p.find("p", attrs={"data-lang": "fr"})), 3, 420)), "g": "perso-fait",
         })
     ponts = []
     for b in sec["p7"].select(".bridge"):
