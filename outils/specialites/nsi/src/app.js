@@ -8,6 +8,11 @@
   function sansAccent(s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
   function melange(t) { t = t.slice(); for (var i = t.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = t[i]; t[i] = t[j]; t[j] = x; } return t; }
   function chap(id) { for (var i = 0; i < CH.length; i++) if (CH[i].id === id) return CH[i]; return null; }
+  /* Chapitres « en travaux » (CH_TRAVAUX, posé par build.py : id, court, fichier, titre) : montrés à leur place dans
+     l'explorateur, l'accueil et la carte du programme, avec l'étiquette « En travaux », sans lien ni contenu. */
+  var TRAV = typeof CH_TRAVAUX !== "undefined" ? CH_TRAVAUX : [];
+  function trav(id) { for (var i = 0; i < TRAV.length; i++) if (TRAV[i].id === id) return TRAV[i]; return null; }
+  var ETQ_TRAVAUX = '<span class="etq-travaux">En travaux</span>';
   function toutRedige() { return PROG.every(function (r) { return r.items.every(function (it) { return !!it.ch; }); }); }
   /* Ordre des propositions des QCM : dans les données, la bonne réponse est souvent la deuxième. On les range une fois
      pour toutes, de façon déterministe (même ordre à chaque visite) : réponses numériques par ordre croissant,
@@ -158,7 +163,10 @@
     h += '<a class="ind" href="#accueil" data-r="accueil">' + ic("md") + "accueil.md</a>";
     groupes().forEach(function (g) {
       h += '<div class="dossier ind">' + ic("dossier") + g.dossier + "/</div>";
-      g.ch.forEach(function (c) { h += '<a class="ind2" href="#' + c.id + '" data-r="' + c.id + '">' + ic("py") + c.fichier + "</a>"; });
+      g.ch.forEach(function (c) {
+        h += c.enTravaux ? '<span class="ind2 travaux" aria-disabled="true">' + ic("py") + '<span class="nf">' + c.fichier + "</span>" + ETQ_TRAVAUX + "</span>"
+          : '<a class="ind2" href="#' + c.id + '" data-r="' + c.id + '">' + ic("py") + c.fichier + "</a>";
+      });
     });
     PAGES_LAT.slice(1).forEach(function (p) { h += '<a class="ind" href="#' + p.h + '" data-r="' + p.h + '">' + ic(p.i) + p.t + "</a>"; });
     h += '<div class="pied-lat">NSI · spécialité Terminale<br>programme : BO spécial n° 8 du 25/07/2019<br>épreuve : session 2027</div>';
@@ -170,10 +178,10 @@
     var vus = {}, g = [];
     PROG.forEach(function (rb) {
       var l = [];
-      rb.items.forEach(function (it) { var c = it.ch && chap(it.ch); if (c && !vus[c.id]) { vus[c.id] = 1; l.push(c); } });
+      rb.items.forEach(function (it) { var c = it.ch && (chap(it.ch) || trav(it.ch)); if (c && !vus[c.id]) { vus[c.id] = 1; l.push(c); } });
       if (l.length) g.push({ dossier: DOSSIERS[rb.n] || "chapitres", titre: rb.t, n: rb.n, ch: l });
     });
-    var reste = CH.filter(function (c) { return !vus[c.id]; });
+    var reste = CH.concat(TRAV).filter(function (c) { return !vus[c.id]; });
     if (reste.length) g.push({ dossier: "autres", titre: "Autres chapitres", n: "··", ch: reste });
     return g;
   }
@@ -300,6 +308,7 @@
     groupes().forEach(function (g) {
       h += '<div class="dossier-acc mono"><span class="n">' + g.n + '</span> ' + g.dossier + '/ <span class="muet">— ' + esc(g.titre) + "</span></div><div class=\"grille\">";
       g.ch.forEach(function (c) {
+        if (c.enTravaux) { h += '<div class="carte-ch travaux" aria-disabled="true"><span class="fic">' + c.fichier + '</span><span class="nom">' + c.n + ". " + esc(c.titre) + '</span><span class="pied">En travaux</span></div>'; return; }
         h += '<a class="carte-ch" href="#' + c.id + '"><span class="fic">' + c.fichier + '</span><span class="nom">' + c.n + ". " + esc(c.titre) + '</span><span class="desc">' + esc(c.accroche) + '</span><span class="pied">' + c.idees.length + " notions · " + c.qcm.length + " QCM · " + c.cartes.length + " cartes</span></a>";
       });
       h += "</div>";
@@ -308,6 +317,7 @@
     PROG.forEach(function (r) {
       h += '<div class="rubrique"><div class="tete"><span class="n">' + r.n + "</span>" + esc(r.t) + "</div>";
       r.items.forEach(function (it) {
+        if (it.ch && trav(it.ch)) { h += ligneTravaux(it); return; }
         var lien = it.ch ? "#" + it.ch : "#programme/" + it.id;
         h += '<div class="item-prog"><a href="' + lien + '"><span class="st ' + (it.ch ? "ok" : "bt") + '">' + (it.ch ? "rédigé" : "bientôt") + '</span><span class="ti">' + esc(it.t) + "</span></a></div>";
       });
@@ -316,6 +326,9 @@
     h += '<h2>Accès rapide</h2><div class="grille"><a class="carte-ch" href="#epreuve"><span class="fic">epreuve.md</span><span class="nom">L’épreuve</span></a><a class="carte-ch" href="#entrainement"><span class="fic">entrainement.py</span><span class="nom">Entraînement</span></a><a class="carte-ch" href="#ressources"><span class="fic">ressources.url</span><span class="nom">Ressources</span></a></div>';
     h += pied();
     return h;
+  }
+  function ligneTravaux(it) {
+    return '<div class="item-prog"><div class="off" aria-disabled="true"><span class="st tr">En travaux</span><span class="ti">' + esc(it.t) + '</span><span class="muet petit mono">' + trav(it.ch).fichier + "</span></div></div>";
   }
   function pied() { return '<div class="pied"># Site indépendant, contenu original. Le programme officiel et les notes de service font foi. Exemples de code exécutés avec Python 3.</div>'; }
 
@@ -475,7 +488,8 @@
       h += '<div class="rubrique"><div class="tete"><span class="n">' + rb.n + "</span>" + esc(rb.t) + "</div>";
       if (rb.intro) h += '<div style="padding:8px 14px" class="petit muet">' + rb.intro + "</div>";
       rb.items.forEach(function (it) {
-        if (it.ch) {
+        if (it.ch && trav(it.ch)) h += ligneTravaux(it);
+        else if (it.ch) {
           var c = chap(it.ch);
           h += '<div class="item-prog"><a href="#' + it.ch + '"><span class="st ok">rédigé</span><span class="ti">' + esc(it.t) + '</span><span class="muet petit mono">' + (c ? c.fichier : "") + "</span></a></div>";
         } else {
@@ -616,13 +630,15 @@
   /* ---------- démarrage ---------- */
   /* Ordre des chapitres : ch1, ch2… (numéros cités dans les textes) puis les autres dans l'ordre du programme. */
   (function () {
-    var fixes = CH.filter(function (c) { return /^ch\d+$/.test(c.id); }).sort(function (a, b) { return a.n - b.n; });
+    /* les chapitres en travaux gardent leur place et leur numéro : ceux des chapitres publiés ne changent pas */
+    var touts = CH.concat(TRAV);
+    var fixes = touts.filter(function (c) { return /^ch\d+$/.test(c.id); }).sort(function (a, b) { return a.n - b.n; });
     var autres = [];
     groupes().forEach(function (g) { g.ch.forEach(function (c) { if (fixes.indexOf(c) < 0 && autres.indexOf(c) < 0) autres.push(c); }); });
-    CH.forEach(function (c) { if (fixes.indexOf(c) < 0 && autres.indexOf(c) < 0) autres.push(c); });
+    touts.forEach(function (c) { if (fixes.indexOf(c) < 0 && autres.indexOf(c) < 0) autres.push(c); });
     var tous = fixes.concat(autres);
     CH.length = 0;
-    tous.forEach(function (c, i) { c.n = i + 1; CH.push(c); });
+    tous.forEach(function (c, i) { c.n = i + 1; if (!c.enTravaux) CH.push(c); });
   })();
   /* Les bonnes réponses sont réparties sur toutes les lettres par une rotation fixe des propositions. */
   CH.forEach(function (c) {
