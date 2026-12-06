@@ -1,12 +1,12 @@
 /* demenagement:debut — posé par outils/demenagement/installer.py, à conserver en tête du fichier.
-   Quand l'ancienne adresse (orhanyj.github.io/Revisions_terminale) redirige vers revisions-terminale.com,
+   Quand l'ancienne adresse (sur github.io) redirige vers revisions-terminale.com,
    ce service worker, resté sur l'ancienne adresse, sert à la place de la page une page de transfert :
    elle lit la progression gardée sur l'appareil (localStorage de l'ancienne adresse) et l'emporte
    vers https://revisions-terminale.com/transfert.html (dans le fragment de l'adresse, jamais envoyé au serveur).
    Avant la bascule, rien ne change : la page est demandée comme d'habitude. */
 (function () {
-  var ANCIEN = "orhanyj.github.io", BASE = "/Revisions_terminale", NOUVEAU = "https://revisions-terminale.com";
-  if (self.location.hostname !== ANCIEN || typeof self.fetch !== "function") return;
+  var BASE = "/" + self.location.pathname.split("/")[1], NOUVEAU = "https://revisions-terminale.com";
+  if (!/\.github\.io$/.test(self.location.hostname) || typeof self.fetch !== "function") return;
   var origine = self.fetch.bind(self);
   function transfert(url) {
     var u = new URL(url), chemin = u.pathname.indexOf(BASE) === 0 ? u.pathname.slice(BASE.length) : "/";
@@ -39,9 +39,9 @@
   };
 })();
 /* demenagement:fin */
-const CACHE = 'acl-lughnasa-v50';
+const CACHE = 'acl-lughnasa-v52';
 const PREFIXE = 'acl-lughnasa-';   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
-const ASSETS = [/* analyse */ '../commun/analyse/analyse.js?v=b6de9967' /* fin analyse */, /* compte */ '../commun/compte/compte.js?v=dee2d30d', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', './index.html', './manifest.json', './icon-192.png', './icon-512.png', /* par-coeur */ './par-coeur.js?v=581af9e0', './par-coeur-data.js?v=0740d36f'];
+const ASSETS = [/* analyse */ '../commun/analyse/analyse.js?v=b6de9967' /* fin analyse */, /* compte */ '../commun/compte/compte.js?v=dee2d30d', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', './index.html', './manifest.json', './icon-192.png', './icon-512.png', /* par-coeur */ './par-coeur.js?v=b12cedeb', './par-coeur-data.js?v=0ed58047'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

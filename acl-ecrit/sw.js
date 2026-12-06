@@ -1,12 +1,12 @@
 /* demenagement:debut — posé par outils/demenagement/installer.py, à conserver en tête du fichier.
-   Quand l'ancienne adresse (orhanyj.github.io/Revisions_terminale) redirige vers revisions-terminale.com,
+   Quand l'ancienne adresse (sur github.io) redirige vers revisions-terminale.com,
    ce service worker, resté sur l'ancienne adresse, sert à la place de la page une page de transfert :
    elle lit la progression gardée sur l'appareil (localStorage de l'ancienne adresse) et l'emporte
    vers https://revisions-terminale.com/transfert.html (dans le fragment de l'adresse, jamais envoyé au serveur).
    Avant la bascule, rien ne change : la page est demandée comme d'habitude. */
 (function () {
-  var ANCIEN = "orhanyj.github.io", BASE = "/Revisions_terminale", NOUVEAU = "https://revisions-terminale.com";
-  if (self.location.hostname !== ANCIEN || typeof self.fetch !== "function") return;
+  var BASE = "/" + self.location.pathname.split("/")[1], NOUVEAU = "https://revisions-terminale.com";
+  if (!/\.github\.io$/.test(self.location.hostname) || typeof self.fetch !== "function") return;
   var origine = self.fetch.bind(self);
   function transfert(url) {
     var u = new URL(url), chemin = u.pathname.indexOf(BASE) === 0 ? u.pathname.slice(BASE.length) : "/";
