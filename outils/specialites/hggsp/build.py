@@ -21,7 +21,7 @@ RACINE = os.path.abspath(os.path.join(ICI, "..", "..", ".."))
 # Thèmes « En travaux » (identifiants de THEMES : t1…t6). Leur contenu reste dans src/ mais n'est pas publié : ni
 # chapitres, dossier, animations, cartes, vidéos, ni jalons ; leur entrée du menu et de l'accueil reste à sa place avec
 # l'étiquette « En travaux », sans lien (voir travaux.js). Vider la liste pour tout publier.
-EN_TRAVAUX = ["t4", "t5", "t6"]
+EN_TRAVAUX = ["t2", "t3", "t4", "t5", "t6"]
 NE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson"
 
 

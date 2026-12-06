@@ -2,7 +2,7 @@
 """Retouche de la voix « vivante » (VOIX_VIVANTE = True), phrase par phrase (11/11/2026).
 
 La voix vivante dit chaque passage phrase par phrase (voix_qwen._dire_phrases). Quelques phrases restent fautives :
-un mot isolé qui saute dans l'aigu (« Tous », « Toute », un nombre), défaut signalé par le père (« un mot isolé dans
+un mot isolé qui saute dans l'aigu (« Tous », « Toute », un nombre), défaut signalé par Cengiz (« un mot isolé dans
 l'aigu »). Ce script les retrouve dans le cache de l'épisode, refait seulement ces phrases (plus de prises, d'autres
 graines : voix_qwen.prise_phrase) et les recolle à leur place, silences compris ; le reste du passage ne bouge pas.
 Une phrase n'est remplacée que si la nouvelle prise est moins aiguë que l'ancienne.

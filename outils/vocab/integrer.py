@@ -11,7 +11,7 @@ RACINE = pathlib.Path(__file__).resolve().parents[2]
 PAGE = RACINE / "vocab" / "index.html"
 LISTES = RACINE / "outils" / "vocab" / "listes"
 CHAMPS = ["id", "w", "pos", "ipa", "reg", "fr", "def", "col", "ex", "piege", "fam", "trous", "ecris", "formes"]
-INTERDITS = re.compile(__import__("base64").b64decode("b3JoYW58Y2VuZ2l6fHBoaWxpcHxiZWxsb258XGJNXC4gUm9zXGI=").decode() + r"|ton cours|ta prof|ton prof|en classe|\bclaude\b", re.I)
+INTERDITS = re.compile(r"orhan|cengiz|philip|bellon|\bM\. Ros\b|ton cours|ta prof|ton prof|en classe|\bclaude\b", re.I)
 
 def norm(s):
     return re.sub(r"\s+", " ", re.sub(r"[.,;:!?\"]", " ", s.lower().replace("’", "'"))).strip()

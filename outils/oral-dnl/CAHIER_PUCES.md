@@ -1,6 +1,6 @@
 # Onglet Oral DNL — format « notes à puces » (16/11/2026)
 
-Décision du père (16/11/2026) : « plutôt qu'un discours, une liste de bullet points ; vise 4 min 30, le max c'est 5 min ».
+Décision de Cengiz (16/11/2026) : « plutôt qu'un discours, une liste de bullet points ; vise 4 min 30, le max c'est 5 min ».
 L'élève parle **à partir de ses notes**, il ne récite pas. Chaque key issue et chaque key term reçoit donc des **notes à puces**
 que l'on développe à l'oral en **4 min 30** (5 min au maximum).
 
@@ -42,7 +42,7 @@ Règle pour **toutes les key issues** (« Assess… », « How far… ») :
 Les key terms ne sont pas concernés (ils s'expliquent).
 
 ## Les puces
-- **Plus d'idées, moins d'exemples** (le père, 16/11/2026) : une puce énonce une idée (argument, cause, mécanisme, conséquence, nuance, jugement), suivie au plus d'un exemple court après un tiret (« — e.g. Rhineland, 7 March 1936 »). Pas de listes de dates ni de chiffres. 16 à 20 puces, dont au moins 12 idées. Key term : la section de 90 s s'appelle « Key features » / « Caractéristiques » (les traits de la notion, un exemple chacun).
+- **Plus d'idées, moins d'exemples** (Cengiz, 16/11/2026) : une puce énonce une idée (argument, cause, mécanisme, conséquence, nuance, jugement), suivie au plus d'un exemple court après un tiret (« — e.g. Rhineland, 7 March 1936 »). Pas de listes de dates ni de chiffres. 16 à 20 puces, dont au moins 12 idées. Key term : la section de 90 s s'appelle « Key features » / « Caractéristiques » (les traits de la notion, un exemple chacun).
 - 6 à 20 mots par puce ; **220 à 320 mots anglais en tout** (puces seulement) : développées à l'oral,
   elles tiennent 4 min 30.
 - Des **notes**, pas des phrases rédigées : l'idée en quelques mots, liens logiques (« → », « but », « so », « = »).
