@@ -22,11 +22,12 @@
       { t: ".cit-entry", titre: ".cit-head", cit: ".bq" },
       { t: "#texte-scenes .card", titre: ".tag" },
       { t: "#entrainement-sujets .card", titre: "h3, h4, .tag, b" },
-      { t: "#texte-structure, #texte-personnages, #enjeux-motifs" }
+      { t: "#texte-structure, #texte-personnages, #enjeux-motifs, #texte-contexte, #texte-deroule" }
     ],
     "acl-bricklane": [
       { t: ".cit-entry", titre: ".cit-head", cit: ".bq" },
-      { t: "div[id^='chapitres-ch'].pane", nom: ["du chapitre", "of the chapter"] }
+      { t: "div[id^='chapitres-ch'].pane", nom: ["du chapitre", "of the chapter"] },
+      { t: "#roman-contexte" }
     ],
     "acl-oral": [
       { t: ".qcard", titre: ".qtext, blockquote", cit: ".qtext, blockquote" },

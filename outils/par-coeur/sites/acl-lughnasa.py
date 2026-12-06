@@ -14,7 +14,7 @@ Droit d'auteur : seules des citations courtes (une ou deux phrases, parfois deux
 """
 import re
 from commun import html_de, paquets
-from _acl import txt, config, soupe, net, sans_guillemets, phrases, sans_prefixe, lang, court, verifier_cit
+from _acl import txt, config, soupe, net, sans_guillemets, phrases, sans_prefixe, lang, court, verifier_cit, sans_reserve, a_reserve
 
 NOM = "Dancing at Lughnasa"
 SOURCE = "acl-lughnasa/index.html"
@@ -98,7 +98,7 @@ def points(t):
         # « Maggie's lost past (…): the life she never had… » ; « Michael discloses the future (…) while Jack… »
         pts = re.split(r":\s+", pts[0], maxsplit=1) if ": " in pts[0] else re.split(r"\s+(?=while )", pts[0], maxsplit=1)
     pts = [p[0].upper() + p[1:] for p in pts]
-    assert 2 <= len(pts) <= 7, pts
+    assert 1 <= len(pts) <= 7, pts   # un seul point : la carte se passe de la liste (voir moments)
     return pts
 
 
@@ -111,10 +111,13 @@ def moments(soup):
         p0 = int(re.match(r"\d+", pages).group())
         a = acte(p0)
         nom_en, nom_fr = txt(lang(td[1], "en")), txt(lang(td[1], "fr"))
-        enj_en, enj_fr = txt(lang(td[2], "en")), txt(lang(td[2], "fr"))
+        # espace réservé : les points et le français ne gardent que ce que la page montre à tous ;
+        # la version complète (avec la lecture interprétative) passe dans le détail, retiré sans mot de passe
+        enj_en, enj_fr = txt(sans_reserve(lang(td[2], "en"))), txt(sans_reserve(lang(td[2], "fr")))
+        enj_tout = txt(lang(td[2], "en")) if a_reserve(td[2]) else ""
         nom_q = nom_en[0] + nom_en[1:].lower() if nom_en.split()[0].isupper() else nom_en   # « THE five sisters' dance »
         ou = lieu(pages, a)
-        cartes[a].append({
+        carte = {
             "k": "moment|" + nom_en,
             "t": ACTES[a][0],
             "q": nom_q,
@@ -125,7 +128,14 @@ def moments(soup):
             "date": float(p0),
             "dl": ou,
             "ev": court(nom_q, 70),
-        })
+        }
+        if len(carte["pts"]) < 2:
+            # sans sa lecture réservée, le moment tient en un point : réponse simple
+            del carte["pts"]
+            carte["r"] = enj_en.rstrip(".") + ". " + ou + "."
+        if enj_tout:
+            carte.update({"x": "<p>" + enj_tout + "</p>", "xrs": 1})
+        cartes[a].append(carte)
     return cartes
 
 
@@ -154,18 +164,22 @@ def citations(soup):
         an_fr = sans_prefixe(txt(e.select_one("p.analyse[data-lang=fr]")), "Analyse.")
         loc_fr = txt(e.select_one("p.locator[data-lang=fr]"))
         ou = lieu(pages, a)
+        # espace réservé : la phrase modèle et l'analyse (masquées sur la page sans mot de passe) ne
+        # vont que dans le détail, retiré sans mot de passe (« xrs ») ; le français garde la localisation
         x = ("<p><b>The words.</b> " + mots + "</p>" if mots else "") + \
             ("<p><b>In an essay.</b> <em>" + copie + "</em></p>" if copie else "") + \
-            "<p>" + phrases(an_en, 2) + "</p>"
+            "<p>" + phrases(an_en, 2) + "</p>" + \
+            ("<p><i>En français :</i> " + phrases(an_fr, 1) + "</p>" if an_fr else "")
         cit_c[a].append({
             "k": "cit|" + num + "|" + t_en,
             "t": "Quotation",
             "q": t_en,
             "r": ou,
             "x": x,
+            "xrs": 1,
             "g": "cit-lieu",
             "cit": cit,
-            "fr": "<p><b>" + t_fr + "</b> : " + loc_fr + "</p><p>" + phrases(an_fr, 1) + "</p>",
+            "fr": "<p><b>" + t_fr + "</b> : " + loc_fr + "</p>",
             "date": float(p0),
             "dl": ou,
             "ev": t_en,
