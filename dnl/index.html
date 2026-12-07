@@ -3127,16 +3127,46 @@ const H2_ESSAY_CARDS = [
   "La propagande totalitaire traite les faits comme une chose que le pouvoir fabrique. À utiliser avec un exemple : l'incendie du Reichstag attribué aux communistes (1933). Ajouter sa seconde leçon : de larges masses ont soutenu ces régimes."]
 ];
 const h2shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-const H2Qcm = ({ FR, items }) => {
+/* Reprise du QCM de chaque chapitre (07/12/2026) : ordre, questions faites, réponse en cours et score
+   gardés sur l'appareil (localStorage « dnl-quiz », {<chapitre>: {c, o, f, p, s}}), par empreinte de l'énoncé
+   anglais : une question ajoutée ou retirée ne fait pas perdre le reste. */
+const QCM_CLE = "dnl-quiz";
+const qcmTout = () => { try { const t = JSON.parse(localStorage.getItem(QCM_CLE) || "{}"); return t && typeof t === "object" ? t : {}; } catch (e) { return {}; } };
+const qcmGarder = (code, v) => { try { const t = qcmTout(); t[code] = v; localStorage.setItem(QCM_CLE, JSON.stringify(t)); } catch (e) {} };
+const qcmReprise = (code, items) => {
+  const h = items.map(q => qcmHash(q[1]));
+  const e = code ? qcmTout()[code] : null;
+  if (!e || !Array.isArray(e.o)) return null;
+  const idx = {}; h.forEach((x, i) => { idx[x] = i; });
+  const pris = new Set(), order = [];
+  e.o.forEach(x => { const i = idx[x]; if (i !== undefined && !pris.has(i)) { pris.add(i); order.push(i); } });
+  const cat = typeof e.c === "string" ? e.c : "all";
+  const tout = order.concat(h2shuffle(items.map((_, i) => i).filter(i => !pris.has(i))));
+  const list = tout.filter(i => cat === "all" || items[i][0] === cat);
+  const fait = new Set(Array.isArray(e.f) ? e.f : []);
+  let pos = list.findIndex(i => !fait.has(h[i])); if (pos < 0) pos = list.length;
+  let pick = null;
+  if (e.p && pos > 0 && h[list[pos - 1]] === e.p.h && typeof e.p.i === "number") { pos -= 1; pick = e.p.i; }
+  const s = Array.isArray(e.s) && e.s.length === 2 ? e.s : [0, 0];
+  return { cat, order: tout, pos, pick, score: s };
+};
+const H2Qcm = ({ FR, items, code }) => {
   const H2_QCM = items;
   const L = FR ? 1 : 0;
   const cats = [["all", FR ? "Tout" : "All"], ["k", FR ? "Connaissances" : "Knowledge"], ["p", FR ? "Rappels de 1re" : "Première recaps"], ["d", "DBQ"], ["e", FR ? "Essai" : "Essay"]];
-  const [cat, setCat] = useState("all");
-  const [order, setOrder] = useState(() => h2shuffle(H2_QCM.map((_, i) => i)));
-  const [pos, setPos] = useState(0);
-  const [pick, setPick] = useState(null);
-  const [score, setScore] = useState([0, 0]);
+  const rep0 = React.useMemo(() => qcmReprise(code, H2_QCM), []);
+  const [cat, setCat] = useState(() => rep0 ? rep0.cat : "all");
+  const [order, setOrder] = useState(() => rep0 ? rep0.order : h2shuffle(H2_QCM.map((_, i) => i)));
+  const [pos, setPos] = useState(() => rep0 ? rep0.pos : 0);
+  const [pick, setPick] = useState(() => rep0 ? rep0.pick : null);
+  const [score, setScore] = useState(() => rep0 ? rep0.score : [0, 0]);
   const list = order.filter(i => cat === "all" || H2_QCM[i][0] === cat);
+  React.useEffect(() => {
+    if (!code) return;
+    const h = i => qcmHash(H2_QCM[i][1]);
+    const n = Math.min(list.length, pos + (pick !== null ? 1 : 0));
+    qcmGarder(code, { c: cat, o: order.map(h), f: list.slice(0, n).map(h), p: pick !== null && pos < list.length ? { h: h(list[pos]), i: pick } : null, s: score });
+  }, [cat, order, pos, pick, score]);
   const restart = (c) => { setCat(c); setOrder(h2shuffle(H2_QCM.map((_, i) => i))); setPos(0); setPick(null); setScore([0, 0]); };
   const perm = React.useMemo(() => h2shuffle([0, 1, 2, 3]), [pos, cat, order]);
   const pill = (c) => React.createElement("button", { key: c[0], onClick: () => restart(c[0]), style: { border: "1px solid " + H2C.navy, borderRadius: 14, padding: "4px 11px", fontSize: 12, background: cat === c[0] ? H2C.navy : "#fff", color: cat === c[0] ? "#fff" : H2C.navy } }, c[1]);
@@ -3219,7 +3249,7 @@ const H2Quiz = ({ lang, code, items, essay, scope }) => {
     React.createElement("div", { className: "schema-body" },
       React.createElement("div", { style: { display: "flex", borderBottom: "1px solid #cdc4ae", marginBottom: 12 } },
         tab("qcm", FR ? "QCM (" + H2_QCM.length + ")" : "Quiz (" + H2_QCM.length + ")"), tab("cards", "Flashcards")),
-      mode === "qcm" ? React.createElement(H2Qcm, { key: "qcm-" + code, FR: FR, items: items }) : React.createElement(H2Cards, { key: "cards-" + code, FR: FR, lang: lang, code: code, essay: essay })));
+      mode === "qcm" ? React.createElement(H2Qcm, { key: "qcm-" + code, FR: FR, items: items, code: code }) : React.createElement(H2Cards, { key: "cards-" + code, FR: FR, lang: lang, code: code, essay: essay })));
 };
 
 /* ===================== H1 — QCM et cartes d'essai ===================== */
