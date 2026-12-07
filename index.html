@@ -1105,9 +1105,7 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
   var ua=navigator.userAgent, os=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"ios":(/Android/.test(ua)?"android":"ordi");
   var G={ios:"Dans Safari : bouton Partager, puis « Sur l'écran d'accueil ».",android:"Dans Chrome : menu ⋮, puis « Installer l'application ».",ordi:"Dans Chrome ou Edge : icône d'installation à droite de la barre d'adresse."};
   var ev=null,b=document.getElementById("installer-btn"),g=document.getElementById("installer-geste");
-  var app=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
-  try{if(!sessionStorage.getItem("rt-lance"))sessionStorage.setItem("rt-lance",app?"hub":"page");}catch(e){}
-  if(app)b.hidden=true;
+  if(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true)b.hidden=true;
   window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;g.hidden=true;});
   b.addEventListener("click",function(){if(!ev){g.textContent=G[os];g.hidden=false;return;}var x=ev;ev=null;x.prompt();x.userChoice.then(function(c){if(c&&c.outcome==="accepted")b.hidden=true;});});
   window.addEventListener("appinstalled",function(){b.hidden=true;g.hidden=true;});

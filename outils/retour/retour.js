@@ -184,23 +184,8 @@
       android: "Dans Chrome : menu ⋮, puis « Installer l'application »",
       ordi: "Dans Chrome ou Edge : icône d'installation à droite de la barre d'adresse"
     };
-    function dansHub() {
-      try { return sessionStorage.getItem("rt-lance") === "hub"; } catch (e) { return false; }
-    }
-    var NAV = { ios: "Safari", android: "Chrome", ordi: "Chrome ou Edge" };
-    var APRES = { ios: "bouton Partager, puis « Sur l'écran d'accueil »", android: "menu ⋮, puis « Installer l'application »", ordi: "icône d'installation à droite de la barre d'adresse" };
     function rendre(el, o) {
       var fini = dedans() || faite, bloc = el.closest && el.closest(".bloc");
-      if (dansHub() && !faite && !ev) {
-        /* ouvert depuis l'appli Révisions Terminale : l'installer à part demande le navigateur */
-        if (bloc) bloc.hidden = false;
-        var adr = location.host + location.pathname.replace(/index\.html$/, "");
-        el.hidden = false;
-        el.innerHTML = "<p class='in-ici'>Ouvert depuis l'appli Révisions Terminale. Pour installer ce site à part : ouvre " +
-          "<b>" + adr + "</b> dans " + NAV[os()] + ", puis " + APRES[os()] + ".</p>" +
-          "<button type='button' class='in-btn' data-in='copier'>Copier l'adresse</button>";
-        return;
-      }
       if (bloc) bloc.hidden = dedans();
       if (dedans()) { el.innerHTML = ""; el.hidden = true; return; }
       el.hidden = false;
@@ -214,13 +199,6 @@
       if (!cartes.some(function (c) { return c.el === el; })) {
         cartes.push({ el: el, o: o });
         el.addEventListener("click", function (e) {
-          var cp = e.target.closest && e.target.closest("[data-in=copier]");
-          if (cp) {
-            var url = location.origin + location.pathname.replace(/index\.html$/, "");
-            var ok = function () { cp.textContent = "Adresse copiée"; };
-            try { navigator.clipboard.writeText(url).then(ok, function () { cp.textContent = url; }); } catch (err) { cp.textContent = url; }
-            return;
-          }
           var b = e.target.closest && e.target.closest("[data-in=installer]");
           if (!b) return;
           if (!ev) { o.geste = true; rendre(el, o); return; }
