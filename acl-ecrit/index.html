@@ -464,7 +464,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=13" defer></script>
 <!-- assistant:fin -->
-<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=f40f9f85" data-site="acl-ecrit" data-dans=".topbar .tools" data-ou="debut" defer></script><!-- retour:fin -->
+<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))});try{sessionStorage.getItem("rt-lance")||sessionStorage.setItem("rt-lance","site")}catch(e){}</script><script src="../commun/retour.js?v=081228fc" data-site="acl-ecrit" data-dans=".topbar .tools" data-ou="debut" defer></script><!-- retour:fin -->
 </head>
 <body>
 

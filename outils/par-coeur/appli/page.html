@@ -137,7 +137,7 @@ html,body{margin:0;background:var(--ap-fond);color:var(--ap-encre);font-family:"
 /* service worker : hors ligne, et rappel quotidien (notifications, Chrome Android) */
 if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
 </script>
-<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=f40f9f85" data-site="par-coeur" data-dans="#par-coeur &gt;&gt;&gt; .barre .pastilles" data-ou="apres" defer></script><!-- retour:fin -->
+<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))});try{sessionStorage.getItem("rt-lance")||sessionStorage.setItem("rt-lance","site")}catch(e){}</script><script src="../commun/retour.js?v=081228fc" data-site="par-coeur" data-dans="#par-coeur &gt;&gt;&gt; .barre .pastilles" data-ou="apres" defer></script><!-- retour:fin -->
 </head>
 <body>
 <main class="attente-page"><div><b>Par cœur</b>Chargement…<noscript><p>Cette appli a besoin de JavaScript.</p></noscript></div></main>
