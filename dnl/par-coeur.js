@@ -28,7 +28,7 @@
   /* ---------- CONFIG (propre à chaque site, écrit par outils/par-coeur/build.py) ---------- */
   var SITE = "dnl";
   var NOM = "Histoire-géo (DNL)";
-  var DONNEES = "par-coeur-data.js?v=8172cad0";
+  var DONNEES = "par-coeur-data.js?v=cbb89ab0";
   var COULEURS = {"fond": "#FBF8F0", "fond2": "var(--paper, #F2ECDE)", "encre": "var(--ink, #1F2433)", "encre2": "#5A5241", "trait": "var(--line-2, #B9AB89)", "acc": "var(--slate, #17233F)", "acc-fonce": "var(--hist, #8E2F2A)", "sur-acc": "#F6F1E4", "vert": "var(--geo, #2C5F5B)", "rouge": "#9E2B25"};
   var POLICES = {"texte": "'Inter', system-ui, sans-serif", "titre": "'Cormorant Garamond', Georgia, 'Times New Roman', serif"};
   var BOUTON = {"avant": ".mobile-bar .lang-mob", "classe": "pq-atlas", "libelle": "Par cœur"};
