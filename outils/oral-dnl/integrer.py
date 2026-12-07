@@ -39,6 +39,7 @@ for th in SYLLABUS:
     ORAL[th["id"]] = {"issues": iss, "terms": trm}
 
 css = open(D + "style.css", encoding="utf-8").read().strip()
+assert css.startswith('<style id="oral-skin">') and css.endswith("</style>") and css.count("</style>") == 1, "style.css : tout doit \u00eatre dans la balise"
 comp = open(D + "composant.js", encoding="utf-8").read().strip()
 l_syl = "const ORAL_SYLLABUS = " + json.dumps(SYLLABUS, ensure_ascii=False) + ";"
 l_oral = "const ORAL = " + json.dumps(ORAL, ensure_ascii=False) + ";"
@@ -50,6 +51,8 @@ def ins(ancre, texte, avant=True):
 
 if '<style id="oral-skin">' in s:                      # mise à jour
     i = s.index('<style id="oral-skin">'); j = s.index("</style>", i) + 8
+    k = s.index('<style id="train-skin">', j)      # rien ne doit rester entre les deux feuilles
+    assert s[j:k].strip() == "", "texte hors balise apr\u00e8s oral-skin : " + s[j:k].strip()[:80]
     s = s[:i] + css + s[j:]
     for debut, ligne in (("const ORAL_SYLLABUS = ", l_syl), ("const ORAL = ", l_oral)):
         assert s.count("\n" + debut) == 1, debut
