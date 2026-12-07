@@ -30,9 +30,99 @@ const OralChrono = ({ FR, t, on, basculer, remettre }) => {
     React.createElement("button", { onClick: basculer }, on ? "⏸ Pause" : fini ? (FR ? "↺ Recommencer" : "↺ Start again") : t === 0 ? (FR ? "▶ S'entraîner (4 min 30)" : "▶ Practise (4 min 30)") : (FR ? "▶ Reprendre" : "▶ Resume")),
     t > 0 && !fini && React.createElement("button", { className: "ghost", onClick: remettre, "aria-label": FR ? "Remettre à zéro" : "Reset" }, "↺"));
 };
+/* Sans l'espace réservé (07/12/2026, Cengiz : le plan d'une key issue et ce qu'il faut savoir d'un key term viennent de l'élève,
+   comme « Mon analyse » des sites d'ACL) : notes à puces, discours, fiche PDF et réponses du jury masqués ; à la place, une zone
+   d'écriture par section du format de l'épreuve (ORAL_MODELE), enregistrée sur l'appareil (localStorage « mes-analyses »,
+   clés dnl:oral:<id>:<n>) et, avec un compte, dans le document « analyses » (fusion par zone, la plus récente gagne).
+   Avec le mot de passe, rien ne change. */
+const ORAL_MODELE = {
+  issue: [
+    ["Introduction", "Introduction", 40, "Accroche datée, termes définis, jugement annoncé (« Jugement : … »), plan", "Dated hook, terms defined, judgement announced (“Judgement: …”), plan"],
+    ["Partie I", "Part I", 70, "Titre de la partie, idées avec un exemple court chacune, puis le bilan (« Bilan : … »)", "Part title, ideas with a short example each, then the assessment (“Assessment: …”)"],
+    ["Partie II", "Part II", 70, "Titre de la partie, idées avec un exemple court chacune, puis le bilan (« Bilan : … »)", "Part title, ideas with a short example each, then the assessment (“Assessment: …”)"],
+    ["Partie III (facultative)", "Part III (optional)", 60, "Souvent la partie qui nuance (« However… »), puis son bilan", "Often the part that qualifies (“However…”), then its assessment"],
+    ["Conclusion", "Conclusion", 30, "Réponse nette, preuves les plus fortes, ouverture", "A clear answer, the strongest evidence, an opening"]
+  ],
+  term: [
+    ["Définition", "Definition", 30, "Une phrase à savoir par cœur", "One sentence to know by heart"],
+    ["Origines / contexte", "Origins / context", 50, "D'où vient la notion, dans quel contexte", "Where the notion comes from, in what context"],
+    ["Caractéristiques", "Key features", 90, "Les traits de la notion, un exemple chacun", "The features of the notion, an example for each"],
+    ["Débats et limites", "Debates and limits", 60, "Ce qui se discute, les limites de la notion", "What is debated, the limits of the notion"],
+    ["Liens", "Links", 40, "Avec d'autres notions, d'autres chapitres", "With other notions and chapters"]
+  ]
+};
+const OralNotes = (() => {
+  const CLE = "mes-analyses", abonnes = new Set();
+  const lire = () => { try { const e = JSON.parse(localStorage.getItem(CLE) || "null"); if (e && e.items) return e; } catch (x) {} return { items: {} }; };
+  let etat = lire(), branche = false;
+  const ecrire = () => { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (x) {} };
+  return {
+    get: k => (etat.items[k] || {}).v || "",
+    set: (k, v) => { etat = lire(); etat.items[k] = { v, t: Date.now() }; ecrire(); if (window.Compte && Compte.modifie) Compte.modifie("analyses"); },
+    abonner: f => { abonnes.add(f); return () => abonnes.delete(f); },
+    brancher: () => {
+      if (branche || window.RESERVE || !window.Compte || !Compte.brancher) return;
+      branche = true;
+      Compte.brancher("analyses", { lire: () => etat, regles: { items: ["items"] },
+        appliquer: e => { etat = e && e.items ? e : { items: {} }; ecrire(); abonnes.forEach(f => f()); } });
+    }
+  };
+})();
+const oralCleNote = (it, k) => "dnl:oral:" + it.id + ":" + k;
+const oralEcrit = it => ORAL_MODELE[it.kind].some((m, k) => OralNotes.get(oralCleNote(it, k)).trim());
+/* consigne de « Faire relire » : une critique, jamais une réponse à la place de l'élève */
+const oralConsigne = it => "I am a French Terminale student in the British section of the Baccalauréat français international, preparing the DNL History-Geography oral exam. " +
+  "Below are my own notes for a 5-minute answer (4 min 30 aimed at) on the " + (it.kind === "issue" ? "key issue" : "key term") + ": \"" + it.q + "\". " +
+  "My teachers want the content to come from me. Review the notes as a demanding examiner would: tell me what is accurate, what is inaccurate, vague or not supported, " +
+  (it.kind === "issue" ? "whether they answer the question and keep assessing it at the end of each part, not only in the conclusion, " : "whether the definition is precise and each key feature has a precise example, ") +
+  "whether they fit in 4 min 30, and point out mistakes of language. Do not rewrite them, do not give a model answer, a plan or a definition, " +
+  "and do not add any idea, argument, example, date or figure of your own. Answer in the language of my notes.";
+const OralMesNotes = ({ it, FR, actif, bornes }) => {
+  const mod = ORAL_MODELE[it.kind];
+  const lireTout = () => mod.map((m, k) => OralNotes.get(oralCleNote(it, k)));
+  const [vals, setVals] = React.useState(lireTout), [msg, setMsg] = React.useState("");
+  const minut = React.useRef({}), focus = React.useRef(-1);
+  React.useEffect(() => OralNotes.abonner(() => setVals(v => lireTout().map((x, k) => k === focus.current ? v[k] : x))), []);
+  React.useEffect(() => () => Object.keys(minut.current).forEach(k => { clearTimeout(minut.current[k].h); minut.current[k].f(); }), []);
+  const sauver = (k, v) => {
+    delete minut.current[k];
+    OralNotes.set(oralCleNote(it, k), v);
+    const cpt = window.Compte && Compte.etat && Compte.etat().statut === "connecte";
+    setMsg(FR ? "Enregistré sur cet appareil" + (cpt ? " et sur ton compte" : "") : "Saved on this device" + (cpt ? " and to your account" : ""));
+  };
+  const ajuster = el => { if (el) { el.style.height = "auto"; el.style.height = Math.max(el.scrollHeight + 2, 64) + "px"; } };
+  const saisir = (k, e) => {
+    const v = e.target.value;
+    ajuster(e.target);
+    setVals(a => a.map((x, i) => i === k ? v : x));
+    setMsg("");
+    if (minut.current[k]) clearTimeout(minut.current[k].h);
+    const f = () => sauver(k, v);
+    minut.current[k] = { f, h: setTimeout(f, 700) };
+  };
+  const quitter = k => { focus.current = -1; const m = minut.current[k]; if (m) { clearTimeout(m.h); m.f(); } };
+  const rempli = vals.some(v => v.trim());
+  const relire = () => {
+    const txt = mod.map((m, k) => vals[k].trim() ? (FR ? m[0] : m[1]) + "\n" + vals[k].trim() : "").filter(Boolean).join("\n\n");
+    if (txt && window.AssistantIA) window.AssistantIA.relire(txt, oralConsigne(it), FR ? "Faire relire mes notes" : "Have my notes reviewed");
+  };
+  return React.createElement("div", { className: "or-mes" },
+    React.createElement("div", { className: "or-secs" }, mod.map((m, k) => React.createElement("div", { key: k, className: "or-sec" + (k === actif ? " on" : "") + (k === 0 && it.kind === "term" ? " definition" : "") },
+      React.createElement("div", { className: "or-sec-h" },
+        React.createElement("label", { className: "or-sec-t", htmlFor: "orn-" + it.id + "-" + k }, FR ? m[0] : m[1]),
+        React.createElement("span", { className: "or-sec-d" }, "≈ " + oralMin(m[2]), React.createElement("small", null, oralMmss(bornes[k][0]) + " → " + oralMmss(bornes[k][1])))),
+      React.createElement("textarea", { id: "orn-" + it.id + "-" + k, value: vals[k], rows: 3, spellCheck: true, placeholder: FR ? m[3] : m[4],
+        ref: ajuster, onChange: e => saisir(k, e), onFocus: () => { focus.current = k; }, onBlur: () => quitter(k) })))),
+    React.createElement("div", { className: "or-mes-pied" },
+      React.createElement("span", { className: "or-mes-etat", "aria-live": "polite" }, msg),
+      rempli && window.AssistantIA && React.createElement("button", { type: "button", className: "or-mes-relire", onClick: relire }, FR ? "Faire relire" : "Have it reviewed")));
+};
 /* discours rédigé et fiche PDF (qui le porte au dos) : espace réservé seulement (window.RESERVE, 04/12/2026) */
 const OralItem = ({ it, FR, ouvert, basculer }) => {
-  const L = FR ? it.fr : it.en, total = oralDuree(L);
+  const res = !!window.RESERVE, L = FR ? it.fr : it.en;
+  const secs = res ? L.sections : ORAL_MODELE[it.kind].map(m => ({ t: FR ? m[0] : m[1], d: m[2] })), total = secs.reduce((n, s) => n + s.d, 0);
+  const [, majEcrit] = React.useState(0);
+  React.useEffect(() => res ? undefined : OralNotes.abonner(() => majEcrit(n => n + 1)), []);
   const [jury, setJury] = React.useState(false), [disc, setDisc] = React.useState(false), [t, setT] = React.useState(0), [on, setOn] = React.useState(false);
   React.useEffect(() => {
     if (!on) return;
@@ -42,15 +132,15 @@ const OralItem = ({ it, FR, ouvert, basculer }) => {
   React.useEffect(() => { if (t >= ORAL_MAX) setOn(false); }, [t]);
   React.useEffect(() => { if (!ouvert) setOn(false); }, [ouvert]);
   let cum = 0;
-  const bornes = L.sections.map(s => { const d0 = cum; cum += s.d; return [d0, cum]; });
+  const bornes = secs.map(s => { const d0 = cum; cum += s.d; return [d0, cum]; });
   const cour = (on || t > 0) ? Math.max(0, bornes.findIndex(b => t < b[1])) : -1;
-  const actif = cour < 0 ? -1 : (t >= cum ? L.sections.length - 1 : cour);
+  const actif = cour < 0 ? -1 : (t >= cum ? secs.length - 1 : cour);
   return React.createElement("div", { className: "or-item" + (ouvert ? " open" : ""), id: "oral-" + it.id },
     React.createElement("button", { className: "or-head", onClick: basculer, "aria-expanded": ouvert },
       React.createElement("span", { className: "or-kind " + it.kind }, it.kind === "issue" ? "Key Issue" : "Key Term"),
       React.createElement("span", { className: "or-q" }, FR ? it.q_fr : it.q),
       FR && React.createElement("span", { className: "or-qen" }, it.q),
-      React.createElement("span", { className: "or-meta" }, "≈ " + oralMin(total) + " · " + oralPuces(L) + (FR ? " puces" : " bullet points"),
+      React.createElement("span", { className: "or-meta" }, "≈ " + oralMin(total) + (res ? " · " + oralPuces(L) + (FR ? " puces" : " bullet points") : oralEcrit(it) ? (FR ? " · ✎ notes écrites" : " · ✎ notes written") : ""),
         (it.chapitres || []).slice().sort().map(c => React.createElement("i", { key: c, className: "or-ch" }, c))),
       React.createElement("span", { className: "or-chev", "aria-hidden": true }, ouvert ? "▲" : "▼")),
     ouvert && React.createElement("div", { className: "or-body" },
@@ -58,9 +148,10 @@ const OralItem = ({ it, FR, ouvert, basculer }) => {
         basculer: () => { if (t >= ORAL_MAX) { setT(0); setOn(true); } else setOn(o => !o); },
         remettre: () => { setOn(false); setT(0); } }),
       React.createElement("p", { className: "or-conseil" }, FR
-        ? "Chaque puce se développe en 10 à 20 secondes." + (it.kind === "issue" ? " Chaque partie finit par un bilan (⚖) qui répond à la question : « assess » se tient tout au long du développement, pas seulement en conclusion." : "")
-        : "Each bullet point takes 10 to 20 seconds to develop." + (it.kind === "issue" ? " Each part ends with an assessment (⚖) that answers the question: keep assessing throughout, not only in the conclusion." : "")),
-      React.createElement("div", { className: "or-secs" }, L.sections.map((s, k) => React.createElement("div", { key: k, className: "or-sec" + (k === actif ? " on" : "") + (k === 0 && it.kind === "term" ? " definition" : "") },
+        ? (res ? "Chaque puce" : "Chaque idée") + " se développe en 10 à 20 secondes." + (it.kind === "issue" ? " Chaque partie finit par un bilan (⚖) qui répond à la question : « assess » se tient tout au long du développement, pas seulement en conclusion." : "")
+        : (res ? "Each bullet point" : "Each idea") + " takes 10 to 20 seconds to develop." + (it.kind === "issue" ? " Each part ends with an assessment (⚖) that answers the question: keep assessing throughout, not only in the conclusion." : "")),
+      !res && React.createElement(OralMesNotes, { it, FR, actif, bornes }),
+      res && React.createElement("div", { className: "or-secs" }, L.sections.map((s, k) => React.createElement("div", { key: k, className: "or-sec" + (k === actif ? " on" : "") + (k === 0 && it.kind === "term" ? " definition" : "") },
         React.createElement("div", { className: "or-sec-h" },
           React.createElement("span", { className: "or-sec-t" }, s.t),
           React.createElement("span", { className: "or-sec-d" }, "≈ " + oralMin(s.d), React.createElement("small", null, oralMmss(bornes[k][0]) + " → " + oralMmss(bornes[k][1])))),
@@ -76,13 +167,14 @@ const OralItem = ({ it, FR, ouvert, basculer }) => {
         FR ? "⎙ Fiche PDF recto-verso" : "⎙ Double-sided PDF sheet"),
       React.createElement("button", { className: "or-jury-btn", onClick: () => setJury(j => !j) }, (jury ? "▲ " : "▼ ") + (FR ? "Questions possibles du jury" : "Possible questions from the jury")),
       jury && React.createElement("div", { className: "or-jury" }, L.jury.map((j, i) => React.createElement("div", { key: i, className: "or-jq" },
-        React.createElement("b", null, j[0]), React.createElement("p", null, j[1]))))));
+        React.createElement("b", null, j[0]), res && React.createElement("p", { className: "reserve-seul" }, j[1]))))));
 };
 function OralTab({ code, themeId, lang }) {
   const FR = lang === "fr";
   const th0 = themeId ? ORAL_SYLLABUS.find(t => t.id === themeId) : oralTheme(code);
   const data = th0 && oralPret(th0.id) ? { th: th0, issues: ORAL[th0.id].issues, terms: ORAL[th0.id].terms } : null, th = data && data.th;
   const [ouvert, setOuvert] = React.useState(null), [tirage, setTirage] = React.useState(null);
+  React.useEffect(() => { OralNotes.brancher(); }, []);
   if (!th) return null;
   const tirer = () => {
     const faits = ORAL_SYLLABUS.filter(t => ORAL[t.id]);
