@@ -78,7 +78,6 @@ a{color:var(--acc);font-weight:600}
       <option value="acl-oral">ACL oral</option>
       <option value="acl-oral-1984">ACL oral · 1984</option>
       <option value="acl-oral-butler">ACL oral · Parable of the Sower</option>
-      <option value="italien">Italien</option>
       <option value="redpen">The Red Pen</option>
       <option value="vocab">Wordsmith</option>
       <option value="par-coeur">Par cœur</option>
@@ -125,11 +124,11 @@ a{color:var(--acc);font-weight:600}
   var etat = document.getElementById("etat"), btn = document.getElementById("envoyer");
   var sel = document.getElementById("site");
 
-  // Espace réservé ouvert sur cet appareil : on peut aussi viser Pouls ou CDM.
+  // Espace réservé ouvert sur cet appareil : on peut aussi viser l'italien, Pouls ou CDM.
   var reserve = false;
   try { reserve = localStorage.getItem("hub-reserve") === "1"; } catch (e) {}
   if (reserve) {
-    [["medecine", "Pouls"], ["cdm", "CDM"]].forEach(function (o) {
+    [["italien", "Italien"], ["medecine", "Pouls"], ["cdm", "CDM"]].forEach(function (o) {
       var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op);
     });
   }

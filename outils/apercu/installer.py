@@ -2,7 +2,7 @@
 
 Pose dans chaque page publique un bloc <!-- apercu:debut --> … <!-- apercu:fin --> juste après <title> :
 description (si la page n'en a pas), balises Open Graph et Twitter, adresse canonique. Les sites réservés
-(Pouls, CDM, FenuaReo) et les pages techniques reçoivent seulement <meta name="robots" content="noindex">.
+(Pouls, CDM, italien, FenuaReo) et les pages techniques reçoivent seulement <meta name="robots" content="noindex">.
 Écrit aussi robots.txt et sitemap.xml. Rejouable. Les images (<site>/apercu.jpg) sont faites par images.js.
 
     python3 outils/apercu/installer.py
@@ -25,7 +25,6 @@ SITES = {
     "acl-oral": ("acl-oral", "ACL oral, section internationale BFI : l'épreuve, les poèmes, 1984 et Parable of the Sower.", None),
     "acl-oral-1984": ("acl-oral", "1984 (George Orwell) pour l'ACL oral : le roman partie par partie et ses citations.", None),
     "acl-oral-butler": ("acl-oral", "Parable of the Sower (Octavia E. Butler) pour l'ACL oral : le roman scène par scène et ses citations.", None),
-    "italien": ("italien", "Grammaire italienne, LVB, de A2 à B2 : grammaire, conjugaison, lexique et fonctions.", None),
     "redpen": ("redpen", "Grammaire anglaise de B1 à C1 et méthode de l'essay.", None),
     "vocab": ("vocab", None, None),
     "maths": ("maths", None, "outils/specialites/maths/src/shell.html"),
@@ -41,6 +40,7 @@ PAGES = ["apropos.html", "confidentialite.html", "mentions-legales.html"]
 CACHES = {
     "medecine/index.html": "outils/medecine/modele/tete.html",
     "cdm/index.html": None,
+    "italien/index.html": None,
     "fenuareo/index.html": None,
     "commentaire.html": None,
     "commentaires-recus.html": None,
