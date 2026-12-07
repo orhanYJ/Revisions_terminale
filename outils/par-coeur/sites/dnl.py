@@ -423,6 +423,10 @@ def oral(th, D):
         }]
         cs += jury(base, en, fr, "Jury · " + it["q"])
         paq.append(("Key term · " + it["q"], cs))
+    # le plan, les bilans, la définition et les réponses du jury viennent de l'élève (07/12/2026) : cartes réservées
+    for _, cs in paq:
+        for c in cs:
+            c["rs"] = 1
     titre = "Oral · " + sujet + ", " + th["theme"][0].replace("Theme " + n + ": ", "Theme " + n + " · ")
     return {"id": "oral-" + th["id"], "titre": titre, "court": "Oral · " + sujet + " T" + n, "paquets": paquets(paq)}
 
@@ -470,7 +474,7 @@ def extraire(html):
             if D and (D.get("issues") or D.get("terms")):
                 u = oral(th, D)
                 unites.append(u)
-                liens.append({"ancre": ".oral-page:has([id^=\"oral-" + th["id"] + "-\"]) .chap-hero > .hero-cartouche", "unite": u["id"],
+                liens.append({"ancre": "html.reserve .oral-page:has([id^=\"oral-" + th["id"] + "-\"]) .chap-hero > .hero-cartouche", "unite": u["id"],
                               "place": "apres", "texte": "Apprendre l'oral par cœur"})
     vues, doublons = set(), []
     for u in unites:   # un terme défini deux fois (deux groupes de vocabulaire) : on garde la première carte
