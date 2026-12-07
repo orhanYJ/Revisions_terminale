@@ -46,7 +46,8 @@ SITES = {
 
 # capte tôt la proposition d'installation de Chrome (le bouton « Installer » du panneau Profil s'en sert)
 CAPTE = ('addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;'
-         'dispatchEvent(new Event("installer-pret"))})')
+         'dispatchEvent(new Event("installer-pret"))});'
+         'try{sessionStorage.getItem("rt-lance")||sessionStorage.setItem("rt-lance","site")}catch(e){}')
 
 BLOC = re.compile(r"<!-- retour:debut -->.*?<!-- retour:fin -->\n?", re.S)
 
