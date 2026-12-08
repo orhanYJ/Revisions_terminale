@@ -1,0 +1,29 @@
+/* Mouvement des spécialités : règles communes (copiées en tête de <site>/mouvement.css).
+   Transition de vue de la page entière (root) : la capture fait la taille de l'écran, quel que soit
+   la longueur de la page. Menu et en-tête sont identiques avant et après : un fondu ou un balayage
+   ne les fait pas bouger ; on évite donc les grands déplacements de l'image entière. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(root) { animation-duration: .46s; }
+  /* les deux captures restent opaques l'une sur l'autre (sinon le navigateur additionne les couleurs et la page s'éclaircit) */
+  ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
+  /* l'ancienne image reste opaque sous la nouvelle : les zones identiques (menu, en-tête) ne pâlissent pas */
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: mv-balaye .46s cubic-bezier(.3, .7, .2, 1) both; }
+  html[data-mv="onglet"]::view-transition-old(root) { animation-duration: .22s; }
+  html[data-mv="onglet"]::view-transition-new(root) { animation-duration: .34s; }
+  @keyframes mv-sort { to { opacity: 0; } }
+  @keyframes mv-balaye {
+    from { opacity: .2; -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%); mask-image: linear-gradient(90deg, #000 40%, transparent 60%); -webkit-mask-size: 260% 100%; mask-size: 260% 100%; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+    to { opacity: 1; -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%); mask-image: linear-gradient(90deg, #000 40%, transparent 60%); -webkit-mask-size: 260% 100%; mask-size: 260% 100%; -webkit-mask-position: 0 0; mask-position: 0 0; }
+  }
+  html[data-mv-sens="arriere"]::view-transition-new(root) { animation-name: mv-balaye-retour; }
+  @keyframes mv-balaye-retour {
+    from { opacity: .2; -webkit-mask-image: linear-gradient(270deg, #000 40%, transparent 60%); mask-image: linear-gradient(270deg, #000 40%, transparent 60%); -webkit-mask-size: 260% 100%; mask-size: 260% 100%; -webkit-mask-position: 0 0; mask-position: 0 0; }
+    to { opacity: 1; -webkit-mask-image: linear-gradient(270deg, #000 40%, transparent 60%); mask-image: linear-gradient(270deg, #000 40%, transparent 60%); -webkit-mask-size: 260% 100%; mask-size: 260% 100%; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+.mv-fantome { transition: none !important; }
+@media print { .mv-fantome { display: none !important; } }

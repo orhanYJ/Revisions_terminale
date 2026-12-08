@@ -1,0 +1,135 @@
+/* Ligne rouge (HGGSP) : identité de la couche de mouvement (après outils/mouvement/moteur.css).
+   Changement de page : un bandeau de caviardage, barre noire à bord rouge, balaie l'écran ; l'ancienne
+   page disparaît derrière lui, la nouvelle apparaît dans son sillage. On ne déplace jamais l'image entière :
+   seuls des rognages (clip-path) et le fond de la paire d'images (le bandeau) bougent. */
+@property --mv-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- changement de page : le bandeau de caviardage ---------- */
+  html[data-mv="page"]::view-transition-group(root) { animation-duration: .56s; }
+  html[data-mv="page"]::view-transition-image-pair(root) {
+    background-color: transparent;
+    background-image: linear-gradient(90deg, var(--encre, #1C1C1E) 0 calc(100% - 4px), var(--rouge, #B3241B) calc(100% - 4px));
+    background-size: 26px 100%;
+    background-repeat: no-repeat;
+    background-position: -26px 0;
+    animation: mv-cav-bande .56s cubic-bezier(.62, 0, .3, 1) both;
+  }
+  html[data-mv="page"]::view-transition-old(root) { animation: mv-cav-old .56s cubic-bezier(.62, 0, .3, 1) both; }
+  html[data-mv="page"]::view-transition-new(root) { animation: mv-cav-new .56s cubic-bezier(.62, 0, .3, 1) both; }
+  @keyframes mv-cav-bande { from { background-position: -26px 0; } to { background-position: calc(100% + 26px) 0; } }
+  @keyframes mv-cav-old { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 0 calc(100% + 26px)); } }
+  @keyframes mv-cav-new { from { clip-path: inset(0 calc(100% + 26px) 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+  /* retour en arrière : le bandeau repart de la droite, bord rouge à gauche */
+  html[data-mv="page"][data-mv-sens="arriere"]::view-transition-image-pair(root) {
+    background-image: linear-gradient(90deg, var(--rouge, #B3241B) 0 4px, var(--encre, #1C1C1E) 4px);
+    background-position: calc(100% + 26px) 0;
+    animation-name: mv-cav-bande-r;
+  }
+  html[data-mv="page"][data-mv-sens="arriere"]::view-transition-old(root) { animation-name: mv-cav-old-r; }
+  html[data-mv="page"][data-mv-sens="arriere"]::view-transition-new(root) { animation-name: mv-cav-new-r; }
+  @keyframes mv-cav-bande-r { from { background-position: calc(100% + 26px) 0; } to { background-position: -26px 0; } }
+  @keyframes mv-cav-old-r { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 calc(100% + 26px) 0 0); } }
+  @keyframes mv-cav-new-r { from { clip-path: inset(0 0 0 calc(100% + 26px)); } to { clip-path: inset(0 0 0 0); } }
+
+  /* ---------- onglet : une ligne rouge balaie la zone qui change (depuis --mv-zt) ---------- */
+  html[data-mv="onglet"]::view-transition-group(root) { animation-duration: .36s; }
+  html[data-mv="onglet"]::view-transition-image-pair(root) {
+    background-color: transparent;
+    background-image: linear-gradient(var(--rouge, #B3241B), var(--rouge, #B3241B));
+    background-size: 3px calc(100% - var(--mv-zt, 0px));
+    background-repeat: no-repeat;
+    background-position: -3px var(--mv-zt, 0px);
+    animation: mv-ligne .36s cubic-bezier(.5, 0, .25, 1) both;
+  }
+  html[data-mv="onglet"]::view-transition-old(root) { animation: mv-ligne-old .36s cubic-bezier(.5, 0, .25, 1) both; }
+  html[data-mv="onglet"]::view-transition-new(root) { animation: mv-ligne-new .36s cubic-bezier(.5, 0, .25, 1) both; }
+  @keyframes mv-ligne { from { background-position: -3px var(--mv-zt, 0px); } to { background-position: calc(100% + 3px) var(--mv-zt, 0px); } }
+  @keyframes mv-ligne-old { from { clip-path: inset(0 0 0 0); opacity: 1; } to { clip-path: inset(0 0 0 calc(100% + 3px)); opacity: .55; } }
+  @keyframes mv-ligne-new { from { clip-path: inset(0 calc(100% + 3px) 0 0); opacity: .6; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+  html[data-mv="onglet"][data-mv-sens="arriere"]::view-transition-image-pair(root) { background-position: calc(100% + 3px) var(--mv-zt, 0px); animation-name: mv-ligne-r; }
+  html[data-mv="onglet"][data-mv-sens="arriere"]::view-transition-old(root) { animation-name: mv-ligne-old-r; }
+  html[data-mv="onglet"][data-mv-sens="arriere"]::view-transition-new(root) { animation-name: mv-ligne-new-r; }
+  @keyframes mv-ligne-r { from { background-position: calc(100% + 3px) var(--mv-zt, 0px); } to { background-position: -3px var(--mv-zt, 0px); } }
+  @keyframes mv-ligne-old-r { from { clip-path: inset(0 0 0 0); opacity: 1; } to { clip-path: inset(0 calc(100% + 3px) 0 0); opacity: .55; } }
+  @keyframes mv-ligne-new-r { from { clip-path: inset(0 0 0 calc(100% + 3px)); opacity: .6; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+
+  /* ---------- lien vers un paragraphe de la même page : pas de transition, le site défile ---------- */
+  html[data-mv="ancre"]::view-transition-group(root),
+  html[data-mv="ancre"]::view-transition-old(root),
+  html[data-mv="ancre"]::view-transition-new(root) { animation: none; }
+
+  /* ---------- thème clair / sombre : balayage de radar centré sur le bouton ---------- */
+  html[data-mv="theme"]::view-transition-group(root) { animation-duration: .7s; }
+  html[data-mv="theme"]::view-transition-old(root) { animation: none; }
+  html[data-mv="theme"]::view-transition-new(root) {
+    -webkit-mask-image: conic-gradient(from 172deg at var(--mv-x, 90%) var(--mv-y, 0px), #000 0deg, #000 calc(var(--mv-a) - 7deg), rgba(0,0,0,.45) var(--mv-a), transparent calc(var(--mv-a) + .6deg));
+    mask-image: conic-gradient(from 172deg at var(--mv-x, 90%) var(--mv-y, 0px), #000 0deg, #000 calc(var(--mv-a) - 7deg), rgba(0,0,0,.45) var(--mv-a), transparent calc(var(--mv-a) + .6deg));
+    animation: mv-radar .7s cubic-bezier(.35, .1, .3, 1) both;
+  }
+  @keyframes mv-radar { from { --mv-a: -1deg; } to { --mv-a: 112deg; } }
+
+  /* ---------- ce que le site animait et que la couche reprend ---------- */
+  /* l'ouverture du dossier entier ne se rejoue plus après le balayage (les blocs montent toujours) */
+  html.mo.mv-nav .page { animation: none; }
+  /* contenus remplacés sur place : le moteur fait glisser l'ancien dehors et le nouveau dedans */
+  html.mo #zone-t > *, html.mo #zone-ex > *, html.mo #zone-e > *,
+  html.mo .qcm .q, html.mo .qcm .opts { animation: none; }
+  /* plis : le moteur déroule la hauteur à l'ouverture comme à la fermeture */
+  html.mo details.pli[open] > .corps { animation: none; }
+
+  /* ---------- QCM : le verdict est tamponné, le score aussi ---------- */
+  html.mo .qcm .expl b.ok, html.mo .qcm .expl b.ko {
+    display: inline-block;
+    animation: mv-frappe .42s .1s cubic-bezier(.3, 1.5, .5, 1) both;
+  }
+  html.mo .qcm .fin .score { display: inline-block; animation: mv-frappe-score .5s .15s cubic-bezier(.3, 1.5, .5, 1) both; }
+  @keyframes mv-frappe { 0% { transform: rotate(-10deg) scale(1.9); opacity: 0; } 60% { transform: rotate(-3deg) scale(.94); opacity: 1; } 100% { transform: none; opacity: 1; } }
+  @keyframes mv-frappe-score { 0% { transform: rotate(-8deg) scale(1.6); opacity: 0; } 60% { transform: rotate(-2deg) scale(.96); opacity: 1; } 100% { transform: rotate(-2deg); opacity: 1; } }
+
+  /* ---------- fiche « À retenir » : les barres se posent, puis se lèvent ---------- */
+  html.mo .retenir table.caviarde td { background-color: transparent; }
+  html.mo .retenir table.caviarde td::before,
+  html.mo .retenir table.mv-decav td::before {
+    content: ""; position: absolute; inset: 0; background: #141414; box-shadow: inset 0 0 0 1px var(--ligne); border-radius: 2px; pointer-events: none;
+    transform-origin: left center;
+  }
+  html.mo .retenir table.mv-decav td { position: relative; }
+  html.mo .retenir table.caviarde td:not(.vu)::before { animation: mv-barre-pose .38s cubic-bezier(.6, 0, .3, 1) both; }
+  html.mo .retenir table.caviarde td:not(.vu)::after { animation: mv-fondu .3s .3s both; }
+  html.mo .retenir table.caviarde td.vu::before,
+  html.mo .retenir table.mv-decav td::before { transform-origin: right center; animation: mv-barre-leve .42s cubic-bezier(.6, 0, .3, 1) forwards; }
+  html.mo .retenir table.mv-decav td.mv-sans::before { content: none; }
+  html.mo .retenir table.caviarde td.vu { transition: color .2s .1s; }
+  html.mo .retenir table.caviarde tr:nth-child(2) td:not(.vu)::before, html.mo .retenir table.mv-decav tr:nth-child(2) td::before { animation-delay: .04s; }
+  html.mo .retenir table.caviarde tr:nth-child(3) td:not(.vu)::before, html.mo .retenir table.mv-decav tr:nth-child(3) td::before { animation-delay: .08s; }
+  html.mo .retenir table.caviarde tr:nth-child(4) td:not(.vu)::before, html.mo .retenir table.mv-decav tr:nth-child(4) td::before { animation-delay: .12s; }
+  html.mo .retenir table.caviarde tr:nth-child(5) td:not(.vu)::before, html.mo .retenir table.mv-decav tr:nth-child(5) td::before { animation-delay: .16s; }
+  html.mo .retenir table.caviarde tr:nth-child(6) td:not(.vu)::before, html.mo .retenir table.mv-decav tr:nth-child(6) td::before { animation-delay: .2s; }
+  html.mo .retenir table.caviarde tr:nth-child(n+7) td:not(.vu)::before, html.mo .retenir table.mv-decav tr:nth-child(n+7) td::before { animation-delay: .24s; }
+  @keyframes mv-barre-pose { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes mv-barre-leve { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+  @keyframes mv-fondu { from { opacity: 0; } to { opacity: 1; } }
+
+  /* ---------- frise : dates masquées sous des barres, puis dévoilées ---------- */
+  html.mo .frise.cache .ev:not(.vu) .an, html.mo .frise.cache .ev:not(.vu) .dt { animation: mv-raye .4s cubic-bezier(.6, 0, .3, 1) both; }
+  html.mo .frise.cache .ev.vu .an, html.mo .frise.cache .ev.vu .dt,
+  html.mo .frise.mv-devoile .ev .an, html.mo .frise.mv-devoile .ev .dt { animation: mv-devoile .42s cubic-bezier(.3, .7, .2, 1) both; }
+  html.mo .frise.cache .ev:not(.vu) .dt { animation-delay: .06s; }
+  @keyframes mv-raye { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes mv-devoile { from { clip-path: inset(0 100% 0 0); opacity: .4; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+
+  /* ---------- menu (téléphone) et recherche : le voile et la boîte s'effacent au lieu de disparaître ---------- */
+  html.mo .voile-nav { transition: opacity .25s ease, display .25s allow-discrete; }
+  html.mo .voile-nav:not(.on) { opacity: 0; }
+  @starting-style { html.mo .voile-nav.on { opacity: 0; } }
+  html.mo .srch { transition: opacity .2s ease, display .2s allow-discrete; }
+  html.mo .srch:not(.on) { opacity: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html.mo .srch .boite { transition: transform .2s ease-in; }
+  html.mo .srch:not(.on) .boite { transform: translateY(-14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-mv]::view-transition-image-pair(root) { background: none !important; }
+}
+@media print { .retenir table td::before { content: none !important; } }
