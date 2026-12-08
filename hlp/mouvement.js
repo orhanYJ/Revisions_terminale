@@ -54,6 +54,7 @@
   };
 
   /* ---------- le titre s'écrit, les fleurons se déploient, le cul-de-lampe coule ---------- */
+  /* jamais de découpe à surface nulle au départ : l'IntersectionObserver de Chrome tient compte du clip-path, un bloc invisible ne serait jamais révélé */
   var io = null, attente = new Map();
   function auDefilement(el, kf, o) {
     if (!io) {
@@ -69,14 +70,14 @@
     var a = anim(el, kf, o); if (!a) return;
     a.pause(); attente.set(el, a); io.observe(el);
   }
-  var FLEURON = [{ clipPath: "inset(-20% 50% -20% 50%)", opacity: .2 }, { clipPath: "inset(-20% 0 -20% 0)", opacity: 1 }];
-  var GOUTTE = [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 -10% 0)" }];
+  var FLEURON = [{ clipPath: "inset(-20% 45% -20% 45%)", opacity: .2 }, { clipPath: "inset(-20% 0 -20% 0)", opacity: 1 }];
+  var GOUTTE = [{ clipPath: "inset(0 0 86% 0)" }, { clipPath: "inset(0 0 -10% 0)" }];
   function arrivee(main, type) {
     if (!main || calme()) return;
     attente.forEach(function (a, el) { if (!el.isConnected) { try { a.cancel(); } catch (e) {} attente.delete(el); if (io) io.unobserve(el); } });
     var h1 = main.querySelector(".page-entete h1");
     if (h1 && type !== "onglet" && visible(h1))
-      anim(h1, [{ clipPath: "inset(-25% 100% -25% 0)" }, { clipPath: "inset(-25% -4% -25% 0)" }], { duration: 760, delay: type === "depart" ? 80 : 220, easing: "cubic-bezier(.45,.05,.3,1)", fill: "backwards" });
+      anim(h1, [{ clipPath: "inset(-25% 100% -25% 0)" }, { clipPath: "inset(-25% -4% -25% 0)" }], { duration: 680, delay: type === "depart" ? 60 : 200, easing: "cubic-bezier(.45,.05,.3,1)", fill: "backwards" });
     [].forEach.call(main.querySelectorAll(".orn"), function (o) {
       if (o.getBoundingClientRect().top < innerHeight * .92) anim(o, FLEURON, { duration: 700, delay: 260, easing: DOUX, fill: "backwards" });
       else auDefilement(o, FLEURON, { duration: 760, easing: DOUX, fill: "backwards" });

@@ -47,19 +47,23 @@ window.MOUV_SITE = {
     var copie = el.cloneNode(true);
     copie.removeAttribute("id");
     [].forEach.call(copie.querySelectorAll("[id]"), function (n) { n.removeAttribute("id"); });
+    /* ancêtres notés tout de suite : le bloc et son parent peuvent sortir de la page avec l'ancien contenu */
+    var ancetres = [], p = el.parentElement;
+    while (p && p !== D.body && ancetres.length < 6) { ancetres.push(p); p = p.parentElement; }
     /* la page remplace le contenu dans son propre gestionnaire du clic : on pose la copie juste avant l'image suivante */
     requestAnimationFrame(function () {
-      var hote = el.isConnected && el.parentElement && el.parentElement !== D.body ? el.parentElement : null;
-      if (!hote) return;
       if (el.isConnected) return;
+      var hote = null;
+      for (var i = 0; i < ancetres.length && !hote; i++) if (ancetres[i].isConnected) hote = ancetres[i];
+      if (!hote) return;
       var f = copie;
       f.classList.add("mv-fantome"); f.setAttribute("aria-hidden", "true"); f.inert = true;
       f.style.cssText += ";position:fixed;margin:0;box-sizing:border-box;left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;pointer-events:none;z-index:40;overflow:hidden";
       hote.appendChild(f);
       var r2 = f.getBoundingClientRect();
       if (Math.abs(r2.left - r.left) > 1 || Math.abs(r2.top - r.top) > 1) { f.style.left = (2 * r.left - r2.left) + "px"; f.style.top = (2 * r.top - r2.top) + "px"; }
-      var a = anim(f, kf || [{ opacity: 1 }, { opacity: 0, transform: "translateY(-6px)" }], { duration: duree || 240, easing: "ease-out", fill: "forwards" });
-      setTimeout(function () { f.remove(); }, a ? (duree || 240) + 40 : 0);
+      var a = anim(f, kf || [{ opacity: 1 }, { opacity: 0, transform: "translateY(-6px)" }], { duration: duree || 170, easing: "ease-out", fill: "forwards" });
+      setTimeout(function () { f.remove(); }, a ? (duree || 170) + 40 : 0);
     });
   }
 
@@ -413,7 +417,8 @@ window.MOUV_SITE = {
     var r2 = f.getBoundingClientRect();
     if (Math.abs(r2.left - r.left) > 1 || Math.abs(r2.top - r.top) > 1) { f.style.left = (2 * r.left - r2.left) + "px"; f.style.top = (2 * r.top - r2.top) + "px"; }
     var a = anim(f, C.disparait || [{ opacity: 1 }, { opacity: 0, transform: "translateY(-4px)" }], { duration: 220, easing: "ease-out", fill: "forwards" });
-    setTimeout(function () { f.remove(); }, a ? 260 : 0);
+    if (a) a.onfinish = a.oncancel = function () { f.remove(); };
+    setTimeout(function () { f.remove(); }, a ? 1500 : 0);
   }
   var mo = new MutationObserver(function (muts) {
     var c = clic;

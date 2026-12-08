@@ -157,14 +157,19 @@
     /* la copie reste dans le parent d'origine, pour garder les styles qui dépendent des ancêtres */
     var hote = c.parent && c.parent.isConnected ? c.parent : (c.main || D.body);
     f.classList.add("mv-fantome"); f.setAttribute("aria-hidden", "true"); f.inert = true;
-    f.style.cssText += ";position:fixed;margin:0;box-sizing:border-box;left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;pointer-events:none;z-index:40;overflow:hidden";
+    f.style.cssText += ";position:fixed;margin:0;box-sizing:border-box;left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;pointer-events:none;z-index:3;overflow:hidden";
     hote.appendChild(f);
     /* un ancêtre transformé déplace le repère de position:fixed : on corrige l'écart mesuré */
     var r2 = f.getBoundingClientRect();
     if (Math.abs(r2.left - r.left) > 1 || Math.abs(r2.top - r.top) > 1) { f.style.left = (2 * r.left - r2.left) + "px"; f.style.top = (2 * r.top - r2.top) + "px"; }
     var a = anim(f, C.disparait || [{ opacity: 1 }, { opacity: 0, transform: "translateY(-4px)" }], { duration: 220, easing: "ease-out", fill: "forwards" });
-    if (a) a.onfinish = a.oncancel = function () { f.remove(); };
-    setTimeout(function () { f.remove(); }, a ? 1500 : 0);
+    /* la page peut défiler pendant le fondu (question suivante ramenée en haut) : la copie suit */
+    var y0 = scrollY, top0 = parseFloat(f.style.top);
+    function suivre() { f.style.top = (top0 - (scrollY - y0)) + "px"; }
+    addEventListener("scroll", suivre, { passive: true });
+    function ote() { removeEventListener("scroll", suivre); f.remove(); }
+    if (a) a.onfinish = a.oncancel = ote;
+    setTimeout(ote, a ? 1500 : 0);
   }
   var mo = new MutationObserver(function (muts) {
     var c = clic;

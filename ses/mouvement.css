@@ -5,6 +5,8 @@
    ne les fait pas bouger ; on évite donc les grands déplacements de l'image entière. */
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-group(root) { animation-duration: .46s; }
+  /* les deux captures restent opaques l'une sur l'autre (sinon le navigateur additionne les couleurs et la page s'éclaircit) */
+  ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
   ::view-transition-old(root) { animation: mv-sort .3s ease-in both; }
   ::view-transition-new(root) { animation: mv-balaye .46s cubic-bezier(.3, .7, .2, 1) both; }
   html[data-mv="onglet"]::view-transition-old(root) { animation-duration: .22s; }
