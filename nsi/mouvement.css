@@ -1,0 +1,146 @@
+/* Couche de mouvement : générée par outils/mouvement/installer.py (sources : outils/mouvement/moteur.css et outils/mouvement/sites/nsi.css). */
+/* Mouvement des spécialités : règles communes (copiées en tête de <site>/mouvement.css).
+   Transition de vue de la page entière (root) : la capture fait la taille de l'écran, quel que soit
+   la longueur de la page. Menu et en-tête sont identiques avant et après : un fondu ou un balayage
+   ne les fait pas bouger ; on évite donc les grands déplacements de l'image entière. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(root) { animation-duration: .46s; }
+  ::view-transition-old(root) { animation: mv-sort .3s ease-in both; }
+  ::view-transition-new(root) { animation: mv-balaye .46s cubic-bezier(.3, .7, .2, 1) both; }
+  html[data-mv="onglet"]::view-transition-old(root) { animation-duration: .22s; }
+  html[data-mv="onglet"]::view-transition-new(root) { animation-duration: .34s; }
+  @keyframes mv-sort { to { opacity: 0; } }
+  @keyframes mv-balaye {
+    from { opacity: .2; -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%); mask-image: linear-gradient(90deg, #000 40%, transparent 60%); -webkit-mask-size: 260% 100%; mask-size: 260% 100%; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+    to { opacity: 1; -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%); mask-image: linear-gradient(90deg, #000 40%, transparent 60%); -webkit-mask-size: 260% 100%; mask-size: 260% 100%; -webkit-mask-position: 0 0; mask-position: 0 0; }
+  }
+  html[data-mv-sens="arriere"]::view-transition-new(root) { animation-name: mv-balaye-retour; }
+  @keyframes mv-balaye-retour {
+    from { opacity: .2; -webkit-mask-image: linear-gradient(270deg, #000 40%, transparent 60%); mask-image: linear-gradient(270deg, #000 40%, transparent 60%); -webkit-mask-size: 260% 100%; mask-size: 260% 100%; -webkit-mask-position: 0 0; mask-position: 0 0; }
+    to { opacity: 1; -webkit-mask-image: linear-gradient(270deg, #000 40%, transparent 60%); mask-image: linear-gradient(270deg, #000 40%, transparent 60%); -webkit-mask-size: 260% 100%; mask-size: 260% 100%; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+.mv-fantome { transition: none !important; }
+@media print { .mv-fantome { display: none !important; } }
+
+/* import bac (NSI) : identité de la couche de mouvement.
+   Changement de page = l'éditeur ouvre un fichier : la barre du haut, l'explorateur (ordinateur), la barre
+   d'état et le bouton d'aide ne bougent pas ; le contenu se « compile » de haut en bas, avec une frange
+   de balayage, et se défait de bas en haut au retour. Entre deux onglets d'un chapitre, l'invite, le titre
+   et la barre d'onglets restent en place et le contenu arrive du côté de l'onglet choisi.
+   Changement de thème : l'écran se rafraîchit de haut en bas, comme un moniteur. */
+.qcm-score .sc .ok, .qcm-score .sc .ko { display: inline-block; }
+@media (min-width: 1000px) {
+  .statut { overflow: hidden; }
+  .statut > span { position: relative; z-index: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- éléments fixes de l'éditeur : ils restent en place ---------- */
+  html:not(.leger)[data-mv="page"] header.barre, html:not(.leger)[data-mv="onglet"] header.barre { view-transition-name: mv-barre; }
+  html:not(.leger)[data-mv="page"] .asr-btn, html:not(.leger)[data-mv="onglet"] .asr-btn { view-transition-name: mv-ia; }
+  @media (min-width: 1000px) {
+    html:not(.leger)[data-mv="page"] nav.lat, html:not(.leger)[data-mv="onglet"] nav.lat { view-transition-name: mv-lat; }
+    html:not(.leger)[data-mv="page"] footer.statut, html:not(.leger)[data-mv="onglet"] footer.statut { view-transition-name: mv-statut; }
+  }
+  /* la nouvelle image seule, vivante : la couche y anime le nom du fichier et la ligne active */
+  ::view-transition-old(mv-barre), ::view-transition-old(mv-lat), ::view-transition-old(mv-statut), ::view-transition-old(mv-ia), ::view-transition-old(mv-invite) { animation: none; opacity: 0; }
+  ::view-transition-new(mv-barre), ::view-transition-new(mv-lat), ::view-transition-new(mv-statut), ::view-transition-new(mv-ia), ::view-transition-new(mv-invite) { animation: none; }
+  ::view-transition-group(mv-barre), ::view-transition-group(mv-lat), ::view-transition-group(mv-statut), ::view-transition-group(mv-ia) { animation-duration: .44s; }
+
+  /* ---------- entre deux onglets : l'en-tête du fichier reste ---------- */
+  html:not(.leger)[data-mv="onglet"] #page > .invite:first-child { view-transition-name: mv-invite; }
+  html:not(.leger)[data-mv="onglet"] #page > h1:first-of-type { view-transition-name: mv-h1; }
+  html:not(.leger)[data-mv="onglet"] #page > h1:first-of-type + .soustitre { view-transition-name: mv-sous; }
+  html:not(.leger)[data-mv="onglet"] #page > nav.onglets:first-of-type { view-transition-name: mv-onglets; }
+  ::view-transition-group(mv-h1), ::view-transition-group(mv-sous), ::view-transition-group(mv-onglets), ::view-transition-group(mv-invite) { animation-duration: .32s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  ::view-transition-old(mv-h1), ::view-transition-old(mv-sous), ::view-transition-old(mv-onglets) { animation-duration: .2s; }
+  ::view-transition-new(mv-h1), ::view-transition-new(mv-sous), ::view-transition-new(mv-onglets) { animation-duration: .28s; }
+
+  /* ---------- le contenu : compilation de haut en bas ---------- */
+  ::view-transition-group(root) { animation-duration: .46s; }
+  ::view-transition-old(root) { animation: mv-nsi-sort .2s ease-in both; }
+  ::view-transition-new(root) {
+    -webkit-mask-image: linear-gradient(180deg, #000 0 44%, rgba(0, 0, 0, .45) 46.5%, rgba(0, 0, 0, .12) 48.5%, transparent 50%);
+    mask-image: linear-gradient(180deg, #000 0 44%, rgba(0, 0, 0, .45) 46.5%, rgba(0, 0, 0, .12) 48.5%, transparent 50%);
+    -webkit-mask-size: 100% 300%; mask-size: 100% 300%;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    animation: mv-nsi-compile .44s cubic-bezier(.35, .6, .25, 1) both;
+  }
+  @keyframes mv-nsi-sort { to { opacity: 0; } }
+  @keyframes mv-nsi-compile {
+    from { opacity: .55; -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+    to { opacity: 1; -webkit-mask-position: 0 0; mask-position: 0 0; }
+  }
+  /* retour : la page se « décompile » à rebours, de bas en haut */
+  html[data-mv-sens="arriere"]::view-transition-new(root) {
+    -webkit-mask-image: linear-gradient(0deg, #000 0 44%, rgba(0, 0, 0, .45) 46.5%, rgba(0, 0, 0, .12) 48.5%, transparent 50%);
+    mask-image: linear-gradient(0deg, #000 0 44%, rgba(0, 0, 0, .45) 46.5%, rgba(0, 0, 0, .12) 48.5%, transparent 50%);
+    animation-name: mv-nsi-compile-retour;
+  }
+  @keyframes mv-nsi-compile-retour {
+    from { opacity: .55; -webkit-mask-position: 0 0; mask-position: 0 0; }
+    to { opacity: 1; -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+  }
+
+  /* ---------- onglet : le contenu arrive du côté de l'onglet ---------- */
+  html[data-mv="onglet"]::view-transition-old(root) { animation: mv-nsi-part-g .18s ease-in both; }
+  html[data-mv="onglet"]::view-transition-new(root),
+  html[data-mv="onglet"][data-mv-sens="arriere"]::view-transition-new(root) {
+    -webkit-mask-image: linear-gradient(270deg, #000 0 44%, rgba(0, 0, 0, .4) 47%, transparent 50%);
+    mask-image: linear-gradient(270deg, #000 0 44%, rgba(0, 0, 0, .4) 47%, transparent 50%);
+    -webkit-mask-size: 300% 100%; mask-size: 300% 100%;
+    animation: mv-nsi-onglet-d .34s cubic-bezier(.2, .8, .2, 1) both;
+  }
+  html[data-mv="onglet"][data-mv-dir="gauche"]::view-transition-old(root) { animation-name: mv-nsi-part-d; }
+  html[data-mv="onglet"][data-mv-dir="gauche"]::view-transition-new(root) {
+    -webkit-mask-image: linear-gradient(90deg, #000 0 44%, rgba(0, 0, 0, .4) 47%, transparent 50%);
+    mask-image: linear-gradient(90deg, #000 0 44%, rgba(0, 0, 0, .4) 47%, transparent 50%);
+    animation-name: mv-nsi-onglet-g;
+  }
+  @keyframes mv-nsi-part-g { to { opacity: 0; transform: translateX(-14px); } }
+  @keyframes mv-nsi-part-d { to { opacity: 0; transform: translateX(14px); } }
+  @keyframes mv-nsi-onglet-d {
+    from { opacity: .4; transform: translateX(16px); -webkit-mask-position: 0 0; mask-position: 0 0; }
+    to { opacity: 1; transform: none; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  }
+  @keyframes mv-nsi-onglet-g {
+    from { opacity: .4; transform: translateX(-16px); -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+    to { opacity: 1; transform: none; -webkit-mask-position: 0 0; mask-position: 0 0; }
+  }
+
+  /* ---------- thème : rafraîchissement d'écran ---------- */
+  html[data-mv="theme"]::view-transition-group(root) { animation-duration: .56s; }
+  html[data-mv="theme"]::view-transition-old(root) { animation: none; }
+  html[data-mv="theme"]::view-transition-new(root) {
+    -webkit-mask-image: linear-gradient(180deg, #000 0 46%, rgba(0, 0, 0, .55) 47.5%, rgba(0, 0, 0, .2) 49%, transparent 50%);
+    mask-image: linear-gradient(180deg, #000 0 46%, rgba(0, 0, 0, .55) 47.5%, rgba(0, 0, 0, .2) 49%, transparent 50%);
+    -webkit-mask-size: 100% 300%; mask-size: 100% 300%;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    animation: mv-nsi-ecran .56s cubic-bezier(.45, .05, .3, 1) both;
+  }
+  @keyframes mv-nsi-ecran {
+    from { -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+    to { -webkit-mask-position: 0 0; mask-position: 0 0; }
+  }
+
+  /* ---------- barre d'état : elle réagit au lanceur de tests ---------- */
+  @media (min-width: 1000px) {
+    html.mo .statut::before, html.mo .statut::after { content: ""; position: absolute; top: 0; bottom: 0; z-index: 0; pointer-events: none; opacity: 0; }
+    html.mo .statut::before { left: 0; right: 0; }
+    html.mo .statut::after { left: 0; width: 34%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent); }
+    html.mo .statut.mv-ok::before { background: var(--vert); animation: mv-nsi-st .8s ease-out; }
+    html.mo .statut.mv-ok::after { animation: mv-nsi-reflet .7s cubic-bezier(.3, .6, .3, 1); }
+    html.mo .statut.mv-ko::before { background: var(--rouge); animation: mv-nsi-st-ko .9s ease-out; }
+  }
+  @keyframes mv-nsi-st { 0% { opacity: 0; } 18% { opacity: .55; } 100% { opacity: 0; } }
+  @keyframes mv-nsi-st-ko { 0% { opacity: 0; } 12% { opacity: .9; } 30% { opacity: .5; } 45% { opacity: .8; } 100% { opacity: 0; } }
+  @keyframes mv-nsi-reflet { 0% { opacity: 1; transform: translateX(-100%); } 100% { opacity: 1; transform: translateX(300%); } }
+
+  /* ---------- voile du menu (téléphone) : il s'efface au lieu de disparaître ---------- */
+  html.mo .voile { display: block; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .26s ease, visibility 0s linear .26s; }
+  html.mo .voile.on { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .2s ease, visibility 0s; }
+}
