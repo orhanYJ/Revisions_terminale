@@ -299,7 +299,7 @@
     },
     depart: function () {
       surveiller("voile", "ouvert", 240);
-      surveiller("srch", "on", 200);
+      surveiller("srch", "on", 160);
     }
   };
 })();
@@ -323,6 +323,9 @@
    Rien n'est caché en attendant une animation : les animations partent de
    l'état final et ne sont posées que si l'appareil accepte le mouvement
    (pas de « réduire les animations », pas de mode léger).
+   Attention : les images clés « revele » ne doivent pas contenir de
+   clip-path ni de mask (l'IntersectionObserver de Chrome en tient compte :
+   un bloc réduit à une bande de pixels ne serait jamais révélé).
    ===================================================================== */
 (function () {
   "use strict";
@@ -355,10 +358,11 @@
     if (arriere) pile.pop(); else { pile.push(apres); if (pile.length > 40) pile.shift(); }
     pageRecente = Date.now();
     var type = racine(avant) === racine(apres) ? "onglet" : "page";
+    /* typePage peut renvoyer "aucune" (pas de transition : lien vers un paragraphe de la page ouverte, par exemple) */
     if (C.typePage) type = C.typePage(avant, apres, type) || type;
     R.setAttribute("data-mv", type);
     R.setAttribute("data-mv-sens", arriere ? "arriere" : "avant");
-    if (calme() || !D.startViewTransition || enTransition) { apresPage(type); return; }
+    if (type === "aucune" || calme() || !D.startViewTransition || enTransition) { if (type !== "aucune") apresPage(type); setTimeout(nettoyer, 0); return; }
     e.stopImmediatePropagation();
     var ev = e;
     enTransition = true;
@@ -376,8 +380,9 @@
       apresPage(type); return;
     }
     vt.finished.then(fini, fini);
-    function fini() { enTransition = false; finTransition = Date.now(); R.removeAttribute("data-mv"); }
+    function fini() { enTransition = false; finTransition = Date.now(); nettoyer(); }
   }, true);
+  function nettoyer() { if (!enTransition) { R.removeAttribute("data-mv"); R.removeAttribute("data-mv-sens"); } }
   /* la page réécrit son conteneur : on relit les blocs une fois le contenu en place */
   function apresPage(type) {
     var m = $main();
@@ -417,7 +422,7 @@
       var a = attente.get(e.target); attente.delete(e.target); io.unobserve(e.target);
       if (a) a.play();
     });
-  }, { rootMargin: "0px 0px -6% 0px" }) : null;
+  }, { rootMargin: "0px", threshold: 0 }) : null;
   function preparer(m) {
     if (!m || !io || calme() || !C.blocs) return;
     [].forEach.call(m.querySelectorAll(C.blocs), function (el) {
@@ -480,7 +485,8 @@
     if (!ajouts.length) return;
     /* seulement les nœuds de tête : un nœud ajouté dans un autre nœud ajouté suit son parent */
     var tete = ajouts.filter(function (n) { return n.isConnected && !ajouts.some(function (o) { return o !== n && o.contains(n); }); });
-    if (!tete.length || tete.length > 40) return;
+    /* gros redessin sans changement d'adresse (« Recommencer », nouvelle série) : on prépare seulement le défilement */
+    if (!tete.length || tete.length > 40) { if (tete.length) preparer(c.main); return; }
     /* le contenu d'une zone a été remplacé : fondu enchaîné */
     if (c.copie && c.z && (!c.z.isConnected || tete.some(function (n) { return c.z.contains(n) || n.contains(c.z); }))) {
       fantome(c); c.copie = null;

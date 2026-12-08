@@ -298,7 +298,7 @@
     },
     depart: function () {
       surveiller("voile", "ouvert", 240);
-      surveiller("srch", "on", 200);
+      surveiller("srch", "on", 160);
     }
   };
 })();

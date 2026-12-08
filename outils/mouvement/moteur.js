@@ -163,7 +163,8 @@
     var r2 = f.getBoundingClientRect();
     if (Math.abs(r2.left - r.left) > 1 || Math.abs(r2.top - r.top) > 1) { f.style.left = (2 * r.left - r2.left) + "px"; f.style.top = (2 * r.top - r2.top) + "px"; }
     var a = anim(f, C.disparait || [{ opacity: 1 }, { opacity: 0, transform: "translateY(-4px)" }], { duration: 220, easing: "ease-out", fill: "forwards" });
-    setTimeout(function () { f.remove(); }, a ? 260 : 0);
+    if (a) a.onfinish = a.oncancel = function () { f.remove(); };
+    setTimeout(function () { f.remove(); }, a ? 1500 : 0);
   }
   var mo = new MutationObserver(function (muts) {
     var c = clic;

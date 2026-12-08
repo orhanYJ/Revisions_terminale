@@ -26,12 +26,12 @@
   html[data-mv="onglet"][data-mv-sens="arriere"]::view-transition-new(root) { animation-name: mv-ses-encre-retour; }
   @keyframes mv-ses-efface { to { opacity: 0; } }
   @keyframes mv-ses-encre {
-    from { -webkit-mask-image: linear-gradient(180deg, #000 42%, transparent 58%); mask-image: linear-gradient(180deg, #000 42%, transparent 58%); -webkit-mask-size: 100% 260%; mask-size: 100% 260%; -webkit-mask-position: 0 100%; mask-position: 0 100%; }
-    to { -webkit-mask-image: linear-gradient(180deg, #000 42%, transparent 58%); mask-image: linear-gradient(180deg, #000 42%, transparent 58%); -webkit-mask-size: 100% 260%; mask-size: 100% 260%; -webkit-mask-position: 0 0; mask-position: 0 0; }
+    from { -webkit-mask-image: linear-gradient(180deg, #000 47%, transparent 53%); mask-image: linear-gradient(180deg, #000 47%, transparent 53%); -webkit-mask-size: 100% 260%; mask-size: 100% 260%; -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+    to { -webkit-mask-image: linear-gradient(180deg, #000 47%, transparent 53%); mask-image: linear-gradient(180deg, #000 47%, transparent 53%); -webkit-mask-size: 100% 260%; mask-size: 100% 260%; -webkit-mask-position: 0 0; mask-position: 0 0; }
   }
   @keyframes mv-ses-encre-retour {
-    from { -webkit-mask-image: linear-gradient(0deg, #000 42%, transparent 58%); mask-image: linear-gradient(0deg, #000 42%, transparent 58%); -webkit-mask-size: 100% 260%; mask-size: 100% 260%; -webkit-mask-position: 0 0; mask-position: 0 0; }
-    to { -webkit-mask-image: linear-gradient(0deg, #000 42%, transparent 58%); mask-image: linear-gradient(0deg, #000 42%, transparent 58%); -webkit-mask-size: 100% 260%; mask-size: 100% 260%; -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+    from { -webkit-mask-image: linear-gradient(0deg, #000 47%, transparent 53%); mask-image: linear-gradient(0deg, #000 47%, transparent 53%); -webkit-mask-size: 100% 260%; mask-size: 100% 260%; -webkit-mask-position: 0 0; mask-position: 0 0; }
+    to { -webkit-mask-image: linear-gradient(0deg, #000 47%, transparent 53%); mask-image: linear-gradient(0deg, #000 47%, transparent 53%); -webkit-mask-size: 100% 260%; mask-size: 100% 260%; -webkit-mask-position: 0 100%; mask-position: 0 100%; }
   }
 
   /* l'onglet actif glisse jusqu'à sa nouvelle place */
