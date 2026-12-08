@@ -58,12 +58,16 @@ window.MOUV_SITE = {
       if (!hote) return;
       var f = copie;
       f.classList.add("mv-fantome"); f.setAttribute("aria-hidden", "true"); f.inert = true;
-      f.style.cssText += ";position:fixed;margin:0;box-sizing:border-box;left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;pointer-events:none;z-index:40;overflow:hidden";
+      f.style.cssText += ";position:fixed;margin:0;box-sizing:border-box;left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;pointer-events:none;z-index:3;overflow:hidden";
       hote.appendChild(f);
       var r2 = f.getBoundingClientRect();
       if (Math.abs(r2.left - r.left) > 1 || Math.abs(r2.top - r.top) > 1) { f.style.left = (2 * r.left - r2.left) + "px"; f.style.top = (2 * r.top - r2.top) + "px"; }
       var a = anim(f, kf || [{ opacity: 1 }, { opacity: 0, transform: "translateY(-6px)" }], { duration: duree || 170, easing: "ease-out", fill: "forwards" });
-      setTimeout(function () { f.remove(); }, a ? (duree || 170) + 40 : 0);
+      /* la page peut défiler pendant le fondu (question suivante ramenée en haut) : la copie suit */
+      var y0 = scrollY, top0 = parseFloat(f.style.top);
+      function suivre() { f.style.top = (top0 - (scrollY - y0)) + "px"; }
+      addEventListener("scroll", suivre, { passive: true });
+      setTimeout(function () { removeEventListener("scroll", suivre); f.remove(); }, a ? (duree || 170) + 40 : 0);
     });
   }
 
@@ -343,7 +347,8 @@ window.MOUV_SITE = {
 
   /* ---------- B. les premiers blocs arrivent l'un après l'autre ---------- */
   function enfantsBlocs(m) {
-    var r = [], sel = C.cascade || null;
+    var r = [], sel = C.cascade === false ? false : (C.cascade || null);
+    if (sel === false) return r;
     var liste = sel ? m.querySelectorAll(sel) : m.children;
     for (var i = 0; i < liste.length && r.length < 10; i++) {
       var el = liste[i];
@@ -403,7 +408,7 @@ window.MOUV_SITE = {
       [].forEach.call(copie.querySelectorAll("[id]"), function (n) { n.removeAttribute("id"); });
       copie.removeAttribute("id");
     }
-    clic = { t: Date.now(), h: h, z: z, parent: z && z.parentElement, copie: copie, rect: rect, main: m };
+    clic = { t: Date.now(), h: h, z: z, premier: z && z.firstElementChild, parent: z && z.parentElement, copie: copie, rect: rect, main: m };
   }, true);
   function fantome(c) {
     if (!c.copie || !c.rect || !c.z) return;
@@ -411,14 +416,19 @@ window.MOUV_SITE = {
     /* la copie reste dans le parent d'origine, pour garder les styles qui dépendent des ancêtres */
     var hote = c.parent && c.parent.isConnected ? c.parent : (c.main || D.body);
     f.classList.add("mv-fantome"); f.setAttribute("aria-hidden", "true"); f.inert = true;
-    f.style.cssText += ";position:fixed;margin:0;box-sizing:border-box;left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;pointer-events:none;z-index:40;overflow:hidden";
+    f.style.cssText += ";position:fixed;margin:0;box-sizing:border-box;left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;pointer-events:none;z-index:3;overflow:hidden";
     hote.appendChild(f);
     /* un ancêtre transformé déplace le repère de position:fixed : on corrige l'écart mesuré */
     var r2 = f.getBoundingClientRect();
     if (Math.abs(r2.left - r.left) > 1 || Math.abs(r2.top - r.top) > 1) { f.style.left = (2 * r.left - r2.left) + "px"; f.style.top = (2 * r.top - r2.top) + "px"; }
     var a = anim(f, C.disparait || [{ opacity: 1 }, { opacity: 0, transform: "translateY(-4px)" }], { duration: 220, easing: "ease-out", fill: "forwards" });
-    if (a) a.onfinish = a.oncancel = function () { f.remove(); };
-    setTimeout(function () { f.remove(); }, a ? 1500 : 0);
+    /* la page peut défiler pendant le fondu (question suivante ramenée en haut) : la copie suit */
+    var y0 = scrollY, top0 = parseFloat(f.style.top);
+    function suivre() { f.style.top = (top0 - (scrollY - y0)) + "px"; }
+    addEventListener("scroll", suivre, { passive: true });
+    function ote() { removeEventListener("scroll", suivre); f.remove(); }
+    if (a) a.onfinish = a.oncancel = ote;
+    setTimeout(ote, a ? 1500 : 0);
   }
   var mo = new MutationObserver(function (muts) {
     var c = clic;
@@ -437,7 +447,8 @@ window.MOUV_SITE = {
     /* gros redessin sans changement d'adresse (« Recommencer », nouvelle série) : on prépare seulement le défilement */
     if (!tete.length || tete.length > 40) { if (tete.length) preparer(c.main); return; }
     /* le contenu d'une zone a été remplacé : fondu enchaîné */
-    if (c.copie && c.z && (!c.z.isConnected || tete.some(function (n) { return c.z.contains(n) || n.contains(c.z); }))) {
+    /* seulement si la zone a été remplacée, pas simplement complétée (explication ajoutée sous la question) */
+    if (c.copie && c.z && (!c.z.isConnected || c.premier && !c.premier.isConnected && tete.some(function (n) { return c.z.contains(n); }))) {
       fantome(c); c.copie = null;
     }
     /* la hauteur glisse au lieu de sauter */

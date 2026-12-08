@@ -57,12 +57,16 @@ window.MOUV_SITE = {
       if (!hote) return;
       var f = copie;
       f.classList.add("mv-fantome"); f.setAttribute("aria-hidden", "true"); f.inert = true;
-      f.style.cssText += ";position:fixed;margin:0;box-sizing:border-box;left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;pointer-events:none;z-index:40;overflow:hidden";
+      f.style.cssText += ";position:fixed;margin:0;box-sizing:border-box;left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;pointer-events:none;z-index:3;overflow:hidden";
       hote.appendChild(f);
       var r2 = f.getBoundingClientRect();
       if (Math.abs(r2.left - r.left) > 1 || Math.abs(r2.top - r.top) > 1) { f.style.left = (2 * r.left - r2.left) + "px"; f.style.top = (2 * r.top - r2.top) + "px"; }
       var a = anim(f, kf || [{ opacity: 1 }, { opacity: 0, transform: "translateY(-6px)" }], { duration: duree || 170, easing: "ease-out", fill: "forwards" });
-      setTimeout(function () { f.remove(); }, a ? (duree || 170) + 40 : 0);
+      /* la page peut défiler pendant le fondu (question suivante ramenée en haut) : la copie suit */
+      var y0 = scrollY, top0 = parseFloat(f.style.top);
+      function suivre() { f.style.top = (top0 - (scrollY - y0)) + "px"; }
+      addEventListener("scroll", suivre, { passive: true });
+      setTimeout(function () { removeEventListener("scroll", suivre); f.remove(); }, a ? (duree || 170) + 40 : 0);
     });
   }
 

@@ -6,7 +6,8 @@
   ::view-transition-group(root) { animation-duration: .46s; }
   /* les deux captures restent opaques l'une sur l'autre (sinon le navigateur additionne les couleurs et la page s'éclaircit) */
   ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
-  ::view-transition-old(root) { animation: mv-sort .3s ease-in both; }
+  /* l'ancienne image reste opaque sous la nouvelle : les zones identiques (menu, en-tête) ne pâlissent pas */
+  ::view-transition-old(root) { animation: none; }
   ::view-transition-new(root) { animation: mv-balaye .46s cubic-bezier(.3, .7, .2, 1) both; }
   html[data-mv="onglet"]::view-transition-old(root) { animation-duration: .22s; }
   html[data-mv="onglet"]::view-transition-new(root) { animation-duration: .34s; }

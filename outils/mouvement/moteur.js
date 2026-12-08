@@ -89,7 +89,8 @@
 
   /* ---------- B. les premiers blocs arrivent l'un après l'autre ---------- */
   function enfantsBlocs(m) {
-    var r = [], sel = C.cascade || null;
+    var r = [], sel = C.cascade === false ? false : (C.cascade || null);
+    if (sel === false) return r;
     var liste = sel ? m.querySelectorAll(sel) : m.children;
     for (var i = 0; i < liste.length && r.length < 10; i++) {
       var el = liste[i];
@@ -149,7 +150,7 @@
       [].forEach.call(copie.querySelectorAll("[id]"), function (n) { n.removeAttribute("id"); });
       copie.removeAttribute("id");
     }
-    clic = { t: Date.now(), h: h, z: z, parent: z && z.parentElement, copie: copie, rect: rect, main: m };
+    clic = { t: Date.now(), h: h, z: z, premier: z && z.firstElementChild, parent: z && z.parentElement, copie: copie, rect: rect, main: m };
   }, true);
   function fantome(c) {
     if (!c.copie || !c.rect || !c.z) return;
@@ -188,7 +189,8 @@
     /* gros redessin sans changement d'adresse (« Recommencer », nouvelle série) : on prépare seulement le défilement */
     if (!tete.length || tete.length > 40) { if (tete.length) preparer(c.main); return; }
     /* le contenu d'une zone a été remplacé : fondu enchaîné */
-    if (c.copie && c.z && (!c.z.isConnected || tete.some(function (n) { return c.z.contains(n) || n.contains(c.z); }))) {
+    /* seulement si la zone a été remplacée, pas simplement complétée (explication ajoutée sous la question) */
+    if (c.copie && c.z && (!c.z.isConnected || c.premier && !c.premier.isConnected && tete.some(function (n) { return c.z.contains(n); }))) {
       fantome(c); c.copie = null;
     }
     /* la hauteur glisse au lieu de sauter */

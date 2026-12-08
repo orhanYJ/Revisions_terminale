@@ -71,6 +71,7 @@ h1,h2,h3,h4{font-family:var(--titre);font-stretch:condensed;letter-spacing:-.01e
   .outils-h{display:flex}
 }
 .outils-h{display:none;position:sticky;top:0;z-index:30;justify-content:flex-end;gap:6px;padding:8px 18px;background:linear-gradient(var(--papier) 70%,transparent)}
+@media (min-width:1000px){.outils-h{display:flex}}
 .rech-b{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:1px solid var(--ligne);border-radius:99px;background:var(--carte);color:var(--encre2);cursor:pointer;min-width:240px}
 .rech-b svg{width:18px;height:18px}
 .rech-b kbd{margin-left:auto;font:12px var(--texte);border:1px solid var(--ligne);border-radius:5px;padding:1px 6px}
