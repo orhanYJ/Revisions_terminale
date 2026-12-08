@@ -180,9 +180,9 @@
       return /Android/.test(u) ? "android" : "ordi";
     }
     var GESTES = {
-      ios: "Dans Safari : bouton Partager, puis « Sur l'écran d'accueil »",
-      android: "Dans Chrome : menu ⋮, puis « Installer l'application »",
-      ordi: "Dans Chrome ou Edge : icône d'installation à droite de la barre d'adresse"
+      ios: "Dans Safari, touche Partager puis « Sur l'écran d'accueil »",
+      android: "Dans Chrome, ouvre le menu ⋮ puis « Installer l'application »",
+      ordi: "Dans Chrome ou Edge, clique sur l'icône d'installation à droite de la barre d'adresse"
     };
     function rendre(el, o) {
       var fini = dedans() || faite, bloc = el.closest && el.closest(".bloc");
@@ -331,7 +331,7 @@
       var sc = document.createElement("script");
       sc.src = base + "commun/compte/compte.js";
       sc.onload = function () { if (window.Compte) Compte.carte(z); };
-      sc.onerror = function () { z.innerHTML = "<p class='cpt-txt'>Le compte n'a pas pu être chargé (hors connexion ?).</p>"; };
+      sc.onerror = function () { z.innerHTML = "<p class='cpt-txt'>Le compte n'a pas pu se charger (hors connexion ?)</p>"; };
       document.head.appendChild(sc);
     }
     var NATURE = { site: "Site", pdf: "PDF", video: "Vidéo", chaine: "Chaîne", article: "Article", livre: "Livre",
@@ -356,7 +356,7 @@
             (e.s ? "<span class='rs-s'>Source du site</span>" : "") + "</div></li>";
         }).join("") + "</ul></section>";
       });
-      z.innerHTML = n ? h : "<p class='rs-vide'>Aucune ressource ne correspond.</p>";
+      z.innerHTML = n ? h : "<p class='rs-vide'>Aucune ressource ne correspond</p>";
     }
     function ressources() {
       var v = r.querySelector(".v-rs");
@@ -383,7 +383,7 @@
         });
         listeRs();
       }).catch(function () {
-        v.innerHTML = "<p class='rs-vide'>Les ressources n'ont pas pu être chargées (hors connexion ?).</p>";
+        v.innerHTML = "<p class='rs-vide'>Les ressources n'ont pas pu se charger (hors connexion ?)</p>";
       });
     }
     function ouvrir(depuis, m) {
