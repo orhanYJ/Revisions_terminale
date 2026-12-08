@@ -1,0 +1,156 @@
+/* Couche de mouvement : générée par outils/mouvement/installer.py (sources : outils/mouvement/moteur.css et outils/mouvement/sites/hlp.css). */
+/* Mouvement des spécialités : règles communes (copiées en tête de <site>/mouvement.css).
+   Transition de vue de la page entière (root) : la capture fait la taille de l'écran, quel que soit
+   la longueur de la page. Menu et en-tête sont identiques avant et après : un fondu ou un balayage
+   ne les fait pas bouger ; on évite donc les grands déplacements de l'image entière. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(root) { animation-duration: .46s; }
+  /* les deux captures restent opaques l'une sur l'autre (sinon le navigateur additionne les couleurs et la page s'éclaircit) */
+  ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
+  ::view-transition-old(root) { animation: mv-sort .3s ease-in both; }
+  ::view-transition-new(root) { animation: mv-balaye .46s cubic-bezier(.3, .7, .2, 1) both; }
+  html[data-mv="onglet"]::view-transition-old(root) { animation-duration: .22s; }
+  html[data-mv="onglet"]::view-transition-new(root) { animation-duration: .34s; }
+  @keyframes mv-sort { to { opacity: 0; } }
+  @keyframes mv-balaye {
+    from { opacity: .2; -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%); mask-image: linear-gradient(90deg, #000 40%, transparent 60%); -webkit-mask-size: 260% 100%; mask-size: 260% 100%; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+    to { opacity: 1; -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%); mask-image: linear-gradient(90deg, #000 40%, transparent 60%); -webkit-mask-size: 260% 100%; mask-size: 260% 100%; -webkit-mask-position: 0 0; mask-position: 0 0; }
+  }
+  html[data-mv-sens="arriere"]::view-transition-new(root) { animation-name: mv-balaye-retour; }
+  @keyframes mv-balaye-retour {
+    from { opacity: .2; -webkit-mask-image: linear-gradient(270deg, #000 40%, transparent 60%); mask-image: linear-gradient(270deg, #000 40%, transparent 60%); -webkit-mask-size: 260% 100%; mask-size: 260% 100%; -webkit-mask-position: 0 0; mask-position: 0 0; }
+    to { opacity: 1; -webkit-mask-image: linear-gradient(270deg, #000 40%, transparent 60%); mask-image: linear-gradient(270deg, #000 40%, transparent 60%); -webkit-mask-size: 260% 100%; mask-size: 260% 100%; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+.mv-fantome { transition: none !important; }
+@media print { .mv-fantome { display: none !important; } }
+
+/* ===== Ex libris (HLP) : la couche de mouvement prend l'identité du livre ancien =====
+   Page : la feuille se tourne de droite à gauche (vers la gauche pour revenir), son ombre court sur la page
+   qui se découvre, un pli sombre marque le bord. Onglet : l'encre se dépose de haut en bas. Thème : la lumière
+   naît du bouton (clair) ou s'y retire (sombre), comme une chandelle. Seulement des masques et de l'opacité. */
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- page qui se tourne ---------- */
+  /* l'en-tête et, sur ordinateur, la table des matières restent en place : seule la page tourne, dessous */
+  html[data-mv="page"] .tete, html[data-mv="onglet"] .tete { view-transition-name: mv-tete; }
+  @media (min-width: 1000px) { html[data-mv="page"] .menu, html[data-mv="onglet"] .menu { view-transition-name: mv-menu; } }
+  ::view-transition-group(mv-tete), ::view-transition-group(mv-menu) { animation-duration: .3s; }
+  html[data-mv="page"]::view-transition { background: color-mix(in srgb, var(--fond) 22%, #000); }
+  html[data-mv="page"]::view-transition-group(root) { animation-duration: .58s; }
+  html[data-mv="page"]::view-transition-old(root),
+  html[data-mv="page"]::view-transition-new(root) {
+    mix-blend-mode: normal;
+    -webkit-mask-size: 300% 100%; mask-size: 300% 100%;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    animation: mv-feuille .58s cubic-bezier(.32, .08, .24, 1) both;
+  }
+  /* la page qui part : opaque devant le bord, transparente derrière (le pli) */
+  html[data-mv="page"]::view-transition-old(root) {
+    -webkit-mask-image: linear-gradient(90deg, #000 49.2%, transparent 50%); mask-image: linear-gradient(90deg, #000 49.2%, transparent 50%);
+  }
+  /* la page qui arrive : l'ombre de la feuille soulevée, plus dense près du pli, puis la page nette */
+  html[data-mv="page"]::view-transition-new(root) {
+    -webkit-mask-image: linear-gradient(90deg, transparent 49.2%, rgba(0,0,0,.7) 50%, rgba(0,0,0,.9) 52.5%, #000 57%);
+    mask-image: linear-gradient(90deg, transparent 49.2%, rgba(0,0,0,.7) 50%, rgba(0,0,0,.9) 52.5%, #000 57%);
+  }
+  @keyframes mv-feuille {
+    from { -webkit-mask-position: 23% 0; mask-position: 23% 0; }
+    to { -webkit-mask-position: 86% 0; mask-position: 86% 0; }
+  }
+  /* retour : la feuille revient de gauche à droite */
+  html[data-mv="page"][data-mv-sens="arriere"]::view-transition-old(root) {
+    -webkit-mask-image: linear-gradient(270deg, #000 49.2%, transparent 50%); mask-image: linear-gradient(270deg, #000 49.2%, transparent 50%);
+  }
+  html[data-mv="page"][data-mv-sens="arriere"]::view-transition-new(root) {
+    -webkit-mask-image: linear-gradient(270deg, transparent 49.2%, rgba(0,0,0,.7) 50%, rgba(0,0,0,.9) 52.5%, #000 57%);
+    mask-image: linear-gradient(270deg, transparent 49.2%, rgba(0,0,0,.7) 50%, rgba(0,0,0,.9) 52.5%, #000 57%);
+  }
+  html[data-mv="page"][data-mv-sens="arriere"]::view-transition-old(root),
+  html[data-mv="page"][data-mv-sens="arriere"]::view-transition-new(root) { animation-name: mv-feuille-retour; }
+  @keyframes mv-feuille-retour {
+    from { -webkit-mask-position: 77% 0; mask-position: 77% 0; }
+    to { -webkit-mask-position: 14% 0; mask-position: 14% 0; }
+  }
+
+  /* ---------- onglet : l'encre se dépose de haut en bas ---------- */
+  html[data-mv="onglet"]::view-transition-group(root) { animation-duration: .36s; }
+  html[data-mv="onglet"]::view-transition-old(root) { animation: mv-sort .2s ease-in both; }
+  html[data-mv="onglet"]::view-transition-new(root) {
+    -webkit-mask-image: linear-gradient(180deg, #000 42%, transparent 58%); mask-image: linear-gradient(180deg, #000 42%, transparent 58%);
+    -webkit-mask-size: 100% 300%; mask-size: 100% 300%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    animation: mv-encre-onglet .36s cubic-bezier(.3, .7, .2, 1) both;
+  }
+  @keyframes mv-encre-onglet {
+    from { opacity: .3; -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+    to { opacity: 1; -webkit-mask-position: 0 0; mask-position: 0 0; }
+  }
+  /* le signet rouge glisse de l'onglet quitté à l'onglet choisi */
+  html.mo .onglets a.actif.mv-f { position: relative; background: none; }
+  html.mo .mv-filet { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--cuivre); pointer-events: none; }
+  html[data-mv="onglet"] .mv-filet { view-transition-name: mv-filet; }
+  ::view-transition-group(mv-filet) { animation-duration: .36s; animation-timing-function: cubic-bezier(.3, .7, .2, 1); }
+  ::view-transition-old(mv-filet), ::view-transition-new(mv-filet) { height: 100%; object-fit: fill; animation: none; }
+  ::view-transition-old(mv-filet) { opacity: 0; }
+
+  /* ---------- thème : la chandelle ---------- */
+  html[data-mv="theme"]::view-transition-group(root) { animation-duration: .7s; }
+  html[data-mv="theme"]::view-transition-old(root),
+  html[data-mv="theme"]::view-transition-new(root) {
+    mix-blend-mode: normal; animation: none;
+    -webkit-mask-image: radial-gradient(closest-side, #000 88%, transparent); mask-image: radial-gradient(closest-side, #000 88%, transparent);
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  }
+  /* vers le clair : la lumière naît du bouton et gagne la page */
+  html[data-mv="theme"][data-mv-sens="clair"]::view-transition-old(root) { -webkit-mask-image: none; mask-image: none; }
+  html[data-mv="theme"][data-mv-sens="clair"]::view-transition-new(root) { animation: mv-chandelle .66s cubic-bezier(.45, 0, .25, 1) both; }
+  /* vers le sombre : la lumière se retire dans le bouton */
+  html[data-mv="theme"][data-mv-sens="sombre"]::view-transition-new(root) { -webkit-mask-image: none; mask-image: none; }
+  html[data-mv="theme"][data-mv-sens="sombre"]::view-transition-old(root) { z-index: 2; animation: mv-chandelle-retire .62s cubic-bezier(.35, 0, .55, 1) both; }
+  @keyframes mv-chandelle-retire {
+    from { -webkit-mask-size: 270vmax 270vmax; mask-size: 270vmax 270vmax; -webkit-mask-position: calc(var(--mv-x, 100%) - 135vmax) calc(var(--mv-y, 0px) - 135vmax); mask-position: calc(var(--mv-x, 100%) - 135vmax) calc(var(--mv-y, 0px) - 135vmax); }
+    to { -webkit-mask-size: 0 0; mask-size: 0 0; -webkit-mask-position: var(--mv-x, 100%) var(--mv-y, 0); mask-position: var(--mv-x, 100%) var(--mv-y, 0); }
+  }
+  @keyframes mv-chandelle {
+    from { -webkit-mask-size: 0 0; mask-size: 0 0; -webkit-mask-position: var(--mv-x, 100%) var(--mv-y, 0); mask-position: var(--mv-x, 100%) var(--mv-y, 0); }
+    to { -webkit-mask-size: 270vmax 270vmax; mask-size: 270vmax 270vmax; -webkit-mask-position: calc(var(--mv-x, 100%) - 135vmax) calc(var(--mv-y, 0px) - 135vmax); mask-position: calc(var(--mv-x, 100%) - 135vmax) calc(var(--mv-y, 0px) - 135vmax); }
+  }
+
+  /* ---------- voile du menu et recherche : fondu à l'ouverture et à la fermeture ---------- */
+  html.mo .voile-menu { opacity: 0; transition: opacity .28s ease, display .28s allow-discrete; }
+  html.mo .voile-menu.on { opacity: 1; }
+  html.mo .srch { opacity: 0; transition: opacity .22s ease, display .22s allow-discrete; }
+  html.mo .srch.on { opacity: 1; }
+  html.mo .srch .barre-s { transition: transform .26s cubic-bezier(.2, .8, .2, 1); }
+  html.mo .srch:not(.on) .barre-s { transform: translateY(-8px); }
+  @starting-style {
+    html.mo .voile-menu.on { opacity: 0; }
+    html.mo .srch.on { opacity: 0; }
+    html.mo .srch.on .barre-s { transform: translateY(-10px); }
+  }
+
+  /* ---------- QCM et « Qui a écrit ? » : le sceau de la bonne réponse, la biffure de la mauvaise ---------- */
+  html.mo .choix button.bon, html.mo .choix button.faux { position: relative; }
+  html.mo .choix button.bon::after {
+    content: ""; position: absolute; top: -9px; right: -7px; width: 26px; height: 26px; pointer-events: none;
+    background: var(--cuivre); transform: rotate(-12deg);
+    -webkit-mask: var(--mv-sceau) center / contain no-repeat; mask: var(--mv-sceau) center / contain no-repeat;
+    animation: mv-sceau .42s cubic-bezier(.25, 1.5, .5, 1) .08s both;
+  }
+  html.mo .choix button.faux::after {
+    content: ""; position: absolute; left: 12px; right: 12px; top: 50%; height: 1.5px; pointer-events: none;
+    background: var(--rose); opacity: .75; transform-origin: 0 50%; transform: rotate(-1.2deg);
+    animation: mv-biffe .38s cubic-bezier(.5, .1, .3, 1) .12s both;
+  }
+  @keyframes mv-sceau { from { opacity: 0; transform: scale(1.9) rotate(-34deg); } to { opacity: 1; transform: scale(1) rotate(-12deg); } }
+  @keyframes mv-biffe { from { transform: scaleX(0) rotate(-1.2deg); } to { transform: scaleX(1) rotate(-1.2deg); } }
+
+  /* ---------- atelier : les calques de couleur s'allument et s'éteignent ---------- */
+  html.mo .seg-a { transition: background-color .3s ease, text-decoration-color .3s ease; }
+}
+/* sceau de cire festonné, coche en creux */
+html { --mv-sceau: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cmask id='m'%3E%3Crect width='26' height='26' fill='%23fff'/%3E%3Ccircle cx='13' cy='13' r='8.2' fill='none' stroke='%23000' stroke-width='.9'/%3E%3Cpath d='M8.6 13.4l3 3 5.8-6.6' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E%3Cpath mask='url(%23m)' d='M13 .8l1.9 1.6 2.4-.7 1.2 2.2 2.5.3.3 2.5 2.2 1.2-.7 2.4L24.4 13l-1.6 1.9.7 2.4-2.2 1.2-.3 2.5-2.5.3-1.2 2.2-2.4-.7L13 25.2l-1.9-1.6-2.4.7-1.2-2.2-2.5-.3-.3-2.5-2.2-1.2.7-2.4L1.6 13l1.6-1.9-.7-2.4 2.2-1.2.3-2.5 2.5-.3 1.2-2.2 2.4.7z'/%3E%3C/svg%3E"); }
+@media (prefers-reduced-motion: reduce) { .mv-filet { display: none; } }
+@media print { .mv-filet, .choix button::after { display: none !important; } }
