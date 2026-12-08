@@ -52,10 +52,11 @@
     if (arriere) pile.pop(); else { pile.push(apres); if (pile.length > 40) pile.shift(); }
     pageRecente = Date.now();
     var type = racine(avant) === racine(apres) ? "onglet" : "page";
+    /* typePage peut renvoyer "aucune" (pas de transition : lien vers un paragraphe de la page ouverte, par exemple) */
     if (C.typePage) type = C.typePage(avant, apres, type) || type;
     R.setAttribute("data-mv", type);
     R.setAttribute("data-mv-sens", arriere ? "arriere" : "avant");
-    if (calme() || !D.startViewTransition || enTransition) { apresPage(type); setTimeout(nettoyer, 0); return; }
+    if (type === "aucune" || calme() || !D.startViewTransition || enTransition) { if (type !== "aucune") apresPage(type); setTimeout(nettoyer, 0); return; }
     e.stopImmediatePropagation();
     var ev = e;
     enTransition = true;

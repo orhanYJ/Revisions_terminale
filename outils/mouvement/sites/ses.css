@@ -4,9 +4,10 @@
    Couche (menu du téléphone, recherche) : fondu. Thème : la nouvelle encre s'étale depuis le bouton. */
 @media (prefers-reduced-motion: no-preference) {
   /* ---------- page qui se tourne ---------- */
-  ::view-transition-group(root) { animation-duration: .54s; }
-  ::view-transition-old(root) { animation: mv-ses-reste .54s linear both; }
-  ::view-transition-new(root) { animation: mv-ses-tourne .54s cubic-bezier(.62, .02, .24, 1) both; }
+  ::view-transition-group(root) { animation-duration: .52s; }
+  /* l'ancienne page reste en place sous la nouvelle : ce qui ne change pas (menu, en-tête) ne clignote pas */
+  ::view-transition-old(root) { animation: mv-ses-reste .52s linear both; }
+  ::view-transition-new(root) { animation: mv-ses-tourne .52s cubic-bezier(.42, 0, .18, 1) both; }
   html[data-mv-sens="arriere"]::view-transition-new(root) { animation-name: mv-ses-tourne-retour; }
   @keyframes mv-ses-reste { from { opacity: 1; } 85% { opacity: 1; } to { opacity: 0; } }
   @keyframes mv-ses-tourne {
@@ -20,17 +21,17 @@
 
   /* ---------- onglet : l'encre descend la colonne ---------- */
   html[data-mv="onglet"]::view-transition-group(root) { animation-duration: .36s; }
-  html[data-mv="onglet"]::view-transition-old(root) { animation: mv-ses-efface .2s ease-in both; }
+  html[data-mv="onglet"]::view-transition-old(root) { animation: mv-ses-reste .36s linear both; }
   html[data-mv="onglet"]::view-transition-new(root) { animation: mv-ses-encre .36s cubic-bezier(.3, .7, .2, 1) both; }
   html[data-mv="onglet"][data-mv-sens="arriere"]::view-transition-new(root) { animation-name: mv-ses-encre-retour; }
   @keyframes mv-ses-efface { to { opacity: 0; } }
   @keyframes mv-ses-encre {
-    from { opacity: .35; -webkit-mask-image: linear-gradient(180deg, #000 42%, transparent 58%); mask-image: linear-gradient(180deg, #000 42%, transparent 58%); -webkit-mask-size: 100% 260%; mask-size: 100% 260%; -webkit-mask-position: 0 100%; mask-position: 0 100%; }
-    to { opacity: 1; -webkit-mask-image: linear-gradient(180deg, #000 42%, transparent 58%); mask-image: linear-gradient(180deg, #000 42%, transparent 58%); -webkit-mask-size: 100% 260%; mask-size: 100% 260%; -webkit-mask-position: 0 0; mask-position: 0 0; }
+    from { -webkit-mask-image: linear-gradient(180deg, #000 42%, transparent 58%); mask-image: linear-gradient(180deg, #000 42%, transparent 58%); -webkit-mask-size: 100% 260%; mask-size: 100% 260%; -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+    to { -webkit-mask-image: linear-gradient(180deg, #000 42%, transparent 58%); mask-image: linear-gradient(180deg, #000 42%, transparent 58%); -webkit-mask-size: 100% 260%; mask-size: 100% 260%; -webkit-mask-position: 0 0; mask-position: 0 0; }
   }
   @keyframes mv-ses-encre-retour {
-    from { opacity: .35; -webkit-mask-image: linear-gradient(0deg, #000 42%, transparent 58%); mask-image: linear-gradient(0deg, #000 42%, transparent 58%); -webkit-mask-size: 100% 260%; mask-size: 100% 260%; -webkit-mask-position: 0 0; mask-position: 0 0; }
-    to { opacity: 1; -webkit-mask-image: linear-gradient(0deg, #000 42%, transparent 58%); mask-image: linear-gradient(0deg, #000 42%, transparent 58%); -webkit-mask-size: 100% 260%; mask-size: 100% 260%; -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+    from { -webkit-mask-image: linear-gradient(0deg, #000 42%, transparent 58%); mask-image: linear-gradient(0deg, #000 42%, transparent 58%); -webkit-mask-size: 100% 260%; mask-size: 100% 260%; -webkit-mask-position: 0 0; mask-position: 0 0; }
+    to { -webkit-mask-image: linear-gradient(0deg, #000 42%, transparent 58%); mask-image: linear-gradient(0deg, #000 42%, transparent 58%); -webkit-mask-size: 100% 260%; mask-size: 100% 260%; -webkit-mask-position: 0 100%; mask-position: 0 100%; }
   }
 
   /* l'onglet actif glisse jusqu'à sa nouvelle place */
@@ -50,7 +51,7 @@
 
   /* ---------- couche qui se referme (menu, recherche) : fondu ---------- */
   html[data-mv="couche"]::view-transition-group(root) { animation-duration: .32s; }
-  html[data-mv="couche"]::view-transition-old(root) { animation: mv-ses-efface .3s ease both; }
+  html[data-mv="couche"]::view-transition-old(root) { animation: mv-ses-reste .32s linear both; }
   html[data-mv="couche"]::view-transition-new(root) { animation: mv-ses-vient .32s ease both; }
 
   /* ---------- thème : la nouvelle encre s'étale depuis le bouton ---------- */

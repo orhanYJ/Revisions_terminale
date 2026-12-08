@@ -647,7 +647,7 @@
 
   /* ---------------- l'épreuve ---------------- */
   function pageEpreuve() {
-    var E = EPREUVE, S = DOSSIERS.t2.dissert;
+    var E = EPREUVE, S = DOSSIERS.t2 ? DOSSIERS.t2.dissert : { s: "Construire la paix depuis le XVIIe siècle" };   /* le thème 2 peut être « En travaux » : la méthode reste */
     var h = '<div class="page"><div class="fil"><a href="#accueil">Programme</a> · Bac</div><h1 class="titre">L\'épreuve écrite d\'HGGSP<span class="ligne-rouge"></span></h1>';
     h += '<div class="alerte acier">' + typo("Source : note de service du 11 septembre 2026 (BO spécial n° 4 du 17 septembre 2026), applicable à partir de la session 2027.") + '</div>';
     h += '<div class="carte-p onglet retenir" data-onglet="Le format officiel"><table>' + E.format.map(function (r) { return '<tr><th>' + r[0] + '</th><td>' + typo(r[1]) + '</td></tr>'; }).join("") + '</table></div>';
@@ -662,7 +662,7 @@
       ["Problématique", "Comment, depuis le XVIIe siècle, les États et la communauté internationale ont-ils cherché à construire une paix durable, et pourquoi cette construction reste-t-elle inachevée ?", "Une vraie question, avec une tension (chercher / inachevée), qui annonce le fil rouge."],
       ["Annonce du plan", "Nous verrons d'abord la paix par les traités entre États souverains, puis la paix par la sécurité collective, enfin les limites de cette construction face aux conflits contemporains.", "Trois parties claires, chronologiques puis critiques."]];
     segs.forEach(function (s) { h += '<div class="seg"><span class="etiq">' + s[0] + '</span>' + typo(s[1]) + '<span class="com">→ ' + typo(s[2]) + '</span></div>'; });
-    h += '</div><p style="font:15px var(--sans);margin-top:10px"><a href="#t2:sujets">Lire le corrigé complet (plan détaillé, conclusion) →</a></p>';
+    h += '</div>' + (DOSSIERS.t2 ? '<p style="font:15px var(--sans);margin-top:10px"><a href="#t2:sujets">Lire le corrigé complet (plan détaillé, conclusion) →</a></p>' : '');
     h += '<h2 class="sec"><span class="n">04</span>L\'étude critique de document(s)</h2><div class="carte-p"><ol class="etapes">' + E.etude.map(function (e) { return '<li><b>' + e[0] + '</b>' + typo(e[1]) + '</li>'; }).join("") + '</ol><p style="font:15px var(--sans);margin:0">Une étude corrigée par thème : ' + THEMES.filter(function (t) { return DOSSIERS[t.id] && DOSSIERS[t.id].etude; }).map(function (t) { return '<a href="#' + t.id + ':sujets">' + typo(DOSSIERS[t.id].etude.titre) + ' (thème ' + t.n + ')</a>'; }).join(" ; ") + '.</p></div>';
     h += '<h2 class="sec"><span class="n">05</span>Le Grand oral</h2><div class="carte-p"><p style="font:15.5px/1.55 var(--sans)">' + typo(E.grandOral) + '</p><h3>Des idées de questions</h3><ul style="font:15px/1.5 var(--sans);padding-left:18px">' + E.idees.map(function (i) { return '<li>' + typo(i) + '</li>'; }).join("") + '</ul></div>';
     h += '<h2 class="sec"><span class="n">06</span>Sujets tombés récemment</h2><div class="carte-p"><ul class="liens" style="padding-left:18px">' + SUJETS_TOMBES.map(function (s) { return '<li><b>' + typo(s[2]) + '</b><small>' + s[0] + ' · ' + s[1] + ' · <a href="#' + s[3] + '">thème ' + s[3].slice(1) + '</a></small></li>'; }).join("") + '</ul><p style="font:13px var(--sans);color:var(--encre2);margin:0">Sujets de métropole (Eduscol, Géoconfluences). En 2025, la liste des thèmes évaluables n\'était pas celle qui s\'applique à partir de 2027.</p></div>';

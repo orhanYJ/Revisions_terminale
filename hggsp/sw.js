@@ -39,9 +39,9 @@
   };
 })();
 /* demenagement:fin */
-var CACHE = 'hggsp-v51';
+var CACHE = 'hggsp-v58';
 var PREFIXE = 'hggsp-';   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
-var ASSETS = [/* compte */ '../commun/compte/compte.js?v=dee2d30d', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assistant.js?v=13', /* par-coeur */ './par-coeur.js?v=ccff801a', './par-coeur-data.js?v=0384331d'];
+var ASSETS = [/* compte */ '../commun/compte/compte.js?v=dee2d30d', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assistant.js?v=13', /* par-coeur */ './par-coeur.js?v=ccff801a', './par-coeur-data.js?v=0384331d', /* mouvement */ 'mouvement.css?v=158cf657', 'mouvement.js?v=e8213ea7' /* fin mouvement */, /* par-coeur */ './par-coeur.js?v=ccff801a', './par-coeur-data.js?v=0384331d'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
