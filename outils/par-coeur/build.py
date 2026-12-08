@@ -151,7 +151,8 @@ def construire(site):
     sp = os.path.join(dossier, "sw.js")
     sw = lire(sp)
     fichiers = "'./par-coeur.js?v=" + v_js + "', './par-coeur-data.js?v=" + v_data + "'"
-    m = re.search(r"\s*/\* par-coeur \*/ '[^\n]*?'(?=\])", sw)
+    # le bloc n'est pas forcément en fin de liste (le mouvement des spécialités pose le sien après)
+    m = re.search(r"\s*/\* par-coeur \*/ '\./par-coeur\.js\?v=[^']*', '\./par-coeur-data\.js\?v=[^']*'", sw)
     if m:
         sw2 = sw[:m.start()] + " /* par-coeur */ " + fichiers + sw[m.end():]
     else:
