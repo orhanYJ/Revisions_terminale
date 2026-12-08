@@ -138,15 +138,15 @@ html,body{margin:0;background:var(--ap-fond);color:var(--ap-encre);font-family:"
 <script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
 <!-- par-coeur:debut — appli « Par cœur » (par-coeur.js ; outils/par-coeur/appli.py) ; à conserver lors des mises à jour -->
-<script src="par-coeur.js?v=49e8c3a7" defer></script>
+<script src="par-coeur.js?v=bba7d414" defer></script>
 <!-- par-coeur:fin -->
 <script>
 /* service worker : hors ligne, et rappel quotidien (notifications, Chrome Android) */
 if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
 </script>
-<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=f40f9f85" data-site="par-coeur" data-dans="#par-coeur &gt;&gt;&gt; .barre .pastilles" data-ou="apres" defer></script><!-- retour:fin -->
+<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=74574292" data-site="par-coeur" data-dans="#par-coeur &gt;&gt;&gt; .barre .pastilles" data-ou="apres" defer></script><!-- retour:fin -->
 </head>
 <body>
-<main class="attente-page"><div><b>Par cœur</b>Chargement…<noscript><p>Cette appli a besoin de JavaScript.</p></noscript></div></main>
+<main class="attente-page"><div><b>Par cœur</b>Chargement…<noscript><p>Cette appli a besoin de JavaScript</p></noscript></div></main>
 </body>
 </html>

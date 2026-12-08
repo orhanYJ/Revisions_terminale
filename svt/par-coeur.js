@@ -28,7 +28,7 @@
   /* ---------- CONFIG (propre à chaque site, écrit par outils/par-coeur/build.py) ---------- */
   var SITE = "svt";
   var NOM = "SVT";
-  var DONNEES = "par-coeur-data.js?v=c4d94b30";
+  var DONNEES = "par-coeur-data.js?v=e9f5054b";
   var COULEURS = {"fond": "var(--panel, #FFFDF8)", "fond2": "var(--paper, #F7F4EC)", "encre": "var(--ink, #17281E)", "encre2": "var(--ink-2, #5E7263)", "trait": "var(--ink-3, #8A9B8C)", "acc": "var(--leaf, #2F7D52)", "acc-fonce": "var(--leaf-2, #1F5C3B)", "sur-acc": "var(--panel, #FFFDF8)", "vert": "var(--leaf-2, #1F5C3B)", "rouge": "var(--pq-rouge, #A8452B)"};
   var POLICES = {"texte": "var(--sans, system-ui, sans-serif)", "titre": "var(--serif, Georgia, serif)"};
   var BOUTON = {"apres": "header.top .searchwrap", "classe": "iconbtn pq-svt", "libelle": "Par cœur", "flottant": "right:16px;bottom:96px"};
@@ -375,7 +375,7 @@
     var h = new Date().getHours(), pr = window.Compte && Compte.profil() ? Compte.profil().nom : "";
     var salut = (h >= 5 && h < 18 ? "Bonjour" : "Bonsoir") + (pr ? " " + pr : "") + ".";
     if (!vues(CARTES).length) return salut + " " + pluriel(CARTES.length, "carte") + " à découvrir";
-    if (nd) return salut + " " + pluriel(nd, "carte à revoir", "cartes à revoir") + " aujourd'hui.";
+    if (nd) return salut + " " + pluriel(nd, "carte à revoir", "cartes à revoir") + " aujourd'hui";
     if (pro) return salut + " Rien à revoir pour l'instant";
     return "Toutes les cartes de ce site sont vues";
   }
@@ -405,10 +405,10 @@
       '<div class="p-niv">' + bristol("joie", 64) + '<div><b>Niveau ' + n + ' · ' + esc(titre(n)) + '</b><div class="jauge"><i style="width:' + Math.round((etat.xp - bas) / (haut - bas) * 100) + '%"></i></div><small>' + (etat.xp - bas) + ' / ' + (haut - bas) + ' XP · série de ' + pluriel(serie(), "semaine") + '</small></div></div>' +
       '<label class="ligne"><input type="checkbox" data-a="son"' + (etat.son !== false ? ' checked' : '') + '> Sons et vibrations</label>' +
       (window.Compte ? '<div class="compte-pq"></div>' : '') +
-      '<details><summary>Comment ça marche</summary><p>Un paquet = quelques cartes nouvelles : tu les découvres, tu les reconnais parmi d\'autres, puis tu les retrouves de tête. Ensuite chaque carte revient le lendemain, puis à 3, 7, 14, 30 et 60 jours si tu la sais ; une carte ratée revient le lendemain. Elle est acquise à partir de la boîte 4. Pas de séance obligatoire.</p>' +
-      '<p>Progression commune à tous les sites de révision : un seul niveau, une seule série. Sur un autre appareil : connexion Google (carte « Compte »), ou fichier enregistré ici puis rouvert là-bas.</p>' +
+      '<details><summary>Comment ça marche</summary><p>Un paquet = quelques cartes nouvelles : tu les découvres, tu les reconnais parmi d\'autres, puis tu les retrouves de tête. Ensuite chaque carte revient le lendemain, puis à 3, 7, 14, 30 et 60 jours si tu la sais ; une carte ratée revient le lendemain. Elle est acquise à partir de la boîte 4. Pas de séance obligatoire</p>' +
+      '<p>Progression commune à tous les sites de révision : un seul niveau, une seule série. Sur un autre appareil : connexion Google (carte « Compte »), ou fichier enregistré ici puis rouvert là-bas</p>' +
       '<div class="ligne-btn"><button class="btn petit" data-a="exporter">Enregistrer ma progression</button><label class="btn petit">Reprendre une progression<input type="file" accept=".json,application/json" data-a="importer" hidden></label></div></details>' +
-      (stockageOk ? '' : '<p class="alerte">Ce navigateur refuse l\'enregistrement : ta progression sera perdue en fermant la page.</p>') + '</div>';
+      (stockageOk ? '' : '<p class="alerte">Ce navigateur refuse l\'enregistrement : ta progression sera perdue en fermant la page</p>') + '</div>';
     ecran.innerHTML = h;
     ecran.scrollTop = 0;
     if (window.Compte) Compte.carte(ecran.querySelector(".compte-pq"));
@@ -447,7 +447,7 @@
         if (!e || e.app !== "par-coeur" || typeof e.cartes !== "object") throw 0;
         if (!confirm("Remplacer la progression de ce téléphone par celle du fichier ?")) return;
         etat = e; etat.jours = etat.jours || {}; etat.sites = etat.sites || {}; enregistrer(); accueil();
-      } catch (x) { alert("Ce fichier n'est pas une progression « Par cœur »."); }
+      } catch (x) { alert("Ce fichier n'est pas une progression « Par cœur »"); }
     };
     r.readAsText(f);
   }
@@ -796,7 +796,7 @@
       '<div class="carte decouvre">' + ctx(k) + '<div class="q">' + k.q + '</div>' + (k.cit ? '<blockquote class="cit">' + esc(k.cit) + '</blockquote>' : '') +
       '<div class="r">' + k.r + '</div>' + (k.pts ? '<ul class="pts">' + k.pts.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul>' : '') +
       (k.x ? '<div class="x">' + k.x + '</div>' : '') + frHTML(k) + '</div>' +
-      '<p class="astuce">Lis la carte, redis-la dans ta tête</p>' + pied(bouton("cont", "J'ai lu"));
+      pied(bouton("cont", "J'ai lu"));
     surClic("cont", function () { S.xp += 1; etat.xp += 1; chrono("decouvre"); activite(k.site, true, true); suivant(); });
   }
 
@@ -829,12 +829,11 @@
     var k = CARTE[it.id], q = it.inv ? k.r : k.q, r = it.inv ? k.q : k.r, qq = it.inv ? (k.qqi || "À quoi cela correspond-il ?") : (k.qq || "La réponse ?");
     ecran.innerHTML = entete(it, "de tête " + compte("rappel")) +
       '<div class="carte flash' + (it.inv ? ' inv' : '') + '" id="flash">' + ctx(k) + '<div class="q">' + q + '</div><p class="qq">' + esc(qq) + '</p><div id="rep"></div></div>' +
-      '<p class="astuce">Dis la réponse dans ta tête, puis retourne la carte</p>' + pied(bouton("voir", "Voir la réponse"));
+      pied(bouton("voir", "Voir la réponse"));
     surClic("voir", function () {
       son("tourne");
       var f = $("flash"); f.classList.remove("tourne"); void f.offsetWidth; f.classList.add("tourne");
       $("rep").innerHTML = '<div class="r">' + r + '</div>' + xHTML(k) + frHTML(k);
-      ecran.querySelector(".astuce").textContent = "";
       $("btns").innerHTML = '<button class="btn large ko" id="non">Pas su</button><button class="btn large ok" id="oui">Je savais</button>';
       $("oui").onclick = function () { var g = noter(it, true, 6); son("ok"); vibre(12); plusXP(g, this); suivant(); };
       $("non").onclick = function () {
@@ -849,7 +848,7 @@
      la réponse, son détail et le français restent ouverts, avec un bouton « Continuer » */
   function aideDifficile(k) {
     ecran.querySelectorAll(".carte details").forEach(function (d) { d.open = true; });
-    $("retour").innerHTML = retourHTML("ko", "Carte difficile", '<p class="pq-ctx">Relis la réponse' + (k.x || k.fr ? ' et le détail' : '') + ' : elle reviendra demain.</p>');
+    $("retour").innerHTML = retourHTML("ko", "Carte difficile", '<p class="pq-ctx">Relis la réponse' + (k.x || k.fr ? ' et le détail' : '') + ' : elle reviendra demain</p>');
     colorer(); animer(ecran.querySelector(".retour .bristol"), "secoue");
     var a = ecran.querySelector(".astuce"); if (a) a.textContent = "";
     $("btns").innerHTML = bouton("cont", "Continuer");
@@ -887,10 +886,10 @@
       son("tourne");
       $("rep").innerHTML = (res === "exact" ? '' : '<p class="pq-ctx">' + (bon ? "La réponse exacte :" : "La bonne réponse :") + '</p>') + '<div class="r">' + r + '</div>' + xHTML(k, ouvrir) + frHTML(k, ouvrir);
       $("retour").innerHTML = retourHTML(bon ? "ok" : "ko", res === "exact" ? "Exact" : res === "presque" ? "Presque (petite faute)" : passe ? "À retenir" : "Pas tout à fait",
-        res === "presque" ? '<p class="pq-ctx">Compté juste. Regarde l\'orthographe exacte sur la carte.</p>' :
+        res === "presque" ? '<p class="pq-ctx">Compté juste. Regarde l\'orthographe exacte sur la carte</p>' :
         ouvrir ? '<p class="pq-ctx">Carte difficile, elle reviendra demain</p>' : '');
       colorer(); reagir(bon);
-      var a = ecran.querySelector(".astuce"); if (a) a.textContent = bon ? "Bien tapé" : passe ? "Lis la réponse, redis-la dans ta tête" : "Même sens ? Touche « J'avais bon »";
+      var a = ecran.querySelector(".astuce"); if (a) a.textContent = bon || passe ? "" : "Même sens ? Touche « J'avais bon »";
       if (bon) {
         var g = noter(it, true, 8);
         $("btns").innerHTML = bouton("cont", "Continuer");
@@ -988,13 +987,13 @@
     var k = CARTE[it.id];
     ecran.innerHTML = entete(it, "expliquer " + compte("points")) +
       '<div class="carte flash" id="flash">' + ctx(k) + '<div class="q">' + k.q + '</div><p class="qq">' + esc(k.qq || "Explique, avec les points clés") + '</p><div id="rep"></div></div>' +
-      '<p class="astuce">Réponds, puis compare point par point</p>' + pied(bouton("voir", "Voir les points clés"));
+      '<p class="astuce" hidden></p>' + pied(bouton("voir", "Voir les points clés"));
     surClic("voir", function () {
       son("tourne");
       $("rep").innerHTML = '<div class="r">' + k.r + '</div><ul class="pts coche">' + k.pts.map(function (x, i) {
         return '<li><label><input type="checkbox" data-p="' + i + '"><span>' + x + '</span></label></li>';
       }).join("") + '</ul>' + (k.x ? '<details class="x-pli"><summary>Le détail</summary><div class="x">' + k.x + '</div></details>' : '') + frHTML(k);
-      ecran.querySelector(".astuce").textContent = "Coche les points que tu avais dits. Il en faut au moins " + Math.ceil(k.pts.length * .7) + " sur " + k.pts.length + ".";
+      var as = ecran.querySelector(".astuce"); as.textContent = "Coche les points que tu avais dits, il en faut au moins " + Math.ceil(k.pts.length * .7) + " sur " + k.pts.length; as.hidden = false;
       $("btns").innerHTML = bouton("valider", "Valider");
       surClic("valider", function () {
         var n = ecran.querySelectorAll(".pts input:checked").length, bon = n >= Math.ceil(k.pts.length * .7);
@@ -1066,7 +1065,7 @@
     var ks = it.ids.map(function (id) { return CARTE[id]; });
     if (!it.d) { it.g = melange(ks); it.d = melange(ks); it.ok = []; it.err = 0; it.sel = -1; }
     ecran.innerHTML = '<div class="etape">' + nomS() + ' · relier</div>' +
-      '<div class="carte"><div class="q">Relie chaque élément à sa réponse</div><p class="qq">Touche un élément à gauche, puis sa réponse à droite</p></div>' +
+      '<div class="carte"><div class="q">Relie chaque élément à sa réponse</div></div>' +
       '<div class="relier"><div class="col" id="col-g">' + it.g.map(function (k, i) { return '<button class="rel g" data-i="' + i + '">' + esc(k.qc || sansBalises(k.q)) + '</button>'; }).join("") + '</div>' +
       '<div class="col" id="col-d">' + it.d.map(function (k, i) { return '<button class="rel d" data-i="' + i + '">' + esc(k.rc || sansBalises(k.r)) + '</button>'; }).join("") + '</div></div>' + pied("");
     var G = ecran.querySelectorAll(".rel.g"), Dd = ecran.querySelectorAll(".rel.d");
@@ -1144,7 +1143,7 @@
       if (nx) { S.suite = nx; suite = '<button class="btn large" id="b-suite">Paquet suivant</button>'; }
     } else if (S.type === "revision") {
       var reste = duesDe(S.u).length;
-      sous = reste ? "Encore " + pluriel(reste, "carte à revoir", "cartes à revoir") + (S.u ? " dans ce chapitre." : ".") : S.u ? "Les cartes de ce chapitre sont à jour" : "Toutes tes cartes de " + NOM.toLowerCase() + " sont à jour.";
+      sous = reste ? "Encore " + pluriel(reste, "carte à revoir", "cartes à revoir") + (S.u ? " dans ce chapitre" : "") : S.u ? "Les cartes de ce chapitre sont à jour" : "Toutes tes cartes de " + NOM.toLowerCase() + " sont à jour";
       if (reste) suite = '<button class="btn large" id="b-encore">Encore ' + Math.min(PAQUET_REV, reste) + '</button>';
     } else if (S.type === "difficiles") {
       titreB = S.imposee ? "Cartes fragiles revues" : "Cartes difficiles revues";
