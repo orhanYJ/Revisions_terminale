@@ -49,7 +49,7 @@ a{color:var(--acc);font-weight:600}
   <button type="button" data-f="traites" aria-pressed="false">Traités</button>
 </div>
 <div id="liste"></div>
-<p class="note" id="note" hidden>« Traité » range un message sur cet appareil seulement. Pour l'effacer de la base : console Firebase, Firestore Database, collection « commentaires ».</p>
+<p class="note" id="note" hidden>« Traité » range un message sur cet appareil seulement. Pour l'effacer de la base : console Firebase, Firestore Database, collection « commentaires »</p>
 <a class="retour" href="./">Toutes les matières</a>
 </main>
 <script>
@@ -106,7 +106,7 @@ a{color:var(--acc);font-weight:600}
       });
   }
 
-  if (lireLS("hub-reserve") !== "1" || !S) { ferme("Espace réservé fermé sur cet appareil."); return; }
+  if (lireLS("hub-reserve") !== "1" || !S) { ferme("Espace réservé fermé sur cet appareil"); return; }
 
   var vuAvant = Number(lireLS("hub-commentaires-vu") || 0);
   var traites = {};
@@ -124,24 +124,24 @@ a{color:var(--acc);font-weight:600}
     document.getElementById("filtres").hidden = messages.length === 0;
     document.getElementById("note").hidden = messages.length === 0;
     afficher();
-    if (illisibles) resume.textContent += " " + illisibles + (illisibles > 1 ? " ne peuvent pas être déchiffrés sur cet appareil." : " ne peut pas être déchiffré sur cet appareil.");
+    if (illisibles) resume.textContent += ". " + illisibles + (illisibles > 1 ? " ne peuvent pas être déchiffrés sur cet appareil" : " ne peut pas être déchiffré sur cet appareil");
   }).catch(function (e) {
-    if (e && e.message === "cle") ferme("Espace réservé fermé sur cet appareil.");
-    else ferme(navigator.onLine === false ? "Pas de connexion." : "Les commentaires n'ont pas pu être chargés. Réessaie dans un moment.");
+    if (e && e.message === "cle") ferme("Espace réservé fermé sur cet appareil");
+    else ferme(navigator.onLine === false ? "Pas de connexion" : "Les commentaires n'ont pas pu se charger. Réessaie dans un moment");
   });
 
   function afficher() {
     var nonTraites = messages.filter(function (m) { return !traites[m.id]; });
     var neufs = nonTraites.filter(function (m) { return m.date && m.date.getTime() > vuAvant; }).length;
-    resume.textContent = messages.length === 0 ? "Aucun commentaire pour l'instant."
-      : nonTraites.length + (nonTraites.length > 1 ? " commentaires" : " commentaire") + " à lire" + (neufs ? ", dont " + neufs + (neufs > 1 ? " nouveaux" : " nouveau") : "") + ".";
+    resume.textContent = messages.length === 0 ? "Aucun commentaire pour l'instant"
+      : nonTraites.length + (nonTraites.length > 1 ? " commentaires" : " commentaire") + " à lire" + (neufs ? ", dont " + neufs + (neufs > 1 ? " nouveaux" : " nouveau") : "");
     var vus = messages.filter(function (m) {
       if (filtre === "traites") return traites[m.id];
       if (traites[m.id]) return false;
       return filtre === "tous" || m.type === filtre;
     });
     liste.textContent = "";
-    if (!vus.length && messages.length) { var p = document.createElement("p"); p.className = "vide"; p.textContent = "Rien dans cette catégorie."; liste.appendChild(p); }
+    if (!vus.length && messages.length) { var p = document.createElement("p"); p.className = "vide"; p.textContent = "Rien dans cette catégorie"; liste.appendChild(p); }
     vus.forEach(function (m) {
       var a = document.createElement("article"); if (traites[m.id]) a.className = "traite";
       var t = document.createElement("div"); t.className = "tete";
@@ -151,7 +151,7 @@ a{color:var(--acc);font-weight:600}
       if (m.date && m.date.getTime() > vuAvant && !traites[m.id]) { var n = document.createElement("span"); n.className = "neuf"; n.textContent = "Nouveau"; t.appendChild(n); }
       a.appendChild(t);
       var corps = document.createElement("p"); corps.className = "msg";
-      corps.textContent = m.illisible ? "Ce message n'a pas pu être déchiffré avec la clé gardée sur cet appareil (clé changée depuis l'envoi, ou message abîmé)." : (m.message || "");
+      corps.textContent = m.illisible ? "Ce message n'a pas pu être déchiffré avec la clé gardée sur cet appareil (clé changée depuis l'envoi, ou message abîmé)" : (m.message || "");
       a.appendChild(corps);
       [["Où", m.endroit], ["Contact", m.contact], ["Page", m.depuis]].forEach(function (x) {
         if (!x[1]) return;

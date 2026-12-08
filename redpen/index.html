@@ -310,12 +310,12 @@ if ("serviceWorker" in navigator) {
 <script src="motion.js?v=1" defer></script>
 <!-- mouvement:fin -->
 <!-- compte:debut — connexion et synchronisation (../commun/compte/ ; outils/compte/build.py) ; à conserver lors des mises à jour -->
-<script src="../commun/compte/compte.js?v=dee2d30d"></script>
+<script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=13" defer></script>
 <!-- assistant:fin -->
-<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=f40f9f85" data-site="redpen" data-dans="#themeToggle" data-ou="avant" defer></script><!-- retour:fin -->
+<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=74574292" data-site="redpen" data-dans="#themeToggle" data-ou="avant" defer></script><!-- retour:fin -->
 </head>
 <body class="dark">
 
@@ -2282,7 +2282,7 @@ namely / in particular            →  préciser         Take X: …  →  attaq
 <div class="panel" id="t6">
 <section class="card" data-tags="exercices quiz entraînement qcm">
   <h2>Séries auto-corrigées</h2>
-  <p>Choisis une série et réponds. Le score se remet à zéro quand tu changes de série ou recharges la page.</p>
+  <p>Le score repart de zéro si tu changes de série ou recharges la page</p>
   <div class="quiz-controls">
     <label for="quizSelect" class="small">Série :</label>
     <select id="quizSelect"></select>
@@ -2496,7 +2496,7 @@ function runSearch(){
     c.classList.toggle("hidden-by-search", !match);
     if(match){ count++; c.classList.remove("collapsed"); var hh=c.querySelector("h2"); if(hh) hh.setAttribute("aria-expanded","true"); }
   });
-  searchStatus.textContent = count + " fiche" + (count>1?"s":"") + " trouvée" + (count>1?"s":"") + " pour « " + searchInput.value.trim() + " », dans tous les onglets.";
+  searchStatus.textContent = count + " fiche" + (count>1?"s":"") + " trouvée" + (count>1?"s":"") + " pour « " + searchInput.value.trim() + " », dans tous les onglets";
   searchStatus.classList.add("show");
   document.querySelectorAll(".group-head, .panel-tools").forEach(function(t){ t.style.display = "none"; });
 }
@@ -2615,7 +2615,7 @@ foldPanels.forEach(function(pid){
   });
   var tools = document.createElement("div");
   tools.className = "panel-tools";
-  tools.innerHTML = '<span class="count">' + cards.length + ' fiches, cliquer un titre pour ouvrir</span>' +
+  tools.innerHTML = '<span class="count">' + cards.length + ' fiches</span>' +
     '<button type="button" data-a="open">Tout d\u00e9plier</button>' +
     '<button type="button" data-a="close">Tout replier</button>';
   p.insertBefore(tools, p.firstChild);

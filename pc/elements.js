@@ -192,7 +192,7 @@
       menu = document.createElement("div"); menu.className = "el-menu"; menu.setAttribute("role", "menu");
       var h = '<div class="el-menu-t">Thème du site</div>';
       for (var k in ID) h += '<button type="button" role="menuitemradio" data-id="' + k + '"><span class="el-ap" style="background:' + ID[k].apercu + '"></span><span><b>' + ID[k].nom + "</b><small>" + ID[k].desc + "</small></span></button>";
-      h += '<p class="el-menu-n">Retenu sur cet appareil seulement.</p>';
+      h += '<p class="el-menu-n">Gardé sur cet appareil seulement</p>';
       menu.innerHTML = h;
       menu.addEventListener("click", function (e) { var b = e.target.closest("[data-id]"); if (b) choisir(b.getAttribute("data-id")); });
       document.body.appendChild(menu);

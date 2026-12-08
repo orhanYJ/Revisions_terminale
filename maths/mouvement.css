@@ -1,0 +1,91 @@
+/* Couche de mouvement : générée par outils/mouvement/installer.py (sources : outils/mouvement/moteur.css et outils/mouvement/sites/maths.css). */
+/* Mouvement des spécialités : règles communes (copiées en tête de <site>/mouvement.css).
+   Transition de vue de la page entière (root) : la capture fait la taille de l'écran, quel que soit
+   la longueur de la page. Menu et en-tête sont identiques avant et après : un fondu ou un balayage
+   ne les fait pas bouger ; on évite donc les grands déplacements de l'image entière. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(root) { animation-duration: .46s; }
+  /* les deux captures restent opaques l'une sur l'autre (sinon le navigateur additionne les couleurs et la page s'éclaircit) */
+  ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
+  /* l'ancienne image reste opaque sous la nouvelle : les zones identiques (menu, en-tête) ne pâlissent pas */
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: mv-balaye .46s cubic-bezier(.3, .7, .2, 1) both; }
+  html[data-mv="onglet"]::view-transition-old(root) { animation-duration: .22s; }
+  html[data-mv="onglet"]::view-transition-new(root) { animation-duration: .34s; }
+  @keyframes mv-sort { to { opacity: 0; } }
+  @keyframes mv-balaye {
+    from { opacity: .2; -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%); mask-image: linear-gradient(90deg, #000 40%, transparent 60%); -webkit-mask-size: 260% 100%; mask-size: 260% 100%; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+    to { opacity: 1; -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%); mask-image: linear-gradient(90deg, #000 40%, transparent 60%); -webkit-mask-size: 260% 100%; mask-size: 260% 100%; -webkit-mask-position: 0 0; mask-position: 0 0; }
+  }
+  html[data-mv-sens="arriere"]::view-transition-new(root) { animation-name: mv-balaye-retour; }
+  @keyframes mv-balaye-retour {
+    from { opacity: .2; -webkit-mask-image: linear-gradient(270deg, #000 40%, transparent 60%); mask-image: linear-gradient(270deg, #000 40%, transparent 60%); -webkit-mask-size: 260% 100%; mask-size: 260% 100%; -webkit-mask-position: 0 0; mask-position: 0 0; }
+    to { opacity: 1; -webkit-mask-image: linear-gradient(270deg, #000 40%, transparent 60%); mask-image: linear-gradient(270deg, #000 40%, transparent 60%); -webkit-mask-size: 260% 100%; mask-size: 260% 100%; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+.mv-fantome { transition: none !important; }
+@media print { .mv-fantome { display: none !important; } }
+
+/* ---------- CQFD (maths) : transitions du carnet à spirale ----------
+   Le carnet est relié en haut. Changer de page : la feuille se soulève vers la
+   spirale (--mv-haut, posé par sites/maths.js) et découvre la suivante ; revenir
+   (chapitre ou onglet précédent, bouton retour) : la feuille redescend de la
+   spirale ; changer d'onglet : l'encre gagne la feuille de haut en bas ; thème :
+   le tableau noir (ou la feuille) s'étend en cercle depuis le bouton. Les deux
+   images restent opaques, l'une au-dessus de l'autre (pas de fondu additif). */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
+
+  /* page suivante : la feuille se soulève */
+  html[data-mv="page"]::view-transition-old(root) { z-index: 1; animation: mvm-leve .5s cubic-bezier(.55, .06, .3, 1) both; }
+  html[data-mv="page"]::view-transition-new(root) { animation: none; }
+  @keyframes mvm-leve {
+    from { clip-path: inset(0 0 0 0); }
+    to { clip-path: inset(0 0 calc(100% - var(--mv-haut, 0px)) 0); }
+  }
+
+  /* page précédente : la feuille redescend de la spirale */
+  html[data-mv="page"]:is([data-mv-dir="retour"], [data-mv-sens="arriere"])::view-transition-old(root) { z-index: auto; animation: none; }
+  html[data-mv="page"]:is([data-mv-dir="retour"], [data-mv-sens="arriere"])::view-transition-new(root) { z-index: 1; animation: mvm-pose .48s cubic-bezier(.4, 0, .25, 1) both; }
+  @keyframes mvm-pose {
+    from { clip-path: inset(0 0 calc(100% - var(--mv-haut-n, 0px)) 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+
+  /* onglet : l'encre gagne la feuille de haut en bas (de bas en haut pour un onglet précédent) */
+  html[data-mv="onglet"]::view-transition-old(root) { animation: none; }
+  html[data-mv="onglet"]::view-transition-new(root) { animation: mvm-encre .36s cubic-bezier(.3, .6, .25, 1) both; }
+  html[data-mv="onglet"]:is([data-mv-dir="retour"], [data-mv-sens="arriere"])::view-transition-new(root) { animation-name: mvm-encre-retour; }
+  @keyframes mvm-encre {
+    from { -webkit-mask-image: linear-gradient(#000 45%, transparent 55%); mask-image: linear-gradient(#000 45%, transparent 55%); -webkit-mask-size: 100% 260%; mask-size: 100% 260%; -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+    to { -webkit-mask-image: linear-gradient(#000 45%, transparent 55%); mask-image: linear-gradient(#000 45%, transparent 55%); -webkit-mask-size: 100% 260%; mask-size: 100% 260%; -webkit-mask-position: 0 0; mask-position: 0 0; }
+  }
+  @keyframes mvm-encre-retour {
+    from { -webkit-mask-image: linear-gradient(0deg, #000 45%, transparent 55%); mask-image: linear-gradient(0deg, #000 45%, transparent 55%); -webkit-mask-size: 100% 260%; mask-size: 100% 260%; -webkit-mask-position: 0 0; mask-position: 0 0; }
+    to { -webkit-mask-image: linear-gradient(0deg, #000 45%, transparent 55%); mask-image: linear-gradient(0deg, #000 45%, transparent 55%); -webkit-mask-size: 100% 260%; mask-size: 100% 260%; -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+  }
+
+  /* thème : cercle depuis le bouton */
+  html[data-mv="theme"]::view-transition-old(root) { animation: none; }
+  html[data-mv="theme"]::view-transition-new(root) { z-index: 1; animation: mvm-cercle .52s cubic-bezier(.5, 0, .3, 1) both; }
+  @keyframes mvm-cercle {
+    from { clip-path: circle(0 at var(--mv-x, 100%) var(--mv-y, 0)); }
+    to { clip-path: circle(var(--mv-r, 150%) at var(--mv-x, 100%) var(--mv-y, 0)); }
+  }
+
+  /* la recherche s'ouvre en fondu (son contenu monte déjà, voir style.css) */
+  html.mo .srch.on { animation: mvm-fondu .18s ease-out; }
+  @keyframes mvm-fondu { from { opacity: 0; } }
+}
+
+/* L'entrée de page de style.css (la feuille tourne sur son bord gauche, blocs qui montent)
+   est remplacée par la transition ci-dessus et la cascade du moteur : sans cela, les deux
+   se superposeraient. */
+html.mo #page.entre, html.mo #page.entre .cinq, html.mo #page.entre section.bloc:first-of-type,
+html.mo #page.entre .ch-carte, html.mo #page.entre .exo, html.mo #page.entre details.demo { animation: none; }
+
+/* le surligneur de « CQFD » peut passer (même rendu à l'arrêt) */
+.hero h1 span { background-repeat: no-repeat; background-size: 100% 100%; }

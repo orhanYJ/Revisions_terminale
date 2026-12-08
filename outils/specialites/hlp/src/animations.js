@@ -197,7 +197,7 @@
         x.classList.toggle("neuf", i >= 0 && k === i);
         x.classList.toggle("avenir", i >= 0 && k > i);
       });
-      if (i < 0) { num.textContent = N + " étapes"; leg.innerHTML = a.intro || "Appuie sur lecture pour suivre l’explication pas à pas."; }
+      if (i < 0) { num.textContent = N + " étapes"; leg.innerHTML = a.intro || ""; }
       else { num.textContent = "Étape " + (i + 1) + " / " + N; leg.innerHTML = sc.etapes[i].legende; }
       prog.style.width = (i < 0 ? 0 : (i + 1) / N * 100) + "%";
       if (cur && sc.x) {

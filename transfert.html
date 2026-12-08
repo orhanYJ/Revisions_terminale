@@ -78,10 +78,10 @@ a{color:var(--acc);font-weight:600}
     });
     try { localStorage.setItem("transfert-fait", new Date().toISOString()); } catch (e) {}
     p.hidden = false;
-    p.textContent = "Si tu avais installé une appli sur ton téléphone, installe-la de nouveau depuis cette adresse. Pouls et l'espace réservé redemandent le mot de passe une fois ; un compte Google, une nouvelle connexion.";
-    fin(n || gardes ? "Ta progression est à la nouvelle adresse." : "Rien à transférer.", true);
+    p.textContent = "Une appli déjà installée sur ton téléphone se réinstalle depuis cette adresse. Pouls et l'espace réservé redemandent le mot de passe une fois, un compte Google une nouvelle connexion";
+    fin(n || gardes ? "Ta progression est à la nouvelle adresse" : "Rien à transférer", true);
   }).catch(function () {
-    fin("Le transfert n'a pas pu se faire sur ce navigateur. Avec un compte Google, ta progression revient à la connexion ; sinon, utilise « Exporter » dans le profil de l'appli.", false);
+    fin("Le transfert n'a pas marché sur ce navigateur. Avec un compte Google, ta progression revient à la connexion ; sinon, exporte-la depuis le profil de l'appli", false);
   });
 })();
 </script>

@@ -39,9 +39,9 @@
   };
 })();
 /* demenagement:fin */
-var CACHE = 'maths-v44';
+var CACHE = 'maths-v54';
 var PREFIXE = 'maths-';   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
-var ASSETS = [/* compte */ '../commun/compte/compte.js?v=dee2d30d', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assistant.js?v=13', 'carnet-math.woff2', /* par-coeur */ './par-coeur.js?v=04f2a44d', './par-coeur-data.js?v=62cf05c4'];
+var ASSETS = [/* compte */ '../commun/compte/compte.js?v=e1d4c6d4', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assistant.js?v=13', 'carnet-math.woff2', /* mouvement */ 'mouvement.css?v=15acda4e', 'mouvement.js?v=d6a0dcb3' /* fin mouvement */, /* par-coeur */ './par-coeur.js?v=81f9a0ae', './par-coeur-data.js?v=62cf05c4'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(

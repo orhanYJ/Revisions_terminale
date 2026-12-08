@@ -7,7 +7,7 @@
 HLP.ANIMS = HLP.ANIMS || {};
 Object.assign(HLP.ANIMS, {
   "e1-paradoxe": { type: "graphe", titre: "Le paradoxe de l’Émile : éduquer sans dénaturer", w: 640, h: 420,
-    intro: "Rousseau ouvre son traité par une accusation contre l’homme… puis la retourne. Suis l’argument étape par étape.",
+    intro: "Rousseau ouvre son traité par une accusation contre l’homme… puis la retourne.",
     noeuds: [
       { id: "a", x: 20, y: 16, w: 280, h: 58, s: "these", t: "« Tout est bien sortant des mains|de l’Auteur des choses »" },
       { id: "b", x: 340, y: 16, w: 280, h: 58, s: "obj", t: "« tout dégénère|entre les mains de l’homme »" },

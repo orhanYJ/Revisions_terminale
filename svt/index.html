@@ -815,7 +815,6 @@ figure.schema figcaption{
 figure.schema figcaption b{color:var(--ink)}
 .svgbox{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--r-s);background:var(--panel-2);padding:10px 6px}
 .svgbox svg{display:block;margin:0 auto;max-width:100%;height:auto}
-.scrollhint{display:none;font-size:11.5px;color:var(--ink-3);margin-top:7px}
 .ctrls{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
 .ctrls button{
   border:1px solid var(--line-2);background:var(--panel);border-radius:999px;padding:7px 15px;
@@ -922,7 +921,6 @@ nav.bottom{display:none}
   .chaphead{gap:16px}
   .chaphead .specimen{width:84px;height:84px}
   .svgbox svg{min-width:600px;max-width:none}
-  .scrollhint{display:block}
   figure.schema{padding:14px 12px}
 }
 @media(max-width:560px){
@@ -1259,15 +1257,15 @@ html[data-theme="dark"] .cm{--cm-etoile:#F08DB8}
 <script src="motion.js?v=1" defer></script>
 <!-- mouvement:fin -->
 <!-- compte:debut — connexion et synchronisation (../commun/compte/ ; outils/compte/build.py) ; à conserver lors des mises à jour -->
-<script src="../commun/compte/compte.js?v=dee2d30d"></script>
+<script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
-<script src="par-coeur.js?v=af0a8815" defer></script>
+<script src="par-coeur.js?v=6fab0dc7" defer></script>
 <!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=13" defer></script>
 <!-- assistant:fin -->
-<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=f40f9f85" data-site="svt" data-dans="#side" data-ou="debut" defer></script><!-- retour:fin -->
+<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=74574292" data-site="svt" data-dans="#side" data-ou="debut" defer></script><!-- retour:fin -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -5898,7 +5896,7 @@ function qcmChoisir(oi){
   const dernier = QS.pos >= QS.liste.length - 1;
   document.getElementById("qfb").innerHTML =
     `<div class="qfb ${juste ? "bon" : "mauvais"}">
-       <b>${juste ? "Exact." : "Non."}</b> ${q.e}${fiche}
+       <b>${juste ? "Exact" : "Non"}</b> ${q.e}${fiche}
      </div>
      <button class="qnext" onclick="qcmSuivant()">${dernier ? "Voir mon résultat" : "Question suivante"} →</button>`;
 }
@@ -5918,15 +5916,15 @@ function qcmBilan(){
   const n = QS.liste.length, s = QS.score;
   const pct = Math.round(s / n * 100);
   let mot, ton;
-  if(pct === 100){ mot = "Sans faute. C'est solide."; ton = "bon"; }
-  else if(pct >= 80){ mot = "Bien maîtrisé. Reprends seulement les questions ratées."; ton = "bon"; }
-  else if(pct >= 50){ mot = "Les grandes idées sont là, mais les détails manquent. Relis le cours puis refais la série."; ton = "moyen"; }
-  else { mot = "Ce n'est pas encore en place. Relis le chapitre en entier avant de recommencer."; ton = "moyen"; }
+  if(pct === 100){ mot = "Sans faute"; ton = "bon"; }
+  else if(pct >= 80){ mot = "Bien maîtrisé"; ton = "bon"; }
+  else if(pct >= 50){ mot = "Les grandes idées sont là, il manque des détails"; ton = "moyen"; }
+  else { mot = "Pas encore en place : relis le chapitre avant de recommencer"; ton = "moyen"; }
   const faux = [...new Set(QS.faux)];
   const parCat = {};
   faux.forEach(i => { const t = QCM[QS.id][i].t; parCat[t] = (parCat[t] || 0) + 1; });
   const detail = Object.keys(parCat).length
-    ? `<p class="qdet">Erreurs : ${Object.keys(parCat).map(k => parCat[k] + " en « " + QCAT[k].lab.toLowerCase() + " »").join(", ")}.</p>` : "";
+    ? `<p class="qdet">Erreurs : ${Object.keys(parCat).map(k => parCat[k] + " en « " + QCAT[k].lab.toLowerCase() + " »").join(", ")}</p>` : "";
   zone.innerHTML = `<div class="qbilan ${ton}">
       <div class="qscore">${s} / ${n}</div>
       <p>${mot}</p>${detail}
@@ -6691,7 +6689,7 @@ function vocAccueil(num){
   const nP = v.mots.filter(x => x.prof).length;
   const liste = v.mots.filter(x => x.prof).map(x => x.m).join(", ");
   z.innerHTML = `
-    <div class="box retenir"><h4>${v.nomListe || "La liste de vocabulaire"}</h4><p>${liste}.</p></div>
+    <div class="box retenir"><h4>${v.nomListe || "La liste de vocabulaire"}</h4><p>${liste}</p></div>
     <div class="qmodes">
       <button class="qmode" onclick="vocInit('${num}','prof','mot')"><b>La liste de vocabulaire</b><span class="fl">→</span><span>${nP} mots : je vois le mot, je donne la définition</span></button>
       <button class="qmode" onclick="vocInit('${num}','prof','def')"><b>La liste, dans l'autre sens</b><span class="fl">→</span><span>${nP} définitions : je dois retrouver le mot exact</span></button>
@@ -6714,7 +6712,7 @@ function vocRendre(){
   const x = VOCAB[VS.num].mots[VS.liste[VS.pos]];
   const recto = VS.sens === "mot" ? `<div class="vmot">${x.m}</div>` : `<div class="vdef">${x.d}</div>`;
   const verso = VS.sens === "mot" ? `<div class="vdef">${x.d}</div>` : `<div class="vmot">${x.m}</div>`;
-  const q = VS.sens === "mot" ? "Donne la définition, à voix haute ou par écrit." : "Quel est le mot exact ?";
+  const q = VS.sens === "mot" ? "Donne la définition" : "Quel est le mot exact ?";
   const pct = Math.round(VS.pos / VS.liste.length * 100);
   z.innerHTML = `<div class="qprog"><span>Carte ${VS.pos + 1} / ${VS.liste.length}</span>
       <span class="bar"><i style="width:${pct}%"></i></span><span>${VS.su.length} sue${VS.su.length > 1 ? "s" : ""}</span></div>
@@ -6735,7 +6733,7 @@ function vocRetourner(){
   const x = VOCAB[VS.num].mots[VS.liste[VS.pos]];
   const verso = VS.sens === "mot" ? `<div class="vdef">${x.d}</div>` : `<div class="vmot">${x.m}</div>`;
   document.getElementById("vverso").innerHTML = `<div class="vrep">${verso}</div>
-    <p class="vconsigne">Honnêtement, tu la savais ?</p>
+    <p class="vconsigne">Tu la savais ?</p>
     <div class="vboutons">
       <button class="vbt oui" onclick="vocNoter(true)">Je savais</button>
       <button class="vbt non" onclick="vocNoter(false)">À revoir</button>
@@ -6762,7 +6760,7 @@ function vocBilan(){
   const rates = VS.rate.map(i => v.mots[i].m);
   z.innerHTML = `<div class="qbilan ${s === n ? "bon" : "moyen"}">
       <div class="qscore">${s} / ${n}</div>
-      <p>${s === n ? "Tout est su. Passe maintenant à la rédaction : c'est là que le vocabulaire doit servir." : "Mots à revoir : <b>" + rates.join(", ") + "</b>."}</p>
+      <p>${s === n ? "Tout est su" : "Mots à revoir : <b>" + rates.join(", ") + "</b>"}</p>
     </div>
     <div class="qactions">
       ${VS.rate.length ? `<button class="qnext" onclick="vocInit('${VS.num}','${VS.portee}','${VS.sens}',[${VS.rate.join(",")}])">${VS.rate.length > 1 ? "Revoir les " + VS.rate.length + " mots ratés" : "Revoir le mot raté"}</button>` : ""}
@@ -6786,7 +6784,7 @@ function pageRedac(id){
     h += `<section class="redex" id="ex-${ex.id}">
       <div class="redhead"><span class="rednum">${k + 1}</span><div><h2 class="redtit">${ex.titre}</h2><span class="redduree">${ex.duree} environ</span></div></div>
       <p class="redcons">${ex.consigne}</p>
-      <textarea class="redta" id="ta-${ex.id}" rows="9" placeholder="Rédige ici, ou sur une copie. Ton texte n'est pas enregistré : il reste tant que tu ne quittes pas la page." oninput="redCompter('${ex.id}')"></textarea>
+      <textarea class="redta" id="ta-${ex.id}" rows="9" placeholder="Rédige ici. Rien n'est enregistré : le texte disparaît quand tu quittes la page" oninput="redCompter('${ex.id}')"></textarea>
       <div class="redbar"><span id="nb-${ex.id}">0 mot</span>
         <button class="qnext" onclick="redReveler('${id}','${ex.id}')">J'ai fini : voir la correction</button></div>
       <div id="cor-${ex.id}"></div>
@@ -6823,9 +6821,9 @@ function redScore(eid, n){
   if(!z || !s) return;
   const k = z.querySelectorAll("input:checked").length;
   let m = "";
-  if(k === n) m = " — complet. Réécris-la de mémoire dans quelques jours pour vérifier que ça tient.";
-  else if(k >= n * 0.7) m = " — solide. Reprends seulement les points manquants.";
-  else if(k > 0) m = " — il manque l'essentiel. Relis la correction, puis réécris sans la regarder.";
+  if(k === n) m = " : complet";
+  else if(k >= n * 0.7) m = " : solide";
+  else if(k > 0) m = " : il manque l'essentiel";
   s.textContent = k + " / " + n + m;
 }
 </script>
@@ -6968,7 +6966,7 @@ function avancement(){
   const venir = parts.concat(themes.length ? [(themes.length > 1 ? "thèmes " : "thème ") + lst(themes)] : []);
   return "<b>Rédigé :</b> " + (fait.length ? fait.join(" ; ") : "rien pour l'instant") + "." +
     (venir.length ? " <b>En travaux :</b> " + venir.join(" ; ") + "." : "") +
-    " Les rappels de Première sont complets.";
+    " Rappels de Première complets";
 }
 function pageAccueil(){
   const nT = ORDER.t.length, nP = ORDER.p.length;
@@ -7024,7 +7022,7 @@ function pageListe(kind, seul){
   const sous = seul
     ? seul.parts.map(p=>p.title.replace(/^[A-C]\. /,"")).join(" · ")
     : (kind==="t"
-      ? ORDER.t.filter(id => CH[id].html).length + " unités rédigées sur " + ORDER.t.length + "."
+      ? ORDER.t.filter(id => CH[id].html).length + " unités rédigées sur " + ORDER.t.length
       : "");
   let h = `<div class="pagehead" style="--c:${tree[0].color}">${bot(tree[0].motif,"pagebot")}
     ${seul ? `<div class="crumb"><a href="#${racine}">${nomRacine}</a> › <span>${seul.n}</span></div>` : ""}
@@ -7123,15 +7121,15 @@ function pageChapitre(c){
         h += `<section class="revbloc"><h3 class="revtit">Réviser cette unité</h3>`;
         if(vc) h += `<button class="qcta" onclick="go('voc-${c.chap.num}')"><span class="revn">1</span><div>
             <b>Le vocabulaire</b>
-            <span>${vc.mots.filter(x=>x.prof).map(x=>x.m.toLowerCase()).join(", ")}.</span>
+            <span>${vc.mots.filter(x=>x.prof).map(x=>x.m.toLowerCase()).join(", ")}</span>
           </div><span class="fl">→</span></button>`;
         if(REDAC[c.id]) h += `<button class="qcta" onclick="go('red-${c.id}')"><span class="revn">2</span><div>
             <b>S'entraîner à rédiger</b>
-            <span>${REDAC[c.id].map(e=>e.titre.toLowerCase()).join(" ; ")}.</span>
+            <span>${REDAC[c.id].map(e=>e.titre.toLowerCase()).join(" ; ")}</span>
           </div><span class="fl">→</span></button>`;
         if(QCM[c.id]) h += `<button class="qcta" onclick="go('qcm-${c.id}')"><span class="revn">3</span><div>
             <b>Le QCM</b>
-            <span>${QCM[c.id].filter(q=>q.t==="cours").length} questions de cours, ${QCM[c.id].filter(q=>q.t==="rappel").length} de rappels de 1ère.</span>
+            <span>${QCM[c.id].filter(q=>q.t==="cours").length} questions de cours, ${QCM[c.id].filter(q=>q.t==="rappel").length} de rappels de 1ère</span>
           </div><span class="fl">→</span></button>`;
         h += `</section>`;
       }
@@ -7187,10 +7185,10 @@ function resHTML(c, words, attr){
 }
 function pageRecherche(q){
   q = (q||"").trim();
-  if(q.length < 2) return `<h1 class="page">Recherche</h1><p class="lede">Tape au moins deux lettres.</p>`;
+  if(q.length < 2) return `<h1 class="page">Recherche</h1><p class="lede">Au moins deux lettres</p>`;
   const {words, hits} = trouver(q);
-  if(!hits.length) return `<h1 class="page">Recherche</h1><p class="lede">Aucun résultat pour « ${q} ».</p>`;
-  let h = `<div class="pagehead">${bot("umbel","pagebot")}<h1 class="page">Recherche</h1><p class="lede">${hits.length} résultat${hits.length>1?"s":""} pour « ${q} ».</p></div>`;
+  if(!hits.length) return `<h1 class="page">Recherche</h1><p class="lede">Aucun résultat pour « ${q} »</p>`;
+  let h = `<div class="pagehead">${bot("umbel","pagebot")}<h1 class="page">Recherche</h1><p class="lede">${hits.length} résultat${hits.length>1?"s":""} pour « ${q} »</p></div>`;
   hits.slice(0,30).forEach(({c}) => { h += resHTML(c, words, `onclick="go('${c.id}')"`); });
   return h;
 }
@@ -7345,7 +7343,6 @@ function mountSchemas(root){
     fig.className = "schema";
     fig.innerHTML = `<div class="stitle">${SPRIG}${s.title}</div>
       <div class="svgbox">${s.svg}</div>
-      <div class="scrollhint">↔ fais glisser le schéma pour le voir en entier</div>
       <div class="ctrls"></div><div class="info"></div>
       <figcaption>${s.caption}</figcaption>`;
     slot.replaceWith(fig);
@@ -7371,7 +7368,7 @@ function mountSchemas(root){
       setStep(0);
     } else {
       const keys = Object.keys(s.spots);
-      info.innerHTML = "<b>Clique sur une zone du schéma</b> pour afficher son explication.";
+      info.innerHTML = "";
       fig.querySelectorAll("[data-spot]").forEach(g => {
         g.addEventListener("click", () => {
           info.innerHTML = s.spots[g.dataset.spot] || "";
@@ -7591,9 +7588,9 @@ if(window.visualViewport) visualViewport.addEventListener("resize", majVvh);
 function apresNav(){ window.dispatchEvent(new Event("svt-nav")); }
 function resultatsRecherche(){
   const q = SQ.value.trim();
-  if(q.length < 2){ SRES.innerHTML = `<p class="srch-hint">Tape au moins deux lettres. La recherche balaie les titres, les notions et le texte de toutes les fiches.</p>`; return; }
+  if(q.length < 2){ SRES.innerHTML = q.length ? `<p class="srch-hint">Au moins deux lettres</p>` : ""; return; }
   const {words, hits} = trouver(q);
-  if(!hits.length){ SRES.innerHTML = `<p class="srch-hint">Aucun résultat pour « ${q.replace(/[<>&]/g, "")} ».</p>`; return; }
+  if(!hits.length){ SRES.innerHTML = `<p class="srch-hint">Aucun résultat pour « ${q.replace(/[<>&]/g, "")} »</p>`; return; }
   SRES.innerHTML = `<p class="srch-n">${hits.length} résultat${hits.length>1?"s":""}</p>` + hits.slice(0,30).map(({c}) => resHTML(c, words, `data-id="${c.id}"`)).join("");
   SRES.scrollTop = 0;
 }

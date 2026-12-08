@@ -313,7 +313,7 @@
       });
       h += "</div>";
     });
-    h += "<h2>Carte du programme</h2>" + (toutRedige() ? "" : "<p class=\"muet\">Ce qui n’est pas encore rédigé est marqué « bientôt », avec ce que le programme demande.</p>");
+    h += "<h2>Carte du programme</h2>";
     PROG.forEach(function (r) {
       h += '<div class="rubrique"><div class="tete"><span class="n">' + r.n + "</span>" + esc(r.t) + "</div>";
       r.items.forEach(function (it) {
@@ -330,7 +330,7 @@
   function ligneTravaux(it) {
     return '<div class="item-prog"><div class="off" aria-disabled="true"><span class="st tr">En travaux</span><span class="ti">' + esc(it.t) + '</span><span class="muet petit mono">' + trav(it.ch).fichier + "</span></div></div>";
   }
-  function pied() { return '<div class="pied"># Site indépendant, contenu original. Le programme officiel et les notes de service font foi. Exemples de code exécutés avec Python 3.</div>'; }
+  function pied() { return '<div class="pied"># D’après le programme officiel et les notes de service. Exemples de code exécutés avec Python 3</div>'; }
 
   /* ---------- chapitre ---------- */
   var SOUS = [["", "cours"], ["exos", "exercices"], ["qcm", "qcm"], ["cartes", "cartes"], ["retenir", "à retenir"]];
@@ -339,7 +339,7 @@
   function sousDe(c) { return video(c) ? [SOUS[0], ["video", "vidéo"]].concat(SOUS.slice(1)) : SOUS; }
   function videoHTML(c) {
     var v = video(c);
-    return (v.min ? '<p class="muet no-print">Environ ' + v.min + " min.</p>" : "") +
+    return (v.min ? '<p class="muet no-print">Environ ' + v.min + " min</p>" : "") +
       '<div class="video-c no-print"><iframe src="serie/' + v.code + '.html?embed=1" title="Chapitre ' + c.n + " — " + esc(c.titre) + ' : le cours en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + v.code + '"></iframe></div>';
   }
   function pageChapitre(c, r) {
@@ -380,7 +380,7 @@
       h += '<div class="exo"><div class="tete"><span class="t">prédis_' + (k + 1) + ".py</span>" + (p.niv ? '<span class="etiq">' + p.niv + "</span>" : "") + '</div><div class="corps">' + (p.q ? "<p>" + p.q + "</p>" : "") + codeHTML(p.code, "nosortie") +
         '<details class="reponse"><summary>Afficher la sortie et l’explication</summary><div class="corps">' + sortieSeule(p.code) + "<p>" + p.rep + "</p></div></details></div></div>";
     });
-    h += "<h2>Type épreuve pratique</h2><p class=\"muet\">Exercices inventés pour le site, au format de la partie pratique.</p>";
+    h += "<h2>Type épreuve pratique</h2><p class=\"muet\">Exercices inventés pour le site, au format de la partie pratique</p>";
     c.ep.forEach(function (e, k) { h += exoHTML(e, "pratique_" + (k + 1) + ".py", '<span class="etiq v">≈ 1 h · sur machine</span>'); });
     h += "<h2>Type épreuve écrite</h2>";
     h += exoHTML(c.ecrit, "ecrit.pdf", '<span class="etiq a">' + esc(c.ecrit.points || "") + "</span>");
@@ -460,7 +460,7 @@
     function draw() {
       var k = st.ordre[st.i], c = cartes[k];
       var nbS = Object.keys(st.su).length, nbR = Object.keys(st.rv).length;
-      el.innerHTML = '<div class="fc-zone"><button class="fc" type="button" aria-label="Retourner la carte"><span class="in"><span class="face recto"><span class="lab">' + esc(c.ch || "") + " · carte " + (st.i + 1) + " / " + st.ordre.length + '</span><span class="txt">' + c.r + '</span><span class="lab">touche pour retourner</span></span><span class="face verso"><span class="lab">réponse</span><span class="txt">' + c.v + "</span></span></span></button>" +
+      el.innerHTML = '<div class="fc-zone"><button class="fc" type="button" aria-label="Retourner la carte"><span class="in"><span class="face recto"><span class="lab">' + esc(c.ch || "") + " · carte " + (st.i + 1) + " / " + st.ordre.length + '</span><span class="txt">' + c.r + '</span></span><span class="face verso"><span class="lab">réponse</span><span class="txt">' + c.v + "</span></span></span></button>" +
         '<div class="fc-nav"><button class="btn petit" type="button" data-a="prec">' + ic("retour") + '</button><button class="btn petit" type="button" data-a="rv">à revoir</button><button class="btn petit prim" type="button" data-a="su">je savais</button><button class="btn petit" type="button" data-a="suiv">' + ic("suite") + "</button></div>" +
         '<div class="fc-nav"><span>✔ ' + nbS + " su · ↺ " + nbR + ' à revoir</span><button class="btn petit" type="button" data-a="mel">' + ic("melange") + "mélanger</button>" + (nbR ? '<button class="btn petit" type="button" data-a="ratees">revoir les ' + nbR + " ratées</button>" : "") + "</div></div>";
       var fc = $(".fc", el);
@@ -482,8 +482,7 @@
 
   /* ---------- programme ---------- */
   function pageProgramme(r) {
-    var h = invite("", "less programme.txt") + "<h1>Carte du programme</h1><p class=\"soustitre\">Programme de Terminale (arrêté du 19/07/2019, BO spécial n° 8 du 25/07/2019).</p>";
-    if (!toutRedige()) h += '<div class="boite def"><div class="lab"># légende</div><p><span class="etiq v">rédigé</span> chapitre complet sur le site · <span class="etiq">bientôt</span> pas encore rédigé : tu trouves déjà ce que le programme demande (contenus, capacités, commentaires officiels reformulés) et ce qu’il faut avoir revu avant.</p></div>';
+    var h = invite("", "less programme.txt") + "<h1>Carte du programme</h1><p class=\"soustitre\">Programme de Terminale (arrêté du 19/07/2019, BO spécial n° 8 du 25/07/2019)</p>";
     PROG.forEach(function (rb) {
       h += '<div class="rubrique"><div class="tete"><span class="n">' + rb.n + "</span>" + esc(rb.t) + "</div>";
       if (rb.intro) h += '<div style="padding:8px 14px" class="petit muet">' + rb.intro + "</div>";
@@ -605,7 +604,7 @@
     srchOuvert = true;
     $("#srch").classList.add("on");
     history.pushState({ srch: 1 }, "");
-    var i = $("#sq"); i.value = ""; $("#sres").innerHTML = '<div class="aide">Tape un mot : récursivité, self, FIFO, assert, IndexError, maillon…<br>Échap ou bouton retour pour fermer.</div>';
+    var i = $("#sq"); i.value = ""; $("#sres").innerHTML = "";
     i.focus();
   }
   function fermerRecherche(depuisHistorique) {
@@ -617,8 +616,8 @@
   function afficherResultats() {
     var q = $("#sq").value, res = chercher(q), mots = sansAccent(q).split(/\s+/).filter(Boolean);
     var z = $("#sres");
-    if (!q.trim()) { z.innerHTML = '<div class="aide">Tape au moins deux lettres.</div>'; return; }
-    if (!res.length) { z.innerHTML = '<div class="aide">Aucun résultat pour « ' + esc(q) + " ».</div>"; return; }
+    if (!q.trim()) { z.innerHTML = ""; return; }
+    if (!res.length) { z.innerHTML = '<div class="aide">Aucun résultat pour « ' + esc(q) + " »</div>"; return; }
     z.innerHTML = res.map(function (r) { return '<a href="' + r.e.h + '" data-h="' + r.e.h + '"><span class="o">' + esc(r.e.o) + "</span>" + esc(r.e.t) + '<span class="x">' + extrait(r.e, mots) + "</span></a>"; }).join("");
   }
 
@@ -884,7 +883,7 @@
         var o = b.getAttribute("data-o");
         if (o === "in") {
           var v = inp.value.trim() || String(cpt);
-          if (data.length >= 7) { msg("Assez pour l’affichage : 7 éléments au plus ici (une vraie pile n’a pas cette limite)."); return; }
+          if (data.length >= 7) { msg("7 éléments au plus pour l’affichage (une vraie pile n’a pas cette limite)"); return; }
           data.push(v); if (vue2) entree.push(v); cpt++;
           log(nom() + (mode === "pile" ? ".empiler(" : ".enfiler(") + (isNaN(+v) ? '"' + v + '"' : v) + ")");
           msg(mode === "pile" ? "<b>" + esc(v) + "</b> est posé au sommet." : "<b>" + esc(v) + "</b> rejoint la queue de la file." + (vue2 ? " (empilé dans <code>entree</code>)" : ""));
@@ -952,11 +951,11 @@
         var o = b.getAttribute("data-o"), inp = $("input", z), v = inp.value.trim() || String(++cpt);
         neuf = -1;
         if (o === "tete") {
-          if (vals.length >= 8) { msg("8 maillons au plus pour l’affichage."); return; }
+          if (vals.length >= 8) { msg("8 maillons au plus pour l’affichage"); return; }
           vals.unshift(v); neuf = 0; code("tete"); dessine();
           msg("Nouveau maillon <b>" + esc(v) + "</b> dont le suivant est l’ancienne tête. <b>Aucun maillon parcouru</b> : coût constant, quelle que soit la longueur.");
         } else if (o === "queue") {
-          if (vals.length >= 8) { msg("8 maillons au plus pour l’affichage."); return; }
+          if (vals.length >= 8) { msg("8 maillons au plus pour l’affichage"); return; }
           code("queue");
           var n = vals.length;
           parcours(n - 1, function () { vals.push(v); neuf = vals.length - 1; dessine(); msg("Pour atteindre le dernier maillon, il a fallu <b>parcourir les " + n + " maillons</b> depuis la tête : coût proportionnel à la longueur."); });
@@ -972,7 +971,7 @@
         inp.value = String(isNaN(+v) ? 1 : +v + 1);
       });
     });
-    dessine(); msg("Chaque maillon contient une <b>valeur</b> et une <b>référence</b> vers le maillon suivant ; le dernier pointe vers <code>None</code>. Ajoute, retire, mesure : regarde combien de maillons sont parcourus.");
+    dessine(); msg("Chaque maillon contient une <b>valeur</b> et une <b>référence</b> vers le maillon suivant ; le dernier pointe vers <code>None</code>.");
   };
 
   /* ---- 4. diagramme de classe et objets en mémoire ---- */
@@ -1107,7 +1106,7 @@
         avant = e;
       });
       var d = E[E.length - 1] || { l: 0, p: [], o: "" };
-      E.push({ l: T.err ? d.l : 0, p: T.err ? d.p : [], o: T.o, err: T.err, msg: T.err ? "Le programme s’arrête sur une erreur : <b>" + esc(T.err) + "</b>." : "Fin du programme." });
+      E.push({ l: T.err ? d.l : 0, p: T.err ? d.p : [], o: T.o, err: T.err, msg: T.err ? "Le programme s’arrête sur une erreur : <b>" + esc(T.err) + "</b>" : "Fin du programme" });
       return E;
     }
     lecteur(z, {
