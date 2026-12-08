@@ -73,7 +73,7 @@
       var o = ch.type === "password";
       ch.type = o ? "text" : "password"; voir.textContent = o ? "Cacher" : "Voir"; voir.setAttribute("aria-pressed", o); ch.focus();
     };
-    if (!S) { msg.textContent = "Ce navigateur ne permet pas d'ouvrir Pouls (page à ouvrir en https)."; bt.disabled = true; return; }
+    if (!S) { msg.textContent = "Ce navigateur ne peut pas ouvrir Pouls (il faut l'adresse en https)"; bt.disabled = true; return; }
     setTimeout(function () { ch.focus(); }, 50);
     f.onsubmit = function (e) {
       e.preventDefault();
@@ -87,7 +87,7 @@
         return garderCle(k);
       }).then(function () { return ouvrir(cle); }).catch(function () {
         bt.disabled = false; bt.textContent = "Ouvrir";
-        msg.textContent = cle ? "Pouls n'a pas pu s'ouvrir. Recharge la page." : "Mot de passe incorrect.";
+        msg.textContent = cle ? "Pouls n'a pas pu s'ouvrir. Recharge la page" : "Mot de passe incorrect";
         ch.select();
         if (f.animate && document.documentElement.classList.contains("mo"))
           f.animate([{ transform: "translateX(0)" }, { transform: "translateX(-8px)" }, { transform: "translateX(8px)" }, { transform: "translateX(0)" }], { duration: 260 });

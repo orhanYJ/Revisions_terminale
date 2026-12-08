@@ -456,7 +456,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
 <script src="motion.js?v=2" defer></script>
 <!-- mouvement:fin -->
 <!-- compte:debut — connexion et synchronisation (../commun/compte/ ; outils/compte/build.py) ; à conserver lors des mises à jour -->
-<script src="../commun/compte/compte.js?v=dee2d30d"></script>
+<script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
 <script src="par-coeur.js?v=f93cbbd5" defer></script>
@@ -778,8 +778,8 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
 <div class="pane reserve-seul" id="methode-modeles" data-route="methode/modeles" data-fr="Essays modèles" data-en="Model essays">
 <h2 data-lang="fr">Essays modèles</h2><h2 data-lang="en">Model essays</h2>
 
-  <p data-lang="fr">[fiche N] : fiche n° N de la banque de citations de <em>Dancing at Lughnasa</em>.</p>
-  <p data-lang="en">[fiche N]: entry N of the <em>Dancing at Lughnasa</em> quotation bank.</p>
+  <p data-lang="fr">[fiche N] : fiche n° N de la banque de citations de <em>Dancing at Lughnasa</em></p>
+  <p data-lang="en">[fiche N]: entry N of the <em>Dancing at Lughnasa</em> quotation bank</p>
 
 
   <h3 data-lang="fr">Sujet A : essay modèle intégral, annoté</h3>
@@ -878,8 +878,8 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
 
 
 
-  <p data-lang="fr"><b>Avancement.</b> Rédigés : <em>Dancing at Lughnasa</em> (toute la pièce), <em>Brick Lane</em> (chapitres 1 à 10 sur 21). En travaux : <em>Twelfth Night</em>, <em>Brick Lane</em> chapitres 11 à 21.</p>
-  <p data-lang="en"><b>Progress.</b> Written: <em>Dancing at Lughnasa</em> (the whole play), <em>Brick Lane</em> (chapters 1 to 10 of 21). Work in progress: <em>Twelfth Night</em>, <em>Brick Lane</em> chapters 11 to 21.</p>
+  <p data-lang="fr"><b>Avancement.</b> Rédigés : <em>Dancing at Lughnasa</em> (toute la pièce), <em>Brick Lane</em> (chapitres 1 à 10 sur 21). En travaux : <em>Twelfth Night</em>, <em>Brick Lane</em> chapitres 11 à 21</p>
+  <p data-lang="en"><b>Progress.</b> Written: <em>Dancing at Lughnasa</em> (the whole play), <em>Brick Lane</em> (chapters 1 to 10 of 21). Work in progress: <em>Twelfth Night</em>, <em>Brick Lane</em> chapters 11 to 21</p>
   <div class="two-col">
     <div class="card">
       <span class="tag">Dancing at Lughnasa</span>
@@ -1613,8 +1613,8 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
     if (!IDX) buildIndex();
     var f = fold(q.trim());
     if (f.length < 2) {
-      searchRes.innerHTML = '<div class="empty" data-lang="fr">Tape au moins deux lettres.</div>' +
-        '<div class="empty" data-lang="en">Type at least two letters.</div>';
+      searchRes.innerHTML = '<div class="empty" data-lang="fr">Tape au moins deux lettres</div>' +
+        '<div class="empty" data-lang="en">Type at least two letters</div>';
       return;
     }
     var hits = [];
@@ -1631,8 +1631,8 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
     });
     hits.sort(function (x, y) { return y.n - x.n; });
     if (!hits.length) {
-      searchRes.innerHTML = '<div class="empty" data-lang="fr">Rien trouvé pour « ' + esc(q) + ' ».</div>' +
-        '<div class="empty" data-lang="en">Nothing found for “' + esc(q) + '”.</div>';
+      searchRes.innerHTML = '<div class="empty" data-lang="fr">Rien trouvé pour « ' + esc(q) + ' »</div>' +
+        '<div class="empty" data-lang="en">Nothing found for “' + esc(q) + '”</div>';
       return;
     }
     searchRes.innerHTML = hits.slice(0, 40).map(function (h) {
@@ -1683,7 +1683,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
         a.classList.toggle('filled', a.value.trim().length > 0);
         IDX = null;
         var st = $('#cit-status');
-        if (st) st.textContent = LANG === 'fr' ? 'modifié (pense à enregistrer' : 'edited) remember to save';
+        if (st) st.textContent = LANG === 'fr' ? 'modifié, pense à enregistrer' : 'edited, remember to save';
       });
     });
     window.citSaveFile = function () {
@@ -1704,7 +1704,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
       setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 600);
       var st = $('#cit-status');
       if (st) {
-        st.textContent = LANG === 'fr' ? 'fichier téléchargé (remplace l’ancien' : 'file downloaded) replace the old one';
+        st.textContent = LANG === 'fr' ? 'fichier téléchargé, remplace l’ancien' : 'file downloaded, replace the old one';
         setTimeout(function () { st.textContent = ''; }, 5000);
       }
     };
@@ -1746,8 +1746,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
       $('[data-mode="recall"]', host).textContent = fr ? 'R\u00e9viser' : 'Recall';
       $('[data-shuffle]', host).textContent = fr ? 'M\u00e9langer' : 'Shuffle';
       $$('.reveal', host).forEach(function (b) {
-        b.textContent = fr ? 'Retrouve la citation, puis touche pour v\u00e9rifier'
-                           : 'Recall the quotation, then tap to check';
+        b.textContent = fr ? 'V\u00e9rifier' : 'Check';
       });
       score(host);
     });

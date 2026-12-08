@@ -381,7 +381,7 @@ var WIDGETS = (function () {
       var n0 = sel.n, k0 = sel.k, txt = "$\\binom{" + n0 + "}{" + k0 + "}=" + C(n0, k0) + "$ : nombre de parties à $" + k0 + "$ éléments d'un ensemble à $" + n0 + "$ éléments.";
       if (k0 > 0 && k0 < n0) txt += " Relation de Pascal : $\\binom{" + (n0 - 1) + "}{" + (k0 - 1) + "}+\\binom{" + (n0 - 1) + "}{" + k0 + "}=" + C(n0 - 1, k0 - 1) + "+" + C(n0 - 1, k0) + "=" + C(n0, k0) + "$.";
       txt += " Somme de la ligne $" + n0 + "$ : $2^{" + n0 + "}=" + Math.pow(2, n0) + "$. Symétrie : $\\binom{" + n0 + "}{" + k0 + "}=\\binom{" + n0 + "}{" + (n0 - k0) + "}$.";
-      c.note.innerHTML = F(txt + " <i>Touche une case.</i>");
+      c.note.innerHTML = F(txt);
     }
     nn.addEventListener("input", maj); maj();
   };

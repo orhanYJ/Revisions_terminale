@@ -86,9 +86,9 @@ if(aside){
 function legenda(){
   var n = ordinati.length;
   leg.innerHTML = nLetti === 0
-    ? 'Arriva in fondo a un capitolo per posare la sua tessera. <span class="mo-astuce">Tocca una tessera per aprire il capitolo.</span>'
-    : "<b>" + nLetti + (nLetti > 1 ? " tessere posate" : " tessera posata") + "</b> su " + n + " — in questa sessione."
-      + (nLetti === n ? " Il mosaico è completo." : "");
+    ? 'Arriva in fondo a un capitolo per posare la sua tessera'
+    : "<b>" + nLetti + (nLetti > 1 ? " tessere posate" : " tessera posata") + "</b> su " + n + ", in questa sessione"
+      + (nLetti === n ? ". Il mosaico è completo" : "");
 }
 legenda();
 function corrente(){

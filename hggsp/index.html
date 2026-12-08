@@ -296,7 +296,7 @@ details.pli .corps{padding:0 14px 12px;font-size:16px}
 .fc .face .etiq{position:absolute;left:14px;top:12px}
 .fc .face .txt{font:800 24px/1.15 var(--titre);font-stretch:condensed;text-transform:uppercase;letter-spacing:.02em}
 .fc .face.verso .txt{font:16.5px/1.5 var(--serif);text-transform:none;letter-spacing:0}
-.fc .face .aide{position:absolute;bottom:10px;font:600 11px var(--mono);letter-spacing:.12em;color:var(--encre2)}
+.schema .lecture:empty,.carto-info:empty,.frise-info:empty{display:none}
 
 /* ---------- frise ---------- */
 .frise-filtres{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
@@ -629,10 +629,10 @@ h1.titre{position:relative}
 
 </style>
 <!-- compte:debut — connexion et synchronisation (../commun/compte/ ; outils/compte/build.py) ; à conserver lors des mises à jour -->
-<script src="../commun/compte/compte.js?v=dee2d30d"></script>
+<script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
-<script src="par-coeur.js?v=ccff801a" defer></script>
+<script src="par-coeur.js?v=82870a9a" defer></script>
 <!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=13" defer></script>
@@ -678,8 +678,8 @@ h1.titre{position:relative}
 <div class="voile-nav" id="voile-nav"></div>
 <main id="app" tabindex="-1"></main>
 <footer class="pied">
-  <p><b>Ligne rouge</b> · site de révision indépendant pour la spécialité HGGSP de Terminale, conforme au programme officiel (arrêté du 19 juillet 2019) et à la note de service de l'épreuve applicable à partir de la session 2027.</p>
-  <p>Contenus rédigés pour le site ; ce qui dépasse le programme est signalé. Cartes : fonds Natural Earth (domaine public).</p>
+  <p><b>Ligne rouge</b> · spécialité HGGSP de Terminale, d'après le programme officiel (arrêté du 19 juillet 2019) et la note de service de l'épreuve (session 2027)</p>
+  <p>Ce qui dépasse le programme est signalé. Cartes : fonds Natural Earth (domaine public)</p>
 </footer>
 <div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="Recherche">
   <div class="boite">
@@ -845,9 +845,9 @@ var VIDEOS = {"t1-intro":{"code":"hggsp-t1-intro","min":21,"dispo":true},"t1-a1"
     var h = '<div class="page large">';
     h += '<section class="une"><svg class="radar" viewBox="0 0 260 260" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="130" cy="130" r="40"/><circle cx="130" cy="130" r="80"/><circle cx="130" cy="130" r="120"/><path d="M130 0V260M0 130H260"/></g><g class="balai"><path d="M130 130L130 10A120 120 0 0 1 233 70Z" fill="currentColor" opacity=".35"/></g>' + [[178, 88], [92, 70], [206, 168], [64, 150], [150, 214], [110, 116]].map(function (p, i) { return '<circle class="blip" style="animation-delay:' + (i * 1) + 's" cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="#FF5B49"/>'; }).join("") + '</svg>';
     h += '<span class="classif">DOSSIER CLASSÉ · HGGSP · TERMINALE</span><h1>Ligne <i>rouge</i></h1>';
-    h += '<p>' + typo("Histoire-géographie, géopolitique et sciences politiques.") + '</p></section>';
+    h += '<p>' + typo("Histoire-géographie, géopolitique et sciences politiques") + '</p></section>';
     h += '<div class="raccourcis">' + ["t2", "t5"].filter(function (id) { return !enTravaux(id); }).map(function (id) { return '<a href="#' + id + '">' + ic("th" + id.slice(1)) + 'Thème ' + id.slice(1) + ' (écrit chaque année)</a>'; }).join("") + '<a href="#epreuve">' + ic("stylo") + 'L\'épreuve</a><a href="#entrainement">' + ic("cible") + 'S\'entraîner</a><a href="#ressources">' + ic("livre") + 'Ressources</a></div>';
-    h += '<div class="alerte"><b>Bac 2027 :</b> ' + typo("l'écrit porte sur les thèmes 2, 4, 5 et 6 (rotation fixée par la note de service du 11 septembre 2026). Les thèmes 1 et 3 ne sont pas à l'écrit en 2027, mais ils restent au programme, au Grand oral, et reviennent à l'écrit en 2028.") + '</div>';
+    h += '<div class="alerte"><b>Bac 2027 :</b> ' + typo("l'écrit porte sur les thèmes 2, 4, 5 et 6 (rotation fixée par la note de service du 11 septembre 2026). Les thèmes 1 et 3 ne sont pas à l'écrit en 2027, mais ils restent au programme, au Grand oral, et reviennent à l'écrit en 2028") + '</div>';
     h += '<h2 class="sec"><span class="n">00</span>La carte du programme</h2><div class="programme">';
     THEMES.forEach(function (t) {
       var red = t.statut === "redige";
@@ -889,7 +889,6 @@ var VIDEOS = {"t1-intro":{"code":"hggsp-t1-intro","min":21,"dispo":true},"t1-a1"
     var h = '<div class="page"><div class="fil"><a href="#accueil">Programme</a> · Thème ' + t.n + '</div>';
     h += '<h1 class="titre">' + typo(t.titre) + '<span class="ligne-rouge"></span></h1>';
     h += '<div class="rangee" style="margin:6px 0 14px"><span class="tampon gris">Bientôt</span><span class="tampon ' + (t.ecrit27 ? "" : "gris") + '">' + (t.ecrit27 ? "Écrit 2027" : "Hors écrit 2027") + '</span></div>';
-    h += '<div class="alerte acier">' + typo("Le cours de ce thème sera rédigé au fil de l'année.") + '</div>';
     h += '<div class="carte-p onglet" data-onglet="Objectif du thème"><p>' + typo(t.obj) + '</p><p style="font:600 14px var(--sans);margin:0">' + typo(t.ecrit) + '</p></div>';
     h += '<h2 class="sec"><span class="n">01</span>Structure officielle (' + t.h + ')</h2>' + structureHTML(t, false);
     h += '<h2 class="sec"><span class="n">02</span>Notions à maîtriser</h2><div class="puces">' + t.notions.map(function (n) { return '<span>' + typo(n) + '</span>'; }).join("") + '</div>';
@@ -978,7 +977,7 @@ var VIDEOS = {"t1-intro":{"code":"hggsp-t1-intro","min":21,"dispo":true},"t1-a1"
           if (juste) score++;
           $$(".opt", zone).forEach(function (x) { x.disabled = true; var xi = +x.getAttribute("data-i"); if (xi === q.r) x.classList.add("bon"); else if (x === b) x.classList.add("faux"); });
           var lien = q.ref ? '<a href="#' + q.ch + '@' + q.ref + '">Revoir le paragraphe →</a>' : "";
-          $(".expl-z", zone).innerHTML = '<div class="expl"><b class="' + (juste ? "ok" : "ko") + '">' + (juste ? "Juste." : "Faux.") + '</b> ' + typo(q.e) + '<div class="rangee" style="margin-top:10px;justify-content:space-between">' + lien + '<button class="btn plein petit" id="q-suiv">' + (k === qs.length - 1 ? "Voir le score" : "Question suivante") + '</button></div></div>';
+          $(".expl-z", zone).innerHTML = '<div class="expl"><b class="' + (juste ? "ok" : "ko") + '">' + (juste ? "Juste" : "Faux") + '</b> ' + typo(q.e) + '<div class="rangee" style="margin-top:10px;justify-content:space-between">' + lien + '<button class="btn plein petit" id="q-suiv">' + (k === qs.length - 1 ? "Voir le score" : "Question suivante") + '</button></div></div>';
           $("#q-suiv", zone).addEventListener("click", function () { k++; rendu(); });
           $("#q-suiv", zone).focus({ preventScroll: true });
         });
@@ -997,7 +996,7 @@ var VIDEOS = {"t1-intro":{"code":"hggsp-t1-intro","min":21,"dispo":true},"t1-a1"
         return;
       }
       var c = pile[0];
-      zone.innerHTML = '<div class="fc"><div class="qcm"><div class="prog"><span>Reste ' + pile.length + ' carte(s)</span><span>Sues ' + su + '</span></div></div><div class="scene"><button class="carte" aria-label="Retourner la carte"><span class="face recto"><span class="etiq">Recto</span><span class="txt">' + typo(c[0]) + '</span><span class="aide">TOUCHE POUR RETOURNER</span></span><span class="face verso"><span class="etiq">Verso</span><span class="txt">' + typo(c[1]) + '</span></span></button></div><div class="rangee" style="justify-content:center"><button class="btn" id="fc-non" disabled>À revoir</button><button class="btn plein" id="fc-oui" disabled>Je savais</button></div></div>';
+      zone.innerHTML = '<div class="fc"><div class="qcm"><div class="prog"><span>Reste ' + pile.length + ' carte(s)</span><span>Sues ' + su + '</span></div></div><div class="scene"><button class="carte" aria-label="Retourner la carte"><span class="face recto"><span class="etiq">Recto</span><span class="txt">' + typo(c[0]) + '</span></span><span class="face verso"><span class="etiq">Verso</span><span class="txt">' + typo(c[1]) + '</span></span></button></div><div class="rangee" style="justify-content:center"><button class="btn" id="fc-non" disabled>À revoir</button><button class="btn plein" id="fc-oui" disabled>Je savais</button></div></div>';
       var carte = $(".carte", zone), hRecto = $(".recto", zone).scrollHeight, hVerso = $(".verso", zone).scrollHeight;
       carte.style.minHeight = Math.max(210, hRecto, hVerso) + "px";
       carte.addEventListener("click", function () { carte.classList.toggle("retournee"); $("#fc-non", zone).disabled = false; $("#fc-oui", zone).disabled = false; });
@@ -1042,7 +1041,7 @@ var VIDEOS = {"t1-intro":{"code":"hggsp-t1-intro","min":21,"dispo":true},"t1-a1"
     s += '<text x="300" y="104" class="sch-txt" text-anchor="middle" fill="#fff" style="fill:#fff">ZEE</text><text x="580" y="104" class="sch-txt" text-anchor="middle" style="fill:#fff">HAUTE MER</text>';
     s += '<text x="320" y="245" class="sch-pt" text-anchor="middle">schéma sans échelle</text></svg>';
     var b = ZONES.map(function (z) { return '<button aria-pressed="false" data-z="' + z[0] + '">' + z[1] + '</button>'; }).join("");
-    return '<figure class="schema" data-schema="zones" id="' + uid + '"><figcaption class="etiq">Schéma interactif · les espaces maritimes (convention de Montego Bay, 1982)</figcaption><div class="cadre">' + s + '</div><div class="choix">' + b + '</div><div class="lecture" aria-live="polite">' + typo("Touche une zone (ou un bouton) pour lire ce que l'État côtier peut y faire. Plus on s'éloigne de la côte, moins ses droits sont étendus.") + '</div></figure>';
+    return '<figure class="schema" data-schema="zones" id="' + uid + '"><figcaption class="etiq">Schéma interactif · les espaces maritimes (convention de Montego Bay, 1982)</figcaption><div class="cadre">' + s + '</div><div class="choix">' + b + '</div><div class="lecture" aria-live="polite">' + typo("Plus on s'éloigne de la côte, moins les droits de l'État côtier sont étendus.") + '</div></figure>';
   }
   var ORB = [
     ["b", "Orbite basse · 200 à 2 000 km", "La Station spatiale internationale (environ 400 km), la station chinoise Tiangong, les satellites d'observation et les constellations Internet comme Starlink (vers 550 km). Un tour de Terre en 90 minutes environ. C'est l'orbite la plus encombrée et la plus menacée par les débris."],
@@ -1060,7 +1059,7 @@ var VIDEOS = {"t1-intro":{"code":"hggsp-t1-intro","min":21,"dispo":true},"t1-a1"
     s += '<text x="342" y="112" class="sch-pt">BASSE</text><text x="382" y="86" class="sch-pt">MOYENNE</text><text x="430" y="40" class="sch-pt">GÉOSTATIONNAIRE</text>';
     s += '<text x="280" y="164" class="sch-txt" text-anchor="middle" style="fill:#fff">Terre</text><text x="280" y="312" class="sch-pt" text-anchor="middle">distances non proportionnelles</text></svg>';
     var b = ORB.map(function (z) { return '<button aria-pressed="false" data-z="' + z[0] + '">' + z[1].split(" · ")[0] + '</button>'; }).join("");
-    return '<figure class="schema" data-schema="orbites" id="' + uid + '"><figcaption class="etiq">Schéma interactif · les orbites, une ressource disputée</figcaption><div class="cadre">' + s + '</div><div class="choix">' + b + '</div><div class="lecture" aria-live="polite">' + typo("Touche une orbite pour savoir ce qui s'y trouve et pourquoi elle compte pour la puissance.") + '</div></figure>';
+    return '<figure class="schema" data-schema="orbites" id="' + uid + '"><figcaption class="etiq">Schéma interactif · les orbites, une ressource disputée</figcaption><div class="cadre">' + s + '</div><div class="choix">' + b + '</div><div class="lecture" aria-live="polite"></div></figure>';
   }
   var TRI = [
     ["p", "Le peuple · la violence originelle", "Haine, hostilité, passions : la force qui pousse à la guerre. La levée en masse de 1793 la fait entrer dans les guerres modernes ; le terrorisme cherche à la manipuler (terroriser, mobiliser des partisans)."],
@@ -1078,7 +1077,7 @@ var VIDEOS = {"t1-intro":{"code":"hggsp-t1-intro","min":21,"dispo":true},"t1-a1"
     });
     s += '<text x="280" y="300" class="sch-pt" text-anchor="middle">Clausewitz, De la guerre, livre I, chapitre 1</text></svg>';
     var b = TRI.map(function (z) { return '<button aria-pressed="false" data-z="' + z[0] + '">' + z[1].split(" · ")[0] + '</button>'; }).join("");
-    return '<figure class="schema" data-schema="trinite" id="' + uid + '"><figcaption class="etiq">Schéma interactif · la « trinité » de Clausewitz</figcaption><div class="cadre">' + s + '</div><div class="choix">' + b + '</div><div class="lecture" aria-live="polite">' + typo("Touche un pôle du triangle. Si l'un des trois fait défaut, la guerre change de nature ou s'arrête.") + '</div></figure>';
+    return '<figure class="schema" data-schema="trinite" id="' + uid + '"><figcaption class="etiq">Schéma interactif · la « trinité » de Clausewitz</figcaption><div class="cadre">' + s + '</div><div class="choix">' + b + '</div><div class="lecture" aria-live="polite">' + typo("Si l'un des trois pôles fait défaut, la guerre change de nature ou s'arrête.") + '</div></figure>';
   }
   function activerViz() {
     $$(".schema").forEach(function (f) {
@@ -1198,7 +1197,7 @@ var VIDEOS = {"t1-intro":{"code":"hggsp-t1-intro","min":21,"dispo":true},"t1-a1"
       leg += '<span class="statique">' + sym + typo(l[1]) + '</span>';
     });
     var liste = m.pts.map(function (p, i) { return '<li><button class="btn-lien" data-i="' + i + '" style="background:none;border:0;padding:6px 0;min-height:36px;cursor:pointer;text-align:left;font:600 14px var(--sans);color:var(--acier)">' + esc(p.t) + '</button></li>'; }).join("");
-    return '<figure class="carto" data-carte="' + nom + '" id="' + uid + '"><figcaption><span class="etiq">Carte interactive</span><h3>' + typo(meta.t) + '</h3></figcaption><div class="leg">' + leg + '</div><div class="carto-cadre">' + s + '</div><div class="carto-info" aria-live="polite">' + typo("Touche un point pour afficher la fiche du lieu ; touche une catégorie de la légende pour l'afficher ou la masquer.") + '</div><details class="pli"><summary>Tous les lieux de la carte</summary><div class="corps"><ul style="margin:0;padding-left:16px">' + liste + '</ul></div></details><div class="src">Fond : Natural Earth 1:50m (domaine public), pays actuels ; positions approximatives à cette échelle. Carte réalisée pour le site.</div></figure>';
+    return '<figure class="carto" data-carte="' + nom + '" id="' + uid + '"><figcaption><span class="etiq">Carte interactive</span><h3>' + typo(meta.t) + '</h3></figcaption><div class="leg">' + leg + '</div><div class="carto-cadre">' + s + '</div><div class="carto-info" aria-live="polite"></div><details class="pli"><summary>Tous les lieux de la carte</summary><div class="corps"><ul style="margin:0;padding-left:16px">' + liste + '</ul></div></details><div class="src">Fond : Natural Earth 1:50m (domaine public), pays actuels ; positions approximatives à cette échelle. Carte réalisée pour le site</div></figure>';
   }
   function activerCarte(f) {
     var m = CARTES.cartes[f.getAttribute("data-carte")], cadreC = $(".carto-cadre", f);
@@ -1240,7 +1239,7 @@ var VIDEOS = {"t1-intro":{"code":"hggsp-t1-intro","min":21,"dispo":true},"t1-a1"
     h += '<button aria-pressed="false" data-mode="lire" style="margin-left:auto">' + ic("lire") + '<span>Dérouler la frise</span></button><button aria-pressed="false" data-mode="cache">' + ic("oeil") + 'Masquer les dates</button></div>';
     h += '<div class="frise-cadre"><div class="frise">';
     D.frise.forEach(function (e, i) { h += '<button class="ev" data-c="' + e[2] + '" data-i="' + i + '" aria-pressed="false" style="--c:' + couleur(D, e[2]) + '"><span class="an">' + e[0] + '</span><span class="dt">' + typo(e[1]) + '</span><b>' + typo(e[3]) + '</b></button>'; });
-    h += '</div></div><div class="frise-info" aria-live="polite">' + typo("Touche un événement pour lire son explication. Mode révision : masque les dates et essaie de les retrouver avant de toucher.") + '</div></div>';
+    h += '</div></div><div class="frise-info" aria-live="polite"></div></div>';
     return h;
   }
   function activerFrise(id) {
@@ -1316,7 +1315,7 @@ var VIDEOS = {"t1-intro":{"code":"hggsp-t1-intro","min":21,"dispo":true},"t1-a1"
       var z = $("#zone-t"), x = "";
       if (o === "plan") {
         x += '<h2 class="sec"><span class="n">01</span>Les chapitres du dossier</h2>' + structureHTML(t, true);
-        x += '<p style="font:14px var(--sans);color:var(--encre2)">Intitulés et jalons recopiés du programme officiel (BO spécial n° 8 du 25 juillet 2019).</p>';
+        x += '<p style="font:14px var(--sans);color:var(--encre2)">Intitulés et jalons recopiés du programme officiel (BO spécial n° 8 du 25 juillet 2019)</p>';
         x += '<h2 class="sec"><span class="n">02</span>Notions clés</h2><div class="fiches-r">' + D.notions.map(function (n, i) { return ficheR("Notion", i, n[0], n[1]); }).join("") + '</div>';
         x += '<h2 class="sec"><span class="n">03</span>Les acteurs</h2><div class="fiches-r">' + D.acteurs.map(function (n, i) { return ficheR("Acteurs", i, n[0], n[1]); }).join("") + '</div>';
       } else if (o === "frise") {
@@ -1326,7 +1325,7 @@ var VIDEOS = {"t1-intro":{"code":"hggsp-t1-intro","min":21,"dispo":true},"t1-a1"
       } else if (o === "anims") {
         var la = animsDuTheme(t);
         x += '<h2 class="sec"><span class="n">▶</span>Animations du thème</h2>';
-        x += la.length ? la.map(function (a, k) { return '<p class="etiq" style="margin:22px 0 -8px"><a href="#' + a[0] + '">' + CHAPS[a[0]].code + ' →</a></p>' + animHTML(a[1], id + "-an" + k); }).join("") : '<p>Aucune animation pour ce thème.</p>';
+        x += la.length ? la.map(function (a, k) { return '<p class="etiq" style="margin:22px 0 -8px"><a href="#' + a[0] + '">' + CHAPS[a[0]].code + ' →</a></p>' + animHTML(a[1], id + "-an" + k); }).join("") : '<p>Aucune animation pour ce thème</p>';
       } else if (o === "debats") {
         x += '<h2 class="sec"><span class="n">⇄</span>Repères de débat</h2>';
         D.debats.forEach(function (d) { x += '<div class="carte-p"><h3 style="margin-top:0">' + typo(d.q) + '</h3><div class="debat"><div class="col pour"><h4>Oui, car…</h4><ul>' + d.pour.map(function (a) { return '<li>' + typo(a) + '</li>'; }).join("") + '</ul></div><div class="col contre"><h4>Non, car…</h4><ul>' + d.contre.map(function (a) { return '<li>' + typo(a) + '</li>'; }).join("") + '</ul></div></div><div class="bilan"><b>Pour trancher :</b> ' + typo(d.bilan) + '</div></div>'; });
@@ -1358,23 +1357,23 @@ var VIDEOS = {"t1-intro":{"code":"hggsp-t1-intro","min":21,"dispo":true},"t1-a1"
   function pageEpreuve() {
     var E = EPREUVE, S = DOSSIERS.t2 ? DOSSIERS.t2.dissert : { s: "Construire la paix depuis le XVIIe siècle" };   /* le thème 2 peut être « En travaux » : la méthode reste */
     var h = '<div class="page"><div class="fil"><a href="#accueil">Programme</a> · Bac</div><h1 class="titre">L\'épreuve écrite d\'HGGSP<span class="ligne-rouge"></span></h1>';
-    h += '<div class="alerte acier">' + typo("Source : note de service du 11 septembre 2026 (BO spécial n° 4 du 17 septembre 2026), applicable à partir de la session 2027.") + '</div>';
+    h += '<div class="alerte acier">' + typo("Source : note de service du 11 septembre 2026 (BO spécial n° 4 du 17 septembre 2026), applicable à partir de la session 2027") + '</div>';
     h += '<div class="carte-p onglet retenir" data-onglet="Le format officiel"><table>' + E.format.map(function (r) { return '<tr><th>' + r[0] + '</th><td>' + typo(r[1]) + '</td></tr>'; }).join("") + '</table></div>';
     h += '<h2 class="sec"><span class="n">01</span>Quels thèmes à l\'écrit ?</h2><div class="tab-cadre"><table class="tab-ecrit"><thead><tr><th>Thème</th><th>2027</th><th>2028</th></tr></thead><tbody>';
     var pair = { t1: 1, t2: 1, t3: 1, t5: 1 }, imp = { t2: 1, t4: 1, t5: 1, t6: 1 };
     THEMES.forEach(function (t) { h += '<tr><td><a href="#' + t.id + '">' + t.n + '. ' + typo(t.titre) + '</a></td><td class="' + (imp[t.id] ? "oui" : "non") + '">' + (imp[t.id] ? "oui" : "—") + '</td><td class="' + (pair[t.id] ? "oui" : "non") + '">' + (pair[t.id] ? "oui" : "—") + '</td></tr>'; });
-    h += '</tbody></table></div><p style="font:14px var(--sans);color:var(--encre2)">' + typo("Les thèmes 2 et 5 tombent chaque année. Tous les thèmes restent au programme de l'année et peuvent servir au Grand oral.") + '</p>';
+    h += '</tbody></table></div><p style="font:14px var(--sans);color:var(--encre2)">' + typo("Les thèmes 2 et 5 tombent chaque année. Tous les thèmes restent au programme de l'année et peuvent servir au Grand oral") + '</p>';
     h += '<h2 class="sec"><span class="n">02</span>La dissertation</h2><div class="carte-p"><ol class="etapes">' + E.dissert.map(function (e) { return '<li><b>' + e[0] + '</b>' + typo(e[1]) + '</li>'; }).join("") + '</ol></div>';
-    h += '<h2 class="sec"><span class="n">03</span>Une introduction modèle, commentée</h2><p style="font:15px var(--sans)">Sujet : « ' + typo(S.s) + ' » (bac 2025).</p><div class="annot">';
+    h += '<h2 class="sec"><span class="n">03</span>Une introduction modèle, commentée</h2><p style="font:15px var(--sans)">Sujet : « ' + typo(S.s) + ' » (bac 2025)</p><div class="annot">';
     var segs = [["Accroche", "Le 24 octobre 1648, à Münster et à Osnabrück, les diplomates de presque toute l'Europe signent les traités qui mettent fin à la guerre de Trente Ans. Près de quatre siècles plus tard, le 10 octobre 2025, un cessez-le-feu est conclu à Gaza après deux ans de guerre, sans qu'aucun accord de paix ne soit signé. Entre ces deux dates, la manière de faire la paix a profondément changé.", "Deux faits datés qui encadrent la période et posent déjà un contraste : traité contre simple cessez-le-feu."],
       ["Définitions", "La paix peut se définir a minima comme l'absence de guerre, mais une paix durable suppose un règlement politique accepté, des garanties et la justice. La « construire », c'est mobiliser des acteurs (États, diplomates, organisations internationales, médiateurs) et des outils (traités, sécurité collective, opérations de paix, justice).", "Chaque mot du sujet est défini, y compris le verbe « construire », souvent oublié."],
       ["Problématique", "Comment, depuis le XVIIe siècle, les États et la communauté internationale ont-ils cherché à construire une paix durable, et pourquoi cette construction reste-t-elle inachevée ?", "Une vraie question, avec une tension (chercher / inachevée), qui annonce le fil rouge."],
       ["Annonce du plan", "Nous verrons d'abord la paix par les traités entre États souverains, puis la paix par la sécurité collective, enfin les limites de cette construction face aux conflits contemporains.", "Trois parties claires, chronologiques puis critiques."]];
     segs.forEach(function (s) { h += '<div class="seg"><span class="etiq">' + s[0] + '</span>' + typo(s[1]) + '<span class="com">→ ' + typo(s[2]) + '</span></div>'; });
     h += '</div>' + (DOSSIERS.t2 ? '<p style="font:15px var(--sans);margin-top:10px"><a href="#t2:sujets">Lire le corrigé complet (plan détaillé, conclusion) →</a></p>' : '');
-    h += '<h2 class="sec"><span class="n">04</span>L\'étude critique de document(s)</h2><div class="carte-p"><ol class="etapes">' + E.etude.map(function (e) { return '<li><b>' + e[0] + '</b>' + typo(e[1]) + '</li>'; }).join("") + '</ol><p style="font:15px var(--sans);margin:0">Une étude corrigée par thème : ' + THEMES.filter(function (t) { return DOSSIERS[t.id] && DOSSIERS[t.id].etude; }).map(function (t) { return '<a href="#' + t.id + ':sujets">' + typo(DOSSIERS[t.id].etude.titre) + ' (thème ' + t.n + ')</a>'; }).join(" ; ") + '.</p></div>';
+    h += '<h2 class="sec"><span class="n">04</span>L\'étude critique de document(s)</h2><div class="carte-p"><ol class="etapes">' + E.etude.map(function (e) { return '<li><b>' + e[0] + '</b>' + typo(e[1]) + '</li>'; }).join("") + '</ol><p style="font:15px var(--sans);margin:0">Une étude corrigée par thème : ' + THEMES.filter(function (t) { return DOSSIERS[t.id] && DOSSIERS[t.id].etude; }).map(function (t) { return '<a href="#' + t.id + ':sujets">' + typo(DOSSIERS[t.id].etude.titre) + ' (thème ' + t.n + ')</a>'; }).join(" ; ") + '</p></div>';
     h += '<h2 class="sec"><span class="n">05</span>Le Grand oral</h2><div class="carte-p"><p style="font:15.5px/1.55 var(--sans)">' + typo(E.grandOral) + '</p><h3>Des idées de questions</h3><ul style="font:15px/1.5 var(--sans);padding-left:18px">' + E.idees.map(function (i) { return '<li>' + typo(i) + '</li>'; }).join("") + '</ul></div>';
-    h += '<h2 class="sec"><span class="n">06</span>Sujets tombés récemment</h2><div class="carte-p"><ul class="liens" style="padding-left:18px">' + SUJETS_TOMBES.map(function (s) { return '<li><b>' + typo(s[2]) + '</b><small>' + s[0] + ' · ' + s[1] + ' · <a href="#' + s[3] + '">thème ' + s[3].slice(1) + '</a></small></li>'; }).join("") + '</ul><p style="font:13px var(--sans);color:var(--encre2);margin:0">Sujets de métropole (Eduscol, Géoconfluences). En 2025, la liste des thèmes évaluables n\'était pas celle qui s\'applique à partir de 2027.</p></div>';
+    h += '<h2 class="sec"><span class="n">06</span>Sujets tombés récemment</h2><div class="carte-p"><ul class="liens" style="padding-left:18px">' + SUJETS_TOMBES.map(function (s) { return '<li><b>' + typo(s[2]) + '</b><small>' + s[0] + ' · ' + s[1] + ' · <a href="#' + s[3] + '">thème ' + s[3].slice(1) + '</a></small></li>'; }).join("") + '</ul><p style="font:13px var(--sans);color:var(--encre2);margin:0">Sujets de métropole (Eduscol, Géoconfluences). En 2025, la liste des thèmes évaluables n\'était pas celle qui s\'applique à partir de 2027</p></div>';
     h += '</div>';
     APP.innerHTML = h;
   }
@@ -1442,11 +1441,11 @@ var VIDEOS = {"t1-intro":{"code":"hggsp-t1-intro","min":21,"dispo":true},"t1-a1"
   }
   function chercher(q) {
     var res = $("#srch-res"), mots = norm(q).split(/\s+/).filter(function (m) { return m.length > 1; });
-    if (!mots.length) { res.innerHTML = '<p class="vide">' + typo("Tape un mot : « ZEE », « Westphalie », « Daech », « 1967 »…") + '</p>'; return; }
+    if (!mots.length) { res.innerHTML = ""; return; }
     if (!INDEX) construireIndex();
     var trouv = INDEX.filter(function (e) { return mots.every(function (m) { return e.n.indexOf(m) >= 0; }); });
     trouv.sort(function (a, b) { var sa = mots.filter(function (m) { return a.nt.indexOf(m) >= 0; }).length, sb = mots.filter(function (m) { return b.nt.indexOf(m) >= 0; }).length; return sb - sa; });
-    if (!trouv.length) { res.innerHTML = '<p class="vide">Aucun résultat.</p>'; return; }
+    if (!trouv.length) { res.innerHTML = '<p class="vide">Aucun résultat</p>'; return; }
     res.innerHTML = trouv.slice(0, 40).map(function (e) {
       var txt = sans(e.x), nt = norm(txt), p = nt.indexOf(mots[0]), d = Math.max(0, p - 50), ext = (d > 0 ? "…" : "") + txt.slice(d, d + 150) + (txt.length > d + 150 ? "…" : "");
       return '<a href="' + e.h + '" data-h="' + e.h + '"><small>' + esc(e.s) + '</small><b>' + marque(sans(e.t), mots) + '</b><span>' + marque(ext, mots) + '</span></a>';
