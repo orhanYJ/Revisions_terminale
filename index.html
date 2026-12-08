@@ -184,14 +184,14 @@ html.leger #fond{transition-duration:.8s}
 @keyframes ddp{50%{transform:scale(1.12);opacity:.7}}
 
 
-/* ---------- flèches, dock, indice ---------- */
+/* ---------- flèches, dock ---------- */
 .fl{position:absolute;top:50%;z-index:200;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(15,16,20,.45);
   color:#F3EFE6;font-size:26px;line-height:1;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .5s,background .4s,transform .3s}
 .fl:hover,.fl:focus-visible{border-color:var(--ca);background:rgba(30,32,38,.6);outline:none}
 .fl:active{transform:scale(.92)}
 .fl.g{left:max(14px,calc(50% - var(--W) * 1.55))}
 .fl.d{right:max(14px,calc(50% - var(--W) * 1.55))}
-.dock{display:flex;gap:7px;justify-content:center;overflow-x:auto;scrollbar-width:none;padding:10px 16px 6px;scroll-behavior:smooth}
+.dock{display:flex;gap:7px;justify-content:center;overflow-x:auto;scrollbar-width:none;padding:10px 16px calc(18px + env(safe-area-inset-bottom));scroll-behavior:smooth}
 .dock::-webkit-scrollbar{display:none}
 .dock button{flex:none;width:42px;height:42px;padding:0;border:0;border-radius:12px;background:none;cursor:pointer;opacity:.5;filter:grayscale(.7);
   transition:opacity .6s,filter .6s,transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .8s}
@@ -199,8 +199,6 @@ html.leger #fond{transition-duration:.8s}
 .dock button:hover{opacity:.85;filter:none}
 .dock button.on{opacity:1;filter:none;transform:translateY(-3px) scale(1.12);box-shadow:0 0 0 2px var(--ca),0 8px 22px rgba(0,0,0,.5)}
 .dock button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.indice{text-align:center;color:#8F939B;font-size:12.5px;padding:2px 16px calc(10px + env(safe-area-inset-bottom));transition:opacity 1.2s}
-.indice.vu{opacity:.45}
 @media (max-width:700px){
   .fl{top:auto;bottom:6px;margin:0;width:40px;height:40px;font-size:22px}
   .fl.g{left:12px}.fl.d{right:12px}
@@ -393,14 +391,13 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
     <button type="button" class="fl d" id="suiv" aria-label="Matière suivante">›</button>
   </section>
   <nav class="dock" id="dock" aria-label="Choisir une matière"></nav>
-  <p class="indice" id="indice">Glisse, ou touche une carte sur le côté</p>
   <p class="sr" id="annonce" aria-live="polite"></p>
 </main>
 
 <section class="direct" id="direct">
   <h2>Accès direct</h2>
   <div class="installer" id="installer">
-    <p>Chaque matière s'installe aussi comme une appli sur ton téléphone : ouvre-la, va dans <b>Profil</b> et touche « Installer l'application ».</p>
+    <p>Chaque matière s'installe aussi en appli : ouvre-la, puis <b>Profil</b> › Installer l'application</p>
     <button type="button" id="installer-btn">Installer la page d'accueil</button>
     <p class="geste" id="installer-geste" hidden></p>
   </div>
@@ -811,7 +808,7 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
   var N=APPS.length;
   var reduit=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var piste=document.getElementById('piste'),scene=document.getElementById('scene'),dock=document.getElementById('dock'),
-      annonce=document.getElementById('annonce'),indice=document.getElementById('indice'),racine=document.documentElement,fond=document.getElementById('fond');
+      annonce=document.getElementById('annonce'),racine=document.documentElement,fond=document.getElementById('fond');
   function texte(a){return (a.txt||a.nom).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&');}
 
   /* ---------- formes organiques : points en étoile autour d'une super-ellipse, lissés ---------- */
@@ -1000,7 +997,7 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
     if(dock.scrollWidth>dock.clientWidth)dock.scrollTo({left:cible,behavior:sans||reduit?'auto':'smooth'});
     racine.style.setProperty('--ca',a.glow);racine.style.setProperty('--cb',a.fond);fond.style.setProperty('--ca',a.glow);ciel.couleur(a.glow,a.fond,sans);
     annonce.textContent=a.mat+' : '+texte(a);
-    if(!sans){try{history.replaceState(null,'','#'+a.id);}catch(e){}indice.classList.add('vu');}
+    if(!sans){try{history.replaceState(null,'','#'+a.id);}catch(e){}}
     /* l'animation centrale repart de zéro quand la carte arrive au centre */
     if(avant>=0&&!reduit){var m=cartes[k].querySelector('.motif');setTimeout(function(){if(idx===k)m.innerHTML=MOTIFS[a.m](a);},260);}
   }
@@ -1102,7 +1099,7 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
 /* Encart d'installation : bouton direct quand Chrome le permet, sinon le geste du téléphone */
 (function(){
   var ua=navigator.userAgent, os=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"ios":(/Android/.test(ua)?"android":"ordi");
-  var G={ios:"Dans Safari : bouton Partager, puis « Sur l'écran d'accueil ».",android:"Dans Chrome : menu ⋮, puis « Installer l'application ».",ordi:"Dans Chrome ou Edge : icône d'installation à droite de la barre d'adresse."};
+  var G={ios:"Dans Safari : Partager, puis « Sur l'écran d'accueil »",android:"Dans Chrome : menu ⋮, puis « Installer l'application »",ordi:"Dans Chrome ou Edge : icône d'installation à droite de la barre d'adresse"};
   var ev=null,b=document.getElementById("installer-btn"),g=document.getElementById("installer-geste");
   if(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true)b.hidden=true;
   window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;g.hidden=true;});
@@ -1160,7 +1157,7 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
   function b64(s){var t=atob(s),u=new Uint8Array(t.length);for(var i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u;}
   f.addEventListener("submit",function(e){
     e.preventDefault();var S=window.crypto&&crypto.subtle,v=ch.value.trim().toLowerCase();
-    if(!v)return;if(!S){msg.textContent="Navigateur non pris en charge.";return;}
+    if(!v)return;if(!S){msg.textContent="Navigateur non pris en charge";return;}
     if(v.normalize)v=v.normalize("NFC");msg.textContent="";f.querySelector("button").disabled=true;
     var P;
     fetch("medecine/acces.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(p){P=p;
@@ -1170,7 +1167,7 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
     .then(function(d){return S.importKey("pkcs8",d,{name:"RSA-OAEP",hash:"SHA-256"},false,["decrypt"]);})
     .then(function(cle){return idb("readwrite",function(s){s.put(cle,"privee");});})
     .then(function(){try{localStorage.setItem("hub-reserve","1");}catch(x){}location.hash="medecine";location.reload();})
-    .catch(function(){f.querySelector("button").disabled=false;msg.textContent="Mot de passe incorrect.";ch.select();});
+    .catch(function(){f.querySelector("button").disabled=false;msg.textContent="Mot de passe incorrect";ch.select();});
   });
 })();
 </script>

@@ -685,19 +685,19 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
 </style>
 <!-- identite:debut — habillage « Liaisons » (elements.css, elements.js, polices/) ; à conserver lors des mises à jour -->
 <link rel="stylesheet" href="elements.css?v=2">
-<script src="elements.js?v=3" defer></script>
+<script src="elements.js?v=4" defer></script>
 <script>(function(){try{var d=document.documentElement,i=localStorage.getItem("pc-identite"),m=localStorage.getItem("pc-mode");if(m==="clair"||m==="sombre")d.setAttribute("data-theme",m);if(i==="lumiere"){d.setAttribute("data-identite","lumiere");var l=document.createElement("link");l.rel="stylesheet";l.href="lumiere.css?v=1";l.id="css-lumiere";document.head.appendChild(l);}}catch(e){}})();</script>
 <!-- identite:fin -->
 <!-- compte:debut — connexion et synchronisation (../commun/compte/ ; outils/compte/build.py) ; à conserver lors des mises à jour -->
-<script src="../commun/compte/compte.js?v=dee2d30d"></script>
+<script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
-<script src="par-coeur.js?v=e735c1f0" defer></script>
+<script src="par-coeur.js?v=24d97537" defer></script>
 <!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=13" defer></script>
 <!-- assistant:fin -->
-<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=f40f9f85" data-site="pc" data-dans=".el-side .el-logo" data-ou="apres" data-dans2="body &gt; footer" data-ou2="debut" defer></script><!-- retour:fin -->
+<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=74574292" data-site="pc" data-dans=".el-side .el-logo" data-ou="apres" data-dans2="body &gt; footer" data-ou2="debut" defer></script><!-- retour:fin -->
 </head>
 <body>
 <header>
@@ -821,7 +821,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
   <section class="part" id="c1-video">
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3z"/></svg>Le cours en vidéo</h2>
 <div class="prose">
-<p>La vidéo s'arrête avant chaque correction (bouton <span aria-hidden="true">⏸</span> en bas à droite pour désactiver ces arrêts).</p>
+<p>La vidéo s'arrête avant chaque correction : bouton <span aria-hidden="true">⏸</span> en bas à droite pour couper ces arrêts</p>
 </div>
 <div class="video-c"><iframe src="serie/ch1.html?embed=1" title="Chapitre 1. Transformations acides-bases : le cours en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="ch1"></iframe></div>
   </section>
@@ -1259,7 +1259,6 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
 <div class="isch" id="isch-reaction">
   <span class="isch-tag">Schéma interactif</span>
   <div class="isch-t">Qui cède le proton, qui le capte ?</div>
-  <div class="isch-s">Choisis un acide et une base, puis fais passer l'ion H<sup>+</sup> de l'un à l'autre avec le curseur.</div>
   <svg class="isch-svg" id="isch-reaction-svg" viewBox="0 0 340 196" role="img" aria-label="Transfert d'un ion hydrogène de l'acide d'un couple vers la base d'un autre couple">
     <text x="70" y="16" font-size="11" text-anchor="middle" fill="var(--muted)">couple 1</text>
     <text x="270" y="16" font-size="11" text-anchor="middle" fill="var(--muted)">couple 2</text>
@@ -1541,7 +1540,6 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
 <div class="isch" id="isch-ph">
   <span class="isch-tag">Schéma interactif</span>
   <div class="isch-t">Acide fort, acide faible : ce que le pH révèle</div>
-  <div class="isch-s">Choisis l'acide, puis fais varier sa concentration apportée : regarde les molécules qui ont réagi avec l'eau et la position du pH.</div>
   <div class="isch-b" id="isch-ph-acides">
     <button type="button" class="isch-btn" data-a="fort">Acide chlorhydrique</button>
     <button type="button" class="isch-btn on" data-a="faible">Acide éthanoïque</button>
@@ -1677,7 +1675,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
   <section class="part" id="s-formules">
     <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14.5l3-1 3.5 7.5L14.5 4H21"/></svg>Toutes les formules</h2>
     <!--fx:debut-->
-<p class="fx-intro">« À connaître » : à savoir par cœur ; « À savoir établir » : la démonstration peut être demandée.</p>
+<p class="fx-intro">« À connaître » : à savoir par cœur ; « À savoir établir » : la démonstration peut être demandée</p>
 <h3 class="fx-gr">Le pH</h3>
 <div class="fx-grille">
 <article class="fx"><div class="fx-h"><h4 class="fx-nom">Le pH d'une solution</h4><span class="fx-st fx-st-savoir">À connaître</span></div><div class="fx-eq">pH = −log<span class="pg">(</span><span class="frac"><span><span class="ch">[H<sub>3</sub>O<sup>+</sup>]</span></span><span><i>c</i>°</span></span><span class="pg">)</span></div><p class="fx-d">Le pH « compte » l'exposant de la concentration en ions oxonium, avec le signe changé : [H<sub>3</sub>O<sup>+</sup>] = 10<sup>−3</sup> mol·L<sup>−1</sup> donne pH = 3.</p><ul class="fx-g"><li><span class="fx-s">pH</span><span class="fx-n">pH de la solution</span><span class="fx-u">sans unité</span></li><li><span class="fx-s"><span class="ch">[H<sub>3</sub>O<sup>+</sup>]</span></span><span class="fx-n">concentration en ions oxonium</span><span class="fx-u">mol·L<sup>−1</sup></span></li><li><span class="fx-s"><i>c</i>°</span><span class="fx-n">concentration standard, c° = 1 mol·L<sup>−1</sup></span><span class="fx-u">mol·L<sup>−1</sup></span></li></ul><p class="fx-v"><span class="fx-vl">Dans l'autre sens :</span> <span class="fx-in"><span class="ch">[H<sub>3</sub>O<sup>+</sup>]</span> = <i>c</i>° × 10<sup>−pH</sup></span></p><p class="fx-p">Touche 10<sup>x</sup> de la calculatrice, jamais e<sup>x</sup>.</p></article>
@@ -1892,7 +1890,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
     <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.2L16 5l3 3L8.2 18.8Z"/><path d="M14 7l3 3"/></svg>Exercices</h2>
     <div class="prose">
 
-      <p>Énoncés du manuel reformulés : mêmes données, mêmes questions.</p>
+      <p>Énoncés du manuel reformulés : mêmes données, mêmes questions</p>
 
       <div class="methode"><div class="t">Les exercices conseillés du manuel</div>
         <p><span class="lvl d1">Essentiels</span> 5 · 10 · 13 · 15 · 16 · 17 · 18 · 21 · 44</p>
@@ -2416,7 +2414,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
       </div></details>
 
       <h3 style="margin-top:30px">Problèmes type bac</h3>
-      <p class="exo-comp">Sujets inventés, sur le modèle des sujets officiels.</p>
+      <p class="exo-comp">Sujets inventés, sur le modèle des sujets officiels</p>
 
       <details class="rap"><summary><span class="lvl dmaison">Bac · analyse de documents</span>P1 · L'acidification des océans<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
       <p class="exo-comp">Savoir-faire : <strong>C1</strong> · <strong>C2</strong> · <strong>C5</strong> · <strong>C7</strong>, durée conseillée : 35 min</p>
@@ -2526,7 +2524,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
   <section class="part" id="s-qcm">
     <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2A2.6 2.6 0 0 1 14.6 10c0 1.7-2.6 2.1-2.6 3.8"/><circle cx="12" cy="17.3" r=".9" fill="currentColor"/></svg>QCM express</h2>
     <div class="prose">
-      <p>Une seule tentative par question.</p>
+      <p>Une seule tentative par question</p>
 
       <h3 style="margin-top:22px">Série 1 · Acides, bases, couples</h3>
       <div class="qcm-serie">
@@ -2845,7 +2843,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
 <section class="part" id="c2-video">
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3z"/></svg>Le cours en vidéo</h2>
 <div class="prose">
-<p>La vidéo s'arrête avant chaque correction (bouton <span aria-hidden="true">⏸</span> en bas à droite pour désactiver ces arrêts).</p>
+<p>La vidéo s'arrête avant chaque correction : bouton <span aria-hidden="true">⏸</span> en bas à droite pour couper ces arrêts</p>
 </div>
 <div class="video-c"><iframe src="serie/ch2.html?embed=1" title="Chapitre 2. Méthodes physiques d'analyse : le cours en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="ch2"></iframe></div>
 </section>
@@ -3034,7 +3032,6 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
 <div class="isch" id="isch-beer">
   <span class="isch-tag">Schéma interactif</span>
   <div class="isch-t">Le E131 dans le spectrophotomètre</div>
-  <div class="isch-s">Fais varier la concentration, la longueur de la cuve et la longueur d'onde : regarde la lumière qui ressort, le spectre et la droite d'étalonnage.</div>
   <svg class="isch-svg" viewBox="0 0 340 384" role="img" aria-label="Spectrophotomètre : un faisceau traverse une cuve de solution de bleu patenté E131 ; en dessous, le spectre d'absorption A en fonction de la longueur d'onde et la droite d'étalonnage A en fonction de la concentration, avec le point de la mesure en cours">
     <g id="isch-beer-app"></g>
     <g id="isch-beer-spec"></g>
@@ -3353,7 +3350,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
 <div class="isch" id="isch-ir">
   <span class="isch-tag">Schéma interactif</span>
   <div class="isch-t">Lire un spectre infrarouge</div>
-  <div class="isch-s">Choisis une molécule, puis touche une bande du spectre (ou une liaison sous le spectre) : la liaison qui vibre s'allume dans la formule.</div>
+  <div class="isch-s">Touche une bande du spectre ou une liaison : elle s'allume dans la formule</div>
   <div class="isch-b" id="isch-ir-mols" role="group" aria-label="Molécule">
     <button type="button" class="isch-btn on" data-m="0">éthanol</button>
     <button type="button" class="isch-btn" data-m="1">acide éthanoïque</button>
@@ -3575,7 +3572,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
     <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14M5 12h9M5 19h14"/><path d="M17 9v6M14 12h6"/></svg>Toutes les formules</h2>
     <div class="prose">
       <!--fx:debut-->
-<p class="fx-intro">« À connaître » : à savoir par cœur ; « À savoir établir » : la démonstration peut être demandée.</p>
+<p class="fx-intro">« À connaître » : à savoir par cœur ; « À savoir établir » : la démonstration peut être demandée</p>
 <h3 class="fx-gr">Spectrophotométrie</h3>
 <div class="fx-grille">
 <article class="fx"><div class="fx-h"><h4 class="fx-nom">Absorbance</h4><span class="fx-st fx-st-savoir">À connaître</span></div><div class="fx-eq"><i>A</i> = log<span class="pg">(</span><span class="frac"><span><i>I</i><sub>0</sub></span><span><i>I</i></span></span><span class="pg">)</span></div><p class="fx-d">Mesure la lumière absorbée par la solution : A = 0 si elle n'absorbe rien, A = 1 si elle ne laisse passer qu'un dixième de la lumière.</p><ul class="fx-g"><li><span class="fx-s"><i>A</i></span><span class="fx-n">absorbance</span><span class="fx-u">sans unité</span></li><li><span class="fx-s"><i>I</i><sub>0</sub></span><span class="fx-n">intensité lumineuse reçue (mesurée avec le blanc)</span><span class="fx-u">même unité</span></li><li><span class="fx-s"><i>I</i></span><span class="fx-n">intensité lumineuse transmise</span><span class="fx-u">même unité</span></li></ul></article>
@@ -3787,7 +3784,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
     <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.2L16 5l3 3L8.2 18.8Z"/><path d="M14 7l3 3"/></svg>Exercices</h2>
     <div class="prose">
 
-      <p>Énoncés du manuel reformulés : mêmes données, mêmes questions.</p>
+      <p>Énoncés du manuel reformulés : mêmes données, mêmes questions</p>
 
       <div class="methode"><div class="t">Les exercices conseillés du manuel</div>
         <p><span class="lvl d1">Essentiels</span> 13 · 15 · 17 · 18 · 19 · 20 · 21</p>
@@ -4137,7 +4134,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
       </div></details>
 
       <h3 style="margin-top:30px">Problèmes type bac</h3>
-      <p class="exo-comp">Sujets inventés, sur le modèle des sujets officiels.</p>
+      <p class="exo-comp">Sujets inventés, sur le modèle des sujets officiels</p>
 
       <details class="rap"><summary><span class="lvl dmaison">Bac · analyse de documents</span>P1 · Le sérum physiologique est-il conforme ?<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
       <p class="exo-comp">Savoir-faire : <strong>C2</strong> · <strong>C5</strong>, durée conseillée : 35 min</p>
@@ -4275,7 +4272,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
 
 
       <h3 style="margin-top:30px">Exercices bilan</h3>
-      <p class="exo-comp">Exercices inventés, environ une heure chacun.</p>
+      <p class="exo-comp">Exercices inventés, environ une heure chacun</p>
       <div class="tb-wrap"><table class="tb">
         <tr><th>Notion exigible</th><th>Bilan 1</th><th>Bilan 2</th></tr>
         <tr><td>Définition de l'absorbance, A = log(I₀/I)</td><td>—</td><td>✓</td></tr>
@@ -4572,7 +4569,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
   <section class="part" id="c2-qcm">
     <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2A2.6 2.6 0 0 1 14.6 10c0 1.7-2.6 2.1-2.6 3.8"/><circle cx="12" cy="17.3" r=".9" fill="currentColor"/></svg>QCM express</h2>
     <div class="prose">
-      <p>Une seule tentative par question.</p>
+      <p>Une seule tentative par question</p>
 
       <h3 style="margin-top:22px">Série 1 · Absorbance et loi de Beer-Lambert</h3>
       <div class="qcm-serie">
@@ -4864,7 +4861,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
 <section class="part" id="c3-video">
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3z"/></svg>Le cours en vidéo</h2>
 <div class="prose">
-<p>La vidéo s'arrête avant chaque correction (bouton <span aria-hidden="true">⏸</span> en bas à droite pour désactiver ces arrêts).</p>
+<p>La vidéo s'arrête avant chaque correction : bouton <span aria-hidden="true">⏸</span> en bas à droite pour couper ces arrêts</p>
 </div>
 <div class="video-c"><iframe src="serie/ch3.html?embed=1" title="Chapitre 3. Méthodes chimiques d'analyse : le cours en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="ch3"></iframe></div>
 </section>
@@ -4998,7 +4995,6 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
 <div class="isch" id="isch-indic">
   <span class="isch-tag">Schéma interactif</span>
   <div class="isch-t">Courbe de pH, indicateur coloré et méthode des tangentes</div>
-  <div class="isch-s">Verse la soude au curseur (ou fais glisser le point), choisis l'acide et l'indicateur.</div>
   <svg class="isch-svg" id="isch-indic-svg" viewBox="0 0 340 250" role="img" aria-label="Courbe pH en fonction du volume de soude versé, avec la zone de virage de l'indicateur choisi, le saut de pH et le bécher coloré">
     <defs>
       <linearGradient id="isch-indic-grad" x1="0" y1="1" x2="0" y2="0">
@@ -5243,7 +5239,6 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
 <div class="isch" id="isch-conducto">
   <span class="isch-tag">Schéma interactif</span>
   <div class="isch-t">Suivi conductimétrique : ce que chaque ion apporte à σ</div>
-  <div class="isch-s">Choisis le titrage, verse le titrant au curseur (ou fais glisser le point) et regarde la barre des ions.</div>
   <svg class="isch-svg" id="isch-conducto-svg" viewBox="0 0 340 262" role="img" aria-label="Conductivité en fonction du volume versé, avec les deux droites, et barre empilée des contributions de chaque ion">
     <g id="isch-conducto-axes"></g>
     <g id="isch-conducto-droites"></g>
@@ -5448,7 +5443,7 @@ for i in range(0, 41):
     print(round(VB*1e3, 1), nH3O, nHO, nNa, nCl)</pre>
 <p>Ajouter un graphique ne demande que deux lignes avec la bibliothèque <span class="ch">matplotlib</span>, en stockant les valeurs dans des listes. L'important n'est pas la syntaxe, mais le test <span class="ch">if VB &lt; VE</span> : c'est l'équivalence écrite en langage informatique.</p>
 <div class="sim" id="sim3">
-<div class="sim-t">Simulateur : fais varier le volume de soude versé</div>
+<div class="sim-t">Simulateur : volume de soude versé</div>
 <input type="range" id="sim3v" min="0" max="20" step="0.5" value="0" aria-label="Volume de soude versé en millilitres">
 <div class="sim-l"><span id="sim3vv">V<sub>B</sub> = 0,0 mL</span><span id="sim3et">avant l'équivalence</span></div>
 <div class="sim-b" id="sim3bars"></div>
@@ -5490,7 +5485,7 @@ r.addEventListener("input",maj); maj();
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14M5 12h9M5 19h14"/><path d="M17 9v6M14 12h6"/></svg>Toutes les formules</h2>
 <div class="prose">
 <!--fx:debut-->
-<p class="fx-intro">« À connaître » : à savoir par cœur ; « À savoir établir » : la démonstration peut être demandée.</p>
+<p class="fx-intro">« À connaître » : à savoir par cœur ; « À savoir établir » : la démonstration peut être demandée</p>
 <h3 class="fx-gr">L'équivalence</h3>
 <div class="fx-grille">
 <article class="fx"><div class="fx-h"><h4 class="fx-nom">Relation à l'équivalence</h4><span class="fx-st fx-st-savoir">À connaître</span></div><div class="fx-eq"><span class="frac"><span><i>n</i><sub>A,i</sub></span><span><i>a</i></span></span> = <span class="frac"><span><i>n</i><sub>B,E</sub></span><span><i>b</i></span></span></div><p class="fx-d">Pour la réaction support a A + b B → …, à l'équivalence les réactifs ont été introduits dans les proportions stœchiométriques : ils sont épuisés ensemble.</p><ul class="fx-g"><li><span class="fx-s"><i>n</i><sub>A,i</sub></span><span class="fx-n">quantité initiale du réactif titré A</span><span class="fx-u">mol</span></li><li><span class="fx-s"><i>n</i><sub>B,E</sub></span><span class="fx-n">quantité de réactif titrant B versée à l'équivalence</span><span class="fx-u">mol</span></li><li><span class="fx-s"><i>a</i>, <i>b</i></span><span class="fx-n">coefficients de l'équation de la réaction support</span><span class="fx-u">sans unité</span></li></ul><p class="fx-p">Écrire la réaction support <strong>avant</strong> la relation : ce sont ses coefficients qui disent s'il faut diviser par 2.</p></article>
@@ -5570,7 +5565,7 @@ r.addEventListener("input",maj); maj();
 <section class="part" id="c3-exos">
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>Exercices</h2>
 <div class="prose">
-<p>Énoncés du manuel reformulés : mêmes données, mêmes questions. Les points des courbes sont relevés sur le graphique du manuel et donnés dans l'énoncé.</p>
+<p>Énoncés du manuel reformulés : mêmes données, mêmes questions. Les points des courbes sont relevés sur le graphique du manuel et donnés dans l'énoncé</p>
 <div class="methode"><div class="t">Les exercices conseillés du manuel</div><p><span class="lvl d1">Essentiels</span> 10 · 12 · 13 · 14 · 16 · 18 · 24</p><p><span class="lvl d2">Revoir les bases</span> 5 · 8 · 9 · 11 · et le QCM interactif</p><p><span class="lvl d3">Aller plus loin</span> 29 · 37</p><p><span class="lvl">Pratique expérimentale</span> TP 4, suivi pH-métrique · TP 5, suivi conductimétrique</p></div><h3 style="margin-top:24px">Les six savoir-faire, et où on les travaille</h3>
 <div class="tb-wrap"><table class="tb"><tr><th>Savoir-faire</th><th>Exercices</th></tr><tr><td><strong>C1</strong> : Établir la composition du système après ajout de titrant ; exploiter un titrage pour déterminer une quantité de matière, une concentration ou une masse</td><td>8 · 12 · 13 · 18 · 29 · 37</td></tr><tr><td><strong>C2</strong> : Justifier qualitativement l'évolution de la pente d'une courbe de titrage conductimétrique</td><td>14 · 24</td></tr><tr><td><strong>C3</strong> : Calculer une concentration à partir d'un titre massique et d'une densité</td><td>5 · 9 · 10 · 11</td></tr><tr><td><strong>C4</strong> : Représenter avec un langage de programmation l'évolution des quantités de matière</td><td>16 · 29</td></tr><tr><td><strong>C5</strong> : Mettre en œuvre le suivi pH-métrique d'un titrage acide-base</td><td>TP 4</td></tr><tr><td><strong>C6</strong> : Mettre en œuvre le suivi conductimétrique d'un titrage</td><td>TP 5</td></tr></table></div><h3 style="margin-top:26px">Les exercices</h3>
 <details class="rap"><summary><span class="lvl d2">Base</span>5 · Acide chlorhydrique concentré<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
@@ -5773,7 +5768,7 @@ print("VE =", round(VE*1e3, 1), "mL")   # affiche 10.0 mL</pre><p>Le programme t
 </div></details>
 </div></details>
 <h3 style="margin-top:30px">Problèmes type bac</h3>
-<p class="exo-comp">Sujets inventés, sur le modèle des sujets officiels.</p><details class="rap"><summary><span class="lvl dmaison">Bac · analyse de documents</span>P1 · Ce lait est-il encore frais ?<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
+<p class="exo-comp">Sujets inventés, sur le modèle des sujets officiels</p><details class="rap"><summary><span class="lvl dmaison">Bac · analyse de documents</span>P1 · Ce lait est-il encore frais ?<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
 <p class="exo-comp">Savoir-faire : <strong>C1</strong>, durée conseillée : 35 min</p>
 <div class="enonce"><p><strong>Doc 1 : L'acidité du lait.</strong> En vieillissant, le lait s'acidifie : des bactéries transforment le lactose en acide lactique C<sub>3</sub>H<sub>6</sub>O<sub>3</sub>, un monoacide de masse molaire 90,1 g·mol<sup>−1</sup>. On exprime l'acidité en <strong>degrés Dornic</strong> : 1 °D correspond à 0,1 g·L<sup>−1</sup> d'acide lactique. Un lait frais titre de 15 à 18 °D ; au-delà, il commence à tourner.</p><p><strong>Doc 2 – Le titrage.</strong> On titre 10,0 mL de lait par la soude à 0,050 mol·L<sup>−1</sup>, avec suivi pH-métrique :</p><div class="tb-wrap"><table class="tb"><tr><th>V<sub>B</sub> (mL)</th><th>0</th><th>2,0</th><th>3,0</th><th>4,0</th><th>4,2</th><th>4,3</th><th>4,4</th><th>4,5</th><th>4,6</th><th>5,0</th><th>6,0</th></tr><tr><td>pH</td><td>6,6</td><td>7,0</td><td>7,3</td><td>7,7</td><td>8,0</td><td>8,5</td><td>9,2</td><td>9,8</td><td>10,1</td><td>10,6</td><td>11,0</td></tr></table></div><p><strong>Doc 3 : Indicateurs.</strong> Bleu de bromothymol 6,0 – 7,6 · phénolphtaléine 8,2 – 10,0.</p><p><strong>1.</strong> Écrire l'équation de la réaction support, en notant l'acide lactique AH. <strong>2.</strong> Déterminer V<sub>E</sub>. <strong>3.</strong> En déduire la concentration en masse d'acide lactique, puis l'acidité en degrés Dornic. <strong>4.</strong> Ce lait est-il frais ? <strong>5.</strong> La méthode Dornic historique utilise un indicateur : lequel, et pourquoi ?</p></div>
 <details class="corr"><summary>Un indice</summary><div class="in prose">L'équivalence est au milieu de la partie la plus raide. Et le pH à l'équivalence sert pour la question 5.</div></details><details class="corr"><summary>Voir la correction</summary><div class="in prose">
@@ -5795,7 +5790,7 @@ print("VE =", round(VE*1e3, 1), "mL")   # affiche 10.0 mL</pre><p>Le programme t
 </div></details>
 </div></details>
 <h3 style="margin-top:30px">Exercices bilan</h3>
-<p class="exo-comp">Exercices inventés, environ une heure chacun.</p><div class="tb-wrap"><table class="tb"><tr><th>Notion exigible</th><th>B1</th><th>B2</th></tr><tr><td>Titre massique, densité, préparation par dilution</td><td>✓</td><td>—</td></tr><tr><td>Réaction support et relation à l'équivalence</td><td>✓</td><td>✓</td></tr><tr><td>Composition du système avant, à, après l'équivalence</td><td>✓</td><td>✓</td></tr><tr><td>Suivi pH-métrique : saut, tangentes, dérivée</td><td>✓</td><td>—</td></tr><tr><td>pH à l'équivalence et choix d'un indicateur</td><td>✓</td><td>—</td></tr><tr><td>Suivi conductimétrique : calcul de σ et justification des pentes</td><td>—</td><td>✓</td></tr><tr><td>Programmation de l'évolution des quantités</td><td>—</td><td>✓</td></tr><tr><td>Choix d'une méthode de suivi, limites, incertitude</td><td>✓</td><td>✓</td></tr></table></div><details class="rap"><summary><span class="lvl dmaison">Bilan · 1 h</span>B1 · Un vinaigre ménager tient-il ses promesses ?<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
+<p class="exo-comp">Exercices inventés, environ une heure chacun</p><div class="tb-wrap"><table class="tb"><tr><th>Notion exigible</th><th>B1</th><th>B2</th></tr><tr><td>Titre massique, densité, préparation par dilution</td><td>✓</td><td>—</td></tr><tr><td>Réaction support et relation à l'équivalence</td><td>✓</td><td>✓</td></tr><tr><td>Composition du système avant, à, après l'équivalence</td><td>✓</td><td>✓</td></tr><tr><td>Suivi pH-métrique : saut, tangentes, dérivée</td><td>✓</td><td>—</td></tr><tr><td>pH à l'équivalence et choix d'un indicateur</td><td>✓</td><td>—</td></tr><tr><td>Suivi conductimétrique : calcul de σ et justification des pentes</td><td>—</td><td>✓</td></tr><tr><td>Programmation de l'évolution des quantités</td><td>—</td><td>✓</td></tr><tr><td>Choix d'une méthode de suivi, limites, incertitude</td><td>✓</td><td>✓</td></tr></table></div><details class="rap"><summary><span class="lvl dmaison">Bilan · 1 h</span>B1 · Un vinaigre ménager tient-il ses promesses ?<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
 <p class="exo-comp">Couvre <strong>C1</strong> · <strong>C3</strong> · <strong>C5</strong></p>
 <div class="enonce"><p>Un vinaigre ménager annonce <strong>14 % d'acide éthanoïque</strong> en masse, densité 1,02. M(CH<sub>3</sub>COOH) = 60,1 g·mol<sup>−1</sup>. On dispose de soude à c<sub>B</sub> = 0,10 mol·L<sup>−1</sup>, d'une burette de 25 mL, de pipettes jaugées de 5,0, 10,0 et 20,0 mL, et de fioles jaugées de 100,0 mL.</p><p><strong>Partie A : L'étiquette.</strong> <strong>A1.</strong> Calculer la concentration annoncée. <strong>A2.</strong> On veut titrer 10,0 mL de vinaigre dilué avec un V<sub>E</sub> proche de 12 mL. Montrer qu'une dilution d'un facteur 20 convient, et décrire le protocole.</p><p><strong>Partie B : Le titrage.</strong> pH relevé :</p><div class="tb-wrap"><table class="tb"><tr><th>V<sub>B</sub> (mL)</th><th>0</th><th>2</th><th>4</th><th>6</th><th>8</th><th>10</th><th>11</th><th>11,4</th><th>11,6</th><th>11,8</th><th>12</th><th>13</th><th>15</th></tr><tr><td>pH</td><td>2,9</td><td>3,9</td><td>4,3</td><td>4,6</td><td>4,9</td><td>5,4</td><td>5,8</td><td>6,3</td><td>8,7</td><td>10,6</td><td>11,0</td><td>11,5</td><td>11,9</td></tr></table></div><p><strong>B1.</strong> Écrire l'équation. <strong>B2.</strong> Déterminer V<sub>E</sub> et le pH à l'équivalence. <strong>B3.</strong> Expliquer pourquoi ce pH est supérieur à 7. <strong>B4.</strong> Donner la composition du bécher à 5,0 mL et à 15,0 mL. <strong>B5.</strong> Quel indicateur aurait permis un titrage colorimétrique : bleu de bromothymol (6,0 – 7,6) ou phénolphtaléine (8,2 – 10,0) ?</p><p><strong>Partie C : Conclure.</strong> <strong>C1.</strong> Calculer la concentration du vinaigre, puis son titre massique réel. <strong>C2.</strong> La burette est lue à ± 0,1 mL près. Estimer l'incertitude relative sur la concentration. <strong>C3.</strong> L'étiquette est-elle vérifiée ?</p></div>
 <details class="corr"><summary>Voir la correction</summary><div class="in prose">
@@ -5827,7 +5822,7 @@ for i in range(0, 41):
 <section class="part" id="c3-qcm">
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2A2.6 2.6 0 0 1 14.6 10c0 1.7-2.6 2.1-2.6 3.8"/><circle cx="12" cy="17.3" r=".9" fill="currentColor"/></svg>QCM express</h2>
 <div class="prose">
-<p>Une seule tentative par question.</p>
+<p>Une seule tentative par question</p>
 <h3 style="margin-top:22px">Série 1 · Titrage et équivalence</h3>
 <div class="qcm-serie">
 <div class="exo"><div class="q">1. Un titrage est une méthode…</div><button class="qcm-opt" data-r="0">non destructive</button><button class="qcm-opt" data-r="1">destructive</button><button class="qcm-opt" data-r="0">qui exige une droite d'étalonnage</button><button class="qcm-opt" data-r="0">purement physique</button><div class="qcm-exp">L'espèce titrée est consommée par la réaction support : on ne la récupère pas. C'est la grande différence avec les méthodes physiques du chapitre 2.</div></div>
@@ -5934,7 +5929,7 @@ for i in range(0, 41):
 <section class="part" id="c4-video">
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3z"/></svg>Le cours en vidéo</h2>
 <div class="prose">
-<p>La vidéo s'arrête avant chaque correction (bouton <span aria-hidden="true">⏸</span> en bas à droite pour désactiver ces arrêts).</p>
+<p>La vidéo s'arrête avant chaque correction : bouton <span aria-hidden="true">⏸</span> en bas à droite pour couper ces arrêts</p>
 </div>
 <div class="video-c"><iframe src="serie/ch4.html?embed=1" title="Chapitre 4. La lumière, un flux de photons : le cours en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="ch4"></iframe></div>
 </section>
@@ -6009,7 +6004,6 @@ for i in range(0, 41):
 <div class="isch" id="isch-niveaux">
   <span class="isch-tag">Schéma interactif</span>
   <div class="isch-t">Les niveaux de l'hydrogène : à toi de faire sauter l'électron</div>
-  <div class="isch-s">Touche un niveau de départ, puis un niveau d'arrivée (ou utilise les boutons). Le photon émis ou absorbé s'affiche, et sa raie s'ajoute au spectre.</div>
   <svg class="isch-svg" id="isch-niveaux-svg" viewBox="0 0 340 300" role="img" aria-label="Diagramme des niveaux d'énergie de l'atome d'hydrogène, de −13,6 eV à 0 eV, avec la transition choisie, le photon correspondant et le spectre des raies trouvées"></svg>
   <div class="isch-c">
     <div class="isch-r"><span>Niveau de départ</span></div>
@@ -6189,7 +6183,7 @@ for i in range(0, 41):
 <div class="piege"><div class="t">Deux pièges classiques</div><ul><li><strong>Mélanger J et eV</strong> dans hν − Φ : convertir avant de soustraire. Pour la vitesse, E<sub>c</sub> doit être en joules.</li><li><strong>Croire que la lumière plus intense donne des électrons plus rapides</strong> : elle donne plus d'électrons, pas des électrons plus rapides.</li></ul></div>
 <div class="def"><div class="t"><span class="lvl dmaison">Hors programme</span> Pourquoi « énergie cinétique maximale »</div>Φ est l'énergie qu'il faut aux électrons <em>les moins liés</em>. Un électron plus profond dépense davantage pour sortir et repart moins vite. La relation E<sub>c</sub> = hν − Φ donne donc l'énergie cinétique <em>maximale</em> des électrons émis ; c'est elle que mesurait Millikan (exercice 27).</div>
 <div class="sim" id="sim4">
-<div class="sim-t">Simulateur : éclaire un métal et regarde ce qui sort</div>
+<div class="sim-t">Simulateur : un métal éclairé</div>
 <div class="sim-l"><label for="sim4m">Métal</label><select id="sim4m" aria-label="Métal éclairé"><option value="1.9">césium (Φ ≈ 1,9 eV)</option><option value="2.3" selected>potassium (Φ = 2,3 eV)</option><option value="4.3">zinc (Φ = 4,3 eV)</option><option value="4.7">cuivre (Φ = 4,7 eV)</option></select></div>
 <div class="sim-l"><span>Longueur d'onde : <b id="sim4lv">450</b> nm</span><span id="sim4dom">visible</span></div>
 <input type="range" id="sim4l" min="150" max="800" step="5" value="450" aria-label="Longueur d'onde en nanomètres">
@@ -6275,7 +6269,7 @@ function maj(){
 <div class="isch" id="isch-pv">
   <span class="isch-tag">Schéma interactif</span>
   <div class="isch-t">Où la cellule du TP 6 donne-t-elle le plus de puissance ?</div>
-  <div class="isch-s">Déplace le point de fonctionnement sur la caractéristique (curseur, ou fais glisser le point). L'aire du rectangle orange, c'est P = U × I.</div>
+  <div class="isch-s">L'aire du rectangle orange, c'est P = U × I</div>
   <svg class="isch-svg" id="isch-pv-svg" viewBox="0 0 340 300" role="img" aria-label="Caractéristique courant-tension de la cellule photovoltaïque du TP 6, avec le rectangle U fois I sous le point de fonctionnement, et la courbe de puissance en fonction de la tension"></svg>
   <div class="isch-c">
     <label class="isch-r"><span>Tension aux bornes de la cellule <b id="isch-pv-uv">2,00 V</b></span><input type="range" id="isch-pv-u" min="0" max="5.85" step="0.05" value="2" aria-label="Tension aux bornes de la cellule, en volts"></label>
@@ -6380,7 +6374,7 @@ function maj(){
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14M5 12h9M5 19h14"/><path d="M17 9v6M14 12h6"/></svg>Toutes les formules</h2>
 <div class="prose">
 <!--fx:debut-->
-<p class="fx-intro">« À connaître » : à savoir par cœur ; « À savoir établir » : la démonstration peut être demandée.</p>
+<p class="fx-intro">« À connaître » : à savoir par cœur ; « À savoir établir » : la démonstration peut être demandée</p>
 <h3 class="fx-gr">Le photon</h3>
 <div class="fx-grille">
 <article class="fx"><div class="fx-h"><h4 class="fx-nom">Longueur d'onde et fréquence</h4><span class="fx-st fx-st-rappel">Rappel</span></div><div class="fx-eq"><i>λ</i> = <span class="frac"><span><i>c</i></span><span><i>ν</i></span></span></div><p class="fx-d">Lien entre longueur d'onde et fréquence d'une onde lumineuse dans le vide.</p><ul class="fx-g"><li><span class="fx-s"><i>λ</i></span><span class="fx-n">longueur d'onde</span><span class="fx-u">m</span></li><li><span class="fx-s"><i>c</i></span><span class="fx-n">vitesse de la lumière dans le vide, 3,00 × 10<sup>8</sup> m·s<sup>−1</sup></span><span class="fx-u">m·s<sup>−1</sup></span></li><li><span class="fx-s"><i>ν</i></span><span class="fx-n">fréquence</span><span class="fx-u">Hz</span></li></ul></article>
@@ -6413,7 +6407,7 @@ function maj(){
 <section class="part" id="c4-tp">
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v7L4 19a2 2 0 0 0 1.8 3h12.4A2 2 0 0 0 20 19l-5-9V3"/><path d="M8 3h8"/></svg>TP 6<small>Rendement d'une cellule photovoltaïque</small></h2>
 <div class="prose">
-<p>Les mesures sont celles d'un tableur de TP.</p>
+<p>Les mesures sont celles d'un tableur de TP</p>
 <div class="def"><div class="t">La situation</div>Lorsqu'elle est éclairée, une cellule photovoltaïque génère un courant électrique I, et une tension U apparaît à ses bornes. On mesure l'éclairement au <strong>solarimètre</strong> (en W·m<sup>−2</sup>), puis on relève des couples (U ; I) en faisant varier une résistance R branchée aux bornes de la cellule, avec un ampèremètre en série et un voltmètre en dérivation (document 2). <em>Données du tableur : cellule de 10 cm × 10 cm ; E = 400 W·m<sup>−2</sup>.</em></div>
 <div class="def"><div class="t">Puissance lumineuse reçue</div>P<sub>lum</sub> = E × S est la puissance <strong>lumineuse</strong> reçue par la cellule : c'est elle qui figure au dénominateur du rendement. La puissance électrique fournie est P<sub>él</sub> = U × I.</div>
 <h3 style="margin-top:20px">Partie I : Pratique expérimentale</h3>
@@ -6469,7 +6463,7 @@ function maj(){
 <section class="part" id="c4-exos">
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>Exercices</h2>
 <div class="prose">
-<p>Énoncés du manuel reformulés : mêmes données, mêmes questions. Les graphiques sont décrits en mots, avec les valeurs lues.</p>
+<p>Énoncés du manuel reformulés : mêmes données, mêmes questions. Les graphiques sont décrits en mots, avec les valeurs lues</p>
 <div class="def"><div class="t">Le manuel</div>Manuel Lelivrescolaire en ligne, Physique-Chimie Terminale spécialité, chapitre 20 « Effet photoélectrique et enjeux énergétiques » : cours p. 535-536, bilan p. 537, QCM p. 538, exercices p. 539 à 544.</div>
 <div class="methode"><div class="t">Les exercices conseillés du manuel</div><p><span class="lvl d1">Essentiels</span> 15 · 18 · 19 · 21 · 23 · 24 · 25</p><p><span class="lvl d2">Revoir les bases</span> 5 · 7 · 8 · 9 · 10 · et le QCM p. 538</p><p><span class="lvl d3">Aller plus loin</span> 26 · 27</p><p><span class="lvl">Pratique expérimentale</span> TP 6 : Rendement d'une cellule photovoltaïque</p></div>
 <h3 style="margin-top:24px">Les neuf savoir-faire, et où on les travaille</h3>
@@ -6744,7 +6738,7 @@ function maj(){
 </div></details>
 
 <h3 style="margin-top:30px">Problèmes type bac</h3>
-<p class="exo-comp">Sujets inventés, sur le modèle des sujets officiels.</p>
+<p class="exo-comp">Sujets inventés, sur le modèle des sujets officiels</p>
 <details class="rap"><summary><span class="lvl dmaison">Bac · analyse de documents</span>P1 · Pourquoi l'appareil photo ne voit pas la chaleur ?<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
 <p class="exo-comp">Savoir-faire : <strong>C2</strong> · <strong>C7</strong> · <strong>C8</strong>, durée conseillée : 30 min</p>
 <div class="enonce"><p><strong>Doc. 1 – Le capteur d'un smartphone.</strong> Il est formé de millions de photosites en silicium. Dans chacun, un photon absorbé libère au plus un électron ; l'appareil compte les électrons accumulés pendant la pose. Le silicium ne libère un électron que si le photon apporte au moins 1,12 eV.</p><p><strong>Doc. 2 – Le rayonnement d'un corps.</strong> Tout corps rayonne ; la longueur d'onde où ce rayonnement est maximal vaut λ<sub>max</sub> ≈ 2,9 × 10<sup>−3</sup> / T (λ en m, T en kelvins). La peau humaine est à environ 306 K.</p><p><strong>Doc. 3 : Un filtre devant le capteur.</strong> Les constructeurs placent devant le capteur un filtre qui bloque les longueurs d'onde supérieures à 700 nm.</p><p><strong>1.</strong> Calculer la longueur d'onde maximale qu'un photosite au silicium peut détecter. <strong>2.</strong> Calculer λ<sub>max</sub> pour la peau humaine et l'énergie d'un photon à cette longueur d'onde. Conclure : un capteur de smartphone peut-il « voir » la chaleur du corps ? <strong>3.</strong> Proposer une raison à la présence du filtre du doc. 3. <strong>4.</strong> Expliquer pourquoi le nombre d'électrons accumulés traduit la luminosité de la scène.</p></div>
@@ -6784,7 +6778,7 @@ function maj(){
 </div></details>
 
 <h3 style="margin-top:30px">Exercices bilan</h3>
-<p class="exo-comp">Exercices inventés, environ une heure chacun.</p>
+<p class="exo-comp">Exercices inventés, environ une heure chacun</p>
 <div class="tb-wrap"><table class="tb"><tr><th>Notion exigible</th><th>B1</th><th>B2</th></tr><tr><td>λ = c/ν ; énergie d'un photon (C1, C2)</td><td>✓</td><td>✓</td></tr><tr><td>Diagramme de niveaux d'énergie (C3)</td><td>✓</td><td>—</td></tr><tr><td>Effet photoélectrique : faits et histoire (C4)</td><td>✓</td><td>—</td></tr><tr><td>Interprétation par le modèle particulaire (C5)</td><td>✓</td><td>✓</td></tr><tr><td>Bilan d'énergie E<sub>c</sub> = hν − Φ (C6)</td><td>✓</td><td>—</td></tr><tr><td>Applications de l'interaction photon-matière (C7)</td><td>—</td><td>✓</td></tr><tr><td>Fonctionnement d'une cellule (C8)</td><td>✓</td><td>✓</td></tr><tr><td>Rendement d'une cellule photovoltaïque (C9)</td><td>—</td><td>✓</td></tr></table></div>
 <details class="rap"><summary><span class="lvl dmaison">Bilan · 1 h</span>B1 · De la lampe à hydrogène à la cellule au potassium<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
 <p class="exo-comp">Couvre <strong>C1</strong> à <strong>C6</strong> et <strong>C8</strong></p>
@@ -6817,7 +6811,7 @@ function maj(){
 <section class="part" id="c4-qcm">
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2A2.6 2.6 0 0 1 14.6 10c0 1.7-2.6 2.1-2.6 3.8"/><circle cx="12" cy="17.3" r=".9" fill="currentColor"/></svg>QCM express</h2>
 <div class="prose">
-<p>Une seule tentative par question.</p>
+<p>Une seule tentative par question</p>
 <h3 style="margin-top:22px">Série 1 · Le photon et les niveaux d'énergie</h3>
 <div class="qcm-serie">
 <div class="exo"><div class="q">1. La masse d'un photon est…</div><button class="qcm-opt" data-r="0">égale à celle d'un électron</button><button class="qcm-opt" data-r="0">très petite mais non nulle</button><button class="qcm-opt" data-r="1">nulle</button><button class="qcm-opt" data-r="0">égale à h/c</button><div class="qcm-exp">Le photon n'a ni masse ni charge, et il se déplace à c dans le vide. 1,67 × 10<sup>−27</sup> kg, souvent proposé en piège, est la masse d'un proton.</div></div>
@@ -6934,7 +6928,7 @@ function maj(){
 <section class="part" id="c5-video">
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3z"/></svg>Le cours en vidéo</h2>
 <div class="prose">
-<p>La vidéo s'arrête avant chaque correction (bouton <span aria-hidden="true">⏸</span> en bas à droite pour désactiver ces arrêts).</p>
+<p>La vidéo s'arrête avant chaque correction : bouton <span aria-hidden="true">⏸</span> en bas à droite pour couper ces arrêts</p>
 </div>
 <div class="video-c"><iframe src="serie/ch5.html?embed=1" title="Chapitre 5. La lunette astronomique : le cours en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="ch5"></iframe></div>
 </section>
@@ -6963,7 +6957,6 @@ function maj(){
 <div class="isch" id="isch-lentille">
   <span class="isch-tag">Schéma interactif</span>
   <div class="isch-t">Déplace l'objet : l'image se construit</div>
-  <div class="isch-s">Fais glisser l'objet AB le long de l'axe (ou utilise les curseurs) et regarde ce que deviennent les trois rayons particuliers et l'image.</div>
   <svg class="isch-svg" viewBox="0 0 340 200" role="img" aria-label="Lentille convergente, objet AB réglable, trois rayons particuliers et image A′B′ construite en direct">
     <g id="isch-lentille-fond"></g>
     <g id="isch-lentille-rayons"></g>
@@ -7167,14 +7160,12 @@ function maj(){
 <li><strong>Trouver B<sub>1</sub>.</strong> Tracer le rayon incident qui passe par O<sub>1</sub>, non dévié, jusqu'au plan focal F′<sub>1</sub> : c'est B<sub>1</sub>. Les autres rayons incidents, parallèles à celui-ci, sont réfractés par L<sub>1</sub> et passent tous par B<sub>1</sub>.</li>
 <li><strong>Trouver la direction de sortie.</strong> Tracer en pointillé la droite (B<sub>1</sub>O<sub>2</sub>) : le rayon issu de B<sub>1</sub> qui passe par O<sub>2</sub> n'est pas dévié.</li>
 <li><strong>Tracer les rayons émergents.</strong> Chaque rayon, après L<sub>2</sub>, ressort <strong>parallèle à (B<sub>1</sub>O<sub>2</sub>)</strong>, puisque B<sub>1</sub> est dans le plan focal objet de L<sub>2</sub>. Vérification possible : le rayon qui va de B<sub>1</sub> à L<sub>2</sub> parallèlement à l'axe ressort par F′<sub>2</sub>, et il est bien parallèle aux autres.</li></ol></div>
-<p>L'animation ci-dessous déroule ces étapes, puis montre ce qui se passe si l'on change d'oculaire ou si la lunette est mal réglée.</p>
 <div data-anim="lunette"></div>
 <p><strong>L'image est renversée.</strong> Sur le schéma, les rayons incidents <strong>descendent</strong> (ils viennent d'un point situé au-dessus de l'axe) et les rayons émergents <strong>montent</strong> : l'œil les reçoit comme s'ils venaient d'un point situé <strong>en dessous</strong>. Le rayon qui frappe le haut de l'objectif ressort par le bas de l'oculaire. Un cratère au nord de la Lune est donc vu en bas. Pour l'astronomie, ce n'est pas gênant ; pour observer un paysage, on ajoute un système redresseur (prismes des jumelles, lentille supplémentaire).</p>
 <div class="piege"><div class="t">Les erreurs qui coûtent des points</div><ul><li>Faire ressortir les rayons <strong>convergents</strong> ou divergents : pour une lunette afocale, ils ressortent <strong>parallèles entre eux</strong>.</li><li>Faire ressortir les rayons parallèles à l'<strong>axe</strong> : seul le faisceau venant de A<sub>∞</sub>, sur l'axe, ressort parallèle à l'axe.</li><li>Oublier les flèches de sens de propagation sur les rayons.</li><li>Ne pas faire passer les rayons <strong>réfractés par L<sub>1</sub></strong> par B<sub>1</sub>.</li></ul></div>
 <div class="isch" id="isch-lunette">
   <span class="isch-tag">Schéma interactif</span>
   <div class="isch-t">Règle ta lunette</div>
-  <div class="isch-s">Change les focales, l'inclinaison des rayons de l'astre et la position de l'oculaire : les rayons se recalculent.</div>
   <svg class="isch-svg" viewBox="0 0 340 180" role="img" aria-label="Lunette astronomique réglable : objectif, oculaire, rayons venant d'un point de l'astre, image intermédiaire et faisceau émergent">
     <g id="isch-lunette-g"></g>
   </svg>
@@ -7392,7 +7383,7 @@ function maj(){
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14M5 12h9M5 19h14"/><path d="M17 9v6M14 12h6"/></svg>Toutes les formules</h2>
 <div class="prose">
 <!--fx:debut-->
-<p class="fx-intro">« À connaître » : à savoir par cœur ; « À savoir établir » : la démonstration peut être demandée.</p>
+<p class="fx-intro">« À connaître » : à savoir par cœur ; « À savoir établir » : la démonstration peut être demandée</p>
 <h3 class="fx-gr">La lentille mince convergente (rappels)</h3>
 <div class="fx-grille">
 <article class="fx"><div class="fx-h"><h4 class="fx-nom">Vergence</h4><span class="fx-st fx-st-rappel">Rappel</span></div><div class="fx-eq"><i>C</i> = <span class="frac"><span>1</span><span><i>f′</i></span></span></div><p class="fx-d">Plus la vergence est grande, plus la distance focale est courte et plus la lentille fait converger.</p><ul class="fx-g"><li><span class="fx-s"><i>C</i></span><span class="fx-n">vergence</span><span class="fx-u">δ (dioptrie), soit m<sup>−1</sup></span></li><li><span class="fx-s"><i>f′</i></span><span class="fx-n">distance focale image</span><span class="fx-u">m</span></li></ul><p class="fx-p">f′ en <strong>mètres</strong> : C = 20 δ donne f′ = 0,05 m = 5 cm.</p></article>
@@ -7507,7 +7498,7 @@ function maj(){
 <section class="part" id="c5-exos">
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>Exercices</h2>
 <div class="prose">
-<p>Énoncés du manuel reformulés : mêmes données, mêmes questions. Les schémas sont décrits en mots, avec les mesures utiles.</p>
+<p>Énoncés du manuel reformulés : mêmes données, mêmes questions. Les schémas sont décrits en mots, avec les mesures utiles</p>
 <div class="methode"><div class="t">Les exercices conseillés du manuel</div><p><span class="lvl d1">Essentiels</span> 12 · « Lune » (exercice corrigé p. 524) · 18 · 21 · 22 · 24 · 26</p><p><span class="lvl d2">Revoir les bases</span> le QCM p. 521 · 5 · 6 · 9 · 10 · 14</p><p><span class="lvl d3">Aller plus loin</span> 25 · 27</p><p><span class="lvl">Pratique expérimentale</span> TP 7 : La lunette astronomique</p></div>
 <h3 style="margin-top:24px">Les sept savoir-faire, et où on les travaille</h3>
 <div class="tb-wrap"><table class="tb"><tr><th>Savoir-faire</th><th>Exercices</th></tr>
@@ -7779,7 +7770,7 @@ function maj(){
 </div></details>
 
 <h3 style="margin-top:30px">Problèmes type bac</h3>
-<p class="exo-comp">Sujets inventés, sur le modèle des sujets officiels.</p>
+<p class="exo-comp">Sujets inventés, sur le modèle des sujets officiels</p>
 <details class="rap"><summary><span class="lvl dmaison">Bac · exercice guidé</span>P1 · La grande lunette de Nice<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
 <p class="exo-comp">Savoir-faire : <strong>C1</strong> · <strong>C4</strong> · <strong>C5</strong> (durée conseillée : 35 min) données arrondies (Observatoire de la Côte d'Azur ; NASA)</p>
 <div class="enonce"><p>Achevée à la fin du XIX<sup>e</sup> siècle, la grande lunette de l'observatoire de Nice a un objectif de 76 cm de diamètre et de 18 m de distance focale. On l'utilise avec un oculaire de 30 mm. Données : diamètre de Mars 6 780 km ; distance Terre-Mars lors d'une opposition favorable 5,6 × 10<sup>7</sup> km ; pouvoir séparateur de l'œil 3 × 10<sup>−4</sup> rad.</p><p><strong>1.</strong> Faire le schéma de principe de la lunette afocale (sans échelle) et y faire figurer l'image intermédiaire, α et α′. <strong>2.</strong> Établir l'expression du grossissement et le calculer. <strong>3.</strong> Calculer la longueur du tube. Commenter. <strong>4.</strong> Calculer le diamètre apparent de Mars à l'œil nu, puis à travers la lunette. <strong>5.</strong> Un détail martien de 50 km est-il visible ? <strong>6.</strong> Calculer la taille de l'image intermédiaire de Mars.</p></div>
@@ -7807,7 +7798,7 @@ function maj(){
 </div></details>
 
 <h3 style="margin-top:30px">Exercice bilan</h3>
-<p class="exo-comp">Exercice inventé, environ une heure.</p>
+<p class="exo-comp">Exercice inventé, environ une heure</p>
 <div class="tb-wrap"><table class="tb"><tr><th>Notion exigible</th><th>Questions</th></tr><tr><td>Schéma de la lunette afocale (C1)</td><td>A2, A3</td></tr><tr><td>Objectif et oculaire (C2)</td><td>A1</td></tr><tr><td>Faisceau émergent (C3)</td><td>A3, A4</td></tr><tr><td>Expression du grossissement (C4)</td><td>B1</td></tr><tr><td>Lunette commerciale, angles (C5)</td><td>B2, B3, B4</td></tr><tr><td>Maquette, grossissement mesuré (C6)</td><td>C2, C3</td></tr><tr><td>Image intermédiaire sur un écran (C7)</td><td>C1</td></tr></table></div>
 <details class="rap"><summary><span class="lvl dmaison">Bilan · 1 h</span>B1 · Une lunette pour le club d'astronomie<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
 <p class="exo-comp">Couvre <strong>C1</strong> à <strong>C7</strong></p>
@@ -7836,7 +7827,7 @@ function maj(){
 <section class="part" id="c5-qcm">
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2A2.6 2.6 0 0 1 14.6 10c0 1.7-2.6 2.1-2.6 3.8"/><circle cx="12" cy="17.3" r=".9" fill="currentColor"/></svg>QCM express</h2>
 <div class="prose">
-<p>Une seule tentative par question.</p>
+<p>Une seule tentative par question</p>
 <h3 style="margin-top:22px">Série 1 · Lentilles et images (rappels de Première)</h3>
 <div class="qcm-serie">
 <div class="exo"><div class="q">1. Une lentille a une vergence de +4,0 δ. Sa distance focale vaut…</div><button class="qcm-opt" data-r="0">4,0 m</button><button class="qcm-opt" data-r="0">4,0 cm</button><button class="qcm-opt" data-r="1">25 cm</button><button class="qcm-opt" data-r="0">0,40 m</button><div class="qcm-exp">f′ = 1/C = 1/4,0 = 0,25 m = 25 cm. La vergence donne la focale en mètres.</div></div>
@@ -7947,7 +7938,7 @@ function maj(){
 <section class="part" id="c6-video">
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3z"/></svg>Le cours en vidéo</h2>
 <div class="prose">
-<p>La vidéo s'arrête avant chaque correction (bouton <span aria-hidden="true">⏸</span> en bas à droite pour désactiver ces arrêts).</p>
+<p>La vidéo s'arrête avant chaque correction : bouton <span aria-hidden="true">⏸</span> en bas à droite pour couper ces arrêts</p>
 </div>
 <div class="video-c"><iframe src="serie/ch6.html?embed=1" title="Chapitre 6. Interférences et diffraction : le cours en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="ch6"></iframe></div>
 </section>
@@ -8026,7 +8017,7 @@ function maj(){
 <div class="isch" id="isch-cuve">
   <span class="isch-tag">Schéma interactif</span>
   <div class="isch-t">La cuve à ondes : règle l'ouverture et la longueur d'onde</div>
-  <div class="isch-s">Une onde plane arrive par la gauche sur une paroi percée d'une ouverture de largeur a. Change a et λ, et regarde comment l'onde s'étale derrière la paroi.</div>
+  <div class="isch-s">Une onde plane arrive par la gauche sur une paroi percée d'une ouverture de largeur a</div>
   <svg class="isch-svg" viewBox="0 0 340 200" role="img" aria-label="Cuve à ondes vue de dessus : ondes planes, paroi percée d'une ouverture de largeur réglable, onde diffractée et angle caractéristique θ">
     <g id="isch-cuve-g"></g>
   </svg>
@@ -8179,7 +8170,7 @@ function maj(){
 <div class="isch" id="isch-fente">
   <span class="isch-tag">Schéma interactif</span>
   <div class="isch-t">Laser, fente, écran : mesure la tache centrale</div>
-  <div class="isch-s">Règle la couleur du laser, la largeur de la fente (ou le diamètre du fil) et la distance de l'écran. La figure de diffraction se forme sur l'écran, avec une règle graduée en centimètres pour lire L.</div>
+  <div class="isch-s">Règle graduée en centimètres pour lire L</div>
   <svg class="isch-svg" viewBox="0 0 340 236" role="img" aria-label="Montage de diffraction vu de côté (laser, fente, écran à la distance D, angle θ), puis la figure de diffraction vue de face avec une règle graduée">
     <defs><linearGradient id="isch-fente-grad" x1="0" x2="1"></linearGradient></defs>
     <g id="isch-fente-g"></g>
@@ -8359,7 +8350,7 @@ plt.show()</pre>
 <div class="isch" id="isch-somme">
   <span class="isch-tag">Schéma interactif</span>
   <div class="isch-t">Additionner deux signaux sinusoïdaux synchrones</div>
-  <div class="isch-s">Deux ondes de même fréquence arrivent en un point. Fais varier le décalage de la seconde (sa phase à l'origine) et regarde le signal résultant, en blanc.</div>
+  <div class="isch-s">Deux ondes de même fréquence arrivent en un point ; le signal résultant est en blanc</div>
   <svg class="isch-svg" viewBox="0 0 340 190" role="img" aria-label="Deux signaux sinusoïdaux de même période et leur somme, le déphasage étant réglable">
     <g id="isch-somme-g"></g>
   </svg>
@@ -8474,7 +8465,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
 <div class="isch" id="isch-young">
   <span class="isch-tag">Schéma interactif</span>
   <div class="isch-t">Les fentes d'Young : mesure l'interfrange</div>
-  <div class="isch-s">Règle la couleur du laser, l'écart a entre les deux fentes et la distance D de l'écran. Les franges se forment sur l'écran, avec une règle graduée en millimètres.</div>
+  <div class="isch-s">Règle graduée en millimètres</div>
   <svg class="isch-svg" viewBox="0 0 340 120" role="img" aria-label="Figure d'interférences de deux fentes vue de face, avec une règle graduée en millimètres et l'interfrange i marquée">
     <defs><linearGradient id="isch-young-grad" x1="0" x2="1"></linearGradient></defs>
     <g id="isch-young-g"></g>
@@ -8586,7 +8577,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14M5 12h9M5 19h14"/><path d="M17 9v6M14 12h6"/></svg>Toutes les formules</h2>
 <div class="prose">
 <!--fx:debut-->
-<p class="fx-intro">« À connaître » : à savoir par cœur ; « À savoir établir » : la démonstration peut être demandée.</p>
+<p class="fx-intro">« À connaître » : à savoir par cœur ; « À savoir établir » : la démonstration peut être demandée</p>
 <h3 class="fx-gr">Rappel</h3>
 <div class="fx-grille">
 <article class="fx"><div class="fx-h"><h4 class="fx-nom">Longueur d'onde</h4><span class="fx-st fx-st-rappel">Rappel</span></div><div class="fx-eq"><i>λ</i> = <i>v</i> × <i>T</i> = <span class="frac"><span><i>v</i></span><span><i>f</i></span></span></div><p class="fx-d">Distance parcourue par l'onde pendant une période. Son dans l'air : v ≈ 340 m·s<sup>−1</sup> ; lumière dans le vide : c = 3,00 × 10<sup>8</sup> m·s<sup>−1</sup>.</p><ul class="fx-g"><li><span class="fx-s"><i>λ</i></span><span class="fx-n">longueur d'onde</span><span class="fx-u">m</span></li><li><span class="fx-s"><i>v</i></span><span class="fx-n">vitesse (célérité) de l'onde</span><span class="fx-u">m·s<sup>−1</sup></span></li><li><span class="fx-s"><i>T</i></span><span class="fx-n">période</span><span class="fx-u">s</span></li><li><span class="fx-s"><i>f</i></span><span class="fx-n">fréquence</span><span class="fx-u">Hz</span></li></ul></article>
@@ -8618,7 +8609,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
 <section class="part" id="c6-exos">
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>Exercices</h2>
 <div class="prose">
-<p>Énoncés du manuel et des sujets de bac reformulés : mêmes données, mêmes questions. Les figures sont décrites en mots, avec les valeurs utiles.</p>
+<p>Énoncés du manuel et des sujets de bac reformulés : mêmes données, mêmes questions. Les figures sont décrites en mots, avec les valeurs utiles</p>
 <div class="methode"><div class="t">Les exercices conseillés du manuel (chapitre 18)</div><p><span class="lvl d1">Obligatoires</span> 14 · 16 · 17 · 18 · 21 · 23 · 28</p><p><span class="lvl d2">Revoir les bases</span> le QCM p. 501 · 5 · 6 · 7 · 9 · 10</p><p><span class="lvl d3">Aller plus loin</span> 27 · 30</p></div>
 <h3 style="margin-top:24px">Les neuf savoir-faire, et où on les travaille</h3>
 <div class="tb-wrap"><table class="tb"><tr><th>Savoir-faire</th><th>Exercices</th></tr>
@@ -8914,7 +8905,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
 </div></details>
 
 <h3 style="margin-top:30px">Problèmes d'après bac : la diffraction</h3>
-<p class="exo-comp">D'après des sujets du bac de spécialité (2022 à 2026), reformulés ; figures décrites en mots.</p>
+<p class="exo-comp">D'après des sujets du bac de spécialité (2022 à 2026), reformulés ; figures décrites en mots</p>
 
 <details class="rap"><summary><span class="lvl dmaison">Bac 2022</span>P1 · Contrôle de la largeur d'un fil de suture (Métropole, septembre 2022)<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
 <p class="exo-comp">Savoir-faire : <strong>C3</strong></p>
@@ -8991,7 +8982,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
 </div></details>
 
 <h3 style="margin-top:30px">Exercice bilan</h3>
-<p class="exo-comp">Exercices inventés. B1 (environ 45 minutes) : la diffraction ; B2 (environ 30 minutes) : les interférences.</p>
+<p class="exo-comp">Exercices inventés. B1 (environ 45 minutes) : la diffraction ; B2 (environ 30 minutes) : les interférences</p>
 <div class="tb-wrap"><table class="tb"><tr><th>Notion exigible</th><th>Questions</th></tr><tr><td>Diffraction : phénomène, conditions, conséquences (C1, C2)</td><td>B1 · A1, A2, A3, D1, D2</td></tr><tr><td>θ = λ/a, L = 2λD/a, mesures et incertitudes (C3)</td><td>B1 · B1 à C3</td></tr><tr><td>Interférences : cohérence, conséquences (C4)</td><td>B2 · A1, C2</td></tr><tr><td>Conditions δ = kλ, (k + ½)λ ; cuve à ondes (C5, C6)</td><td>B2 · A2, A3</td></tr><tr><td>Fentes d'Young, interfrange (C7, C8)</td><td>B2 · B1 à B3, C1</td></tr></table></div>
 <details class="rap"><summary><span class="lvl dmaison">Bilan · 45 min</span>B1 · Du laser au cheveu<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
 <p class="exo-comp">Couvre <strong>C1</strong> · <strong>C2</strong> · <strong>C3</strong> (diffraction)</p>
@@ -9037,7 +9028,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
 <section class="part" id="c6-qcm">
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2A2.6 2.6 0 0 1 14.6 10c0 1.7-2.6 2.1-2.6 3.8"/><circle cx="12" cy="17.3" r=".9" fill="currentColor"/></svg>QCM express</h2>
 <div class="prose">
-<p>Une seule tentative par question.</p>
+<p>Une seule tentative par question</p>
 <h3 style="margin-top:22px">Série 1 · Ondes et longueur d'onde (rappels de Première)</h3>
 <div class="qcm-serie">
 <div class="exo"><div class="q">1. Un son de fréquence 680 Hz se propage dans l'air à 340 m·s<sup>−1</sup>. Sa longueur d'onde vaut…</div><button class="qcm-opt" data-r="0">2,0 m</button><button class="qcm-opt" data-r="1">0,50 m</button><button class="qcm-opt" data-r="0">2,3 × 10<sup>5</sup> m</button><button class="qcm-opt" data-r="0">0,50 cm</button><div class="qcm-exp">λ = v/f = 340/680 = 0,50 m. Un son de la voix a une longueur d'onde de l'ordre du mètre : c'est pour cela qu'il se diffracte si facilement.</div></div>
@@ -9271,7 +9262,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
 <div class="isch" id="isch-sonore">
   <span class="isch-tag">Schéma interactif</span>
   <div class="isch-t">Intensité et niveau sonore : la dilution sphérique</div>
-  <div class="isch-s">Une ou plusieurs sources ponctuelles identiques émettent un son dans toutes les directions. Règle la puissance d'une source, la distance de l'auditeur et le nombre de sources, ajoute une paroi, puis lis l'intensité et le niveau sonore reçus.</div>
+  <div class="isch-s">Une ou plusieurs sources ponctuelles identiques émettent un son dans toutes les directions</div>
   <svg class="isch-svg" viewBox="0 0 340 200" role="img" aria-label="Sources sonores ponctuelles, sphère de rayon d passant par l'auditeur, paroi facultative, et jauge du niveau d'intensité sonore en décibels avec ses repères">
     <defs><clipPath id="isch-sonore-clip"><rect x="4" y="16" width="230" height="140" rx="8"/></clipPath></defs>
     <g id="isch-sonore-g"></g>
@@ -9482,7 +9473,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
 <div class="isch" id="isch-doppler">
   <span class="isch-tag">Schéma interactif</span>
   <div class="isch-t">L'effet Doppler : une source qui se déplace</div>
-  <div class="isch-s">La source émet une onde de fréquence fixe tout en avançant vers la droite. Chaque front d'onde est un cercle centré sur le point où il a été émis. Compare ce que reçoivent l'observateur placé devant la source et celui placé derrière.</div>
+  <div class="isch-s">La source émet une onde de fréquence fixe tout en avançant vers la droite. Chaque front d'onde est un cercle centré sur le point où il a été émis</div>
   <svg class="isch-svg" viewBox="0 0 340 244" role="img" aria-label="Fronts d'onde circulaires émis par une source en mouvement, resserrés devant elle et espacés derrière ; deux observateurs fixes, devant et derrière ; en bas, l'axe des fréquences ou le spectre avec la fréquence émise et les fréquences reçues">
     <defs>
       <clipPath id="isch-doppler-clip"><rect x="4" y="4" width="332" height="158" rx="8"/></clipPath>
@@ -9751,7 +9742,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14M5 12h9M5 19h14"/></svg>Toutes les formules</h2>
 <div class="prose">
 <!--fx:debut-->
-<p class="fx-intro">« À connaître » : à savoir par cœur ; « À savoir établir » : la démonstration peut être demandée.</p>
+<p class="fx-intro">« À connaître » : à savoir par cœur ; « À savoir établir » : la démonstration peut être demandée</p>
 <h3 class="fx-gr">Rappels</h3>
 <div class="fx-grille">
 <article class="fx"><div class="fx-h"><h4 class="fx-nom">Longueur d'onde</h4><span class="fx-st fx-st-rappel">Rappel</span></div><div class="fx-eq"><i>λ</i> = <i>v</i><sub>onde</sub> × <i>T</i> = <span class="frac"><span><i>v</i><sub>onde</sub></span><span><i>f</i></span></span></div><p class="fx-d">Distance parcourue par l'onde pendant une période. Son dans l'air : v<sub>onde</sub> ≈ 340 m·s<sup>−1</sup> ; dans l'eau : ≈ 1 500 m·s<sup>−1</sup>.</p><ul class="fx-g"><li><span class="fx-s"><i>λ</i></span><span class="fx-n">longueur d'onde</span><span class="fx-u">m</span></li><li><span class="fx-s"><i>v</i><sub>onde</sub></span><span class="fx-n">célérité de l'onde</span><span class="fx-u">m·s<sup>−1</sup></span></li><li><span class="fx-s"><i>T</i></span><span class="fx-n">période</span><span class="fx-u">s</span></li><li><span class="fx-s"><i>f</i></span><span class="fx-n">fréquence</span><span class="fx-u">Hz</span></li></ul></article>
@@ -9785,7 +9776,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
 <section class="part" id="c7-exos">
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>Exercices</h2>
 <div class="prose">
-<p>Énoncés du manuel et des sujets de bac reformulés : mêmes données, mêmes questions. Les figures sont décrites en mots, avec les valeurs utiles.</p>
+<p>Énoncés du manuel et des sujets de bac reformulés : mêmes données, mêmes questions. Les figures sont décrites en mots, avec les valeurs utiles</p>
 <div class="methode"><div class="t">Les exercices conseillés du manuel (chapitre 17)</div><p><span class="lvl d1">Obligatoires</span> 16 · 17 · 18 · 23 · 26 · 27 · 31</p><p><span class="lvl d2">Revoir les bases</span> le QCM p. 474 · 7 · 10 · 11 · 14 · 15</p><p><span class="lvl d3">Aller plus loin</span> 37 · 38</p></div>
 <h3 style="margin-top:24px">Les sept savoir-faire, et où on les travaille</h3>
 <div class="tb-wrap"><table class="tb"><tr><th>Savoir-faire</th><th>Exercices</th></tr>
@@ -9979,7 +9970,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
 </div></details>
 </div></details>
 <h3 style="margin-top:30px">Exercices maison</h3>
-<p class="exo-comp">I<sub>0</sub> = 1,0 × 10<sup>−12</sup> W·m<sup>−2</sup> partout.</p>
+<p class="exo-comp">I<sub>0</sub> = 1,0 × 10<sup>−12</sup> W·m<sup>−2</sup> partout</p>
 
 <details class="rap"><summary><span class="lvl dmaison">Maison</span>M1 · Deux enceintes dans un jardin<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
 <p class="exo-comp">Savoir-faire : <strong>C1</strong> · <strong>C2</strong> · <strong>C7</strong></p>
@@ -10046,7 +10037,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
 </div></details>
 
 <h3 style="margin-top:30px">Problèmes d'après bac</h3>
-<p class="exo-comp">D'après des sujets du bac de spécialité (2022 à 2026), reformulés ; figures décrites en mots. Attention : plusieurs sujets définissent l'atténuation comme une grandeur positive.</p>
+<p class="exo-comp">D'après des sujets du bac de spécialité (2022 à 2026), reformulés ; figures décrites en mots. Attention : plusieurs sujets définissent l'atténuation comme une grandeur positive</p>
 
 <!-- source : https://www.labolycee.org/fichiers/2024-04/2022-Polynesie-J2-ExoC-Sujet-ProtectionAudition-5pts.pdf (corrigé : https://www.labolycee.org/fichiers/2022-05/2022-Polynesie-J2-ExoC-Correction-ProtectionAudition-5pts.pdf) -->
 <details class="rap"><summary><span class="lvl dmaison">Bac 2022</span>P1 · L'autoradio dans les bouchons : Bac 2022 Polynésie<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
@@ -10134,7 +10125,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
 </div></details>
 
 <h3 style="margin-top:30px">Exercices bilan</h3>
-<p class="exo-comp">Exercices inventés. B1 (environ 40 minutes) : intensité, niveau sonore et atténuation ; B2 (environ 40 minutes) : effet Doppler, du son à la lumière. I<sub>0</sub> = 1,0 × 10<sup>−12</sup> W·m<sup>−2</sup>.</p>
+<p class="exo-comp">Exercices inventés. B1 (environ 40 minutes) : intensité, niveau sonore et atténuation ; B2 (environ 40 minutes) : effet Doppler, du son à la lumière. I<sub>0</sub> = 1,0 × 10<sup>−12</sup> W·m<sup>−2</sup></p>
 <div class="tb-wrap"><table class="tb"><tr><th>Notion exigible</th><th>Questions</th></tr>
 <tr><td>Niveau d'intensité sonore L = 10 log(I/I<sub>0</sub>) (C1)</td><td>B1 · A1, A2, B1, B2, D3</td></tr>
 <tr><td>Atténuation géométrique et par absorption (C2)</td><td>B1 · A2, A3, C1 à C4</td></tr>
@@ -10203,7 +10194,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
 <section class="part" id="c7-qcm">
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2A2.6 2.6 0 0 1 14.6 10c0 1.7-2.6 2.1-2.6 3.8"/><circle cx="12" cy="17.3" r=".9" fill="currentColor"/></svg>QCM express</h2>
 <div class="prose">
-<p>Une seule tentative par question.</p>
+<p>Une seule tentative par question</p>
 <h3 style="margin-top:26px">Série 1 · Le son et le logarithme (rappels)</h3>
 <div class="qcm-serie">
 <div class="exo"><div class="q">1. Dans l'air, à 20 °C, le son se propage à environ…</div><button class="qcm-opt" data-r="1">340 m·s<sup>−1</sup></button><button class="qcm-opt" data-r="0">3,00 × 10<sup>8</sup> m·s<sup>−1</sup></button><button class="qcm-opt" data-r="0">1 500 m·s<sup>−1</sup></button><button class="qcm-opt" data-r="0">34 m·s<sup>−1</sup></button><div class="qcm-exp">Environ 340 m·s<sup>−1</sup> dans l'air, 1 500 m·s<sup>−1</sup> dans l'eau ; 3,00 × 10<sup>8</sup> m·s<sup>−1</sup> est la célérité de la lumière dans le vide.</div></div>
@@ -11633,7 +11624,7 @@ function centre(el){ var r = el.getBoundingClientRect(); return [r.left + r.widt
   });
   var leg = document.createElement("p");
   leg.className = "mo-leg";
-  leg.textContent = "Chaque raie est un chapitre : touche une raie allumée pour l’ouvrir.";
+  leg.textContent = "Une raie par chapitre";
   w.appendChild(bande); w.appendChild(leg);
   hero.insertBefore(w, hero.querySelector(".el-stats"));
 })();
@@ -11771,15 +11762,15 @@ function bilanSerie(serie){
   if(!msg){ msg = document.createElement("p"); msg.className = "mo-bilan"; serie.appendChild(msg); }
   if(ok / n >= .8){
     m.raies.classList.add("plein");
-    msg.innerHTML = "<b>Série maîtrisée.</b> " + (rate.length === 0 ? "Sans aucune erreur."
-      : rate.length === 1 ? "Une seule erreur, à la question " + rate[0] + "."
-      : "Erreurs aux questions " + rate.join(", ") + ".");
+    msg.innerHTML = "<b>Série maîtrisée</b>, " + (rate.length === 0 ? "sans erreur"
+      : rate.length === 1 ? "une erreur, à la question " + rate[0]
+      : "erreurs aux questions " + rate.join(", "));
     var xy = centre(m.raies);
     emission(xy[0], xy[1], 26, 1.5);
     son.bilan(true);
   } else {
-    msg.innerHTML = "<b>" + ok + " sur " + n + ".</b> À revoir : question" + (rate.length > 1 ? "s " : " ")
-      + rate.join(", ") + ". Relis leur explication, puis recommence la série.";
+    msg.innerHTML = "<b>" + ok + " sur " + n + "</b>, à revoir : question" + (rate.length > 1 ? "s " : " ")
+      + rate.join(", ");
     son.bilan(false);
   }
 }
@@ -12636,9 +12627,9 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 
   function resultats(){
     var q=SQ.value.trim();
-    if(q.length<2){SRES.innerHTML='<p class="srch-hint">Tape au moins deux lettres. La recherche balaie le cours, les rappels, les formules, les TP, les exercices, les QCM et les fiches mémo de tous les chapitres.</p>'; return;}
+    if(q.length<2){SRES.innerHTML=q.length?'<p class="srch-hint">Au moins deux lettres</p>':''; return;}
     var r=trouver(q);
-    if(!r.hits.length){SRES.innerHTML='<p class="srch-hint">Aucun résultat pour « '+esc(q)+' ».</p>'; return;}
+    if(!r.hits.length){SRES.innerHTML='<p class="srch-hint">Aucun résultat pour « '+esc(q)+' »</p>'; return;}
     var h='<p class="srch-n">'+r.hits.length+' résultat'+(r.hits.length>1?'s':'')+(r.hits.length>40?' · les 40 premiers':'')+'</p>';
     r.hits.slice(0,40).forEach(function(x){
       var e=x.e;

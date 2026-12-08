@@ -268,7 +268,7 @@ tr:last-child td{border-bottom:0}
 .fc .fa .k{font:800 11px/1 var(--texte);letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:10px}
 .fc .fa .t{font:750 24px/1.2 var(--titre);font-stretch:condensed}
 .fc .fa.v .t{font:16px/1.5 var(--texte)}
-.fc .fa .h{position:absolute;bottom:10px;right:14px;font-size:12px;opacity:.7}
+
 .rel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
 .rel .col{display:grid;gap:8px;align-content:start}
 .rel button{min-height:52px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--ligne);background:var(--carte);text-align:left;cursor:pointer;font-size:14px;line-height:1.3}

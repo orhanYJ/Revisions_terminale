@@ -111,7 +111,7 @@
     if (c === "auth/unauthorized-domain") return "Cette adresse n'est pas autorisée dans Firebase (domaines autorisés)";
     if (c === "auth/operation-not-supported-in-this-environment" || c === "auth/web-storage-unsupported")
       return "La connexion ne marche pas ici. Ouvre le site dans Chrome (pas en navigation privée), connecte-toi, puis reviens dans l'appli";
-    return "La connexion a échoué" + (c ? " (" + c + ")" : "") + ". Réessaie.";
+    return "La connexion a échoué" + (c ? " (" + c + ")" : "") + ". Réessaie";
   }
 
   function connecter() {
@@ -286,7 +286,7 @@
       E.enCours = Math.max(0, E.enCours - 1);
       if (e && e.status === 401) { E.erreur = "Session expirée : déconnecte-toi puis reconnecte-toi"; }
       else if (e && e.status === 403) { E.erreur = "La base en ligne a refusé l'accès (règles de sécurité)"; }
-      else if (e && e.status) { E.erreur = "La synchronisation a échoué (erreur " + e.status + "). Elle sera retentée."; }
+      else if (e && e.status) { E.erreur = "La synchronisation a échoué (erreur " + e.status + "), nouvel essai plus tard"; }
       else { E.horsLigne = true; }
       signaler();
     });
@@ -428,8 +428,8 @@
     else if (a === "sans-photo") { el.__edit.photo = ""; rendreCarte(el); }
     else if (a === "annuler-profil") { el.__edit = null; el.__msg = ""; rendreCarte(el); }
     else if (a === "enregistrer-profil") { var d = el.__edit; el.__edit = null; el.__msg = ""; enregistrerProfil(d.nom, d.photo); }
-    else if (a === "deconnecter") { if (confirm("Te déconnecter sur cet appareil ? Ta progression reste ici et en ligne.")) deconnecter(); }
-    else if (a === "supprimer") { if (confirm("Supprimer ton compte et ta progression en ligne ? C'est définitif.")) supprimer(); }
+    else if (a === "deconnecter") { if (confirm("Te déconnecter sur cet appareil ? Ta progression reste ici et en ligne")) deconnecter(); }
+    else if (a === "supprimer") { if (confirm("Supprimer ton compte et ta progression en ligne ? C'est définitif")) supprimer(); }
   }
   function carte(el) {
     if (!el) return;
@@ -440,7 +440,7 @@
       el.addEventListener("change", function (e) {
         if (!el.__edit || e.target.getAttribute("data-cpt") !== "fichier" || !e.target.files[0]) return;
         reduirePhoto(e.target.files[0]).then(function (url) { if (el.__edit) { el.__edit.photo = url; el.__msg = ""; rendreCarte(el); } },
-          function () { el.__msg = "Cette image n'a pas pu être lue. Essaie une photo en JPEG ou PNG."; rendreCarte(el); });
+          function () { el.__msg = "Cette image n'a pas pu être lue. Essaie une photo en JPEG ou PNG"; rendreCarte(el); });
       });
     }
     el.classList.add("cpt");

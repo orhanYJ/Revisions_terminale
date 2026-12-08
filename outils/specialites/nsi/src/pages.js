@@ -65,7 +65,7 @@ var PAGE_EPREUVE = {
 </ol>
 
 <h2>Copie modèle commentée</h2>
-<p class="muet">Exercice inventé pour le site (4 points).</p>
+<p class="muet">Exercice inventé pour le site (4 points)</p>
 <div class="exo"><div class="tete"><span class="t">sujet · récursivité</span><span class="etiq a">4 points</span></div><div class="corps">
 <p>On considère la fonction suivante, où <code>t</code> est une liste d’entiers et <code>i</code> un indice.</p>[[ep-mystere|nosortie]]
 <ol><li>Que renvoie <code>mystere([4, 7, 2, 9, 6], 0)</code> ? Détailler les appels. <span class="bareme">(1 pt)</span></li>

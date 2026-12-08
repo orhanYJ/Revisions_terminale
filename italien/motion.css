@@ -54,7 +54,6 @@ header .tric{position:relative}
   .mo-tessera.corrente{box-shadow:0 0 0 1px var(--ocra)}
   html.mo .mo-tessera.corrente{transform:rotate(var(--rot,0deg))}
   .mo-mosaico .mo-leg{margin-top:6px;font-size:.74rem}
-  .mo-mosaico .mo-leg .mo-astuce{display:none}
 }
 
 @media print{.mo-mosaico,#mo-velo,#mo-perla,#mo-couche,.mo-cursore{display:none !important}}

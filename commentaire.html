@@ -98,19 +98,19 @@ a{color:var(--acc);font-weight:600}
   <div class="bloc">
     <label for="contact">Pour avoir une réponse <span class="facult">(facultatif)</span></label>
     <input type="text" id="contact" name="contact" maxlength="120" autocomplete="email" placeholder="Adresse e-mail">
-    <p class="aide">Laisse vide pour rester anonyme.</p>
+    <p class="aide">Laisse vide pour rester anonyme</p>
   </div>
 
   <div class="piege" aria-hidden="true"><label for="site_web">Site web</label><input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
 
   <button type="submit" id="envoyer">Envoyer</button>
   <p class="etat" id="etat" role="status"></p>
-  <p class="note">Le message est chiffré sur ton appareil : seul l'auteur des sites peut le lire. Voir <a href="confidentialite.html#commentaires">Confidentialité</a>.</p>
+  <p class="note">Le message est chiffré sur ton appareil, seul l'auteur des sites peut le lire (<a href="confidentialite.html#commentaires">confidentialité</a>)</p>
 </form>
 
 <div class="merci" id="merci" hidden>
-  <h2>Merci, c'est envoyé.</h2>
-  <p id="merci-t">Le message a bien été reçu.</p>
+  <h2>Merci, c'est envoyé</h2>
+  <p id="merci-t" hidden></p>
   <p><button type="button" id="autre">Écrire un autre commentaire</button></p>
 </div>
 
@@ -192,10 +192,10 @@ a{color:var(--acc);font-weight:600}
     ev.preventDefault();
     etat.className = "etat"; etat.textContent = "";
     var texte = msg.value.trim();
-    if (!texte) { etat.className = "etat ko"; etat.textContent = "Écris d'abord ton message."; msg.focus(); return; }
+    if (!texte) { etat.className = "etat ko"; etat.textContent = "Écris d'abord ton message"; msg.focus(); return; }
     if (document.getElementById("site_web").value) { fini(); return; }
-    if (envoyes >= 5) { etat.className = "etat ko"; etat.textContent = "Tu as déjà envoyé plusieurs messages. Réessaie plus tard."; return; }
-    if (!(window.crypto && crypto.subtle)) { etat.className = "etat ko"; etat.textContent = "Ce navigateur ne permet pas l'envoi."; return; }
+    if (envoyes >= 5) { etat.className = "etat ko"; etat.textContent = "Tu as déjà envoyé plusieurs messages. Réessaie plus tard"; return; }
+    if (!(window.crypto && crypto.subtle)) { etat.className = "etat ko"; etat.textContent = "Ce navigateur ne permet pas l'envoi"; return; }
     var type = (f.querySelector('input[name="type"]:checked') || {}).value || "autre";
     var contenu = {
       type: court(type, 20),
@@ -220,14 +220,14 @@ a{color:var(--acc);font-weight:600}
         btn.disabled = false;
         etat.className = "etat ko";
         etat.textContent = navigator.onLine === false
-          ? "Pas de connexion. Ton message est gardé ici : réessaie quand tu seras en ligne."
-          : "L'envoi n'a pas marché. Réessaie dans un moment.";
+          ? "Pas de connexion. Ton message est gardé ici, réessaie quand tu seras en ligne"
+          : "L'envoi n'a pas marché. Réessaie dans un moment";
       });
   });
 
   function fini() {
     var avecContact = document.getElementById("contact").value.trim() !== "";
-    document.getElementById("merci-t").textContent = avecContact ? "Le message a bien été reçu. L'auteur pourra te répondre à l'adresse indiquée." : "Le message a bien été reçu.";
+    var mt = document.getElementById("merci-t"); mt.textContent = avecContact ? "Une réponse arrivera à l'adresse indiquée" : ""; mt.hidden = !avecContact;
     f.hidden = true; document.getElementById("merci").hidden = false;
     btn.disabled = false; etat.textContent = "";
   }

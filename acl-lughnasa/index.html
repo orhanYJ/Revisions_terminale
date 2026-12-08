@@ -471,16 +471,16 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
 <script src="motion.js?v=2" defer></script>
 <!-- mouvement:fin -->
 <!-- compte:debut — connexion et synchronisation (../commun/compte/ ; outils/compte/build.py) ; à conserver lors des mises à jour -->
-<script src="../commun/compte/compte.js?v=dee2d30d"></script>
+<script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
 <!-- analyse:debut --><script src="../commun/analyse/analyse.js?v=b6de9967" data-site="acl-lughnasa" defer></script><!-- analyse:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
-<script src="par-coeur.js?v=b12cedeb" defer></script>
+<script src="par-coeur.js?v=f46061ad" defer></script>
 <!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=13" defer></script>
 <!-- assistant:fin -->
-<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=f40f9f85" data-site="acl-lughnasa" data-dans=".topbar .tools" data-ou="debut" defer></script><!-- retour:fin -->
+<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=74574292" data-site="acl-lughnasa" data-dans=".topbar .tools" data-ou="debut" defer></script><!-- retour:fin -->
 </head>
 <body>
 
@@ -617,8 +617,8 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
 </div>
 <div class="pane" id="texte-deroule" data-route="texte/deroule" data-fr="Le déroulé" data-en="The sequence">
 <h2 data-lang="fr">Le déroulé</h2><h2 data-lang="en">The sequence</h2>
-  <p data-lang="fr">Les numéros de pages renvoient au PDF de travail (75 p.).</p>
-  <p data-lang="en">Page numbers refer to the working PDF (75 pp.).</p>
+  <p data-lang="fr">Les numéros de pages renvoient au PDF de travail (75 p.)</p>
+  <p data-lang="en">Page numbers refer to the working PDF (75 pp.)</p>
   <div class="tbl-wrap"><table>
     <tbody><tr>
       <th>p.</th>
@@ -796,8 +796,8 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
 <section class="area reserve-seul" data-route="video" data-fr="Vidéo" data-en="Video">
 <div class="pane" id="video-resume" data-route="video/resume" data-fr="Résumé-analyse en vidéo" data-en="Video summary &amp; analysis">
 <h2 data-lang="fr">Résumé-analyse en vidéo</h2><h2 data-lang="en">Video summary &amp; analysis</h2>
-<p data-lang="fr">Les pages renvoient au PDF de travail (75 p.).</p>
-<p data-lang="en">Page numbers refer to the working PDF (75 pp.).</p>
+<p data-lang="fr">Les pages renvoient au PDF de travail (75 p.)</p>
+<p data-lang="en">Page numbers refer to the working PDF (75 pp.)</p>
 <div class="vid-c"><iframe id="vid-fr" title="Dancing at Lughnasa : résumé-analyse en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="dal"></iframe></div>
 <h3 class="vid-h" data-lang="fr">Toutes les parties</h3><h3 class="vid-h" data-lang="en">All parts</h3>
 <div class="vid-liste" id="vid-liste"></div>
@@ -806,8 +806,8 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
 <section class="area" data-route="enjeux" data-fr="Les enjeux" data-en="Key issues">
 <div class="pane reserve-seul" id="enjeux-enjeux" data-route="enjeux/enjeux" data-fr="Les sept key issues" data-en="The seven key issues">
 <h2 data-lang="fr">Les sept key issues</h2><h2 data-lang="en">The seven key issues</h2>
-  <p data-lang="fr">Pages du PDF de travail entre parenthèses.</p>
-  <p data-lang="en">Page numbers refer to the working PDF.</p>
+  <p data-lang="fr">Pages du PDF de travail entre parenthèses</p>
+  <p data-lang="en">Page numbers refer to the working PDF</p>
 
   <div class="card">
     <span class="tag">1 · Paganism vs Catholicism</span>
@@ -1811,8 +1811,8 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
     if (!IDX) buildIndex();
     var f = fold(q.trim());
     if (f.length < 2) {
-      searchRes.innerHTML = '<div class="empty" data-lang="fr">Tape au moins deux lettres.</div>' +
-        '<div class="empty" data-lang="en">Type at least two letters.</div>';
+      searchRes.innerHTML = '<div class="empty" data-lang="fr">Tape au moins deux lettres</div>' +
+        '<div class="empty" data-lang="en">Type at least two letters</div>';
       return;
     }
     var hits = [];
@@ -1829,8 +1829,8 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
     });
     hits.sort(function (x, y) { return y.n - x.n; });
     if (!hits.length) {
-      searchRes.innerHTML = '<div class="empty" data-lang="fr">Rien trouvé pour « ' + esc(q) + ' ».</div>' +
-        '<div class="empty" data-lang="en">Nothing found for “' + esc(q) + '”.</div>';
+      searchRes.innerHTML = '<div class="empty" data-lang="fr">Rien trouvé pour « ' + esc(q) + ' »</div>' +
+        '<div class="empty" data-lang="en">Nothing found for “' + esc(q) + '”</div>';
       return;
     }
     searchRes.innerHTML = hits.slice(0, 40).map(function (h) {
@@ -1881,7 +1881,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
         a.classList.toggle('filled', a.value.trim().length > 0);
         IDX = null;
         var st = $('#cit-status');
-        if (st) st.textContent = LANG === 'fr' ? 'modifié (pense à enregistrer' : 'edited) remember to save';
+        if (st) st.textContent = LANG === 'fr' ? 'modifié, pense à enregistrer' : 'edited, remember to save';
       });
     });
     window.citSaveFile = function () {
@@ -1902,7 +1902,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
       setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 600);
       var st = $('#cit-status');
       if (st) {
-        st.textContent = LANG === 'fr' ? 'fichier téléchargé (remplace l’ancien' : 'file downloaded) replace the old one';
+        st.textContent = LANG === 'fr' ? 'fichier téléchargé, remplace l’ancien' : 'file downloaded, replace the old one';
         setTimeout(function () { st.textContent = ''; }, 5000);
       }
     };
@@ -1944,8 +1944,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
       $('[data-mode="recall"]', host).textContent = fr ? 'R\u00e9viser' : 'Recall';
       $('[data-shuffle]', host).textContent = fr ? 'M\u00e9langer' : 'Shuffle';
       $$('.reveal', host).forEach(function (b) {
-        b.textContent = fr ? 'Retrouve la citation, puis touche pour v\u00e9rifier'
-                           : 'Recall the quotation, then tap to check';
+        b.textContent = fr ? 'V\u00e9rifier' : 'Check';
       });
       score(host);
     });

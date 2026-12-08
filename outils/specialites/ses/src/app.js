@@ -122,7 +122,7 @@
     h += '<a href="#entrainement" data-r="entrainement">' + ic("cible") + "Entraînement</a>";
     h += '<a href="#auteurs" data-r="auteurs">' + ic("gens") + "Les auteurs</a>";
     h += '<a href="#ressources" data-r="ressources">' + ic("lien") + "Ressources</a>";
-    h += '</nav><div class="lat-bas">Programme officiel de 2019 (BO spécial n°&nbsp;8 du 25/07/2019) ; épreuve définie par la note de service du 11/09/2026 (session 2027).</div>';
+    h += '</nav><div class="lat-bas">Programme officiel de 2019 (BO spécial n°&nbsp;8 du 25/07/2019) ; épreuve définie par la note de service du 11/09/2026 (session 2027)</div>';
     return h;
   }
 
@@ -414,7 +414,7 @@
             if (+x.getAttribute("data-k") === q.r) x.classList.add("bon");
           });
           if (!ok) b.classList.add("faux");
-          $(".q-fin", el).innerHTML = '<div class="q-exp"><b class="' + (ok ? "v" : "f") + '">' + (ok ? "Exact." : "Non.") + "</b> " + q.e +
+          $(".q-fin", el).innerHTML = '<div class="q-exp"><b class="' + (ok ? "v" : "f") + '">' + (ok ? "Exact" : "Non") + "</b> " + q.e +
             '<div class="btns"><a class="btn" href="' + lienIdee(q) + '">Revoir le paragraphe</a><button class="btn p" data-a="n">' + (i + 1 < liste.length ? "Question suivante" : "Voir le score") + "</button></div></div>";
           $('[data-a="n"]', el).onclick = function () { i++; etape(); var t = el.getBoundingClientRect().top; if (t < 0) el.scrollIntoView(); };
         });
@@ -428,7 +428,7 @@
     var pile = melange(cartes), i = 0, sues = 0, revoir = [];
     function etape() {
       if (i >= pile.length) {
-        el.innerHTML = '<div class="q-carte"><span class="kick c">' + esc(titre) + '</span><div class="score">' + sues + " / " + pile.length + "</div><p>cartes sues du premier coup.</p>" +
+        el.innerHTML = '<div class="q-carte"><span class="kick c">' + esc(titre) + '</span><div class="score">' + sues + " / " + pile.length + "</div><p>cartes sues du premier coup</p>" +
           '<div class="btns">' + (revoir.length ? '<button class="btn p" data-a="rv">Revoir les ' + revoir.length + " cartes ratées</button>" : "") + '<button class="btn" data-a="re">Tout recommencer</button></div></div>';
         var rv = $('[data-a="rv"]', el); if (rv) rv.onclick = function () { pile = melange(revoir); revoir = []; sues = 0; i = 0; etape(); };
         $('[data-a="re"]', el).onclick = function () { monterCartes(el, cartes, titre); };
@@ -436,7 +436,7 @@
       }
       var c = pile[i];
       el.innerHTML = '<span class="kick c">' + esc(titre) + " · carte " + (i + 1) + " / " + pile.length + '</span><div class="q-prog"><i style="width:' + (100 * i / pile.length) + '%"></i></div>' +
-        '<div class="fc-zone"><button type="button" class="fc" aria-label="Retourner la carte"><div class="fa r"><span class="k">' + esc(c.chNom || "Recto") + '</span><span class="t">' + c.r + '</span><span class="h">Touche pour retourner</span></div><div class="fa v"><span class="k">Verso</span><span class="t">' + c.v + "</span></div></button></div>" +
+        '<div class="fc-zone"><button type="button" class="fc" aria-label="Retourner la carte"><div class="fa r"><span class="k">' + esc(c.chNom || "Recto") + '</span><span class="t">' + c.r + '</span></div><div class="fa v"><span class="k">Verso</span><span class="t">' + c.v + "</span></div></button></div>" +
         '<div class="btns"><button class="btn c" data-a="non">À revoir</button><button class="btn p" data-a="oui">Je savais</button></div>';
       var fc = $(".fc", el);
       fc.addEventListener("click", function () {
@@ -452,7 +452,7 @@
   /* ---------- relier l'auteur à sa théorie ---------- */
   function monterRelier(el) {
     var vus = {}, lot = melange(AUTEURS).filter(function (a) { if (vus[a.n]) return false; vus[a.n] = 1; return true; }).slice(0, 5), gauche = melange(lot), droite = melange(lot), sel = null, trouves = 0, essais = 0;
-    el.innerHTML = '<p>Touche un auteur, puis l\'idée qui lui correspond. ' + '<span class="cpt"></span></p><div class="rel"><div class="col">' +
+    el.innerHTML = '<div class="rel"><div class="col">' +
       gauche.map(function (a) { return '<button type="button" data-g="' + esc(a.n) + '"><span class="an">' + esc(a.n) + "</span></button>"; }).join("") +
       '</div><div class="col">' + droite.map(function (a) { return '<button type="button" data-d="' + esc(a.n) + '">' + esc(a.th) + "</button>"; }).join("") +
       '</div></div><div class="btns"><button class="btn p" data-a="nv">Nouvelle série</button></div><div class="rel-fin"></div>';
@@ -465,7 +465,7 @@
         essais++;
         if (sel.getAttribute("data-g") === b.getAttribute("data-d")) {
           sel.classList.remove("sel"); sel.classList.add("ok"); b.classList.add("ok"); sel = null; trouves++;
-          if (trouves === lot.length) $(".rel-fin", el).innerHTML = '<div class="q-exp"><b class="v">' + trouves + " paires en " + essais + " essais.</b></div>";
+          if (trouves === lot.length) $(".rel-fin", el).innerHTML = '<div class="q-exp"><b class="v">' + trouves + " paires en " + essais + " essais</b></div>";
         } else { b.classList.add("ko"); setTimeout(function () { b.classList.remove("ko"); }, 400); }
       }
     });
@@ -477,9 +477,9 @@
     var mode = "deux";
     function dessiner() {
       var h = '<div class="seg" role="tablist"><button data-m="deux"' + (mode === "deux" ? ' class="act"' : "") + '>Deux valeurs</button><button data-m="conv"' + (mode === "conv" ? ' class="act"' : "") + '>Convertir</button><button data-m="moy"' + (mode === "moy" ? ' class="act"' : "") + ">Taux cumulé et moyen</button></div>";
-      if (mode === "deux") h += '<div class="champs"><label>Valeur de départ (V<sub>d</sub>)<input inputmode="decimal" id="c-a" value="309,1"></label><label>Valeur d\'arrivée (V<sub>a</sub>)<input inputmode="decimal" id="c-b" value="2646,7"></label></div><p class="src-l">Exemple chargé : PIB de la France en volume, 1950 et 2025 (milliards d\'euros 2020, Insee).</p>';
-      if (mode === "conv") h += '<div class="champs"><label>Taux de variation (%)<input inputmode="decimal" id="c-t" value="25"></label><label>Coefficient multiplicateur<input inputmode="decimal" id="c-c" value="1,25"></label><label>Indice (base 100 au départ)<input inputmode="decimal" id="c-i" value="125"></label></div><p class="src-l">Change une case : les deux autres suivent.</p>';
-      if (mode === "moy") h += '<div class="champs"><label>Taux successifs en %, séparés par « ; »<input id="c-s" value="2,7 ; 1,6 ; 1,5 ; 0,8"></label></div><p class="src-l">Exemple chargé : croissance du PIB en volume de 2022 à 2025 (Insee).</p>';
+      if (mode === "deux") h += '<div class="champs"><label>Valeur de départ (V<sub>d</sub>)<input inputmode="decimal" id="c-a" value="309,1"></label><label>Valeur d\'arrivée (V<sub>a</sub>)<input inputmode="decimal" id="c-b" value="2646,7"></label></div><p class="src-l">Exemple chargé : PIB de la France en volume, 1950 et 2025 (milliards d\'euros 2020, Insee)</p>';
+      if (mode === "conv") h += '<div class="champs"><label>Taux de variation (%)<input inputmode="decimal" id="c-t" value="25"></label><label>Coefficient multiplicateur<input inputmode="decimal" id="c-c" value="1,25"></label><label>Indice (base 100 au départ)<input inputmode="decimal" id="c-i" value="125"></label></div>';
+      if (mode === "moy") h += '<div class="champs"><label>Taux successifs en %, séparés par « ; »<input id="c-s" value="2,7 ; 1,6 ; 1,5 ; 0,8"></label></div><p class="src-l">Exemple chargé : croissance du PIB en volume de 2022 à 2025 (Insee)</p>';
       h += '<div class="res"></div><div class="phr"></div>';
       el.innerHTML = h;
       $$(".seg button", el).forEach(function (b) { b.onclick = function () { mode = b.getAttribute("data-m"); dessiner(); }; });
@@ -493,7 +493,7 @@
     function calculer(source) {
       if (mode === "deux") {
         var a = nombre($("#c-a", el).value), b = nombre($("#c-b", el).value);
-        if (!isFinite(a) || !isFinite(b) || a === 0) { res([], "Entre deux nombres (le premier non nul)."); return; }
+        if (!isFinite(a) || !isFinite(b) || a === 0) { res([], "Entre deux nombres (le premier non nul)"); return; }
         var cm = b / a, t = (cm - 1) * 100;
         res([["Taux de variation = (V<sub>a</sub> − V<sub>d</sub>) / V<sub>d</sub> × 100", (t > 0 ? "+" : "") + fr(t, 1) + " %"], ["Coefficient multiplicateur = V<sub>a</sub> / V<sub>d</sub>", "× " + fr(cm, 2)], ["Indice de V<sub>a</sub>, base 100 = V<sub>d</sub>", fr(cm * 100, 1)], ["Variation absolue V<sub>a</sub> − V<sub>d</sub>", fr(b - a, 1)]],
           "Phrase type : « Entre les deux dates, la valeur a été multipliée par " + fr(cm, 2) + ", soit " + (t >= 0 ? "une hausse" : "une baisse") + " de " + fr(Math.abs(t), 1) + " %. »" + (cm >= 2 ? " Quand le coefficient dépasse 2, préfère « multipliée par » : c'est plus parlant qu'un pourcentage." : ""));
@@ -508,7 +508,7 @@
           "Les trois disent la même chose : CM = 1 + t/100 et indice = CM × 100. Un indice de " + fr(cmv * 100, 1) + " signifie " + (cmv >= 1 ? "une hausse" : "une baisse") + " de " + fr(Math.abs(cmv - 1) * 100, 1) + " % par rapport à la base.");
       } else {
         var ts = $("#c-s", el).value.split(";").map(nombre).filter(isFinite);
-        if (!ts.length) { res([], "Entre au moins un taux."); return; }
+        if (!ts.length) { res([], "Entre au moins un taux"); return; }
         var cmg = ts.reduce(function (p, x) { return p * (1 + x / 100); }, 1), n = ts.length, moy = (Math.pow(cmg, 1 / n) - 1) * 100;
         var somme = ts.reduce(function (p, x) { return p + x; }, 0);
         res([["Coefficient multiplicateur global = produit des (1 + t/100)", "× " + fr(cmg, 4)], ["Taux de variation cumulé", fr((cmg - 1) * 100, 2) + " %"], ["Taux de variation annuel moyen = CM<sup>1/n</sup> − 1", fr(moy, 2) + " % par an"], ["Somme des taux (à ne pas confondre)", fr(somme, 2) + " %"]],
@@ -598,7 +598,7 @@
       });
       h += "</div></section>";
     });
-    h += '<div class="def"><b>Ce qui tombe à l\'écrit en 2027.</b> La note de service du 11 septembre 2026 liste neuf questions évaluables. Trois questions du programme ne sont pas évaluées à l\'écrit : crises financières, action de l\'École et justice sociale. Elles restent au programme et peuvent servir au Grand oral. <a href="#epreuve">Voir l\'épreuve</a>.</div>';
+    h += '<div class="def"><b>Ce qui tombe à l\'écrit en 2027.</b> La note de service du 11 septembre 2026 liste neuf questions évaluables. Trois questions du programme ne sont pas évaluées à l\'écrit : crises financières, action de l\'École et justice sociale. Elles restent au programme et peuvent servir au Grand oral. <a href="#epreuve">Voir l\'épreuve</a></div>';
     return { titre: "Accueil", html: h };
   }
 
@@ -618,7 +618,7 @@
   function vueChapitre(q, sous) {
     var ch = CH[q.id], h = enteteChap(q, ch, sous);
     if (sous === "") {
-      if (!q.ecrit) h += '<div class="attn"><p>La note de service du 11 septembre 2026 ne retient pas cette question parmi celles qui peuvent faire l\'objet d\'un sujet écrit (ni de l\'oral de contrôle). Elle reste au programme' + (ch.horsEcrit ? " : " + ch.horsEcrit : " et peut servir au Grand oral") + '.</p></div>';
+      if (!q.ecrit) h += '<div class="attn"><p>La note de service du 11 septembre 2026 ne retient pas cette question parmi celles qui peuvent faire l\'objet d\'un sujet écrit (ni de l\'oral de contrôle). Elle reste au programme' + (ch.horsEcrit ? " : " + ch.horsEcrit : " et peut servir au Grand oral") + '</p></div>';
       var vi = VIDEOS[q.id] && VIDEOS[q.id].dispo ? VIDEOS[q.id] : null;
       if (vi) h += '<a class="video-ban" href="#' + q.id + '/video"><span class="vb-ic" aria-hidden="true">▶</span><span><b>Le chapitre en vidéo</b><small>' + vi.min + ' min</small></span></a>';
       h += '<section class="essentiel"><span class="kick">L\'essentiel en 5 lignes</span><ol>' + ch.essentiel.map(function (l) { return "<li><span>" + l + "</span></li>"; }).join("") + "</ol></section>";
@@ -658,8 +658,7 @@
   function vueBientot(q) {
     var h = '<header class="tete"><span class="kick">' + esc(q.champ) + " · " + esc(q.code) + '</span><h1>' + esc(q.titre) + '</h1><div class="meta"><span class="pastille bt">Bientôt</span>' +
       (q.ecrit ? '<span class="pastille ok">Évaluable à l\'écrit</span>' : '<span class="pastille non">Non évalué à l\'écrit (session 2027)</span>') + "</div></header>";
-    h += "<p class=\"lede\">Ce chapitre sera rédigé au fil de l'année.</p>";
-    if (!q.ecrit) h += '<div class="attn"><p>Cette question n\'est pas dans la liste des questions évaluables de la note de service du 11 septembre 2026 (annexe I) : elle ne peut pas faire l\'objet d\'un sujet écrit ni de l\'oral de contrôle. Elle reste au programme et peut servir au Grand oral.</p></div>';
+        if (!q.ecrit) h += '<div class="attn"><p>Cette question n\'est pas dans la liste des questions évaluables de la note de service du 11 septembre 2026 (annexe I) : elle ne peut pas faire l\'objet d\'un sujet écrit ni de l\'oral de contrôle. Elle reste au programme et peut servir au Grand oral</p></div>';
     h += '<h2 class="sec"><span class="n">BO</span>Objectifs d\'apprentissage</h2><ol class="objs">' + q.objectifs.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ol>";
     h += '<h2 class="sec"><span class="n">N</span>Notions à savoir définir et illustrer</h2><div class="notions">' + q.notions.map(function (n) { return "<span>" + esc(n) + "</span>"; }).join("") + "</div>";
     if (q.liens) h += '<h2 class="sec"><span class="n">↗</span>Ce que tu sais déjà</h2><p>' + q.liens + "</p>";
@@ -700,7 +699,7 @@
       var choisis = {}; Object.keys(CH).forEach(function (k) { if (QS[k] && QS[k].statut === "red") choisis[k] = 1; });
       function lancer() {
         var ids = Object.keys(choisis).filter(function (k) { return choisis[k]; });
-        if (!ids.length) { $("#ze", r).innerHTML = "<p>Choisis au moins un chapitre.</p>"; return; }
+        if (!ids.length) { $("#ze", r).innerHTML = "<p>Choisis au moins un chapitre</p>"; return; }
         if (sous === "cartes") {
           var cs = []; ids.forEach(function (id) { CH[id].cartes.forEach(function (c) { cs.push({ r: c.r, v: c.v, chNom: QS[id].court }); }); });
           monterCartes($("#ze", r), cs, "Cartes mélangées");
@@ -734,7 +733,7 @@
     else if (r.page === "auteurs") v = vueAuteurs();
     else if (r.page === "entrainement") v = vueEntrainement(r.sous);
     else { v = vueAccueil(); r.page = "accueil"; }
-    app.innerHTML = '<div class="vue">' + v.html + '<footer class="pied">Faits &amp; Courbes · site de révision indépendant, contenu original rédigé d\'après le programme officiel. Les chiffres sont datés et sourcés. Les sujets marqués « inventé pour le site » ne sont pas des annales.</footer></div>';
+    app.innerHTML = '<div class="vue">' + v.html + '<footer class="pied">Faits &amp; Courbes · d\'après le programme officiel. Les sujets marqués « inventé pour le site » ne sont pas des annales</footer></div>';
     sansLiensTravaux(app);
     monter(app);
     if (v.apres) v.apres(app);
@@ -792,7 +791,7 @@
   function chercher(qr) {
     var zone = $("#sres");
     var mots = sansAccent(qr).split(/\s+/).filter(function (m) { return m.length > 1; });
-    if (!mots.length) { zone.innerHTML = '<p class="vide">Tape un mot : « destruction créatrice », « Bourdieu », « HOS », « coefficient multiplicateur »…</p>'; return; }
+    if (!mots.length) { zone.innerHTML = ""; return; }
     if (!INDEX) construireIndex();
     var res = [];
     INDEX.forEach(function (e) {
@@ -805,7 +804,7 @@
       res.push({ e: e, sc: sc });
     });
     res.sort(function (a, b) { return b.sc - a.sc; });
-    if (!res.length) { zone.innerHTML = '<p class="vide">Rien trouvé pour « ' + esc(qr) + " ». Essaie un autre mot, sans faute de frappe.</p>"; return; }
+    if (!res.length) { zone.innerHTML = '<p class="vide">Rien trouvé pour « ' + esc(qr) + " »</p>"; return; }
     zone.innerHTML = res.slice(0, 30).map(function (r) {
       var e = r.e, p = e.nx.indexOf(mots[0]), ext = "";
       if (p >= 0) { var d = Math.max(0, p - 60); ext = (d ? "…" : "") + esc(e.x.substr(d, 170)) + "…"; }

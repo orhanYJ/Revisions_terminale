@@ -41,7 +41,7 @@ window.HLP = { ENTREES: [], ANIMS: {} };
   }
   H.CHIFFRES = { I: chiffre("I"), II: chiffre("II"), III: chiffre("III") };
   H.ACCUEIL_BAS = '<div class="carte lecture" style="margin-top:26px"><p class="surtitre">À savoir pour 2027</p><p style="margin:.2em 0">Une nouvelle note de service (11 septembre 2026) définit l’épreuve à partir de la session 2027 : 4 heures, un texte, une question d’<b>interprétation</b> et un <b>essai</b>, notés chacun sur 10, sur deux copies séparées. Comme depuis 2024, tout le programme de Terminale peut tomber. <a href="#epreuve">L’épreuve →</a></p></div>';
-  H.PIED = "Ex libris · HLP Terminale · Contenu original rédigé à partir du programme officiel (BO spécial n° 8 du 25 juillet 2019) et de la note de service du 11 septembre 2026. Extraits d’œuvres du domaine public d’après Wikisource ; œuvres protégées seulement résumées ou citées brièvement.";
+  H.PIED = "Ex libris · HLP Terminale · D’après le programme officiel (BO spécial n° 8 du 25 juillet 2019) et la note de service du 11 septembre 2026. Extraits d’œuvres du domaine public d’après Wikisource ; œuvres protégées seulement résumées ou citées brièvement";
   H.TITRES = { accueil: "Accueil", s2: "Semestre 2", epreuve: "L’épreuve", atelier: "Atelier de lecture", qui: "Qui a écrit ?", frise: "Frise", notions: "Tableau des notions", entrainement: "Entraînement", ressources: "Ressources" };
   H.PAGES_IDX = [
     { t: "Format de l’épreuve écrite (session 2027)", c: "L’épreuve", h: "#epreuve", g: "ep-format", x: "4 heures coefficient 16 deux questions interprétation essai 10 points copies séparées note de service 2026 programme limitatif" },

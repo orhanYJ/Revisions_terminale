@@ -238,7 +238,6 @@ h2{font-size:1.45rem;margin:26px 0 12px}
 .jour{background:var(--pri);color:var(--sur-pri);border:var(--b) solid var(--trait);border-radius:22px;box-shadow:0 6px 0 var(--trait);padding:18px;margin-top:18px;position:relative;overflow:hidden}
 .jour::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.12)}
 .jour h1{font-size:1.6rem;margin:0 0 4px;position:relative}
-.jour p{margin:0;opacity:.92;position:relative}
 .compteurs{display:flex;gap:8px;margin:14px 0 16px;position:relative}
 .compteurs div{flex:1;background:rgba(255,255,255,.16);border-radius:14px;padding:8px 6px;text-align:center}
 [data-theme="minuit"] .compteurs div{background:rgba(0,0,0,.14)}
@@ -666,12 +665,12 @@ body:not(.sans-ia) #seance .pied{padding-bottom:calc(88px + env(safe-area-inset-
 
 </style>
 <!-- compte:debut — connexion et synchronisation (../commun/compte/ ; outils/compte/build.py) ; à conserver lors des mises à jour -->
-<script src="../commun/compte/compte.js?v=dee2d30d"></script>
+<script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=13" defer></script>
 <!-- assistant:fin -->
-<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=f40f9f85" data-site="vocab" data-dans="#v-progres &gt; .profil" data-ou="apres" defer></script><!-- retour:fin -->
+<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=74574292" data-site="vocab" data-dans="#v-progres &gt; .profil" data-ou="apres" defer></script><!-- retour:fin -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -740,7 +739,7 @@ body:not(.sans-ia) #seance .pied{padding-bottom:calc(88px + env(safe-area-inset-
    Exemples et phrases : rédigés pour le site (pas de citation d'œuvre).
    ============================================================ */
 var LISTES = [
-{ id: "nuance", titre: "Nuancer et rédiger", sous: "Relier, concéder, nuancer, juger.", dispo: true, poids: 2, mots: /*mots:nuance*/[{"id":"n-it-could-be-argued-that","w":"it could be argued that","pos":"expression","ipa":"/ˈɑːɡjuːd/","reg":"formel","fr":"on pourrait soutenir que, il est permis de penser que","def":"A cautious way of introducing a view that some people might defend, without fully committing to it.","col":["it could be argued that","it could equally be argued that","it could be argued, however, that","one could argue that"],"ex":["[[It could be argued that]] the cheaper phone is the smarter buy, given how quickly they break.","[[It could be argued that]] the Treaty of Versailles made a second war more likely, not less."],"piege":"Tournure impersonnelle pour avancer une idée sans l'assumer entièrement. Variantes : <i>one could argue that</i>, <i>it can be argued that</i>. À doser : un essay doit aussi finir par trancher.","fam":"argue (v.) · argument (n.) · arguable (adj.)","trous":[{"s":"___ the New Deal did more for morale than for the economy.","a":"It could be argued that","fr":"On pourrait soutenir que le New Deal a fait plus pour le moral que pour l'économie."},
+{ id: "nuance", titre: "Nuancer et rédiger", sous: "Relier, concéder, nuancer, juger", dispo: true, poids: 2, mots: /*mots:nuance*/[{"id":"n-it-could-be-argued-that","w":"it could be argued that","pos":"expression","ipa":"/ˈɑːɡjuːd/","reg":"formel","fr":"on pourrait soutenir que, il est permis de penser que","def":"A cautious way of introducing a view that some people might defend, without fully committing to it.","col":["it could be argued that","it could equally be argued that","it could be argued, however, that","one could argue that"],"ex":["[[It could be argued that]] the cheaper phone is the smarter buy, given how quickly they break.","[[It could be argued that]] the Treaty of Versailles made a second war more likely, not less."],"piege":"Tournure impersonnelle pour avancer une idée sans l'assumer entièrement. Variantes : <i>one could argue that</i>, <i>it can be argued that</i>. À doser : un essay doit aussi finir par trancher.","fam":"argue (v.) · argument (n.) · arguable (adj.)","trous":[{"s":"___ the New Deal did more for morale than for the economy.","a":"It could be argued that","fr":"On pourrait soutenir que le New Deal a fait plus pour le moral que pour l'économie."},
 {"s":"___ the reform came too late to save the regime.","a":"It can be argued that","fr":"On peut soutenir que la réforme est arrivée trop tard pour sauver le régime."}],"ecris":"une phrase qui avance prudemment une interprétation d'un événement historique","formes":["it could be argued that","it can be argued that","it could equally be argued that","one could argue that","it might be argued that"]},
 {"id":"n-nevertheless","w":"nevertheless","pos":"adverb","ipa":"/ˌnevəðəˈles/","reg":"formel","fr":"néanmoins, pourtant, malgré tout","def":"Despite what has just been said; in spite of that.","col":["but nevertheless","it is nevertheless true that","nevertheless remains","and yet, nevertheless"],"ex":["It was pouring with rain; [[nevertheless]], we went for our usual walk.","The treaty had serious weaknesses. [[Nevertheless]], it kept the peace for almost twenty years."],"piege":"Se place en tête de phrase suivi d'une virgule, ou après un point-virgule (« <i>; nevertheless,</i> ») : jamais pour relier deux propositions par une simple virgule. Plus fort et plus formel que <i>however</i> ; <i>yet</i>, plus bref, peut relier directement deux propositions.","fam":"—","trous":[{"s":"The film was far too long. ___, I'm really glad I saw it.","a":"Nevertheless","fr":"Le film était bien trop long. Néanmoins, je suis vraiment content de l'avoir vu.","alt":["nevertheless","Nonetheless","nonetheless"]},
 {"s":"The army was exhausted and short of food; ___, it held the city for another month.","a":"nevertheless","fr":"L'armée était épuisée et manquait de vivres ; elle a néanmoins tenu la ville un mois de plus.","alt":["nonetheless"]}],"ecris":"une phrase où tu admets un problème mais maintiens ton point de vue","formes":["nevertheless"]},
@@ -1140,7 +1139,7 @@ var LISTES = [
 {"s":"The court ___ condemned the use of torture.","a":"unequivocally","fr":"Le tribunal a condamné sans équivoque le recours à la torture."}],"ecris":"une phrase qui exprime un jugement sans aucune ambiguïté","formes":["unequivocal","unequivocally"]},
 {"id":"n-as-such","w":"as such","pos":"expression","ipa":"/əz ˈsʌtʃ/","reg":"formel","fr":"en tant que tel, à proprement parler","def":"In the exact sense of the word; or, because of being what has just been described.","col":["not… as such","as such, it","recognised as such"],"ex":["There's no menu [[as such]]; the chef just cooks whatever is fresh.","He was the elected leader and, [[as such]], had the right to speak for the nation."],"piege":"Après un nom ou en fin de phrase, « à proprement parler » (« <i>no plan as such</i> ») ; en tête, « en cette qualité ». À l'écrit soigné, ne pas l'employer comme simple synonyme de <i>therefore</i>.","fam":"—","trous":[{"s":"He isn't a teacher ___, but he helps students with their homework.","a":"as such","fr":"Ce n'est pas un enseignant à proprement parler, mais il aide les élèves à faire leurs devoirs."},
 {"s":"She was the eldest daughter and, ___, she inherited the house.","a":"as such","fr":"Elle était la fille aînée et, à ce titre, elle a hérité de la maison."}],"ecris":"une phrase qui précise qu'une chose n'existe pas vraiment « en tant que telle »","formes":["as such"]}]/*fin*/ },
-{ id: "soutenu", titre: "Mots soutenus du quotidien", sous: "Mots d'un registre soutenu, utilisables dans tous les contextes.", dispo: true, mots: /*mots:soutenu*/[{"id":"s-address","w":"address","pos":"verb","ipa":"/əˈdres/","reg":"courant","fr":"traiter, s'attaquer à (un problème)","def":"To start dealing with a problem or question by thinking about it and taking action.","col":["address an issue","address the problem of","address concerns","fail to address"],"ex":["We need to [[address]] the noise problem before the neighbours complain again.","The essay never really [[addresses]] the question of who should pay for the reform."],"piege":"Ici, rien à voir avec une adresse postale. Verbe transitif direct : <i>address a problem</i> (pas <i>address to</i>). Pour le verbe, accent sur la 2e syllabe : /əˈdres/.","fam":"address (n.) · unaddressed (adj.)","trous":[{"s":"The new law fails to ___ the real causes of poverty.","a":"address","fr":"La nouvelle loi ne s'attaque pas aux vraies causes de la pauvreté."},
+{ id: "soutenu", titre: "Mots soutenus du quotidien", sous: "Mots d'un registre soutenu, utilisables dans tous les contextes", dispo: true, mots: /*mots:soutenu*/[{"id":"s-address","w":"address","pos":"verb","ipa":"/əˈdres/","reg":"courant","fr":"traiter, s'attaquer à (un problème)","def":"To start dealing with a problem or question by thinking about it and taking action.","col":["address an issue","address the problem of","address concerns","fail to address"],"ex":["We need to [[address]] the noise problem before the neighbours complain again.","The essay never really [[addresses]] the question of who should pay for the reform."],"piege":"Ici, rien à voir avec une adresse postale. Verbe transitif direct : <i>address a problem</i> (pas <i>address to</i>). Pour le verbe, accent sur la 2e syllabe : /əˈdres/.","fam":"address (n.) · unaddressed (adj.)","trous":[{"s":"The new law fails to ___ the real causes of poverty.","a":"address","fr":"La nouvelle loi ne s'attaque pas aux vraies causes de la pauvreté."},
 {"s":"By the end, the speaker had ___ every concern raised by the audience.","a":"addressed","fr":"À la fin, l'intervenant avait répondu à chacune des inquiétudes soulevées par le public."}],"ecris":"une phrase sur un problème que ton lycée ou ta ville devrait traiter","formes":["address","addresses","addressed","addressing"]},
 {"id":"s-striking","w":"striking","pos":"adjective","ipa":"/ˈstraɪkɪŋ/","reg":"courant","fr":"frappant, saisissant","def":"So unusual, clear or attractive that it immediately catches your attention.","col":["a striking contrast","a striking resemblance","a striking example of","strikingly similar"],"ex":["There is a [[striking]] resemblance between my brother and our grandfather at his age.","The most [[striking]] feature of the 1930s is how quickly democracies collapsed across Europe."],"piege":"Plus fort que <i>noticeable</i> : ce qui est <i>striking</i> saute aux yeux. Très utile en analyse : <i>What is striking is that…</i>","fam":"strikingly (adv.) · strike (v.)","trous":[{"s":"The ___ contrast between rich and poor districts shocked the visitors.","a":"striking","fr":"Le contraste frappant entre quartiers riches et pauvres a choqué les visiteurs."},
 {"s":"The two paintings are ___ similar, although they were made a century apart.","a":"strikingly","fr":"Les deux tableaux sont étonnamment semblables, bien qu'ils aient été peints à un siècle d'écart."}],"ecris":"une phrase sur un contraste ou une ressemblance qui t'a frappé","formes":["striking","strikingly"]},
@@ -1730,7 +1729,7 @@ var LISTES = [
 {"s":"The house was small but ___, built to resist the storms.","a":"sturdy","fr":"La maison était petite mais robuste, construite pour résister aux tempêtes.","alt":["solid","strong","robust"]}],"ecris":"une phrase sur un objet solide","formes":["sturdy","sturdier","sturdily"]},
 {"id":"s-inadvertently","w":"inadvertently","pos":"adverb","ipa":"/ˌɪnədˈvɜːtəntli/","reg":"formel","fr":"par mégarde, involontairement","def":"Without intending to; by accident.","col":["inadvertently reveal","inadvertently cause","inadvertently delete","perhaps inadvertently"],"ex":["I [[inadvertently]] sent the message to the whole class group instead of my friend.","By humiliating Germany, the treaty [[inadvertently]] fed the resentment that Hitler exploited."],"piege":"Plus soutenu que <i>by accident</i> ou <i>accidentally</i>. Idéal pour nuancer la responsabilité : l'action a des effets <b>non voulus</b>.","fam":"inadvertent (adj.)","trous":[{"s":"He ___ deleted all the photos while trying to free up space.","a":"inadvertently","alt":["accidentally","mistakenly"],"fr":"Il a supprimé par mégarde toutes les photos en essayant de libérer de l'espace."},
 {"s":"The ban ___ created a huge black market.","a":"inadvertently","alt":["unintentionally","accidentally"],"fr":"L'interdiction a involontairement créé un énorme marché noir."}],"ecris":"une phrase sur une décision qui a eu des effets involontaires","formes":["inadvertently","inadvertent"]}]/*fin*/ },
-{ id: "phrasal", titre: "Phrasal verbs et expressions", sous: "Verbes à particule et expressions courantes.", dispo: true, mots: /*mots:phrasal*/[{"id":"p-look-forward-to","w":"look forward to","pos":"phrasal verb","ipa":"/lʊk ˈfɔːwəd tə/","reg":"courant","fr":"attendre avec impatience, avoir hâte de","def":"To feel happy and excited about something that is going to happen.","col":["really look forward to","look forward to hearing from you","something to look forward to","eagerly look forward to"],"ex":["I'm really [[looking forward to]] the summer holidays after such a long term.","Many voters were [[looking forward to]] real change, but the reforms came slowly."],"piege":"<b>to</b> est ici une préposition : il est suivi d'un nom ou d'un verbe en <b>-ing</b> (<i>I look forward to seeing you</i>, jamais <i>to see</i>). Formule de fin de lettre : <i>I look forward to hearing from you</i>.","fam":"—","trous":[{"s":"We're all ___ meeting the new team next week.","a":"looking forward to","fr":"Nous avons tous hâte de rencontrer la nouvelle équipe la semaine prochaine."},
+{ id: "phrasal", titre: "Phrasal verbs et expressions", sous: "Verbes à particule et expressions courantes", dispo: true, mots: /*mots:phrasal*/[{"id":"p-look-forward-to","w":"look forward to","pos":"phrasal verb","ipa":"/lʊk ˈfɔːwəd tə/","reg":"courant","fr":"attendre avec impatience, avoir hâte de","def":"To feel happy and excited about something that is going to happen.","col":["really look forward to","look forward to hearing from you","something to look forward to","eagerly look forward to"],"ex":["I'm really [[looking forward to]] the summer holidays after such a long term.","Many voters were [[looking forward to]] real change, but the reforms came slowly."],"piege":"<b>to</b> est ici une préposition : il est suivi d'un nom ou d'un verbe en <b>-ing</b> (<i>I look forward to seeing you</i>, jamais <i>to see</i>). Formule de fin de lettre : <i>I look forward to hearing from you</i>.","fam":"—","trous":[{"s":"We're all ___ meeting the new team next week.","a":"looking forward to","fr":"Nous avons tous hâte de rencontrer la nouvelle équipe la semaine prochaine."},
 {"s":"After a long winter, the whole town was ___ the spring festival.","a":"looking forward to","fr":"Après un long hiver, toute la ville attendait avec impatience la fête du printemps."}],"ecris":"une phrase sur un événement que tu attends avec impatience","formes":["look forward to","looks forward to","looked forward to","looking forward to"]},
 {"id":"p-bear-in-mind","w":"bear in mind","pos":"expression","ipa":"/ˌbeər ɪn ˈmaɪnd/","reg":"courant","fr":"garder à l'esprit, ne pas oublier","def":"To remember a fact or piece of information and consider it when you act or judge.","col":["bear in mind that","bear this in mind","worth bearing in mind","please bear in mind"],"ex":["[[Bear in mind]] that the last train leaves at eleven, so don't be late.","It is worth [[bearing in mind]] that most refugees stay in neighbouring countries."],"piege":"Un complément court se place au milieu : <i>bear <b>this</b> in mind</i>, pas <i>bear in mind this</i>. Un peu plus soutenu que <i>keep in mind</i>, qui a le même sens.","fam":"—","trous":[{"s":"Please ___ that the museum is closed on Mondays.","a":"bear in mind","fr":"Gardez à l'esprit que le musée est fermé le lundi."},
 {"s":"When reading this poster, we must ___ that it was made for propaganda.","a":"bear in mind","fr":"En lisant cette affiche, il faut garder à l'esprit qu'elle a été faite pour la propagande.","alt":["keep in mind"]}],"ecris":"une phrase qui met quelqu'un en garde avant un voyage ou une épreuve","formes":["bear in mind","bear it in mind","bear this in mind","bear that in mind","bear them in mind","bears in mind","bears it in mind","bears this in mind","bears that in mind","bears them in mind","bore in mind","bore it in mind","bore this in mind","bore that in mind","bore them in mind","borne in mind","borne it in mind","borne this in mind","borne that in mind","borne them in mind","bearing in mind","bearing it in mind","bearing this in mind","bearing that in mind","bearing them in mind"]},
@@ -2130,7 +2129,7 @@ var LISTES = [
 {"s":"Please don't put me ___ with questions like that.","a":"on the spot","fr":"S'il te plaît, ne me mets pas dans l'embarras avec des questions pareilles."}],"ecris":"une phrase sur une décision prise sur-le-champ","formes":["on the spot"]},
 {"id":"p-in-hindsight","w":"in hindsight","pos":"expression","ipa":"/ɪn ˈhaɪndsaɪt/","reg":"courant","fr":"avec le recul, rétrospectivement","def":"When you look back at a past event and understand it better than you did at the time.","col":["in hindsight","with hindsight","with the benefit of hindsight"],"ex":["[[In hindsight]], I should have started revising much earlier.","[[In hindsight]], appeasement looks like a tragic mistake, but many saw it as wise in 1938."],"piege":"Synonymes : <i>with hindsight</i>, <i>looking back</i>. Utile en histoire, mais attention à l'anachronisme : juger le passé avec ce qu'on sait aujourd'hui.","fam":"hindsight (n.)","trous":[{"s":"___, the decision to close the factory was a mistake.","a":"In hindsight","fr":"Avec le recul, la décision de fermer l'usine était une erreur."},
 {"s":"___, the crash of 1929 seems almost predictable.","a":"In hindsight","fr":"Avec le recul, le krach de 1929 paraît presque prévisible.","alt":["With hindsight"]}],"ecris":"une phrase qui juge une décision du passé avec le recul","formes":["in hindsight","with hindsight","hindsight"]}]/*fin*/ },
-{ id: "emotions", titre: "Les gens et les émotions", sous: "Caractère, attitudes, sentiments, relations.", dispo: true, mots: /*mots:emotions*/[{"id":"e-reassure","w":"reassure","pos":"verb","ipa":"/ˌriːəˈʃʊə/","reg":"courant","fr":"rassurer","def":"To say or do something that makes someone feel less worried or afraid.","col":["reassure someone that","try to reassure","be reassured by","a reassuring smile"],"ex":["The nurse [[reassured]] me that the injection would not hurt.","The government tried to [[reassure]] the public that food prices would soon stabilise."],"piege":"Construction directe : <i>reassure <b>someone</b> that…</i> (pas de <i>to</i>). Ne pas confondre avec <i>ensure</i> (garantir) ni <i>insure</i> (assurer contre un risque).","fam":"reassurance (n.) · reassuring (adj.) · reassuringly (adv.)","trous":[{"s":"The doctor ___ her that the results were perfectly normal.","a":"reassured","fr":"Le médecin l'a rassurée : les résultats étaient parfaitement normaux."},
+{ id: "emotions", titre: "Les gens et les émotions", sous: "Caractère, attitudes, sentiments, relations", dispo: true, mots: /*mots:emotions*/[{"id":"e-reassure","w":"reassure","pos":"verb","ipa":"/ˌriːəˈʃʊə/","reg":"courant","fr":"rassurer","def":"To say or do something that makes someone feel less worried or afraid.","col":["reassure someone that","try to reassure","be reassured by","a reassuring smile"],"ex":["The nurse [[reassured]] me that the injection would not hurt.","The government tried to [[reassure]] the public that food prices would soon stabilise."],"piege":"Construction directe : <i>reassure <b>someone</b> that…</i> (pas de <i>to</i>). Ne pas confondre avec <i>ensure</i> (garantir) ni <i>insure</i> (assurer contre un risque).","fam":"reassurance (n.) · reassuring (adj.) · reassuringly (adv.)","trous":[{"s":"The doctor ___ her that the results were perfectly normal.","a":"reassured","fr":"Le médecin l'a rassurée : les résultats étaient parfaitement normaux."},
 {"s":"He called his parents to ___ them that he had arrived safely.","a":"reassure","fr":"Il a appelé ses parents pour les rassurer : il était bien arrivé."}],"ecris":"une phrase sur une personne qui calme l'inquiétude d'une autre","formes":["reassure","reassures","reassured","reassuring","reassurance","reassuringly"]},
 {"id":"e-aloof","w":"aloof","pos":"adjective","ipa":"/əˈluːf/","reg":"courant","fr":"distant, froid, réservé","def":"Not friendly or interested in other people; keeping yourself emotionally apart.","col":["remain aloof from","cold and aloof","an aloof manner","seem aloof"],"ex":["My new neighbour seemed [[aloof]] at first, but she is just very shy.","The king remained [[aloof]] from his people while the country slid into famine."],"piege":"Connotation plutôt <b>négative</b> : froideur, supériorité. Construction : <i>aloof <b>from</b></i> something. Pour une simple timidité, dites <i>reserved</i> ou <i>shy</i>.","fam":"aloofness (n.)","trous":[{"s":"He stood ___ in a corner of the party, refusing to talk to anyone.","a":"aloof","fr":"Il restait à l'écart dans un coin de la fête, refusant de parler à qui que ce soit."},
 {"s":"Critics accused the president of being ___ from the daily struggles of ordinary voters.","a":"aloof","fr":"Les critiques accusaient le président d'être indifférent aux difficultés quotidiennes des électeurs ordinaires."}],"ecris":"une phrase sur une personne qui garde ses distances avec les autres","formes":["aloof","aloofness"]},
@@ -2530,7 +2529,7 @@ var LISTES = [
 {"s":"Elderly people often feel ___ by staff who speak to them like children.","a":"patronised","fr":"Les personnes âgées se sentent souvent traitées avec condescendance par un personnel qui leur parle comme à des enfants."}],"ecris":"une phrase sur une remarque condescendante","formes":["patronise","patronises","patronised","patronising","patronisingly"]},
 {"id":"e-fickle","w":"fickle","pos":"adjective","ipa":"/ˈfɪkl/","reg":"courant","fr":"inconstant, versatile, changeant","def":"Often changing your opinions, feelings or loyalties, so that people cannot rely on you.","col":["fickle fans","the fickle public","fickle friends","fickle fortune"],"ex":["My cat is [[fickle]]: one day she loves a food, the next day she refuses it.","Public opinion is [[fickle]], and a popular leader can be rejected within months."],"piege":"Négatif : <b>manque de constance</b> dans les sentiments ou la loyauté. Synonyme formel : <i>capricious</i>. Expression : <i>the fickle finger of fate</i> (les caprices du destin).","fam":"fickleness (n.)","trous":[{"s":"Pop stars know that fans are ___ and quickly move on to the next idol.","a":"fickle","fr":"Les pop stars savent que les fans sont versatiles et passent vite à l'idole suivante."},
 {"s":"The ___ of the electorate makes long-term planning difficult for governments.","a":"fickleness","fr":"L'inconstance de l'électorat rend la planification à long terme difficile pour les gouvernements."}],"ecris":"une phrase sur une personne ou un public inconstant","formes":["fickle","fickleness"]}]/*fin*/ },
-{ id: "juste", titre: "Le mot juste", sous: "Mots moins courants et plus précis (niveau C1-C2).", dispo: true, mots: /*mots:juste*/[{"id":"j-salient","w":"salient","pos":"adjective","ipa":"/ˈseɪliənt/","reg":"formel","fr":"essentiel, principal, marquant","def":"Most noticeable or most important among several points or features.","col":["the salient points","the salient features","salient facts","particularly salient"],"ex":["Just give me the [[salient]] points; I don't need every detail of the meeting.","The most [[salient]] feature of the election was the collapse of the traditional parties."],"piege":"En français, « saillant » évoque souvent ce qui dépasse physiquement ; en anglais, <i>salient</i> s'emploie surtout pour les idées : <i>the salient points</i> = les points essentiels.","fam":"salience (n.)","trous":[{"s":"Her summary picked out the three ___ facts and ignored the rest.","a":"salient","fr":"Son résumé a retenu les trois faits essentiels et a laissé de côté le reste."},
+{ id: "juste", titre: "Le mot juste", sous: "Mots moins courants et plus précis (niveau C1-C2)", dispo: true, mots: /*mots:juste*/[{"id":"j-salient","w":"salient","pos":"adjective","ipa":"/ˈseɪliənt/","reg":"formel","fr":"essentiel, principal, marquant","def":"Most noticeable or most important among several points or features.","col":["the salient points","the salient features","salient facts","particularly salient"],"ex":["Just give me the [[salient]] points; I don't need every detail of the meeting.","The most [[salient]] feature of the election was the collapse of the traditional parties."],"piege":"En français, « saillant » évoque souvent ce qui dépasse physiquement ; en anglais, <i>salient</i> s'emploie surtout pour les idées : <i>the salient points</i> = les points essentiels.","fam":"salience (n.)","trous":[{"s":"Her summary picked out the three ___ facts and ignored the rest.","a":"salient","fr":"Son résumé a retenu les trois faits essentiels et a laissé de côté le reste."},
 {"s":"In your conclusion, recall only the most ___ arguments of your essay.","a":"salient","fr":"Dans ta conclusion, rappelle seulement les arguments les plus marquants de ta dissertation."}],"ecris":"une phrase qui résume les points essentiels d'un débat","formes":["salient","salience"]},
 {"id":"j-reiterate","w":"reiterate","pos":"verb","ipa":"/riˈɪtəreɪt/","reg":"formel","fr":"réaffirmer, répéter avec insistance","def":"To say something again, usually to make it clearer or to stress that you really mean it.","col":["reiterate a point","reiterate a commitment","reiterate one's support for","reiterate that"],"ex":["Let me [[reiterate]]: nobody leaves the building before the alarm stops.","The minister [[reiterated]] that the reform would not raise taxes for ordinary families."],"piege":"Plus précis que <i>repeat</i> : on redit pour insister ou rassurer. Transitif direct : <i>reiterate a point</i>, jamais <i>reiterate on</i>.","fam":"reiteration (n.)","trous":[{"s":"In her conclusion, she ___ her main argument in a single, memorable sentence.","a":"reiterated","fr":"Dans sa conclusion, elle a réaffirmé son argument principal en une phrase mémorable.","alt":["restated"]},
 {"s":"The company has ___ its commitment to cutting emissions, despite falling profits.","a":"reiterated","fr":"L'entreprise a réaffirmé son engagement à réduire ses émissions, malgré la baisse de ses bénéfices.","alt":["reaffirmed","restated"]}],"ecris":"une phrase où quelqu'un redit un point important pour insister","formes":["reiterate","reiterates","reiterated","reiterating","reiteration"]},
@@ -2930,7 +2929,7 @@ var LISTES = [
 {"s":"Watching sport gives fans a ___ thrill of victory.","a":"vicarious","fr":"Regarder du sport procure aux supporters le frisson de la victoire par procuration."}],"ecris":"une phrase sur une expérience que tu as vécue par procuration","formes":["vicariously","vicarious"]},
 {"id":"j-epiphany","w":"epiphany","pos":"noun","ipa":"/ɪˈpɪfəni/","reg":"formel","fr":"révélation, déclic","def":"A sudden moment when you understand something important for the first time.","col":["have an epiphany","a moment of epiphany","a sudden epiphany"],"ex":["I had an [[epiphany]] in the shower: I'd chosen the wrong subject.","The character's [[epiphany]] in the final chapter changes how we read the whole novel."],"piege":"Avec une minuscule, rien de religieux : un déclic soudain. Avec une majuscule, l'Épiphanie (fête chrétienne).","fam":"epiphanic (adj., rare)","trous":[{"s":"Halfway through the talk, he had an ___: the two theories described the same thing.","a":"epiphany","fr":"Au milieu de la conférence, il a eu une révélation : les deux théories décrivaient la même chose.","alt":["insight","revelation"]},
 {"s":"Travelling alone gave her a kind of ___ about what she wanted from life.","a":"epiphany","fr":"Voyager seule lui a apporté une sorte de déclic sur ce qu'elle attendait de la vie.","alt":["revelation"]}],"ecris":"une phrase sur un déclic soudain que tu as eu","formes":["epiphany","epiphanies"]}]/*fin*/ },
-{ id: "argu", titre: "Argumenter et nuancer", sous: "Vocabulaire de l'essay, du DBQ et de l'oral.", dispo: true, mots: [
+{ id: "argu", titre: "Argumenter et nuancer", sous: "Vocabulaire de l'essay, du DBQ et de l'oral", dispo: true, mots: [
 { id: "assess", w: "assess", pos: "verb", ipa: "/əˈses/", reg: "formel",
   fr: "évaluer, juger (en pesant le pour et le contre)",
   def: "To judge how important, true or successful something is, after weighing the evidence.",
@@ -3480,16 +3479,16 @@ function messageBlot(nv, rv, fini, gn, rt) {
   var h = new Date().getHours(), s = serie(), xp = etat.xp || 0, n = niveau(xp), reste = seuil(n + 1) - xp;
   var pr = window.Compte && Compte.profil() ? Compte.profil().nom : "";
   var salut = (h >= 5 && h < 18 ? "Bonjour" : "Bonsoir") + (pr ? " " + pr : "") + ".";
-  if (!etat.seances) return "Chaque jour : " + etat.parJour + " mots nouveaux, puis les révisions.";
-  if (fini) return s >= 2 ? "Série : " + s + " jours d'affilée." : reste + " XP avant le niveau " + (n + 1) + ".";
+  if (!etat.seances) return "Chaque jour : " + etat.parJour + " mots nouveaux, puis les révisions";
+  if (fini) return s >= 2 ? "Série : " + s + " jours d'affilée" : reste + " XP avant le niveau " + (n + 1);
   var m = [];
-  if (s >= 2) m.push(salut + " Série : " + s + " jours d'affilée.");
-  if (rv.length >= 8) m.push(salut + " " + rv.length + " mots à réviser aujourd'hui.");
-  if (reste <= 120) m.push(reste + " XP avant le niveau " + (n + 1) + ".");
-  if (nv.length) m.push(salut + " " + pluriel(nv.length, "mot nouveau", "mots nouveaux") + " aujourd'hui.");
-  if (gn && gn.length) m.push(salut + " Grammaire du jour : « " + gn[0].titre + " ».");
-  if (rt && rt.length) m.push(salut + " On reprend « " + rt[0].titre + " » : relis l'essentiel, puis trois exercices.");
-  if (!m.length) m.push(salut + " " + (rv.length ? pluriel(rv.length, "mot à réviser", "mots à réviser") + " aujourd'hui." : "Rien à réviser aujourd'hui."));
+  if (s >= 2) m.push(salut + " Série : " + s + " jours d'affilée");
+  if (rv.length >= 8) m.push(salut + " " + rv.length + " mots à réviser aujourd'hui");
+  if (reste <= 120) m.push(reste + " XP avant le niveau " + (n + 1));
+  if (nv.length) m.push(salut + " " + pluriel(nv.length, "mot nouveau", "mots nouveaux") + " aujourd'hui");
+  if (gn && gn.length) m.push(salut + " Grammaire du jour : « " + gn[0].titre + " »");
+  if (rt && rt.length) m.push(salut + " On reprend « " + rt[0].titre + " » : relis l'essentiel, puis trois exercices");
+  if (!m.length) m.push(salut + " " + (rv.length ? pluriel(rv.length, "mot à réviser", "mots à réviser") + " aujourd'hui" : "Rien à réviser aujourd'hui"));
   return pick(m);
 }
 function pick(t) { return t[Math.floor(Math.random() * t.length)]; }
@@ -3561,25 +3560,19 @@ function rendreJour() {
   var fini = !!(etat.jours[d] && etat.jours[d].fini && !nv.length && !rv.length && !gn.length && !grv.length && !rt.length);
   var restants = MOTS.length - nbVus();
   var minutes = Math.max(2, Math.round(nv.length * 2 + rv.length * 0.6 + gn.length * 3 + rt.length * 2 + grv.length * 0.8));
-  var quoi = [];
-  if (nv.length) quoi.push("tes " + pluriel(nv.length, "mot nouveau", "mots nouveaux"));
-  if (gn.length) quoi.push(gn.length > 1 ? gn.length + " points de grammaire" : "un point de grammaire");
-  if (rt.length) quoi.push("un point de grammaire à reprendre");
-  var programme = quoi.length ? "D'abord " + quoi.join(" et ") + (nrv ? ", puis " + pluriel(nrv, "révision") : "") + "." : (nrv ? "Au programme : " + pluriel(nrv, "révision") + "." : "");
   var h = '<div class="heros">' + blot(fini ? "dort" : "", 104, "accueil") +
     '<div class="bulle" role="status">' + esc(messageBlot(nv, rv, fini, gn, rt)) + '</div></div>' +
     '<div class="jour">' +
     '<h1 id="t-jour">' + (fini ? "Séance du jour faite" : "Ta séance du jour") + '</h1>' +
-    (fini || !programme ? '' : '<p>' + esc(programme) + '</p>') +
     '<div class="compteurs">' +
     '<div><b>' + nv.length + '</b><span>' + (GRAM.length ? 'mots' : 'nouveaux') + '</span></div>' +
     (GRAM.length ? '<div><b>' + (gn.length + rt.length) + '</b><span>grammaire</span></div>' : '') +
     '<div><b>' + nrv + '</b><span>à revoir</span></div>' +
     '<div><b>' + (nv.length || nrv || gn.length || rt.length ? minutes : 0) + '</b><span>minutes</span></div></div>' +
     (nv.length || nrv || gn.length || rt.length ? '<button class="btn large" data-go>Commencer</button>'
-      : (fini ? '<div class="fait">✓ Prochaine séance demain.</div>' : (!restants ? '<div class="fait">Tous les mots ont été vus.</div>' : ''))) +
-    (!stockageOk ? '<div class="alerte" role="status">Ce navigateur refuse l\'enregistrement (navigation privée ?) : ta progression sera perdue à la fermeture.</div>' : '') +
-    '</div>' + (vusLibres().length >= 4 || gramVus().length >= 2 ? '<div class="carte libre">' + ic("cible") + '<div class="l-txt"><b>Entraînement libre</b><span>' + (gramVus().length ? 'Mots et grammaire déjà vus' : '10 mots déjà vus') + ', hors séance du jour.</span></div><button class="btn sec" data-libre>Réviser</button></div>' : '') +
+      : (fini ? '<div class="fait">✓ Prochaine séance demain</div>' : (!restants ? '<div class="fait">Tous les mots ont été vus</div>' : ''))) +
+    (!stockageOk ? '<div class="alerte" role="status">Ce navigateur n\'enregistre rien (navigation privée ?) : ta progression sera perdue à la fermeture</div>' : '') +
+    '</div>' + (vusLibres().length >= 4 || gramVus().length >= 2 ? '<div class="carte libre">' + ic("cible") + '<div class="l-txt"><b>Entraînement libre</b><span>' + (gramVus().length ? 'Mots et grammaire déjà vus' : '10 mots déjà vus') + ', hors séance du jour</span></div><button class="btn sec" data-libre>Réviser</button></div>' : '') +
     cheminHTML(fini);
   document.getElementById("v-jour").innerHTML = h;
   document.querySelectorAll("#v-jour [data-go]").forEach(function (b) { b.onclick = demarrer; });
@@ -3672,7 +3665,7 @@ function pastille(n) {
 function minutesDe(h) { var p = (h || "18:30").split(":"); return (+p[0] || 0) * 60 + (+p[1] || 0); }
 function texteRappel() {
   var s = serie();
-  return "Séance du jour pas encore faite" + (s > 0 ? " (série : " + pluriel(s, "jour") + ")." : ".");
+  return "Séance du jour pas encore faite" + (s > 0 ? " (série : " + pluriel(s, "jour") + ")" : "");
 }
 /* appli ouverte (ou onglet en arrière-plan) : un minuteur suffit */
 var tLocal = 0;
@@ -3736,30 +3729,30 @@ function activerNotif(box) {
   if (!box.checked) {
     r.notif = false; enregistrer();
     if (navigator.serviceWorker) navigator.serviceWorker.ready.then(function (reg) { if (reg.periodicSync) reg.periodicSync.unregister("wordsmith-rappel").catch(function () {}); });
-    msgRappel("Notifications coupées.");
+    msgRappel("Notifications coupées");
     return;
   }
   if (!("Notification" in window) || !navigator.serviceWorker) {
     box.checked = false;
-    msgRappel("Ce navigateur ne gère pas les notifications : utilise l'agenda.");
+    msgRappel("Ce navigateur ne gère pas les notifications : passe par l'agenda");
     return;
   }
   Notification.requestPermission().then(function (p) {
     if (p !== "granted") {
       box.checked = false;
-      msgRappel("Notifications refusées (réglages du navigateur). L'agenda reste possible.");
+      msgRappel("Notifications refusées dans les réglages du navigateur. Reste l'agenda");
       return;
     }
     r.notif = true; enregistrer();
     navigator.serviceWorker.ready.then(function (reg) {
-      reg.showNotification("Wordsmith", { body: "Rappel activé : notification vers " + r.heure + " si la séance n'est pas faite.", icon: "icon-192.png", badge: "icon-192.png", tag: "rappel" }).catch(function () {});
+      reg.showNotification("Wordsmith", { body: "Rappel activé : notification vers " + r.heure + " si la séance n'est pas faite", icon: "icon-192.png", badge: "icon-192.png", tag: "rappel" }).catch(function () {});
       if (!reg.periodicSync) {
-        msgRappel("Notifications autorisées, mais pas appli fermée sur ce navigateur : utilise aussi l'agenda.");
+        msgRappel("Notifications autorisées, mais pas quand l'appli est fermée sur ce navigateur : garde aussi l'agenda");
         return;
       }
       var essai = function () {
         return reg.periodicSync.register("wordsmith-rappel", { minInterval: 6 * 3600 * 1000 }).then(function () {
-          msgRappel("Notifications activées. Le téléphone choisit le moment exact : l'agenda est plus précis.");
+          msgRappel("Notifications activées. Le téléphone choisit l'heure exacte, l'agenda est plus précis");
         });
       };
       (navigator.permissions ? navigator.permissions.query({ name: "periodic-background-sync" }) : Promise.resolve({ state: "granted" }))
@@ -3768,7 +3761,7 @@ function activerNotif(box) {
           return essai();
         })
         .catch(function () {
-          msgRappel("Notifications autorisées. Appli fermée : installer Wordsmith sur l'écran d'accueil (Chrome, Android), ou utiliser l'agenda.");
+          msgRappel("Notifications autorisées. Pour en recevoir appli fermée, installe Wordsmith sur l'écran d'accueil (Chrome, Android) ou passe par l'agenda");
         });
     });
   });
@@ -3780,12 +3773,12 @@ function rappelHTML() {
     '<input type="time" id="r-heure" class="champ-heure" value="' + esc(r.heure) + '">' +
     '<div class="actions"><button class="btn sec" id="r-google">Ajouter à Google Agenda</button><button class="btn sec" id="r-ics">Autre agenda (iPhone…)</button></div>' +
     (notifOk ? '<label class="actif"><input type="checkbox" id="r-notif"' + (r.notif && Notification.permission === "granted" ? ' checked' : '') + '> Notifications de l\'appli</label>' : '') +
-    '<p class="petit muted" id="r-msg" style="margin:8px 0 0" aria-live="polite">' + (notifOk ? 'Android, appli installée : notification si la séance du jour n\'est pas faite.' : '') + '</p></div>';
+    '<p class="petit muted" id="r-msg" style="margin:8px 0 0" aria-live="polite">' + (notifOk ? 'Sur Android, appli installée : une notification si la séance du jour n\'est pas faite' : '') + '</p></div>';
 }
 function brancherRappel() {
   var h = document.getElementById("r-heure");
   if (!h) return;
-  h.onchange = function () { if (/^\d\d:\d\d$/.test(h.value)) { reglesRappel().heure = h.value; enregistrer(); msgRappel("Heure enregistrée : " + h.value + ". À changer aussi dans l'agenda."); } };
+  h.onchange = function () { if (/^\d\d:\d\d$/.test(h.value)) { reglesRappel().heure = h.value; enregistrer(); msgRappel("Heure enregistrée : " + h.value + ". Pense à la changer aussi dans l'agenda"); } };
   document.getElementById("r-google").onclick = agendaGoogle;
   document.getElementById("r-ics").onclick = agendaIcs;
   var n = document.getElementById("r-notif");
@@ -3820,7 +3813,7 @@ function rendreProgres() {
   var h = '<div class="carte profil" style="margin-top:18px">' + blot("joie", 92) + '<div style="flex:1"><div class="p-t" id="t-progres">Niveau ' + n + '<br>' + esc(titre(n)) + '</div>' +
     '<div class="niv" style="margin:8px 0 6px"><span class="niv-xp">' + (xp - bas) + ' / ' + (haut - bas) + ' XP</span></div>' +
     '<div class="jauge"><i style="width:' + Math.round((xp - bas) / (haut - bas) * 100) + '%"></i></div>' +
-    (prochain ? '<p class="petit muted" style="margin:8px 0 0">Niveau ' + prochain.niv + ' : Blot gagne ' + prochain.nom + '.</p>' : '') + '</div></div>' +
+    (prochain ? '<p class="petit muted" style="margin:8px 0 0">Niveau ' + prochain.niv + ' : Blot gagne ' + prochain.nom + '</p>' : '') + '</div></div>' +
     '<h2>Statistiques</h2><div class="tuiles">' +
     '<div class="tuile">' + ic("feu", "c-feu") + '<div><b>' + serie() + '</b><span>série actuelle</span></div></div>' +
     '<div class="tuile">' + ic("coffre") + '<div><b>' + (etat.record || 0) + '</b><span>meilleure série</span></div></div>' +
@@ -3830,7 +3823,7 @@ function rendreProgres() {
     '<div class="boites" role="img" aria-label="Répartition des mots par boîte">' +
     compte.map(function (c) { return '<div class="boite"><b>' + c + '</b><div class="barre" style="height:' + Math.round(c / max * 108) + 'px"></div></div>'; }).join("") +
     '</div><div class="boites-l">' + noms.map(function (x) { return '<span>' + x + '</span>'; }).join("") + '</div>' +
-    '<p class="petit muted" style="margin:12px 0 0">Un mot est acquis à partir de la boîte 4. ' + pluriel(nbAcquis(), "mot acquis", "mots acquis") + ' sur ' + MOTS.length + '.</p></div>' +
+    '<p class="petit muted" style="margin:12px 0 0">Un mot est acquis à partir de la boîte 4. ' + pluriel(nbAcquis(), "mot acquis", "mots acquis") + ' sur ' + MOTS.length + '</p></div>' +
     '<h2>Badges</h2><div class="carte"><div class="badges">' + BADGES.map(function (b) { return badgeHTML(b, etat.badges && etat.badges[b.id]); }).join("") + '</div></div>' +
     '<h2>Mots acquis par liste</h2><div class="carte"><ul class="par-liste">' + parListe + '</ul></div>' +
     gramProfil() +
@@ -3845,24 +3838,24 @@ function rendreProgres() {
     [3, 5, 8].map(function (k) { return '<button data-par="' + k + '" aria-pressed="' + (etat.parJour === k) + '">' + k + '</button>'; }).join("") +
     '</div>' + (GRAM.length ? '<label class="titre-r" id="l-gram" style="display:block;margin-top:14px">Un point de grammaire nouveau tous les…</label><div class="seg" role="group" aria-labelledby="l-gram">' +
     [[2, "2 jours"], [3, "3 jours"], [0, "Pause"]].map(function (k) { return '<button data-gpar="' + k[0] + '" aria-pressed="' + (gramRythme() === k[0]) + '">' + k[1] + '</button>'; }).join("") + '</div>' : '') +
-    '<p class="petit muted" style="margin:8px 0 0">' + MOTS.length + ' mots : environ ' + Math.round(MOTS.length / 5 / 30) + ' mois à 5 par jour.</p>' +
+    '<p class="petit muted" style="margin:8px 0 0">' + MOTS.length + ' mots : environ ' + Math.round(MOTS.length / 5 / 30) + ' mois à 5 par jour</p>' +
     '<label class="actif"><input type="checkbox" id="son"' + (etat.son === false ? '' : ' checked') + '> Sons et vibrations</label></div>' +
     rappelHTML() +
     '<details class="carte aide" style="margin-top:14px"><summary><h2>Comment ça marche</h2></summary><ol class="methode">' +
-    '<li><b>Découvrir</b> : la définition en anglais, les mots qui vont avec, deux exemples, le piège. Le français reste caché.</li>' +
-    '<li><b>Comprendre</b> : retrouver le bon sens du mot dans une phrase.</li>' +
-    '<li><b>Retrouver</b> : écrire le mot dans une phrase à trous.</li>' +
-    '<li><b>Revoir</b> : après les mots du jour, les anciens reviennent après 1, 3, 7, 14 puis 30 jours. Une erreur fait revenir le mot le lendemain.</li>' +
-    '<li><b>L\'employer</b> : au bout de quelques révisions, tu écris ta propre phrase.</li>' +
-    '<li><b>La grammaire</b> : un point nouveau tous les trois jours (ou deux, au choix), après tes mots : la leçon, puis trois exercices (choisir, trouver la faute, écrire). Les jours d\'entre-deux, seulement des révisions. Un point raté revient le lendemain : l\'essentiel à relire, puis trois exercices, à la place du point nouveau.</li>' +
-    '<li><b>Progresser</b> : chaque bonne réponse rapporte des XP ; les niveaux habillent Blot.</li></ol></details>' +
+    '<li><b>Découvrir</b> : la définition en anglais, les mots qui vont avec, deux exemples, le piège. Le français reste caché</li>' +
+    '<li><b>Comprendre</b> : retrouver le bon sens du mot dans une phrase</li>' +
+    '<li><b>Retrouver</b> : écrire le mot dans une phrase à trous</li>' +
+    '<li><b>Revoir</b> : après les mots du jour, les anciens reviennent après 1, 3, 7, 14 puis 30 jours. Une erreur fait revenir le mot le lendemain</li>' +
+    '<li><b>L\'employer</b> : au bout de quelques révisions, tu écris ta propre phrase</li>' +
+    '<li><b>La grammaire</b> : un point nouveau tous les trois jours (ou deux, au choix), après tes mots : la leçon, puis trois exercices (choisir, trouver la faute, écrire). Les jours d\'entre-deux, seulement des révisions. Un point raté revient le lendemain : l\'essentiel à relire, puis trois exercices, à la place du point nouveau</li>' +
+    '<li><b>Progresser</b> : chaque bonne réponse rapporte des XP ; les niveaux habillent Blot</li></ol></details>' +
     (window.Compte ? '<div class="carte compte-ws" id="compte-ws" style="margin-top:14px"></div>' : '') +
-    '<details class="carte aide" style="margin-top:14px"><summary><h2>Changer de téléphone sans compte</h2></summary><p>Exporter la progression, puis importer le fichier sur l\'autre téléphone.</p>' +
+    '<details class="carte aide" style="margin-top:14px"><summary><h2>Changer de téléphone sans compte</h2></summary>' +
     '<div class="actions"><button class="btn sec" id="exporter">Exporter ma progression</button><button class="btn sec" id="charger">Importer un fichier</button></div>' +
     '<p class="petit muted" id="msg-imp" style="margin:10px 0 0" aria-live="polite"></p></details>';
   document.getElementById("v-progres").innerHTML = h;
   if (window.Compte) Compte.carte(document.getElementById("compte-ws"));
-  document.getElementById("exporter").onclick = function () { Stockage.exporter(etat); annonce("Progression exportée."); };
+  document.getElementById("exporter").onclick = function () { Stockage.exporter(etat); annonce("Progression exportée"); };
   document.getElementById("charger").onclick = function () { document.getElementById("f-import").click(); };
   document.querySelectorAll("[data-par]").forEach(function (b) {
     b.onclick = function () { etat.parJour = +b.getAttribute("data-par"); enregistrer(); rendreProgres(); rendreJour(); };
@@ -3912,7 +3905,7 @@ function rendreMots() {
   if (!v.querySelector("#filtre")) {
     v.innerHTML = '<h2 id="t-mots" style="margin-top:6px">Les listes</h2>' +
       '<label class="sr" for="filtre">Chercher un mot</label><input id="filtre" class="filtre" type="search" placeholder="Chercher un mot (anglais ou français)…" autocomplete="off" autocapitalize="off" spellcheck="false">' +
-      '<div id="listes"></div><p class="petit muted">Pastilles : boîte de révision du mot. Liste décochée : plus de mots nouveaux, révisions maintenues.</p>';
+      '<div id="listes"></div><p class="petit muted">Pastilles : boîte de révision du mot. Liste décochée : plus de mots nouveaux, mais les révisions continuent</p>';
     var f = v.querySelector("#filtre");
     f.value = filtre;
     f.addEventListener("input", function () { filtre = f.value; rendreListes(); });
@@ -3935,7 +3928,7 @@ function rendreListes() {
         return '<li><button class="mot-li" data-mot="' + m.id + '"><span class="pastilles" aria-label="boîte ' + b + ' sur 5">' + p + '</span><b>' + esc(m.w) + '</b><span class="fr">' + esc(m.fr.split(",")[0].replace(/^1\. /, "")) + '</span></button></li>';
       }).join("") + '</ul></details>';
   });
-  if (!h) h = '<p class="muted">Aucun mot ne correspond.</p>';
+  if (!h) h = '<p class="muted">Aucun mot ne correspond</p>';
   document.getElementById("listes").innerHTML = h;
   document.querySelectorAll("[data-mot]").forEach(function (b) { b.onclick = function () { ouvrirFiche(b.getAttribute("data-mot")); }; });
   document.querySelectorAll("[data-liste]").forEach(function (c) {
@@ -3952,8 +3945,8 @@ document.getElementById("f-import").addEventListener("change", function (e) {
     try {
       var nouv = Stockage.valider(JSON.parse(r.result));
       if (Object.keys(etat.mots).length && !confirm("Remplacer la progression de cet appareil par celle du fichier ?")) { e.target.value = ""; return; }
-      etat = nouv; enregistrer(); appliquerTheme(); rendreTout(); montrer("jour"); annonce("Progression importée.");
-    } catch (err) { if (m) m.textContent = "Ce fichier n'est pas une progression Wordsmith."; }
+      etat = nouv; enregistrer(); appliquerTheme(); rendreTout(); montrer("jour"); annonce("Progression importée");
+    } catch (err) { if (m) m.textContent = "Ce fichier n'est pas une progression Wordsmith"; }
     e.target.value = "";
   };
   r.readAsText(f);
@@ -4116,7 +4109,7 @@ function etape() {
     S.transition = false;
     var n = S.file.length - S.finNouveaux;
     corps.innerHTML = '<div class="bilan">' + blot("joie", 130, "fete") + '<h1>' + (S.nGn && !S.nNv ? "Grammaire du jour : faite" : S.nGn ? "Mots et grammaire du jour : faits" : "Mots du jour : faits") + '</h1>' +
-      '<p class="muted">Révisions : ' + pluriel(n, "exercice") + '.</p></div>' +
+      '<p class="muted">Révisions : ' + pluriel(n, "exercice") + '</p></div>' +
       '<div class="pied"><button class="btn large" id="suite">Commencer les révisions</button></div>';
     son("badge");
     document.getElementById("suite").onclick = etape;
@@ -4178,7 +4171,7 @@ function exoSens(it) {
       if (!bon) b.classList.add("faux");
       document.getElementById("retour").innerHTML = retourHTML(bon ? "ok" : "ko", bon ? pick(BRAVO) : pick(ZUT),
         '<p><b>' + esc(m.w) + '</b> : ' + esc(m.def) + '</p><details class="vf"><summary>Voir en français</summary><p>' + esc(m.fr) + '</p></details>');
-      annonce(bon ? "Exact." : "Pas tout à fait.");
+      annonce(bon ? "Exact" : "Pas tout à fait");
       reagir(bon);
       noter(it, bon);
       document.getElementById("btns").innerHTML = '<button class="btn large" id="cont">Continuer</button>';
@@ -4195,9 +4188,9 @@ function exoTrou(it) {
   var largeur = Math.max(t.a.length, 5) + 1;
   var phrase = esc(t.s).replace("___", '<input id="rep" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Mot manquant" style="width:' + largeur + 'ch">');
   corps.innerHTML = entete(it, "écrire") +
-    '<p class="consigne">Écris le mot qui manque, à la bonne forme.</p>' +
+    '<p class="consigne">Écris le mot qui manque, à la bonne forme</p>' +
     '<div class="indice"><span class="en">' + esc(m.def) + '</span>' +
-    (m.w.indexOf(" ") < 0 && norm(t.a).indexOf(norm(m.w).slice(0, Math.max(3, m.w.length - 2))) !== 0 ? '<br><span class="petit muted">Ici, un mot de la même famille.</span>' : '') +
+    (m.w.indexOf(" ") < 0 && norm(t.a).indexOf(norm(m.w).slice(0, Math.max(3, m.w.length - 2))) !== 0 ? '<br><span class="petit muted">Ici, un mot de la même famille</span>' : '') +
     '<details class="vf"><summary>Indice en français</summary><p><b>' + esc(m.fr) + '</b><br><span class="fr-ph">' + esc(t.fr) + '</span></p></details></div>' +
     '<p class="phrase">' + phrase + '</p>' +
     '<button class="lien" id="lettre">Voir la première lettre</button>' +
@@ -4219,7 +4212,7 @@ function exoTrou(it) {
     var rappel = (norm(t.a) === norm(m.w) ? '' : esc(m.w) + ' · ') + esc(m.fr);
     if (juste) {
       r.innerHTML = retourHTML("ok", pick(BRAVO), '<p class="phrase-ok">' + complet + '</p>');
-      annonce("Exact.");
+      annonce("Exact");
       reagir(true);
       noter(it, true);
       document.getElementById("btns").innerHTML = '<button class="btn large" id="cont">Continuer</button>';
@@ -4244,8 +4237,8 @@ function exoTrou(it) {
 function exoPhrase(it) {
   var m = PAR_ID[it.id];
   corps.innerHTML = entete(it, "employer") +
-    '<p class="consigne">Écris ta propre phrase avec <b>' + esc(m.w) + '</b>.</p>' +
-    '<div class="indice"><span class="en">' + esc(m.def) + '</span><br>Idée : ' + esc(m.ecris) + '.<br><span class="muted petit">Goes with: ' + esc(m.col.slice(0, 3).join(" · ")) + '</span></div>' +
+    '<p class="consigne">Écris ta propre phrase avec <b>' + esc(m.w) + '</b></p>' +
+    '<div class="indice"><span class="en">' + esc(m.def) + '</span><br>Idée : ' + esc(m.ecris) + '<br><span class="muted petit">Goes with: ' + esc(m.col.slice(0, 3).join(" · ")) + '</span></div>' +
     '<label class="sr" for="ta">Ta phrase</label><textarea id="ta" autocapitalize="sentences" spellcheck="true" placeholder="Ta phrase en anglais…"></textarea>' +
     '<div class="pied" id="pied"><div id="retour"></div><div class="ligne-btn" id="btns"><button class="btn large" id="valider">Comparer</button></div></div>';
   var ta = document.getElementById("ta");
@@ -4257,10 +4250,10 @@ function exoPhrase(it) {
     ta.readOnly = true;
     document.body.classList.remove("sans-ia");
     document.getElementById("retour").innerHTML = retourHTML(present ? "presque" : "ko", present ? 'Relis-toi avec ces trois questions' : 'Le mot n\'apparaît pas dans ta phrase',
-      (present ? '' : '<p>Formes attendues : ' + esc(m.formes.join(", ")) + '.</p>') +
+      (present ? '' : '<p>Formes attendues : ' + esc(m.formes.join(", ")) + '</p>') +
       '<p>1. Le sens est-il bien « ' + esc(m.def) + ' » ?<br>2. La construction est-elle juste (' + esc(m.col[0]) + '…) ?<br>3. Le piège est-il évité ?</p>' +
       '<p class="phrase-ok">Exemple : ' + surligne(m.ex[1] || m.ex[0]) + '</p>' +
-      '<p class="petit muted">Le bouton « Demander à une IA » peut corriger ta phrase.</p>');
+      '<p class="petit muted">Le bouton « Demander à une IA » peut corriger ta phrase</p>');
     colorerPied();
     document.getElementById("btns").innerHTML = '<button class="btn sec" id="non">À revoir</button><button class="btn ok" id="oui">Ma phrase est juste</button>';
     document.getElementById("oui").onclick = function () { etat.phrases = (etat.phrases || 0) + 1; noter(it, present); if (present) son("ok"); suivant(); };
@@ -4381,7 +4374,7 @@ function etapeRegle(it) {
 function etapeRappel(it) {
   var p = GPAR_ID[it.g];
   corps.innerHTML = '<div class="etape">On reprend · ' + esc(p.titre) + '</div>' + revoirHTML(p) +
-    '<div class="carte"><p class="petit muted" style="margin:0 0 10px">Ce point t\'a posé problème la dernière fois. Relis l\'essentiel, puis trois exercices.</p>' +
+    '<div class="carte"><p class="petit muted" style="margin:0 0 10px">Ce point t\'a posé problème la dernière fois. Relis l\'essentiel, puis trois exercices</p>' +
     '<h3 class="l-titre">L\'essentiel à retenir</h3>' + ficheGram(p) + '</div>' +
     '<div class="pied"><button class="btn large" id="suite">Aux exercices</button></div>';
   son("badge");
@@ -4423,7 +4416,7 @@ function finirGram(it, bon, corpsTxt, o) {
     bon ? pick(BRAVO) : o.presque ? "Presque : vérifie l'orthographe" : pick(ZUT_G),
     corpsTxt + '<p>' + esc(x.ex) + '</p>' + (bon ? '<p class="petit muted">' + ic("gram") + ' ' + esc(p.titre) + '</p>' : revoirHTML(p)));
   corps.querySelectorAll(".retour .petit svg").forEach(function (s) { s.style.cssText = "width:15px;height:15px;vertical-align:-2px"; });
-  annonce(bon ? "Exact." : "Pas tout à fait.");
+  annonce(bon ? "Exact" : "Pas tout à fait");
   reagir(bon);
   var btns = document.getElementById("btns");
   if (bon || !o.discutable) {
@@ -4443,7 +4436,7 @@ function exoGram(it) {
   var tete = entete(it, NOM_EXO[x.t]) + revoirHTML(p);
   if (x.t === "choix") {
     var ordre = melange(x.o.map(function (o, i) { return i; }));
-    corps.innerHTML = tete + '<p class="consigne">Choisis la bonne forme.</p>' +
+    corps.innerHTML = tete + '<p class="consigne">Choisis la bonne forme</p>' +
       '<p class="phrase">' + esc(x.q).replace("___", '<span class="trou" role="img" aria-label="blanc"></span>') + '</p>' +
       '<div class="qcm" role="group" aria-label="Choisis la bonne forme">' + ordre.map(function (i) { return '<button class="opt" data-i="' + i + '">' + esc(x.o[i]) + '</button>'; }).join("") + '</div>' + piedG(false);
     corps.querySelectorAll(".opt").forEach(function (b) {
@@ -4457,7 +4450,7 @@ function exoGram(it) {
     });
   } else if (x.t === "faute") {
     var toks = jetons(x.q);
-    corps.innerHTML = tete + '<p class="consigne">Touche la faute.</p>' +
+    corps.innerHTML = tete + '<p class="consigne">Touche la faute</p>' +
       '<p class="phrase g-faute">' + toks.map(function (t, i) { return '<button class="mt" data-k="' + i + '">' + esc(t.t) + '</button>'; }).join(" ") + '</p>' + piedG(false);
     corps.querySelectorAll(".mt").forEach(function (b) {
       b.onclick = function () {
@@ -4471,7 +4464,7 @@ function exoGram(it) {
     var larg = Math.max.apply(null, x.r.map(function (a) { return a.length; }).concat([9])) + 1;
     var ph = esc(x.q).replace(/\(([^)]*)\)/, '<span class="base">($1)</span>')
       .replace("___", '<input id="rep" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Forme à écrire" style="width:' + larg + 'ch">');
-    corps.innerHTML = tete + '<p class="consigne">Écris la bonne forme.</p><p class="phrase">' + ph + '</p>' + piedG(true);
+    corps.innerHTML = tete + '<p class="consigne">Écris la bonne forme</p><p class="phrase">' + ph + '</p>' + piedG(true);
     var rep = document.getElementById("rep");
     setTimeout(function () { rep.focus({ preventScroll: true }); }, 60);
     var verifier = function () {
@@ -4543,7 +4536,7 @@ function noterG(it, bon) {
 /* ---------- vue Grammaire ---------- */
 function rendreGram() {
   var v = document.getElementById("v-gram");
-  if (!GRAM.length) { v.innerHTML = '<h2 id="t-gram" style="margin-top:6px">La grammaire</h2><p class="muted">La grammaire n\'a pas pu être chargée. Ouvre l\'appli une fois avec Internet.</p>'; return; }
+  if (!GRAM.length) { v.innerHTML = '<h2 id="t-gram" style="margin-top:6px">La grammaire</h2><p class="muted">La grammaire n\'a pas pu être chargée. Ouvre l\'appli une fois avec Internet</p>'; return; }
   var vus = gramVus().length, acquis = GRAM.filter(function (p) { return gsuivi(p.id).b >= MAITRISE; }).length;
   var prochain = GRAM.filter(function (p) { return !(gsuivi(p.id).b > 0); })[0];
   var ouverts = {};
@@ -4625,7 +4618,7 @@ function bilanLibre() {
   var taux = S.total ? Math.round(S.bons / S.total * 100) : 100;
   var acc = ACCESSOIRES.filter(function (a) { return a.niv > nAvant && a.niv <= nApres; })[0];
   corps.innerHTML = '<div class="bilan">' + blot("joie", 130, "fete") +
-    '<h1>Entraînement terminé</h1><p class="muted" style="margin:0">Boîtes de révision inchangées.</p>' +
+    '<h1>Entraînement terminé</h1><p class="muted" style="margin:0">Boîtes de révision inchangées</p>' +
     '<div class="gains"><div class="gain g1"><span>XP GAGNÉS</span><b>' + ic("goutte") + '<span id="g-xp" style="all:unset">0</span></b></div>' +
     '<div class="gain g2"><span>RÉUSSITE</span><b>' + taux + ' %</b></div>' +
     '<div class="gain g3"><span>MEILLEURE SÉRIE</span><b>' + ic("feu") + S.comboMax + '</b></div></div>' +
@@ -4655,7 +4648,7 @@ function bilan() {
   var depart = nApres > nAvant ? 0 : Math.round((S.xpAvant - bas) / (haut - bas) * 100);
   var acc = ACCESSOIRES.filter(function (a) { return a.niv > nAvant && a.niv <= nApres; })[0];
   corps.innerHTML = '<div class="bilan">' + blot("joie", 140, "fete") +
-    '<h1>Séance terminée</h1><p class="muted" style="margin:0">' + (dejaFini ? 'Séance supplémentaire.' : 'Série : ' + pluriel(serie(), "jour") + ' d\'affilée.') + '</p>' +
+    '<h1>Séance terminée</h1><p class="muted" style="margin:0">' + (dejaFini ? 'Séance supplémentaire' : 'Série : ' + pluriel(serie(), "jour") + ' d\'affilée') + '</p>' +
     '<div class="gains"><div class="gain g1"><span>XP GAGNÉS</span><b>' + ic("goutte") + '<span id="g-xp" style="all:unset">0</span></b></div>' +
     '<div class="gain g2"><span>RÉUSSITE</span><b>' + taux + ' %</b></div>' +
     '<div class="gain g3"><span>MEILLEURE SÉRIE</span><b>' + ic("feu") + S.comboMax + '</b></div></div>' +
@@ -4679,7 +4672,7 @@ function montrerNiveau(n, acc) {
   var o = document.createElement("div");
   o.className = "niveau-up"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Niveau supérieur");
   o.innerHTML = '<div class="nu-carte">' + blot("joie", 140, "fete") + '<div class="etape">Niveau supérieur</div><div class="nu-n">' + n + '</div><p class="nu-t">' + esc(titre(n)) + '</p>' +
-    (acc ? '<p>Blot gagne ' + esc(acc.nom) + '.</p>' : '') + '<button class="btn large safran">Continuer</button></div>';
+    (acc ? '<p>Blot gagne ' + esc(acc.nom) + '</p>' : '') + '<button class="btn large safran">Continuer</button></div>';
   document.body.appendChild(o);
   son("niveau"); confettis(120); vibre([20, 60, 20]);
   var b = o.querySelector("button"); b.focus();
@@ -4696,7 +4689,7 @@ function quitter(retour) {
   rendreTout();
 }
 document.getElementById("s-quitter").onclick = function () {
-  if (S && S.phase === "exo" && S.j < S.file.length && !confirm("Quitter la séance ? Les réponses déjà données sont enregistrées.")) return;
+  if (S && S.phase === "exo" && S.j < S.file.length && !confirm("Quitter la séance ? Les réponses déjà données sont enregistrées")) return;
   quitter();
 };
 window.addEventListener("popstate", function () {

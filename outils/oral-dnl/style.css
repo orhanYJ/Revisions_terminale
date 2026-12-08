@@ -6,7 +6,6 @@
 .or-intro h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:23px;line-height:1.2;color:var(--slate,#17233F);margin:4px 0 8px}
 .or-intro p{margin:0 0 10px;font-size:14px;line-height:1.55;color:#3c3a33}
 .or-ch{font-style:normal;display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;color:var(--slate,#17233F);background:var(--paper-2,#EFE8D8);border-radius:3px;padding:0 5px}
-.or-chap{font-size:13px!important;color:var(--muted,#6B6350)!important}
 .or-tirer{border:1px solid var(--slate,#17233F);background:var(--slate,#17233F);color:#F5F1E8;border-radius:6px;padding:9px 14px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
 .or-tirage{margin-top:12px;display:grid;gap:8px}
 .or-tirage > div{background:#fff;border:1px solid var(--line,#CBBFA3);border-left:3px solid var(--gold,#B8924F);border-radius:6px;padding:9px 12px;display:flex;flex-direction:column;gap:4px}

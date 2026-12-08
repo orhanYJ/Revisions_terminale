@@ -1,7 +1,7 @@
 /* Animations des entrées « Histoire et violence » (e5) et « L’humain et ses limites » (e6) ; moteur : animations.js. */
 Object.assign(HLP.ANIMS, {
   "e5-frise": { type: "frise", titre: "La violence et le droit, de 1914 à 2002 : chaque catastrophe appelle une institution", debut: 1910, fin: 2005, pas: 10, h: 330, min: 860,
-    intro: "Suis le curseur : à chaque grande violence du siècle répond, souvent après coup, une tentative du droit pour la limiter.",
+    intro: "À chaque grande violence du siècle répond, souvent après coup, une tentative du droit pour la limiter.",
     periodes: [
       { id: "p1", de: 1914, a: 1918, nom: "14-18", rang: 0, c: 1 },
       { id: "p2", de: 1919, a: 1939, nom: "Entre-deux-guerres", rang: 1, c: 0 },
@@ -34,7 +34,7 @@ Object.assign(HLP.ANIMS, {
       { an: 2002, montre: ["n"], legende: "<b>2002</b> : la Cour pénale internationale entre en fonction. <b>Bilan</b> : le droit avance après chaque catastrophe ; il suit la violence plus qu’il ne la prévient, mais il la nomme et la juge." }
     ] },
   "e5-kant": { type: "graphe", titre: "Kant : comment la discorde mène (peut-être) à la paix", w: 640, h: 530,
-    intro: "Kant ne croit pas les hommes bons. Il montre comment leur rivalité même peut les conduire au droit. Suis l’argument, puis l’objection du XX<sup>e</sup> siècle.",
+    intro: "Kant ne croit pas les hommes bons. Il montre comment leur rivalité même peut les conduire au droit.",
     noeuds: [
       { id: "a", x: 170, y: 10, w: 300, h: 54, s: "these", t: "Les hommes : une « insociable|sociabilité » (1784)" },
       { id: "b", x: 20, y: 100, w: 280, h: 54, s: "arg", t: "Ils ont besoin les uns|des autres : ils s’associent" },

@@ -578,16 +578,16 @@ html.mo details.demo[open]>*:not(summary),html.mo .exo details[open]>*:not(summa
 
 </style>
 <!-- compte:debut — connexion et synchronisation (../commun/compte/ ; outils/compte/build.py) ; à conserver lors des mises à jour -->
-<script src="../commun/compte/compte.js?v=dee2d30d"></script>
+<script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
-<script src="par-coeur.js?v=04f2a44d" defer></script>
+<script src="par-coeur.js?v=81f9a0ae" defer></script>
 <!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=13" defer></script>
 <!-- assistant:fin -->
-<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=f40f9f85" data-site="maths" data-dans="#menu" data-ou="debut" defer></script><!-- retour:fin -->
 <!-- mouvement:debut --><link rel="stylesheet" href="mouvement.css?v=15acda4e"><script src="mouvement.js?v=d6a0dcb3"></script><!-- mouvement:fin -->
+<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=74574292" data-site="maths" data-dans="#menu" data-ou="debut" defer></script><!-- retour:fin -->
 </head>
 <body>
 <header class="tete">
@@ -1222,7 +1222,7 @@ var WIDGETS = (function () {
       var n0 = sel.n, k0 = sel.k, txt = "$\\binom{" + n0 + "}{" + k0 + "}=" + C(n0, k0) + "$ : nombre de parties à $" + k0 + "$ éléments d'un ensemble à $" + n0 + "$ éléments.";
       if (k0 > 0 && k0 < n0) txt += " Relation de Pascal : $\\binom{" + (n0 - 1) + "}{" + (k0 - 1) + "}+\\binom{" + (n0 - 1) + "}{" + k0 + "}=" + C(n0 - 1, k0 - 1) + "+" + C(n0 - 1, k0) + "=" + C(n0, k0) + "$.";
       txt += " Somme de la ligne $" + n0 + "$ : $2^{" + n0 + "}=" + Math.pow(2, n0) + "$. Symétrie : $\\binom{" + n0 + "}{" + k0 + "}=\\binom{" + n0 + "}{" + (n0 - k0) + "}$.";
-      c.note.innerHTML = F(txt + " <i>Touche une case.</i>");
+      c.note.innerHTML = F(txt);
     }
     nn.addEventListener("input", maj); maj();
   };
@@ -6249,7 +6249,7 @@ def seuil():
   function onglets(c) { return (video(c) ? [["video", "▶ Vidéo"]] : []).concat(ONGLETS); }
   function pageVideo(c) {
     var v = video(c);
-    return (v.min ? '<p class="no-print">Environ ' + v.min + ' min.</p>' : "") +
+    return (v.min ? '<p class="no-print">Environ ' + v.min + ' min</p>' : "") +
       '<div class="video-c"><iframe src="serie/' + v.code + '.html?embed=1" title="Chapitre ' + c.num + " — " + esc(c.titre) + ' : le cours en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + v.code + '"></iframe></div>';
   }
   function enteteCh(c, onglet) {
@@ -6266,7 +6266,7 @@ def seuil():
   function pageCours(c) {
     var h = video(c) ? '<a class="bandeau-video no-print" href="#' + c.id + '/video"><span class="bv-ic" aria-hidden="true">▶</span><span><b>Le chapitre ' + c.num + ' en vidéo</b>' + (video(c).min ? " · " + video(c).min + " min" : "") + "</span></a>" : "";
     h += '<div class="cinq"><h3>L\'essentiel en 5 lignes</h3><ol>' + c.essentiel.map(function (l) { return "<li>" + F(l) + "</li>"; }).join("") + "</ol></div>";
-    h += '<details class="no-print"><summary><span class="st">Ce que le programme attend (BO)</span></summary><div class="dd"><ul>' + c.attendus.map(function (l) { return "<li>" + F(l) + "</li>"; }).join("") + '</ul><p style="font-size:.85rem;color:var(--encre3)">Capacités reformulées d\'après le programme officiel de spécialité (BO spécial n° 8 du 25 juillet 2019).</p></div></details>';
+    h += '<details class="no-print"><summary><span class="st">Ce que le programme attend (BO)</span></summary><div class="dd"><ul>' + c.attendus.map(function (l) { return "<li>" + F(l) + "</li>"; }).join("") + '</ul><p style="font-size:.85rem;color:var(--encre3)">Capacités reformulées d\'après le programme officiel de spécialité (BO spécial n° 8 du 25 juillet 2019)</p></div></details>';
     if (c.premiere) h += '<details><summary><span class="st">Rappels de Première</span><span class="tag p1">1re</span></summary><div class="dd">' + riche(c.premiere) + "</div></details>";
     c.cours.forEach(function (s, i) {
       h += '<section class="bloc" id="' + c.id + "-" + s.id + '"><h2><span class="no" aria-hidden="true"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" transform="rotate(' + (i * 47 % 360) + ' 15 15)"/></svg>' + (i + 1) + '</span><span class="sr">' + (i + 1) + '. </span>' + F(s.titre) + "</h2>" + riche(s.html) + "</section>";
@@ -6279,14 +6279,14 @@ def seuil():
     return h;
   }
   function pageDemos(c) {
-    var h = "<p>Le programme liste des <b>démonstrations exigibles</b> (marquées <span class=\"tag bo\">BO</span>) : on peut te demander de les refaire au bac ou au Grand oral.</p>";
+    var h = "<p>Le programme liste des <b>démonstrations exigibles</b> (marquées <span class=\"tag bo\">BO</span>) : on peut te demander de les refaire au bac ou au Grand oral</p>";
     c.demos.forEach(function (d) {
       h += '<details class="demo"><summary><span class="st">' + F(d.t) + '</span>' + (d.bo ? '<span class="tag bo">BO</span>' : '<span class="tag inv">pour comprendre</span>') + '</summary><div class="dd">' + riche(d.h) + "</div></details>";
     });
     return h;
   }
   function pagePython(c) {
-    var h = "<p>Le programme demande d'écrire et de comprendre des algorithmes en <b>Python</b> (ou en langage naturel, avec <code>←</code> pour l'affectation). Ceux marqués <span class=\"tag bo\">BO</span> sont cités par le programme.</p>";
+    var h = "<p>Le programme demande d'écrire et de comprendre des algorithmes en <b>Python</b> (ou en langage naturel, avec <code>←</code> pour l'affectation). Ceux marqués <span class=\"tag bo\">BO</span> sont cités par le programme</p>";
     c.algos.forEach(function (a) {
       h += "<h3>" + F(a.t) + (a.bo ? ' <span class="tag bo">BO</span>' : "") + "</h3>" + riche(a.avant || "") + codeHTML(a) + riche(a.apres || "");
     });
@@ -6299,13 +6299,13 @@ def seuil():
   }
   var NIV = { 1: ["n1", "Application"], 2: ["n2", "Approfondissement"], 3: ["n3", "Type bac"] };
   function pageExos(c) {
-    var h = "<p>Trois niveaux : <span class=\"niv n1\">Application</span> <span class=\"niv n2\">Approfondissement</span> <span class=\"niv n3\">Type bac</span>. Exercices inventés pour le site.</p>";
+    var h = "<p>Exercices inventés pour le site</p>";
     c.exos.forEach(function (e, i) {
       h += '<div class="exo"><h4><span class="niv ' + NIV[e.niv][0] + '">' + NIV[e.niv][1] + "</span> Exercice " + (i + 1) + (e.t ? " · " + F(e.t) : "") + "</h4>" + riche(e.enonce) +
         '<details><summary><span class="st">Corrigé détaillé</span></summary><div class="dd corr">' + riche(e.corrige) + "</div></details></div>";
     });
     if (c.annales && c.annales.length) {
-      h += "<h2>Dans les vrais sujets du bac</h2><p>Sujets et corrigés gratuits sur le site de l'APMEP.</p>";
+      h += "<h2>Dans les vrais sujets du bac</h2><p>Sujets et corrigés gratuits sur le site de l'APMEP</p>";
       c.annales.forEach(function (a) {
         h += '<div class="annale"><b>' + esc(a.ref) + "</b><br>" + F(a.h) + (a.url ? '<br><a href="' + a.url + '" target="_blank" rel="noopener">Ouvrir le sujet (PDF, APMEP)</a>' : "") + "</div>";
       });
@@ -6315,12 +6315,12 @@ def seuil():
   function pageRetenir(c) {
     return '<div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px"><button class="btn plein" type="button" data-imprime>' + ic("print") + ' Imprimer la fiche</button></div><div class="fiche"><h2 style="margin-top:.4em">À retenir — ' + esc(c.titre) + "</h2>" + riche(c.retenir) + "</div>";
   }
-  function pageQCM(c) { return '<p>' + c.qcm.length + ' questions.</p><div data-qcm="' + c.id + '"></div>'; }
-  function pageCartes(c) { return '<p>' + c.cartes.length + ' cartes. Touche la carte pour la retourner.</p><div data-cartes="' + c.id + '"></div>'; }
+  function pageQCM(c) { return '<p>' + c.qcm.length + ' questions</p><div data-qcm="' + c.id + '"></div>'; }
+  function pageCartes(c) { return '<p>' + c.cartes.length + ' cartes</p><div data-cartes="' + c.id + '"></div>'; }
 
   function pageBientot(c) {
     var h = enteteCh(c, "");
-    h += '<div class="boite hist"><span class="lab">Bientôt</span><div class="corps"><p>Ce chapitre sera rédigé au fil de l\'année. En attendant, voici <b>exactement ce que dit le programme officiel</b> : c\'est la liste de ce que tu dois savoir faire.</p></div></div>';
+    h += '<div class="boite hist"><span class="lab">Bientôt</span><div class="corps"><p>En attendant, ce que dit le programme officiel</p></div></div>';
     h += "<h2>Contenus</h2><ul>" + c.contenus.map(function (x) { return "<li>" + F(x) + "</li>"; }).join("") + "</ul>";
     h += "<h2>Capacités attendues</h2><ul>" + c.capacites.map(function (x) { return "<li>" + F(x) + "</li>"; }).join("") + "</ul>";
     if (c.demos && c.demos.length) h += '<h2>Démonstrations exigibles <span class="tag bo">BO</span></h2><ul>' + c.demos.map(function (x) { return "<li>" + F(x) + "</li>"; }).join("") + "</ul>";
@@ -6335,7 +6335,7 @@ def seuil():
   }
   function pageAccueil() {
     var h = '<div class="hero"><div class="formule" aria-hidden="true">' + TeX.math("\\lim_{n\\to+\\infty}\\left(1+\\frac{1}{n}\\right)^n=\\e") + '</div>' + COMPAS + '<h1><span>CQFD</span></h1><span class="devise">ce qu\'il fallait démontrer</span><div class="actions"><a class="btn plein" href="#' + REDIGES[0].id + '">Commencer : ' + esc(REDIGES[0].court) + '</a><a class="btn" href="#entrainement">' + ic("cible") + ' S\'entraîner</a><a class="btn" href="#epreuve">' + ic("copie") + " L'épreuve</a></div></div>";
-    h += REDIGES.length === CH.length ? '<h2>Tout le programme</h2><p>Les ' + CH.length + " chapitres du programme officiel de Terminale sont rédigés.</p>" : '<h2>Où en est le site</h2><p>' + REDIGES.length + " chapitres sur " + CH.length + " sont rédigés. Les autres apparaissent avec le contenu exact du programme officiel, en attendant leur rédaction.</p>";
+    h += REDIGES.length === CH.length ? '<h2>Tout le programme</h2>' : '<h2>Où en est le site</h2><p>' + REDIGES.length + " chapitres sur " + CH.length + " sont rédigés</p>";
     var parties = [];
     CH.forEach(function (c) { if (parties.indexOf(c.partie) < 0) parties.push(c.partie); });
     parties.forEach(function (p) {
@@ -6385,7 +6385,7 @@ def seuil():
           if (ok) bons++;
           $$(".opt", el).forEach(function (x) { x.disabled = true; var kk = +x.getAttribute("data-k"); if (kk === q.r) x.classList.add("ok"); else if (kk === k) x.classList.add("ko"); });
           var lien = q.ref ? '<a class="btn" href="#' + q.ch + "/cours/" + q.ref + '">' + ic("retour") + " Revoir le paragraphe</a>" : "";
-          $(".suite", el).innerHTML = '<div class="expl"><span class="v ' + (ok ? "ok" : "ko") + '">' + (ok ? "Juste." : "Pas tout à fait.") + "</span> " + F(q.e) + '</div><div class="bas"><button class="btn plein" type="button" data-next>' + (i + 1 < liste.length ? "Question suivante" : "Voir le score") + "</button>" + lien + "</div>";
+          $(".suite", el).innerHTML = '<div class="expl"><span class="v ' + (ok ? "ok" : "ko") + '">' + (ok ? "Juste" : "Pas tout à fait") + "</span> " + F(q.e) + '</div><div class="bas"><button class="btn plein" type="button" data-next>' + (i + 1 < liste.length ? "Question suivante" : "Voir le score") + "</button>" + lien + "</div>";
           $("[data-next]", el).onclick = function () { i++; rendu(); var t = el.getBoundingClientRect().top; if (t < 70) window.scrollBy(0, t - 120); };
           $("[data-next]", el).focus({ preventScroll: true });
         };
@@ -6405,7 +6405,7 @@ def seuil():
     var file = paquet.slice(), su = 0, total = paquet.length;
     function rendu() {
       if (!file.length) {
-        el.innerHTML = '<div class="qcm"><div class="score">' + total + " / " + total + '</div><p>Paquet terminé. Tu as su ' + su + " carte" + (su > 1 ? "s" : "") + " du premier coup.</p><button class=\"btn plein\" type=\"button\" data-re>Recommencer</button></div>";
+        el.innerHTML = '<div class="qcm"><div class="score">' + total + " / " + total + '</div><p>Paquet terminé. Tu as su ' + su + " carte" + (su > 1 ? "s" : "") + " du premier coup</p><button class=\"btn plein\" type=\"button\" data-re>Recommencer</button></div>";
         $("[data-re]", el).onclick = function () { file = melange(paquet); su = 0; rendu(); };
         return;
       }
@@ -6499,7 +6499,7 @@ def seuil():
     else if (p[0] === "ressources") { html = PAGES.ressources(); titre = "Ressources · CQFD"; }
     else if (p[0] === "entrainement") { html = pageEntrainement(p[1]); titre = "Entraînement · CQFD"; }
     else { html = pageAccueil(); actif = "accueil"; }
-    html += '<div class="pied">CQFD, carnet de maths de Terminale, spécialité. Contenu original rédigé d\'après le programme officiel (BO spécial n° 8 du 25 juillet 2019) et la définition de l\'épreuve (BO spécial n° 4 du 17 septembre 2026). Vérifie toujours avec ton professeur.</div>';
+    html += '<div class="pied">CQFD, carnet de maths de Terminale, spécialité. D\'après le programme officiel (BO spécial n° 8 du 25 juillet 2019) et la définition de l\'épreuve (BO spécial n° 4 du 17 septembre 2026)</div>';
     $$("iframe[data-serie]", main).forEach(function (fr) { try { fr.contentWindow.postMessage({ type: "serie-pause" }, "*"); } catch (e) {} });
     main.innerHTML = html;
     main.classList.remove("entre"); void main.offsetWidth; main.classList.add("entre");
@@ -6602,7 +6602,7 @@ def seuil():
     if (srch.classList.contains("on")) return;
     srch.classList.add("on"); srch.setAttribute("aria-hidden", "false");
     history.pushState({ srch: 1 }, "", location.href);
-    sq.value = ""; sres.innerHTML = '<div class="vide">Tape un mot : récurrence, gendarmes, asymptote, dichotomie, Pascal…</div>';
+    sq.value = ""; sres.innerHTML = "";
     setTimeout(function () { sq.focus(); }, 30);
   }
   function fermeRecherche() { srch.classList.remove("on"); srch.setAttribute("aria-hidden", "true"); }
@@ -6610,7 +6610,7 @@ def seuil():
     var q = sq.value, mots = norm(q).split(/\s+/).filter(function (m) { return m.length > 1; });
     var r = chercher(q);
     if (!q.trim()) { sres.innerHTML = ""; return; }
-    sres.innerHTML = r.length ? r.map(function (e) { return '<a class="r" href="' + e.url + '" data-url="' + e.url + '"><small>' + esc(e.lieu) + "</small><b>" + surligne(e.titre, mots) + "</b><span>" + extrait(e, mots) + "</span></a>"; }).join("") : '<div class="vide">Aucun résultat. Essaie un autre mot.</div>';
+    sres.innerHTML = r.length ? r.map(function (e) { return '<a class="r" href="' + e.url + '" data-url="' + e.url + '"><small>' + esc(e.lieu) + "</small><b>" + surligne(e.titre, mots) + "</b><span>" + extrait(e, mots) + "</span></a>"; }).join("") : '<div class="vide">Aucun résultat</div>';
   });
   sres.addEventListener("click", function (ev) {
     var a = ev.target.closest("a.r"); if (!a) return;
