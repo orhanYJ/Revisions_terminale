@@ -56,7 +56,7 @@ SCENES = [
     dict(id="intro", chap="The big idea", fond="aube", humeur="calme",
          retenir="Globalisation: the growing interconnection of people, companies and governments worldwide, which also puts them in competition. The sea carries most of it… and states compete to control it.",
          beats=[
-        "{gl}One key term opens the theme. {!Globalisation}. The growing interconnection of people, companies and governments worldwide… "
+        "{gl}One key term opens the theme: {!Globalisation}globalisation. The growing interconnection of people, companies and governments worldwide… "
         "a linkage that also puts them in competition.",
         "{-gl}{c_ban}And the sea carries most of it. In September 2016, the UN Secretary-General, Ban Ki-moon, put it like this:",
         ("C", "Maritime transport is the backbone of global trade and the global economy.", "c_ban"),
@@ -110,7 +110,7 @@ SCENES = [
     dict(id="p2", chap="II. Geostrategic importance of maritime areas", fond="nuit", humeur="tension",
          retenir="EEZ: 200 nautical miles, UNCLOS, Montego Bay, 1982 · Jersey, May 2021 · Ever Given, 23 March 2021, six days · Suez ≈ 12% of world trade · Malacca 23.7, Hormuz 20.9 million barrels a day (2023) · Houthis, late 2023 · piracy peak, 668 in 2011 · 30% of the ocean protected by 2030 · BBNJ, 2023.",
          beats=[
-        "{eez}Part two: why the seas have become strategic. First, the {!EEZ}. A band of two hundred nautical miles from the coast, where the coastal state controls the resources. "
+        "{eez}Part two: why the seas have become strategic. First, the {!EEZ}EEZ, the exclusive economic zone. A band of two hundred nautical miles from the coast, where the coastal state controls the resources. "
         "It comes from the UN Convention on the Law of the Sea, signed at Montego Bay, in 1982.",
         "{-eez}{zz}Beyond it, the high seas, which belong to no state. Where two EEZs overlap, the states must agree on a boundary, often starting from a line halfway between the coasts. "
         "And sharing the sea can cause rows. Jersey, May 2021: in the post-Brexit row over fishing licences, France threatened to cut off the island's electricity. This shows that sharing the sea can divide even allies.",
@@ -148,7 +148,7 @@ SCENES = [
     dict(id="p3", chap="III. New shipping routes: the Arctic", fond="nuit", humeur="mystere",
          retenir="Three Arctic routes: Northern Sea Route (Russia), Northwest Passage (Canada), Transpolar (future) · up to two weeks saved · open only in late summer · Russia: 50+ icebreakers, 8 nuclear in 2026 · Denmark: none in January 2025 · the claim is only partly valid today.",
          beats=[
-        "{ar}Part three: the Arctic. {!The Arctic}, the polar region around the North Pole, whose snow and ice cover varies with the seasons. "
+        "{ar}Part three: the Arctic. {!The Arctic}The Arctic is the polar region around the North Pole, whose snow and ice cover varies with the seasons. "
         "Global warming melts the ice and opens three routes. Along Russia, the Northern Sea Route. Through the Canadian islands, the Northwest Passage. "
         "And across the pole, one day, the Transpolar Sea Route.",
         "{-ar}{ab}Now weigh it. {ab.g}The benefits: a short cut between Europe, Asia and North America. The Northwest Passage could save up to two weeks. "
@@ -185,7 +185,7 @@ SCENES = [
         "This shows that force, not law, often decides at sea.",
         "{-f4}{lib}But not always. In 2022, Israel and Lebanon, two countries technically at war, agreed on their maritime border: "
         "Karish for Israel, Qana for Lebanon, Israel being compensated for its share. This shows that delimiting the sea can let even enemies exploit its resources.",
-        "{-lib}{mp}Behind it all, sea power. {!Maritime power}: a state able to control its coast and to exert influence on near and far countries.",
+        "{-lib}{mp}Behind it all, sea power. {!Maritime power}Maritime power means a state able to control its coast and to exert influence on near and far countries.",
         "{-mp}{ba}Look at the map: American bases ring the world, from Bahrain to Guam. {ba.1}The US Navy has eleven aircraft carriers. "
         "{ba.2}Its warships weigh about three point one million tonnes, more than twice China's navy. "
         "{ba.3}But China's sea power is rising fast: its navy is now the second in the world by tonnage, and the first by number of ships.",
@@ -220,7 +220,7 @@ SCENES = [
         "{-f5}{me}Now mainland France. {me.1}Sixty-six ports… but Marseille is only the fifty-third in the world, Le Havre the sixty-eighth, far from the Northern Range. "
         "{me.2}The maritime economy: two point five per cent of GDP, and about three hundred thousand direct jobs. "
         "{me.3}And protection: twenty-three point five per cent of French waters in a marine protected area, in July 2019.",
-        "{-me}{ve}So, the verdict. {!Between power and fear of decline}. Marseille is fifty-third in the world, for the second EEZ on Earth. "
+        "{-me}{ve}So, the verdict: {!Between power and fear of decline}between power and fear of decline. Marseille is fifty-third in the world, for the second EEZ on Earth. "
         "This shows that France is a great maritime power at sea, but only a middle-ranking one in its ports.",
     ], vis={
         "mo": dict(type="tableau", img="g1-carte-monde-en", de=[1.5, .45, .36], a=[1.6, .5, .36], legende=CARTE_MONDE),

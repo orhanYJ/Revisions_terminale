@@ -546,7 +546,7 @@ def generer(nom_module):
         if f.startswith(ep.CODE + "-"):
             os.remove(os.path.join(SORTIE, "voix", f))
     noms = {}
-    for cle, sig, debit in (("voix", pv, "48k"), ("mix", pm, "64k")):
+    for cle, sig, debit in (("voix", pv, "64k"), ("mix", pm, "96k")):   # 48k / 64k avant le 09/12/2026
         nomf = f"{ep.CODE}-{cle[0]}-{h}.mp3"
         wav = os.path.join(CACHE, f"tmp-{ep.CODE}.wav")   # un fichier par épisode : deux générations simultanées ne se gênent pas
         with wave.open(wav, "wb") as w:
