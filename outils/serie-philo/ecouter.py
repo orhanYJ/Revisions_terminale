@@ -13,8 +13,8 @@ import numpy as np
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
-sys.path.insert(1, os.path.join(os.path.dirname(ICI), "serie-pc"))
-sys.path.insert(2, os.path.join(os.path.dirname(ICI), "serie-svt"))
+for d in ("serie-pc", "serie-svt", "serie-maths", "serie-ses", "serie-hggsp", "serie-hlp", "serie-nsi", "serie-dnl", "serie-acl"):
+    sys.path.insert(1, os.path.join(os.path.dirname(ICI), d))
 os.environ.setdefault("SERIE_MOTEUR", "qwen")
 import generer as G  # noqa: E402
 
@@ -24,6 +24,8 @@ def ecouter(module, cibles):
     from faster_whisper import WhisperModel
     ep = importlib.import_module(module)
     G.PRONONCIATION.update(getattr(ep, "PRONONCIATION", {}))
+    langue = getattr(ep, "LANGUE", "fr")   # voix et transcription de la langue de l'épisode (DNL, ACL : anglais)
+    G.VOIX.clear(); G.VOIX.update(G.VOIX_LANGUE[langue])
     w = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=1)
     for sc in ep.SCENES:
         for b in G._beats(sc):
@@ -42,7 +44,7 @@ def ecouter(module, cibles):
             # décodage par ffmpeg (la version d'av installée ne convient pas toujours à faster-whisper)
             raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
                                  capture_output=True).stdout
-            segs, _ = w.transcribe(np.frombuffer(raw, dtype=np.float32), language="fr")
+            segs, _ = w.transcribe(np.frombuffer(raw, dtype=np.float32), language=langue)
             print("TEXTE   :", lu)
             print("ENTENDU :", " ".join(s.text.strip() for s in segs))
             print()
