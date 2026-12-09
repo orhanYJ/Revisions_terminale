@@ -105,7 +105,7 @@ body.pseudo{overflow:hidden}
 .v-titre .sur{font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:.32em;text-transform:uppercase;color:var(--safran-c);margin-bottom:26px}
 .v-titre .tt{font-family:'Spectral',serif;font-weight:600;font-size:92px;line-height:1.05;max-width:1100px}
 .v-titre .regle{width:340px;height:2px;margin:34px 0 26px;background:linear-gradient(90deg,transparent,var(--safran-c),transparent);transform-origin:50% 50%}
-.v-titre .ss{font-size:26px;color:var(--ivoire2);letter-spacing:.02em}
+.v-titre .ss{font-size:26px;color:var(--ivoire2);letter-spacing:.02em;max-width:860px;line-height:1.4}
 .v-titre .halo{position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;
   background:radial-gradient(circle,rgba(230,203,139,.22),rgba(230,203,139,0) 60%)}
 .v-chapitre{left:0;top:0;width:1280px;height:720px}

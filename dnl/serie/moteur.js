@@ -389,7 +389,7 @@
     o.disp = "flex"; o.entree = "aucune";
     var e = o.el; e.classList.add("v-titre");
     var halo = h("div", "halo", e), sur = h("div", "sur", e, esc(v.sur || "")), tt = h("div", "tt serif", e);
-    var sp = lettres(tt, v.t), regle = h("div", "regle", e), ss = h("div", "ss", e, esc(v.sous || ""));
+    var sp = lettres(tt, v.t), regle = h("div", "regle", e), ss = h("div", "ss", e, esc(v.sous || "").replace(/ · /g, "\u00a0· "));   // le séparateur reste en fin de ligne
     return function (t, st) {
       var tl = st.tl;
       op(halo, E(P(tl, 0, 1.2)) * (0.75 + 0.25 * Math.sin(t * 1.3))); tr(halo, "scale(" + (0.85 + 0.15 * E(P(tl, 0, 2))) + ")");
