@@ -2,7 +2,7 @@
 
 Pose dans chaque page publique un bloc <!-- apercu:debut --> … <!-- apercu:fin --> juste après <title> :
 description (si la page n'en a pas), balises Open Graph et Twitter, adresse canonique. Les sites réservés
-(Pouls, CDM, italien, FenuaReo) et les pages techniques reçoivent seulement <meta name="robots" content="noindex">.
+(Pouls, CDM, italien, philo, FenuaReo) et les pages techniques reçoivent seulement <meta name="robots" content="noindex">.
 Écrit aussi robots.txt et sitemap.xml. Rejouable. Les images (<site>/apercu.jpg) sont faites par images.js.
 
     python3 outils/apercu/installer.py
@@ -18,7 +18,6 @@ SITES = {
     "svt": ("svt", "SVT, spécialité Terminale : cours, animations, vocabulaire, QCM et rédactions corrigées.", None),
     "pc": ("pc", "Physique-chimie, spécialité Terminale : cours, formules, animations, exercices corrigés, QCM et vidéos.", None),
     "dnl": ("dnl", "Histoire-géographie DNL, Terminale BFI, en anglais et en français : cours, cartes, frises, QCM et préparation de l'oral.", None),
-    "philo": ("philo", "Philosophie, Terminale : les notions, les auteurs, les citations, les repères, la méthode de la dissertation et de l'explication de texte, des séries vidéo.", None),
     "acl-ecrit": ("acl-ecrit", "ACL écrit, section internationale BFI : l'épreuve, la méthode du commentaire et de l'essay, la boîte à outils critique, Dancing at Lughnasa et Brick Lane.", None),
     "acl-lughnasa": ("acl-ecrit", "Dancing at Lughnasa (Brian Friel) pour l'ACL écrit : la pièce séquence par séquence, les personnages, les enjeux, les citations.", None),
     "acl-bricklane": ("acl-ecrit", "Brick Lane (Monica Ali) pour l'ACL écrit : les chapitres scène par scène, les citations, le vocabulaire de l'analyse.", None),
@@ -41,6 +40,7 @@ CACHES = {
     "medecine/index.html": "outils/medecine/modele/tete.html",
     "cdm/index.html": None,
     "italien/index.html": None,
+    "philo/index.html": None,
     "fenuareo/index.html": None,
     "commentaire.html": None,
     "commentaires-recus.html": None,
