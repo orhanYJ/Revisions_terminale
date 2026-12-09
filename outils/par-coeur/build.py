@@ -119,6 +119,7 @@ def construire(site):
         "  var CSS_HOTE = " + js(cfg.get("css_hote", "")) + ";",
         "  var MASCOTTE = " + js(masc) + ";",
         "  var REGLAGES = " + ("{ cles: " + js(cfg["reglages"]["cles"]) + ", appliquer: " + cfg["reglages"]["js"] + " }" if cfg.get("reglages") else "null") + ";",
+        *(["  if (!window.RESERVE) return;   /* site masqué sans l'espace réservé (CONFIG reserve_seul) */"] if cfg.get("reserve_seul") else []),
         "  /* ---------- fin CONFIG ---------- */",
     ])
     moteur = lire(os.path.join(ICI, "moteur.js"))

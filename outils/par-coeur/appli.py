@@ -98,6 +98,8 @@ def main():
             nom, court, etiquette, groupe = MATIERES.get(skin, (d["nom"], d["nom"], d["nom"], "commun"))
             mats[skin] = {"id": skin, "nom": nom, "court": court, "etiquette": etiquette, "g": groupe, "sites": [], "url": "../" + skin + "/", "total": 0}
         m = mats[skin]
+        if mod.CONFIG.get("reserve_seul"):
+            m["reserve"] = True
         m["sites"].append(site)
         m["total"] += n
         # mascotte autonome (styles inscrits dans le SVG par mascottes.js), la même pour tous les sites d'une matière

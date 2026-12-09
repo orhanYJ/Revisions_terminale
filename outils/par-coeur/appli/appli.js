@@ -4,8 +4,10 @@
      Il réutilise tout le moteur (progression, exercices, bilan) et remplace l'accueil.
      APPLI = { sources, matieres: [{ id, nom, court, etiquette, g, sites, url, total }], epreuve: "AAAA-MM-JJ" }
      ============================================================ */
-  var MATS = APPLI.matieres, MATI = {}, MAT_DE = {};
+  /* une matière « reserve » (site masqué) n'apparaît qu'avec l'espace réservé, et ses cartes ne se chargent pas */
+  var MATS = APPLI.matieres.filter(function (m) { return !m.reserve || reserveOuverte(); }), MATI = {}, MAT_DE = {};
   MATS.forEach(function (m) { MATI[m.id] = m; m.sites.forEach(function (s) { MAT_DE[s] = m; }); });
+  SOURCES = SOURCES.filter(function (s) { return MAT_DE[s.site]; });
   var DOSES = [10, 15, 20, 25, 30];
 
   /* ---------- « Mon parcours » : les deux spécialités et la section (etat.parcours, synchronisé comme un réglage) ----------

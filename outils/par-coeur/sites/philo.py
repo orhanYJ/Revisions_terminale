@@ -29,6 +29,7 @@ SOURCE = "philo/index.html"
 ICI = os.path.dirname(os.path.abspath(__file__))
 
 CONFIG = {
+    "reserve_seul": True,   # site masqué sans l'espace réservé (09/12/2026) : ni bouton, ni cartes dans l'appli
     "couleurs": {
         "fond": "var(--paper, #FAF7EE)", "fond2": "var(--ivory, #F3EFE4)",
         "encre": "var(--ink, #1C2438)", "encre2": "var(--ink-soft, #37405A)", "trait": "var(--rule, #C9C0AA)",
