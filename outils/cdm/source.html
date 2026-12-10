@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<script>
+(function () {
+  var l = null;
+  try { l = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+  if (l !== "en" && l !== "fr") l = String(navigator.language || "fr").slice(0, 2).toLowerCase() === "en" ? "en" : "fr";
+  if (l === "en") { document.documentElement.classList.add("en"); document.documentElement.lang = "en"; }
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le modèle australien — Projet CDM · Orhan Yildiz-Jalaguier</title>
+<!-- apercu:debut -->
+<meta name="robots" content="noindex, nofollow">
+<!-- apercu:fin -->
+<meta name="description" content="Projet de Connaissance du Monde : comment les chercheurs et les législateurs britanniques se sont-ils servis de l'exemple australien pour construire l'interdiction des réseaux sociaux avant seize ans, et avec quelles limites ?">
+<meta name="theme-color" content="#26202E">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+/* ─────────────────────────────────────────────
+   Palette : l'heure qui précède le sommeil.
+   Chaud = sommeil. Froid = écran. Vert = environnement.
+   ───────────────────────────────────────────── */
+:root{
+  --nuit:        #26202E;
+  --nuit-creux:  #1B1622;
+  --nuit-clair:  #322A3B;
+  --ivoire:      #F3EADD;
+  --ivoire-bas:  #BCAE9F;
+  --ambre:       #E8A34F;
+  --ambre-bas:   #A8763A;
+  --mousse:      #93A87C;
+  --ecran:       #7D95CE;
+
+  --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --hum:   Optima,"Gill Sans","Gill Sans MT","Avenir Next",Avenir,"Trebuchet MS",sans-serif;
+
+  --mesure: 34rem;
+  --marge: 1.6rem;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{
+  -webkit-text-size-adjust:100%;
+  scroll-behavior:smooth;
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{animation:none !important;transition:none !important}
+}
+
+body{
+  margin:0;
+  background:var(--nuit);
+  color:var(--ivoire);
+  font-family:var(--serif);
+  font-size:1.0625rem;
+  line-height:1.72;
+  overflow-x:hidden;
+}
+
+/* La lueur de lampe : un seul moment orchestré, au chargement. */
+.lueur{
+  position:fixed;
+  top:-28vh; left:50%;
+  width:120vw; max-width:1100px;
+  aspect-ratio:1;
+  transform:translateX(-50%);
+  background:radial-gradient(circle at 50% 50%,
+    rgba(232,163,79,.17) 0%,
+    rgba(232,163,79,.07) 38%,
+    rgba(232,163,79,0) 68%);
+  pointer-events:none;
+  z-index:0;
+  opacity:0;
+  animation:allume 2.6s ease-out .15s forwards;
+}
+@keyframes allume{to{opacity:1}}
+
+.enveloppe{position:relative;z-index:1}
+
+/* ── Navigation ─────────────────────────────── */
+.barre{
+  position:sticky; top:0; z-index:20;
+  background:rgba(38,32,46,.93);
+  backdrop-filter:blur(9px);
+  -webkit-backdrop-filter:blur(9px);
+  border-bottom:1px solid rgba(243,234,221,.09);
+}
+.barre nav{
+  display:flex; gap:.15rem;
+  overflow-x:auto;
+  scrollbar-width:none;
+  padding:.5rem var(--marge);
+  max-width:64rem; margin:0 auto;
+}
+.barre nav::-webkit-scrollbar{display:none}
+.barre a{
+  flex:0 0 auto;
+  font-family:var(--hum);
+  font-size:.8rem;
+  letter-spacing:.012em;
+  color:var(--ivoire-bas);
+  text-decoration:none;
+  padding:.42rem .72rem;
+  border-radius:999px;
+  white-space:nowrap;
+}
+.barre a:hover,.barre a:focus-visible{color:var(--ivoire);background:rgba(243,234,221,.07)}
+
+/* ── Deux langues : FR / EN ─────────────────── */
+html:not(.en) [data-l="en"],html.en [data-l="fr"]{display:none !important}
+.barre{display:flex;align-items:center}
+.barre nav{flex:1 1 auto;min-width:0}
+.langue{flex:none;display:inline-flex;margin:0 var(--marge) 0 .2rem;padding:2px;border-radius:999px;
+  border:1px solid rgba(243,234,221,.2);background:rgba(27,22,34,.7);cursor:pointer;
+  font-family:var(--hum);font-size:.74rem;letter-spacing:.06em;color:var(--ivoire-bas)}
+.langue span{padding:.3rem .6rem;border-radius:999px;transition:background-color .35s ease,color .35s ease}
+html:not(.en) .langue [data-c="fr"],html.en .langue [data-c="en"]{background:var(--ambre);color:var(--nuit-creux)}
+.langue:focus-visible{outline:2px solid var(--ambre);outline-offset:2px}
+@media print{.langue{display:none}}
+
+/* ── Trame générale ─────────────────────────── */
+main{max-width:64rem;margin:0 auto;padding:0 var(--marge)}
+section{padding:3.6rem 0;max-width:var(--mesure)}
+section:first-of-type{padding-top:2.4rem}
+
+h1,h2,h3{font-family:var(--hum);font-weight:500;letter-spacing:-.005em}
+h1{
+  font-size:clamp(1.95rem,7.4vw,3.1rem);
+  line-height:1.14;
+  margin:0 0 1.2rem;
+  max-width:16ch;
+}
+h2{
+  font-size:clamp(1.42rem,4.6vw,1.85rem);
+  line-height:1.24;
+  margin:0 0 .5rem;
+}
+h3{
+  font-size:1.06rem;
+  line-height:1.35;
+  margin:2rem 0 .45rem;
+  color:var(--ambre);
+}
+p{margin:0 0 1.05rem}
+a{color:var(--ambre)}
+
+.chapo{
+  font-size:1.14rem;
+  color:var(--ivoire-bas);
+  line-height:1.66;
+}
+.souffle{
+  font-family:var(--hum);
+  font-size:.82rem;
+  color:var(--ivoire-bas);
+  margin:0 0 1.9rem;
+}
+
+/* ── Hero ───────────────────────────────────── */
+.ouverture{padding-top:3.4rem;padding-bottom:1rem}
+.ouverture h1{max-width:18ch}
+.signature{
+  font-family:var(--hum);
+  font-size:.86rem;
+  color:var(--ivoire-bas);
+  line-height:1.6;
+  margin-top:2.2rem;
+  padding-top:1.1rem;
+  border-top:1px solid rgba(243,234,221,.13);
+}
+.vo{
+  font-style:italic;
+  color:var(--ivoire-bas);
+  font-size:1rem;
+  margin-top:-.3rem;
+}
+
+/* ── Formes organiques ──────────────────────── */
+.galet{
+  background:var(--nuit-clair);
+  border-radius:2.4rem 1.5rem 2.2rem 1.7rem / 1.7rem 2.3rem 1.6rem 2.4rem;
+  padding:1.5rem 1.55rem;
+  margin:1.5rem 0;
+}
+.galet p:last-child{margin-bottom:0}
+.galet h3{margin-top:0}
+
+.onde{display:block;width:100%;height:52px;opacity:.5}
+
+/* ── Les quatre notions ─────────────────────── */
+.notions{list-style:none;padding:0;margin:1.4rem 0 0}
+.notions li{
+  padding:.95rem 0 .95rem 1.5rem;
+  border-left:2px solid var(--mousse);
+  border-radius:0 1.4rem 1.4rem 0;
+  margin-bottom:.7rem;
+  background:linear-gradient(90deg,rgba(147,168,124,.11),rgba(147,168,124,0) 72%);
+}
+.notions b{font-family:var(--hum);font-weight:500;color:var(--ivoire);display:block}
+.notions span{color:var(--ivoire-bas);font-size:.97rem}
+
+/* ── Fiches de lecture ──────────────────────── */
+.fiche{
+  margin:2.4rem 0;
+  padding-left:1.35rem;
+  border-left:2px solid var(--ambre-bas);
+}
+.fiche > h3{margin-top:0}
+.ref{
+  font-family:var(--hum);
+  font-size:.78rem;
+  color:var(--ivoire-bas);
+  margin-bottom:.9rem;
+  line-height:1.5;
+}
+.chiffres{list-style:none;padding:0;margin:1rem 0}
+.chiffres li{
+  display:flex;
+  gap:.85rem;
+  align-items:baseline;
+  padding:.55rem 0;
+  border-bottom:1px dotted rgba(243,234,221,.16);
+}
+.chiffres li:last-child{border-bottom:0}
+.chiffres b{
+  font-family:var(--hum);
+  font-weight:500;
+  font-size:1.22rem;
+  color:var(--ambre);
+  flex:0 0 auto;
+  min-width:4.6rem;
+  line-height:1.2;
+}
+.chiffres span{font-size:.97rem;color:var(--ivoire-bas)}
+
+.retenir{
+  font-family:var(--hum);
+  font-size:.98rem;
+  line-height:1.6;
+  color:var(--ivoire);
+  background:rgba(232,163,79,.09);
+  border-radius:1.6rem 1.1rem 1.5rem 1.2rem / 1.2rem 1.5rem 1.1rem 1.6rem;
+  padding:1.05rem 1.2rem;
+  margin-top:1.1rem;
+}
+.retenir em{font-style:normal;color:var(--ambre)}
+
+.reserve{
+  font-size:.95rem;
+  color:var(--ivoire-bas);
+  border-left:2px solid var(--ecran);
+  padding:.2rem 0 .2rem .9rem;
+  margin:1.1rem 0;
+}
+.reserve b{font-family:var(--hum);font-weight:500;color:var(--ecran)}
+
+/* ── Chronologie australienne ───────────────── */
+.chrono{list-style:none;padding:0;margin:1.6rem 0 0;position:relative}
+.chrono::before{
+  content:"";
+  position:absolute;
+  left:5px; top:.6rem; bottom:.6rem;
+  width:2px;
+  background:linear-gradient(180deg,var(--ambre-bas),rgba(125,149,206,.55));
+}
+.chrono li{position:relative;padding:0 0 1.5rem 1.75rem}
+.chrono li::before{
+  content:"";
+  position:absolute;
+  left:0; top:.52rem;
+  width:12px;height:12px;
+  border-radius:60% 40% 55% 45%;
+  background:var(--ambre);
+}
+.chrono time{
+  display:block;
+  font-family:var(--hum);
+  font-size:.78rem;
+  color:var(--ambre);
+  margin-bottom:.15rem;
+}
+.chrono p{margin:0;font-size:.99rem;color:var(--ivoire-bas)}
+.chrono strong{color:var(--ivoire);font-weight:400}
+
+/* ── Deux colonnes (partenaires) ────────────── */
+.duo{display:grid;gap:1.1rem;margin-top:1.5rem}
+@media (min-width:44rem){
+  .duo{grid-template-columns:1fr 1fr}
+  section{max-width:none}
+  section > p,section > .chapo,section > h2,section > h3,
+  section > ul,section > ol,section > .fiche,section > .chrono,
+  section > .souffle,section > .galet,section > .retenir{max-width:var(--mesure)}
+  .duo{max-width:52rem}
+  .plan{max-width:52rem}
+}
+.carte{
+  background:var(--nuit-clair);
+  border-radius:2rem 1.3rem 1.9rem 1.4rem / 1.4rem 2rem 1.3rem 1.9rem;
+  padding:1.35rem 1.4rem;
+}
+.carte h3{margin:0 0 .2rem;color:var(--ivoire);font-size:1rem}
+.carte .role{
+  font-family:var(--hum);
+  font-size:.76rem;
+  color:var(--mousse);
+  margin-bottom:.7rem;
+}
+.carte p{font-size:.96rem;color:var(--ivoire-bas);margin-bottom:0}
+.carte.attente{border:1px dashed rgba(125,149,206,.45);background:transparent}
+.carte.attente .role{color:var(--ecran)}
+
+/* ── Questions aux partenaires ─────────────── */
+.questions{margin:.5rem 0 .8rem;padding-left:1.4rem}
+.questions li{margin:.55rem 0;font-size:.97rem;color:var(--ivoire-bas);line-height:1.55}
+.questions li::marker{color:var(--ambre);font-family:var(--hum)}
+.galet .angle{font-family:var(--hum);font-weight:400;font-size:.8rem;color:var(--ivoire-bas)}
+.attente-rep{font-family:var(--hum);font-size:.82rem;color:var(--ecran)}
+.mail{margin:1rem 0 0;border-top:1px solid rgba(243,234,221,.12);padding-top:.8rem}
+.mail summary{cursor:pointer;font-family:var(--hum);font-size:.9rem;color:var(--ambre);list-style-position:outside}
+.mail summary:focus-visible{outline:2px solid var(--ambre);outline-offset:3px;border-radius:.3rem}
+.mail .mail-en{color:var(--ivoire-bas);font-size:.8rem}
+.mail-objet{font-family:var(--hum);font-size:.86rem;color:var(--ivoire-bas);margin:.8rem 0 .5rem}
+.mail-objet b{color:var(--ivoire);font-weight:500}
+.mail-texte{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--nuit-creux);border-radius:1rem;padding:1rem 1.1rem;font-size:.93rem;line-height:1.55;color:var(--ivoire)}
+.mail-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.8rem 0 .3rem}
+.mail-copier,.mail-ouvrir{font-family:var(--hum);font-size:.86rem;border-radius:999px;padding:.45rem .95rem;text-decoration:none;cursor:pointer;border:1px solid var(--ambre)}
+.mail-copier{background:var(--ambre);color:var(--nuit)}
+.mail-ouvrir{color:var(--ambre);background:transparent}
+.mail-copier:focus-visible,.mail-ouvrir:focus-visible{outline:2px solid var(--ivoire);outline-offset:2px}
+.mail-note{font-family:var(--hum);font-size:.78rem;color:var(--ivoire-bas)}
+
+/* ── Plan des dix minutes ───────────────────── */
+.plan{list-style:none;counter-reset:etape;padding:0;margin:1.5rem 0 0}
+.plan li{
+  counter-increment:etape;
+  position:relative;
+  padding:.9rem 0 .9rem 3.2rem;
+  border-bottom:1px solid rgba(243,234,221,.1);
+}
+.plan li:last-child{border-bottom:0}
+.plan li::before{
+  content:counter(etape);
+  position:absolute; left:0; top:.85rem;
+  width:2.1rem;height:2.1rem;
+  display:grid;place-items:center;
+  border-radius:58% 42% 50% 50% / 45% 52% 48% 55%;
+  background:rgba(232,163,79,.16);
+  color:var(--ambre);
+  font-family:var(--hum);
+  font-size:.88rem;
+}
+.plan b{font-family:var(--hum);font-weight:500;display:block;color:var(--ivoire)}
+.plan span{font-size:.96rem;color:var(--ivoire-bas)}
+.plan .minutage{
+  font-family:var(--hum);
+  font-size:.74rem;
+  color:var(--ambre-bas);
+  float:right;
+  margin-left:.7rem;
+}
+
+/* ── Terrain ────────────────────────────────── */
+.etapes{padding-left:1.15rem;margin:1.2rem 0}
+.etapes li{margin-bottom:.75rem;color:var(--ivoire-bas)}
+.etapes li::marker{color:var(--ambre-bas)}
+.etapes b{color:var(--ivoire);font-family:var(--hum);font-weight:500}
+
+/* ── Pied ───────────────────────────────────── */
+footer{
+  background:var(--nuit-creux);
+  margin-top:3rem;
+  padding:2.8rem var(--marge) 3.4rem;
+}
+.dedans{max-width:var(--mesure);margin:0 auto}
+footer h2{font-size:1.15rem;margin-bottom:1rem}
+footer ol{padding-left:1.15rem;margin:0 0 1.8rem}
+footer li{
+  font-size:.87rem;
+  line-height:1.55;
+  color:var(--ivoire-bas);
+  margin-bottom:.75rem;
+}
+footer li::marker{color:var(--ambre-bas)}
+.colophon{
+  font-family:var(--hum);
+  font-size:.76rem;
+  color:var(--ivoire-bas);
+  line-height:1.6;
+  padding-top:1.2rem;
+  border-top:1px solid rgba(243,234,221,.12);
+}
+
+:focus-visible{outline:2px solid var(--ambre);outline-offset:3px;border-radius:3px}
+::selection{background:rgba(232,163,79,.3)}
+</style>
+<!-- mouvement:debut — couche maintenue à part (motion.css, motion.js) ; à conserver lors des mises à jour -->
+<link rel="stylesheet" href="motion.css?v=2">
+<script src="motion.js?v=2" defer></script>
+<!-- mouvement:fin -->
+<!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
+<script src="assistant.js?v=13" defer></script>
+<!-- assistant:fin -->
+</head>
+<body>
+
+<div class="lueur" aria-hidden="true"></div>
+
+<div class="enveloppe">
+
+<div class="barre">
+  <nav aria-label="Sections du dossier / Dossier sections">
+    <a data-l="fr" href="#question">La question</a>
+    <a data-l="fr" href="#contexte">Le contexte</a>
+    <a data-l="fr" href="#australie">L'Australie</a>
+    <a data-l="fr" href="#regard">Le regard de Londres</a>
+    <a data-l="fr" href="#transfert">Copier, corriger</a>
+    <a data-l="fr" href="#demarche">Ma démarche</a>
+    <a data-l="fr" href="#partenaires">Partenaires</a>
+    <a data-l="fr" href="#action">Mon action</a>
+    <a data-l="fr" href="#position">Ma position</a>
+    <a data-l="fr" href="#epreuve">L'épreuve</a>
+    <a data-l="en" href="#en-question">The question</a>
+    <a data-l="en" href="#en-context">The context</a>
+    <a data-l="en" href="#en-australia">Australia</a>
+    <a data-l="en" href="#en-lens">London's lens</a>
+    <a data-l="en" href="#en-transfer">Copy, correct</a>
+    <a data-l="en" href="#en-approach">My approach</a>
+    <a data-l="en" href="#en-partners">Partners</a>
+    <a data-l="en" href="#en-action">My action</a>
+    <a data-l="en" href="#en-position">My position</a>
+    <a data-l="en" href="#en-exam">The exam</a>
+  </nav>
+  <button type="button" class="langue" id="langue" aria-label="English version" title="Switch to English"><span data-c="fr">FR</span><span data-c="en">EN</span></button>
+</div>
+
+<main>
+
+<div data-l="fr" lang="fr">
+
+<!-- ══ OUVERTURE ══════════════════════════════ -->
+<section id="question" class="ouverture">
+  <h1>Comment les chercheurs et les législateurs britanniques se sont-ils servis de l'exemple australien pour construire l'interdiction des réseaux sociaux avant seize ans, et avec quelles limites&nbsp;?</h1>
+  <p class="vo">How did British researchers and lawmakers use Australia's example to build the UK's under-16 social media ban, and with what limits?</p>
+  <p class="chapo">Le 10 décembre 2025, l'Australie est devenue le premier pays à interdire les réseaux sociaux aux moins de seize ans. Six mois plus tard, le 15 juin 2026, le gouvernement britannique annonce la même mesure, en reprenant, selon ses propres mots, «&nbsp;le même modèle que l'Australie&nbsp;», mais en allant plus loin. Entre les deux, Londres a observé Sydney et Canberra&nbsp;: votes au Parlement, auditions de chercheurs et de la régulatrice australienne, consultation publique, visite d'un ministre. C'est ce regard que j'étudie&nbsp;: ce que le Royaume-Uni a copié, ce qu'il a corrigé, ce qu'il a ajouté, et ce qu'il a décidé sans en avoir encore la preuve.</p>
+  <p class="retenir">Mon sujet en une phrase&nbsp;: comment un pays apprend d'un autre avant de légiférer. <em>Pour le Royaume-Uni, l'Australie a été à la fois un modèle à suivre et un laboratoire à surveiller.</em></p>
+  <p class="reserve"><b>Portail thématique.</b> «&nbsp;Penser la société&nbsp;»&nbsp;: la santé des adolescents, le rôle de l'État face aux plateformes mondiales, et la façon dont les politiques publiques circulent d'un pays à l'autre. Par «&nbsp;chercheurs et législateurs&nbsp;», j'entends tous ceux qui ont analysé ou écrit la loi&nbsp;: les universitaires entendus par le Parlement, les commissions parlementaires, les deux chambres, le gouvernement et le régulateur Ofcom.</p>
+  <p class="signature">
+    Orhan Yildiz-Jalaguier · Terminale, section anglaise<br>
+    Cité Scolaire Internationale Jacques Chirac, Marseille<br>
+    Baccalauréat Français International — Connaissance du Monde
+  </p>
+</section>
+
+<svg class="onde" viewBox="0 0 1200 52" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,30 C180,8 320,48 520,30 C700,14 840,44 1020,28 C1110,20 1160,26 1200,24"
+        fill="none" stroke="#E8A34F" stroke-width="1.4" opacity=".45"/>
+</svg>
+
+<!-- ══ LE CONTEXTE ════════════════════════════ -->
+<section id="contexte">
+  <h2>Pourquoi le Royaume-Uni voulait agir</h2>
+  <p class="souffle">Une inquiétude de santé publique, un drame national, une loi déjà en place</p>
+
+  <p>Avant de regarder l'Australie, le Royaume-Uni avait ses propres raisons d'agir. Elles viennent de trois sources&nbsp;: la recherche britannique sur la santé des adolescents, une décision de justice, et une première loi qui régulait déjà les plateformes sans fixer d'âge d'accès.</p>
+
+  <div class="fiche">
+    <h3>Ce que montre la grande cohorte britannique</h3>
+    <p class="ref">Scott, Biello &amp; Woods, <i>BMJ Open</i>, 2019 · Kelly, Zilanawala, Booker &amp; Sacker, <i>EClinicalMedicine</i>, 2019 — deux analyses de la Millennium Cohort Study, accès libre</p>
+
+    <p>La Millennium Cohort Study suit depuis leur naissance environ dix-neuf mille enfants nés au Royaume-Uni autour de l'an 2000. Vers 14 ans, ils ont décrit leur usage des réseaux sociaux, leur sommeil et leur moral. Chez les plus gros utilisateurs, l'endormissement est plus tardif et les symptômes dépressifs plus fréquents&nbsp;; selon Kelly et ses collègues, ce lien passe d'abord par le sommeil dégradé et le harcèlement en ligne.</p>
+
+    <ul class="chiffres">
+      <li><b>20,8&nbsp;%</b><span>des 11&nbsp;872 adolescents de 13 à 15 ans passent cinq heures ou plus par jour sur les réseaux sociaux (Scott, 2019)</span></li>
+      <li><b>× 2,14</b><span>risque d'endormissement tardif les jours d'école pour ces très gros utilisateurs, comparés aux utilisateurs moyens (rapport de cotes)</span></li>
+      <li><b>+50&nbsp;%</b><span>de symptômes dépressifs chez les filles de 14 ans à cinq heures et plus par jour, comparées à une à trois heures&nbsp;; +35&nbsp;% chez les garçons (Kelly, 2019, 10&nbsp;904 adolescents)</span></li>
+    </ul>
+
+    <p class="reserve"><b>Ma réserve.</b> Ce sont des études transversales et déclaratives&nbsp;: elles montrent une association, pas une causalité. C'est précisément ce que les chercheurs rappelleront au Parlement&nbsp;: on sait que l'usage intensif va avec un moins bon état de santé, on sait beaucoup moins bien ce qu'une interdiction y changerait.</p>
+  </div>
+
+  <ol class="chrono">
+    <li>
+      <time>30 septembre 2022</time>
+      <p><strong>Conclusions de l'enquête sur la mort de Molly Russell</strong>, une adolescente de 14 ans décédée en 2017&nbsp;: le coroner juge que les contenus vus sur Instagram et Pinterest y ont contribué «&nbsp;de manière plus que minime&nbsp;». C'est une première mondiale, et ce dossier pèse sur tout le débat qui suit.</p>
+    </li>
+    <li>
+      <time>26 octobre 2023</time>
+      <p><strong>L'Online Safety Act est promulgué.</strong> Les plateformes deviennent responsables des risques que leurs services font courir aux enfants&nbsp;; le régulateur des communications, Ofcom, est chargé de le faire appliquer.</p>
+    </li>
+    <li>
+      <time>25 juillet 2025</time>
+      <p><strong>Les codes de protection des enfants d'Ofcom entrent en vigueur</strong>&nbsp;: vérifications d'âge «&nbsp;hautement efficaces&nbsp;» pour les contenus les plus dangereux, fils filtrés pour les mineurs. Le Royaume-Uni régule la conception des plateformes, pas encore l'âge d'accès.</p>
+    </li>
+  </ol>
+
+  <div class="galet">
+    <h3>Pourquoi l'information ne suffisait pas</h3>
+    <p>Le Royaume-Uni avait aussi essayé l'éducation. Teensleep, un programme d'éducation au sommeil conçu à Oxford et évalué pour l'Education Endowment Foundation (1&nbsp;504 élèves de 14-15 ans), a beaucoup fait progresser les connaissances, mais très peu le sommeil (Illingworth et al., <i>Sleep Medicine: X</i>, 2020). Une revue de 21 essais dans treize pays conclut que l'éducation au sommeil est «&nbsp;typiquement inefficace&nbsp;» sur le comportement (Gaskin et al., <i>SLEEP Advances</i>, 2024). Quand expliquer ne suffit pas, l'État cherche ailleurs&nbsp;: c'est à ce moment que l'Australie montre une autre voie.</p>
+  </div>
+
+  <h3>Les notions qui structurent mon analyse</h3>
+  <ul class="notions">
+    <li>
+      <b>Santé globale</b>
+      <span>Les mêmes plateformes partout dans le monde, mais des réponses nationales. Aucun État ne règle seul un problème fabriqué par des entreprises mondiales&nbsp;: les pays se surveillent et s'inspirent les uns des autres.</span>
+    </li>
+    <li>
+      <b>Transfert de politique publique</b>
+      <span>Les politistes Dolowitz et Marsh distinguent plusieurs degrés quand un pays reprend la politique d'un autre&nbsp;: copier, imiter en adaptant, combiner plusieurs modèles, ou seulement s'inspirer. C'est la grille avec laquelle je lis le cas britannique.</span>
+    </li>
+    <li>
+      <b>Politique fondée sur les preuves</b>
+      <span>Décider à partir de ce qui a été mesuré. Le cas australien pose la question à l'envers&nbsp;: que faire quand la seule expérience disponible n'a que quelques mois&nbsp;?</span>
+    </li>
+    <li>
+      <b>Déterminants sociaux de la santé</b>
+      <span>Les réglages par défaut d'une application, le téléphone dans la chambre ou dans le sac, l'âge d'accès&nbsp;: la santé des adolescents dépend de leur environnement, pas seulement de leurs choix.</span>
+    </li>
+  </ul>
+</section>
+
+<svg class="onde" viewBox="0 0 1200 52" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,26 C160,44 300,10 480,26 C660,42 800,12 980,28 C1090,37 1150,30 1200,32"
+        fill="none" stroke="#93A87C" stroke-width="1.4" opacity=".45"/>
+</svg>
+
+<!-- ══ AUSTRALIE ══════════════════════════════ -->
+<section id="australie">
+  <h2>Le modèle australien</h2>
+  <p class="souffle">Ce que l'Australie a voté, et ce qu'elle a mesuré</p>
+
+  <div class="fiche">
+    <h3>Une loi qui vise les plateformes, pas les enfants</h3>
+    <p class="ref">Online Safety Amendment (Social Media Minimum Age) Act 2024 · eSafety Commissioner (Australie)</p>
+
+    <p>Votée en novembre 2024, la loi australienne entre en vigueur le 10 décembre 2025. Elle oblige les plateformes concernées à prendre des «&nbsp;mesures raisonnables&nbsp;» pour empêcher les moins de seize ans d'avoir un compte, sous peine d'amendes pouvant atteindre 49,5 millions de dollars australiens. Ni les enfants ni les parents ne sont sanctionnés. Sont visés notamment Facebook, Instagram, Snapchat, Threads, TikTok, Twitch, X, YouTube, Kick et Reddit&nbsp;; les messageries, les jeux, les services éducatifs et de santé ne le sont pas.</p>
+
+    <p>La régulatrice, la commissaire à la sécurité en ligne Julie Inman Grant, parle d'un «&nbsp;report&nbsp;» de l'âge d'accès plutôt que d'une interdiction absolue. Et l'Australie a prévu de mesurer&nbsp;: l'évaluation officielle suit plus de quatre mille familles pendant deux ans.</p>
+
+    <ul class="chiffres">
+      <li><b>4,7 millions</b><span>de comptes désactivés ou restreints dans les premières semaines, selon eSafety</span></li>
+      <li><b>52,4&nbsp;→&nbsp;42,1&nbsp;%</b><span>des 10-15 ans possèdent leur propre compte sur une plateforme visée&nbsp;: une baisse «&nbsp;modeste mais statistiquement significative&nbsp;» (évaluation à trois mois)</span></li>
+      <li><b>85,9&nbsp;→&nbsp;81,5&nbsp;%</b><span>utilisent encore au moins une plateforme visée&nbsp;: l'usage baisse beaucoup moins que les comptes, il passe par des comptes partagés ou sans connexion</span></li>
+    </ul>
+
+    <p>Selon ce rapport, «&nbsp;Early days, early insights&nbsp;», publié fin juillet 2026, la principale raison est l'inefficacité de la vérification de l'âge&nbsp;: 50,2&nbsp;% des enfants restés sur une plateforme disent qu'on ne leur a jamais demandé de prouver leur âge, 37,1&nbsp;% ont simplement déclaré avoir seize ans ou plus. Le rapport note aussi que les parents savent moins bien ce que font leurs enfants en ligne. Une mise à jour de novembre 2026 montre des adolescents qui passent d'un compte à l'autre, utilisent les plateformes sans se connecter ou cessent vraiment, avec des différences selon l'âge et le sexe.</p>
+
+    <p class="reserve"><b>Ma réserve.</b> Trois mois, c'est très court, et les données sont déclaratives. Pour Londres, l'Australie était donc une expérience en cours, pas un résultat.</p>
+  </div>
+</section>
+
+<svg class="onde" viewBox="0 0 1200 52" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,32 C170,12 310,46 500,28 C690,10 830,42 1010,26 C1100,18 1155,24 1200,22"
+        fill="none" stroke="#7D95CE" stroke-width="1.4" opacity=".45"/>
+</svg>
+
+<!-- ══ LE REGARD DE LONDRES ═══════════════════ -->
+<section id="regard">
+  <h2>Comment Londres a regardé l'Australie</h2>
+  <p class="souffle">Le Parlement, les chercheurs, le gouvernement&nbsp;: trois façons de lire le même exemple</p>
+
+  <p>L'exemple australien n'a pas été lu de la même façon par tout le monde. Pour les uns, c'était la preuve qu'on pouvait agir&nbsp;; pour d'autres, un avertissement. Les sources officielles britanniques permettent de suivre ce débat presque mois par mois.</p>
+
+  <ol class="chrono">
+    <li>
+      <time>20-21 janvier 2026</time>
+      <p><strong>Les lords votent pour «&nbsp;suivre l'exemple de l'Australie&nbsp;».</strong> L'amendement de Lord Nash au projet de loi sur le bien-être des enfants et les écoles est adopté par 261 voix contre 150, contre l'avis du gouvernement. Il prévoit une vérification d'âge «&nbsp;hautement efficace&nbsp;» et des conseils aux parents par les médecins-chefs du pays. La veille, le gouvernement avait annoncé une consultation plutôt qu'une interdiction immédiate. Dans le débat, Lord Tarassenko met en doute les preuves, et l'Australie sert aussi d'avertissement&nbsp;: une liste de plateformes se contourne, car une nouvelle peut apparaître du jour au lendemain.</p>
+    </li>
+    <li>
+      <time>2 mars → 26 mai 2026</time>
+      <p><strong>Consultation «&nbsp;Growing up in the online world&nbsp;».</strong> 116&nbsp;211 réponses. Le gouvernement veut décider à partir d'un débat plus large que l'amendement des lords.</p>
+    </li>
+    <li>
+      <time>9 mars 2026</time>
+      <p><strong>Les Communes rejettent l'amendement</strong>, par 307 voix contre 173, et préfèrent donner au gouvernement le pouvoir d'agir par règlement. Au nom du gouvernement, Olivia Bailey explique que la consultation permet de couvrir «&nbsp;un éventail bien plus large de services et de fonctionnalités&nbsp;» que «&nbsp;l'amendement étroit&nbsp;» des lords. Le texte fait ensuite plusieurs allers-retours entre les deux chambres.</p>
+    </li>
+    <li>
+      <time>11 mars 2026</time>
+      <p><strong>La commission de la science des Communes entend l'Australie.</strong> Séance consacrée aux restrictions d'âge&nbsp;: la commissaire australienne Julie Inman Grant, Amy Orben (Université de Cambridge) et Jeff Hancock. eSafety y décrit sa loi comme un report, «&nbsp;pas une solution complète&nbsp;».</p>
+    </li>
+    <li>
+      <time>15 juin 2026</time>
+      <p><strong>Le gouvernement décide l'interdiction avant seize ans</strong>, sur «&nbsp;le même modèle que l'Australie&nbsp;», mais en allant plus loin. Dans la même déclaration, il cite un chiffre australien qui en montre la limite&nbsp;: six enfants sur dix encore sur les réseaux sociaux six mois après l'entrée en vigueur. L'opposition relève que le modèle repris est celui des «&nbsp;mesures raisonnables&nbsp;» australiennes.</p>
+    </li>
+    <li>
+      <time>10 juillet 2026</time>
+      <p><strong>Compte rendu de la mission en Australie</strong> du ministre chargé de la sécurité en ligne, Kanishka Narayan&nbsp;: ministres, régulatrice, associations, et des élèves de Greystanes High School, dans l'ouest de Sydney. Leçon retenue&nbsp;: la règle doit aller avec l'éducation aux médias et l'accompagnement des jeunes.</p>
+    </li>
+    <li>
+      <time>15 juillet 2026</time>
+      <p><strong>Des protections par défaut pour les 16-17 ans</strong>&nbsp;: applications coupées de minuit à six heures, défilement infini désactivé, mesures contre le contournement. L'Australie n'a rien de tel.</p>
+    </li>
+    <li>
+      <time>29 octobre 2026</time>
+      <p><strong>Ofcom fixe ce qu'est une vraie vérification de l'âge à seize ans</strong>&nbsp;: se déclarer soi-même, accepter des conditions d'utilisation ou obtenir l'accord d'un parent ne suffisent pas.</p>
+    </li>
+    <li>
+      <time>Décembre 2026 → printemps 2027</time>
+      <p><strong>Les règlements doivent être présentés au Parlement</strong> avant la fin de l'année, pour une entrée en vigueur au printemps 2027. La note de la bibliothèque des Communes du 3 novembre 2026 résume&nbsp;: le gouvernement «&nbsp;entend utiliser le même modèle que l'Australie, bien que l'interdiction britannique aille plus loin&nbsp;».</p>
+    </li>
+  </ol>
+
+  <h3>Trois lectures de l'exemple australien</h3>
+  <ul class="notions">
+    <li>
+      <b>Le Parlement&nbsp;: un modèle ou un avertissement</b>
+      <span>Les lords y voient la preuve qu'on peut agir tout de suite. Les Communes, suivant le gouvernement, refusent de recopier une liste de plateformes et préfèrent une loi qui laisse la main au gouvernement et à Ofcom pour viser plus large.</span>
+    </li>
+    <li>
+      <b>Les chercheurs&nbsp;: une expérience à évaluer</b>
+      <span>Amy Orben, qui siège au groupe de conseil scientifique de l'évaluation australienne, prévient que «&nbsp;nous n'avons pas encore beaucoup de preuves de l'efficacité&nbsp;» d'une interdiction, et qu'il faut s'attendre à des résultats contradictoires. La Molly Rose Foundation, créée par la famille de Molly Russell, soutient que la plupart des comptes d'enfants restent actifs en Australie. Une étude de University College London suivra la santé mentale des adolescents britanniques avant et après 2027.</span>
+    </li>
+    <li>
+      <b>Le gouvernement&nbsp;: un terrain à visiter</b>
+      <span>Consultation publique, audition de la régulatrice, ministre envoyé sur place, rencontre avec des lycéens australiens. Le gouvernement ne lit pas seulement des rapports&nbsp;: il va voir comment l'interdiction est vécue, y compris comment les enfants la contournent.</span>
+    </li>
+  </ul>
+
+  <p class="reserve"><b>Ma réserve.</b> Je n'ai pas pu lire tous les débats en entier&nbsp;: mes faits viennent des sites officiels du Parlement, du gouvernement britannique et d'eSafety, et de la note de la bibliothèque des Communes. Les dates des votes postérieurs au 9 mars restent à vérifier dans le Hansard.</p>
+</section>
+
+<svg class="onde" viewBox="0 0 1200 52" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,24 C165,42 305,12 490,28 C675,44 815,14 995,30 C1095,39 1152,32 1200,34"
+        fill="none" stroke="#E8A34F" stroke-width="1.4" opacity=".45"/>
+</svg>
+
+<!-- ══ COPIER, CORRIGER, AJOUTER ══════════════ -->
+<section id="transfert">
+  <h2>Copier, corriger, ajouter</h2>
+  <p class="souffle">Ce que le modèle britannique doit à l'Australie, et ce qu'il fait autrement</p>
+
+  <div class="duo">
+    <div class="carte">
+      <h3>Copié</h3>
+      <p class="role">Le cadre</p>
+      <p>Le seuil de seize ans. La charge sur les plateformes, pas sur les enfants ni les parents. L'idée de «&nbsp;mesures raisonnables&nbsp;» que les entreprises doivent prendre, contrôlées par un régulateur indépendant&nbsp;: eSafety en Australie, Ofcom au Royaume-Uni.</p>
+    </div>
+    <div class="carte">
+      <h3>Corrigé</h3>
+      <p class="role">La faiblesse visible</p>
+      <p>En Australie, la vérification de l'âge a été le maillon faible. Ofcom refuse d'avance la simple déclaration d'âge et l'accord d'un parent, et le gouvernement annonce des mesures contre le contournement. La liste fermée de plateformes, critiquée aux lords, laisse place à une loi qui peut viser plus large.</p>
+    </div>
+    <div class="carte">
+      <h3>Ajouté</h3>
+      <p class="role">Des couches en plus</p>
+      <p>Des fonctionnalités visées au-delà des réseaux sociaux&nbsp;: diffusion en direct, contacts avec des inconnus, y compris dans les jeux, et une première mondiale&nbsp;: l'interdiction des agents conversationnels d'IA à caractère sexuel pour les moins de dix-huit ans. Des réglages par défaut pour les 16-17 ans. Le téléphone rangé à l'école en Angleterre.</p>
+    </div>
+    <div class="carte">
+      <h3>Pas encore prouvé</h3>
+      <p class="role">Ce qui reste un pari</p>
+      <p>Le Royaume-Uni a décidé six mois après l'Australie, avant les résultats de l'évaluation sur deux ans. À trois mois, l'usage n'avait baissé que de quelques points. On ne sait donc pas encore si l'interdiction protège la santé des adolescents, ni si les ajouts britanniques font mieux.</p>
+    </div>
+  </div>
+
+  <p class="retenir">Avec la grille de Dolowitz et Marsh, le Royaume-Uni ne copie pas&nbsp;: il imite en adaptant, et il combine. <em>Il reprend le cadre australien, corrige le défaut que l'Australie a rendu visible, et y ajoute ses propres outils, la régulation de la conception des plateformes et l'école.</em></p>
+
+  <div class="galet">
+    <h3>Une façon britannique d'apprendre de l'étranger</h3>
+    <p>Vu de France, trois traits m'ont frappé. D'abord, Londres apprend en regardant&nbsp;: une commission parlementaire entend une régulatrice étrangère, un ministre visite un lycée de l'autre côté du monde. Ensuite, les deux pays confient la loi à un régulateur indépendant, Ofcom et eSafety, qui fixe les règles techniques et peut sanctionner. Enfin, au Royaume-Uni, tout part souvent d'un cas porté devant la justice&nbsp;: les conclusions du coroner sur la mort de Molly Russell ont mis le sujet à l'agenda.</p>
+    <p>La France a choisi une autre porte d'entrée&nbsp;: l'école, avec le téléphone interdit au collège depuis 2018. C'est la comparaison que je fais naturellement en tant qu'élève français, et c'est là que se déroule mon action.</p>
+  </div>
+
+  <h3>Le débat qui reste ouvert</h3>
+  <ul class="notions">
+    <li>
+      <b>Pour</b>
+      <span>Selon le gouvernement, environ neuf parents sur dix ayant répondu à la consultation soutiennent l'interdiction. Les associations de protection de l'enfance, comme la NSPCC, la jugent utile, tout en prévenant qu'elle ne suffira pas seule.</span>
+    </li>
+    <li>
+      <b>Les preuves</b>
+      <span>Amy Orben distingue des preuves solides des dommages les plus graves et des preuves limitées de l'efficacité d'une interdiction complète. L'Australie ne les a pas encore apportées.</span>
+    </li>
+    <li>
+      <b>L'applicabilité</b>
+      <span>Vérifier qu'un utilisateur a plus de seize ans est plus difficile que vérifier qu'il est majeur&nbsp;: l'estimation de l'âge sur le visage se trompe près du seuil, et les réseaux privés virtuels (VPN) permettent de contourner les contrôles.</span>
+    </li>
+    <li>
+      <b>La liberté</b>
+      <span>Interdire prive aussi les adolescents de ce que les réseaux leur apportent&nbsp;: liens avec leurs amis, information, soutien pour ceux qui sont isolés. C'est la contrepartie que toute interdiction doit justifier.</span>
+    </li>
+  </ul>
+</section>
+
+<svg class="onde" viewBox="0 0 1200 52" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,28 C175,10 315,44 505,26 C695,8 835,40 1015,24 C1105,16 1158,22 1200,20"
+        fill="none" stroke="#7D95CE" stroke-width="1.4" opacity=".45"/>
+</svg>
+
+<!-- ══ DÉMARCHE ═══════════════════════════════ -->
+<section id="demarche">
+  <h2>Ma démarche et mon engagement</h2>
+  <p class="souffle">D'une campagne d'affiches à la façon dont les lois voyagent</p>
+
+  <p>Tout part d'un doute. En Première, j'ai fait une campagne d'affiches sur le sommeil et les écrans. Elle a plu, mais je n'avais aucun moyen de savoir si elle avait changé quoi que ce soit. Ma question est née là&nbsp;: est-ce que sensibiliser suffit&nbsp;? En lisant la recherche britannique, elle est devenue une question de société&nbsp;: si sensibiliser ne suffit pas, que fait l'État&nbsp;? Et en suivant le débat à Westminster, j'ai vu que l'État britannique ne décidait pas seul&nbsp;: il regardait l'Australie.</p>
+
+  <ol class="etapes">
+    <li><b>Lire.</b> Les grandes études britanniques (Millennium Cohort Study, Teensleep), puis la loi australienne et son évaluation.</li>
+    <li><b>Recentrer, deux fois.</b> Mon premier projet comparait plusieurs pays. Je l'ai recentré sur le Royaume-Uni, puis sur une question plus précise&nbsp;: comment les chercheurs et les législateurs britanniques se sont servis de l'exemple australien.</li>
+    <li><b>Suivre le débat.</b> Les votes des deux chambres, l'audition de la commission de la science, la consultation, les déclarations du gouvernement, les règles d'Ofcom&nbsp;: des sources officielles plutôt que des articles de presse.</li>
+    <li><b>Interroger.</b> Six questions écrites à chaque partenaire, adaptées à ce qu'il connaît&nbsp;: la recherche britannique, la recherche australienne, le terrain des deux pays.</li>
+    <li><b>Agir.</b> Une séance de sensibilisation dans un collège&nbsp;: la part d'éducation que, d'après la mission britannique en Australie, une interdiction ne peut pas remplacer.</li>
+  </ol>
+
+  <div class="galet">
+    <h3>Forces et limites du travail avec mes partenaires</h3>
+    <p><b>Forces.</b> Des regards des deux côtés de la comparaison&nbsp;: une chercheuse britannique dans l'équipe d'une universitaire entendue par le Parlement, une chercheuse australienne, une praticienne qui accompagne des familles britanniques, et une personne qui vit l'interdiction dans un lycée de Sydney.</p>
+    <p><b>Limites.</b> Les échanges sont seulement écrits, et mes partenaires prennent sur leur temps&nbsp;: je pose peu de questions, précises, et j'accepte les délais. Ce sont des avis d'experts, pas des preuves&nbsp;: je les cite comme tels. Aucun ne parle au nom d'un gouvernement.</p>
+  </div>
+
+  <p class="reserve"><b>À compléter.</b> Ce que chaque partenaire m'a appris, et ce que cela a changé dans ma réflexion, s'écrira quand leurs réponses seront arrivées.</p>
+</section>
+
+<svg class="onde" viewBox="0 0 1200 52" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,28 C175,10 315,44 505,26 C695,8 835,40 1015,24 C1105,16 1158,22 1200,20"
+        fill="none" stroke="#93A87C" stroke-width="1.4" opacity=".45"/>
+</svg>
+
+<!-- ══ PARTENAIRES ════════════════════════════ -->
+<section id="partenaires">
+  <h2>Mes partenaires internationaux</h2>
+  <p class="souffle">Deux regards britanniques, deux regards australiens</p>
+
+  <p>Le projet exige un partenaire international apportant un regard extérieur et expert. Ma question porte sur un échange entre deux pays&nbsp;: mes partenaires sont donc de part et d'autre. Au Royaume-Uni, une chercheuse qui travaille sur les usages des adolescents et une praticienne de terrain. En Australie, une chercheuse sur la santé des adolescents et un lycée de Sydney.</p>
+
+  <div class="duo">
+    <div class="carte">
+      <h3>Dr Amanda Ferguson</h3>
+      <p class="role">Assistant Research Professor · Université de Cambridge, équipe d'Amy Orben</p>
+      <p>Elle travaille sur la manière dont les adolescents utilisent et interprètent les réseaux sociaux, dans l'équipe d'Amy Orben, entendue par le Parlement sur l'interdiction et membre du groupe de conseil scientifique de l'évaluation australienne. C'est le regard le plus proche de ma question&nbsp;: comment la recherche britannique a lu l'exemple australien. Cadre convenu&nbsp;: six questions écrites, une heure au total.</p>
+    </div>
+    <div class="carte">
+      <h3>Professor Bei Bei</h3>
+      <p class="role">Turner Institute for Brain and Mental Health · Monash University, Australie</p>
+      <p>Son laboratoire dirige l'étude CLASS, qui suit une cohorte d'adolescents australiens sur toute leur scolarité secondaire et croise sommeil, rythmes circadiens, santé mentale et résultats scolaires. Elle m'aide à voir l'interdiction depuis l'Australie&nbsp;: ce que les chercheurs du pays en pensent, et ce qu'il faudrait mesurer. Six questions écrites.</p>
+    </div>
+    <div class="carte">
+      <h3>Alixe Avoine</h3>
+      <p class="role">Lycée Condorcet de Sydney, Australie</p>
+      <p>Elle travaille dans un établissement français de Sydney, auprès d'élèves qui vivent l'interdiction australienne depuis un an. Elle m'apporte ce que les études ne montrent pas encore&nbsp;: ce que l'interdiction change dans un lycée, ce que le ministre britannique est venu chercher à Greystanes, et un regard croisé entre la France et l'Australie. Six questions écrites.</p>
+    </div>
+    <div class="carte">
+      <h3>Chloe</h3>
+      <p class="role">Sleep practitioner · The Sleep Charity, Royaume-Uni</p>
+      <p>Elle accompagne des familles britanniques sur le sommeil des enfants et des adolescents. Elle m'apporte ce qu'aucun article ne donne&nbsp;: comment les familles britanniques reçoivent l'interdiction qui arrive, et ce que les règles changent vraiment à la maison. Réponses par email au fil de l'année.</p>
+    </div>
+  </div>
+
+  <h3>Les questions que je leur pose</h3>
+  <p>Six questions écrites à chacune, envoyées par email en anglais. Leurs réponses nourriront la partie «&nbsp;Ma démarche&nbsp;» de mon oral. Sous chaque liste, le mail prêt à envoyer.</p>
+  <div class="galet">
+    <h3>À Dr Amanda Ferguson <span class="angle">· la recherche britannique face à l'exemple australien</span></h3>
+    <ol class="questions">
+      <li>Quel poids l'exemple australien a-t-il eu, selon vous, dans les preuves que le Parlement et le gouvernement britanniques ont examinées avant de décider l'interdiction&nbsp;?</li>
+      <li>Amy Orben a dit au Parlement qu'il fallait s'attendre à des résultats contradictoires. Parmi les premiers résultats australiens, lesquels faut-il prendre au sérieux, et lesquels lire avec prudence&nbsp;?</li>
+      <li>À trois mois, le nombre de comptes avait baissé, mais l'usage beaucoup moins. Comment un chercheur lit-il cet écart&nbsp;?</li>
+      <li>Le Royaume-Uni va plus loin que l'Australie&nbsp;: diffusion en direct, contacts avec des inconnus, réglages par défaut pour les 16-17 ans. Ces ajouts sont-ils mieux étayés par la recherche que l'interdiction elle-même&nbsp;?</li>
+      <li>Comment pourra-t-on évaluer l'interdiction britannique, et l'évaluation australienne aide-t-elle à la concevoir&nbsp;?</li>
+      <li>Y a-t-il un risque à reprendre une politique d'un autre pays avant qu'elle ait été pleinement évaluée&nbsp;?</li>
+    </ol>
+    <p class="attente-rep">Réponses&nbsp;: en attente</p>
+    <details class="mail" data-mail="0">
+      <summary>Le mail à envoyer <span class="mail-en">(en anglais)</span></summary>
+      <p class="mail-objet"><b>Objet&nbsp;:</b> <span class="mail-s">My written questions for my Connaissance du Monde project</span></p>
+      <div class="mail-texte">Dear Dr Ferguson,
+
+I hope you&#x27;re well. As agreed, here are my written questions. I&#x27;m sorry they&#x27;re a little later than planned: my teacher and I have refined the project&#x27;s question, so I reworked them.
+
+My question is now: how did British researchers and lawmakers use Australia&#x27;s example to build the UK&#x27;s under-16 social media ban, and with what limits? By researchers and lawmakers I mean everyone who analysed or wrote the law: academics who gave evidence, parliamentary committees, both Houses, the government and Ofcom. Your work, and Professor Orben&#x27;s evidence to the Science Committee, are at the heart of this, because they show how British research read the early Australian results.
+
+They should fit within the hour we discussed, and please feel free to skip any question. A reply by the end of January would be ideal, but please take your time.
+
+1. How much weight do you think the Australian example carried in the evidence that the UK Parliament and government looked at before deciding on the ban?
+2. Amy Orben told Parliament that we should be ready for conflicting evidence. Which of the early Australian findings should be taken seriously, and which should be read with caution?
+3. After three months, the number of accounts had fallen, but use much less so. How does a researcher read that gap?
+4. The UK goes further than Australia: livestreaming, contact from strangers, default settings for 16- and 17-year-olds. Are these additions better supported by research than the ban itself?
+5. How will it be possible to evaluate the UK ban, and does Australia&#x27;s evaluation help in designing it?
+6. Is there a risk in taking up another country&#x27;s policy before it has been fully evaluated?
+
+Would you be happy for me to quote your answers in my oral exam, with your name and role?
+
+Thank you very much for your help.
+
+Kind regards,
+Orhan Yildiz-Jalaguier
+Year 13, French International Baccalaureate (British section)
+Cité Scolaire Internationale Jacques Chirac, France</div>
+      <p class="mail-actions"><button type="button" class="mail-copier">Copier le texte</button> <a class="mail-ouvrir" href="#">Ouvrir dans ma messagerie</a></p>
+      <p class="mail-note">À envoyer depuis mon adresse. L'adresse du destinataire n'est pas sur le site&nbsp;: je l'ajoute moi-même.</p>
+    </details>
+  </div>
+  <div class="galet">
+    <h3>À Professor Bei Bei <span class="angle">· l'interdiction vue par la recherche australienne</span></h3>
+    <ol class="questions">
+      <li>Comment les chercheurs australiens qui travaillent sur la santé des adolescents ont-ils accueilli l'interdiction&nbsp;?</li>
+      <li>Si l'usage ne baisse que d'un peu, une interdiction peut-elle encore changer quelque chose pour la santé ou le sommeil des adolescents&nbsp;?</li>
+      <li>Le Royaume-Uni dit reprendre le modèle australien en allant plus loin. D'après vous, que devrait-il copier, et qu'est-ce qu'il devrait éviter&nbsp;?</li>
+      <li>Y a-t-il quelque chose de propre aux adolescents ou aux écoles australiennes qui pourrait faire fonctionner l'interdiction autrement au Royaume-Uni&nbsp;?</li>
+      <li>D'après vos recherches, les réseaux sociaux sont-ils le problème principal, ou les écrans en général&nbsp;: jeux vidéo, vidéos, messageries&nbsp;?</li>
+      <li>Dans quelques années, qu'est-ce qui montrerait, selon vous, que l'interdiction a réussi&nbsp;?</li>
+    </ol>
+    <p class="attente-rep">Réponses&nbsp;: en attente</p>
+    <details class="mail" data-mail="1">
+      <summary>Le mail à envoyer <span class="mail-en">(en anglais)</span></summary>
+      <p class="mail-objet"><b>Objet&nbsp;:</b> <span class="mail-s">My written questions for my Connaissance du Monde project</span></p>
+      <div class="mail-texte">Dear Professor Bei,
+
+I hope you&#x27;re well. As promised, here are my written questions. I&#x27;m sorry they&#x27;re a little later than planned: my teacher and I have refined the project&#x27;s question, so I reworked them.
+
+My question is now: how did British researchers and lawmakers use Australia&#x27;s example to build the UK&#x27;s under-16 social media ban, and with what limits? By researchers and lawmakers I mean everyone who analysed or wrote the law: academics who gave evidence, parliamentary committees, both Houses, the government and Ofcom. The UK government says it is following &quot;the same model as Australia&quot;, but going further. Your view as an Australian researcher on adolescent health would help me see that comparison from the other side.
+
+It should take about twenty minutes, and please feel free to skip any question. A reply by the end of January would be ideal, but please take your time.
+
+1. How did Australian researchers working on adolescent health receive the ban?
+2. If use only falls a little, can a ban still make a difference to teenagers&#x27; health or sleep?
+3. The UK says it is following the Australian model but going further. In your view, what should it copy, and what should it avoid?
+4. Is there anything about Australian teenagers or schools that might make the ban work differently in the UK?
+5. From your research, is social media the main issue, or screens in general, such as gaming, videos and messaging?
+6. In a few years, what would show you that the ban has worked?
+
+Would you be happy for me to quote your answers in my oral exam, with your name and role?
+
+Thank you very much for your help.
+
+Kind regards,
+Orhan Yildiz-Jalaguier
+Year 13, French International Baccalaureate (British section)
+Cité Scolaire Internationale Jacques Chirac, France</div>
+      <p class="mail-actions"><button type="button" class="mail-copier">Copier le texte</button> <a class="mail-ouvrir" href="#">Ouvrir dans ma messagerie</a></p>
+      <p class="mail-note">À envoyer depuis mon adresse. L'adresse du destinataire n'est pas sur le site&nbsp;: je l'ajoute moi-même.</p>
+    </details>
+  </div>
+  <div class="galet">
+    <h3>À Alixe Avoine <span class="angle">· le terrain australien, dans un lycée</span></h3>
+    <ol class="questions">
+      <li>Depuis l'entrée en vigueur de l'interdiction, avez-vous remarqué des changements chez les élèves de 13 à 16 ans&nbsp;?</li>
+      <li>Comment les élèves et les familles ont-ils réagi&nbsp;: acceptation, frustration, contournements&nbsp;?</li>
+      <li>L'établissement a-t-il fait quelque chose en plus de l'interdiction, comme des séances d'information ou de nouvelles règles&nbsp;?</li>
+      <li>Vous qui travaillez dans un établissement français en Australie, quelles différences voyez-vous entre les approches française et australienne des jeunes et des écrans&nbsp;?</li>
+      <li>Un ministre britannique est venu rencontrer des élèves d'un lycée de l'ouest de Sydney avant que son pays ne décide sa propre interdiction. Selon vous, que diraient vos élèves aux responsables britanniques&nbsp;?</li>
+      <li>Si vous pouviez donner un conseil aux établissements britanniques avant leur propre interdiction, quel serait-il&nbsp;?</li>
+    </ol>
+    <p class="attente-rep">Réponses&nbsp;: en attente</p>
+    <details class="mail" data-mail="2">
+      <summary>Le mail à envoyer <span class="mail-en">(en anglais)</span></summary>
+      <p class="mail-objet"><b>Objet&nbsp;:</b> <span class="mail-s">Questions for my school project on teenagers and social media</span></p>
+      <div class="mail-texte">Dear Ms Avoine,
+
+I hope you&#x27;re well. As promised, here are my questions for my Connaissance du Monde project. I&#x27;m sorry they&#x27;re a little later than I said: my teacher and I have refined the project&#x27;s question, so I reworked them.
+
+My question is now: how did British researchers and lawmakers use Australia&#x27;s example to build the UK&#x27;s under-16 social media ban, and with what limits? By researchers and lawmakers I mean everyone who analysed or wrote the law: academics who gave evidence, parliamentary committees, both Houses, the government and Ofcom. Before deciding on its ban, a British minister visited Australia and met students at a high school in Western Sydney. Your experience of a school during the first year of the ban gives me a view from the ground that no study can.
+
+It should take about twenty minutes, and please feel free to skip any question. A reply by the end of January would be ideal, but please take your time.
+
+1. Since the ban came into force, have you noticed any changes among students aged 13 to 16?
+2. How have students and families reacted: acceptance, frustration, ways around it?
+3. Has the school done anything alongside the ban, such as information sessions or new rules?
+4. Working in a French school in Australia, how do you see the French and Australian approaches to young people and screens differ?
+5. A British minister met students at a high school in Western Sydney before his country decided on its own ban. What do you think your students would tell British policymakers?
+6. If you could give one piece of advice to schools in the UK before their own ban, what would it be?
+
+Would you be happy for me to quote your answers in my oral exam, with your name and role?
+
+Thank you very much for your help.
+
+Kind regards,
+Orhan Yildiz-Jalaguier
+Year 13, French International Baccalaureate (British section)
+Cité Scolaire Internationale Jacques Chirac, France</div>
+      <p class="mail-actions"><button type="button" class="mail-copier">Copier le texte</button> <a class="mail-ouvrir" href="#">Ouvrir dans ma messagerie</a></p>
+      <p class="mail-note">À envoyer depuis mon adresse. L'adresse du destinataire n'est pas sur le site&nbsp;: je l'ajoute moi-même.</p>
+    </details>
+  </div>
+  <div class="galet">
+    <h3>À Chloe <span class="angle">· les familles britanniques face à l'interdiction</span></h3>
+    <ol class="questions">
+      <li>Les parents que vous accompagnez vous parlent-ils de l'interdiction des réseaux sociaux avant seize ans&nbsp;? Quelles questions se posent-ils&nbsp;?</li>
+      <li>Parlent-ils de l'Australie, ou l'exemple australien reste-t-il un sujet de responsables politiques&nbsp;?</li>
+      <li>Les adolescents savent-ils déjà, en général, que les écrans nuisent à leur sommeil&nbsp;? Si oui, pourquoi le savoir ne change-t-il pas grand-chose&nbsp;?</li>
+      <li>D'après votre expérience, qu'est-ce qui marche le mieux&nbsp;: des règles posées par les parents, ou un changement de l'environnement, comme recharger le téléphone hors de la chambre&nbsp;?</li>
+      <li>Le Royaume-Uni prévoit pour les 16-17 ans un réglage par défaut qui coupe les applications la nuit, ce que l'Australie n'a pas. Qu'en pensez-vous&nbsp;?</li>
+      <li>Je prépare une séance de vingt-cinq minutes sur les écrans avec des élèves de douze ans dans un collège français. Si vous aviez ce temps, sur quoi insisteriez-vous&nbsp;?</li>
+    </ol>
+    <p class="attente-rep">Réponses&nbsp;: en attente</p>
+    <details class="mail" data-mail="3">
+      <summary>Le mail à envoyer <span class="mail-en">(en anglais)</span></summary>
+      <p class="mail-objet"><b>Objet&nbsp;:</b> <span class="mail-s">Questions for my school project on teenagers and social media</span></p>
+      <div class="mail-texte">Dear Chloe,
+
+I hope you&#x27;re well. As promised, here are my questions for my Connaissance du Monde project. I&#x27;m sorry they&#x27;re a little later than I said: my teacher and I have refined the project&#x27;s question, so I reworked them.
+
+My question is now: how did British researchers and lawmakers use Australia&#x27;s example to build the UK&#x27;s under-16 social media ban, and with what limits? By researchers and lawmakers I mean everyone who analysed or wrote the law: academics who gave evidence, parliamentary committees, both Houses, the government and Ofcom. Your work with families really matters to me here, because it shows how the ban and its rules are actually received at home, which articles rarely show.
+
+There&#x27;s no need to write a lot: a few lines per question would be perfect, and please feel free to skip any of them. It should take about twenty minutes. A reply by the end of January would be ideal, but please take your time.
+
+1. Do the parents you work with talk to you about the ban on social media for under-16s? What questions do they have?
+2. Do they mention Australia, or does the Australian example stay a topic for politicians?
+3. Do teenagers usually already know that screens affect their sleep? If so, why doesn&#x27;t knowing it change much?
+4. In your experience, what works better: rules set by parents, or changes to the environment, such as charging the phone outside the bedroom?
+5. The UK plans an overnight default for 16- and 17-year-olds, with apps switching off at night unless it is changed, which Australia does not have. What do you think of it?
+6. I&#x27;m planning a 25-minute session on screens with 12-year-olds in a French middle school. If you had that time, what would you focus on?
+
+Would you be happy for me to quote your answers in my oral exam, with your name and role?
+
+Thank you very much for your help.
+
+Best wishes,
+Orhan Yildiz-Jalaguier
+Year 13, French International Baccalaureate (British section)
+Cité Scolaire Internationale Jacques Chirac, France</div>
+      <p class="mail-actions"><button type="button" class="mail-copier">Copier le texte</button> <a class="mail-ouvrir" href="#">Ouvrir dans ma messagerie</a></p>
+      <p class="mail-note">À envoyer depuis mon adresse. L'adresse du destinataire n'est pas sur le site&nbsp;: je l'ajoute moi-même.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ══ ACTION ═════════════════════════════════ -->
+<section id="action">
+  <h2>Mon action au collège</h2>
+  <p class="souffle">La part d'éducation qu'aucune loi ne remplace</p>
+
+  <p>En Première, j'avais réalisé une campagne de sensibilisation sur le sommeil et les écrans&nbsp;: des affiches en salle de SVT. Elle a été bien reçue, mais rien ne dit qu'elle ait changé quoi que ce soit. Cette année, j'envisage une action de sensibilisation dans un collège, une séance d'environ vingt-cinq minutes. Ce n'est pas une enquête&nbsp;: je ne mesure rien et je ne prétends rien démontrer avec. C'est la partie «&nbsp;agir&nbsp;» de mon projet.</p>
+
+  <p>Elle répond à une leçon que le gouvernement britannique lui-même a tirée de l'Australie&nbsp;: une règle sur l'âge ne suffit pas, il faut l'accompagner d'éducation aux médias et de soutien aux jeunes.</p>
+
+  <h3>Ce que la recherche change à ma façon de sensibiliser</h3>
+  <ol class="etapes">
+    <li><b>Un atelier, pas un exposé.</b> Teensleep et la revue de Gaskin montrent qu'informer augmente le savoir sans changer le comportement&nbsp;: l'exposé frontal est le format le moins efficace.</li>
+    <li><b>Faire comprendre la règle.</b> Pourquoi des pays interdisent les réseaux sociaux avant seize ans, ce que cela protège, ce que cela coûte&nbsp;: pour que la règle ne soit pas vécue comme une simple privation.</li>
+    <li><b>Viser l'environnement plutôt que la volonté.</b> Des gestes qui changent le contexte&nbsp;: le téléphone qui passe la nuit hors de la chambre, les réglages de nuit activés une fois pour toutes. C'est la logique des réglages par défaut britanniques, à l'échelle d'une famille.</li>
+  </ol>
+
+  <div class="galet">
+    <h3>La place de cette action dans mon oral</h3>
+    <p>Elle ne teste pas la loi britannique, et elle se déroule en France, où le téléphone est déjà interdit au collège. Elle montre que je tire les conséquences de ma recherche&nbsp;: l'interdiction est un cadre, l'éducation reste nécessaire pour qu'il soit compris.</p>
+    <p>Les chiffres de mon dossier ne viennent pas de cette séance, mais des grandes études britanniques et des rapports officiels australiens.</p>
+  </div>
+</section>
+
+<svg class="onde" viewBox="0 0 1200 52" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,28 C175,10 315,44 505,26 C695,8 835,40 1015,24 C1105,16 1158,22 1200,20"
+        fill="none" stroke="#93A87C" stroke-width="1.4" opacity=".45"/>
+</svg>
+
+<!-- ══ POSITION ═══════════════════════════════ -->
+<section id="position">
+  <h2>Ma position</h2>
+  <p class="souffle">Un modèle et un laboratoire, mais une décision prise avant les résultats</p>
+
+  <p>Les chercheurs et les législateurs britanniques se sont servis de l'Australie de deux façons. Comme d'un modèle&nbsp;: elle a montré qu'un pays démocratique pouvait fixer un âge d'accès aux réseaux sociaux et en faire porter la charge aux plateformes, et c'est ce cadre que Londres reprend. Comme d'un laboratoire&nbsp;: ses premiers chiffres ont montré où une telle loi casse, la vérification de l'âge, et le Royaume-Uni a corrigé ce point avant même de voter ses règlements.</p>
+
+  <p>Ce n'est donc pas une copie. C'est une imitation adaptée, combinée à ce que le Royaume-Uni faisait déjà&nbsp;: réguler la conception des plateformes depuis l'Online Safety Act, et ranger le téléphone à l'école. C'est, à mes yeux, la meilleure partie du modèle britannique&nbsp;: ce qui change l'environnement sans dépendre d'un contrôle d'âge facile à contourner.</p>
+
+  <p>La limite est claire&nbsp;: Londres a décidé six mois après Canberra, sur la foi d'une évaluation de trois mois qui montrait un usage à peine en baisse. Ma réponse est donc&nbsp;: le Royaume-Uni a bien appris de l'Australie, mais il a parié avant d'avoir la preuve. Ce pari n'est raisonnable qu'à trois conditions&nbsp;: une évaluation indépendante qui mesure la santé des adolescents, pas seulement le nombre de comptes&nbsp;; une contrainte qui porte sur la conception des plateformes plutôt que sur les seuls adolescents&nbsp;; et une éducation qui accompagne la règle, comme le ministre britannique l'a lui-même retenu de sa visite en Australie.</p>
+
+  <h3>Le plan des dix minutes</h3>
+  <ol class="plan">
+    <li>
+      <span class="minutage">1 min</span>
+      <b>La question, et pourquoi je la pose</b>
+      <span>Des affiches de Première à la façon dont les lois voyagent. Le portail «&nbsp;Penser la société&nbsp;». La problématique annoncée.</span>
+    </li>
+    <li>
+      <span class="minutage">1 min 30</span>
+      <b>Pourquoi le Royaume-Uni voulait agir</b>
+      <span>La Millennium Cohort Study, Molly Russell, l'Online Safety Act&nbsp;; Teensleep&nbsp;: l'information ne suffisait pas.</span>
+    </li>
+    <li>
+      <span class="minutage">1 min 15</span>
+      <b>Le modèle australien</b>
+      <span>Une loi qui vise les plateformes&nbsp;; 4,7 millions de comptes, mais un usage qui baisse à peine.</span>
+    </li>
+    <li>
+      <span class="minutage">2 min 15</span>
+      <b>Comment Londres a regardé l'Australie</b>
+      <span>Les lords et les Communes&nbsp;; l'audition de la commission de la science&nbsp;; la consultation, la mission en Australie, la décision du 15 juin.</span>
+    </li>
+    <li>
+      <span class="minutage">1 min 30</span>
+      <b>Copier, corriger, ajouter</b>
+      <span>Le cadre repris, la vérification de l'âge corrigée, les couches ajoutées&nbsp;; ce qui n'est pas prouvé. Une façon britannique d'apprendre de l'étranger.</span>
+    </li>
+    <li>
+      <span class="minutage">1 min 30</span>
+      <b>Ma démarche</b>
+      <span>Ce que mes partenaires des deux pays m'ont appris, et les limites de nos échanges. Mon action au collège.</span>
+    </li>
+    <li>
+      <span class="minutage">1 min</span>
+      <b>Ma réponse</b>
+      <span>Un modèle et un laboratoire, mais un pari pris avant les résultats&nbsp;; trois conditions.</span>
+    </li>
+  </ol>
+
+  <p style="margin-top:1.6rem">En anglais, à partir de notes, jamais d'un texte lu. Gardé en réserve pour l'entretien&nbsp;: la grille de Dolowitz et Marsh, les allers-retours entre les deux chambres, les limites de la vérification de l'âge et les VPN, la question de la liberté des adolescents, le sommeil comme cas précis, et le cas français du téléphone au collège.</p>
+</section>
+
+<svg class="onde" viewBox="0 0 1200 52" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,28 C175,10 315,44 505,26 C695,8 835,40 1015,24 C1105,16 1158,22 1200,20"
+        fill="none" stroke="#E8A34F" stroke-width="1.4" opacity=".45"/>
+</svg>
+
+<!-- ══ ÉPREUVE ════════════════════════════════ -->
+<section id="epreuve">
+  <h2>L'épreuve</h2>
+  <p class="souffle">Ce que le jury attend, et comment mon oral y répond</p>
+
+  <ul class="notions">
+    <li><b>Format</b><span>Vingt minutes sans préparation&nbsp;: dix minutes de présentation, puis dix minutes d'entretien. Coefficient 20, en fin de Terminale.</span></li>
+    <li><b>Langue</b><span>En anglais, la langue de la section. Je prépare et je répète l'oral dans cette langue&nbsp;: c'est à cela que sert la version anglaise de ce dossier.</span></li>
+    <li><b>Jury</b><span>Deux professeurs de la section, dont un professeur d'anglais. Un professeur qui m'a enseigné la Connaissance du Monde en Terminale ne m'interroge pas.</span></li>
+    <li><b>Support</b><span>Obligatoire, papier ou numérique, préparé par moi. Il doit apporter quelque chose à l'oral, pas le doubler&nbsp;: quelques diapositives en anglais, une idée et un chiffre ou une image par diapositive.</span></li>
+    <li><b>L'entretien</b><span>Il approfondit la présentation, et porte aussi sur mon engagement et sur ce que m'a apporté le lien avec mes partenaires.</span></li>
+  </ul>
+
+  <h3>La grille, sur 20</h3>
+  <ol class="plan">
+    <li>
+      <span class="minutage">6 pts</span>
+      <b>Rendre compte de son projet</b>
+      <span>Une problématique pertinente, reliée explicitement à un portail thématique&nbsp;; une analyse fine qui intègre la dimension interculturelle. Dans mon oral&nbsp;: la question annoncée avec son portail, la démonstration sur le regard britannique vers l'Australie, «&nbsp;une façon britannique d'apprendre de l'étranger&nbsp;».</span>
+    </li>
+    <li>
+      <span class="minutage">6 pts</span>
+      <b>Rendre compte de son engagement</b>
+      <span>Un engagement personnel présenté avec conviction&nbsp;; ce que le partenariat m'a apporté, avec ses forces et ses limites. Dans mon oral&nbsp;: la partie «&nbsp;Ma démarche&nbsp;», mes partenaires des deux pays cités à leur place, l'action au collège.</span>
+    </li>
+    <li>
+      <span class="minutage">8 pts</span>
+      <b>Communiquer à l'oral</b>
+      <span>Aisance, spontanéité, un support qui apporte quelque chose. Dans mon oral&nbsp;: parler à partir de notes, répéter en me chronométrant, savoir lâcher le support.</span>
+    </li>
+  </ol>
+</section>
+
+</div>
+
+<div data-l="en" lang="en">
+
+<!-- ══ OPENING ════════════════════════════════ -->
+<section id="en-question" class="ouverture">
+  <h1>How did British researchers and lawmakers use Australia's example to build the UK's under-16 social media ban, and with what limits?</h1>
+  <p class="vo">Comment les chercheurs et les législateurs britanniques se sont-ils servis de l'exemple australien pour construire l'interdiction des réseaux sociaux avant seize ans, et avec quelles limites&nbsp;?</p>
+  <p class="chapo">On 10 December 2025, Australia became the first country to ban social media for under-16s. Six months later, on 15 June 2026, the British government announced the same measure, using, in its own words, "the same model as Australia", but going further. In between, London watched Sydney and Canberra: votes in Parliament, hearings with researchers and Australia's regulator, a public consultation, a minister's visit. That is what I study: what the UK copied, what it corrected, what it added, and what it decided before having the evidence.</p>
+  <p class="retenir">My subject in one sentence: how one country learns from another before making a law. <em>For the UK, Australia was both a model to follow and a laboratory to watch.</em></p>
+  <p class="reserve"><b>Thematic portal.</b> "Thinking about society": teenagers' health, the role of the state in the face of global platforms, and the way public policies travel from one country to another. By "researchers and lawmakers" I mean everyone who analysed or wrote the law: the academics heard by Parliament, the parliamentary committees, both Houses, the government and the regulator, Ofcom.</p>
+  <p class="signature">
+    Orhan Yildiz-Jalaguier · Year 13, British section<br>
+    Cité Scolaire Internationale Jacques Chirac, Marseille<br>
+    French International Baccalaureate — Connaissance du Monde
+  </p>
+</section>
+
+<svg class="onde" viewBox="0 0 1200 52" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,30 C180,8 320,48 520,30 C700,14 840,44 1020,28 C1110,20 1160,26 1200,24"
+        fill="none" stroke="#E8A34F" stroke-width="1.4" opacity=".45"/>
+</svg>
+
+<!-- ══ CONTEXT ════════════════════════════════ -->
+<section id="en-context">
+  <h2>Why the UK wanted to act</h2>
+  <p class="souffle">A public health concern, a national tragedy, a law already in place</p>
+
+  <p>Before looking at Australia, the UK had its own reasons to act. They come from three sources: British research on teenagers' health, a court ruling, and a first law that already regulated platforms without setting an age of access.</p>
+
+  <div class="fiche">
+    <h3>What the large British cohort shows</h3>
+    <p class="ref">Scott, Biello &amp; Woods, <i>BMJ Open</i>, 2019 · Kelly, Zilanawala, Booker &amp; Sacker, <i>EClinicalMedicine</i>, 2019 — two analyses of the Millennium Cohort Study, open access</p>
+
+    <p>The Millennium Cohort Study has followed, since birth, about nineteen thousand children born in the UK around the year 2000. At around 14, they described their social media use, their sleep and their mood. Among the heaviest users, sleep onset is later and depressive symptoms are more common; according to Kelly and colleagues, this link runs first through poor sleep and online harassment.</p>
+
+    <ul class="chiffres">
+      <li><b>20.8%</b><span>of 11,872 teenagers aged 13 to 15 spend five hours or more a day on social media (Scott, 2019)</span></li>
+      <li><b>× 2.14</b><span>risk of late sleep onset on school days for these very heavy users, compared with average users (odds ratio)</span></li>
+      <li><b>+50%</b><span>depressive symptoms among 14-year-old girls on five hours or more a day, compared with one to three hours; +35% among boys (Kelly, 2019, 10,904 teenagers)</span></li>
+    </ul>
+
+    <p class="reserve"><b>My caveat.</b> These are cross-sectional, self-reported studies: they show an association, not causation. That is exactly what researchers would remind Parliament: we know heavy use goes with poorer health, we know much less about what a ban would change.</p>
+  </div>
+
+  <ol class="chrono">
+    <li>
+      <time>30 September 2022</time>
+      <p><strong>Findings of the inquest into the death of Molly Russell</strong>, a 14-year-old who died in 2017: the coroner finds that content she saw on Instagram and Pinterest contributed to it "in a more than minimal way". It is a world first, and the case weighs on the whole debate that follows.</p>
+    </li>
+    <li>
+      <time>26 October 2023</time>
+      <p><strong>The Online Safety Act receives Royal Assent.</strong> Platforms become responsible for the risks their services pose to children; the communications regulator, Ofcom, is in charge of enforcing it.</p>
+    </li>
+    <li>
+      <time>25 July 2025</time>
+      <p><strong>Ofcom's Protection of Children Codes come into force</strong>: "highly effective" age checks for the most harmful content, filtered feeds for minors. The UK regulates how platforms are designed, not yet the age of access.</p>
+    </li>
+  </ol>
+
+  <div class="galet">
+    <h3>Why information was not enough</h3>
+    <p>The UK had also tried education. Teensleep, a sleep education programme designed in Oxford and evaluated for the Education Endowment Foundation (1,504 pupils aged 14-15), greatly improved knowledge but barely changed sleep (Illingworth et al., <i>Sleep Medicine: X</i>, 2020). A review of 21 trials in thirteen countries concludes that sleep education is "typically ineffective" at changing behaviour (Gaskin et al., <i>SLEEP Advances</i>, 2024). When explaining is not enough, the state looks elsewhere: this is when Australia shows another way.</p>
+  </div>
+
+  <h3>The concepts that structure my analysis</h3>
+  <ul class="notions">
+    <li>
+      <b>Global health</b>
+      <span>The same platforms everywhere in the world, but national responses. No state can solve alone a problem made by global companies: countries watch and learn from one another.</span>
+    </li>
+    <li>
+      <b>Policy transfer</b>
+      <span>The political scientists Dolowitz and Marsh distinguish several degrees when one country takes up another's policy: copying, emulating with adaptations, combining several models, or simply drawing inspiration. This is the framework I use to read the British case.</span>
+    </li>
+    <li>
+      <b>Evidence-based policy</b>
+      <span>Deciding on the basis of what has been measured. The Australian case turns the question around: what do you do when the only available experience is a few months old?</span>
+    </li>
+    <li>
+      <b>Social determinants of health</b>
+      <span>An app's default settings, the phone in the bedroom or the school bag, the age of access: teenagers' health depends on their environment, not just their choices.</span>
+    </li>
+  </ul>
+</section>
+
+<svg class="onde" viewBox="0 0 1200 52" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,26 C160,44 300,10 480,26 C660,42 800,12 980,28 C1090,37 1150,30 1200,32"
+        fill="none" stroke="#93A87C" stroke-width="1.4" opacity=".45"/>
+</svg>
+
+<!-- ══ AUSTRALIA ══════════════════════════════ -->
+<section id="en-australia">
+  <h2>The Australian model</h2>
+  <p class="souffle">What Australia passed, and what it measured</p>
+
+  <div class="fiche">
+    <h3>A law aimed at platforms, not children</h3>
+    <p class="ref">Online Safety Amendment (Social Media Minimum Age) Act 2024 · eSafety Commissioner (Australia)</p>
+
+    <p>Passed in November 2024, the Australian law came into force on 10 December 2025. It requires the platforms concerned to take "reasonable steps" to stop under-16s from having an account, with fines of up to 49.5 million Australian dollars. Neither children nor parents are penalised. The platforms covered include Facebook, Instagram, Snapchat, Threads, TikTok, Twitch, X, YouTube, Kick and Reddit; messaging, gaming, education and health services are not.</p>
+
+    <p>The regulator, eSafety Commissioner Julie Inman Grant, speaks of a "delay" to the age of access rather than an absolute prohibition. And Australia planned to measure: the official evaluation follows more than four thousand families over two years.</p>
+
+    <ul class="chiffres">
+      <li><b>4.7 million</b><span>accounts deactivated or restricted in the first weeks, according to eSafety</span></li>
+      <li><b>52.4&nbsp;→&nbsp;42.1%</b><span>of 10-15-year-olds have their own account on a covered platform: a "modest but statistically significant" fall (three-month evaluation)</span></li>
+      <li><b>85.9&nbsp;→&nbsp;81.5%</b><span>still use at least one covered platform: use falls much less than accounts, as it moves to shared or logged-out accounts</span></li>
+    </ul>
+
+    <p>According to this report, "Early days, early insights", published at the end of July 2026, the main reason is ineffective age assurance: 50.2% of children still on a platform say they were never asked to prove their age, and 37.1% simply declared they were sixteen or over. The report also notes that parents became less aware of what their children do online. A November 2026 update shows teenagers switching between accounts, using platforms without logging in, or genuinely stopping, with differences by age and gender.</p>
+
+    <p class="reserve"><b>My caveat.</b> Three months is very short, and the data are self-reported. For London, Australia was therefore an experiment in progress, not a result.</p>
+  </div>
+</section>
+
+<svg class="onde" viewBox="0 0 1200 52" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,32 C170,12 310,46 500,28 C690,10 830,42 1010,26 C1100,18 1155,24 1200,22"
+        fill="none" stroke="#7D95CE" stroke-width="1.4" opacity=".45"/>
+</svg>
+
+<!-- ══ LONDON'S LENS ══════════════════════════ -->
+<section id="en-lens">
+  <h2>How London looked at Australia</h2>
+  <p class="souffle">Parliament, researchers, government: three ways of reading the same example</p>
+
+  <p>The Australian example was not read the same way by everyone. For some, it was proof that action was possible; for others, a warning. British official sources make it possible to follow this debate almost month by month.</p>
+
+  <ol class="chrono">
+    <li>
+      <time>20-21 January 2026</time>
+      <p><strong>The Lords vote to "follow Australia's lead".</strong> Lord Nash's amendment to the Children's Wellbeing and Schools Bill passes by 261 votes to 150, against the government's wishes. It provides for "highly effective" age assurance and advice to parents from the UK's Chief Medical Officers. The day before, the government had announced a consultation rather than an immediate ban. In the debate, Lord Tarassenko questions the evidence, and Australia also serves as a warning: a list of platforms is easy to get round, because a new one can appear overnight.</p>
+    </li>
+    <li>
+      <time>2 March → 26 May 2026</time>
+      <p><strong>"Growing up in the online world" consultation.</strong> 116,211 responses. The government wants to decide on the basis of a wider debate than the Lords amendment.</p>
+    </li>
+    <li>
+      <time>9 March 2026</time>
+      <p><strong>The Commons reject the amendment</strong> by 307 votes to 173, preferring to give the government powers to act through regulations. Speaking for the government, Olivia Bailey says: "Instead of the narrow amendment proposed in the House of Lords, our consultation allows us to address a much wider range of services and features." The bill then goes back and forth between the two Houses several times.</p>
+    </li>
+    <li>
+      <time>11 March 2026</time>
+      <p><strong>The Commons Science Committee hears from Australia.</strong> A session on age restrictions: Australia's eSafety Commissioner Julie Inman Grant, Amy Orben (University of Cambridge) and Jeff Hancock. eSafety describes its law as a delay, "not a complete solution".</p>
+    </li>
+    <li>
+      <time>15 June 2026</time>
+      <p><strong>The government decides on the under-16 ban</strong>, on "the same model as Australia", but going further. In the same statement, it cites an Australian figure that shows the limit: six in ten children still on social media six months after the ban began. The Opposition notes that the model taken up is Australia's "reasonable steps".</p>
+    </li>
+    <li>
+      <time>10 July 2026</time>
+      <p><strong>Summary of the visit to Australia</strong> by the Online Safety Minister, Kanishka Narayan: ministers, the regulator, civil society, and students at Greystanes High School in Western Sydney. The lesson drawn: the rule must go together with media literacy and support for young people.</p>
+    </li>
+    <li>
+      <time>15 July 2026</time>
+      <p><strong>Default protections for 16-17-year-olds</strong>: apps off from midnight to 6 am, infinite scroll switched off, measures against circumvention. Australia has nothing like this.</p>
+    </li>
+    <li>
+      <time>29 October 2026</time>
+      <p><strong>Ofcom sets out what real age assurance at sixteen means</strong>: self-declaration, accepting terms of use or a parent's consent are not enough.</p>
+    </li>
+    <li>
+      <time>December 2026 → spring 2027</time>
+      <p><strong>The regulations are due to be laid before Parliament</strong> by the end of the year, to come into force in spring 2027. The Commons Library briefing of 3 November 2026 sums it up: the government "intends to use the same model as Australia, although the UK ban will go further".</p>
+    </li>
+  </ol>
+
+  <h3>Three readings of the Australian example</h3>
+  <ul class="notions">
+    <li>
+      <b>Parliament: a model or a warning</b>
+      <span>The Lords see proof that action can be taken at once. The Commons, following the government, refuse to copy a list of platforms and prefer a law that leaves the government and Ofcom free to aim wider.</span>
+    </li>
+    <li>
+      <b>Researchers: an experiment to evaluate</b>
+      <span>Amy Orben, who sits on the academic advisory group of Australia's evaluation, warns that "we do not yet have that much evidence about the effectivity of what a ban might look like", and that "we should be ready for there to be conflicting evidence". The Molly Rose Foundation, set up by Molly Russell's family, argues that most children's accounts remain active in Australia. A University College London study will follow British teenagers' mental health before and after 2027.</span>
+    </li>
+    <li>
+      <b>Government: ground to visit</b>
+      <span>A public consultation, a hearing with the regulator, a minister sent there, a meeting with Australian students. The government does not just read reports: it goes to see how the ban is lived, including how children get round it.</span>
+    </li>
+  </ul>
+
+  <p class="reserve"><b>My caveat.</b> I could not read every debate in full: my facts come from the official websites of Parliament, the British government and eSafety, and from the Commons Library briefing. The dates of the votes after 9 March still need checking in Hansard.</p>
+</section>
+
+<svg class="onde" viewBox="0 0 1200 52" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,24 C165,42 305,12 490,28 C675,44 815,14 995,30 C1095,39 1152,32 1200,34"
+        fill="none" stroke="#E8A34F" stroke-width="1.4" opacity=".45"/>
+</svg>
+
+<!-- ══ COPY, CORRECT, ADD ═════════════════════ -->
+<section id="en-transfer">
+  <h2>Copy, correct, add</h2>
+  <p class="souffle">What the British model owes to Australia, and what it does differently</p>
+
+  <div class="duo">
+    <div class="carte">
+      <h3>Copied</h3>
+      <p class="role">The framework</p>
+      <p>The age threshold of sixteen. The burden on platforms, not on children or parents. The idea of "reasonable steps" that companies must take, overseen by an independent regulator: eSafety in Australia, Ofcom in the UK.</p>
+    </div>
+    <div class="carte">
+      <h3>Corrected</h3>
+      <p class="role">The visible weakness</p>
+      <p>In Australia, age assurance was the weak link. Ofcom rules out self-declaration and parental consent in advance, and the government announces measures against circumvention. The closed list of platforms, criticised in the Lords, gives way to a law that can aim wider.</p>
+    </div>
+    <div class="carte">
+      <h3>Added</h3>
+      <p class="role">Extra layers</p>
+      <p>Features targeted beyond social media: livestreaming, contact from strangers, including in gaming, and a world first: a ban on sexualised AI chatbots for under-18s. Default settings for 16-17-year-olds. Phones put away at school in England.</p>
+    </div>
+    <div class="carte">
+      <h3>Not yet proven</h3>
+      <p class="role">What remains a bet</p>
+      <p>The UK decided six months after Australia, before the results of the two-year evaluation. At three months, use had fallen by only a few points. So we do not yet know whether the ban protects teenagers' health, or whether the British additions do better.</p>
+    </div>
+  </div>
+
+  <p class="retenir">Using Dolowitz and Marsh's framework, the UK does not copy: it emulates with adaptations, and it combines. <em>It takes up the Australian framework, corrects the flaw Australia made visible, and adds its own tools: regulating platform design, and schools.</em></p>
+
+  <div class="galet">
+    <h3>A British way of learning from abroad</h3>
+    <p>Seen from France, three features struck me. First, London learns by watching: a parliamentary committee hears a foreign regulator, a minister visits a school on the other side of the world. Second, both countries hand the law to an independent regulator, Ofcom and eSafety, which sets the technical rules and can impose penalties. Third, in the UK, things often start with a case brought before a court: the coroner's findings on Molly Russell's death put the issue on the agenda.</p>
+    <p>France chose another way in: school, with phones banned in collèges (ages 11-15) since 2018. That is the comparison I make naturally as a French student, and it is where my action takes place.</p>
+  </div>
+
+  <h3>The debate that remains open</h3>
+  <ul class="notions">
+    <li>
+      <b>For</b>
+      <span>According to the government, about nine in ten parents who responded to the consultation support the ban. Child protection charities such as the NSPCC see it as useful, while warning that it will not be enough on its own.</span>
+    </li>
+    <li>
+      <b>The evidence</b>
+      <span>Amy Orben distinguishes strong evidence of the most serious harms from limited evidence that a full ban works. Australia has not yet provided it.</span>
+    </li>
+    <li>
+      <b>Enforceability</b>
+      <span>Checking that a user is over sixteen is harder than checking they are an adult: facial age estimation makes mistakes near the threshold, and virtual private networks (VPNs) make it possible to get round the checks.</span>
+    </li>
+    <li>
+      <b>Freedom</b>
+      <span>A ban also deprives teenagers of what social media gives them: contact with friends, information, support for those who are isolated. That is the trade-off any ban has to justify.</span>
+    </li>
+  </ul>
+</section>
+
+<svg class="onde" viewBox="0 0 1200 52" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,28 C175,10 315,44 505,26 C695,8 835,40 1015,24 C1105,16 1158,22 1200,20"
+        fill="none" stroke="#7D95CE" stroke-width="1.4" opacity=".45"/>
+</svg>
+
+<!-- ══ APPROACH ═══════════════════════════════ -->
+<section id="en-approach">
+  <h2>My approach and my commitment</h2>
+  <p class="souffle">From a poster campaign to the way laws travel</p>
+
+  <p>It all started with a doubt. In Year 12, I ran a poster campaign on sleep and screens. People liked it, but I had no way of knowing whether it had changed anything. That is where my question was born: is raising awareness enough? Reading British research, it became a question about society: if raising awareness is not enough, what does the state do? And following the debate at Westminster, I saw that the British state was not deciding alone: it was watching Australia.</p>
+
+  <ol class="etapes">
+    <li><b>Reading.</b> The major British studies (Millennium Cohort Study, Teensleep), then the Australian law and its evaluation.</li>
+    <li><b>Refocusing, twice.</b> My first project compared several countries. I refocused it on the UK, then on a sharper question: how British researchers and lawmakers used Australia's example.</li>
+    <li><b>Following the debate.</b> The votes in both Houses, the Science Committee hearing, the consultation, the government's statements, Ofcom's rules: official sources rather than press articles.</li>
+    <li><b>Asking.</b> Six written questions to each partner, suited to what they know: British research, Australian research, the ground in both countries.</li>
+    <li><b>Acting.</b> An awareness session in a collège: the education that, according to the British visit to Australia, a ban cannot replace.</li>
+  </ol>
+
+  <div class="galet">
+    <h3>Strengths and limits of working with my partners</h3>
+    <p><b>Strengths.</b> Perspectives from both sides of the comparison: a British researcher in the team of an academic heard by Parliament, an Australian researcher, a practitioner who supports British families, and someone who lives with the ban in a school in Sydney.</p>
+    <p><b>Limits.</b> The exchanges are written only, and my partners give their own time: I ask few, precise questions and accept delays. These are expert opinions, not evidence: I quote them as such. None of them speaks for a government.</p>
+  </div>
+
+  <p class="reserve"><b>To be completed.</b> What each partner taught me, and how it changed my thinking, will be written once their answers have arrived.</p>
+</section>
+
+<svg class="onde" viewBox="0 0 1200 52" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,28 C175,10 315,44 505,26 C695,8 835,40 1015,24 C1105,16 1158,22 1200,20"
+        fill="none" stroke="#93A87C" stroke-width="1.4" opacity=".45"/>
+</svg>
+
+<!-- ══ PARTNERS ═══════════════════════════════ -->
+<section id="en-partners">
+  <h2>My international partners</h2>
+  <p class="souffle">Two British perspectives, two Australian</p>
+
+  <p>The project requires an international partner bringing an outside, expert perspective. My question is about an exchange between two countries, so my partners are on both sides. In the UK, a researcher who works on how teenagers use social media and a practitioner on the ground. In Australia, a researcher on adolescent health and a school in Sydney.</p>
+
+  <div class="duo">
+    <div class="carte">
+      <h3>Dr Amanda Ferguson</h3>
+      <p class="role">Assistant Research Professor · University of Cambridge, Amy Orben's team</p>
+      <p>She works on how teenagers use and interpret social media, in the team of Amy Orben, who gave evidence to Parliament on the ban and sits on the academic advisory group of Australia's evaluation. Hers is the perspective closest to my question: how British research read the Australian example. Agreed format: six written questions, one hour in total.</p>
+    </div>
+    <div class="carte">
+      <h3>Professor Bei Bei</h3>
+      <p class="role">Turner Institute for Brain and Mental Health · Monash University, Australia</p>
+      <p>Her lab leads the CLASS study, which follows a cohort of Australian teenagers through secondary school, looking at sleep, circadian rhythms, mental health and school results together. She helps me see the ban from Australia: what the country's researchers think of it, and what should be measured. Six written questions.</p>
+    </div>
+    <div class="carte">
+      <h3>Alixe Avoine</h3>
+      <p class="role">Lycée Condorcet, Sydney, Australia</p>
+      <p>She works in a French school in Sydney, with students who have lived with the Australian ban for a year. She brings what studies cannot show yet: what the ban changes in a school, what the British minister came to find at Greystanes, and a French-Australian perspective. Six written questions.</p>
+    </div>
+    <div class="carte">
+      <h3>Chloe</h3>
+      <p class="role">Sleep practitioner · The Sleep Charity, United Kingdom</p>
+      <p>She supports British families with children's and teenagers' sleep. She brings what no article can: how British families are receiving the coming ban, and what rules really change at home. Replies by email over the year.</p>
+    </div>
+  </div>
+
+  <h3>The questions I am asking them</h3>
+  <p>Six written questions each, sent by email in English. Their answers will feed the "My approach" part of my oral. Under each list, the email ready to send.</p>
+  <div class="galet">
+    <h3>To Dr Amanda Ferguson <span class="angle">· British research and the Australian example</span></h3>
+    <ol class="questions">
+      <li>How much weight do you think the Australian example carried in the evidence that the UK Parliament and government looked at before deciding on the ban?</li>
+      <li>Amy Orben told Parliament that we should be ready for conflicting evidence. Which of the early Australian findings should be taken seriously, and which should be read with caution?</li>
+      <li>After three months, the number of accounts had fallen, but use much less so. How does a researcher read that gap?</li>
+      <li>The UK goes further than Australia: livestreaming, contact from strangers, default settings for 16- and 17-year-olds. Are these additions better supported by research than the ban itself?</li>
+      <li>How will it be possible to evaluate the UK ban, and does Australia's evaluation help in designing it?</li>
+      <li>Is there a risk in taking up another country's policy before it has been fully evaluated?</li>
+    </ol>
+    <p class="attente-rep">Answers: awaited</p>
+    <details class="mail" data-mail="0">
+      <summary>The email to send</summary>
+      <p class="mail-objet"><b>Subject&nbsp;:</b> <span class="mail-s">My written questions for my Connaissance du Monde project</span></p>
+      <div class="mail-texte">Dear Dr Ferguson,
+
+I hope you&#x27;re well. As agreed, here are my written questions. I&#x27;m sorry they&#x27;re a little later than planned: my teacher and I have refined the project&#x27;s question, so I reworked them.
+
+My question is now: how did British researchers and lawmakers use Australia&#x27;s example to build the UK&#x27;s under-16 social media ban, and with what limits? By researchers and lawmakers I mean everyone who analysed or wrote the law: academics who gave evidence, parliamentary committees, both Houses, the government and Ofcom. Your work, and Professor Orben&#x27;s evidence to the Science Committee, are at the heart of this, because they show how British research read the early Australian results.
+
+They should fit within the hour we discussed, and please feel free to skip any question. A reply by the end of January would be ideal, but please take your time.
+
+1. How much weight do you think the Australian example carried in the evidence that the UK Parliament and government looked at before deciding on the ban?
+2. Amy Orben told Parliament that we should be ready for conflicting evidence. Which of the early Australian findings should be taken seriously, and which should be read with caution?
+3. After three months, the number of accounts had fallen, but use much less so. How does a researcher read that gap?
+4. The UK goes further than Australia: livestreaming, contact from strangers, default settings for 16- and 17-year-olds. Are these additions better supported by research than the ban itself?
+5. How will it be possible to evaluate the UK ban, and does Australia&#x27;s evaluation help in designing it?
+6. Is there a risk in taking up another country&#x27;s policy before it has been fully evaluated?
+
+Would you be happy for me to quote your answers in my oral exam, with your name and role?
+
+Thank you very much for your help.
+
+Kind regards,
+Orhan Yildiz-Jalaguier
+Year 13, French International Baccalaureate (British section)
+Cité Scolaire Internationale Jacques Chirac, France</div>
+      <p class="mail-actions"><button type="button" class="mail-copier">Copy the text</button> <a class="mail-ouvrir" href="#">Open in my email app</a></p>
+      <p class="mail-note">To send from my own address. The recipient's address is not on the site: I add it myself.</p>
+    </details>
+  </div>
+  <div class="galet">
+    <h3>To Professor Bei Bei <span class="angle">· the ban seen by Australian research</span></h3>
+    <ol class="questions">
+      <li>How did Australian researchers working on adolescent health receive the ban?</li>
+      <li>If use only falls a little, can a ban still make a difference to teenagers' health or sleep?</li>
+      <li>The UK says it is following the Australian model but going further. In your view, what should it copy, and what should it avoid?</li>
+      <li>Is there anything about Australian teenagers or schools that might make the ban work differently in the UK?</li>
+      <li>From your research, is social media the main issue, or screens in general, such as gaming, videos and messaging?</li>
+      <li>In a few years, what would show you that the ban has worked?</li>
+    </ol>
+    <p class="attente-rep">Answers: awaited</p>
+    <details class="mail" data-mail="1">
+      <summary>The email to send</summary>
+      <p class="mail-objet"><b>Subject&nbsp;:</b> <span class="mail-s">My written questions for my Connaissance du Monde project</span></p>
+      <div class="mail-texte">Dear Professor Bei,
+
+I hope you&#x27;re well. As promised, here are my written questions. I&#x27;m sorry they&#x27;re a little later than planned: my teacher and I have refined the project&#x27;s question, so I reworked them.
+
+My question is now: how did British researchers and lawmakers use Australia&#x27;s example to build the UK&#x27;s under-16 social media ban, and with what limits? By researchers and lawmakers I mean everyone who analysed or wrote the law: academics who gave evidence, parliamentary committees, both Houses, the government and Ofcom. The UK government says it is following &quot;the same model as Australia&quot;, but going further. Your view as an Australian researcher on adolescent health would help me see that comparison from the other side.
+
+It should take about twenty minutes, and please feel free to skip any question. A reply by the end of January would be ideal, but please take your time.
+
+1. How did Australian researchers working on adolescent health receive the ban?
+2. If use only falls a little, can a ban still make a difference to teenagers&#x27; health or sleep?
+3. The UK says it is following the Australian model but going further. In your view, what should it copy, and what should it avoid?
+4. Is there anything about Australian teenagers or schools that might make the ban work differently in the UK?
+5. From your research, is social media the main issue, or screens in general, such as gaming, videos and messaging?
+6. In a few years, what would show you that the ban has worked?
+
+Would you be happy for me to quote your answers in my oral exam, with your name and role?
+
+Thank you very much for your help.
+
+Kind regards,
+Orhan Yildiz-Jalaguier
+Year 13, French International Baccalaureate (British section)
+Cité Scolaire Internationale Jacques Chirac, France</div>
+      <p class="mail-actions"><button type="button" class="mail-copier">Copy the text</button> <a class="mail-ouvrir" href="#">Open in my email app</a></p>
+      <p class="mail-note">To send from my own address. The recipient's address is not on the site: I add it myself.</p>
+    </details>
+  </div>
+  <div class="galet">
+    <h3>To Alixe Avoine <span class="angle">· the Australian ground, in a school</span></h3>
+    <ol class="questions">
+      <li>Since the ban came into force, have you noticed any changes among students aged 13 to 16?</li>
+      <li>How have students and families reacted: acceptance, frustration, ways around it?</li>
+      <li>Has the school done anything alongside the ban, such as information sessions or new rules?</li>
+      <li>Working in a French school in Australia, how do you see the French and Australian approaches to young people and screens differ?</li>
+      <li>A British minister met students at a high school in Western Sydney before his country decided on its own ban. What do you think your students would tell British policymakers?</li>
+      <li>If you could give one piece of advice to schools in the UK before their own ban, what would it be?</li>
+    </ol>
+    <p class="attente-rep">Answers: awaited</p>
+    <details class="mail" data-mail="2">
+      <summary>The email to send</summary>
+      <p class="mail-objet"><b>Subject&nbsp;:</b> <span class="mail-s">Questions for my school project on teenagers and social media</span></p>
+      <div class="mail-texte">Dear Ms Avoine,
+
+I hope you&#x27;re well. As promised, here are my questions for my Connaissance du Monde project. I&#x27;m sorry they&#x27;re a little later than I said: my teacher and I have refined the project&#x27;s question, so I reworked them.
+
+My question is now: how did British researchers and lawmakers use Australia&#x27;s example to build the UK&#x27;s under-16 social media ban, and with what limits? By researchers and lawmakers I mean everyone who analysed or wrote the law: academics who gave evidence, parliamentary committees, both Houses, the government and Ofcom. Before deciding on its ban, a British minister visited Australia and met students at a high school in Western Sydney. Your experience of a school during the first year of the ban gives me a view from the ground that no study can.
+
+It should take about twenty minutes, and please feel free to skip any question. A reply by the end of January would be ideal, but please take your time.
+
+1. Since the ban came into force, have you noticed any changes among students aged 13 to 16?
+2. How have students and families reacted: acceptance, frustration, ways around it?
+3. Has the school done anything alongside the ban, such as information sessions or new rules?
+4. Working in a French school in Australia, how do you see the French and Australian approaches to young people and screens differ?
+5. A British minister met students at a high school in Western Sydney before his country decided on its own ban. What do you think your students would tell British policymakers?
+6. If you could give one piece of advice to schools in the UK before their own ban, what would it be?
+
+Would you be happy for me to quote your answers in my oral exam, with your name and role?
+
+Thank you very much for your help.
+
+Kind regards,
+Orhan Yildiz-Jalaguier
+Year 13, French International Baccalaureate (British section)
+Cité Scolaire Internationale Jacques Chirac, France</div>
+      <p class="mail-actions"><button type="button" class="mail-copier">Copy the text</button> <a class="mail-ouvrir" href="#">Open in my email app</a></p>
+      <p class="mail-note">To send from my own address. The recipient's address is not on the site: I add it myself.</p>
+    </details>
+  </div>
+  <div class="galet">
+    <h3>To Chloe <span class="angle">· British families and the ban</span></h3>
+    <ol class="questions">
+      <li>Do the parents you work with talk to you about the ban on social media for under-16s? What questions do they have?</li>
+      <li>Do they mention Australia, or does the Australian example stay a topic for politicians?</li>
+      <li>Do teenagers usually already know that screens affect their sleep? If so, why doesn't knowing it change much?</li>
+      <li>In your experience, what works better: rules set by parents, or changes to the environment, such as charging the phone outside the bedroom?</li>
+      <li>The UK plans an overnight default for 16- and 17-year-olds, with apps switching off at night unless it is changed, which Australia does not have. What do you think of it?</li>
+      <li>I'm planning a 25-minute session on screens with 12-year-olds in a French middle school. If you had that time, what would you focus on?</li>
+    </ol>
+    <p class="attente-rep">Answers: awaited</p>
+    <details class="mail" data-mail="3">
+      <summary>The email to send</summary>
+      <p class="mail-objet"><b>Subject&nbsp;:</b> <span class="mail-s">Questions for my school project on teenagers and social media</span></p>
+      <div class="mail-texte">Dear Chloe,
+
+I hope you&#x27;re well. As promised, here are my questions for my Connaissance du Monde project. I&#x27;m sorry they&#x27;re a little later than I said: my teacher and I have refined the project&#x27;s question, so I reworked them.
+
+My question is now: how did British researchers and lawmakers use Australia&#x27;s example to build the UK&#x27;s under-16 social media ban, and with what limits? By researchers and lawmakers I mean everyone who analysed or wrote the law: academics who gave evidence, parliamentary committees, both Houses, the government and Ofcom. Your work with families really matters to me here, because it shows how the ban and its rules are actually received at home, which articles rarely show.
+
+There&#x27;s no need to write a lot: a few lines per question would be perfect, and please feel free to skip any of them. It should take about twenty minutes. A reply by the end of January would be ideal, but please take your time.
+
+1. Do the parents you work with talk to you about the ban on social media for under-16s? What questions do they have?
+2. Do they mention Australia, or does the Australian example stay a topic for politicians?
+3. Do teenagers usually already know that screens affect their sleep? If so, why doesn&#x27;t knowing it change much?
+4. In your experience, what works better: rules set by parents, or changes to the environment, such as charging the phone outside the bedroom?
+5. The UK plans an overnight default for 16- and 17-year-olds, with apps switching off at night unless it is changed, which Australia does not have. What do you think of it?
+6. I&#x27;m planning a 25-minute session on screens with 12-year-olds in a French middle school. If you had that time, what would you focus on?
+
+Would you be happy for me to quote your answers in my oral exam, with your name and role?
+
+Thank you very much for your help.
+
+Best wishes,
+Orhan Yildiz-Jalaguier
+Year 13, French International Baccalaureate (British section)
+Cité Scolaire Internationale Jacques Chirac, France</div>
+      <p class="mail-actions"><button type="button" class="mail-copier">Copy the text</button> <a class="mail-ouvrir" href="#">Open in my email app</a></p>
+      <p class="mail-note">To send from my own address. The recipient's address is not on the site: I add it myself.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ══ ACTION ═════════════════════════════════ -->
+<section id="en-action">
+  <h2>My action in a collège</h2>
+  <p class="souffle">The education no law can replace</p>
+
+  <p>In Year 12, I ran an awareness campaign on sleep and screens: posters in the biology classroom. It was well received, but nothing shows that it changed anything. This year, I am planning an awareness session in a collège (a French school for ages 11-15), lasting about twenty-five minutes. It is not a survey: I measure nothing and claim to prove nothing with it. It is the "action" part of my project.</p>
+
+  <p>It answers a lesson the British government itself drew from Australia: an age rule is not enough, it must come with media literacy and support for young people.</p>
+
+  <h3>What the research changes in the way I raise awareness</h3>
+  <ol class="etapes">
+    <li><b>A workshop, not a lecture.</b> Teensleep and Gaskin's review show that information increases knowledge without changing behaviour: the lecture is the least effective format.</li>
+    <li><b>Making sense of the rule.</b> Why some countries ban social media before sixteen, what it protects, what it costs: so that the rule is not experienced as mere deprivation.</li>
+    <li><b>Targeting the environment rather than willpower.</b> Steps that change the context: the phone spending the night outside the bedroom, night settings switched on once and for all. It is the logic of the British defaults, at the scale of a family.</li>
+  </ol>
+
+  <div class="galet">
+    <h3>The place of this action in my oral</h3>
+    <p>It does not test the British law, and it takes place in France, where phones are already banned in collèges. It shows that I draw the consequences of my research: the ban is a framework, and education is still needed for it to be understood.</p>
+    <p>The figures in my dossier do not come from this session, but from the major British studies and official Australian reports.</p>
+  </div>
+</section>
+
+<svg class="onde" viewBox="0 0 1200 52" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,28 C175,10 315,44 505,26 C695,8 835,40 1015,24 C1105,16 1158,22 1200,20"
+        fill="none" stroke="#93A87C" stroke-width="1.4" opacity=".45"/>
+</svg>
+
+<!-- ══ POSITION ═══════════════════════════════ -->
+<section id="en-position">
+  <h2>My position</h2>
+  <p class="souffle">A model and a laboratory, but a decision taken before the results</p>
+
+  <p>British researchers and lawmakers used Australia in two ways. As a model: it showed that a democracy could set an age of access to social media and place the burden on platforms, and that is the framework London takes up. As a laboratory: its first figures showed where such a law breaks, age assurance, and the UK corrected that point even before passing its regulations.</p>
+
+  <p>So it is not a copy. It is an adapted emulation, combined with what the UK was already doing: regulating platform design since the Online Safety Act, and putting phones away at school. That, to me, is the best part of the British model: what changes the environment without depending on an age check that is easy to get round.</p>
+
+  <p>The limit is clear: London decided six months after Canberra, on the strength of a three-month evaluation that showed use barely falling. My answer is therefore: the UK learned well from Australia, but it placed a bet before having the evidence. That bet is only reasonable on three conditions: an independent evaluation that measures teenagers' health, not just the number of accounts; constraints aimed at how platforms are designed rather than at teenagers alone; and education alongside the rule, as the British minister himself concluded from his visit to Australia.</p>
+
+  <h3>The ten-minute plan</h3>
+  <ol class="plan">
+    <li>
+      <span class="minutage">1 min</span>
+      <b>The question, and why I ask it</b>
+      <span>From my Year 12 posters to the way laws travel. The "Thinking about society" portal. The question announced.</span>
+    </li>
+    <li>
+      <span class="minutage">1 min 30</span>
+      <b>Why the UK wanted to act</b>
+      <span>The Millennium Cohort Study, Molly Russell, the Online Safety Act; Teensleep: information was not enough.</span>
+    </li>
+    <li>
+      <span class="minutage">1 min 15</span>
+      <b>The Australian model</b>
+      <span>A law aimed at platforms; 4.7 million accounts, but use that barely falls.</span>
+    </li>
+    <li>
+      <span class="minutage">2 min 15</span>
+      <b>How London looked at Australia</b>
+      <span>The Lords and the Commons; the Science Committee hearing; the consultation, the visit to Australia, the decision of 15 June.</span>
+    </li>
+    <li>
+      <span class="minutage">1 min 30</span>
+      <b>Copy, correct, add</b>
+      <span>The framework taken up, age assurance corrected, layers added; what is not proven. A British way of learning from abroad.</span>
+    </li>
+    <li>
+      <span class="minutage">1 min 30</span>
+      <b>My approach</b>
+      <span>What my partners in both countries taught me, and the limits of our exchanges. My action in a collège.</span>
+    </li>
+    <li>
+      <span class="minutage">1 min</span>
+      <b>My answer</b>
+      <span>A model and a laboratory, but a bet placed before the results; three conditions.</span>
+    </li>
+  </ol>
+
+  <p style="margin-top:1.6rem">In English, from notes, never from a script. Kept in reserve for the discussion: Dolowitz and Marsh's framework, the back and forth between the two Houses, the limits of age assurance and VPNs, teenagers' freedom, sleep as a precise case, and the French case of phones in collèges.</p>
+</section>
+
+<svg class="onde" viewBox="0 0 1200 52" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,28 C175,10 315,44 505,26 C695,8 835,40 1015,24 C1105,16 1158,22 1200,20"
+        fill="none" stroke="#E8A34F" stroke-width="1.4" opacity=".45"/>
+</svg>
+
+<!-- ══ EXAM ═══════════════════════════════════ -->
+<section id="en-exam">
+  <h2>The exam</h2>
+  <p class="souffle">What the jury expects, and how my oral answers it</p>
+
+  <ul class="notions">
+    <li><b>Format</b><span>Twenty minutes with no preparation time: a ten-minute presentation, then a ten-minute discussion. Coefficient 20, at the end of Year 13.</span></li>
+    <li><b>Language</b><span>In English, the language of the section. I prepare and rehearse the oral in English: that is what this English version of the dossier is for.</span></li>
+    <li><b>Jury</b><span>Two teachers from the section, one of whom teaches English. A teacher who taught me Connaissance du Monde in Year 13 does not examine me.</span></li>
+    <li><b>Visual aid</b><span>Compulsory, on paper or digital, prepared by me. It must add something to the oral, not repeat it: a few slides in English, one idea and one figure or image per slide.</span></li>
+    <li><b>The discussion</b><span>It goes deeper into the presentation, and also covers my commitment and what the link with my partners brought me.</span></li>
+  </ul>
+
+  <h3>The marking grid, out of 20</h3>
+  <ol class="plan">
+    <li>
+      <span class="minutage">6 pts</span>
+      <b>Presenting the project</b>
+      <span>A relevant question, explicitly linked to a thematic portal; a detailed analysis that includes the intercultural dimension. In my oral: the question announced with its portal, the analysis of how the UK looked at Australia, "a British way of learning from abroad".</span>
+    </li>
+    <li>
+      <span class="minutage">6 pts</span>
+      <b>Presenting my commitment</b>
+      <span>Personal commitment presented with conviction; what the partnership brought me, with its strengths and limits. In my oral: the "My approach" part, my partners from both countries quoted where they belong, the action in a collège.</span>
+    </li>
+    <li>
+      <span class="minutage">8 pts</span>
+      <b>Oral communication</b>
+      <span>Ease, spontaneity, a visual aid that adds something. In my oral: speaking from notes, rehearsing against the clock, knowing when to let go of the slides.</span>
+    </li>
+  </ol>
+</section>
+
+</div>
+
+</main>
+
+<footer>
+  <div class="dedans">
+  <div data-l="fr" lang="fr">
+    <h2>Sources</h2>
+    <ol>
+      <li>Scott H., Biello S.&nbsp;M. &amp; Woods H.&nbsp;C., «&nbsp;Social media use and adolescent sleep patterns: cross-sectional findings from the UK Millennium Cohort Study&nbsp;», <i>BMJ Open</i>, 2019, 9(9), e031161. Accès libre.</li>
+      <li>Kelly Y., Zilanawala A., Booker C. &amp; Sacker A., «&nbsp;Social Media Use and Adolescent Mental Health: Findings From the UK Millennium Cohort Study&nbsp;», <i>EClinicalMedicine</i>, 2019, 6, p. 59–68. Accès libre.</li>
+      <li>Conclusions du coroner Andrew Walker sur la mort de Molly Russell, North London Coroner's Court, 30 septembre 2022.</li>
+      <li>Illingworth G., Sharman R., Harvey C.-J., Foster R.&nbsp;G. &amp; Espie C.&nbsp;A., «&nbsp;The Teensleep study: the effectiveness of a school-based sleep education programme at improving early adolescent sleep&nbsp;», <i>Sleep Medicine: X</i>, 2020, 2, 100011&nbsp;; Education Endowment Foundation, évaluation du pilote Teensleep (University of York).</li>
+      <li>Gaskin C.&nbsp;J., Venegas Hargous C., Stephens L.&nbsp;D. <i>et al.</i>, «&nbsp;Sleep behavioral outcomes of school-based interventions for promoting sleep health in children and adolescents aged 5 to 18 years: a systematic review&nbsp;», <i>SLEEP Advances</i>, 2024, 5(1), zpae019. Accès libre.</li>
+      <li>Dolowitz D. &amp; Marsh D., «&nbsp;Learning from Abroad: The Role of Policy Transfer in Contemporary Policy-Making&nbsp;», <i>Governance</i>, 2000, 13(1), p. 5–24.</li>
+      <li>Australie&nbsp;: <i>Online Safety Amendment (Social Media Minimum Age) Act 2024</i>&nbsp;; eSafety Commissioner, <i>Early days, early insights</i>, évaluation à trois mois (juillet 2026), et mise à jour de novembre 2026.</li>
+      <li>Hansard, Chambre des lords, <i>Children's Wellbeing and Schools Bill</i>, amendement de Lord Nash, 21 janvier 2026&nbsp;; Hansard, Chambre des communes, examen des amendements des lords, 9 mars 2026.</li>
+      <li>Commission Science, Innovation and Technology de la Chambre des communes, séance «&nbsp;Social media age restrictions&nbsp;», 11 mars 2026 (HC 1710), et témoignages écrits (eSafety Commissioner, Amy Orben, Molly Rose Foundation).</li>
+      <li>Department for Science, Innovation and Technology, consultation <i>Growing up in the online world</i> (2 mars – 26 mai 2026)&nbsp;; compte rendu de la mission du ministre Kanishka Narayan en Australie (10 juillet 2026)&nbsp;; annonce du 15 juillet 2026 sur les 16-17 ans.</li>
+      <li>Hansard, Chambre des communes, déclaration sur l'interdiction des réseaux sociaux avant seize ans, 15 juin 2026.</li>
+      <li><i>Online Safety Act 2023</i>&nbsp;; Ofcom, <i>Protection of Children Codes of Practice</i> (en vigueur le 25 juillet 2025) et consignes sur la vérification de l'âge à seize ans (29 octobre 2026)&nbsp;; <i>Children's Wellbeing and Schools Act 2026</i>.</li>
+      <li>House of Commons Library, note CBP-10468 (Woodhouse, Lalic &amp; Zayed), 3 novembre 2026.</li>
+      <li>Analyse indépendante de la loi australienne publiée par le <i>BMJ</i>, juin 2026&nbsp;; University College London, <i>Social Media Ban Study</i>.</li>
+    </ol>
+
+    <p class="colophon">
+      Projet de Connaissance du Monde — oral coefficient 20<br>
+      Dernière révision&nbsp;: décembre 2026
+    </p>
+  </div>
+  <div data-l="en" lang="en">
+    <h2>Sources</h2>
+    <ol>
+      <li>Scott H., Biello S.&nbsp;M. &amp; Woods H.&nbsp;C., "Social media use and adolescent sleep patterns: cross-sectional findings from the UK Millennium Cohort Study", <i>BMJ Open</i>, 2019, 9(9), e031161. Open access.</li>
+      <li>Kelly Y., Zilanawala A., Booker C. &amp; Sacker A., "Social Media Use and Adolescent Mental Health: Findings From the UK Millennium Cohort Study", <i>EClinicalMedicine</i>, 2019, 6, pp. 59–68. Open access.</li>
+      <li>Findings of Coroner Andrew Walker on the death of Molly Russell, North London Coroner's Court, 30 September 2022.</li>
+      <li>Illingworth G., Sharman R., Harvey C.-J., Foster R.&nbsp;G. &amp; Espie C.&nbsp;A., "The Teensleep study: the effectiveness of a school-based sleep education programme at improving early adolescent sleep", <i>Sleep Medicine: X</i>, 2020, 2, 100011; Education Endowment Foundation, evaluation of the Teensleep pilot (University of York).</li>
+      <li>Gaskin C.&nbsp;J., Venegas Hargous C., Stephens L.&nbsp;D. <i>et al.</i>, "Sleep behavioral outcomes of school-based interventions for promoting sleep health in children and adolescents aged 5 to 18 years: a systematic review", <i>SLEEP Advances</i>, 2024, 5(1), zpae019. Open access.</li>
+      <li>Dolowitz D. &amp; Marsh D., "Learning from Abroad: The Role of Policy Transfer in Contemporary Policy-Making", <i>Governance</i>, 2000, 13(1), pp. 5–24.</li>
+      <li>Australia: <i>Online Safety Amendment (Social Media Minimum Age) Act 2024</i>; eSafety Commissioner, <i>Early days, early insights</i>, three-month evaluation (July 2026), and November 2026 update.</li>
+      <li>Hansard, House of Lords, <i>Children's Wellbeing and Schools Bill</i>, Lord Nash's amendment, 21 January 2026; Hansard, House of Commons, consideration of Lords amendments, 9 March 2026.</li>
+      <li>House of Commons Science, Innovation and Technology Committee, one-off session "Social media age restrictions", 11 March 2026 (HC 1710), and written evidence (eSafety Commissioner, Amy Orben, Molly Rose Foundation).</li>
+      <li>Department for Science, Innovation and Technology, <i>Growing up in the online world</i> consultation (2 March – 26 May 2026); summary of Minister Kanishka Narayan's visit to Australia (10 July 2026); announcement of 15 July 2026 on 16-17-year-olds.</li>
+      <li>Hansard, House of Commons, statement on the social media ban for under-16s, 15 June 2026.</li>
+      <li><i>Online Safety Act 2023</i>; Ofcom, <i>Protection of Children Codes of Practice</i> (in force 25 July 2025) and guidance on age assurance at sixteen (29 October 2026); <i>Children's Wellbeing and Schools Act 2026</i>.</li>
+      <li>House of Commons Library, briefing CBP-10468 (Woodhouse, Lalic &amp; Zayed), 3 November 2026.</li>
+      <li>Independent analysis of the Australian law published in the <i>BMJ</i>, June 2026; University College London, <i>Social Media Ban Study</i>.</li>
+    </ol>
+
+    <p class="colophon">
+      Connaissance du Monde project — oral exam, coefficient 20<br>
+      Last revised: December 2026
+    </p>
+  </div>
+  </div>
+</footer>
+
+</div>
+
+<script>
+document.documentElement.classList.remove('no-js');
+(function () {
+  var R = document.documentElement, b = document.getElementById('langue');
+  if (!b) return;
+  var TITRE = {
+    fr: 'Le mod\u00e8le australien \u2014 Projet CDM \u00b7 Orhan Yildiz-Jalaguier',
+    en: 'The Australian model \u2014 CDM project \u00b7 Orhan Yildiz-Jalaguier'
+  };
+  function maj() {
+    var en = R.classList.contains('en');
+    R.lang = en ? 'en' : 'fr';
+    document.title = TITRE[R.lang];
+    b.setAttribute('aria-label', en ? 'Version fran\u00e7aise' : 'English version');
+    b.setAttribute('title', en ? 'Passer en fran\u00e7ais' : 'Switch to English');
+  }
+  function visibles() {
+    return [].filter.call(document.querySelectorAll('main section[id]'), function (s) { return s.offsetParent !== null; });
+  }
+  b.addEventListener('click', function () {
+    /* on reste dans la même partie du dossier en changeant de langue */
+    var haut = document.querySelector('.barre').getBoundingClientRect().bottom + innerHeight * .3;
+    var k = -1, ecart = 0;
+    if (scrollY > 40) visibles().forEach(function (s, i) { if (s.getBoundingClientRect().top <= haut) k = i; });
+    if (k >= 0) ecart = visibles()[k].getBoundingClientRect().top;
+    R.classList.toggle('en');
+    maj();
+    try { var u = new URL(location.href); u.searchParams.set('lang', R.lang); history.replaceState(history.state, '', u); } catch (e) {}
+    var cible = k >= 0 ? visibles()[k] : null;
+    var y = cible ? scrollY + cible.getBoundingClientRect().top - ecart : 0;
+    try { window.scrollTo({ top: y, behavior: 'instant' }); } catch (e) { window.scrollTo(0, y); }
+    window.dispatchEvent(new Event('resize'));
+  });
+  maj();
+})();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+<script>
+/* Mails aux partenaires : copier, ou ouvrir dans la messagerie (sans adresse de destinataire). */
+(function () {
+  var fr = function () { return document.documentElement.lang !== "en"; };
+  document.querySelectorAll("details.mail").forEach(function (d) {
+    var sujet = d.querySelector(".mail-s").textContent;
+    var corps = d.querySelector(".mail-texte").textContent;
+    d.querySelector(".mail-ouvrir").href = "mailto:?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(corps);
+    var b = d.querySelector(".mail-copier"), lib = b.textContent;
+    b.addEventListener("click", function () {
+      var texte = corps;
+      var fini = function (ok) {
+        b.textContent = ok ? (fr() ? "Copié ✓" : "Copied ✓") : (fr() ? "Sélectionne le texte" : "Select the text");
+        setTimeout(function () { b.textContent = lib; }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texte).then(function () { fini(true); }, function () { fini(false); });
+      } else {
+        var r = document.createRange(); r.selectNodeContents(d.querySelector(".mail-texte"));
+        var s = getSelection(); s.removeAllRanges(); s.addRange(r); fini(false);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
