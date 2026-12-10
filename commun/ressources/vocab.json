@@ -1,125 +1,240 @@
 {
   "groupes": [
-    { "t": "Dictionnaires d'apprenant",
+    {
+      "t": "Dictionnaires d'apprenant",
       "l": [
-        { "t": "Cambridge Dictionary",
+        {
+          "t": "Cambridge Dictionary",
           "u": "https://dictionary.cambridge.org/",
           "d": "Dictionnaire d'apprenant en ligne : définitions, prononciations britannique et américaine enregistrées, exemples, thésaurus, dictionnaire anglais-français.",
-          "k": "outil" },
-        { "t": "Oxford Learner's Dictionaries",
+          "k": "outil"
+        },
+        {
+          "t": "Oxford Learner's Dictionaries",
           "u": "https://www.oxfordlearnersdictionaries.com/",
           "d": "Oxford Advanced Learner's Dictionary : définitions, niveau CECRL des mots, prononciation, notes d'usage, phrasal verbs et listes de vocabulaire.",
-          "k": "outil" },
-        { "t": "Longman Dictionary of Contemporary English",
+          "k": "outil"
+        },
+        {
+          "t": "Longman Dictionary of Contemporary English",
           "u": "https://www.ldoceonline.com/",
           "d": "Dictionnaire d'apprenant Longman en accès libre : définitions, exemples, prononciation britannique et américaine.",
-          "k": "outil" }
-      ] },
-    { "t": "Listes de vocabulaire",
+          "k": "outil"
+        },
+        {
+          "t": "Merriam-Webster",
+          "u": "https://www.merriam-webster.com/",
+          "d": "Dictionnaire de référence de l'anglais américain, avec étymologie, prononciation et notes d'usage.",
+          "k": "outil"
+        }
+      ]
+    },
+    {
+      "t": "Listes de vocabulaire",
       "l": [
-        { "t": "Oxford 3000 and 5000",
+        {
+          "t": "Oxford 3000 and 5000",
           "u": "https://www.oxfordlearnersdictionaries.com/wordlists/oxford3000-5000",
           "d": "Listes Oxford alignées sur le CECRL : 3 000 mots essentiels (A1 à B2) et 2 000 mots de plus pour B2 et C1.",
-          "k": "donnees" },
-        { "t": "Oxford Phrase List",
+          "k": "donnees",
+          "s": true,
+          "r": "Oxford University Press, Oxford Learner's Dictionaries"
+        },
+        {
+          "t": "Completing the English Vocabulary Profile: C1 and C2 vocabulary",
+          "u": "https://doi.org/10.1017/S2041536212000013",
+          "d": "Annette Capel décrit la constitution des niveaux C1 et C2 de l'English Vocabulary Profile à partir de corpus d'apprenants et de natifs.",
+          "k": "article",
+          "r": "Annette Capel, English Profile Journal, vol. 3, Cambridge University Press, 2012",
+          "s": true
+        },
+        {
+          "t": "Oxford Phrase List",
           "u": "https://www.oxfordlearnersdictionaries.com/wordlists/oxford-phrase-list",
           "d": "Liste Oxford d'expressions courantes, idiomes, phrasal verbs, collocations et locutions prépositionnelles, chacune rattachée à un niveau du CECRL.",
-          "k": "donnees" },
-        { "t": "OPAL (Oxford Phrasal Academic Lexicon)",
+          "k": "donnees"
+        },
+        {
+          "t": "OPAL (Oxford Phrasal Academic Lexicon)",
           "u": "https://www.oxfordlearnersdictionaries.com/wordlists/opal",
           "d": "Quatre listes Oxford de l'anglais universitaire : mots écrits, mots oraux, expressions écrites et expressions orales.",
-          "k": "donnees" },
-        { "t": "Academic Word List (AWL)",
+          "k": "donnees",
+          "r": "Oxford University Press, Oxford Learner's Dictionaries"
+        },
+        {
+          "t": "Academic Word List (AWL)",
           "u": "https://www.eapfoundation.com/vocab/academic/awllists/",
-          "d": "Liste d'Averil Coxhead (2000) : 570 familles de mots fréquentes dans les textes universitaires, en dix sous-listes, présentée par EAP Foundation.",
-          "k": "donnees" },
-        { "t": "New Academic Word List",
+          "d": "Liste d'Averil Coxhead (Victoria University of Wellington) : 570 familles de mots fréquentes dans les textes universitaires, en dix sous-listes, présentée par Sheldon Smith (EAP Foundation).",
+          "k": "donnees",
+          "r": "Averil Coxhead, Victoria University of Wellington, 2000"
+        },
+        {
+          "t": "New Academic Word List",
           "u": "https://www.newgeneralservicelist.com/new-academic-word-list",
           "d": "Liste de 957 mots de Charles Browne et Brent Culligan (2013), conçue pour remplacer l'Academic Word List.",
-          "k": "donnees" },
-        { "t": "Feelings (Oxford Topic Dictionaries)",
+          "k": "donnees",
+          "r": "Charles Browne, Brent Culligan, 2013"
+        },
+        {
+          "t": "Feelings (Oxford Topic Dictionaries)",
           "u": "https://www.oxfordlearnersdictionaries.com/topic/feelings",
           "d": "Mots des émotions de l'Oxford Advanced Learner's Dictionary, par sous-thèmes (colère, peur, joie, déception, gêne…) avec leur niveau du CECRL.",
-          "k": "donnees" },
-        { "t": "Personal qualities (Oxford Topic Dictionaries)",
+          "k": "donnees"
+        },
+        {
+          "t": "Personal qualities (Oxford Topic Dictionaries)",
           "u": "https://www.oxfordlearnersdictionaries.com/topic/personal-qualities",
           "d": "Adjectifs et noms pour décrire le caractère d'une personne, tirés de l'Oxford Advanced Learner's Dictionary, avec leur niveau du CECRL.",
-          "k": "donnees" }
-      ] },
-    { "t": "Thésaurus et collocations",
+          "k": "donnees"
+        }
+      ]
+    },
+    {
+      "t": "Thésaurus et collocations",
       "l": [
-        { "t": "Cambridge Thesaurus",
+        {
+          "t": "Cambridge Thesaurus",
           "u": "https://dictionary.cambridge.org/thesaurus/",
           "d": "Synonymes et antonymes avec explication des différences d'usage et phrases d'exemple, en anglais britannique et américain.",
-          "k": "outil" },
-        { "t": "Thesaurus by Merriam-Webster",
+          "k": "outil"
+        },
+        {
+          "t": "Thesaurus by Merriam-Webster",
           "u": "https://www.merriam-webster.com/thesaurus",
           "d": "Thésaurus de Merriam-Webster : synonymes, mots proches et antonymes, classés par pertinence pour chaque sens du mot.",
-          "k": "outil" },
-        { "t": "ozdic",
-          "u": "https://ozdic.com/",
-          "d": "Dictionnaire de collocations pour apprenants (74 000 entrées) : les mots qui vont ensemble, avec exemples réels.",
-          "k": "outil" },
-        { "t": "Just The Word",
+          "k": "outil"
+        },
+        {
+          "t": "Just The Word",
           "u": "https://www.just-the-word.com/",
-          "d": "Outil de collocations tiré d'un corpus : combinaisons attestées d'un mot, alternatives du thésaurus et erreurs fréquentes d'apprenants.",
-          "k": "outil" },
-        { "t": "SKELL",
+          "d": "Outil de collocations de Philip Edmonds tiré d'un corpus : combinaisons attestées d'un mot, alternatives du thésaurus et erreurs fréquentes d'apprenants.",
+          "k": "outil"
+        },
+        {
+          "t": "SKELL",
           "u": "https://skell.sketchengine.eu/",
           "d": "Sketch Engine for Language Learning : phrases authentiques tirées d'un grand corpus, collocations et mots proches, en accès gratuit.",
-          "k": "outil" }
-      ] },
-    { "t": "Phrasal verbs et expressions",
+          "k": "outil"
+        }
+      ]
+    },
+    {
+      "t": "Phrasal verbs et expressions",
       "l": [
-        { "t": "Phrasal verbs and multi-word verbs",
+        {
+          "t": "Phrasal verbs and multi-word verbs",
           "u": "https://dictionary.cambridge.org/grammar/british-grammar/phrasal-verbs-and-multi-word-verbs",
           "d": "Cambridge English Grammar Today : sens et registre des phrasal verbs, place du complément, verbes prépositionnels, look forward to, put up with.",
-          "k": "site" },
-        { "t": "The English We Speak",
+          "k": "site"
+        },
+        {
+          "t": "The English We Speak",
           "u": "https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak",
           "d": "BBC Learning English : chaque semaine, une expression courante de l'anglais d'aujourd'hui expliquée en moins de trois minutes.",
-          "k": "chaine" }
-      ] },
-    { "t": "Prononciation",
+          "k": "chaine"
+        }
+      ]
+    },
+    {
+      "t": "Grammaire",
       "l": [
-        { "t": "YouGlish",
+        {
+          "t": "Practical English Usage (Fourth Edition)",
+          "u": "https://elt.oup.com/catalogue/items/global/grammar_vocabulary/practical_english_usage_4th_edition/",
+          "d": "Michael Swan : guide de référence des difficultés de grammaire et de vocabulaire de l'anglais, appuyé sur des corpus, pour apprenants avancés.",
+          "k": "livre",
+          "r": "Michael Swan, Oxford University Press, 4e édition"
+        },
+        {
+          "t": "English Grammar Today",
+          "u": "https://dictionary.cambridge.org/grammar/british-grammar/",
+          "d": "Grammaire de référence de l'anglais écrit et oral, en anglais britannique, publiée sur le Cambridge Dictionary.",
+          "k": "site"
+        },
+        {
+          "t": "For or since?",
+          "u": "https://dictionary.cambridge.org/grammar/british-grammar/for-or-since",
+          "d": "Cambridge English Grammar Today : for avec une période de temps, since avec un point de départ dans le passé, erreurs à éviter.",
+          "k": "site"
+        },
+        {
+          "t": "Past simple or present perfect?",
+          "u": "https://dictionary.cambridge.org/grammar/british-grammar/present-perfect-simple",
+          "d": "Cambridge English Grammar Today : prétérit pour un moment passé daté, present perfect pour un lien avec le présent.",
+          "k": "site"
+        },
+        {
+          "t": "Look forward to",
+          "u": "https://dictionary.cambridge.org/grammar/british-grammar/look-forward-to",
+          "d": "Cambridge English Grammar Today : look forward to suivi d'un nom ou d'une forme en -ing, jamais de l'infinitif.",
+          "k": "site"
+        },
+        {
+          "t": "Little, a little, few, a few",
+          "u": "https://dictionary.cambridge.org/grammar/british-grammar/few-a-few-little-a-little",
+          "d": "Cambridge English Grammar Today : sens négatif de few et little, sens de some pour a few et a little, avec dénombrables et indénombrables.",
+          "k": "site"
+        },
+        {
+          "t": "Inversion",
+          "u": "https://dictionary.cambridge.org/grammar/british-grammar/inversion",
+          "d": "Cambridge English Grammar Today : inversion du sujet et de l'auxiliaire dans les questions, après un adverbe négatif, après here et there.",
+          "k": "site"
+        }
+      ]
+    },
+    {
+      "t": "Prononciation",
+      "l": [
+        {
+          "t": "YouGlish",
           "u": "https://youglish.com/",
           "d": "Recherche d'un mot dans des vidéos YouTube, prononcé en contexte, avec choix de l'accent britannique, américain ou australien.",
-          "k": "outil" },
-        { "t": "Pronunciation (BBC Learning English)",
+          "k": "outil"
+        },
+        {
+          "t": "Pronunciation (BBC Learning English)",
           "u": "https://www.bbc.co.uk/learningenglish/english/features/pronunciation",
           "d": "Tim's Pronunciation Workshop, sur l'anglais parlé réel, et The Sounds of English, vidéos sur chaque voyelle et chaque consonne.",
-          "k": "chaine" }
-      ] },
-    { "t": "Écouter et lire",
+          "k": "chaine"
+        }
+      ]
+    },
+    {
+      "t": "Écouter et lire",
       "l": [
-        { "t": "6 Minute English",
+        {
+          "t": "6 Minute English",
           "u": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english",
           "d": "BBC Learning English : épisode hebdomadaire de six minutes sur un sujet varié, extraits de radio de la BBC, vocabulaire clé, transcription.",
-          "k": "chaine" },
-        { "t": "In Our Time (BBC Radio 4)",
+          "k": "chaine"
+        },
+        {
+          "t": "In Our Time (BBC Radio 4)",
           "u": "https://www.bbc.co.uk/programmes/b006qykl",
           "d": "Émission de BBC Radio 4 : un animateur et ses invités discutent des idées, des personnes et des événements qui ont façonné le monde.",
-          "k": "chaine" },
-        { "t": "The Conversation UK",
+          "k": "chaine"
+        },
+        {
+          "t": "The Conversation UK",
           "u": "https://theconversation.com/uk",
           "d": "Articles écrits par des universitaires et édités par des journalistes, sur l'actualité et la recherche, en accès libre.",
-          "k": "site" },
-        { "t": "TED-Ed",
+          "k": "site"
+        },
+        {
+          "t": "TED-Ed",
           "u": "https://www.youtube.com/@TEDEd",
           "d": "Courts films d'animation éducatifs de TED, en anglais, avec supports d'apprentissage complémentaires sur ed.ted.com.",
-          "k": "chaine" },
-        { "t": "Pride and Prejudice by Jane Austen",
+          "k": "chaine"
+        },
+        {
+          "t": "Pride and Prejudice by Jane Austen",
           "u": "https://www.gutenberg.org/ebooks/1342",
           "d": "Roman de Jane Austen en texte intégral, domaine public, sur Project Gutenberg, à lire en ligne ou à télécharger.",
-          "k": "livre" }
-      ] },
-    { "t": "Cadre européen",
-      "l": [
-        { "t": "International language standards",
-          "u": "https://www.cambridgeenglish.org/exams-and-tests/cefr/",
-          "d": "Cambridge English présente l'échelle du CECRL en six niveaux, de A1 à C2, avec des exemples d'oraux de A2 à C2.",
-          "k": "site" }
-      ] }
+          "k": "livre",
+          "r": "Jane Austen, 1813, Project Gutenberg (domaine public)"
+        }
+      ]
+    }
   ]
 }
