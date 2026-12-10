@@ -8,6 +8,7 @@
           "u": "https://www.education.gouv.fr/sites/default/files/Bulletin_officiel_MENJS_2025_04_24_BO17-1745417254.pdf",
           "d": "Note de service du 2 avril 2025, annexe 1 : Dancing at Lughnasa au programme de théâtre de la session 2027, section britannique.",
           "k": "pdf",
+          "r": "Ministère de l'Éducation nationale, Bulletin officiel n° 17, 24 avril 2025 (note de service du 2 avril 2025)",
           "s": true
         }
       ]
@@ -18,14 +19,17 @@
         {
           "t": "Dancing at Lughnasa by Brian Friel | playscripts | Faber",
           "u": "https://www.faber.co.uk/product/9780571144792-dancing-at-lughnasa/",
-          "d": "Page de l'éditeur Faber : présentation de la pièce, famille prise dans sa situation domestique, paysage chrétien et païen.",
-          "k": "livre"
+          "d": "Page de l'éditeur Faber : la pièce, créée à l'Abbey Theatre en 1990, d'où viennent les citations courtes et les numéros de page.",
+          "k": "livre",
+          "r": "Brian Friel, Faber and Faber, 1990",
+          "s": true
         },
         {
           "t": "Dancing at Lughnasa | Encyclopedia.com",
           "u": "https://www.encyclopedia.com/arts/educational-magazines/dancing-lughnasa",
           "d": "Notice tirée de Drama for Students (Gale) : biographie, résumé, personnages, thèmes, style, contexte historique et critique.",
-          "k": "site"
+          "k": "site",
+          "r": "Drama for Students, vol. 11, Gale"
         },
         {
           "t": "Dancing at Lughnasa",
@@ -49,7 +53,8 @@
           "t": "Public Dance Halls Act, 1935",
           "u": "https://www.irishstatutebook.ie/eli/1935/act/2/enacted/en/html",
           "d": "Irish Statute Book : texte de la loi de 1935 qui soumet les bals publics à licence, contexte des danses de la pièce.",
-          "k": "donnees"
+          "k": "donnees",
+          "r": "Oireachtas, Public Dance Halls Act, 1935 (n° 2 de 1935)"
         }
       ]
     },
@@ -95,7 +100,8 @@
           "t": "Brian Friel Papers (Collection List No. 73)",
           "u": "https://www.nli.ie/sites/default/files/2022-12/frielb.pdf",
           "d": "National Library of Ireland, 2003 : inventaire des manuscrits de Friel, avec les brouillons et notes de Dancing at Lughnasa.",
-          "k": "pdf"
+          "k": "pdf",
+          "r": "National Library of Ireland, Collection List No. 73, 2003"
         },
         {
           "t": "Don't anticipate the ending: Creative encounters with the Brian Friel Papers",
@@ -119,49 +125,57 @@
           "t": "Ireland, Nostalgia and Globalisation: Brian Friel's Dancing at Lughnasa on Stage and Screen",
           "u": "https://revistas.um.es/ijes/article/view/48751",
           "d": "Mireia Aragay, International Journal of English Studies, 2002 : la nostalgie et la mondialisation dans la pièce et le film.",
-          "k": "article"
+          "k": "article",
+          "r": "Mireia Aragay, International Journal of English Studies, vol. 2, n° 2, 2002"
         },
         {
           "t": "Brian Friel on the French Stage: From Laurent Terzieff to Women Directors of Dancing at Lughnasa",
           "u": "https://new.scielo.br/j/ides/a/WBrwRjmc4GyQXjmpFNyY5bM/?lang=en",
           "d": "Martine Pelletier, revue Ilha do Desterro, vol. 73, 2020 : réception de Friel en France et mises en scène françaises de la pièce.",
-          "k": "article"
+          "k": "article",
+          "r": "Martine Pelletier, Ilha do Desterro, vol. 73, Universidade Federal de Santa Catarina, 2020"
         },
         {
           "t": "Brian Friel in Conversation",
           "u": "https://press.umich.edu/Books/B/Brian-Friel-in-Conversation",
           "d": "University of Michigan Press : entretiens de Brian Friel réunis par Paul Delaney.",
-          "k": "livre"
+          "k": "livre",
+          "r": "Paul Delaney (éd.), University of Michigan Press, 2000"
         },
         {
           "t": "How Brian Friel's work went from Ballybeg to the world",
           "u": "https://www.rte.ie/brainstorm/2025/1010/1537733-brian-friel-legacy-ballybeg-translations-faith-healer-dancing-at-lughnasa-philadelphia-here-i-come/",
           "d": "Barry Houlihan, RTÉ Brainstorm, 10 octobre 2025 : Ballybeg et la place de Friel dans le théâtre mondial.",
-          "k": "article"
+          "k": "article",
+          "r": "Barry Houlihan, RTÉ Brainstorm, 2025"
         },
         {
           "t": "Brian Friel: No country needed his gift more than Ireland",
           "u": "https://www.irishtimes.com/news/ireland/irish-news/brian-friel-no-country-needed-his-gift-more-than-ireland-1.2377115",
           "d": "Fintan O'Toole, The Irish Times, 3 octobre 2015 : portrait de l'auteur au lendemain de sa mort.",
-          "k": "article"
+          "k": "article",
+          "r": "Fintan O'Toole, The Irish Times, 2015"
         },
         {
           "t": "Brian Friel: Seven key plays",
           "u": "https://www.irishtimes.com/culture/brian-friel/brian-friel-seven-key-plays-1.2376245",
           "d": "Peter Crawley, The Irish Times, 3 octobre 2015 : sept pièces majeures de Friel, dont Dancing at Lughnasa.",
-          "k": "article"
+          "k": "article",
+          "r": "Peter Crawley, The Irish Times, 2015"
         },
         {
           "t": "'Lughnasa' Takes Critics by Storm",
           "u": "https://www.csmonitor.com/1991/1104/04111.html",
           "d": "John Beaufort, The Christian Science Monitor, 4 novembre 1991 : critique de la création new-yorkaise.",
-          "k": "article"
+          "k": "article",
+          "r": "John Beaufort, The Christian Science Monitor, 1991"
         },
         {
           "t": "Dancing at Lughnasa review",
           "u": "https://www.timeout.com/london/theatre/dancing-at-lughnasa-review",
           "d": "Andrzej Lukowski, Time Out, 18 avril 2023 : critique de la mise en scène de Josie Rourke au National Theatre.",
-          "k": "article"
+          "k": "article",
+          "r": "Andrzej Lukowski, Time Out, 2023"
         },
         {
           "t": "UCD News - Brian Friel at 80: Frank McGuinness on adapting Dancing at Lughnasa for the big screen",
@@ -191,6 +205,46 @@
           "u": "https://www.abbeytheatre.ie/archives/production_detail/544",
           "d": "Archives de l'Abbey Theatre : fiche de la création de la pièce à Dublin en 1990.",
           "k": "images"
+        },
+        {
+          "t": "Five Finger Strand, Donegal, Ireland - 2025 25",
+          "u": "https://commons.wikimedia.org/wiki/File:Five_Finger_Strand,_Donegal,_Ireland_-_2025_25.jpg",
+          "d": "Wikimedia Commons : la côte du Donegal, photographie de dconvertini (CC BY-SA 4.0) reprise dans l'ouverture des parties de la vidéo.",
+          "k": "images",
+          "r": "dconvertini, Wikimedia Commons, CC BY-SA 4.0, 2025",
+          "s": true
+        },
+        {
+          "t": "GlentiesIreland",
+          "u": "https://commons.wikimedia.org/wiki/File:GlentiesIreland.JPG",
+          "d": "Wikimedia Commons : le village de Glenties, modèle de Ballybeg, photographie de Thpohl versée au domaine public, montrée dans la vidéo.",
+          "k": "images",
+          "r": "Thpohl, Wikimedia Commons, domaine public",
+          "s": true
+        },
+        {
+          "t": "Brian Friel and John B. Keane sculpture, Dublin",
+          "u": "https://commons.wikimedia.org/wiki/File:Brian_Friel_and_John_B._Keane_sculpture,_Dublin.jpg",
+          "d": "Wikimedia Commons : statue de Brian Friel et John B. Keane à Dublin, photographie de Spleodrach (CC BY-SA 4.0) de la première partie.",
+          "k": "images",
+          "r": "Spleodrach, Wikimedia Commons, CC BY-SA 4.0",
+          "s": true
+        },
+        {
+          "t": "Abbey Theatre exterior",
+          "u": "https://commons.wikimedia.org/wiki/File:Abbey_Theatre_exterior.jpg",
+          "d": "Wikimedia Commons : façade de l'Abbey Theatre de Dublin, où la pièce est créée en 1990, photographie de bjaglin (CC BY 2.0).",
+          "k": "images",
+          "r": "bjaglin (Flickr), Wikimedia Commons, CC BY 2.0",
+          "s": true
+        },
+        {
+          "t": "Indian troops embark for Kilwa October 1917",
+          "u": "https://commons.wikimedia.org/wiki/File:Indian_troops_embark_for_Kilwa_October_1917.jpg",
+          "d": "Wikimedia Commons : photographie du lieutenant L. A. W. Powell, Imperial War Museums, domaine public, sur la campagne d'Afrique de l'Est.",
+          "k": "images",
+          "r": "Lt L. A. W. Powell, Imperial War Museums, 1917, domaine public",
+          "s": true
         }
       ]
     },

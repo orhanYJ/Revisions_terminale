@@ -7,25 +7,42 @@
           "t": "Programme d'approfondissement culturel et linguistique en anglais (britannique) pour les classes de première et terminale menant au baccalauréat français international",
           "u": "https://cache.media.education.gouv.fr/file/10/44/9/ensel822_annexe_1424449.pdf",
           "d": "Annexe du Bulletin officiel n° 10 du 10 mars 2022 : objectifs de la section britannique, compétences de réception, production, interaction et médiation.",
-          "k": "pdf"
+          "k": "pdf",
+          "r": "Ministère de l'Éducation nationale, Bulletin officiel n° 10, 10 mars 2022"
         },
         {
           "t": "Précisions, par section, sur les évaluations spécifiques du baccalauréat français international (BFI)",
           "u": "https://eduscol.education.gouv.fr/sites/default/files/document/bfi-approfondissement-culturel-et-linguistique-acl-tabeau-synoptique-97437.pdf",
           "d": "Tableau du ministère (novembre 2025) : formes des sujets de l'écrit de quatre heures et déroulement de l'oral d'ACL, langue par langue.",
-          "k": "pdf"
+          "k": "pdf",
+          "r": "Ministère de l'Éducation nationale, Eduscol, novembre 2025"
         },
         {
-          "t": "International language standards",
-          "u": "https://www.cambridgeenglish.org/exams-and-tests/cefr/",
-          "d": "Cambridge English présente l'échelle du CECRL en six niveaux, de A1 à C2, avec des exemples d'oraux de A2 à C2.",
-          "k": "site"
+          "t": "BFI – ACL – LVA (parcours bilingue) – Aide à l'évaluation de l'épreuve écrite",
+          "u": "https://eduscol.education.fr/document/58562/download",
+          "d": "Document du ministère (mai 2024) : descripteurs du CECRL, de A2 à C2, pour le contenu, la cohérence, la correction et la richesse de la langue.",
+          "k": "pdf",
+          "r": "Ministère de l'Éducation nationale, Eduscol, mai 2024"
         }
       ]
     },
     {
       "t": "Grammaire de référence",
       "l": [
+        {
+          "t": "Practical English Usage (Fourth Edition)",
+          "u": "https://elt.oup.com/catalogue/items/global/grammar_vocabulary/practical_english_usage_4th_edition/",
+          "d": "Michael Swan : guide de référence des difficultés de grammaire et de vocabulaire de l'anglais, appuyé sur des corpus, pour apprenants avancés.",
+          "k": "livre",
+          "r": "Michael Swan, Oxford University Press, 4e édition"
+        },
+        {
+          "t": "The Cambridge Grammar of the English Language",
+          "u": "https://doi.org/10.1017/9781316423530",
+          "d": "Grammaire descriptive de l'anglais contemporain de Rodney Huddleston et Geoffrey K. Pullum, ouvrage savant de référence.",
+          "k": "livre",
+          "r": "Rodney Huddleston, Geoffrey K. Pullum, Cambridge University Press, 2002"
+        },
         {
           "t": "English Grammar Today",
           "u": "https://dictionary.cambridge.org/grammar/british-grammar/",
@@ -63,6 +80,12 @@
           "k": "site"
         },
         {
+          "t": "Passive: forms",
+          "u": "https://dictionary.cambridge.org/grammar/british-grammar/passive-forms",
+          "d": "Cambridge English Grammar Today : formation du passif à tous les temps et avec les modaux, passif en get.",
+          "k": "site"
+        },
+        {
           "t": "Easily confused words",
           "u": "https://dictionary.cambridge.org/grammar/british-grammar/easily-confused-words",
           "d": "Cambridge English Grammar Today : paires de mots souvent confondus, affect ou effect, imply ou infer, less ou fewer, lay ou lie.",
@@ -95,7 +118,8 @@
           "t": "Academic Phrasebank",
           "u": "https://www.phrasebank.manchester.ac.uk/",
           "d": "Université de Manchester : formules de l'écrit universitaire rangées par fonction, tirées de mémoires et d'articles.",
-          "k": "site"
+          "k": "site",
+          "r": "John Morley, University of Manchester"
         },
         {
           "t": "Being cautious (Academic Phrasebank)",
@@ -143,13 +167,15 @@
           "t": "Politics and the English Language",
           "u": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/",
           "d": "Essai de George Orwell (1946) sur la langue vague et les clichés, avec ses six règles d'écriture claire ; texte publié par l'Orwell Foundation.",
-          "k": "article"
+          "k": "article",
+          "r": "George Orwell, Horizon, 1946"
         },
         {
           "t": "The Elements of Style",
           "u": "https://www.gutenberg.org/ebooks/37134",
           "d": "Manuel de William Strunk (1918-1920), domaine public : règles d'usage, principes de composition, mots et expressions souvent mal employés.",
-          "k": "livre"
+          "k": "livre",
+          "r": "William Strunk Jr., Project Gutenberg (domaine public)"
         }
       ]
     },
@@ -186,15 +212,9 @@
       "t": "Corpus et collocations",
       "l": [
         {
-          "t": "ozdic",
-          "u": "https://ozdic.com/",
-          "d": "Dictionnaire de collocations pour apprenants (74 000 entrées) : quels verbes, adjectifs et prépositions accompagnent un mot.",
-          "k": "outil"
-        },
-        {
           "t": "Just The Word",
           "u": "https://www.just-the-word.com/",
-          "d": "Outil de collocations tiré d'un corpus : combinaisons attestées d'un mot, alternatives et erreurs fréquentes d'apprenants.",
+          "d": "Outil de collocations de Philip Edmonds tiré d'un corpus : combinaisons attestées d'un mot, alternatives et erreurs fréquentes d'apprenants.",
           "k": "outil"
         },
         {

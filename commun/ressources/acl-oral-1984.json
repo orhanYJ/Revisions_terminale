@@ -4,6 +4,14 @@
       "t": "Le roman",
       "l": [
         {
+          "t": "Bulletin officiel n° 17 du 24 avril 2025",
+          "u": "https://www.education.gouv.fr/sites/default/files/Bulletin_officiel_MENJS_2025_04_24_BO17-1745417254.pdf",
+          "d": "Note de service du 2 avril 2025 : 1984 parmi les Main texts du thème Dystopian Writing de l'oral, session 2027.",
+          "k": "pdf",
+          "r": "Ministère de l'Éducation nationale, Bulletin officiel n° 17, 24 avril 2025 (note de service du 2 avril 2025)",
+          "s": true
+        },
+        {
           "t": "Nineteen Eighty-Four",
           "u": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/books-by-orwell/nineteen-eighty-four/",
           "d": "Page de l'Orwell Foundation sur le roman publié en 1949 et écrit alors qu'Orwell souffrait de la tuberculose.",
@@ -13,13 +21,16 @@
           "t": "Nineteen eighty-four",
           "u": "https://gutenberg.net.au/ebooks01/0100021h.html",
           "d": "Texte intégral sur Project Gutenberg Australia ; Orwell, mort en 1950, est dans le domaine public en France depuis 2021.",
-          "k": "livre"
+          "k": "livre",
+          "r": "George Orwell, Project Gutenberg Australia"
         },
         {
           "t": "Nineteen Eighty-Four",
           "u": "https://www.penguin.co.uk/books/57013/nineteen-eighty-four-by-orwell-george/9780141919959",
-          "d": "Page de l'éditeur Penguin pour le roman, avec présentation de l'œuvre et des éditions disponibles.",
-          "k": "livre"
+          "d": "Page de l'éditeur Penguin pour le roman paru chez Secker and Warburg en 1949, avec présentation de l'œuvre et des éditions.",
+          "k": "livre",
+          "r": "George Orwell, Secker and Warburg, 1949",
+          "s": true
         },
         {
           "t": "Biography",
@@ -36,31 +47,36 @@
           "t": "Politics and the English Language",
           "u": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/",
           "d": "Essai de 1946 sur la langue politique qui masque la pensée, à rapprocher de la novlangue.",
-          "k": "article"
+          "k": "article",
+          "r": "George Orwell, Horizon, 1946"
         },
         {
           "t": "Why I Write",
           "u": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/why-i-write/",
           "d": "Essai paru dans Gangrel en 1946 : Orwell explique pourquoi il écrit contre le totalitarisme.",
-          "k": "article"
+          "k": "article",
+          "r": "George Orwell, Gangrel, 1946"
         },
         {
           "t": "Notes on Nationalism",
           "u": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/notes-on-nationalism/",
           "d": "Essai de 1945 sur les loyautés qui déforment le jugement et réécrivent les faits.",
-          "k": "article"
+          "k": "article",
+          "r": "George Orwell, Polemic, 1945"
         },
         {
           "t": "The Prevention of Literature",
           "u": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/the-prevention-of-literature/",
           "d": "Essai paru dans Polemic en janvier 1946 sur la liberté intellectuelle et le mensonge organisé.",
-          "k": "article"
+          "k": "article",
+          "r": "George Orwell, Polemic, 1946"
         },
         {
           "t": "You and the Atom Bomb",
           "u": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/you-and-the-atom-bomb/",
           "d": "Article de 1945 où apparaît l'idée de « guerre froide » entre superpuissances, base des trois blocs du roman.",
-          "k": "article"
+          "k": "article",
+          "r": "George Orwell, Tribune, 1945"
         },
         {
           "t": "Looking Back on the Spanish War",
@@ -72,7 +88,8 @@
           "t": "Freedom and Happiness: Review of We by Yevgeny Zamyatin",
           "u": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/freedom-and-happiness-review-of-we-by-yevgeny-zamyatin/",
           "d": "Compte rendu paru dans Tribune le 4 janvier 1946 du roman Nous de Zamiatine, source reconnue de 1984.",
-          "k": "article"
+          "k": "article",
+          "r": "George Orwell, Tribune, 1946"
         },
         {
           "t": "Second Thoughts on James Burnham",
@@ -84,13 +101,15 @@
           "t": "The Freedom of the Press",
           "u": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/the-freedom-of-the-press/",
           "d": "Préface prévue pour Animal Farm, publiée dans le TLS le 15 septembre 1972, sur l'autocensure.",
-          "k": "article"
+          "k": "article",
+          "r": "George Orwell, Times Literary Supplement, 1972"
         },
         {
           "t": "In Front of Your Nose",
           "u": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/in-front-of-your-nose/",
           "d": "Article paru dans Tribune le 22 mars 1946 sur la capacité à croire deux choses contradictoires.",
-          "k": "article"
+          "k": "article",
+          "r": "George Orwell, Tribune, 1946"
         }
       ]
     },
@@ -119,7 +138,8 @@
           "t": "In Our Time, Nineteen Eighty-Four",
           "u": "https://www.bbc.co.uk/programmes/m001bz77",
           "d": "Émission de BBC Radio 4 (15 septembre 2022, 42 min) : Melvyn Bragg avec David Dwan, Lisa Mullen et John Bowen.",
-          "k": "site"
+          "k": "site",
+          "r": "Melvyn Bragg, In Our Time, BBC Radio 4, 2022"
         }
       ]
     },
@@ -130,7 +150,8 @@
           "t": "George Orwell and Nineteen Eighty-Four",
           "u": "https://www.open.edu/openlearn/society-politics-law/george-orwell-and-nineteen-eighty-four/content-section-0",
           "d": "Cours gratuit de l'Open University (OpenLearn, 10 heures) : langue, surveillance, liberté d'expression, post-vérité et totalitarisme.",
-          "k": "site"
+          "k": "site",
+          "r": "The Open University, OpenLearn"
         }
       ]
     },
@@ -141,37 +162,43 @@
           "t": "Orwell, George",
           "u": "https://sf-encyclopedia.com/entry/orwell_george",
           "d": "Notice de The Encyclopedia of Science Fiction sur Orwell, ses sources et la postérité de 1984.",
-          "k": "article"
+          "k": "article",
+          "r": "John Clute, David Langford et al. (dir.), The Encyclopedia of Science Fiction"
         },
         {
           "t": "The Legacy of Nineteen Eighty-Four: British Dystopias, from 1984 to the present day",
           "u": "https://doi.org/10.4000/sillagescritiques.12872",
           "d": "Article de Claire Wrobel, Sillages critiques n° 32 (2022), sur l'héritage du roman dans la dystopie britannique.",
-          "k": "article"
+          "k": "article",
+          "r": "Claire Wrobel, Sillages critiques, n° 32, 2022"
         },
         {
           "t": "Sur le contrôle des esprits",
           "u": "https://books.openedition.org/cdf/2108",
           "d": "Chronique de Jean-Jacques Rosat dans Chroniques orwelliennes (Collège de France, 2013), en français.",
-          "k": "article"
+          "k": "article",
+          "r": "Jean-Jacques Rosat, Chroniques orwelliennes, Collège de France, 2013"
         },
         {
           "t": "L'anti-utopie face à l'histoire : le cas de Nineteen Eighty-Four",
           "u": "https://epi-revel.univ-cotedazur.fr/publication/item/786",
           "d": "Article de Gilbert Bonifas dans la revue Cycnos (vol. 4, 1988) sur le roman et l'histoire du XXe siècle.",
-          "k": "article"
+          "k": "article",
+          "r": "Gilbert Bonifas, Cycnos, vol. 4, 1988"
         },
         {
           "t": "De Big Brother au temps des Small Brothers",
           "u": "https://epi-revel.univ-cotedazur.fr/cycnos/420.pdf",
           "d": "Article de Roger Hélène dans Cycnos (11.2, 1994) sur la surveillance après 1984.",
-          "k": "pdf"
+          "k": "pdf",
+          "r": "Roger Hélène, Cycnos, vol. 11, n° 2, 1994"
         },
         {
           "t": "The Orwell Century and After: Rethinking Reception and Reputation",
           "u": "https://www.cambridge.org/core/journals/modern-intellectual-history/article/abs/orwell-century-and-after-rethinking-reception-and-reputation/93C1088856495CB8826C8D23F807E54B",
-          "d": "Article de la revue Modern Intellectual History (Cambridge) sur la réception d'Orwell ; résumé en accès libre.",
-          "k": "article"
+          "d": "Anna Vaninskaya, Modern Intellectual History (Cambridge), 2008 : la réception d'Orwell et sa réputation ; résumé en accès libre.",
+          "k": "article",
+          "r": "Anna Vaninskaya, Modern Intellectual History, vol. 5, n° 3, Cambridge University Press, 2008"
         }
       ]
     }
