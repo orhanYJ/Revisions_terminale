@@ -670,7 +670,7 @@
     var h = '<header class="tete"><span class="kick">Boîte à outils</span><h1>Ressources</h1></header>';
     RESSOURCES.forEach(function (g) {
       h += '<h2 class="sec">' + esc(g.t) + '</h2><ul class="res-l">' + g.l.map(function (r) {
-        return '<li><a href="' + esc(r.u) + '" target="_blank" rel="noopener">' + esc(r.n) + "</a>" + (r.b ? '<span class="badge">' + esc(r.b) + "</span>" : "") + "<p>" + r.d + "</p></li>";
+        return '<li><a href="' + esc(r.u) + '" target="_blank" rel="noopener">' + esc(r.n) + "</a>" + (r.b ? '<span class="badge">' + esc(r.b) + "</span>" : "") + (r.s ? '<span class="src">Source du site</span>' : "") + "<p>" + r.d + "</p>" + (r.r ? '<p class="ref">' + esc(r.r) + "</p>" : "") + "</li>";
       }).join("") + "</ul>";
     });
     return { titre: "Ressources", html: h };

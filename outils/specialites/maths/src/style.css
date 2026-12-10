@@ -257,6 +257,8 @@ html.mo .flash .carte .face.r{visibility:visible}
 .exo .corr{border-left:2px solid var(--rouge);padding-left:12px}
 .annale{border-left:3px solid var(--bleu);padding:4px 0 4px 12px;margin:12px 0}
 .annale b{font-family:var(--serif)}
+.annale .tag.src{color:var(--vert)}
+.annale .ref{display:inline-block;margin-top:2px;font-size:.9em;color:var(--encre2)}
 
 /* ---------- recherche ---------- */
 .srch{position:fixed;inset:0;z-index:90;display:none;background:color-mix(in srgb,var(--papier) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
