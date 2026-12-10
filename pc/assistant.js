@@ -349,7 +349,7 @@
       return;
     }
     if (navigator.onLine === false) { info.textContent = TEXTES.horsligne; return; }
-    var invite = mode ? mode.consigne + "\n\n" + TEXTES.monTexte + q
+    var invite = mode ? mode.consigne + "\n\n" + (mode.etiquette || TEXTES.monTexte) + q
       : CONSIGNE + "\n\n" + (EN ? "My question: " : "Ma question : ") + q;
     copier(invite);
     var adresse = ia.q ? ia.url + encodeURIComponent(invite) : ia.url;
@@ -373,9 +373,9 @@
 
   /* ouvre le panneau pour faire relire un texte de l'élève, avec sa propre consigne (Mon analyse) */
   window.AssistantIA = {
-    relire: function (texte, consigne, titreRelire) {
+    relire: function (texte, consigne, titreRelire, etiquette) {
       if (!panneau) return false;
-      mode = { consigne: consigne };
+      mode = { consigne: consigne, etiquette: etiquette };
       champ.maxLength = 6000;
       champ.value = texte;
       titre.textContent = titreRelire || TEXTES.relire;

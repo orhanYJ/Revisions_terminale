@@ -669,7 +669,7 @@ body:not(.sans-ia) #seance .pied{padding-bottom:calc(88px + env(safe-area-inset-
 <script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
-<script src="assistant.js?v=13" defer></script>
+<script src="assistant.js?v=14" defer></script>
 <!-- assistant:fin -->
 <!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=74574292" data-site="vocab" data-dans="#v-progres &gt; .profil" data-ou="apres" defer></script><!-- retour:fin -->
 </head>
@@ -4235,6 +4235,15 @@ function exoTrou(it) {
 }
 
 /* L'employer : écrire sa propre phrase */
+function consigneCorrection(m) {
+  var piege = String(m.piege || "").replace(/<[^>]+>/g, "");
+  return "I am a French student in the final year of secondary school (B2 towards C1) learning English vocabulary. " +
+    "I wrote my own sentence to practise \"" + m.w + "\" (" + m.pos + ", register: " + m.reg + "; meaning: " + m.def + "; usual collocations: " + m.col.join(", ") + ")." +
+    (piege ? " Typical mistake for French speakers (in French): " + piege : "") + "\n\n" +
+    "Check my sentence:\n1. Is \"" + m.w + "\" used with the right meaning, construction and register?\n2. Are grammar, spelling and word order correct?\n3. Does it sound natural to a native speaker?\n\n" +
+    "Start with a one-word verdict: Correct, Almost or Incorrect. If something is wrong, give the corrected sentence, changing as little as possible, and explain each correction briefly in French. " +
+    "Then suggest one more natural or richer version that still uses \"" + m.w + "\". Do not invent problems: if the sentence is correct, say so. Keep the answer short.";
+}
 function exoPhrase(it) {
   var m = PAR_ID[it.id];
   corps.innerHTML = entete(it, "employer") +
@@ -4254,8 +4263,10 @@ function exoPhrase(it) {
       (present ? '' : '<p>Formes attendues : ' + esc(m.formes.join(", ")) + '</p>') +
       '<p>1. Le sens est-il bien « ' + esc(m.def) + ' » ?<br>2. La construction est-elle juste (' + esc(m.col[0]) + '…) ?<br>3. Le piège est-il évité ?</p>' +
       '<p class="phrase-ok">Exemple : ' + surligne(m.ex[1] || m.ex[0]) + '</p>' +
-      '<p class="petit muted">Le bouton « Demander à une IA » peut corriger ta phrase</p>');
+      (window.AssistantIA ? '<button class="btn sec large" id="corr" style="margin-top:10px">Faire corriger par une IA</button>' : ''));
     colorerPied();
+    var corr = document.getElementById("corr");
+    if (corr) corr.onclick = function () { window.AssistantIA.relire(ta.value.trim(), consigneCorrection(m), "Faire corriger ma phrase", "My sentence: "); };
     document.getElementById("btns").innerHTML = '<button class="btn sec" id="non">À revoir</button><button class="btn ok" id="oui">Ma phrase est juste</button>';
     document.getElementById("oui").onclick = function () { etat.phrases = (etat.phrases || 0) + 1; noter(it, present); if (present) son("ok"); suivant(); };
     document.getElementById("non").onclick = function () { noter(it, false); suivant(); };
