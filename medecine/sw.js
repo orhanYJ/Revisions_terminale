@@ -1,6 +1,47 @@
-var CACHE = "pouls-74d9887f";
+/* demenagement:debut — posé par outils/demenagement/installer.py, à conserver en tête du fichier.
+   Quand l'ancienne adresse (sur github.io) redirige vers revisions-terminale.com,
+   ce service worker, resté sur l'ancienne adresse, sert à la place de la page une page de transfert :
+   elle lit la progression gardée sur l'appareil (localStorage de l'ancienne adresse) et l'emporte
+   vers https://revisions-terminale.com/transfert.html (dans le fragment de l'adresse, jamais envoyé au serveur).
+   Avant la bascule, rien ne change : la page est demandée comme d'habitude. */
+(function () {
+  var BASE = "/" + self.location.pathname.split("/")[1], NOUVEAU = "https://revisions-terminale.com";
+  if (!/\.github\.io$/.test(self.location.hostname) || typeof self.fetch !== "function") return;
+  var origine = self.fetch.bind(self);
+  function transfert(url) {
+    var u = new URL(url), chemin = u.pathname.indexOf(BASE) === 0 ? u.pathname.slice(BASE.length) : "/";
+    var vers = (chemin || "/") + u.search;
+    var html = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<title>Nouvelle adresse</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#14161B;color:#ECEAE4;' +
+      'font:16px/1.5 system-ui,sans-serif;padding:24px;box-sizing:border-box;text-align:center}a{color:#8EAAFF}</style></head><body><div>' +
+      '<p><b>Les révisions changent d’adresse :</b><br>revisions-terminale.com</p><p id="m">Transfert de ta progression…</p></div><script>' +
+      '(function(){if(window.top!==window)return;var N=' + JSON.stringify(NOUVEAU) + ',V=' + JSON.stringify(vers) + ';' +
+      'function b64(a){var s="";for(var i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/,"");}' +
+      'function aller(f){location.replace(N+"/transfert.html#"+f+"&vers="+encodeURIComponent(V));}' +
+      'if(!navigator.onLine){document.getElementById("m").textContent="Reviens en ligne pour terminer le transfert.";return;}' +
+      'var d={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);d[k]=localStorage.getItem(k);}}catch(e){}' +
+      'var o=new TextEncoder().encode(JSON.stringify({v:1,ls:d}));' +
+      'if(window.CompressionStream){new Response(new Blob([o]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer()' +
+      '.then(function(b){aller("z="+b64(new Uint8Array(b)));},function(){aller("j="+b64(o));});}else aller("j="+b64(o));' +
+      '})();<\/script></body></html>';
+    return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+  }
+  self.fetch = function (entree, init) {
+    var u;
+    try { u = new URL(typeof entree === "string" ? entree : entree.url, self.location.href); } catch (e) { return origine(entree, init); }
+    if (u.origin !== self.location.origin || !/(\/|\.html?)$/.test(u.pathname)) return origine(entree, init);
+    var opts = {}, k;
+    if (init) for (k in init) opts[k] = init[k];
+    opts.redirect = "manual";
+    return origine(typeof entree === "string" ? u.href : entree, opts).then(function (r) {
+      return r.type === "opaqueredirect" ? transfert(u.href) : r;
+    });
+  };
+})();
+/* demenagement:fin */
+var CACHE = "pouls-f694fac8";
 var PREFIXE = "pouls-";   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
-var ASSETS = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "assistant.js?v=11", "polices/archivo-latin-ext.woff2", "polices/archivo-latin.woff2", "polices/plex-mono-600.woff2", "lecons/bc1.json?v=d1017129d6", "lecons/bc2.json?v=72b60850f8", "lecons/bc3.json?v=418bc44606", "lecons/bc4.json?v=0a20f6bd8c", "lecons/bc5.json?v=aa54a74f01", "lecons/bio1.json?v=ee4630313d", "lecons/bio2.json?v=97b23982ea", "lecons/bio3.json?v=77d097eabd", "lecons/bio4.json?v=af7b43e4c0", "lecons/bio5.json?v=b0f98243e9", "lecons/ana1.json?v=ab26334b1f", "lecons/ana2.json?v=8d7121a322", "lecons/ana3.json?v=0befd427e4", "lecons/ana4.json?v=5c9db6d602", "lecons/ana5.json?v=7b80ea05e4", "lecons/chim1.json?v=c5e29b9b33", "lecons/chim2.json?v=7c2f7b1984", "lecons/chim3.json?v=e54ecec444", "lecons/chim4.json?v=c193588840", "lecons/chim5.json?v=8ff642c6ca", "lecons/recherche.json?v=a59bcb9f36", "lecons/lexique.json?v=a978fe51b0", "img/ana1-echo-calcul.webp", "img/ana1-scanner-plans.webp", "img/ana2-genou-enfant.webp", "img/ana2-osteons.webp", "img/ana3-cordages.webp", "img/ana3-coronarographie.webp", "img/ana4-alveoles.webp", "img/ana4-pneumothorax.webp", "img/ana5-glomerule.webp", "img/ana5-urographie.webp", "img/bc1-hes-foie.webp", "img/bc1-immunofluo.webp", "img/bc1-met-pancreas.webp", "img/bc2-echinocytes.webp", "img/bc3-golgi.webp", "img/bc4-bordure-brosse.webp", "img/bc4-cils-meb.webp", "img/bc5-mitochondrie-met.webp", "img/bio1-cristal-glycine.webp", "img/bio1-drepanocytes.webp", "img/bio2-amylose.webp", "img/bio2-myoglobine.webp", "img/bio2-sds-page.webp", "img/bio3-amidon.webp", "img/chim1-scinti-thyroide.webp", "img/chim1-tep-fdg.webp", "img/chim2-flocons.webp", "img/chim2-halite.webp", "img/chim4-polarimetre.webp"];
+var ASSETS = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "assistant.js?v=13", "polices/archivo-latin-ext.woff2", "polices/archivo-latin.woff2", "polices/plex-mono-600.woff2", "lecons/bc1.bin?v=53f5645d1f", "lecons/bc2.bin?v=5ed72b51df", "lecons/bc3.bin?v=792482115e", "lecons/bc4.bin?v=f238565b41", "lecons/bc5.bin?v=360ee062a1", "lecons/bio1.bin?v=2666009dfb", "lecons/bio2.bin?v=8bea8eeba3", "lecons/bio3.bin?v=73856a0d25", "lecons/bio4.bin?v=fe89cdfd53", "lecons/bio5.bin?v=7745aa4163", "lecons/ana1.bin?v=74e18a3c8f", "lecons/ana2.bin?v=5afc4c5242", "lecons/ana3.bin?v=c58c82c0b7", "lecons/ana4.bin?v=219b282e3a", "lecons/ana5.bin?v=9d5c7cb112", "lecons/chim1.bin?v=582887ccf1", "lecons/chim2.bin?v=9a6e70fcd4", "lecons/chim3.bin?v=ecf4764a06", "lecons/chim4.bin?v=7a8c26055a", "lecons/chim5.bin?v=44017158f8", "lecons/recherche.bin?v=fb0fba342b", "lecons/lexique.bin?v=acc776d51e", "img/ana1-echo-calcul.webp", "img/ana1-scanner-plans.webp", "img/ana2-genou-enfant.webp", "img/ana2-osteons.webp", "img/ana3-cordages.webp", "img/ana3-coronarographie.webp", "img/ana4-alveoles.webp", "img/ana4-pneumothorax.webp", "img/ana5-glomerule.webp", "img/ana5-urographie.webp", "img/bc1-hes-foie.webp", "img/bc1-immunofluo.webp", "img/bc1-met-pancreas.webp", "img/bc2-echinocytes.webp", "img/bc3-golgi.webp", "img/bc4-bordure-brosse.webp", "img/bc4-cils-meb.webp", "img/bc5-mitochondrie-met.webp", "img/bio1-cristal-glycine.webp", "img/bio1-drepanocytes.webp", "img/bio2-amylose.webp", "img/bio2-myoglobine.webp", "img/bio2-sds-page.webp", "img/bio3-amidon.webp", "img/chim1-scinti-thyroide.webp", "img/chim1-tep-fdg.webp", "img/chim2-flocons.webp", "img/chim2-halite.webp", "img/chim4-polarimetre.webp"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(

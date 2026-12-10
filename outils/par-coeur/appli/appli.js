@@ -4,8 +4,10 @@
      Il réutilise tout le moteur (progression, exercices, bilan) et remplace l'accueil.
      APPLI = { sources, matieres: [{ id, nom, court, etiquette, g, sites, url, total }], epreuve: "AAAA-MM-JJ" }
      ============================================================ */
-  var MATS = APPLI.matieres, MATI = {}, MAT_DE = {};
+  /* une matière « reserve » (site masqué) n'apparaît qu'avec l'espace réservé, et ses cartes ne se chargent pas */
+  var MATS = APPLI.matieres.filter(function (m) { return !m.reserve || reserveOuverte(); }), MATI = {}, MAT_DE = {};
   MATS.forEach(function (m) { MATI[m.id] = m; m.sites.forEach(function (s) { MAT_DE[s] = m; }); });
+  SOURCES = SOURCES.filter(function (s) { return MAT_DE[s.site]; });
   var DOSES = [10, 15, 20, 25, 30];
 
   /* ---------- « Mon parcours » : les deux spécialités et la section (etat.parcours, synchronisé comme un réglage) ----------
@@ -35,8 +37,7 @@
     var b = brouillon || (brouillon = parcours() ? { specs: parcours().specs.slice(), section: parcours().section } : parcoursDevine());
     var ok = b.section && b.specs.length <= 2;
     return '<div class="parcours' + (premiere ? ' premiere' : '') + '">' +
-      (premiere ? '<p>Choisis tes deux spécialités et ta section : l\'appli ne te proposera que tes matières. Tu pourras changer quand tu veux.</p>' : '') +
-      '<div class="champ">Mes spécialités<small>Deux au plus. La tienne n\'est pas dans la liste ? Coche seulement celle qui y est.</small><div class="pc-specs">' +
+      '<div class="champ">Mes spécialités<small>Deux au plus</small><div class="pc-specs">' +
       MATS.filter(function (m) { return m.g === "spe"; }).map(function (m) {
         var on = b.specs.indexOf(m.id) >= 0;
         return '<button class="pc-spe' + (on ? ' on' : '') + '" data-a="pc-spe" data-m="' + esc(m.id) + '" aria-pressed="' + on + '" data-s="' + esc(m.sites[0]) + '">' +
@@ -162,7 +163,7 @@
     patienter("Je prépare ta séance…", ids);
     chargerSites(sites, function () {
       var pl = planifier(ids, budget);
-      if (!pl.et.length) { accueil(); annonce("Rien à revoir ni à découvrir dans ces matières pour l'instant."); return; }
+      if (!pl.et.length) { accueil(); annonce("Rien à revoir ni à découvrir dans ces matières pour l'instant"); return; }
       lancer("dose", pl.et, { budget: budget, prevu: pl.total, mats: ids });
     }, erreurAppli);
   }
@@ -194,13 +195,44 @@
       var garde = CARTES; CARTES = CARTES.filter(function (k) { return sites.indexOf(k.site) >= 0; });
       prep();
       CARTES = garde;
-      if (!S) { accueil(); annonce("Aucune carte à revoir ici pour l'instant."); }
+      if (!S) { accueil(); annonce("Aucune carte à revoir ici pour l'instant"); }
     }, erreurAppli);
   }
-  function difficilesAppli() { var c = choixDifficiles(); seanceSur(c.sites, "Je sors tes cartes difficiles…", function () { demarrer("difficiles"); }); }
+  /* ---------- un chapitre précis : une matière, puis un chapitre et ce qu'on y fait (réviser, apprendre,
+     s'entraîner, un paquet). Écran à part avec une entrée d'historique : le retour du téléphone y ramène. ---------- */
+  var vueChap = null;
+  function ouvrirChap(id) {
+    var m = MATI[id]; if (!m) return;
+    if (!(history.state && history.state.apChap)) history.pushState({ apChap: 1 }, "");
+    vueChap = id;
+    patienter("J'ouvre les chapitres…", [id]);
+    chargerSites(m.sites, function () { if (vueChap === id && !S) accueil(); }, erreurAppli);
+  }
+  window.addEventListener("popstate", function () {
+    if (!S && vueChap && !(history.state && history.state.apChap)) { vueChap = null; accueil(); }
+  });
+  function chapHTML() {
+    var m = MATI[vueChap], D = dues(), L = VIS();
+    if (L.indexOf(m) < 0) L = [m].concat(L);
+    var h = '<div class="ch-tete"><button class="rond" data-a="chap-retour" aria-label="Revenir">' + IC.retour + '</button><h2>Un chapitre précis</h2></div>' +
+      '<div class="ch-mats" role="radiogroup" aria-label="Matière">' + L.map(function (x) {
+        var on = x === m;
+        return '<button role="radio" aria-checked="' + on + '" class="ch-m' + (on ? ' on' : '') + '" data-a="chap" data-m="' + esc(x.id) + '" data-s="' + esc(x.sites[0]) + '">' + esc(x.etiquette || x.court) + '</button>';
+      }).join("") + '</div>';
+    var n = 0;
+    m.sites.forEach(function (s) {
+      var us = UNITES.filter(function (u) { return u.site === s; });
+      if (!us.length) return;
+      if (m.sites.length > 1) h += '<h2 class="sec">' + esc((SOURCES.filter(function (x) { return x.site === s; })[0] || {}).nom || s) + '</h2>';
+      us.forEach(function (u) { h += uniteHTML(u, D, null); n++; });
+    });
+    if (!n) h += '<p class="muted">Pas encore de cartes dans cette matière</p>';
+    return h;
+  }
+  function difficilesAppli() { var c = choixDifficiles(); seanceSur(c.sites, "Chargement des cartes difficiles…", function () { demarrer("difficiles"); }); }
 
   function erreurAppli() {
-    ecran.innerHTML = '<div class="vide">' + menagerie([], "dort") + '<p>Les cartes n\'ont pas pu être chargées. Vérifie la connexion, puis réessaie.</p><button class="btn acc" data-a="fermer">Revenir</button></div>';
+    ecran.innerHTML = '<div class="vide">' + menagerie([], "dort") + '<p>Les cartes n\'ont pas pu être chargées. Vérifie la connexion</p><button class="btn acc" data-a="fermer">Revenir</button></div>';
   }
   function patienter(t, ids) {
     ecran.innerHTML = '<div class="vide attente">' + menagerie(ids, "") + '<p>' + esc(t) + '</p></div>';
@@ -249,7 +281,7 @@
   };
   function salut() {
     var h = new Date().getHours(), pr = window.Compte && Compte.profil() ? Compte.profil().nom : "";
-    return (h < 12 ? "Bonjour" : h < 18 ? "Salut" : "Bonsoir") + (pr ? " " + pr : "") + " !";
+    return (h >= 5 && h < 18 ? "Bonjour" : "Bonsoir") + (pr ? " " + pr : "");
   }
   function anneau(fait, but) {
     var k = Math.min(1, fait / but), R = 34, L = 2 * Math.PI * R;
@@ -290,20 +322,21 @@
     var estime = Math.min(budget, dispoS);
     /* bulle : la mascotte de la matière la plus conseillée parle */
     var bulle;
-    if (!nv) bulle = salut() + " Ici, toutes tes matières dans une seule séance. Choisis ta dose, coche tes matières, et c'est parti. On t'a déjà coché les plus utiles.";
-    else if (restant <= 60) bulle = salut() + " Ta dose du jour est faite : " + minutes(fait) + " min. Tu peux t'arrêter là, ou faire encore cinq minutes.";
-    else if (premier && premier.score > 0) bulle = salut() + " " + nomMasc(premier.m) + " te conseille " + premier.m.court + " en premier : " + premier.raison + ".";
-    else bulle = salut() + " Tout est à jour. Un entraînement libre pour garder la main ?";
+    if (!nv) bulle = salut();
+    else if (restant <= 60) bulle = salut() + ". Dose du jour faite : " + minutes(fait) + " min";
+    else if (premier && premier.score > 0) bulle = salut() + ". " + nomMasc(premier.m) + " te conseille " + premier.m.court + " en premier : " + premier.raison;
+    else bulle = salut() + ". Tout est à jour";
     var h = '';
-    if (onglet === "semaine") h = semaineHTML(true);
+    if (vueChap) h = chapHTML();
+    else if (onglet === "semaine") h = semaineHTML(true);
     else if (onglet === "profil") h = profilHTML(premier);
     else {
     h += '<div class="ap-tete">' + menagerie(L.filter(function (x) { return x.conseil; }).map(function (x) { return x.m.id; }), "") +
       '<div class="ap-bulle"><span class="ap-qui" data-s="' + esc(premier ? premier.m.sites[0] : "") + '">' + (premier ? bristol("joie", 34, "mini", premier.m.sites[0]) : "") + '</span><p>' + esc(bulle) + '</p></div></div>';
-    if (!parcours()) h += '<button class="ap-pc" data-a="onglet" data-v="profil"><span class="pc-t">Choisis ton parcours</span><small>Tes deux spécialités et ta section : l\'appli ne te proposera que tes matières.</small>' + IC.fleche + '</button>';
+    if (!parcours()) h += '<button class="ap-pc" data-a="onglet" data-v="profil"><span class="pc-t">Choisis ton parcours</span><small>Deux spécialités et une section</small>' + IC.fleche + '</button>';
     /* la dose */
     h += '<section class="dose" aria-label="Dose du jour"><div class="dose-l"><div class="an">' + anneau(fait, d) + '</div><div class="dose-t"><b>Ta dose du jour</b>' +
-      '<span>' + (restant <= 60 ? "Faite ! " + minutes(fait) + " min aujourd'hui" : minutes(fait) ? minutes(fait) + " min faites, encore " + minutes(restant) + " min" : "Pas encore commencée aujourd'hui") + '</span></div></div>' +
+      '<span>' + (restant <= 60 ? "Faite : " + minutes(fait) + " min aujourd'hui" : minutes(fait) ? minutes(fait) + " min faites, encore " + minutes(restant) + " min" : "Pas encore commencée aujourd'hui") + '</span></div></div>' +
       '<div class="doses" role="radiogroup" aria-label="Minutes par jour">' + DOSES.map(function (x) {
         return '<button role="radio" aria-checked="' + (x === dose()) + '" class="ds' + (x === dose() ? ' on' : '') + '" data-a="dose" data-v="' + x + '">' + x + '<small>min</small></button>';
       }).join("") + '</div></section>';
@@ -326,19 +359,22 @@
     h += '</ul>';
     /* commencer */
     var peut = ids.length && estime >= 10;
-    if (nv >= 4) h += '<button class="btn grand ap-libre" data-a="libre-ap">' + IC.de + '<span>Entraînement libre <small>12 cartes déjà vues, sans toucher aux boîtes</small></span></button>';
+    if (nv >= 4) h += '<button class="btn grand ap-libre" data-a="libre-ap">' + IC.de + '<span>Entraînement libre <small>12 cartes déjà vues, boîtes inchangées</small></span></button>';
     var dif = choixDifficiles();
     if (dif.n >= 3) h += '<button class="btn grand ap-libre" data-a="difficiles-ap">' + IC.cible + '<span>Mes cartes difficiles <small>' + pluriel(dif.n, "carte ratée plusieurs fois", "cartes ratées plusieurs fois") + ' · ' + Math.min(dif.n, LIBRE_N) + ' par séance</small></span></button>';
+    var mc = (ids.length ? MATI[ids[0]] : premier && premier.m) || VIS()[0];
+    if (mc) h += '<button class="btn grand ap-libre" data-a="chap" data-m="' + esc(mc.id) + '">' + IC.chap + '<span>Un chapitre précis</span></button>';
     h += '<div class="ap-go">' +
       '<button class="btn grand acc go" data-a="commencer"' + (peut ? '' : ' disabled') + '>' + IC.eclair + '<span>' +
       (restant <= 60 ? 'Encore 5 minutes' : 'Commencer') + ' <small>' + (peut ? '≈ ' + Math.max(1, minutes(Math.min(restant <= 60 ? 300 : budget, estime))) + ' min · ' + pluriel(ids.length, "matière") : ids.length ? "rien à revoir ni à découvrir" : "coche au moins une matière") + '</small></span></button></div>';
     }
-    h += '<div class="ap-cale"></div>' + navHTML();
+    if (!vueChap) h += '<div class="ap-cale"></div>' + navHTML();
     var y = ecran.scrollTop;
     ecran.innerHTML = h;
     ecran.scrollTop = gardeScroll ? y : 0;
     gardeScroll = false;
     if (window.Compte) Compte.carte(ecran.querySelector(".compte-pq"));
+    if (window.RTInstall) RTInstall.carte(ecran.querySelector(".inst-pq"));
     var cb = ecran.querySelector("[data-a=son]"); if (cb) cb.onchange = function () { etat.son = cb.checked; enregistrer(); };
     var fi = ecran.querySelector("[data-a=importer]"); if (fi) fi.onchange = function () { importer(fi.files[0]); };
     brancherRappel(); brancherSemaine(); synchroRappel();
@@ -355,21 +391,22 @@
     var n = niveau(etat.xp), bas = seuil(n), haut = seuil(n + 1), th = etat.theme || "auto";
     return '<h2 class="sec">Profil</h2><div class="profil">' +
       '<div class="p-niv">' + masc(premier ? premier.m : MATS[0], "joie", 60) + '<div><b>Niveau ' + n + ' · ' + esc(titre(n)) + '</b><div class="jauge"><i style="width:' + Math.round((etat.xp - bas) / (haut - bas) * 100) + '%"></i></div><small>' + (etat.xp - bas) + ' / ' + (haut - bas) + ' XP · série de ' + pluriel(serie(), "semaine") + '</small></div></div>' +
-      '<p class="p-commun">Niveau, série et cartes sont les mêmes que dans « Par cœur » de chaque site.</p></div>' +
+      '<p class="p-commun">Même progression que « Par cœur » dans chaque site</p></div>' +
       '<h2 class="sec">Mon parcours' + (parcours() ? ' <small>' + esc(resumeParcours()) + '</small>' : '') + '</h2><div class="profil">' + parcoursHTML(!parcours()) + '</div>' +
       (window.Compte ? '<h2 class="sec">Compte</h2><div class="profil compte-pq"></div>' : '') +
+      (window.RTInstall ? '<div class="profil inst-pq"></div>' : '') +
       '<h2 class="sec">Réglages</h2><div class="profil">' +
-      '<label class="champ">Date des épreuves<input type="date" data-a="epreuve" value="' + esc(dateEpreuve()) + '"><small>Fin juin par défaut : toutes les épreuves tombent fin juin ou début juillet. Elle sert à répartir les cartes nouvelles jusque-là.</small></label>' +
+      '<label class="champ">Date des épreuves<input type="date" data-a="epreuve" value="' + esc(dateEpreuve()) + '"><small>Fin juin par défaut</small></label>' +
       '<div class="champ">Affichage<div class="seg" role="radiogroup" aria-label="Affichage">' + [["auto", "Auto"], ["clair", "Clair"], ["sombre", "Sombre"]].map(function (t) {
         return '<button role="radio" aria-checked="' + (th === t[0]) + '" class="' + (th === t[0] ? 'on' : '') + '" data-a="theme" data-v="' + t[0] + '">' + t[1] + '</button>';
       }).join("") + '</div></div>' +
       '<label class="ligne"><input type="checkbox" data-a="son"' + (etat.son !== false ? ' checked' : '') + '> Sons et vibrations</label>' +
       rappelHTML() +
-      '<details><summary>Comment ça marche</summary><p>Chaque jour, une dose de 10 à 30 minutes. La séance commence par les cartes à revoir des matières cochées, les plus en retard d\'abord, en passant d\'une matière à l\'autre ; s\'il reste du temps, elle ajoute des cartes nouvelles. Une carte sue revient à 1, 3, 7, 14, 30 puis 60 jours ; une carte ratée revient le lendemain.</p>' +
-      '<p><b>Les conseils</b> viennent de ta progression : les cartes à revoir (et leur retard), le temps depuis la dernière révision de la matière, ta réussite quand elle passe sous 80 %, et les cartes qu\'il reste à découvrir, rapportées aux jours avant les épreuves. La raison la plus forte est écrite sous la matière. Sont conseillées les trois matières les plus urgentes, et toute matière où 5 cartes ou plus attendent d\'être revues. Tu peux toujours cocher ou décocher.</p>' +
-      '<p>Les cartes viennent des sites de chaque matière ; chacun garde aussi son bouton « Par cœur ». Pour retrouver ta progression sur un autre appareil, connecte-toi avec Google (carte « Compte ») ; sans compte, enregistre-la dans un fichier.</p>' +
+      '<details><summary>Comment ça marche</summary><p>Chaque jour, une dose de 10 à 30 minutes. La séance commence par les cartes à revoir des matières cochées, les plus en retard d\'abord, en passant d\'une matière à l\'autre ; s\'il reste du temps, elle ajoute des cartes nouvelles. Une carte sue revient à 1, 3, 7, 14, 30 puis 60 jours ; une carte ratée revient le lendemain</p>' +
+      '<p><b>Les conseils</b> viennent de ta progression : les cartes à revoir (et leur retard), le temps depuis la dernière révision de la matière, ta réussite quand elle passe sous 80 %, et les cartes qu\'il reste à découvrir, rapportées aux jours avant les épreuves. La raison la plus forte est écrite sous la matière. Sont conseillées les trois matières les plus urgentes, et toute matière où 5 cartes ou plus attendent d\'être revues</p>' +
+      '<p>Les cartes viennent des sites de chaque matière ; chacun garde aussi son bouton « Par cœur ». Sur un autre appareil : connexion Google (carte « Compte »), ou fichier enregistré ici</p>' +
       '<div class="ligne-btn"><button class="btn petit" data-a="exporter">Enregistrer ma progression</button><label class="btn petit">Reprendre une progression<input type="file" accept=".json,application/json" data-a="importer" hidden></label></div></details>' +
-      (stockageOk ? '' : '<p class="alerte">Ce navigateur refuse l\'enregistrement : ta progression sera perdue en fermant la page.</p>') + '</div>';
+      (stockageOk ? '' : '<p class="alerte">Ce navigateur refuse l\'enregistrement : ta progression sera perdue en fermant la page</p>') + '</div>';
   }
   function resumeParcours() {
     var p = parcours(); if (!p) return "";
@@ -390,6 +427,8 @@
     else if (a === "theme") { etat.theme = b.getAttribute("data-v"); enregistrer(); appliquerTheme(); rafraichir(); }
     else if (a === "commencer") { var r = dose() * 60 - faitSec(); commencer(r > 60 ? Math.max(r, 240) : 300); }
     else if (a === "libre-ap") libre();
+    else if (a === "chap") { if (vueChap !== b.getAttribute("data-m")) ouvrirChap(b.getAttribute("data-m")); }
+    else if (a === "chap-retour") history.back();
     else if (a === "difficiles-ap") difficilesAppli();
     else if (a === "fragiles") fragilesAppli();
     else if (a === "copier-semaine") copierSemaine(b);
@@ -404,7 +443,7 @@
     else if (a === "pc-ok" && brouillon && brouillon.section) {
       var avant = parcours();
       etat.parcours = { specs: brouillon.specs.slice(0, 2), section: brouillon.section };
-      brouillon = null; enregistrer(); annonce("Parcours enregistré : " + resumeParcours() + ".");
+      brouillon = null; enregistrer(); annonce("Parcours enregistré : " + resumeParcours());
       if (avant) rafraichir(); else changerOnglet("jour");   /* premier choix : retour à la séance, qui ne montre plus que ses matières */
     }
   }
@@ -413,9 +452,9 @@
   var APPLI_TITRE = function (S) {
     var reste = dose() * 60 - faitSec(), neuves = 0;
     Object.keys(S.parSite).forEach(function (s) { neuves += S.parSite[s].neuves; });
-    return [reste <= 60 ? "Dose du jour faite !" : "Séance terminée !",
-      (neuves ? pluriel(neuves, "carte nouvelle reviendra", "cartes nouvelles reviendront") + " demain ; les autres, de plus en plus espacées." : "Tes cartes reviendront de plus en plus espacées.") +
-      (reste > 60 ? " Encore " + minutes(reste) + " min pour ta dose du jour." : "")];
+    return [reste <= 60 ? "Dose du jour faite" : "Séance terminée",
+      ((neuves ? pluriel(neuves, "carte nouvelle", "cartes nouvelles") + " à revoir demain" : "") +
+      (reste > 60 ? " Encore " + minutes(reste) + " min pour ta dose du jour" : "")).trim()];
   };
   var APPLI_BILAN = function (S) {
     var d = dose() * 60, fait = faitSec(), sec = Math.round(S.duree / 1000);
@@ -428,7 +467,7 @@
       p.bons += x.bons; p.total += x.total; p.neuves += x.neuves;
     });
     var L = Object.keys(parM).map(function (k) { return parM[k]; });
-    if (S.premiere && !rappelRegle()) h += '<div class="carte revient ap-r-propose"><b>Pour ne pas oublier demain</b><p>Un rappel chaque jour à l\'heure de ton choix : dans ton agenda, ou par une notification de l\'appli.</p><button class="btn petit" id="b-rappel">Régler un rappel quotidien</button></div>';
+    if (S.premiere && !rappelRegle()) h += '<div class="carte revient ap-r-propose"><button class="btn petit" id="b-rappel">Régler un rappel quotidien</button></div>';
     if (L.length) h += '<ul class="ap-detail">' + L.map(function (p) {
       var t = [];
       if (p.neuves) t.push(pluriel(p.neuves, "nouvelle", "nouvelles"));
@@ -447,6 +486,8 @@
   IC["o-jour"] = svg('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>');
   IC["o-semaine"] = svg('<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>');
   IC["o-profil"] = svg('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>');
+  IC.retour = svg('<path d="M15 6l-6 6 6 6"/>');
+  IC.chap = svg('<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/>');
   IC.fleche = svg('<path d="M9 6l6 6-6 6"/>', ' class="chev"');
   IC.sortie = svg('<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>');
 
@@ -540,7 +581,7 @@
   function fragilesAppli() {
     var ids = fragiles(5), sites = [];
     ids.forEach(function (id) { if (sites.indexOf(siteDe(id)) < 0) sites.push(siteDe(id)); });
-    seanceSur(sites, "Je sors tes cartes fragiles…", function () { demarrer("difficiles", null, ids.map(function (id) { return CARTE[id]; }).filter(Boolean)); });
+    seanceSur(sites, "Chargement des cartes fragiles…", function () { demarrer("difficiles", null, ids.map(function (id) { return CARTE[id]; }).filter(Boolean)); });
   }
   /* le bilan en texte court, à envoyer à un parent */
   function texteSemaine() {
@@ -555,14 +596,14 @@
   }
   function copierSemaine() {
     var t = texteSemaine(), msg = ecran.querySelector(".sem-copie");
-    function ok() { if (msg) msg.textContent = "Copié : tu peux le coller dans un message."; }
+    function ok() { if (msg) msg.textContent = "Copié"; }
     function secours() {
       var a = document.createElement("textarea"), r = false;
       a.value = t; a.setAttribute("readonly", ""); a.style.cssText = "position:fixed;top:0;left:0;opacity:0";
       document.body.appendChild(a); a.select();
       try { r = document.execCommand("copy"); } catch (x) {}
       a.remove();
-      if (r) ok(); else if (msg) msg.textContent = "Ce navigateur bloque la copie.";
+      if (r) ok(); else if (msg) msg.textContent = "Ce navigateur bloque la copie";
     }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, secours); else secours();
   }
@@ -611,7 +652,7 @@
   }
   function doseFaite() { return doseFaiteLe() === aujourdhui(); }
   function duesToutes() { var d = aujourdhui(), n = 0; for (var id in etat.cartes) { var s = etat.cartes[id]; if (MAT_DE[siteDe(id)] && s.b > 0 && s.due <= d) n++; } return n; }
-  function texteRappel(n) { return n > 0 ? "Ta dose du jour t'attend : " + pluriel(n, "carte à revoir", "cartes à revoir") + "." : "Ta dose du jour t'attend : quelques minutes de cartes."; }
+  function texteRappel(n) { return n > 0 ? "Dose du jour : " + pluriel(n, "carte à revoir", "cartes à revoir") : "Dose du jour pas encore faite"; }
   var tSynchro = 0, tLocal = 0;
   function synchroRappel() {
     clearTimeout(tSynchro);
@@ -661,7 +702,7 @@
       "&details=" + encodeURIComponent(detailRappel()) + "&dates=" + horo(a) + "/" + horo(b) +
       (tz ? "&ctz=" + encodeURIComponent(tz) : "") + "&recur=" + encodeURIComponent("RRULE:FREQ=DAILY");
     ecrireRappel({ agenda: true });
-    msgRappel("Google Agenda s'ouvre : enregistre l'événement, il reviendra chaque jour à " + (r.heure || "18:30") + ".");
+    msgRappel("Google Agenda s'ouvre : enregistre l'événement, il reviendra chaque jour à " + (r.heure || "18:30"));
     var w = window.open(u, "_blank");
     if (w) { try { w.opener = null; } catch (x) {} } else location.href = u;
   }
@@ -679,43 +720,43 @@
     document.body.appendChild(lien); lien.click(); lien.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
     ecrireRappel({ agenda: true });
-    msgRappel("Fichier enregistré : ouvre-le pour ajouter le rappel à ton agenda.");
+    msgRappel("Fichier enregistré, ouvre-le pour ajouter le rappel à ton agenda");
   }
   function activerNotif(box) {
     if (!box.checked) {
       ecrireRappel({ notif: false });
       if (navigator.serviceWorker) navigator.serviceWorker.ready.then(function (reg) { if (reg.periodicSync) reg.periodicSync.unregister(RAPPEL_TAG).catch(function () {}); }).catch(function () {});
-      msgRappel("Notifications coupées.");
+      msgRappel("Notifications coupées");
       return;
     }
     if (!("Notification" in window) || !navigator.serviceWorker) {
       box.checked = false;
-      msgRappel("Ce navigateur ne gère pas les notifications : ajoute plutôt le rappel à ton agenda.");
+      msgRappel("Ce navigateur ne gère pas les notifications, passe par l'agenda");
       return;
     }
     Promise.resolve(Notification.requestPermission()).then(function (p) {
       if (p !== "granted") {
         box.checked = false;
-        msgRappel("Notifications refusées. Tu peux les autoriser dans les réglages du navigateur, ou passer par l'agenda.");
+        msgRappel("Notifications refusées dans les réglages du navigateur. L'agenda reste possible");
         return;
       }
       var r = ecrireRappel({ notif: true });
-      msgRappel("Notifications autorisées.");
+      msgRappel("Notifications autorisées");
       navigator.serviceWorker.ready.then(function (reg) {
-        reg.showNotification("Par cœur", { body: "Rappel activé : un signe vers " + (r.heure || "18:30") + " si ta dose du jour n'est pas faite.", icon: "icon-192.png", badge: "icon-192.png", tag: RAPPEL_TAG }).catch(function () {});
+        reg.showNotification("Par cœur", { body: "Rappel activé : une notification vers " + (r.heure || "18:30") + " si ta dose du jour n'est pas faite", icon: "icon-192.png", badge: "icon-192.png", tag: RAPPEL_TAG }).catch(function () {});
         if (!reg.periodicSync) {
-          msgRappel("Notifications autorisées. Ce navigateur ne réveille pas l'appli quand elle est fermée : pour un rappel sûr, ajoute-le aussi à ton agenda.");
+          msgRappel("Notifications autorisées, mais pas appli fermée sur ce navigateur : ajoute aussi l'agenda");
           return;
         }
         (navigator.permissions ? navigator.permissions.query({ name: "periodic-background-sync" }) : Promise.resolve({ state: "granted" }))
           .then(function (st) {
             if (st.state !== "granted") throw new Error("refus");
             return reg.periodicSync.register(RAPPEL_TAG, { minInterval: 6 * 3600 * 1000 }).then(function () {
-              msgRappel("C'est réglé. Le téléphone vérifie de temps en temps, appli fermée ; c'est lui qui choisit le moment exact, donc l'agenda reste le plus précis.");
+              msgRappel("Notifications activées. Le téléphone choisit le moment exact, l'agenda est plus précis");
             });
           })
           .catch(function () {
-            msgRappel("Notifications autorisées, mais pour qu'elles arrivent appli fermée, installe Par cœur sur l'écran d'accueil (Chrome, Android). En attendant, l'agenda fait le travail.");
+            msgRappel("Notifications autorisées. Pour les recevoir appli fermée, installe Par cœur sur l'écran d'accueil (Chrome, Android) ou passe par l'agenda");
           });
       }).catch(function () {});
     });
@@ -724,14 +765,13 @@
     var r = lireRappel(), notifOk = "Notification" in window;
     return '<div class="ap-rappel" id="rappel"><b class="ap-r-t">Rappel quotidien</b>' +
       '<label class="champ">Heure du rappel<input type="time" data-a="r-heure" value="' + esc(r.heure || "18:30") + '"></label>' +
-      '<p class="ap-r-n">Le plus sûr : un rappel dans ton agenda, chaque jour à cette heure.</p>' +
       '<div class="ligne-btn"><button class="btn petit" data-a="r-google">Ajouter à Google Agenda</button><button class="btn petit" data-a="r-ics">Autre agenda (iPhone…)</button></div>' +
       (notifOk ? '<label class="ligne"><input type="checkbox" data-a="r-notif"' + (r.notif && Notification.permission === "granted" ? ' checked' : '') + '> Notifications de l\'appli</label>' : '') +
-      '<p class="ap-r-n" id="r-msg" aria-live="polite">' + (notifOk ? "Sur Android, l'appli installée peut aussi te prévenir si ta dose du jour n'est pas faite." : "") + '</p></div>';
+      '<p class="ap-r-n" id="r-msg" aria-live="polite">' + (notifOk ? "Sur Android, appli installée : une notification si la dose du jour n'est pas faite" : "") + '</p></div>';
   }
   function brancherRappel() {
     var h = ecran.querySelector("[data-a=r-heure]"), n = ecran.querySelector("[data-a=r-notif]");
-    if (h) h.onchange = function () { if (/^\d\d:\d\d$/.test(h.value)) { ecrireRappel({ heure: h.value }); msgRappel("Heure enregistrée : " + h.value + ". Si le rappel est déjà dans ton agenda, change l'heure là-bas aussi."); } };
+    if (h) h.onchange = function () { if (/^\d\d:\d\d$/.test(h.value)) { ecrireRappel({ heure: h.value }); msgRappel("Heure enregistrée : " + h.value + ". Change-la aussi dans ton agenda"); } };
     if (n) n.onchange = function () { activerNotif(n); };
   }
   /* bouton du bilan « Régler un rappel quotidien » : retour à l'accueil, sur le réglage */

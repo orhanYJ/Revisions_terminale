@@ -441,7 +441,7 @@ def extraire(html):
                     q += '<span class="pq-idee">' + cc["_idee"] + "</span>"
                 o_q = re.sub(r"\s*\((?![^()]*\d)[^()]*\)", "", o).strip()   # « (orthographe modernisée) » : dans le détail seulement
                 q += '<span class="pq-oeuvre">' + (o_q or "Citation") + "</span>"
-                carte = {"k": k, "t": t, "q": q, "qq": "Qui l'a écrit — et avec quels mots ?", "cit": cit, "r": a, "rc": a, "g": "auteur"}
+                carte = {"k": k, "t": t, "q": q, "qq": "Qui l'a écrit, et avec quels mots ?", "cit": cit, "r": a, "rc": a, "g": "auteur"}
                 if x:
                     carte["x"] = x
                 cq = ("« " + cit + " »") if not amorce else amorce + " « " + cit + " »"
@@ -537,8 +537,8 @@ def extraire(html):
     for p in D["FRISE"]:
         y = annee(p["dates"])
         cartes_p.append({"k": "frise|periode|" + nu(p["nom"]), "t": "Période", "q": p["nom"], "qq": "Quelles dates, et quelle idée ?",
-                         "r": p["dates"] + " — " + p["def"], "g": "periode", "date": y, "dl": p["dates"], "ev": nu(p["nom"]),
-                         "qc": nu(p["nom"]), "rc": nu(p["dates"] + " — " + p["def"])})
+                         "r": p["dates"] + " : " + p["def"], "g": "periode", "date": y, "dl": p["dates"], "ev": nu(p["nom"]),
+                         "qc": nu(p["nom"]), "rc": nu(p["dates"] + " : " + p["def"])})
         for d, texte, tag in p["evts"]:
             if tag != "hist":
                 continue
@@ -566,7 +566,7 @@ def extraire(html):
                  "x": '<p class="pq-src">' + q["a"] + ", " + o + "</p>"}
         if mots >= 6:
             carte.update({"q": '<span class="pq-idee">' + q["e"] + '</span><span class="pq-oeuvre">' + o + "</span>",
-                          "qq": "Qui l'a écrit — et avec quels mots ?", "cit": cit})
+                          "qq": "Qui l'a écrit, et avec quels mots ?", "cit": cit})
         else:
             carte.update({"q": '<span class="pq-citq">« ' + cit + " »</span>", "qq": "Qui l'a écrit ?"})
             carte["x"] += "<p>" + q["e"] + "</p>"
@@ -584,5 +584,5 @@ def extraire(html):
     liens = []
     for u in unites[:6]:
         liens.append({"ancre": '.onglets:has(> a.actif[href="#' + u["id"] + '/cartes"]) + .entre > #fc-zone', "unite": u["id"], "place": "avant",
-                      "texte": "Apprendre cette entrée par cœur", "sous": "Notions, auteurs, citations, repères : des cartes qui reviennent jusqu'à ce que tu les saches"})
+                      "texte": "Apprendre cette entrée par cœur"})
     return {"nom": NOM, "liens": liens, "unites": unites}

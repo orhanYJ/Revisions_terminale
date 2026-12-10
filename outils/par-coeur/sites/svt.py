@@ -236,8 +236,8 @@ CARTES = {
         P("Des erreurs inévitables", "erreurs-replication",
           "Pourquoi la copie de l'ADN n'est-elle jamais parfaite ?",
           "L'erreur est statistique, pas exceptionnelle :",
-          ["deux filtres : la <b>complémentarité des bases</b> et la <b>relecture</b> par l'ADN polymérase, soit environ une erreur pour un milliard de nucléotides",
-           "les <b>systèmes de réparation</b> corrigent les lésions : une mutation ne s'installe que si la réparation échoue avant la réplication suivante",
+          ["deux filtres : la <b>complémentarité des bases</b> et la <b>relecture</b> par l'ADN polymérase, soit environ une erreur pour dix millions de nucléotides",
+           "les <b>systèmes de réparation</b> corrigent la plupart des erreurs restantes et des lésions (environ une erreur pour un milliard au total) : une mutation ne s'installe que si la réparation échoue avant la réplication suivante",
            "les <b>agents mutagènes</b> (UV, rayonnements ionisants, substances du tabac, certains virus) augmentent le taux d'erreurs, au hasard",
            "la mutation est aléatoire : une cellule ne « mute » jamais « pour s'adapter », c'est ensuite que la sélection trie"]),
         E("Des erreurs inévitables", "levure-ade2",
@@ -374,7 +374,7 @@ CARTES = {
           ["caryotype 45, X0 : un seul chromosome X, sans second chromosome sexuel",
            "mauvaise migration des chromosomes sexuels lors de la méiose d'un parent : le gamète fécondant n'en contenait aucun",
            "rare, car l'embryon X0 meurt le plus souvent (fausse couche)",
-           "petite taille (environ 1,45 m), pas de puberté spontanée, infertilité définitive, <b>hypothyroïdie</b> (et non hyperthyroïdie)",
+           "petite taille (environ 1,45 m), pas de puberté spontanée, infertilité définitive, <b>hypothyroïdie</b>",
            "pas de guérison : un traitement hormonal déclenche la puberté"]),
         P("Les échanges de portions de chromosomes", "translocation-14-21",
           "Comment un parent porteur d'une translocation 14-21 peut-il avoir un enfant trisomique 21 ?",
@@ -538,11 +538,11 @@ CARTES = {
           "Environ 8 à 10 % de la séquence du génome humain est d'origine virale."),
         P("Les transferts viraux", "syncytine",
           "Syncytine 1 : quels arguments montrent que son gène vient d'un transfert horizontal viral ?",
-          "Les syncytines font fusionner les cellules de l'embryon et de la mère lors de la formation du placenta :",
+          "Les syncytines font fusionner entre elles les cellules du trophoblaste, la couche externe de l'embryon, lors de la formation du placenta :",
           ["argument <b>moléculaire</b> : syncytine 1 humaine et protéine ENV du rétrovirus MSRV sont similaires à <b>87 %</b> ; au-delà de 80 %, c'est l'indice d'un transfert horizontal récent",
            "argument <b>fonctionnel</b> : toutes deux font fusionner des membranes (analogie de fonction, qui ne suffirait pas seule)",
            "arbre des primates : la séquence MSRV se range près des syncytines des grands singes et de l'humain, le gène s'est intégré chez leur ancêtre commun",
-           "syncytine 2 / MSRV : 20 % ; elle ne vient pas de ce virus-là, et le TP ne permet rien conclure de plus"]),
+           "syncytine 2 / MSRV : 20 % ; elle ne vient pas de ce virus-là (elle vient d'un autre rétrovirus)"]),
         P("Les transferts viraux", "horizontal-puis-vertical",
           "Comment un gène de virus est-il devenu un gène transmis à tous les descendants d'un ancêtre des primates ?",
           "Un transfert horizontal suivi d'une transmission verticale :",
@@ -582,8 +582,8 @@ CARTES = {
         P("La théorie endosymbiotique", "arguments",
           "Quels arguments montrent l'origine bactérienne des mitochondries et des chloroplastes ?",
           "Des organites qui ressemblent à des bactéries :",
-          ["la <b>double membrane</b>, argument essentiel : membrane interne = celle de la bactérie, membrane externe = celle de la vésicule de phagocytose",
-           "une membrane interne de composition bactérienne (cardiolipine, porines)",
+          ["la <b>double membrane</b>, argument principal : membrane interne = celle de la bactérie, membrane externe = celle de la vésicule de phagocytose",
+           "une membrane interne de composition bactérienne (cardiolipine) et des porines dans la membrane externe",
            "un <b>ADN circulaire</b> propre, de 30 à 100 gènes",
            "des <b>ribosomes à ARN 16S</b>, comme les bactéries (la cellule eucaryote a des ribosomes à ARN 18S)",
            "une taille de l'ordre du micromètre et une division par <b>étranglement</b>, indépendante de la cellule",
@@ -592,7 +592,7 @@ CARTES = {
           "Pourquoi le chloroplaste provient-il d'une cyanobactérie ?",
           "Quatre ressemblances :",
           ["comme le chloroplaste, la cyanobactérie réalise la <b>photosynthèse</b>",
-           "elle possède la même enzyme clé de la photosynthèse, la <b>RubisCo</b>",
+           "elle possède la même enzyme de la photosynthèse, la <b>RubisCo</b>",
            "son <b>ARN ribosomique 16S</b> est le plus proche de celui du chloroplaste",
            "elle a la même taille et se divise de la même façon"]),
         P("Les objections", "objections",
@@ -828,7 +828,7 @@ CARTES = {
            "le nid protège les oisillons des <b>parasites</b>"]),
         P("Les comportements appris", "chimpanze",
           "Le chimpanzé et la casse des noix : en quoi est-ce un comportement transmis sans les gènes ?",
-          "Une véritable culture :",
+          "Une culture :",
           ["le chimpanzé pose la noix sur une <b>enclume</b> (bois ou pierre) et la frappe avec un <b>percuteur</b>",
            "le savoir-faire se transmet depuis plus de deux cents générations : une culture de plus de 4 300 ans",
            "la casse des noix de <i>Coula</i> s'acquiert bien plus tard (vers 45 à 60 mois) que manger des fruits tendres : un long <b>apprentissage</b>",
@@ -921,7 +921,7 @@ def extraire(html):
                 liste = [("Les mots à savoir", defs)] + [(p, groupes[p]) for p in ordre]
                 if not any(c for _, c in liste):
                     continue
-                titre = "Chapitre " + num + " — " + ch["title"]
+                titre = "Chapitre " + num + " : " + ch["title"]
                 unites.append({
                     "id": u,
                     "titre": titre,
@@ -935,9 +935,9 @@ def extraire(html):
     for u in ids:
         # dans « Réviser cette unité », après le bouton du QCM (sélecteur simple d'abord)
         liens.append({"ancre": "section.revbloc button[onclick=\"go('qcm-%s')\"]" % u, "unite": u,
-                      "texte": "Apprendre ce chapitre par cœur", "sous": "Les cartes de cette page, à revoir jusqu'à les savoir", "place": "apres"})
+                      "texte": "Apprendre ce chapitre par cœur", "place": "apres"})
     for u in ids:
         # en haut de la page, sous la carte mentale (:has, pris en charge par les navigateurs actuels)
         liens.append({"ancre": 'details.cmini:has(.cm[data-page="%s"])' % u, "unite": u,
-                      "texte": "Apprendre ce chapitre par cœur", "sous": "Définitions, exemples et mécanismes de cette page, en cartes qui reviennent", "place": "apres"})
+                      "texte": "Apprendre ce chapitre par cœur", "place": "apres"})
     return {"nom": NOM, "liens": liens, "unites": unites}

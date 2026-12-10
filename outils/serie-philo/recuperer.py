@@ -116,9 +116,15 @@ def main(module):
         a, b = max(t0 - 0.25, (av + t0) / 2), min(t1 + 0.15, (t1 + ap) / 2 if ap > t1 else t1 + 0.15)
         chemin = os.path.join(G.CACHE, cle + ".mp3")
         wav = chemin[:-4] + ".rec.wav"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", piste, "-ac", "1", "-ar", "16000", wav], check=True)
+        # le passage garde la fréquence de la piste (24 kHz) ; seule la copie donnée à la reconnaissance vocale passe à
+        # 16 kHz. Avant le 08/12/2026, le passage gardé était lui-même à 16 kHz : rien au-dessus de 8 kHz, une voix
+        # « de radio » qui alternait avec les prises neuves (série G1 de la DNL, corrigée par reparer.py)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", piste, "-ac", "1", wav], check=True)
         import soundfile as sf
-        y, sr = sf.read(wav, dtype="float32")
+        y16 = wav[:-4] + ".16k.wav"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-ar", "16000", y16], check=True)
+        y, sr = sf.read(y16, dtype="float32")
+        os.remove(y16)
         segs, _ = wh.transcribe(y, language=langue, word_timestamps=True)
         mots = [(x.start, x.end - x.start, x.word.strip()) for sg in segs for x in (sg.words or [])]
         sc = voix_qwen._score(lu, " ".join(m[2] for m in mots))
@@ -126,7 +132,7 @@ def main(module):
             print(f"  reconnaissance {sc:.2f}, laissé à generer.py : {lu[:60]}", flush=True)
             os.remove(wav)
             continue
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-ac", "1", "-b:a", "96k", chemin + ".part.mp3"], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-ac", "1", "-b:a", "128k", chemin + ".part.mp3"], check=True)
         os.remove(wav)
         with open(chemin + ".json", "w", encoding="utf-8") as f:
             json.dump(voix_qwen._caler(lu, mots, len(y) / sr), f, ensure_ascii=False)

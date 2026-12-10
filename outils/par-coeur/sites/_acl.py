@@ -58,6 +58,21 @@ def soupe(html):
     return BeautifulSoup(html, "html.parser")
 
 
+def sans_reserve(el):
+    """Copie d'un élément sans ses parties « reserve-seul » (analyse visible seulement avec le mot de
+    passe de l'espace réservé) : ce qui reste est ce que la page montre à tout le monde."""
+    import copy
+    c = copy.copy(el)
+    for r in c.select(".reserve-seul"):
+        r.decompose()
+    return c
+
+
+def a_reserve(el):
+    """L'élément contient-il une partie « reserve-seul » ?"""
+    return bool(el.select(".reserve-seul"))
+
+
 def txt(el):
     """Texte d'un élément, espaces normalisées (sans espace ajoutée autour des balises : « <em>x</em>. » -> « x. »)."""
     return net(el.get_text())

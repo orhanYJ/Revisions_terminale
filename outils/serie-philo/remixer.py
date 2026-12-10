@@ -13,6 +13,9 @@ Le .data.js reste identique par ailleurs : une vidéo MP4 déjà rendue garde so
 import hashlib, importlib, json, os, re, subprocess, sys, wave
 import numpy as np
 
+# volume du souffle des transitions entre parties (0,55 avant le 05/12/2026 ; Cengiz : « le swoosh est beaucoup trop fort »)
+SOUFFLE = 0.15
+
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.normpath(os.path.join(ICI, "..", ".."))
 sys.path.insert(0, ICI)
@@ -44,6 +47,8 @@ def remixer(nom_module):
     # humeurs par scène (dans l'ordre des scènes du script)
     hum = {s["id"]: s.get("humeur", "lumiere") for s in ep.SCENES}
     humeurs = [(0.0 if i == 0 else s["t0"], hum.get(s["id"], "lumiere")) for i, s in enumerate(data["scenes"])]
+    if site == "dnl":   # comme generer.py : salon, archives, marche selon l'humeur et le fond de la scène
+        humeurs = [(t, musique.humeur_dnl(hu, s.get("fond", "nuit"), ep.CODE)) for (t, hu), s in zip(humeurs, data["scenes"])]
     style = (lambda h: "pc-" + h) if site == "pc" else (lambda h: h)
     pistes = {}
     for _, hu in humeurs:
@@ -65,6 +70,11 @@ def remixer(nom_module):
         if v["type"] in ("titre", "chapitre", "generique"):
             i, j = int(v["t0"] * SR), int(v["t1"] * SR)
             g[i:j] = np.maximum(g[i:j], 0.2)
+    if site == "dnl":   # comme generer.py : sous une image plein écran, la musique remonte un peu
+        for v in data["vis"]:
+            if v["type"] == "tableau" and not v.get("fond"):
+                i, j = int(v["t0"] * SR), int(v["t1"] * SR)
+                g[i:j] = np.maximum(g[i:j], 0.2)
     g *= np.clip(tt / 0.4, 0, 1) * np.clip((duree + 0.5 - tt) / 3.0, 0, 1)
     bruit = [(0.15, "souffle"), (1.6, "cloche")] + [(v["t0"], "souffle") for v in data["vis"] if v["type"] == "chapitre"] \
         + [(v["t0"], "cloche") for v in data["vis"] if v["type"] == "titre"][:1]
@@ -72,10 +82,11 @@ def remixer(nom_module):
     for inst, nom in bruit:
         s = musique.souffle() if nom == "souffle" else musique.cloche()
         i = max(0, int(inst * SR)); j = min(n, i + len(s))
-        fx[i:j] += s[:j - i] * (0.55 if nom == "souffle" else 0.35)
+        fx[i:j] += s[:j - i] * (SOUFFLE if nom == "souffle" else 0.35)
     pm = pv + mus * g + fx
     pm *= 0.95 / max(1e-9, np.abs(pm).max())
-    pm = np.tanh(1.4 * pm) / np.tanh(1.4)
+    sat = 1.6 if site == "dnl" else 1.4   # generer.py sature à 1,6 depuis
+    pm = np.tanh(sat * pm) / np.tanh(sat)
     pm = pm[:int(duree * SR)]
     h = hashlib.sha1(pm.tobytes()[::97]).hexdigest()[:8]
     ancien = os.path.join(sortie, data["audio"]["mix"])
@@ -86,7 +97,7 @@ def remixer(nom_module):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((np.clip(pm, -1, 1) * 32767).astype(np.int16).tobytes())
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", str(SR),
-                    "-codec:a", "libmp3lame", "-b:a", "64k", os.path.join(sortie, nomf)], check=True)
+                    "-codec:a", "libmp3lame", "-b:a", os.environ.get("REMIX_DEBIT", "64k"), os.path.join(sortie, nomf)], check=True)
     os.remove(wav)
     if os.path.abspath(ancien) != os.path.abspath(os.path.join(sortie, nomf)) and os.path.exists(ancien):
         os.remove(ancien)

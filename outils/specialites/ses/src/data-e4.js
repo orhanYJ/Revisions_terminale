@@ -148,7 +148,7 @@ ANIMS["e4-contagion"] = {
 
 CH.e4 = {
   horsEcrit: "elle éclaire la conjoncture, le chômage conjoncturel (É3) et la politique monétaire (É5), et peut servir au Grand oral",
-  chapo: "Un jeudi d’octobre 1929, un lundi de septembre 2008 : en quelques jours, la finance s’effondre et entraîne l’économie entière. Ce chapitre explique comment naissent les bulles, pourquoi les banques tombent en chaîne, comment la crise contamine l’emploi, et comment on régule les banques pour éviter la suivante.",
+  chapo: "Octobre 1929, septembre 2008 : deux krachs boursiers suivis d’une crise bancaire, puis d’une récession.",
   essentiel: [
     "Les crises de <b>1929</b> et de <b>2008</b> partagent les mêmes étapes : effondrement boursier, faillites bancaires en chaîne, chute du PIB et hausse du chômage.",
     "Une <b>bulle spéculative</b> se forme quand le prix d’un actif s’écarte durablement de sa valeur fondamentale, sous l’effet de <b>comportements mimétiques</b> et de <b>prophéties autoréalisatrices</b> ; elle finit par éclater (krach).",
@@ -171,7 +171,7 @@ CH.e4 = {
   notions: ["crise financière", "krach boursier", "bulle spéculative", "valeur fondamentale", "comportement mimétique", "prophétie autoréalisatrice", "panique bancaire", "transformation des échéances", "faillites bancaires en chaîne", "risque systémique", "effet de richesse négatif", "collatéral", "ventes forcées", "contraction du crédit", "aléa moral", "prêteur en dernier ressort", "supervision bancaire", "ratio de solvabilité", "fonds propres"],
   sections: [
     { id: "e4-1", t: "Deux grandes crises : 1929 et 2008", h:
-      '<div class="def"><b>Crise financière</b> — perturbation grave des marchés financiers et du système bancaire : chute brutale du prix des actifs (krach), faillites d’établissements financiers, blocage du crédit.</div>' +
+      '<div class="def"><b>Crise financière</b>, perturbation grave des marchés financiers et du système bancaire : chute brutale du prix des actifs (krach), faillites d’établissements financiers, blocage du crédit.</div>' +
       '<div class="tbl"><table><thead><tr><th></th><th>Crise des années 1930</th><th>Crise de 2008</th></tr></thead><tbody>' +
       '<tr><td><b>Bulle</b></td><td>Actions à Wall Street, achetées à crédit dans les années 1920</td><td>Immobilier américain, financé par des crédits risqués (<i>subprimes</i>) revendus sous forme de titres</td></tr>' +
       '<tr><td><b>Effondrement boursier</b></td><td>« Jeudi noir » du 24 octobre 1929 et « mardi noir » du 29 ; le Dow Jones perd 89 % entre septembre 1929 et juillet 1932</td><td>Prix immobiliers en baisse à partir de 2006 ; chute des Bourses mondiales à l’automne 2008</td></tr>' +
@@ -183,22 +183,22 @@ CH.e4 = {
       '<p>Les deux crises n’ont pas eu la même ampleur : en 2008, les banques centrales et les États sont intervenus massivement (baisses de taux, prêts aux banques, plans de relance), alors qu’au début des années 1930 ils avaient laissé les banques tomber et resserré leurs budgets. L’ancien président de la Réserve fédérale Ben Bernanke, spécialiste de la Grande Dépression, a reçu le prix Nobel 2022 pour avoir montré le rôle des faillites bancaires dans l’aggravation de la crise des années 1930.</p>' },
 
     { id: "e4-2", t: "La formation et l’éclatement d’une bulle spéculative", h:
-      '<div class="def"><b>Bulle spéculative</b> — hausse durable du prix d’un actif (actions, immobilier, matières premières) très au-dessus de sa <b>valeur fondamentale</b>, c’est-à-dire de la valeur actualisée des revenus qu’il rapportera (dividendes, loyers).</div>' +
+      '<div class="def"><b>Bulle spéculative</b>, hausse durable du prix d’un actif (actions, immobilier, matières premières) très au-dessus de sa <b>valeur fondamentale</b>, c’est-à-dire de la valeur actualisée des revenus qu’il rapportera (dividendes, loyers).</div>' +
       '<div data-anim="e4-bulle"></div>' +
       '<p>Deux mécanismes alimentent la bulle :</p>' +
       '<ul><li><b>Le comportement mimétique</b> : faute d’information sûre, chacun imite les autres ; si tout le monde achète, c’est sans doute qu’il faut acheter. Keynes comparait la Bourse à un concours de beauté où il faut deviner, non le plus beau visage, mais celui que les autres vont choisir.</li><li><b>La prophétie autoréalisatrice</b> : une croyance provoque elle-même sa réalisation. Si tout le monde pense que le prix va monter et achète, le prix monte. La notion vient du sociologue Robert K. Merton (1948).</li></ul>' +
       '<div data-chain="e4-bulle"></div>' +
-      '<p>Le crédit joue souvent un rôle clé : on achète en empruntant, en espérant revendre plus cher. Quand les prix baissent, les emprunteurs doivent vendre pour rembourser, ce qui accélère le krach.</p>' +
+      '<p>Le crédit est souvent en cause : on achète en empruntant, en espérant revendre plus cher. Quand les prix baissent, les emprunteurs doivent vendre pour rembourser, ce qui accélère le krach.</p>' +
       '<div class="ex"><p>La bulle internet : l’indice Nasdaq, riche en valeurs technologiques, atteint son sommet le 10 mars 2000, porté par des entreprises sans bénéfices dont on attendait des profits futurs considérables ; il perd environ 78 % jusqu’en octobre 2002.</p></div>' +
       '<div class="ex src"><p>La « tulipomanie » : dans les Provinces-Unies (actuels Pays-Bas), des bulbes de tulipes rares s’échangent à des prix extravagants, avant un effondrement en février 1637. Exemple classique, dont l’ampleur réelle est discutée par les historiens.</p></div>' },
 
     { id: "e4-3", t: "Paniques bancaires et faillites en chaîne", h:
       '<p class="lede">Une banque collecte des dépôts que les clients peuvent retirer à tout moment, et prête cet argent à long terme (crédits immobiliers, prêts aux entreprises). C’est la <b>transformation des échéances</b> : utile à l’économie, mais fragile.</p>' +
-      '<div class="def"><b>Panique bancaire</b> (ruée bancaire) — retraits massifs et simultanés des déposants qui craignent de ne plus pouvoir récupérer leur argent. Comme la banque n’a pas toutes ses ressources disponibles, la crainte peut provoquer la faillite qu’elle redoutait.</div>' +
+      '<div class="def"><b>Panique bancaire</b> (ruée bancaire), retraits massifs et simultanés des déposants qui craignent de ne plus pouvoir récupérer leur argent. Comme la banque n’a pas toutes ses ressources disponibles, la crainte peut provoquer la faillite qu’elle redoutait.</div>' +
       '<div data-chain="e4-panique"></div>' +
       '<div class="aut"><span class="mono">DD</span><span class="an">Douglas Diamond et Philip Dybvig<small>1983 · Nobel 2022 avec Ben Bernanke</small></span><span class="ad">Leur modèle montre qu’une panique bancaire peut toucher une banque saine : si chacun croit que les autres vont retirer leurs dépôts, il est rationnel de se précipiter aussi. D’où l’utilité d’une garantie des dépôts.</span></div>' +
       '<div class="ex"><p>Le 9 mars 2023, les clients de Silicon Valley Bank, en Californie, demandent à retirer environ 42 milliards de dollars en une seule journée, alertés par des messages sur les réseaux sociaux. La banque est fermée par les autorités le lendemain, 10 mars 2023.</p></div>' +
-      '<div class="def"><b>Faillites en chaîne</b> — les banques se prêtent entre elles et détiennent les mêmes types de titres : la faillite de l’une fait subir des pertes aux autres et répand la méfiance. On parle de <b>risque systémique</b>.</div>' +
+      '<div class="def"><b>Faillites en chaîne</b> ; les banques se prêtent entre elles et détiennent les mêmes types de titres : la faillite de l’une fait subir des pertes aux autres et répand la méfiance. On parle de <b>risque systémique</b>.</div>' +
       '<div data-anim="e4-contagion"></div>' +
       '<div data-chain="e4-chaine"></div>' +
       '<div class="ex"><p>Après la faillite de Lehman Brothers, le 15 septembre 2008, les banques ne savent plus lesquelles détiennent des titres toxiques : elles cessent de se prêter. Les banques centrales doivent fournir elles-mêmes les liquidités, et les États recapitalisent ou nationalisent des banques.</p></div>' },
@@ -212,11 +212,11 @@ CH.e4 = {
       '<div class="ex"><p>2008-2009 : avec la chute du commerce mondial et du crédit, le PIB de la France recule de 2,8 % en 2009 et son taux de chômage passe de 7,4 % à 9,1 % (Insee). La crise financière est devenue une crise économique et sociale.</p></div>' },
 
     { id: "e4-5", t: "Réguler le système bancaire et financier", h:
-      '<div class="def"><b>Aléa moral</b> — situation où un agent, protégé contre les conséquences de ses actes, prend davantage de risques. Une banque qui sait qu’elle sera sauvée (« trop grosse pour faire faillite ») est incitée à prendre trop de risques.</div>' +
+      '<div class="def"><b>Aléa moral</b>, situation où un agent, protégé contre les conséquences de ses actes, prend davantage de risques. Une banque qui sait qu’elle sera sauvée (« trop grosse pour faire faillite ») est incitée à prendre trop de risques.</div>' +
       '<div data-chain="e4-alea"></div>' +
       '<p>Le sauvetage des banques en 2008 a évité l’effondrement, mais il a renforcé cet aléa moral. D’où deux instruments, au programme :</p>' +
       '<h3>1. La supervision des banques par la banque centrale</h3><p>Une autorité contrôle la situation des banques : leurs risques, leurs fonds propres, leur organisation, et peut imposer des mesures. Dans la zone euro, la Banque centrale européenne supervise directement les grandes banques depuis le 4 novembre 2014 (mécanisme de surveillance unique), avec les autorités nationales comme l’ACPR en France. Des « tests de résistance » simulent des crises pour vérifier que les banques tiendraient.</p>' +
-      '<h3>2. Le ratio de solvabilité</h3><div class="def"><b>Ratio de solvabilité</b> — rapport entre les <b>fonds propres</b> d’une banque (l’argent de ses actionnaires, qui absorbe les pertes) et ses actifs pondérés par leur risque. Plus il est élevé, plus la banque peut encaisser de pertes sans faire faillite.</div>' +
+      '<h3>2. Le ratio de solvabilité</h3><div class="def"><b>Ratio de solvabilité</b>, rapport entre les <b>fonds propres</b> d’une banque (l’argent de ses actionnaires, qui absorbe les pertes) et ses actifs pondérés par leur risque. Plus il est élevé, plus la banque peut encaisser de pertes sans faire faillite.</div>' +
       '<p>Les accords de Bâle III (2010), négociés après la crise, exigent au minimum 4,5 % de fonds propres « durs » et 8 % de fonds propres au total, plus un coussin de conservation de 2,5 %. Plus de fonds propres, c’est aussi plus de « peau dans le jeu » pour les actionnaires : ils perdent leur mise si la banque prend trop de risques, ce qui réduit l’aléa moral.</p>' +
       '<div class="ex"><p>Après la crise de 1929, les États-Unis créent en 1933 une assurance fédérale des dépôts et séparent banques de dépôt et banques d’investissement (loi Glass-Steagall, abrogée en 1999). Aujourd’hui, dans l’Union européenne, les dépôts sont garantis jusqu’à 100 000 € par client et par banque.</p></div>' +
       '<div class="plus"><p>La <b>banque centrale prêteur en dernier ressort</b> fournit des liquidités aux banques solvables en difficulté passagère, pour éviter la contagion. Mais si elle sauve tout le monde, elle nourrit l’aléa moral : c’est pourquoi la supervision et les fonds propres viennent en amont.</p></div>' }

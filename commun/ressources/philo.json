@@ -1,0 +1,475 @@
+{
+  "groupes": [
+    {
+      "t": "Programme et épreuve",
+      "l": [
+        {
+          "t": "Programme de philosophie de terminale générale",
+          "u": "https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/15/9/spe238_annexe1_1159159.pdf",
+          "d": "Annexe du Bulletin officiel spécial n° 8 du 25 juillet 2019 : perspectives, dix-sept notions, auteurs, repères et exercices.",
+          "k": "pdf"
+        },
+        {
+          "t": "La construction des cours : notions, auteurs, repères",
+          "u": "https://eduscol.education.fr/document/24049/download",
+          "d": "Ressource Eduscol de 2020 qui explique le rôle des trois perspectives, des notions, de la liste d'auteurs et des repères.",
+          "k": "pdf"
+        },
+        {
+          "t": "Bulletin officiel spécial n° 4 du 17 septembre 2026",
+          "u": "https://www.education.gouv.fr/sites/default/files/document/bulletin-officiel-special-ndeg-4-du-17-septembre-2026-523116.pdf",
+          "d": "Note de service du 11 septembre 2026 (p. 145 à 148) : épreuve de philosophie dès la session 2027, maîtrise de la langue, échelle descriptive.",
+          "k": "pdf"
+        }
+      ]
+    },
+    {
+      "t": "Sujets et annales",
+      "l": [
+        {
+          "t": "Recueils des sujets de philo du bac",
+          "u": "https://pedagogie.ac-montpellier.fr/recueils-des-sujets-de-philo-du-bac",
+          "d": "Académie de Montpellier : 2 406 sujets de dissertation et 1 199 textes donnés de 1996 à 2026, classés selon les notions du programme.",
+          "k": "annales"
+        },
+        {
+          "t": "Banque de sujets de l'épreuve de philosophie au baccalauréat",
+          "u": "https://pedagogie.ac-toulouse.fr/philosophie/textes-officiels/banque-de-sujets-de-lepreuve-de-philosophie-au-baccalaureat",
+          "d": "Académie de Toulouse : sujets officiels de 2024 et 2025 par centre d'examen, avec les éléments d'évaluation de 2024.",
+          "k": "annales"
+        },
+        {
+          "t": "Baccalauréat général, session 2026, philosophie",
+          "u": "https://www.education.gouv.fr/sites/default/files/document/baccalaureat-general-2026-philosophie-517046.pdf",
+          "d": "Sujet publié par le ministère : « La science doit-elle être utile ? », « L'artiste sait-il ce qu'il fait ? », texte de Freud.",
+          "k": "pdf"
+        },
+        {
+          "t": "Baccalauréat général, session 2026, philosophie (26-PHGEAG1)",
+          "u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-phgeag1-128397.pdf",
+          "d": "Autre sujet de la session 2026 sur Eduscol : l'État et l'injustice, une humanité sans religion, texte d'Iris Murdoch.",
+          "k": "pdf"
+        }
+      ]
+    },
+    {
+      "t": "Manuels et cours en ligne",
+      "l": [
+        {
+          "t": "Manuel Philosophie Terminale",
+          "u": "https://www.lelivrescolaire.fr/manuels/philosophie-terminale-2020",
+          "d": "Manuel Lelivrescolaire consultable en ligne, un chapitre par notion avec repères, glossaire, anthologie, fiche et exercices de révision.",
+          "k": "livre"
+        },
+        {
+          "t": "Philo en Terminale, révisions et vidéos",
+          "u": "https://www.lumni.fr/lycee/terminale/philosophie",
+          "d": "Lumni (audiovisuel public) : leçons et vidéos de philosophie classées par notions, repères et auteurs du programme.",
+          "k": "site"
+        },
+        {
+          "t": "PhiloLog, cours de philosophie",
+          "u": "https://www.philolog.fr/",
+          "d": "Cours de philosophie mis en ligne depuis 2007 par Simone Manon, professeure : notions, lectures suivies d'œuvres, bibliographie, index.",
+          "k": "site"
+        }
+      ]
+    },
+    {
+      "t": "Vidéos et podcasts",
+      "l": [
+        {
+          "t": "L'explication de texte - Philosophie - Terminale",
+          "u": "https://www.youtube.com/watch?v=pvkw47tSyyI",
+          "d": "L'Antisèche : toute la méthode en sept minutes, du brouillon (quoi ? comment ? pourquoi ?) à la conclusion.",
+          "k": "video",
+          "s": true
+        },
+        {
+          "t": "Comment avoir 20/20 à l'explication de texte en philo !",
+          "u": "https://www.youtube.com/watch?v=5r3zg4Ip-r4",
+          "d": "Serial Thinker et Maxime Lim expliquent un texte de Schopenhauer du début à la fin, introduction et développement.",
+          "k": "video",
+          "s": true
+        },
+        {
+          "t": "Explication de texte : brouillon et introduction - Philosophie - Terminale - Les Bons Profs",
+          "u": "https://www.youtube.com/watch?v=9Jh04C_6LDA",
+          "d": "Les Bons Profs : ce qu'on souligne au brouillon, puis une introduction rédigée sur un texte de Descartes.",
+          "k": "video",
+          "s": true
+        },
+        {
+          "t": "Méthodologie de l'explication de texte : introduction - Philosophie - Terminale - Les Bons Profs",
+          "u": "https://www.youtube.com/watch?v=EV6fjqAtjPk",
+          "d": "Les Bons Profs : les éléments de l'introduction un par un, et la thèse formulée en phrase complète.",
+          "k": "video",
+          "s": true
+        },
+        {
+          "t": "Méthodologie de l'explication de texte : développement - Philosophie - Terminale - Les Bons Profs",
+          "u": "https://www.youtube.com/watch?v=It1wWPx4BbA",
+          "d": "Les Bons Profs : expliquer phrase après phrase et ce qu'on fait de la forme du texte.",
+          "k": "video",
+          "s": true
+        },
+        {
+          "t": "Explication de texte : La méthode",
+          "u": "https://www.youtube.com/watch?v=OfAVGWsWtVc",
+          "d": "Serial Thinker : trouver la thèse adverse et faire apparaître le problème du texte, avec des pauses d'entraînement.",
+          "k": "video",
+          "s": true
+        },
+        {
+          "t": "COMMENTAIRE de TEXTE en PHILO : La méthode complète",
+          "u": "https://www.youtube.com/watch?v=dHX38mi5jBk",
+          "d": "Mr B : expliquer une phrase en trois gestes, reformuler, définir, donner un exemple.",
+          "k": "video",
+          "s": true
+        },
+        {
+          "t": "L'essentiel pour réussir l'explication de texte philosophique ! - Méthodologie Bac de philo 2026",
+          "u": "https://www.youtube.com/watch?v=JxEaaNIzZ6o",
+          "d": "La Boîte à Bac : le brouillon détaillé sur un texte de Kant, concepts, structure, thèse, enjeu et plan.",
+          "k": "video",
+          "s": true
+        },
+        {
+          "t": "On a demandé à une prof de philo ses conseils pour réussir ton épreuve du bac",
+          "u": "https://www.youtube.com/watch?v=dqNZ_4lpTMc",
+          "d": "Konbini : une professeure de philosophie sur la paraphrase et le hors-sujet, en dissertation puis en explication.",
+          "k": "video",
+          "s": true
+        },
+        {
+          "t": "LE RAP PHILO 2 [PV Nova & Cyrus North]",
+          "u": "https://www.youtube.com/watch?v=WMIjDi0HZVc",
+          "d": "Deuxième volet (2018) de PV Nova et Cyrus North : Hegel, Montaigne, Arendt, Sénèque, Locke et Leibniz en chanson.",
+          "k": "video",
+          "s": true
+        },
+        {
+          "t": "LE RAP PHILO 3 [PV Nova & Cyrus North]",
+          "u": "https://www.youtube.com/watch?v=RXZWXVLOHvI",
+          "d": "Troisième volet (2019) de PV Nova et Cyrus North : Épicure, Spinoza, Sartre, Kant et Pascal.",
+          "k": "video",
+          "s": true
+        },
+        {
+          "t": "SPINOZA - Le libre arbitre n'est-il qu'une illusion ?",
+          "u": "https://www.youtube.com/watch?v=kb_fhLt7kls",
+          "d": "Le Précepteur (Charles Robin) : le déterminisme de Spinoza et l'idée que le libre arbitre serait une illusion.",
+          "k": "video"
+        },
+        {
+          "t": "Les philosophes ne comprennent rien à la LIBERTÉ",
+          "u": "https://www.youtube.com/watch?v=FuqIY-Xf5Is",
+          "d": "Monsieur Phi (Thibaut Giraud) sur le problème du libre arbitre et du déterminisme.",
+          "k": "video"
+        },
+        {
+          "t": "KANT - Le mensonge",
+          "u": "https://www.youtube.com/watch?v=2IaFoUYf8Ew",
+          "d": "Le Précepteur : le débat entre Kant et Benjamin Constant sur le droit de mentir à un meurtrier.",
+          "k": "video"
+        },
+        {
+          "t": "KANT - Pensez-vous vraiment par vous-même ?",
+          "u": "https://www.youtube.com/watch?v=vmxrTwPuWMc",
+          "d": "Le Précepteur : lecture commentée de Qu'est-ce que les Lumières ? et de la devise Sapere aude.",
+          "k": "video"
+        },
+        {
+          "t": "L'ÉPICURISME - La recette du bonheur",
+          "u": "https://www.youtube.com/watch?v=bAKGBamfaIo",
+          "d": "Le Précepteur : la conception épicurienne du bonheur, opposée à la simple recherche de tous les plaisirs.",
+          "k": "video"
+        },
+        {
+          "t": "La Conscience (avec Monsieur Phi)",
+          "u": "https://www.youtube.com/watch?v=r-RHHrrdbfM",
+          "d": "ScienceEtonnante avec Monsieur Phi : qu'est-ce que la conscience, et comment savoir si les autres en ont une ?",
+          "k": "video"
+        },
+        {
+          "t": "Faut-il ruser pour gouverner ? (Le Prince de Machiavel, épisode 4/4)",
+          "u": "https://www.radiofrance.fr/franceculture/podcasts/les-chemins-de-la-philosophie/le-prince-de-machiavel-faut-il-ruser-pour-gouverner-8525040",
+          "d": "France Culture, Les Chemins de la philosophie, 2 juin 2022 : dernier épisode d'une série sur Le Prince.",
+          "k": "video"
+        },
+        {
+          "t": "Les Chemins de la philosophie",
+          "u": "https://www.radiofrance.fr/franceculture/podcasts/les-chemins-de-la-philosophie",
+          "d": "Émission de France Culture (Adèle Van Reeth, Géraldine Mosna-Savoye) en podcast : séries de quatre épisodes sur un auteur ou une œuvre.",
+          "k": "chaine"
+        },
+        {
+          "t": "Avec philosophie",
+          "u": "https://www.radiofrance.fr/franceculture/podcasts/avec-philosophie",
+          "d": "Émission de philosophie de France Culture : chaque semaine une œuvre classique ou un concept, en plusieurs épisodes.",
+          "k": "chaine"
+        }
+      ]
+    },
+    {
+      "t": "Textes intégraux (domaine public)",
+      "l": [
+        {
+          "t": "La République (trad. Cousin)",
+          "u": "https://fr.wikisource.org/wiki/La_République_(trad._Cousin)",
+          "d": "Platon, traduction de Victor Cousin ; le livre VII contient l'allégorie de la caverne (514a-517a).",
+          "k": "livre",
+          "s": true
+        },
+        {
+          "t": "Apologie de Socrate (trad. Cousin)",
+          "u": "https://fr.wikisource.org/wiki/Apologie_de_Socrate_(trad._Cousin)",
+          "d": "Platon, traduction de Victor Cousin (Œuvres de Platon, tome I, 1846) : la défense de Socrate devant ses juges.",
+          "k": "livre",
+          "s": true
+        },
+        {
+          "t": "Lettre à Ménécée (traduction O. Hamelin)",
+          "u": "https://fr.wikisource.org/wiki/Lettre_à_Ménécée_(traduction_O._Hamelin)",
+          "d": "Épicure, traduction d'Octave Hamelin parue dans la Revue de métaphysique et de morale en 1910.",
+          "k": "livre",
+          "s": true
+        },
+        {
+          "t": "Manuel d'Épictète (trad. Guyau)",
+          "u": "https://fr.wikisource.org/wiki/Manuel_d’Épictète_(trad._Guyau)",
+          "d": "Traduction de Jean-Marie Guyau (Delagrave, 1875) ; chapitre I : ce qui dépend de nous et ce qui n'en dépend pas.",
+          "k": "livre",
+          "s": true
+        },
+        {
+          "t": "La Morale d'Aristote, traduction Thurot",
+          "u": "https://fr.wikisource.org/wiki/La_Morale_d’Aristote/Traduction_Thurot",
+          "d": "Éthique à Nicomaque, traduction de Jean-François Thurot (Didot, 1823) : bonheur, vertu, juste milieu.",
+          "k": "livre",
+          "s": true
+        },
+        {
+          "t": "De la Vie heureuse (trad. Baillard)",
+          "u": "https://fr.wikisource.org/wiki/De_la_Vie_heureuse_(trad._Baillard)",
+          "d": "Sénèque, traduction de Joseph Baillard (Œuvres complètes, Hachette, 1914).",
+          "k": "livre",
+          "s": true
+        },
+        {
+          "t": "Le Prince",
+          "u": "https://fr.wikisource.org/wiki/Le_Prince",
+          "d": "Machiavel, traduction de Jean-Vincent Périès (Charpentier, 1855) ; chapitres XV et XVIII sur la ruse du prince.",
+          "k": "livre",
+          "s": true
+        },
+        {
+          "t": "Discours de la méthode",
+          "u": "https://fr.wikisource.org/wiki/Discours_de_la_méthode",
+          "d": "Descartes, page des éditions disponibles ; la quatrième partie contient le « je pense, donc je suis ».",
+          "k": "livre"
+        },
+        {
+          "t": "Méditations métaphysiques",
+          "u": "https://fr.wikisource.org/wiki/Méditations_métaphysiques",
+          "d": "Descartes, édition de Victor Cousin (1824) ; la Méditation quatrième traite du libre arbitre et de l'erreur.",
+          "k": "livre",
+          "s": true
+        },
+        {
+          "t": "Pensées (Pascal)",
+          "u": "https://fr.wikisource.org/wiki/Pensées_(Pascal)",
+          "d": "Page des éditions des Pensées, dont celle de Léon Brunschvicg (fragments 347 et 348 sur le roseau pensant).",
+          "k": "livre",
+          "s": true
+        },
+        {
+          "t": "Éthique (Saisset, 1861)",
+          "u": "https://fr.wikisource.org/wiki/Éthique_(Saisset,_1861)",
+          "d": "Spinoza, traduction d'Émile Saisset (Charpentier, 1861) : affects, servitude et liberté humaine.",
+          "k": "livre",
+          "s": true
+        },
+        {
+          "t": "Traité théologico-politique",
+          "u": "https://fr.wikisource.org/wiki/Traité_théologico-politique",
+          "d": "Spinoza, traduction d'Émile Saisset ; le chapitre XX défend la liberté de penser dans l'État.",
+          "k": "livre",
+          "s": true
+        },
+        {
+          "t": "Discours sur l'origine et les fondements de l'inégalité parmi les hommes",
+          "u": "https://fr.wikisource.org/wiki/Discours_sur_l'origine_et_les_fondements_de_l'inégalité_parmi_les_hommes",
+          "d": "Rousseau, 1755 ; la seconde partie s'ouvre sur l'origine de la propriété et de la société civile.",
+          "k": "livre",
+          "s": true
+        },
+        {
+          "t": "Du contrat social",
+          "u": "https://fr.wikisource.org/wiki/Du_contrat_social",
+          "d": "Rousseau, 1762, éditions de 1762, 1782 et éditions savantes ; livre I sur le pacte social.",
+          "k": "livre",
+          "s": true
+        },
+        {
+          "t": "Réponse à cette question : Qu'est-ce que les lumières ?",
+          "u": "https://fr.wikisource.org/wiki/Qu’est-ce_que_les_Lumières_%3F",
+          "d": "Kant, 1784, traduction de Jules Barni (1853) : sortir de la minorité et penser par soi-même.",
+          "k": "livre"
+        },
+        {
+          "t": "Fondements de la métaphysique des mœurs (trad. Delbos)",
+          "u": "https://fr.wikisource.org/wiki/Fondements_de_la_métaphysique_des_mœurs_(trad._Delbos)",
+          "d": "Kant, 1785, traduction de Victor Delbos : bonne volonté, devoir, impératif catégorique.",
+          "k": "livre",
+          "s": true
+        },
+        {
+          "t": "De la liberté",
+          "u": "https://fr.wikisource.org/wiki/De_la_liberté",
+          "d": "John Stuart Mill, 1859, traduction de Charles Brook Dupont-White (Guillaumin, 1860) ; chapitre II sur la liberté de pensée et de discussion.",
+          "k": "livre"
+        },
+        {
+          "t": "Ainsi parlait Zarathoustra",
+          "u": "https://fr.wikisource.org/wiki/Ainsi_parlait_Zarathoustra",
+          "d": "Nietzsche, traduction d'Henri Albert (Mercure de France, 1903) ; « De la nouvelle idole » sur l'État.",
+          "k": "livre",
+          "s": true
+        },
+        {
+          "t": "De l'esprit des lois",
+          "u": "https://fr.wikisource.org/wiki/De_l’esprit_des_lois",
+          "d": "Montesquieu, 1748, éditions disponibles ; livre XI sur la liberté politique et la séparation des pouvoirs.",
+          "k": "livre",
+          "s": true
+        }
+      ]
+    },
+    {
+      "t": "Sources savantes",
+      "l": [
+        {
+          "t": "Free Will",
+          "u": "https://plato.stanford.edu/entries/freewill/",
+          "d": "Stanford Encyclopedia of Philosophy, Timothy O'Connor et Christopher Franklin (révision 2022) : libre arbitre et déterminisme, en anglais.",
+          "k": "article"
+        },
+        {
+          "t": "Kant's Moral Philosophy",
+          "u": "https://plato.stanford.edu/entries/kant-moral/",
+          "d": "Stanford Encyclopedia of Philosophy, Robert Johnson et Adam Cureton (révision 2025) : devoir, bonne volonté, impératif catégorique.",
+          "k": "article"
+        },
+        {
+          "t": "Happiness",
+          "u": "https://plato.stanford.edu/entries/happiness/",
+          "d": "Stanford Encyclopedia of Philosophy, Dan Haybron (révision 2020) : définitions philosophiques et psychologiques du bonheur, en anglais.",
+          "k": "article"
+        },
+        {
+          "t": "Consciousness",
+          "u": "https://plato.stanford.edu/entries/consciousness/",
+          "d": "Stanford Encyclopedia of Philosophy, Robert Van Gulick (révision 2014) : notions et théories de la conscience, en anglais.",
+          "k": "article"
+        },
+        {
+          "t": "Epicurus",
+          "u": "https://plato.stanford.edu/entries/epicurus/",
+          "d": "Stanford Encyclopedia of Philosophy, David Konstan (révision 2022) : physique, éthique du plaisir et crainte de la mort.",
+          "k": "article"
+        },
+        {
+          "t": "Epictetus",
+          "u": "https://plato.stanford.edu/entries/epictetus/",
+          "d": "Stanford Encyclopedia of Philosophy, Margaret Graver (révision 2025) : la vie d'Épictète, le Manuel et l'éthique stoïcienne.",
+          "k": "article"
+        },
+        {
+          "t": "Baruch Spinoza",
+          "u": "https://plato.stanford.edu/entries/spinoza/",
+          "d": "Stanford Encyclopedia of Philosophy, Steven Nadler (révision 2023) : métaphysique, nécessité, passions et liberté chez Spinoza.",
+          "k": "article"
+        },
+        {
+          "t": "Epicurus",
+          "u": "https://iep.utm.edu/epicur/",
+          "d": "Internet Encyclopedia of Philosophy, Tim O'Keefe (Georgia State University) : vie, physique et éthique d'Épicure, en anglais.",
+          "k": "article"
+        },
+        {
+          "t": "Conscience (GP)",
+          "u": "https://encyclo-philo.fr/item/74",
+          "d": "L'Encyclopédie philosophique (revue en ligne, ISSN 2606-6661), Marie Guillot, 2016 : difficultés d'une définition de la conscience.",
+          "k": "article"
+        },
+        {
+          "t": "Devoir (GP)",
+          "u": "https://encyclo-philo.fr/item/1749",
+          "d": "L'Encyclopédie philosophique, Maxime Kristanek : le devoir comme raison catégorique et prépondérante d'agir.",
+          "k": "article"
+        },
+        {
+          "t": "Kant (GP)",
+          "u": "https://encyclo-philo.fr/item/5",
+          "d": "L'Encyclopédie philosophique, Paul Clavier, 2016 : présentation d'ensemble de la philosophie critique de Kant.",
+          "k": "article"
+        }
+      ]
+    },
+    {
+      "t": "Images et œuvres d'art",
+      "l": [
+        {
+          "t": "Wikimedia Commons",
+          "u": "https://commons.wikimedia.org/",
+          "d": "Banque de médias libres ; portraits de philosophes et tableaux du domaine public, avec auteur et licence de chaque image.",
+          "k": "images",
+          "s": true
+        },
+        {
+          "t": "Category:Portrait paintings of philosophers",
+          "u": "https://commons.wikimedia.org/wiki/Category:Portrait_paintings_of_philosophers",
+          "d": "Wikimedia Commons : portraits peints de philosophes, classés par personne.",
+          "k": "images"
+        },
+        {
+          "t": "Category:The School of Athens by Raphael",
+          "u": "https://commons.wikimedia.org/wiki/Category:The_School_of_Athens_by_Raphael",
+          "d": "Wikimedia Commons : reproductions et détails de L'École d'Athènes de Raphaël (1509-1511), Platon et Aristote au centre.",
+          "k": "images"
+        },
+        {
+          "t": "Le 28 juillet 1830. La Liberté guidant le peuple",
+          "u": "https://collections.louvre.fr/ark:/53355/cl010065872",
+          "d": "Notice du musée du Louvre (inventaire RF 129) pour le tableau d'Eugène Delacroix, avec images téléchargeables.",
+          "k": "images"
+        },
+        {
+          "t": "Discover Art & Artists, The Art Institute of Chicago",
+          "u": "https://www.artic.edu/collection",
+          "d": "Collection en ligne de l'Art Institute of Chicago : notices et images de tableaux, dont ceux du domaine public.",
+          "k": "images",
+          "s": true
+        }
+      ]
+    },
+    {
+      "t": "Outils et données",
+      "l": [
+        {
+          "t": "BIB·N·PHI, Bibliothèque numérique de philosophie",
+          "u": "https://bibnphi.fr/",
+          "d": "Bibliothèque libre (académie de Montpellier) : 312 œuvres de 66 philosophes en français, avec moteur de recherche plein texte.",
+          "k": "outil"
+        },
+        {
+          "t": "Portail lexical du CNRTL",
+          "u": "https://www.cnrtl.fr/",
+          "d": "Dictionnaires du CNRS (Trésor de la langue française informatisé), étymologie et synonymes, utiles pour définir les notions.",
+          "k": "outil"
+        }
+      ]
+    }
+  ]
+}

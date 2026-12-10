@@ -1,0 +1,244 @@
+{
+  "groupes": [
+    {
+      "t": "Programme et épreuve",
+      "l": [
+        {
+          "t": "Programme d'approfondissement culturel et linguistique en anglais (britannique) pour les classes de première et terminale menant au baccalauréat français international",
+          "u": "https://cache.media.education.gouv.fr/file/10/44/9/ensel822_annexe_1424449.pdf",
+          "d": "Annexe du Bulletin officiel n° 10 du 10 mars 2022 : objectifs de la section britannique, compétences de réception, production, interaction et médiation.",
+          "k": "pdf"
+        },
+        {
+          "t": "Précisions, par section, sur les évaluations spécifiques du baccalauréat français international (BFI)",
+          "u": "https://eduscol.education.gouv.fr/sites/default/files/document/bfi-approfondissement-culturel-et-linguistique-acl-tabeau-synoptique-97437.pdf",
+          "d": "Tableau du ministère (novembre 2025) : formes des sujets de l'écrit de quatre heures et déroulement de l'oral d'ACL, langue par langue.",
+          "k": "pdf"
+        },
+        {
+          "t": "International language standards",
+          "u": "https://www.cambridgeenglish.org/exams-and-tests/cefr/",
+          "d": "Cambridge English présente l'échelle du CECRL en six niveaux, de A1 à C2, avec des exemples d'oraux de A2 à C2.",
+          "k": "site"
+        }
+      ]
+    },
+    {
+      "t": "Grammaire de référence",
+      "l": [
+        {
+          "t": "English Grammar Today",
+          "u": "https://dictionary.cambridge.org/grammar/british-grammar/",
+          "d": "Grammaire de référence de l'anglais écrit et oral, en anglais britannique, publiée sur le Cambridge Dictionary.",
+          "k": "site"
+        },
+        {
+          "t": "Past simple or present perfect?",
+          "u": "https://dictionary.cambridge.org/grammar/british-grammar/present-perfect-simple-or-past-simple",
+          "d": "Cambridge English Grammar Today : différences d'emploi entre prétérit et present perfect, avec exemples.",
+          "k": "site"
+        },
+        {
+          "t": "Conditionals and wishes",
+          "u": "https://dictionary.cambridge.org/grammar/british-grammar/conditionals-and-wishes",
+          "d": "Rubrique de Cambridge English Grammar Today : if, unless, should, as long as, in case, suppose, what if, if only, wish, erreurs typiques.",
+          "k": "site"
+        },
+        {
+          "t": "Inversion",
+          "u": "https://dictionary.cambridge.org/grammar/british-grammar/inversion",
+          "d": "Cambridge English Grammar Today : quand l'inversion se produit, après un adverbe négatif, une expression en not, here et there.",
+          "k": "site"
+        },
+        {
+          "t": "Cleft sentences",
+          "u": "https://dictionary.cambridge.org/grammar/british-grammar/cleft-sentences",
+          "d": "Cambridge English Grammar Today : phrases clivées en it et en wh- (What I need is a holiday).",
+          "k": "site"
+        },
+        {
+          "t": "Reported speech",
+          "u": "https://dictionary.cambridge.org/grammar/british-grammar/reported-speech",
+          "d": "Rubrique de Cambridge English Grammar Today : discours direct et discours indirect.",
+          "k": "site"
+        },
+        {
+          "t": "Easily confused words",
+          "u": "https://dictionary.cambridge.org/grammar/british-grammar/easily-confused-words",
+          "d": "Cambridge English Grammar Today : paires de mots souvent confondus, affect ou effect, imply ou infer, less ou fewer, lay ou lie.",
+          "k": "site"
+        },
+        {
+          "t": "English grammar reference",
+          "u": "https://learnenglish.britishcouncil.org/grammar/english-grammar-reference",
+          "d": "British Council LearnEnglish : fiches de référence sur les pronoms, déterminants, adjectifs, adverbiaux, noms et verbes.",
+          "k": "site"
+        },
+        {
+          "t": "Grammar Introduction",
+          "u": "https://owl.purdue.edu/owl/general_writing/grammar/index.html",
+          "d": "Purdue Online Writing Lab (Purdue University) : articles, accord sujet-verbe, that ou which, temps, verbes irréguliers, pronoms relatifs.",
+          "k": "site"
+        },
+        {
+          "t": "Punctuation Introduction",
+          "u": "https://owl.purdue.edu/owl/general_writing/punctuation/index.html",
+          "d": "Purdue Online Writing Lab : virgules, comma splices, propositions indépendantes et dépendantes, apostrophe, trait d'union, guillemets.",
+          "k": "site"
+        }
+      ]
+    },
+    {
+      "t": "Écriture et méthode de l'essay",
+      "l": [
+        {
+          "t": "Academic Phrasebank",
+          "u": "https://www.phrasebank.manchester.ac.uk/",
+          "d": "Université de Manchester : formules de l'écrit universitaire rangées par fonction, tirées de mémoires et d'articles.",
+          "k": "site"
+        },
+        {
+          "t": "Being cautious (Academic Phrasebank)",
+          "u": "https://www.phrasebank.manchester.ac.uk/using-cautious-language/",
+          "d": "Formules de hedging : verbes, adverbes et modaux pour nuancer une affirmation dans un essay.",
+          "k": "site"
+        },
+        {
+          "t": "Comparing and contrasting (Academic Phrasebank)",
+          "u": "https://www.phrasebank.manchester.ac.uk/compare-and-contrast/",
+          "d": "Formules pour comparer deux objets, en souligner les ressemblances et les différences, paragraphe par paragraphe.",
+          "k": "site"
+        },
+        {
+          "t": "Signalling transition (Academic Phrasebank)",
+          "u": "https://www.phrasebank.manchester.ac.uk/signalling-transition/",
+          "d": "Formules de transition entre deux parties ou deux idées d'un texte argumentatif.",
+          "k": "site"
+        },
+        {
+          "t": "Essay Writing",
+          "u": "https://owl.purdue.edu/owl/general_writing/academic_writing/essay_writing/index.html",
+          "d": "Purdue Online Writing Lab : les quatre genres d'essay (descriptif, narratif, explicatif, argumentatif), une fiche pour chacun.",
+          "k": "site"
+        },
+        {
+          "t": "Argumentative Essays",
+          "u": "https://owl.purdue.edu/owl/general_writing/academic_writing/essay_writing/argumentative_essays.html",
+          "d": "Purdue Online Writing Lab : thèse, transitions, un paragraphe par idée appuyé sur des preuves, objections, conclusion sans idée nouvelle.",
+          "k": "site"
+        },
+        {
+          "t": "Strong Thesis Statements",
+          "u": "https://owl.purdue.edu/owl/general_writing/academic_writing/establishing_arguments/index.html",
+          "d": "Purdue Online Writing Lab : une thèse discutable et assez précise, avec des exemples de thèses faibles reformulées.",
+          "k": "site"
+        },
+        {
+          "t": "On Paragraphs",
+          "u": "https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/index.html",
+          "d": "Purdue Online Writing Lab : unité, cohérence, topic sentence et développement suffisant du paragraphe, transitions et signposts.",
+          "k": "site"
+        },
+        {
+          "t": "Politics and the English Language",
+          "u": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/",
+          "d": "Essai de George Orwell (1946) sur la langue vague et les clichés, avec ses six règles d'écriture claire ; texte publié par l'Orwell Foundation.",
+          "k": "article"
+        },
+        {
+          "t": "The Elements of Style",
+          "u": "https://www.gutenberg.org/ebooks/37134",
+          "d": "Manuel de William Strunk (1918-1920), domaine public : règles d'usage, principes de composition, mots et expressions souvent mal employés.",
+          "k": "livre"
+        }
+      ]
+    },
+    {
+      "t": "Dictionnaires",
+      "l": [
+        {
+          "t": "Cambridge Dictionary",
+          "u": "https://dictionary.cambridge.org/",
+          "d": "Dictionnaire d'apprenant en ligne : définitions, prononciations britannique et américaine, exemples, thésaurus, dictionnaire anglais-français.",
+          "k": "outil"
+        },
+        {
+          "t": "Oxford Learner's Dictionaries",
+          "u": "https://www.oxfordlearnersdictionaries.com/",
+          "d": "Oxford Advanced Learner's Dictionary : définitions, niveau CECRL des mots, prononciation, notes d'usage et listes de vocabulaire.",
+          "k": "outil"
+        },
+        {
+          "t": "Longman Dictionary of Contemporary English",
+          "u": "https://www.ldoceonline.com/",
+          "d": "Dictionnaire d'apprenant Longman en accès libre : définitions, exemples, prononciation britannique et américaine.",
+          "k": "outil"
+        },
+        {
+          "t": "Merriam-Webster",
+          "u": "https://www.merriam-webster.com/",
+          "d": "Dictionnaire de référence de l'anglais américain, avec thésaurus et notes d'usage.",
+          "k": "outil"
+        }
+      ]
+    },
+    {
+      "t": "Corpus et collocations",
+      "l": [
+        {
+          "t": "ozdic",
+          "u": "https://ozdic.com/",
+          "d": "Dictionnaire de collocations pour apprenants (74 000 entrées) : quels verbes, adjectifs et prépositions accompagnent un mot.",
+          "k": "outil"
+        },
+        {
+          "t": "Just The Word",
+          "u": "https://www.just-the-word.com/",
+          "d": "Outil de collocations tiré d'un corpus : combinaisons attestées d'un mot, alternatives et erreurs fréquentes d'apprenants.",
+          "k": "outil"
+        },
+        {
+          "t": "SKELL",
+          "u": "https://skell.sketchengine.eu/",
+          "d": "Sketch Engine for Language Learning : exemples authentiques tirés d'un grand corpus, collocations et mots proches, en accès gratuit.",
+          "k": "outil"
+        },
+        {
+          "t": "OPAL (Oxford Phrasal Academic Lexicon)",
+          "u": "https://www.oxfordlearnersdictionaries.com/wordlists/opal",
+          "d": "Quatre listes Oxford de mots et d'expressions de l'anglais universitaire, à l'écrit et à l'oral.",
+          "k": "donnees"
+        }
+      ]
+    },
+    {
+      "t": "Écouter",
+      "l": [
+        {
+          "t": "BBC Learning English",
+          "u": "https://www.bbc.co.uk/learningenglish/",
+          "d": "Service de la BBC pour apprenants : cours par niveau, grammaire, vocabulaire, prononciation et podcasts.",
+          "k": "site"
+        },
+        {
+          "t": "6 Minute English",
+          "u": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english",
+          "d": "BBC Learning English : épisode hebdomadaire de six minutes sur un sujet varié, extraits de radio de la BBC, vocabulaire clé, transcription.",
+          "k": "chaine"
+        },
+        {
+          "t": "Towards Advanced",
+          "u": "https://www.bbc.co.uk/learningenglish/english/course/towards-advanced",
+          "d": "Cours de BBC Learning English pour apprenants de niveau élevé, en unités, vers un anglais proche de celui d'un natif.",
+          "k": "site"
+        },
+        {
+          "t": "In Our Time (BBC Radio 4)",
+          "u": "https://www.bbc.co.uk/programmes/b006qykl",
+          "d": "Émission de BBC Radio 4 : un animateur et ses invités discutent des idées, des personnes et des événements qui ont façonné le monde.",
+          "k": "chaine"
+        }
+      ]
+    }
+  ]
+}

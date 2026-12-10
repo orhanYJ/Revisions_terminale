@@ -117,7 +117,7 @@
       s.onload = function () {
         var D = window.PAR_COEUR_DATA && window.PAR_COEUR_DATA[src.site];
         if (!D) return erreur();
-        DATA[src.site] = D; styleSite(D);
+        DATA[src.site] = filtrerReserve(D); styleSite(D);
         if (--reste === 0 && !rate) { preparer(); fin(); }
       };
       s.onerror = erreur;
@@ -125,7 +125,21 @@
     });
     function erreur() { if (rate) return; rate = true; (ko || erreurChargement)(); }
   }
-  function erreurChargement() { ecran.innerHTML = '<div class="vide"><p>Les cartes n\'ont pas pu être chargées. Vérifie la connexion, puis réessaie.</p><button class="btn" data-a="fermer">' + (APPLI ? "Revenir" : "Fermer") + '</button></div>'; }
+  /* sans l'espace réservé : les cartes « rs » (analyse rédigée) disparaissent, le détail des cartes « xrs » aussi */
+  function reserveOuverte() { try { return !!window.RESERVE || localStorage.getItem("hub-reserve") === "1"; } catch (e) { return !!window.RESERVE; } }
+  function filtrerReserve(D) {
+    if (reserveOuverte() || D.filtre) return D;
+    D.unites = D.unites.filter(function (u) {
+      u.paquets = u.paquets.filter(function (p) {
+        p.cartes = p.cartes.filter(function (k) { if (k.xrs) { delete k.x; delete k.xfr; } return !k.rs; });
+        return p.cartes.length > 0;
+      });
+      return u.paquets.length > 0;
+    });
+    D.filtre = true;
+    return D;
+  }
+  function erreurChargement() { ecran.innerHTML = '<div class="vide"><p>Les cartes n\'ont pas pu être chargées. Vérifie la connexion</p><button class="btn" data-a="fermer">' + (APPLI ? "Revenir" : "Fermer") + '</button></div>'; }
   function charger(fin) { chargerSites(SOURCES.map(function (s) { return s.site; }), fin); }
   function siteDe(id) { return String(id).split(":")[0]; }
   function vues(liste) { return liste.filter(function (k) { return etat.cartes[k.id]; }); }
@@ -348,11 +362,11 @@
   }
   function message(nd, pro) {
     var h = new Date().getHours(), pr = window.Compte && Compte.profil() ? Compte.profil().nom : "";
-    var salut = (h < 12 ? "Bonjour" : h < 18 ? "Salut" : "Bonsoir") + (pr ? " " + pr : "") + " !";
-    if (!vues(CARTES).length) return salut + " Je suis " + NOM_MASCOTTE + ". Ici, on apprend par cœur ce qu'il faut savoir sans réfléchir le jour du bac. Commence par le premier paquet : quelques cartes, cinq minutes.";
-    if (nd) return salut + " " + pluriel(nd, "carte t'attend", "cartes t'attendent") + " aujourd'hui. Les revoir maintenant, c'est ce qui les fait rester.";
-    if (pro) return salut + " Rien à revoir pour l'instant. Un paquet de plus ?";
-    return "Tu as vu toutes les cartes de ce site. Reviens quand elles seront dues, ou entraîne-toi librement.";
+    var salut = (h >= 5 && h < 18 ? "Bonjour" : "Bonsoir") + (pr ? " " + pr : "") + ".";
+    if (!vues(CARTES).length) return salut + " " + pluriel(CARTES.length, "carte") + " à découvrir";
+    if (nd) return salut + " " + pluriel(nd, "carte à revoir", "cartes à revoir") + " aujourd'hui";
+    if (pro) return salut + " Rien à revoir pour l'instant";
+    return "Toutes les cartes de ce site sont vues";
   }
   function accueil() {
     S = null;
@@ -367,38 +381,51 @@
     h += '<div class="actions">';
     if (nd) h += '<button class="btn grand acc" data-a="reviser">' + IC.boucle + '<span>Réviser <small>' + pluriel(Math.min(nd, PAQUET_REV), "carte") + (nd > PAQUET_REV ? ' sur ' + nd : '') + '</small></span></button>';
     if (pro) h += '<button class="btn grand ' + (nd ? '' : 'acc') + '" data-a="apprendre" data-u="' + pro.u.n + '" data-p="' + pro.n + '">' + IC.plus + '<span>Apprendre <small>' + esc(pro.u.court) + ' · ' + esc(pro.titre) + '</small></span></button>';
-    if (nv >= 4) h += '<button class="btn grand" data-a="libre">' + IC.de + '<span>Entraînement libre <small>sans toucher aux boîtes</small></span></button>';
+    if (nv >= 4) h += '<button class="btn grand" data-a="libre">' + IC.de + '<span>Entraînement libre <small>boîtes inchangées</small></span></button>';
     var ndif = cartesDifficiles().length;
     if (ndif >= 3) h += '<button class="btn grand" data-a="difficiles">' + IC.cible + '<span>Mes cartes difficiles <small>' + pluriel(ndif, "carte ratée plusieurs fois", "cartes ratées plusieurs fois") + (ndif > LIBRE_N ? ' · ' + LIBRE_N + ' par séance' : '') + '</small></span></button>';
     h += '</div>';
     if (ailH) h += '<div class="ailleurs"><b>À revoir dans tes autres matières</b>' + ailH + '</div>';
     h += '<div class="stats"><div><b>' + nv + '</b><span>vues sur ' + CARTES.length + '</span></div><div><b>' + na + '</b><span>acquises</span></div><div><b>' + nd + '</b><span>à revoir</span></div></div>';
     h += '<h2 class="sec">Le parcours</h2>';
-    UNITES.forEach(function (u) {
-      var t = cartesU(u), v = vues(t).length, a = acquises(t).length, ouv = deplies[u.id] !== undefined ? deplies[u.id] : (pro && pro.u === u);
-      h += '<section class="unite' + (ouv ? ' ouverte' : '') + '" id="u-' + esc(u.id) + '"><button class="u-tete" data-a="deplier" data-u="' + u.n + '" aria-expanded="' + !!ouv + '">' +
-        '<span class="u-t"><b>' + esc(u.court) + '</b><small>' + v + ' / ' + t.length + ' vues · ' + a + ' acquises</small></span>' +
-        '<span class="u-jauge" aria-hidden="true"><i style="width:' + Math.round(v / t.length * 100) + '%"></i><i class="a" style="width:' + Math.round(a / t.length * 100) + '%"></i></span>' + IC.chevron + '</button>' +
-        '<ol class="noeuds">' + u.paquets.map(function (p, i) {
-          var fait = paquetFait(p), acq = fait && acquises(p.cartes).length === p.cartes.length, prochain = p === pro;
-          return '<li style="--dx:' + [0, 44, 66, 44, 0, -44, -66, -44][i % 8] + 'px"><button class="noeud' + (fait ? ' fait' : '') + (acq ? ' acq' : '') + (prochain ? ' prochain' : '') + '" data-a="paquet" data-u="' + u.n + '" data-p="' + i + '" aria-label="' + esc(p.titre) + (fait ? ' (vu)' : '') + '">' +
-            (acq ? IC.etoile : fait ? IC.coche : '<span>' + (i + 1) + '</span>') + '</button><span class="n-t">' + esc(p.titre) + ' <small>' + pluriel(p.cartes.length, "carte") + '</small></span></li>';
-        }).join("") + '</ol></section>';
-    });
+    var D = dues();
+    UNITES.forEach(function (u) { h += uniteHTML(u, D, pro); });
     h += '<h2 class="sec">Profil</h2><div class="profil">' +
       '<div class="p-niv">' + bristol("joie", 64) + '<div><b>Niveau ' + n + ' · ' + esc(titre(n)) + '</b><div class="jauge"><i style="width:' + Math.round((etat.xp - bas) / (haut - bas) * 100) + '%"></i></div><small>' + (etat.xp - bas) + ' / ' + (haut - bas) + ' XP · série de ' + pluriel(serie(), "semaine") + '</small></div></div>' +
       '<label class="ligne"><input type="checkbox" data-a="son"' + (etat.son !== false ? ' checked' : '') + '> Sons et vibrations</label>' +
       (window.Compte ? '<div class="compte-pq"></div>' : '') +
-      '<details><summary>Comment ça marche</summary><p>Un paquet = quelques cartes nouvelles : tu les découvres, tu les reconnais parmi d\'autres, puis tu les retrouves de tête. Ensuite chaque carte revient le lendemain, puis à 3, 7, 14, 30 et 60 jours si tu la sais ; une carte ratée revient le lendemain. Elle est acquise à partir de la boîte 4. Pas de séance obligatoire : les cartes dues t\'attendent.</p>' +
-      '<p>Ta progression est enregistrée sur ce téléphone et partagée entre tous les sites de révision : un seul niveau, une seule série. Pour la retrouver sur un autre appareil, connecte-toi avec Google (carte « Compte ») ; sans compte, enregistre-la dans un fichier, puis ouvre ce fichier sur l\'autre appareil.</p>' +
+      '<details><summary>Comment ça marche</summary><p>Un paquet = quelques cartes nouvelles : tu les découvres, tu les reconnais parmi d\'autres, puis tu les retrouves de tête. Ensuite chaque carte revient le lendemain, puis à 3, 7, 14, 30 et 60 jours si tu la sais ; une carte ratée revient le lendemain. Elle est acquise à partir de la boîte 4. Pas de séance obligatoire</p>' +
+      '<p>Progression commune à tous les sites de révision : un seul niveau, une seule série. Sur un autre appareil : connexion Google (carte « Compte »), ou fichier enregistré ici puis rouvert là-bas</p>' +
       '<div class="ligne-btn"><button class="btn petit" data-a="exporter">Enregistrer ma progression</button><label class="btn petit">Reprendre une progression<input type="file" accept=".json,application/json" data-a="importer" hidden></label></div></details>' +
-      (stockageOk ? '' : '<p class="alerte">Ce navigateur refuse l\'enregistrement : ta progression sera perdue en fermant la page.</p>') + '</div>';
+      (stockageOk ? '' : '<p class="alerte">Ce navigateur refuse l\'enregistrement : ta progression sera perdue en fermant la page</p>') + '</div>';
     ecran.innerHTML = h;
     ecran.scrollTop = 0;
     if (window.Compte) Compte.carte(ecran.querySelector(".compte-pq"));
     var f = ecran.querySelector(".actions .btn"); if (f) f.focus({ preventScroll: true });
     var cb = ecran.querySelector("[data-a=son]"); if (cb) cb.onchange = function () { etat.son = cb.checked; enregistrer(); };
     var fi = ecran.querySelector("[data-a=importer]"); if (fi) fi.onchange = function () { importer(fi.files[0]); };
+  }
+  /* un chapitre (une unité) du parcours : en-tête qui se déplie, boutons du chapitre, paquets */
+  function uniteHTML(u, D, pro) {
+    var t = cartesU(u), v = vues(t).length, a = acquises(t).length, ouv = deplies[u.id] !== undefined ? deplies[u.id] : (pro && pro.u === u);
+    return '<section class="unite' + (ouv ? ' ouverte' : '') + '" id="u-' + esc(u.id) + '"><button class="u-tete" data-a="deplier" data-u="' + u.n + '" aria-expanded="' + !!ouv + '">' +
+      '<span class="u-t"><b>' + esc(u.court) + '</b><small>' + v + ' / ' + t.length + ' vues · ' + a + ' acquises</small></span>' +
+      '<span class="u-jauge" aria-hidden="true"><i style="width:' + Math.round(v / t.length * 100) + '%"></i><i class="a" style="width:' + Math.round(a / t.length * 100) + '%"></i></span>' + IC.chevron + '</button>' +
+      actionsU(u, t, D) +
+      '<ol class="noeuds">' + u.paquets.map(function (p, i) {
+        var fait = paquetFait(p), acq = fait && acquises(p.cartes).length === p.cartes.length, prochain = p === pro;
+        return '<li style="--dx:' + [0, 44, 66, 44, 0, -44, -66, -44][i % 8] + 'px"><button class="noeud' + (fait ? ' fait' : '') + (acq ? ' acq' : '') + (prochain ? ' prochain' : '') + '" data-a="paquet" data-u="' + u.n + '" data-p="' + i + '" aria-label="' + esc(p.titre) + (fait ? ' (vu)' : '') + '">' +
+          (acq ? IC.etoile : fait ? IC.coche : '<span>' + (i + 1) + '</span>') + '</button><span class="n-t">' + esc(p.titre) + ' <small>' + pluriel(p.cartes.length, "carte") + '</small></span></li>';
+      }).join("") + '</ol></section>';
+  }
+  /* boutons d'un chapitre déplié : réviser ses cartes dues, s'entraîner sur ses cartes vues, ses cartes difficiles */
+  function actionsU(u, t, D) {
+    var nd = D.filter(function (k) { return k.u === u; }).length, nv = vues(t).length, ndif = cartesDifficiles(t).length, h = "";
+    if (APPLI && premierNonFait(u)) h += '<button class="btn petit' + (nd ? '' : ' acc') + '" data-a="u-apprendre" data-u="' + u.n + '">' + IC.plus + '<span>Apprendre</span></button>';
+    if (nd) h += '<button class="btn petit acc" data-a="u-reviser" data-u="' + u.n + '">' + IC.boucle + '<span>Réviser · ' + Math.min(nd, PAQUET_REV) + '</span></button>';
+    if (nv >= 4) h += '<button class="btn petit" data-a="u-libre" data-u="' + u.n + '">' + IC.de + '<span>S\'entraîner</span></button>';
+    if (ndif >= 3) h += '<button class="btn petit" data-a="u-difficiles" data-u="' + u.n + '">' + IC.cible + '<span>Difficiles · ' + Math.min(ndif, LIBRE_N) + '</span></button>';
+    return h ? '<div class="u-act" role="group" aria-label="' + esc(u.court) + '">' + h + '</div>' : '';
   }
   function importer(f) {
     if (!f) return;
@@ -409,7 +436,7 @@
         if (!e || e.app !== "par-coeur" || typeof e.cartes !== "object") throw 0;
         if (!confirm("Remplacer la progression de ce téléphone par celle du fichier ?")) return;
         etat = e; etat.jours = etat.jours || {}; etat.sites = etat.sites || {}; enregistrer(); accueil();
-      } catch (x) { alert("Ce fichier n'est pas une progression « Par cœur »."); }
+      } catch (x) { alert("Ce fichier n'est pas une progression « Par cœur »"); }
     };
     r.readAsText(f);
   }
@@ -432,9 +459,12 @@
     if (a === "libre") return demarrer("libre");
     if (a === "difficiles") return demarrer("difficiles");
     if (a === "exporter") return exporter();
+    if (a === "u-reviser" || a === "u-libre" || a === "u-difficiles")
+      return demarrer({ "u-reviser": "revision", "u-libre": "libre", "u-difficiles": "difficiles" }[a], null, null, UNITES[+b.getAttribute("data-u")]);
+    if (a === "u-apprendre") { var uu = UNITES[+b.getAttribute("data-u")], pp = premierNonFait(uu); return pp && demarrer("apprendre", pp, null, uu); }
     if (a === "apprendre" || a === "paquet") {
       var p = UNITES[+b.getAttribute("data-u")].paquets[+b.getAttribute("data-p")];
-      return demarrer(paquetFait(p) ? "repasse" : "apprendre", p);
+      return demarrer(paquetFait(p) ? "repasse" : "apprendre", p, null, APPLI ? p.u : null);
     }
     if (a === "deplier") {
       var u = UNITES[+b.getAttribute("data-u")], sec = b.parentNode, o = !sec.classList.contains("ouverte");
@@ -690,22 +720,25 @@
     if ((e.k === "rappel" || e.k === "tape") && difficile(etat.cartes[k.id]) && peutQCM(k)) return [{ k: "qcm", id: k.id, mode: mode, aide: true }, e];
     return [e];
   }
-  /* imposee : liste de cartes choisie ailleurs (cartes fragiles du bilan de la semaine de l'appli) */
-  function demarrer(type, p, imposee) {
-    var et = [];
+  /* imposee : liste de cartes choisie ailleurs (cartes fragiles du bilan de la semaine de l'appli) ;
+     u : un chapitre (une unité) choisi par l'élève, la séance ne prend que ses cartes */
+  function premierNonFait(u) { for (var i = 0; i < u.paquets.length; i++) if (!paquetFait(u.paquets[i])) return u.paquets[i]; return null; }
+  function duesDe(u) { return u ? dues().filter(function (k) { return k.u === u; }) : dues(); }
+  function demarrer(type, p, imposee, u) {
+    var et = [], pool = u ? cartesU(u) : CARTES;
     if (type === "apprendre") et = etapesApprendre(p);
     else {
       var liste;
-      if (type === "revision") liste = dues().sort(function (a, b) { return etat.cartes[a.id].due - etat.cartes[b.id].due; }).slice(0, PAQUET_REV);
+      if (type === "revision") liste = duesDe(u).sort(function (a, b) { return etat.cartes[a.id].due - etat.cartes[b.id].due; }).slice(0, PAQUET_REV);
       else if (type === "repasse") liste = p.cartes.slice();
-      else if (type === "difficiles") liste = (imposee || cartesDifficiles()).slice(0, LIBRE_N);   /* les plus fragiles d'abord */
-      else liste = vues(CARTES).map(function (k) { var s = etat.cartes[k.id]; return { k: k, p: (7 - s.b) * 1.2 + Math.max(0, s.ko * 2 - s.ok) + Math.random() * 4 }; })
+      else if (type === "difficiles") liste = (imposee || cartesDifficiles(u ? pool : null)).slice(0, LIBRE_N);   /* les plus fragiles d'abord */
+      else liste = vues(pool).map(function (k) { var s = etat.cartes[k.id]; return { k: k, p: (7 - s.b) * 1.2 + Math.max(0, s.ko * 2 - s.ok) + Math.random() * 4 }; })
         .sort(function (a, b) { return b.p - a.p; }).slice(0, LIBRE_N).map(function (x) { return x.k; });
       if (!liste.length) return;
       (type === "difficiles" ? liste : melange(liste)).forEach(function (k) { et = et.concat(etapesRevue(k, type)); });
-      if (type !== "difficiles") inserer(et, exosGroupe(liste, vues(CARTES)));
+      if (type !== "difficiles") inserer(et, exosGroupe(liste, vues(pool)));
     }
-    lancer(type, et, { p: p, imposee: !!imposee });
+    lancer(type, et, { p: p, imposee: !!imposee, u: u || null });
   }
   function lancer(type, et, extra) {
     var premiere = !((etat.temps || {})[aujourdhui()] > 0);
@@ -718,7 +751,7 @@
   }
   function quitterSeance() {
     if (!S) return;
-    if (S.j > 0 && S.j < S.etapes.length && !confirm("Quitter la séance ? Ce que tu as déjà fait est enregistré.")) return;
+    if (S.j > 0 && S.j < S.etapes.length && !confirm("Quitter la séance ? Ce qui est fait reste enregistré")) return;
     history.back();   /* popstate revient à l'accueil */
   }
   function progres() { var i = barre.querySelector(".prog i"); if (i) i.style.width = Math.min(100, Math.round(S.j / Math.max(1, S.etapes.length) * 100)) + "%"; }
@@ -752,7 +785,7 @@
       '<div class="carte decouvre">' + ctx(k) + '<div class="q">' + k.q + '</div>' + (k.cit ? '<blockquote class="cit">' + esc(k.cit) + '</blockquote>' : '') +
       '<div class="r">' + k.r + '</div>' + (k.pts ? '<ul class="pts">' + k.pts.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul>' : '') +
       (k.x ? '<div class="x">' + k.x + '</div>' : '') + frHTML(k) + '</div>' +
-      '<p class="astuce">Lis la carte, redis-la dans ta tête. Tu vas la retrouver juste après.</p>' + pied(bouton("cont", "J'ai lu"));
+      pied(bouton("cont", "J'ai lu"));
     surClic("cont", function () { S.xp += 1; etat.xp += 1; chrono("decouvre"); activite(k.site, true, true); suivant(); });
   }
 
@@ -785,12 +818,11 @@
     var k = CARTE[it.id], q = it.inv ? k.r : k.q, r = it.inv ? k.q : k.r, qq = it.inv ? (k.qqi || "À quoi cela correspond-il ?") : (k.qq || "La réponse ?");
     ecran.innerHTML = entete(it, "de tête " + compte("rappel")) +
       '<div class="carte flash' + (it.inv ? ' inv' : '') + '" id="flash">' + ctx(k) + '<div class="q">' + q + '</div><p class="qq">' + esc(qq) + '</p><div id="rep"></div></div>' +
-      '<p class="astuce">Dis la réponse dans ta tête (ou écris-la au brouillon), puis retourne la carte.</p>' + pied(bouton("voir", "Voir la réponse"));
+      pied(bouton("voir", "Voir la réponse"));
     surClic("voir", function () {
       son("tourne");
       var f = $("flash"); f.classList.remove("tourne"); void f.offsetWidth; f.classList.add("tourne");
       $("rep").innerHTML = '<div class="r">' + r + '</div>' + xHTML(k) + frHTML(k);
-      ecran.querySelector(".astuce").textContent = "Sois honnête : une carte « pas sue » revient plus vite, c'est fait pour.";
       $("btns").innerHTML = '<button class="btn large ko" id="non">Pas su</button><button class="btn large ok" id="oui">Je savais</button>';
       $("oui").onclick = function () { var g = noter(it, true, 6); son("ok"); vibre(12); plusXP(g, this); suivant(); };
       $("non").onclick = function () {
@@ -805,9 +837,9 @@
      la réponse, son détail et le français restent ouverts, avec un bouton « Continuer » */
   function aideDifficile(k) {
     ecran.querySelectorAll(".carte details").forEach(function (d) { d.open = true; });
-    $("retour").innerHTML = retourHTML("ko", "Carte difficile", '<p class="pq-ctx">Prends le temps de relire la réponse' + (k.x || k.fr ? ' et le détail' : '') + ', redis-la dans ta tête : elle reviendra demain.</p>');
+    $("retour").innerHTML = retourHTML("ko", "Carte difficile", '<p class="pq-ctx">Relis la réponse' + (k.x || k.fr ? ' et le détail' : '') + ' : elle reviendra demain</p>');
     colorer(); animer(ecran.querySelector(".retour .bristol"), "secoue");
-    var a = ecran.querySelector(".astuce"); if (a) a.textContent = "Une carte ratée plusieurs fois : la relire maintenant, c'est ce qui la fait tenir.";
+    var a = ecran.querySelector(".astuce"); if (a) a.textContent = "";
     $("btns").innerHTML = bouton("cont", "Continuer");
     surClic("cont", suivant);
   }
@@ -824,8 +856,8 @@
     var k = CARTE[it.id], info = tapeInfo(k, !!it.inv);
     if (!info) { it.k = principal(k); return etape(); }
     var q = it.inv ? k.r : k.q, r = it.inv ? k.q : k.r, qq = it.inv ? (k.qqi || "Quel est le mot ?") : (k.qq || "La réponse ?");
-    var aide = { date: "Tape l'année ; le jour et le mois si tu les sais.", nom: "Tape le nom : le nom de famille suffit.", perso: "Tape le nom du personnage.",
-      terme: "Tape le mot exact.", titre: "Tape le titre." }[info.genre];
+    var aide = { date: "Tape l'année ; le jour et le mois si tu les sais", nom: "Tape le nom : le nom de famille suffit", perso: "Tape le nom du personnage",
+      terme: "Tape le mot exact", titre: "Tape le titre" }[info.genre];
     ecran.innerHTML = entete(it, "écrire " + compte("tape")) +
       '<div class="carte flash' + (it.inv ? ' inv' : '') + '" id="flash">' + ctx(k) + '<div class="q">' + q + '</div><p class="qq">' + esc(qq) + '</p>' +
       '<form class="tape" id="tape" autocomplete="off" novalidate><input class="saisie" id="saisie" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" placeholder="Ta réponse" aria-label="Ta réponse"></form>' +
@@ -842,11 +874,11 @@
       if (passe) champ.placeholder = "—";
       son("tourne");
       $("rep").innerHTML = (res === "exact" ? '' : '<p class="pq-ctx">' + (bon ? "La réponse exacte :" : "La bonne réponse :") + '</p>') + '<div class="r">' + r + '</div>' + xHTML(k, ouvrir) + frHTML(k, ouvrir);
-      $("retour").innerHTML = retourHTML(bon ? "ok" : "ko", res === "exact" ? "Exact !" : res === "presque" ? "Presque (petite faute)" : passe ? "À retenir" : "Pas tout à fait",
-        res === "presque" ? '<p class="pq-ctx">Compté juste. Regarde l\'orthographe exacte sur la carte.</p>' :
-        ouvrir ? '<p class="pq-ctx">Carte difficile : relis la réponse et le détail, elle reviendra demain.</p>' : '');
+      $("retour").innerHTML = retourHTML(bon ? "ok" : "ko", res === "exact" ? "Exact" : res === "presque" ? "Presque (petite faute)" : passe ? "À retenir" : "Pas tout à fait",
+        res === "presque" ? '<p class="pq-ctx">Compté juste. Regarde l\'orthographe exacte sur la carte</p>' :
+        ouvrir ? '<p class="pq-ctx">Carte difficile, elle reviendra demain</p>' : '');
       colorer(); reagir(bon);
-      var a = ecran.querySelector(".astuce"); if (a) a.textContent = bon ? "Bien tapé." : passe ? "Lis la réponse, redis-la dans ta tête." : "Si ta réponse voulait dire la même chose, touche « J'avais bon ».";
+      var a = ecran.querySelector(".astuce"); if (a) a.textContent = bon || passe ? "" : "Même sens ? Touche « J'avais bon »";
       if (bon) {
         var g = noter(it, true, 8);
         $("btns").innerHTML = bouton("cont", "Continuer");
@@ -912,7 +944,7 @@
       }).join(" ");
     }
     ecran.innerHTML = entete(it, "compléter " + compte("trous")) +
-      '<div class="carte">' + ctx(k) + '<div class="q">' + k.q + '</div><p class="qq">' + esc(k.qq || "Complète la citation.") + '</p>' +
+      '<div class="carte">' + ctx(k) + '<div class="q">' + k.q + '</div><p class="qq">' + esc(k.qq || "Complète la citation") + '</p>' +
       '<blockquote class="cit trous" id="cit">' + texte() + '</blockquote></div>' +
       '<div class="tuiles" id="tuiles">' + it.tuiles.map(function (w, i) { return '<button class="tuile" data-t="' + i + '"' + (it.mis.indexOf(i) >= 0 || fini ? " disabled" : "") + '>' + esc(w) + '</button>'; }).join("") + '</div>' +
       pied(fini ? "" : bouton("valider", "Valider", "large acc"));
@@ -943,20 +975,20 @@
   function etPoints(it) {
     var k = CARTE[it.id];
     ecran.innerHTML = entete(it, "expliquer " + compte("points")) +
-      '<div class="carte flash" id="flash">' + ctx(k) + '<div class="q">' + k.q + '</div><p class="qq">' + esc(k.qq || "Explique, avec les points clés.") + '</p><div id="rep"></div></div>' +
-      '<p class="astuce">Réponds dans ta tête, à voix haute ou au brouillon, puis compare point par point.</p>' + pied(bouton("voir", "Voir les points clés"));
+      '<div class="carte flash" id="flash">' + ctx(k) + '<div class="q">' + k.q + '</div><p class="qq">' + esc(k.qq || "Explique, avec les points clés") + '</p><div id="rep"></div></div>' +
+      '<p class="astuce" hidden></p>' + pied(bouton("voir", "Voir les points clés"));
     surClic("voir", function () {
       son("tourne");
       $("rep").innerHTML = '<div class="r">' + k.r + '</div><ul class="pts coche">' + k.pts.map(function (x, i) {
         return '<li><label><input type="checkbox" data-p="' + i + '"><span>' + x + '</span></label></li>';
       }).join("") + '</ul>' + (k.x ? '<details class="x-pli"><summary>Le détail</summary><div class="x">' + k.x + '</div></details>' : '') + frHTML(k);
-      ecran.querySelector(".astuce").textContent = "Coche les points que tu avais dits. Il en faut au moins " + Math.ceil(k.pts.length * .7) + " sur " + k.pts.length + ".";
+      var as = ecran.querySelector(".astuce"); as.textContent = "Coche les points que tu avais dits, il en faut au moins " + Math.ceil(k.pts.length * .7) + " sur " + k.pts.length; as.hidden = false;
       $("btns").innerHTML = bouton("valider", "Valider");
       surClic("valider", function () {
         var n = ecran.querySelectorAll(".pts input:checked").length, bon = n >= Math.ceil(k.pts.length * .7);
         ecran.querySelectorAll(".pts input").forEach(function (c) { c.disabled = true; });
         var g = noter(it, bon, 8);
-        $("retour").innerHTML = retourHTML(bon ? "ok" : "ko", n + " point" + (n > 1 ? "s" : "") + " sur " + k.pts.length, bon ? "" : '<p class="petit">Elle reviendra vite : relis les points oubliés.</p>');
+        $("retour").innerHTML = retourHTML(bon ? "ok" : "ko", n + " point" + (n > 1 ? "s" : "") + " sur " + k.pts.length, bon ? "" : '<p class="petit">Elle reviendra vite</p>');
         colorer(); reagir(bon);
         $("btns").innerHTML = bouton("cont", "Continuer");
         surClic("cont", suivant);
@@ -998,7 +1030,7 @@
       }).join("");
     }
     ecran.innerHTML = '<div class="etape">' + nomS() + ' · dans l\'ordre</div>' +
-      '<div class="carte"><div class="q">Remets dans l\'ordre chronologique</div><p class="qq">Touche du plus ancien au plus récent.</p></div>' +
+      '<div class="carte"><div class="q">Remets dans l\'ordre chronologique</div><p class="qq">Touche du plus ancien au plus récent</p></div>' +
       '<div class="opts ordre" id="ordre">' + rendre(false) + '</div>' + pied(bouton("valider", "Valider"));
     function brancher() {
       ecran.querySelectorAll(".ordre-el").forEach(function (b) {
@@ -1022,7 +1054,7 @@
     var ks = it.ids.map(function (id) { return CARTE[id]; });
     if (!it.d) { it.g = melange(ks); it.d = melange(ks); it.ok = []; it.err = 0; it.sel = -1; }
     ecran.innerHTML = '<div class="etape">' + nomS() + ' · relier</div>' +
-      '<div class="carte"><div class="q">Relie chaque élément à sa réponse</div><p class="qq">Touche un élément à gauche, puis sa réponse à droite.</p></div>' +
+      '<div class="carte"><div class="q">Relie chaque élément à sa réponse</div></div>' +
       '<div class="relier"><div class="col" id="col-g">' + it.g.map(function (k, i) { return '<button class="rel g" data-i="' + i + '">' + esc(k.qc || sansBalises(k.q)) + '</button>'; }).join("") + '</div>' +
       '<div class="col" id="col-d">' + it.d.map(function (k, i) { return '<button class="rel d" data-i="' + i + '">' + esc(k.rc || sansBalises(k.r)) + '</button>'; }).join("") + '</div></div>' + pied("");
     var G = ecran.querySelectorAll(".rel.g"), Dd = ecran.querySelectorAll(".rel.d");
@@ -1074,7 +1106,7 @@
     enregistrer();
     return g;
   }
-  var BRAVO = ["Exact !", "Bien vu !", "Parfait !", "Nickel !", "Bravo !", "Impeccable !"];
+  var BRAVO = ["Exact", "Juste", "Bonne réponse"];
   function retourHTML(c, t, corps) {
     return '<div class="retour ' + c + '" role="status"><div class="r-tete">' + bristol(c === "ok" ? "joie" : "triste", 44, "mini", S && S.site) + '<b>' + t + '</b></div>' + (corps || "") + '</div>';
   }
@@ -1088,27 +1120,27 @@
   }
 
   function bilan() {
-    var bonus = { apprendre: 20, revision: 10, libre: 0, repasse: 0, dose: 20, difficiles: 0 }[S.type], titreB = "Séance terminée !", sous = "", suite = "";
+    var bonus = { apprendre: 20, revision: 10, libre: 0, repasse: 0, dose: 20, difficiles: 0 }[S.type], titreB = "Séance terminée", sous = "", suite = "";
     chrono();
     if (S.type === "dose") {   /* appli : titre selon la dose du jour */
       var tt = APPLI_TITRE(S); titreB = tt[0]; sous = tt[1];
       suite = '<button class="btn large" id="b-dose">Encore 5 minutes</button>';
     } else if (S.type === "apprendre") {
-      titreB = "Paquet appris !";
-      sous = "Ces cartes reviendront demain, puis de plus en plus espacées.";
-      var nx = prochainPaquet();
+      titreB = "Paquet appris";
+      sous = "Cartes à revoir demain";
+      var nx = S.u ? premierNonFait(S.u) : prochainPaquet();
       if (nx) { S.suite = nx; suite = '<button class="btn large" id="b-suite">Paquet suivant</button>'; }
     } else if (S.type === "revision") {
-      var reste = dues().length;
-      sous = reste ? "Encore " + pluriel(reste, "carte à revoir", "cartes à revoir") + "." : "Toutes tes cartes de " + NOM.toLowerCase() + " sont à jour.";
+      var reste = duesDe(S.u).length;
+      sous = reste ? "Encore " + pluriel(reste, "carte à revoir", "cartes à revoir") + (S.u ? " dans ce chapitre" : "") : S.u ? "Les cartes de ce chapitre sont à jour" : "Toutes tes cartes de " + NOM.toLowerCase() + " sont à jour";
       if (reste) suite = '<button class="btn large" id="b-encore">Encore ' + Math.min(PAQUET_REV, reste) + '</button>';
     } else if (S.type === "difficiles") {
       titreB = S.imposee ? "Cartes fragiles revues" : "Cartes difficiles revues";
-      sous = "Tes boîtes n'ont pas bougé ; une carte ratée revient dès demain. Une carte cesse d'être difficile quand tu la réussis au moins aussi souvent que tu la rates.";
-      if (!S.imposee && cartesDifficiles().length >= 3) suite = '<button class="btn large" id="b-diff">Encore un tour</button>';
+      sous = "Boîtes inchangées, une carte ratée revient demain";
+      if (!S.imposee && cartesDifficiles(S.u ? cartesU(S.u) : null).length >= 3) suite = '<button class="btn large" id="b-diff">Encore un tour</button>';
     } else {
       titreB = "Entraînement terminé";
-      sous = "Tes boîtes n'ont pas bougé ; les cartes ratées reviendront dès demain.";
+      sous = "Boîtes inchangées, cartes ratées à revoir demain";
       if (S.type === "libre") suite = '<button class="btn large" id="b-libre">Encore un tour</button>';
     }
     etat.seances = (etat.seances || 0) + 1;
@@ -1119,7 +1151,7 @@
     var taux = S.total ? Math.round(S.bons / S.total * 100) : 100;
     var depart = nAp > nAv ? 0 : Math.max(0, Math.round((S.xpAvant - bas) / (haut - bas) * 100));
     if (APPLI) { var plus = -1; Object.keys(S.parSite).forEach(function (s) { var x = S.parSite[s].total + S.parSite[s].neuves; if (x > plus) { plus = x; S.site = s; } }); }
-    ecran.innerHTML = '<div class="bilan">' + bristol("joie", 130, "fete", S.site) + '<h1>' + titreB + '</h1><p class="muted">' + esc(sous) + '</p>' +
+    ecran.innerHTML = '<div class="bilan">' + bristol("joie", 130, "fete", S.site) + '<h1>' + titreB + '</h1>' + (sous ? '<p class="muted">' + esc(sous) + '</p>' : '') +
       '<div class="gains"><div class="gain g1"><span>XP GAGNÉS</span><b>' + IC.eclair + '<span id="g-xp">0</span></b></div>' +
       '<div class="gain g2"><span>RÉUSSITE</span><b>' + taux + ' %</b></div>' +
       '<div class="gain g3"><span>MEILLEURE SÉRIE</span><b>' + IC.feu + S.comboMax + '</b></div></div>' +
@@ -1132,10 +1164,11 @@
     son("fin"); if (taux >= 70 || S.type === "apprendre") confettis(S.type === "apprendre" ? 70 : 40);
     surClic("b-fin", function () { history.back(); });
     var b;
-    if ((b = $("b-suite"))) b.onclick = function () { var x = S.suite; puis(function () { demarrer("apprendre", x); }); };
-    if ((b = $("b-encore"))) b.onclick = function () { puis(function () { demarrer("revision"); }); };
-    if ((b = $("b-libre"))) b.onclick = function () { puis(function () { demarrer("libre"); }); };
-    if ((b = $("b-diff"))) b.onclick = function () { puis(function () { demarrer("difficiles"); }); };
+    var su = S.u;   /* une séance lancée sur un chapitre continue sur ce chapitre */
+    if ((b = $("b-suite"))) b.onclick = function () { var x = S.suite; puis(function () { demarrer("apprendre", x, null, su); }); };
+    if ((b = $("b-encore"))) b.onclick = function () { puis(function () { demarrer("revision", null, null, su); }); };
+    if ((b = $("b-libre"))) b.onclick = function () { puis(function () { demarrer("libre", null, null, su); }); };
+    if ((b = $("b-diff"))) b.onclick = function () { puis(function () { demarrer("difficiles", null, null, su); }); };
     if ((b = $("b-rappel"))) b.onclick = function () { puis(function () { APPLI_RAPPEL(); }); };
     if ((b = $("b-dose"))) b.onclick = function () { puis(function () { APPLI_ENCORE(); }); };
     if (nAp > nAv) setTimeout(function () { montrerNiveau(nAp); }, 1400);
@@ -1143,7 +1176,7 @@
   function montrerNiveau(n) {
     var o = document.createElement("div");
     o.className = "niveau-up"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Niveau supérieur");
-    o.innerHTML = '<div class="nu-carte">' + bristol("joie", 130, "fete", S && S.site) + '<div class="etape">Niveau supérieur !</div><div class="nu-n">' + n + '</div><p class="nu-t">' + esc(titre(n)) + '</p><button class="btn large acc">Continuer</button></div>';
+    o.innerHTML = '<div class="nu-carte">' + bristol("joie", 130, "fete", S && S.site) + '<div class="etape">Niveau supérieur</div><div class="nu-n">' + n + '</div><p class="nu-t">' + esc(titre(n)) + '</p><button class="btn large acc">Continuer</button></div>';
     voile.appendChild(o);
     son("niveau"); confettis(110); vibre([20, 60, 20]);
     var b = o.querySelector("button"); b.focus(); b.onclick = function () { o.remove(); };
@@ -1229,7 +1262,7 @@
           if (el.__pqLien && el.__pqLien.isConnected) return;
           var b = document.createElement("button");
           b.type = "button"; b.className = "pq-lien";
-          b.innerHTML = '<span class="pq-i">' + IC.cartes + '</span><span>' + esc(l.texte) + '<small>' + esc(l.sous || "Des cartes qui reviennent jusqu'à ce que tu les saches") + '</small></span>';
+          b.innerHTML = '<span class="pq-i">' + IC.cartes + '</span><span>' + esc(l.texte) + '</span>';
           b.onclick = function () { ouvrir(l.unite); };
           if (l.place === "avant") el.parentNode.insertBefore(b, el);
           else if (l.place === "dans") el.appendChild(b);
@@ -1241,6 +1274,8 @@
     placer(); placerLiens();
     var attenteMaj = 0;
     new MutationObserver(function () {
+      /* les liens sont posés dans le même rendu que le contenu (sans quoi ils surgissent après coup et la page saute) */
+      placerLiens();
       if (attenteMaj) return;
       attenteMaj = setTimeout(function () { attenteMaj = 0; placer(); placerLiens(); }, 250);
     }).observe(document.body, { childList: true, subtree: true });

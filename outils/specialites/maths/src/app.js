@@ -54,12 +54,12 @@
   function onglets(c) { return (video(c) ? [["video", "▶ Vidéo"]] : []).concat(ONGLETS); }
   function pageVideo(c) {
     var v = video(c);
-    return '<p class="no-print">Tout le chapitre en vidéo' + (v.min ? " (environ " + v.min + " min)" : "") + ' : le cours, les démonstrations, les pièges et des exercices corrigés, avec un arrêt « À toi » avant chaque correction. Le quiz est sous la vidéo.</p>' +
+    return (v.min ? '<p class="no-print">Environ ' + v.min + ' min</p>' : "") +
       '<div class="video-c"><iframe src="serie/' + v.code + '.html?embed=1" title="Chapitre ' + c.num + " — " + esc(c.titre) + ' : le cours en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + v.code + '"></iframe></div>';
   }
   function enteteCh(c, onglet) {
     var h = '<div class="fil"><a href="#accueil">Accueil</a> › ' + esc(c.partie) + "</div>";
-    h += '<div class="titre-ch"><span class="gros">' + c.num + '</span><div><h1>' + esc(c.titre) + "</h1><p>" + F(c.sous || "") + "</p></div></div>";
+    h += '<div class="titre-ch"><span class="gros">' + c.num + '</span><div><h1>' + esc(c.titre) + "</h1></div></div>";
     if (c.statut === "ok") {
       h += '<nav class="onglets" aria-label="Parties du chapitre">';
       onglets(c).forEach(function (o) { h += '<a href="#' + c.id + "/" + o[0] + '"' + (o[0] === onglet ? ' class="on" aria-current="page"' : "") + ">" + o[1] + "</a>"; });
@@ -71,7 +71,7 @@
   function pageCours(c) {
     var h = video(c) ? '<a class="bandeau-video no-print" href="#' + c.id + '/video"><span class="bv-ic" aria-hidden="true">▶</span><span><b>Le chapitre ' + c.num + ' en vidéo</b>' + (video(c).min ? " · " + video(c).min + " min" : "") + "</span></a>" : "";
     h += '<div class="cinq"><h3>L\'essentiel en 5 lignes</h3><ol>' + c.essentiel.map(function (l) { return "<li>" + F(l) + "</li>"; }).join("") + "</ol></div>";
-    h += '<details class="no-print"><summary><span class="st">Ce que le programme attend (BO)</span></summary><div class="dd"><ul>' + c.attendus.map(function (l) { return "<li>" + F(l) + "</li>"; }).join("") + '</ul><p style="font-size:.85rem;color:var(--encre3)">Capacités reformulées d\'après le programme officiel de spécialité (BO spécial n° 8 du 25 juillet 2019).</p></div></details>';
+    h += '<details class="no-print"><summary><span class="st">Ce que le programme attend (BO)</span></summary><div class="dd"><ul>' + c.attendus.map(function (l) { return "<li>" + F(l) + "</li>"; }).join("") + '</ul><p style="font-size:.85rem;color:var(--encre3)">Capacités reformulées d\'après le programme officiel de spécialité (BO spécial n° 8 du 25 juillet 2019)</p></div></details>';
     if (c.premiere) h += '<details><summary><span class="st">Rappels de Première</span><span class="tag p1">1re</span></summary><div class="dd">' + riche(c.premiere) + "</div></details>";
     c.cours.forEach(function (s, i) {
       h += '<section class="bloc" id="' + c.id + "-" + s.id + '"><h2><span class="no" aria-hidden="true"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" transform="rotate(' + (i * 47 % 360) + ' 15 15)"/></svg>' + (i + 1) + '</span><span class="sr">' + (i + 1) + '. </span>' + F(s.titre) + "</h2>" + riche(s.html) + "</section>";
@@ -84,14 +84,14 @@
     return h;
   }
   function pageDemos(c) {
-    var h = "<p>Le programme liste des <b>démonstrations exigibles</b> (marquées <span class=\"tag bo\">BO</span>) : on peut te demander de les refaire au bac ou au Grand oral. Les autres sont là pour comprendre. Essaie d'abord seul, puis ouvre la rédaction.</p>";
+    var h = "<p>Le programme liste des <b>démonstrations exigibles</b> (marquées <span class=\"tag bo\">BO</span>) : on peut te demander de les refaire au bac ou au Grand oral</p>";
     c.demos.forEach(function (d) {
       h += '<details class="demo"><summary><span class="st">' + F(d.t) + '</span>' + (d.bo ? '<span class="tag bo">BO</span>' : '<span class="tag inv">pour comprendre</span>') + '</summary><div class="dd">' + riche(d.h) + "</div></details>";
     });
     return h;
   }
   function pagePython(c) {
-    var h = "<p>Le programme demande d'écrire et de comprendre des algorithmes en <b>Python</b> (ou en langage naturel, avec <code>←</code> pour l'affectation). Ceux marqués <span class=\"tag bo\">BO</span> sont cités par le programme. Les sorties affichées ont été obtenues en exécutant réellement le code.</p>";
+    var h = "<p>Le programme demande d'écrire et de comprendre des algorithmes en <b>Python</b> (ou en langage naturel, avec <code>←</code> pour l'affectation). Ceux marqués <span class=\"tag bo\">BO</span> sont cités par le programme</p>";
     c.algos.forEach(function (a) {
       h += "<h3>" + F(a.t) + (a.bo ? ' <span class="tag bo">BO</span>' : "") + "</h3>" + riche(a.avant || "") + codeHTML(a) + riche(a.apres || "");
     });
@@ -104,13 +104,13 @@
   }
   var NIV = { 1: ["n1", "Application"], 2: ["n2", "Approfondissement"], 3: ["n3", "Type bac"] };
   function pageExos(c) {
-    var h = "<p>Trois niveaux : <span class=\"niv n1\">Application</span> <span class=\"niv n2\">Approfondissement</span> <span class=\"niv n3\">Type bac</span>. Ces exercices sont <b>inventés pour le site</b> ; chaque résultat numérique a été recalculé par un programme. Cherche au brouillon avant d'ouvrir le corrigé.</p>";
+    var h = "<p>Exercices inventés pour le site</p>";
     c.exos.forEach(function (e, i) {
       h += '<div class="exo"><h4><span class="niv ' + NIV[e.niv][0] + '">' + NIV[e.niv][1] + "</span> Exercice " + (i + 1) + (e.t ? " · " + F(e.t) : "") + "</h4>" + riche(e.enonce) +
         '<details><summary><span class="st">Corrigé détaillé</span></summary><div class="dd corr">' + riche(e.corrige) + "</div></details></div>";
     });
     if (c.annales && c.annales.length) {
-      h += "<h2>Dans les vrais sujets du bac</h2><p>Exercices d'annales officielles qui portent sur ce chapitre (sujets et corrigés gratuits sur le site de l'APMEP). Vérifiés sur les sujets eux-mêmes.</p>";
+      h += "<h2>Dans les vrais sujets du bac</h2><p>Sujets et corrigés gratuits sur le site de l'APMEP</p>";
       c.annales.forEach(function (a) {
         h += '<div class="annale"><b>' + esc(a.ref) + "</b><br>" + F(a.h) + (a.url ? '<br><a href="' + a.url + '" target="_blank" rel="noopener">Ouvrir le sujet (PDF, APMEP)</a>' : "") + "</div>";
       });
@@ -120,12 +120,12 @@
   function pageRetenir(c) {
     return '<div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px"><button class="btn plein" type="button" data-imprime>' + ic("print") + ' Imprimer la fiche</button></div><div class="fiche"><h2 style="margin-top:.4em">À retenir — ' + esc(c.titre) + "</h2>" + riche(c.retenir) + "</div>";
   }
-  function pageQCM(c) { return '<p>' + c.qcm.length + ' questions. Après chaque réponse : l\'explication, et un lien pour revoir le paragraphe du cours.</p><div data-qcm="' + c.id + '"></div>'; }
-  function pageCartes(c) { return '<p>' + c.cartes.length + ' cartes. Touche la carte pour la retourner. « À revoir » la remet plus loin dans le paquet.</p><div data-cartes="' + c.id + '"></div>'; }
+  function pageQCM(c) { return '<p>' + c.qcm.length + ' questions</p><div data-qcm="' + c.id + '"></div>'; }
+  function pageCartes(c) { return '<p>' + c.cartes.length + ' cartes</p><div data-cartes="' + c.id + '"></div>'; }
 
   function pageBientot(c) {
     var h = enteteCh(c, "");
-    h += '<div class="boite hist"><span class="lab">Bientôt</span><div class="corps"><p>Ce chapitre sera rédigé au fil de l\'année. En attendant, voici <b>exactement ce que dit le programme officiel</b> : c\'est la liste de ce que tu dois savoir faire.</p></div></div>';
+    h += '<div class="boite hist"><span class="lab">Bientôt</span><div class="corps"><p>En attendant, ce que dit le programme officiel</p></div></div>';
     h += "<h2>Contenus</h2><ul>" + c.contenus.map(function (x) { return "<li>" + F(x) + "</li>"; }).join("") + "</ul>";
     h += "<h2>Capacités attendues</h2><ul>" + c.capacites.map(function (x) { return "<li>" + F(x) + "</li>"; }).join("") + "</ul>";
     if (c.demos && c.demos.length) h += '<h2>Démonstrations exigibles <span class="tag bo">BO</span></h2><ul>' + c.demos.map(function (x) { return "<li>" + F(x) + "</li>"; }).join("") + "</ul>";
@@ -139,14 +139,13 @@
     return '<a class="ch-carte' + (ok ? "" : " bientot") + (c.partie === "Probabilités" ? " pro" : c.partie === "Analyse" ? "" : " alg") + '" href="#' + c.id + '"><span class="num">' + c.num + '</span><span><b>' + esc(c.titre) + "</b><small>" + F(c.resume || c.sous || "") + '</small></span><span class="etat ' + (ok ? "ok" : "bt") + '">' + (ok ? "Rédigé" : "Bientôt") + "</span></a>";
   }
   function pageAccueil() {
-    var h = '<div class="hero"><div class="formule" aria-hidden="true">' + TeX.math("\\lim_{n\\to+\\infty}\\left(1+\\frac{1}{n}\\right)^n=\\e") + '</div>' + COMPAS + '<h1><span>CQFD</span></h1><span class="devise">ce qu\'il fallait démontrer</span><p style="font-family:var(--serif);font-size:1.15rem;color:var(--encre);margin:.3em 0">Le carnet de maths de Terminale, spécialité.</p><p>Cours rédigés à fond, démonstrations exigibles, programmes Python, méthodes, exercices corrigés en trois niveaux, vrais sujets du bac, QCM et flashcards. Hors ligne, gratuit, sans compte.</p><div class="actions"><a class="btn plein" href="#' + REDIGES[0].id + '">Commencer : ' + esc(REDIGES[0].court) + '</a><a class="btn" href="#entrainement">' + ic("cible") + ' S\'entraîner</a><a class="btn" href="#epreuve">' + ic("copie") + " L'épreuve</a></div></div>";
-    h += REDIGES.length === CH.length ? '<h2>Tout le programme</h2><p>Les ' + CH.length + " chapitres du programme officiel de Terminale sont rédigés, chacun avec son animation explicative.</p>" : '<h2>Où en est le site</h2><p>' + REDIGES.length + " chapitres sur " + CH.length + " sont rédigés. Les autres apparaissent avec le contenu exact du programme officiel, en attendant leur rédaction.</p>";
+    var h = '<div class="hero"><div class="formule" aria-hidden="true">' + TeX.math("\\lim_{n\\to+\\infty}\\left(1+\\frac{1}{n}\\right)^n=\\e") + '</div>' + COMPAS + '<h1><span>CQFD</span></h1><span class="devise">ce qu\'il fallait démontrer</span><div class="actions"><a class="btn plein" href="#' + REDIGES[0].id + '">Commencer : ' + esc(REDIGES[0].court) + '</a><a class="btn" href="#entrainement">' + ic("cible") + ' S\'entraîner</a><a class="btn" href="#epreuve">' + ic("copie") + " L'épreuve</a></div></div>";
+    h += REDIGES.length === CH.length ? '<h2>Tout le programme</h2>' : '<h2>Où en est le site</h2><p>' + REDIGES.length + " chapitres sur " + CH.length + " sont rédigés</p>";
     var parties = [];
     CH.forEach(function (c) { if (parties.indexOf(c.partie) < 0) parties.push(c.partie); });
     parties.forEach(function (p) {
       h += '<div class="carte-prog"><h3>' + ic(PARTIE_IC[p] || "courbe") + " " + esc(p) + '</h3><div class="grille-ch">' + CH.filter(function (c) { return c.partie === p; }).map(carteCh).join("") + "</div></div>";
     });
-    h += '<div class="boite meth"><span class="lab">Comment utiliser CQFD</span><div class="corps"><ol><li>Lis <b>L\'essentiel en 5 lignes</b>, puis le cours, crayon en main : refais les exemples.</li><li>Refais les <b>démonstrations</b> marquées BO sans regarder.</li><li>Fais les exercices dans l\'ordre des niveaux, puis le <b>vrai sujet</b> cité.</li><li>Termine par le <b>QCM</b> et les <b>flashcards</b> ; reviens-y quelques jours plus tard.</li></ol></div></div>';
     return h;
   }
 
@@ -155,7 +154,7 @@
   var PARTIE_IC = { "Analyse": "courbe", "Algèbre et géométrie": "cube", "Probabilités": "de" };
 
   function pageEntrainement(sous) {
-    var h = '<div class="fil"><a href="#accueil">Accueil</a></div><h1>Entraînement</h1><p>Toutes les questions et toutes les cartes des chapitres rédigés, mélangées. Choisis un chapitre pour cibler.</p>';
+    var h = '<div class="fil"><a href="#accueil">Accueil</a></div><h1>Entraînement</h1>';
     h += '<nav class="onglets"><a href="#entrainement"' + (sous !== "cartes" ? ' class="on"' : "") + '>QCM mélangé</a><a href="#entrainement/cartes"' + (sous === "cartes" ? ' class="on"' : "") + ">Flashcards</a></nav>";
     h += '<div class="filtres" data-filtre><button type="button" class="on" data-f="tout">Tous</button>' + REDIGES.map(function (c) { return '<button type="button" data-f="' + c.id + '">' + c.num + ". " + esc(c.court) + "</button>"; }).join("") + "</div>";
     h += sous === "cartes" ? '<div data-cartes="tout"></div>' : '<div data-qcm="tout"></div>';
@@ -174,7 +173,7 @@
     var i = 0, bons = 0, rep = false;
     function rendu() {
       if (i >= liste.length) {
-        el.innerHTML = '<div class="qcm"><div class="haut">Terminé</div><div class="score">' + bons + " / " + liste.length + '</div><p>' + (bons === liste.length ? "Parfait. Reviens dans quelques jours pour vérifier que c'est durable." : bons >= liste.length * 0.7 ? "Bien. Relis les paragraphes des questions manquées." : "Reprends le cours des questions manquées, puis recommence.") + '</p><div class="bas"><button class="btn plein" type="button" data-re>Recommencer</button></div></div>';
+        el.innerHTML = '<div class="qcm"><div class="haut">Terminé</div><div class="score">' + bons + " / " + liste.length + '</div><div class="bas"><button class="btn plein" type="button" data-re>Recommencer</button></div></div>';
         $("[data-re]", el).onclick = function () { i = 0; bons = 0; if (el.getAttribute("data-qcm") === "tout") liste = melange(liste); rendu(); };
         return;
       }
@@ -191,7 +190,7 @@
           if (ok) bons++;
           $$(".opt", el).forEach(function (x) { x.disabled = true; var kk = +x.getAttribute("data-k"); if (kk === q.r) x.classList.add("ok"); else if (kk === k) x.classList.add("ko"); });
           var lien = q.ref ? '<a class="btn" href="#' + q.ch + "/cours/" + q.ref + '">' + ic("retour") + " Revoir le paragraphe</a>" : "";
-          $(".suite", el).innerHTML = '<div class="expl"><span class="v ' + (ok ? "ok" : "ko") + '">' + (ok ? "Juste." : "Pas tout à fait.") + "</span> " + F(q.e) + '</div><div class="bas"><button class="btn plein" type="button" data-next>' + (i + 1 < liste.length ? "Question suivante" : "Voir le score") + "</button>" + lien + "</div>";
+          $(".suite", el).innerHTML = '<div class="expl"><span class="v ' + (ok ? "ok" : "ko") + '">' + (ok ? "Juste" : "Pas tout à fait") + "</span> " + F(q.e) + '</div><div class="bas"><button class="btn plein" type="button" data-next>' + (i + 1 < liste.length ? "Question suivante" : "Voir le score") + "</button>" + lien + "</div>";
           $("[data-next]", el).onclick = function () { i++; rendu(); var t = el.getBoundingClientRect().top; if (t < 70) window.scrollBy(0, t - 120); };
           $("[data-next]", el).focus({ preventScroll: true });
         };
@@ -211,7 +210,7 @@
     var file = paquet.slice(), su = 0, total = paquet.length;
     function rendu() {
       if (!file.length) {
-        el.innerHTML = '<div class="qcm"><div class="score">' + total + " / " + total + '</div><p>Paquet terminé. Tu as su ' + su + " carte" + (su > 1 ? "s" : "") + " du premier coup.</p><button class=\"btn plein\" type=\"button\" data-re>Recommencer</button></div>";
+        el.innerHTML = '<div class="qcm"><div class="score">' + total + " / " + total + '</div><p>Paquet terminé. Tu as su ' + su + " carte" + (su > 1 ? "s" : "") + " du premier coup</p><button class=\"btn plein\" type=\"button\" data-re>Recommencer</button></div>";
         $("[data-re]", el).onclick = function () { file = melange(paquet); su = 0; rendu(); };
         return;
       }
@@ -305,7 +304,7 @@
     else if (p[0] === "ressources") { html = PAGES.ressources(); titre = "Ressources · CQFD"; }
     else if (p[0] === "entrainement") { html = pageEntrainement(p[1]); titre = "Entraînement · CQFD"; }
     else { html = pageAccueil(); actif = "accueil"; }
-    html += '<div class="pied">CQFD — carnet de maths de Terminale, spécialité. Contenu original rédigé d\'après le programme officiel (BO spécial n° 8 du 25 juillet 2019) et la définition de l\'épreuve (BO spécial n° 4 du 17 septembre 2026). Vérifie toujours avec ton professeur.</div>';
+    html += '<div class="pied">CQFD, carnet de maths de Terminale, spécialité. D\'après le programme officiel (BO spécial n° 8 du 25 juillet 2019) et la définition de l\'épreuve (BO spécial n° 4 du 17 septembre 2026)</div>';
     $$("iframe[data-serie]", main).forEach(function (fr) { try { fr.contentWindow.postMessage({ type: "serie-pause" }, "*"); } catch (e) {} });
     main.innerHTML = html;
     main.classList.remove("entre"); void main.offsetWidth; main.classList.add("entre");
@@ -408,7 +407,7 @@
     if (srch.classList.contains("on")) return;
     srch.classList.add("on"); srch.setAttribute("aria-hidden", "false");
     history.pushState({ srch: 1 }, "", location.href);
-    sq.value = ""; sres.innerHTML = '<div class="vide">Tape un mot : récurrence, gendarmes, asymptote, dichotomie, Pascal…</div>';
+    sq.value = ""; sres.innerHTML = "";
     setTimeout(function () { sq.focus(); }, 30);
   }
   function fermeRecherche() { srch.classList.remove("on"); srch.setAttribute("aria-hidden", "true"); }
@@ -416,7 +415,7 @@
     var q = sq.value, mots = norm(q).split(/\s+/).filter(function (m) { return m.length > 1; });
     var r = chercher(q);
     if (!q.trim()) { sres.innerHTML = ""; return; }
-    sres.innerHTML = r.length ? r.map(function (e) { return '<a class="r" href="' + e.url + '" data-url="' + e.url + '"><small>' + esc(e.lieu) + "</small><b>" + surligne(e.titre, mots) + "</b><span>" + extrait(e, mots) + "</span></a>"; }).join("") : '<div class="vide">Aucun résultat. Essaie un autre mot.</div>';
+    sres.innerHTML = r.length ? r.map(function (e) { return '<a class="r" href="' + e.url + '" data-url="' + e.url + '"><small>' + esc(e.lieu) + "</small><b>" + surligne(e.titre, mots) + "</b><span>" + extrait(e, mots) + "</span></a>"; }).join("") : '<div class="vide">Aucun résultat</div>';
   });
   sres.addEventListener("click", function (ev) {
     var a = ev.target.closest("a.r"); if (!a) return;

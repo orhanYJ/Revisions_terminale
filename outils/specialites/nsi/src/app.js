@@ -8,6 +8,11 @@
   function sansAccent(s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
   function melange(t) { t = t.slice(); for (var i = t.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = t[i]; t[i] = t[j]; t[j] = x; } return t; }
   function chap(id) { for (var i = 0; i < CH.length; i++) if (CH[i].id === id) return CH[i]; return null; }
+  /* Chapitres « en travaux » (CH_TRAVAUX, posé par build.py : id, court, fichier, titre) : montrés à leur place dans
+     l'explorateur, l'accueil et la carte du programme, avec l'étiquette « En travaux », sans lien ni contenu. */
+  var TRAV = typeof CH_TRAVAUX !== "undefined" ? CH_TRAVAUX : [];
+  function trav(id) { for (var i = 0; i < TRAV.length; i++) if (TRAV[i].id === id) return TRAV[i]; return null; }
+  var ETQ_TRAVAUX = '<span class="etq-travaux">En travaux</span>';
   function toutRedige() { return PROG.every(function (r) { return r.items.every(function (it) { return !!it.ch; }); }); }
   /* Ordre des propositions des QCM : dans les données, la bonne réponse est souvent la deuxième. On les range une fois
      pour toutes, de façon déterministe (même ordre à chaque visite) : réponses numériques par ordre croissant,
@@ -158,7 +163,10 @@
     h += '<a class="ind" href="#accueil" data-r="accueil">' + ic("md") + "accueil.md</a>";
     groupes().forEach(function (g) {
       h += '<div class="dossier ind">' + ic("dossier") + g.dossier + "/</div>";
-      g.ch.forEach(function (c) { h += '<a class="ind2" href="#' + c.id + '" data-r="' + c.id + '">' + ic("py") + c.fichier + "</a>"; });
+      g.ch.forEach(function (c) {
+        h += c.enTravaux ? '<span class="ind2 travaux" aria-disabled="true">' + ic("py") + '<span class="nf">' + c.fichier + "</span>" + ETQ_TRAVAUX + "</span>"
+          : '<a class="ind2" href="#' + c.id + '" data-r="' + c.id + '">' + ic("py") + c.fichier + "</a>";
+      });
     });
     PAGES_LAT.slice(1).forEach(function (p) { h += '<a class="ind" href="#' + p.h + '" data-r="' + p.h + '">' + ic(p.i) + p.t + "</a>"; });
     h += '<div class="pied-lat">NSI · spécialité Terminale<br>programme : BO spécial n° 8 du 25/07/2019<br>épreuve : session 2027</div>';
@@ -170,10 +178,10 @@
     var vus = {}, g = [];
     PROG.forEach(function (rb) {
       var l = [];
-      rb.items.forEach(function (it) { var c = it.ch && chap(it.ch); if (c && !vus[c.id]) { vus[c.id] = 1; l.push(c); } });
+      rb.items.forEach(function (it) { var c = it.ch && (chap(it.ch) || trav(it.ch)); if (c && !vus[c.id]) { vus[c.id] = 1; l.push(c); } });
       if (l.length) g.push({ dossier: DOSSIERS[rb.n] || "chapitres", titre: rb.t, n: rb.n, ch: l });
     });
-    var reste = CH.filter(function (c) { return !vus[c.id]; });
+    var reste = CH.concat(TRAV).filter(function (c) { return !vus[c.id]; });
     if (reste.length) g.push({ dossier: "autres", titre: "Autres chapitres", n: "··", ch: reste });
     return g;
   }
@@ -292,33 +300,37 @@
       ['<span class="pr">&gt;&gt;&gt;</span> <span class="curseur"></span>', 6]
     ].map(function (l) { return '<span class="ligne" style="animation-delay:' + (0.2 + l[1] * 0.3).toFixed(2) + 's">' + l[0] + "</span>"; }).join("\n");
     var h = '<div class="heros"><div>' + invite("", "python3 -m bac --nsi") + '<h1><span class="kw">import</span> <span class="bac">bac</span></h1>' +
-      '<p class="acc">Le terminal de révision de la spécialité <b>NSI en Terminale</b> : cours rédigés à fond, code Python testé ligne à ligne, schémas qui s’animent, QCM, cartes mémoire et exercices type bac.</p>' +
       '<div class="rangee"><a class="btn prim" href="#' + CH[0].id + '">' + ic("lecture") + "Commencer le chapitre 1</a>" +
       '<a class="btn" href="#entrainement">' + ic("cible") + "S’entraîner</a></div></div>" +
-      '<div class="terminal" aria-label="Exemple de session Python"><div class="tete"><i></i><i></i><i></i><span>bac — python3</span></div><pre>' + term + "</pre></div></div>";
+      '<div class="terminal" aria-label="Exemple de session Python"><div class="tete"><i></i><i></i><i></i><span>bac : python3</span></div><pre>' + term + "</pre></div></div>";
     h += '<div class="chiffres"><div><b>' + CH.length + '</b><span>chapitres rédigés</span></div><div><b>' + nbQ + '</b><span>questions de QCM</span></div><div><b>' + nbC + '</b><span>cartes mémoire</span></div><div><b>' + Object.keys(CODE).filter(function (k) { return CODE[k].run !== false; }).length + '</b><span>extraits de code exécutés et vérifiés</span></div></div>';
-    h += "<h2>Les chapitres</h2><p class=\"muet\">Rangés par rubrique du programme. Chaque chapitre se lit seul : suis l’ordre de ton professeur.</p>";
+    h += "<h2>Les chapitres</h2>";
     groupes().forEach(function (g) {
       h += '<div class="dossier-acc mono"><span class="n">' + g.n + '</span> ' + g.dossier + '/ <span class="muet">— ' + esc(g.titre) + "</span></div><div class=\"grille\">";
       g.ch.forEach(function (c) {
+        if (c.enTravaux) { h += '<div class="carte-ch travaux" aria-disabled="true"><span class="fic">' + c.fichier + '</span><span class="nom">' + c.n + ". " + esc(c.titre) + '</span><span class="pied">En travaux</span></div>'; return; }
         h += '<a class="carte-ch" href="#' + c.id + '"><span class="fic">' + c.fichier + '</span><span class="nom">' + c.n + ". " + esc(c.titre) + '</span><span class="desc">' + esc(c.accroche) + '</span><span class="pied">' + c.idees.length + " notions · " + c.qcm.length + " QCM · " + c.cartes.length + " cartes</span></a>";
       });
       h += "</div>";
     });
-    h += "<h2>Carte du programme</h2><p class=\"muet\">Les six rubriques officielles du programme de Terminale" + (toutRedige() ? ", toutes rédigées sur le site." : ". Ce qui n’est pas encore rédigé est marqué « bientôt », avec ce que le programme demande.") + "</p>";
+    h += "<h2>Carte du programme</h2>";
     PROG.forEach(function (r) {
       h += '<div class="rubrique"><div class="tete"><span class="n">' + r.n + "</span>" + esc(r.t) + "</div>";
       r.items.forEach(function (it) {
+        if (it.ch && trav(it.ch)) { h += ligneTravaux(it); return; }
         var lien = it.ch ? "#" + it.ch : "#programme/" + it.id;
         h += '<div class="item-prog"><a href="' + lien + '"><span class="st ' + (it.ch ? "ok" : "bt") + '">' + (it.ch ? "rédigé" : "bientôt") + '</span><span class="ti">' + esc(it.t) + "</span></a></div>";
       });
       h += "</div>";
     });
-    h += '<h2>Accès rapide</h2><div class="grille"><a class="carte-ch" href="#epreuve"><span class="fic">epreuve.md</span><span class="nom">L’épreuve</span><span class="desc">Écrit de 3 h 30, partie pratique d’1 h : format 2027, méthode, copie commentée, Grand oral.</span></a><a class="carte-ch" href="#entrainement"><span class="fic">entrainement.py</span><span class="nom">Entraînement</span><span class="desc">QCM mélangé de tous les chapitres et toutes les cartes mémoire.</span></a><a class="carte-ch" href="#ressources"><span class="fic">ressources.url</span><span class="nom">Ressources</span><span class="desc">Programme officiel, banque de l’épreuve pratique, annales, exercices en ligne, vidéos.</span></a></div>';
+    h += '<h2>Accès rapide</h2><div class="grille"><a class="carte-ch" href="#epreuve"><span class="fic">epreuve.md</span><span class="nom">L’épreuve</span></a><a class="carte-ch" href="#entrainement"><span class="fic">entrainement.py</span><span class="nom">Entraînement</span></a><a class="carte-ch" href="#ressources"><span class="fic">ressources.url</span><span class="nom">Ressources</span></a></div>';
     h += pied();
     return h;
   }
-  function pied() { return '<div class="pied"># Site indépendant, contenu original. Le programme officiel et les notes de service font foi. Exemples de code exécutés avec Python 3.</div>'; }
+  function ligneTravaux(it) {
+    return '<div class="item-prog"><div class="off" aria-disabled="true"><span class="st tr">En travaux</span><span class="ti">' + esc(it.t) + '</span><span class="muet petit mono">' + trav(it.ch).fichier + "</span></div></div>";
+  }
+  function pied() { return '<div class="pied"># D’après le programme officiel et les notes de service. Exemples de code exécutés avec Python 3</div>'; }
 
   /* ---------- chapitre ---------- */
   var SOUS = [["", "cours"], ["exos", "exercices"], ["qcm", "qcm"], ["cartes", "cartes"], ["retenir", "à retenir"]];
@@ -327,7 +339,7 @@
   function sousDe(c) { return video(c) ? [SOUS[0], ["video", "vidéo"]].concat(SOUS.slice(1)) : SOUS; }
   function videoHTML(c) {
     var v = video(c);
-    return '<p class="muet no-print">Tout le chapitre en vidéo' + (v.min ? " (environ " + v.min + " min)" : "") + " : le cours, les programmes exécutés pas à pas, les pièges et des exercices corrigés, avec un arrêt « À toi » avant chaque correction. Le quiz est sous la vidéo.</p>" +
+    return (v.min ? '<p class="muet no-print">Environ ' + v.min + " min</p>" : "") +
       '<div class="video-c no-print"><iframe src="serie/' + v.code + '.html?embed=1" title="Chapitre ' + c.n + " — " + esc(c.titre) + ' : le cours en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + v.code + '"></iframe></div>';
   }
   function pageChapitre(c, r) {
@@ -363,12 +375,12 @@
     return h;
   }
   function exosHTML(c) {
-    var h = "<h2>Prédis la sortie</h2><p class=\"muet\">Lis le programme sans l’exécuter, écris sur papier ce qu’il affiche, puis ouvre la réponse. C’est exactement ce qu’on te demande à l’écrit.</p>";
+    var h = "<h2>Prédis la sortie</h2>";
     c.predis.forEach(function (p, k) {
       h += '<div class="exo"><div class="tete"><span class="t">prédis_' + (k + 1) + ".py</span>" + (p.niv ? '<span class="etiq">' + p.niv + "</span>" : "") + '</div><div class="corps">' + (p.q ? "<p>" + p.q + "</p>" : "") + codeHTML(p.code, "nosortie") +
         '<details class="reponse"><summary>Afficher la sortie et l’explication</summary><div class="corps">' + sortieSeule(p.code) + "<p>" + p.rep + "</p></div></details></div></div>";
     });
-    h += "<h2>Type épreuve pratique</h2><p class=\"muet\">Format de la partie pratique : un programme fourni, des questions où l’on programme, teste, corrige un bug et explique son code à l’examinateur. Exercices inventés pour le site, sur ce modèle.</p>";
+    h += "<h2>Type épreuve pratique</h2><p class=\"muet\">Exercices inventés pour le site, au format de la partie pratique</p>";
     c.ep.forEach(function (e, k) { h += exoHTML(e, "pratique_" + (k + 1) + ".py", '<span class="etiq v">≈ 1 h · sur machine</span>'); });
     h += "<h2>Type épreuve écrite</h2>";
     h += exoHTML(c.ecrit, "ecrit.pdf", '<span class="etiq a">' + esc(c.ecrit.points || "") + "</span>");
@@ -448,7 +460,7 @@
     function draw() {
       var k = st.ordre[st.i], c = cartes[k];
       var nbS = Object.keys(st.su).length, nbR = Object.keys(st.rv).length;
-      el.innerHTML = '<div class="fc-zone"><button class="fc" type="button" aria-label="Retourner la carte"><span class="in"><span class="face recto"><span class="lab">' + esc(c.ch || "") + " · carte " + (st.i + 1) + " / " + st.ordre.length + '</span><span class="txt">' + c.r + '</span><span class="lab">touche pour retourner</span></span><span class="face verso"><span class="lab">réponse</span><span class="txt">' + c.v + "</span></span></span></button>" +
+      el.innerHTML = '<div class="fc-zone"><button class="fc" type="button" aria-label="Retourner la carte"><span class="in"><span class="face recto"><span class="lab">' + esc(c.ch || "") + " · carte " + (st.i + 1) + " / " + st.ordre.length + '</span><span class="txt">' + c.r + '</span></span><span class="face verso"><span class="lab">réponse</span><span class="txt">' + c.v + "</span></span></span></button>" +
         '<div class="fc-nav"><button class="btn petit" type="button" data-a="prec">' + ic("retour") + '</button><button class="btn petit" type="button" data-a="rv">à revoir</button><button class="btn petit prim" type="button" data-a="su">je savais</button><button class="btn petit" type="button" data-a="suiv">' + ic("suite") + "</button></div>" +
         '<div class="fc-nav"><span>✔ ' + nbS + " su · ↺ " + nbR + ' à revoir</span><button class="btn petit" type="button" data-a="mel">' + ic("melange") + "mélanger</button>" + (nbR ? '<button class="btn petit" type="button" data-a="ratees">revoir les ' + nbR + " ratées</button>" : "") + "</div></div>";
       var fc = $(".fc", el);
@@ -470,14 +482,13 @@
 
   /* ---------- programme ---------- */
   function pageProgramme(r) {
-    var h = invite("", "less programme.txt") + "<h1>Carte du programme</h1><p class=\"soustitre\">Programme de Terminale (arrêté du 19/07/2019, BO spécial n° 8 du 25/07/2019), en six rubriques. Le BO précise qu’il « ne constitue pas un plan de cours » : chaque professeur choisit sa progression.</p>";
-    if (toutRedige()) h += '<div class="boite def"><div class="lab"># légende</div><p><span class="etiq v">rédigé</span> chaque point du programme renvoie à son chapitre complet sur le site.</p></div>';
-    else h += '<div class="boite def"><div class="lab"># légende</div><p><span class="etiq v">rédigé</span> chapitre complet sur le site · <span class="etiq">bientôt</span> pas encore rédigé : tu trouves déjà ce que le programme demande (contenus, capacités, commentaires officiels reformulés) et ce qu’il faut avoir revu avant.</p></div>';
+    var h = invite("", "less programme.txt") + "<h1>Carte du programme</h1><p class=\"soustitre\">Programme de Terminale (arrêté du 19/07/2019, BO spécial n° 8 du 25/07/2019)</p>";
     PROG.forEach(function (rb) {
       h += '<div class="rubrique"><div class="tete"><span class="n">' + rb.n + "</span>" + esc(rb.t) + "</div>";
       if (rb.intro) h += '<div style="padding:8px 14px" class="petit muet">' + rb.intro + "</div>";
       rb.items.forEach(function (it) {
-        if (it.ch) {
+        if (it.ch && trav(it.ch)) h += ligneTravaux(it);
+        else if (it.ch) {
           var c = chap(it.ch);
           h += '<div class="item-prog"><a href="#' + it.ch + '"><span class="st ok">rédigé</span><span class="ti">' + esc(it.t) + '</span><span class="muet petit mono">' + (c ? c.fichier : "") + "</span></a></div>";
         } else {
@@ -490,11 +501,11 @@
     });
     return h + pied();
   }
-  function pageTexte(P, dir, cmd) { return invite("", cmd) + "<h1>" + P.titre + '</h1><p class="soustitre">' + P.sous + "</p>" + fill(P.html) + pied(); }
+  function pageTexte(P, dir, cmd) { return invite("", cmd) + "<h1>" + P.titre + '</h1>' + (P.sous ? '<p class="soustitre">' + P.sous + "</p>" : "") + fill(P.html) + pied(); }
 
   /* ---------- entraînement ---------- */
   function pageEntrainement(r) {
-    var h = invite("", "python3 entrainement.py") + "<h1>Entraînement</h1><p class=\"soustitre\">Tout le site mélangé : un QCM de 15 questions tirées au hasard dans les " + CH.length + " chapitres, puis toutes les cartes mémoire.</p>";
+    var h = invite("", "python3 entrainement.py") + "<h1>Entraînement</h1>";
     h += '<nav class="onglets"><a href="#entrainement" class="' + (r.sous !== "cartes" ? "on" : "") + '"><span class="x">▸</span>qcm mélangé</a><a href="#entrainement/cartes" class="' + (r.sous === "cartes" ? "on" : "") + '"><span class="x">·</span>toutes les cartes</a></nav>';
     if (r.sous === "cartes") h += '<div data-fc="tout"></div>';
     else {
@@ -593,7 +604,7 @@
     srchOuvert = true;
     $("#srch").classList.add("on");
     history.pushState({ srch: 1 }, "");
-    var i = $("#sq"); i.value = ""; $("#sres").innerHTML = '<div class="aide">Tape un mot : récursivité, self, FIFO, assert, IndexError, maillon…<br>Échap ou bouton retour pour fermer.</div>';
+    var i = $("#sq"); i.value = ""; $("#sres").innerHTML = "";
     i.focus();
   }
   function fermerRecherche(depuisHistorique) {
@@ -605,8 +616,8 @@
   function afficherResultats() {
     var q = $("#sq").value, res = chercher(q), mots = sansAccent(q).split(/\s+/).filter(Boolean);
     var z = $("#sres");
-    if (!q.trim()) { z.innerHTML = '<div class="aide">Tape au moins deux lettres.</div>'; return; }
-    if (!res.length) { z.innerHTML = '<div class="aide">Aucun résultat pour « ' + esc(q) + " ».</div>"; return; }
+    if (!q.trim()) { z.innerHTML = ""; return; }
+    if (!res.length) { z.innerHTML = '<div class="aide">Aucun résultat pour « ' + esc(q) + " »</div>"; return; }
     z.innerHTML = res.map(function (r) { return '<a href="' + r.e.h + '" data-h="' + r.e.h + '"><span class="o">' + esc(r.e.o) + "</span>" + esc(r.e.t) + '<span class="x">' + extrait(r.e, mots) + "</span></a>"; }).join("");
   }
 
@@ -618,13 +629,15 @@
   /* ---------- démarrage ---------- */
   /* Ordre des chapitres : ch1, ch2… (numéros cités dans les textes) puis les autres dans l'ordre du programme. */
   (function () {
-    var fixes = CH.filter(function (c) { return /^ch\d+$/.test(c.id); }).sort(function (a, b) { return a.n - b.n; });
+    /* les chapitres en travaux gardent leur place et leur numéro : ceux des chapitres publiés ne changent pas */
+    var touts = CH.concat(TRAV);
+    var fixes = touts.filter(function (c) { return /^ch\d+$/.test(c.id); }).sort(function (a, b) { return a.n - b.n; });
     var autres = [];
     groupes().forEach(function (g) { g.ch.forEach(function (c) { if (fixes.indexOf(c) < 0 && autres.indexOf(c) < 0) autres.push(c); }); });
-    CH.forEach(function (c) { if (fixes.indexOf(c) < 0 && autres.indexOf(c) < 0) autres.push(c); });
+    touts.forEach(function (c) { if (fixes.indexOf(c) < 0 && autres.indexOf(c) < 0) autres.push(c); });
     var tous = fixes.concat(autres);
     CH.length = 0;
-    tous.forEach(function (c, i) { c.n = i + 1; CH.push(c); });
+    tous.forEach(function (c, i) { c.n = i + 1; if (!c.enTravaux) CH.push(c); });
   })();
   /* Les bonnes réponses sont réparties sur toutes les lettres par une rotation fixe des propositions. */
   CH.forEach(function (c) {
@@ -870,7 +883,7 @@
         var o = b.getAttribute("data-o");
         if (o === "in") {
           var v = inp.value.trim() || String(cpt);
-          if (data.length >= 7) { msg("Assez pour l’affichage : 7 éléments au plus ici (une vraie pile n’a pas cette limite)."); return; }
+          if (data.length >= 7) { msg("7 éléments au plus pour l’affichage (une vraie pile n’a pas cette limite)"); return; }
           data.push(v); if (vue2) entree.push(v); cpt++;
           log(nom() + (mode === "pile" ? ".empiler(" : ".enfiler(") + (isNaN(+v) ? '"' + v + '"' : v) + ")");
           msg(mode === "pile" ? "<b>" + esc(v) + "</b> est posé au sommet." : "<b>" + esc(v) + "</b> rejoint la queue de la file." + (vue2 ? " (empilé dans <code>entree</code>)" : ""));
@@ -938,11 +951,11 @@
         var o = b.getAttribute("data-o"), inp = $("input", z), v = inp.value.trim() || String(++cpt);
         neuf = -1;
         if (o === "tete") {
-          if (vals.length >= 8) { msg("8 maillons au plus pour l’affichage."); return; }
+          if (vals.length >= 8) { msg("8 maillons au plus pour l’affichage"); return; }
           vals.unshift(v); neuf = 0; code("tete"); dessine();
           msg("Nouveau maillon <b>" + esc(v) + "</b> dont le suivant est l’ancienne tête. <b>Aucun maillon parcouru</b> : coût constant, quelle que soit la longueur.");
         } else if (o === "queue") {
-          if (vals.length >= 8) { msg("8 maillons au plus pour l’affichage."); return; }
+          if (vals.length >= 8) { msg("8 maillons au plus pour l’affichage"); return; }
           code("queue");
           var n = vals.length;
           parcours(n - 1, function () { vals.push(v); neuf = vals.length - 1; dessine(); msg("Pour atteindre le dernier maillon, il a fallu <b>parcourir les " + n + " maillons</b> depuis la tête : coût proportionnel à la longueur."); });
@@ -958,7 +971,7 @@
         inp.value = String(isNaN(+v) ? 1 : +v + 1);
       });
     });
-    dessine(); msg("Chaque maillon contient une <b>valeur</b> et une <b>référence</b> vers le maillon suivant ; le dernier pointe vers <code>None</code>. Ajoute, retire, mesure : regarde combien de maillons sont parcourus.");
+    dessine(); msg("Chaque maillon contient une <b>valeur</b> et une <b>référence</b> vers le maillon suivant ; le dernier pointe vers <code>None</code>.");
   };
 
   /* ---- 4. diagramme de classe et objets en mémoire ---- */
@@ -1093,7 +1106,7 @@
         avant = e;
       });
       var d = E[E.length - 1] || { l: 0, p: [], o: "" };
-      E.push({ l: T.err ? d.l : 0, p: T.err ? d.p : [], o: T.o, err: T.err, msg: T.err ? "Le programme s’arrête sur une erreur : <b>" + esc(T.err) + "</b>." : "Fin du programme." });
+      E.push({ l: T.err ? d.l : 0, p: T.err ? d.p : [], o: T.o, err: T.err, msg: T.err ? "Le programme s’arrête sur une erreur : <b>" + esc(T.err) + "</b>" : "Fin du programme" });
       return E;
     }
     lecteur(z, {

@@ -580,7 +580,7 @@ DOSSIERS.t3 = {
     ["2017", "22 nov. 2017", "justice", "Condamnation de Mladić", "Perpétuité ; le TPIY ferme le 31 décembre 2017."],
     ["2021", "20 janv. 2021", "memoire", "Rapport Stora", "22 recommandations sur les mémoires de la colonisation et de la guerre d'Algérie."],
     ["2024", "23 mai 2024", "memoire", "Journée de Srebrenica", "L'ONU fait du 11 juillet une journée de commémoration du génocide."],
-    ["2025", "24 déc. 2025", "memoire", "Loi algérienne", "Le Parlement algérien criminalise la colonisation française."]
+    ["2025", "24 déc. 2025", "memoire", "Loi algérienne", "L'Assemblée populaire nationale vote une loi qui criminalise la colonisation française (adoption définitive en avril 2026)."]
   ],
   notions: [
     ["Histoire", "Connaissance critique du passé, fondée sur des sources confrontées, qui cherche à expliquer sans juger."],

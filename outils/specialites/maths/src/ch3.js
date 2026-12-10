@@ -57,7 +57,7 @@ var CH3 = {
 [ex|Avec un cosinus]$f(x)=\frac{\cos x}{x}$ pour $x>0$ : $-\frac1x\leq f(x)\leq\frac1x$, et $\pm\frac1x\to0$ : par les gendarmes, $\lim_{x\to+\infty}f(x)=0$.<br>$g(x)=x+\cos x\geq x-1\to+\infty$ : par comparaison, $\lim_{x\to+\infty}g(x)=+\infty$.[/]
 <div data-anim="gendarmes"></div>` },
     { id: "croissances", titre: "Croissances comparées", html: R`
-<p>Face à $\frac{\e^x}{x}$ en $+\infty$, on a une forme $\frac\infty\infty$. Qui gagne ? Toujours l'exponentielle.</p>
+<p>Face à $\frac{\e^x}{x}$ en $+\infty$, on a une forme $\frac\infty\infty$. C'est toujours l'exponentielle qui l'emporte.</p>
 [thm|Croissances comparées]Pour tout entier $n\geq1$ :
 $$\lim_{x\to+\infty}\frac{\e^x}{x^n}=+\infty,\qquad\lim_{x\to+\infty}x^n\e^{-x}=0,\qquad\lim_{x\to-\infty}x^n\e^x=0.$$[/]
 <p>La première est une <b>démonstration exigible</b>. Les deux autres s'en déduisent : $x^n\e^{-x}=\frac{1}{\e^x/x^n}$ ; et en posant $X=-x$, $x^n\e^x=(-1)^nX^n\e^{-X}$.</p>
@@ -121,7 +121,7 @@ print(round(b, 4))`, sortie: `35.7715`,
 <ol><li>Limite du numérateur (souvent un réel non nul) et du dénominateur ($0$).</li><li>Tableau de signes du dénominateur : $0^+$ ou $0^-$ selon le côté.</li><li>Règle des signes. Si c'est $\frac00$ : factorise par $(x-a)$ et simplifie.</li></ol>
 [ex|$h(x)=\frac{x^2+3x}{x^2-4}$ en $2$]Numérateur $\to10$, dénominateur $(x-2)(x+2)\to0$ : positif si $x>2$, négatif si $1<x<2$. Donc $+\infty$ en $2^+$ et $-\infty$ en $2^-$ (Python : $h(2{,}001)\approx2501$, $h(1{,}999)\approx-2499$).[/]` },
     { t: "Comment lever une forme indéterminée avec l'exponentielle ?", h: R`
-<p>Repère le terme qui domine ($\e^x$ en $+\infty$, souvent la puissance en $-\infty$ car $\e^x\to0$) et factorise par lui, puis applique les croissances comparées. Réécris $x^n\e^{-x}$ et $x^n\e^x$ sous les formes du cours.</p>` },
+<p>Repère le terme qui domine ($\e^x$ en $+\infty$, souvent la puissance en $-\infty$ car $\e^x\to0$) et factorise par lui, puis applique les croissances comparées. Réécris $x^n\e^{-x}$ et $x^n\e^x$ sous les formes de la partie « Croissances comparées ».</p>` },
     { t: "Comment rédiger une composition ?", h: R`
 <p>« On pose $X=u(x)$. Quand $x\to a$, $X\to b$. Or $\lim_{X\to b}v(X)=c$. Par composition, $\lim_{x\to a}v(u(x))=c$. »</p>` }
   ],

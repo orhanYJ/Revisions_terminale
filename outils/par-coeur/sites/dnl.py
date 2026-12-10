@@ -57,8 +57,7 @@ CONFIG = {
         "box-shadow:0 1px 0 rgba(23,35,63,.06),0 6px 14px -10px rgba(23,35,63,.5);font-family:'Inter',system-ui,sans-serif}"
         ".pq-lien:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(23,35,63,.06)}"
         ".pq-lien .pq-i{border-radius:50%;background:#17233F;color:#D9B56E;box-shadow:inset 0 0 0 2px #17233F,inset 0 0 0 3px #B8924F}"
-        ".hero-title .pq-lien{margin:12px 0 2px;font-size:14px;line-height:1.3;font-weight:600;letter-spacing:0;text-transform:none}"
-        ".hero-title .pq-lien small{font-size:12px}"
+        ".tab-body>.pq-lien{margin:4px 0 12px;font-size:14px;line-height:1.3;font-weight:600}"
         ".oral-page .chap-hero>.pq-lien{max-width:560px}"
         # barre latérale (ordinateur, et tiroir du téléphone) : comme le bouton « Practice »
         ".sidebar .pq-lien{width:calc(100% - 4px);margin:4px 2px 4px;padding:9px 11px;gap:9px;border:1px solid #B8924F;border-radius:6px;"
@@ -114,11 +113,11 @@ def nettoyer(t):
     t = re.sub(r"(^|(?<=[.;:] ))(?:Document study|Étude de documents)(?: (?:on|sur) (?:la |le |les |l')?[\w\-éè]+)?(?:, (?:[Ss]ource|[Dd]ocument) [\w\d]+)?\s*:\s*", r"\1" + M, t)
     t = re.sub(r"(^|(?<=[.;] ))(?:[Ss]ource \d+|[Dd]ocument [A-Z])\s*:\s*", r"\1" + M, t)
     t = re.sub(r":? see “Points to watch”| : voir « Points de vigilance »", "", t)
-    t = re.sub(r" — (?:the animation below follows those steps to 1939|l'animation ci-dessous suit ces marches jusqu'en 1939)", "", t)
+    t = re.sub(r"(?: —|\u00a0?:) (?:the animation below follows those steps to 1939|l'animation ci-dessous suit ces marches jusqu'en 1939)", "", t)
     t = re.sub(r"\s*(?:The three questions and the site's answers are in the panel below\.|Les trois questions et les réponses du site sont dans le panneau ci-dessous\.)", "", t)
     # renvois à la structure du site (« key term », « case study », « le chapitre »)
     t = re.sub(r"\s*\((?:key term|case study #?\d+)\)", "", t)
-    t = re.sub(r"\s*—\s*(?:the chapter's Key Term|le Key Term du chapitre)(?=[.,])", "", t)
+    t = re.sub(r"\s*[—:]\s*(?:the chapter's Key Term|le Key Term du chapitre)(?=[.,])", "", t)
     t = re.sub(r"\s*(?:Key Term of the chapter|Key Term du chapitre)\.", "", t)
     t = re.sub(r"^(?:Case study|Étude de cas) #?\d+\s*(?:—|:)\s*", M, t)
     t = re.sub(r"^The chapter opens with a photograph of ", "A photograph shows ", t)
@@ -220,7 +219,7 @@ def cartes_dates(code, C):
         if a:
             c["_iv"] = a   # intervalle couvert ; la date triable est posée par dates_triables()
         if evf:
-            c["fr"] = "<b>" + e(df) + "</b> — " + e(nettoyer(evf))
+            c["fr"] = "<b>" + e(df) + "</b> : " + e(nettoyer(evf))
         out.append((a[0] if a else 0, i, c))
     out.sort(key=lambda x: (x[0], x[1]))
     return [c for _, _, c in out]
@@ -283,7 +282,7 @@ def cartes_idees(code, C):
             fr = idea.get("fr") or {}
             if fr.get("title") and fr.get("ex"):
                 exf, detf = couper_exemple(fr["ex"])
-                c["fr"] = "<b>" + e(nettoyer(fr["title"])) + "</b><br>Ex. — " + e(exf) + (detf.replace("<p>", " ").replace("</p>", "") if detf else "")
+                c["fr"] = "<b>" + e(nettoyer(fr["title"])) + "</b><br>Ex. : " + e(exf) + (detf.replace("<p>", " ").replace("</p>", "") if detf else "")
             cs.append(c)
         titre = s["num"] + " · " + nettoyer(s["title"])
         groupes.append((titre, cs))
@@ -319,7 +318,7 @@ def cartes_chiffres(code, C):
              "inv": True, "qqi": "What does this figure measure?"}
         f = kff.get("numbers", [])
         if i < len(f):
-            c["fr"] = "<b>" + e(f[i][0]) + "</b> — " + e(nettoyer(f[i][1]))
+            c["fr"] = "<b>" + e(f[i][0]) + "</b> : " + e(nettoyer(f[i][1]))
         nums.append(c)
     for i, (n, m) in enumerate(kf.get("people", [])):
         k = code + "|pers|" + n
@@ -331,7 +330,7 @@ def cartes_chiffres(code, C):
              "inv": True, "qqi": "Who is it?"}
         f = kff.get("people", [])
         if i < len(f):
-            c["fr"] = "<b>" + e(f[i][0]) + "</b> — " + e(nettoyer(re.sub(r";[^;]*\b(?:source \d|étude de documents)[^;]*$", "", f[i][1])))
+            c["fr"] = "<b>" + e(f[i][0]) + "</b> : " + e(nettoyer(re.sub(r";[^;]*\b(?:source \d|étude de documents)[^;]*$", "", f[i][1])))
         pers.append(c)
     return nums, pers
 
@@ -360,7 +359,7 @@ def chapitre(code, C, court):
     p_chiffres = paquets([("Key figures", nums)]) + paquets([("Key people", pers)])
     return {
         "id": code.lower(),
-        "titre": code + " — " + C["title"],
+        "titre": code + " · " + C["title"],
         "court": code + " · " + court,
         "paquets": entrelacer([p_idees, p_dates, p_vocab, p_chiffres]),
     }
@@ -424,7 +423,11 @@ def oral(th, D):
         }]
         cs += jury(base, en, fr, "Jury · " + it["q"])
         paq.append(("Key term · " + it["q"], cs))
-    titre = "Oral — " + sujet + ", " + th["theme"][0].replace("Theme " + n + ": ", "Theme " + n + " · ")
+    # le plan, les bilans, la définition et les réponses du jury viennent de l'élève (07/12/2026) : cartes réservées
+    for _, cs in paq:
+        for c in cs:
+            c["rs"] = 1
+    titre = "Oral · " + sujet + ", " + th["theme"][0].replace("Theme " + n + ": ", "Theme " + n + " · ")
     return {"id": "oral-" + th["id"], "titre": titre, "court": "Oral · " + sujet + " T" + n, "paquets": paquets(paq)}
 
 
@@ -463,18 +466,16 @@ def extraire(html):
                     continue   # chapitre en attente : aucune carte
                 u = chapitre(code, C, COURT.get(code, nom))
                 unites.append(u)
-                liens.append({"ancre": ".chap-root:has(#ess-" + code + ") h1.hero-title", "unite": u["id"], "place": "dans",
-                              "texte": "Apprendre ce chapitre par cœur",
-                              "sous": "Dates, définitions, chiffres, exemples : des cartes qui reviennent"})
+                liens.append({"ancre": ".tab-body > #ess-" + code, "unite": u["id"], "place": "avant",   # onglet Cours seulement
+                              "texte": "Apprendre ce chapitre par cœur"})
             # l'oral du thème, après ses chapitres
-            th = next((t for t in syl if t.get("fait") and t["subject"] == subj and t["theme"][0].split(":")[0] == theme["name"].split(" —")[0]), None)
+            th = next((t for t in syl if t.get("fait") and t["subject"] == subj and t["theme"][0].split(":")[0] == re.split(r" —|:", theme["name"])[0]), None)
             D = th and ORAL.get(th["id"])
             if D and (D.get("issues") or D.get("terms")):
                 u = oral(th, D)
                 unites.append(u)
-                liens.append({"ancre": ".oral-page:has([id^=\"oral-" + th["id"] + "-\"]) .chap-hero > .hero-cartouche", "unite": u["id"],
-                              "place": "apres", "texte": "Apprendre l'oral par cœur",
-                              "sous": "Jugements, plans, définitions, questions du jury"})
+                liens.append({"ancre": "html.reserve .oral-page:has([id^=\"oral-" + th["id"] + "-\"]) .chap-hero > .hero-cartouche", "unite": u["id"],
+                              "place": "apres", "texte": "Apprendre l'oral par cœur"})
     vues, doublons = set(), []
     for u in unites:   # un terme défini deux fois (deux groupes de vocabulaire) : on garde la première carte
         for p in u["paquets"]:
@@ -488,5 +489,5 @@ def extraire(html):
         u["paquets"] = [p for p in u["paquets"] if p["cartes"]]
     dates_triables([k for u in unites for p in u["paquets"] for k in p["cartes"] if "_iv" in k])
     # accès général : barre latérale (ordinateur, tiroir du téléphone), sous le bouton « Practice »
-    liens.append({"ancre": ".sidebar .train-btn", "place": "apres", "texte": "Par cœur", "sous": "Dates, définitions, exemples, oral"})
+    liens.append({"ancre": ".sidebar .train-btn", "place": "apres", "texte": "Par cœur"})
     return {"nom": NOM, "liens": liens, "unites": unites}

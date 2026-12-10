@@ -602,7 +602,7 @@ CH.push({
   qcm: [
     { q: "Qu’est-ce qu’une fonction récursive ?", c: ["Une fonction qui contient une boucle", "Une fonction qui s’appelle elle-même", "Une fonction sans paramètre", "Une fonction qui renvoie une liste"], a: 1, e: "Elle résout un problème en s’appelant sur une donnée plus petite.", ref: "i1" },
     { q: "Que manque-t-il le plus souvent à une fonction récursive qui ne s’arrête pas ?", c: ["Un print", "Un cas de base atteignable", "Une boucle for", "Une variable globale"], a: 1, e: "Sans cas de base atteint, les appels s’enchaînent jusqu’à la RecursionError.", ref: "i2" },
-    { q: "Que vaut <code>factorielle(4)</code> avec la définition du cours ?", c: ["4", "10", "24", "120"], a: 2, e: "4 × 3 × 2 × 1 = 24.", ref: "i2" },
+    { q: "Que vaut <code>factorielle(4)</code> avec la définition du chapitre ?", c: ["4", "10", "24", "120"], a: 2, e: "4 × 3 × 2 × 1 = 24.", ref: "i2" },
     { q: "Lors de l’appel <code>factorielle(3)</code>, combien de cadres la pile contient-elle au maximum ?", c: ["1", "3", "4", "6"], a: 2, e: "factorielle(3), (2), (1) et (0) sont en attente en même temps : 4 cadres.", ref: "i3" },
     { q: "Que contient un cadre de la pile d’exécution ?", c: ["Le code source du programme", "Les paramètres et variables locales d’un appel en cours", "Toutes les variables globales", "Le résultat final"], a: 1, e: "Chaque appel a son propre cadre ; les variables de deux appels sont distinctes.", ref: "i3" },
     { q: "Quelle est la limite par défaut du nombre d’appels imbriqués en Python ?", c: ["100", "1 000", "65 536", "Il n’y en a pas"], a: 1, e: "<code>sys.getrecursionlimit()</code> renvoie 1000 ; au-delà : RecursionError.", ref: "i4" },

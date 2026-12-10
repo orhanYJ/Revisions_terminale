@@ -419,7 +419,7 @@ def _encadre(cid, sec, t, titre, corps, noms_flash):
     enonce = RENVOI.sub(" ", corps).strip()
     enonce = re.sub(r"\s+(<br>|</li>)", r"\1", enonce)
     generique = re.sub(r"\s*\([^)]*\)$", "", n) in GENERIQUES or n in GENERIQUES
-    q = titre + ("<small> — " + sec + "</small>" if generique else "")
+    q = titre + ("<small> · " + sec + "</small>" if generique else "")
     if n in PAS_TAPE:
         q = '<span class="pq-t">' + q + "</span>"
     x = ['<p class="pq-ctx">Cours · ' + sec + "</p>"]
@@ -534,7 +534,7 @@ def extraire(html):
                 meth.append(k)
         groupes.append(("Méthodes", meth))
         groupes = [(lin(t), cartes) for t, cartes in groupes]   # titres de paquets en texte (formules écrites en ligne)
-        unites.append({"id": cid, "titre": "Chapitre %d — %s" % (c["num"], lin(c["titre"])), "court": lin(c["court"]), "paquets": paquets(groupes)})
+        unites.append({"id": cid, "titre": "Chapitre %d : %s" % (c["num"], lin(c["titre"])), "court": lin(c["court"]), "paquets": paquets(groupes)})
 
     # rendu des formules (MathML) en une seule fois
     champs = ("q", "r", "x")
@@ -564,11 +564,11 @@ def extraire(html):
     for u in unites:
         cid = u["id"]
         liens.append({"ancre": (LIEN_CH % cid) + " .cinq", "unite": cid, "place": "apres",
-                      "texte": "Apprendre ce chapitre par cœur", "sous": "Définitions, théorèmes, formules et méthodes, en cartes qui reviennent"})
+                      "texte": "Apprendre ce chapitre par cœur"})
         liens.append({"ancre": '[data-cartes="%s"]' % cid, "unite": cid, "place": "avant",
-                      "texte": "Apprendre ces cartes par cœur", "sous": "Avec les énoncés du cours, et des révisions espacées"})
+                      "texte": "Apprendre ces cartes par cœur"})
         liens.append({"ancre": (LIEN_CH % cid) + " .fiche", "unite": cid, "place": "avant",
-                      "texte": "Apprendre ce chapitre par cœur", "sous": "Les énoncés à savoir, en cartes qui reviennent"})
+                      "texte": "Apprendre ce chapitre par cœur"})
     liens.append({"ancre": '#main:has(.onglets a.on[href="#entrainement/cartes"]) .filtres', "place": "avant",
-                  "texte": "Tout le programme par cœur", "sous": "Les quinze chapitres, en révisions espacées"})
+                  "texte": "Tout le programme par cœur"})
     return {"nom": NOM, "css": CSS, "liens": liens, "unites": unites}

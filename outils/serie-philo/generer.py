@@ -32,6 +32,9 @@ import asyncio, hashlib, importlib, json, os, re, subprocess, sys, wave
 
 import numpy as np
 
+# volume du souffle des transitions entre parties (0,55 avant le 05/12/2026 ; Cengiz : « le swoosh est beaucoup trop fort »)
+SOUFFLE = 0.15
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(1, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "serie-pc"))
 sys.path.insert(2, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "serie-acl"))
@@ -77,7 +80,7 @@ CARTON = 2.9                          # durée d'un carton de chapitre
 DEBUT = 1.6                           # musique seule avant la première phrase
 ROMAINS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV"]
 V_MOTEUR = 12                          # à incrémenter quand moteur.js ou moteur.css change (et le cache de philo/sw.js)
-V_MOTEUR_SITE = {"philo": V_MOTEUR, "pc": 5, "acl-lughnasa": 2, "dnl": 4, "svt": 9,
+V_MOTEUR_SITE = {"philo": V_MOTEUR, "pc": 5, "acl-lughnasa": 2, "dnl": 8, "svt": 9,
                  "maths": 5, "ses": 4, "hggsp": 3, "hlp": 1, "nsi": 1}   # pc/serie/moteur.* (et le cache de pc/sw.js) ; acl-lughnasa/serie/moteur.*
 TEINTE = {"philo": "#0b111e", "pc": "#120c07", "acl-lughnasa": "#0e1729", "dnl": "#0e1729", "svt": "#0b120e",
           "maths": "#1b2422", "ses": "#0d1f24", "hggsp": "#141414",
@@ -323,7 +326,7 @@ def generer(nom_module):
     for sc in ep.SCENES:
         t0 = t
         hu = sc.get("humeur", HUMEUR_DEFAUT)
-        if site == "dnl":       # vidéos d'histoire : leur propre musique (salon, archives, marche)
+        if site == "dnl":   # vidéos DNL, histoire et géographie (G1 depuis le 05/12/2026, Cengiz) : salon, archives, marche
             hu = musique.humeur_dnl(hu, sc.get("fond", "nuit"), ep.CODE)
         humeurs.append((t0 if humeurs else 0.0, hu))
         mots_sc = []          # (instant, mot) dits par le narrateur dans la scène
@@ -529,7 +532,7 @@ def generer(nom_module):
         s = musique.souffle() if nom == "souffle" else musique.cloche()
         i = max(0, int(inst * SR))
         j = min(n, i + len(s))
-        fx[i:j] += s[:j - i] * (0.55 if nom == "souffle" else 0.35)
+        fx[i:j] += s[:j - i] * (SOUFFLE if nom == "souffle" else 0.35)
     pm = pv + mus * g + fx
     pm *= 0.95 / max(1e-9, np.abs(pm).max())
     # saturation douce : environ 3 dB de volume en plus, utile sur un haut-parleur de téléphone
@@ -543,7 +546,7 @@ def generer(nom_module):
         if f.startswith(ep.CODE + "-"):
             os.remove(os.path.join(SORTIE, "voix", f))
     noms = {}
-    for cle, sig, debit in (("voix", pv, "48k"), ("mix", pm, "64k")):
+    for cle, sig, debit in (("voix", pv, "64k"), ("mix", pm, "96k")):   # 48k / 64k avant le 09/12/2026
         nomf = f"{ep.CODE}-{cle[0]}-{h}.mp3"
         wav = os.path.join(CACHE, f"tmp-{ep.CODE}.wav")   # un fichier par épisode : deux générations simultanées ne se gênent pas
         with wave.open(wav, "wb") as w:

@@ -164,7 +164,7 @@ table.t th{background:transparent;border-bottom:3px double var(--filet2);color:v
 /* ---------- cartes d'entrées ---------- */
 .entree-c{background:var(--surface);box-shadow:inset 0 0 0 4px var(--surface),inset 0 0 0 5px var(--filet),var(--ombre)}
 .entree-c h3{font-family:var(--titre)}
-.entree-c.bientot{box-shadow:none;background:transparent}
+.entree-c.bientot,.entree-c.travaux{box-shadow:none;background:transparent}
 .acces a{box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4px var(--filet)}
 .acces a b{font-family:var(--titre)}
 .semestre>h2{justify-content:center;text-align:center;flex-direction:column;align-items:center;gap:2px}

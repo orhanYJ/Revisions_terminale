@@ -6,7 +6,6 @@
 .or-intro h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:23px;line-height:1.2;color:var(--slate,#17233F);margin:4px 0 8px}
 .or-intro p{margin:0 0 10px;font-size:14px;line-height:1.55;color:#3c3a33}
 .or-ch{font-style:normal;display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;color:var(--slate,#17233F);background:var(--paper-2,#EFE8D8);border-radius:3px;padding:0 5px}
-.or-chap{font-size:13px!important;color:var(--muted,#6B6350)!important}
 .or-tirer{border:1px solid var(--slate,#17233F);background:var(--slate,#17233F);color:#F5F1E8;border-radius:6px;padding:9px 14px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
 .or-tirage{margin-top:12px;display:grid;gap:8px}
 .or-tirage > div{background:#fff;border:1px solid var(--line,#CBBFA3);border-left:3px solid var(--gold,#B8924F);border-radius:6px;padding:9px 12px;display:flex;flex-direction:column;gap:4px}
@@ -83,4 +82,15 @@
 .or-syll .or-terms,.or-syll .or-none{margin:2px 0 0;font-size:13px;color:#3c3a33}
 @media(max-width:860px){.or-head{grid-template-columns:1fr auto;grid-template-areas:"k c" "q c" "e c" "m c"}.or-kind{justify-self:start}}
 @media print{.or-tirer,.or-chrono,.or-jury-btn,.or-conseil{display:none}.or-sec.on{background:#fff;box-shadow:none}}
+/* Mes notes (sans l'espace réservé, 07/12/2026) */
+.or-mes .or-sec{padding-bottom:8px}
+.or-mes label.or-sec-t{cursor:text}
+.or-mes textarea{display:block;box-sizing:border-box;width:100%;min-height:64px;margin-top:4px;resize:vertical;font:inherit;font-size:15px;line-height:1.5;color:#2b2a26;background:var(--paper,#F7F3EA);border:1px solid var(--line,#CBBFA3);border-radius:6px;padding:8px 10px}
+.or-mes textarea::placeholder{color:var(--muted,#6B6350);opacity:.8}
+.or-mes textarea:focus{outline:2px solid var(--gold,#B8924F);outline-offset:1px;background:#fff}
+.or-mes-pied{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 2px 2px;min-height:28px}
+.or-mes-etat{font-size:12.5px;color:var(--muted,#6B6350)}
+.or-mes-relire{font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--slate,#17233F);background:none;border:1px solid var(--gold,#B8924F);border-radius:999px;padding:5px 14px}
+.or-mes-relire:hover{background:rgba(184,146,79,.1)}
+@media print{.or-mes textarea{border:0;background:none;resize:none}.or-mes-pied{display:none}}
 </style>

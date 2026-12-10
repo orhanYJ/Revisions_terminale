@@ -344,7 +344,7 @@ def chapitre(cid, C, th, deja, frise):
 def dossier(th, D, fc_theme, frise):
     tid = th["id"]
     base = tid + "|dossier|"
-    pts = [{"k": base + "programme", "t": "Le programme", "q": "Thème %d — %s" % (th["n"], th["titre"]),
+    pts = [{"k": base + "programme", "t": "Le programme", "q": "Thème %d : %s" % (th["n"], th["titre"]),
             "qq": "La problématique et les quatre chapitres du thème ?", "r": "<b>Problématique :</b> " + th["pb"],
             "pts": ["Introduction : " + th["intro"]["t"], "Axe 1 : " + th["axes"][0]["t"], "Axe 2 : " + th["axes"][1]["t"],
                     "Objet conclusif : " + th["otc"]["t"]]}]
@@ -387,7 +387,7 @@ def dossier(th, D, fc_theme, frise):
         if i < len(p_autres) and len(out) % 3 == 2:
             out.append(p_autres[i]); i += 1
     out += p_autres[i:]
-    return {"id": tid + "-dossier", "titre": "T%d · Dossier du thème — frise, notions, sujet" % th["n"],
+    return {"id": tid + "-dossier", "titre": "T%d · Dossier du thème : frise, notions, sujet" % th["n"],
             "court": "T%d · Frise et notions" % th["n"], "paquets": out}
 
 
@@ -415,12 +415,12 @@ def extraire(html):
             u = chapitre(cid, C, th, deja, frise)
             unites.append(u)
             liens.append({"ancre": ".page:has(#" + cid + "-s1) > .note-s", "unite": cid, "place": "apres",
-                          "texte": "Apprendre ce chapitre par cœur", "sous": "Notions, dates, acteurs, exemples : des cartes qui reviennent"})
+                          "texte": "Apprendre ce chapitre par cœur"})
         if th["id"] in DOSSIERS:
             u = dossier(th, DOSSIERS[th["id"]], fc_theme, frise)
             unites.append(u)
             liens.append({"ancre": 'body:has(#nav a.actif[data-r="' + th["id"] + '"]) #zone-t', "unite": u["id"], "place": "avant",
-                          "texte": "Apprendre le dossier par cœur", "sous": "Frise, notions, problématique et plan du thème"})
+                          "texte": "Apprendre le dossier par cœur"})
     toutes = [k for u in unites for p in u["paquets"] for k in p["cartes"]]
     # « que s'est-il passé ? » seulement quand la date ne désigne qu'un événement sur tout le site
     evs = {}

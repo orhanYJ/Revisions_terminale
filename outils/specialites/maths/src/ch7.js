@@ -32,9 +32,9 @@ var CH7 = {
 [ex|Ce qu'on en déduit]Il suffit d'étudier $\cos$ sur $[0;\pi]$ : la parité donne $[-\pi;0]$, puis la périodicité tout $\R$. Et $\cos x=\sin\left(x+\frac\pi2\right)$ : la courbe de $\cos$ est celle de $\sin$ décalée de $\frac\pi2$ vers la gauche.[/]` },
     { id: "derivees", titre: "Dérivées", html: R`
 [thm|Dérivées]$\sin$ et $\cos$ sont dérivables sur $\R$, et $\sin'(x)=\cos x$, $\cos'(x)=-\sin x$.[/]
-[prop|Un taux d'accroissement célèbre]Le nombre dérivé de $\sin$ en $0$ vaut $\cos0=1$, donc $\lim_{x\to0}\frac{\sin x}{x}=\lim_{x\to0}\frac{\sin x-\sin0}{x-0}=1$. Numériquement : $\frac{\sin(0{,}01)}{0{,}01}\approx0{,}99998$. (Utilisé au bac : Asie, 9 juin 2026.)[/]
+[prop|Un taux d'accroissement]Le nombre dérivé de $\sin$ en $0$ vaut $\cos0=1$, donc $\lim_{x\to0}\frac{\sin x}{x}=\lim_{x\to0}\frac{\sin x-\sin0}{x-0}=1$. Numériquement : $\frac{\sin(0{,}01)}{0{,}01}\approx0{,}99998$. (Utilisé au bac : Asie, 9 juin 2026.)[/]
 [prop|Composées]Si $u$ est dérivable : $\left(\sin u\right)'=u'\cos u$ et $\left(\cos u\right)'=-u'\sin u$. En particulier $\left(\sin(ax+b)\right)'=a\cos(ax+b)$.[/]
-[ex|Calculs (vérifiés numériquement)]$\left(\sin(3x+1)\right)'=3\cos(3x+1)$ ; $\left(\cos^2x\right)'=2\cos x\times(-\sin x)=-2\sin x\cos x$ ; $\left(\e^{-x}\cos x\right)'=-\e^{-x}\cos x-\e^{-x}\sin x=-\e^{-x}(\cos x+\sin x)$ ; $\left(x\sin x\right)'=\sin x+x\cos x$.[/]
+[ex|Calculs]$\left(\sin(3x+1)\right)'=3\cos(3x+1)$ ; $\left(\cos^2x\right)'=2\cos x\times(-\sin x)=-2\sin x\cos x$ ; $\left(\e^{-x}\cos x\right)'=-\e^{-x}\cos x-\e^{-x}\sin x=-\e^{-x}(\cos x+\sin x)$ ; $\left(x\sin x\right)'=\sin x+x\cos x$.[/]
 [piege|Le signe de la dérivée du cosinus]$\cos'=-\sin$ (avec un moins) ; $\sin'=\cos$ (sans). Moyen mnémotechnique : en dérivant quatre fois, on revient au départ : $\sin\to\cos\to-\sin\to-\cos\to\sin$.[/]` },
     { id: "variations", titre: "Variations et courbes", html: R`
 <p>Sur $[0;\pi]$, $\cos'(x)=-\sin x\leq0$ : $\cos$ est décroissante, de $1$ à $-1$. Sur $\left[-\frac\pi2;\frac\pi2\right]$, $\sin'(x)=\cos x\geq0$ : $\sin$ est croissante, de $-1$ à $1$.</p>
@@ -105,8 +105,8 @@ for k in range(5):
     { niv: 1, t: "Dérivées", enonce: R`<p>Dériver : $f(x)=\sin(2x)$ ; $g(x)=x\cos x$ ; $h(x)=\cos(x^2)$ ; $k(x)=\frac{\sin x}{x}$ sur $]0;+\infty[$.</p>`,
       corrige: R`<p>$f'(x)=2\cos(2x)$ ; $g'(x)=\cos x-x\sin x$ ; $h'(x)=-2x\sin(x^2)$ ; $k'(x)=\frac{x\cos x-\sin x}{x^2}$ (son signe est celui de $x\cos x-\sin x$, étudié au bac en Asie le 9 juin 2026).</p>` },
     { niv: 2, t: "Inéquations", enonce: R`<ol><li>Résoudre $\cos x\leq\frac12$ sur $[-\pi;\pi]$.</li><li>Résoudre $2\sin x-1\geq0$ sur $[0;2\pi]$.</li></ol>`,
-      corrige: R`<ol><li>$\left[-\pi;-\frac\pi3\right]\cup\left[\frac\pi3;\pi\right]$.</li><li>$\sin x\geq\frac12$ : $\left[\frac\pi6;\frac{5\pi}6\right]$.</li></ol><p class="stylo">Contrôle : vérifié par un balayage numérique de l'intervalle.</p>` },
-    { niv: 2, t: "Un rectangle optimal", enonce: R`<p>Reprendre l'exemple du cours : rectangle inscrit dans un demi-disque de rayon $R=3$. Exprimer l'aire en fonction de $\theta$ et trouver l'aire maximale.</p>`,
+      corrige: R`<ol><li>$\left[-\pi;-\frac\pi3\right]\cup\left[\frac\pi3;\pi\right]$.</li><li>$\sin x\geq\frac12$ : $\left[\frac\pi6;\frac{5\pi}6\right]$.</li></ol>` },
+    { niv: 2, t: "Un rectangle optimal", enonce: R`<p>Reprendre l'exemple de la partie 5 : rectangle inscrit dans un demi-disque de rayon $R=3$. Exprimer l'aire en fonction de $\theta$ et trouver l'aire maximale.</p>`,
       corrige: R`<p>Largeur $2R\cos\theta=6\cos\theta$, hauteur $3\sin\theta$ : $A(\theta)=18\sin\theta\cos\theta$. Même étude : maximum en $\theta=\frac\pi4$, $A=18\times\frac12=9$ (soit $R^2$).</p>` },
     { niv: 3, t: "Étude de $f(x)=x+2\\cos x$ (type bac)", enonce: R`<p>Soit $f$ définie sur $[0;2\pi]$ par $f(x)=x+2\cos x$.</p><ol><li>Calculer $f'(x)$ et résoudre $f'(x)=0$ sur $[0;2\pi]$.</li><li>Étudier le signe de $f'$ et dresser le tableau de variations (valeurs exactes et approchées).</li><li>Montrer que $f(x)>0$ sur $[0;2\pi]$.</li><li>Déterminer l'équation de la tangente en $0$.</li></ol>`,
       corrige: R`<ol><li>$f'(x)=1-2\sin x$ ; $f'(x)=0\iff\sin x=\frac12\iff x=\frac\pi6$ ou $x=\frac{5\pi}6$.</li>
@@ -123,7 +123,7 @@ for k in range(5):
 [thm|Dérivées]$\sin'=\cos$ ; $\cos'=-\sin$ ; $(\sin u)'=u'\cos u$ ; $(\cos u)'=-u'\sin u$ ; $\lim_{x\to0}\frac{\sin x}x=1$.[/]
 <p><b>Variations</b> : $\cos$ décroît sur $[0;\pi]$ de $1$ à $-1$ ; $\sin$ croît sur $\left[-\frac\pi2;\frac\pi2\right]$ de $-1$ à $1$.</p>
 <p><b>Équations sur $[-\pi;\pi]$</b> : $\cos x=a$ ⟹ $\pm\alpha$ ; $\sin x=a$ ⟹ $\alpha$ et $\pi-\alpha$. Inéquations : lire sur le cercle.</p>
-<p>Valeurs : $\cos\frac\pi3=\frac12$, $\cos\frac\pi4=\frac{\sqrt2}2$, $\cos\frac\pi6=\frac{\sqrt3}2$ (et l'inverse pour $\sin$).</p>
+<p>Valeurs : $\cos\frac\pi3=\frac12$, $\cos\frac\pi4=\frac{\sqrt2}2$, $\cos\frac\pi6=\frac{\sqrt3}2$ ; pour $\sin$, $\frac\pi6$ et $\frac\pi3$ s'échangent : $\sin\frac\pi6=\frac12$, $\sin\frac\pi4=\frac{\sqrt2}2$, $\sin\frac\pi3=\frac{\sqrt3}2$.</p>
 <p class="stylo">Calculatrice en radians. Un dessin du cercle évite d'oublier une solution.</p>`,
   qcm: [
     { q: R`$\sin'(x)=$`, c: ["$\\cos x$", "$-\\cos x$", "$-\\sin x$", "$\\sin x$"], r: 0, e: R`$\sin'=\cos$ et $\cos'=-\sin$.`, ref: "derivees" },

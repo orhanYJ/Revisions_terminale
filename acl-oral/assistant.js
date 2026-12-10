@@ -18,7 +18,7 @@
   var NOM = "ACL oral";
   var LANGUE = "fr";   /* langue du panneau : "fr" ou "en" */
   var COTE = "gauche";   /* bouton en bas à "gauche" ou à "droite" */
-  var CONSIGNE = "I am a French Terminale student in the British section of the Baccalauréat français international, preparing the English literature exam (ACL). My oral programme is built on dystopian and apocalyptic works: Orwell's Nineteen Eighty-Four, Octavia E. Butler's Parable of the Sower and poems by Byron, Judith Wright, Margaret Atwood, T. S. Eliot, W. B. Yeats and W. H. Auden. Answer precisely: exact references to the text (act, scene, chapter or page when possible), literary terms used accurately, context. Never invent a quotation, and say clearly when you paraphrase. If you are unsure of a point, say so clearly. Answer in the language of my question.";
+  var CONSIGNE = "I am a French Terminale student in the British section of the Baccalauréat français international, preparing the English literature exam (ACL). My oral programme is built on dystopian and apocalyptic works: Orwell's Nineteen Eighty-Four, Octavia E. Butler's Parable of the Sower and poems by Byron, Judith Wright, Margaret Atwood, T. S. Eliot, W. B. Yeats and W. H. Auden. My teachers want the analysis to come from me: do not write an analysis, interpretation, commentary or essay plan of the work for me, and do not tell me which passages illustrate a theme. For factual questions (plot, characters, context, vocabulary, exam method), answer precisely: exact references to the text (act, scene, chapter or page when possible), literary terms used accurately, context. Never invent a quotation, and say clearly when you paraphrase. If you are unsure of a point, say so clearly. Answer in the language of my question.";
   var COULEURS = {
     fond: "var(--char-2, #1B1815)", fond2: "var(--char, #12100E)",
     encre: "var(--ash, #DED3C9)", encre2: "var(--ash-dim, #9A8F84)", ligne: "var(--line, #332C25)",
@@ -30,46 +30,54 @@
   /* IA proposées : url + question encodée (q:true), ou page seule et question à coller (q:false). */
   var IAS = [
     { id: "chatgpt", nom: "ChatGPT", url: "https://chatgpt.com/?temporary-chat=true&q=", q: true,
-      fr: "S'ouvre en discussion temporaire : rien n'est gardé dans l'historique de ChatGPT.",
-      en: "Opens as a temporary chat: nothing is saved in ChatGPT's history." },
+      fr: "", en: "" },
     { id: "gemini", nom: "Gemini", url: "https://gemini.google.com/app", q: false,
-      fr: "Gemini ne reçoit pas la question tout seul : elle est copiée, il suffit de la coller (appui long dans la zone de saisie, puis « Coller »). Pour ne rien garder, ouvre une discussion temporaire.",
-      en: "Gemini cannot receive the question by itself: it is copied, just paste it (long-press in the input box, then Paste). To keep nothing, start a temporary chat." },
+      fr: "Question copiée, colle-la dans Gemini", en: "Question copied, paste it into Gemini" },
     { id: "mistral", nom: "Le Chat", url: "https://chat.mistral.ai/chat?q=", q: true,
-      fr: "Le Chat de Mistral, l'IA française. La question est pré-remplie ; si tu es connecté, la discussion reste dans ton historique.",
-      en: "Le Chat by Mistral, the French AI. The question is prefilled; if you are signed in, the chat stays in your history." },
+      fr: "", en: "" },
     { id: "claude", nom: "Claude", url: "https://claude.ai/new?q=", q: true,
-      fr: "La question est pré-remplie. Pour ne rien garder, active la discussion incognito (icône fantôme). Claude est réservé aux 18 ans et plus.",
-      en: "The question is prefilled. To keep nothing, switch on incognito chat (ghost icon). Claude is for users aged 18 and over." }
+      fr: "Réservé aux 18 ans et plus", en: "For users aged 18 and over" },
+    /* Lumo et Euria : sans compte, conversations non gardées ni utilisées pour entraîner un modèle */
+    { id: "lumo", nom: "Lumo", url: "https://lumo.proton.me/", q: false,
+      fr: "Proton, Suisse, conversations chiffrées. Question copiée, colle-la dans Lumo",
+      en: "Proton, Switzerland, encrypted chats. Question copied, paste it into Lumo" },
+    { id: "euria", nom: "Euria", url: "https://euria.infomaniak.com/", q: false,
+      fr: "Infomaniak, Suisse, énergie renouvelable. Question copiée, colle-la dans Euria",
+      en: "Infomaniak, Switzerland, renewable energy. Question copied, paste it into Euria" },
+    { id: "perplexity", nom: "Perplexity", url: "https://www.perplexity.ai/search?q=", q: true,
+      fr: "Cite ses sources", en: "Cites its sources" }
   ];
   var ia = IAS[0];   /* choix gardé en mémoire le temps de la page seulement */
   var EN = LANGUE === "en";
   var COTE_CSS = COTE === "droite" ? "right" : "left";
   var TEXTES = EN ? {
     titre: "Ask an AI · " + NOM,
-    sous: "Choose the AI, write your question",
     choix: "Which AI?",
-    note: "The AI can be wrong: check dates and figures in your course. Do not write anything personal.",
-    champ: "Your question (in English or in French)…",
+    note: "The AI can be wrong, check with your course. Don't write anything personal",
+    champ: "Your question…",
     bouton: "Open in ",
     fermer: "Close",
-    vide: "Write your question first.",
-    horsligne: "The AI needs an internet connection.",
-    copie: "Question copied: if it does not appear, paste it."
+    vide: "Write your question first",
+    horsligne: "No internet connection",
+    copie: "Question copied, paste it if it doesn't appear",
+    relire: "Have my analysis reviewed",
+    monTexte: "My analysis: "
   } : {
     titre: "Demander à une IA · " + NOM,
-    sous: "Choisis l'IA, écris ta question",
     choix: "Quelle IA ?",
-    note: "L'IA peut se tromper : vérifie avec ton cours. N'écris rien de personnel.",
+    note: "L'IA peut se tromper, vérifie avec ton cours. N'écris rien de personnel",
     champ: "Ta question de cours…",
     bouton: "Ouvrir dans ",
     fermer: "Fermer",
-    vide: "Écris d'abord ta question.",
-    horsligne: "L'IA a besoin d'internet.",
-    copie: "Question copiée : si elle n'apparaît pas, colle-la."
+    vide: "Écris d'abord ta question",
+    horsligne: "Pas de connexion internet",
+    copie: "Question copiée, colle-la si elle n'apparaît pas",
+    relire: "Faire relire mon analyse",
+    monTexte: "Mon analyse : "
   };
+  var mode = null;   /* relecture demandée par une autre partie du site : {consigne, titre} */
 
-  var bouton, panneau, voile, champ, info, envoyer, libelle, noteIA, choix = [], sortie = null;
+  var bouton, panneau, voile, champ, info, envoyer, libelle, noteIA, titre, choix = [], sortie = null;
 
   // Le mouvement n'est joué que si le site l'a autorisé (html.mo) et que l'appareil ne demande pas moins d'animations.
   function mouvement() {
@@ -113,7 +121,7 @@
     "font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-tap-highlight-color:transparent}" +
     ".asr-ia[aria-pressed=true]{background:" + c.accent + ";border-color:" + c.accent + ";color:" + c.surAccent + "}" +
     ".asr-ia:focus-visible{outline:2px solid " + c.encre + ";outline-offset:2px}" +
-    ".asr-info:empty{display:none}" +
+    ".asr-info:empty,.asr-note:empty{display:none}" +
     "@media print{.asr-btn,.asr-pan,.asr-voile{display:none!important}}" +
     /* ---------- mouvement (html.mo, sans réduction demandée) ---------- */
     "@media (prefers-reduced-motion:no-preference){" +
@@ -192,8 +200,7 @@
     panneau.setAttribute("aria-label", TEXTES.titre);
 
     var tete = el("div", "asr-tete");
-    var titre = el("div", "asr-titre", TEXTES.titre);
-    titre.appendChild(el("small", "", TEXTES.sous));
+    titre = el("div", "asr-titre", TEXTES.titre);
     var fermer = el("button", "asr-ic", TEXTES.fermer);
     fermer.type = "button";
     fermer.addEventListener("click", fermerPanneau);
@@ -316,6 +323,7 @@
 
   function fermerPanneau() {
     if (!panneau.classList.contains("on") || sortie) return;
+    if (mode) { mode = null; champ.value = ""; champ.maxLength = 1400; titre.textContent = TEXTES.titre; }
     var fin = function () {
       sortie = null;
       panneau.classList.remove("on", "sort");
@@ -341,7 +349,8 @@
       return;
     }
     if (navigator.onLine === false) { info.textContent = TEXTES.horsligne; return; }
-    var invite = CONSIGNE + "\n\n" + (EN ? "My question: " : "Ma question : ") + q;
+    var invite = mode ? mode.consigne + "\n\n" + TEXTES.monTexte + q
+      : CONSIGNE + "\n\n" + (EN ? "My question: " : "Ma question : ") + q;
     copier(invite);
     var adresse = ia.q ? ia.url + encodeURIComponent(invite) : ia.url;
     var onglet = window.open(adresse, "_blank");
@@ -361,6 +370,19 @@
       fermerPanneau();
     }
   }
+
+  /* ouvre le panneau pour faire relire un texte de l'élève, avec sa propre consigne (Mon analyse) */
+  window.AssistantIA = {
+    relire: function (texte, consigne, titreRelire) {
+      if (!panneau) return false;
+      mode = { consigne: consigne };
+      champ.maxLength = 6000;
+      champ.value = texte;
+      titre.textContent = titreRelire || TEXTES.relire;
+      ouvrir();
+      return true;
+    }
+  };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", construire);
   else construire();

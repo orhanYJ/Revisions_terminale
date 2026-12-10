@@ -58,7 +58,7 @@ $$u_n=\frac{n^2\left(3-\frac1n+\frac1{n^2}\right)}{n^2\left(2+\frac5{n^2}\right)
 Python le confirme : $u_{1000}\approx1{,}4995$.[/]
 [meth|$\infty-\infty$ avec des racines : la quantité conjuguée]$u_n=\sqrt{n+1}-\sqrt n$ est de la forme $\infty-\infty$. On multiplie et on divise par $\sqrt{n+1}+\sqrt n$ :
 $$u_n=\frac{(n+1)-n}{\sqrt{n+1}+\sqrt n}=\frac{1}{\sqrt{n+1}+\sqrt n}\quad\text{donc}\quad\lim u_n=0.$$[/]
-[ex|Un polynôme]$u_n=n^2-5n$ : forme $\infty-\infty$. $u_n=n^2\left(1-\frac5n\right)$ avec $n^2\to+\infty$ et $1-\frac5n\to1$, donc $u_n\to+\infty$. Retiens : <b>un polynôme en $n$ a la limite de son terme de plus haut degré</b>.[/]` },
+[ex|Un polynôme]$u_n=n^2-5n$ : forme $\infty-\infty$. $u_n=n^2\left(1-\frac5n\right)$ avec $n^2\to+\infty$ et $1-\frac5n\to1$, donc $u_n\to+\infty$. <b>Un polynôme en $n$ a la limite de son terme de plus haut degré</b>.[/]` },
     { id: "comparaison", titre: "Comparaison et théorème des gendarmes", html: R`
 [thm|Comparaison]Si, à partir d'un certain rang, $u_n\geq v_n$ et si $\lim v_n=+\infty$, alors $\lim u_n=+\infty$.<br>Si, à partir d'un certain rang, $u_n\leq w_n$ et si $\lim w_n=-\infty$, alors $\lim u_n=-\infty$.[/]
 <p>La première propriété est une <b>démonstration exigible</b> (onglet Démonstrations).</p>
@@ -81,7 +81,7 @@ $$u_n=\frac{(n+1)-n}{\sqrt{n+1}+\sqrt n}=\frac{1}{\sqrt{n+1}+\sqrt n}\quad\text{
 [prop|Rappel]Une suite croissante et non majorée tend vers $+\infty$. Donc une suite croissante a toujours une limite : finie si elle est majorée, $+\infty$ sinon.[/]
 [piege|Majorant n'est pas limite]« La suite est majorée par $2$ donc elle converge vers $2$ » est faux. Il faut un autre argument pour trouver la limite (partie suivante).[/]` },
     { id: "recurrentes", titre: "Suites $u_{n+1}=f(u_n)$ : la méthode complète", html: R`
-<p>C'est le grand classique du bac. Schéma en trois temps :</p>
+<p>Ce schéma revient souvent au bac. Il se fait en trois temps :</p>
 <ol><li>Par récurrence (chapitre 1) : $a\leq u_n\leq u_{n+1}\leq b$ (ou l'inverse).</li><li>La suite est croissante et majorée (ou décroissante et minorée) : elle converge vers un réel $\ell$.</li><li>Si $f$ est <b>continue</b>, en passant à la limite dans $u_{n+1}=f(u_n)$, on obtient $\ell=f(\ell)$ : on résout cette équation et on choisit la bonne solution grâce à l'encadrement.</li></ol>
 [thm|Point fixe]Si $(u_n)$ converge vers $\ell$, si $u_{n+1}=f(u_n)$ et si $f$ est continue en $\ell$, alors $f(\ell)=\ell$. (Image d'une suite convergente par une fonction continue : chapitre 4.)[/]
 [ex|$u_0=1$, $u_{n+1}=\sqrt{u_n+2}$]On a montré au chapitre 1 que $0\leq u_n\leq u_{n+1}\leq2$ : la suite converge vers $\ell\in[0;2]$. $f(x)=\sqrt{x+2}$ est continue, donc $\ell=\sqrt{\ell+2}$, d'où $\ell^2=\ell+2$, soit $\ell^2-\ell-2=0$, $(\ell-2)(\ell+1)=0$. Comme $\ell\geq0$, $\ell=2$.[/]

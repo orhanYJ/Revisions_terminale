@@ -1,16 +1,57 @@
+/* demenagement:debut — posé par outils/demenagement/installer.py, à conserver en tête du fichier.
+   Quand l'ancienne adresse (sur github.io) redirige vers revisions-terminale.com,
+   ce service worker, resté sur l'ancienne adresse, sert à la place de la page une page de transfert :
+   elle lit la progression gardée sur l'appareil (localStorage de l'ancienne adresse) et l'emporte
+   vers https://revisions-terminale.com/transfert.html (dans le fragment de l'adresse, jamais envoyé au serveur).
+   Avant la bascule, rien ne change : la page est demandée comme d'habitude. */
+(function () {
+  var BASE = "/" + self.location.pathname.split("/")[1], NOUVEAU = "https://revisions-terminale.com";
+  if (!/\.github\.io$/.test(self.location.hostname) || typeof self.fetch !== "function") return;
+  var origine = self.fetch.bind(self);
+  function transfert(url) {
+    var u = new URL(url), chemin = u.pathname.indexOf(BASE) === 0 ? u.pathname.slice(BASE.length) : "/";
+    var vers = (chemin || "/") + u.search;
+    var html = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<title>Nouvelle adresse</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#14161B;color:#ECEAE4;' +
+      'font:16px/1.5 system-ui,sans-serif;padding:24px;box-sizing:border-box;text-align:center}a{color:#8EAAFF}</style></head><body><div>' +
+      '<p><b>Les révisions changent d’adresse :</b><br>revisions-terminale.com</p><p id="m">Transfert de ta progression…</p></div><script>' +
+      '(function(){if(window.top!==window)return;var N=' + JSON.stringify(NOUVEAU) + ',V=' + JSON.stringify(vers) + ';' +
+      'function b64(a){var s="";for(var i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/,"");}' +
+      'function aller(f){location.replace(N+"/transfert.html#"+f+"&vers="+encodeURIComponent(V));}' +
+      'if(!navigator.onLine){document.getElementById("m").textContent="Reviens en ligne pour terminer le transfert.";return;}' +
+      'var d={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);d[k]=localStorage.getItem(k);}}catch(e){}' +
+      'var o=new TextEncoder().encode(JSON.stringify({v:1,ls:d}));' +
+      'if(window.CompressionStream){new Response(new Blob([o]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer()' +
+      '.then(function(b){aller("z="+b64(new Uint8Array(b)));},function(){aller("j="+b64(o));});}else aller("j="+b64(o));' +
+      '})();<\/script></body></html>';
+    return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+  }
+  self.fetch = function (entree, init) {
+    var u;
+    try { u = new URL(typeof entree === "string" ? entree : entree.url, self.location.href); } catch (e) { return origine(entree, init); }
+    if (u.origin !== self.location.origin || !/(\/|\.html?)$/.test(u.pathname)) return origine(entree, init);
+    var opts = {}, k;
+    if (init) for (k in init) opts[k] = init[k];
+    opts.redirect = "manual";
+    return origine(typeof entree === "string" ? u.href : entree, opts).then(function (r) {
+      return r.type === "opaqueredirect" ? transfert(u.href) : r;
+    });
+  };
+})();
+/* demenagement:fin */
 /* Service worker — SVT Terminale
    Stratégie : réseau d'abord pour les pages (mises à jour immédiates),
    repli cache hors ligne. Assets : cache d'abord.
    Les animations (anim/*.html) sont des pages à part : elles ont leur propre
    entrée de cache, pour ne jamais écraser la page d'accueil. Même chose pour les
    vidéos des chapitres (serie/*.html) ; leurs MP3 passent par le réseau. */
-const CACHE = "svt-v54";
+const CACHE = "svt-v74";
 const PREFIXE = "svt-";   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
 const ANIMS = ["mitose", "replication", "expression", "enzyme", "globe", "tectonique",
   "ecosysteme", "immunite", "anticorps", "clonal", "meiose", "nondisj", "coinegal", "globines",
   "thg", "insuline", "endosymbiose"];
-const ASSETS = [/* compte */ '../commun/compte/compte.js?v=3fbfdd52', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, "./", "index.html", "manifest.json", "icon-192.png", "icon-512.png",
-  "anim/moteur.css?v=7", "anim/moteur.js?v=7", "carte-mentale.js?v=7", /* par-coeur */ './par-coeur.js?v=b624576f', './par-coeur-data.js?v=c7602ba6'].concat(ANIMS.map((a) => "anim/" + a + ".html"));
+const ASSETS = [/* compte */ '../commun/compte/compte.js?v=e1d4c6d4', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, "./", "index.html", "manifest.json", "icon-192.png", "icon-512.png",
+  "anim/moteur.css?v=7", "anim/moteur.js?v=7", "carte-mentale.js?v=7", /* par-coeur */ './par-coeur.js?v=6fab0dc7', './par-coeur-data.js?v=e9f5054b'].concat(ANIMS.map((a) => "anim/" + a + ".html"));
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));

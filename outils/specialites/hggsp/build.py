@@ -4,7 +4,8 @@ Usage : python3 outils/specialites/hggsp/build.py [--sans-cartes]
   1. régénère src/cartes.json avec cartes.js (fond Natural Earth 1:50m, téléchargé une fois dans ~/.cache/hggsp/) ;
      --sans-cartes réutilise le src/cartes.json existant ;
   2. assemble shell.html + style.css + cartes + données (data-commun.js puis les autres data-*.js, par ordre
-     alphabétique) + app.js, et écrit hggsp/index.html.
+     alphabétique) + app.js, et écrit hggsp/index.html ; les thèmes de EN_TRAVAUX (plus bas) sont retirés des données
+     par travaux.js (entrée du menu et de l'accueil seule, étiquette « En travaux »).
 """
 import glob
 import json
@@ -17,6 +18,10 @@ import urllib.request
 ICI = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ICI, "src")
 RACINE = os.path.abspath(os.path.join(ICI, "..", "..", ".."))
+# Thèmes « En travaux » (identifiants de THEMES : t1…t6). Leur contenu reste dans src/ mais n'est pas publié : ni
+# chapitres, dossier, animations, cartes, vidéos, ni jalons ; leur entrée du menu et de l'accueil reste à sa place avec
+# l'étiquette « En travaux », sans lien (voir travaux.js). Vider la liste pour tout publier.
+EN_TRAVAUX = ["t2", "t3", "t4", "t5", "t6"]
 NE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson"
 
 
@@ -104,12 +109,26 @@ def main():
         if r.returncode:
             sys.exit("Erreur de syntaxe dans " + f + "\n" + r.stderr)
     html = lire("shell.html")
-    with open(os.path.join(SRC, "cartes.json"), encoding="utf-8") as f:
-        c = compacter(json.load(f))
+    if EN_TRAVAUX:
+        r = subprocess.run(["node", os.path.join(ICI, "travaux.js"), SRC, os.path.join(SRC, "cartes.json"), json.dumps(EN_TRAVAUX)] + fichiers,
+                           capture_output=True, text=True, encoding="utf-8")
+        if r.returncode:
+            sys.exit("Erreur de travaux.js\n" + r.stderr[-1500:])
+        t = json.loads(r.stdout)
+        donnees, c = t["data"], t["cartes"]
+        for cle, nom in (("chapitres", "chapitres retirés"), ("anims", "animations retirées"), ("cartes", "cartes retirées"), ("scenes", "scènes de carte retirées")):
+            print("  en travaux, " + nom + " :", ", ".join(t["rapport"][cle]) or "aucun")
+    else:
+        donnees = "\n".join(lire(f) for f in fichiers)
+        with open(os.path.join(SRC, "cartes.json"), encoding="utf-8") as f:
+            c = json.load(f)
+    c = compacter(c)
+    for a in ("</script", "<!--"):
+        assert a not in donnees, a
     morceaux = [
         ("/*STYLE*/", lire("style.css")),
         ("/*CARTES*/", "var CARTES = " + json.dumps(c, ensure_ascii=False, separators=(",", ":")) + ";"),
-        ("/*DATA*/", "\n".join(lire(f) for f in fichiers)),
+        ("/*DATA*/", donnees),
         ("/*APP*/", lire("app.js")),
     ]
     for cle, val in morceaux:
@@ -118,7 +137,7 @@ def main():
     sortie = os.path.join(RACINE, "hggsp", "index.html")
     with open(sortie, "w", encoding="utf-8") as f:
         f.write(html)
-    print("hggsp/index.html :", len(html.encode()) // 1024, "Ko ;", len(fichiers), "fichiers de données :", ", ".join(fichiers))
+    print("hggsp/index.html :", len(html.encode()) // 1024, "Ko ;", len(fichiers), "fichiers de données :", ", ".join(fichiers) + (" ; en travaux : " + ", ".join(EN_TRAVAUX) if EN_TRAVAUX else ""))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,1196 @@
+[
+ {
+  "id": "g-t1-ki-1",
+  "kind": "issue",
+  "q": "Assess the main factors affecting maritime trade patterns.",
+  "q_fr": "Évaluez les principaux facteurs qui influent sur les flux du commerce maritime.",
+  "chapitres": [
+   "G1"
+  ],
+  "en": {
+   "sections": [
+    {
+     "t": "Introduction",
+     "d": 40,
+     "pts": [
+      "“Maritime transport is the backbone of global trade”: Ban Ki-moon, 29 September 2016",
+      "Maritime trade patterns = routes, flows and hubs of seaborne trade: 80% of world trade by volume",
+      "Judgement: production and demand shape patterns most; technology and firms carry them; states and crises bend them",
+      "Plan: I. production and demand; II. technology and firms; III. states and geopolitics"
+     ]
+    },
+    {
+     "t": "I. Production and demand: the main driver",
+     "d": 70,
+     "pts": [
+      "Flows link the three centres of the global economy: North America, East Asia, Western Europe",
+      "Raw materials weigh most in tonnage, shipped to production hubs — e.g. Australia, the top loader, much to China",
+      "NIDL: TNCs build factories near Asian ports → hubs move east — e.g. Shanghai, 50 million TEUs, 2024",
+      "Assessment: the main factor; ships go where goods are made and bought, above all East Asia"
+     ]
+    },
+    {
+     "t": "II. Technology and shipping lines: the enablers",
+     "d": 70,
+     "pts": [
+      "Containerisation: one standard box for ship, truck and train, fast and cheap — e.g. Ideal X, 1956",
+      "Gigantism cuts the cost per box, but confines giants to China–Europe — e.g. CMA CGM Notre Dame, 24,000 TEUs",
+      "An oligopoly of shipping lines orders the ships and designs the routes — e.g. MSC, 21.5% of capacity",
+      "Ports move offshore to receive the giant ships — e.g. Yangshan, Shanghai's reclaimed islands",
+      "Assessment: decisive enablers that set the scale and the hubs, but largely following demand"
+     ]
+    },
+    {
+     "t": "III. However, states and crises redraw the routes",
+     "d": 60,
+     "pts": [
+      "Choke points concentrate flows, so one blockage disrupts world trade — e.g. Ever Given, Suez, six days, 2021",
+      "Conflicts can reroute ships for years — e.g. Houthi attacks near Bab el-Mandeb, late 2023 → the Cape",
+      "States design new routes to secure supplies — e.g. Chancay, Peru, 60% owned by China's COSCO, 2024",
+      "Assessment: secondary, as states and crises do not create trade, but can redraw routes fast"
+     ]
+    },
+    {
+     "t": "Conclusion",
+     "d": 30,
+     "pts": [
+      "A hierarchy: production and demand set the flows, technology and firms carry them, states bend them",
+      "Strongest evidence: the shift to East Asia; Rotterdam only 11th container port, 2018",
+      "Opening: melting Arctic ice may add new routes → patterns still changing"
+     ]
+    }
+   ],
+   "jury": [
+    [
+     "Why can the largest container ships not sail on every route?",
+     "Ships of about 24,000 TEUs need ports able to handle them, and only the China–Europe route has enough of them. This is why ports move offshore into deep water: Shanghai moved to the reclaimed islands of Yangshan to receive ships with a draft of up to about 16 m."
+    ],
+    [
+     "Has the Houthi crisis ended the Suez route?",
+     "Not entirely, but it has weakened it. Between 2023 and 2025, the oil passing through Suez and Bab el-Mandeb fell by about half, while the Cape of Good Hope gained half as much again. Shipping companies choose between risk and cost: CMA CGM, which had led the return to Suez, sent three services back round the Cape in January 2026."
+    ],
+    [
+     "What role does China play beyond being a producer?",
+     "China is a “commercial thalassocracy”: its port range dominates world shipping, and its company COSCO is the fourth container line in the world. Through the Belt and Road Initiative, it designs new routes to secure raw materials and food, as with the port of Chancay in Peru."
+    ]
+   ],
+   "discours": [
+    {
+     "t": "Introduction",
+     "p": "On 29 September 2016, the UN Secretary-General Ban Ki-moon described maritime transport as “the backbone of global trade and the global economy”. Maritime trade patterns are the routes, flows and hubs of seaborne trade, which carries 80% of world trade by volume. Several factors shape them, but they do not weigh the same. My judgement is that production and demand shape these patterns most, that technology and shipping firms carry them, and that states and crises bend them. I will look first at production and demand, then at technology and firms, and finally at states and geopolitics."
+    },
+    {
+     "t": "I. Production and demand: the main driver",
+     "p": "First, maritime trade follows the geography of production and consumption. Most goods travel on giant ships between the three centres of the global economy: North America, Eastern Asia and Western Europe. In tonnage, raw materials weigh most, dry bulk such as iron ore, grain and coal, and oil, and they are shipped to the great production hubs: Australia, which loads more seaborne cargo than any other country, ships mainly iron ore and coal, much of it bound for China. Container flows follow the New International Division of Labour: transnational corporations such as Apple or H&M keep their headquarters in the developed world but rely on their suppliers' factories near the ports of Asia, to take advantage of cheaper labour. As a result, the great container hubs have moved east: in 2024, Shanghai became the first port in the world to handle 50 million TEUs in a year. This makes production and demand the main factor: ships go where goods are made and bought, and today that means above all East Asia."
+    },
+    {
+     "t": "II. Technology and shipping lines: the enablers",
+     "p": "Second, technology and shipping companies make these flows possible. Containerisation, one standard box that moves from ship to truck to train, made shipping fast and cheap; it began with the Ideal X, which sailed from Newark to Houston in 1956. Since then, ships have kept growing to cut the cost of each container, but the giants, like the CMA CGM Notre Dame and its 24,000 TEUs, can only sail between China and Europe, the only route with enough ports able to handle them. These ships are ordered by an oligopoly of European and Asian companies, which also design the routes: in 2026, MSC alone held 21.5% of world container capacity. Ports, in turn, move offshore to receive the giants, as Shanghai did on the reclaimed islands of Yangshan. These factors are therefore decisive enablers, since they set the scale of trade and the choice of hubs, but to a large extent they follow demand rather than create it."
+    },
+    {
+     "t": "III. However, states and crises redraw the routes",
+     "p": "However, states and crises can redraw the routes. Choke points concentrate flows, so a single blockage disrupts world trade: in March 2021, the Ever Given blocked the Suez Canal for six days, paralysing trade between Asia and Europe. Conflicts can divert ships for years: after the Houthi attacks near Bab el-Mandeb in late 2023, the Suez route was largely abandoned for the Cape of Good Hope, and in January 2026 CMA CGM again sent three services round the Cape. States also design new routes to secure their supplies: the port of Chancay in Peru, 60% owned by the Chinese company COSCO, opened in November 2024 with direct lines to Shanghai and Ningbo-Zhoushan. This factor is secondary, because states and crises do not create trade, but it is growing, and it can redraw routes very quickly."
+    },
+    {
+     "t": "Conclusion",
+     "p": "To conclude, the main factors affecting maritime trade patterns form a hierarchy: production and demand set the flows, technology and firms carry them, and states and crises bend them. The strongest evidence is the shift of trade towards East Asia: in 2018, the first European port, Rotterdam, was only the eleventh container port in the world. Yet these patterns are still changing, since the melting of the Arctic ice may one day add new routes."
+    }
+   ],
+   "jury_court": [
+    "Only China–Europe has enough ports for 24,000-TEU ships; ports move offshore into deep water, like Shanghai to Yangshan.",
+    "Weakened, not ended: Suez oil roughly halved 2023–2025, the Cape gained; CMA CGM went back round the Cape in January 2026.",
+    "A “commercial thalassocracy”: dominant ports, COSCO fourth container line, new Belt and Road routes such as Chancay, Peru."
+   ]
+  },
+  "fr": {
+   "sections": [
+    {
+     "t": "Introduction",
+     "d": 40,
+     "pts": [
+      "« Le transport maritime est la colonne vertébrale du commerce mondial » : Ban Ki-moon, 29 septembre 2016",
+      "Flux du commerce maritime = les routes, les flux et les hubs du commerce par mer : 80 % du commerce mondial en volume",
+      "Jugement : la production et la demande façonnent le plus les flux ; la technique et les firmes les portent ; les États et les crises les infléchissent",
+      "Plan : I. production et demande ; II. technique et firmes ; III. États et géopolitique"
+     ]
+    },
+    {
+     "t": "I. La production et la demande : le moteur principal",
+     "d": 70,
+     "pts": [
+      "Les flux relient les trois centres de l'économie mondiale : Amérique du Nord, Asie orientale, Europe occidentale",
+      "Les matières premières pèsent le plus en tonnage, expédiées vers les centres de production — ex. l'Australie, premier chargeur, en grande partie vers la Chine",
+      "NDIT : les FTN installent leurs usines près des ports d'Asie → les hubs passent à l'est — ex. Shanghai, 50 millions d'EVP, 2024",
+      "Bilan : le facteur principal ; les navires vont là où l'on produit et où l'on achète, surtout en Asie orientale"
+     ]
+    },
+    {
+     "t": "II. La technique et les armateurs : les instruments",
+     "d": 70,
+     "pts": [
+      "Conteneurisation : une même boîte pour navire, camion et train, rapide et bon marché — ex. l'Ideal X, 1956",
+      "Le gigantisme abaisse le coût par boîte, mais cantonne les géants à la route Chine-Europe — ex. CMA CGM Notre Dame, 24 000 EVP",
+      "Un oligopole d'armateurs commande les navires et dessine les lignes — ex. MSC, 21,5 % de la capacité",
+      "Les ports partent au large pour recevoir les navires géants — ex. Yangshan, îles artificielles de Shanghai",
+      "Bilan : des instruments décisifs, qui fixent l'échelle et les hubs, mais qui suivent en grande partie la demande"
+     ]
+    },
+    {
+     "t": "III. Cependant, les États et les crises redessinent les routes",
+     "d": 60,
+     "pts": [
+      "Les choke points concentrent les flux : un seul blocage perturbe le commerce mondial — ex. l'Ever Given, Suez, six jours, 2021",
+      "Les conflits peuvent détourner les navires pendant des années — ex. attaques houthies près de Bab el-Mandeb, fin 2023 → le Cap",
+      "Les États dessinent de nouvelles routes pour sécuriser leurs approvisionnements — ex. Chancay, Pérou, détenu à 60 % par le chinois COSCO, 2024",
+      "Bilan : un facteur secondaire, car États et crises ne créent pas les échanges, mais ils peuvent vite redessiner les routes"
+     ]
+    },
+    {
+     "t": "Conclusion",
+     "d": 30,
+     "pts": [
+      "Une hiérarchie : la production et la demande fixent les flux, la technique et les firmes les portent, les États les infléchissent",
+      "Preuve la plus forte : le basculement vers l'Asie orientale ; Rotterdam seulement 11e port à conteneurs, 2018",
+      "Ouverture : la fonte des glaces arctiques pourrait ajouter de nouvelles routes → des flux encore en mouvement"
+     ]
+    }
+   ],
+   "jury": [
+    [
+     "Pourquoi les plus grands porte-conteneurs ne peuvent-ils pas naviguer sur toutes les routes ?",
+     "Des navires d'environ 24 000 EVP ont besoin de ports capables de les accueillir, et seule la route Chine-Europe en compte assez. C'est pourquoi les ports partent au large, en eau profonde : Shanghai s'est installé sur les îles artificielles de Yangshan pour recevoir des navires d'un tirant d'eau d'environ 16 m."
+    ],
+    [
+     "La crise des Houthis a-t-elle mis fin à la route de Suez ?",
+     "Pas entièrement, mais elle l'a affaiblie. Entre 2023 et 2025, le pétrole qui passe par Suez et Bab el-Mandeb a baissé d'environ la moitié, tandis que le cap de Bonne-Espérance en gagnait moitié plus. Les armateurs arbitrent entre le risque et le coût : CMA CGM, qui avait mené le retour à Suez, a renvoyé trois lignes par le Cap en janvier 2026."
+    ],
+    [
+     "Quel rôle joue la Chine, au-delà de celui de producteur ?",
+     "La Chine est une « thalassocratie commerciale » : sa façade portuaire domine le transport maritime mondial, et sa compagnie COSCO est le quatrième armateur de porte-conteneurs du monde. Par les nouvelles routes de la soie, elle dessine de nouvelles routes pour sécuriser ses matières premières et sa nourriture, comme avec le port de Chancay au Pérou."
+    ]
+   ],
+   "discours": [
+    {
+     "t": "Introduction",
+     "p": "Le 29 septembre 2016, le secrétaire général de l'ONU, Ban Ki-moon, a décrit le transport maritime comme « la colonne vertébrale du commerce mondial et de l'économie mondiale ». Les flux du commerce maritime désignent les routes, les flux et les hubs du commerce par mer, qui porte 80 % du commerce mondial en volume. Plusieurs facteurs les façonnent, mais ils n'ont pas le même poids. Mon jugement est que la production et la demande façonnent le plus ces flux, que la technique et les armateurs les portent, et que les États et les crises les infléchissent. J'examinerai d'abord la production et la demande, puis la technique et les firmes, et enfin les États et la géopolitique."
+    },
+    {
+     "t": "I. La production et la demande : le moteur principal",
+     "p": "D'abord, le commerce maritime suit la géographie de la production et de la consommation. La plupart des marchandises voyagent sur des navires géants entre les trois centres de l'économie mondiale : l'Amérique du Nord, l'Asie orientale et l'Europe occidentale. En tonnage, les matières premières pèsent le plus, vracs secs comme le minerai de fer, les céréales et le charbon, et pétrole, et elles sont expédiées vers les grands centres de production : l'Australie, qui charge plus de marchandises par mer que tout autre pays, expédie surtout du minerai de fer et du charbon, en grande partie vers la Chine. Les flux de conteneurs suivent la nouvelle division internationale du travail : des firmes transnationales comme Apple ou H&M gardent leurs sièges dans les pays développés mais s'appuient sur les usines de leurs fournisseurs près des ports d'Asie, pour profiter d'une main-d'œuvre moins chère. En conséquence, les grands hubs à conteneurs sont passés à l'est : en 2024, Shanghai est devenu le premier port du monde à traiter 50 millions d'EVP en un an. La production et la demande sont donc le facteur principal : les navires vont là où l'on produit et où l'on achète, c'est-à-dire aujourd'hui surtout en Asie orientale."
+    },
+    {
+     "t": "II. La technique et les armateurs : les instruments",
+     "p": "Ensuite, la technique et les armateurs rendent ces flux possibles. La conteneurisation, une même boîte qui passe du navire au camion et au train, a rendu le transport maritime rapide et bon marché ; elle commence avec l'Ideal X, qui relie Newark à Houston en 1956. Depuis, les navires grandissent sans cesse pour abaisser le coût de chaque conteneur, mais les géants, comme le CMA CGM Notre Dame et ses 24 000 EVP, ne peuvent naviguer qu'entre la Chine et l'Europe, la seule route qui compte assez de ports capables de les accueillir. Ces navires sont commandés par un oligopole d'armateurs européens et asiatiques, qui dessinent aussi les lignes : en 2026, MSC détenait à lui seul 21,5 % de la capacité mondiale de transport par conteneurs. Les ports, à leur tour, partent au large pour recevoir les géants, comme Shanghai sur les îles artificielles de Yangshan. Ces facteurs sont donc des instruments décisifs, puisqu'ils fixent l'échelle des échanges et le choix des hubs, mais dans une large mesure ils suivent la demande plus qu'ils ne la créent."
+    },
+    {
+     "t": "III. Cependant, les États et les crises redessinent les routes",
+     "p": "Cependant, les États et les crises peuvent redessiner les routes. Les choke points concentrent les flux, si bien qu'un seul blocage perturbe le commerce mondial : en mars 2021, l'Ever Given a bloqué le canal de Suez pendant six jours, paralysant le commerce entre l'Asie et l'Europe. Les conflits peuvent détourner les navires pendant des années : après les attaques des Houthis près de Bab el-Mandeb, fin 2023, la route de Suez a été largement abandonnée pour le cap de Bonne-Espérance, et en janvier 2026, CMA CGM a de nouveau renvoyé trois lignes par le Cap. Les États dessinent aussi de nouvelles routes pour sécuriser leurs approvisionnements : le port de Chancay, au Pérou, détenu à 60 % par la compagnie chinoise COSCO, a ouvert en novembre 2024 avec des lignes directes vers Shanghai et Ningbo-Zhoushan. Ce facteur est secondaire, car les États et les crises ne créent pas les échanges, mais il grandit, et il peut redessiner les routes très vite."
+    },
+    {
+     "t": "Conclusion",
+     "p": "Pour conclure, les principaux facteurs des flux du commerce maritime forment une hiérarchie : la production et la demande fixent les flux, la technique et les firmes les portent, et les États et les crises les infléchissent. La preuve la plus forte est le basculement des échanges vers l'Asie orientale : en 2018, le premier port européen, Rotterdam, n'était que le onzième port à conteneurs du monde. Mais ces flux changent encore, car la fonte des glaces arctiques pourrait un jour ajouter de nouvelles routes."
+    }
+   ],
+   "jury_court": [
+    "Seule la route Chine-Europe a assez de ports pour des navires de 24 000 EVP ; les ports partent au large, comme Shanghai à Yangshan.",
+    "Affaiblie, pas abandonnée : le pétrole par Suez a baissé de moitié entre 2023 et 2025, le Cap a gagné ; CMA CGM repasse par le Cap en janvier 2026.",
+    "Une « thalassocratie commerciale » : ports dominants, COSCO quatrième armateur de porte-conteneurs, nouvelles routes de la soie comme Chancay, au Pérou."
+   ]
+  }
+ },
+ {
+  "id": "g-t1-ki-2",
+  "kind": "issue",
+  "q": "How far do you agree that the geostrategic importance of maritime areas is a source of international conflict, rather than cooperation?",
+  "q_fr": "Dans quelle mesure êtes-vous d'accord pour dire que l'importance géostratégique des espaces maritimes est une source de conflit international plutôt que de coopération ?",
+  "chapitres": [
+   "G1"
+  ],
+  "en": {
+   "sections": [
+    {
+     "t": "Introduction",
+     "d": 40,
+     "pts": [
+      "12 July 2016: a ruling in a case brought by the Philippines rejects China's nine-dash line; China ignores it",
+      "Geostrategic importance = maritime areas hold resources, trade routes and military approaches",
+      "Judgement: largely a source of conflict where resources and great powers meet; cooperation real but limited",
+      "Plan: I. resources and sovereignty; II. choke points and new routes; III. cooperation"
+     ]
+    },
+    {
+     "t": "I. Resources and sovereignty: a source of conflict",
+     "d": 70,
+     "pts": [
+      "EEZs (UNCLOS, 1982) give resources up to 200 nautical miles → holding islands = claiming EEZs",
+      "Overlapping claims: nine-dash line against Vietnam, the Philippines, Malaysia, Brunei, Taiwan — e.g. Fiery Cross Reef, militarised",
+      "Force over law: the ruling ignored — e.g. Whitsun Reef, 220 militia vessels in the Philippines' EEZ, March 2021",
+      "Assessment: where resources and sovereignty are at stake, conflict dominates, above all in the South China Sea"
+     ]
+    },
+    {
+     "t": "II. Choke points and new routes: arenas of rivalry",
+     "d": 70,
+     "pts": [
+      "Choke points concentrate flows, so they attract threats and bases — e.g. Hormuz, US 5th Fleet in Bahrain",
+      "Attacks there divert world shipping — e.g. Houthi attacks near Bab el-Mandeb, late 2023 → the Cape",
+      "The Arctic shifts from cooperation to competition, USA–China–Russia — e.g. Russia's 50+ icebreakers, eight nuclear",
+      "Assessment: strategic value turns passages and new routes into arenas of great-power rivalry"
+     ]
+    },
+    {
+     "t": "III. However, shared interests force cooperation",
+     "d": 60,
+     "pts": [
+      "Shared rules: an EEZ controls resources, not passage; ships cross dozens of EEZs freely",
+      "Border deals allow shared exploitation, even between enemies — e.g. Israel–Lebanon agreement, 2022, Karish and Qana",
+      "Neighbours must cooperate to secure a strait — e.g. Malacca: Malaysia, Indonesia, Singapore against piracy",
+      "Common goods protected by treaty — e.g. BBNJ high seas treaty, adopted 2023, in force January 2026",
+      "Assessment: real and growing, but slow, and weakest where great powers clash directly"
+     ]
+    },
+    {
+     "t": "Conclusion",
+     "d": 30,
+     "pts": [
+      "Largely agree: geostrategic importance mostly feeds competition, above all in the South China Sea and the Arctic",
+      "Not inevitable: law, border agreements and treaties show that cooperation is possible",
+      "Opening: the balance depends on sea power, still American, but challenged by China"
+     ]
+    }
+   ],
+   "jury": [
+    [
+     "Why does China ignore the 2016 ruling?",
+     "Because the South China Sea controls the approaches to China and holds resources, and holding islands means claiming EEZs around them. China therefore changes the situation by force, with artificial islands and its maritime militia. At Whitsun Reef, in the Philippines' EEZ, in March 2021, the Philippines could protest but could not remove the vessels."
+    ],
+    [
+     "Can maritime areas divide even allies?",
+     "Yes. In May 2021, after Brexit, France and the United Kingdom quarrelled over fishing licences in the waters of Jersey. France threatened to cut off the island's electricity, and French vessels and Royal Navy patrol boats patrolled its waters."
+    ],
+    [
+     "Is the South China Sea dispute only a regional issue?",
+     "No, it has become global. The Quad, Japan, the United States, Australia and India, puts forward a “Free and Open Indo-Pacific” and the freedom of navigation, and the United Kingdom, France and Germany have taken part in joint military exercises based on it."
+    ]
+   ],
+   "discours": [
+    {
+     "t": "Introduction",
+     "p": "On 12 July 2016, an arbitral tribunal, in a case brought by the Philippines, rejected China's “nine-dash line” in the South China Sea, but China ignored the ruling. This shows how much maritime areas matter: they hold resources, trade routes and the military approaches to states, which gives them their geostrategic importance. The question is whether this importance divides states more than it brings them together. My judgement is that it is largely a source of conflict where resources and great powers meet, while cooperation is real but limited. I will examine resources and sovereignty, then choke points and new routes, and finally cooperation."
+    },
+    {
+     "t": "I. Resources and sovereignty: a source of conflict",
+     "p": "First, the appropriation of resources makes maritime areas a source of conflict. The 1982 UN Convention on the Law of the Sea, in force since 1994, gives each coastal state an Exclusive Economic Zone of 200 nautical miles, with sole rights over its resources, so holding an island means claiming an EEZ around it. In the South China Sea, China claims almost the whole sea inside its nine-dash line, against the claims of Vietnam, the Philippines, Malaysia, Brunei and Taiwan, and it has built and militarised an artificial island on Fiery Cross Reef, in the Spratlys. Where the law stands in its way, China relies on force: in March 2021, about 220 vessels of its maritime militia moored at Whitsun Reef, in the Philippines' EEZ, about 175 nautical miles west of Palawan, and the Philippines could protest but could not remove them. So, where resources and sovereignty are at stake, conflict dominates, and the South China Sea is the sharpest case."
+    },
+    {
+     "t": "II. Choke points and new routes: arenas of rivalry",
+     "p": "Second, choke points and new routes turn maritime areas into arenas of rivalry. Because choke points concentrate flows, they attract threats and military bases: Iran threatens from time to time to close the Strait of Hormuz, the exit of the Persian Gulf, through which about a fifth of the world's oil passes every day and which the US 5th Fleet watches from Bahrain. Attacks in these narrow passages divert world shipping: after Yemen's Houthi rebels began attacking merchant ships near Bab el-Mandeb in late 2023, the Suez route was largely abandoned for the Cape of Good Hope. In the Arctic, the melting ice is turning a region of cooperation into an area of competition between the United States, China and Russia, and Russia, with at least 50 icebreakers, eight of them nuclear in 2026, has a lead in controlling access. In this respect, the strategic value of passages and new routes makes them arenas of great-power rivalry, and a growing source of tension."
+    },
+    {
+     "t": "III. However, shared interests force cooperation",
+     "p": "However, the same importance also forces states to cooperate. The law of the sea sets shared rules: an EEZ gives control over resources, not over passage, so a container ship sails freely through dozens of EEZs between China and Europe. Border agreements can open the way to shared exploitation, even between enemies: in 2022, Israel and Lebanon, technically at war, settled their maritime border, Israel keeping the Karish gas field and Lebanon Qana, Israel being compensated for its share of it. The states along a strait must cooperate to secure it, as Malaysia, Indonesia and Singapore do in the Strait of Malacca against piracy and pollution. Finally, common goods are protected by treaty: the high seas treaty, adopted in 2023, which allows marine protected areas outside the EEZs, came into force in January 2026. This cooperation is real and growing, but it is slow, and it is weakest where great powers clash directly."
+    },
+    {
+     "t": "Conclusion",
+     "p": "To conclude, I largely agree with the statement. The geostrategic importance of maritime areas mostly feeds competition and conflict, above all in the South China Sea and, increasingly, in the Arctic. Yet conflict is not inevitable: the law of the sea, border agreements and treaties show that cooperation is possible, even between enemies such as Israel and Lebanon. In the end, the balance depends on sea power, still dominated by the United States but challenged by China."
+    }
+   ],
+   "jury_court": [
+    "The sea controls China's approaches and resources; islands mean EEZs, so China uses artificial islands and militia, as at Whitsun Reef.",
+    "Yes: in May 2021, France and the UK clashed over post-Brexit fishing licences off Jersey; both sent vessels.",
+    "No: the Quad defends a Free and Open Indo-Pacific, and the UK, France and Germany joined its exercises."
+   ]
+  },
+  "fr": {
+   "sections": [
+    {
+     "t": "Introduction",
+     "d": 40,
+     "pts": [
+      "12 juillet 2016 : une sentence rendue sur saisine des Philippines rejette la ligne en neuf traits chinoise ; la Chine l'ignore",
+      "Importance géostratégique = les espaces maritimes portent des ressources, des routes commerciales et des approches militaires",
+      "Jugement : en grande partie une source de conflit là où se rencontrent ressources et grandes puissances ; une coopération réelle mais limitée",
+      "Plan : I. ressources et souveraineté ; II. choke points et nouvelles routes ; III. coopération"
+     ]
+    },
+    {
+     "t": "I. Ressources et souveraineté : une source de conflit",
+     "d": 70,
+     "pts": [
+      "Les ZEE (CNUDM, 1982) donnent les ressources jusqu'à 200 milles marins → tenir des îles = revendiquer des ZEE",
+      "Revendications qui se chevauchent : ligne en neuf traits contre Vietnam, Philippines, Malaisie, Brunei, Taïwan — ex. récif de Fiery Cross, militarisé",
+      "La force contre le droit : la sentence ignorée — ex. récif de Whitsun, 220 navires de milice dans la ZEE des Philippines, mars 2021",
+      "Bilan : là où ressources et souveraineté sont en jeu, le conflit domine, surtout en mer de Chine méridionale"
+     ]
+    },
+    {
+     "t": "II. Choke points et nouvelles routes : des terrains de rivalité",
+     "d": 70,
+     "pts": [
+      "Les choke points concentrent les flux, donc attirent menaces et bases — ex. Ormuz, 5e flotte américaine à Bahreïn",
+      "Les attaques y détournent la navigation mondiale — ex. attaques houthies près de Bab el-Mandeb, fin 2023 → le Cap",
+      "L'Arctique passe de la coopération à la compétition, États-Unis-Chine-Russie — ex. plus de 50 brise-glace russes, huit nucléaires",
+      "Bilan : la valeur stratégique fait des passages et des nouvelles routes des terrains de rivalité entre grandes puissances"
+     ]
+    },
+    {
+     "t": "III. Cependant, des intérêts communs imposent la coopération",
+     "d": 60,
+     "pts": [
+      "Des règles communes : une ZEE contrôle les ressources, pas le passage ; les navires traversent librement des dizaines de ZEE",
+      "Les accords de frontière permettent une exploitation partagée, même entre ennemis — ex. accord Israël-Liban, 2022, Karish et Qana",
+      "Les riverains doivent coopérer pour sécuriser un détroit — ex. Malacca : Malaisie, Indonésie, Singapour contre la piraterie",
+      "Des biens communs protégés par traité — ex. traité BBNJ sur la haute mer, adopté en 2023, en vigueur en janvier 2026",
+      "Bilan : réelle et croissante, mais lente, et la plus faible là où les grandes puissances s'affrontent directement"
+     ]
+    },
+    {
+     "t": "Conclusion",
+     "d": 30,
+     "pts": [
+      "Plutôt d'accord : l'importance géostratégique nourrit surtout la compétition, en mer de Chine méridionale et dans l'Arctique en tête",
+      "Rien d'inévitable : le droit, les accords de frontière et les traités montrent que la coopération est possible",
+      "Ouverture : l'équilibre dépend de la puissance navale, encore américaine, mais contestée par la Chine"
+     ]
+    }
+   ],
+   "jury": [
+    [
+     "Pourquoi la Chine ignore-t-elle la sentence de 2016 ?",
+     "Parce que la mer de Chine méridionale commande les approches de la Chine et recèle des ressources, et que tenir des îles, c'est revendiquer des ZEE autour d'elles. La Chine modifie donc la situation par la force, avec des îles artificielles et sa milice maritime. Au récif de Whitsun, dans la ZEE des Philippines, en mars 2021, les Philippines ont pu protester, mais pas chasser les navires."
+    ],
+    [
+     "Les espaces maritimes peuvent-ils diviser même des alliés ?",
+     "Oui. En mai 2021, après le Brexit, la France et le Royaume-Uni se sont querellés au sujet des licences de pêche dans les eaux de Jersey. La France a menacé de couper l'électricité de l'île, et des navires français et des patrouilleurs de la Royal Navy ont patrouillé dans ses eaux."
+    ],
+    [
+     "Le différend de la mer de Chine méridionale est-il seulement régional ?",
+     "Non, il est devenu mondial. Le Quad, Japon, États-Unis, Australie et Inde, porte un « Indo-Pacifique libre et ouvert » et la liberté de navigation, et le Royaume-Uni, la France et l'Allemagne ont participé à des exercices militaires conjoints fondés sur cette stratégie."
+    ]
+   ],
+   "discours": [
+    {
+     "t": "Introduction",
+     "p": "Le 12 juillet 2016, un tribunal arbitral, saisi par les Philippines, a rejeté la « ligne en neuf traits » de la Chine en mer de Chine méridionale, mais la Chine a ignoré cette sentence. Cela montre combien les espaces maritimes comptent : ils portent des ressources, des routes commerciales et les approches militaires des États, ce qui leur donne leur importance géostratégique. La question est de savoir si cette importance divise les États plus qu'elle ne les rapproche. Mon jugement est qu'elle est en grande partie une source de conflit là où se rencontrent ressources et grandes puissances, tandis que la coopération est réelle mais limitée. J'examinerai les ressources et la souveraineté, puis les choke points et les nouvelles routes, et enfin la coopération."
+    },
+    {
+     "t": "I. Ressources et souveraineté : une source de conflit",
+     "p": "D'abord, l'appropriation des ressources fait des espaces maritimes une source de conflit. La convention des Nations unies sur le droit de la mer de 1982, en vigueur depuis 1994, donne à chaque État côtier une zone économique exclusive de 200 milles marins, avec le droit exclusif d'en exploiter les ressources : tenir une île, c'est donc revendiquer une ZEE autour d'elle. En mer de Chine méridionale, la Chine revendique presque toute la mer à l'intérieur de sa ligne en neuf traits, contre les revendications du Vietnam, des Philippines, de la Malaisie, de Brunei et de Taïwan, et elle a construit et militarisé une île artificielle sur le récif de Fiery Cross, dans les Spratleys. Là où le droit lui fait obstacle, la Chine s'appuie sur la force : en mars 2021, environ 220 navires de sa milice maritime ont mouillé au récif de Whitsun, dans la ZEE des Philippines, à environ 175 milles marins à l'ouest de Palawan, et les Philippines ont pu protester, mais pas les chasser. Ainsi, là où ressources et souveraineté sont en jeu, le conflit domine, et la mer de Chine méridionale en est le cas le plus aigu."
+    },
+    {
+     "t": "II. Choke points et nouvelles routes : des terrains de rivalité",
+     "p": "Ensuite, les choke points et les nouvelles routes font des espaces maritimes des terrains de rivalité. Parce qu'ils concentrent les flux, les choke points attirent menaces et bases militaires : l'Iran menace régulièrement de fermer le détroit d'Ormuz, sortie du golfe Persique, par où passe chaque jour environ un cinquième du pétrole mondial et que surveille la 5e flotte américaine depuis Bahreïn. Les attaques dans ces passages étroits détournent la navigation mondiale : après le début des attaques des rebelles houthis du Yémen contre les navires marchands près de Bab el-Mandeb, fin 2023, la route de Suez a été largement abandonnée pour le cap de Bonne-Espérance. Dans l'Arctique, la fonte des glaces transforme une région de coopération en espace de compétition entre les États-Unis, la Chine et la Russie, et la Russie, avec au moins 50 brise-glace, dont huit nucléaires en 2026, a une avance pour en contrôler l'accès. À cet égard, la valeur stratégique des passages et des nouvelles routes en fait des terrains de rivalité entre grandes puissances, et une source croissante de tensions."
+    },
+    {
+     "t": "III. Cependant, des intérêts communs imposent la coopération",
+     "p": "Cependant, la même importance oblige aussi les États à coopérer. Le droit de la mer fixe des règles communes : une ZEE donne le contrôle des ressources, pas celui du passage, si bien qu'un porte-conteneurs traverse librement des dizaines de ZEE entre la Chine et l'Europe. Les accords de frontière peuvent ouvrir la voie à une exploitation partagée, même entre ennemis : en 2022, Israël et le Liban, techniquement en guerre, ont fixé leur frontière maritime, Israël gardant le gisement de gaz de Karish et le Liban celui de Qana, Israël étant dédommagé pour sa part. Les États riverains d'un détroit doivent coopérer pour le sécuriser, comme la Malaisie, l'Indonésie et Singapour dans le détroit de Malacca contre la piraterie et la pollution. Enfin, des biens communs sont protégés par traité : le traité sur la haute mer, adopté en 2023, qui permet des aires marines protégées hors des ZEE, est entré en vigueur en janvier 2026. Cette coopération est réelle et croissante, mais elle est lente, et elle est la plus faible là où les grandes puissances s'affrontent directement."
+    },
+    {
+     "t": "Conclusion",
+     "p": "Pour conclure, je suis en grande partie d'accord avec cette affirmation. L'importance géostratégique des espaces maritimes nourrit surtout la compétition et le conflit, en mer de Chine méridionale d'abord et, de plus en plus, dans l'Arctique. Pourtant, le conflit n'est pas inévitable : le droit de la mer, les accords de frontière et les traités montrent que la coopération est possible, même entre ennemis comme Israël et le Liban. En définitive, l'équilibre dépend de la puissance navale, encore dominée par les États-Unis mais contestée par la Chine."
+    }
+   ],
+   "jury_court": [
+    "La mer commande les approches et les ressources de la Chine ; des îles, ce sont des ZEE : d'où îles artificielles et milice, comme à Whitsun.",
+    "Oui : en mai 2021, la France et le Royaume-Uni s'opposent sur les licences de pêche d'après le Brexit autour de Jersey ; tous deux envoient des navires.",
+    "Non : le Quad défend un Indo-Pacifique libre et ouvert, et le Royaume-Uni, la France et l'Allemagne ont rejoint ses exercices."
+   ]
+  }
+ },
+ {
+  "id": "g-t1-ki-3",
+  "kind": "issue",
+  "q": "How far do you agree that the benefits of the emergence of new maritime routes in the Arctic far outweigh the constraints.",
+  "q_fr": "Dans quelle mesure êtes-vous d'accord pour dire que les avantages de l'émergence de nouvelles routes maritimes dans l'Arctique l'emportent largement sur les contraintes ?",
+  "chapitres": [
+   "G1"
+  ],
+  "en": {
+   "sections": [
+    {
+     "t": "Introduction",
+     "d": 40,
+     "pts": [
+      "August 2017: a Russian LNG tanker crosses the Northern Sea Route without icebreaker in six and a half days",
+      "Global warming melts the sea ice → three routes: Northern Sea Route, Northwest Passage, Transpolar Sea Route",
+      "Judgement: only partly; the benefits are real but mostly future, the constraints already present",
+      "Plan: I. benefits; II. physical and economic constraints; III. geopolitical rivalry"
+     ]
+    },
+    {
+     "t": "I. Real benefits: shorter routes and resources",
+     "d": 70,
+     "pts": [
+      "A major short cut, of great interest to China — e.g. Northwest Passage, up to two weeks saved Europe–Asia",
+      "Massive ore and fuel reserves → a growth boost for Canada, Russia, Norway, the USA",
+      "New ports, jobs and cities could develop poor, remote regions",
+      "Assessment: real benefits, but mostly promises, still largely to be realised"
+     ]
+    },
+    {
+     "t": "II. However, heavy constraints today",
+     "d": 70,
+     "pts": [
+      "Open only briefly, in late summer; expensive icebreakers must clear the way",
+      "No big markets and no ports of call to refuel or repair on the Northwest Passage",
+      "Lack of infrastructure raises costs — e.g. Greenland: no big road network, no trains",
+      "Fragile ecosystems and indigenous ways of life — e.g. Greenland's hunters and fishers already affected",
+      "Assessment: constraints present now and heavy enough to limit traffic today"
+     ]
+    },
+    {
+     "t": "III. A further constraint: geopolitical rivalry",
+     "d": 60,
+     "pts": [
+      "Contested sovereignty — e.g. Canada claims the Northwest Passage; the USA sees an international strait",
+      "From cooperation to competition, USA–China–Russia → more military presence on northern borders",
+      "Icebreakers, a new front of power — e.g. Russia, 50+, eight nuclear; Denmark none in January 2025",
+      "Assessment: the routes' strategic value is itself a constraint, a source of tension"
+     ]
+    },
+    {
+     "t": "Conclusion",
+     "d": 30,
+     "pts": [
+      "Only partly agree: benefits mostly future, constraints present, so they do not yet “far outweigh”",
+      "Strongest evidence: a late-summer season and costly icebreakers, while sovereignty remains contested",
+      "Opening: the balance may shift with the ice, but climate effects are unpredictable"
+     ]
+    }
+   ],
+   "jury": [
+    [
+     "What are the three Arctic routes?",
+     "The Northern Sea Route, or Northeast Passage, runs along the Russian coast. The Northwest Passage goes through the Canadian Arctic archipelago, between the Atlantic and the Pacific. The Transpolar Sea Route, straight across the pole, is still in the future."
+    ],
+    [
+     "Why is Greenland at the centre of attention?",
+     "It lies on the route of the Northwest Passage, which could save up to two weeks between Europe and Asia. In January 2025, Denmark, in charge of its defence, had no icebreaker, and Donald Trump did not rule out using military force to get it."
+    ],
+    [
+     "Who stands to gain most from the Arctic routes?",
+     "Russia, which dominates access with at least 50 icebreakers, a network of ports and military bases near Murmansk. China has a strong commercial interest and provides funding and technology on the Northern Sea Route. The neighbouring countries, Canada, Russia, Norway and the United States, would gain from the ore and fuel reserves."
+    ]
+   ],
+   "discours": [
+    {
+     "t": "Introduction",
+     "p": "In August 2017, the Russian LNG tanker Christophe de Margerie crossed the Northern Sea Route without an icebreaker escort in a record six and a half days. Global warming is melting the Arctic sea ice and opening three routes: the Northern Sea Route along Russia, the Northwest Passage through the Canadian Arctic archipelago, and, in the future, the Transpolar Sea Route across the pole. States want these new lanes for shorter transit times, resources and military activity. My judgement is that I only partly agree: the benefits are real but mostly future, while the constraints are already present. I will examine the benefits, then the physical and economic constraints, and finally the geopolitical rivalry that the routes create."
+    },
+    {
+     "t": "I. Real benefits: shorter routes and resources",
+     "p": "First, the benefits are real, and a region once considered impassable attracts renewed interest. The Arctic routes are a major short cut between Europe, Asia and North America, of great commercial interest, especially for China: the Northwest Passage alone could cut shipping times between Europe and Asia by as much as two weeks, and on the Northern Sea Route China already provides funding and technology while Russia provides access. The region also holds massive reserves of ores and fuels, whose development would boost the growth of the neighbouring countries, Canada, Russia, Norway and the United States. Finally, new ports, jobs and cities could develop poor and remote regions and put them at the centre of attention. In assessing these benefits, however, they appear mostly as promises: the short cut, the resources and the new towns are still largely to be realised, and their value depends on how far the ice retreats."
+    },
+    {
+     "t": "II. However, heavy constraints today",
+     "p": "However, the constraints are heavy today. The routes are only open for a short period in late summer, and expensive icebreakers must clear the way for other ships. Along the Northwest Passage there are no big markets and no ports of call to refuel or repair, which makes it, for the director of the Arctic Centre, “a very risky area for navigating”. The lack of infrastructure also raises costs: Greenland has no big road network and no trains, so everything travels by sea or air, and for the head of Royal Arctic Line, Greenland's national shipping company, “it's going to cost a lot of money”. Finally, the opening of the Arctic threatens a fragile ecosystem and indigenous communities: in Greenland, melting ice and unpredictable weather already affect hunting and fishing, and an oil spill in the ice would be a huge risk. These constraints are therefore present now, and they are heavy enough to limit traffic today."
+    },
+    {
+     "t": "III. A further constraint: geopolitical rivalry",
+     "p": "A further constraint is geopolitical. Sovereignty is contested: Canada maintains that the Northwest Passage is part of Canadian waters, while the United States sees it as an international strait. The Arctic, traditionally a region of cooperation, is becoming an area of competition between the United States, China and Russia, which pushes Arctic states to strengthen their military presence on their northern borders. Icebreakers have become a new front of power: Russia has at least 50, eight of them nuclear in 2026, while Denmark, in charge of Greenland's defence, had none left in January 2025, and Greenland, on the route of the Northwest Passage, has become a target: that same month, Donald Trump did not rule out using military force to get it. The strategic value of the routes is thus itself a constraint, since it raises tensions between the great powers."
+    },
+    {
+     "t": "Conclusion",
+     "p": "To conclude, I only partly agree that the benefits far outweigh the constraints. The benefits are real but mostly future, whereas the constraints are present: the routes open only in late summer, need costly icebreakers, cross waters whose sovereignty is contested, and threaten a fragile environment. The balance may shift as the ice melts, but the effects of climate change remain unpredictable, so the Arctic is a possible future of seaborne trade rather than its present."
+    }
+   ],
+   "jury_court": [
+    "Northern Sea Route along Russia; Northwest Passage through the Canadian archipelago; Transpolar Sea Route across the pole, still in the future.",
+    "It lies on the Northwest Passage; in January 2025, Denmark had no icebreaker and Trump did not rule out force.",
+    "Russia, with 50+ icebreakers and bases near Murmansk; China, through funding and trade; neighbours through ore and fuel reserves."
+   ]
+  },
+  "fr": {
+   "sections": [
+    {
+     "t": "Introduction",
+     "d": 40,
+     "pts": [
+      "Août 2017 : un méthanier russe franchit la route maritime du Nord sans brise-glace en six jours et demi",
+      "Le réchauffement fait fondre la banquise → trois routes : route maritime du Nord, passage du Nord-Ouest, route transpolaire",
+      "Jugement : en partie seulement ; les avantages sont réels mais surtout à venir, les contraintes déjà présentes",
+      "Plan : I. avantages ; II. contraintes physiques et économiques ; III. rivalité géopolitique"
+     ]
+    },
+    {
+     "t": "I. Des avantages réels : des routes plus courtes et des ressources",
+     "d": 70,
+     "pts": [
+      "Un raccourci majeur, d'un grand intérêt pour la Chine — ex. passage du Nord-Ouest, jusqu'à deux semaines gagnées Europe-Asie",
+      "D'immenses réserves de minerais et d'hydrocarbures → un élan de croissance pour le Canada, la Russie, la Norvège, les États-Unis",
+      "De nouveaux ports, des emplois et des villes pourraient développer des régions pauvres et isolées",
+      "Bilan : des avantages réels, mais surtout des promesses, encore largement à réaliser"
+     ]
+    },
+    {
+     "t": "II. Cependant, de lourdes contraintes aujourd'hui",
+     "d": 70,
+     "pts": [
+      "Ouvertes peu de temps seulement, à la fin de l'été ; des brise-glace coûteux doivent ouvrir la voie",
+      "Ni grands marchés ni ports d'escale pour se ravitailler ou réparer sur le passage du Nord-Ouest",
+      "Le manque d'infrastructures fait monter les coûts — ex. Groenland : ni grand réseau routier ni trains",
+      "Écosystèmes et modes de vie autochtones fragiles — ex. chasseurs et pêcheurs du Groenland déjà touchés",
+      "Bilan : des contraintes présentes dès maintenant, assez lourdes pour limiter le trafic aujourd'hui"
+     ]
+    },
+    {
+     "t": "III. Une contrainte de plus : la rivalité géopolitique",
+     "d": 60,
+     "pts": [
+      "Une souveraineté contestée — ex. le Canada revendique le passage du Nord-Ouest ; les États-Unis y voient un détroit international",
+      "De la coopération à la compétition, États-Unis-Chine-Russie → plus de présence militaire aux frontières nordiques",
+      "Les brise-glace, un nouveau front de la puissance — ex. la Russie, plus de 50, huit nucléaires ; le Danemark aucun en janvier 2025",
+      "Bilan : la valeur stratégique des routes est elle-même une contrainte, une source de tensions"
+     ]
+    },
+    {
+     "t": "Conclusion",
+     "d": 30,
+     "pts": [
+      "D'accord en partie seulement : avantages surtout à venir, contraintes présentes, donc ils ne « l'emportent » pas encore « largement »",
+      "Preuve la plus forte : une saison limitée à la fin de l'été et des brise-glace coûteux, alors que la souveraineté reste contestée",
+      "Ouverture : l'équilibre peut changer avec la glace, mais les effets du climat sont imprévisibles"
+     ]
+    }
+   ],
+   "jury": [
+    [
+     "Quelles sont les trois routes arctiques ?",
+     "La route maritime du Nord, ou passage du Nord-Est, longe les côtes russes. Le passage du Nord-Ouest traverse l'archipel arctique canadien, entre l'Atlantique et le Pacifique. La route transpolaire, directement par le pôle, est encore à venir."
+    ],
+    [
+     "Pourquoi le Groenland est-il au centre de l'attention ?",
+     "Il se trouve sur la route du passage du Nord-Ouest, qui pourrait faire gagner jusqu'à deux semaines entre l'Europe et l'Asie. En janvier 2025, le Danemark, responsable de sa défense, n'avait plus de brise-glace, et Donald Trump n'a pas exclu d'employer la force militaire pour l'obtenir."
+    ],
+    [
+     "Qui a le plus à gagner aux routes arctiques ?",
+     "La Russie, qui domine l'accès avec au moins 50 brise-glace, un réseau de ports et des bases militaires près de Mourmansk. La Chine a un fort intérêt commercial et apporte financements et technologie sur la route maritime du Nord. Les pays riverains, Canada, Russie, Norvège et États-Unis, profiteraient des réserves de minerais et d'hydrocarbures."
+    ]
+   ],
+   "discours": [
+    {
+     "t": "Introduction",
+     "p": "En août 2017, le méthanier russe Christophe de Margerie a franchi la route maritime du Nord sans escorte de brise-glace, en un temps record de six jours et demi. Le réchauffement climatique fait fondre la banquise arctique et ouvre trois routes : la route maritime du Nord le long de la Russie, le passage du Nord-Ouest à travers l'archipel arctique canadien et, à l'avenir, la route transpolaire par le pôle. Les États veulent ces nouvelles routes pour raccourcir les trajets, extraire des ressources et mener des activités militaires. Mon jugement est que je ne suis d'accord qu'en partie : les avantages sont réels mais surtout à venir, alors que les contraintes sont déjà présentes. J'examinerai les avantages, puis les contraintes physiques et économiques, et enfin la rivalité géopolitique que ces routes suscitent."
+    },
+    {
+     "t": "I. Des avantages réels : des routes plus courtes et des ressources",
+     "p": "D'abord, les avantages sont réels, et une région jugée impraticable suscite un regain d'intérêt. Les routes arctiques sont un raccourci majeur entre l'Europe, l'Asie et l'Amérique du Nord, d'un grand intérêt commercial, en particulier pour la Chine : le passage du Nord-Ouest à lui seul pourrait raccourcir jusqu'à deux semaines les trajets entre l'Europe et l'Asie, et sur la route maritime du Nord, la Chine apporte déjà financements et technologie, la Russie l'accès. La région recèle aussi d'immenses réserves de minerais et d'hydrocarbures, dont l'exploitation dynamiserait la croissance des pays riverains, le Canada, la Russie, la Norvège et les États-Unis. Enfin, de nouveaux ports, des emplois et des villes pourraient développer des régions pauvres et isolées et les placer au centre de l'attention. À l'évaluation, pourtant, ces avantages apparaissent surtout comme des promesses : le raccourci, les ressources et les villes nouvelles restent largement à réaliser, et leur valeur dépend du recul des glaces."
+    },
+    {
+     "t": "II. Cependant, de lourdes contraintes aujourd'hui",
+     "p": "Cependant, les contraintes sont lourdes aujourd'hui. Les routes ne sont ouvertes que peu de temps, à la fin de l'été, et des brise-glace coûteux doivent ouvrir la voie aux autres navires. Le long du passage du Nord-Ouest, il n'y a ni grands marchés ni ports d'escale pour se ravitailler ou réparer, ce qui en fait, pour la directrice de l'Arctic Centre, « une zone de navigation très risquée ». Le manque d'infrastructures fait aussi monter les coûts : le Groenland n'a ni grand réseau routier ni trains, si bien que tout passe par la mer ou par l'air, et pour le patron de Royal Arctic Line, la compagnie maritime nationale du Groenland, « cela va coûter beaucoup d'argent ». Enfin, l'ouverture de l'Arctique menace un écosystème fragile et des communautés autochtones : au Groenland, la fonte des glaces et une météo imprévisible touchent déjà la chasse et la pêche, et une marée noire dans les glaces serait un risque énorme. Ces contraintes sont donc présentes dès maintenant, et assez lourdes pour limiter le trafic aujourd'hui."
+    },
+    {
+     "t": "III. Une contrainte de plus : la rivalité géopolitique",
+     "p": "Une autre contrainte est géopolitique. La souveraineté est contestée : le Canada soutient que le passage du Nord-Ouest fait partie des eaux canadiennes, alors que les États-Unis y voient un détroit international. L'Arctique, traditionnellement une région de coopération, devient un espace de compétition entre les États-Unis, la Chine et la Russie, ce qui pousse les États arctiques à renforcer leur présence militaire à leurs frontières nordiques. Les brise-glace sont devenus un nouveau front de la puissance : la Russie en possède au moins 50, dont huit nucléaires en 2026, tandis que le Danemark, responsable de la défense du Groenland, n'en avait plus aucun en janvier 2025, et le Groenland, sur la route du passage du Nord-Ouest, est devenu une cible : le même mois, Donald Trump n'a pas exclu d'employer la force militaire pour l'obtenir. La valeur stratégique des routes est ainsi elle-même une contrainte, puisqu'elle attise les tensions entre grandes puissances."
+    },
+    {
+     "t": "Conclusion",
+     "p": "Pour conclure, je ne suis d'accord qu'en partie avec l'idée que les avantages l'emportent largement sur les contraintes. Les avantages sont réels mais surtout à venir, alors que les contraintes sont présentes : les routes ne s'ouvrent qu'à la fin de l'été, exigent des brise-glace coûteux, traversent des eaux dont la souveraineté est contestée et menacent un environnement fragile. L'équilibre peut changer à mesure que la glace fond, mais les effets du changement climatique restent imprévisibles : l'Arctique est un avenir possible du commerce maritime plutôt que son présent."
+    }
+   ],
+   "jury_court": [
+    "Route maritime du Nord le long de la Russie ; passage du Nord-Ouest par l'archipel canadien ; route transpolaire par le pôle, encore à venir.",
+    "Il est sur le passage du Nord-Ouest ; en janvier 2025, le Danemark n'a plus de brise-glace et Trump n'exclut pas la force.",
+    "La Russie, avec plus de 50 brise-glace et des bases près de Mourmansk ; la Chine, par ses financements et son commerce ; les riverains, par leurs réserves."
+   ]
+  }
+ },
+ {
+  "id": "g-t1-ki-4",
+  "kind": "issue",
+  "q": "Examine the reasons for geopolitical tension over maritime areas you have studied.",
+  "q_fr": "Examinez les raisons des tensions géopolitiques autour des espaces maritimes que vous avez étudiés.",
+  "chapitres": [
+   "G1"
+  ],
+  "en": {
+   "sections": [
+    {
+     "t": "Introduction",
+     "d": 40,
+     "pts": [
+      "12 July 2016: an arbitral ruling rejects China's nine-dash line, and China ignores it",
+      "Maritime areas = EEZs, choke points, high seas, Arctic routes; tension = rivalry to control them",
+      "Judgement: resources and strategic passages are the main reasons; great-power rivalry turns them into conflict",
+      "Plan: I. resources; II. passages and routes; III. power rivalry, and its limits"
+     ]
+    },
+    {
+     "t": "I. Appropriating resources: the most widespread reason",
+     "d": 70,
+     "pts": [
+      "EEZs give sole rights over resources up to 200 nautical miles — e.g. France, 10.7 million km²",
+      "Sharing the sea divides even allies — e.g. Jersey fishing licences, May 2021: France threatens its electricity",
+      "Holding islands means claiming EEZs, so islands are built and armed — e.g. Fiery Cross Reef, Spratlys",
+      "Assessment: the most widespread reason; the law of the sea turns resources into territory to defend"
+     ]
+    },
+    {
+     "t": "II. Controlling passages and routes: the strategic reason",
+     "d": 70,
+     "pts": [
+      "Choke points concentrate world flows, so their control is a stake of power — e.g. Suez, nationalised 1956",
+      "Dependence on a strait becomes a vulnerability — e.g. Malacca, about 60% of China's oil supply",
+      "Narrow passages expose trade to attacks — e.g. Houthi attacks, Bab el-Mandeb, late 2023",
+      "Melting ice opens Arctic routes with unclear sovereignty — e.g. Northwest Passage: Canadian waters or international strait?",
+      "Assessment: as important as resources for the great powers, since their trade and energy depend on passages"
+     ]
+    },
+    {
+     "t": "III. Power rivalry turns tension into conflict, but law can limit it",
+     "d": 60,
+     "pts": [
+      "Rising powers challenge established sea power — e.g. China, now second navy, artificial islands vs US command",
+      "Local disputes become global through freedom of navigation — e.g. the Quad; UK, France, Germany join exercises",
+      "However, agreement can replace conflict — e.g. Israel–Lebanon maritime border, 2022: Karish to Israel, Qana to Lebanon",
+      "Assessment: power rivalry explains why tension becomes conflict; where states accept law, cooperation is possible"
+     ]
+    },
+    {
+     "t": "Conclusion",
+     "d": 30,
+     "pts": [
+      "Ranking: resources and passages first; power rivalry turns them into conflict; law a partial brake",
+      "Strongest case: the South China Sea combines trade route, resources and military control",
+      "Opening: the high seas, beyond any jurisdiction, a new diplomatic stake — BBNJ treaty in force, January 2026"
+     ]
+    }
+   ],
+   "jury": [
+    [
+     "Is the Arctic already a zone of conflict?",
+     "Not of open conflict, but it is shifting from cooperation to competition between the USA, China and Russia. Russia has at least 50 icebreakers, eight of them nuclear in 2026, while Denmark, in charge of Greenland's defence, had none in January 2025, when Trump did not rule out force to get Greenland. The routes are still open only in late summer, so the rivalry is mainly about future control."
+    ],
+    [
+     "Can a maritime area be a source of cooperation rather than tension?",
+     "Yes. Malaysia, Indonesia and Singapore share the Strait of Malacca and must cooperate against piracy, pollution and the haze from forest fires. Israel and Lebanon settled their maritime border in 2022, and the high seas treaty was adopted in 2023. Cooperation is most likely where states share the same problems or accept the law."
+    ],
+    [
+     "Why is the Strait of Hormuz so sensitive?",
+     "It is the exit of the Persian Gulf, and about a fifth of the world's oil passes through it every day. Iran threatens from time to time to close it, and the naval bases of Iran's Revolutionary Guards face the US 5th Fleet in Bahrain. Closing such a choke point would harshly affect world trade."
+    ]
+   ],
+   "discours": [
+    {
+     "t": "Introduction",
+     "p": "On 12 July 2016, an arbitral tribunal rejected China's “nine-dash line” in the South China Sea, yet China has ignored the ruling. Maritime areas here mean the exclusive economic zones, the choke points, the high seas and the new Arctic routes; geopolitical tension is the rivalry between states to control them. My judgement is that the appropriation of resources and the control of strategic passages are the two main reasons, and that rivalry between great powers is what turns them into open conflict. I will examine resources first, then passages and routes, and finally power rivalry and its limits."
+    },
+    {
+     "t": "I. Appropriating resources: the most widespread reason",
+     "p": "The most widespread reason is the appropriation of resources. Under the 1982 United Nations Convention on the Law of the Sea, in force since 1994, a coastal state has sole rights over the resources of the waters and the seabed up to 200 nautical miles from its coast. This is why France, thanks to its overseas territories, commands an EEZ of about 10.7 million square kilometres. Because these limits matter so much, sharing the sea, its limits and access to its resources, can divide even allies: in May 2021, in the post-Brexit row over fishing licences off Jersey, France threatened to cut off the island's electricity, 95% of which comes through three undersea cables from France. Moreover, holding an island means claiming an EEZ around it, and so its resources. This is why China has built and militarised an artificial island on Fiery Cross Reef, in the Spratly Islands, an archipelago also claimed by its neighbours. In assessing this reason, it appears as the most widespread one: the law of the sea turns resources into territory that states feel they must defend."
+    },
+    {
+     "t": "II. Controlling passages and routes: the strategic reason",
+     "p": "The second reason is the control of passages and routes. Choke points, narrow waterways with high traffic, concentrate the world's flows, so controlling them is a stake of power: when Nasser nationalised the Suez Canal in 1956, he sparked the Suez Crisis, and the canal was closed until April 1957. For the states that use them, this dependence becomes a vulnerability: about 60% of China's entire oil supply passes through the Strait of Malacca. Narrow passages also expose trade to attacks. After Yemen's Houthi rebels began attacking merchant ships near Bab el-Mandeb in late 2023, the Suez route was largely abandoned for the Cape of Good Hope. Finally, the melting of the Arctic ice opens new routes whose sovereignty is unclear: Canada maintains that the Northwest Passage is part of its waters, while the United States sees it as an international strait. This reason is therefore as important as resources for the great powers, because their trade and their energy supplies depend on these passages."
+    },
+    {
+     "t": "III. Power rivalry turns tension into conflict, but law can limit it",
+     "p": "Yet resources and passages do not explain why some tensions become conflicts. The deeper driver is power rivalry, as rising powers challenge established sea power. China, now the second navy in the world by tonnage, backs its artificial islands with a fast-growing fleet, which challenges American command of the seas of East Asia. As a result, a local dispute becomes global: the Quad, made up of Japan, the United States, Australia and India, defends freedom of navigation in a “Free and Open Indo-Pacific”, and the United Kingdom, France and Germany have joined military exercises based on it. However, tension does not always lead to conflict. In 2022, Israel and Lebanon, two countries technically at war, agreed on their maritime border: Israel keeps the Karish gas field and Lebanon the Qana field, Israel being compensated for its share of it. On balance, power rivalry explains why tension turns into conflict, but where states accept the law, cooperation remains possible."
+    },
+    {
+     "t": "Conclusion",
+     "p": "To conclude, the reasons can be ranked. The appropriation of resources and the control of passages come first; great-power rivalry turns them into open conflict, and the law acts only as a partial brake. The South China Sea is the strongest case, because it combines a major trade route, resources and military control of the approaches to China. A new diplomatic stake is emerging on the high seas, beyond any national jurisdiction: the BBNJ treaty to protect them came into force in January 2026."
+    }
+   ],
+   "jury_court": [
+    "Not yet: it shifts from cooperation to competition; Russia has 50+ icebreakers, Denmark none in January 2025; Trump eyes Greenland; routes open only in late summer.",
+    "Yes: the Malacca neighbours cooperate against piracy and pollution; Israel and Lebanon settled their border in 2022; the high seas treaty dates from 2023.",
+    "About a fifth of world oil passes through it daily; Iran threatens to close it; the Revolutionary Guards face the US 5th Fleet in Bahrain."
+   ]
+  },
+  "fr": {
+   "sections": [
+    {
+     "t": "Introduction",
+     "d": 40,
+     "pts": [
+      "12 juillet 2016 : une sentence arbitrale rejette la ligne en neuf traits de la Chine, qui l'ignore",
+      "Espaces maritimes = ZEE, choke points, haute mer, routes arctiques ; tension = rivalité pour les contrôler",
+      "Jugement : ressources et passages stratégiques sont les raisons principales ; la rivalité des grandes puissances les change en conflit",
+      "Plan : I. les ressources ; II. passages et routes ; III. la rivalité de puissance, et ses limites"
+     ]
+    },
+    {
+     "t": "I. S'approprier les ressources : la raison la plus répandue",
+     "d": 70,
+     "pts": [
+      "Les ZEE donnent des droits exclusifs sur les ressources jusqu'à 200 milles marins — ex. la France, 10,7 millions de km²",
+      "Partager la mer divise même des alliés — ex. licences de pêche de Jersey, mai 2021 : la France menace son électricité",
+      "Tenir des îles, c'est revendiquer des ZEE : on en construit et on les arme — ex. récif de Fiery Cross, Spratleys",
+      "Bilan : la raison la plus répandue ; le droit de la mer change les ressources en territoire à défendre"
+     ]
+    },
+    {
+     "t": "II. Contrôler passages et routes : la raison stratégique",
+     "d": 70,
+     "pts": [
+      "Les choke points concentrent les flux mondiaux : les contrôler est un enjeu de puissance — ex. Suez, nationalisé en 1956",
+      "Dépendre d'un détroit devient une vulnérabilité — ex. Malacca, environ 60 % de l'approvisionnement pétrolier chinois",
+      "Les passages étroits exposent le commerce aux attaques — ex. attaques houthies, Bab el-Mandeb, fin 2023",
+      "La fonte des glaces ouvre des routes arctiques à la souveraineté floue — ex. passage du Nord-Ouest : eaux canadiennes ou détroit international ?",
+      "Bilan : aussi importante que les ressources pour les grandes puissances, car leur commerce et leur énergie dépendent des passages"
+     ]
+    },
+    {
+     "t": "III. La rivalité de puissance change la tension en conflit, mais le droit peut la limiter",
+     "d": 60,
+     "pts": [
+      "Les puissances montantes contestent la puissance navale établie — ex. la Chine, désormais 2e marine, îles artificielles face à la maîtrise américaine",
+      "Les différends locaux deviennent mondiaux au nom de la liberté de navigation — ex. le Quad ; Royaume-Uni, France, Allemagne en exercices",
+      "Pourtant, l'accord peut remplacer le conflit — ex. frontière maritime Israël-Liban, 2022 : Karish à Israël, Qana au Liban",
+      "Bilan : la rivalité de puissance explique le passage au conflit ; là où les États acceptent le droit, la coopération est possible"
+     ]
+    },
+    {
+     "t": "Conclusion",
+     "d": 30,
+     "pts": [
+      "Hiérarchie : ressources et passages d'abord ; la rivalité de puissance les change en conflit ; le droit, un frein partiel",
+      "Cas le plus probant : la mer de Chine méridionale réunit route commerciale, ressources et contrôle militaire",
+      "Ouverture : la haute mer, hors de toute juridiction, nouvel enjeu diplomatique — traité BBNJ en vigueur, janvier 2026"
+     ]
+    }
+   ],
+   "jury": [
+    [
+     "L'Arctique est-il déjà une zone de conflit ?",
+     "Pas de conflit ouvert, mais il passe de la coopération à la compétition entre les États-Unis, la Chine et la Russie. La Russie possède au moins 50 brise-glace, dont huit nucléaires en 2026, alors que le Danemark, responsable de la défense du Groenland, n'en avait plus en janvier 2025, quand Trump n'a pas exclu la force pour obtenir le Groenland. Les routes ne sont encore ouvertes qu'à la fin de l'été : la rivalité porte surtout sur le contrôle futur."
+    ],
+    [
+     "Un espace maritime peut-il être source de coopération plutôt que de tension ?",
+     "Oui. La Malaisie, l'Indonésie et Singapour partagent le détroit de Malacca et doivent coopérer contre la piraterie, la pollution et les brumes des feux de forêt. Israël et le Liban ont réglé leur frontière maritime en 2022, et le traité sur la haute mer a été adopté en 2023. La coopération est la plus probable là où les États partagent les mêmes problèmes ou acceptent le droit."
+    ],
+    [
+     "Pourquoi le détroit d'Ormuz est-il si sensible ?",
+     "C'est la sortie du golfe Persique, et environ un cinquième du pétrole mondial y passe chaque jour. L'Iran menace de temps à autre de le fermer, et les bases navales des Gardiens de la révolution iraniens font face à la 5e flotte américaine à Bahreïn. Fermer un tel choke point toucherait durement le commerce mondial."
+    ]
+   ],
+   "discours": [
+    {
+     "t": "Introduction",
+     "p": "Le 12 juillet 2016, un tribunal arbitral a rejeté la « ligne en neuf traits » de la Chine en mer de Chine méridionale, mais la Chine a ignoré la sentence. Les espaces maritimes désignent ici les zones économiques exclusives, les choke points, la haute mer et les nouvelles routes arctiques ; la tension géopolitique est la rivalité entre États pour les contrôler. Mon jugement est que l'appropriation des ressources et le contrôle des passages stratégiques sont les deux raisons principales, et que c'est la rivalité entre grandes puissances qui les change en conflit ouvert. J'examinerai d'abord les ressources, puis les passages et les routes, et enfin la rivalité de puissance et ses limites."
+    },
+    {
+     "t": "I. S'approprier les ressources : la raison la plus répandue",
+     "p": "La raison la plus répandue est l'appropriation des ressources. Selon la convention des Nations unies sur le droit de la mer de 1982, en vigueur depuis 1994, un État côtier a des droits exclusifs sur les ressources des eaux et des fonds marins jusqu'à 200 milles marins de sa côte. C'est pourquoi la France, grâce à ses outre-mer, dispose d'une ZEE d'environ 10,7 millions de kilomètres carrés. Parce que ces limites comptent tant, partager la mer, ses limites et l'accès à ses ressources peut diviser même des alliés : en mai 2021, dans la querelle des licences de pêche d'après le Brexit au large de Jersey, la France a menacé de couper l'électricité de l'île, qui arrive à 95 % par trois câbles sous-marins venus de France. De plus, tenir une île, c'est revendiquer une ZEE autour d'elle, donc ses ressources. C'est pourquoi la Chine a construit et militarisé une île artificielle sur le récif de Fiery Cross, dans les Spratleys, un archipel que revendiquent aussi ses voisins. À l'évaluation, cette raison apparaît comme la plus répandue : le droit de la mer change les ressources en un territoire que les États estiment devoir défendre."
+    },
+    {
+     "t": "II. Contrôler passages et routes : la raison stratégique",
+     "p": "La deuxième raison est le contrôle des passages et des routes. Les choke points, passages étroits très empruntés, concentrent les flux mondiaux, et les contrôler est donc un enjeu de puissance : quand Nasser a nationalisé le canal de Suez en 1956, il a déclenché la crise de Suez, et le canal a été fermé jusqu'en avril 1957. Pour les États qui les utilisent, cette dépendance devient une vulnérabilité : environ 60 % de tout l'approvisionnement pétrolier chinois passe par le détroit de Malacca. Les passages étroits exposent aussi le commerce aux attaques. Après le début des attaques des rebelles houthis du Yémen contre les navires marchands près de Bab el-Mandeb, fin 2023, la route de Suez a été largement abandonnée pour le cap de Bonne-Espérance. Enfin, la fonte des glaces arctiques ouvre de nouvelles routes à la souveraineté floue : le Canada soutient que le passage du Nord-Ouest fait partie de ses eaux, alors que les États-Unis y voient un détroit international. Cette raison est donc aussi importante que les ressources pour les grandes puissances, car leur commerce et leur approvisionnement énergétique dépendent de ces passages."
+    },
+    {
+     "t": "III. La rivalité de puissance change la tension en conflit, mais le droit peut la limiter",
+     "p": "Pourtant, ressources et passages n'expliquent pas pourquoi certaines tensions deviennent des conflits. Le moteur plus profond est la rivalité de puissance, quand les puissances montantes contestent la puissance navale établie. La Chine, désormais deuxième marine du monde par le tonnage, appuie ses îles artificielles sur une flotte qui grandit vite, ce qui conteste la maîtrise américaine des mers d'Asie orientale. Un différend local devient alors mondial : le Quad, qui réunit le Japon, les États-Unis, l'Australie et l'Inde, défend la liberté de navigation dans un « Indo-Pacifique libre et ouvert », et le Royaume-Uni, la France et l'Allemagne ont participé à des exercices militaires fondés sur cette stratégie. Mais la tension ne mène pas toujours au conflit. En 2022, Israël et le Liban, deux pays techniquement en guerre, se sont accordés sur leur frontière maritime : Israël garde le gisement de gaz de Karish, le Liban celui de Qana, Israël étant dédommagé pour sa part. Tout bien pesé, la rivalité de puissance explique le passage de la tension au conflit, mais là où les États acceptent le droit, la coopération reste possible."
+    },
+    {
+     "t": "Conclusion",
+     "p": "Pour conclure, ces raisons peuvent être hiérarchisées. L'appropriation des ressources et le contrôle des passages viennent en premier ; la rivalité des grandes puissances les change en conflit ouvert, et le droit n'agit que comme un frein partiel. La mer de Chine méridionale est le cas le plus probant, car elle réunit une grande route commerciale, des ressources et le contrôle militaire des approches de la Chine. Un nouvel enjeu diplomatique apparaît en haute mer, hors de toute juridiction nationale : le traité BBNJ destiné à la protéger est entré en vigueur en janvier 2026."
+    }
+   ],
+   "jury_court": [
+    "Pas encore : il passe de la coopération à la compétition ; la Russie a plus de 50 brise-glace, le Danemark aucun en janvier 2025 ; Trump vise le Groenland ; routes ouvertes seulement à la fin de l'été.",
+    "Oui : les riverains de Malacca coopèrent contre la piraterie et la pollution ; Israël et le Liban ont réglé leur frontière en 2022 ; le traité sur la haute mer date de 2023.",
+    "Environ un cinquième du pétrole mondial y passe chaque jour ; l'Iran menace de le fermer ; les Gardiens de la révolution font face à la 5e flotte américaine à Bahreïn."
+   ]
+  }
+ },
+ {
+  "id": "g-t1-ki-5",
+  "kind": "issue",
+  "q": "Evaluate the importance of maritimisation as a factor in the organisation of the global economy.",
+  "q_fr": "Évaluez l'importance de la maritimisation comme facteur d'organisation de l'économie mondiale.",
+  "chapitres": [
+   "G1"
+  ],
+  "en": {
+   "sections": [
+    {
+     "t": "Introduction",
+     "d": 40,
+     "pts": [
+      "29 September 2016: for Ban Ki-moon, maritime transport is “the backbone of global trade”",
+      "Maritimisation = the growing role of the sea in the economy, and the concentration of activities on coasts",
+      "Judgement: an indispensable, structuring factor, but largely the instrument of TNCs' and states' strategies",
+      "Plan: I. trade and production; II. the map of the economy; III. firms and states"
+     ]
+    },
+    {
+     "t": "I. The sea organises world trade and production",
+     "d": 70,
+     "pts": [
+      "No alternative for heavy freight over long distances → 80% of world trade by volume",
+      "Containers and gigantism cut the cost of each box — e.g. CMA CGM Notre Dame, 24,000 TEUs, 2026",
+      "Cheap shipping enables value chains and the NIDL — e.g. China unloads the most seaborne cargo, 2.6 billion tons, 2023",
+      "Assessment: central; the sea links the three centres of the global economy and carries its value chains"
+     ]
+    },
+    {
+     "t": "II. Maritimisation reshapes the map of the economy",
+     "d": 70,
+     "pts": [
+      "The centre of world shipping has moved to East Asia — e.g. Shanghai, 50 million TEUs in 2024",
+      "Ports, hinterland–foreland interfaces, move offshore — e.g. Yangshan, reclaimed islands, Donghai Bridge",
+      "The sea is also a reservoir and a network: 30% of oil and gas offshore, Internet cables",
+      "Assessment: to a large extent, it redraws the map of the economy around coasts and Asian ports"
+     ]
+    },
+    {
+     "t": "III. However, firms and states decide how the sea is used",
+     "d": 60,
+     "pts": [
+      "A few shipping giants design the routes — e.g. MSC, Switzerland, 21.5% of container capacity, 2026",
+      "States shape flows to secure supplies — e.g. Chancay, Peru, 60% owned by COSCO, opened November 2024",
+      "Geopolitics redirects flows — e.g. Houthi attacks, late 2023: Suez abandoned for the Cape",
+      "Wealth can be organised without the sea — e.g. Luxembourg, landlocked yet a financial power",
+      "Assessment: maritimisation is more the instrument than the driver; TNCs and states decide its uses"
+     ]
+    },
+    {
+     "t": "Conclusion",
+     "d": 30,
+     "pts": [
+      "Indispensable: 80% of trade by volume, coasts and ports reshaped",
+      "But largely the tool of TNCs and states: the most visible factor, not the decisive one",
+      "Opening: its fragility — e.g. Suez, March 2021: the Ever Given blocks Asia–Europe trade for six days"
+     ]
+    }
+   ],
+   "jury": [
+    [
+     "What is containerisation, and why did it matter?",
+     "It is the use of standard-sized metal boxes, 20 feet long, which can be moved from ship to truck to train without being opened. The first container ship, the Ideal X, sailed from Newark to Houston in 1956. Containers became widespread in the 1980s, made loading fast and cheap, and are the base of today's global supply chains."
+    ],
+    [
+     "Why do the largest container ships sail only between China and Europe?",
+     "Because it is the only route with enough ports able to handle them. Asia, the main manufacturing region, ships manufactured goods, electronics and steel to Europe, which exports machinery, chemicals, pharmaceuticals, food and luxury goods to Asia, also a major market."
+    ],
+    [
+     "Is maritimisation sustainable?",
+     "Partly. Shipping accounts for 3% of greenhouse-gas emissions and emits far less CO2 per tonne-kilometre than any other means of transport. But a single ship can still cause serious pollution, as when the X-Press Pearl caught fire and sank off Colombo in May–June 2021. The industry is turning to cleaner fuels, such as the liquefied natural gas of the CMA CGM Notre Dame."
+    ]
+   ],
+   "discours": [
+    {
+     "t": "Introduction",
+     "p": "On 29 September 2016, the UN Secretary-General Ban Ki-moon described maritime transport as “the backbone of global trade and the global economy”. Maritimisation is the growing role of the sea in the economy, together with the concentration of people and activities on the coasts. The question is how far it organises the global economy, that is, the way production and trade are arranged in space. My judgement is that maritimisation is an indispensable and structuring factor, but that it is largely the instrument of the strategies of transnational corporations and states. I will look at trade and production first, then at the map of the economy, and finally at the role of firms and states."
+    },
+    {
+     "t": "I. The sea organises world trade and production",
+     "p": "First, the sea organises world trade. There is no alternative to shipping for moving large amounts of freight over long distances, which is why seaborne trade now accounts for 80% of world trade by volume. Containerisation, the use of standard boxes that pass from ship to truck to train, made loading fast and cheap, and the race to ever bigger ships keeps lowering the cost of each container: the CMA CGM Notre Dame, which entered service in 2026, carries 24,000 TEUs. Cheap shipping made global value chains and the New International Division of Labour possible: transnational corporations keep their headquarters in the developed world and often have their factories close to ports in Asia. As a result, China unloads more seaborne cargo than any other country, about 2.6 billion tons in 2023. In this respect, maritimisation is central: the sea links the three centres of the global economy, North America, East Asia and Western Europe, and carries the value chains that connect them."
+    },
+    {
+     "t": "II. Maritimisation reshapes the map of the economy",
+     "p": "Maritimisation also reshapes the map of the economy. The centre of world shipping has moved to East Asia: in 2024, Shanghai became the first port in the world to handle 50 million TEUs in a year. Ports are interfaces between a hinterland, where goods are produced, and a foreland, the overseas markets, and they move offshore to receive the giant ships. The port of Shanghai moved from the city centre to the estuary, then offshore to the reclaimed islands of Yangshan, linked to the mainland by the Donghai Bridge. The sea is also a reservoir of resources and a network: about 30% of the world's oil and gas is produced offshore, and the global Internet is made possible by submarine cables. To a large extent, then, maritimisation redraws the map of the global economy around the coasts and the great ports of Asia."
+    },
+    {
+     "t": "III. However, firms and states decide how the sea is used",
+     "p": "However, the sea does not decide by itself how it is used. A handful of shipping companies design the routes: in 2026, the Swiss company MSC alone held 21.5% of world container capacity. States also shape flows to secure their supplies. The port of Chancay, in Peru, 60% owned by the Chinese company COSCO and opened in November 2024, gives China direct lines for its raw materials and food. Geopolitics can redirect flows too: after the Houthi attacks of late 2023, ships largely abandoned the Suez route for the Cape of Good Hope. Finally, wealth can be organised without the sea, as Luxembourg, landlocked yet a financial power, shows. Maritimisation therefore appears more as the instrument than as the driver: transnational corporations and states decide how the sea is used."
+    },
+    {
+     "t": "Conclusion",
+     "p": "In conclusion, maritimisation is indispensable to the global economy: it carries 80% of world trade by volume and has reshaped coasts and ports. Yet it is largely the tool of transnational corporations and states, which makes it the most visible factor rather than the decisive one. Its importance is also a source of fragility: in March 2021, the Ever Given blocked the Suez Canal for six days and paralysed trade between Asia and Europe."
+    }
+   ],
+   "jury_court": [
+    "Standard 20-foot boxes moved from ship to truck to train; first ship, the Ideal X, 1956; widespread in the 1980s, base of supply chains.",
+    "It is the only route with enough ports able to handle them, between Asia's factories and Europe, with large flows both ways.",
+    "Partly: shipping is 3% of emissions and the least CO2 per tonne-kilometre, but accidents like the X-Press Pearl, Colombo 2021, still pollute."
+   ]
+  },
+  "fr": {
+   "sections": [
+    {
+     "t": "Introduction",
+     "d": 40,
+     "pts": [
+      "29 septembre 2016 : pour Ban Ki-moon, le transport maritime est « la colonne vertébrale du commerce mondial »",
+      "Maritimisation = rôle croissant de la mer dans l'économie, et concentration des activités sur les côtes",
+      "Jugement : un facteur indispensable et structurant, mais surtout l'instrument des stratégies des FTN et des États",
+      "Plan : I. échanges et production ; II. la carte de l'économie ; III. firmes et États"
+     ]
+    },
+    {
+     "t": "I. La mer organise les échanges et la production mondiale",
+     "d": 70,
+     "pts": [
+      "Aucune alternative pour les marchandises lourdes sur de longues distances → 80 % du commerce mondial en volume",
+      "Conteneurs et gigantisme abaissent le coût de chaque boîte — ex. CMA CGM Notre Dame, 24 000 EVP, 2026",
+      "Un transport bon marché permet chaînes de valeur et NDIT — ex. la Chine décharge le plus de marchandises par mer, 2,6 milliards de tonnes, 2023",
+      "Bilan : central ; la mer relie les trois centres de l'économie mondiale et porte ses chaînes de valeur"
+     ]
+    },
+    {
+     "t": "II. La maritimisation redessine la carte de l'économie",
+     "d": 70,
+     "pts": [
+      "Le centre du transport maritime mondial est passé en Asie orientale — ex. Shanghai, 50 millions d'EVP en 2024",
+      "Les ports, interfaces arrière-pays–avant-pays, partent au large — ex. Yangshan, îles artificielles, pont de Donghai",
+      "La mer est aussi un réservoir et un réseau : 30 % du pétrole et du gaz en mer, câbles d'Internet",
+      "Bilan : dans une large mesure, elle redessine la carte de l'économie autour des côtes et des ports asiatiques"
+     ]
+    },
+    {
+     "t": "III. Pourtant, firmes et États décident de l'usage de la mer",
+     "d": 60,
+     "pts": [
+      "Quelques armateurs géants dessinent les lignes — ex. MSC, Suisse, 21,5 % de la capacité en conteneurs, 2026",
+      "Les États orientent les flux pour sécuriser leurs approvisionnements — ex. Chancay, Pérou, détenu à 60 % par COSCO, ouvert en novembre 2024",
+      "La géopolitique détourne les flux — ex. attaques houthies, fin 2023 : Suez abandonné pour le Cap",
+      "La richesse peut s'organiser sans la mer — ex. le Luxembourg, enclavé mais puissance financière",
+      "Bilan : la maritimisation est plus l'instrument que le moteur ; FTN et États décident de ses usages"
+     ]
+    },
+    {
+     "t": "Conclusion",
+     "d": 30,
+     "pts": [
+      "Indispensable : 80 % du commerce en volume, côtes et ports transformés",
+      "Mais surtout l'outil des FTN et des États : le facteur le plus visible, pas le décisif",
+      "Ouverture : sa fragilité — ex. Suez, mars 2021 : l'Ever Given bloque le commerce Asie-Europe pendant six jours"
+     ]
+    }
+   ],
+   "jury": [
+    [
+     "Qu'est-ce que la conteneurisation, et pourquoi a-t-elle compté ?",
+     "C'est l'usage de boîtes métalliques de taille standard, longues de 20 pieds, qui passent du navire au camion et au train sans être ouvertes. Le premier porte-conteneurs, l'Ideal X, relie Newark à Houston en 1956. Les conteneurs se généralisent dans les années 1980, rendent le chargement rapide et bon marché, et sont la base des chaînes d'approvisionnement mondiales d'aujourd'hui."
+    ],
+    [
+     "Pourquoi les plus grands porte-conteneurs ne naviguent-ils qu'entre la Chine et l'Europe ?",
+     "Parce que c'est la seule route qui compte assez de ports capables de les accueillir. L'Asie, principale région manufacturière, expédie vers l'Europe des produits manufacturés, de l'électronique et de l'acier, et l'Europe exporte vers l'Asie, autre grand marché, des machines, des produits chimiques, des médicaments, de l'alimentation et des produits de luxe."
+    ],
+    [
+     "La maritimisation est-elle durable ?",
+     "En partie. Le transport maritime représente 3 % des émissions de gaz à effet de serre et émet bien moins de CO2 par tonne-kilomètre que tout autre moyen de transport. Mais un seul navire peut encore causer une grave pollution, comme quand le X-Press Pearl a pris feu puis coulé au large de Colombo en mai-juin 2021. Le secteur se tourne vers des carburants moins polluants, comme le gaz naturel liquéfié du CMA CGM Notre Dame."
+    ]
+   ],
+   "discours": [
+    {
+     "t": "Introduction",
+     "p": "Le 29 septembre 2016, le secrétaire général de l'ONU Ban Ki-moon a décrit le transport maritime comme « la colonne vertébrale du commerce mondial et de l'économie mondiale ». La maritimisation est le rôle croissant de la mer dans l'économie, ainsi que la concentration des hommes et des activités sur les côtes. La question est de savoir dans quelle mesure elle organise l'économie mondiale, c'est-à-dire la manière dont la production et les échanges se répartissent dans l'espace. Mon jugement est que la maritimisation est un facteur indispensable et structurant, mais qu'elle est surtout l'instrument des stratégies des firmes transnationales et des États. J'examinerai d'abord les échanges et la production, puis la carte de l'économie, et enfin le rôle des firmes et des États."
+    },
+    {
+     "t": "I. La mer organise les échanges et la production mondiale",
+     "p": "D'abord, la mer organise les échanges mondiaux. Il n'existe aucune alternative au transport maritime pour déplacer de grandes quantités de marchandises sur de longues distances : c'est pourquoi le commerce maritime représente aujourd'hui 80 % du commerce mondial en volume. La conteneurisation, l'usage de boîtes standard qui passent du navire au camion et au train, a rendu le chargement rapide et bon marché, et le gigantisme des navires abaisse sans cesse le coût de chaque conteneur : le CMA CGM Notre Dame, entré en service en 2026, porte 24 000 EVP. Ce transport bon marché a rendu possibles les chaînes de valeur mondiales et la nouvelle division internationale du travail : les firmes transnationales gardent leurs sièges dans les pays développés et ont souvent leurs usines près des ports d'Asie. Ainsi, la Chine décharge plus de marchandises par mer que tout autre pays, environ 2,6 milliards de tonnes en 2023. À cet égard, la maritimisation est centrale : la mer relie les trois centres de l'économie mondiale, l'Amérique du Nord, l'Asie orientale et l'Europe occidentale, et porte les chaînes de valeur qui les unissent."
+    },
+    {
+     "t": "II. La maritimisation redessine la carte de l'économie",
+     "p": "La maritimisation redessine aussi la carte de l'économie. Le centre du transport maritime mondial est passé en Asie orientale : en 2024, Shanghai est devenu le premier port du monde à traiter 50 millions d'EVP en un an. Les ports sont des interfaces entre un arrière-pays, où les marchandises sont produites, et un avant-pays, les marchés d'outre-mer, et ils partent au large pour recevoir les navires géants. Le port de Shanghai a quitté le centre-ville pour l'estuaire, puis le large, sur les îles artificielles de Yangshan, reliées au continent par le pont de Donghai. La mer est aussi un réservoir de ressources et un réseau : environ 30 % du pétrole et du gaz mondiaux sont produits en mer, et l'Internet mondial repose sur des câbles sous-marins. Dans une large mesure, la maritimisation redessine donc la carte de l'économie mondiale autour des côtes et des grands ports d'Asie."
+    },
+    {
+     "t": "III. Pourtant, firmes et États décident de l'usage de la mer",
+     "p": "Pourtant, la mer ne décide pas seule de son usage. Une poignée d'armateurs dessine les lignes : en 2026, la compagnie suisse MSC détient à elle seule 21,5 % de la capacité mondiale en conteneurs. Les États orientent aussi les flux pour sécuriser leurs approvisionnements. Le port de Chancay, au Pérou, détenu à 60 % par la compagnie chinoise COSCO et ouvert en novembre 2024, offre à la Chine des lignes directes pour ses matières premières et sa nourriture. La géopolitique peut elle aussi détourner les flux : après les attaques houthies de fin 2023, les navires ont largement abandonné la route de Suez pour le cap de Bonne-Espérance. Enfin, la richesse peut s'organiser sans la mer, comme le montre le Luxembourg, enclavé mais puissance financière. La maritimisation apparaît donc plus comme l'instrument que comme le moteur : ce sont les firmes transnationales et les États qui décident de l'usage de la mer."
+    },
+    {
+     "t": "Conclusion",
+     "p": "En conclusion, la maritimisation est indispensable à l'économie mondiale : elle porte 80 % du commerce mondial en volume et a transformé les côtes et les ports. Mais elle est surtout l'outil des firmes transnationales et des États, ce qui en fait le facteur le plus visible plutôt que le facteur décisif. Son importance est aussi une source de fragilité : en mars 2021, l'Ever Given a bloqué le canal de Suez pendant six jours et paralysé le commerce entre l'Asie et l'Europe."
+    }
+   ],
+   "jury_court": [
+    "Des boîtes standard de 20 pieds qui passent du navire au camion et au train ; premier navire, l'Ideal X, 1956 ; généralisées dans les années 1980, base des chaînes d'approvisionnement.",
+    "C'est la seule route qui compte assez de ports capables de les accueillir, entre les usines d'Asie et l'Europe, avec de gros flux dans les deux sens.",
+    "En partie : 3 % des émissions et le moins de CO2 par tonne-kilomètre, mais des accidents comme celui du X-Press Pearl, Colombo 2021, polluent encore."
+   ]
+  }
+ },
+ {
+  "id": "g-t1-ki-6",
+  "kind": "issue",
+  "q": "With reference to Britain or France, and other examples you have studied, assess the role of maritime powers in international maritime space.",
+  "q_fr": "En vous appuyant sur le Royaume-Uni ou la France, et sur d'autres exemples étudiés, évaluez le rôle des puissances maritimes dans l'espace maritime international.",
+  "chapitres": [
+   "G1"
+  ],
+  "en": {
+   "sections": [
+    {
+     "t": "Introduction",
+     "d": 40,
+     "pts": [
+      "2011: France's nuclear aircraft carrier strikes land targets in Libya from the sea",
+      "Maritime power = a state able to control its coast and exert influence near and far",
+      "Judgement: a central role, securing and appropriating the sea, but unequal: US-dominated, contested by China",
+      "Plan: I. security; II. resources and trade; III. contestation and limits, with France throughout"
+     ]
+    },
+    {
+     "t": "I. Securing the seas: a decisive but unequal role",
+     "d": 70,
+     "pts": [
+      "Sea power rests on carriers and submarines — e.g. the US Navy: 11 aircraft carriers, 66 submarines",
+      "Overseas bases give presence on every ocean — e.g. Bahrain, a US base close to Hormuz",
+      "France: with the USA, the only nuclear carrier; 4 SSBNs — e.g. Toulon, near the Middle East",
+      "Maritime powers secure shared routes against piracy — e.g. Gulf of Aden, Operation Atalanta",
+      "Assessment: decisive but very unequal: US Navy 3.1 Mt; France 259,801 t, second in Europe"
+     ]
+    },
+    {
+     "t": "II. Appropriating resources and organising trade",
+     "d": 70,
+     "pts": [
+      "EEZs let powers appropriate resources — e.g. French Polynesia, about 45% of France's EEZ, second in the world",
+      "They claim the seabed beyond — e.g. EXTRAPLAC: seabed and subsoil, not fish",
+      "Their firms organise shipping, but nationality blurs — e.g. CMA CGM: third worldwide, ships built in China",
+      "Assessment: a real role, yet economic power lies with firms as much as states; French ports stay modest"
+     ]
+    },
+    {
+     "t": "III. However, a contested and limited role",
+     "d": 60,
+     "pts": [
+      "Rising powers contest established ones — e.g. China, now second navy, artificial islands vs US command",
+      "Even France has limits: costly equipment, declining shipbuilding, ports far from the Northern Range",
+      "The high seas belong to no state, so they need cooperation — e.g. BBNJ treaty, in force January 2026",
+      "Assessment: their role is contested and limited by cost, decline and law, even for France"
+     ]
+    },
+    {
+     "t": "Conclusion",
+     "d": 30,
+     "pts": [
+      "Maritime powers secure routes, appropriate resources and organise trade: a central role, led by the USA",
+      "France: a great maritime power “between power and fear of decline”; 2nd EEZ, but Marseille 53rd port",
+      "Opening: the Indo-Pacific as the test — e.g. UK, France, Germany in exercises based on the Quad's strategy"
+     ]
+    }
+   ],
+   "jury": [
+    [
+     "Why take France rather than Britain as the main example?",
+     "Both are maritime powers. Britain's navy is the first in Europe by tonnage, 324,185 tonnes, just ahead of France's 259,801, and Royal Navy patrol boats watched the waters of Jersey during the 2021 fishing row with France. France offers the fullest example: the second EEZ in the world thanks to its overseas territories, a nuclear-powered aircraft carrier and naval bases on every ocean."
+    ],
+    [
+     "Why is France's EEZ so large?",
+     "Because of its overseas territories on three oceans. Its EEZ covers about 10.7 million km², 62% of it in the Pacific and about 45% for French Polynesia alone, and 97% of the French maritime space lies overseas. This gives France resources, but also the task of watching over a huge, distant space, as far as Wallis-and-Futuna."
+    ],
+    [
+     "Is the United States still the dominant maritime power?",
+     "Yes. Its navy weighs about 3.1 million tonnes, more than twice China's, now the second navy, with 11 aircraft carriers and forward bases that ring the world, from Rota to Guam. But China's sea power is growing fast, with its navy and its artificial islands, and it challenges American command of the seas of East Asia without matching it."
+    ]
+   ],
+   "discours": [
+    {
+     "t": "Introduction",
+     "p": "In 2011, France used its nuclear-powered aircraft carrier in Libya, its aircraft striking land targets from the sea. This shows what a maritime power is: a state able to control its coast and to exert influence on both nearby and far countries. My judgement is that maritime powers play a central role in international maritime space, because they secure it and appropriate its resources, but that this role is very unequal, dominated by the United States and contested by China. I will examine their role in security first, then in resources and trade, and finally its contestation and limits, using France as the main example throughout."
+    },
+    {
+     "t": "I. Securing the seas: a decisive but unequal role",
+     "p": "First, maritime powers secure the seas. Sea power is the capacity to use the seas, to protect oneself and to destroy the enemy's fleet, and aircraft carriers and submarines are its core: the US Navy has 11 aircraft carriers and 66 submarines. Overseas bases allow a navy to be present on every ocean, such as the US base in Bahrain, close to the Strait of Hormuz and thousands of kilometres from American coasts. France belongs to this small club. It is the only power, with the United States, to have a nuclear-powered aircraft carrier, and its four ballistic missile submarines carry nuclear deterrence; Toulon, the home port of the carrier, is the most active French arsenal because it is close to the Middle East. Maritime powers also secure shared routes against piracy, as France does in the Gulf of Aden through Operation Atalanta. Their role in security is therefore decisive, but very unequal: the US Navy weighs about 3.1 million tonnes, while France, with 259,801 tonnes, is the second navy in Europe, behind the Royal Navy."
+    },
+    {
+     "t": "II. Appropriating resources and organising trade",
+     "p": "Maritime powers also appropriate resources. Under the law of the sea, an EEZ gives a coastal state sole rights over resources up to 200 nautical miles from its coast, and thanks to its overseas territories France has the second largest EEZ in the world, about 45% of which lies around French Polynesia alone. They also claim the seabed beyond it: through the EXTRAPLAC programme, France asks for the extension of its continental shelf, which gives rights over the seabed and subsoil, not over the water or the fish above. Moreover, their companies organise world shipping. CMA CGM, based in Marseille, is the third container shipping company in the world, but its ships are built in Asia and most sail under foreign flags, the CMA CGM Notre Dame and its sister ships, under the French flag, being the exception, so its nationality lies mostly in its headquarters. In this field, their role is real, but economic power lies with firms as much as with states, and French ports remain modest by world standards."
+    },
+    {
+     "t": "III. However, a contested and limited role",
+     "p": "However, the role of maritime powers is contested. Rising powers challenge established ones: China, now the second navy in the world, backs its artificial islands in the South China Sea with a fast-growing fleet, which challenges American command of the seas of East Asia. Even a great maritime power faces limits. France's equipment is costly to renew, its shipbuilding has declined to the benefit of Asian shipyards, and its ports lie far from the Northern Range. Finally, the high seas belong to no state, so they call for cooperation rather than domination: the BBNJ treaty, which allows marine protected areas outside the EEZs, came into force in January 2026. Their role is therefore contested and limited by cost, decline and law, even in the case of France."
+    },
+    {
+     "t": "Conclusion",
+     "p": "To conclude, maritime powers play a central role in international maritime space: they secure its routes, appropriate its resources and organise its trade, with the United States far ahead. France is a great maritime power, with the second EEZ in the world, but its first port, Marseille, is only the 53rd in the world: it stands “between power and fear of decline”. The Indo-Pacific will be the test, as the United Kingdom, France and Germany take part in exercises based on the Quad's strategy."
+    }
+   ],
+   "jury_court": [
+    "Both are: Britain's navy is first in Europe by tonnage, just ahead of France's; but France has the second EEZ, a nuclear carrier, bases everywhere.",
+    "Its overseas territories: 10.7 million km², 62% in the Pacific, about 45% for French Polynesia; 97% of French maritime space lies overseas.",
+    "Yes: 3.1 million tonnes, more than twice China, 11 carriers, bases worldwide; but China challenges its command in East Asia."
+   ]
+  },
+  "fr": {
+   "sections": [
+    {
+     "t": "Introduction",
+     "d": 40,
+     "pts": [
+      "2011 : le porte-avions nucléaire français frappe depuis la mer des cibles à terre en Libye",
+      "Puissance maritime = un État capable de contrôler ses côtes et d'exercer son influence près et loin",
+      "Jugement : un rôle central, sécuriser et s'approprier la mer, mais inégal : dominé par les États-Unis, contesté par la Chine",
+      "Plan : I. la sécurité ; II. ressources et échanges ; III. contestation et limites, avec la France tout du long"
+     ]
+    },
+    {
+     "t": "I. Sécuriser les mers : un rôle décisif mais inégal",
+     "d": 70,
+     "pts": [
+      "La puissance navale repose sur les porte-avions et les sous-marins — ex. l'US Navy : 11 porte-avions, 66 sous-marins",
+      "Les bases outre-mer donnent une présence sur tous les océans — ex. Bahreïn, base américaine près d'Ormuz",
+      "La France : avec les États-Unis, le seul porte-avions nucléaire ; 4 SNLE — ex. Toulon, près du Moyen-Orient",
+      "Les puissances maritimes sécurisent les routes communes contre la piraterie — ex. golfe d'Aden, opération Atalanta",
+      "Bilan : décisif mais très inégal : US Navy 3,1 Mt ; France 259 801 t, deuxième d'Europe"
+     ]
+    },
+    {
+     "t": "II. S'approprier les ressources et organiser les échanges",
+     "d": 70,
+     "pts": [
+      "Les ZEE permettent aux puissances de s'approprier les ressources — ex. Polynésie française, environ 45 % de la ZEE française, deuxième du monde",
+      "Elles revendiquent le fond au-delà — ex. EXTRAPLAC : sol et sous-sol, pas le poisson",
+      "Leurs firmes organisent le transport maritime, mais la nationalité se brouille — ex. CMA CGM : 3e mondial, navires construits en Chine",
+      "Bilan : un rôle réel, mais la puissance économique tient autant aux firmes qu'aux États ; les ports français restent modestes"
+     ]
+    },
+    {
+     "t": "III. Pourtant, un rôle contesté et limité",
+     "d": 60,
+     "pts": [
+      "Les puissances montantes contestent les puissances établies — ex. la Chine, désormais 2e marine, îles artificielles face à la maîtrise américaine",
+      "Même la France a ses limites : équipements coûteux, construction navale en déclin, ports loin de la Northern Range",
+      "La haute mer n'appartient à aucun État : elle exige la coopération — ex. traité BBNJ, en vigueur en janvier 2026",
+      "Bilan : leur rôle est contesté et limité par le coût, le déclin et le droit, même pour la France"
+     ]
+    },
+    {
+     "t": "Conclusion",
+     "d": 30,
+     "pts": [
+      "Les puissances maritimes sécurisent les routes, s'approprient les ressources et organisent les échanges : un rôle central, mené par les États-Unis",
+      "La France : une grande puissance maritime « entre puissance et peur du déclin » ; 2e ZEE, mais Marseille 53e port",
+      "Ouverture : l'Indo-Pacifique comme épreuve — ex. Royaume-Uni, France, Allemagne en exercices fondés sur la stratégie du Quad"
+     ]
+    }
+   ],
+   "jury": [
+    [
+     "Pourquoi prendre la France plutôt que le Royaume-Uni comme exemple principal ?",
+     "Les deux sont des puissances maritimes. La marine britannique est la première d'Europe par le tonnage, 324 185 tonnes, juste devant les 259 801 de la France, et des patrouilleurs de la Royal Navy ont surveillé les eaux de Jersey pendant la querelle de pêche de 2021 avec la France. La France offre l'exemple le plus complet : la deuxième ZEE du monde grâce à ses outre-mer, un porte-avions à propulsion nucléaire et des bases navales sur tous les océans."
+    ],
+    [
+     "Pourquoi la ZEE française est-elle si vaste ?",
+     "À cause de ses outre-mer, sur trois océans. Sa ZEE couvre environ 10,7 millions de km², dont 62 % dans le Pacifique et environ 45 % pour la seule Polynésie française, et 97 % de l'espace maritime français se trouve outre-mer. Cela donne des ressources à la France, mais aussi la charge de surveiller un espace immense et lointain, jusqu'à Wallis-et-Futuna."
+    ],
+    [
+     "Les États-Unis sont-ils encore la puissance maritime dominante ?",
+     "Oui. Leur marine pèse environ 3,1 millions de tonnes, plus de deux fois celle de la Chine, désormais deuxième, avec 11 porte-avions et des bases avancées qui font le tour du monde, de Rota à Guam. Mais la puissance navale chinoise croît vite, avec sa flotte et ses îles artificielles, et conteste la maîtrise américaine des mers d'Asie orientale sans l'égaler."
+    ]
+   ],
+   "discours": [
+    {
+     "t": "Introduction",
+     "p": "En 2011, la France a employé son porte-avions à propulsion nucléaire en Libye, ses avions frappant depuis la mer des cibles à terre. Cela montre ce qu'est une puissance maritime : un État capable de contrôler ses côtes et d'exercer son influence sur des pays proches comme lointains. Mon jugement est que les puissances maritimes jouent un rôle central dans l'espace maritime international, parce qu'elles le sécurisent et s'approprient ses ressources, mais que ce rôle est très inégal, dominé par les États-Unis et contesté par la Chine. J'examinerai d'abord leur rôle dans la sécurité, puis dans les ressources et les échanges, et enfin sa contestation et ses limites, en prenant tout du long la France comme exemple principal."
+    },
+    {
+     "t": "I. Sécuriser les mers : un rôle décisif mais inégal",
+     "p": "D'abord, les puissances maritimes sécurisent les mers. La puissance navale est la capacité d'utiliser les mers, de se protéger et de détruire la flotte adverse, et les porte-avions et les sous-marins en sont le cœur : l'US Navy compte 11 porte-avions et 66 sous-marins. Les bases outre-mer permettent à une marine d'être présente sur tous les océans, comme la base américaine de Bahreïn, près du détroit d'Ormuz et à des milliers de kilomètres des côtes américaines. La France appartient à ce petit club. C'est la seule puissance, avec les États-Unis, à posséder un porte-avions à propulsion nucléaire, et ses quatre sous-marins nucléaires lanceurs d'engins portent la dissuasion nucléaire ; Toulon, port d'attache du porte-avions, est l'arsenal français le plus actif parce qu'il est proche du Moyen-Orient. Les puissances maritimes sécurisent aussi les routes communes contre la piraterie, comme la France dans le golfe d'Aden avec l'opération Atalanta. Leur rôle dans la sécurité est donc décisif, mais très inégal : l'US Navy pèse environ 3,1 millions de tonnes, alors que la France, avec 259 801 tonnes, est la deuxième marine d'Europe, derrière la Royal Navy."
+    },
+    {
+     "t": "II. S'approprier les ressources et organiser les échanges",
+     "p": "Les puissances maritimes s'approprient aussi les ressources. Selon le droit de la mer, une ZEE donne à un État côtier des droits exclusifs sur les ressources jusqu'à 200 milles marins de sa côte, et grâce à ses outre-mer la France possède la deuxième ZEE du monde, dont environ 45 % autour de la seule Polynésie française. Elles revendiquent aussi le fond au-delà : par le programme EXTRAPLAC, la France demande l'extension de son plateau continental, qui donne des droits sur le sol et le sous-sol marins, pas sur l'eau ni sur le poisson au-dessus. De plus, leurs entreprises organisent le transport maritime mondial. CMA CGM, dont le siège est à Marseille, est la troisième compagnie de porte-conteneurs du monde, mais ses navires sont construits en Asie et la plupart naviguent sous des pavillons étrangers, le CMA CGM Notre Dame et ses navires jumeaux, sous pavillon français, faisant exception : sa nationalité tient surtout à son siège. Dans ce domaine, leur rôle est réel, mais la puissance économique tient autant aux firmes qu'aux États, et les ports français restent modestes à l'échelle mondiale."
+    },
+    {
+     "t": "III. Pourtant, un rôle contesté et limité",
+     "p": "Pourtant, le rôle des puissances maritimes est contesté. Les puissances montantes défient les puissances établies : la Chine, désormais deuxième marine du monde, appuie ses îles artificielles de mer de Chine méridionale sur une flotte qui grandit vite, ce qui conteste la maîtrise américaine des mers d'Asie orientale. Même une grande puissance maritime a ses limites. Les équipements de la France coûtent cher à renouveler, sa construction navale a décliné au profit des chantiers asiatiques, et ses ports sont loin de la Northern Range. Enfin, la haute mer n'appartient à aucun État, et elle appelle donc la coopération plutôt que la domination : le traité BBNJ, qui permet des aires marines protégées hors des ZEE, est entré en vigueur en janvier 2026. Leur rôle est donc contesté et limité par le coût, le déclin et le droit, même dans le cas de la France."
+    },
+    {
+     "t": "Conclusion",
+     "p": "Pour conclure, les puissances maritimes jouent un rôle central dans l'espace maritime international : elles sécurisent ses routes, s'approprient ses ressources et organisent ses échanges, avec les États-Unis loin devant. La France est une grande puissance maritime, avec la deuxième ZEE du monde, mais son premier port, Marseille, n'est que le 53e du monde : elle se tient « entre puissance et peur du déclin ». L'Indo-Pacifique en sera l'épreuve, où le Royaume-Uni, la France et l'Allemagne participent à des exercices fondés sur la stratégie du Quad."
+    }
+   ],
+   "jury_court": [
+    "Les deux le sont : la marine britannique est première d'Europe par le tonnage, juste devant la française ; mais la France a la deuxième ZEE, un porte-avions nucléaire, des bases partout.",
+    "Ses outre-mer : 10,7 millions de km², 62 % dans le Pacifique, environ 45 % pour la Polynésie française ; 97 % de l'espace maritime français est outre-mer.",
+    "Oui : 3,1 millions de tonnes, plus de deux fois la Chine, 11 porte-avions, des bases partout ; mais la Chine conteste sa maîtrise en Asie orientale."
+   ]
+  }
+ }
+]

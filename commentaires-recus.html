@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Commentaires reçus · Révisions Terminale</title>
+<!-- apercu:debut -->
+<meta name="robots" content="noindex, nofollow">
+<!-- apercu:fin -->
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--fond:#F7F4EE;--carte:#FFFFFF;--encre:#1E2230;--encre2:#555B6E;--ligne:#E3DDD2;--acc:#2D5BD3;--acc-t:#FFFFFF;--err:#B3261E;--sug:#1E7F4F;--aut:#6B5BA8;--neuf:#C77700;--champ:#FBFAF7}
+@media (prefers-color-scheme:dark){:root{--fond:#14161F;--carte:#1D202C;--encre:#EEF0F6;--encre2:#A9AEC0;--ligne:#2E3242;--acc:#8EAAFF;--acc-t:#14161F;--err:#FF8A80;--sug:#6FD3A0;--aut:#B9A8FF;--neuf:#FFB74D;--champ:#171A24}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:1.6rem;line-height:1.2;margin:0 0 6px}
+.resume{color:var(--encre2);margin:0 0 14px}
+.filtres{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.filtres button{font:inherit;font-size:.92rem;padding:6px 13px;border:1px solid var(--ligne);border-radius:999px;background:var(--champ);color:var(--encre);cursor:pointer}
+.filtres button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-t)}
+article{background:var(--carte);border:1px solid var(--ligne);border-radius:14px;padding:14px 16px;margin:12px 0}
+article.traite{opacity:.62}
+.tete{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.88rem;color:var(--encre2);margin-bottom:6px}
+.type{font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:6px;border:1px solid currentColor}
+.type.erreur{color:var(--err)}.type.suggestion{color:var(--sug)}.type.autre{color:var(--aut)}
+.neuf{font-weight:700;color:var(--neuf)}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+.meta{font-size:.88rem;color:var(--encre2);overflow-wrap:anywhere}
+.meta b{color:var(--encre);font-weight:600}
+.pied{display:flex;justify-content:flex-end;margin-top:8px}
+.pied button{font:inherit;font-size:.88rem;padding:5px 12px;border:1px solid var(--ligne);border-radius:8px;background:none;color:var(--encre2);cursor:pointer}
+.vide,.erreur-g{background:var(--carte);border:1px solid var(--ligne);border-radius:14px;padding:16px 18px;margin:14px 0}
+.note{color:var(--encre2);font-size:.88rem;margin-top:20px}
+a{color:var(--acc);font-weight:600}
+.retour{display:inline-block;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Commentaires reçus</h1>
+<p class="resume" id="resume">Chargement…</p>
+<div class="filtres" id="filtres" hidden>
+  <button type="button" data-f="tous" aria-pressed="true">Tous</button>
+  <button type="button" data-f="erreur" aria-pressed="false">Erreurs</button>
+  <button type="button" data-f="suggestion" aria-pressed="false">Suggestions</button>
+  <button type="button" data-f="autre" aria-pressed="false">Autres</button>
+  <button type="button" data-f="traites" aria-pressed="false">Traités</button>
+</div>
+<div id="liste"></div>
+<p class="note" id="note" hidden>« Traité » range un message sur cet appareil seulement. Pour l'effacer de la base : console Firebase, Firestore Database, collection « commentaires »</p>
+<a class="retour" href="./">Toutes les matières</a>
+</main>
+<script>
+(function () {
+  var PROJET = "revisions-terminale-4d225";
+  var BASE = "https://firestore.googleapis.com/v1/projects/" + PROJET + "/databases/(default)/documents/commentaires";
+  var NOMS = { accueil: "Page d'accueil", svt: "SVT", pc: "Physique-chimie", maths: "Maths", ses: "SES", hggsp: "HGGSP", hlp: "HLP", nsi: "NSI",
+    philo: "Philosophie", dnl: "DNL histoire-géo", "acl-ecrit": "ACL écrit", "acl-lughnasa": "ACL écrit · Lughnasa", "acl-bricklane": "ACL écrit · Brick Lane",
+    "acl-oral": "ACL oral", "acl-oral-1984": "ACL oral · 1984", "acl-oral-butler": "ACL oral · Butler", italien: "Italien", redpen: "The Red Pen",
+    vocab: "Wordsmith", "par-coeur": "Par cœur", medecine: "Pouls", cdm: "CDM" };
+  var TYPES = { erreur: "Erreur", suggestion: "Suggestion", autre: "Autre" };
+  var resume = document.getElementById("resume"), liste = document.getElementById("liste");
+  var S = window.crypto && crypto.subtle;
+
+  function lireLS(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ecrireLS(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function deb64(s) { var t = atob(s), u = new Uint8Array(t.length); for (var i = 0; i < t.length; i++) u[i] = t.charCodeAt(i); return u; }
+  function ferme(t) { resume.textContent = t; }
+
+  function clePrivee() {
+    return new Promise(function (ok, ko) {
+      var q = indexedDB.open("pouls-cle", 1);
+      q.onupgradeneeded = function () { q.result.createObjectStore("k"); };
+      q.onerror = function () { ko(q.error); };
+      q.onsuccess = function () {
+        var db = q.result, tx = db.transaction("k", "readonly"), r = tx.objectStore("k").get("privee");
+        tx.oncomplete = function () { db.close(); r.result ? ok(r.result) : ko(new Error("cle")); };
+        tx.onerror = function () { db.close(); ko(tx.error); };
+      };
+    });
+  }
+
+  function tout(token, acc) {
+    var u = BASE + "?pageSize=300&orderBy=date%20desc" + (token ? "&pageToken=" + encodeURIComponent(token) : "");
+    return fetch(u, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("liste " + r.status); return r.json(); })
+      .then(function (j) { acc = acc.concat(j.documents || []); return j.nextPageToken ? tout(j.nextPageToken, acc) : acc; });
+  }
+
+  function dechiffrer(cle, d) {
+    var f = d.fields || {};
+    if (!f.k || !f.iv || !f.c) return Promise.resolve(null);
+    return S.decrypt({ name: "RSA-OAEP" }, cle, deb64(f.k.stringValue))
+      .then(function (brut) { return S.importKey("raw", brut, "AES-GCM", false, ["decrypt"]); })
+      .then(function (k) { return S.decrypt({ name: "AES-GCM", iv: deb64(f.iv.stringValue) }, k, deb64(f.c.stringValue)); })
+      .then(function (t) {
+        var o = JSON.parse(new TextDecoder().decode(t));
+        o.id = d.name.split("/").pop();
+        o.date = f.date && f.date.timestampValue ? new Date(f.date.timestampValue) : null;
+        return o;
+      })
+      .catch(function () {
+        return { id: d.name.split("/").pop(), illisible: true, type: "illisible",
+          date: f.date && f.date.timestampValue ? new Date(f.date.timestampValue) : null };
+      });
+  }
+
+  if (lireLS("hub-reserve") !== "1" || !S) { ferme("Espace réservé fermé sur cet appareil"); return; }
+
+  var vuAvant = Number(lireLS("hub-commentaires-vu") || 0);
+  var traites = {};
+  try { (JSON.parse(lireLS("hub-commentaires-traites") || "[]")).forEach(function (id) { traites[id] = 1; }); } catch (e) {}
+  var messages = [], filtre = "tous";
+
+  clePrivee().then(function (cle) {
+    return tout(null, []).then(function (docs) { return Promise.all(docs.map(function (d) { return dechiffrer(cle, d); })); });
+  }).then(function (r) {
+    messages = r.filter(Boolean);
+    var illisibles = messages.filter(function (m) { return m.illisible; }).length;
+    /* « vu » couvre aussi les messages illisibles : sinon la pastille de la page d'accueil ne s'éteint jamais */
+    var max = 0; messages.forEach(function (m) { if (m.date && m.date.getTime() > max) max = m.date.getTime(); });
+    if (max > vuAvant) ecrireLS("hub-commentaires-vu", String(max));
+    document.getElementById("filtres").hidden = messages.length === 0;
+    document.getElementById("note").hidden = messages.length === 0;
+    afficher();
+    if (illisibles) resume.textContent += ". " + illisibles + (illisibles > 1 ? " ne peuvent pas être déchiffrés sur cet appareil" : " ne peut pas être déchiffré sur cet appareil");
+  }).catch(function (e) {
+    if (e && e.message === "cle") ferme("Espace réservé fermé sur cet appareil");
+    else ferme(navigator.onLine === false ? "Pas de connexion" : "Les commentaires n'ont pas pu se charger. Réessaie dans un moment");
+  });
+
+  function afficher() {
+    var nonTraites = messages.filter(function (m) { return !traites[m.id]; });
+    var neufs = nonTraites.filter(function (m) { return m.date && m.date.getTime() > vuAvant; }).length;
+    resume.textContent = messages.length === 0 ? "Aucun commentaire pour l'instant"
+      : nonTraites.length + (nonTraites.length > 1 ? " commentaires" : " commentaire") + " à lire" + (neufs ? ", dont " + neufs + (neufs > 1 ? " nouveaux" : " nouveau") : "");
+    var vus = messages.filter(function (m) {
+      if (filtre === "traites") return traites[m.id];
+      if (traites[m.id]) return false;
+      return filtre === "tous" || m.type === filtre;
+    });
+    liste.textContent = "";
+    if (!vus.length && messages.length) { var p = document.createElement("p"); p.className = "vide"; p.textContent = "Rien dans cette catégorie"; liste.appendChild(p); }
+    vus.forEach(function (m) {
+      var a = document.createElement("article"); if (traites[m.id]) a.className = "traite";
+      var t = document.createElement("div"); t.className = "tete";
+      var ty = document.createElement("span"); ty.className = "type " + (TYPES[m.type] ? m.type : "autre"); ty.textContent = m.illisible ? "Illisible" : (TYPES[m.type] || "Autre"); t.appendChild(ty);
+      if (!m.illisible) { var s = document.createElement("span"); s.textContent = (NOMS[m.site] || (m.site ? m.site : "Tous les sites")); t.appendChild(s); }
+      if (m.date) { var d = document.createElement("span"); d.textContent = m.date.toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" }); t.appendChild(d); }
+      if (m.date && m.date.getTime() > vuAvant && !traites[m.id]) { var n = document.createElement("span"); n.className = "neuf"; n.textContent = "Nouveau"; t.appendChild(n); }
+      a.appendChild(t);
+      var corps = document.createElement("p"); corps.className = "msg";
+      corps.textContent = m.illisible ? "Ce message n'a pas pu être déchiffré avec la clé gardée sur cet appareil (clé changée depuis l'envoi, ou message abîmé)" : (m.message || "");
+      a.appendChild(corps);
+      [["Où", m.endroit], ["Contact", m.contact], ["Page", m.depuis]].forEach(function (x) {
+        if (!x[1]) return;
+        var l = document.createElement("div"); l.className = "meta";
+        var b = document.createElement("b"); b.textContent = x[0] + " : "; l.appendChild(b);
+        if (x[0] === "Contact" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x[1])) {
+          var lien = document.createElement("a"); lien.href = "mailto:" + x[1]; lien.textContent = x[1]; l.appendChild(lien);
+        } else l.appendChild(document.createTextNode(x[1]));
+        a.appendChild(l);
+      });
+      var pied = document.createElement("div"); pied.className = "pied";
+      var bt = document.createElement("button"); bt.type = "button"; bt.textContent = traites[m.id] ? "Remettre à lire" : "Traité";
+      bt.addEventListener("click", function () {
+        if (traites[m.id]) delete traites[m.id]; else traites[m.id] = 1;
+        ecrireLS("hub-commentaires-traites", JSON.stringify(Object.keys(traites)));
+        afficher();
+      });
+      pied.appendChild(bt); a.appendChild(pied);
+      liste.appendChild(a);
+    });
+  }
+
+  document.getElementById("filtres").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-f]"); if (!b) return;
+    filtre = b.dataset.f;
+    this.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    afficher();
+  });
+})();
+</script>
+</body>
+</html>

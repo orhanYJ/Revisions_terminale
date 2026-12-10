@@ -60,6 +60,42 @@ def txt(el):
     return ESPACES.sub(" ", el.get_text("")).strip()
 
 
+def sans_variantes(soup):
+    """Retire les variantes « .sans-reserve » (textes de remplacement montrés sans l'espace réservé) :
+    les cartes se construisent sur le texte complet du site, et les clés ne bougent pas."""
+    for x in soup.select(".sans-reserve"):
+        av = x.find_previous_sibling()
+        if av is not None and "reserve-seul" in (av.get("class") or []):
+            av["data-variante"] = txt(x)   # gardée pour visible()
+        x.decompose()
+    return soup
+
+
+def visible(el):
+    """Texte d'un élément tel qu'on le voit sans l'espace réservé (sans les « .reserve-seul »)."""
+    if el is None:
+        return ""
+    from bs4 import BeautifulSoup
+    c = BeautifulSoup(str(el), "html.parser")
+    for x in c.select(".reserve-seul"):
+        if x.get("data-variante"):
+            x.replace_with(x["data-variante"])
+        else:
+            x.decompose()
+    for x in c.select(".rs-titre"):   # intitulé masqué sans changer le texte de l'élément (empreinte de « Mon analyse »)
+        x.decompose()
+    return txt(c)
+
+
+def reserve(carte, fr_aussi=True):
+    """Carte dont le détail est une analyse rédigée : le détail (x) n'est montré qu'avec l'espace réservé
+    (« xrs ») ; le français, quand il traduit cette analyse, passe dans le détail."""
+    if fr_aussi and carte.get("fr"):
+        carte["x"] = carte.get("x", "") + "<p><i>En français :</i></p>" + carte.pop("fr")
+    carte["xrs"] = 1
+    return carte
+
+
 def langue(el, l="en"):
     """Le bloc de langue l dans el (el lui-même s'il porte data-lang=l)."""
     if el is None:
@@ -118,6 +154,8 @@ def qcard(q):
         ref_el = src
     ref = en(ref_el) or txt(ref_el)
     ref_fr = fr(ref_el) or ref
+    masque = any(c in (ref_el.get("class") or []) for c in ("reserve-seul", "rs-titre"))
+    ref_vis = "" if masque else (visible(langue(ref_el, "en")) or visible(ref_el))
     ps_en = [txt(p) for p in q.find_all("p", attrs={"data-lang": "en"}) if not p.find_parent(class_="qoral")]
     ps_fr = [txt(p) for p in q.find_all("p", attrs={"data-lang": "fr"}) if not p.find_parent(class_="qoral")]
     oral = q.select_one(".qoral")
@@ -128,7 +166,7 @@ def qcard(q):
         oral_fr = txt(next((s for s in spans if s["data-lang"] == "fr"), None))
     issues = [txt(c) for c in q.select(".qissues .chip.on")]
     return {
-        "cit": sans_guillemets(cit), "ref": ref, "ref_fr": ref_fr,
+        "cit": sans_guillemets(cit), "ref": ref, "ref_fr": ref_fr, "ref_vis": ref_vis,
         "procede": ps_en[0] if ps_en else "", "effet": ps_en[1] if len(ps_en) > 1 else "",
         "procede_fr": ps_fr[0] if ps_fr else "", "effet_fr": ps_fr[1] if len(ps_fr) > 1 else "",
         "oral": oral_en, "oral_fr": oral_fr, "issues": issues,

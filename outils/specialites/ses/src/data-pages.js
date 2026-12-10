@@ -1,5 +1,5 @@
 var EPREUVE = '' +
-'<header class="tete"><span class="kick">Boîte à outils</span><h1>L’épreuve écrite et la méthode</h1><p class="chapo">Ce qui t’attend en juin 2027, d’après la note de service du 11 septembre 2026 qui s’applique à partir de la session 2027, et comment t’y prendre, étape par étape.</p></header>' +
+'<header class="tete"><span class="kick">Boîte à outils</span><h1>L’épreuve écrite et la méthode</h1><p class="chapo">D’après la note de service du 11 septembre 2026, applicable à partir de la session 2027.</p></header>' +
 
 '<h2 class="sec"><span class="n">1</span>Le format officiel</h2>' +
 '<div class="tbl"><table><tbody>' +
@@ -8,13 +8,13 @@ var EPREUVE = '' +
 '<tr><th>Date</th><td>À la mi-juin : les écrits de spécialité de la session 2027 sont annoncés les 16, 17 et 18 juin 2027 (un jour par spécialité). Vérifie sur ta convocation.</td></tr>' +
 '<tr><th>Choix</th><td>Deux sujets de nature différente au choix : une <b>dissertation</b> s’appuyant sur un dossier documentaire <b>ou</b> une <b>épreuve composée</b> de trois parties.</td></tr>' +
 '<tr><th>Barème</th><td>Épreuve composée : partie 1 sur <b>3,5</b> points, partie 2 sur <b>5,5</b>, partie 3 sur <b>9</b>. Dans les deux sujets, <b>2 points sur 20</b> sont réservés à la maîtrise de l’orthographe et de la syntaxe.</td></tr>' +
-'<tr><th>Calculatrice</th><td>Les sujets récents l’interdisent (sujet 2026 : « L’usage de la calculatrice et du dictionnaire n’est pas autorisé »). Entraîne-toi à calculer de tête et à la main.</td></tr>' +
+'<tr><th>Calculatrice</th><td>Les sujets récents l’interdisent (sujet 2026 : « L’usage de la calculatrice et du dictionnaire n’est pas autorisé »).</td></tr>' +
 '</tbody></table></div>' +
 '<div class="attn"><p><b>Ce qui change en 2027.</b> Jusqu’en 2026, l’épreuve composée était notée 4 / 6 / 10. À partir de 2027, elle est notée 3,5 / 5,5 / 9, et 2 points évaluent spécifiquement l’orthographe et la syntaxe, selon une grille officielle (orthographe, construction des phrases, lexique, organisation du propos).</p></div>' +
 '<h3>Les questions qui peuvent tomber à l’écrit</h3>' +
 '<p>L’annexe I de la note de service retient neuf questions du programme :</p>' +
 '<ul><li>Science économique : croissance ; commerce international ; chômage ; politiques économiques dans le cadre européen.</li><li>Sociologie et science politique : structure sociale ; mobilité sociale ; travail et emploi ; engagement politique.</li><li>Regards croisés : action publique pour l’environnement.</li></ul>' +
-'<p><b>Trois questions du programme ne tombent pas à l’écrit</b> (ni à l’oral de contrôle, qui porte sur le même programme) : « Comment expliquer les crises financières et réguler le système financier ? », « Quelle est l’action de l’École sur les destins individuels et sur l’évolution de la société ? » et « Quelles inégalités sont compatibles avec les différentes conceptions de la justice sociale ? ». Elles restent au programme : ton professeur les traite, elles éclairent les autres chapitres (l’École explique une bonne part de la mobilité sociale) et elles peuvent nourrir ton Grand oral.</p>' +
+'<p><b>Trois questions du programme ne tombent pas à l’écrit</b> (ni à l’oral de contrôle, qui porte sur le même programme) : « Comment expliquer les crises financières et réguler le système financier ? », « Quelle est l’action de l’École sur les destins individuels et sur l’évolution de la société ? » et « Quelles inégalités sont compatibles avec les différentes conceptions de la justice sociale ? ». Elles restent au programme et peuvent servir au Grand oral.</p>' +
 '<p>Les notions de Première non approfondies en Terminale « doivent être connues et mobilisables », mais elles ne peuvent pas être le ressort essentiel du sujet.</p>' +
 '<p>Les sujets sont construits pour couvrir plusieurs champs : la dissertation et la partie 3 de l’épreuve composée portent sur des champs différents, et les trois parties de l’épreuve composée portent sur trois questions différentes et au moins deux champs.</p>' +
 
@@ -24,7 +24,7 @@ var EPREUVE = '' +
 '<ol><li>Repère le verbe : « montrez que » (un mécanisme qui va dans un sens), « présentez deux… » (exactement deux éléments, bien séparés), « expliquez » (le comment et le pourquoi), « distinguez » (deux notions et leur différence).</li><li>Définis les notions du sujet en une phrase.</li><li>Rédige un ou deux paragraphes <b>AEI</b> : <b>A</b>ffirmer l’idée, <b>E</b>xpliquer le mécanisme (une chaîne causale), <b>I</b>llustrer par un exemple précis, chiffré ou daté.</li></ol>' +
 '<h3>Partie 2 · Étude d’un document (5,5 points)</h3>' +
 '<p>Un document statistique (graphique, tableau, carte…) de 120 données au plus, et <b>deux questions</b>. La première demande en général de lire, comparer ou calculer ; la seconde de mobiliser le document <b>et</b> tes connaissances pour montrer quelque chose.</p>' +
-'<ol><li>Lis le titre, la source, l’unité, le champ et la date avant tout chiffre.</li><li>Écris une <b>phrase de lecture</b> complète : « Selon l’Insee, en 2024, en France, 23,0 % des personnes en emploi sont cadres. »</li><li>Pour comparer, calcule : écart en points, taux de variation ou coefficient multiplicateur (voir <a href="#outils">Savoir-faire</a>).</li><li>Dans la question 2, cite des données précises du document, puis explique-les avec le cours.</li></ol>' +
+'<ol><li>Lis le titre, la source, l’unité, le champ et la date avant tout chiffre.</li><li>Écris une <b>phrase de lecture</b> complète : « Selon l’Insee, en 2024, en France, 23,0 % des personnes en emploi sont cadres. »</li><li>Pour comparer, calcule : écart en points, taux de variation ou coefficient multiplicateur (voir <a href="#outils">Savoir-faire</a>).</li><li>Dans la question 2, cite des données précises du document, puis explique-les avec tes connaissances.</li></ol>' +
 '<h3>Partie 3 · Raisonnement s’appuyant sur un dossier documentaire (9 points)</h3>' +
 '<p>Un sujet (souvent « Montrez que… » ou « À l’aide du dossier, vous montrerez… ») et deux ou trois documents de nature différente. On attend une introduction, un développement organisé et une conclusion. Il ne s’agit pas de discuter le sujet : on le démontre.</p>' +
 '<ol><li><b>Introduction</b> : définitions, reformulation du sujet, annonce des deux ou trois idées.</li><li><b>Développement</b> : deux ou trois paragraphes AEI, chacun appuyé sur au moins un document cité précisément (« document 2 ») et sur tes connaissances.</li><li><b>Conclusion</b> : réponse claire au sujet en deux ou trois phrases.</li></ol>' +
@@ -42,11 +42,11 @@ var EPREUVE = '' +
 '<p>L’innovation peut donc rendre la croissance plus soutenable, à condition que ses gains ne soient pas annulés par un effet rebond.</p></div>' +
 '<div class="marge"><b>Définitions d’entrée :</b> croissance, limites écologiques, innovation. Le correcteur sait tout de suite que les notions sont maîtrisées.</div>' +
 '<div class="marge"><b>Deux paragraphes, deux mécanismes distincts</b> (efficacité et substitution), chacun avec un connecteur, une explication causale (« donc ») et un exemple.</div>' +
-'<div class="marge"><b>Exemple chiffré, daté et sourcé</b> : c’est ce qui fait la différence entre une copie moyenne et une très bonne copie.</div>' +
+'<div class="marge"><b>Exemple chiffré, daté et sourcé</b> : c’est ce que le correcteur attend dans une bonne copie.</div>' +
 '<div class="marge"><b>Phrase finale nuancée</b> : l’effet rebond montre qu’on connaît la limite du raisonnement, sans sortir du sujet (on ne demande pas de discuter).</div></div>' +
 
 '<h2 class="sec"><span class="n">5</span>Le paragraphe AEI et la chaîne causale</h2>' +
-'<p>Chaque idée d’une copie de SES est un paragraphe qui <b>A</b>ffirme une idée, l’<b>E</b>xplique par un mécanisme (« en effet », « donc », « ce qui entraîne ») et l’<b>I</b>llustre par un fait précis. L’explication est le cœur de la note : c’est elle que tu entraînes avec les chaînes causales de chaque chapitre (bouton « Étape suivante »). Un bon test : chaque flèche de ta chaîne doit pouvoir se dire avec « donc ».</p>' +
+'<p>Chaque idée d’une copie de SES est un paragraphe qui <b>A</b>ffirme une idée, l’<b>E</b>xplique par un mécanisme (« en effet », « donc », « ce qui entraîne ») et l’<b>I</b>llustre par un fait précis. C’est l’explication qui rapporte le plus de points. Un bon test : chaque flèche de ta chaîne doit pouvoir se dire avec « donc ».</p>' +
 
 '<h2 class="sec"><span class="n">6</span>Le Grand oral</h2>' +
 '<p>À partir de la session 2027 (note de service du 10 septembre 2026) : <b>20 minutes</b> de préparation, <b>20 minutes</b> d’épreuve, <b>coefficient 8</b>.</p>' +
@@ -57,9 +57,9 @@ var EPREUVE = '' +
 '<p>Si tu passes au second groupe en SES : 30 minutes de préparation, 20 minutes d’épreuve, sur le même programme que l’écrit. Tu choisis entre deux sujets. La question principale, sur 10 points, s’appuie sur deux documents courts ; trois questions simples sur 10 points suivent : deux de connaissances (6 points) dans deux champs différents et une de savoir-faire sur un document (4 points).</p>';
 
 var OUTILS = '' +
-'<header class="tete"><span class="kick">Boîte à outils</span><h1>Savoir-faire quantitatifs</h1><p class="chapo">Le programme exige de savoir calculer, lire et interpréter une série d’outils. Chacun est expliqué ici avec un vrai chiffre, et la calculatrice te sert de vérification. Le jour du bac, la calculatrice est interdite : apprends les ordres de grandeur.</p></header>' +
+'<header class="tete"><span class="kick">Boîte à outils</span><h1>Savoir-faire quantitatifs</h1></header>' +
 '<h2 class="sec"><span class="n">⚙</span>La calculatrice de savoir-faire</h2>' +
-'<p>Taux de variation, coefficient multiplicateur et indice sont trois façons de dire la même chose. Change une valeur : tout se recalcule, avec la phrase à écrire dans ta copie.</p>' +
+'<p>Taux de variation, coefficient multiplicateur et indice sont trois façons de dire la même chose.</p>' +
 '<div data-calc></div>' +
 
 '<h2 class="sec"><span class="n">1</span>Proportion et pourcentage de répartition</h2>' +

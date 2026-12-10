@@ -2,8 +2,83 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<!-- leger:debut --><style>html.leger *,html.leger *::before,html.leger *::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;scroll-behavior:auto!important}</style><script>(function () {
+var R = document.documentElement, ls = null;
+try { ls = window.localStorage; } catch (e) {}
+function lire(k) { try { return ls ? ls.getItem(k) : null; } catch (e) { return null; } }
+function ecrire(k, v) { try { if (ls) ls.setItem(k, v); } catch (e) {} }
+var url = (location.search.match(/[?&]anim=(leger|plein)/) || [])[1];
+var choix = url || lire("animations");
+var L = { actif: false, mode: choix === "leger" || choix === "plein" ? choix : "auto" };
+window.LEGER = L;
+var mm = window.matchMedia ? window.matchMedia.bind(window) : null, suivis = [];
+if (mm) {
+window.matchMedia = function (q) {
+var reel = mm(q);
+if (!/prefers-reduced-motion/.test(q)) return reel;
+var reduire = !/no-preference/.test(q), o = {
+media: reel.media, onchange: null,
+addEventListener: function (t, f) { if (t === "change") suivis.push([o, f]); if (reel.addEventListener) reel.addEventListener(t, f); },
+removeEventListener: function (t, f) { suivis = suivis.filter(function (s) { return s[1] !== f; }); if (reel.removeEventListener) reel.removeEventListener(t, f); },
+addListener: function (f) { o.addEventListener("change", f); },
+removeListener: function (f) { o.removeEventListener("change", f); },
+dispatchEvent: function () { return false; }
+};
+Object.defineProperty(o, "matches", { get: function () { return L.actif ? reduire : reel.matches; } });
+return o;
+};
+}
+L.passer = function (garder) {
+if (L.actif) return;
+L.actif = true;
+R.classList.add("leger");
+R.classList.remove("mo");
+if (garder) ecrire("animations-auto", "leger");
+suivis.forEach(function (s) {
+try {
+var ev = { matches: s[0].matches, media: s[0].media };
+if (typeof s[1] === "function") s[1](ev); else if (s[1] && s[1].handleEvent) s[1].handleEvent(ev);
+} catch (e) {}
+});
+};
+var faible = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+if (L.mode === "leger" || (L.mode === "auto" && (lire("animations-auto") === "leger" || faible))) { L.passer(L.mode === "auto"); return; }
+if (L.mode !== "auto" || !window.requestAnimationFrame) return;
+var moyens = 0;
+function sonder(attente, duree) {
+setTimeout(function () {
+if (L.actif || document.hidden) return;
+if (mm && mm("(prefers-reduced-motion: reduce)").matches) return;
+var n = 0, lents = 0, t0 = 0, avant = 0;
+function image(t) {
+var dt = t - avant; avant = t; n++; if (dt > 34) lents++;
+if (t - t0 < duree) { requestAnimationFrame(image); return; }
+var moy = (t - t0) / Math.max(1, n);
+if (n > 3 && (moy > 40 || lents / n > 0.4)) L.passer(true);
+else if (n > 3 && (moy > 22 || lents / n > 0.2)) { if (++moyens >= 2) L.passer(true); }
+}
+requestAnimationFrame(function (t) { t0 = avant = t; requestAnimationFrame(image); });
+}, attente);
+}
+function lancer() { sonder(1500, 1800); sonder(6000, 1800); }
+if (document.readyState === "complete") lancer(); else window.addEventListener("load", lancer);
+})();</script><!-- leger:fin -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CQFD — Maths Terminale</title>
+<!-- apercu:debut -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Révisions Terminale">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="CQFD — Maths Terminale">
+<meta property="og:description" content="CQFD, le carnet de maths de Terminale (spécialité) : cours, démonstrations, Python, méthodes, exercices corrigés, vrais sujets du bac, QCM et flashcards. Hors ligne.">
+<meta property="og:url" content="https://revisions-terminale.com/maths/">
+<meta property="og:image" content="https://revisions-terminale.com/maths/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CQFD — Maths Terminale">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://revisions-terminale.com/maths/">
+<!-- apercu:fin -->
 <meta name="apple-mobile-web-app-title" content="Maths">
 <meta name="description" content="CQFD, le carnet de maths de Terminale (spécialité) : cours, démonstrations, Python, méthodes, exercices corrigés, vrais sujets du bac, QCM et flashcards. Hors ligne.">
 <meta name="theme-color" content="#FBF8EF" media="(prefers-color-scheme: light)">
@@ -503,15 +578,16 @@ html.mo details.demo[open]>*:not(summary),html.mo .exo details[open]>*:not(summa
 
 </style>
 <!-- compte:debut — connexion et synchronisation (../commun/compte/ ; outils/compte/build.py) ; à conserver lors des mises à jour -->
-<script src="../commun/compte/compte.js?v=3fbfdd52"></script>
+<script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
-<script src="par-coeur.js?v=ff0e78cc" defer></script>
+<script src="par-coeur.js?v=81f9a0ae" defer></script>
 <!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
-<script src="assistant.js?v=10" defer></script>
+<script src="assistant.js?v=13" defer></script>
 <!-- assistant:fin -->
-<!-- retour:debut --><script src="../commun/retour.js?v=2bf25b1b" data-site="maths" data-dans="#page .hero" data-ou="debut" defer></script><!-- retour:fin -->
+<!-- mouvement:debut --><link rel="stylesheet" href="mouvement.css?v=15acda4e"><script src="mouvement.js?v=d6a0dcb3"></script><!-- mouvement:fin -->
+<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=74574292" data-site="maths" data-dans="#menu" data-ou="debut" defer></script><!-- retour:fin -->
 </head>
 <body>
 <header class="tete">
@@ -1146,7 +1222,7 @@ var WIDGETS = (function () {
       var n0 = sel.n, k0 = sel.k, txt = "$\\binom{" + n0 + "}{" + k0 + "}=" + C(n0, k0) + "$ : nombre de parties à $" + k0 + "$ éléments d'un ensemble à $" + n0 + "$ éléments.";
       if (k0 > 0 && k0 < n0) txt += " Relation de Pascal : $\\binom{" + (n0 - 1) + "}{" + (k0 - 1) + "}+\\binom{" + (n0 - 1) + "}{" + k0 + "}=" + C(n0 - 1, k0 - 1) + "+" + C(n0 - 1, k0) + "=" + C(n0, k0) + "$.";
       txt += " Somme de la ligne $" + n0 + "$ : $2^{" + n0 + "}=" + Math.pow(2, n0) + "$. Symétrie : $\\binom{" + n0 + "}{" + k0 + "}=\\binom{" + n0 + "}{" + (n0 - k0) + "}$.";
-      c.note.innerHTML = F(txt + " <i>Touche une case.</i>");
+      c.note.innerHTML = F(txt);
     }
     nn.addEventListener("input", maj); maj();
   };
@@ -1648,13 +1724,13 @@ var CH1 = {
 alors $P(n)$ est vraie pour tout entier $n\geq n_0$.[/]
 <div data-anim="propagation"></div>
 <div data-w="dominos"></div>
-<p><b>Pourquoi ça marche ?</b> $P(n_0)$ est vraie ; l'hérédité appliquée à $k=n_0$ donne $P(n_0+1)$ ; appliquée à $k=n_0+1$, elle donne $P(n_0+2)$… On atteint ainsi n'importe quel entier en un nombre fini d'étapes. C'est une propriété fondamentale de l'ensemble $\N$ : on l'admet (en mathématiques, c'est un axiome).</p>
+<p><b>Pourquoi ça marche ?</b> $P(n_0)$ est vraie ; l'hérédité appliquée à $k=n_0$ donne $P(n_0+1)$ ; appliquée à $k=n_0+1$, elle donne $P(n_0+2)$… On atteint ainsi n'importe quel entier en un nombre fini d'étapes. C'est une propriété de l'ensemble $\N$ : on l'admet (en mathématiques, c'est un axiome).</p>
 [ex|Les deux étapes sont indispensables]
-<ul><li><b>Hérédité sans initialisation</b>. $P(n)$ : « $2^n$ est divisible par $3$ ». Si $2^k=3m$, alors $2^{k+1}=2\times3m=3\times(2m)$ : l'hérédité est vraie ! Mais $P(0)$ est fausse ($2^0=1$), et en fait $P(n)$ n'est jamais vraie.</li>
+<ul><li><b>Hérédité sans initialisation</b>. $P(n)$ : « $2^n$ est divisible par $3$ ». Si $2^k=3m$, alors $2^{k+1}=2\times3m=3\times(2m)$ : l'hérédité est vraie. Mais $P(0)$ est fausse ($2^0=1$), et en fait $P(n)$ n'est jamais vraie.</li>
 <li><b>Initialisation sans hérédité</b>. $n^2+n+41$ est un nombre premier pour $n=0,1,\dots,39$. Mais pour $n=40$ : $40^2+40+41=1681=41^2$, qui n'est pas premier. Quarante vérifications ne font pas une preuve.</li></ul>[/]
 [hist|Une idée ancienne]Le programme le rappelle : le raisonnement par récurrence a été formalisé par Pascal, puis surtout par Peano et ses collaborateurs à la fin du XIX<sup>e</sup> siècle ; on en trouve des anticipations chez al-Karaji, As-Samaw'al, Fibonacci et Maurolico.[/]` },
     { id: "rediger", titre: "Rédiger une récurrence : le modèle", html: R`
-<p>Au bac, la rédaction compte : le correcteur cherche les quatre étapes. Voici un modèle à reproduire.</p>
+<p>Au bac, la rédaction compte : le correcteur cherche les quatre étapes.</p>
 [ex|Une formule explicite]Soit $(u_n)$ définie par $u_0=1$ et $u_{n+1}=2u_n+3$. Montrons que pour tout $n\in\N$, $u_n=2^{n+2}-3$.
 <p><b>Propriété.</b> Pour tout $n\in\N$, on note $P(n)$ : « $u_n=2^{n+2}-3$ ».</p>
 <p><b>Initialisation.</b> Pour $n=0$ : $u_0=1$ et $2^{0+2}-3=4-3=1$. Donc $P(0)$ est vraie.</p>
@@ -1679,7 +1755,7 @@ $$1+3+\dots+(2k-1)+(2k+1)=k^2+2k+1=(k+1)^2.$$</p>
 <p>Avec le symbole somme, on écrit $\sum_{k=1}^{n}(2k-1)=n^2$. Le programme permet d'utiliser ce symbole pour abréger, mais sa manipulation pour démontrer des égalités n'est pas un objectif : en cas de doute, écris la somme avec des pointillés.</p>
 [prop|Somme des carrés]Pour tout $n\geq1$ : $1^2+2^2+\dots+n^2=\frac{n(n+1)(2n+1)}{6}$. (Démonstration dans l'onglet Démonstrations.)[/]` },
     { id: "inegalites", titre: "Récurrence et inégalités : encadrer, montrer la monotonie", html: R`
-<p>C'est l'usage le plus fréquent au bac : la suite est définie par $u_{n+1}=f(u_n)$ et on demande de montrer, par exemple, $0\leq u_n\leq u_{n+1}\leq2$. L'outil clé est la <b>croissance de $f$</b> : une fonction croissante conserve l'ordre.</p>
+<p>C'est l'usage le plus fréquent au bac : la suite est définie par $u_{n+1}=f(u_n)$ et on demande de montrer, par exemple, $0\leq u_n\leq u_{n+1}\leq2$. L'outil est la <b>croissance de $f$</b> : une fonction croissante conserve l'ordre.</p>
 [prop|Fonction croissante et inégalités]Si $f$ est croissante sur un intervalle $I$ et si $a\leq b$ sont dans $I$, alors $f(a)\leq f(b)$. On « applique $f$ » à une inégalité sans changer son sens.[/]
 [ex|Une suite bornée et croissante]Soit $u_0=1$ et $u_{n+1}=\sqrt{u_n+2}$. Montrons que pour tout $n\in\N$ : $0\leq u_n\leq u_{n+1}\leq2$.
 <p>On note $f(x)=\sqrt{x+2}$, définie et croissante sur $[-2;+\infty[$ (composée de $x\mapsto x+2$ et de la racine, toutes deux croissantes).</p>
@@ -1690,7 +1766,7 @@ Comme $0\leq\sqrt2$, on obtient $0\leq u_{k+1}\leq u_{k+2}\leq2$ : c'est $P(k+1)
 <p><b>Conclusion.</b> Pour tout $n$, $0\leq u_n\leq u_{n+1}\leq2$ : la suite est croissante et majorée par $2$ (on verra au chapitre 2 qu'elle converge, ici vers $2$).</p>[/]
 <div data-w="toile"></div>
 [thm|Inégalité de Bernoulli]Pour tout réel $a\geq0$ et tout entier $n\in\N$ : $$(1+a)^n\geq1+na.$$[/]
-<p>Elle est démontrée par récurrence dans l'onglet <b>Démonstrations</b> (démonstration exigible). Elle dit que $(1+a)^n$ grandit au moins comme une suite arithmétique : par exemple $1{,}05^{20}\geq1+20\times0{,}05=2$ (en réalité $1{,}05^{20}\approx2{,}65$). C'est la clé de la limite de $q^n$ quand $q>1$ (chapitre 2).</p>
+<p>Elle est démontrée par récurrence dans l'onglet <b>Démonstrations</b> (démonstration exigible). Elle dit que $(1+a)^n$ grandit au moins comme une suite arithmétique : par exemple $1{,}05^{20}\geq1+20\times0{,}05=2$ (en réalité $1{,}05^{20}\approx2{,}65$). Elle sert à établir la limite de $q^n$ quand $q>1$ (chapitre 2).</p>
 [meth|Encadrer sans croissance de $f$]Si $f$ n'est pas monotone, on travaille directement sur l'expression : par exemple pour $u_{k+1}=0{,}5u_k+1$ et l'hypothèse $u_k\leq2$, on multiplie par $0{,}5>0$ puis on ajoute $1$ : $u_{k+1}\leq0{,}5\times2+1=2$.[/]` },
     { id: "limites", titre: "Ce que la récurrence ne fait pas", html: R`
 <ul><li>Elle ne <b>trouve</b> pas la formule : il faut la deviner (calcul des premiers termes, tableur, Python) ou qu'elle soit donnée par l'énoncé. Elle sert à la <b>prouver</b>.</li>
@@ -1702,7 +1778,7 @@ Comme $0\leq\sqrt2$, on obtient $0\leq u_{k+1}\leq u_{k+2}\leq2$ : c'est $P(k+1)
   pieges: [
     { t: "Supposer ce qu'on veut démontrer", h: R`Écrire dans l'hérédité « supposons que $P(n)$ est vraie pour tout $n$ ». On suppose $P(k)$ pour <b>un</b> entier $k$ fixé.` },
     { t: "L'hérédité qui n'utilise pas l'hypothèse", h: R`Si ton calcul de $P(k+1)$ n'utilise jamais $P(k)$, ce n'est pas une récurrence (soit une preuve directe était possible, soit il y a une erreur).` },
-    { t: "Oublier l'initialisation", h: R`Sans elle, on peut « démontrer » des choses fausses (voir « $2^n$ divisible par $3$ »). Elle rapporte des points même si elle est facile : écris-la.` },
+    { t: "Oublier l'initialisation", h: R`Sans elle, on peut « démontrer » des choses fausses (voir « $2^n$ divisible par $3$ »). Elle rapporte des points même quand elle est immédiate : écris-la.` },
     { t: "Le mauvais rang de départ", h: R`$2^n\geq n^2$ est faux pour $n=3$ ($8<9$) et vrai pour $n\geq4$ : on initialise à $n_0=4$, pas à $0$.` },
     { t: "Inégalité multipliée par un négatif", h: R`Dans l'hérédité, multiplier par un nombre négatif <b>renverse</b> l'inégalité ; appliquer une fonction <b>décroissante</b> aussi.` },
     { t: "Confondre $u_{k+1}$ et $u_k+1$", h: R`$u_{k+1}$ est le terme de rang $k+1$ ; $u_k+1$ est le terme de rang $k$ augmenté de $1$.` }
@@ -1749,7 +1825,7 @@ print(L)
 print([2**(k + 2) - 3 for k in range(7)])`,
       sortie: `[1, 5, 13, 29, 61, 125, 253]
 [1, 5, 13, 29, 61, 125, 253]`,
-      apres: R`<p>Les deux listes coïncident : on conjecture $u_n=2^{n+2}-3$, puis on le <b>démontre</b> par récurrence (partie 2 du cours).</p>` },
+      apres: R`<p>Les deux listes coïncident : on conjecture $u_n=2^{n+2}-3$, puis on le <b>démontre</b> par récurrence (partie 2).</p>` },
     { t: "Le piège d'Euler : vrai 40 fois, puis faux", avant: R`<p>On cherche le premier entier $n$ pour lequel $n^2+n+41$ n'est pas premier.</p>`,
       code: `def est_premier(p):
     if p < 2:
@@ -1817,12 +1893,12 @@ def seuil():
 <li>Soit $f(x)=0{,}8x+3$, croissante sur $\R$ (coefficient $0{,}8>0$). <b>Initialisation</b> : $a_0=5$, $a_1=7$, et $5\leq5\leq7\leq15$. <b>Hérédité</b> : si $5\leq a_k\leq a_{k+1}\leq15$, alors $f(5)\leq f(a_k)\leq f(a_{k+1})\leq f(15)$, soit $7\leq a_{k+1}\leq a_{k+2}\leq15$, d'où $5\leq a_{k+1}\leq a_{k+2}\leq15$. <b>Conclusion</b> par récurrence.</li>
 <li>$v_{n+1}=a_{n+1}-15=0{,}8a_n-12=0{,}8(a_n-15)=0{,}8v_n$ : géométrique de raison $0{,}8$, de premier terme $v_0=-10$. Donc $v_n=-10\times0{,}8^n$ et $a_n=15-10\times0{,}8^n$.</li>
 <li>Condition de boucle : <code>a &lt;= 14</code> ; mise à jour : <code>a = 0.8 * a + 3</code>. La fonction renvoie $11$ : $a_{10}\approx13{,}93$ et $a_{11}\approx14{,}14$ (car $0{,}8^{10}\approx0{,}107$ et $0{,}8^{11}\approx0{,}086$). La chaîne dépasse $14$ milliers au bout de $11$ mois.</li></ol>
-<p class="stylo">Méthode bac : la question 2 se rédige comme le modèle du cours ; la question 3 est la technique de Première « suite auxiliaire ».</p>` }
+<p class="stylo">Méthode bac : la question 2 se rédige comme le modèle de la partie 2 ; la question 3 est la technique de Première « suite auxiliaire ».</p>` }
   ],
   annales: [
     { ref: "Bac 2026, Métropole, 17 juin 2026 (sujet 2), exercice 2, partie A", url: "https://www.apmep.fr/IMG/pdf/BAC_generale_specialite_J2_2026-06-17_Metropole_FK-v4.pdf", h: R`Pollution d'un bassin : $V_{n+1}=0{,}995V_n+6$, $V_0=0$. Programme Python à compléter, puis « montrer par récurrence que $V_n\leq V_{n+1}\leq1200$ », puis convergence et limite.` },
     { ref: "Bac 2026, Métropole, 16 juin 2026 (sujet 1), exercice 3, partie B", url: "https://www.apmep.fr/IMG/pdf/BAC_General_Specialite_Sujet_J1_metropole_FK-v2.pdf", h: R`Refroidissement d'une pièce : $u_{n+1}=0{,}965u_n+0{,}35+0{,}07\,\e^{-0{,}1n}$. Montrer par récurrence que $u_n>10$, puis la convergence.` },
-    { ref: "Bac 2025, Métropole, 17 juin 2025 (sujet 1), exercice 4, partie A", url: "https://www.apmep.fr/IMG/pdf/Metro_J1_17_06_2025_DV.pdf", h: R`Posidonie : $u_{n+1}=-0{,}02u_n^2+1{,}3u_n$, $u_0=1$. Démontrer que $1\leq u_n\leq u_{n+1}\leq20$ (avec $h$ croissante), puis convergence, limite $15$ et algorithme de seuil. Cette suite est dans la toile d'araignée du cours.` }
+    { ref: "Bac 2025, Métropole, 17 juin 2025 (sujet 1), exercice 4, partie A", url: "https://www.apmep.fr/IMG/pdf/Metro_J1_17_06_2025_DV.pdf", h: R`Posidonie : $u_{n+1}=-0{,}02u_n^2+1{,}3u_n$, $u_0=1$. Démontrer que $1\leq u_n\leq u_{n+1}\leq20$ (avec $h$ croissante), puis convergence, limite $15$ et algorithme de seuil. Cette suite peut se tracer dans la toile d'araignée de la partie 4.` }
   ],
   retenir: R`
 [thm|Principe de récurrence]Si $P(n_0)$ est vraie et si, pour tout $k\geq n_0$, $P(k)\Rightarrow P(k+1)$, alors $P(n)$ est vraie pour tout $n\geq n_0$.[/]
@@ -1842,7 +1918,7 @@ def seuil():
     { q: R`Pour passer de $1+3+\dots+(2k-1)$ à la somme au rang $k+1$, on ajoute :`, c: [R`$2k-1$`, R`$2k+1$`, R`$2k+3$`, R`$k+1$`], r: 1, e: R`Le terme de rang $k+1$ est $2(k+1)-1=2k+1$.`, ref: "sommes" },
     { q: R`$f$ est croissante sur $[0;2]$ et $0\leq u_k\leq2$. On peut en déduire :`, c: [R`$0\leq f(u_k)\leq2$`, R`$f(0)\leq f(u_k)\leq f(2)$`, R`$f(2)\leq f(u_k)\leq f(0)$`, R`$u_k\leq f(u_k)$`], r: 1, e: R`Une fonction croissante conserve l'ordre. Il faut ensuite comparer $f(0)$ et $f(2)$ aux bornes voulues.`, ref: "inegalites" },
     { q: R`L'inégalité de Bernoulli affirme que pour $a\geq0$ et $n\in\N$ :`, c: [R`$(1+a)^n\leq1+na$`, R`$(1+a)^n\geq1+na$`, R`$(1+a)^n\geq1+a^n$`, R`$(1+a)^n=1+na$`], r: 1, e: R`Exemple : $1{,}05^{20}\approx2{,}65\geq2$. Démonstration exigible, par récurrence.`, ref: "inegalites" },
-    { q: R`Dans la démonstration de Bernoulli, l'étape clé de l'hérédité est :`, c: [R`multiplier $(1+a)^k\geq1+ka$ par $1+a$, qui est positif`, R`ajouter $a$ aux deux membres`, R`utiliser la dérivée de $x\mapsto(1+x)^n$`, R`élever au carré`], r: 0, e: R`$(1+a)^{k+1}\geq(1+ka)(1+a)=1+(k+1)a+ka^2\geq1+(k+1)a$. Multiplier par un positif conserve le sens.`, ref: "inegalites" },
+    { q: R`Dans la démonstration de Bernoulli, l'étape décisive de l'hérédité est :`, c: [R`multiplier $(1+a)^k\geq1+ka$ par $1+a$, qui est positif`, R`ajouter $a$ aux deux membres`, R`utiliser la dérivée de $x\mapsto(1+x)^n$`, R`élever au carré`], r: 0, e: R`$(1+a)^{k+1}\geq(1+ka)(1+a)=1+(k+1)a+ka^2\geq1+(k+1)a$. Multiplier par un positif conserve le sens.`, ref: "inegalites" },
     { q: R`$2^n\geq n^2$ est vraie pour $n\geq4$. Pour la démontrer par récurrence, on initialise à :`, c: ["$n=0$", "$n=3$", "$n=4$", "$n=5$"], r: 2, e: R`Elle est fausse pour $n=3$ ($8<9$) : on initialise au premier rang de la propriété annoncée, $n_0=4$.`, ref: "pieges" },
     { q: R`Soit $f(x)=1+\frac1x$, décroissante sur $]0;+\infty[$, et $u_{n+1}=f(u_n)$. En général, la suite $(u_n)$ :`, c: ["est croissante", "est décroissante", "n'est pas monotone : ses termes oscillent", "est constante"], r: 2, e: R`Une fonction décroissante inverse l'ordre à chaque étape : les termes sont alternativement au-dessus et en dessous de la limite (nombre d'or).`, ref: "inegalites" },
     { q: R`Une récurrence permet :`, c: ["de trouver une formule", "de prouver une formule conjecturée", "de prouver une propriété pour tout réel $x$", "de prouver qu'une propriété est fausse"], r: 1, e: R`On conjecture (calculs, Python), puis on prouve par récurrence. Pour réfuter, un contre-exemple suffit.`, ref: "limites" }
@@ -1975,7 +2051,7 @@ $$u_n=\frac{n^2\left(3-\frac1n+\frac1{n^2}\right)}{n^2\left(2+\frac5{n^2}\right)
 Python le confirme : $u_{1000}\approx1{,}4995$.[/]
 [meth|$\infty-\infty$ avec des racines : la quantité conjuguée]$u_n=\sqrt{n+1}-\sqrt n$ est de la forme $\infty-\infty$. On multiplie et on divise par $\sqrt{n+1}+\sqrt n$ :
 $$u_n=\frac{(n+1)-n}{\sqrt{n+1}+\sqrt n}=\frac{1}{\sqrt{n+1}+\sqrt n}\quad\text{donc}\quad\lim u_n=0.$$[/]
-[ex|Un polynôme]$u_n=n^2-5n$ : forme $\infty-\infty$. $u_n=n^2\left(1-\frac5n\right)$ avec $n^2\to+\infty$ et $1-\frac5n\to1$, donc $u_n\to+\infty$. Retiens : <b>un polynôme en $n$ a la limite de son terme de plus haut degré</b>.[/]` },
+[ex|Un polynôme]$u_n=n^2-5n$ : forme $\infty-\infty$. $u_n=n^2\left(1-\frac5n\right)$ avec $n^2\to+\infty$ et $1-\frac5n\to1$, donc $u_n\to+\infty$. <b>Un polynôme en $n$ a la limite de son terme de plus haut degré</b>.[/]` },
     { id: "comparaison", titre: "Comparaison et théorème des gendarmes", html: R`
 [thm|Comparaison]Si, à partir d'un certain rang, $u_n\geq v_n$ et si $\lim v_n=+\infty$, alors $\lim u_n=+\infty$.<br>Si, à partir d'un certain rang, $u_n\leq w_n$ et si $\lim w_n=-\infty$, alors $\lim u_n=-\infty$.[/]
 <p>La première propriété est une <b>démonstration exigible</b> (onglet Démonstrations).</p>
@@ -1998,7 +2074,7 @@ $$u_n=\frac{(n+1)-n}{\sqrt{n+1}+\sqrt n}=\frac{1}{\sqrt{n+1}+\sqrt n}\quad\text{
 [prop|Rappel]Une suite croissante et non majorée tend vers $+\infty$. Donc une suite croissante a toujours une limite : finie si elle est majorée, $+\infty$ sinon.[/]
 [piege|Majorant n'est pas limite]« La suite est majorée par $2$ donc elle converge vers $2$ » est faux. Il faut un autre argument pour trouver la limite (partie suivante).[/]` },
     { id: "recurrentes", titre: "Suites $u_{n+1}=f(u_n)$ : la méthode complète", html: R`
-<p>C'est le grand classique du bac. Schéma en trois temps :</p>
+<p>Ce schéma revient souvent au bac. Il se fait en trois temps :</p>
 <ol><li>Par récurrence (chapitre 1) : $a\leq u_n\leq u_{n+1}\leq b$ (ou l'inverse).</li><li>La suite est croissante et majorée (ou décroissante et minorée) : elle converge vers un réel $\ell$.</li><li>Si $f$ est <b>continue</b>, en passant à la limite dans $u_{n+1}=f(u_n)$, on obtient $\ell=f(\ell)$ : on résout cette équation et on choisit la bonne solution grâce à l'encadrement.</li></ol>
 [thm|Point fixe]Si $(u_n)$ converge vers $\ell$, si $u_{n+1}=f(u_n)$ et si $f$ est continue en $\ell$, alors $f(\ell)=\ell$. (Image d'une suite convergente par une fonction continue : chapitre 4.)[/]
 [ex|$u_0=1$, $u_{n+1}=\sqrt{u_n+2}$]On a montré au chapitre 1 que $0\leq u_n\leq u_{n+1}\leq2$ : la suite converge vers $\ell\in[0;2]$. $f(x)=\sqrt{x+2}$ est continue, donc $\ell=\sqrt{\ell+2}$, d'où $\ell^2=\ell+2$, soit $\ell^2-\ell-2=0$, $(\ell-2)(\ell+1)=0$. Comme $\ell\geq0$, $\ell=2$.[/]
@@ -2213,7 +2289,7 @@ var CH3 = {
 [ex|Avec un cosinus]$f(x)=\frac{\cos x}{x}$ pour $x>0$ : $-\frac1x\leq f(x)\leq\frac1x$, et $\pm\frac1x\to0$ : par les gendarmes, $\lim_{x\to+\infty}f(x)=0$.<br>$g(x)=x+\cos x\geq x-1\to+\infty$ : par comparaison, $\lim_{x\to+\infty}g(x)=+\infty$.[/]
 <div data-anim="gendarmes"></div>` },
     { id: "croissances", titre: "Croissances comparées", html: R`
-<p>Face à $\frac{\e^x}{x}$ en $+\infty$, on a une forme $\frac\infty\infty$. Qui gagne ? Toujours l'exponentielle.</p>
+<p>Face à $\frac{\e^x}{x}$ en $+\infty$, on a une forme $\frac\infty\infty$. C'est toujours l'exponentielle qui l'emporte.</p>
 [thm|Croissances comparées]Pour tout entier $n\geq1$ :
 $$\lim_{x\to+\infty}\frac{\e^x}{x^n}=+\infty,\qquad\lim_{x\to+\infty}x^n\e^{-x}=0,\qquad\lim_{x\to-\infty}x^n\e^x=0.$$[/]
 <p>La première est une <b>démonstration exigible</b>. Les deux autres s'en déduisent : $x^n\e^{-x}=\frac{1}{\e^x/x^n}$ ; et en posant $X=-x$, $x^n\e^x=(-1)^nX^n\e^{-X}$.</p>
@@ -2277,7 +2353,7 @@ print(round(b, 4))`, sortie: `35.7715`,
 <ol><li>Limite du numérateur (souvent un réel non nul) et du dénominateur ($0$).</li><li>Tableau de signes du dénominateur : $0^+$ ou $0^-$ selon le côté.</li><li>Règle des signes. Si c'est $\frac00$ : factorise par $(x-a)$ et simplifie.</li></ol>
 [ex|$h(x)=\frac{x^2+3x}{x^2-4}$ en $2$]Numérateur $\to10$, dénominateur $(x-2)(x+2)\to0$ : positif si $x>2$, négatif si $1<x<2$. Donc $+\infty$ en $2^+$ et $-\infty$ en $2^-$ (Python : $h(2{,}001)\approx2501$, $h(1{,}999)\approx-2499$).[/]` },
     { t: "Comment lever une forme indéterminée avec l'exponentielle ?", h: R`
-<p>Repère le terme qui domine ($\e^x$ en $+\infty$, souvent la puissance en $-\infty$ car $\e^x\to0$) et factorise par lui, puis applique les croissances comparées. Réécris $x^n\e^{-x}$ et $x^n\e^x$ sous les formes du cours.</p>` },
+<p>Repère le terme qui domine ($\e^x$ en $+\infty$, souvent la puissance en $-\infty$ car $\e^x\to0$) et factorise par lui, puis applique les croissances comparées. Réécris $x^n\e^{-x}$ et $x^n\e^x$ sous les formes de la partie « Croissances comparées ».</p>` },
     { t: "Comment rédiger une composition ?", h: R`
 <p>« On pose $X=u(x)$. Quand $x\to a$, $X\to b$. Or $\lim_{X\to b}v(X)=c$. Par composition, $\lim_{x\to a}v(u(x))=c$. »</p>` }
   ],
@@ -2419,8 +2495,7 @@ $$(v\circ u)'=(v'\circ u)\times u',\quad\text{soit}\quad\left(v(u(x))\right)'=v'
 <ul><li>$f(x)=(3x+1)^5$ : $f'(x)=5\times3\times(3x+1)^4=15(3x+1)^4$.</li>
 <li>$g(x)=\sqrt{x^2+1}$ : $g'(x)=\frac{2x}{2\sqrt{x^2+1}}=\frac{x}{\sqrt{x^2+1}}$.</li>
 <li>$h(x)=\e^{-x^2}$ : $h'(x)=-2x\,\e^{-x^2}$.</li>
-<li>$k(x)=\e^{2x}(x-1)^3$ : produit, puis composées : $k'(x)=2\e^{2x}(x-1)^3+\e^{2x}\times3(x-1)^2=\e^{2x}(x-1)^2(2x+1)$.</li></ul>
-Chaque formule a été contrôlée numériquement (taux d'accroissement).[/]
+<li>$k(x)=\e^{2x}(x-1)^3$ : produit, puis composées : $k'(x)=2\e^{2x}(x-1)^3+\e^{2x}\times3(x-1)^2=\e^{2x}(x-1)^2(2x+1)$.</li></ul>[/]
 [meth|Repérer la structure]Avant de dériver, demande-toi quelle est la <b>dernière opération</b> : une somme, un produit, un quotient ou une composée ? Puis dérive de l'extérieur vers l'intérieur.[/]` },
     { id: "seconde", titre: "Dérivée seconde", html: R`
 [def|Dérivée seconde]Si $f'$ est elle-même dérivable, sa dérivée est la <b>dérivée seconde</b> de $f$, notée $f''$.[/]
@@ -2464,7 +2539,7 @@ D'après le corollaire du TVI, l'équation $f(x)=0$ admet une unique solution $\
     { t: "Oublier le $u'$", h: R`$\left(\e^{3x^2}\right)'=6x\,\e^{3x^2}$, pas $\e^{3x^2}$. La dérivée d'une composée contient toujours la dérivée de l'intérieur.` },
     { t: "Confondre convexe et croissante", h: R`$x\mapsto\e^{-x}$ est convexe et décroissante. La convexité concerne la courbure ($f''$), pas le sens de variation ($f'$).` },
     { t: "Lire la convexité sur le mauvais graphique", h: R`Sur la courbe de $f'$ : $f$ convexe là où $f'$ <b>croît</b>. Sur la courbe de $f''$ : là où $f''$ est <b>positive</b>.` },
-    { t: "TVI sans continuité ou sans « strictement »", h: R`Au bac, chaque hypothèse est un point : « continue », « strictement croissante », « $k$ compris entre $f(a)$ et $f(b)$ ».` },
+    { t: "TVI sans continuité ou sans « strictement »", h: R`Au bac, chaque hypothèse compte : « continue », « strictement croissante », « $k$ compris entre $f(a)$ et $f(b)$ ».` },
     { t: "Encadrement mal donné", h: R`« Valeur approchée à $10^{-2}$ près » : donne un encadrement d'amplitude $0{,}01$ (par exemple $0{,}34<\alpha<0{,}35$), en vérifiant les signes aux bornes.` }
   ],
   demos: [
@@ -2474,7 +2549,7 @@ $$g(x)=f(x)-\left[f'(a)(x-a)+f(a)\right].$$</p>
 <p>$g$ est dérivable et $g'(x)=f'(x)-f'(a)$.</p>
 <p>Comme $f''\geq0$, $f'$ est croissante sur $I$. Donc : si $x\leq a$, $f'(x)\leq f'(a)$ et $g'(x)\leq0$ ; si $x\geq a$, $g'(x)\geq0$.</p>
 <p>$g$ est donc décroissante puis croissante : elle admet un minimum en $a$, qui vaut $g(a)=f(a)-f(a)=0$. Ainsi $g(x)\geq0$ pour tout $x\in I$ : la courbe est au-dessus de la tangente en $a$. Ceci pour tout $a\in I$.</p>
-<p class="stylo">La structure « étudier la différence $g$, dériver, trouver son minimum » est à connaître : elle sert pour toutes les inégalités.</p>` },
+<p class="stylo">La structure « étudier la différence $g$, dériver, trouver son minimum » est à connaître : elle sert pour beaucoup d'inégalités.</p>` },
     { bo: false, t: "Une dérivée de composée sur un exemple : $(\\e^{u})'=u'\\e^{u}$", h: R`
 <p>Pour $h\neq0$ : $\frac{\e^{u(x+h)}-\e^{u(x)}}{h}=\frac{\e^{u(x+h)}-\e^{u(x)}}{u(x+h)-u(x)}\times\frac{u(x+h)-u(x)}{h}$ (quand $u(x+h)\neq u(x)$). Le second facteur tend vers $u'(x)$ ; le premier est un taux d'accroissement de $\exp$ en $u(x)$, il tend vers $\e^{u(x)}$. D'où $(\e^u)'=u'\e^u$. <span class="tag hp">pour comprendre</span> : la formule générale est admise.</p>` },
     { bo: false, t: "TVI par dichotomie", h: R`
@@ -2570,7 +2645,7 @@ def encadre(a, b):
     { q: R`La dérivée de $x\mapsto(3x+1)^5$ est :`, c: [R`$5(3x+1)^4$`, R`$15(3x+1)^4$`, R`$3(3x+1)^5$`, R`$15(3x+1)^5$`], r: 1, e: R`$(u^n)'=nu'u^{n-1}$ : $5\times3\times(3x+1)^4$.`, ref: "composee" },
     { q: R`$f''\geq0$ sur $I$ signifie que :`, c: ["$f$ est croissante", "$f$ est positive", "$f$ est convexe : sa courbe est au-dessus de ses tangentes", "$f$ est concave"], r: 2, e: R`$f''\geq0$ ⟺ $f'$ croissante ⟺ convexe.`, ref: "convexite" },
     { q: R`Pour $f(x)=x^4$, en $x=0$ :`, c: ["il y a un point d'inflexion car $f''(0)=0$", "il n'y a pas de point d'inflexion : $f''$ ne change pas de signe", "$f$ n'est pas dérivable", "$f$ est concave"], r: 1, e: R`$f''(x)=12x^2\geq0$ : $f$ est convexe sur $\R$, pas d'inflexion.`, ref: "convexite" },
-    { q: R`L'inégalité $\e^x\geq x+1$ pour tout réel $x$ découle de :`, c: ["la concavité de $\\exp$", "la convexité de $\\exp$ et sa tangente en $0$", "du TVI", "de la croissance de $\\exp$ seulement"], r: 1, e: R`Courbe convexe au-dessus de sa tangente en $0$, $y=x+1$.`, ref: "convexite" },
+    { q: R`L'inégalité $\e^x\geq x+1$ pour tout réel $x$ découle de :`, c: ["la concavité de $\\exp$", "la convexité de $\\exp$ et sa tangente en $0$", "le TVI", "la croissance de $\\exp$ seulement"], r: 1, e: R`Courbe convexe au-dessus de sa tangente en $0$, $y=x+1$.`, ref: "convexite" },
     { q: R`Sur la courbe de $f'$, $f$ est convexe là où :`, c: ["$f'$ est positive", "$f'$ est croissante", "$f'$ s'annule", "$f'$ est négative"], r: 1, e: R`Convexe ⟺ $f'$ croissante. Le signe de $f'$ donne les variations de $f$.`, ref: "convexite" },
     { q: R`Toute fonction dérivable est continue. La réciproque :`, c: ["est vraie", "est fausse : $|x|$ est continue en $0$ sans y être dérivable", "est vraie pour les polynômes seulement", "n'a pas de sens"], r: 1, e: R`$x\mapsto|x|$ a un « coin » en $0$.`, ref: "continuite" },
     { q: R`$f$ continue sur $[0;2]$, $f(0)=-1$, $f(2)=3$. Alors :`, c: ["$f(x)=1$ a exactement une solution dans $[0;2]$", "$f(x)=1$ a au moins une solution dans $[0;2]$", "$f(x)=4$ a une solution dans $[0;2]$", "$f$ est croissante"], r: 1, e: R`TVI : au moins une. Pour « exactement une », il faut la stricte monotonie.`, ref: "tvi" },
@@ -2746,8 +2821,7 @@ print(melange([1, 2, 3, 4, 5]))`, sortie: `(une permutation au hasard, différen
     { niv: 2, t: "Chemins", enonce: R`<p>Dans un quadrillage, on va du point $(0;0)$ au point $(6;4)$ par des pas d'une unité vers la droite ou vers le haut.</p><ol><li>Combien de pas fait-on ? Combien de chemins possibles ?</li><li>Combien de ces chemins passent par le point $(3;2)$ ?</li></ol>`,
       corrige: R`<ol><li>$10$ pas dont $4$ vers le haut : $\binom{10}4=210$ chemins.</li><li>De $(0;0)$ à $(3;2)$ : $\binom52=10$ ; de $(3;2)$ à $(6;4)$ : $\binom52=10$. Principe multiplicatif : $100$ chemins.</li></ol>` },
     { niv: 3, t: "Jetons et probabilités (type bac)", enonce: R`<p>Un sac contient $10$ jetons numérotés de $1$ à $10$.</p><p><b>Partie A.</b> On tire successivement $3$ jetons <b>avec remise</b> ; un tirage est la liste ordonnée des numéros.</p><ol><li>Combien de tirages possibles ?</li><li>Combien de tirages sans répétition de numéro ? En déduire le nombre de tirages avec au moins une répétition.</li></ol><p><b>Partie B.</b> On tire <b>simultanément</b> $3$ jetons.</p><ol start="3"><li>Combien de tirages possibles ?</li><li>Combien contiennent le jeton n° 10 ? En déduire la probabilité, les tirages étant équiprobables, d'obtenir le jeton n° 10.</li></ol>`,
-      corrige: R`<ol><li>$10^3=1\,000$ ($3$-uplets avec répétition).</li><li>$10\times9\times8=720$ ; au moins une répétition : $1\,000-720=280$.</li><li>$\binom{10}3=120$.</li><li>On impose le n° 10 et on choisit les $2$ autres parmi $9$ : $\binom92=36$. Probabilité : $\frac{36}{120}=0{,}3$ (logique : chaque jeton a $3$ chances sur $10$ d'être dans la main).</li></ol>
-<p class="stylo">Vérifié par énumération complète en Python (module itertools).</p>` }
+      corrige: R`<ol><li>$10^3=1\,000$ ($3$-uplets avec répétition).</li><li>$10\times9\times8=720$ ; au moins une répétition : $1\,000-720=280$.</li><li>$\binom{10}3=120$.</li><li>On impose le n° 10 et on choisit les $2$ autres parmi $9$ : $\binom92=36$. Probabilité : $\frac{36}{120}=0{,}3$ (logique : chaque jeton a $3$ chances sur $10$ d'être dans la main).</li></ol>` }
   ],
   annales: [
     { ref: "Bac 2024, Centres étrangers, 6 juin 2024 (sujet 2), exercice 1, questions 1 et 2", url: "https://www.apmep.fr/IMG/pdf/Etranger_spe_J2_6_06_2024_DV.pdf", h: R`Trois tirages avec remise parmi $8$ jetons : nombre de tirages, sans répétition, avec au moins une répétition ; la question 7a fait aussi dénombrer les tirages de somme au moins $22$ (il y en a $10$).` },
@@ -2834,7 +2908,7 @@ var CH6 = {
 <div data-anim="regle"></div>
 [prop|Conséquences]Pour $a>0$, $b>0$ et $n\in\Z$ : $$\ln\frac1a=-\ln a,\qquad\ln\frac ab=\ln a-\ln b,\qquad\ln(a^n)=n\ln a,\qquad\ln\sqrt a=\frac12\ln a.$$[/]
 [ex|Calculs]$\ln8=\ln(2^3)=3\ln2\approx2{,}079$ ; $\ln\frac{1}{\e^2}=-2$ ; $\ln\sqrt\e=\frac12$ ; $\e^{2\ln3}=\left(\e^{\ln3}\right)^2=9$ ; $\ln12-\ln3=\ln4=2\ln2$.[/]
-[piege|Il n'y a pas de formule pour une somme]<span class="rature">$\ln(a+b)=\ln a+\ln b$</span> est faux : $\ln(1+1)=\ln2\approx0{,}69$ alors que $\ln1+\ln1=0$. Et <span class="rature">$\ln(a)\times\ln(b)=\ln(ab)$</span> aussi.[/]` },
+[piege|Il n'y a pas de formule pour une somme]<span class="rature">$\ln(a+b)=\ln a+\ln b$</span> est faux : $\ln(1+1)=\ln2\approx0{,}69$ alors que $\ln1+\ln1=0$. De même, <span class="rature">$\ln(a)\times\ln(b)=\ln(ab)$</span> est faux.[/]` },
     { id: "equations", titre: "Équations, inéquations, seuils", html: R`
 [prop|Comparer]Pour $a>0$ et $b>0$ : $\ln a=\ln b\iff a=b$ et $\ln a<\ln b\iff a<b$. Le signe : $\ln x<0$ sur $]0;1[$, $\ln1=0$, $\ln x>0$ sur $]1;+\infty[$.[/]
 [meth|Résoudre une équation avec ln]
@@ -2914,7 +2988,7 @@ print(log(0.01) / log(0.8))`, sortie: `21
   ],
   exos: [
     { niv: 1, t: "Calculs et équations", enonce: R`<ol><li>Simplifier : $A=\ln(\e^3)$, $B=\e^{2\ln3}$, $C=\ln\frac1{\e^2}$, $D=\ln\sqrt\e$, $E=\ln12-\ln3-\ln4$.</li><li>Résoudre : $\e^{2x}=7$ ; $\ln(x)=-1$ ; $\ln x+\ln(x-1)=\ln6$.</li></ol>`,
-      corrige: R`<ol><li>$A=3$ ; $B=9$ ; $C=-2$ ; $D=\frac12$ ; $E=\ln\frac{12}{3\times4}=\ln1=0$.</li><li>$2x=\ln7$, $x=\frac{\ln7}2\approx0{,}973$ ; $x=\e^{-1}=\frac1\e$ ; $x=3$ (voir le cours : $x=-2$ est hors du domaine $x>1$).</li></ol>` },
+      corrige: R`<ol><li>$A=3$ ; $B=9$ ; $C=-2$ ; $D=\frac12$ ; $E=\ln\frac{12}{3\times4}=\ln1=0$.</li><li>$2x=\ln7$, $x=\frac{\ln7}2\approx0{,}973$ ; $x=\e^{-1}=\frac1\e$ ; $x=3$ (voir la partie « Équations, inéquations, seuils » : $x=-2$ est hors du domaine $x>1$).</li></ol>` },
     { niv: 1, t: "Seuils", enonce: R`<ol><li>Plus petit entier $n$ tel que $2^n>1000$.</li><li>Plus petit entier $n$ tel que $\left(\frac12\right)^n<10^{-3}$.</li><li>Une substance a une concentration $c(t)=5\e^{-0{,}2t}$ (mg/L, $t$ en heures). À partir de quand $c(t)<1$ ?</li></ol>`,
       corrige: R`<ol><li>$n\ln2>\ln1000$, $n>\frac{\ln1000}{\ln2}\approx9{,}97$ : $n=10$ ($2^{10}=1024$).</li><li>$n\ln\frac12<\ln10^{-3}$ ; $\ln\frac12<0$ donc $n>\frac{\ln10^{-3}}{\ln0{,}5}\approx9{,}97$ : $n=10$.</li><li>$\e^{-0{,}2t}<\frac15\iff-0{,}2t<\ln\frac15=-\ln5\iff t>5\ln5\approx8{,}05$ h, soit environ $8$ h $03$ min.</li></ol>` },
     { niv: 2, t: "Une inégalité", enonce: R`<p>Soit $f(x)=x-\ln x$ sur $]0;+\infty[$.</p><ol><li>Étudier les variations de $f$.</li><li>En déduire que $\ln x\leq x-1$ pour tout $x>0$. Retrouver ce résultat par la concavité.</li></ol>`,
@@ -3114,9 +3188,9 @@ var CH7 = {
 [ex|Ce qu'on en déduit]Il suffit d'étudier $\cos$ sur $[0;\pi]$ : la parité donne $[-\pi;0]$, puis la périodicité tout $\R$. Et $\cos x=\sin\left(x+\frac\pi2\right)$ : la courbe de $\cos$ est celle de $\sin$ décalée de $\frac\pi2$ vers la gauche.[/]` },
     { id: "derivees", titre: "Dérivées", html: R`
 [thm|Dérivées]$\sin$ et $\cos$ sont dérivables sur $\R$, et $\sin'(x)=\cos x$, $\cos'(x)=-\sin x$.[/]
-[prop|Un taux d'accroissement célèbre]Le nombre dérivé de $\sin$ en $0$ vaut $\cos0=1$, donc $\lim_{x\to0}\frac{\sin x}{x}=\lim_{x\to0}\frac{\sin x-\sin0}{x-0}=1$. Numériquement : $\frac{\sin(0{,}01)}{0{,}01}\approx0{,}99998$. (Utilisé au bac : Asie, 9 juin 2026.)[/]
+[prop|Un taux d'accroissement]Le nombre dérivé de $\sin$ en $0$ vaut $\cos0=1$, donc $\lim_{x\to0}\frac{\sin x}{x}=\lim_{x\to0}\frac{\sin x-\sin0}{x-0}=1$. Numériquement : $\frac{\sin(0{,}01)}{0{,}01}\approx0{,}99998$. (Utilisé au bac : Asie, 9 juin 2026.)[/]
 [prop|Composées]Si $u$ est dérivable : $\left(\sin u\right)'=u'\cos u$ et $\left(\cos u\right)'=-u'\sin u$. En particulier $\left(\sin(ax+b)\right)'=a\cos(ax+b)$.[/]
-[ex|Calculs (vérifiés numériquement)]$\left(\sin(3x+1)\right)'=3\cos(3x+1)$ ; $\left(\cos^2x\right)'=2\cos x\times(-\sin x)=-2\sin x\cos x$ ; $\left(\e^{-x}\cos x\right)'=-\e^{-x}\cos x-\e^{-x}\sin x=-\e^{-x}(\cos x+\sin x)$ ; $\left(x\sin x\right)'=\sin x+x\cos x$.[/]
+[ex|Calculs]$\left(\sin(3x+1)\right)'=3\cos(3x+1)$ ; $\left(\cos^2x\right)'=2\cos x\times(-\sin x)=-2\sin x\cos x$ ; $\left(\e^{-x}\cos x\right)'=-\e^{-x}\cos x-\e^{-x}\sin x=-\e^{-x}(\cos x+\sin x)$ ; $\left(x\sin x\right)'=\sin x+x\cos x$.[/]
 [piege|Le signe de la dérivée du cosinus]$\cos'=-\sin$ (avec un moins) ; $\sin'=\cos$ (sans). Moyen mnémotechnique : en dérivant quatre fois, on revient au départ : $\sin\to\cos\to-\sin\to-\cos\to\sin$.[/]` },
     { id: "variations", titre: "Variations et courbes", html: R`
 <p>Sur $[0;\pi]$, $\cos'(x)=-\sin x\leq0$ : $\cos$ est décroissante, de $1$ à $-1$. Sur $\left[-\frac\pi2;\frac\pi2\right]$, $\sin'(x)=\cos x\geq0$ : $\sin$ est croissante, de $-1$ à $1$.</p>
@@ -3187,8 +3261,8 @@ for k in range(5):
     { niv: 1, t: "Dérivées", enonce: R`<p>Dériver : $f(x)=\sin(2x)$ ; $g(x)=x\cos x$ ; $h(x)=\cos(x^2)$ ; $k(x)=\frac{\sin x}{x}$ sur $]0;+\infty[$.</p>`,
       corrige: R`<p>$f'(x)=2\cos(2x)$ ; $g'(x)=\cos x-x\sin x$ ; $h'(x)=-2x\sin(x^2)$ ; $k'(x)=\frac{x\cos x-\sin x}{x^2}$ (son signe est celui de $x\cos x-\sin x$, étudié au bac en Asie le 9 juin 2026).</p>` },
     { niv: 2, t: "Inéquations", enonce: R`<ol><li>Résoudre $\cos x\leq\frac12$ sur $[-\pi;\pi]$.</li><li>Résoudre $2\sin x-1\geq0$ sur $[0;2\pi]$.</li></ol>`,
-      corrige: R`<ol><li>$\left[-\pi;-\frac\pi3\right]\cup\left[\frac\pi3;\pi\right]$.</li><li>$\sin x\geq\frac12$ : $\left[\frac\pi6;\frac{5\pi}6\right]$.</li></ol><p class="stylo">Contrôle : vérifié par un balayage numérique de l'intervalle.</p>` },
-    { niv: 2, t: "Un rectangle optimal", enonce: R`<p>Reprendre l'exemple du cours : rectangle inscrit dans un demi-disque de rayon $R=3$. Exprimer l'aire en fonction de $\theta$ et trouver l'aire maximale.</p>`,
+      corrige: R`<ol><li>$\left[-\pi;-\frac\pi3\right]\cup\left[\frac\pi3;\pi\right]$.</li><li>$\sin x\geq\frac12$ : $\left[\frac\pi6;\frac{5\pi}6\right]$.</li></ol>` },
+    { niv: 2, t: "Un rectangle optimal", enonce: R`<p>Reprendre l'exemple de la partie 5 : rectangle inscrit dans un demi-disque de rayon $R=3$. Exprimer l'aire en fonction de $\theta$ et trouver l'aire maximale.</p>`,
       corrige: R`<p>Largeur $2R\cos\theta=6\cos\theta$, hauteur $3\sin\theta$ : $A(\theta)=18\sin\theta\cos\theta$. Même étude : maximum en $\theta=\frac\pi4$, $A=18\times\frac12=9$ (soit $R^2$).</p>` },
     { niv: 3, t: "Étude de $f(x)=x+2\\cos x$ (type bac)", enonce: R`<p>Soit $f$ définie sur $[0;2\pi]$ par $f(x)=x+2\cos x$.</p><ol><li>Calculer $f'(x)$ et résoudre $f'(x)=0$ sur $[0;2\pi]$.</li><li>Étudier le signe de $f'$ et dresser le tableau de variations (valeurs exactes et approchées).</li><li>Montrer que $f(x)>0$ sur $[0;2\pi]$.</li><li>Déterminer l'équation de la tangente en $0$.</li></ol>`,
       corrige: R`<ol><li>$f'(x)=1-2\sin x$ ; $f'(x)=0\iff\sin x=\frac12\iff x=\frac\pi6$ ou $x=\frac{5\pi}6$.</li>
@@ -3205,7 +3279,7 @@ for k in range(5):
 [thm|Dérivées]$\sin'=\cos$ ; $\cos'=-\sin$ ; $(\sin u)'=u'\cos u$ ; $(\cos u)'=-u'\sin u$ ; $\lim_{x\to0}\frac{\sin x}x=1$.[/]
 <p><b>Variations</b> : $\cos$ décroît sur $[0;\pi]$ de $1$ à $-1$ ; $\sin$ croît sur $\left[-\frac\pi2;\frac\pi2\right]$ de $-1$ à $1$.</p>
 <p><b>Équations sur $[-\pi;\pi]$</b> : $\cos x=a$ ⟹ $\pm\alpha$ ; $\sin x=a$ ⟹ $\alpha$ et $\pi-\alpha$. Inéquations : lire sur le cercle.</p>
-<p>Valeurs : $\cos\frac\pi3=\frac12$, $\cos\frac\pi4=\frac{\sqrt2}2$, $\cos\frac\pi6=\frac{\sqrt3}2$ (et l'inverse pour $\sin$).</p>
+<p>Valeurs : $\cos\frac\pi3=\frac12$, $\cos\frac\pi4=\frac{\sqrt2}2$, $\cos\frac\pi6=\frac{\sqrt3}2$ ; pour $\sin$, $\frac\pi6$ et $\frac\pi3$ s'échangent : $\sin\frac\pi6=\frac12$, $\sin\frac\pi4=\frac{\sqrt2}2$, $\sin\frac\pi3=\frac{\sqrt3}2$.</p>
 <p class="stylo">Calculatrice en radians. Un dessin du cercle évite d'oublier une solution.</p>`,
   qcm: [
     { q: R`$\sin'(x)=$`, c: ["$\\cos x$", "$-\\cos x$", "$-\\sin x$", "$\\sin x$"], r: 0, e: R`$\sin'=\cos$ et $\cos'=-\sin$.`, ref: "derivees" },
@@ -3399,7 +3473,7 @@ var CH8 = {
 <tr><td>$u'\e^u$</td><td>$\e^u$</td><td></td></tr>
 <tr><td>$(v'\circ u)\times u'$</td><td>$v\circ u$</td><td></td></tr></table></div>
 [meth|Ajuster une constante multiplicative]Si on reconnaît « presque » $u'$, on multiplie et on divise : pour $x(x^2+1)^3$, $u=x^2+1$, $u'=2x$, donc $x(x^2+1)^3=\frac12u'u^3$ et une primitive est $\frac12\times\frac{u^4}4=\frac{(x^2+1)^4}8$.[/]
-[ex|Six primitives (chacune vérifiée en dérivant)]
+[ex|Six primitives]
 <ul><li>$2x\e^{x^2}$ : $\e^{x^2}$.</li><li>$\frac{2x}{x^2+1}$ : $\ln(x^2+1)$.</li><li>$\cos(2x)$ : $\frac12\sin(2x)$.</li><li>$\frac{1}{2x+1}$ sur $\left]-\frac12;+\infty\right[$ : $\frac12\ln(2x+1)$.</li><li>$\frac{x}{\sqrt{x^2+1}}$ : $\sqrt{x^2+1}$.</li><li>$\sin x\cos x$ : $\frac{\sin^2x}2$ (forme $u'u$ avec $u=\sin$).</li></ul>[/]
 [piege|Pas de « primitive d'un produit »]Une primitive de $fg$ n'est <b>pas</b> le produit des primitives. On cherche une forme du tableau, ou (chapitre 9) une intégration par parties.[/]` },
     { id: "yay", titre: "L'équation $y'=ay$", html: R`
@@ -3459,7 +3533,7 @@ def euler(a, b, y0, h, n):
 print(euler(-0.5, 1, 0, 0.5, 8))
 print(2 - 2 * exp(-2))`, sortie: `[0, 0.5, 0.875, 1.1562, 1.3672, 1.5254, 1.644, 1.733, 1.7998]
 1.7293294335267746`,
-      apres: R`<p>En $x=4$ : Euler donne $1{,}80$, la vraie valeur est $1{,}73$. Avec un pas plus petit, l'écart diminue (voir l'animation du cours).</p>` },
+      apres: R`<p>En $x=4$ : Euler donne $1{,}80$, la vraie valeur est $1{,}73$. Avec un pas plus petit, l'écart diminue (voir l'exemple de la partie « La méthode d'Euler »).</p>` },
     { bo: true, t: "Méthode d'Euler pour $y'=y$ : une approximation de $\\e$", code: `y = 1
 h = 0.01
 for k in range(100):
@@ -3478,18 +3552,18 @@ print(y)`, sortie: `2.704813829421526` }
     { niv: 1, t: "Primitives", enonce: R`<p>Déterminer une primitive de chaque fonction sur l'intervalle indiqué.</p><ol><li>$f(x)=4x^3-6x+1$ sur $\R$</li><li>$g(x)=\frac1{x^3}$ sur $]0;+\infty[$</li><li>$h(x)=\e^{-2x}$ sur $\R$</li><li>$k(x)=\frac{3}{3x+1}$ sur $\left]-\frac13;+\infty\right[$</li><li>$m(x)=\sin(3x)$ sur $\R$</li></ol>`,
       corrige: R`<ol><li>$x^4-3x^2+x$.</li><li>$x^{-3}$ a pour primitive $\frac{x^{-2}}{-2}=-\frac1{2x^2}$.</li><li>$-\frac12\e^{-2x}$.</li><li>Forme $\frac{u'}u$ : $\ln(3x+1)$.</li><li>$-\frac13\cos(3x)$.</li></ol>` },
     { niv: 1, t: "Équations différentielles", enonce: R`<ol><li>Résoudre $y'=3y$ avec $y(0)=2$.</li><li>Résoudre $y'=-2y+6$ avec $y(0)=1$.</li></ol>`,
-      corrige: R`<ol><li>$y=C\e^{3x}$, $C=2$ : $y(x)=2\e^{3x}$.</li><li>Constante : $-\frac6{-2}=3$. $y=C\e^{-2x}+3$, et $y(0)=C+3=1$, $C=-2$ : $y(x)=3-2\e^{-2x}$ (vérifié en remplaçant dans l'équation).</li></ol>` },
+      corrige: R`<ol><li>$y=C\e^{3x}$, $C=2$ : $y(x)=2\e^{3x}$.</li><li>Constante : $-\frac6{-2}=3$. $y=C\e^{-2x}+3$, et $y(0)=C+3=1$, $C=-2$ : $y(x)=3-2\e^{-2x}$ (on le vérifie en remplaçant dans l'équation).</li></ol>` },
     { niv: 2, t: "Formes composées", enonce: R`<p>Primitives de : $f(x)=x\e^{x^2}$ ; $g(x)=\frac{x}{x^2+4}$ ; $h(x)=\frac{\e^x}{(\e^x+1)^2}$ ; $k(x)=\cos x\sin^2x$.</p>`,
       corrige: R`<p>$f$ : $\frac12\e^{x^2}$ ; $g$ : $\frac12\ln(x^2+4)$ ; $h$ : forme $\frac{u'}{u^2}$ avec $u=\e^x+1$ : $-\frac1{\e^x+1}$ ; $k$ : forme $u'u^2$ avec $u=\sin x$ : $\frac{\sin^3x}3$.</p>` },
     { niv: 2, t: "Solution particulière donnée", enonce: R`<p>$(E)$ : $y'=2y-4x$.</p><ol><li>Montrer que $g(x)=2x+1$ est solution de $(E)$.</li><li>En déduire toutes les solutions, puis celle qui vaut $0$ en $0$.</li></ol>`,
       corrige: R`<ol><li>$g'(x)=2$ et $2g(x)-4x=4x+2-4x=2$. ✓</li><li>$y=2x+1+C\e^{2x}$ ; $y(0)=1+C=0$, $C=-1$ : $y(x)=2x+1-\e^{2x}$.</li></ol>` },
     { niv: 3, t: "Le café refroidit (type bac)", enonce: R`<p>On note $T(t)$ la température d'un café, en $^\circ$C, $t$ minutes après l'avoir servi. On admet que $T$ est solution de $(E)$ : $y'=-0{,}1y+2$ et que $T(0)=90$.</p><ol><li>Déterminer la solution constante de $(E)$ et l'interpréter.</li><li>Déterminer $T(t)$.</li><li>Calculer $T(10)$ arrondi au dixième, et la limite de $T$ en $+\infty$.</li><li>Au bout de combien de temps le café sera-t-il en dessous de $30\,^\circ$C ? Donner la durée en minutes et secondes, puis le premier nombre entier de minutes qui convient.</li><li>Écrire un programme Python appliquant la méthode d'Euler avec un pas de $0{,}1$ pour estimer $T(10)$.</li></ol>`,
-      corrige: R`<ol><li>$0=-0{,}1k+2$ : $k=20$, la température de la pièce (équilibre).</li><li>$T(t)=20+C\e^{-0{,}1t}$ et $T(0)=20+C=90$ : $T(t)=20+70\e^{-0{,}1t}$.</li><li>$T(10)=20+70\e^{-1}\approx45{,}8\,^\circ$C. $\e^{-0{,}1t}\to0$ donc $T\to20$.</li><li>$70\e^{-0{,}1t}<10\iff\e^{-0{,}1t}<\frac17\iff t>10\ln7\approx19{,}46$, soit environ $19$ min $28$ s : en minutes entières, le café est sous $30\,^\circ$C au bout de $20$ minutes (à $19$ minutes, il est encore à $T(19)\approx30{,}5\,^\circ$C).</li><li><code>T = 90</code>, puis <code>for k in range(100): T = T + 0.1*(-0.1*T + 2)</code>, puis <code>print(T)</code> : on obtient environ $45{,}6$ (calcul refait en Python), proche de la valeur exacte $45{,}75$.</li></ol>` }
+      corrige: R`<ol><li>$0=-0{,}1k+2$ : $k=20$, la température de la pièce (équilibre).</li><li>$T(t)=20+C\e^{-0{,}1t}$ et $T(0)=20+C=90$ : $T(t)=20+70\e^{-0{,}1t}$.</li><li>$T(10)=20+70\e^{-1}\approx45{,}8\,^\circ$C. $\e^{-0{,}1t}\to0$ donc $T\to20$.</li><li>$70\e^{-0{,}1t}<10\iff\e^{-0{,}1t}<\frac17\iff t>10\ln7\approx19{,}46$, soit environ $19$ min $28$ s : en minutes entières, le café est sous $30\,^\circ$C au bout de $20$ minutes (à $19$ minutes, il est encore à $T(19)\approx30{,}5\,^\circ$C).</li><li><code>T = 90</code>, puis <code>for k in range(100): T = T + 0.1*(-0.1*T + 2)</code>, puis <code>print(T)</code> : on obtient environ $45{,}6$, proche de la valeur exacte $45{,}75$.</li></ol>` }
   ],
   annales: [
     { ref: "Bac 2026, Métropole, 17 juin 2026 (sujet 2), exercice 2, partie B", url: "https://www.apmep.fr/IMG/pdf/BAC_generale_specialite_J2_2026-06-17_Metropole_FK-v4.pdf", h: R`$y'=-0{,}005y+6$, $v(0)=0$ : solutions, $v(t)=1200\left(1-\e^{-0{,}005t}\right)$, limite, seuil de $50$ litres (contrôle : $t\approx8{,}51$ h, soit $8$ h $31$ min).` },
-    { ref: "Bac 2026, Métropole, 16 juin 2026 (sujet 1), exercice 3, partie A", url: "https://www.apmep.fr/IMG/pdf/BAC_General_Specialite_Sujet_J1_metropole_FK-v2.pdf", h: R`Chauffage : $y'=-0{,}035y+0{,}91$, $T(0)=18$, $T(t)=26-8\e^{-0{,}035t}$ ; la pièce atteint $20\,^\circ$C après environ $82$ minutes (contrôle : $1$ h $22$ min).` },
-    { ref: "Bac 2025, Métropole, 18 juin 2025 (sujet 2), exercice 4, partie B, question 1", url: "https://www.apmep.fr/IMG/pdf/Metropole__spe_J2_18_06_2025_DV_2.pdf", h: R`$y'+0{,}6y=\e^{-0{,}6t}$ avec la solution particulière $t\e^{-0{,}6t}$ : traité dans le cours.` },
+    { ref: "Bac 2026, Métropole, 16 juin 2026 (sujet 1), exercice 3, partie A", url: "https://www.apmep.fr/IMG/pdf/BAC_General_Specialite_Sujet_J1_metropole_FK-v2.pdf", h: R`Chauffage : $y'=-0{,}035y+0{,}91$, $T(0)=18$, $T(t)=26-8\e^{-0{,}035t}$, $t$ en dizaines de minutes ; la pièce atteint $20\,^\circ$C après environ $82$ minutes (contrôle : $1$ h $22$ min).` },
+    { ref: "Bac 2025, Métropole, 18 juin 2025 (sujet 2), exercice 4, partie B, question 1", url: "https://www.apmep.fr/IMG/pdf/Metropole__spe_J2_18_06_2025_DV_2.pdf", h: R`$y'+0{,}6y=\e^{-0{,}6t}$ avec la solution particulière $t\e^{-0{,}6t}$ : c'est l'exemple de la partie 5.` },
     { ref: "Bac 2025, Centres étrangers, 13 juin 2025 (sujet 2), exercice 2, partie C", url: "https://www.apmep.fr/IMG/pdf/Etranger_spe_J2_13_06_2025_DV.pdf", h: R`Réécrire $\frac1{1+\e^{-0{,}2x}}=\frac{\e^{0{,}2x}}{1+\e^{0{,}2x}}$, puis en trouver une primitive (forme $\frac{u'}u$ : $5\ln\left(1+\e^{0{,}2x}\right)$) pour une valeur moyenne.` }
   ],
   retenir: R`
@@ -3675,7 +3749,7 @@ var CH9 = {
     { id: "ipp", titre: "Intégration par parties", html: R`
 [thm|Intégration par parties]Si $u$ et $v$ sont dérivables sur $[a;b]$, à dérivées continues : $$\int_a^bu(x)v'(x)\,dx=\left[u(x)v(x)\right]_a^b-\int_a^bu'(x)v(x)\,dx.$$ (Démonstration exigible.)[/]
 [meth|Choisir $u$ et $v'$]On dérive ce qui se simplifie en dérivant (un polynôme, $\ln x$) et on primitive ce qui se primitive facilement ($\e^x$, $\sin$, $\cos$).[/]
-[ex|Trois calculs (vérifiés numériquement)]
+[ex|Trois calculs]
 <ul><li>$\int_0^1x\e^x\,dx$ : $u=x$, $v'=\e^x$ ; $=\left[x\e^x\right]_0^1-\int_0^1\e^x\,dx=\e-(\e-1)=1$.</li>
 <li>$\int_1^{\e}\ln x\,dx$ : $u=\ln x$, $v'=1$, $v=x$ ; $=\left[x\ln x\right]_1^{\e}-\int_1^{\e}1\,dx=\e-(\e-1)=1$.</li>
 <li>$\int_0^\pi x\sin x\,dx$ : $u=x$, $v'=\sin x$, $v=-\cos x$ ; $=\left[-x\cos x\right]_0^\pi+\int_0^\pi\cos x\,dx=\pi+0=\pi$. (L'affirmation 3 du sujet de Polynésie du 16 juin 2026, qui annonçait $-\pi$, était donc fausse.)</li></ul>[/]` },
@@ -3755,7 +3829,7 @@ print(s, log(2))`, sortie: `0.6928972430599386 0.6931471805599453`,
     { niv: 1, t: "Aire et valeur moyenne", enonce: R`<ol><li>Calculer l'aire du domaine compris entre les courbes de $f(x)=x$ et $g(x)=x^2$ sur $[0;1]$.</li><li>Calculer la valeur moyenne de $\sin$ sur $[0;\pi]$.</li></ol>`,
       corrige: R`<ol><li>Sur $[0;1]$, $x\geq x^2$ : aire $=\int_0^1(x-x^2)\,dx=\frac12-\frac13=\frac16$ u.a.</li><li>$\frac1\pi\int_0^\pi\sin x\,dx=\frac2\pi\approx0{,}637$.</li></ol>` },
     { niv: 2, t: "Intégrations par parties", enonce: R`<p>Calculer : $\int_0^1x\e^{-x}\,dx$ ; $\int_1^{\e}x\ln x\,dx$.</p>`,
-      corrige: R`<ul><li>$u=x$, $v'=\e^{-x}$, $v=-\e^{-x}$ : $\left[-x\e^{-x}\right]_0^1+\int_0^1\e^{-x}\,dx=-\e^{-1}+\left(1-\e^{-1}\right)=1-\frac2\e\approx0{,}264$.</li><li>$u=\ln x$, $v'=x$, $v=\frac{x^2}2$ : $\left[\frac{x^2}2\ln x\right]_1^{\e}-\int_1^{\e}\frac x2\,dx=\frac{\e^2}2-\frac{\e^2-1}4=\frac{\e^2+1}4\approx2{,}097$.</li></ul><p class="stylo">Contrôle : méthode des milieux avec $10\,000$ bandes, mêmes valeurs à $10^{-8}$ près.</p>` },
+      corrige: R`<ul><li>$u=x$, $v'=\e^{-x}$, $v=-\e^{-x}$ : $\left[-x\e^{-x}\right]_0^1+\int_0^1\e^{-x}\,dx=-\e^{-1}+\left(1-\e^{-1}\right)=1-\frac2\e\approx0{,}264$.</li><li>$u=\ln x$, $v'=x$, $v=\frac{x^2}2$ : $\left[\frac{x^2}2\ln x\right]_1^{\e}-\int_1^{\e}\frac x2\,dx=\frac{\e^2}2-\frac{\e^2-1}4=\frac{\e^2+1}4\approx2{,}097$.</li></ul>` },
     { niv: 2, t: "Encadrer", enonce: R`<p>Montrer que pour $x\in[0;1]$, $\frac{1}{2}\leq\frac{1}{1+x^2}\leq1$, et en déduire un encadrement de $J=\int_0^1\frac1{1+x^2}\,dx$.</p>`,
       corrige: R`<p>$1\leq1+x^2\leq2$ sur $[0;1]$ ; la fonction inverse est décroissante sur $]0;+\infty[$ : $\frac12\leq\frac1{1+x^2}\leq1$. En intégrant sur $[0;1]$ : $\frac12\leq J\leq1$. <span class="tag hp">Pour aller plus loin</span> En fait $J=\frac\pi4\approx0{,}785$ (fonction arctangente, hors programme).</p>` },
     { niv: 3, t: "Aire sous $x\\e^{-x}$ (type bac)", enonce: R`<p>Soit $f(x)=x\e^{-x}$ sur $[0;+\infty[$.</p><ol><li>Montrer que $F(x)=-(x+1)\e^{-x}$ est une primitive de $f$.</li><li>Calculer l'aire $\mathcal{A}$ du domaine sous la courbe entre $x=0$ et $x=3$ (valeur exacte, puis approchée à $10^{-3}$).</li><li>En déduire la valeur moyenne de $f$ sur $[0;3]$.</li><li>Pour $t>0$, on pose $A(t)=\int_0^tf(x)\,dx$. Calculer $\lim_{t\to+\infty}A(t)$ et interpréter.</li></ol>`,
@@ -3901,7 +3975,7 @@ var CH10 = {
 [piege|Ce qui change dans l'espace]Dans le plan, deux droites non parallèles se coupent toujours. Dans l'espace, non : elles peuvent ne pas être dans un même plan. Et le critère $xy'-x'y=0$ ne suffit plus pour trois coordonnées : il faut vérifier la proportionnalité sur les trois.[/]`,
   cours: [
     { id: "vecteurs", titre: "Vecteurs de l'espace et translations", html: R`
-<p>Tout ce que tu sais des vecteurs du plan reste vrai dans l'espace : on travaille simplement dans un monde à trois dimensions. Le support du chapitre : le <b>cube</b> $ABCDEFGH$, base $ABCD$ en bas, $EFGH$ au-dessus, $E$ au-dessus de $A$, $F$ au-dessus de $B$, etc.</p>
+<p>Les règles de calcul sur les vecteurs du plan (somme, produit par un réel, relation de Chasles) restent vraies dans l'espace. Les exemples utilisent le <b>cube</b> $ABCDEFGH$, base $ABCD$ en bas, $EFGH$ au-dessus, $E$ au-dessus de $A$, $F$ au-dessus de $B$, etc.</p>
 <div data-anim="cubeChasles"></div>
 [def|Vecteur, translation]À tout couple de points $(A;B)$ on associe le vecteur $\vec{AB}$ : la <b>translation</b> de vecteur $\vec{AB}$ transforme $A$ en $B$. Deux vecteurs sont égaux s'ils ont même direction, même sens et même longueur : $\vec{AB}=\vec{DC}$ si et seulement si $ABCD$ est un parallélogramme (éventuellement aplati). Le vecteur nul $\vec 0=\vec{AA}$.[/]
 [ex|Dans le cube]Les faces sont des carrés, donc des parallélogrammes : $\vec{AB}=\vec{DC}=\vec{EF}=\vec{HG}$, et $\vec{AE}=\vec{BF}=\vec{CG}=\vec{DH}$. Le quadrilatère $ACGE$ est un rectangle (une « tranche diagonale » du cube) : $\vec{AC}=\vec{EG}$.[/]
@@ -4914,7 +4988,7 @@ $$P((x_1;\dots;x_n))=P(x_1)\times P(x_2)\times\dots\times P(x_n).$$[/]
 <p>Quand les épreuves ne sont pas indépendantes, l'arbre reste l'outil : chaque branche porte une probabilité <b>conditionnelle</b>.</p>
 [ex|Un test de dépistage (valeurs d'illustration)]Une maladie touche $2\,\%$ d'une population. Un test est positif chez $95\,\%$ des malades et chez $10\,\%$ des personnes saines. $M$ : « malade », $T$ : « test positif ».
 <ul><li>$P(M\cap T)=0{,}02\times0{,}95=0{,}019$ ; $P(\overline M\cap T)=0{,}98\times0{,}10=0{,}098$.</li><li>Probabilités totales : $P(T)=0{,}019+0{,}098=0{,}117$.</li><li>Sachant que le test est positif : $P_T(M)=\frac{0{,}019}{0{,}117}\approx0{,}162$.</li></ul>
-Un test positif ne donne qu'environ $16\,\%$ de chances d'être malade : la maladie est rare, les faux positifs sont nombreux. C'est un grand classique du bac (sujet de juin 2025 sur les groupes sanguins, sujet de mai 2026 sur les abonnements).[/]
+Un test positif ne donne qu'environ $16\,\%$ de chances d'être malade : la maladie est rare, les faux positifs sont nombreux. Ce type d'exercice revient souvent au bac (sujet de juin 2025 sur les groupes sanguins, sujet de mai 2026 sur les abonnements).[/]
 [meth|Lire un énoncé de probabilités conditionnelles]« Parmi les A, 30 % … » est une probabilité <b>conditionnelle</b> $P_A(\dots)$ (deuxième niveau de l'arbre). « 12 % des abonnés ont choisi A <b>et</b> … » est une intersection $P(A\cap\dots)$ (un chemin entier).[/]` },
     { id: "bernoulli", titre: "Épreuve de Bernoulli, loi de Bernoulli", html: R`
 [def|Épreuve et loi de Bernoulli]Une <b>épreuve de Bernoulli</b> est une expérience à deux issues, appelées succès ($S$, probabilité $p$) et échec ($\overline S$, probabilité $1-p$). La variable $X$ qui vaut $1$ en cas de succès et $0$ en cas d'échec suit la <b>loi de Bernoulli</b> de paramètre $p$.[/]
@@ -5065,7 +5139,7 @@ $$P(X=k)=\binom nk p^k(1-p)^{n-k},\quad k=0,\dots,n.$$[/]
     { q: R`Une variable de Bernoulli de paramètre $0{,}3$ a pour variance :`, c: ["$0{,}3$", "$0{,}09$", "$0{,}21$", "$0{,}7$"], r: 2, e: R`$p(1-p)=0{,}3\times0{,}7$.`, ref: "bernoulli" },
     { q: R`$X\sim\mathcal B(n;p)$ compte :`, c: ["le rang du premier succès", "le nombre de succès en $n$ épreuves indépendantes", "le nombre d'épreuves", "la proportion de succès"], r: 1, e: R`Définition de la loi binomiale.`, ref: "schema" },
     { q: R`$X\sim\mathcal B(5;0{,}7)$. $P(X=3)=$`, c: [R`$0{,}7^3\times0{,}3^2$`, R`$\binom53\,0{,}7^3\times0{,}3^2$`, R`$\binom53\,0{,}7^2\times0{,}3^3$`, R`$3\times0{,}7$`], r: 1, e: R`$\binom nk p^k(1-p)^{n-k}$ avec $n=5$, $k=3$.`, ref: "schema" },
-    { q: R`Le coefficient $\binom nk$ dans la loi binomiale compte :`, c: ["les succès", "les chemins de l'arbre comportant $k$ succès", "les épreuves", "les échecs"], r: 1, e: R`C'est le cœur de la démonstration exigible.`, ref: "schema" },
+    { q: R`Le coefficient $\binom nk$ dans la loi binomiale compte :`, c: ["les succès", "les chemins de l'arbre comportant $k$ succès", "les épreuves", "les échecs"], r: 1, e: R`C'est l'étape de dénombrement de la démonstration exigible.`, ref: "schema" },
     { q: R`$X\sim\mathcal B(10;0{,}2)$. $P(X\geq1)=$`, c: [R`$0{,}2^{10}$`, R`$1-0{,}2^{10}$`, R`$1-0{,}8^{10}$`, R`$10\times0{,}2$`], r: 2, e: R`Contraire de « aucun succès » : $1-(1-p)^n$.`, ref: "calculs" },
     { q: R`Pour $X$ à valeurs entières, $P(X\geq4)=$`, c: [R`$1-P(X\leq4)$`, R`$1-P(X\leq3)$`, R`$P(X\leq4)$`, R`$1-P(X=4)$`], r: 1, e: R`Le contraire de $(X\geq4)$ est $(X\leq3)$.`, ref: "calculs" },
     { q: R`Plus petit $n$ tel que $1-0{,}9^n\geq0{,}99$ :`, c: ["$10$", "$43$", "$44$", "$99$"], r: 2, e: R`$0{,}9^{43}\approx0{,}0108>0{,}01$ et $0{,}9^{44}\approx0{,}0097$.`, ref: "calculs" },
@@ -5372,7 +5446,7 @@ $$E(M_n)=\mu,\qquad V(M_n)=\frac Vn,\qquad\sigma(M_n)=\frac{\sigma}{\sqrt n}.$$[
 <p><b>Espérance.</b> Par linéarité de l'espérance : $E(X)=E(X_1)+\dots+E(X_n)=np$.</p>
 <p><b>Variance.</b> Les épreuves étant indépendantes, les variables $X_1$, …, $X_n$ sont indépendantes ; par additivité de la variance : $V(X)=V(X_1)+\dots+V(X_n)=np(1-p)$.</p>
 <p><b>Écart type.</b> $\sigma(X)=\sqrt{np(1-p)}$. CQFD.</p>
-<p class="stylo">Avec la formule $\sum k\binom nkp^k(1-p)^{n-k}$, le calcul direct serait bien plus long : c'est toute la force de la décomposition en somme.</p>` },
+<p class="stylo">Avec la formule $\sum k\binom nkp^k(1-p)^{n-k}$, le calcul direct serait bien plus long : d'où l'intérêt de la décomposition en somme.</p>` },
     { bo: false, t: "Linéarité de l'espérance sur un univers fini", h: R`
 <p>Sur un univers fini $\Omega=\{\omega_1;\dots;\omega_N\}$, l'espérance est la moyenne des valeurs sur les issues, pondérée par leurs probabilités : $E(X)=\sum_jX(\omega_j)P(\{\omega_j\})$ (on regroupe les issues qui donnent la même valeur pour retrouver la formule usuelle).</p>
 <p>Alors $E(X+Y)=\sum_j(X(\omega_j)+Y(\omega_j))P(\{\omega_j\})=\sum_jX(\omega_j)P(\{\omega_j\})+\sum_jY(\omega_j)P(\{\omega_j\})=E(X)+E(Y)$. De même $E(aX)=aE(X)$.</p>` },
@@ -5426,7 +5500,7 @@ for n in [1, 4, 25, 100, 400]:
     { t: "Calculer une variance", h: R`
 <ol><li>Décompose : $Z=a(X+Y)+b$ par exemple.</li><li>Vérifie (ou cite l'énoncé) que les variables sont <b>indépendantes</b>.</li><li>$V(Z)=a^2(V(X)+V(Y))$ : les constantes additives disparaissent, les coefficients passent au carré.</li><li>Pour l'écart type, prends la racine <b>à la fin</b>.</li></ol>` },
     { t: "Étudier la moyenne d'un échantillon", h: R`
-<p>Repère $n$, $\mu=E(X_1)$ et $V=V(X_1)$. Écris $E(M_n)=\mu$ et $V(M_n)=\frac Vn$ en citant la linéarité et l'indépendance. C'est presque toujours la question qui précède l'inégalité de concentration (chapitre 15).</p>` },
+<p>Repère $n$, $\mu=E(X_1)$ et $V=V(X_1)$. Écris $E(M_n)=\mu$ et $V(M_n)=\frac Vn$ en citant la linéarité et l'indépendance. C'est souvent la question qui précède l'inégalité de concentration (chapitre 15).</p>` },
     { t: "Interpréter une espérance", h: R`
 <p>« Sur un grand nombre de répétitions, la valeur moyenne de $X$ est proche de $E(X)$ ». Exemple : $E(Y)=-1{,}25$ : en répondant au hasard à beaucoup de QCM de ce type, on perdrait en moyenne $1{,}25$ point par QCM.</p>` }
   ],
@@ -5619,12 +5693,12 @@ De façon équivalente, par passage au contraire : $P(|X-\mu|<\delta)\geq1-\frac
 <tr><td>$\geq\sigma$ ($\geq5$)</td><td>$\leq1$ : n'apprend rien</td><td>$\approx0{,}368$</td></tr>
 <tr><td>$\geq2\sigma$ ($\geq10$)</td><td>$\leq0{,}25$</td><td>$\approx0{,}057$</td></tr>
 <tr><td>$\geq3\sigma$ ($\geq15$)</td><td>$\leq0{,}111$</td><td>$\approx0{,}004$</td></tr></table></div>
-<p>Le programme insiste : <b>des écarts de l'ordre de $\sigma$ sont normaux</b>, des écarts de quelques $\sigma$ deviennent improbables. L'inégalité garantit au plus $\frac14$ pour $2\sigma$, alors que pour beaucoup de lois rencontrées la probabilité réelle est de l'ordre de $0{,}05$. Le prix de l'universalité, c'est la grossièreté de la borne.</p>
+<p>Le programme insiste : <b>des écarts de l'ordre de $\sigma$ sont normaux</b>, des écarts de quelques $\sigma$ deviennent improbables. L'inégalité garantit au plus $\frac14$ pour $2\sigma$, alors que pour beaucoup de lois rencontrées la probabilité réelle est de l'ordre de $0{,}05$. Une borne valable pour toutes les lois est forcément large.</p>
 [piege|Une borne au-dessus de $1$]Si $\delta\leq\sigma$, alors $\frac V{\delta^2}\geq1$ : l'inégalité est vraie mais n'apporte rien (une probabilité est toujours $\leq1$).[/]` },
     { id: "concentration", titre: "L'inégalité de concentration", html: R`
 [thm|Inégalité de concentration]Soit $M_n$ la moyenne d'un échantillon de taille $n$ d'une variable aléatoire d'espérance $\mu$ et de variance $V$. Pour tout $\delta>0$ :
 $$P(|M_n-\mu|\geq\delta)\leq\frac{V}{n\delta^2}.$$[/]
-<p><b>D'où ça vient.</b> C'est Bienaymé-Tchebychev appliquée à $M_n$, dont l'espérance est $\mu$ et la variance $\frac Vn$ (chapitre 14). Le $n$ au dénominateur dit tout : à précision $\delta$ fixée, la borne tend vers $0$ quand $n$ grandit.</p>
+<p><b>D'où ça vient.</b> C'est Bienaymé-Tchebychev appliquée à $M_n$, dont l'espérance est $\mu$ et la variance $\frac Vn$ (chapitre 14). Grâce au $n$ au dénominateur, à précision $\delta$ fixée, la borne tend vers $0$ quand $n$ grandit.</p>
 <div data-anim="lgn"></div>
 [ex|La moyenne de $100$ lancers de dé]$P(|M_{100}-3{,}5|\geq0{,}5)\leq\frac{35/12}{100\times0{,}25}\approx0{,}117$ : il y a au moins $88\,\%$ de chances que la moyenne de $100$ lancers soit strictement comprise entre $3$ et $4$.[/]
 [ex|Fréquence d'un événement]Si $X_i$ suit la loi de Bernoulli de paramètre $p$, $M_n=F_n$ est la fréquence des succès, $\mu=p$, $V=p(1-p)\leq\frac14$. Donc $P(|F_n-p|\geq\delta)\leq\frac{p(1-p)}{n\delta^2}\leq\frac1{4n\delta^2}$, quelle que soit la valeur (inconnue) de $p$.[/]` },
@@ -5639,7 +5713,7 @@ On prend le plus petit entier qui convient. C'est une condition suffisante : une
     { id: "lgn", titre: "La loi des grands nombres", html: R`
 [thm|Loi (faible) des grands nombres]Soit $M_n$ la moyenne d'un échantillon de taille $n$ d'une variable aléatoire d'espérance $\mu$. Pour tout réel $\delta>0$ :
 $$\lim_{n\to+\infty}P(|M_n-\mu|\geq\delta)=0.$$[/]
-<p><b>Lecture.</b> Aussi petite que soit la précision $\delta$ choisie, la probabilité que la moyenne de l'échantillon s'écarte de $\mu$ d'au moins $\delta$ tend vers $0$. Appliquée aux fréquences : la fréquence d'apparition d'un événement dans $n$ répétitions indépendantes se rapproche de sa probabilité. C'est ce qui justifie l'estimation d'une probabilité par une fréquence, les sondages, et toutes les simulations de ce site.</p>
+<p><b>Lecture.</b> Aussi petite que soit la précision $\delta$ choisie, la probabilité que la moyenne de l'échantillon s'écarte de $\mu$ d'au moins $\delta$ tend vers $0$. Appliquée aux fréquences : la fréquence d'apparition d'un événement dans $n$ répétitions indépendantes se rapproche de sa probabilité. C'est ce qui justifie l'estimation d'une probabilité par une fréquence, les sondages, et les simulations par ordinateur.</p>
 [ex|Une pièce équilibrée]Avec $n=10\,000$ lancers, $P(|F_n-0{,}5|\geq0{,}01)\leq\frac{0{,}25}{10\,000\times0{,}0001}=0{,}25$ (calcul exact : environ $0{,}047$) ; avec $n=1\,000\,000$, la borne devient $0{,}0025$.[/]
 [piege|La « loi des séries » n'existe pas]Après dix « pile », la pièce n'a pas « besoin » de faire « face » : les lancers sont indépendants, la probabilité reste $\frac12$. La loi des grands nombres ne dit pas que les écarts se <b>compensent</b> : l'écart absolu $S_n-np$ est typiquement de l'ordre de $\sqrt n$, il peut grandir ; c'est l'écart <b>relatif</b> $\frac{S_n}n-p$, de l'ordre de $\frac1{\sqrt n}$, qui tend vers $0$.[/]
 [hist|Le « théorème d'or »]Jacques Bernoulli démontre la loi des grands nombres pour les fréquences dans l'<i>Ars Conjectandi</i> (1713), qu'il appelait son « théorème d'or ». Bienaymé (1853, publication en 1867) puis Tchebychev (1867) établissent l'inégalité qui porte leurs noms ; elle donne une démonstration bien plus simple de la loi des grands nombres.[/]
@@ -5971,7 +6045,7 @@ var PAGES = (function () {
   var EPREUVE = String.raw`
 <div class="fil"><a href="#accueil">Accueil</a> › Préparer le bac</div>
 <h1>L'épreuve de spécialité</h1>
-<p>Ce qui suit est tiré du texte officiel qui définit l'épreuve : note de service du 11 septembre 2026, publiée au <b>Bulletin officiel spécial n° 4 du 17 septembre 2026</b> (même numéro que les autres épreuves de spécialité, qui s'appliquent à compter de la session 2027).</p>
+<p>Source : note de service du 11 septembre 2026, publiée au <b>Bulletin officiel spécial n° 4 du 17 septembre 2026</b> (même numéro que les autres épreuves de spécialité, qui s'appliquent à compter de la session 2027).</p>
 <div class="tab-wrap"><table>
 <tr><th>Durée</th><td>4 heures, épreuve écrite.</td></tr>
 <tr><th>Coefficient</th><td>16 (sur un total de 100 au baccalauréat général), comme chaque épreuve de spécialité.</td></tr>
@@ -5981,12 +6055,12 @@ var PAGES = (function () {
 <tr><th>Calculatrice</th><td>Le sujet précise si elle est autorisée, « dans les conditions précisées par les textes en vigueur » : en pratique, calculatrice avec <b>mode examen</b> activé, ou calculatrice « type collège » sans mémoire.</td></tr>
 <tr><th>Oral de contrôle</th><td>Au second groupe : 20 minutes de préparation, 20 minutes d'entretien sur au moins deux questions de parties différentes du programme ; calculatrice autorisée.</td></tr>
 </table></div>
-<div class="boite piege"><span class="lab">À ne pas confondre</span><div class="corps"><p>La partie « automatismes » sans calculatrice, sous forme de QCM, appartient à l'<b>épreuve anticipée de mathématiques</b> passée en fin de Première, pas à l'épreuve de spécialité de Terminale. Les automatismes restent indispensables : ils font gagner du temps partout.</p><p>Nouveau programme : un programme de Terminale rénové a été publié au BO du 2 avril 2026, mais il n'entre en application qu'à la rentrée 2027. <b>Pour le bac 2027, c'est le programme de 2019 qui s'applique</b> : celui de ce site.</p></div></div>
+<div class="boite piege"><span class="lab">À ne pas confondre</span><div class="corps"><p>La partie « automatismes » sans calculatrice, sous forme de QCM, appartient à l'<b>épreuve anticipée de mathématiques</b> passée en fin de Première, pas à l'épreuve de spécialité de Terminale.</p><p>Nouveau programme : un programme de Terminale rénové a été publié au BO du 2 avril 2026, mais il n'entre en application qu'à la rentrée 2027. <b>Pour le bac 2027, c'est le programme de 2019 qui s'applique</b> : celui de ce site.</p></div></div>
 
 <h2>Ce que l'on trouve dans les sujets</h2>
 <p>Sur les sujets de 2024 à 2026 publiés par l'APMEP, presque chaque sujet contient : un exercice de <b>probabilités</b> (arbre, loi binomiale), un exercice de <b>géométrie dans l'espace</b>, un exercice sur les <b>suites</b> (récurrence, limite, algorithme de seuil en Python), un exercice sur les <b>fonctions</b> (limites, dérivée, convexité, logarithme, équation différentielle). Les questions de type <b>vrai/faux à justifier</b> sont fréquentes : une réponse non justifiée ne rapporte rien.</p>
 
-<h2>La méthode, pas à pas</h2>
+<h2>La méthode</h2>
 <ol>
 <li><b>Lire tout le sujet (10 minutes).</b> Repère les quatre thèmes et les questions que tu sais faire. Commence par l'exercice où tu es le plus à l'aise.</li>
 <li><b>Gérer le temps.</b> Compte environ 50 minutes par exercice, et garde 15 minutes pour relire. Un exercice sur 4 points mérite moins de temps qu'un exercice sur 8.</li>
@@ -6000,7 +6074,7 @@ var PAGES = (function () {
 <h2>Un corrigé commenté</h2>
 <p><b>Sujet : bac 2025, Métropole, 17 juin 2025 (sujet 1), exercice 4, partie A</b> (<a href="https://www.apmep.fr/IMG/pdf/Metro_J1_17_06_2025_DV.pdf" target="_blank" rel="noopener">sujet sur le site de l'APMEP</a>). Résumé de l'énoncé : la superficie (en hectares) recouverte par la posidonie au 1er juillet de l'année $2024+n$ est $u_n$, avec $u_0=1$ et $u_{n+1}=-0{,}02u_n^2+1{,}3u_n$. On note $h(x)=-0{,}02x^2+1{,}3x$, admise croissante sur $[0;20]$.</p>
 <div class="boite ex"><span class="lab">Question 1 · Calculer $u_1$</span><div class="corps"><p>$u_1=h(u_0)=-0{,}02\times1^2+1{,}3\times1=1{,}28$. Au 1er juillet 2025, la posidonie recouvrirait $1{,}28$ ha.</p><p class="stylo">Commentaire : on conclut dans le contexte, avec l'unité.</p></div></div>
-<div class="boite ex"><span class="lab">Question 2a · Montrer que $1\leq u_n\leq u_{n+1}\leq20$</span><div class="corps"><p>Pour $n\in\N$, $P(n)$ : « $1\leq u_n\leq u_{n+1}\leq20$ ».</p><p><b>Initialisation</b> : $u_0=1$ et $u_1=1{,}28$, donc $1\leq1\leq1{,}28\leq20$.</p><p><b>Hérédité</b> : soit $k\in\N$ tel que $1\leq u_k\leq u_{k+1}\leq20$. La fonction $h$ est croissante sur $[0;20]$, donc $h(1)\leq h(u_k)\leq h(u_{k+1})\leq h(20)$, c'est-à-dire $1{,}28\leq u_{k+1}\leq u_{k+2}\leq18$, d'où $1\leq u_{k+1}\leq u_{k+2}\leq20$.</p><p><b>Conclusion</b> : par récurrence, $P(n)$ est vraie pour tout $n\in\N$.</p><p class="stylo">Commentaire : c'est la question la plus rentable. Le correcteur attend le mot « croissante » et le calcul de $h(1)$ et $h(20)$.</p></div></div>
+<div class="boite ex"><span class="lab">Question 2a · Montrer que $1\leq u_n\leq u_{n+1}\leq20$</span><div class="corps"><p>Pour $n\in\N$, $P(n)$ : « $1\leq u_n\leq u_{n+1}\leq20$ ».</p><p><b>Initialisation</b> : $u_0=1$ et $u_1=1{,}28$, donc $1\leq1\leq1{,}28\leq20$.</p><p><b>Hérédité</b> : soit $k\in\N$ tel que $1\leq u_k\leq u_{k+1}\leq20$. La fonction $h$ est croissante sur $[0;20]$, donc $h(1)\leq h(u_k)\leq h(u_{k+1})\leq h(20)$, c'est-à-dire $1{,}28\leq u_{k+1}\leq u_{k+2}\leq18$, d'où $1\leq u_{k+1}\leq u_{k+2}\leq20$.</p><p><b>Conclusion</b> : par récurrence, $P(n)$ est vraie pour tout $n\in\N$.</p><p class="stylo">Commentaire : le correcteur attend le mot « croissante » et le calcul de $h(1)$ et $h(20)$.</p></div></div>
 <div class="boite ex"><span class="lab">Question 2b · En déduire que $(u_n)$ converge</span><div class="corps"><p>D'après 2a, la suite est croissante ($u_n\leq u_{n+1}$) et majorée par $20$. Toute suite croissante et majorée converge : $(u_n)$ converge vers une limite $L$, et $1\leq L\leq20$.</p></div></div>
 <div class="boite ex"><span class="lab">Question 2c · Justifier que $L=15$</span><div class="corps"><p>$h$ est continue sur $[0;20]$ (fonction polynôme) et $u_{n+1}=h(u_n)$ : la limite vérifie $h(L)=L$. Or $h(x)=x\iff-0{,}02x^2+0{,}3x=0\iff-0{,}02x(x-15)=0\iff x=0$ ou $x=15$. Comme $L\geq1$, $L=15$.</p><p class="stylo">Commentaire : l'argument « $h$ continue » est indispensable (chapitre 4) ; l'exclusion de $0$ grâce à $L\geq1$ aussi.</p></div></div>
 <div class="boite ex"><span class="lab">Question 3 · Seuil de 14 hectares</span><div class="corps"><p>a. La suite converge vers $15>14$ : l'intervalle ouvert $]14;16[$ contient $15$, donc il contient tous les termes à partir d'un certain rang. La superficie finira par dépasser $14$ ha.</p><p>b. Algorithme complété :</p>
@@ -6020,43 +6094,95 @@ def seuil():
 <ul><li><b>Coefficient 8</b> ; 20 minutes de préparation, 20 minutes d'épreuve ; aucun matériel hormis de quoi écrire (un tableau peut être disponible).</li>
 <li>Tu présentes au jury <b>deux questions</b> adossées à tes deux spécialités (une par spécialité, ou transversales) ; le jury en choisit une.</li>
 <li><b>Premier temps (10 min)</b>, debout : tu expliques pourquoi tu as choisi la question, tu la développes et tu y réponds. <b>Second temps (10 min)</b> : échange avec le jury, qui peut t'interroger sur tout le programme du cycle terminal de tes spécialités, en lien avec ta question.</li></ul>
-<div class="boite meth"><span class="lab">Des idées de questions en maths</span><div class="corps"><ul><li>Peut-on démontrer une infinité de résultats en deux lignes ? (la récurrence)</li><li>Comment une calculatrice trouve-t-elle $\sqrt2$ ? (dichotomie, méthode de Héron)</li><li>Pourquoi l'exponentielle finit-elle toujours par dépasser les puissances ? (croissances comparées)</li><li>Combien de mots de passe faut-il essayer pour en casser un ? (dénombrement)</li><li>Une suite peut-elle modéliser une population ou une épidémie ? (suites $u_{n+1}=f(u_n)$)</li></ul><p>Choisis une question qui t'intéresse vraiment, et prépare un exemple chiffré que tu sais refaire au tableau.</p></div></div>`;
+<div class="boite meth"><span class="lab">Des idées de questions en maths</span><div class="corps"><ul><li>Peut-on démontrer une infinité de résultats en deux lignes ? (la récurrence)</li><li>Comment une calculatrice trouve-t-elle $\sqrt2$ ? (dichotomie, méthode de Héron)</li><li>Pourquoi l'exponentielle finit-elle toujours par dépasser les puissances ? (croissances comparées)</li><li>Combien de mots de passe faut-il essayer pour en casser un ? (dénombrement)</li><li>Une suite peut-elle modéliser une population ou une épidémie ? (suites $u_{n+1}=f(u_n)$)</li></ul></div></div>`;
 
   var RESS = [
     ["Textes officiels", [
-      ["Programme de spécialité de Terminale (PDF, Eduscol)", "https://eduscol.education.fr/document/24568/download", "Le texte qui fait foi : contenus, capacités, démonstrations et algorithmes de chaque chapitre (BO spécial n° 8 du 25 juillet 2019)."],
+      ["Programme de spécialité de Terminale (PDF, Eduscol)", "https://eduscol.education.fr/document/24568/download", "Le texte qui fait foi : contenus, capacités, démonstrations et algorithmes de chaque chapitre (BO spécial n° 8 du 25 juillet 2019).", true],
       ["Programmes et ressources en mathématiques, voie générale et technologique (Eduscol)", "https://eduscol.education.gouv.fr/5817/programmes-et-ressources-en-mathematiques-voie-gt", "Page officielle qui rassemble programmes, ressources d'accompagnement et informations sur les nouveaux programmes."],
-      ["BO spécial n° 4 du 17 septembre 2026 (PDF)", "https://www.education.gouv.fr/sites/default/files/document/20260917boenjsspe4pdf-520753.pdf", "Définition des épreuves à compter de la session 2027 : épreuve de spécialité mathématiques (4 h, quatre exercices), Grand oral, maîtrise de la langue."]
+      ["Épreuve terminale de l'enseignement de spécialité mathématiques", "https://www.education.gouv.fr/bo/2026/Hebdo4/MENE2622642N", "Note de service du 11 septembre 2026, publiée au BO spécial n° 4 : définition de l'épreuve écrite à partir de la session 2027.", true],
+      ["BO spécial n° 4 du 17 septembre 2026 (PDF)", "https://www.education.gouv.fr/sites/default/files/document/20260917boenjsspe4pdf-520753.pdf", "Définition des épreuves à compter de la session 2027 : épreuve de spécialité mathématiques (4 h, quatre exercices), Grand oral, maîtrise de la langue.", true],
+      ["Calendrier 2027 des épreuves du baccalauréat (BO spécial n° 2 du 25 août 2026)", "https://www.education.gouv.fr/bo/2026/Special2/MENE2622686N", "Dates des épreuves de la session 2027, dont les écrits de spécialité du 16 au 18 juin 2027."]
     ]],
     ["Annales officielles et corrigés", [
-      ["APMEP : annales de Terminale générale", "https://www.apmep.fr/Annales-Terminale-Generale", "Tous les sujets du bac depuis des décennies, avec corrigés gratuits rédigés par des professeurs. La référence."],
-      ["APMEP : sujets 2026", "https://www.apmep.fr/Annee-2026", "Métropole, centres étrangers, Asie, Polynésie, Amérique du Nord, Antilles-Guyane…"],
-      ["APMEP : sujets 2025", "https://www.apmep.fr/Annee-2025", "Les sujets 2025 avec leurs corrigés."],
-      ["APMEP : exercices regroupés par type", "https://www.apmep.fr/Les-exercices-regroupes-par-type", "Pour travailler un thème précis d'annales en annales."]
+      ["APMEP : annales de Terminale générale", "https://www.apmep.fr/Annales-Terminale-Generale", "Tous les sujets du bac depuis des décennies, avec corrigés gratuits rédigés par des professeurs.", true],
+      ["APMEP : sujets 2026", "https://www.apmep.fr/Annee-2026", "Métropole, centres étrangers, Asie, Polynésie, Amérique du Nord, Antilles-Guyane…", true],
+      ["APMEP : sujets 2025", "https://www.apmep.fr/Annee-2025", "Les sujets 2025 avec leurs corrigés.", true],
+      ["APMEP : sujets 2024", "https://www.apmep.fr/Annee-2024", "Les sujets de la session 2024 (Métropole, centres étrangers, septembre…) avec leurs corrigés.", true],
+      ["APMEP : sujets 2023", "https://www.apmep.fr/Annee-2023", "Les sujets de la session 2023 avec leurs corrigés."],
+      ["APMEP : exercices regroupés par type", "https://www.apmep.fr/Les-exercices-regroupes-par-type", "Pour travailler un thème précis d'annales en annales."],
+      ["Brevet, Bac et CAP : les sujets des examens 2026", "https://www.education.gouv.fr/brevet-bac-et-cap-les-sujets-des-examens-2026-504911", "Ministère de l'Éducation nationale : sujets officiels de la session 2026 en PDF, classés par zone (Métropole, centres étrangers, outre-mer)."],
+      ["Annales des épreuves du baccalauréat des voies générale et technologique (Eduscol)", "https://eduscol.education.gouv.fr/5199/annales-des-epreuves-du-baccalaureat-des-voies-generale-et-technologique", "Page officielle des sujets des épreuves écrites de spécialité des sessions passées."],
+      ["Lumni : spécialité Maths, sujets et corrigés du bac 2026", "https://www.lumni.fr/article/specialite-maths-sujets-et-corriges-bac-2026", "Les sujets de l'épreuve de juin 2026 et leurs corrigés, sur la plateforme éducative de l'audiovisuel public."]
     ]],
     ["Manuels", [
       ["Lelivrescolaire.fr : Mathématiques Terminale spécialité", "https://www.lelivrescolaire.fr/manuels/mathematiques-specialite-terminale-2020", "Manuel consultable en ligne sur le site de l'éditeur (certaines fonctions demandent un compte). Ordre : combinatoire, espace, suites, limites, continuité, dérivation…"],
-      ["Sésamath : livret Première / Terminale spécialité", "https://manuel.sesamath.net/numerique/?ouvrage=cah1ere_tle_spe_2022", "Ressource libre et gratuite de l'association Sésamath, consultable en ligne."]
+      ["Sésamath : livret Première / Terminale spécialité", "https://manuel.sesamath.net/numerique/?ouvrage=cah1ere_tle_spe_2022", "Ressource libre et gratuite de l'association Sésamath, consultable en ligne."],
+      ["Manuels et cahiers Sésamath", "https://manuel.sesamath.net/", "Tous les manuels et cahiers de l'association Sésamath en version numérique gratuite, avec leurs sources téléchargeables."]
     ]],
-    ["Cours et vidéos", [
+    ["Cours en ligne", [
       ["Yvan Monka, maths et tiques : cours de Terminale", "https://www.maths-et-tiques.fr/index.php/cours-maths/niveau-terminale", "Cours en PDF et vidéos courtes pour chaque chapitre, gratuits."],
+      ["Yvan Monka : formulaire de Terminale spécialité (PDF)", "https://www.maths-et-tiques.fr/telech/FormTSPE.pdf", "Tout le cours de spécialité résumé en sept pages : formules, propriétés et méthodes."],
+      ["Lumni : Maths en Terminale", "https://www.lumni.fr/lycee/terminale/mathematiques", "Leçons, vidéos et quiz de l'audiovisuel public, classés par thème : analyse, algèbre et géométrie, probabilités, algorithmique."],
+      ["Lumni : Révisions Bac Mathématiques", "https://www.lumni.fr/dossier/revisions-bac-mathematiques", "Dossier de révision : format de l'épreuve, vidéos et quiz sur les notions du programme de spécialité."],
+      ["Bibm@th, la bibliothèque des mathématiques", "https://www.bibmath.net/", "Cours, exercices corrigés, formulaires, biographies de mathématiciens et dictionnaire des mathématiques, en accès libre."],
+      ["Site de mathématiques de l'académie de Nancy-Metz", "https://sites.ac-nancy-metz.fr/mathematiques/", "Actualités officielles du bac, textes, ressources des professeurs."]
+    ]],
+    ["Vidéos par chapitre", [
       ["Yvan Monka sur YouTube", "https://www.youtube.com/@YMONKA", "Des centaines de vidéos de méthode, une notion par vidéo."],
+      ["LE COURS : Les suites - Terminale", "https://www.youtube.com/watch?v=MJv7_pkFcdA", "Yvan Monka. Chapitre « Suites » : convergence, suites géométriques, théorème de convergence monotone."],
+      ["Apprendre à effectuer une démonstration par récurrence - Terminale", "https://www.youtube.com/watch?v=udGGlHdSAgc", "Yvan Monka. Chapitre « Récurrence » : les trois étapes de la démonstration, sur un exemple."],
+      ["DEMONSTRATION (par récurrence) : L'inégalité de Bernoulli - Terminale", "https://www.youtube.com/watch?v=H6XJ2tB1_fg", "Yvan Monka. Une démonstration exigible au programme, rédigée pas à pas."],
+      ["LE COURS : Notion de limite d'une fonction - Terminale", "https://www.youtube.com/watch?v=YPwJyYDsmxM", "Yvan Monka. Chapitre « Limites » : limites en l'infini et en un réel, asymptotes, opérations."],
+      ["LE COURS : Dérivation - Terminale", "https://www.youtube.com/watch?v=XAgdHblbajE", "Yvan Monka. Rappels et compléments de dérivation : dérivée d'une composée."],
+      ["LE COURS : Continuité d'une fonction - Terminale", "https://www.youtube.com/watch?v=9SSEUoyHh2s", "Yvan Monka. Continuité, théorème des valeurs intermédiaires."],
+      ["LE COURS : Convexité - Terminale", "https://www.youtube.com/watch?v=gge4xdn6cFA", "Yvan Monka. Fonctions convexes et concaves, dérivée seconde, point d'inflexion."],
+      ["Les bases de l'analyse combinatoire", "https://www.youtube.com/watch?v=VVY4K-OT4FI", "Yvan Monka. Chapitre « Combinatoire » : listes, arrangements, permutations, combinaisons."],
+      ["LE COURS : Logarithme népérien - Terminale", "https://www.youtube.com/watch?v=VJns0RfVWGg", "Yvan Monka. Chapitre « Logarithme » : définition, propriétés algébriques, étude de la fonction."],
+      ["Résoudre une équation du type cos(x)=a ou sin(x)=a - Terminale", "https://www.youtube.com/watch?v=p6U55YsS440", "Yvan Monka. Chapitre « Sinus et cosinus » : résolution d'équations trigonométriques sur le cercle."],
+      ["LE COURS : Les primitives - Terminale", "https://www.youtube.com/watch?v=bQ-eS1zZCdw", "Yvan Monka. Chapitre « Primitives, équations différentielles » : primitives usuelles et opérations."],
+      ["LE COURS : Équations différentielles - Terminale", "https://www.youtube.com/watch?v=qHF5kiDFkW8", "Yvan Monka. Équations y' = ay et y' = ay + b, et leurs solutions."],
+      ["LE COURS : Intégration - Terminale", "https://www.youtube.com/watch?v=pFKzXZrMVxs", "Yvan Monka. Chapitre « Calcul intégral » : intégrale et aire, propriétés, intégration par parties."],
+      ["LE COURS : Vecteurs, droites et plans de l'espace - Terminale", "https://www.youtube.com/watch?v=EoT48VtnUJ4", "Yvan Monka. Chapitre « Vecteurs de l'espace » : combinaisons linéaires, bases, repères."],
+      ["LE COURS : Positions relatives, parallélisme, orthogonalité dans l'espace - Terminale", "https://www.youtube.com/watch?v=aostYZK5jkE", "Yvan Monka. Positions relatives de droites et de plans dans l'espace."],
+      ["LE COURS : Produit scalaire de l'espace - Terminale", "https://www.youtube.com/watch?v=pMQBaCqLPsQ", "Yvan Monka. Chapitre « Orthogonalité » : produit scalaire, vecteur normal, projeté orthogonal."],
+      ["LE COURS : Représentation paramétrique, équation cartésienne - Terminale", "https://www.youtube.com/watch?v=naOM6YG6DJc", "Yvan Monka. Chapitre « Droites et plans repérés »."],
+      ["LE COURS : Loi binomiale - Terminale", "https://www.youtube.com/watch?v=xMmfPUoBTtM", "Yvan Monka. Chapitre « Loi binomiale » : schéma de Bernoulli, coefficients binomiaux, espérance."],
+      ["LE COURS : Somme de variables aléatoires - Terminale", "https://www.youtube.com/watch?v=GweMOVratYI", "Yvan Monka. Chapitre « Sommes de variables » : linéarité de l'espérance, variance d'une somme."],
+      ["LE COURS : Concentration, loi des grands nombres - Terminale", "https://www.youtube.com/watch?v=_ZzxgjAxrt4", "Yvan Monka. Chapitre « Loi des grands nombres » : Bienaymé-Tchebychev, inégalité de concentration."],
+      ["Prépare le Bac (playlist d'Yvan Monka)", "https://www.youtube.com/playlist?list=PLVUDmbpupCarel-yIVSv9c0sz9uuldDNv", "Exercices de sujets de bac corrigés en vidéo."],
       ["Hedacademy sur YouTube", "https://www.youtube.com/@hedacademy", "Exercices corrigés au tableau, du calcul de base au bac."]
     ]],
-    ["S'exercer et programmer", [
-      ["MathALÉA (CoopMaths)", "https://coopmaths.fr/alea/", "Exercices générés aléatoirement, avec correction : idéal pour les automatismes."],
+    ["Histoire et culture mathématique", [
+      ["Images des mathématiques (CNRS)", "https://images.math.cnrs.fr/", "Articles et billets écrits par des mathématiciennes et des mathématiciens sur la recherche contemporaine."],
+      ["CultureMath (ENS)", "https://culturemath.ens.fr/", "Site de l'École normale supérieure : articles classés par thème (analyse, probabilités, géométrie, histoire des mathématiques, biographies), ressources pour le lycée."],
+      ["MacTutor History of Mathematics", "https://mathshistory.st-andrews.ac.uk/", "Biographies de mathématiciens et histoire des notions, par l'université de St Andrews (en anglais)."],
+      ["Lumni : Histoire des mathématiques", "https://www.lumni.fr/dossier/histoire-des-mathematiques", "Dossier de vidéos sur l'origine des notions : le zéro, le nombre π, l'algèbre, les probabilités."],
+      ["Lumni : La grande aventure des maths", "https://www.lumni.fr/programme/la-grande-aventure-des-maths", "Série de vidéos sur l'invention des notions vues au lycée : probabilités, algèbre, et d'autres."],
+      ["Yvan Monka : histoire des maths", "https://www.maths-et-tiques.fr/index.php/histoire-des-maths", "Une brève histoire des mathématiques en 8 minutes, puis des dossiers : nombres, géométrie, algèbre, problèmes historiques, mathématiciens célèbres."],
+      ["Mickaël Launay (Micmaths) sur YouTube", "https://www.youtube.com/@Micmaths", "Chaîne de vulgarisation mathématique : histoire des nombres, géométrie, probabilités, énigmes."],
+      ["El Jj sur YouTube", "https://www.youtube.com/@ElJj", "Chaîne de vulgarisation mathématique : logique, infini, combinatoire, curiosités."],
+      ["3Blue1Brown sur YouTube", "https://www.youtube.com/@3blue1brown", "Chaîne de Grant Sanderson : explications animées de l'analyse, des probabilités et de l'algèbre linéaire (en anglais, sous-titres disponibles)."]
+    ]],
+    ["S'exercer, calculer, programmer", [
+      ["MathALÉA (CoopMaths)", "https://coopmaths.fr/alea/", "Exercices générés aléatoirement, avec correction."],
       ["Basthon : Python dans le navigateur", "https://basthon.fr/", "Pour tester les programmes Python du site sans rien installer."],
+      ["Capytale", "https://capytale2.ac-paris.fr/", "Service de l'Éducation nationale pour programmer en Python dans le navigateur ; accès par l'ENT de l'établissement."],
+      ["Documentation Python : module math", "https://docs.python.org/fr/3/library/math.html", "Les fonctions mathématiques de Python : exp, log, sqrt, sin, cos, comb, factorial."],
+      ["Documentation Python : module random", "https://docs.python.org/fr/3/library/random.html", "Tirages aléatoires pour simuler une loi binomiale ou un échantillon : random, randint, choice."],
       ["GeoGebra Calculatrice", "https://www.geogebra.org/calculator", "Tracer une courbe, une suite, une tangente, pour vérifier une conjecture."],
-      ["Site de mathématiques de l'académie de Nancy-Metz", "https://sites.ac-nancy-metz.fr/mathematiques/", "Actualités officielles du bac, textes, ressources des professeurs."]
+      ["GeoGebra 3D", "https://www.geogebra.org/3d", "Calculatrice 3D : points, droites, plans et vecteurs de l'espace, pour visualiser un exercice de géométrie."],
+      ["Desmos : calculatrice graphique", "https://www.desmos.com/calculator?lang=fr", "Calculatrice graphique en ligne et gratuite, avec curseurs pour faire varier un paramètre."],
+      ["Émulateur de la calculatrice NumWorks", "https://www.numworks.com/fr/emulateur/graphique/", "La calculatrice graphique NumWorks en ligne, avec son application Python."]
     ]]
   ];
   function ressources() {
-    var h = '<div class="fil"><a href="#accueil">Accueil</a> › Préparer le bac</div><h1>Ressources</h1><p>Chaque lien a été vérifié. Les manuels payants (Hachette, Nathan, Hatier, Bordas…) ne sont pas listés : ton lycée t\'en prête souvent un.</p>';
+    var h = '<div class="fil"><a href="#accueil">Accueil</a> › Préparer le bac</div><h1>Ressources</h1>';
     RESS.forEach(function (g) {
       h += "<h2>" + g[0] + "</h2>";
-      g[1].forEach(function (r) { h += '<div class="annale"><b><a href="' + r[1] + '" target="_blank" rel="noopener">' + r[0] + "</a></b><br>" + r[2] + "</div>"; });
+      g[1].forEach(function (r) { h += '<div class="annale"><b><a href="' + r[1] + '" target="_blank" rel="noopener">' + r[0] + "</a></b>" + (r[3] ? " <small>(source du site)</small>" : "") + "<br>" + r[2] + "</div>"; });
     });
-    h += '<h2>À propos de ce site</h2><p>Contenu original, rédigé d\'après le programme officiel ; les exercices sont inventés pour le site (signalé à chaque fois) et leurs résultats recalculés par programme ; les références d\'annales renvoient aux sujets officiels publiés par l\'APMEP. Les formules sont affichées en MathML, avec une police mathématique réduite tirée de STIX Two Math (licence SIL Open Font License 1.1, fichier <code>OFL-STIX.txt</code>).</p>';
+    h += '<h2>À propos de ce site</h2><p>Exercices inventés pour le site (signalé à chaque fois). Annales : sujets officiels publiés par l\'APMEP. Les formules sont affichées en MathML, avec une police mathématique réduite tirée de STIX Two Math (licence SIL Open Font License 1.1, fichier <code>OFL-STIX.txt</code>).</p>';
     return h;
   }
   return {
@@ -6123,12 +6249,12 @@ def seuil():
   function onglets(c) { return (video(c) ? [["video", "▶ Vidéo"]] : []).concat(ONGLETS); }
   function pageVideo(c) {
     var v = video(c);
-    return '<p class="no-print">Tout le chapitre en vidéo' + (v.min ? " (environ " + v.min + " min)" : "") + ' : le cours, les démonstrations, les pièges et des exercices corrigés, avec un arrêt « À toi » avant chaque correction. Le quiz est sous la vidéo.</p>' +
+    return (v.min ? '<p class="no-print">Environ ' + v.min + ' min</p>' : "") +
       '<div class="video-c"><iframe src="serie/' + v.code + '.html?embed=1" title="Chapitre ' + c.num + " — " + esc(c.titre) + ' : le cours en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + v.code + '"></iframe></div>';
   }
   function enteteCh(c, onglet) {
     var h = '<div class="fil"><a href="#accueil">Accueil</a> › ' + esc(c.partie) + "</div>";
-    h += '<div class="titre-ch"><span class="gros">' + c.num + '</span><div><h1>' + esc(c.titre) + "</h1><p>" + F(c.sous || "") + "</p></div></div>";
+    h += '<div class="titre-ch"><span class="gros">' + c.num + '</span><div><h1>' + esc(c.titre) + "</h1></div></div>";
     if (c.statut === "ok") {
       h += '<nav class="onglets" aria-label="Parties du chapitre">';
       onglets(c).forEach(function (o) { h += '<a href="#' + c.id + "/" + o[0] + '"' + (o[0] === onglet ? ' class="on" aria-current="page"' : "") + ">" + o[1] + "</a>"; });
@@ -6140,7 +6266,7 @@ def seuil():
   function pageCours(c) {
     var h = video(c) ? '<a class="bandeau-video no-print" href="#' + c.id + '/video"><span class="bv-ic" aria-hidden="true">▶</span><span><b>Le chapitre ' + c.num + ' en vidéo</b>' + (video(c).min ? " · " + video(c).min + " min" : "") + "</span></a>" : "";
     h += '<div class="cinq"><h3>L\'essentiel en 5 lignes</h3><ol>' + c.essentiel.map(function (l) { return "<li>" + F(l) + "</li>"; }).join("") + "</ol></div>";
-    h += '<details class="no-print"><summary><span class="st">Ce que le programme attend (BO)</span></summary><div class="dd"><ul>' + c.attendus.map(function (l) { return "<li>" + F(l) + "</li>"; }).join("") + '</ul><p style="font-size:.85rem;color:var(--encre3)">Capacités reformulées d\'après le programme officiel de spécialité (BO spécial n° 8 du 25 juillet 2019).</p></div></details>';
+    h += '<details class="no-print"><summary><span class="st">Ce que le programme attend (BO)</span></summary><div class="dd"><ul>' + c.attendus.map(function (l) { return "<li>" + F(l) + "</li>"; }).join("") + '</ul><p style="font-size:.85rem;color:var(--encre3)">Capacités reformulées d\'après le programme officiel de spécialité (BO spécial n° 8 du 25 juillet 2019)</p></div></details>';
     if (c.premiere) h += '<details><summary><span class="st">Rappels de Première</span><span class="tag p1">1re</span></summary><div class="dd">' + riche(c.premiere) + "</div></details>";
     c.cours.forEach(function (s, i) {
       h += '<section class="bloc" id="' + c.id + "-" + s.id + '"><h2><span class="no" aria-hidden="true"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" transform="rotate(' + (i * 47 % 360) + ' 15 15)"/></svg>' + (i + 1) + '</span><span class="sr">' + (i + 1) + '. </span>' + F(s.titre) + "</h2>" + riche(s.html) + "</section>";
@@ -6153,14 +6279,14 @@ def seuil():
     return h;
   }
   function pageDemos(c) {
-    var h = "<p>Le programme liste des <b>démonstrations exigibles</b> (marquées <span class=\"tag bo\">BO</span>) : on peut te demander de les refaire au bac ou au Grand oral. Les autres sont là pour comprendre. Essaie d'abord seul, puis ouvre la rédaction.</p>";
+    var h = "<p>Le programme liste des <b>démonstrations exigibles</b> (marquées <span class=\"tag bo\">BO</span>) : on peut te demander de les refaire au bac ou au Grand oral</p>";
     c.demos.forEach(function (d) {
       h += '<details class="demo"><summary><span class="st">' + F(d.t) + '</span>' + (d.bo ? '<span class="tag bo">BO</span>' : '<span class="tag inv">pour comprendre</span>') + '</summary><div class="dd">' + riche(d.h) + "</div></details>";
     });
     return h;
   }
   function pagePython(c) {
-    var h = "<p>Le programme demande d'écrire et de comprendre des algorithmes en <b>Python</b> (ou en langage naturel, avec <code>←</code> pour l'affectation). Ceux marqués <span class=\"tag bo\">BO</span> sont cités par le programme. Les sorties affichées ont été obtenues en exécutant réellement le code.</p>";
+    var h = "<p>Le programme demande d'écrire et de comprendre des algorithmes en <b>Python</b> (ou en langage naturel, avec <code>←</code> pour l'affectation). Ceux marqués <span class=\"tag bo\">BO</span> sont cités par le programme</p>";
     c.algos.forEach(function (a) {
       h += "<h3>" + F(a.t) + (a.bo ? ' <span class="tag bo">BO</span>' : "") + "</h3>" + riche(a.avant || "") + codeHTML(a) + riche(a.apres || "");
     });
@@ -6173,13 +6299,13 @@ def seuil():
   }
   var NIV = { 1: ["n1", "Application"], 2: ["n2", "Approfondissement"], 3: ["n3", "Type bac"] };
   function pageExos(c) {
-    var h = "<p>Trois niveaux : <span class=\"niv n1\">Application</span> <span class=\"niv n2\">Approfondissement</span> <span class=\"niv n3\">Type bac</span>. Ces exercices sont <b>inventés pour le site</b> ; chaque résultat numérique a été recalculé par un programme. Cherche au brouillon avant d'ouvrir le corrigé.</p>";
+    var h = "<p>Exercices inventés pour le site</p>";
     c.exos.forEach(function (e, i) {
       h += '<div class="exo"><h4><span class="niv ' + NIV[e.niv][0] + '">' + NIV[e.niv][1] + "</span> Exercice " + (i + 1) + (e.t ? " · " + F(e.t) : "") + "</h4>" + riche(e.enonce) +
         '<details><summary><span class="st">Corrigé détaillé</span></summary><div class="dd corr">' + riche(e.corrige) + "</div></details></div>";
     });
     if (c.annales && c.annales.length) {
-      h += "<h2>Dans les vrais sujets du bac</h2><p>Exercices d'annales officielles qui portent sur ce chapitre (sujets et corrigés gratuits sur le site de l'APMEP). Vérifiés sur les sujets eux-mêmes.</p>";
+      h += "<h2>Dans les vrais sujets du bac</h2><p>Sujets et corrigés gratuits sur le site de l'APMEP</p>";
       c.annales.forEach(function (a) {
         h += '<div class="annale"><b>' + esc(a.ref) + "</b><br>" + F(a.h) + (a.url ? '<br><a href="' + a.url + '" target="_blank" rel="noopener">Ouvrir le sujet (PDF, APMEP)</a>' : "") + "</div>";
       });
@@ -6189,12 +6315,12 @@ def seuil():
   function pageRetenir(c) {
     return '<div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px"><button class="btn plein" type="button" data-imprime>' + ic("print") + ' Imprimer la fiche</button></div><div class="fiche"><h2 style="margin-top:.4em">À retenir — ' + esc(c.titre) + "</h2>" + riche(c.retenir) + "</div>";
   }
-  function pageQCM(c) { return '<p>' + c.qcm.length + ' questions. Après chaque réponse : l\'explication, et un lien pour revoir le paragraphe du cours.</p><div data-qcm="' + c.id + '"></div>'; }
-  function pageCartes(c) { return '<p>' + c.cartes.length + ' cartes. Touche la carte pour la retourner. « À revoir » la remet plus loin dans le paquet.</p><div data-cartes="' + c.id + '"></div>'; }
+  function pageQCM(c) { return '<p>' + c.qcm.length + ' questions</p><div data-qcm="' + c.id + '"></div>'; }
+  function pageCartes(c) { return '<p>' + c.cartes.length + ' cartes</p><div data-cartes="' + c.id + '"></div>'; }
 
   function pageBientot(c) {
     var h = enteteCh(c, "");
-    h += '<div class="boite hist"><span class="lab">Bientôt</span><div class="corps"><p>Ce chapitre sera rédigé au fil de l\'année. En attendant, voici <b>exactement ce que dit le programme officiel</b> : c\'est la liste de ce que tu dois savoir faire.</p></div></div>';
+    h += '<div class="boite hist"><span class="lab">Bientôt</span><div class="corps"><p>En attendant, ce que dit le programme officiel</p></div></div>';
     h += "<h2>Contenus</h2><ul>" + c.contenus.map(function (x) { return "<li>" + F(x) + "</li>"; }).join("") + "</ul>";
     h += "<h2>Capacités attendues</h2><ul>" + c.capacites.map(function (x) { return "<li>" + F(x) + "</li>"; }).join("") + "</ul>";
     if (c.demos && c.demos.length) h += '<h2>Démonstrations exigibles <span class="tag bo">BO</span></h2><ul>' + c.demos.map(function (x) { return "<li>" + F(x) + "</li>"; }).join("") + "</ul>";
@@ -6208,14 +6334,13 @@ def seuil():
     return '<a class="ch-carte' + (ok ? "" : " bientot") + (c.partie === "Probabilités" ? " pro" : c.partie === "Analyse" ? "" : " alg") + '" href="#' + c.id + '"><span class="num">' + c.num + '</span><span><b>' + esc(c.titre) + "</b><small>" + F(c.resume || c.sous || "") + '</small></span><span class="etat ' + (ok ? "ok" : "bt") + '">' + (ok ? "Rédigé" : "Bientôt") + "</span></a>";
   }
   function pageAccueil() {
-    var h = '<div class="hero"><div class="formule" aria-hidden="true">' + TeX.math("\\lim_{n\\to+\\infty}\\left(1+\\frac{1}{n}\\right)^n=\\e") + '</div>' + COMPAS + '<h1><span>CQFD</span></h1><span class="devise">ce qu\'il fallait démontrer</span><p style="font-family:var(--serif);font-size:1.15rem;color:var(--encre);margin:.3em 0">Le carnet de maths de Terminale, spécialité.</p><p>Cours rédigés à fond, démonstrations exigibles, programmes Python, méthodes, exercices corrigés en trois niveaux, vrais sujets du bac, QCM et flashcards. Hors ligne, gratuit, sans compte.</p><div class="actions"><a class="btn plein" href="#' + REDIGES[0].id + '">Commencer : ' + esc(REDIGES[0].court) + '</a><a class="btn" href="#entrainement">' + ic("cible") + ' S\'entraîner</a><a class="btn" href="#epreuve">' + ic("copie") + " L'épreuve</a></div></div>";
-    h += REDIGES.length === CH.length ? '<h2>Tout le programme</h2><p>Les ' + CH.length + " chapitres du programme officiel de Terminale sont rédigés, chacun avec son animation explicative.</p>" : '<h2>Où en est le site</h2><p>' + REDIGES.length + " chapitres sur " + CH.length + " sont rédigés. Les autres apparaissent avec le contenu exact du programme officiel, en attendant leur rédaction.</p>";
+    var h = '<div class="hero"><div class="formule" aria-hidden="true">' + TeX.math("\\lim_{n\\to+\\infty}\\left(1+\\frac{1}{n}\\right)^n=\\e") + '</div>' + COMPAS + '<h1><span>CQFD</span></h1><span class="devise">ce qu\'il fallait démontrer</span><div class="actions"><a class="btn plein" href="#' + REDIGES[0].id + '">Commencer : ' + esc(REDIGES[0].court) + '</a><a class="btn" href="#entrainement">' + ic("cible") + ' S\'entraîner</a><a class="btn" href="#epreuve">' + ic("copie") + " L'épreuve</a></div></div>";
+    h += REDIGES.length === CH.length ? '<h2>Tout le programme</h2>' : '<h2>Où en est le site</h2><p>' + REDIGES.length + " chapitres sur " + CH.length + " sont rédigés</p>";
     var parties = [];
     CH.forEach(function (c) { if (parties.indexOf(c.partie) < 0) parties.push(c.partie); });
     parties.forEach(function (p) {
       h += '<div class="carte-prog"><h3>' + ic(PARTIE_IC[p] || "courbe") + " " + esc(p) + '</h3><div class="grille-ch">' + CH.filter(function (c) { return c.partie === p; }).map(carteCh).join("") + "</div></div>";
     });
-    h += '<div class="boite meth"><span class="lab">Comment utiliser CQFD</span><div class="corps"><ol><li>Lis <b>L\'essentiel en 5 lignes</b>, puis le cours, crayon en main : refais les exemples.</li><li>Refais les <b>démonstrations</b> marquées BO sans regarder.</li><li>Fais les exercices dans l\'ordre des niveaux, puis le <b>vrai sujet</b> cité.</li><li>Termine par le <b>QCM</b> et les <b>flashcards</b> ; reviens-y quelques jours plus tard.</li></ol></div></div>';
     return h;
   }
 
@@ -6224,7 +6349,7 @@ def seuil():
   var PARTIE_IC = { "Analyse": "courbe", "Algèbre et géométrie": "cube", "Probabilités": "de" };
 
   function pageEntrainement(sous) {
-    var h = '<div class="fil"><a href="#accueil">Accueil</a></div><h1>Entraînement</h1><p>Toutes les questions et toutes les cartes des chapitres rédigés, mélangées. Choisis un chapitre pour cibler.</p>';
+    var h = '<div class="fil"><a href="#accueil">Accueil</a></div><h1>Entraînement</h1>';
     h += '<nav class="onglets"><a href="#entrainement"' + (sous !== "cartes" ? ' class="on"' : "") + '>QCM mélangé</a><a href="#entrainement/cartes"' + (sous === "cartes" ? ' class="on"' : "") + ">Flashcards</a></nav>";
     h += '<div class="filtres" data-filtre><button type="button" class="on" data-f="tout">Tous</button>' + REDIGES.map(function (c) { return '<button type="button" data-f="' + c.id + '">' + c.num + ". " + esc(c.court) + "</button>"; }).join("") + "</div>";
     h += sous === "cartes" ? '<div data-cartes="tout"></div>' : '<div data-qcm="tout"></div>';
@@ -6243,7 +6368,7 @@ def seuil():
     var i = 0, bons = 0, rep = false;
     function rendu() {
       if (i >= liste.length) {
-        el.innerHTML = '<div class="qcm"><div class="haut">Terminé</div><div class="score">' + bons + " / " + liste.length + '</div><p>' + (bons === liste.length ? "Parfait. Reviens dans quelques jours pour vérifier que c'est durable." : bons >= liste.length * 0.7 ? "Bien. Relis les paragraphes des questions manquées." : "Reprends le cours des questions manquées, puis recommence.") + '</p><div class="bas"><button class="btn plein" type="button" data-re>Recommencer</button></div></div>';
+        el.innerHTML = '<div class="qcm"><div class="haut">Terminé</div><div class="score">' + bons + " / " + liste.length + '</div><div class="bas"><button class="btn plein" type="button" data-re>Recommencer</button></div></div>';
         $("[data-re]", el).onclick = function () { i = 0; bons = 0; if (el.getAttribute("data-qcm") === "tout") liste = melange(liste); rendu(); };
         return;
       }
@@ -6260,7 +6385,7 @@ def seuil():
           if (ok) bons++;
           $$(".opt", el).forEach(function (x) { x.disabled = true; var kk = +x.getAttribute("data-k"); if (kk === q.r) x.classList.add("ok"); else if (kk === k) x.classList.add("ko"); });
           var lien = q.ref ? '<a class="btn" href="#' + q.ch + "/cours/" + q.ref + '">' + ic("retour") + " Revoir le paragraphe</a>" : "";
-          $(".suite", el).innerHTML = '<div class="expl"><span class="v ' + (ok ? "ok" : "ko") + '">' + (ok ? "Juste." : "Pas tout à fait.") + "</span> " + F(q.e) + '</div><div class="bas"><button class="btn plein" type="button" data-next>' + (i + 1 < liste.length ? "Question suivante" : "Voir le score") + "</button>" + lien + "</div>";
+          $(".suite", el).innerHTML = '<div class="expl"><span class="v ' + (ok ? "ok" : "ko") + '">' + (ok ? "Juste" : "Pas tout à fait") + "</span> " + F(q.e) + '</div><div class="bas"><button class="btn plein" type="button" data-next>' + (i + 1 < liste.length ? "Question suivante" : "Voir le score") + "</button>" + lien + "</div>";
           $("[data-next]", el).onclick = function () { i++; rendu(); var t = el.getBoundingClientRect().top; if (t < 70) window.scrollBy(0, t - 120); };
           $("[data-next]", el).focus({ preventScroll: true });
         };
@@ -6280,7 +6405,7 @@ def seuil():
     var file = paquet.slice(), su = 0, total = paquet.length;
     function rendu() {
       if (!file.length) {
-        el.innerHTML = '<div class="qcm"><div class="score">' + total + " / " + total + '</div><p>Paquet terminé. Tu as su ' + su + " carte" + (su > 1 ? "s" : "") + " du premier coup.</p><button class=\"btn plein\" type=\"button\" data-re>Recommencer</button></div>";
+        el.innerHTML = '<div class="qcm"><div class="score">' + total + " / " + total + '</div><p>Paquet terminé. Tu as su ' + su + " carte" + (su > 1 ? "s" : "") + " du premier coup</p><button class=\"btn plein\" type=\"button\" data-re>Recommencer</button></div>";
         $("[data-re]", el).onclick = function () { file = melange(paquet); su = 0; rendu(); };
         return;
       }
@@ -6374,7 +6499,7 @@ def seuil():
     else if (p[0] === "ressources") { html = PAGES.ressources(); titre = "Ressources · CQFD"; }
     else if (p[0] === "entrainement") { html = pageEntrainement(p[1]); titre = "Entraînement · CQFD"; }
     else { html = pageAccueil(); actif = "accueil"; }
-    html += '<div class="pied">CQFD — carnet de maths de Terminale, spécialité. Contenu original rédigé d\'après le programme officiel (BO spécial n° 8 du 25 juillet 2019) et la définition de l\'épreuve (BO spécial n° 4 du 17 septembre 2026). Vérifie toujours avec ton professeur.</div>';
+    html += '<div class="pied">CQFD, carnet de maths de Terminale, spécialité. D\'après le programme officiel (BO spécial n° 8 du 25 juillet 2019) et la définition de l\'épreuve (BO spécial n° 4 du 17 septembre 2026)</div>';
     $$("iframe[data-serie]", main).forEach(function (fr) { try { fr.contentWindow.postMessage({ type: "serie-pause" }, "*"); } catch (e) {} });
     main.innerHTML = html;
     main.classList.remove("entre"); void main.offsetWidth; main.classList.add("entre");
@@ -6477,7 +6602,7 @@ def seuil():
     if (srch.classList.contains("on")) return;
     srch.classList.add("on"); srch.setAttribute("aria-hidden", "false");
     history.pushState({ srch: 1 }, "", location.href);
-    sq.value = ""; sres.innerHTML = '<div class="vide">Tape un mot : récurrence, gendarmes, asymptote, dichotomie, Pascal…</div>';
+    sq.value = ""; sres.innerHTML = "";
     setTimeout(function () { sq.focus(); }, 30);
   }
   function fermeRecherche() { srch.classList.remove("on"); srch.setAttribute("aria-hidden", "true"); }
@@ -6485,7 +6610,7 @@ def seuil():
     var q = sq.value, mots = norm(q).split(/\s+/).filter(function (m) { return m.length > 1; });
     var r = chercher(q);
     if (!q.trim()) { sres.innerHTML = ""; return; }
-    sres.innerHTML = r.length ? r.map(function (e) { return '<a class="r" href="' + e.url + '" data-url="' + e.url + '"><small>' + esc(e.lieu) + "</small><b>" + surligne(e.titre, mots) + "</b><span>" + extrait(e, mots) + "</span></a>"; }).join("") : '<div class="vide">Aucun résultat. Essaie un autre mot.</div>';
+    sres.innerHTML = r.length ? r.map(function (e) { return '<a class="r" href="' + e.url + '" data-url="' + e.url + '"><small>' + esc(e.lieu) + "</small><b>" + surligne(e.titre, mots) + "</b><span>" + extrait(e, mots) + "</span></a>"; }).join("") : '<div class="vide">Aucun résultat</div>';
   });
   sres.addEventListener("click", function (ev) {
     var a = ev.target.closest("a.r"); if (!a) return;

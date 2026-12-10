@@ -462,7 +462,7 @@ CH.push({
 <p>La <b>puissance rapide</b> du chapitre Récursivité suit le même schéma : a<sup>n</sup> se déduit de a<sup>n//2</sup>, un seul sous-problème deux fois plus petit.</p>` },
 
     { id: "i3", t: "Fusionner deux listes triées", h: `
-<p>Le cœur du tri fusion est une opération simple : <b>fusionner</b> deux listes déjà triées en une seule liste triée. On compare les deux éléments « en tête », on prend le plus petit, on avance dans la liste d’où il vient, et on recommence. Quand une liste est épuisée, on recopie le reste de l’autre.</p>
+<p>Le tri fusion repose sur une opération simple : <b>fusionner</b> deux listes déjà triées en une seule liste triée. On compare les deux éléments « en tête », on prend le plus petit, on avance dans la liste d’où il vient, et on recommence. Quand une liste est épuisée, on recopie le reste de l’autre.</p>
 [[dpr-fusion]]
 <p>Chaque comparaison place un élément définitivement : fusionner deux listes de longueurs <i>p</i> et <i>q</i> demande <b>au plus <i>p</i> + <i>q</i> − 1 comparaisons</b>. La fusion est donc de coût <b>linéaire</b>. Le test <code>a[i] &lt;= b[j]</code> (et non <code>&lt;</code>) garde dans l’ordre d’origine deux éléments égaux : le tri est dit <b>stable</b>.</p>
 <p>Dans l’animation, choisis « une fusion pas à pas » : les deux têtes sont comparées, la plus petite descend dans le résultat.</p>
@@ -484,7 +484,7 @@ CH.push({
 [[dpr-cout]]
 <div class="tab-wrap"><table><tr><th>n</th><th>tri fusion (mesuré)</th><th>n log₂ n</th><th>tri par insertion, liste à l’envers</th></tr>
 <tr><td>8</td><td>12</td><td>24</td><td>28</td></tr><tr><td>1 024</td><td>5 120</td><td>10 240</td><td>523 776</td></tr><tr><td>1 048 576</td><td>10 485 760</td><td>20 971 520</td><td>environ 550 milliards</td></tr></table></div>
-<p>Pour un million d’éléments, l’écart est d’un facteur 50 000 : à un milliard de comparaisons par seconde, le tri fusion prend une centième de seconde, le tri par insertion plus de 9 minutes. Le prix à payer : le tri fusion (dans cette version) <b>crée de nouvelles listes</b>, donc utilise de la mémoire supplémentaire proportionnelle à <i>n</i>.</p>
+<p>Pour un million d’éléments, l’écart est d’un facteur 50 000 : à un milliard de comparaisons par seconde, le tri fusion prend un centième de seconde, le tri par insertion plus de 9 minutes. Le prix à payer : le tri fusion (dans cette version) <b>crée de nouvelles listes</b>, donc utilise de la mémoire supplémentaire proportionnelle à <i>n</i>.</p>
 <div class="boite hp"><div class="lab"># pour aller plus loin</div><p>Aucun tri par comparaisons ne peut faire mieux que de l’ordre de <i>n</i> log₂ <i>n</i> comparaisons dans le pire cas : le tri fusion est optimal de ce point de vue. Le tri de Python (<code>sorted</code>, <code>list.sort</code>), appelé Timsort (Tim Peters, 2002), est un tri fusion amélioré qui profite des morceaux déjà triés.</p></div>` },
 
     { id: "i6", t: "Faire tourner une image d’un quart de tour", h: `
@@ -510,7 +510,7 @@ CH.push({
 <tr><td>puissance rapide</td><td>n // 2</td><td>1 appel</td><td>1 ou 2 multiplications</td><td>log₂ n</td></tr>
 <tr><td>tri fusion</td><td>milieu</td><td>2 moitiés</td><td>fusion (linéaire)</td><td>n log₂ n</td></tr>
 <tr><td>rotation d’image</td><td>4 quarts</td><td>4 quarts</td><td>permutation des quarts</td><td>n² log₂ n, mémoire constante</td></tr></table></div>
-<div class="boite hp"><div class="lab"># pour aller plus loin</div><p>Autres « diviser pour régner » célèbres : le <b>tri rapide</b> (<i>quicksort</i>, Tony Hoare, 1959-1961), qui partage la liste autour d’un pivot ; la multiplication rapide de grands entiers de <b>Karatsuba</b> (1960) ; la transformée de Fourier rapide (Cooley et Tukey, 1965), au cœur de la compression du son et des images.</p></div>` }
+<div class="boite hp"><div class="lab"># pour aller plus loin</div><p>Autres « diviser pour régner » célèbres : le <b>tri rapide</b> (<i>quicksort</i>, Tony Hoare, 1959-1961), qui partage la liste autour d’un pivot ; la multiplication rapide de grands entiers de <b>Karatsuba</b> (1960) ; la transformée de Fourier rapide (Cooley et Tukey, 1965), utilisée dans la compression du son et des images.</p></div>` }
   ],
   pieges: [
     { t: "Oublier de recopier le reste dans la fusion", h: `[[dpr-p-reste]]<p>La boucle s’arrête dès qu’<b>une</b> liste est épuisée : 5 et 9 sont perdus. Il faut ajouter <code>a[i:]</code> et <code>b[j:]</code> (l’un des deux est vide).</p>` },
@@ -555,7 +555,7 @@ CH.push({
       ] }
   ],
   ecrit: { titre: "Fusion récursive et inversions", points: "≈ 6 points · 45 min", note: "Exercice inventé pour le site, au format de l’épreuve écrite.",
-    enonce: `<p>Dans une liste <code>t</code>, une <b>inversion</b> est un couple d’indices (<i>i</i>, <i>j</i>) avec <i>i</i> &lt; <i>j</i> et <code>t[i] &gt; t[j]</code>. Le nombre d’inversions mesure le « désordre » d’une liste (il sert par exemple à comparer deux classements). On utilise la fonction <code>fusion</code> et le tri fusion du cours.</p>`,
+    enonce: `<p>Dans une liste <code>t</code>, une <b>inversion</b> est un couple d’indices (<i>i</i>, <i>j</i>) avec <i>i</i> &lt; <i>j</i> et <code>t[i] &gt; t[j]</code>. Le nombre d’inversions mesure le « désordre » d’une liste (il sert par exemple à comparer deux classements). On utilise la fonction <code>fusion</code> et le tri fusion du chapitre.</p>`,
     questions: [
       { q: "Donner les inversions de <code>[3, 1, 4, 2]</code>. Combien une liste de <i>n</i> éléments distincts rangés dans l’ordre décroissant en compte-t-elle ?", pts: "1 pt", c: `<p>(3, 1), (3, 2), (4, 2) : <b>3 inversions</b> (on cite les valeurs). Dans l’ordre décroissant, tous les couples sont inversés : <i>n</i>(<i>n</i> − 1)/2 (10 pour <i>n</i> = 5).</p>` },
       { q: "Écrire une version <b>récursive</b> <code>fusion_rec(a, b)</code> de la fusion de deux listes triées (sans boucle).", pts: "1,5 pt", c: `<p>Cas de base : si une liste est vide, renvoyer l’autre. Sinon, le plus petit des deux premiers éléments vient en tête, suivi de la fusion du reste : <code>[a[0]] + fusion_rec(a[1:], b)</code> ou <code>[b[0]] + fusion_rec(a, b[1:])</code>.</p>` },
@@ -575,10 +575,10 @@ CH.push({
     { q: "Combien d’appels à <code>tri_fusion</code> pour une liste de 8 éléments ?", c: ["8", "15", "16", "24"], a: 1, e: "1 + 2 + 4 + 8 = 15 = 2n − 1.", ref: "i4" },
     { q: "Quel est le coût du tri fusion dans le pire des cas ?", c: ["De l’ordre de n", "De l’ordre de n log₂ n", "De l’ordre de n²", "De l’ordre de 2ⁿ"], a: 1, e: "log₂ n niveaux, au plus n comparaisons par niveau.", ref: "i5" },
     { q: "Combien de niveaux de fusion pour trier 1 024 éléments ?", c: ["2", "10", "512", "1 024"], a: 1, e: "2¹⁰ = 1 024 : on divise par deux 10 fois avant d’atteindre des listes d’un élément.", ref: "i5" },
-    { q: "Quel est l’inconvénient de la version du cours du tri fusion par rapport au tri par insertion ?", c: ["Il est plus lent sur les grandes listes", "Il utilise de la mémoire supplémentaire (nouvelles listes)", "Il ne marche pas avec des doublons", "Il ne trie que des entiers"], a: 1, e: "Les découpages et les fusions créent de nouvelles listes, de taille totale proportionnelle à n.", ref: "i5" },
+    { q: "Quel est l’inconvénient de la version du tri fusion vue dans ce chapitre par rapport au tri par insertion ?", c: ["Il est plus lent sur les grandes listes", "Il utilise de la mémoire supplémentaire (nouvelles listes)", "Il ne marche pas avec des doublons", "Il ne trie que des entiers"], a: 1, e: "Les découpages et les fusions créent de nouvelles listes, de taille totale proportionnelle à n.", ref: "i5" },
     { q: "Après un quart de tour horaire d’une image n × n, que vaut le pixel nouveau[i][j] ?", c: ["ancien[j][i]", "ancien[n − 1 − j][i]", "ancien[i][n − 1 − j]", "ancien[n − 1 − i][n − 1 − j]"], a: 1, e: "La colonne de gauche, lue de bas en haut, devient la ligne du haut.", ref: "i6" },
-    { q: "Pourquoi la rotation d’image du cours a-t-elle un coût en mémoire (quasi) constant ?", c: ["Elle utilise une seconde image plus petite", "Elle échange les pixels sur place, avec une seule variable auxiliaire", "Elle ne traite qu’un quart de l’image", "Elle compresse l’image"], a: 1, e: "Seule la pile d’appels grandit, de log₂ n + 1 cadres au plus.", ref: "i6" },
-    { q: "Lequel de ces algorithmes n’est PAS un « diviser pour régner » ?", c: ["Le tri fusion", "La recherche dichotomique", "Le tri par sélection", "La puissance rapide"], a: 2, e: "Le tri par sélection cherche le minimum et le place, n fois : aucune division en sous-problèmes indépendants.", ref: "i7" }
+    { q: "Pourquoi la rotation d’image de ce chapitre a-t-elle un coût en mémoire (quasi) constant ?", c: ["Elle utilise une seconde image plus petite", "Elle échange les pixels sur place, avec une seule variable auxiliaire", "Elle ne traite qu’un quart de l’image", "Elle compresse l’image"], a: 1, e: "Seule la pile d’appels grandit, de log₂ n + 1 cadres au plus.", ref: "i6" },
+    { q: "Lequel de ces algorithmes n’est pas un « diviser pour régner » ?", c: ["Le tri fusion", "La recherche dichotomique", "Le tri par sélection", "La puissance rapide"], a: 2, e: "Le tri par sélection cherche le minimum et le place, n fois : aucune division en sous-problèmes indépendants.", ref: "i7" }
   ],
   cartes: [
     { r: "Diviser pour régner", v: "Diviser en sous-problèmes du même type, plus petits et indépendants ; les résoudre (récursivement) ; combiner leurs solutions." },

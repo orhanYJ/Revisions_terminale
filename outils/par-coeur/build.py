@@ -65,7 +65,7 @@ def verifier(site, donnees):
                     assert ch in CHAMPS, "%s : champ inconnu « %s » (%r)" % (site, ch, k["k"])
 
 
-CHAMPS = {"k", "t", "q", "qq", "r", "x", "g", "fr", "inv", "qqi", "date", "dl", "ev", "cit", "pts", "qc", "rc"}
+CHAMPS = {"k", "t", "q", "qq", "r", "x", "g", "fr", "inv", "qqi", "date", "dl", "ev", "cit", "pts", "qc", "rc", "rs", "xrs"}
 
 
 def skin(nom):
@@ -82,11 +82,22 @@ def skin(nom):
     return css, masc
 
 
+# Clés d'avant une réécriture du texte d'un site (tirets cadratins retirés le 03/12/2026) : la carte garde son
+# identifiant, donc la progression de l'élève. { site: { clé actuelle: ancienne clé } }
+_p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cles-anciennes.json")
+CLES_ANCIENNES = json.load(open(_p, encoding="utf-8")) if os.path.exists(_p) else {}
+
+
 def construire(site):
     mod = importlib.import_module(site)
     cfg = mod.CONFIG
     dossier = os.path.join(RACINE, site)
     donnees = mod.extraire(lire(os.path.join(RACINE, mod.SOURCE)))
+    anciennes = CLES_ANCIENNES.get(site, {})
+    for u in donnees["unites"]:
+        for p in u["paquets"]:
+            for c in p["cartes"]:
+                c["k"] = anciennes.get(c["k"], c["k"])
     verifier(site, donnees)
     liens = list(donnees.pop("liens", []))
     for u in donnees["unites"]:
@@ -108,6 +119,7 @@ def construire(site):
         "  var CSS_HOTE = " + js(cfg.get("css_hote", "")) + ";",
         "  var MASCOTTE = " + js(masc) + ";",
         "  var REGLAGES = " + ("{ cles: " + js(cfg["reglages"]["cles"]) + ", appliquer: " + cfg["reglages"]["js"] + " }" if cfg.get("reglages") else "null") + ";",
+        *(["  if (!window.RESERVE) return;   /* site masqué sans l'espace réservé (CONFIG reserve_seul) */"] if cfg.get("reserve_seul") else []),
         "  /* ---------- fin CONFIG ---------- */",
     ])
     moteur = lire(os.path.join(ICI, "moteur.js"))
@@ -140,7 +152,8 @@ def construire(site):
     sp = os.path.join(dossier, "sw.js")
     sw = lire(sp)
     fichiers = "'./par-coeur.js?v=" + v_js + "', './par-coeur-data.js?v=" + v_data + "'"
-    m = re.search(r"\s*/\* par-coeur \*/ '[^\n]*?'(?=\])", sw)
+    # le bloc n'est pas forcément en fin de liste (le mouvement des spécialités pose le sien après)
+    m = re.search(r"\s*/\* par-coeur \*/ '\./par-coeur\.js\?v=[^']*', '\./par-coeur-data\.js\?v=[^']*'", sw)
     if m:
         sw2 = sw[:m.start()] + " /* par-coeur */ " + fichiers + sw[m.end():]
     else:

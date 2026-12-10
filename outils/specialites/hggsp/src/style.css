@@ -207,7 +207,7 @@ details.pli .corps{padding:0 14px 12px;font-size:16px}
 .fc .face .etiq{position:absolute;left:14px;top:12px}
 .fc .face .txt{font:800 24px/1.15 var(--titre);font-stretch:condensed;text-transform:uppercase;letter-spacing:.02em}
 .fc .face.verso .txt{font:16.5px/1.5 var(--serif);text-transform:none;letter-spacing:0}
-.fc .face .aide{position:absolute;bottom:10px;font:600 11px var(--mono);letter-spacing:.12em;color:var(--encre2)}
+.schema .lecture:empty,.carto-info:empty,.frise-info:empty{display:none}
 
 /* ---------- frise ---------- */
 .frise-filtres{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
@@ -531,3 +531,9 @@ h1.titre{position:relative}
 .video-btn[aria-expanded="true"] .vb-ic{background:#FF5B49}
 .video-c{margin-top:10px;border-radius:8px;overflow:hidden;background:#07090b}
 .video-c iframe{display:block;width:100%;height:760px;border:0;background:#07090b;color-scheme:dark}
+/* thèmes « En travaux » (EN_TRAVAUX de build.py) : entrée sans lien */
+.nav a.off{color:var(--encre2);cursor:default}
+.nav a.off:hover{background:none}
+.nav a.off .bt{white-space:nowrap}
+.dossier.off h3{color:var(--encre2)}
+.dossier.off .puces span{background:none;border-style:dashed}

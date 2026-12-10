@@ -29,6 +29,7 @@ SOURCE = "philo/index.html"
 ICI = os.path.dirname(os.path.abspath(__file__))
 
 CONFIG = {
+    "reserve_seul": True,   # site masqué sans l'espace réservé (09/12/2026) : ni bouton, ni cartes dans l'appli
     "couleurs": {
         "fond": "var(--paper, #FAF7EE)", "fond2": "var(--ivory, #F3EFE4)",
         "encre": "var(--ink, #1C2438)", "encre2": "var(--ink-soft, #37405A)", "trait": "var(--rule, #C9C0AA)",
@@ -175,7 +176,7 @@ CONCEPTS = {"lallegoriedelacaverne", "lecalemoietlesurmoi", "ladialectiquedumait
 # notion choisie à la main quand les mots de la citation trompent le rangement automatique
 NOTION_FORCEE = {
     "Sur le plus beau trône": "conscience", "La chouette de Minerve": "temps", "Ce qui ne me tue pas": "bonheur",
-    "Le voile d'ignorance": "justice", "L'âme est la prison du corps": "etat", "Visible et invisible": "etat",
+    "Le voile d'ignorance": "justice", "L'âme, prison du corps": "etat", "Invisible : le détenu": "etat",
     "Le plus court chemin de soi": "conscience", "La seule raison légitime d'user": "liberte",
     "Un prince doit savoir": "etat", "Suis-je un homme qui a rêvé": "verite", "Retire-toi en toi-même": "conscience",
     "Aime, et fais ce que tu veux": "devoir", "La connaissance de l'homme ne peut aller": "verite",
@@ -248,7 +249,7 @@ def extraire(html):
                         a = AUT.get(m.get("aut")) or auteur_de(m["citRef"].split(",")[0])
                         cartes.append({"k": "cit|" + cle_texte(m["cit"])[:80], "t": "Citation",
                                        "q": '<span class="pq-idee">La question de la liberté de la volonté</span>',
-                                       "qq": "Qui l'a dit — et avec quels mots ?", "cit": m["cit"],
+                                       "qq": "Qui l'a dit, et avec quels mots ?", "cit": m["cit"],
                                        "r": a["nom"], "rc": a["nom"],
                                        "x": '<p class="pq-src">' + esc(m["citRef"]) + "</p>", "g": "auteur"})
                 if s.get("prose"):
@@ -261,7 +262,7 @@ def extraire(html):
                                    "r": esc(nu(s.get("chapo", ""))), "pts": pts})
                 groupes.append((s["n"] + " " + s["nom"], cartes))
         if groupes:
-            unites.append({"id": "cours", "titre": "Le cours · " + ch["n"] + ". " + ch["titre"] + " — " + ch["question"],
+            unites.append({"id": "cours", "titre": "Le cours · " + ch["n"] + ". " + ch["titre"] + " : " + ch["question"],
                            "court": "Le cours : " + ch["titre"].lower(), "paquets": paquets(groupes),
                            "ancre": ".inner > .chap-cross", "lien": "Apprendre ce chapitre par cœur"})
 
@@ -371,7 +372,7 @@ def extraire(html):
             x += "<p>" + expl + "</p>"
         if litteral:
             carte = {"k": k, "t": "Citation", "q": '<span class="pq-idee">' + esc(gloss) + "</span>",
-                     "qq": "Qui l'a dit — et avec quels mots ?", "cit": c["texte"], "r": esc(nom), "x": x,
+                     "qq": "Qui l'a dit, et avec quels mots ?", "cit": c["texte"], "r": esc(nom), "x": x,
                      "g": "auteur", "rc": nom}
             if len(c["texte"]) <= 110:
                 carte["qc"] = "« " + c["texte"] + " »"
@@ -464,7 +465,7 @@ def extraire(html):
                  "qq": "Quelle est sa thèse ?", "date": annee(a["dates"]), "dl": a["dates"], "ev": a["nom"]}
             th = a.get("theses") or []
             if len(th) >= 2:
-                c["r"] = esc(a["courant"]) + " — " + esc(a["predilection"])
+                c["r"] = esc(a["courant"]) + " : " + esc(a["predilection"])
                 c["pts"] = ["<b>" + esc(t["sujet"]) + ".</b> " + esc(phrases(t["texte"])[0]) for t in th]
                 c["x"] = "<p>" + a["these"] + "</p>" + x
             else:

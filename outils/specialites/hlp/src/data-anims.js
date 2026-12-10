@@ -7,7 +7,7 @@
 HLP.ANIMS = HLP.ANIMS || {};
 Object.assign(HLP.ANIMS, {
   "e1-paradoxe": { type: "graphe", titre: "Le paradoxe de l’Émile : éduquer sans dénaturer", w: 640, h: 420,
-    intro: "Rousseau ouvre son traité par une accusation contre l’homme… puis la retourne. Suis l’argument étape par étape.",
+    intro: "Rousseau ouvre son traité par une accusation contre l’homme… puis la retourne.",
     noeuds: [
       { id: "a", x: 20, y: 16, w: 280, h: 58, s: "these", t: "« Tout est bien sortant des mains|de l’Auteur des choses »" },
       { id: "b", x: 340, y: 16, w: 280, h: 58, s: "obj", t: "« tout dégénère|entre les mains de l’homme »" },
@@ -69,7 +69,7 @@ Object.assign(HLP.ANIMS, {
       { montre: ["b"], legende: "<b>Une joie sans cause apparente.</b> La sensation précède la compréhension." },
       { montre: ["c"], legende: "<b>Le moi se sent autre :</b> « J’avais cessé de me sentir médiocre, contingent, mortel »." },
       { montre: ["d"], legende: "<b>L’échec de la répétition.</b> Boire encore ne sert à rien : la vertu du breuvage diminue." },
-      { montre: ["e"], legende: "<b>Le déplacement décisif :</b> la vérité n’est pas dans l’objet mais dans la mémoire du sujet." },
+      { montre: ["e"], legende: "<b>Le déplacement :</b> la vérité n’est pas dans l’objet mais dans la mémoire du sujet." },
       { montre: ["f"], legende: "<b>Un travail intérieur.</b> Le souvenir remonte lentement, sans qu’on sache encore lequel." },
       { montre: ["g"], legende: "<b>La révélation</b> est soudaine : c’est le propre de la mémoire involontaire." },
       { montre: ["h"], legende: "<b>Tout un monde renaît :</b> c’est le point de départ de Combray, et de toute la Recherche." }
@@ -153,7 +153,7 @@ Object.assign(HLP.ANIMS, {
       { id: "rea", de: 1850, a: 1890, nom: "Réalisme et naturalisme", rang: 1, c: 2 },
       { id: "par", de: 1866, a: 1886, nom: "Parnasse", rang: 0, c: 3 },
       { id: "sym", de: 1886, a: 1905, nom: "Symbolisme", rang: 0, c: 0 },
-      { id: "avg", de: 1909, a: 1924, nom: "Avant-gardes", rang: 1, c: 1 },
+      { travaux: ["e4"], id: "avg", de: 1909, a: 1924, nom: "Avant-gardes", rang: 1, c: 1 },
       { id: "sur", de: 1924, a: 1945, nom: "Surréalisme", rang: 0, c: 2 },
       { id: "exi", de: 1943, a: 1960, nom: "Existentialisme", rang: 2, c: 3 }
     ],
@@ -161,7 +161,7 @@ Object.assign(HLP.ANIMS, {
       { id: "a", an: 1762, t: "Émile", h: 30 }, { id: "b", an: 1782, t: "Confessions", h: 58 },
       { id: "c", an: 1820, t: "Méditations poétiques", h: 30 }, { id: "d", an: 1830, t: "Hernani", h: 58 },
       { id: "e", an: 1857, t: "Fleurs du mal, Bovary", h: 30 }, { id: "f", an: 1871, t: "Lettres du voyant", h: 58 },
-      { id: "g", an: 1886, t: "Manifeste du symbolisme", h: 30 }, { id: "h", an: 1909, t: "Manifeste du futurisme", h: 58 },
+      { id: "g", an: 1886, t: "Manifeste du symbolisme", h: 30 }, { travaux: ["e4"], id: "h", an: 1909, t: "Manifeste du futurisme", h: 58 },
       { id: "i", an: 1913, t: "Swann, Alcools", h: 30 }, { id: "j", an: 1924, t: "Manifeste du surréalisme", h: 58, g: false },
       { id: "k", an: 1943, t: "L’Être et le Néant", h: 30 }
     ],
@@ -174,7 +174,7 @@ Object.assign(HLP.ANIMS, {
       { an: 1866, montre: ["par"], legende: "<b>Le Parnasse</b> (recueils du <i>Parnasse contemporain</i> à partir de 1866) : la forme parfaite, contre l’épanchement." },
       { an: 1871, montre: ["f"], legende: "<b>1871</b> : Rimbaud, « Je est un autre ». La poésie se veut voyance." },
       { an: 1886, montre: ["sym", "g"], legende: "<b>Le symbolisme</b> : suggérer plutôt que décrire. Manifeste de Moréas dans <i>Le Figaro</i> (1886)." },
-      { an: 1909, montre: ["avg", "h"], legende: "<b>Les avant-gardes</b> : futurisme (1909), Dada (1916). On veut rompre avec tout le passé." },
+      { travaux: ["e4"], an: 1909, montre: ["avg", "h"], legende: "<b>Les avant-gardes</b> : futurisme (1909), Dada (1916). On veut rompre avec tout le passé." },
       { an: 1913, montre: ["i"], legende: "<b>1913</b> : Proust, <i>Du côté de chez Swann</i> ; Apollinaire, <i>Alcools</i>. Modernité et mémoire." },
       { an: 1924, montre: ["sur", "j"], legende: "<b>Le surréalisme</b> : le rêve et l’inconscient en littérature. Breton, <i>Manifeste</i> (1924)." },
       { an: 1943, montre: ["exi", "k"], legende: "<b>L’existentialisme</b> : l’homme se fait par ses actes. Sartre, <i>L’Être et le Néant</i> (1943)." }

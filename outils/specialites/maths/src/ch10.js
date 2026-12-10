@@ -25,7 +25,7 @@ var CH10 = {
 [piege|Ce qui change dans l'espace]Dans le plan, deux droites non parallèles se coupent toujours. Dans l'espace, non : elles peuvent ne pas être dans un même plan. Et le critère $xy'-x'y=0$ ne suffit plus pour trois coordonnées : il faut vérifier la proportionnalité sur les trois.[/]`,
   cours: [
     { id: "vecteurs", titre: "Vecteurs de l'espace et translations", html: R`
-<p>Tout ce que tu sais des vecteurs du plan reste vrai dans l'espace : on travaille simplement dans un monde à trois dimensions. Le support du chapitre : le <b>cube</b> $ABCDEFGH$, base $ABCD$ en bas, $EFGH$ au-dessus, $E$ au-dessus de $A$, $F$ au-dessus de $B$, etc.</p>
+<p>Les règles de calcul sur les vecteurs du plan (somme, produit par un réel, relation de Chasles) restent vraies dans l'espace. Les exemples utilisent le <b>cube</b> $ABCDEFGH$, base $ABCD$ en bas, $EFGH$ au-dessus, $E$ au-dessus de $A$, $F$ au-dessus de $B$, etc.</p>
 <div data-anim="cubeChasles"></div>
 [def|Vecteur, translation]À tout couple de points $(A;B)$ on associe le vecteur $\vec{AB}$ : la <b>translation</b> de vecteur $\vec{AB}$ transforme $A$ en $B$. Deux vecteurs sont égaux s'ils ont même direction, même sens et même longueur : $\vec{AB}=\vec{DC}$ si et seulement si $ABCD$ est un parallélogramme (éventuellement aplati). Le vecteur nul $\vec 0=\vec{AA}$.[/]
 [ex|Dans le cube]Les faces sont des carrés, donc des parallélogrammes : $\vec{AB}=\vec{DC}=\vec{EF}=\vec{HG}$, et $\vec{AE}=\vec{BF}=\vec{CG}=\vec{DH}$. Le quadrilatère $ACGE$ est un rectangle (une « tranche diagonale » du cube) : $\vec{AC}=\vec{EG}$.[/]

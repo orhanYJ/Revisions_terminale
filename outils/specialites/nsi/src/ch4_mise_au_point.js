@@ -649,7 +649,7 @@ CH.push({
     "Répondre aux causes typiques de bugs listées par le programme : typage, effets de bord non désirés, débordements dans les tableaux, instruction conditionnelle non exhaustive, choix des inégalités, comparaisons et calculs entre flottants, mauvais nommage des variables.",
     "Prolonger le travail de Première : spécification, assertions, documentation, construction de jeux de tests ; apprendre à anticiper ses erreurs."
   ],
-  intro: `<div class="boite ex"><div class="lab"># pourquoi ce chapitre compte double</div><p>Il est transversal : il sert dans tous les autres chapitres, et c’est le cœur de la <b>partie pratique</b> (1 h sur machine) : écrire une fonction, la tester avec des assertions, trouver et corriger un bug, expliquer son code à l’examinateur.</p></div>`,
+  intro: `<div class="boite ex"><div class="lab"># place dans l’épreuve</div><p>Il est transversal : il sert dans tous les autres chapitres, et il correspond à la <b>partie pratique</b> (1 h sur machine) : écrire une fonction, la tester avec des assertions, trouver et corriger un bug, expliquer son code à l’examinateur.</p></div>`,
   idees: [
     { id: "i1", t: "Pourquoi découper un programme en modules", h: `
 <p>Un programme de plusieurs milliers de lignes dans un seul fichier devient illisible. On le découpe en <b>modules</b> : des fichiers <code>.py</code> qui regroupent des fonctions (ou des classes) sur un même thème. Avantages : chaque module se comprend, se teste et se corrige seul ; on le <b>réutilise</b> dans d’autres programmes ; plusieurs personnes travaillent en parallèle.</p>
@@ -668,7 +668,7 @@ CH.push({
 
     { id: "i3", t: "API et documentation : lire avant d’appeler", h: `
 <div class="boite def"><div class="lab">"""définition"""</div><p>Une <b>API</b> (<i>Application Programming Interface</i>) est l’ensemble des fonctions, classes et constantes qu’un module (ou un service) met à disposition, avec leur <b>contrat</b> : paramètres attendus, valeur renvoyée, erreurs possibles. On s’en sert sans connaître le code qui est derrière.</p></div>
-<p>Lire la documentation évite des erreurs bêtes. Exemple classique : <code>random.randint(a, b)</code> peut renvoyer <code>b</code>, alors que <code>range(a, b)</code> s’arrête avant <code>b</code>.</p>
+<p>Lire la documentation évite des erreurs. Exemple classique : <code>random.randint(a, b)</code> peut renvoyer <code>b</code>, alors que <code>range(a, b)</code> s’arrête avant <code>b</code>.</p>
 [[c4-randint]]
 <p>La documentation d’une fonction Python est sa <b>docstring</b>, la chaîne placée juste sous le <code>def</code>. <code>help(fonction)</code> l’affiche dans la console ; elle est aussi rangée dans <code>fonction.__doc__</code>.</p>
 [[c4-doc]]
@@ -751,7 +751,7 @@ CH.push({
 <li><b>Localiser</b> : afficher les valeurs intermédiaires (<code>print</code>), ou exécuter <b>pas à pas</b> avec le débogueur de ton éditeur (Thonny, par exemple, montre la pile et les variables) ou dans <a href="https://pythontutor.com/" target="_blank" rel="noopener">Python Tutor</a>.</li>
 <li><b>Comprendre</b> avant de corriger : formuler pourquoi le programme fait ce qu’il fait.</li>
 <li><b>Corriger</b>, puis relancer <b>tous</b> les tests (une correction peut en casser une autre).</li></ol>
-<p>Exécuter pas à pas, c’est regarder le programme ligne après ligne avec l’état de ses variables. Compare la version boguée et la version corrigée de la recherche dichotomique (idée 8, « choix des inégalités »), puis le débordement de tableau : chaque étape ci-dessous vient de la vraie exécution du code par Python.</p>
+<p>Exécuter pas à pas, c’est regarder le programme ligne après ligne avec l’état de ses variables. Compare la version boguée et la version corrigée de la recherche dichotomique (idée 8, « choix des inégalités »), puis le débordement de tableau.</p>
 [[w-trace|c4-tr-bug,c4-tr-ok,c4-tr-index]]
 <p>Expliquer son code ligne par ligne à quelqu’un, ou même à un objet posé sur le bureau, fait souvent apparaître l’erreur : c’est la méthode du « canard en plastique » (<i>rubber duck debugging</i>). C’est aussi exactement ce que demande l’examinateur pendant la partie pratique.</p>
 <div class="boite histoire"><div class="lab"># git log --histoire</div><p><span class="commit">09/09/1947 <b>·</b></span> Sur le calculateur Harvard Mark II, l’équipe où travaille Grace Hopper trouve un papillon de nuit coincé dans un relais et le colle dans le cahier de bord avec la mention « First actual case of bug being found ». Le mot <i>bug</i> désignait déjà un défaut technique avant cette date, mais l’anecdote l’a rendu célèbre en informatique.</p></div>` }

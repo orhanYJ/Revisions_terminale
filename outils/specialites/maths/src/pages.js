@@ -10,7 +10,7 @@ var PAGES = (function () {
   var EPREUVE = String.raw`
 <div class="fil"><a href="#accueil">Accueil</a> › Préparer le bac</div>
 <h1>L'épreuve de spécialité</h1>
-<p>Ce qui suit est tiré du texte officiel qui définit l'épreuve : note de service du 11 septembre 2026, publiée au <b>Bulletin officiel spécial n° 4 du 17 septembre 2026</b> (même numéro que les autres épreuves de spécialité, qui s'appliquent à compter de la session 2027).</p>
+<p>Source : note de service du 11 septembre 2026, publiée au <b>Bulletin officiel spécial n° 4 du 17 septembre 2026</b> (même numéro que les autres épreuves de spécialité, qui s'appliquent à compter de la session 2027).</p>
 <div class="tab-wrap"><table>
 <tr><th>Durée</th><td>4 heures, épreuve écrite.</td></tr>
 <tr><th>Coefficient</th><td>16 (sur un total de 100 au baccalauréat général), comme chaque épreuve de spécialité.</td></tr>
@@ -20,12 +20,12 @@ var PAGES = (function () {
 <tr><th>Calculatrice</th><td>Le sujet précise si elle est autorisée, « dans les conditions précisées par les textes en vigueur » : en pratique, calculatrice avec <b>mode examen</b> activé, ou calculatrice « type collège » sans mémoire.</td></tr>
 <tr><th>Oral de contrôle</th><td>Au second groupe : 20 minutes de préparation, 20 minutes d'entretien sur au moins deux questions de parties différentes du programme ; calculatrice autorisée.</td></tr>
 </table></div>
-<div class="boite piege"><span class="lab">À ne pas confondre</span><div class="corps"><p>La partie « automatismes » sans calculatrice, sous forme de QCM, appartient à l'<b>épreuve anticipée de mathématiques</b> passée en fin de Première, pas à l'épreuve de spécialité de Terminale. Les automatismes restent indispensables : ils font gagner du temps partout.</p><p>Nouveau programme : un programme de Terminale rénové a été publié au BO du 2 avril 2026, mais il n'entre en application qu'à la rentrée 2027. <b>Pour le bac 2027, c'est le programme de 2019 qui s'applique</b> : celui de ce site.</p></div></div>
+<div class="boite piege"><span class="lab">À ne pas confondre</span><div class="corps"><p>La partie « automatismes » sans calculatrice, sous forme de QCM, appartient à l'<b>épreuve anticipée de mathématiques</b> passée en fin de Première, pas à l'épreuve de spécialité de Terminale.</p><p>Nouveau programme : un programme de Terminale rénové a été publié au BO du 2 avril 2026, mais il n'entre en application qu'à la rentrée 2027. <b>Pour le bac 2027, c'est le programme de 2019 qui s'applique</b> : celui de ce site.</p></div></div>
 
 <h2>Ce que l'on trouve dans les sujets</h2>
 <p>Sur les sujets de 2024 à 2026 publiés par l'APMEP, presque chaque sujet contient : un exercice de <b>probabilités</b> (arbre, loi binomiale), un exercice de <b>géométrie dans l'espace</b>, un exercice sur les <b>suites</b> (récurrence, limite, algorithme de seuil en Python), un exercice sur les <b>fonctions</b> (limites, dérivée, convexité, logarithme, équation différentielle). Les questions de type <b>vrai/faux à justifier</b> sont fréquentes : une réponse non justifiée ne rapporte rien.</p>
 
-<h2>La méthode, pas à pas</h2>
+<h2>La méthode</h2>
 <ol>
 <li><b>Lire tout le sujet (10 minutes).</b> Repère les quatre thèmes et les questions que tu sais faire. Commence par l'exercice où tu es le plus à l'aise.</li>
 <li><b>Gérer le temps.</b> Compte environ 50 minutes par exercice, et garde 15 minutes pour relire. Un exercice sur 4 points mérite moins de temps qu'un exercice sur 8.</li>
@@ -39,7 +39,7 @@ var PAGES = (function () {
 <h2>Un corrigé commenté</h2>
 <p><b>Sujet : bac 2025, Métropole, 17 juin 2025 (sujet 1), exercice 4, partie A</b> (<a href="https://www.apmep.fr/IMG/pdf/Metro_J1_17_06_2025_DV.pdf" target="_blank" rel="noopener">sujet sur le site de l'APMEP</a>). Résumé de l'énoncé : la superficie (en hectares) recouverte par la posidonie au 1er juillet de l'année $2024+n$ est $u_n$, avec $u_0=1$ et $u_{n+1}=-0{,}02u_n^2+1{,}3u_n$. On note $h(x)=-0{,}02x^2+1{,}3x$, admise croissante sur $[0;20]$.</p>
 <div class="boite ex"><span class="lab">Question 1 · Calculer $u_1$</span><div class="corps"><p>$u_1=h(u_0)=-0{,}02\times1^2+1{,}3\times1=1{,}28$. Au 1er juillet 2025, la posidonie recouvrirait $1{,}28$ ha.</p><p class="stylo">Commentaire : on conclut dans le contexte, avec l'unité.</p></div></div>
-<div class="boite ex"><span class="lab">Question 2a · Montrer que $1\leq u_n\leq u_{n+1}\leq20$</span><div class="corps"><p>Pour $n\in\N$, $P(n)$ : « $1\leq u_n\leq u_{n+1}\leq20$ ».</p><p><b>Initialisation</b> : $u_0=1$ et $u_1=1{,}28$, donc $1\leq1\leq1{,}28\leq20$.</p><p><b>Hérédité</b> : soit $k\in\N$ tel que $1\leq u_k\leq u_{k+1}\leq20$. La fonction $h$ est croissante sur $[0;20]$, donc $h(1)\leq h(u_k)\leq h(u_{k+1})\leq h(20)$, c'est-à-dire $1{,}28\leq u_{k+1}\leq u_{k+2}\leq18$, d'où $1\leq u_{k+1}\leq u_{k+2}\leq20$.</p><p><b>Conclusion</b> : par récurrence, $P(n)$ est vraie pour tout $n\in\N$.</p><p class="stylo">Commentaire : c'est la question la plus rentable. Le correcteur attend le mot « croissante » et le calcul de $h(1)$ et $h(20)$.</p></div></div>
+<div class="boite ex"><span class="lab">Question 2a · Montrer que $1\leq u_n\leq u_{n+1}\leq20$</span><div class="corps"><p>Pour $n\in\N$, $P(n)$ : « $1\leq u_n\leq u_{n+1}\leq20$ ».</p><p><b>Initialisation</b> : $u_0=1$ et $u_1=1{,}28$, donc $1\leq1\leq1{,}28\leq20$.</p><p><b>Hérédité</b> : soit $k\in\N$ tel que $1\leq u_k\leq u_{k+1}\leq20$. La fonction $h$ est croissante sur $[0;20]$, donc $h(1)\leq h(u_k)\leq h(u_{k+1})\leq h(20)$, c'est-à-dire $1{,}28\leq u_{k+1}\leq u_{k+2}\leq18$, d'où $1\leq u_{k+1}\leq u_{k+2}\leq20$.</p><p><b>Conclusion</b> : par récurrence, $P(n)$ est vraie pour tout $n\in\N$.</p><p class="stylo">Commentaire : le correcteur attend le mot « croissante » et le calcul de $h(1)$ et $h(20)$.</p></div></div>
 <div class="boite ex"><span class="lab">Question 2b · En déduire que $(u_n)$ converge</span><div class="corps"><p>D'après 2a, la suite est croissante ($u_n\leq u_{n+1}$) et majorée par $20$. Toute suite croissante et majorée converge : $(u_n)$ converge vers une limite $L$, et $1\leq L\leq20$.</p></div></div>
 <div class="boite ex"><span class="lab">Question 2c · Justifier que $L=15$</span><div class="corps"><p>$h$ est continue sur $[0;20]$ (fonction polynôme) et $u_{n+1}=h(u_n)$ : la limite vérifie $h(L)=L$. Or $h(x)=x\iff-0{,}02x^2+0{,}3x=0\iff-0{,}02x(x-15)=0\iff x=0$ ou $x=15$. Comme $L\geq1$, $L=15$.</p><p class="stylo">Commentaire : l'argument « $h$ continue » est indispensable (chapitre 4) ; l'exclusion de $0$ grâce à $L\geq1$ aussi.</p></div></div>
 <div class="boite ex"><span class="lab">Question 3 · Seuil de 14 hectares</span><div class="corps"><p>a. La suite converge vers $15>14$ : l'intervalle ouvert $]14;16[$ contient $15$, donc il contient tous les termes à partir d'un certain rang. La superficie finira par dépasser $14$ ha.</p><p>b. Algorithme complété :</p>
@@ -59,43 +59,95 @@ def seuil():
 <ul><li><b>Coefficient 8</b> ; 20 minutes de préparation, 20 minutes d'épreuve ; aucun matériel hormis de quoi écrire (un tableau peut être disponible).</li>
 <li>Tu présentes au jury <b>deux questions</b> adossées à tes deux spécialités (une par spécialité, ou transversales) ; le jury en choisit une.</li>
 <li><b>Premier temps (10 min)</b>, debout : tu expliques pourquoi tu as choisi la question, tu la développes et tu y réponds. <b>Second temps (10 min)</b> : échange avec le jury, qui peut t'interroger sur tout le programme du cycle terminal de tes spécialités, en lien avec ta question.</li></ul>
-<div class="boite meth"><span class="lab">Des idées de questions en maths</span><div class="corps"><ul><li>Peut-on démontrer une infinité de résultats en deux lignes ? (la récurrence)</li><li>Comment une calculatrice trouve-t-elle $\sqrt2$ ? (dichotomie, méthode de Héron)</li><li>Pourquoi l'exponentielle finit-elle toujours par dépasser les puissances ? (croissances comparées)</li><li>Combien de mots de passe faut-il essayer pour en casser un ? (dénombrement)</li><li>Une suite peut-elle modéliser une population ou une épidémie ? (suites $u_{n+1}=f(u_n)$)</li></ul><p>Choisis une question qui t'intéresse vraiment, et prépare un exemple chiffré que tu sais refaire au tableau.</p></div></div>`;
+<div class="boite meth"><span class="lab">Des idées de questions en maths</span><div class="corps"><ul><li>Peut-on démontrer une infinité de résultats en deux lignes ? (la récurrence)</li><li>Comment une calculatrice trouve-t-elle $\sqrt2$ ? (dichotomie, méthode de Héron)</li><li>Pourquoi l'exponentielle finit-elle toujours par dépasser les puissances ? (croissances comparées)</li><li>Combien de mots de passe faut-il essayer pour en casser un ? (dénombrement)</li><li>Une suite peut-elle modéliser une population ou une épidémie ? (suites $u_{n+1}=f(u_n)$)</li></ul></div></div>`;
 
   var RESS = [
     ["Textes officiels", [
-      ["Programme de spécialité de Terminale (PDF, Eduscol)", "https://eduscol.education.fr/document/24568/download", "Le texte qui fait foi : contenus, capacités, démonstrations et algorithmes de chaque chapitre (BO spécial n° 8 du 25 juillet 2019)."],
+      ["Programme de spécialité de Terminale (PDF, Eduscol)", "https://eduscol.education.fr/document/24568/download", "Le texte qui fait foi : contenus, capacités, démonstrations et algorithmes de chaque chapitre (BO spécial n° 8 du 25 juillet 2019).", true],
       ["Programmes et ressources en mathématiques, voie générale et technologique (Eduscol)", "https://eduscol.education.gouv.fr/5817/programmes-et-ressources-en-mathematiques-voie-gt", "Page officielle qui rassemble programmes, ressources d'accompagnement et informations sur les nouveaux programmes."],
-      ["BO spécial n° 4 du 17 septembre 2026 (PDF)", "https://www.education.gouv.fr/sites/default/files/document/20260917boenjsspe4pdf-520753.pdf", "Définition des épreuves à compter de la session 2027 : épreuve de spécialité mathématiques (4 h, quatre exercices), Grand oral, maîtrise de la langue."]
+      ["Épreuve terminale de l'enseignement de spécialité mathématiques", "https://www.education.gouv.fr/bo/2026/Hebdo4/MENE2622642N", "Note de service du 11 septembre 2026, publiée au BO spécial n° 4 : définition de l'épreuve écrite à partir de la session 2027.", true],
+      ["BO spécial n° 4 du 17 septembre 2026 (PDF)", "https://www.education.gouv.fr/sites/default/files/document/20260917boenjsspe4pdf-520753.pdf", "Définition des épreuves à compter de la session 2027 : épreuve de spécialité mathématiques (4 h, quatre exercices), Grand oral, maîtrise de la langue.", true],
+      ["Calendrier 2027 des épreuves du baccalauréat (BO spécial n° 2 du 25 août 2026)", "https://www.education.gouv.fr/bo/2026/Special2/MENE2622686N", "Dates des épreuves de la session 2027, dont les écrits de spécialité du 16 au 18 juin 2027."]
     ]],
     ["Annales officielles et corrigés", [
-      ["APMEP : annales de Terminale générale", "https://www.apmep.fr/Annales-Terminale-Generale", "Tous les sujets du bac depuis des décennies, avec corrigés gratuits rédigés par des professeurs. La référence."],
-      ["APMEP : sujets 2026", "https://www.apmep.fr/Annee-2026", "Métropole, centres étrangers, Asie, Polynésie, Amérique du Nord, Antilles-Guyane…"],
-      ["APMEP : sujets 2025", "https://www.apmep.fr/Annee-2025", "Les sujets 2025 avec leurs corrigés."],
-      ["APMEP : exercices regroupés par type", "https://www.apmep.fr/Les-exercices-regroupes-par-type", "Pour travailler un thème précis d'annales en annales."]
+      ["APMEP : annales de Terminale générale", "https://www.apmep.fr/Annales-Terminale-Generale", "Tous les sujets du bac depuis des décennies, avec corrigés gratuits rédigés par des professeurs.", true],
+      ["APMEP : sujets 2026", "https://www.apmep.fr/Annee-2026", "Métropole, centres étrangers, Asie, Polynésie, Amérique du Nord, Antilles-Guyane…", true],
+      ["APMEP : sujets 2025", "https://www.apmep.fr/Annee-2025", "Les sujets 2025 avec leurs corrigés.", true],
+      ["APMEP : sujets 2024", "https://www.apmep.fr/Annee-2024", "Les sujets de la session 2024 (Métropole, centres étrangers, septembre…) avec leurs corrigés.", true],
+      ["APMEP : sujets 2023", "https://www.apmep.fr/Annee-2023", "Les sujets de la session 2023 avec leurs corrigés."],
+      ["APMEP : exercices regroupés par type", "https://www.apmep.fr/Les-exercices-regroupes-par-type", "Pour travailler un thème précis d'annales en annales."],
+      ["Brevet, Bac et CAP : les sujets des examens 2026", "https://www.education.gouv.fr/brevet-bac-et-cap-les-sujets-des-examens-2026-504911", "Ministère de l'Éducation nationale : sujets officiels de la session 2026 en PDF, classés par zone (Métropole, centres étrangers, outre-mer)."],
+      ["Annales des épreuves du baccalauréat des voies générale et technologique (Eduscol)", "https://eduscol.education.gouv.fr/5199/annales-des-epreuves-du-baccalaureat-des-voies-generale-et-technologique", "Page officielle des sujets des épreuves écrites de spécialité des sessions passées."],
+      ["Lumni : spécialité Maths, sujets et corrigés du bac 2026", "https://www.lumni.fr/article/specialite-maths-sujets-et-corriges-bac-2026", "Les sujets de l'épreuve de juin 2026 et leurs corrigés, sur la plateforme éducative de l'audiovisuel public."]
     ]],
     ["Manuels", [
       ["Lelivrescolaire.fr : Mathématiques Terminale spécialité", "https://www.lelivrescolaire.fr/manuels/mathematiques-specialite-terminale-2020", "Manuel consultable en ligne sur le site de l'éditeur (certaines fonctions demandent un compte). Ordre : combinatoire, espace, suites, limites, continuité, dérivation…"],
-      ["Sésamath : livret Première / Terminale spécialité", "https://manuel.sesamath.net/numerique/?ouvrage=cah1ere_tle_spe_2022", "Ressource libre et gratuite de l'association Sésamath, consultable en ligne."]
+      ["Sésamath : livret Première / Terminale spécialité", "https://manuel.sesamath.net/numerique/?ouvrage=cah1ere_tle_spe_2022", "Ressource libre et gratuite de l'association Sésamath, consultable en ligne."],
+      ["Manuels et cahiers Sésamath", "https://manuel.sesamath.net/", "Tous les manuels et cahiers de l'association Sésamath en version numérique gratuite, avec leurs sources téléchargeables."]
     ]],
-    ["Cours et vidéos", [
+    ["Cours en ligne", [
       ["Yvan Monka, maths et tiques : cours de Terminale", "https://www.maths-et-tiques.fr/index.php/cours-maths/niveau-terminale", "Cours en PDF et vidéos courtes pour chaque chapitre, gratuits."],
+      ["Yvan Monka : formulaire de Terminale spécialité (PDF)", "https://www.maths-et-tiques.fr/telech/FormTSPE.pdf", "Tout le cours de spécialité résumé en sept pages : formules, propriétés et méthodes."],
+      ["Lumni : Maths en Terminale", "https://www.lumni.fr/lycee/terminale/mathematiques", "Leçons, vidéos et quiz de l'audiovisuel public, classés par thème : analyse, algèbre et géométrie, probabilités, algorithmique."],
+      ["Lumni : Révisions Bac Mathématiques", "https://www.lumni.fr/dossier/revisions-bac-mathematiques", "Dossier de révision : format de l'épreuve, vidéos et quiz sur les notions du programme de spécialité."],
+      ["Bibm@th, la bibliothèque des mathématiques", "https://www.bibmath.net/", "Cours, exercices corrigés, formulaires, biographies de mathématiciens et dictionnaire des mathématiques, en accès libre."],
+      ["Site de mathématiques de l'académie de Nancy-Metz", "https://sites.ac-nancy-metz.fr/mathematiques/", "Actualités officielles du bac, textes, ressources des professeurs."]
+    ]],
+    ["Vidéos par chapitre", [
       ["Yvan Monka sur YouTube", "https://www.youtube.com/@YMONKA", "Des centaines de vidéos de méthode, une notion par vidéo."],
+      ["LE COURS : Les suites - Terminale", "https://www.youtube.com/watch?v=MJv7_pkFcdA", "Yvan Monka. Chapitre « Suites » : convergence, suites géométriques, théorème de convergence monotone."],
+      ["Apprendre à effectuer une démonstration par récurrence - Terminale", "https://www.youtube.com/watch?v=udGGlHdSAgc", "Yvan Monka. Chapitre « Récurrence » : les trois étapes de la démonstration, sur un exemple."],
+      ["DEMONSTRATION (par récurrence) : L'inégalité de Bernoulli - Terminale", "https://www.youtube.com/watch?v=H6XJ2tB1_fg", "Yvan Monka. Une démonstration exigible au programme, rédigée pas à pas."],
+      ["LE COURS : Notion de limite d'une fonction - Terminale", "https://www.youtube.com/watch?v=YPwJyYDsmxM", "Yvan Monka. Chapitre « Limites » : limites en l'infini et en un réel, asymptotes, opérations."],
+      ["LE COURS : Dérivation - Terminale", "https://www.youtube.com/watch?v=XAgdHblbajE", "Yvan Monka. Rappels et compléments de dérivation : dérivée d'une composée."],
+      ["LE COURS : Continuité d'une fonction - Terminale", "https://www.youtube.com/watch?v=9SSEUoyHh2s", "Yvan Monka. Continuité, théorème des valeurs intermédiaires."],
+      ["LE COURS : Convexité - Terminale", "https://www.youtube.com/watch?v=gge4xdn6cFA", "Yvan Monka. Fonctions convexes et concaves, dérivée seconde, point d'inflexion."],
+      ["Les bases de l'analyse combinatoire", "https://www.youtube.com/watch?v=VVY4K-OT4FI", "Yvan Monka. Chapitre « Combinatoire » : listes, arrangements, permutations, combinaisons."],
+      ["LE COURS : Logarithme népérien - Terminale", "https://www.youtube.com/watch?v=VJns0RfVWGg", "Yvan Monka. Chapitre « Logarithme » : définition, propriétés algébriques, étude de la fonction."],
+      ["Résoudre une équation du type cos(x)=a ou sin(x)=a - Terminale", "https://www.youtube.com/watch?v=p6U55YsS440", "Yvan Monka. Chapitre « Sinus et cosinus » : résolution d'équations trigonométriques sur le cercle."],
+      ["LE COURS : Les primitives - Terminale", "https://www.youtube.com/watch?v=bQ-eS1zZCdw", "Yvan Monka. Chapitre « Primitives, équations différentielles » : primitives usuelles et opérations."],
+      ["LE COURS : Équations différentielles - Terminale", "https://www.youtube.com/watch?v=qHF5kiDFkW8", "Yvan Monka. Équations y' = ay et y' = ay + b, et leurs solutions."],
+      ["LE COURS : Intégration - Terminale", "https://www.youtube.com/watch?v=pFKzXZrMVxs", "Yvan Monka. Chapitre « Calcul intégral » : intégrale et aire, propriétés, intégration par parties."],
+      ["LE COURS : Vecteurs, droites et plans de l'espace - Terminale", "https://www.youtube.com/watch?v=EoT48VtnUJ4", "Yvan Monka. Chapitre « Vecteurs de l'espace » : combinaisons linéaires, bases, repères."],
+      ["LE COURS : Positions relatives, parallélisme, orthogonalité dans l'espace - Terminale", "https://www.youtube.com/watch?v=aostYZK5jkE", "Yvan Monka. Positions relatives de droites et de plans dans l'espace."],
+      ["LE COURS : Produit scalaire de l'espace - Terminale", "https://www.youtube.com/watch?v=pMQBaCqLPsQ", "Yvan Monka. Chapitre « Orthogonalité » : produit scalaire, vecteur normal, projeté orthogonal."],
+      ["LE COURS : Représentation paramétrique, équation cartésienne - Terminale", "https://www.youtube.com/watch?v=naOM6YG6DJc", "Yvan Monka. Chapitre « Droites et plans repérés »."],
+      ["LE COURS : Loi binomiale - Terminale", "https://www.youtube.com/watch?v=xMmfPUoBTtM", "Yvan Monka. Chapitre « Loi binomiale » : schéma de Bernoulli, coefficients binomiaux, espérance."],
+      ["LE COURS : Somme de variables aléatoires - Terminale", "https://www.youtube.com/watch?v=GweMOVratYI", "Yvan Monka. Chapitre « Sommes de variables » : linéarité de l'espérance, variance d'une somme."],
+      ["LE COURS : Concentration, loi des grands nombres - Terminale", "https://www.youtube.com/watch?v=_ZzxgjAxrt4", "Yvan Monka. Chapitre « Loi des grands nombres » : Bienaymé-Tchebychev, inégalité de concentration."],
+      ["Prépare le Bac (playlist d'Yvan Monka)", "https://www.youtube.com/playlist?list=PLVUDmbpupCarel-yIVSv9c0sz9uuldDNv", "Exercices de sujets de bac corrigés en vidéo."],
       ["Hedacademy sur YouTube", "https://www.youtube.com/@hedacademy", "Exercices corrigés au tableau, du calcul de base au bac."]
     ]],
-    ["S'exercer et programmer", [
-      ["MathALÉA (CoopMaths)", "https://coopmaths.fr/alea/", "Exercices générés aléatoirement, avec correction : idéal pour les automatismes."],
+    ["Histoire et culture mathématique", [
+      ["Images des mathématiques (CNRS)", "https://images.math.cnrs.fr/", "Articles et billets écrits par des mathématiciennes et des mathématiciens sur la recherche contemporaine."],
+      ["CultureMath (ENS)", "https://culturemath.ens.fr/", "Site de l'École normale supérieure : articles classés par thème (analyse, probabilités, géométrie, histoire des mathématiques, biographies), ressources pour le lycée."],
+      ["MacTutor History of Mathematics", "https://mathshistory.st-andrews.ac.uk/", "Biographies de mathématiciens et histoire des notions, par l'université de St Andrews (en anglais)."],
+      ["Lumni : Histoire des mathématiques", "https://www.lumni.fr/dossier/histoire-des-mathematiques", "Dossier de vidéos sur l'origine des notions : le zéro, le nombre π, l'algèbre, les probabilités."],
+      ["Lumni : La grande aventure des maths", "https://www.lumni.fr/programme/la-grande-aventure-des-maths", "Série de vidéos sur l'invention des notions vues au lycée : probabilités, algèbre, et d'autres."],
+      ["Yvan Monka : histoire des maths", "https://www.maths-et-tiques.fr/index.php/histoire-des-maths", "Une brève histoire des mathématiques en 8 minutes, puis des dossiers : nombres, géométrie, algèbre, problèmes historiques, mathématiciens célèbres."],
+      ["Mickaël Launay (Micmaths) sur YouTube", "https://www.youtube.com/@Micmaths", "Chaîne de vulgarisation mathématique : histoire des nombres, géométrie, probabilités, énigmes."],
+      ["El Jj sur YouTube", "https://www.youtube.com/@ElJj", "Chaîne de vulgarisation mathématique : logique, infini, combinatoire, curiosités."],
+      ["3Blue1Brown sur YouTube", "https://www.youtube.com/@3blue1brown", "Chaîne de Grant Sanderson : explications animées de l'analyse, des probabilités et de l'algèbre linéaire (en anglais, sous-titres disponibles)."]
+    ]],
+    ["S'exercer, calculer, programmer", [
+      ["MathALÉA (CoopMaths)", "https://coopmaths.fr/alea/", "Exercices générés aléatoirement, avec correction."],
       ["Basthon : Python dans le navigateur", "https://basthon.fr/", "Pour tester les programmes Python du site sans rien installer."],
+      ["Capytale", "https://capytale2.ac-paris.fr/", "Service de l'Éducation nationale pour programmer en Python dans le navigateur ; accès par l'ENT de l'établissement."],
+      ["Documentation Python : module math", "https://docs.python.org/fr/3/library/math.html", "Les fonctions mathématiques de Python : exp, log, sqrt, sin, cos, comb, factorial."],
+      ["Documentation Python : module random", "https://docs.python.org/fr/3/library/random.html", "Tirages aléatoires pour simuler une loi binomiale ou un échantillon : random, randint, choice."],
       ["GeoGebra Calculatrice", "https://www.geogebra.org/calculator", "Tracer une courbe, une suite, une tangente, pour vérifier une conjecture."],
-      ["Site de mathématiques de l'académie de Nancy-Metz", "https://sites.ac-nancy-metz.fr/mathematiques/", "Actualités officielles du bac, textes, ressources des professeurs."]
+      ["GeoGebra 3D", "https://www.geogebra.org/3d", "Calculatrice 3D : points, droites, plans et vecteurs de l'espace, pour visualiser un exercice de géométrie."],
+      ["Desmos : calculatrice graphique", "https://www.desmos.com/calculator?lang=fr", "Calculatrice graphique en ligne et gratuite, avec curseurs pour faire varier un paramètre."],
+      ["Émulateur de la calculatrice NumWorks", "https://www.numworks.com/fr/emulateur/graphique/", "La calculatrice graphique NumWorks en ligne, avec son application Python."]
     ]]
   ];
   function ressources() {
-    var h = '<div class="fil"><a href="#accueil">Accueil</a> › Préparer le bac</div><h1>Ressources</h1><p>Chaque lien a été vérifié. Les manuels payants (Hachette, Nathan, Hatier, Bordas…) ne sont pas listés : ton lycée t\'en prête souvent un.</p>';
+    var h = '<div class="fil"><a href="#accueil">Accueil</a> › Préparer le bac</div><h1>Ressources</h1>';
     RESS.forEach(function (g) {
       h += "<h2>" + g[0] + "</h2>";
-      g[1].forEach(function (r) { h += '<div class="annale"><b><a href="' + r[1] + '" target="_blank" rel="noopener">' + r[0] + "</a></b><br>" + r[2] + "</div>"; });
+      g[1].forEach(function (r) { h += '<div class="annale"><b><a href="' + r[1] + '" target="_blank" rel="noopener">' + r[0] + "</a></b>" + (r[3] ? " <small>(source du site)</small>" : "") + "<br>" + r[2] + "</div>"; });
     });
-    h += '<h2>À propos de ce site</h2><p>Contenu original, rédigé d\'après le programme officiel ; les exercices sont inventés pour le site (signalé à chaque fois) et leurs résultats recalculés par programme ; les références d\'annales renvoient aux sujets officiels publiés par l\'APMEP. Les formules sont affichées en MathML, avec une police mathématique réduite tirée de STIX Two Math (licence SIL Open Font License 1.1, fichier <code>OFL-STIX.txt</code>).</p>';
+    h += '<h2>À propos de ce site</h2><p>Exercices inventés pour le site (signalé à chaque fois). Annales : sujets officiels publiés par l\'APMEP. Les formules sont affichées en MathML, avec une police mathématique réduite tirée de STIX Two Math (licence SIL Open Font License 1.1, fichier <code>OFL-STIX.txt</code>).</p>';
     return h;
   }
   return {
