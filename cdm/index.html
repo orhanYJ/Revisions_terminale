@@ -321,6 +321,19 @@ a{color:var(--ambre)}
 .questions li::marker{color:var(--ambre);font-family:var(--hum)}
 .galet .angle{font-family:var(--hum);font-weight:400;font-size:.8rem;color:var(--ivoire-bas)}
 .attente-rep{font-family:var(--hum);font-size:.82rem;color:var(--ecran)}
+.mail{margin:1rem 0 0;border-top:1px solid rgba(243,234,221,.12);padding-top:.8rem}
+.mail summary{cursor:pointer;font-family:var(--hum);font-size:.9rem;color:var(--ambre);list-style-position:outside}
+.mail summary:focus-visible{outline:2px solid var(--ambre);outline-offset:3px;border-radius:.3rem}
+.mail .mail-en{color:var(--ivoire-bas);font-size:.8rem}
+.mail-objet{font-family:var(--hum);font-size:.86rem;color:var(--ivoire-bas);margin:.8rem 0 .5rem}
+.mail-objet b{color:var(--ivoire);font-weight:500}
+.mail-texte{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--nuit-creux);border-radius:1rem;padding:1rem 1.1rem;font-size:.93rem;line-height:1.55;color:var(--ivoire)}
+.mail-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.8rem 0 .3rem}
+.mail-copier,.mail-ouvrir{font-family:var(--hum);font-size:.86rem;border-radius:999px;padding:.45rem .95rem;text-decoration:none;cursor:pointer;border:1px solid var(--ambre)}
+.mail-copier{background:var(--ambre);color:var(--nuit)}
+.mail-ouvrir{color:var(--ambre);background:transparent}
+.mail-copier:focus-visible,.mail-ouvrir:focus-visible{outline:2px solid var(--ivoire);outline-offset:2px}
+.mail-note{font-family:var(--hum);font-size:.78rem;color:var(--ivoire-bas)}
 
 /* ── Plan des dix minutes ───────────────────── */
 .plan{list-style:none;counter-reset:etape;padding:0;margin:1.5rem 0 0}
@@ -739,7 +752,7 @@ footer li::marker{color:var(--ambre-bas)}
   </div>
 
   <h3>Les questions que je leur pose</h3>
-  <p>Six questions écrites à chacune, envoyées par email en anglais. Leurs réponses nourriront la partie «&nbsp;Ma démarche&nbsp;» de mon oral.</p>
+  <p>Six questions écrites à chacune, envoyées par email en anglais. Leurs réponses nourriront la partie «&nbsp;Ma démarche&nbsp;» de mon oral. Sous chaque liste, le mail prêt à envoyer.</p>
   <div class="galet">
     <h3>À Dr Amanda Ferguson <span class="angle">· la recherche britannique face à l'exemple australien</span></h3>
     <ol class="questions">
@@ -751,6 +764,35 @@ footer li::marker{color:var(--ambre-bas)}
       <li>Y a-t-il un risque à reprendre une politique d'un autre pays avant qu'elle ait été pleinement évaluée&nbsp;?</li>
     </ol>
     <p class="attente-rep">Réponses&nbsp;: en attente</p>
+    <details class="mail" data-mail="0">
+      <summary>Le mail à envoyer <span class="mail-en">(en anglais)</span></summary>
+      <p class="mail-objet"><b>Objet&nbsp;:</b> <span class="mail-s">My written questions for my Connaissance du Monde project</span></p>
+      <div class="mail-texte">Dear Dr Ferguson,
+
+I hope you&#x27;re well. As agreed, here are my written questions. I&#x27;m sorry they&#x27;re a little later than planned: my teacher and I have refined the project&#x27;s question, so I reworked them.
+
+My question is now: how did British researchers and lawmakers use Australia&#x27;s example to build the UK&#x27;s under-16 social media ban, and with what limits? By researchers and lawmakers I mean everyone who analysed or wrote the law: academics who gave evidence, parliamentary committees, both Houses, the government and Ofcom. Your work, and Professor Orben&#x27;s evidence to the Science Committee, are at the heart of this, because they show how British research read the early Australian results.
+
+They should fit within the hour we discussed, and please feel free to skip any question. A reply by the end of January would be ideal, but please take your time.
+
+1. How much weight do you think the Australian example carried in the evidence that the UK Parliament and government looked at before deciding on the ban?
+2. Amy Orben told Parliament that we should be ready for conflicting evidence. Which of the early Australian findings should be taken seriously, and which should be read with caution?
+3. After three months, the number of accounts had fallen, but use much less so. How does a researcher read that gap?
+4. The UK goes further than Australia: livestreaming, contact from strangers, default settings for 16- and 17-year-olds. Are these additions better supported by research than the ban itself?
+5. How will it be possible to evaluate the UK ban, and does Australia&#x27;s evaluation help in designing it?
+6. Is there a risk in taking up another country&#x27;s policy before it has been fully evaluated?
+
+Would you be happy for me to quote your answers in my oral exam, with your name and role?
+
+Thank you very much for your help.
+
+Kind regards,
+Orhan Yildiz-Jalaguier
+Year 13, French International Baccalaureate (British section)
+Cité Scolaire Internationale Jacques Chirac, France</div>
+      <p class="mail-actions"><button type="button" class="mail-copier">Copier le texte</button> <a class="mail-ouvrir" href="#">Ouvrir dans ma messagerie</a></p>
+      <p class="mail-note">À envoyer depuis mon adresse. L'adresse du destinataire n'est pas sur le site&nbsp;: je l'ajoute moi-même.</p>
+    </details>
   </div>
   <div class="galet">
     <h3>À Professor Bei Bei <span class="angle">· l'interdiction vue par la recherche australienne</span></h3>
@@ -763,6 +805,35 @@ footer li::marker{color:var(--ambre-bas)}
       <li>Dans quelques années, qu'est-ce qui montrerait, selon vous, que l'interdiction a réussi&nbsp;?</li>
     </ol>
     <p class="attente-rep">Réponses&nbsp;: en attente</p>
+    <details class="mail" data-mail="1">
+      <summary>Le mail à envoyer <span class="mail-en">(en anglais)</span></summary>
+      <p class="mail-objet"><b>Objet&nbsp;:</b> <span class="mail-s">My written questions for my Connaissance du Monde project</span></p>
+      <div class="mail-texte">Dear Professor Bei,
+
+I hope you&#x27;re well. As promised, here are my written questions. I&#x27;m sorry they&#x27;re a little later than planned: my teacher and I have refined the project&#x27;s question, so I reworked them.
+
+My question is now: how did British researchers and lawmakers use Australia&#x27;s example to build the UK&#x27;s under-16 social media ban, and with what limits? By researchers and lawmakers I mean everyone who analysed or wrote the law: academics who gave evidence, parliamentary committees, both Houses, the government and Ofcom. The UK government says it is following &quot;the same model as Australia&quot;, but going further. Your view as an Australian researcher on adolescent health would help me see that comparison from the other side.
+
+It should take about twenty minutes, and please feel free to skip any question. A reply by the end of January would be ideal, but please take your time.
+
+1. How did Australian researchers working on adolescent health receive the ban?
+2. If use only falls a little, can a ban still make a difference to teenagers&#x27; health or sleep?
+3. The UK says it is following the Australian model but going further. In your view, what should it copy, and what should it avoid?
+4. Is there anything about Australian teenagers or schools that might make the ban work differently in the UK?
+5. From your research, is social media the main issue, or screens in general, such as gaming, videos and messaging?
+6. In a few years, what would show you that the ban has worked?
+
+Would you be happy for me to quote your answers in my oral exam, with your name and role?
+
+Thank you very much for your help.
+
+Kind regards,
+Orhan Yildiz-Jalaguier
+Year 13, French International Baccalaureate (British section)
+Cité Scolaire Internationale Jacques Chirac, France</div>
+      <p class="mail-actions"><button type="button" class="mail-copier">Copier le texte</button> <a class="mail-ouvrir" href="#">Ouvrir dans ma messagerie</a></p>
+      <p class="mail-note">À envoyer depuis mon adresse. L'adresse du destinataire n'est pas sur le site&nbsp;: je l'ajoute moi-même.</p>
+    </details>
   </div>
   <div class="galet">
     <h3>À Alixe Avoine <span class="angle">· le terrain australien, dans un lycée</span></h3>
@@ -775,6 +846,35 @@ footer li::marker{color:var(--ambre-bas)}
       <li>Si vous pouviez donner un conseil aux établissements britanniques avant leur propre interdiction, quel serait-il&nbsp;?</li>
     </ol>
     <p class="attente-rep">Réponses&nbsp;: en attente</p>
+    <details class="mail" data-mail="2">
+      <summary>Le mail à envoyer <span class="mail-en">(en anglais)</span></summary>
+      <p class="mail-objet"><b>Objet&nbsp;:</b> <span class="mail-s">Questions for my school project on teenagers and social media</span></p>
+      <div class="mail-texte">Dear Ms Avoine,
+
+I hope you&#x27;re well. As promised, here are my questions for my Connaissance du Monde project. I&#x27;m sorry they&#x27;re a little later than I said: my teacher and I have refined the project&#x27;s question, so I reworked them.
+
+My question is now: how did British researchers and lawmakers use Australia&#x27;s example to build the UK&#x27;s under-16 social media ban, and with what limits? By researchers and lawmakers I mean everyone who analysed or wrote the law: academics who gave evidence, parliamentary committees, both Houses, the government and Ofcom. Before deciding on its ban, a British minister visited Australia and met students at a high school in Western Sydney. Your experience of a school during the first year of the ban gives me a view from the ground that no study can.
+
+It should take about twenty minutes, and please feel free to skip any question. A reply by the end of January would be ideal, but please take your time.
+
+1. Since the ban came into force, have you noticed any changes among students aged 13 to 16?
+2. How have students and families reacted: acceptance, frustration, ways around it?
+3. Has the school done anything alongside the ban, such as information sessions or new rules?
+4. Working in a French school in Australia, how do you see the French and Australian approaches to young people and screens differ?
+5. A British minister met students at a high school in Western Sydney before his country decided on its own ban. What do you think your students would tell British policymakers?
+6. If you could give one piece of advice to schools in the UK before their own ban, what would it be?
+
+Would you be happy for me to quote your answers in my oral exam, with your name and role?
+
+Thank you very much for your help.
+
+Kind regards,
+Orhan Yildiz-Jalaguier
+Year 13, French International Baccalaureate (British section)
+Cité Scolaire Internationale Jacques Chirac, France</div>
+      <p class="mail-actions"><button type="button" class="mail-copier">Copier le texte</button> <a class="mail-ouvrir" href="#">Ouvrir dans ma messagerie</a></p>
+      <p class="mail-note">À envoyer depuis mon adresse. L'adresse du destinataire n'est pas sur le site&nbsp;: je l'ajoute moi-même.</p>
+    </details>
   </div>
   <div class="galet">
     <h3>À Chloe <span class="angle">· les familles britanniques face à l'interdiction</span></h3>
@@ -787,6 +887,35 @@ footer li::marker{color:var(--ambre-bas)}
       <li>Je prépare une séance de vingt-cinq minutes sur les écrans avec des élèves de douze ans dans un collège français. Si vous aviez ce temps, sur quoi insisteriez-vous&nbsp;?</li>
     </ol>
     <p class="attente-rep">Réponses&nbsp;: en attente</p>
+    <details class="mail" data-mail="3">
+      <summary>Le mail à envoyer <span class="mail-en">(en anglais)</span></summary>
+      <p class="mail-objet"><b>Objet&nbsp;:</b> <span class="mail-s">Questions for my school project on teenagers and social media</span></p>
+      <div class="mail-texte">Dear Chloe,
+
+I hope you&#x27;re well. As promised, here are my questions for my Connaissance du Monde project. I&#x27;m sorry they&#x27;re a little later than I said: my teacher and I have refined the project&#x27;s question, so I reworked them.
+
+My question is now: how did British researchers and lawmakers use Australia&#x27;s example to build the UK&#x27;s under-16 social media ban, and with what limits? By researchers and lawmakers I mean everyone who analysed or wrote the law: academics who gave evidence, parliamentary committees, both Houses, the government and Ofcom. Your work with families really matters to me here, because it shows how the ban and its rules are actually received at home, which articles rarely show.
+
+There&#x27;s no need to write a lot: a few lines per question would be perfect, and please feel free to skip any of them. It should take about twenty minutes. A reply by the end of January would be ideal, but please take your time.
+
+1. Do the parents you work with talk to you about the ban on social media for under-16s? What questions do they have?
+2. Do they mention Australia, or does the Australian example stay a topic for politicians?
+3. Do teenagers usually already know that screens affect their sleep? If so, why doesn&#x27;t knowing it change much?
+4. In your experience, what works better: rules set by parents, or changes to the environment, such as charging the phone outside the bedroom?
+5. The UK plans an overnight default for 16- and 17-year-olds, with apps switching off at night unless it is changed, which Australia does not have. What do you think of it?
+6. I&#x27;m planning a 25-minute session on screens with 12-year-olds in a French middle school. If you had that time, what would you focus on?
+
+Would you be happy for me to quote your answers in my oral exam, with your name and role?
+
+Thank you very much for your help.
+
+Best wishes,
+Orhan Yildiz-Jalaguier
+Year 13, French International Baccalaureate (British section)
+Cité Scolaire Internationale Jacques Chirac, France</div>
+      <p class="mail-actions"><button type="button" class="mail-copier">Copier le texte</button> <a class="mail-ouvrir" href="#">Ouvrir dans ma messagerie</a></p>
+      <p class="mail-note">À envoyer depuis mon adresse. L'adresse du destinataire n'est pas sur le site&nbsp;: je l'ajoute moi-même.</p>
+    </details>
   </div>
 </section>
 
@@ -1222,7 +1351,7 @@ footer li::marker{color:var(--ambre-bas)}
   </div>
 
   <h3>The questions I am asking them</h3>
-  <p>Six written questions each, sent by email in English. Their answers will feed the "My approach" part of my oral.</p>
+  <p>Six written questions each, sent by email in English. Their answers will feed the "My approach" part of my oral. Under each list, the email ready to send.</p>
   <div class="galet">
     <h3>To Dr Amanda Ferguson <span class="angle">· British research and the Australian example</span></h3>
     <ol class="questions">
@@ -1234,6 +1363,35 @@ footer li::marker{color:var(--ambre-bas)}
       <li>Is there a risk in taking up another country's policy before it has been fully evaluated?</li>
     </ol>
     <p class="attente-rep">Answers: awaited</p>
+    <details class="mail" data-mail="0">
+      <summary>The email to send</summary>
+      <p class="mail-objet"><b>Subject&nbsp;:</b> <span class="mail-s">My written questions for my Connaissance du Monde project</span></p>
+      <div class="mail-texte">Dear Dr Ferguson,
+
+I hope you&#x27;re well. As agreed, here are my written questions. I&#x27;m sorry they&#x27;re a little later than planned: my teacher and I have refined the project&#x27;s question, so I reworked them.
+
+My question is now: how did British researchers and lawmakers use Australia&#x27;s example to build the UK&#x27;s under-16 social media ban, and with what limits? By researchers and lawmakers I mean everyone who analysed or wrote the law: academics who gave evidence, parliamentary committees, both Houses, the government and Ofcom. Your work, and Professor Orben&#x27;s evidence to the Science Committee, are at the heart of this, because they show how British research read the early Australian results.
+
+They should fit within the hour we discussed, and please feel free to skip any question. A reply by the end of January would be ideal, but please take your time.
+
+1. How much weight do you think the Australian example carried in the evidence that the UK Parliament and government looked at before deciding on the ban?
+2. Amy Orben told Parliament that we should be ready for conflicting evidence. Which of the early Australian findings should be taken seriously, and which should be read with caution?
+3. After three months, the number of accounts had fallen, but use much less so. How does a researcher read that gap?
+4. The UK goes further than Australia: livestreaming, contact from strangers, default settings for 16- and 17-year-olds. Are these additions better supported by research than the ban itself?
+5. How will it be possible to evaluate the UK ban, and does Australia&#x27;s evaluation help in designing it?
+6. Is there a risk in taking up another country&#x27;s policy before it has been fully evaluated?
+
+Would you be happy for me to quote your answers in my oral exam, with your name and role?
+
+Thank you very much for your help.
+
+Kind regards,
+Orhan Yildiz-Jalaguier
+Year 13, French International Baccalaureate (British section)
+Cité Scolaire Internationale Jacques Chirac, France</div>
+      <p class="mail-actions"><button type="button" class="mail-copier">Copy the text</button> <a class="mail-ouvrir" href="#">Open in my email app</a></p>
+      <p class="mail-note">To send from my own address. The recipient's address is not on the site: I add it myself.</p>
+    </details>
   </div>
   <div class="galet">
     <h3>To Professor Bei Bei <span class="angle">· the ban seen by Australian research</span></h3>
@@ -1246,6 +1404,35 @@ footer li::marker{color:var(--ambre-bas)}
       <li>In a few years, what would show you that the ban has worked?</li>
     </ol>
     <p class="attente-rep">Answers: awaited</p>
+    <details class="mail" data-mail="1">
+      <summary>The email to send</summary>
+      <p class="mail-objet"><b>Subject&nbsp;:</b> <span class="mail-s">My written questions for my Connaissance du Monde project</span></p>
+      <div class="mail-texte">Dear Professor Bei,
+
+I hope you&#x27;re well. As promised, here are my written questions. I&#x27;m sorry they&#x27;re a little later than planned: my teacher and I have refined the project&#x27;s question, so I reworked them.
+
+My question is now: how did British researchers and lawmakers use Australia&#x27;s example to build the UK&#x27;s under-16 social media ban, and with what limits? By researchers and lawmakers I mean everyone who analysed or wrote the law: academics who gave evidence, parliamentary committees, both Houses, the government and Ofcom. The UK government says it is following &quot;the same model as Australia&quot;, but going further. Your view as an Australian researcher on adolescent health would help me see that comparison from the other side.
+
+It should take about twenty minutes, and please feel free to skip any question. A reply by the end of January would be ideal, but please take your time.
+
+1. How did Australian researchers working on adolescent health receive the ban?
+2. If use only falls a little, can a ban still make a difference to teenagers&#x27; health or sleep?
+3. The UK says it is following the Australian model but going further. In your view, what should it copy, and what should it avoid?
+4. Is there anything about Australian teenagers or schools that might make the ban work differently in the UK?
+5. From your research, is social media the main issue, or screens in general, such as gaming, videos and messaging?
+6. In a few years, what would show you that the ban has worked?
+
+Would you be happy for me to quote your answers in my oral exam, with your name and role?
+
+Thank you very much for your help.
+
+Kind regards,
+Orhan Yildiz-Jalaguier
+Year 13, French International Baccalaureate (British section)
+Cité Scolaire Internationale Jacques Chirac, France</div>
+      <p class="mail-actions"><button type="button" class="mail-copier">Copy the text</button> <a class="mail-ouvrir" href="#">Open in my email app</a></p>
+      <p class="mail-note">To send from my own address. The recipient's address is not on the site: I add it myself.</p>
+    </details>
   </div>
   <div class="galet">
     <h3>To Alixe Avoine <span class="angle">· the Australian ground, in a school</span></h3>
@@ -1258,6 +1445,35 @@ footer li::marker{color:var(--ambre-bas)}
       <li>If you could give one piece of advice to schools in the UK before their own ban, what would it be?</li>
     </ol>
     <p class="attente-rep">Answers: awaited</p>
+    <details class="mail" data-mail="2">
+      <summary>The email to send</summary>
+      <p class="mail-objet"><b>Subject&nbsp;:</b> <span class="mail-s">Questions for my school project on teenagers and social media</span></p>
+      <div class="mail-texte">Dear Ms Avoine,
+
+I hope you&#x27;re well. As promised, here are my questions for my Connaissance du Monde project. I&#x27;m sorry they&#x27;re a little later than I said: my teacher and I have refined the project&#x27;s question, so I reworked them.
+
+My question is now: how did British researchers and lawmakers use Australia&#x27;s example to build the UK&#x27;s under-16 social media ban, and with what limits? By researchers and lawmakers I mean everyone who analysed or wrote the law: academics who gave evidence, parliamentary committees, both Houses, the government and Ofcom. Before deciding on its ban, a British minister visited Australia and met students at a high school in Western Sydney. Your experience of a school during the first year of the ban gives me a view from the ground that no study can.
+
+It should take about twenty minutes, and please feel free to skip any question. A reply by the end of January would be ideal, but please take your time.
+
+1. Since the ban came into force, have you noticed any changes among students aged 13 to 16?
+2. How have students and families reacted: acceptance, frustration, ways around it?
+3. Has the school done anything alongside the ban, such as information sessions or new rules?
+4. Working in a French school in Australia, how do you see the French and Australian approaches to young people and screens differ?
+5. A British minister met students at a high school in Western Sydney before his country decided on its own ban. What do you think your students would tell British policymakers?
+6. If you could give one piece of advice to schools in the UK before their own ban, what would it be?
+
+Would you be happy for me to quote your answers in my oral exam, with your name and role?
+
+Thank you very much for your help.
+
+Kind regards,
+Orhan Yildiz-Jalaguier
+Year 13, French International Baccalaureate (British section)
+Cité Scolaire Internationale Jacques Chirac, France</div>
+      <p class="mail-actions"><button type="button" class="mail-copier">Copy the text</button> <a class="mail-ouvrir" href="#">Open in my email app</a></p>
+      <p class="mail-note">To send from my own address. The recipient's address is not on the site: I add it myself.</p>
+    </details>
   </div>
   <div class="galet">
     <h3>To Chloe <span class="angle">· British families and the ban</span></h3>
@@ -1270,6 +1486,35 @@ footer li::marker{color:var(--ambre-bas)}
       <li>I'm planning a 25-minute session on screens with 12-year-olds in a French middle school. If you had that time, what would you focus on?</li>
     </ol>
     <p class="attente-rep">Answers: awaited</p>
+    <details class="mail" data-mail="3">
+      <summary>The email to send</summary>
+      <p class="mail-objet"><b>Subject&nbsp;:</b> <span class="mail-s">Questions for my school project on teenagers and social media</span></p>
+      <div class="mail-texte">Dear Chloe,
+
+I hope you&#x27;re well. As promised, here are my questions for my Connaissance du Monde project. I&#x27;m sorry they&#x27;re a little later than I said: my teacher and I have refined the project&#x27;s question, so I reworked them.
+
+My question is now: how did British researchers and lawmakers use Australia&#x27;s example to build the UK&#x27;s under-16 social media ban, and with what limits? By researchers and lawmakers I mean everyone who analysed or wrote the law: academics who gave evidence, parliamentary committees, both Houses, the government and Ofcom. Your work with families really matters to me here, because it shows how the ban and its rules are actually received at home, which articles rarely show.
+
+There&#x27;s no need to write a lot: a few lines per question would be perfect, and please feel free to skip any of them. It should take about twenty minutes. A reply by the end of January would be ideal, but please take your time.
+
+1. Do the parents you work with talk to you about the ban on social media for under-16s? What questions do they have?
+2. Do they mention Australia, or does the Australian example stay a topic for politicians?
+3. Do teenagers usually already know that screens affect their sleep? If so, why doesn&#x27;t knowing it change much?
+4. In your experience, what works better: rules set by parents, or changes to the environment, such as charging the phone outside the bedroom?
+5. The UK plans an overnight default for 16- and 17-year-olds, with apps switching off at night unless it is changed, which Australia does not have. What do you think of it?
+6. I&#x27;m planning a 25-minute session on screens with 12-year-olds in a French middle school. If you had that time, what would you focus on?
+
+Would you be happy for me to quote your answers in my oral exam, with your name and role?
+
+Thank you very much for your help.
+
+Best wishes,
+Orhan Yildiz-Jalaguier
+Year 13, French International Baccalaureate (British section)
+Cité Scolaire Internationale Jacques Chirac, France</div>
+      <p class="mail-actions"><button type="button" class="mail-copier">Copy the text</button> <a class="mail-ouvrir" href="#">Open in my email app</a></p>
+      <p class="mail-note">To send from my own address. The recipient's address is not on the site: I add it myself.</p>
+    </details>
   </div>
 </section>
 
@@ -1491,6 +1736,31 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
+</script>
+<script>
+/* Mails aux partenaires : copier, ou ouvrir dans la messagerie (sans adresse de destinataire). */
+(function () {
+  var fr = function () { return document.documentElement.lang !== "en"; };
+  document.querySelectorAll("details.mail").forEach(function (d) {
+    var sujet = d.querySelector(".mail-s").textContent;
+    var corps = d.querySelector(".mail-texte").textContent;
+    d.querySelector(".mail-ouvrir").href = "mailto:?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(corps);
+    var b = d.querySelector(".mail-copier"), lib = b.textContent;
+    b.addEventListener("click", function () {
+      var texte = corps;
+      var fini = function (ok) {
+        b.textContent = ok ? (fr() ? "Copié ✓" : "Copied ✓") : (fr() ? "Sélectionne le texte" : "Select the text");
+        setTimeout(function () { b.textContent = lib; }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texte).then(function () { fini(true); }, function () { fini(false); });
+      } else {
+        var r = document.createRange(); r.selectNodeContents(d.querySelector(".mail-texte"));
+        var s = getSelection(); s.removeAllRanges(); s.addRange(r); fini(false);
+      }
+    });
+  });
+})();
 </script>
 </body>
 </html>
