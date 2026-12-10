@@ -18,7 +18,7 @@
   var NOM = "Wordsmith";
   var LANGUE = "fr";   /* langue du panneau : "fr" ou "en" */
   var COTE = "gauche";   /* bouton en bas à "gauche" ou à "droite" */
-  var CONSIGNE = "I am a French Terminale student in an international section, building my English vocabulary for essays and oral exams (B2 towards C1). For a word or a sentence of mine: explain the meaning and register, give the usual collocations and natural examples, correct my sentence if needed and explain why, and point out false friends and typical mistakes of French speakers. If you are unsure, say so clearly. Answer in the language of my question.";
+  var CONSIGNE = "I am a French Terminale student in an international section, building my English vocabulary for essays and oral exams. For a word or a sentence of mine: explain the meaning and register, give the usual collocations and natural examples, correct my sentence if needed and explain why, and point out false friends and typical mistakes of French speakers. If you are unsure, say so clearly. Answer in the language of my question.";
   var COULEURS = {
     fond: "var(--surface, #FFFFFF)", fond2: "var(--fond, #FFF6E9)",
     encre: "var(--texte, #2B1F3D)", encre2: "var(--texte2, #6E6380)", ligne: "var(--ligne, #EADBC3)",
