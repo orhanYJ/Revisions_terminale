@@ -28,6 +28,10 @@ enrichie dans leurs sources `outils/specialites/<site>/src/` (même contenu atte
   « à consulter absolument »), jamais de « je », jamais de tiret cadratin d'incise (virgule, deux-points, parenthèses).
 - `k` nature : `site`, `pdf`, `video` (une vidéo), `chaine` (chaîne ou playlist), `article` (article savant ou de presse),
   `livre`, `outil` (simulateur, logiciel, base de données interactive), `donnees`, `images`, `annales`.
+- `r` (facultatif, attendu pour toute source savante, tout livre, article, rapport, texte officiel et toute source du site) :
+  la référence complète en une ligne, « Auteur(s), *titre* si différent de `t`, éditeur ou revue, année » ; exemples :
+  « Brian Friel, Faber and Faber, 1990 », « Ministère de l'Éducation nationale, Bulletin officiel spécial n° 8, 25 juillet 2019 »,
+  « Natural Earth (domaine public), version 5.1.1, 2023 ». Pas de « s.d. » inventé : sans date sûre, on l'omet.
 - `s` (facultatif) : `true` si le site s'en est servi pour rédiger son contenu (manuel, sujet de bac, article, base
   d'images, fond de carte, texte de l'œuvre…). Le panneau signale ces entrées « Source du site ».
 
@@ -68,3 +72,18 @@ de Terminale qui révise ce que le site contient (chapitres réellement présent
   italien pour l'italien) ; titres et descriptions des entrées en français, sauf titre d'origine.
 - Pas de lien vers un réseau social personnel, ni vers un site commercial de soutien scolaire payant.
 - Le fichier JSON doit être valide (`python3 -m json.tool`), en UTF-8, avec les vraies lettres accentuées.
+
+## Passe « Sources » du 10/12/2026
+
+Demande de Cengiz : une bibliographie solide, détaillée, de sources **reconnues**, sans aucune source suspecte ou fallacieuse.
+
+- **Fiabilité** : institutions (ministère, BO, Eduscol, académies, Insee, Banque de France, ONU, OMS…), universités et organismes
+  de recherche (CNRS, Inserm, Collège de France, ENS), revues à comité de lecture, éditeurs reconnus, encyclopédies savantes,
+  médias publics (Lumni, Arte, France Culture, BBC, INA), associations de professeurs (APMEP, APSES), chaînes de vulgarisation
+  reconnues. À retirer : blogs anonymes, fermes à contenu, sites militants ou complotistes, IA générée, agrégateurs sans auteur,
+  pages qui recopient sans source, sites commerciaux de soutien scolaire payant.
+- **Sources du site** (`"s": true`) : seulement ce dont le site s'est réellement servi (manuel, sujets de bac, texte de l'œuvre,
+  fond de carte, base de données, ouvrage cité, images créditées dans les vidéos…). À vérifier dans le contenu du site et dans
+  ses outils (`outils/…`), les crédits des vidéos (`CREDITS` des scripts), les légendes des images.
+- Les cours des professeurs ne figurent **pas** (ils viendront avec leur accord, plus tard) ; ni padlet, ni nom de professeur.
+- Chaque lien revérifié (curl, oEmbed, WebFetch) ; un lien mort est remplacé par l'adresse actuelle de la même ressource, ou retiré.
