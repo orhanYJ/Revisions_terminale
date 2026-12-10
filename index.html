@@ -9,7 +9,7 @@
 <meta property="og:site_name" content="Révisions Terminale">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Révisions Terminale — Toutes les matières">
-<meta property="og:description" content="Sites de révision gratuits pour la Terminale : spécialités, section internationale BFI, langues. Cours, animations, QCM, sujets corrigés.">
+<meta property="og:description" content="Sites de révision gratuits pour la Terminale : spécialités, philosophie, section internationale BFI, langues. Cours, animations, QCM, sujets corrigés.">
 <meta property="og:url" content="https://revisions-terminale.com/">
 <meta property="og:image" content="https://revisions-terminale.com/apercu.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://revisions-terminale.com/">
 <!-- apercu:fin -->
-<meta name="description" content="Sites de révision gratuits pour la Terminale : spécialités, section internationale BFI, langues. Cours, animations, QCM, sujets corrigés.">
+<meta name="description" content="Sites de révision gratuits pour la Terminale : spécialités, philosophie, section internationale BFI, langues. Cours, animations, QCM, sujets corrigés.">
 <meta name="apple-mobile-web-app-title" content="Révisions">
 <meta name="theme-color" content="#0A0B0E">
 <link rel="manifest" href="manifest.json">
@@ -413,6 +413,9 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
     <a href="hlp/" style="--p:#C9963B"><img src="hlp/icon-192.png" alt="">Ex libris <small>HLP</small></a>
     <a href="nsi/" style="--p:#39FF88"><img src="nsi/icon-192.png" alt="">import bac <small>NSI</small></a>
   </div></div>
+  <div class="groupe"><h3>Tronc commun</h3><div class="puces">
+    <a href="philo/" style="--p:#D4A24C"><img src="philo/icon-192.png" alt="">L'Index raisonné <small>Philosophie</small></a>
+  </div></div>
   <div class="groupe"><h3>Section internationale BFI</h3><div class="puces">
     <a href="dnl/" style="--p:#D9B25F"><img src="dnl/icon-192.png" alt="">Revision Atlas <small>DNL Histoire-Géo</small></a>
     <a href="acl-ecrit/" style="--p:#C9A54E"><img src="acl-ecrit/icon-192.png" alt="">ACL écrit <small>British Literature</small></a>
@@ -789,16 +792,16 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
     {id:'hggsp',f:'hggsp',mat:'HGGSP',nom:'Ligne rouge',m:'radar',c1:'#18181A',c2:'#33261F',ink:'#EFE9DF',acc:'#FF2A1A',glow:'#FF3B2E',fond:'#4A0E0A',forme:[6,2.9,.1]},
     {id:'hlp',f:'hlp',mat:'HLP',nom:'Ex libris',m:'lettrine',c1:'#F3E9D2',c2:'#DCC69A',ink:'#2B1D12',acc:'#9E2B1E',glow:'#E2B45C',fond:'#4A3517',forme:[8,2.4,.07]},
     {id:'nsi',f:'nsi',mat:'NSI',nom:'import bac',m:'terminal',c1:'#060E11',c2:'#0D2A22',ink:'#D8F5E3',acc:'#39FF88',glow:'#39FF88',fond:'#08382A',forme:[7,3.7,.06]},
+    {id:'philo',f:'philo',mat:'Philosophie',nom:'L’Index raisonné',m:'losange',c1:'#121A2B',c2:'#2A3452',ink:'#F2EBDD',acc:'#D4A24C',glow:'#D4A24C',fond:'#2A3452',forme:[9,2,.09]},
     {id:'dnl',f:'dnl',mat:'DNL Histoire-Géo',nom:'Revision Atlas',m:'globe',c1:'#0E1830',c2:'#1F3B73',ink:'#F3EBD8',acc:'#D9B25F',glow:'#E9C46A',fond:'#1F3B73',forme:[10,2.1,.06]},
     {id:'acl-ecrit',f:'acle',mat:'ACL écrit · BFI',nom:'British Literature',m:'livre',c1:'#111A30',c2:'#3A2440',ink:'#F5EFE2',acc:'#C9A54E',glow:'#E3C79A',fond:'#3A2440',forme:[8,2.5,.1],sous:[['Dancing at Lughnasa','acl-lughnasa/'],['Brick Lane','acl-bricklane/']]},
     {id:'acl-oral',f:'aclo',mat:'ACL oral · BFI',nom:'Dystopian Writing',m:'ondes',c1:'#100E0C',c2:'#3A1E0E',ink:'#F6E9DC',acc:'#FF8A3D',glow:'#FF8A3D',fond:'#4A2410',forme:[7,2,.14],sous:[['1984','acl-oral-1984/'],['Parable of the Sower','acl-oral-butler/']]},
     {id:'redpen',f:'redpen',mat:'Anglais B1 → C1',nom:'The Red Pen',m:'stylo',c1:'#0D1525',c2:'#1E2D4A',ink:'#EDE6D6',acc:'#E2483D',glow:'#FF5A4E',fond:'#1E2D4A',forme:[8,2.7,.1]},
     {id:'vocab',f:'vocab',mat:'Vocabulaire anglais',nom:'Wordsmith',m:'stylo',c1:'#22142f',c2:'#3b2257',ink:'#F7F0E6',acc:'#E3A03A',glow:'#F0B453',fond:'#3b2257',forme:[7,2.3,.12]},
   ];
-  /* Espace réservé (menu ⋯) : philo (09/12/2026), italien (07/12/2026), CDM et Pouls n'apparaissent que sur un appareil où le mot de passe a été donné (aucune mention de l'un ou l'autre sinon).
+  /* Espace réservé (menu ⋯) : italien (07/12/2026), CDM et Pouls n'apparaissent que sur un appareil où le mot de passe a été donné (aucune mention de l'un ou l'autre sinon).
      Le drapeau hub-reserve ne fait qu'afficher la carte : le contenu de Pouls reste chiffré (clé dans IndexedDB pouls-cle). */
   var RESERVE=false;try{RESERVE=localStorage.getItem('hub-reserve')==='1';}catch(e){}
-  if(RESERVE)APPS.push({id:'philo',f:'philo',mat:'Philosophie',nom:'L’Index raisonné',m:'losange',c1:'#121A2B',c2:'#2A3452',ink:'#F2EBDD',acc:'#D4A24C',glow:'#D4A24C',fond:'#2A3452',forme:[9,2,.09]});
   if(RESERVE)APPS.push({id:'italien',f:'it',mat:'Italien LVB',nom:'La Grammatica',m:'ruban',c1:'#F7F2E5',c2:'#D3E4D2',ink:'#1E3A2B',acc:'#1F7A4D',glow:'#6FD39A',fond:'#12452E',forme:[9,2.2,.1]});
   if(RESERVE)APPS.push({id:'cdm',f:'cdm',mat:'CDM · BFI',nom:'Le modèle australien',m:'ecran',c1:'#26202E',c2:'#3A2F45',ink:'#F3EADD',acc:'#E8A34F',glow:'#E8A34F',fond:'#322A3B',forme:[8,2.3,.11]});
   if(RESERVE)APPS.push({id:'medecine',f:'pouls',mat:'Santé · après le bac',nom:'Pouls',m:'pouls',c1:'#F2F5F8',c2:'#D7E6F2',ink:'#0B2A3C',acc:'#0067B1',glow:'#5AB0F0',fond:'#0B3558',forme:[9,2.1,.1]});
@@ -1128,7 +1131,7 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
   function idb(mode,fn){return new Promise(function(ok,ko){var q=indexedDB.open("pouls-cle",1);q.onupgradeneeded=function(){q.result.createObjectStore("k");};q.onerror=function(){ko(q.error);};
     q.onsuccess=function(){var db=q.result,tx=db.transaction("k",mode),r=fn(tx.objectStore("k"));tx.oncomplete=function(){db.close();ok(r&&r.result);};tx.onerror=tx.onabort=function(){db.close();ko(tx.error);};};});}
   if(RESERVE){
-    res.innerHTML='<a class="m-app" href="philo/"><img src="philo/icon-192.png" alt="">Philo</a><a class="m-app" href="italien/"><img src="italien/icon-192.png" alt="">Italien</a><a class="m-app" href="cdm/"><img src="cdm/icon-192.png" alt="">CDM</a><a class="m-app" href="medecine/"><img src="medecine/icon-192.png" alt="">Pouls</a><a class="m-app" href="commentaires-recus.html"><span class="m-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span>Commentaires<span class="m-nb" id="m-nb" hidden></span></a><button type="button" class="m-lien" id="m-fermer">Fermer l\u2019espace réservé</button>';
+    res.innerHTML='<a class="m-app" href="italien/"><img src="italien/icon-192.png" alt="">Italien</a><a class="m-app" href="cdm/"><img src="cdm/icon-192.png" alt="">CDM</a><a class="m-app" href="medecine/"><img src="medecine/icon-192.png" alt="">Pouls</a><a class="m-app" href="commentaires-recus.html"><span class="m-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span>Commentaires<span class="m-nb" id="m-nb" hidden></span></a><button type="button" class="m-lien" id="m-fermer">Fermer l\u2019espace réservé</button>';
     document.getElementById("m-fermer").addEventListener("click",function(){
       try{localStorage.removeItem("hub-reserve");}catch(e){}
       var fin=function(){location.hash="";location.reload();};
@@ -1136,7 +1139,7 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
     });
     var dir=document.querySelector("#direct footer");
     if(dir){var g=document.createElement("div");g.className="groupe";
-      g.innerHTML='<h3>Espace réservé</h3><div class="puces"><a href="philo/" style="--p:#D4A24C"><img src="philo/icon-192.png" alt="">L\u2019Index raisonné <small>Philosophie</small></a><a href="italien/" style="--p:#1F7A4D"><img src="italien/icon-192.png" alt="">La Grammatica <small>Italien</small></a><a href="cdm/" style="--p:#E8A34F"><img src="cdm/icon-192.png" alt="">Le modèle australien <small>CDM</small></a><a href="medecine/" style="--p:#4FD1C5"><img src="medecine/icon-192.png" alt="">Pouls <small>Première année de santé</small></a></div>';
+      g.innerHTML='<h3>Espace réservé</h3><div class="puces"><a href="italien/" style="--p:#1F7A4D"><img src="italien/icon-192.png" alt="">La Grammatica <small>Italien</small></a><a href="cdm/" style="--p:#E8A34F"><img src="cdm/icon-192.png" alt="">Le modèle australien <small>CDM</small></a><a href="medecine/" style="--p:#4FD1C5"><img src="medecine/icon-192.png" alt="">Pouls <small>Première année de santé</small></a></div>';
       dir.parentNode.insertBefore(g,dir);}
     /* commentaires reçus depuis la dernière lecture (commentaires-recus.html) */
     var vu=0;try{vu=Number(localStorage.getItem("hub-commentaires-vu")||0);}catch(e){}
