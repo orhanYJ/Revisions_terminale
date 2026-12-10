@@ -38,8 +38,12 @@ est-ce que le paragraphe tient ? »
   à la fin de la partie.
 
 ## Ce qui reste
-- `text` / `fr.text` : l'explication, avec les chiffres généraux et le vocabulaire géographique. Tous ses faits sont gardés (les
-  questions du quiz s'appuient dessus) ; un fait retiré d'un ancien exemple passe dans le texte.
+- `text` / `fr.text` : l'explication **dit pourquoi l'idée est vraie** (le mécanisme, la cause), avec le vocabulaire géographique,
+  **sans aucun chiffre** (10/12/2026, Cengiz : « les données chiffrées sont réservées à l'exemple, pas l'explication ; dans
+  l'explication, il faut que tu expliques pourquoi tu affirmes l'idée principale »). Seuls restent des noms propres qui
+  contiennent un chiffre (Covid-19, COP15). Les chiffres utiles passent dans l'exemple ou dans sa ligne « Also: » / « Aussi : »
+  (un chiffre demandé par le quiz doit rester dans le titre, l'exemple ou un schéma de l'idée), les autres restent dans les
+  schémas et études de documents rangés après l'idée, ou disparaissent.
 - Les renvois du quiz (`QCM_REFS`, `"G1|partie|idée"`) suivent les indices : toute fusion ou tout déplacement d'idée oblige à les
   recalculer ; les clés des cartes « Par cœur » changées s'inscrivent dans `outils/par-coeur/cles-anciennes.json` (nouvelle clé →
   ancienne) pour garder la progression.
@@ -51,3 +55,9 @@ est-ce que le paragraphe tient ? »
 quatorze sous-parties sont devenues cinq parties (I : 18 idées, II : 14, III : 7, IV : 8, V : 14) ; trois paires d'idées qui se
 répétaient ont été fusionnées (définition de la mondialisation et poids du commerce maritime ; ouverture des routes arctiques
 et présentation du passage du Nord-Ouest ; ressources halieutiques et poids de l'économie maritime en France).
+
+## Explications sans chiffres (10/12/2026)
+Les 61 explications de G1 réécrites par une seule main (scripts de travail non versionnés) : chacune dit pourquoi l'idée est vraie,
+sans chiffre ; titres inchangés, donc `QCM_REFS` et les clés « Par cœur » aussi ; lignes « Also » / « Aussi » refaites pour
+porter les chiffres que le quiz demande (part de la flotte, Suez, convention de 1982, Malacca, piraterie, ZEE française,
+66 ports, économie maritime, aires marines protégées…).
