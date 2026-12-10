@@ -124,8 +124,8 @@ var PAGE_RESSOURCES = {
     {"t": "Thonny", "u": "https://thonny.org/", "d": "Environnement Python pour débuter, avec un débogueur qui montre les appels et les variables pas à pas.", "k": "outil", "r": "Université de Tartu, logiciel libre"}
   ] },
   { t: "Cours en ligne", l: [
-    {"t": "Cours de Terminale NSI de Gilles Lassus", "u": "https://glassus.github.io/terminale_nsi/", "d": "Site d’un professeur de lycée : tout le programme, exercices corrigés, sujets de la banque pratique commentés.", "k": "site"},
-    {"t": "Terminale NSI de Frédéric Junier", "u": "https://fjunier.forge.apps.education.fr/tnsi/", "d": "Progression complète et synthèses de cours d’un professeur, sur la forge des communs numériques éducatifs.", "k": "site"},
+    {"t": "Cours de Terminale NSI d’un professeur de lycée (glassus.github.io)", "u": "https://glassus.github.io/terminale_nsi/", "d": "Site d’un professeur de lycée : tout le programme, exercices corrigés, sujets de la banque pratique commentés.", "k": "site"},
+    {"t": "Progression de Terminale NSI d’un professeur de lycée (forge.apps.education.fr)", "u": "https://fjunier.forge.apps.education.fr/tnsi/", "d": "Progression complète et synthèses de cours d’un professeur, sur la forge des communs numériques éducatifs.", "k": "site"},
     {"t": "Numérique et sciences informatiques : les fondamentaux", "u": "https://www.fun-mooc.fr/fr/cours/numerique-et-sciences-informatiques-les-fondamentaux/", "d": "Cours en ligne gratuit sur FUN MOOC : données, algorithmique, programmation, architecture, réseaux, systèmes d’exploitation.", "k": "site"},
     {"t": "Python 3 : des fondamentaux aux concepts avancés du langage", "u": "https://www.fun-mooc.fr/fr/cours/python-3-des-fondamentaux-aux-concepts-avances-du-langage/", "d": "Cours en ligne gratuit sur FUN MOOC : types, fonctions, classes, exceptions et modules de Python 3.", "k": "site", "r": "Inria et Université Côte d’Azur"},
     {"t": "Pixees : informatique au lycée", "u": "https://pixees.fr/informatiquelycee/", "d": "Cours de Première et de Terminale NSI, activités et sujets d’épreuves, sur un site de médiation scientifique.", "k": "site"},

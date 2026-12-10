@@ -137,6 +137,10 @@ details.pli>.dedans{padding:0 16px 14px}
 .tag{display:inline-block;font-family:var(--ui);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--filet2);border-radius:20px;padding:1px 9px;color:var(--encre2);margin:2px 4px 2px 0}
 .tag.e1{color:var(--brume);border-color:var(--brume)} .tag.e2{color:var(--rose);border-color:var(--rose)} .tag.e3{color:var(--cuivre);border-color:var(--cuivre)}
 .puces{padding-left:1.15em} .puces li{margin:.3em 0}
+.ressources .puces li{margin:.6em 0}
+.ress-d{display:block;color:var(--encre2)}
+.ress-ref{display:block;font-style:italic;font-size:.92em;color:var(--encre2)}
+.ress-source{display:inline-block;margin-left:.45em;padding:.2em .45em .15em;border:1px solid currentColor;border-radius:2px;font:600 .66em/1.1 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cuivre);vertical-align:.15em;white-space:nowrap}
 .defs dt{font-weight:700;margin-top:.7em}
 .defs dd{margin:0 0 0 1em}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:24px;border:1px solid var(--filet2);background:var(--surface);color:var(--encre);

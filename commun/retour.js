@@ -35,7 +35,7 @@
   var R = '<svg class="g" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M1 2.2C2.6 1.6 4.3 1.7 5.5 2.6v8.2C4.3 10 2.6 9.9 1 10.5zM11 2.2C9.4 1.6 7.7 1.7 6.5 2.6v8.2c1.2-.8 2.9-.9 4.5-.3z"/></svg>';
   var LR = "<span class='l'>Ressources</span>";
   /* versions des fichiers de ressources (empreintes), posées par outils/retour/installer.py */
-  var RES = {"acl-bricklane": "6dc5c5f6", "acl-ecrit": "cffa6f39", "acl-lughnasa": "61ba77f3", "acl-oral": "2417fa19", "acl-oral-1984": "e7f1495f", "acl-oral-butler": "9e9b4c3c", "dnl": "2418b1a5", "italien": "2b4aaf79", "medecine": "41e98ddd", "pc": "d7f93d18", "philo": "3a59687d", "redpen": "2b335fab", "svt": "b3f78a82", "vocab": "c3f2426b"};
+  var RES = {"acl-bricklane": "3b93e571", "acl-ecrit": "31c4468c", "acl-lughnasa": "afdeace4", "acl-oral": "09705df2", "acl-oral-1984": "26283e94", "acl-oral-butler": "cd2efaa1", "dnl": "3efe12ea", "italien": "4130b695", "medecine": "2f562997", "pc": "e21fef27", "philo": "5bae06a1", "redpen": "dc8c0f9e", "svt": "b22fe21c", "vocab": "66fd074d"};
   /* lien en ligne de menu (pleine largeur) ; lien en bouton d'une barre (dans une rangée flex) */
   var LIGNE = "display:block;margin:0", BOUTON = "display:block;margin:0;flex:none";
 
@@ -295,7 +295,7 @@
       ".rs-g{padding:12px 0 4px}.rs-g h3{margin:0 0 4px;font:inherit;font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.75}" +
       ".rs-g ul{list-style:none;margin:0;padding:0}.rs-g li{padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--pf-encre) 9%,transparent)}.rs-g li:last-child{border-bottom:0}" +
       ".rs-g a{color:inherit;font-weight:700;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--pf-acc) 70%,transparent);text-underline-offset:3px;overflow-wrap:anywhere}" +
-      ".rs-d{margin:3px 0 0;font-size:.88rem}.rs-m{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font-size:.74rem;opacity:.7}" +
+      ".rs-r{margin:2px 0 0;font-size:.8rem;font-style:italic;opacity:.85}.rs-d{margin:3px 0 0;font-size:.88rem}.rs-m{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font-size:.74rem;opacity:.7}" +
       ".rs-k{font-weight:800;letter-spacing:.06em;text-transform:uppercase}.rs-s{font-weight:800;color:var(--pf-acc)}" +
       ".rs-vide{padding:18px 0;opacity:.75}";
     function construire() {
@@ -344,13 +344,14 @@
       donnees.groupes.forEach(function (g, i) {
         if (groupe >= 0 && groupe !== i) return;
         var l = g.l.filter(function (e) {
-          var x = sansAccent(e.t + " " + (e.d || "") + " " + hoteDe(e.u) + " " + (NATURE[e.k] || ""));
+          var x = sansAccent(e.t + " " + (e.r || "") + " " + (e.d || "") + " " + hoteDe(e.u) + " " + (NATURE[e.k] || ""));
           return mots.every(function (m) { return x.indexOf(m) >= 0; });
         });
         if (!l.length) return;
         n += l.length;
         h += "<section class='rs-g'><h3>" + esc(g.t) + "</h3><ul>" + l.map(function (e) {
           return "<li><a href='" + esc(e.u) + "' target='_blank' rel='noopener'>" + esc(e.t) + "</a>" +
+            (e.r ? "<p class='rs-r'>" + esc(e.r) + "</p>" : "") +
             (e.d ? "<p class='rs-d'>" + esc(e.d) + "</p>" : "") +
             "<div class='rs-m'>" + (NATURE[e.k] ? "<span class='rs-k'>" + NATURE[e.k] + "</span>" : "") + "<span>" + esc(hoteDe(e.u)) + "</span>" +
             (e.s ? "<span class='rs-s'>Source du site</span>" : "") + "</div></li>";
