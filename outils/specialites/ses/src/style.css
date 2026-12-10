@@ -321,6 +321,8 @@ tr:last-child td{border-bottom:0}
 .res-l a{font-weight:700;word-break:break-word}
 .res-l .badge{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--canard);margin-left:6px}
 .res-l p{margin:4px 0 0;font-size:14.5px;color:var(--encre2)}
+.res-l .src{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--corail-t);border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-left:8px;vertical-align:2px}
+.res-l p.ref{font-style:italic;font-size:13.5px}
 .auts{display:grid;gap:8px}
 @media (min-width:640px){.auts{grid-template-columns:1fr 1fr}}
 .auts .aut{margin:0}

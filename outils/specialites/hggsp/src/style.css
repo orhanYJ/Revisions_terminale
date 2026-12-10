@@ -327,6 +327,8 @@ dl.gloss dd{margin:2px 0 0;font:15.5px/1.5 var(--serif);color:var(--encre)}
 .liens li{margin-bottom:10px;font:15px/1.45 var(--sans)}
 .liens a{font-weight:700}
 .liens small{display:block;color:var(--encre2)}
+.liens small.ref{font-style:italic;font-size:13.5px;margin-top:2px}
+.liens .src-site{display:inline-block;vertical-align:2px;margin-left:6px;font:700 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--rouge);border:1.5px solid currentColor;border-radius:3px;padding:3px 5px 2px;white-space:nowrap}
 
 /* ---------- animations explicatives ---------- */
 .anim{margin:18px 0;border:1px solid var(--ligne);border-radius:4px 12px 12px 12px;background:var(--papier);box-shadow:var(--ombre);overflow:hidden}

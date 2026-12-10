@@ -91,13 +91,13 @@ def ressources():
         for g in d["groupes"]:
             assert g["t"] and g["l"], (nom, g.get("t"))
             for e in g["l"]:
-                assert set(e) <= {"t", "u", "d", "k", "s"}, (nom, e)
+                assert set(e) <= {"t", "u", "d", "k", "s", "r"}, (nom, e)
                 assert e["t"] and e["u"].startswith("https://"), (nom, e)
                 assert e.get("k", "site") in NATURES, (nom, e)
                 assert e["u"] not in vus, ("adresse en double", nom, e["u"])
                 vus.add(e["u"])
-                assert "\u2014" not in e.get("d", ""), ("tiret cadratin", nom, e["t"])
-                assert not INTERDITS.search(e["t"] + " " + e.get("d", "") + " " + e["u"]), ("mention interdite", nom, e)
+                assert "\u2014" not in e.get("d", "") + e.get("r", ""), ("tiret cadratin", nom, e["t"])
+                assert not INTERDITS.search(e["t"] + " " + e.get("r", "") + " " + e.get("d", "") + " " + e["u"]), ("mention interdite", nom, e)
         res[site] = hashlib.sha1(brut).hexdigest()[:8]
         print("%-48s %d liens" % ("commun/ressources/" + nom, len(vus)))
     return res

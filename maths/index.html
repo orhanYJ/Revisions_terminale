@@ -347,6 +347,8 @@ html.mo .flash .carte .face.r{visibility:visible}
 .exo .corr{border-left:2px solid var(--rouge);padding-left:12px}
 .annale{border-left:3px solid var(--bleu);padding:4px 0 4px 12px;margin:12px 0}
 .annale b{font-family:var(--serif)}
+.annale .tag.src{color:var(--vert)}
+.annale .ref{display:inline-block;margin-top:2px;font-size:.9em;color:var(--encre2)}
 
 /* ---------- recherche ---------- */
 .srch{position:fixed;inset:0;z-index:90;display:none;background:color-mix(in srgb,var(--papier) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
@@ -587,7 +589,7 @@ html.mo details.demo[open]>*:not(summary),html.mo .exo details[open]>*:not(summa
 <script src="assistant.js?v=13" defer></script>
 <!-- assistant:fin -->
 <!-- mouvement:debut --><link rel="stylesheet" href="mouvement.css?v=15acda4e"><script src="mouvement.js?v=d6a0dcb3"></script><!-- mouvement:fin -->
-<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=74574292" data-site="maths" data-dans="#menu" data-ou="debut" defer></script><!-- retour:fin -->
+<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=76ec20a6" data-site="maths" data-dans="#menu" data-ou="debut" defer></script><!-- retour:fin -->
 </head>
 <body>
 <header class="tete">
@@ -6098,89 +6100,93 @@ def seuil():
 
   var RESS = [
     ["Textes officiels", [
-      ["Programme de spécialité de Terminale (PDF, Eduscol)", "https://eduscol.education.fr/document/24568/download", "Le texte qui fait foi : contenus, capacités, démonstrations et algorithmes de chaque chapitre (BO spécial n° 8 du 25 juillet 2019).", true],
-      ["Programmes et ressources en mathématiques, voie générale et technologique (Eduscol)", "https://eduscol.education.gouv.fr/5817/programmes-et-ressources-en-mathematiques-voie-gt", "Page officielle qui rassemble programmes, ressources d'accompagnement et informations sur les nouveaux programmes."],
-      ["Épreuve terminale de l'enseignement de spécialité mathématiques", "https://www.education.gouv.fr/bo/2026/Hebdo4/MENE2622642N", "Note de service du 11 septembre 2026, publiée au BO spécial n° 4 : définition de l'épreuve écrite à partir de la session 2027.", true],
-      ["BO spécial n° 4 du 17 septembre 2026 (PDF)", "https://www.education.gouv.fr/sites/default/files/document/20260917boenjsspe4pdf-520753.pdf", "Définition des épreuves à compter de la session 2027 : épreuve de spécialité mathématiques (4 h, quatre exercices), Grand oral, maîtrise de la langue.", true],
-      ["Calendrier 2027 des épreuves du baccalauréat (BO spécial n° 2 du 25 août 2026)", "https://www.education.gouv.fr/bo/2026/Special2/MENE2622686N", "Dates des épreuves de la session 2027, dont les écrits de spécialité du 16 au 18 juin 2027."]
+      ["Programme de spécialité de mathématiques de terminale générale (PDF, Eduscol)", "https://eduscol.education.fr/document/24568/download", "Le texte qui fait foi : contenus, capacités attendues, démonstrations et algorithmes de chaque chapitre du programme de Terminale.", true, "Ministère de l'Éducation nationale, arrêté du 19 juillet 2019, Bulletin officiel spécial n° 8 du 25 juillet 2019"],
+      ["Programmes et ressources en mathématiques, voie générale et technologique (Eduscol)", "https://eduscol.education.gouv.fr/5817/programmes-et-ressources-en-mathematiques-voie-gt", "Page officielle du ministère qui rassemble programmes, ressources d'accompagnement et informations sur les nouveaux programmes."],
+      ["Épreuve terminale de l'enseignement de spécialité mathématiques", "https://www.education.gouv.fr/bo/2026/Hebdo4/MENE2622642N", "Note de service du 11 septembre 2026 : définition de l'épreuve écrite de spécialité à partir de la session 2027.", true, "Ministère de l'Éducation nationale, note de service NOR MENE2622642N, Bulletin officiel spécial n° 4 du 17 septembre 2026"],
+      ["Bulletin officiel spécial n° 4 du 17 septembre 2026 (PDF)", "https://www.education.gouv.fr/sites/default/files/document/20260917boenjsspe4pdf-520753.pdf", "Définition des épreuves à compter de la session 2027 : spécialité mathématiques (4 h, quatre exercices), Grand oral, maîtrise de la langue.", true, "Ministère de l'Éducation nationale, Bulletin officiel spécial n° 4, 17 septembre 2026"],
+      ["Calendrier 2027 des épreuves du baccalauréat", "https://www.education.gouv.fr/bo/2026/Special2/MENE2622686N", "Dates des épreuves de la session 2027, dont les écrits de spécialité du 16 au 18 juin 2027.", false, "Ministère de l'Éducation nationale, Bulletin officiel spécial n° 2, 25 août 2026"]
     ]],
     ["Annales officielles et corrigés", [
-      ["APMEP : annales de Terminale générale", "https://www.apmep.fr/Annales-Terminale-Generale", "Tous les sujets du bac depuis des décennies, avec corrigés gratuits rédigés par des professeurs.", true],
-      ["APMEP : sujets 2026", "https://www.apmep.fr/Annee-2026", "Métropole, centres étrangers, Asie, Polynésie, Amérique du Nord, Antilles-Guyane…", true],
-      ["APMEP : sujets 2025", "https://www.apmep.fr/Annee-2025", "Les sujets 2025 avec leurs corrigés.", true],
-      ["APMEP : sujets 2024", "https://www.apmep.fr/Annee-2024", "Les sujets de la session 2024 (Métropole, centres étrangers, septembre…) avec leurs corrigés.", true],
-      ["APMEP : sujets 2023", "https://www.apmep.fr/Annee-2023", "Les sujets de la session 2023 avec leurs corrigés."],
-      ["APMEP : exercices regroupés par type", "https://www.apmep.fr/Les-exercices-regroupes-par-type", "Pour travailler un thème précis d'annales en annales."],
+      ["APMEP : annales de Terminale générale", "https://www.apmep.fr/Annales-Terminale-Generale", "Sujets du bac de spécialité classés par année et par centre d'examen, avec corrigés gratuits rédigés par des professeurs.", true, "Association des professeurs de mathématiques de l'enseignement public (APMEP)"],
+      ["APMEP : sujets 2026", "https://www.apmep.fr/Annee-2026", "Sujets de spécialité de la session 2026 avec corrigés : Métropole, centres étrangers, Asie, Polynésie, Amérique du Nord, septembre.", true, "Association des professeurs de mathématiques de l'enseignement public (APMEP), 2026"],
+      ["APMEP : sujets 2025", "https://www.apmep.fr/Annee-2025", "Sujets de spécialité de la session 2025 avec corrigés, dont Métropole, centres étrangers, Amérique du Nord et Amérique du Sud.", true, "Association des professeurs de mathématiques de l'enseignement public (APMEP), 2025"],
+      ["APMEP : sujets 2024", "https://www.apmep.fr/Annee-2024", "Sujets de la session 2024 (Métropole, centres étrangers, septembre) avec leurs corrigés.", true, "Association des professeurs de mathématiques de l'enseignement public (APMEP), 2024"],
+      ["APMEP : sujets 2023", "https://www.apmep.fr/Annee-2023", "Sujets de spécialité de la session 2023, toutes zones confondues, avec leurs corrigés."],
+      ["APMEP : exercices regroupés par type", "https://www.apmep.fr/Les-exercices-regroupes-par-type", "Exercices d'annales classés par thème (suites, fonctions, probabilités, géométrie) pour travailler une notion d'un sujet à l'autre."],
       ["Brevet, Bac et CAP : les sujets des examens 2026", "https://www.education.gouv.fr/brevet-bac-et-cap-les-sujets-des-examens-2026-504911", "Ministère de l'Éducation nationale : sujets officiels de la session 2026 en PDF, classés par zone (Métropole, centres étrangers, outre-mer)."],
       ["Annales des épreuves du baccalauréat des voies générale et technologique (Eduscol)", "https://eduscol.education.gouv.fr/5199/annales-des-epreuves-du-baccalaureat-des-voies-generale-et-technologique", "Page officielle des sujets des épreuves écrites de spécialité des sessions passées."],
       ["Lumni : spécialité Maths, sujets et corrigés du bac 2026", "https://www.lumni.fr/article/specialite-maths-sujets-et-corriges-bac-2026", "Les sujets de l'épreuve de juin 2026 et leurs corrigés, sur la plateforme éducative de l'audiovisuel public."]
     ]],
     ["Manuels", [
-      ["Lelivrescolaire.fr : Mathématiques Terminale spécialité", "https://www.lelivrescolaire.fr/manuels/mathematiques-specialite-terminale-2020", "Manuel consultable en ligne sur le site de l'éditeur (certaines fonctions demandent un compte). Ordre : combinatoire, espace, suites, limites, continuité, dérivation…"],
-      ["Sésamath : livret Première / Terminale spécialité", "https://manuel.sesamath.net/numerique/?ouvrage=cah1ere_tle_spe_2022", "Ressource libre et gratuite de l'association Sésamath, consultable en ligne."],
+      ["Lelivrescolaire.fr : Mathématiques Terminale spécialité", "https://www.lelivrescolaire.fr/manuels/mathematiques-specialite-terminale-2020", "Manuel consultable en ligne sur le site de l'éditeur (certaines fonctions demandent un compte) : combinatoire, espace, suites, limites, continuité, dérivation.", false, "Lelivrescolaire.fr, 2020"],
+      ["Sésamath : livret Première / Terminale spécialité", "https://manuel.sesamath.net/numerique/?ouvrage=cah1ere_tle_spe_2022", "Ressource libre et gratuite de l'association Sésamath, consultable en ligne, qui couvre le cycle terminal de la spécialité.", false, "Association Sésamath, 2022"],
       ["Manuels et cahiers Sésamath", "https://manuel.sesamath.net/", "Tous les manuels et cahiers de l'association Sésamath en version numérique gratuite, avec leurs sources téléchargeables."]
     ]],
     ["Cours en ligne", [
-      ["Yvan Monka, maths et tiques : cours de Terminale", "https://www.maths-et-tiques.fr/index.php/cours-maths/niveau-terminale", "Cours en PDF et vidéos courtes pour chaque chapitre, gratuits."],
+      ["Yvan Monka, maths et tiques : cours de Terminale", "https://www.maths-et-tiques.fr/index.php/cours-maths/niveau-terminale", "Cours en PDF et vidéos courtes pour chaque chapitre de Terminale, gratuits, par un professeur de mathématiques."],
       ["Yvan Monka : formulaire de Terminale spécialité (PDF)", "https://www.maths-et-tiques.fr/telech/FormTSPE.pdf", "Tout le cours de spécialité résumé en sept pages : formules, propriétés et méthodes."],
       ["Lumni : Maths en Terminale", "https://www.lumni.fr/lycee/terminale/mathematiques", "Leçons, vidéos et quiz de l'audiovisuel public, classés par thème : analyse, algèbre et géométrie, probabilités, algorithmique."],
       ["Lumni : Révisions Bac Mathématiques", "https://www.lumni.fr/dossier/revisions-bac-mathematiques", "Dossier de révision : format de l'épreuve, vidéos et quiz sur les notions du programme de spécialité."],
       ["Bibm@th, la bibliothèque des mathématiques", "https://www.bibmath.net/", "Cours, exercices corrigés, formulaires, biographies de mathématiciens et dictionnaire des mathématiques, en accès libre."],
-      ["Site de mathématiques de l'académie de Nancy-Metz", "https://sites.ac-nancy-metz.fr/mathematiques/", "Actualités officielles du bac, textes, ressources des professeurs."]
+      ["Site de mathématiques de l'académie de Nancy-Metz", "https://sites.ac-nancy-metz.fr/mathematiques/", "Site disciplinaire académique : actualités officielles du bac, textes réglementaires, ressources produites par des professeurs."]
     ]],
     ["Vidéos par chapitre", [
-      ["Yvan Monka sur YouTube", "https://www.youtube.com/@YMONKA", "Des centaines de vidéos de méthode, une notion par vidéo."],
+      ["Yvan Monka sur YouTube", "https://www.youtube.com/@YMONKA", "Chaîne d'un professeur de mathématiques : des centaines de vidéos de cours et de méthode, une notion par vidéo."],
       ["LE COURS : Les suites - Terminale", "https://www.youtube.com/watch?v=MJv7_pkFcdA", "Yvan Monka. Chapitre « Suites » : convergence, suites géométriques, théorème de convergence monotone."],
       ["Apprendre à effectuer une démonstration par récurrence - Terminale", "https://www.youtube.com/watch?v=udGGlHdSAgc", "Yvan Monka. Chapitre « Récurrence » : les trois étapes de la démonstration, sur un exemple."],
       ["DEMONSTRATION (par récurrence) : L'inégalité de Bernoulli - Terminale", "https://www.youtube.com/watch?v=H6XJ2tB1_fg", "Yvan Monka. Une démonstration exigible au programme, rédigée pas à pas."],
       ["LE COURS : Notion de limite d'une fonction - Terminale", "https://www.youtube.com/watch?v=YPwJyYDsmxM", "Yvan Monka. Chapitre « Limites » : limites en l'infini et en un réel, asymptotes, opérations."],
-      ["LE COURS : Dérivation - Terminale", "https://www.youtube.com/watch?v=XAgdHblbajE", "Yvan Monka. Rappels et compléments de dérivation : dérivée d'une composée."],
-      ["LE COURS : Continuité d'une fonction - Terminale", "https://www.youtube.com/watch?v=9SSEUoyHh2s", "Yvan Monka. Continuité, théorème des valeurs intermédiaires."],
+      ["LE COURS : Dérivation - Terminale", "https://www.youtube.com/watch?v=XAgdHblbajE", "Yvan Monka. Rappels et compléments de dérivation, dont la dérivée d'une fonction composée."],
+      ["LE COURS : Continuité d'une fonction - Terminale", "https://www.youtube.com/watch?v=9SSEUoyHh2s", "Yvan Monka. Continuité d'une fonction et théorème des valeurs intermédiaires."],
       ["LE COURS : Convexité - Terminale", "https://www.youtube.com/watch?v=gge4xdn6cFA", "Yvan Monka. Fonctions convexes et concaves, dérivée seconde, point d'inflexion."],
       ["Les bases de l'analyse combinatoire", "https://www.youtube.com/watch?v=VVY4K-OT4FI", "Yvan Monka. Chapitre « Combinatoire » : listes, arrangements, permutations, combinaisons."],
       ["LE COURS : Logarithme népérien - Terminale", "https://www.youtube.com/watch?v=VJns0RfVWGg", "Yvan Monka. Chapitre « Logarithme » : définition, propriétés algébriques, étude de la fonction."],
       ["Résoudre une équation du type cos(x)=a ou sin(x)=a - Terminale", "https://www.youtube.com/watch?v=p6U55YsS440", "Yvan Monka. Chapitre « Sinus et cosinus » : résolution d'équations trigonométriques sur le cercle."],
       ["LE COURS : Les primitives - Terminale", "https://www.youtube.com/watch?v=bQ-eS1zZCdw", "Yvan Monka. Chapitre « Primitives, équations différentielles » : primitives usuelles et opérations."],
-      ["LE COURS : Équations différentielles - Terminale", "https://www.youtube.com/watch?v=qHF5kiDFkW8", "Yvan Monka. Équations y' = ay et y' = ay + b, et leurs solutions."],
+      ["LE COURS : Équations différentielles - Terminale", "https://www.youtube.com/watch?v=qHF5kiDFkW8", "Yvan Monka. Équations y' = ay et y' = ay + b, et la forme de leurs solutions."],
       ["LE COURS : Intégration - Terminale", "https://www.youtube.com/watch?v=pFKzXZrMVxs", "Yvan Monka. Chapitre « Calcul intégral » : intégrale et aire, propriétés, intégration par parties."],
       ["LE COURS : Vecteurs, droites et plans de l'espace - Terminale", "https://www.youtube.com/watch?v=EoT48VtnUJ4", "Yvan Monka. Chapitre « Vecteurs de l'espace » : combinaisons linéaires, bases, repères."],
       ["LE COURS : Positions relatives, parallélisme, orthogonalité dans l'espace - Terminale", "https://www.youtube.com/watch?v=aostYZK5jkE", "Yvan Monka. Positions relatives de droites et de plans dans l'espace."],
       ["LE COURS : Produit scalaire de l'espace - Terminale", "https://www.youtube.com/watch?v=pMQBaCqLPsQ", "Yvan Monka. Chapitre « Orthogonalité » : produit scalaire, vecteur normal, projeté orthogonal."],
-      ["LE COURS : Représentation paramétrique, équation cartésienne - Terminale", "https://www.youtube.com/watch?v=naOM6YG6DJc", "Yvan Monka. Chapitre « Droites et plans repérés »."],
+      ["LE COURS : Représentation paramétrique, équation cartésienne - Terminale", "https://www.youtube.com/watch?v=naOM6YG6DJc", "Yvan Monka. Chapitre « Droites et plans repérés » : représentations paramétriques et équations cartésiennes."],
       ["LE COURS : Loi binomiale - Terminale", "https://www.youtube.com/watch?v=xMmfPUoBTtM", "Yvan Monka. Chapitre « Loi binomiale » : schéma de Bernoulli, coefficients binomiaux, espérance."],
       ["LE COURS : Somme de variables aléatoires - Terminale", "https://www.youtube.com/watch?v=GweMOVratYI", "Yvan Monka. Chapitre « Sommes de variables » : linéarité de l'espérance, variance d'une somme."],
       ["LE COURS : Concentration, loi des grands nombres - Terminale", "https://www.youtube.com/watch?v=_ZzxgjAxrt4", "Yvan Monka. Chapitre « Loi des grands nombres » : Bienaymé-Tchebychev, inégalité de concentration."],
-      ["Prépare le Bac (playlist d'Yvan Monka)", "https://www.youtube.com/playlist?list=PLVUDmbpupCarel-yIVSv9c0sz9uuldDNv", "Exercices de sujets de bac corrigés en vidéo."],
-      ["Hedacademy sur YouTube", "https://www.youtube.com/@hedacademy", "Exercices corrigés au tableau, du calcul de base au bac."]
+      ["Prépare le Bac (playlist d'Yvan Monka)", "https://www.youtube.com/playlist?list=PLVUDmbpupCarel-yIVSv9c0sz9uuldDNv", "Exercices de sujets de bac de spécialité corrigés en vidéo, question par question."],
+      ["Hedacademy sur YouTube", "https://www.youtube.com/@hedacademy", "Chaîne d'un professeur de mathématiques : exercices corrigés au tableau, du calcul de base aux sujets de bac."]
     ]],
     ["Histoire et culture mathématique", [
-      ["Images des mathématiques (CNRS)", "https://images.math.cnrs.fr/", "Articles et billets écrits par des mathématiciennes et des mathématiciens sur la recherche contemporaine."],
-      ["CultureMath (ENS)", "https://culturemath.ens.fr/", "Site de l'École normale supérieure : articles classés par thème (analyse, probabilités, géométrie, histoire des mathématiques, biographies), ressources pour le lycée."],
-      ["MacTutor History of Mathematics", "https://mathshistory.st-andrews.ac.uk/", "Biographies de mathématiciens et histoire des notions, par l'université de St Andrews (en anglais)."],
+      ["Images des mathématiques (CNRS)", "https://images.math.cnrs.fr/", "Revue en ligne du CNRS : articles écrits par des mathématiciennes et des mathématiciens sur la recherche contemporaine.", false, "CNRS, Images des mathématiques"],
+      ["CultureMath (ENS)", "https://culturemath.ens.fr/", "Site de l'École normale supérieure : articles classés par thème (analyse, probabilités, géométrie, histoire des mathématiques, biographies).", false, "École normale supérieure, CultureMath"],
+      ["MacTutor History of Mathematics", "https://mathshistory.st-andrews.ac.uk/", "Biographies de mathématiciens (Pascal, Peano, Bernoulli, Tchebychev…) et histoire des notions, en anglais.", false, "John J. O'Connor et Edmund F. Robertson, université de St Andrews"],
       ["Lumni : Histoire des mathématiques", "https://www.lumni.fr/dossier/histoire-des-mathematiques", "Dossier de vidéos sur l'origine des notions : le zéro, le nombre π, l'algèbre, les probabilités."],
-      ["Lumni : La grande aventure des maths", "https://www.lumni.fr/programme/la-grande-aventure-des-maths", "Série de vidéos sur l'invention des notions vues au lycée : probabilités, algèbre, et d'autres."],
-      ["Yvan Monka : histoire des maths", "https://www.maths-et-tiques.fr/index.php/histoire-des-maths", "Une brève histoire des mathématiques en 8 minutes, puis des dossiers : nombres, géométrie, algèbre, problèmes historiques, mathématiciens célèbres."],
-      ["Mickaël Launay (Micmaths) sur YouTube", "https://www.youtube.com/@Micmaths", "Chaîne de vulgarisation mathématique : histoire des nombres, géométrie, probabilités, énigmes."],
+      ["Lumni : La grande aventure des maths", "https://www.lumni.fr/programme/la-grande-aventure-des-maths", "Série de vidéos de l'audiovisuel public sur l'invention des notions vues au lycée : probabilités, algèbre, géométrie."],
+      ["Yvan Monka : histoire des maths", "https://www.maths-et-tiques.fr/index.php/histoire-des-maths", "Une brève histoire des mathématiques en 8 minutes, puis des dossiers : nombres, géométrie, algèbre, mathématiciens célèbres."],
+      ["Mickaël Launay (Micmaths) sur YouTube", "https://www.youtube.com/@Micmaths", "Chaîne de vulgarisation d'un docteur en mathématiques : histoire des nombres, géométrie, probabilités, énigmes."],
       ["El Jj sur YouTube", "https://www.youtube.com/@ElJj", "Chaîne de vulgarisation mathématique : logique, infini, combinatoire, curiosités."],
       ["3Blue1Brown sur YouTube", "https://www.youtube.com/@3blue1brown", "Chaîne de Grant Sanderson : explications animées de l'analyse, des probabilités et de l'algèbre linéaire (en anglais, sous-titres disponibles)."]
     ]],
+    ["Polices et images", [
+      ["STIX Fonts", "https://www.stixfonts.org/", "Polices scientifiques libres ; les formules du site utilisent un sous-ensemble de STIX Two Math (licence SIL Open Font License 1.1).", true, "STI Pub Companies, STIX Two Math, SIL Open Font License 1.1"],
+      ["Wikimedia Commons", "https://commons.wikimedia.org/wiki/Main_Page", "Médiathèque libre : portraits de Blaise Pascal et de Giuseppe Peano et photos de dominos de la vidéo sur la récurrence.", true, "Wikimedia Foundation ; licences et auteurs de chaque image donnés dans les crédits de la vidéo"]
+    ]],
     ["S'exercer, calculer, programmer", [
-      ["MathALÉA (CoopMaths)", "https://coopmaths.fr/alea/", "Exercices générés aléatoirement, avec correction."],
-      ["Basthon : Python dans le navigateur", "https://basthon.fr/", "Pour tester les programmes Python du site sans rien installer."],
+      ["MathALÉA (CoopMaths)", "https://coopmaths.fr/alea/", "Exercices générés aléatoirement avec correction, projet libre de professeurs (CoopMaths), classés par niveau et par notion."],
+      ["Basthon : Python dans le navigateur", "https://basthon.fr/", "Console et carnets Python dans le navigateur, pour tester les programmes du site sans rien installer."],
       ["Capytale", "https://capytale2.ac-paris.fr/", "Service de l'Éducation nationale pour programmer en Python dans le navigateur ; accès par l'ENT de l'établissement."],
-      ["Documentation Python : module math", "https://docs.python.org/fr/3/library/math.html", "Les fonctions mathématiques de Python : exp, log, sqrt, sin, cos, comb, factorial."],
-      ["Documentation Python : module random", "https://docs.python.org/fr/3/library/random.html", "Tirages aléatoires pour simuler une loi binomiale ou un échantillon : random, randint, choice."],
-      ["GeoGebra Calculatrice", "https://www.geogebra.org/calculator", "Tracer une courbe, une suite, une tangente, pour vérifier une conjecture."],
+      ["Documentation Python : module math", "https://docs.python.org/fr/3/library/math.html", "Les fonctions mathématiques de Python : exp, log, sqrt, sin, cos, comb, factorial.", false, "Python Software Foundation"],
+      ["Documentation Python : module random", "https://docs.python.org/fr/3/library/random.html", "Tirages aléatoires pour simuler une loi binomiale ou un échantillon : random, randint, choice.", false, "Python Software Foundation"],
+      ["GeoGebra Calculatrice", "https://www.geogebra.org/calculator", "Calculatrice graphique en ligne pour tracer une courbe, une suite ou une tangente et vérifier une conjecture."],
       ["GeoGebra 3D", "https://www.geogebra.org/3d", "Calculatrice 3D : points, droites, plans et vecteurs de l'espace, pour visualiser un exercice de géométrie."],
       ["Desmos : calculatrice graphique", "https://www.desmos.com/calculator?lang=fr", "Calculatrice graphique en ligne et gratuite, avec curseurs pour faire varier un paramètre."],
-      ["Émulateur de la calculatrice NumWorks", "https://www.numworks.com/fr/emulateur/graphique/", "La calculatrice graphique NumWorks en ligne, avec son application Python."]
+      ["Émulateur de la calculatrice NumWorks", "https://www.numworks.com/fr/emulateur/graphique/", "La calculatrice graphique NumWorks en ligne, avec son application Python et ses lois de probabilité."]
     ]]
   ];
   function ressources() {
     var h = '<div class="fil"><a href="#accueil">Accueil</a> › Préparer le bac</div><h1>Ressources</h1>';
     RESS.forEach(function (g) {
       h += "<h2>" + g[0] + "</h2>";
-      g[1].forEach(function (r) { h += '<div class="annale"><b><a href="' + r[1] + '" target="_blank" rel="noopener">' + r[0] + "</a></b>" + (r[3] ? " <small>(source du site)</small>" : "") + "<br>" + r[2] + "</div>"; });
+      g[1].forEach(function (r) { h += '<div class="annale"><b><a href="' + r[1] + '" target="_blank" rel="noopener">' + r[0] + "</a></b>" + (r[3] ? ' <span class="tag src">Source du site</span>' : "") + "<br>" + r[2] + (r[4] ? '<br><i class="ref">' + r[4] + "</i>" : "") + "</div>"; });
     });
     h += '<h2>À propos de ce site</h2><p>Exercices inventés pour le site (signalé à chaque fois). Annales : sujets officiels publiés par l\'APMEP. Les formules sont affichées en MathML, avec une police mathématique réduite tirée de STIX Two Math (licence SIL Open Font License 1.1, fichier <code>OFL-STIX.txt</code>).</p>';
     return h;
@@ -6189,7 +6195,7 @@ def seuil():
     epreuve: function () { return riche(EPREUVE); },
     ressources: ressources,
     texteEpreuve: EPREUVE,
-    texteRessources: RESS.map(function (g) { return g[0] + " " + g[1].map(function (r) { return r[0] + " " + r[2]; }).join(" "); }).join(" ")
+    texteRessources: RESS.map(function (g) { return g[0] + " " + g[1].map(function (r) { return r[0] + " " + r[2] + (r[4] ? " " + r[4] : ""); }).join(" "); }).join(" ")
   };
 })();
 

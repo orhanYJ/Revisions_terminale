@@ -91,98 +91,114 @@ var PAGE_EPREUVE = {
 var PAGE_RESSOURCES = {
   titre: "Ressources",
   sous: "",
-  html: `
-<h2>Textes officiels</h2>
-<ul class="liens">
-<li><a href="https://eduscol.education.fr/document/30010/download" target="_blank" rel="noopener">Programme de NSI de Terminale (PDF, Eduscol)</a> <span class="gratuit">gratuit</span><br><span class="src">annexe de l’arrêté du 19/07/2019, BO spécial n° 8 du 25/07/2019 : les six rubriques, contenus, capacités, commentaires ; source du site</span></li>
-<li><a href="https://eduscol.education.fr/document/30007/download" target="_blank" rel="noopener">Programme de NSI de Première (PDF, Eduscol)</a> <span class="gratuit">gratuit</span><br><span class="src">les notions à connaître et mobiliser</span></li>
-<li><a href="https://eduscol.education.gouv.fr/5823/programmes-et-ressources-en-numerique-et-sciences-informatiques-voie-g" target="_blank" rel="noopener">Eduscol : programmes et ressources en NSI</a> <span class="gratuit">gratuit</span><br><span class="src">ressources d’accompagnement officielles, sujets zéro</span></li>
-<li><a href="https://www.education.gouv.fr/bo/2026/Special4/MENE2622643N" target="_blank" rel="noopener">Note de service du 11/09/2026 : épreuve de NSI à partir de 2027</a><br><span class="src">BO spécial n° 4 du 17/09/2026 ; source du site</span></li>
-<li><a href="https://www.education.gouv.fr/bo/2026/Hebdo38/MENE2624043N" target="_blank" rel="noopener">Note de service du 21/09/2026 : partie pratique de NSI à partir de 2027</a><br><span class="src">BO n° 38 du 8/10/2026 : banque de sujets, choix des sujets, fiche d’évaluation ; source du site</span></li>
-<li><a href="https://www.education.gouv.fr/bo/2026/Special4/MENE2622694N" target="_blank" rel="noopener">Note de service du 10/09/2026 : le Grand oral à partir de 2027</a><br><span class="src">source du site</span></li>
-<li><a href="https://www.education.gouv.fr/bo/2026/Special2/MENE2622686N" target="_blank" rel="noopener">Calendrier 2027 des épreuves du baccalauréat</a><br><span class="src">BO spécial n° 2 du 25/08/2026 : dates de la session 2027, dont les écrits de spécialité du 16 au 18 juin 2027</span></li>
-<li><a href="https://sujets.examens-concours.gouv.fr/delos/public/bgt/nsi" target="_blank" rel="noopener">Banque nationale des sujets de la partie pratique</a><br><span class="src">adresse donnée par la note de service ; publiée au plus tard le 24 mars de chaque session</span></li>
-</ul>
-<h2>Annales de l’écrit et de la pratique</h2>
-<ul class="liens">
-<li><a href="https://www.education.gouv.fr/brevet-bac-et-cap-les-sujets-des-examens-2026-504911" target="_blank" rel="noopener">Brevet, Bac et CAP : les sujets des examens 2026</a> <span class="gratuit">gratuit</span><br><span class="src">ministère de l’Éducation nationale : sujets officiels de la session 2026 en PDF, classés par zone</span></li>
-<li><a href="https://eduscol.education.gouv.fr/5199/annales-des-epreuves-du-baccalaureat-des-voies-generale-et-technologique" target="_blank" rel="noopener">Eduscol : annales des épreuves du baccalauréat des voies générale et technologique</a> <span class="gratuit">gratuit</span><br><span class="src">sujets officiels des épreuves écrites de spécialité des sessions passées</span></li>
-<li><a href="https://sti.eduscol.education.fr/print/18214" target="_blank" rel="noopener">Eduscol STI : sujets officiels 2025 (centres étrangers, jours 1 et 2)</a> <span class="gratuit">gratuit</span><br><span class="src">sujets officiels ; les corrigés y sont réservés aux enseignants pendant un an</span></li>
-<li><a href="https://pixees.fr/informatiquelycee/term/" target="_blank" rel="noopener">Pixees : sujets des épreuves écrites de 2021 à 2026</a> <span class="gratuit">gratuit</span><br><span class="src">tous les sujets classés par année et par centre</span></li>
-<li><a href="https://www.lumni.fr/article/specialite-nsi-sujets-et-corriges-bac-2026" target="_blank" rel="noopener">Lumni : spécialité NSI, sujets et corrigés du bac 2026</a> <span class="gratuit">gratuit</span><br><span class="src">les sujets de l’écrit de juin 2026 et leurs corrigés, sur la plateforme de l’audiovisuel public</span></li>
-<li><a href="https://www.sujetdebac.fr/annales/specialites/spe-numerique-informatique/" target="_blank" rel="noopener">Sujetdebac : annales de NSI</a> <span class="gratuit">gratuit</span><br><span class="src">site non officiel ; vérifie l’année et le format de chaque sujet</span></li>
-<li><a href="https://nsi.enseigne.ac-lyon.fr/spip/IMG/pdf/irem_-_ep_2026.pdf" target="_blank" rel="noopener">IREM de Lyon : épreuve pratique de NSI, juin 2026 (PDF)</a> <span class="gratuit">gratuit</span><br><span class="src">sujets retenus, barème par compétences (programmation, compréhension, autonomie, oral) et questions possibles à l’oral ; source du site</span></li>
-</ul>
-<h2>S’entraîner à programmer</h2>
-<ul class="liens">
-<li><a href="https://codex.forge.apps.education.fr/" target="_blank" rel="noopener">CodEx : le code par les exercices</a> <span class="gratuit">gratuit</span><br><span class="src">exercices Python et SQL corrigés, écrits par des professeurs, sans inscription, exécutés dans le navigateur</span></li>
-<li><a href="https://www.france-ioi.org/" target="_blank" rel="noopener">France-IOI</a> <span class="gratuit">gratuit</span><br><span class="src">parcours progressif d’algorithmique avec correction automatique</span></li>
-<li><a href="https://pythontutor.com/" target="_blank" rel="noopener">Python Tutor</a> <span class="gratuit">gratuit</span><br><span class="src">dessine les variables, les objets, les références et la pile des appels</span></li>
-<li><a href="https://castor-informatique.fr/" target="_blank" rel="noopener">Concours Castor informatique</a> <span class="gratuit">gratuit</span><br><span class="src">concours gratuit de découverte de l’informatique, inscription par les enseignants ; accès aux sujets des années passées</span></li>
-<li><a href="https://algorea.org/" target="_blank" rel="noopener">Concours Algoréa</a> <span class="gratuit">gratuit</span><br><span class="src">concours de programmation en plusieurs tours, en Python ou par blocs, avec entraînement en ligne</span></li>
-<li><a href="https://pix.fr/" target="_blank" rel="noopener">Pix</a> <span class="gratuit">gratuit</span><br><span class="src">service public d’évaluation et de certification des compétences numériques</span></li>
-<li><a href="https://basthon.fr/" target="_blank" rel="noopener">Basthon</a> <span class="gratuit">gratuit</span><br><span class="src">console et carnets Python dans le navigateur, sans installation</span></li>
-<li><a href="https://capytale2.ac-paris.fr/" target="_blank" rel="noopener">Capytale</a> <span class="gratuit">gratuit</span><br><span class="src">service de l’Éducation nationale pour programmer en Python dans le navigateur ; accès par l’ENT de l’établissement</span></li>
-<li><a href="https://thonny.org/" target="_blank" rel="noopener">Thonny</a> <span class="gratuit">gratuit</span><br><span class="src">environnement Python pour débuter, avec un débogueur qui montre les appels et les variables pas à pas</span></li>
-</ul>
-<h2>Cours en ligne</h2>
-<ul class="liens">
-<li><a href="https://glassus.github.io/terminale_nsi/" target="_blank" rel="noopener">Cours de Terminale NSI d’un professeur de lycée (glassus.github.io)</a> <span class="gratuit">gratuit</span><br><span class="src">tout le programme, exercices corrigés, sujets de la banque pratique commentés</span></li>
-<li><a href="https://fjunier.forge.apps.education.fr/tnsi/" target="_blank" rel="noopener">Progression de Terminale NSI d’un professeur de lycée (forge.apps.education.fr)</a> <span class="gratuit">gratuit</span><br><span class="src">progression complète, synthèses de cours</span></li>
-<li><a href="https://www.zonensi.fr/NSI/Terminale/home/" target="_blank" rel="noopener">ZoneNSI : Terminale</a> <span class="gratuit">gratuit</span></li>
-<li><a href="https://www.fun-mooc.fr/fr/cours/numerique-et-sciences-informatiques-les-fondamentaux/" target="_blank" rel="noopener">FUN MOOC : NSI, les fondamentaux</a> <span class="gratuit">gratuit</span><br><span class="src">cours en ligne gratuit : données, algorithmique, programmation, architecture, réseaux, systèmes d’exploitation</span></li>
-<li><a href="https://pixees.fr/informatiquelycee/" target="_blank" rel="noopener">Pixees : informatique au lycée</a> <span class="gratuit">gratuit</span><br><span class="src">cours de Première et de Terminale NSI, activités et sujets d’épreuves</span></li>
-</ul>
-<h2>Documentation de Python (en français)</h2>
-<ul class="liens">
-<li><a href="https://docs.python.org/fr/3/tutorial/classes.html" target="_blank" rel="noopener">Tutoriel : les classes</a> <span class="gratuit">gratuit</span></li>
-<li><a href="https://docs.python.org/fr/3/tutorial/errors.html" target="_blank" rel="noopener">Tutoriel : erreurs et exceptions</a> <span class="gratuit">gratuit</span></li>
-<li><a href="https://docs.python.org/fr/3/tutorial/modules.html" target="_blank" rel="noopener">Tutoriel : les modules</a> <span class="gratuit">gratuit</span></li>
-<li><a href="https://docs.python.org/fr/3/library/doctest.html" target="_blank" rel="noopener">Le module doctest</a> <span class="gratuit">gratuit</span></li>
-<li><a href="https://docs.python.org/fr/3/tutorial/datastructures.html" target="_blank" rel="noopener">Tutoriel : structures de données</a> <span class="gratuit">gratuit</span><br><span class="src">listes utilisées comme piles et files, tuples, ensembles, dictionnaires</span></li>
-<li><a href="https://docs.python.org/fr/3/library/sqlite3.html" target="_blank" rel="noopener">Le module sqlite3</a> <span class="gratuit">gratuit</span><br><span class="src">interroger une base SQLite depuis Python</span></li>
-<li><a href="https://docs.python.org/fr/3/library/sys.html" target="_blank" rel="noopener">Le module sys</a> <span class="gratuit">gratuit</span><br><span class="src">dont sys.setrecursionlimit, la limite de profondeur des appels récursifs</span></li>
-</ul>
-<h2>Bases de données et SQL</h2>
-<ul class="liens">
-<li><a href="https://www.sqlite.org/lang.html" target="_blank" rel="noopener">SQLite : le langage SQL compris par SQLite</a> <span class="gratuit">gratuit</span><br><span class="src">documentation officielle de SELECT, INSERT, UPDATE, DELETE, CREATE TABLE (en anglais)</span></li>
-<li><a href="https://sql.sh/" target="_blank" rel="noopener">SQL.sh : cours et tutoriels sur le langage SQL</a> <span class="gratuit">gratuit</span><br><span class="src">une page par commande, avec exemples de requêtes et de jointures</span></li>
-<li><a href="https://notebook.basthon.fr/?kernel=sql" target="_blank" rel="noopener">Basthon : carnet SQL</a> <span class="gratuit">gratuit</span><br><span class="src">écrire et exécuter des requêtes SQL dans le navigateur, sans installation</span></li>
-</ul>
-<h2>Algorithmes, réseaux et sécurité</h2>
-<ul class="liens">
-<li><a href="https://visualgo.net/en" target="_blank" rel="noopener">VisuAlgo</a> <span class="gratuit">gratuit</span><br><span class="src">animations des structures de données et des algorithmes : tris, arbres binaires de recherche, parcours de graphes, plus courts chemins (en anglais)</span></li>
-<li><a href="https://www.cs.usfca.edu/~galles/visualization/Algorithms.html" target="_blank" rel="noopener">Data Structure Visualization (université de San Francisco)</a> <span class="gratuit">gratuit</span><br><span class="src">piles, files, arbres, tables de hachage, graphes animés pas à pas (en anglais)</span></li>
-<li><a href="https://interstices.info/le-plus-court-chemin/" target="_blank" rel="noopener">Interstices : Le plus court chemin</a> <span class="gratuit">gratuit</span><br><span class="src">l’algorithme de Dijkstra, celui qu’utilise le protocole de routage OSPF</span></li>
-<li><a href="https://interstices.info/le-hachage/" target="_blank" rel="noopener">Interstices : Le hachage</a> <span class="gratuit">gratuit</span><br><span class="src">à quoi servent les fonctions de hachage et comment elles fonctionnent</span></li>
-<li><a href="https://interstices.info/nombres-premiers-et-cryptologie-lalgorithme-rsa/" target="_blank" rel="noopener">Interstices : Nombres premiers et cryptologie, l’algorithme RSA</a> <span class="gratuit">gratuit</span><br><span class="src">principe du chiffrement asymétrique RSA</span></li>
-<li><a href="https://interstices.info/verifier-la-securite-de-nos-communications/" target="_blank" rel="noopener">Interstices : Vérifier la sécurité de nos communications</a> <span class="gratuit">gratuit</span><br><span class="src">protocoles d’authentification, attaque de l’homme du milieu sur le protocole de Needham-Schroeder</span></li>
-<li><a href="https://www.rfc-editor.org/rfc/rfc1058" target="_blank" rel="noopener">RFC 1058 : Routing Information Protocol</a> <span class="gratuit">gratuit</span><br><span class="src">le texte de référence du protocole RIP, 1988 (en anglais)</span></li>
-<li><a href="https://www.rfc-editor.org/rfc/rfc2328" target="_blank" rel="noopener">RFC 2328 : OSPF Version 2</a> <span class="gratuit">gratuit</span><br><span class="src">le texte de référence du protocole OSPF, 1998 (en anglais)</span></li>
-<li><a href="https://secnumacademie.gouv.fr/" target="_blank" rel="noopener">SecNumacadémie</a> <span class="gratuit">gratuit</span><br><span class="src">cours en ligne gratuit de l’ANSSI sur la sécurité du numérique</span></li>
-</ul>
-<h2>Histoire et sources</h2>
-<ul class="liens">
-<li><a href="https://interstices.info/alan-turing-du-calculable-a-lindecidable/" target="_blank" rel="noopener">Interstices : Alan Turing, du calculable à l’indécidable</a> <span class="gratuit">gratuit</span><br><span class="src">la machine de Turing et les limites du calcul</span></li>
-<li><a href="https://interstices.info/" target="_blank" rel="noopener">Interstices</a> <span class="gratuit">gratuit</span><br><span class="src">revue en ligne de culture scientifique en informatique, publiée par Inria : articles écrits par des chercheurs</span></li>
-<li><a href="https://www.college-de-france.fr/fr/chaire/gerard-berry-algorithmes-machines-et-langages-chaire-statutaire" target="_blank" rel="noopener">Collège de France : Gérard Berry, Algorithmes, machines et langages</a> <span class="gratuit">gratuit</span><br><span class="src">page de la chaire : cours en vidéo sur les algorithmes, les machines et les langages de programmation</span></li>
-<li><a href="https://computerhistory.org/" target="_blank" rel="noopener">Computer History Museum</a> <span class="gratuit">gratuit</span><br><span class="src">musée de l’histoire de l’informatique (Californie) : collections, chronologies et expositions en ligne (en anglais)</span></li>
-<li><a href="https://github.com/python/cpython/blob/main/Objects/stringlib/fastsearch.h" target="_blank" rel="noopener">CPython : Objects/stringlib/fastsearch.h</a> <span class="gratuit">gratuit</span><br><span class="src">la recherche de sous-chaîne de Python, mélange de Boyer-Moore et de Horspool ; source du site</span></li>
-</ul>
-<h2>Manuels</h2>
-<ul class="liens">
-<li><b>Spécialité NSI Terminale, 24 leçons avec exercices corrigés</b> (Ellipses), T. Balabonski, S. Conchon, J.-C. Filliâtre, K. Nguyen <span class="payant">payant</span><br><span class="src">édition 2024, ISBN 978-2-340-09653-0 ; cours complet et exigeant, écrit par des enseignants-chercheurs</span></li>
-<li><b>Numérique et sciences informatiques, spécialité Terminale</b> (Hachette Éducation) <span class="payant">payant</span><br><span class="src">manuel scolaire, souvent disponible en version numérique par l’ENT de l’établissement</span></li>
-</ul>
-<h2>Vidéos</h2>
-<ul class="liens">
-<li><a href="https://www.youtube.com/watch?v=pg5YeSsOLZU" target="_blank" rel="noopener">Récursivité : NSI Terminale</a> · Les Bons Profs (7 min)</li>
-<li><a href="https://www.youtube.com/watch?v=Ft2yeWCPCQY" target="_blank" rel="noopener">Algorithmique - Récursivité - Les fonctions récursives - Applications Python - Calcul de puissance</a> · Cédric Gerland (10 min)</li>
-<li><a href="https://www.youtube.com/watch?v=0r-pSf3PwVQ" target="_blank" rel="noopener">LES STRUCTURES DE DONNÉES : PILE, FILE et LISTE - NSI Terminale</a> · NovelClass (5 min)</li>
-<li><a href="https://www.youtube.com/watch?v=e6HTG-mXFg8" target="_blank" rel="noopener">NSI Terminale : Le vocabulaire de la programmation orientée objet</a> · École Hexagone (6 min)</li>
-<li><a href="https://www.youtube.com/watch?v=7g1SfsZehlQ" target="_blank" rel="noopener">Les arbres binaires - Épisode 4 - Arbres binaires de recherche BST - Application avec Python</a> · Cédric Gerland</li>
-<li><a href="https://www.youtube.com/watch?v=5NbsGRKm6fY" target="_blank" rel="noopener">Le routage dynamique : OSPF – ch 4.3 (2/3)</a> · MOOC NSI</li>
-<li><a href="https://www.youtube.com/watch?v=13O1qhX4Bqo" target="_blank" rel="noopener">Calculabilité : le problème de l’arrêt</a> · Professeur Karré</li>
-<li><a href="https://www.youtube.com/@moocnsi" target="_blank" rel="noopener">MOOC NSI : Numérique et Sciences Informatiques</a> · chaîne YouTube<br><span class="src">les vidéos du cours en ligne NSI : données, programmation, architecture, réseaux</span></li>
-</ul>`
+  /* Ressources vérifiées (10 décembre 2026) : t titre, u adresse, d description, k nature, r référence,
+     s source dont le site s'est servi (étiquette « source du site »). La page est écrite par ressourcesHTML(). */
+  groupes: [
+  { t: "Textes officiels", l: [
+    {"t": "Programme de NSI de Terminale", "u": "https://eduscol.education.fr/document/30010/download", "d": "Annexe de l’arrêté du 19 juillet 2019 : les six rubriques du programme, contenus, capacités attendues et commentaires.", "k": "pdf", "r": "Ministère de l’Éducation nationale, Bulletin officiel spécial n° 8, 25 juillet 2019", "s": true},
+    {"t": "Programme de NSI de Première", "u": "https://eduscol.education.fr/document/30007/download", "d": "Les notions de Première que le programme de Terminale suppose acquises : types, algorithmes, réseaux, systèmes.", "k": "pdf", "r": "Ministère de l’Éducation nationale, Bulletin officiel spécial n° 1, 22 janvier 2019"},
+    {"t": "Programmes et ressources en numérique et sciences informatiques, voie générale", "u": "https://eduscol.education.gouv.fr/5823/programmes-et-ressources-en-numerique-et-sciences-informatiques-voie-g", "d": "Page Eduscol de la spécialité : programmes, ressources d’accompagnement officielles et informations sur l’épreuve.", "k": "site", "r": "Ministère de l’Éducation nationale, Eduscol"},
+    {"t": "Note de service du 11 septembre 2026 : épreuve de NSI à partir de 2027", "u": "https://www.education.gouv.fr/bo/2026/Special4/MENE2622643N", "d": "Définition de l’épreuve écrite et pratique de NSI à partir de la session 2027, avec la maîtrise de la langue.", "k": "site", "r": "Ministère de l’Éducation nationale, Bulletin officiel spécial n° 4, 17 septembre 2026", "s": true},
+    {"t": "Note de service du 21 septembre 2026 : partie pratique de NSI à partir de 2027", "u": "https://www.education.gouv.fr/bo/2026/Hebdo38/MENE2624043N", "d": "Banque de sujets, choix du sujet par le candidat, déroulement et fiche d’évaluation de la partie pratique.", "k": "site", "r": "Ministère de l’Éducation nationale, Bulletin officiel n° 38, 8 octobre 2026", "s": true},
+    {"t": "Note de service du 10 septembre 2026 : le Grand oral à partir de 2027", "u": "https://www.education.gouv.fr/bo/2026/Special4/MENE2622694N", "d": "Déroulement, durée, coefficient et critères d’évaluation de l’épreuve orale terminale du baccalauréat général.", "k": "site", "r": "Ministère de l’Éducation nationale, Bulletin officiel spécial n° 4, 17 septembre 2026", "s": true},
+    {"t": "Calendrier 2027 des épreuves du baccalauréat", "u": "https://www.education.gouv.fr/bo/2026/Special2/MENE2622686N", "d": "Dates de la session 2027 du brevet, du baccalauréat et du CAP, dont les écrits de spécialité de juin 2027.", "k": "site", "r": "Ministère de l’Éducation nationale, Bulletin officiel spécial n° 2, 25 août 2026"},
+    {"t": "Banque nationale des sujets de la partie pratique", "u": "https://sujets.examens-concours.gouv.fr/delos/public/bgt/nsi", "d": "Adresse officielle donnée par la note de service ; la banque est publiée au plus tard le 24 mars de chaque session.", "k": "annales", "r": "Ministère de l’Éducation nationale"}
+  ] },
+  { t: "Annales de l’écrit et de la pratique", l: [
+    {"t": "Brevet, Bac et CAP : les sujets des examens 2026", "u": "https://www.education.gouv.fr/brevet-bac-et-cap-les-sujets-des-examens-2026-504911", "d": "Page du ministère qui rassemble les sujets officiels de la session 2026 en PDF, classés par épreuve et par zone.", "k": "annales", "r": "Ministère de l’Éducation nationale, 2026"},
+    {"t": "Annales des épreuves du baccalauréat des voies générale et technologique", "u": "https://eduscol.education.gouv.fr/5199/annales-des-epreuves-du-baccalaureat-des-voies-generale-et-technologique", "d": "Page Eduscol qui rassemble les sujets officiels des épreuves écrites de spécialité depuis la session 2021.", "k": "annales", "r": "Ministère de l’Éducation nationale, Eduscol"},
+    {"t": "Sujets officiels de NSI 2025, centres étrangers (jours 1 et 2)", "u": "https://sti.eduscol.education.fr/print/18214", "d": "Site Eduscol STI : sujets officiels de la session 2025 ; les corrigés y restent réservés aux enseignants pendant un an.", "k": "annales", "r": "Ministère de l’Éducation nationale, Eduscol STI, 2025"},
+    {"t": "Pixees : sujets des épreuves écrites de 2021 à 2026", "u": "https://pixees.fr/informatiquelycee/term/", "d": "Tous les sujets de l’écrit de NSI classés par année et par centre, sur le site de médiation scientifique soutenu par Inria.", "k": "annales"},
+    {"t": "Spécialité NSI : sujets et corrigés du bac 2026", "u": "https://www.lumni.fr/article/specialite-nsi-sujets-et-corriges-bac-2026", "d": "Lumni, plateforme éducative de l’audiovisuel public : les sujets de l’écrit de juin 2026 et leurs corrigés.", "k": "annales"},
+    {"t": "Épreuve pratique de NSI, juin 2026", "u": "https://nsi.enseigne.ac-lyon.fr/spip/IMG/pdf/irem_-_ep_2026.pdf", "d": "Sujets retenus, barème par compétences (programmation, compréhension, autonomie, oral) et questions possibles à l’oral.", "k": "pdf", "r": "IREM de Lyon, groupe NSI, 2026", "s": true}
+  ] },
+  { t: "S’entraîner à programmer", l: [
+    {"t": "CodEx : le code par les exercices", "u": "https://codex.forge.apps.education.fr/", "d": "Exercices Python et SQL corrigés, écrits par des professeurs, sans inscription, exécutés dans le navigateur.", "k": "outil"},
+    {"t": "France-IOI", "u": "https://www.france-ioi.org/", "d": "Association qui prépare aux olympiades d’informatique : parcours progressif d’algorithmique avec correction automatique.", "k": "outil"},
+    {"t": "Python Tutor", "u": "https://pythontutor.com/", "d": "Outil de Philip Guo qui dessine pas à pas les variables, les objets, les références et la pile des appels.", "k": "outil"},
+    {"t": "Concours Castor informatique", "u": "https://castor-informatique.fr/", "d": "Concours gratuit de découverte de l’informatique, inscription par les enseignants ; sujets des années passées en ligne.", "k": "outil"},
+    {"t": "Concours Algoréa", "u": "https://algorea.org/", "d": "Concours de programmation en plusieurs tours, en Python ou par blocs, avec entraînement en ligne.", "k": "outil"},
+    {"t": "Pix", "u": "https://pix.fr/", "d": "Service public d’évaluation et de certification des compétences numériques, utilisé au lycée.", "k": "outil"},
+    {"t": "Basthon", "u": "https://basthon.fr/", "d": "Console et carnets Python dans le navigateur, sans installation ni compte, développés pour l’enseignement.", "k": "outil"},
+    {"t": "Capytale", "u": "https://capytale2.ac-paris.fr/", "d": "Service de l’Éducation nationale pour programmer en Python dans le navigateur ; accès par l’ENT de l’établissement.", "k": "outil"},
+    {"t": "Thonny", "u": "https://thonny.org/", "d": "Environnement Python pour débuter, avec un débogueur qui montre les appels et les variables pas à pas.", "k": "outil", "r": "Université de Tartu, logiciel libre"}
+  ] },
+  { t: "Cours en ligne", l: [
+    {"t": "Cours de Terminale NSI d’un professeur de lycée (glassus.github.io)", "u": "https://glassus.github.io/terminale_nsi/", "d": "Site d’un professeur de lycée : tout le programme, exercices corrigés, sujets de la banque pratique commentés.", "k": "site"},
+    {"t": "Progression de Terminale NSI d’un professeur de lycée (forge.apps.education.fr)", "u": "https://fjunier.forge.apps.education.fr/tnsi/", "d": "Progression complète et synthèses de cours d’un professeur, sur la forge des communs numériques éducatifs.", "k": "site"},
+    {"t": "Numérique et sciences informatiques : les fondamentaux", "u": "https://www.fun-mooc.fr/fr/cours/numerique-et-sciences-informatiques-les-fondamentaux/", "d": "Cours en ligne gratuit sur FUN MOOC : données, algorithmique, programmation, architecture, réseaux, systèmes d’exploitation.", "k": "site"},
+    {"t": "Python 3 : des fondamentaux aux concepts avancés du langage", "u": "https://www.fun-mooc.fr/fr/cours/python-3-des-fondamentaux-aux-concepts-avances-du-langage/", "d": "Cours en ligne gratuit sur FUN MOOC : types, fonctions, classes, exceptions et modules de Python 3.", "k": "site", "r": "Inria et Université Côte d’Azur"},
+    {"t": "Pixees : informatique au lycée", "u": "https://pixees.fr/informatiquelycee/", "d": "Cours de Première et de Terminale NSI, activités et sujets d’épreuves, sur un site de médiation scientifique.", "k": "site"},
+    {"t": "CS50x : Introduction to Computer Science", "u": "https://cs50.harvard.edu/x/", "d": "Cours d’introduction de l’université Harvard, en anglais : algorithmes, structures de données, Python, SQL, avec vidéos et exercices.", "k": "site", "r": "David J. Malan, Harvard University"},
+    {"t": "Introduction to Algorithms (6.006), printemps 2020", "u": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/", "d": "Cours complet du MIT en accès libre, en anglais : complexité, structures de données, tris, graphes, programmation dynamique.", "k": "site", "r": "Erik Demaine, Jason Ku, Justin Solomon, MIT OpenCourseWare, 2020"}
+  ] },
+  { t: "Documentation de Python (en français)", l: [
+    {"t": "Tutoriel : les classes", "u": "https://docs.python.org/fr/3/tutorial/classes.html", "d": "Classes, instances, attributs et méthodes, héritage : la référence de la programmation orientée objet en Python.", "k": "site", "r": "Python Software Foundation, documentation de Python 3"},
+    {"t": "Tutoriel : structures de données", "u": "https://docs.python.org/fr/3/tutorial/datastructures.html", "d": "Listes utilisées comme piles et comme files, tuples, ensembles et dictionnaires, avec leurs méthodes.", "k": "site", "r": "Python Software Foundation, documentation de Python 3"},
+    {"t": "Le module collections", "u": "https://docs.python.org/fr/3/library/collections.html", "d": "Dont le type deque, la file à deux bouts dont les ajouts et retraits aux extrémités sont en temps constant.", "k": "site", "r": "Python Software Foundation, documentation de Python 3", "s": true},
+    {"t": "Types natifs", "u": "https://docs.python.org/fr/3/library/stdtypes.html", "d": "Types natifs de Python, dont dict : clés hachables, opérations, vues sur les clés, les valeurs et les couples.", "k": "site", "r": "Python Software Foundation, documentation de Python 3"},
+    {"t": "Nouveautés de Python 3.7", "u": "https://docs.python.org/fr/3/whatsnew/3.7.html", "d": "L’ordre d’insertion des clés d’un dictionnaire devient une garantie officielle du langage à partir de cette version.", "k": "site", "r": "Python Software Foundation, documentation de Python 3", "s": true},
+    {"t": "Tutoriel : erreurs et exceptions", "u": "https://docs.python.org/fr/3/tutorial/errors.html", "d": "Lever, intercepter et définir des exceptions : try, except, raise, finally, et les messages d’erreur.", "k": "site", "r": "Python Software Foundation, documentation de Python 3"},
+    {"t": "Tutoriel : les modules", "u": "https://docs.python.org/fr/3/tutorial/modules.html", "d": "Importer un module, écrire le sien, organiser des paquets et lire la documentation avec help().", "k": "site", "r": "Python Software Foundation, documentation de Python 3"},
+    {"t": "Le module doctest", "u": "https://docs.python.org/fr/3/library/doctest.html", "d": "Tester une fonction à partir des exemples écrits dans sa docstring, comme dans les exercices du site.", "k": "site", "r": "Python Software Foundation, documentation de Python 3", "s": true},
+    {"t": "PEP 257 : conventions pour les docstrings", "u": "https://peps.python.org/pep-0257/", "d": "Le texte de référence sur la façon d’écrire la chaîne de documentation d’une fonction, d’une classe ou d’un module.", "k": "site", "r": "David Goodger, Guido van Rossum, Python Enhancement Proposals, 2001"},
+    {"t": "Le module sqlite3", "u": "https://docs.python.org/fr/3/library/sqlite3.html", "d": "Interroger une base SQLite depuis Python avec des requêtes paramétrées, comme dans le chapitre sur les bases de données.", "k": "site", "r": "Python Software Foundation, documentation de Python 3", "s": true},
+    {"t": "Le module sys", "u": "https://docs.python.org/fr/3/library/sys.html", "d": "Dont sys.setrecursionlimit et sys.getrecursionlimit, la limite de profondeur des appels récursifs.", "k": "site", "r": "Python Software Foundation, documentation de Python 3"}
+  ] },
+  { t: "Bases de données et SQL", l: [
+    {"t": "A Relational Model of Data for Large Shared Data Banks", "u": "https://doi.org/10.1145/362384.362685", "d": "L’article fondateur du modèle relationnel, cité dans l’histoire du chapitre sur les bases de données.", "k": "article", "r": "Edgar F. Codd, Communications of the ACM, vol. 13, n° 6, 1970", "s": true},
+    {"t": "SQL As Understood By SQLite", "u": "https://www.sqlite.org/lang.html", "d": "Documentation officielle de SELECT, INSERT, UPDATE, DELETE et CREATE TABLE dans SQLite, en anglais.", "k": "site", "r": "Projet SQLite", "s": true},
+    {"t": "The SELECT statement", "u": "https://www.sqlite.org/lang_select.html", "d": "Syntaxe complète de SELECT dans SQLite : jointures, WHERE, ORDER BY, fonctions d’agrégation, en anglais.", "k": "site", "r": "Projet SQLite"},
+    {"t": "SQLite Foreign Key Support", "u": "https://www.sqlite.org/foreignkeys.html", "d": "Pourquoi SQLite ne vérifie les clés étrangères qu’après PRAGMA foreign_keys = ON, remarque technique du site.", "k": "site", "r": "Projet SQLite", "s": true},
+    {"t": "Datatypes In SQLite", "u": "https://www.sqlite.org/datatype3.html", "d": "Le typage souple de SQLite par affinité de colonne, à l’origine de la remarque du site sur les domaines.", "k": "site", "r": "Projet SQLite", "s": true},
+    {"t": "Basthon : carnet SQL", "u": "https://notebook.basthon.fr/?kernel=sql", "d": "Écrire et exécuter des requêtes SQL dans le navigateur, sans installation, sur une base SQLite.", "k": "outil"}
+  ] },
+  { t: "Algorithmes, réseaux et sécurité", l: [
+    {"t": "VisuAlgo", "u": "https://visualgo.net/en", "d": "Animations des structures de données et des algorithmes (tris, arbres, graphes, plus courts chemins), en anglais.", "k": "outil", "r": "Steven Halim, National University of Singapore"},
+    {"t": "Data Structure Visualizations", "u": "https://www.cs.usfca.edu/~galles/visualization/Algorithms.html", "d": "Piles, files, arbres, tables de hachage et graphes animés pas à pas, en anglais.", "k": "outil", "r": "David Galles, University of San Francisco"},
+    {"t": "Le plus court chemin", "u": "https://interstices.info/le-plus-court-chemin/", "d": "L’algorithme de Dijkstra expliqué par des chercheurs, celui qu’utilise le protocole de routage OSPF.", "k": "article", "r": "Interstices, Inria"},
+    {"t": "Le hachage", "u": "https://interstices.info/le-hachage/", "d": "À quoi servent les fonctions de hachage et comment elles fonctionnent, base des dictionnaires.", "k": "article", "r": "Interstices, Inria"},
+    {"t": "Nombres premiers et cryptologie : l’algorithme RSA", "u": "https://interstices.info/nombres-premiers-et-cryptologie-lalgorithme-rsa/", "d": "Principe du chiffrement asymétrique RSA et rôle des nombres premiers dans sa sécurité.", "k": "article", "r": "Interstices, Inria"},
+    {"t": "Vérifier la sécurité de nos communications", "u": "https://interstices.info/verifier-la-securite-de-nos-communications/", "d": "Protocoles d’authentification et attaque de l’homme du milieu sur le protocole de Needham-Schroeder.", "k": "article", "r": "Interstices, Inria"},
+    {"t": "RFC 1058 : Routing Information Protocol", "u": "https://www.rfc-editor.org/rfc/rfc1058", "d": "Le texte de référence du protocole de routage RIP, fondé sur le nombre de sauts, en anglais.", "k": "pdf", "r": "Charles Hedrick, Internet Engineering Task Force, 1988"},
+    {"t": "RFC 2328 : OSPF Version 2", "u": "https://www.rfc-editor.org/rfc/rfc2328", "d": "Le texte de référence du protocole de routage OSPF, fondé sur le coût des liaisons, en anglais.", "k": "pdf", "r": "John Moy, Internet Engineering Task Force, 1998"},
+    {"t": "SecNumacadémie", "u": "https://secnumacademie.gouv.fr/", "d": "Cours en ligne gratuit sur la sécurité du numérique : authentification, internet, poste de travail.", "k": "site", "r": "Agence nationale de la sécurité des systèmes d’information (ANSSI)"}
+  ] },
+  { t: "Histoire et sources savantes", l: [
+    {"t": "Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part I", "u": "http://jmc.stanford.edu/articles/recursive.html", "d": "L’article qui présente LISP, langage fondé sur la récursivité, sur le site de son auteur à Stanford.", "k": "article", "r": "John McCarthy, Communications of the ACM, 1960"},
+    {"t": "Notes on Structured Programming (EWD 249)", "u": "https://www.cs.utexas.edu/~EWD/ewd02xx/EWD249.PDF", "d": "Manuscrit où figure la remarque selon laquelle les tests montrent la présence des bugs, jamais leur absence.", "k": "pdf", "r": "Edsger W. Dijkstra, 1969, archives de l’université du Texas à Austin"},
+    {"t": "Alan Turing, du calculable à l’indécidable", "u": "https://interstices.info/alan-turing-du-calculable-a-lindecidable/", "d": "La machine de Turing et les limites du calcul, racontées par un chercheur.", "k": "article", "r": "Interstices, Inria"},
+    {"t": "Interstices", "u": "https://interstices.info/", "d": "Revue en ligne de culture scientifique en informatique publiée par Inria, avec des articles écrits par des chercheurs.", "k": "site"},
+    {"t": "Gérard Berry : Algorithmes, machines et langages", "u": "https://www.college-de-france.fr/fr/chaire/gerard-berry-algorithmes-machines-et-langages-chaire-statutaire", "d": "Page de la chaire du Collège de France : cours en vidéo sur les algorithmes, les machines et les langages.", "k": "site", "r": "Gérard Berry, Collège de France, 2012-2019"},
+    {"t": "Pourquoi et comment le monde devient numérique", "u": "https://www.college-de-france.fr/fr/agenda/lecon-inaugurale/pourquoi-et-comment-le-monde-devient-numerique", "d": "Leçon inaugurale de la chaire d’innovation technologique Liliane Bettencourt au Collège de France, en vidéo.", "k": "video", "r": "Gérard Berry, Collège de France, 17 janvier 2008"},
+    {"t": "Computer History Museum", "u": "https://computerhistory.org/", "d": "Musée de l’histoire de l’informatique en Californie : collections, chronologies et expositions en ligne, en anglais.", "k": "site"},
+    {"t": "CPython : Objects/stringlib/fastsearch.h", "u": "https://github.com/python/cpython/blob/main/Objects/stringlib/fastsearch.h", "d": "Code de la recherche de sous-chaîne de Python, mélange des algorithmes de Boyer-Moore et de Horspool.", "k": "site", "r": "Python Software Foundation, dépôt CPython", "s": true},
+    {"t": "Société informatique de France", "u": "https://www.societe-informatique-de-france.fr/", "d": "Société savante des chercheurs et enseignants en informatique : bulletin 1024, prises de position sur l’enseignement.", "k": "site"},
+    {"t": "AEIF, Association des enseignants d’informatique de France", "u": "https://aeif.fr/", "d": "Association de professeurs d’informatique : ressources, actualité de l’enseignement de NSI et de ses épreuves.", "k": "site"}
+  ] },
+  { t: "Vidéos", l: [
+    {"t": "What on Earth is Recursion? - Computerphile", "u": "https://www.youtube.com/watch?v=Mv9NEXX1VHc", "d": "Computerphile, chaîne de l’université de Nottingham : la récursivité expliquée par le professeur David Brailsford, en anglais.", "k": "video"},
+    {"t": "Programming Loops vs Recursion - Computerphile", "u": "https://www.youtube.com/watch?v=HXNhEYqFo0o", "d": "Computerphile : pourquoi certaines fonctions ne s’écrivent pas avec des boucles simples, en anglais avec sous-titres.", "k": "video"},
+    {"t": "CS50x 2023 - Lecture 7 - SQL", "u": "https://www.youtube.com/watch?v=zrCLRC3Ci1c", "d": "Cours de l’université Harvard sur les bases de données relationnelles et SQL, avec SQLite, en anglais.", "k": "video"},
+    {"t": "Le routage dynamique : OSPF – ch 4.3 (2/3)", "u": "https://www.youtube.com/watch?v=5NbsGRKm6fY", "d": "Vidéo du cours en ligne MOOC NSI : principe du protocole OSPF et calcul des plus courts chemins.", "k": "video"},
+    {"t": "Dijkstra’s Algorithm - Computerphile", "u": "https://www.youtube.com/watch?v=GazC3A4OQTE", "d": "Computerphile : l’algorithme de Dijkstra déroulé à la main sur un graphe, en anglais avec sous-titres.", "k": "video"},
+    {"t": "Turing & The Halting Problem - Computerphile", "u": "https://www.youtube.com/watch?v=macM_MtS_w4", "d": "Computerphile : la démonstration de Turing selon laquelle aucun programme ne peut décider de l’arrêt de tous les autres.", "k": "video"},
+    {"t": "MOOC NSI : Numérique et Sciences Informatiques", "u": "https://www.youtube.com/@moocnsi", "d": "Chaîne des vidéos du cours en ligne NSI : données, programmation, architecture, réseaux et systèmes.", "k": "chaine"}
+  ] }
+  ],
+  livres: [
+    {"t": "Spécialité NSI Terminale, 24 leçons avec exercices corrigés", "d": "Cours complet et exigeant écrit par des enseignants-chercheurs, avec exercices corrigés ; édition payante.", "k": "livre", "r": "Thibaut Balabonski, Sylvain Conchon, Jean-Christophe Filliâtre, Kim Nguyen, Ellipses, 2024, ISBN 978-2-340-09653-0"}
+  ]
 };
+PAGE_RESSOURCES.html = (function (R) {
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function item(e) {
+    var tete = e.u ? '<a href="' + esc(e.u) + '" target="_blank" rel="noopener">' + esc(e.t) + "</a>" : "<b>" + esc(e.t) + "</b>";
+    return "<li>" + tete + (e.s ? ' <span class="src-site">source du site</span>' : "") + (e.k === "livre" ? ' <span class="payant">payant</span>' : "") +
+      '<br><span class="src">' + esc(e.d) + "</span>" + (e.r ? '<br><span class="ref">' + esc(e.r) + "</span>" : "") + "</li>";
+  }
+  var h = "";
+  R.groupes.forEach(function (g) { h += "\n<h2>" + esc(g.t) + '</h2>\n<ul class="liens">' + g.l.map(item).join("") + "</ul>"; });
+  h += '\n<h2>Manuels</h2>\n<ul class="liens">' + R.livres.map(item).join("") + "</ul>";
+  return h;
+})(PAGE_RESSOURCES);

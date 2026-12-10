@@ -415,6 +415,8 @@ html.mo .uml .ob.neuf,html.mo .uml .nomvar.neuf{animation:fondu .45s ease-out}
 .fiche h2{margin-top:1.2em}
 .liens li{margin:.55em 0}
 .liens .src{font-family:var(--mono);font-size:.74rem;color:var(--encre3)}
+.liens .ref{font-style:italic;font-size:.84rem;color:var(--encre2)}
+.src-site{font-family:var(--mono);font-size:.7rem;color:var(--ambre);border:1px solid var(--ambre);border-radius:999px;padding:0 7px;margin-left:4px;white-space:nowrap}
 .gratuit{font-family:var(--mono);font-size:.7rem;color:var(--vert);border:1px solid var(--vert);border-radius:999px;padding:0 7px;margin-left:4px;white-space:nowrap}
 .payant{font-family:var(--mono);font-size:.7rem;color:var(--encre3);border:1px solid var(--ligne2);border-radius:999px;padding:0 7px;margin-left:4px;white-space:nowrap}
 .chiffres{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin:12px 0}

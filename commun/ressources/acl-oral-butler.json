@@ -4,6 +4,14 @@
       "t": "Le roman et l'autrice",
       "l": [
         {
+          "t": "Bulletin officiel n° 17 du 24 avril 2025",
+          "u": "https://www.education.gouv.fr/sites/default/files/Bulletin_officiel_MENJS_2025_04_24_BO17-1745417254.pdf",
+          "d": "Note de service du 2 avril 2025 : The Parable of the Sower parmi les Main texts du thème Dystopian Writing de l'oral, session 2027.",
+          "k": "pdf",
+          "r": "Ministère de l'Éducation nationale, Bulletin officiel n° 17, 24 avril 2025 (note de service du 2 avril 2025)",
+          "s": true
+        },
+        {
           "t": "Parable Series",
           "u": "https://www.octaviabutler.com/parableseries",
           "d": "Site officiel de la succession Butler : les deux romans de la série Parable et leurs éditions.",
@@ -18,8 +26,10 @@
         {
           "t": "Parable of the Sower",
           "u": "https://www.hachettebookgroup.com/titles/octavia-e-butler/parable-of-the-sower/9781538732182/",
-          "d": "Page de l'éditeur Grand Central Publishing (Hachette) pour l'édition de 2019, 368 pages.",
-          "k": "livre"
+          "d": "Page de l'éditeur Grand Central Publishing (Hachette) pour l'édition de 2019 du roman paru en 1993, 368 pages.",
+          "k": "livre",
+          "r": "Octavia E. Butler, Four Walls Eight Windows, 1993 ; Grand Central Publishing, 2019",
+          "s": true
         },
         {
           "t": "Parable of the Talents",
@@ -37,7 +47,8 @@
           "t": "Butler, Octavia E",
           "u": "https://sf-encyclopedia.com/entry/butler_octavia",
           "d": "Notice de The Encyclopedia of Science Fiction sur Butler et ses séries, dont Parable.",
-          "k": "article"
+          "k": "article",
+          "r": "John Clute, David Langford et al. (dir.), The Encyclopedia of Science Fiction"
         }
       ]
     },
@@ -48,7 +59,8 @@
           "t": "“Devil Girl From Mars”: Why I Write Science Fiction",
           "u": "https://web.mit.edu/comm-forum/legacy/papers/butler.html",
           "d": "Transcription d'une conférence de Butler au MIT (Media in Transition) sur son entrée en science-fiction.",
-          "k": "article"
+          "k": "article",
+          "r": "Octavia E. Butler, MIT Communications Forum"
         },
         {
           "t": "Science Fiction Writer Octavia Butler on Race, Global Warming and Religion",
@@ -94,7 +106,8 @@
           "t": "Parable of the Sower: A Graphic Novel Adaptation",
           "u": "https://www.abramsbooks.com/product/parable-of-the-sower_9781419731334/",
           "d": "Adaptation en roman graphique par Damian Duffy et John Jennings, Abrams ComicArts, 2020.",
-          "k": "livre"
+          "k": "livre",
+          "r": "Damian Duffy et John Jennings, Abrams ComicArts, 2020"
         },
         {
           "t": "About",
@@ -114,10 +127,18 @@
       "t": "Sources savantes et articles",
       "l": [
         {
+          "t": "Parable Series (1993, 1998): Octavia E. Butler",
+          "u": "https://www.cambridge.org/core/books/cambridge-companion-to-the-twentiethcentury-american-novel-and-politics/parable-series-1993-1998-octavia-e-butler/84D9571FDAD2D3D5D04354973BFE7974",
+          "d": "Claire P. Curtis, chapitre de The Cambridge Companion to the Twentieth-Century American Novel and Politics consacré aux deux romans Parable.",
+          "k": "livre",
+          "r": "Claire P. Curtis, dans Bryan M. Santin (dir.), The Cambridge Companion to the Twentieth-Century American Novel and Politics, Cambridge University Press, 2023"
+        },
+        {
           "t": "Afrofuturism",
           "u": "https://sf-encyclopedia.com/entry/afrofuturism",
           "d": "Notice de The Encyclopedia of Science Fiction sur l'afrofuturisme et la place de Butler dans ce courant.",
-          "k": "article"
+          "k": "article",
+          "r": "John Clute, David Langford et al. (dir.), The Encyclopedia of Science Fiction"
         },
         {
           "t": "Afrofuturism: Constructing a Better Future",
@@ -129,37 +150,43 @@
           "t": "Octavia E. Butler",
           "u": "https://muse.jhu.edu/book/49024",
           "d": "Monographie de Gerry Canavan (University of Illinois Press, 2016, collection Modern Masters of Science Fiction).",
-          "k": "livre"
+          "k": "livre",
+          "r": "Gerry Canavan, University of Illinois Press, 2016"
         },
         {
           "t": "Octavia Butler's Roots in Black History",
           "u": "https://daily.jstor.org/octavia-butlers-roots-in-black-history/",
           "d": "Article de Livia Gershon pour JSTOR Daily (24 juin 2022) sur l'histoire noire américaine dans l'œuvre de Butler.",
-          "k": "article"
+          "k": "article",
+          "r": "Livia Gershon, JSTOR Daily, 2022"
         },
         {
           "t": "Parable of the Times",
           "u": "https://divinity.uchicago.edu/sightings/articles/parable-times",
           "d": "Article de Rebecca Raphael (Sightings, Université de Chicago, 25 janvier 2018) sur la religion Earthseed.",
-          "k": "article"
+          "k": "article",
+          "r": "Rebecca Raphael, Sightings, University of Chicago Divinity School, 2018"
         },
         {
           "t": "The Radical Hope of Octavia Butler",
           "u": "https://www.aaihs.org/the-radical-hope-of-octavia-butler/",
           "d": "Article de Lavelle Porter pour l'African American Intellectual History Society, 22 janvier 2019.",
-          "k": "article"
+          "k": "article",
+          "r": "Lavelle Porter, Black Perspectives, African American Intellectual History Society, 2019"
         },
         {
           "t": "Parable of the Butler",
           "u": "https://harpers.org/archive/2021/02/parable-of-the-butler-octavia-butler-kindred-fledgling/",
           "d": "Essai d'Ed Park dans Harper's Magazine (février 2021) sur l'ensemble de l'œuvre de Butler.",
-          "k": "article"
+          "k": "article",
+          "r": "Ed Park, Harper's Magazine, février 2021"
         },
         {
           "t": "Ready to Go Off",
           "u": "https://www.lrb.co.uk/the-paper/v43/n04/jenny-turner/ready-to-go-off",
           "d": "Article de Jenny Turner dans la London Review of Books (18 février 2021) sur l'œuvre de Butler, surtout Kindred.",
-          "k": "article"
+          "k": "article",
+          "r": "Jenny Turner, London Review of Books, vol. 43, n° 4, 2021"
         },
         {
           "t": "Decades ago, Octavia Butler saw a “grim future” of climate denial and income inequality.",
@@ -184,6 +211,13 @@
           "u": "https://rethinkingschools.org/articles/parable-of-the-sower-and-climate-futures/",
           "d": "Article de Rethinking Schools : thèmes du roman à discuter en classe et échos avec le présent climatique.",
           "k": "article"
+        },
+        {
+          "t": "Parable of the Sower by Octavia E. Butler",
+          "u": "https://www.ebsco.com/research-starters/literature-and-writing/parable-sower-octavia-e-butler",
+          "d": "Fiche EBSCO Research Starters de Leah G. Easley (2022) : personnages, intrigue de juillet 2024 à octobre 2027, Robledo, Earthseed, bibliographie.",
+          "k": "article",
+          "r": "Leah G. Easley, EBSCO Research Starters, 2022"
         }
       ]
     }

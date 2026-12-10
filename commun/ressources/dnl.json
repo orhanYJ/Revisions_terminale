@@ -7,25 +7,29 @@
           "t": "Baccalauréat français international, sections britanniques, histoire : les relations entre les puissances et l'opposition des modèles politiques, des années 1930 à nos jours (programme adapté)",
           "u": "https://eduscol.education.fr/document/43435/download",
           "d": "Programme adapté de terminale (Eduscol, 2022) : thème 1 sur la crise de 1929, les totalitarismes et la Seconde Guerre mondiale.",
-          "k": "pdf"
+          "k": "pdf",
+          "r": "Ministère de l'Éducation nationale, Eduscol, 2022"
         },
         {
           "t": "Baccalauréat français international, sections britanniques, géographie : les territoires dans la mondialisation, entre intégrations et rivalités (programme adapté)",
           "u": "https://eduscol.education.fr/document/43438/download",
           "d": "Programme adapté de terminale (Eduscol, 2022) : thème 1 « Mers et océans », avec question spécifique sur la France ou le Royaume-Uni.",
-          "k": "pdf"
+          "k": "pdf",
+          "r": "Ministère de l'Éducation nationale, Eduscol, 2022"
         },
         {
           "t": "Précisions, par section, sur les évaluations spécifiques du baccalauréat français international (BFI) : discipline non linguistique (DNL1) obligatoire",
           "u": "https://eduscol.education.fr/document/45589/download",
           "d": "Tableau Eduscol (novembre 2025) : écrit de 4 heures et oral de 15 minutes pour la section britannique, deux sujets tirés au sort.",
-          "k": "pdf"
+          "k": "pdf",
+          "r": "Ministère de l'Éducation nationale, Eduscol, novembre 2025"
         },
         {
           "t": "Fragilités des démocraties, totalitarismes et Seconde Guerre mondiale (13-15 heures)",
           "u": "https://eduscol.education.fr/document/8027/download",
           "d": "Ressource d'accompagnement Eduscol du tronc commun de terminale : problématiques et repères sur la crise de 1929, les totalitarismes et la guerre.",
-          "k": "pdf"
+          "k": "pdf",
+          "r": "Ministère de l'Éducation nationale, Eduscol, ressources d'accompagnement du programme d'histoire de terminale"
         }
       ]
     },
@@ -37,37 +41,35 @@
           "u": "https://eduscol.education.fr/document/66460/download",
           "d": "Sujet officiel : essay sur l'effondrement de la paix dans les années 1930, essay sur la maritimisation et l'organisation de l'économie mondiale.",
           "k": "annales",
-          "s": true
+          "s": true,
+          "r": "Ministère de l'Éducation nationale, sujet 25-BFIHGANME1, session 2025"
         },
         {
           "t": "Baccalauréat français international, session 2025, section britannique : histoire-géographie (25-BFIHGANME3)",
           "u": "https://eduscol.education.fr/document/68669/download",
           "d": "Sujet officiel : essay sur les ressources et les tensions maritimes, étude de documents sur le totalitarisme et la responsabilité de la Seconde Guerre mondiale.",
-          "k": "annales"
+          "k": "annales",
+          "r": "Ministère de l'Éducation nationale, sujet 25-BFIHGANME3, session 2025"
         },
         {
           "t": "Baccalauréat français international, session 2024, section britannique : histoire-géographie (24-BFIHGANME1)",
           "u": "https://eduscol.education.fr/document/61507/download",
           "d": "Sujet officiel : essay sur l'Europe occupée par les nazis, étude de documents sur les câbles sous-marins dans l'économie mondiale.",
-          "k": "annales"
+          "k": "annales",
+          "r": "Ministère de l'Éducation nationale, sujet 24-BFIHGANME1, session 2024"
         },
         {
           "t": "Baccalauréat français international, session 2024, section britannique : histoire-géographie (24-BFIHGANG1)",
           "u": "https://eduscol.education.fr/document/61510/download",
           "d": "Sujet officiel : essay sur les tensions autour des ZEE, étude de documents sur l'appeasement et le rôle des démocraties dans les années 1930.",
-          "k": "annales"
+          "k": "annales",
+          "r": "Ministère de l'Éducation nationale, sujet 24-BFIHGANG1, session 2024"
         }
       ]
     },
     {
       "t": "Cours en ligne et encyclopédies",
       "l": [
-        {
-          "t": "America, 1920-1938 - GCSE History - BBC Bitesize",
-          "u": "https://www.bbc.co.uk/bitesize/topics/z2gywsg",
-          "d": "Fiches de révision de la BBC (programme AQA) sur le boom des années 1920, le krach de 1929, la Grande Dépression et le New Deal.",
-          "k": "site"
-        },
         {
           "t": "Germany (1924 - 1945) - GCSE History - BBC Bitesize",
           "u": "https://www.bbc.co.uk/bitesize/topics/zv7dnk7",
@@ -78,80 +80,80 @@
           "t": "Stock Market Crash of 1929",
           "u": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929",
           "d": "Federal Reserve History : le lundi noir du 28 octobre 1929, chute de près de 13 % du Dow Jones, réponses de la Fed.",
-          "k": "article"
+          "k": "article",
+          "r": "Federal Reserve History, Federal Reserve System"
         },
         {
           "t": "Adolf Hitler and the Nazi Rise to Power, 1918–1933",
           "u": "https://encyclopedia.ushmm.org/content/en/article/the-nazi-rise-to-power",
           "d": "Holocaust Encyclopedia du Mémorial de l'Holocauste des États-Unis : du NSDAP de l'après-guerre à la nomination de Hitler en janvier 1933.",
-          "k": "article"
+          "k": "article",
+          "r": "United States Holocaust Memorial Museum, Holocaust Encyclopedia"
         },
         {
           "t": "Lebensraum",
           "u": "https://encyclopedia.ushmm.org/content/en/article/lebensraum",
           "d": "Holocaust Encyclopedia : l'« espace vital », pièce centrale de la vision nazie qui guide les conquêtes à l'Est et la politique raciale.",
-          "k": "article"
+          "k": "article",
+          "r": "United States Holocaust Memorial Museum, Holocaust Encyclopedia"
         },
         {
           "t": "Chamberlain and Hitler 1938",
           "u": "https://www.nationalarchives.gov.uk/education/teaching-resources/chamberlain-and-hitler-1938/",
           "d": "Dossier des Archives nationales britanniques : documents d'archives sur les rencontres de 1938 et les conseils donnés au Premier ministre.",
-          "k": "site"
+          "k": "site",
+          "r": "The National Archives (Royaume-Uni), ressources éducatives"
         },
         {
           "t": "Einsatzgruppen: An Overview",
           "u": "https://encyclopedia.ushmm.org/content/en/article/einsatzgruppen",
           "d": "Holocaust Encyclopedia : les unités mobiles de tuerie et la Shoah par balles en territoire soviétique à partir de juin 1941.",
-          "k": "article"
+          "k": "article",
+          "r": "United States Holocaust Memorial Museum, Holocaust Encyclopedia",
+          "s": true
         },
         {
           "t": "Warsaw Ghetto Uprising",
           "u": "https://encyclopedia.ushmm.org/content/en/article/warsaw-ghetto-uprising",
           "d": "Holocaust Encyclopedia : le soulèvement d'avril-mai 1943, plus grande révolte juive et premier soulèvement urbain de l'Europe occupée.",
-          "k": "article"
+          "k": "article",
+          "r": "United States Holocaust Memorial Museum, Holocaust Encyclopedia"
         },
         {
           "t": "Nazi Killing Centers: An Overview",
           "u": "https://encyclopedia.ushmm.org/content/en/article/killing-centers-an-overview",
           "d": "Holocaust Encyclopedia : Chełmno, Belzec, Sobibor, Treblinka et Auschwitz-Birkenau, centres construits pour assassiner les Juifs d'Europe par le gaz.",
-          "k": "article"
+          "k": "article",
+          "r": "United States Holocaust Memorial Museum, Holocaust Encyclopedia"
         },
         {
           "t": "Treblinka",
           "u": "https://encyclopedia.ushmm.org/content/en/article/treblinka",
           "d": "Holocaust Encyclopedia : Treblinka, l'un des trois centres de mise à mort de l'opération Reinhard en Pologne occupée.",
-          "k": "article"
+          "k": "article",
+          "r": "United States Holocaust Memorial Museum, Holocaust Encyclopedia"
         },
         {
           "t": "The Geography of Transport Systems",
           "u": "https://transportgeography.org/",
           "d": "Manuel en ligne de Jean-Paul Rodrigue (université Hofstra) : transport maritime, ports, canaux et passages stratégiques, nombreuses cartes et figures.",
           "k": "site",
-          "s": true
-        },
-        {
-          "t": "5.4 – Maritime Transportation",
-          "u": "https://transportgeography.org/contents/chapter5/maritime-transportation/",
-          "d": "Chapitre du manuel de Jean-Paul Rodrigue : routes maritimes, classes de navires, porte-conteneurs géants et organisation du transport maritime.",
-          "k": "site"
+          "s": true,
+          "r": "Jean-Paul Rodrigue, The Geography of Transport Systems, 6e édition, Routledge, 2024"
         },
         {
           "t": "Territorial Disputes in the South China Sea",
           "u": "https://www.cfr.org/global-conflict-tracker/conflict/territorial-disputes-south-china-sea",
           "d": "Global Conflict Tracker du Council on Foreign Relations : revendications en mer de Chine méridionale, îles artificielles, sentence arbitrale de 2016.",
-          "k": "site"
+          "k": "site",
+          "r": "Council on Foreign Relations, Global Conflict Tracker",
+          "s": true
         }
       ]
     },
     {
       "t": "Vidéos",
       "l": [
-        {
-          "t": "The Great Depression: Crash Course US History #33",
-          "u": "https://www.youtube.com/watch?v=GCQfMWAikyU",
-          "d": "CrashCourse (2013), 14 min : pourquoi la Dépression suit le krach de 1929 sans en être la seule cause.",
-          "k": "video"
-        },
         {
           "t": "Trade Wars: A Look at the Smoot-Hawley Tariff",
           "u": "https://www.youtube.com/watch?v=C4CvLu8HA7I",
@@ -249,12 +251,6 @@
           "k": "video"
         },
         {
-          "t": "Why North America is preparing for an Arctic battle | About That",
-          "u": "https://www.youtube.com/watch?v=8JWoER_Vle0",
-          "d": "CBC News (2024), 12 min : fonte des glaces, nouvelles routes arctiques et rivalités avec la Russie et la Chine.",
-          "k": "video"
-        },
-        {
           "t": "France's Overseas Territories | ARTE.tv Documentary",
           "u": "https://www.youtube.com/watch?v=MjNHP88WrIw",
           "d": "Arte, série Mapping the World (2025), 13 min : les outre-mer, atout géopolitique et maritime de la France.",
@@ -269,55 +265,67 @@
           "t": "The World in Depression, 1929–1939",
           "u": "https://www.ucpress.edu/books/the-world-in-depression-1929-1939/paper",
           "d": "Charles P. Kindleberger, University of California Press, édition de 2013 préfacée par J. Bradford DeLong et Barry Eichengreen.",
-          "k": "livre"
+          "k": "livre",
+          "r": "Charles P. Kindleberger, University of California Press, 2013 (1re éd. 1973)"
         },
         {
           "t": "Golden Fetters: The Gold Standard and the Great Depression, 1919-1939",
           "u": "https://global.oup.com/academic/product/golden-fetters-9780195101133",
           "d": "Barry Eichengreen, Oxford University Press (poche, 1996) : l'étalon-or comme mécanisme de transmission de la crise.",
-          "k": "livre"
+          "k": "livre",
+          "r": "Barry Eichengreen, Oxford University Press, collection NBER Series on Long-term Factors in Economic Development, 1996 (poche)"
         },
         {
           "t": "The Origins of Totalitarianism",
           "u": "https://www.penguin.co.uk/books/306643/the-origins-of-totalitarianism-by-hannah-arendt/9780241316757",
-          "d": "Hannah Arendt, Penguin Modern Classics : l'étude classique des régimes nazi et soviétique.",
-          "k": "livre"
+          "d": "Hannah Arendt, Penguin Classics : l'étude classique des régimes nazi et soviétique, terreur, idéologie et masses.",
+          "k": "livre",
+          "r": "Hannah Arendt, Penguin Classics, 2017 (1re éd. 1951)",
+          "s": true
         },
         {
           "t": "Hitler",
           "u": "https://www.penguin.co.uk/books/56470/hitler-by-ian-kershaw/9780141035888",
           "d": "Ian Kershaw, Penguin : biographie de référence en un volume, de la jeunesse de Hitler à 1945.",
-          "k": "livre"
+          "k": "livre",
+          "r": "Ian Kershaw, Penguin, 2010"
         },
         {
           "t": "The Origins of the Second World War",
           "u": "https://www.penguin.co.uk/books/13606/the-origins-of-the-second-world-war-by-ajp-taylor/9780140136722",
           "d": "A. J. P. Taylor, Penguin (première édition 1961) : thèse controversée d'un Hitler qui n'aurait pas planifié la guerre.",
-          "k": "livre"
+          "k": "livre",
+          "r": "A. J. P. Taylor, Penguin, 2001 (1re éd. 1961)",
+          "s": true
         },
         {
           "t": "Why The Allies Won",
           "u": "https://www.penguin.co.uk/books/361940/why-the-allies-won-by-richard-overy/9781845950651",
           "d": "Richard Overy, Pimlico : comment les Alliés ont transformé leur puissance économique en force militaire.",
-          "k": "livre"
+          "k": "livre",
+          "r": "Richard Overy, Pimlico, 2006"
         },
         {
           "t": "Bloodlands",
           "u": "https://www.hachettebookgroup.com/titles/timothy-snyder/bloodlands/9780465032976/?lens=basic-books",
           "d": "Timothy Snyder, Basic Books (2010) : les meurtres de masse nazis et soviétiques en Europe de l'Est.",
-          "k": "livre"
+          "k": "livre",
+          "r": "Timothy Snyder, Basic Books, 2010"
         },
         {
           "t": "Raul Hilberg (1926–2007)",
           "u": "https://www.ushmm.org/information/press/in-memoriam/raul-hilberg-1926-2007",
           "d": "Hommage du Mémorial de l'Holocauste des États-Unis à l'auteur de The Destruction of the European Jews (1961).",
-          "k": "article"
+          "k": "article",
+          "r": "United States Holocaust Memorial Museum ; Raul Hilberg, The Destruction of the European Jews, 1961, 3e éd. Yale University Press, 2003"
         },
         {
-          "t": "Conceptualising the Arctic as a Zone of Conflict",
-          "u": "https://doi.org/10.51870/CEJISS.A150401",
-          "d": "Gabriella Gricius, Central European Journal of International and Security Studies, vol. 15, n° 4, 2021 : l'Arctique entre coopération et rivalité.",
-          "k": "article"
+          "t": "Deep-ocean polymetallic nodules as a resource for critical materials",
+          "u": "https://doi.org/10.1038/s43017-020-0027-0",
+          "d": "Synthèse sur les nodules polymétalliques des grands fonds : composition, gisements, enjeux miniers et environnementaux.",
+          "k": "article",
+          "r": "James R. Hein, Andrea Koschinsky, Thomas Kuhn, Nature Reviews Earth & Environment, vol. 1, p. 158-169, 2020",
+          "s": true
         }
       ]
     },
@@ -329,42 +337,48 @@
           "u": "https://www.naturalearthdata.com/",
           "d": "Données cartographiques libres (frontières, côtes) au 1:10m, 1:50m et 1:110m, fond des cartes du site.",
           "k": "donnees",
-          "s": true
+          "s": true,
+          "r": "Natural Earth, données du domaine public, échelles 1:10m, 1:50m et 1:110m"
         },
         {
           "t": "historical-basemaps",
           "u": "https://github.com/aourednik/historical-basemaps",
           "d": "Frontières historiques du monde en GeoJSON, un fichier par année (dont 1938), licence GPL-3.0 ; fond des cartes de 1930.",
           "k": "donnees",
-          "s": true
+          "s": true,
+          "r": "André Ourednik, historical-basemaps, GitHub, licence GPL-3.0"
         },
         {
           "t": "CShapes",
           "u": "https://icr.ethz.ch/data/cshapes/",
           "d": "Base de l'ETH Zurich sur les frontières des États et leurs changements datés depuis 1886, pour les cartes de l'Europe en guerre.",
           "k": "donnees",
-          "s": true
+          "s": true,
+          "r": "Guy Schvitz, Seraina Rüegger, Luc Girardin, Lars-Erik Cederman, Nils Weidmann, Kristian Skrede Gleditsch, « Mapping The International System, 1886-2017: The CShapes 2.0 Dataset », Journal of Conflict Resolution, 66 (1), 2022"
         },
         {
           "t": "france-geojson",
           "u": "https://github.com/gregoiredavid/france-geojson",
           "d": "Contours des régions et départements français en GeoJSON, d'après IGN Admin Express et l'Insee.",
           "k": "donnees",
-          "s": true
+          "s": true,
+          "r": "Grégoire David, france-geojson, GitHub, d'après IGN Admin Express et Insee"
         },
         {
           "t": "Ligne de démarcation",
           "u": "https://www.data.gouv.fr/datasets/ligne-de-demarcation",
           "d": "Jeu de données du Département de l'Ain : tracé de la ligne de démarcation d'après l'armistice du 22 juin 1940.",
           "k": "donnees",
-          "s": true
+          "s": true,
+          "r": "Département de l'Ain, data.gouv.fr"
         },
         {
           "t": "European Jewish population distribution, ca. 1933",
           "u": "https://encyclopedia.ushmm.org/content/en/map/european-jewish-population-distribution-ca-1933",
           "d": "Carte de la Holocaust Encyclopedia : environ 9,5 millions de Juifs en Europe, surtout à l'Est.",
           "k": "images",
-          "s": true
+          "s": true,
+          "r": "United States Holocaust Memorial Museum, Holocaust Encyclopedia"
         },
         {
           "t": "Wikimedia Commons",
@@ -377,7 +391,8 @@
           "t": "Marine Regions",
           "u": "https://www.marineregions.org/eez.php",
           "d": "Base de données des limites maritimes et des zones économiques exclusives du monde, consultable sur carte et téléchargeable.",
-          "k": "donnees"
+          "k": "donnees",
+          "r": "Flanders Marine Institute (VLIZ), Marine Regions"
         },
         {
           "t": "Submarine Cable Map",
@@ -389,7 +404,24 @@
           "t": "Limites maritimes",
           "u": "https://limitesmaritimes.gouv.fr/",
           "d": "Portail des limites maritimes officielles françaises : espaces maritimes, ZEE et plateau continental de la France et de ses outre-mer.",
-          "k": "site"
+          "k": "site",
+          "r": "Shom, portail national des limites maritimes"
+        },
+        {
+          "t": "Bundesarchiv, Bilddatenbank",
+          "u": "https://www.bild.bundesarchiv.de/",
+          "d": "Base d'images des Archives fédérales allemandes : photographies d'époque, dont Vienne en mars 1938 et les chômeurs de Berlin en 1932, reprises dans les vidéos.",
+          "k": "images",
+          "r": "Bundesarchiv (Archives fédérales allemandes)",
+          "s": true
+        },
+        {
+          "t": "National Archives Catalog",
+          "u": "https://catalog.archives.gov/",
+          "d": "Catalogue des Archives nationales des États-Unis : photographies du domaine public, dont la soupe populaire de Chicago en 1931, reprises dans les vidéos.",
+          "k": "images",
+          "r": "National Archives and Records Administration (États-Unis)",
+          "s": true
         }
       ]
     },
@@ -397,37 +429,58 @@
       "t": "Outils et données",
       "l": [
         {
+          "t": "Alphaliner Top 100",
+          "u": "https://alphaliner.axsmarine.com/PublicTop100/",
+          "d": "Classement public des cent premiers armateurs de porte-conteneurs par capacité exploitée en EVP, avec la part de chacun dans la flotte mondiale.",
+          "k": "donnees",
+          "r": "Alphaliner, AXS Marine ; chiffres du 10 novembre 2026 repris par le site",
+          "s": true
+        },
+        {
+          "t": "The State of World Fisheries and Aquaculture 2024",
+          "u": "https://doi.org/10.4060/cd0683en",
+          "d": "Rapport de la FAO : pêche et aquaculture mondiales en 2022, production par pays, algues comprises, état des stocks de poissons.",
+          "k": "pdf",
+          "r": "FAO, Rome, 2024"
+        },
+        {
           "t": "Review of Maritime Transport",
           "u": "https://unctad.org/topic/transport-and-trade-logistics/review-of-maritime-transport",
           "d": "Rapport annuel de la CNUCED sur le commerce maritime, les flottes, les ports et les coûts du transport.",
           "k": "donnees",
-          "s": true
+          "s": true,
+          "r": "CNUCED (UNCTAD), Nations unies, rapport annuel"
         },
         {
           "t": "World Oil Transit Chokepoints",
           "u": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
           "d": "Rapport de l'Energy Information Administration américaine sur sept passages stratégiques du pétrole et du gaz (Ormuz, Malacca, Suez, Bab el-Mandeb…).",
           "k": "donnees",
-          "s": true
+          "s": true,
+          "r": "U.S. Energy Information Administration, mise à jour du 3 mars 2026"
         },
         {
           "t": "IMB Piracy Reporting Centre",
           "u": "https://icc-ccs.org/imb-piracy-reporting-centre-2/",
           "d": "Centre de signalement de la piraterie du Bureau maritime international : carte des incidents, zones à risque, rapports trimestriels et annuels.",
           "k": "donnees",
-          "s": true
+          "s": true,
+          "r": "ICC International Maritime Bureau"
         },
         {
           "t": "Asia Maritime Transparency Initiative",
           "u": "https://amti.csis.org/",
           "d": "Programme du CSIS : cartes, images satellite et suivi des îles artificielles en mer de Chine méridionale.",
-          "k": "outil"
+          "k": "outil",
+          "r": "Center for Strategic and International Studies (CSIS), Asia Maritime Transparency Initiative",
+          "s": true
         },
         {
           "t": "Sea Ice Today",
           "u": "https://nsidc.org/sea-ice-today",
           "d": "National Snow and Ice Data Center : étendue mensuelle de la banquise arctique et analyses de son recul.",
-          "k": "donnees"
+          "k": "donnees",
+          "r": "National Snow and Ice Data Center, université du Colorado à Boulder"
         },
         {
           "t": "About the Arctic Council",
@@ -439,7 +492,16 @@
           "t": "Overview - Convention & Related Agreements",
           "u": "https://www.un.org/depts/los/convention_agreements/convention_overview_convention.htm",
           "d": "Division des affaires maritimes de l'ONU : présentation et texte de la convention sur le droit de la mer de 1982.",
-          "k": "site"
+          "k": "site",
+          "r": "Nations unies, Division des affaires maritimes et du droit de la mer"
+        },
+        {
+          "t": "United Nations Convention on the Law of the Sea",
+          "u": "https://www.un.org/depts/los/convention_agreements/texts/unclos/unclos_e.pdf",
+          "d": "Texte intégral de la convention de Montego Bay : mer territoriale, ZEE (partie V, articles 55 à 75), plateau continental, haute mer.",
+          "k": "pdf",
+          "r": "Nations unies, Montego Bay, 10 décembre 1982, en vigueur depuis le 16 novembre 1994",
+          "s": true
         },
         {
           "t": "Extraplac",
@@ -451,20 +513,16 @@
           "t": "The Avalon Project : Munich Pact 9/29/38",
           "u": "https://avalon.law.yale.edu/imt/munich1.asp",
           "d": "Texte de l'accord de Munich du 29 septembre 1938, Avalon Project de la Yale Law School.",
-          "k": "site"
-        },
-        {
-          "t": "Measuring Worth - Daily Closing Values of the Dow Jones Average",
-          "u": "https://www.measuringworth.com/datasets/DJA/",
-          "d": "Séries de clôture quotidienne du Dow Jones, utiles pour retracer la bulle de 1929 et le krach.",
-          "k": "donnees"
+          "k": "site",
+          "r": "Yale Law School, Lillian Goldman Law Library, Avalon Project"
         },
         {
           "t": "d3-geo",
           "u": "https://d3js.org/d3-geo",
           "d": "Bibliothèque libre de projections cartographiques (D3), utilisée pour dessiner les cartes animées et les cartes de géographie du site.",
           "k": "outil",
-          "s": true
+          "s": true,
+          "r": "Mike Bostock et contributeurs, D3, licence ISC"
         }
       ]
     }
