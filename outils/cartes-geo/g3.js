@@ -86,14 +86,14 @@ const C = { zee: "#2b8bc0", base: "#8E2F2A", ext: "#B8924F", port: "#17233F", pe
     terr.forEach(([ll, n, dx, dy, a]) => { s += o.texte(ll, dx, dy, n, { t: 9.5, a, c: "#8a4b07" }); });
     const bases = [[5.93, 43.1], [-4.49, 48.38], [-1.62, 49.65], [-56.17, 46.78], [-61.07, 14.6], [-52.33, 4.94], [55.45, -20.88], [45.26, -12.78], [166.45, -22.27], [-149.57, -17.53]];
     bases.forEach(ll => { s += o.point(ll, 3.4, 'fill="#17233F" stroke="#fff" stroke-width="1"'); });
-    s += o.texte([-1.5, 48.6], -10, -9, "Brest, Cherbourg", { t: 9.5, a: "end", c: "#17233F" }) + o.texte([5.93, 43.1], 8, 10, "Toulon", { t: 9.5, c: "#17233F" });
+    s += o.texte([-1.5, 48.6], -10, -9, "Brest, Cherbourg", { t: 9.5, a: "end", c: "#17233F" }) + o.texte([5.93, 43.1], 9, 5, "Toulon", { t: 9.5, c: "#17233F" });
     [[[43.15, 11.6], "Djibouti", -8, 12, "end"], [[54.4, 24.5], FR ? "Abou Dhabi" : "Abu Dhabi", 8, -5, "start"]].forEach(([ll, n, dx, dy, a]) => {
       s += o.point(ll, 4.4, 'fill="#B8924F" stroke="#17233F" stroke-width="1.2"') + o.texte(ll, dx, dy, n, { t: 10, a, c: "#6d5016" }); });
     [[[-100, 40], FR ? "ÉTATS-UNIS" : "UNITED STATES"], [[95, 62], FR ? "RUSSIE" : "RUSSIA"], [[103, 34], FR ? "CHINE" : "CHINA"]].forEach(([ll, n]) => { s += o.texte(ll, 0, 0, n, { t: 10, a: "middle", c: "#4f5f1c", ls: 1 }); });
     s += o.texte([-3, 56.5], -6, -10, FR ? "ROYAUME-UNI" : "UNITED KINGDOM", { t: 9, a: "end", c: "#4f5f1c", ls: .6 });
     s += o.poly(d3.range(0, 361, 15).map(a => [52 + 9 * Math.cos(a * Math.PI / 180), 9 + 5 * Math.sin(a * Math.PI / 180)]).reverse(), 'fill="none" stroke="#b5652a" stroke-width="1.4" stroke-dasharray="4 3"');
     s += o.texte([60, 4], 6, 6, FR ? "opération Atalanta (piraterie)" : "Operation Atalanta (piracy)", { t: 9.5, i: true, c: "#b5652a" });
-    s += o.point([40.5, -10.5], 3.4, 'fill="#b5652a" stroke="#fff"') + o.texte([40.5, -10.5], -7, -3, FR ? "gaz du Mozambique (TotalEnergies)" : "Mozambique gas (TotalEnergies)", { t: 9.5, c: "#b5652a", a: "end" });
+    s += o.point([40.5, -10.5], 3.4, 'fill="#b5652a" stroke="#fff"') + o.texte([40.5, -10.5], -7, -12, FR ? "gaz du Mozambique (TotalEnergies)" : "Mozambique gas (TotalEnergies)", { t: 9.5, c: "#b5652a", a: "end" });
     s += o.texte([-28, -28], 0, 0, FR ? "OCÉAN ATLANTIQUE" : "ATLANTIC OCEAN", { t: 9.5, a: "middle", c: "#5c8db0", i: true, ls: 1 });
     s += o.texte([88, -28], 0, 0, FR ? "OCÉAN INDIEN" : "INDIAN OCEAN", { t: 9.5, a: "middle", c: "#5c8db0", i: true, ls: 1 });
     s += o.texte([-128, 22], 0, 0, FR ? "OCÉAN PACIFIQUE" : "PACIFIC OCEAN", { t: 9.5, a: "middle", c: "#5c8db0", i: true, ls: 1 });
@@ -160,7 +160,7 @@ const C = { zee: "#2b8bc0", base: "#8E2F2A", ext: "#B8924F", port: "#17233F", pe
 
 /* ---------- 3. synthèse du thème : « Les espaces maritimes dans la mondialisation » (diapositive 81), sur G1_FOND ---------- */
 {
-  const W = 900, LAT_N = 76, LAT_S = -50;
+  const W = 900, LAT_N = 76, LAT_S = -57;
   const proj = d3.geoEqualEarth().rotate([-12, 0]).scale(W / 5.4).translate([W / 2, 0]);
   const yN = proj([12, LAT_N])[1], yS = proj([12, LAT_S])[1];
   proj.translate([W / 2, -yN + 4]);
