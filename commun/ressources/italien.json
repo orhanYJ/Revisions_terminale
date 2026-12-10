@@ -7,7 +7,8 @@
           "t": "Nouveaux programmes italien lycée – BO n°22 du 29 mai 2025",
           "u": "https://www.pedagogie.ac-nice.fr/italien/2025/06/05/nouveaux-programmes-italien-lycee-bo-n22-du-29-mai-2025/",
           "d": "Site pédagogique d'italien de l'académie de Nice : programme du lycée en PDF, exemples de mise en œuvre, application en terminale à la rentrée 2026.",
-          "k": "site"
+          "k": "site",
+          "r": "Ministère de l'Éducation nationale, Bulletin officiel n° 22, 29 mai 2025"
         },
         {
           "t": "L'attestation de langues vivantes",
@@ -20,6 +21,13 @@
           "u": "https://www.pedagogie.ac-nice.fr/italien/2012/01/20/cadre-europeen/",
           "d": "Le CECRL, son volume complémentaire de 2018, les descripteurs en un coup d'œil et la version italienne, Quadro Europeo Comune di Riferimento per le Lingue.",
           "k": "site"
+        },
+        {
+          "t": "Centro CILS",
+          "u": "https://cils.unistrasi.it/",
+          "d": "Certification d'italien langue étrangère de l'Università per Stranieri di Siena, de A1 à C2, avec la description des épreuves par niveau.",
+          "k": "site",
+          "r": "Università per Stranieri di Siena"
         }
       ]
     },
@@ -41,43 +49,106 @@
           "t": "La grammatica italiana",
           "u": "https://www.treccani.it/enciclopedia/elenco-opere/La_grammatica_italiana/",
           "d": "Grammaire en ligne de l'Istituto della Enciclopedia Italiana (Treccani, 2012), en entrées alphabétiques : formes, emplois et doutes courants.",
-          "k": "site"
+          "k": "site",
+          "r": "Istituto della Enciclopedia Italiana (Treccani), 2012"
         },
         {
           "t": "Congiuntivo (La grammatica italiana)",
           "u": "https://www.treccani.it/enciclopedia/congiuntivo_(La-grammatica-italiana)/",
           "d": "Les quatre temps du subjonctif, ses emplois en subordonnée et en proposition indépendante, son rôle dans le periodo ipotetico (Treccani, 2012).",
-          "k": "site"
+          "k": "site",
+          "r": "Istituto della Enciclopedia Italiana (Treccani), La grammatica italiana, 2012"
+        },
+        {
+          "t": "Articoli (La grammatica italiana)",
+          "u": "https://www.treccani.it/enciclopedia/articoli_(La-grammatica-italiana)/",
+          "d": "Treccani : rôle de l'article, accord en genre et en nombre, emplois de l'article défini et de l'article indéfini, avec exemples.",
+          "k": "site",
+          "r": "Istituto della Enciclopedia Italiana (Treccani), La grammatica italiana, 2012"
+        },
+        {
+          "t": "Aggettivi (La grammatica italiana)",
+          "u": "https://www.treccani.it/enciclopedia/aggettivi_(La-grammatica-italiana)/",
+          "d": "Treccani : adjectifs qualificatifs, adjectifs de relation (lunare, dantesco) et adjectifs déterminatifs, avec leurs fonctions dans la phrase.",
+          "k": "site",
+          "r": "Istituto della Enciclopedia Italiana (Treccani), La grammatica italiana, 2012"
+        },
+        {
+          "t": "Preposizioni (La grammatica italiana)",
+          "u": "https://www.treccani.it/enciclopedia/preposizioni_(La-grammatica-italiana)/",
+          "d": "Treccani : prépositions propres (di, a, da, in, con, su, per, tra), prépositions articulées et prépositions impropres, avec exemples tirés de la presse.",
+          "k": "site",
+          "r": "Istituto della Enciclopedia Italiana (Treccani), La grammatica italiana, 2012"
+        },
+        {
+          "t": "Personali, pronomi (La grammatica italiana)",
+          "u": "https://www.treccani.it/enciclopedia/pronomi-personali_(La-grammatica-italiana)/",
+          "d": "Treccani : pronoms sujets et compléments, formes toniques et atones, place des pronoms, combinaisons comme glielo ou me ne.",
+          "k": "site",
+          "r": "Istituto della Enciclopedia Italiana (Treccani), La grammatica italiana, 2012"
+        },
+        {
+          "t": "Relativi, pronomi (La grammatica italiana)",
+          "u": "https://www.treccani.it/enciclopedia/pronomi-relativi_(La-grammatica-italiana)/",
+          "d": "Treccani : che, cui et il quale, leurs fonctions de sujet, d'objet ou de complément indirect, et la notion d'antécédent.",
+          "k": "site",
+          "r": "Istituto della Enciclopedia Italiana (Treccani), La grammatica italiana, 2012"
+        },
+        {
+          "t": "Riflessivi, verbi (La grammatica italiana)",
+          "u": "https://www.treccani.it/enciclopedia/verbi-riflessivi_(La-grammatica-italiana)/",
+          "d": "Treccani : verbes réfléchis directs (si veste), indirects (si pulisce le mani) et réciproques (si stringono la mano).",
+          "k": "site",
+          "r": "Istituto della Enciclopedia Italiana (Treccani), La grammatica italiana, 2012"
+        },
+        {
+          "t": "Imperativo (La grammatica italiana)",
+          "u": "https://www.treccani.it/enciclopedia/imperativo_(La-grammatica-italiana)/",
+          "d": "Treccani : formes de l'impératif aux deuxièmes personnes, personnes manquantes remplacées par le subjonctif exhortatif, impératif négatif.",
+          "k": "site",
+          "r": "Istituto della Enciclopedia Italiana (Treccani), La grammatica italiana, 2012"
+        },
+        {
+          "t": "Condizionale (La grammatica italiana)",
+          "u": "https://www.treccani.it/enciclopedia/condizionale_(La-grammatica-italiana)/",
+          "d": "Treccani : conditionnel présent et passé, apodose des periodi ipotetici de deuxième et troisième types, conditionnel contrefactuel, emplois en subordonnée.",
+          "k": "site",
+          "r": "Istituto della Enciclopedia Italiana (Treccani), La grammatica italiana, 2012"
         },
         {
           "t": "Periodo ipotetico (Enciclopedia dell'Italiano)",
           "u": "https://www.treccani.it/enciclopedia/periodo-ipotetico_(Enciclopedia-dell'Italiano)/",
           "d": "Article de Michele Prandi (Treccani, 2011) : les trois types, réalité, possibilité et irréalité, avec les temps de la protase et de l'apodose.",
-          "k": "article"
+          "k": "article",
+          "r": "Michele Prandi, Enciclopedia dell'Italiano, Istituto della Enciclopedia Italiana (Treccani), 2011"
         },
         {
           "t": "Concordanza dei tempi (Enciclopedia dell'Italiano)",
           "u": "https://www.treccani.it/enciclopedia/concordanza-dei-tempi_(Enciclopedia-dell'Italiano)/",
           "d": "Article de Riccardo Cimaglia (Treccani, 2010) : simultanéité, antériorité, postériorité, tableaux de correspondance au subjonctif et au conditionnel.",
-          "k": "article"
+          "k": "article",
+          "r": "Riccardo Cimaglia, Enciclopedia dell'Italiano, Istituto della Enciclopedia Italiana (Treccani), 2010"
         },
         {
           "t": "Passato remoto (Enciclopedia dell'Italiano)",
           "u": "https://www.treccani.it/enciclopedia/passato-remoto_(Enciclopedia-dell'Italiano)/",
           "d": "Article d'Eva Wiberg (Treccani, 2011) : formes régulières et irrégulières, emploi narratif, usage différent au Nord, au Centre et au Sud.",
-          "k": "article"
+          "k": "article",
+          "r": "Eva Wiberg, Enciclopedia dell'Italiano, Istituto della Enciclopedia Italiana (Treccani), 2011"
         },
         {
           "t": "Discorso indiretto (Enciclopedia dell'Italiano)",
           "u": "https://www.treccani.it/enciclopedia/discorso-indiretto_(Enciclopedia-dell'Italiano)/",
           "d": "Article de Magda Mandelli (Treccani, 2010) : verbes introducteurs, changements de personnes, de temps et de lieux, concordance des temps.",
-          "k": "article"
+          "k": "article",
+          "r": "Magda Mandelli, Enciclopedia dell'Italiano, Istituto della Enciclopedia Italiana (Treccani), 2010"
         },
         {
           "t": "Enciclopedia dell'Italiano",
           "u": "https://www.treccani.it/enciclopedia/elenco-opere/Enciclopedia_dell'Italiano/",
           "d": "Encyclopédie de la langue italienne publiée par Treccani en 2010 et 2011 : grammaire, lexique et histoire de la langue, articles signés.",
-          "k": "site"
+          "k": "site",
+          "r": "Istituto della Enciclopedia Italiana (Treccani), 2010-2011"
         },
         {
           "t": "Consulenza Linguistica",
@@ -118,18 +189,20 @@
           "t": "Dizionario italiano De Mauro",
           "u": "https://dizionario.internazionale.it/",
           "d": "Dictionnaire de Tullio De Mauro hébergé par Internazionale : plus de 160 000 entrées et tableaux morphologiques.",
-          "k": "outil"
+          "k": "outil",
+          "r": "Tullio De Mauro, Internazionale"
+        },
+        {
+          "t": "Dizionario Italiano Sabatini Coletti",
+          "u": "https://dizionari.corriere.it/dizionario_italiano/",
+          "d": "Dictionnaire de la langue italienne de Francesco Sabatini et Vittorio Coletti, en accès libre sur le site du Corriere della Sera.",
+          "k": "outil",
+          "r": "Francesco Sabatini, Vittorio Coletti, Corriere della Sera"
         },
         {
           "t": "Dictionnaire Italien-Français en ligne",
           "u": "https://www.larousse.fr/dictionnaires/italien-francais",
           "d": "Dictionnaire bilingue Larousse de l'italien vers le français, en accès gratuit, avec traducteur et conjugueur.",
-          "k": "outil"
-        },
-        {
-          "t": "Coniugazione verbi italiani",
-          "u": "https://www.coniugazione.it/",
-          "d": "Conjugaison complète des verbes italiens, réguliers et irréguliers, à tous les modes et à tous les temps.",
           "k": "outil"
         },
         {
@@ -196,17 +269,6 @@
           "u": "https://it.wikisource.org/wiki/Pagina_principale",
           "d": "Bibliothèque libre de textes italiens du domaine public, transcrits et relus par des bénévoles.",
           "k": "site"
-        }
-      ]
-    },
-    {
-      "t": "S'exercer",
-      "l": [
-        {
-          "t": "Impariamo l'italiano",
-          "u": "https://www.impariamoitaliano.com/",
-          "d": "Exercices en ligne de grammaire, de lexique et d'expressions idiomatiques pour apprenants étrangers, avec ressources audio et vidéo.",
-          "k": "outil"
         }
       ]
     }

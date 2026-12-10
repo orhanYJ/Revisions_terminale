@@ -674,7 +674,7 @@
     var h = '<div class="page"><div class="fil"><a href="#accueil">Programme</a> · Ressources</div><h1 class="titre">Ressources<span class="ligne-rouge"></span></h1>';
     RESSOURCES.forEach(function (g, k) {
       h += '<h2 class="sec"><span class="n">' + String(k + 1).padStart(2, "0") + '</span>' + typo(g.t) + '</h2><div class="carte-p"><ul class="liens" style="padding-left:18px;margin:0">';
-      g.l.forEach(function (l) { h += '<li><a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + typo(l[0]) + '</a><small>' + typo(l[2]) + '</small></li>'; });
+      g.l.forEach(function (l) { h += '<li><a href="' + esc(l.u) + '" target="_blank" rel="noopener">' + typo(l.t) + '</a>' + (l.s ? ' <span class="src-site">Source du site</span>' : '') + '<small>' + typo(l.d) + '</small>' + (l.r ? '<small class="ref">' + typo(l.r) + '</small>' : '') + '</li>'; });
       h += '</ul></div>';
     });
     h += '<h2 class="sec"><span class="n">' + String(RESSOURCES.length + 1).padStart(2, "0") + '</span>Manuels</h2><div class="carte-p"><p style="font:15px/1.5 var(--sans);margin:0">' + typo(MANUELS) + '</p></div></div>';

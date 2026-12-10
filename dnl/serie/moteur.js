@@ -389,7 +389,7 @@
     o.disp = "flex"; o.entree = "aucune";
     var e = o.el; e.classList.add("v-titre");
     var halo = h("div", "halo", e), sur = h("div", "sur", e, esc(v.sur || "")), tt = h("div", "tt serif", e);
-    var sp = lettres(tt, v.t), regle = h("div", "regle", e), ss = h("div", "ss", e, esc(v.sous || ""));
+    var sp = lettres(tt, v.t), regle = h("div", "regle", e), ss = h("div", "ss", e, esc(v.sous || "").replace(/ · /g, "\u00a0· "));   // le séparateur reste en fin de ligne
     return function (t, st) {
       var tl = st.tl;
       op(halo, E(P(tl, 0, 1.2)) * (0.75 + 0.25 * Math.sin(t * 1.3))); tr(halo, "scale(" + (0.85 + 0.15 * E(P(tl, 0, 2))) + ")");
@@ -570,7 +570,16 @@
     h("div", "t", g, esc(v.g)); h("div", "q", g, esc(v.gq || "")); h("div", "t", d, esc(v.d)); h("div", "q", d, esc(v.dq || ""));
     var vs = h("div", "vs", e, esc(v.vs || "≠")), rp = v.repere ? h("div", "rp", e, "<span>✻ " + esc(v.repere) + "</span>") : null;
     if (v.plus) h("div", "badge", e, T_("Going further"));
+    var ajuste = false;
+    function ajuster() {   // texte trop long pour la carte (édition française) : on réduit la taille du texte jusqu'à ce qu'il tienne
+      if (ajuste || !e.isConnected || !g.clientHeight) return; ajuste = true;
+      [g, d].forEach(function (c) {
+        var q = c.querySelector(".q"), px = 28;
+        while (c.scrollHeight > c.clientHeight + 1 && px > 19) { px -= 1; q.style.fontSize = px + "px"; }
+      });
+    }
     return function (t, st) {
+      ajuster();
       var tg = et(v, "g", .1), td = et(v, "d", v.et && v.et["1"] ? v.et["1"] - v.t0 : .9);
       var pg = E(P(t, tg, .7)), pd = E(P(t, td, .7));
       op(g, pg); tr(g, "translateX(" + (-50 * (1 - pg)) + "px)");

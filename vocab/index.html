@@ -669,9 +669,9 @@ body:not(.sans-ia) #seance .pied{padding-bottom:calc(88px + env(safe-area-inset-
 <script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
-<script src="assistant.js?v=13" defer></script>
+<script src="assistant.js?v=15" defer></script>
 <!-- assistant:fin -->
-<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=74574292" data-site="vocab" data-dans="#v-progres &gt; .profil" data-ou="apres" defer></script><!-- retour:fin -->
+<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=76ec20a6" data-site="vocab" data-dans="#v-progres &gt; .profil" data-ou="apres" defer></script><!-- retour:fin -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2530,7 +2530,7 @@ var LISTES = [
 {"s":"Elderly people often feel ___ by staff who speak to them like children.","a":"patronised","fr":"Les personnes âgées se sentent souvent traitées avec condescendance par un personnel qui leur parle comme à des enfants."}],"ecris":"une phrase sur une remarque condescendante","formes":["patronise","patronises","patronised","patronising","patronisingly"]},
 {"id":"e-fickle","w":"fickle","pos":"adjective","ipa":"/ˈfɪkl/","reg":"courant","fr":"inconstant, versatile, changeant","def":"Often changing your opinions, feelings or loyalties, so that people cannot rely on you.","col":["fickle fans","the fickle public","fickle friends","fickle fortune"],"ex":["My cat is [[fickle]]: one day she loves a food, the next day she refuses it.","Public opinion is [[fickle]], and a popular leader can be rejected within months."],"piege":"Négatif : <b>manque de constance</b> dans les sentiments ou la loyauté. Synonyme formel : <i>capricious</i>. Expression : <i>the fickle finger of fate</i> (les caprices du destin).","fam":"fickleness (n.)","trous":[{"s":"Pop stars know that fans are ___ and quickly move on to the next idol.","a":"fickle","fr":"Les pop stars savent que les fans sont versatiles et passent vite à l'idole suivante."},
 {"s":"The ___ of the electorate makes long-term planning difficult for governments.","a":"fickleness","fr":"L'inconstance de l'électorat rend la planification à long terme difficile pour les gouvernements."}],"ecris":"une phrase sur une personne ou un public inconstant","formes":["fickle","fickleness"]}]/*fin*/ },
-{ id: "juste", titre: "Le mot juste", sous: "Mots moins courants et plus précis (niveau C1-C2)", dispo: true, mots: /*mots:juste*/[{"id":"j-salient","w":"salient","pos":"adjective","ipa":"/ˈseɪliənt/","reg":"formel","fr":"essentiel, principal, marquant","def":"Most noticeable or most important among several points or features.","col":["the salient points","the salient features","salient facts","particularly salient"],"ex":["Just give me the [[salient]] points; I don't need every detail of the meeting.","The most [[salient]] feature of the election was the collapse of the traditional parties."],"piege":"En français, « saillant » évoque souvent ce qui dépasse physiquement ; en anglais, <i>salient</i> s'emploie surtout pour les idées : <i>the salient points</i> = les points essentiels.","fam":"salience (n.)","trous":[{"s":"Her summary picked out the three ___ facts and ignored the rest.","a":"salient","fr":"Son résumé a retenu les trois faits essentiels et a laissé de côté le reste."},
+{ id: "juste", titre: "Le mot juste", sous: "Mots moins courants et plus précis", dispo: true, mots: /*mots:juste*/[{"id":"j-salient","w":"salient","pos":"adjective","ipa":"/ˈseɪliənt/","reg":"formel","fr":"essentiel, principal, marquant","def":"Most noticeable or most important among several points or features.","col":["the salient points","the salient features","salient facts","particularly salient"],"ex":["Just give me the [[salient]] points; I don't need every detail of the meeting.","The most [[salient]] feature of the election was the collapse of the traditional parties."],"piege":"En français, « saillant » évoque souvent ce qui dépasse physiquement ; en anglais, <i>salient</i> s'emploie surtout pour les idées : <i>the salient points</i> = les points essentiels.","fam":"salience (n.)","trous":[{"s":"Her summary picked out the three ___ facts and ignored the rest.","a":"salient","fr":"Son résumé a retenu les trois faits essentiels et a laissé de côté le reste."},
 {"s":"In your conclusion, recall only the most ___ arguments of your essay.","a":"salient","fr":"Dans ta conclusion, rappelle seulement les arguments les plus marquants de ta dissertation."}],"ecris":"une phrase qui résume les points essentiels d'un débat","formes":["salient","salience"]},
 {"id":"j-reiterate","w":"reiterate","pos":"verb","ipa":"/riˈɪtəreɪt/","reg":"formel","fr":"réaffirmer, répéter avec insistance","def":"To say something again, usually to make it clearer or to stress that you really mean it.","col":["reiterate a point","reiterate a commitment","reiterate one's support for","reiterate that"],"ex":["Let me [[reiterate]]: nobody leaves the building before the alarm stops.","The minister [[reiterated]] that the reform would not raise taxes for ordinary families."],"piege":"Plus précis que <i>repeat</i> : on redit pour insister ou rassurer. Transitif direct : <i>reiterate a point</i>, jamais <i>reiterate on</i>.","fam":"reiteration (n.)","trous":[{"s":"In her conclusion, she ___ her main argument in a single, memorable sentence.","a":"reiterated","fr":"Dans sa conclusion, elle a réaffirmé son argument principal en une phrase mémorable.","alt":["restated"]},
 {"s":"The company has ___ its commitment to cutting emissions, despite falling profits.","a":"reiterated","fr":"L'entreprise a réaffirmé son engagement à réduire ses émissions, malgré la baisse de ses bénéfices.","alt":["reaffirmed","restated"]}],"ecris":"une phrase où quelqu'un redit un point important pour insister","formes":["reiterate","reiterates","reiterated","reiterating","reiteration"]},
@@ -4235,6 +4235,15 @@ function exoTrou(it) {
 }
 
 /* L'employer : écrire sa propre phrase */
+function consigneCorrection(m) {
+  var piege = String(m.piege || "").replace(/<[^>]+>/g, "");
+  return "I am a French student in the final year of secondary school learning English vocabulary. " +
+    "I wrote my own sentence to practise \"" + m.w + "\" (" + m.pos + ", register: " + m.reg + "; meaning: " + m.def + "; usual collocations: " + m.col.join(", ") + ")." +
+    (piege ? " Typical mistake for French speakers (in French): " + piege : "") + "\n\n" +
+    "Check my sentence:\n1. Is \"" + m.w + "\" used with the right meaning, construction and register?\n2. Are grammar, spelling and word order correct?\n3. Does it sound natural to a native speaker?\n\n" +
+    "Start with a one-word verdict: Correct, Almost or Incorrect. If something is wrong, give the corrected sentence, changing as little as possible, and explain each correction briefly in French. " +
+    "Then suggest one more natural or richer version that still uses \"" + m.w + "\". Do not invent problems: if the sentence is correct, say so. Keep the answer short.";
+}
 function exoPhrase(it) {
   var m = PAR_ID[it.id];
   corps.innerHTML = entete(it, "employer") +
@@ -4254,8 +4263,10 @@ function exoPhrase(it) {
       (present ? '' : '<p>Formes attendues : ' + esc(m.formes.join(", ")) + '</p>') +
       '<p>1. Le sens est-il bien « ' + esc(m.def) + ' » ?<br>2. La construction est-elle juste (' + esc(m.col[0]) + '…) ?<br>3. Le piège est-il évité ?</p>' +
       '<p class="phrase-ok">Exemple : ' + surligne(m.ex[1] || m.ex[0]) + '</p>' +
-      '<p class="petit muted">Le bouton « Demander à une IA » peut corriger ta phrase</p>');
+      (window.AssistantIA ? '<button class="btn sec large" id="corr" style="margin-top:10px">Faire corriger par une IA</button>' : ''));
     colorerPied();
+    var corr = document.getElementById("corr");
+    if (corr) corr.onclick = function () { window.AssistantIA.relire(ta.value.trim(), consigneCorrection(m), "Faire corriger ma phrase", "My sentence: "); };
     document.getElementById("btns").innerHTML = '<button class="btn sec" id="non">À revoir</button><button class="btn ok" id="oui">Ma phrase est juste</button>';
     document.getElementById("oui").onclick = function () { etat.phrases = (etat.phrases || 0) + 1; noter(it, present); if (present) son("ok"); suivant(); };
     document.getElementById("non").onclick = function () { noter(it, false); suivant(); };
@@ -4268,7 +4279,7 @@ function exoPhrase(it) {
 function ficheGram(p) {
   var s = gsuivi(p.id);
   return '<div class="fiche gram">' +
-    '<div class="tete"><div class="puces"><span class="puce">' + esc(p.niv) + '</span><span class="puce">' + esc(GRAM_THEMES[p.theme] || "") + '</span></div>' +
+    '<div class="tete"><div class="puces"><span class="puce">' + esc(GRAM_THEMES[p.theme] || "") + '</span></div>' +
     '<p class="g-titre">' + esc(p.titre) + '</p><p class="g-acc">' + esc(p.accroche) + '</p></div>' +
     '<ul class="g-regle">' + p.regle.map(function (r) { return '<li>' + r + '</li>'; }).join("") + '</ul>' +
     '<div class="bloc"><h4>Examples</h4><ul class="ex g-ex">' + p.exemples.map(function (e) { return '<li>' + surligne(esc(e.en)) + '<span class="g-fr">' + esc(e.fr) + '</span></li>'; }).join("") + '</ul></div>' +
@@ -4320,7 +4331,7 @@ function blocLecon(b) {
 }
 function blocsLecon(pg) { return '<div class="l-corps">' + pg.blocs.map(blocLecon).join("") + '</div>'; }
 function teteLecon(p) {
-  return '<div class="tete"><div class="puces"><span class="puce">' + esc(p.niv) + '</span><span class="puce">' + esc(GRAM_THEMES[p.theme] || "") + '</span></div>' +
+  return '<div class="tete"><div class="puces"><span class="puce">' + esc(GRAM_THEMES[p.theme] || "") + '</span></div>' +
     '<p class="g-titre">' + esc(p.titre) + '</p><p class="g-acc">' + esc(p.accroche) + '</p></div>';
 }
 function leconEntiere(p) {
@@ -4553,7 +4564,7 @@ function rendreGram() {
       pts.map(function (p) {
         var b = gsuivi(p.id).b, pp = "";
         for (var i = 1; i <= 5; i++) pp += '<i class="' + (i <= b ? "on" : "") + '"></i>';
-        return '<li><button class="mot-li" data-g="' + p.id + '"><span class="pastilles" aria-label="boîte ' + b + ' sur 5">' + pp + '</span><b>' + esc(p.titre) + '</b><span class="fr">' + esc(p.niv) + '</span></button></li>';
+        return '<li><button class="mot-li" data-g="' + p.id + '"><span class="pastilles" aria-label="boîte ' + b + ' sur 5">' + pp + '</span><b>' + esc(p.titre) + '</b></button></li>';
       }).join("") + '</ul></details>';
   });
   v.innerHTML = h;

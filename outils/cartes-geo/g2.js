@@ -24,10 +24,11 @@ const C = { nsr: "#8E2F2A", nwp: "#1c4f7c", tsr: "#5aa596", chn: "#b3402f", ev: 
     s += o.ligne(NWP, 'stroke="' + C.nwp + '" stroke-width="3.4" stroke-linecap="round"');
     s += o.ligne(NSR, 'stroke="' + C.nsr + '" stroke-width="3.4" stroke-linecap="round"');
     s += o.point([0, 90], 3.5, 'fill="#17233F"') + o.texte([0, 90], 6, -6, FR ? "pôle Nord" : "North Pole", { t: 10, g: 500 });
-    const pays = [[[100, 66], FR ? "RUSSIE" : "RUSSIA"], [[-105, 63], "CANADA"], [[-41, 72], FR ? "GROENLAND (Danemark)" : "GREENLAND (Denmark)"], [[-152, 64], FR ? "ALASKA (É.-U.)" : "ALASKA (USA)"], [[16, 66], FR ? "NORVÈGE" : "NORWAY"], [[-18.5, 64.9], FR ? "ISLANDE" : "ICELAND"]];
+    const pays = [[[100, 66], FR ? "RUSSIE" : "RUSSIA"], [[-105, 63], "CANADA"], [[-41, 72], FR ? "GROENLAND (Danemark)" : "GREENLAND (Denmark)"], [[-152, 64], FR ? "ALASKA (É.-U.)" : "ALASKA (USA)"], [[16, 66], FR ? "NORVÈGE" : "NORWAY"], ];
     pays.forEach(([ll, n]) => { s += o.texte(ll, 0, 0, n, { a: "middle", t: 11, g: 700, c: "#6B6350", ls: 1 }); });
-    s += o.texte([150, 76.5], 0, 0, FR ? "Route maritime du Nord" : "Northern Sea Route", { t: 11, c: C.nsr, a: "middle", g: 700 });
-    s += o.texte([150, 76.5], 0, 13, FR ? "(passage du Nord-Est)" : "(Northeast Passage)", { t: 10, c: C.nsr, a: "middle", g: 500 });
+    s += o.texte([-18.5, 64.9], -16, 4, FR ? "ISLANDE" : "ICELAND", { a: "end", t: 11, g: 700, c: "#6B6350", ls: 1 });
+    s += o.texte([150, 80.5], 0, 0, FR ? "Route maritime du Nord" : "Northern Sea Route", { t: 11, c: C.nsr, a: "middle", g: 700 });
+    s += o.texte([150, 80.5], 0, 13, FR ? "(passage du Nord-Est)" : "(Northeast Passage)", { t: 10, c: C.nsr, a: "middle", g: 500 });
     s += o.texte([-105, 77.5], 0, 0, FR ? "Passage du Nord-Ouest" : "Northwest Passage", { t: 11, c: C.nwp, a: "middle", g: 700 });
     s += o.texte([-150, 84], 0, 0, FR ? "Route transpolaire" : "Transpolar Sea Route", { t: 11, c: "#2f7a6c", a: "middle", g: 700 });
     s += o.point([33.1, 68.97], 4, 'fill="#8E2F2A" stroke="#fff"') + o.texte([33.1, 68.97], -7, 4, FR ? "Mourmansk (bases russes)" : "Murmansk (Russian bases)", { t: 10, a: "end" });
@@ -66,7 +67,7 @@ const C = { nsr: "#8E2F2A", nwp: "#1c4f7c", tsr: "#5aa596", chn: "#b3402f", ev: 
     s += o.texte([118.6, 10.0], 4, 0, "Palawan", { t: 9.5, g: 500, a: "middle", i: true });
     s += o.texte([114, 13.2], 0, 0, FR ? "MER DE CHINE" : "SOUTH CHINA", { t: 11, g: 700, a: "middle", c: "#4c7a93", ls: 1.5 });
     s += o.texte([114, 13.2], 0, 14, FR ? "MÉRIDIONALE" : "SEA", { t: 11, g: 700, a: "middle", c: "#4c7a93", ls: 1.5 });
-    s += o.texte([125.5, 21], 0, 0, FR ? "mer de Chine orientale →" : "East China Sea →", { t: 9.5, i: true, a: "middle", g: 500, c: "#4c7a93" });
+    s += o.texte([127.3, 21], 0, 0, FR ? "mer de Chine orientale →" : "East China Sea →", { t: 9.5, i: true, a: "end", g: 500, c: "#4c7a93" });
     s += o.texte([103.5, 3.2], 0, 0, FR ? "détroit de Malacca ↙" : "Strait of Malacca ↙", { t: 9.5, i: true, a: "middle", g: 500, c: "#4c7a93" });
     s += o.legende(FR ? "Les revendications en mer de Chine méridionale" : "Territorial claims in the South China Sea", [
       [sym.ligne(C.chn, 3, "9 6"), FR ? "« Ligne en neuf traits » (tracé approx.)" : "China's “nine-dash line” (approx.)"],
@@ -82,7 +83,7 @@ const C = { nsr: "#8E2F2A", nwp: "#1c4f7c", tsr: "#5aa596", chn: "#b3402f", ev: 
 
 /* ---------- 3. bases avancées de l'US Navy (sur le fond mondial de G1) ---------- */
 {
-  const W = 900, LAT_N = 76, LAT_S = -50;
+  const W = 900, LAT_N = 76, LAT_S = -57;
   const proj = d3.geoEqualEarth().rotate([-12, 0]).scale(W / 5.4).translate([W / 2, 0]);
   const yN = proj([12, LAT_N])[1], yS = proj([12, LAT_S])[1];
   proj.translate([W / 2, -yN + 4]);
@@ -96,7 +97,7 @@ const C = { nsr: "#8E2F2A", nwp: "#1c4f7c", tsr: "#5aa596", chn: "#b3402f", ev: 
     const FR = lang === "fr"; let s = "";
     B.forEach(([n, ll, dx, dy, a]) => {
       const nom = FR ? ({ "Singapore": "Singapour", "Naples": "Naples", "Bahrain": "Bahreïn", "Guantanamo Bay": "Guantánamo" }[n] || n) : n;
-      s += o.point(ll, 4.5, 'fill="#B8924F" stroke="#17233F" stroke-width="1.2"') + o.texte(ll, dx, dy, nom, { t: 10 });
+      s += o.point(ll, 4.5, 'fill="#B8924F" stroke="#17233F" stroke-width="1.2"') + o.texte(ll, dx, dy, nom, { t: 10, a });
     });
     s += o.legende(FR ? "La puissance navale américaine : les bases avancées de l'US Navy" : "American sea power: US Navy forward deployed bases", [
       [sym.rond("#B8924F", 4.5, "#17233F"), FR ? "Base avancée de l'US Navy" : "US Navy forward deployed base"],

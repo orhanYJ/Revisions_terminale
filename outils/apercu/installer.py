@@ -38,7 +38,7 @@ PAGES = ["apropos.html", "confidentialite.html", "mentions-legales.html"]
 # jamais dans les moteurs de recherche
 CACHES = {
     "medecine/index.html": "outils/medecine/modele/tete.html",
-    "cdm/index.html": None,
+    "cdm/index.html": "outils/cdm/source.html",
     "italien/index.html": None,
     "philo/index.html": None,
     "fenuareo/index.html": None,

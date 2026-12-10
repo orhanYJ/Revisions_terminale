@@ -4,45 +4,45 @@
       "t": "Programme et épreuve",
       "l": [
         {
+          "t": "Bulletin officiel n° 17 du 24 avril 2025",
+          "u": "https://www.education.gouv.fr/sites/default/files/Bulletin_officiel_MENJS_2025_04_24_BO17-1745417254.pdf",
+          "d": "Note de service du 2 avril 2025 : thème Dystopian Writing de l'oral, session 2027, avec les six poèmes et les six Main texts.",
+          "k": "pdf",
+          "r": "Ministère de l'Éducation nationale, Bulletin officiel n° 17, 24 avril 2025 (note de service du 2 avril 2025)",
+          "s": true
+        },
+        {
           "t": "Programme d'approfondissement culturel et linguistique en anglais (britannique) pour les classes de première et terminale menant au baccalauréat français international",
           "u": "https://cache.media.education.gouv.fr/file/10/44/9/ensel822_annexe_1424449.pdf",
           "d": "Annexe du BO n° 10 du 10 mars 2022 : objectifs, compétences et organisation de l'approfondissement culturel et linguistique en section britannique.",
-          "k": "pdf"
+          "k": "pdf",
+          "r": "Ministère de l'Éducation nationale, Bulletin officiel n° 10, 10 mars 2022"
+        },
+        {
+          "t": "Bulletin officiel n° 39 du 15 octobre 2026",
+          "u": "https://www.education.gouv.fr/sites/default/files/document/bulletin-officiel-ndeg-39-du-15-octobre-2026-522840.pdf",
+          "d": "Note de service du 3 septembre 2026 : oral du BFI britannique de quinze minutes, vingt minutes de préparation, exposé de cinq minutes au plus.",
+          "k": "pdf",
+          "r": "Ministère de l'Éducation nationale, Bulletin officiel n° 39, 15 octobre 2026 (note de service du 3 septembre 2026)"
         },
         {
           "t": "Annexe 3 : programme littéraire limitatif pour l'enseignement d'approfondissement culturel et linguistique en anglais (britannique), session 2028",
           "u": "https://www.education.gouv.fr/sites/default/files/document/annexe-3-programme-litteraire-limitatif-pour-l-enseignement-d-approfondissement-culturel-et.pdf",
           "d": "Liste officielle des œuvres : thème Dystopian Writing de l'oral, avec les six poèmes, 1984 et Parable of the Sower.",
-          "k": "pdf"
-        },
-        {
-          "t": "Évaluations spécifiques de contrôle continu du baccalauréat français international à compter de la session 2024",
-          "u": "https://www.educacionfpydeportes.gob.es/dam/jcr:36bfaa9a-3dfc-4e43-a472-292d18a956fe/2023-01-05-noteservice-evaluaci-n-bfi-2024.pdf",
-          "d": "Note de service du 20 décembre 2022 (BO n° 1 du 5 janvier 2023), copie du ministère espagnol : durée et déroulé de l'oral.",
-          "k": "pdf"
+          "k": "pdf",
+          "r": "Ministère de l'Éducation nationale, programme limitatif de la session 2028"
         },
         {
           "t": "Examinations Handbook for the British BFI (Parcours Bilingue), 2026 edition",
           "u": "https://www.asiba.fr/wp-content/uploads/2026/05/2026_BFI_Handbook_v3.pdf",
-          "d": "Guide des épreuves de l'ASIBA et d'OxfordAQA : oral de 15 minutes après 20 minutes de préparation, cartes Key Issue, critères de notation.",
-          "k": "pdf"
+          "d": "Guide des épreuves de l'ASIBA et d'OxfordAQA pour la session 2026 : oral de 15 minutes après 20 minutes de préparation, cartes Key Issue, critères.",
+          "k": "pdf",
+          "r": "ASIBA et OxfordAQA, Examinations Handbook for the British BFI, édition 2026"
         },
         {
           "t": "Programmes and examinations",
           "u": "https://www.asiba.fr/brevet-international/",
-          "d": "Page de l'ASIBA sur les programmes et les épreuves de la section britannique, organisées avec OxfordAQA.",
-          "k": "site"
-        },
-        {
-          "t": "ASIBA documents",
-          "u": "https://www.asiba.fr/documents_-2/",
-          "d": "Documents de l'ASIBA en téléchargement : guide des épreuves et sujets des sessions précédentes.",
-          "k": "annales"
-        },
-        {
-          "t": "Links and glossary",
-          "u": "https://www.asiba.fr/links-and-glossary/",
-          "d": "Liens et glossaire proposés par l'ASIBA pour les épreuves de la section britannique.",
+          "d": "Page de l'ASIBA sur le BFI britannique, mené par le ministère avec OxfordAQA, et ses deux matières examinées en anglais.",
           "k": "site"
         }
       ]
@@ -66,7 +66,8 @@
           "t": "Dystopias",
           "u": "https://sf-encyclopedia.com/entry/dystopias",
           "d": "Article de The Encyclopedia of Science Fiction sur la dystopie : origine du mot, grandes œuvres et évolution du genre.",
-          "k": "article"
+          "k": "article",
+          "r": "John Clute, David Langford et al. (dir.), The Encyclopedia of Science Fiction"
         }
       ]
     },
@@ -77,19 +78,16 @@
           "t": "Darkness (Byron)",
           "u": "https://en.wikisource.org/wiki/Darkness_(Byron)",
           "d": "Texte intégral du poème de Byron (1816) sur Wikisource ; l'œuvre est dans le domaine public.",
-          "k": "site"
+          "k": "site",
+          "r": "Lord Byron, The Prisoner of Chillon, and Other Poems, John Murray, 1816",
+          "s": true
         },
         {
           "t": "Darkness",
           "u": "https://rpo.library.utoronto.ca/content/darkness",
           "d": "Texte de Darkness sur Representative Poetry Online, établi d'après les Works de Byron publiées par John Murray en 1832-1833.",
-          "k": "site"
-        },
-        {
-          "t": "Darkness by Lord George Gordon Byron",
-          "u": "https://poets.org/poem/darkness",
-          "d": "Texte de Darkness publié par l'Academy of American Poets, avec une notice sur Byron.",
-          "k": "site"
+          "k": "site",
+          "r": "Lord Byron, Works, John Murray, 1832-1833"
         },
         {
           "t": "The Second Coming by W. B. Yeats",
@@ -101,30 +99,35 @@
           "t": "The Second Coming",
           "u": "https://rpo.library.utoronto.ca/content/second-coming",
           "d": "Texte du poème de Yeats sur Representative Poetry Online, d'après l'édition d'A. Norman Jeffares (Macmillan, 1968).",
-          "k": "site"
-        },
-        {
-          "t": "Michael Robartes and the Dancer/The Second Coming",
-          "u": "https://en.wikisource.org/wiki/The_Second_Coming_(Yeats)",
-          "d": "Le poème dans le recueil Michael Robartes and the Dancer (1921), sur Wikisource ; Yeats est dans le domaine public.",
-          "k": "site"
+          "k": "site",
+          "r": "W. B. Yeats, Michael Robartes and the Dancer, Cuala Press, 1921"
         },
         {
           "t": "The Hollow Men by T. S. Eliot",
           "u": "https://poets.org/poem/hollow-men",
           "d": "Texte de The Hollow Men (1925) publié par l'Academy of American Poets.",
-          "k": "site"
+          "k": "site",
+          "r": "T. S. Eliot, Poems 1909-1925, Faber and Gwyer, 1925"
         },
         {
           "t": "The Unknown Citizen by W. H. Auden",
           "u": "https://poets.org/poem/unknown-citizen",
           "d": "Texte de The Unknown Citizen (1939) publié par l'Academy of American Poets.",
-          "k": "site"
+          "k": "site",
+          "r": "W. H. Auden, Another Time, Random House, 1940"
         },
         {
           "t": "Morning in the Burned House by Margaret Atwood",
           "u": "https://poets.org/poem/morning-burned-house",
           "d": "Texte du poème titre du recueil d'Atwood (1995), publié par l'Academy of American Poets.",
+          "k": "site",
+          "r": "Margaret Atwood, Morning in the Burned House, McClelland and Stewart, 1995",
+          "s": true
+        },
+        {
+          "t": "Eve to Her Daughters",
+          "u": "https://en.wikipedia.org/wiki/Eve_to_Her_Daughters",
+          "d": "Encyclopédie Wikipédia : le poème de Judith Wright (1966), recueil The Other Half, monologue d'Ève à ses filles sur l'exil hors de l'Éden.",
           "k": "site"
         }
       ]
@@ -145,12 +148,6 @@
           "k": "site"
         },
         {
-          "t": "T.S. Eliot Reads From \"The Waste Land,\" \"The Love Song of J. Alfred Prufrock\" & \"The Hollow Men\": His Apocalyptic Post WWI Poems",
-          "u": "https://www.openculture.com/2016/05/t-s-eliot-reads-from-the-waste-land-the-love-song-of-j-alfred-prufrock-the-hollow-men.html",
-          "d": "Enregistrements d'Eliot lisant trois de ses poèmes, réunis par Open Culture en mai 2016.",
-          "k": "site"
-        },
-        {
           "t": "Auden reads “The Unknown Citizen” for Public Television, 1971",
           "u": "https://audensociety.org/theunknowncitizen.html",
           "d": "Vidéo d'Auden lisant le poème pour The Great American Dream Machine, diffusée le 31 mars 1971, présentée par Edward Mendelson.",
@@ -160,19 +157,15 @@
           "t": "ENGL 310 - Lecture 5 - William Butler Yeats (cont.)",
           "u": "https://oyc.yale.edu/english/engl-310/lecture-5",
           "d": "Cours filmé de Langdon Hammer à Yale (Modern Poetry) sur Easter, 1916 et The Second Coming, avec transcription.",
-          "k": "video"
+          "k": "video",
+          "r": "Langdon Hammer, Open Yale Courses, ENGL 310 Modern Poetry"
         },
         {
           "t": "ENGL 310 - Lecture 22 - W. H. Auden",
           "u": "https://oyc.yale.edu/english/engl-310/lecture-22",
           "d": "Cours filmé de Langdon Hammer à Yale sur le premier Auden et sa poésie politique des années 1930.",
-          "k": "video"
-        },
-        {
-          "t": "Reading, Short And Deep #127 – Darkness by Lord Byron",
-          "u": "https://www.sffaudio.com/reading-short-and-deep-127-darkness-by-lord-byron/",
-          "d": "Podcast d'Eric S. Rabkin et Jesse Willis : lecture du poème de Byron puis discussion.",
-          "k": "site"
+          "k": "video",
+          "r": "Langdon Hammer, Open Yale Courses, ENGL 310 Modern Poetry"
         }
       ]
     },
@@ -189,7 +182,8 @@
           "t": "The Year Without Summer",
           "u": "https://blog.sciencemuseum.org.uk/the-year-without-summer/",
           "d": "Article de Harry Cliff pour le Science Museum (21 juin 2018) sur l'éruption du Tambora et l'été 1816.",
-          "k": "article"
+          "k": "article",
+          "r": "Harry Cliff, Science Museum, 2018"
         },
         {
           "t": "Byron, Lord",
@@ -219,7 +213,8 @@
           "t": "The Hollow Men by T. S. Eliot",
           "u": "https://www.ebsco.com/research-starters/literature-and-writing/hollow-men-t-s-eliot/",
           "d": "Fiche EBSCO Research Starters : publication en 1925, suite de cinq parties, formes, procédés et bibliographie.",
-          "k": "article"
+          "k": "article",
+          "r": "EBSCO Research Starters"
         },
         {
           "t": "T.S. Eliot – Facts",
@@ -236,8 +231,9 @@
         {
           "t": "“A Last Time For This Also”: Margaret Atwood’s Texts of Mourning",
           "u": "https://doi.org/10.14288/cl.v0i166.193156",
-          "d": "Article de Janice Fiamengo, Canadian Literature n° 166, sur le deuil dans le recueil Morning in the Burned House (1995).",
-          "k": "article"
+          "d": "Janice Fiamengo, Canadian Literature n° 166 (2000) : le deuil dans le recueil Morning in the Burned House (1995).",
+          "k": "article",
+          "r": "Janice Fiamengo, Canadian Literature, n° 166, 2000"
         },
         {
           "t": "Margaret Atwood",
@@ -249,13 +245,15 @@
           "t": "Judith Arundell Wright (1915–2000)",
           "u": "https://adb.anu.edu.au/biography/wright-judith-arundell-34325",
           "d": "Biographie de Judith Wright dans l'Australian Dictionary of Biography de l'Université nationale australienne.",
-          "k": "article"
+          "k": "article",
+          "r": "Australian Dictionary of Biography, Australian National University"
         },
         {
-          "t": "Judith Wright",
-          "u": "https://ramonakoval.com/interviews1/judith-wright",
-          "d": "Entretien radiophonique de Ramona Koval avec Judith Wright à la sortie de son autobiographie Half a Lifetime.",
-          "k": "article"
+          "t": "Human life in a wider ecosystem: Judith Wright and environmental action",
+          "u": "https://www.library.gov.au/news-media/human-life-wider-ecosystem-judith-wright-and-environmental-action",
+          "d": "John Morrissey, National Library of Australia, 24 novembre 2025 : l'écriture et le combat écologiques de Judith Wright.",
+          "k": "article",
+          "r": "John Morrissey, National Library of Australia, 2025"
         }
       ]
     }

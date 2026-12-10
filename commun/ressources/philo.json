@@ -7,19 +7,24 @@
           "t": "Programme de philosophie de terminale générale",
           "u": "https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/15/9/spe238_annexe1_1159159.pdf",
           "d": "Annexe du Bulletin officiel spécial n° 8 du 25 juillet 2019 : perspectives, dix-sept notions, auteurs, repères et exercices.",
-          "k": "pdf"
+          "k": "pdf",
+          "s": true,
+          "r": "Ministère de l'Éducation nationale, Bulletin officiel spécial n° 8, 25 juillet 2019"
         },
         {
           "t": "La construction des cours : notions, auteurs, repères",
           "u": "https://eduscol.education.fr/document/24049/download",
           "d": "Ressource Eduscol de 2020 qui explique le rôle des trois perspectives, des notions, de la liste d'auteurs et des repères.",
-          "k": "pdf"
+          "k": "pdf",
+          "r": "Ministère de l'Éducation nationale, Eduscol, 2020"
         },
         {
           "t": "Bulletin officiel spécial n° 4 du 17 septembre 2026",
           "u": "https://www.education.gouv.fr/sites/default/files/document/bulletin-officiel-special-ndeg-4-du-17-septembre-2026-523116.pdf",
           "d": "Note de service du 11 septembre 2026 (p. 145 à 148) : épreuve de philosophie dès la session 2027, maîtrise de la langue, échelle descriptive.",
-          "k": "pdf"
+          "k": "pdf",
+          "s": true,
+          "r": "Ministère de l'Éducation nationale, Bulletin officiel spécial n° 4, 17 septembre 2026 (note de service du 11 septembre 2026)"
         }
       ]
     },
@@ -42,13 +47,15 @@
           "t": "Baccalauréat général, session 2026, philosophie",
           "u": "https://www.education.gouv.fr/sites/default/files/document/baccalaureat-general-2026-philosophie-517046.pdf",
           "d": "Sujet publié par le ministère : « La science doit-elle être utile ? », « L'artiste sait-il ce qu'il fait ? », texte de Freud.",
-          "k": "pdf"
+          "k": "pdf",
+          "r": "Ministère de l'Éducation nationale, baccalauréat général, session 2026"
         },
         {
           "t": "Baccalauréat général, session 2026, philosophie (26-PHGEAG1)",
           "u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-phgeag1-128397.pdf",
           "d": "Autre sujet de la session 2026 sur Eduscol : l'État et l'injustice, une humanité sans religion, texte d'Iris Murdoch.",
-          "k": "pdf"
+          "k": "pdf",
+          "r": "Ministère de l'Éducation nationale, sujet 26-PHGEAG1, session 2026"
         }
       ]
     },
@@ -59,7 +66,8 @@
           "t": "Manuel Philosophie Terminale",
           "u": "https://www.lelivrescolaire.fr/manuels/philosophie-terminale-2020",
           "d": "Manuel Lelivrescolaire consultable en ligne, un chapitre par notion avec repères, glossaire, anthologie, fiche et exercices de révision.",
-          "k": "livre"
+          "k": "livre",
+          "r": "Lelivrescolaire.fr, Philosophie Terminale, 2020"
         },
         {
           "t": "Philo en Terminale, révisions et vidéos",
@@ -145,15 +153,13 @@
           "t": "LE RAP PHILO 2 [PV Nova & Cyrus North]",
           "u": "https://www.youtube.com/watch?v=WMIjDi0HZVc",
           "d": "Deuxième volet (2018) de PV Nova et Cyrus North : Hegel, Montaigne, Arendt, Sénèque, Locke et Leibniz en chanson.",
-          "k": "video",
-          "s": true
+          "k": "video"
         },
         {
           "t": "LE RAP PHILO 3 [PV Nova & Cyrus North]",
           "u": "https://www.youtube.com/watch?v=RXZWXVLOHvI",
           "d": "Troisième volet (2019) de PV Nova et Cyrus North : Épicure, Spinoza, Sartre, Kant et Pascal.",
-          "k": "video",
-          "s": true
+          "k": "video"
         },
         {
           "t": "SPINOZA - Le libre arbitre n'est-il qu'une illusion ?",
@@ -219,13 +225,23 @@
           "u": "https://fr.wikisource.org/wiki/La_République_(trad._Cousin)",
           "d": "Platon, traduction de Victor Cousin ; le livre VII contient l'allégorie de la caverne (514a-517a).",
           "k": "livre",
-          "s": true
+          "s": true,
+          "r": "Platon, trad. Victor Cousin, Œuvres de Platon"
         },
         {
           "t": "Apologie de Socrate (trad. Cousin)",
           "u": "https://fr.wikisource.org/wiki/Apologie_de_Socrate_(trad._Cousin)",
           "d": "Platon, traduction de Victor Cousin (Œuvres de Platon, tome I, 1846) : la défense de Socrate devant ses juges.",
           "k": "livre",
+          "s": true,
+          "r": "Platon, trad. Victor Cousin, Œuvres de Platon, tome I"
+        },
+        {
+          "t": "Gorgias (trad. Chambry)",
+          "u": "https://fr.wikisource.org/wiki/Gorgias_(trad._Chambry)",
+          "d": "Platon, traduction d'Émile Chambry : Socrate contre Calliclès, le plaisir sans mesure et l'image des tonneaux percés (493a-494b).",
+          "k": "livre",
+          "r": "Platon, trad. Émile Chambry, Garnier-Flammarion, 1992",
           "s": true
         },
         {
@@ -233,108 +249,151 @@
           "u": "https://fr.wikisource.org/wiki/Lettre_à_Ménécée_(traduction_O._Hamelin)",
           "d": "Épicure, traduction d'Octave Hamelin parue dans la Revue de métaphysique et de morale en 1910.",
           "k": "livre",
-          "s": true
+          "s": true,
+          "r": "Épicure, trad. Octave Hamelin, Revue de métaphysique et de morale, 1910"
         },
         {
           "t": "Manuel d'Épictète (trad. Guyau)",
           "u": "https://fr.wikisource.org/wiki/Manuel_d’Épictète_(trad._Guyau)",
           "d": "Traduction de Jean-Marie Guyau (Delagrave, 1875) ; chapitre I : ce qui dépend de nous et ce qui n'en dépend pas.",
           "k": "livre",
-          "s": true
+          "s": true,
+          "r": "Épictète, trad. Jean-Marie Guyau, Delagrave, 1875"
         },
         {
           "t": "La Morale d'Aristote, traduction Thurot",
           "u": "https://fr.wikisource.org/wiki/La_Morale_d’Aristote/Traduction_Thurot",
           "d": "Éthique à Nicomaque, traduction de Jean-François Thurot (Didot, 1823) : bonheur, vertu, juste milieu.",
           "k": "livre",
-          "s": true
+          "s": true,
+          "r": "Aristote, Éthique à Nicomaque, trad. Jean-François Thurot, Didot, 1823"
         },
         {
           "t": "De la Vie heureuse (trad. Baillard)",
           "u": "https://fr.wikisource.org/wiki/De_la_Vie_heureuse_(trad._Baillard)",
           "d": "Sénèque, traduction de Joseph Baillard (Œuvres complètes, Hachette, 1914).",
           "k": "livre",
-          "s": true
+          "s": true,
+          "r": "Sénèque, trad. Joseph Baillard, Œuvres complètes, Hachette, 1914"
         },
         {
           "t": "Le Prince",
           "u": "https://fr.wikisource.org/wiki/Le_Prince",
           "d": "Machiavel, traduction de Jean-Vincent Périès (Charpentier, 1855) ; chapitres XV et XVIII sur la ruse du prince.",
           "k": "livre",
-          "s": true
+          "s": true,
+          "r": "Machiavel, trad. Jean-Vincent Périès, Charpentier, 1855"
         },
         {
           "t": "Discours de la méthode",
           "u": "https://fr.wikisource.org/wiki/Discours_de_la_méthode",
           "d": "Descartes, page des éditions disponibles ; la quatrième partie contient le « je pense, donc je suis ».",
-          "k": "livre"
+          "k": "livre",
+          "s": true,
+          "r": "René Descartes, 1637"
         },
         {
           "t": "Méditations métaphysiques",
           "u": "https://fr.wikisource.org/wiki/Méditations_métaphysiques",
           "d": "Descartes, édition de Victor Cousin (1824) ; la Méditation quatrième traite du libre arbitre et de l'erreur.",
           "k": "livre",
-          "s": true
+          "s": true,
+          "r": "René Descartes, éd. Victor Cousin, 1824"
         },
         {
           "t": "Pensées (Pascal)",
           "u": "https://fr.wikisource.org/wiki/Pensées_(Pascal)",
           "d": "Page des éditions des Pensées, dont celle de Léon Brunschvicg (fragments 347 et 348 sur le roseau pensant).",
           "k": "livre",
-          "s": true
+          "s": true,
+          "r": "Blaise Pascal, éd. Léon Brunschvicg"
         },
         {
           "t": "Éthique (Saisset, 1861)",
           "u": "https://fr.wikisource.org/wiki/Éthique_(Saisset,_1861)",
           "d": "Spinoza, traduction d'Émile Saisset (Charpentier, 1861) : affects, servitude et liberté humaine.",
           "k": "livre",
-          "s": true
+          "s": true,
+          "r": "Baruch Spinoza, trad. Émile Saisset, Charpentier, 1861"
         },
         {
           "t": "Traité théologico-politique",
           "u": "https://fr.wikisource.org/wiki/Traité_théologico-politique",
           "d": "Spinoza, traduction d'Émile Saisset ; le chapitre XX défend la liberté de penser dans l'État.",
           "k": "livre",
-          "s": true
+          "s": true,
+          "r": "Baruch Spinoza, trad. Émile Saisset"
         },
         {
           "t": "Discours sur l'origine et les fondements de l'inégalité parmi les hommes",
           "u": "https://fr.wikisource.org/wiki/Discours_sur_l'origine_et_les_fondements_de_l'inégalité_parmi_les_hommes",
           "d": "Rousseau, 1755 ; la seconde partie s'ouvre sur l'origine de la propriété et de la société civile.",
           "k": "livre",
-          "s": true
+          "s": true,
+          "r": "Jean-Jacques Rousseau, 1755"
         },
         {
           "t": "Du contrat social",
           "u": "https://fr.wikisource.org/wiki/Du_contrat_social",
           "d": "Rousseau, 1762, éditions de 1762, 1782 et éditions savantes ; livre I sur le pacte social.",
           "k": "livre",
-          "s": true
+          "s": true,
+          "r": "Jean-Jacques Rousseau, 1762"
         },
         {
           "t": "Réponse à cette question : Qu'est-ce que les lumières ?",
           "u": "https://fr.wikisource.org/wiki/Qu’est-ce_que_les_Lumières_%3F",
           "d": "Kant, 1784, traduction de Jules Barni (1853) : sortir de la minorité et penser par soi-même.",
-          "k": "livre"
+          "k": "livre",
+          "s": true,
+          "r": "Emmanuel Kant, 1784, trad. Jules Barni, 1853"
         },
         {
           "t": "Fondements de la métaphysique des mœurs (trad. Delbos)",
           "u": "https://fr.wikisource.org/wiki/Fondements_de_la_métaphysique_des_mœurs_(trad._Delbos)",
           "d": "Kant, 1785, traduction de Victor Delbos : bonne volonté, devoir, impératif catégorique.",
           "k": "livre",
+          "s": true,
+          "r": "Emmanuel Kant, 1785, trad. Victor Delbos"
+        },
+        {
+          "t": "Le Monde comme volonté et comme représentation",
+          "u": "https://fr.wikisource.org/wiki/Le_Monde_comme_volonté_et_comme_représentation",
+          "d": "Schopenhauer, traduction d'Auguste Burdeau ; le livre IV, § 57, décrit la vie qui oscille de la souffrance à l'ennui.",
+          "k": "livre",
+          "r": "Arthur Schopenhauer, trad. Auguste Burdeau, Félix Alcan, 6e éd., 1912",
           "s": true
         },
         {
           "t": "De la liberté",
           "u": "https://fr.wikisource.org/wiki/De_la_liberté",
           "d": "John Stuart Mill, 1859, traduction de Charles Brook Dupont-White (Guillaumin, 1860) ; chapitre II sur la liberté de pensée et de discussion.",
-          "k": "livre"
+          "k": "livre",
+          "s": true,
+          "r": "John Stuart Mill, 1859, trad. Charles Brook Dupont-White, Guillaumin, 1860"
         },
         {
           "t": "Ainsi parlait Zarathoustra",
           "u": "https://fr.wikisource.org/wiki/Ainsi_parlait_Zarathoustra",
           "d": "Nietzsche, traduction d'Henri Albert (Mercure de France, 1903) ; « De la nouvelle idole » sur l'État.",
           "k": "livre",
+          "s": true,
+          "r": "Friedrich Nietzsche, trad. Henri Albert, Mercure de France, 1903"
+        },
+        {
+          "t": "Le Gai Savoir",
+          "u": "https://fr.wikisource.org/wiki/Le_Gai_Savoir",
+          "d": "Nietzsche, traduction d'Henri Albert ; le § 354 lie le développement de la conscience au besoin de communiquer.",
+          "k": "livre",
+          "r": "Friedrich Nietzsche, trad. Henri Albert, Mercure de France, 1901",
+          "s": true
+        },
+        {
+          "t": "Le Crépuscule des Idoles",
+          "u": "https://fr.wikisource.org/wiki/Le_Crépuscule_des_Idoles",
+          "d": "Nietzsche, traduction d'Henri Albert ; le chapitre « Les quatre grandes erreurs » critique l'idée de libre arbitre.",
+          "k": "livre",
+          "r": "Friedrich Nietzsche, trad. Henri Albert, Mercure de France, 1908",
           "s": true
         },
         {
@@ -342,7 +401,8 @@
           "u": "https://fr.wikisource.org/wiki/De_l’esprit_des_lois",
           "d": "Montesquieu, 1748, éditions disponibles ; livre XI sur la liberté politique et la séparation des pouvoirs.",
           "k": "livre",
-          "s": true
+          "s": true,
+          "r": "Montesquieu, 1748"
         }
       ]
     },
@@ -353,67 +413,71 @@
           "t": "Free Will",
           "u": "https://plato.stanford.edu/entries/freewill/",
           "d": "Stanford Encyclopedia of Philosophy, Timothy O'Connor et Christopher Franklin (révision 2022) : libre arbitre et déterminisme, en anglais.",
-          "k": "article"
+          "k": "article",
+          "r": "Timothy O'Connor, Christopher Franklin, Stanford Encyclopedia of Philosophy, 2002, révision 2022"
         },
         {
           "t": "Kant's Moral Philosophy",
           "u": "https://plato.stanford.edu/entries/kant-moral/",
           "d": "Stanford Encyclopedia of Philosophy, Robert Johnson et Adam Cureton (révision 2025) : devoir, bonne volonté, impératif catégorique.",
-          "k": "article"
+          "k": "article",
+          "r": "Robert Johnson, Adam Cureton, Stanford Encyclopedia of Philosophy, 2004, révision 2025"
         },
         {
           "t": "Happiness",
           "u": "https://plato.stanford.edu/entries/happiness/",
           "d": "Stanford Encyclopedia of Philosophy, Dan Haybron (révision 2020) : définitions philosophiques et psychologiques du bonheur, en anglais.",
-          "k": "article"
+          "k": "article",
+          "r": "Dan Haybron, Stanford Encyclopedia of Philosophy, 2011, révision 2020"
         },
         {
           "t": "Consciousness",
           "u": "https://plato.stanford.edu/entries/consciousness/",
           "d": "Stanford Encyclopedia of Philosophy, Robert Van Gulick (révision 2014) : notions et théories de la conscience, en anglais.",
-          "k": "article"
+          "k": "article",
+          "r": "Robert Van Gulick, Stanford Encyclopedia of Philosophy, 2004, révision 2014"
         },
         {
           "t": "Epicurus",
           "u": "https://plato.stanford.edu/entries/epicurus/",
           "d": "Stanford Encyclopedia of Philosophy, David Konstan (révision 2022) : physique, éthique du plaisir et crainte de la mort.",
-          "k": "article"
+          "k": "article",
+          "r": "David Konstan, Stanford Encyclopedia of Philosophy, 2005, révision 2022"
         },
         {
           "t": "Epictetus",
           "u": "https://plato.stanford.edu/entries/epictetus/",
           "d": "Stanford Encyclopedia of Philosophy, Margaret Graver (révision 2025) : la vie d'Épictète, le Manuel et l'éthique stoïcienne.",
-          "k": "article"
+          "k": "article",
+          "r": "Margaret Graver, Stanford Encyclopedia of Philosophy, 2008, révision 2025"
         },
         {
           "t": "Baruch Spinoza",
           "u": "https://plato.stanford.edu/entries/spinoza/",
           "d": "Stanford Encyclopedia of Philosophy, Steven Nadler (révision 2023) : métaphysique, nécessité, passions et liberté chez Spinoza.",
-          "k": "article"
-        },
-        {
-          "t": "Epicurus",
-          "u": "https://iep.utm.edu/epicur/",
-          "d": "Internet Encyclopedia of Philosophy, Tim O'Keefe (Georgia State University) : vie, physique et éthique d'Épicure, en anglais.",
-          "k": "article"
+          "k": "article",
+          "r": "Steven Nadler, Stanford Encyclopedia of Philosophy, 2001, révision 2023"
         },
         {
           "t": "Conscience (GP)",
           "u": "https://encyclo-philo.fr/item/74",
           "d": "L'Encyclopédie philosophique (revue en ligne, ISSN 2606-6661), Marie Guillot, 2016 : difficultés d'une définition de la conscience.",
-          "k": "article"
+          "k": "article",
+          "r": "Marie Guillot, « Conscience (GP) », dans Maxime Kristanek (dir.), L'Encyclopédie philosophique, 2016"
         },
         {
           "t": "Devoir (GP)",
           "u": "https://encyclo-philo.fr/item/1749",
           "d": "L'Encyclopédie philosophique, Maxime Kristanek : le devoir comme raison catégorique et prépondérante d'agir.",
-          "k": "article"
+          "k": "article",
+          "r": "Maxime Kristanek, « Devoir (GP) », dans Maxime Kristanek (dir.), L'Encyclopédie philosophique"
         },
         {
           "t": "Kant (GP)",
           "u": "https://encyclo-philo.fr/item/5",
           "d": "L'Encyclopédie philosophique, Paul Clavier, 2016 : présentation d'ensemble de la philosophie critique de Kant.",
-          "k": "article"
+          "k": "article",
+          "r": "Paul Clavier, « Kant (GP) », dans Maxime Kristanek (dir.), L'Encyclopédie philosophique, 2016"
         }
       ]
     },
@@ -428,29 +492,36 @@
           "s": true
         },
         {
-          "t": "Category:Portrait paintings of philosophers",
-          "u": "https://commons.wikimedia.org/wiki/Category:Portrait_paintings_of_philosophers",
-          "d": "Wikimedia Commons : portraits peints de philosophes, classés par personne.",
-          "k": "images"
+          "t": "Louvre, site des collections",
+          "u": "https://collections.louvre.fr/",
+          "d": "Base des œuvres du musée du Louvre : notices et images, dont les tableaux de Watteau, Corot, La Tour et Dou montrés dans les vidéos.",
+          "k": "images",
+          "r": "Musée du Louvre",
+          "s": true
         },
         {
-          "t": "Category:The School of Athens by Raphael",
-          "u": "https://commons.wikimedia.org/wiki/Category:The_School_of_Athens_by_Raphael",
-          "d": "Wikimedia Commons : reproductions et détails de L'École d'Athènes de Raphaël (1509-1511), Platon et Aristote au centre.",
-          "k": "images"
+          "t": "Collection, Rijksmuseum",
+          "u": "https://www.rijksmuseum.nl/en/collection",
+          "d": "Collection en ligne du Rijksmuseum d'Amsterdam, images libres de droits, dont le Périclès de Foltz et La Justice d'après Bruegel repris dans les vidéos.",
+          "k": "images",
+          "r": "Rijksmuseum, Amsterdam",
+          "s": true
         },
         {
           "t": "Le 28 juillet 1830. La Liberté guidant le peuple",
           "u": "https://collections.louvre.fr/ark:/53355/cl010065872",
-          "d": "Notice du musée du Louvre (inventaire RF 129) pour le tableau d'Eugène Delacroix, avec images téléchargeables.",
-          "k": "images"
+          "d": "Notice du musée du Louvre (inventaire RF 129) pour le tableau d'Eugène Delacroix, montré dans la série sur la liberté.",
+          "k": "images",
+          "s": true,
+          "r": "Eugène Delacroix, 1830, musée du Louvre, RF 129"
         },
         {
           "t": "Discover Art & Artists, The Art Institute of Chicago",
           "u": "https://www.artic.edu/collection",
-          "d": "Collection en ligne de l'Art Institute of Chicago : notices et images de tableaux, dont ceux du domaine public.",
+          "d": "Collection en ligne de l'Art Institute of Chicago : notices et images, dont Rue de Paris, temps de pluie de Caillebotte repris dans les vidéos.",
           "k": "images",
-          "s": true
+          "s": true,
+          "r": "The Art Institute of Chicago"
         }
       ]
     },
@@ -461,13 +532,15 @@
           "t": "BIB·N·PHI, Bibliothèque numérique de philosophie",
           "u": "https://bibnphi.fr/",
           "d": "Bibliothèque libre (académie de Montpellier) : 312 œuvres de 66 philosophes en français, avec moteur de recherche plein texte.",
-          "k": "outil"
+          "k": "outil",
+          "r": "Académie de Montpellier, BIB·N·PHI"
         },
         {
           "t": "Portail lexical du CNRTL",
           "u": "https://www.cnrtl.fr/",
           "d": "Dictionnaires du CNRS (Trésor de la langue française informatisé), étymologie et synonymes, utiles pour définir les notions.",
-          "k": "outil"
+          "k": "outil",
+          "r": "CNRS, ATILF, Centre national de ressources textuelles et lexicales"
         }
       ]
     }

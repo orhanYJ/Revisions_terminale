@@ -9,7 +9,7 @@ const ctx = {}; ctx.globalThis = ctx;
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../../dnl/cartes/d3-geo.min.js"), "utf8"), ctx);
 const d3 = ctx.d3;
 
-const W = 900, LAT_N = 76, LAT_S = -50, TOL = 0.4;
+const W = 900, LAT_N = 76, LAT_S = -57, TOL = 0.4;
 const proj = d3.geoEqualEarth().rotate([-12, 0]).scale(W / 5.4).translate([W / 2, 0]);
 // cadrage vertical : de LAT_N à LAT_S au méridien central
 const yN = proj([12, LAT_N])[1], yS = proj([12, LAT_S])[1];
@@ -115,12 +115,13 @@ function routes(L) {
   // ports
   const ports = [[[121.5, 31.2], 6.5], [[103.8, 1.3], 5.8], [[121.9, 29.9], 4], [[114.1, 22.4], 4], [[129, 35.1], 3.6], [[4.1, 51.95], 4], [[-118.3, 33.7], 3.4], [[-74, 40.6], 3.2], [[-77.3, -11.6], 3]];
   ports.forEach(([ll, r]) => { s += point(ll, r, 'fill="' + C.port + '" stroke="#fff" stroke-width="1.2"'); });
-  s += texte([121.5, 31.2], 9, -4, FR ? "Shanghai — 50 M EVP (2024)" : "Shanghai — 50 M TEU (2024)", { t: 10 });
+  s += texte([121.5, 31.2], 9, -4, FR ? "Shanghai : 50 M EVP (2024)" : "Shanghai: 50 M TEU (2024)", { t: 10 });
   s += texte([121.9, 29.9], 8, 9, "Ningbo", { t: 9.5, g: 500 });
   s += texte([129, 35.1], 6, -5, "Busan", { t: 9.5, g: 500 });
   s += texte([114.1, 22.4], -6, 13, FR ? "Shenzhen, Hong Kong, Canton" : "Shenzhen, Hong Kong, Guangzhou", { t: 9.5, g: 500, a: "end" });
-  s += texte([103.8, 1.3], 8, 13, FR ? "Singapour — 39 M EVP (2023)" : "Singapore — 39 M TEU (2023)", { t: 10 });
-  s += texte([4.1, 51.95], -7, 13, "Rotterdam (Northern Range)", { t: 9.5, g: 500, a: "end" });
+  s += texte([103.8, 1.3], 8, 13, FR ? "Singapour : 39 M EVP (2023)" : "Singapore: 39 M TEU (2023)", { t: 10 });
+  s += texte([4.1, 51.95], -9, -3, "Rotterdam", { t: 9.5, g: 500, a: "end" });
+  s += texte([4.1, 51.95], -9, 8, "(Northern Range)", { t: 9, g: 500, a: "end" });
   s += texte([-118.3, 33.7], -6, 12, "Los Angeles", { t: 9.5, g: 500, a: "end" });
   s += texte([-74, 40.6], 6, 12, "New York", { t: 9.5, g: 500 });
   s += texte([-77.3, -11.6], -6, 4, "Chancay", { t: 9.5, g: 500, a: "end" });
@@ -152,7 +153,7 @@ function choke(L) {
   s += ligne([[64, 18], [52, 13.2], [43.4, 12.6], [38.8, 20.5], [33.6, 27.8], [32.5, 30.2], [32.3, 31.6], [22, 34.4], [11, 37.6], [-1, 36.4], [-5.6, 35.95], [-10.5, 38.5], [-9.8, 44], [-5.5, 48.6], [1.4, 50.6]], 'stroke="' + C.oil + '" stroke-width="2.2" stroke-linecap="round" stroke-opacity=".75"');
   s += ligne([[64, 18], [62, -10], [42, -32], [18.5, -36.2], [5, -22], [-14, 4], [-35, 18], [-74, 38]], 'stroke="' + C.oil + '" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round" stroke-opacity=".75"');
   s += ellipse(42.5, 16, 6.5, 5.5, 'fill="' + C.cap + '" fill-opacity=".18" stroke="' + C.cap + '" stroke-width="1"');
-  const vols = [["Malacca", [100.3, 3.4], 23.7, -2, -14, "end"], [FR ? "Ormuz" : "Hormuz", [56.4, 26.6], 20.9, 10, -10, "start"], ["Suez", [32.5, 30.2], 8.8, -9, -6, "end"],
+  const vols = [["Malacca", [100.3, 3.4], 23.7, 14, 22, "end"], [FR ? "Ormuz" : "Hormuz", [56.4, 26.6], 20.9, 10, -10, "start"], ["Suez", [32.5, 30.2], 8.8, -9, -6, "end"],
     ["Bab el-Mandeb", [43.4, 12.6], 8.6, -4, 17, "end"], [FR ? "Cap de Bonne-Espérance" : "Cape of Good Hope", [18.5, -34.4], 6, 12, 4, "start"],
     [FR ? "Détroits danois" : "Danish Straits", [11.5, 55.6], 4.9, 9, -4, "start"], [FR ? "Détroits turcs" : "Turkish Straits", [29, 41.1], 3.4, 7, -6, "start"], ["Panama", [-79.6, 9.1], 2.1, -7, 4, "end"]];
   vols.forEach(([n, ll, v, dx, dy, a]) => {
