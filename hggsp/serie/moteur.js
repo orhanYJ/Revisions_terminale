@@ -1813,7 +1813,10 @@
     }
 
     // horloge : le son mène, une minuterie prend le relais sans son
-    var audio = new Audio(), musique = true, src = function () { return musique ? EP.audio.mix : EP.audio.voix; };
+    var audio = new Audio(), musique = true, src = function () { return medias(musique ? EP.audio.mix : EP.audio.voix); };
+    /* Voix et musique hébergées à part (Cloudflare R2, outils/medias/envoyer.py) : sur le site publié, voix/… se lit
+       sur medias.revisions-terminale.com au même chemin ; ailleurs (essais locaux, export MP4), le fichier local. */
+    function medias(u) { return location.hostname === "revisions-terminale.com" && /^voix\//.test(u) ? "https://medias.revisions-terminale.com" + location.pathname.replace(/[^\/]*$/, "") + u : u; }
     audio.preload = "metadata"; audio.src = src();
     // arrêts « À toi » : la vidéo s'arrête d'elle-même avant chaque correction (option, active par défaut)
     var arrets = EP.vis.filter(function (v) { return v.type === "pause"; }).map(function (v) {   // arrêt « À toi » : la carte encore affichée (elle se ferme à t1)
