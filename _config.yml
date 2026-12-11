@@ -3,3 +3,14 @@
 exclude:
   - CLAUDE.md
   - outils/
+  # MP3 des vidéos : servis par Cloudflare R2 (medias.revisions-terminale.com), voir outils/medias/envoyer.py
+  - acl-lughnasa/serie/voix
+  - dnl/serie/voix
+  - hggsp/serie/voix
+  - hlp/serie/voix
+  - maths/serie/voix
+  - nsi/serie/voix
+  - pc/serie/voix
+  - philo/serie/voix
+  - ses/serie/voix
+  - svt/serie/voix

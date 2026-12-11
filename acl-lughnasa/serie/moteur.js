@@ -1274,7 +1274,10 @@
     }
 
     // horloge : le son mène, une minuterie prend le relais sans son
-    var audio = new Audio(), musique = true, src = function () { return musique ? EP.audio.mix : EP.audio.voix; };
+    var audio = new Audio(), musique = true, src = function () { return medias(musique ? EP.audio.mix : EP.audio.voix); };
+    /* Voix et musique hébergées à part (Cloudflare R2, outils/medias/envoyer.py) : sur le site publié, voix/… se lit
+       sur medias.revisions-terminale.com au même chemin ; ailleurs (essais locaux, export MP4), le fichier local. */
+    function medias(u) { return location.hostname === "revisions-terminale.com" && /^voix\//.test(u) ? "https://medias.revisions-terminale.com" + location.pathname.replace(/[^\/]*$/, "") + u : u; }
     audio.preload = "metadata"; audio.src = src();
     var T = 0, lecture = false, vitesse = 1, sonOK = true, dernier = 0, fini = false, enAttente = null;
     audio.addEventListener("loadedmetadata", function () { if (enAttente != null) { try { audio.currentTime = enAttente; } catch (e) {} enAttente = null; } });
