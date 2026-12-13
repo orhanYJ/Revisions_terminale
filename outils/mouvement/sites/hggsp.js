@@ -54,6 +54,7 @@
     var vt;
     try { vt = D.startViewTransition(function () { passe = true; try { faire(); } finally { passe = false; } }); }
     catch (e) { passe = true; try { faire(); } finally { passe = false; } fin(); return; }
+    vt.ready.catch(function () {}); /* transition interrompue (écran redimensionné) : pas une erreur */
     vt.finished.then(fin, fin);
     function fin() {
       if (j !== jeton || R.getAttribute("data-mv") !== type) return;
