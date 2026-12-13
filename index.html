@@ -308,6 +308,27 @@ html.leger #fond{transition-duration:.8s}
 .puces a img{width:30px;height:30px;border-radius:8px}
 .puces a small{color:#8D929B;font-size:12.5px}
 .puces a:hover,.puces a:focus-visible{border-color:var(--p,#C2410C);outline:none;transform:translateY(-1px)}
+.mes{margin-top:18px;padding:16px 18px;background:#181B21;border:1px solid #2A2E36;border-radius:16px;color:#C9CCD2;font-size:14.5px}
+.mes-tete{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mes-tete b{color:#ECEAE4;font-size:15px}
+.mes-tete span{color:#A9ADB5}
+.mes button{font:inherit;cursor:pointer}
+.mes-b{padding:8px 14px;border-radius:10px;border:1px solid #3A3F49;background:none;color:#ECEAE4;font-size:14px}
+.mes-b.plein{background:#ECEAE4;border-color:#ECEAE4;color:#14161B;font-weight:700}
+.mes-b:disabled{opacity:.45;cursor:default}
+.mes-b:focus-visible,.mes-ch:focus-visible{outline:2px solid #ECEAE4;outline-offset:2px}
+.mes-ed h4{margin:16px 0 8px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#8D929B}
+.mes-chips{display:flex;flex-wrap:wrap;gap:6px}
+.mes-ch{padding:7px 12px;border-radius:999px;border:1px solid #3A3F49;background:none;color:#C9C6BF;font-size:14px}
+.mes-ch[aria-pressed="true"]{background:var(--p,#ECEAE4);border-color:var(--p,#ECEAE4);color:#14161B;font-weight:700}
+.mes-ch:disabled{opacity:.4;cursor:default}
+.mes-pied{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.autres{margin-top:24px}
+.autres>summary{cursor:pointer;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#8D929B;list-style:none}
+.autres>summary::-webkit-details-marker{display:none}
+.autres>summary::before{content:'▸ ';}
+.autres[open]>summary::before{content:'▾ ';}
+.autres>.groupe:first-of-type{margin-top:14px}
 .installer{margin-top:18px;padding:16px 18px;background:#181B21;border:1px solid #2A2E36;border-radius:16px;color:#C9CCD2;font-size:14.5px;line-height:1.5}
 .installer p{margin:0}
 .installer b{color:#ECEAE4}
@@ -805,6 +826,31 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
   if(RESERVE)APPS.push({id:'italien',f:'it',mat:'Italien LVB',nom:'La Grammatica',m:'ruban',c1:'#F7F2E5',c2:'#D3E4D2',ink:'#1E3A2B',acc:'#1F7A4D',glow:'#6FD39A',fond:'#12452E',forme:[9,2.2,.1]});
   if(RESERVE)APPS.push({id:'cdm',f:'cdm',mat:'CDM · BFI',nom:'Le modèle australien',m:'ecran',c1:'#26202E',c2:'#3A2F45',ink:'#F3EADD',acc:'#E8A34F',glow:'#E8A34F',fond:'#322A3B',forme:[8,2.3,.11]});
   if(RESERVE)APPS.push({id:'medecine',f:'pouls',mat:'Santé · après le bac',nom:'Pouls',m:'pouls',c1:'#F2F5F8',c2:'#D7E6F2',ink:'#0B2A3C',acc:'#0067B1',glow:'#5AB0F0',fond:'#0B3558',forme:[9,2.1,.1]});
+  /* « Mes matières » (13/12/2026) : deux spécialités et une section, gardées sur l'appareil (hub-parcours), ou à défaut
+     le parcours choisi dans l'appli Par cœur (même origine). Ses matières passent en tête, les autres après.
+     MES_PUBLIC : false tant qu'Orhan n'a pas validé, la fonction n'existe alors qu'avec l'espace réservé. */
+  var MES_PUBLIC=false;
+  window.HUB_MES=(function(){
+    if(!MES_PUBLIC&&!RESERVE)return null;
+    var SPE=['svt','pc','maths','ses','hggsp','hlp','nsi'],GB=['dnl','acl-ecrit','acl-oral'];
+    function lire(){
+      var p=null;try{p=JSON.parse(localStorage.getItem('hub-parcours')||'null');}catch(e){}
+      if(!p){try{var e=JSON.parse(localStorage.getItem('par-coeur')||'null');p=e&&e.parcours;}catch(x){}}
+      if(!p||!Array.isArray(p.specs)||!p.section)return null;
+      var specs=p.specs.filter(function(x){return SPE.indexOf(x)>=0;}).slice(0,2);
+      return specs.length?{specs:specs,section:p.section}:null;
+    }
+    function miennes(p){
+      return ['par-coeur'].concat(p.specs,['philo'],p.section==='gb'?GB:[],['redpen','vocab']);
+    }
+    return {SPE:SPE,lire:lire,miennes:miennes};
+  })();
+  (function(){
+    var M=window.HUB_MES,p=M&&M.lire();if(!p)return;
+    var mien=M.miennes(p),rang=function(a){var k=mien.indexOf(a.id);return k<0?100:k;};
+    var avant=APPS.slice();
+    APPS.sort(function(a,b){return rang(a)-rang(b)||avant.indexOf(a)-avant.indexOf(b);});
+  })();
   var N=APPS.length;
   var reduit=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var piste=document.getElementById('piste'),scene=document.getElementById('scene'),dock=document.getElementById('dock'),
@@ -1169,6 +1215,74 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
     .then(function(){try{localStorage.setItem("hub-reserve","1");}catch(x){}location.hash="medecine";location.reload();})
     .catch(function(){f.querySelector("button").disabled=false;msg.textContent="Mot de passe incorrect";ch.select();});
   });
+})();
+</script>
+<script>
+/* ---------- « Mes matières » : choix des spécialités et de la section, accès direct réorganisé ---------- */
+(function(){
+  var M=window.HUB_MES;if(!M)return;
+  var dir=document.getElementById("direct"),inst=document.getElementById("installer");if(!dir||!inst)return;
+  var NOMS={svt:["SVT","#B7D94C"],pc:["Physique-Chimie","#F26B1D"],maths:["Maths","#5B7BE0"],ses:["SES","#FF8A5B"],hggsp:["HGGSP","#E10600"],hlp:["HLP","#C9963B"],nsi:["NSI","#39FF88"]};
+  var SECTIONS=[["gb","Britannique (BFI)"],["es","Espagnole"],["aucune","Aucune"]];
+  var p=M.lire(),brouillon=null;
+  var bloc=document.createElement("div");bloc.className="mes";bloc.id="mes";
+  dir.insertBefore(bloc,inst);
+  function resume(q){return q.specs.map(function(x){return NOMS[x][0];}).join(" · ")+" · "+(q.section==="gb"?"Section britannique":q.section==="es"?"Section espagnole":"Sans section");}
+  function tete(){
+    bloc.innerHTML='<div class="mes-tete"><div><b>Mon parcours</b>'+(p?'<br><span>'+resume(p)+'</span>':'')+'</div>'+
+      '<button type="button" class="mes-b'+(p?'':' plein')+'" id="mes-mod">'+(p?'Modifier':'Choisir mes spécialités')+'</button></div>';
+    document.getElementById("mes-mod").addEventListener("click",editer);
+  }
+  function editer(){
+    brouillon=p?{specs:p.specs.slice(),section:p.section}:{specs:[],section:""};
+    dessiner();
+  }
+  function dessiner(){
+    var b=brouillon,plein=b.specs.length>=2,ok=b.specs.length===2&&b.section;
+    var h='<div class="mes-ed"><div class="mes-tete"><b>Mon parcours</b></div><h4>Spécialités</h4><div class="mes-chips">';
+    M.SPE.forEach(function(x){var on=b.specs.indexOf(x)>=0;
+      h+='<button type="button" class="mes-ch" data-s="'+x+'" style="--p:'+NOMS[x][1]+'" aria-pressed="'+on+'"'+(!on&&plein?' disabled':'')+'>'+NOMS[x][0]+'</button>';});
+    h+='</div><h4>Section internationale</h4><div class="mes-chips">';
+    SECTIONS.forEach(function(x){h+='<button type="button" class="mes-ch" data-x="'+x[0]+'" aria-pressed="'+(b.section===x[0])+'">'+x[1]+'</button>';});
+    h+='</div><div class="mes-pied"><button type="button" class="mes-b plein" id="mes-ok"'+(ok?'':' disabled')+'>Enregistrer</button>'+
+      '<button type="button" class="mes-b" id="mes-ann">Annuler</button>'+(p?'<button type="button" class="mes-b" id="mes-eff">Tout afficher</button>':'')+'</div></div>';
+    bloc.innerHTML=h;
+    bloc.querySelectorAll("[data-s]").forEach(function(e){e.addEventListener("click",function(){
+      var k=b.specs.indexOf(e.dataset.s);if(k>=0)b.specs.splice(k,1);else if(b.specs.length<2)b.specs.push(e.dataset.s);dessiner();
+      var n=bloc.querySelector('[data-s="'+e.dataset.s+'"]');if(n)n.focus();});});
+    bloc.querySelectorAll("[data-x]").forEach(function(e){e.addEventListener("click",function(){b.section=e.dataset.x;dessiner();
+      var n=bloc.querySelector('[data-x="'+e.dataset.x+'"]');if(n)n.focus();});});
+    document.getElementById("mes-ok").addEventListener("click",function(){
+      try{localStorage.setItem("hub-parcours",JSON.stringify({specs:b.specs,section:b.section}));}catch(e){}
+      location.hash="";location.reload();});
+    document.getElementById("mes-ann").addEventListener("click",function(){brouillon=null;tete();});
+    var eff=document.getElementById("mes-eff");
+    if(eff)eff.addEventListener("click",function(){
+      try{localStorage.setItem("hub-parcours",JSON.stringify({specs:[],section:"aucune"}));}catch(e){}
+      location.hash="";location.reload();});
+  }
+  tete();
+  if(!p)return;
+  /* accès direct : « Mes matières » en tête, le reste replié sous « Autres matières » */
+  var mien=M.miennes(p),liens={};
+  dir.querySelectorAll(".groupe .puces a").forEach(function(a){liens[a.getAttribute("href")]=a;});
+  var g=document.createElement("div");g.className="groupe";g.innerHTML='<h3>Mes matières</h3><div class="puces"></div>';
+  var pu=g.querySelector(".puces");
+  mien.forEach(function(id){
+    var cles=id==="acl-ecrit"?["acl-ecrit/","acl-lughnasa/","acl-bricklane/"]:id==="acl-oral"?["acl-oral/","acl-oral-1984/","acl-oral-butler/"]:[id+"/"];
+    cles.forEach(function(c){if(liens[c])pu.appendChild(liens[c]);});
+  });
+  var groupes=[].slice.call(dir.querySelectorAll(":scope > .groupe"));
+  dir.insertBefore(g,groupes[0]);
+  var det=document.createElement("details");det.className="autres";det.innerHTML="<summary>Autres matières</summary>";
+  var reste=0;
+  groupes.forEach(function(x){
+    var t=(x.querySelector("h3")||{}).textContent;
+    if(!x.querySelector(".puces a")){x.remove();return;}
+    if(t==="Espace réservé")return;
+    det.appendChild(x);reste++;
+  });
+  if(reste)dir.insertBefore(det,g.nextSibling);
 })();
 </script>
 </body>
