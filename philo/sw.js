@@ -81,6 +81,7 @@ self.addEventListener("fetch", function (event) {
   var req = event.request;
   if (req.method !== "GET") return;
   if (/(^|\.)(googleapis|firebaseapp|google)\.com$/.test(new URL(req.url).hostname)) return;   /* compte : services Google, jamais en cache */
+  if (/(^|\.)cloudflareinsights\.com$/.test(new URL(req.url).hostname)) return;   /* compteur : jamais en cache */
 
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // laisser passer les polices Google, etc.

@@ -52,6 +52,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   if (/(^|\.)(googleapis|firebaseapp|google)\.com$/.test(new URL(e.request.url).hostname)) return;   /* compte : services Google, jamais en cache */
+  if (/(^|\.)cloudflareinsights\.com$/.test(new URL(e.request.url).hostname)) return;   /* compteur : jamais en cache */
   const url = new URL(e.request.url);
   // vidéos résumé-analyse : les MP3 sont lus par plages (réponses 206, impossibles à mettre en cache) ; on les laisse passer
   if (url.pathname.endsWith('.mp3') || e.request.headers.has('range')) return;

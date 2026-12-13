@@ -63,6 +63,7 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   if (/(^|\.)(googleapis|firebaseapp|google)\.com$/.test(new URL(req.url).hostname)) return;   /* compte : services Google, jamais en cache */
+  if (/(^|\.)cloudflareinsights\.com$/.test(new URL(req.url).hostname)) return;   /* compteur : jamais en cache */
   const url = new URL(req.url);
   // voix des vidéos de chapitre : lues par plages, le navigateur les gère seul
   if (url.pathname.indexOf("/serie/") >= 0 && url.pathname.endsWith(".mp3")) return;
