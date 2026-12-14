@@ -1288,5 +1288,18 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
   if(reste)dir.insertBefore(det,g.nextSibling);
 })();
 </script>
+<!-- hors-ligne:debut — service worker de la page d'accueil (sw.js à la racine). Seulement avec l'espace réservé tant qu'Orhan ne l'a pas validé : passer HORS_LIGNE_PUBLIC à true pour tous -->
+<script>
+(function(){
+  var HORS_LIGNE_PUBLIC=false;
+  if(!("serviceWorker" in navigator))return;
+  var ok=HORS_LIGNE_PUBLIC;
+  try{ok=ok||localStorage.getItem("hub-reserve")==="1";}catch(e){}
+  var racine=new URL("./",location.href).href;
+  if(!ok){navigator.serviceWorker.getRegistration(racine).then(function(r){if(r&&r.scope===racine)r.unregister();}).catch(function(){});return;}
+  window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
+})();
+</script>
+<!-- hors-ligne:fin -->
 </body>
 </html>
