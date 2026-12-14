@@ -1288,10 +1288,10 @@ html.leger .dock button{transition:opacity .4s,transform .4s}
   if(reste)dir.insertBefore(det,g.nextSibling);
 })();
 </script>
-<!-- hors-ligne:debut — service worker de la page d'accueil (sw.js à la racine). Seulement avec l'espace réservé tant qu'Orhan ne l'a pas validé : passer HORS_LIGNE_PUBLIC à true pour tous -->
+<!-- hors-ligne:debut — service worker de la page d'accueil (sw.js à la racine). Pour tous depuis le 14/12/2026 (HORS_LIGNE_PUBLIC=false le réserverait à l'espace réservé) -->
 <script>
 (function(){
-  var HORS_LIGNE_PUBLIC=false;
+  var HORS_LIGNE_PUBLIC=true;
   if(!("serviceWorker" in navigator))return;
   var ok=HORS_LIGNE_PUBLIC;
   try{ok=ok||localStorage.getItem("hub-reserve")==="1";}catch(e){}
