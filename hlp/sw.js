@@ -39,9 +39,9 @@
   };
 })();
 /* demenagement:fin */
-var CACHE = 'hlp-v75';
+var CACHE = 'hlp-v76';
 var PREFIXE = 'hlp-';   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
-var ASSETS = [/* compte */ '../commun/compte/compte.js?v=e1d4c6d4', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assistant.js?v=13', 'polices/ebg.woff2', 'polices/ebg-it.woff2', 'polices/titrage.woff2', /* mouvement */ 'mouvement.css?v=9b9e121b', 'mouvement.js?v=f936f0c2' /* fin mouvement */, /* par-coeur */ './par-coeur.js?v=631d7204', './par-coeur-data.js?v=a9f6be46'];
+var ASSETS = [/* compte */ '../commun/compte/compte.js?v=e1d4c6d4', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assistant.js?v=13', 'polices/ebg.woff2', 'polices/ebg-it.woff2', 'polices/titrage.woff2', /* mouvement */ 'mouvement.css?v=9b9e121b', 'mouvement.js?v=64bbaa20' /* fin mouvement */, /* par-coeur */ './par-coeur.js?v=631d7204', './par-coeur-data.js?v=a9f6be46'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
@@ -62,6 +62,7 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
   if (/(^|\.)(googleapis|firebaseapp|google)\.com$/.test(new URL(e.request.url).hostname)) return;   /* compte : services Google, jamais en cache */
+  if (/(^|\.)cloudflareinsights\.com$/.test(new URL(e.request.url).hostname)) return;   /* compteur : jamais en cache */
   var url = new URL(e.request.url);
   /* Vidéos des chapitres (serie/) : le son est lu par plages, le service worker le laisse passer */
   if (url.pathname.endsWith('.mp3')) return;

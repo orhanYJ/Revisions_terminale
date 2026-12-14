@@ -88,6 +88,7 @@ window.MOUV_SITE = {
       var fn = th.onclick, vt;
       try { vt = D.startViewTransition(function () { fn.call(th, e); }); }
       catch (err) { R.removeAttribute("data-mv"); fn.call(th, e); return; }
+      vt.ready.catch(function () {}); /* transition interrompue (écran redimensionné) : pas une erreur */
       vt.finished.then(fin, fin);
       function fin() { if (R.getAttribute("data-mv") === "theme") R.removeAttribute("data-mv"); }
       return;

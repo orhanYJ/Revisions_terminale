@@ -39,9 +39,9 @@
   };
 })();
 /* demenagement:fin */
-var CACHE = 'ses-v68';
+var CACHE = 'ses-v69';
 var PREFIXE = 'ses-';   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
-var ASSETS = [/* compte */ '../commun/compte/compte.js?v=e1d4c6d4', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assistant.js?v=13', /* mouvement */ 'mouvement.css?v=99a26932', 'mouvement.js?v=881309ac' /* fin mouvement */, /* par-coeur */ './par-coeur.js?v=3690316f', './par-coeur-data.js?v=86ff2d38'];
+var ASSETS = [/* compte */ '../commun/compte/compte.js?v=e1d4c6d4', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assistant.js?v=13', /* mouvement */ 'mouvement.css?v=99a26932', 'mouvement.js?v=deb9d8d4' /* fin mouvement */, /* par-coeur */ './par-coeur.js?v=3690316f', './par-coeur-data.js?v=86ff2d38'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
@@ -62,6 +62,7 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
   if (/(^|\.)(googleapis|firebaseapp|google)\.com$/.test(new URL(e.request.url).hostname)) return;   /* compte : services Google, jamais en cache */
+  if (/(^|\.)cloudflareinsights\.com$/.test(new URL(e.request.url).hostname)) return;   /* compteur : jamais en cache */
   var url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
   /* Vidéos du chapitre (serie/) : le son est lu par plages, le service worker le laisse passer */

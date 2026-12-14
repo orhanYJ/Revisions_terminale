@@ -73,6 +73,7 @@
       try { dispatchEvent(new HashChangeEvent("hashchange", { oldURL: ev.oldURL, newURL: ev.newURL })); } finally { passe = false; }
       apresPage(type); return;
     }
+    vt.ready.catch(function () {}); /* transition interrompue (écran redimensionné) : pas une erreur */
     vt.finished.then(fini, fini);
     function fini() { enTransition = false; finTransition = Date.now(); nettoyer(); }
   }, true);

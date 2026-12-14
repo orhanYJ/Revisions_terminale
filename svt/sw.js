@@ -70,6 +70,7 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   if (/(^|\.)(googleapis|firebaseapp|google)\.com$/.test(new URL(req.url).hostname)) return;   /* compte : services Google, jamais en cache */
+  if (/(^|\.)cloudflareinsights\.com$/.test(new URL(req.url).hostname)) return;   /* compteur : jamais en cache */
   const url = new URL(req.url);
   // vidéos des chapitres (serie/voix/*.mp3) : lues par plages, laissées au réseau
   if (url.pathname.endsWith(".mp3")) return;

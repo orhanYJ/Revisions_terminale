@@ -68,6 +68,7 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
   if (/(^|\.)(googleapis|firebaseapp|google)\.com$/.test(new URL(e.request.url).hostname)) return;   /* compte : services Google, jamais en cache */
+  if (/(^|\.)cloudflareinsights\.com$/.test(new URL(e.request.url).hostname)) return;   /* compteur : jamais en cache */
   var url = new URL(e.request.url);
   // Vidéos de cours (serie/) : le son est lu par plages, le service worker le laisse passer
   if (url.pathname.endsWith('.mp3')) return;

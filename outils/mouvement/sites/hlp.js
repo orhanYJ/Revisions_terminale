@@ -215,6 +215,7 @@
     try {
       vt = D.startViewTransition(function () { themePasse = true; try { b.click(); } finally { themePasse = false; } });
     } catch (x) { fin(); themePasse = true; try { b.click(); } finally { themePasse = false; } return; }
+    vt.ready.catch(function () {}); /* transition interrompue (écran redimensionné) : pas une erreur */
     vt.finished.then(fin, fin);
     function fin() {
       if (R.getAttribute("data-mv") === "theme") { R.removeAttribute("data-mv"); R.removeAttribute("data-mv-sens"); }

@@ -233,6 +233,7 @@
     try { vt = D.startViewTransition(function () { b.onclick.call(b, e); }); }
     catch (x2) { R.removeAttribute("data-mv"); b.onclick.call(b, e); return; }
     function fin() { if (R.getAttribute("data-mv") === "theme") R.removeAttribute("data-mv"); }
+    vt.ready.catch(function () {}); /* transition interrompue (écran redimensionné) : pas une erreur */
     vt.finished.then(fin, fin);
   }, true);
 

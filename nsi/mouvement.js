@@ -158,6 +158,7 @@ window.MOUV_SITE = {
     try {
       vt = D.startViewTransition(function () { passeTheme = true; try { b.click(); } finally { passeTheme = false; } });
     } catch (err) { fin(); passeTheme = true; try { b.click(); } finally { passeTheme = false; } return; }
+    vt.ready.catch(function () {}); /* transition interrompue (écran redimensionné) : pas une erreur */
     vt.finished.then(fin, fin);
   }, true);
 })();
@@ -237,6 +238,7 @@ window.MOUV_SITE = {
       try { dispatchEvent(new HashChangeEvent("hashchange", { oldURL: ev.oldURL, newURL: ev.newURL })); } finally { passe = false; }
       apresPage(type); return;
     }
+    vt.ready.catch(function () {}); /* transition interrompue (écran redimensionné) : pas une erreur */
     vt.finished.then(fini, fini);
     function fini() { enTransition = false; finTransition = Date.now(); nettoyer(); }
   }, true);
