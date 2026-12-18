@@ -685,14 +685,14 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
 </style>
 <!-- identite:debut — habillage « Liaisons » (elements.css, elements.js, polices/) ; à conserver lors des mises à jour -->
 <link rel="stylesheet" href="elements.css?v=2">
-<script src="elements.js?v=4" defer></script>
+<script src="elements.js?v=5" defer></script>
 <script>(function(){try{var d=document.documentElement,i=localStorage.getItem("pc-identite"),m=localStorage.getItem("pc-mode");if(m==="clair"||m==="sombre")d.setAttribute("data-theme",m);if(i==="lumiere"){d.setAttribute("data-identite","lumiere");var l=document.createElement("link");l.rel="stylesheet";l.href="lumiere.css?v=1";l.id="css-lumiere";document.head.appendChild(l);}}catch(e){}})();</script>
 <!-- identite:fin -->
 <!-- compte:debut — connexion et synchronisation (../commun/compte/ ; outils/compte/build.py) ; à conserver lors des mises à jour -->
 <script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
-<script src="par-coeur.js?v=24d97537" defer></script>
+<script src="par-coeur.js?v=192ef547" defer></script>
 <!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=13" defer></script>
@@ -866,9 +866,9 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
             <text x="120" y="114" text-anchor="middle">acide</text><text x="320" y="114" text-anchor="middle">neutre</text><text x="520" y="114" text-anchor="middle">basique</text>
           </g>
         </svg>
-        <div class="cap">L'échelle de pH à 25 °C. Ce chapitre expliquera ce que ce nombre mesure vraiment.</div>
+        <div class="cap">L'échelle de pH à 25 °C.</div>
       </div>
-      <p>Tu sais aussi depuis le collège que diluer une solution acide fait <strong>monter</strong> son pH vers 7 (elle devient « moins acide »), et que les solutions très acides ou très basiques sont corrosives. Ce chapitre va enfin expliquer <strong>ce qui rend une solution acide au niveau microscopique</strong>, et donner au pH une définition mathématique précise.</p>
+      <p>Tu sais aussi depuis le collège que diluer une solution acide fait <strong>monter</strong> son pH vers 7 (elle devient « moins acide »), et que les solutions très acides ou très basiques sont corrosives. Reste à comprendre <strong>ce qui rend une solution acide au niveau microscopique</strong> et à donner au pH une définition mathématique précise.</p>
 
       </div></details>
       <details class="rap"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="4.5"/><circle cx="16.5" cy="15.5" r="4.5"/><path d="M6.2 9h3.6M8 7.2v3.6M14.7 15.5h3.6"/></svg>Ions et solutions aqueuses<span class="lvlmini">2nde</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
@@ -887,7 +887,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
       <details class="rap"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v5L4.5 18.5A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.5-2.5L14 8V3"/><path d="M8 3h8"/><path d="M6.5 15.5h11"/></svg>La dilution<span class="lvlmini">2nde · 1ère</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
       <p>Diluer, c'est ajouter du solvant (de l'eau) sans ajouter de soluté. La quantité de matière de soluté <strong>ne change pas</strong> pendant la dilution, seules les molécules d'eau deviennent plus nombreuses autour. D'où la relation de dilution :</p>
       <div class="eqc"><span class="m">C<sub class="u">mère</sub> × V<sub class="u">prélevé</sub> = C<sub class="u">fille</sub> × V<sub class="u">fille</sub></span></div>
-      <p>Une <strong>dilution d'un facteur 10</strong> signifie <span class="m">C<sub class="u">fille</sub> = C<sub class="u">mère</sub>/10</span> : on prélève par exemple 10,0 mL de solution mère à la pipette jaugée, et on complète à 100,0 mL dans une fiole jaugée. C'est exactement le geste du TP 1.</p>
+      <p>Une <strong>dilution d'un facteur 10</strong> signifie <span class="m">C<sub class="u">fille</sub> = C<sub class="u">mère</sub>/10</span> : on prélève par exemple 10,0 mL de solution mère à la pipette jaugée, et on complète à 100,0 mL dans une fiole jaugée. C'est le geste du TP 1.</p>
 
       <div class="fig">
         <svg viewBox="0 0 560 210" role="img" aria-label="Dilution au dixième : pipette jaugée puis fiole jaugée">
@@ -983,7 +983,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
       <div class="eqc"><span class="m">log(10<sup>x</sup>) = x</span> &nbsp;&nbsp;et réciproquement&nbsp;&nbsp; <span class="m">10<sup>log(x)</sup> = x</span></div>
       <ul>
         <li><span class="m">log(1) = 0</span>, <span class="m">log(10) = 1</span>, <span class="m">log(100) = 2</span>, <span class="m">log(0,01) = −2</span>, <span class="m">log(10<sup>−3</sup>) = −3</span>.</li>
-        <li>Multiplier un nombre par 10 <strong>ajoute 1</strong> à son log ; le diviser par 10 <strong>retire 1</strong>. C'est exactement pour ça que diluer un acide fort d'un facteur 10 fait monter le pH d'une unité.</li>
+        <li>Multiplier un nombre par 10 <strong>ajoute 1</strong> à son log ; le diviser par 10 <strong>retire 1</strong>. C'est pour cela que diluer un acide fort d'un facteur 10 fait monter le pH d'une unité.</li>
         <li>Sur la calculatrice : touche <strong>log</strong> pour le sens direct, <strong>10<sup>x</sup></strong> (souvent 2nde + log) pour la réciproque.</li>
       </ul>
       <div class="fig">
@@ -1008,9 +1008,9 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
             <text x="30" y="98">÷ 10</text><text x="404" y="98">− 1</text>
           </g>
         </svg>
-        <div class="cap">Le log transforme les multiplications en additions : ÷10 sur le nombre ⟺ −1 sur le log. Toute la logique du pH est là.</div>
+        <div class="cap">Le log transforme les multiplications en additions : ÷10 sur le nombre ⟺ −1 sur le log.</div>
       </div>
-      <div class="piege"><div class="t">Piège classique</div>Ne confonds pas <strong>log</strong> (logarithme décimal, base 10 (celui de la chimie) et <strong>ln</strong> (logarithme népérien, base e) celui de l'analyse en maths). Un pH calculé avec ln est faux.</div>
+      <div class="piege"><div class="t">Piège classique</div>Ne confonds pas <strong>log</strong> (logarithme décimal, base 10, celui de la chimie) et <strong>ln</strong> (logarithme népérien, base e, celui de l'analyse en maths). Un pH calculé avec ln est faux.</div>
     </div></details>
     </div>
   </section>
@@ -1019,12 +1019,12 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
     <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M8 7.5h7M8 11h5"/></svg>Cours</h2>
     <div class="prose">
 
-      <p>Ce chapitre répond à une seule question : <strong>qu'est-ce qui rend une solution acide ?</strong> La réponse tient en une phrase (un transfert d'ion hydrogène d'une espèce vers une autre) mais il faut trois choses pour la comprendre : savoir <em>pourquoi</em> certaines molécules lâchent un H, savoir <em>comment</em> on écrit ce transfert, et savoir le <em>mesurer</em>.</p>
+      <p>Une solution est acide à cause d'un <strong>transfert d'ion hydrogène</strong> d'une espèce vers une autre. Pour comprendre ce transfert, il faut trois choses : savoir <em>pourquoi</em> certaines molécules lâchent un H, savoir <em>comment</em> on écrit ce transfert, et savoir le <em>mesurer</em>.</p>
 
       <details class="rap" open><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="3.5"/><circle cx="17" cy="12" r="3.5"/><path d="M11.5 12h2"/></svg>1 · D'où vient le caractère acide : la liaison polarisée<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
       <p>Dans une liaison covalente, deux atomes partagent un doublet d'électrons. Ce partage n'est équitable que si les deux atomes attirent les électrons avec la même force. Dès qu'un des deux est plus <strong>électronégatif</strong>, il tire le doublet vers lui : la liaison est <strong>polarisée</strong>, et des charges partielles apparaissent.</p>
       <div class="def"><div class="t">Les atomes à surveiller</div>Par électronégativité décroissante, ceux que tu rencontreras en Terminale : <strong>F &gt; O &gt; Cl &gt; N</strong>. Une liaison entre l'un d'eux et un hydrogène est fortement polarisée. Une liaison <span class="ch">C—H</span>, en revanche, ne l'est presque pas.</div>
-      <p>L'hydrogène, moins électronégatif, se retrouve avec une charge partielle positive <span class="ch">δ<sup>+</sup></span>. Il n'est plus solidement retenu : une espèce riche en électrons peut venir le capturer. C'est exactement ce qui se passe quand le chlorure d'hydrogène rencontre l'eau.</p>
+      <p>L'hydrogène, moins électronégatif, se retrouve avec une charge partielle positive <span class="ch">δ<sup>+</sup></span>. Il n'est plus solidement retenu : une espèce riche en électrons peut venir le capturer. C'est ce qui se passe quand le chlorure d'hydrogène rencontre l'eau.</p>
       <div class="fig">
         <svg viewBox="0 0 450 140" role="img" aria-label="Dissolution du chlorure d'hydrogène dans l'eau : la liaison H—Cl polarisée est rompue par l'eau">
           <g fill="currentColor" font-family="sans-serif" font-size="16">
@@ -1163,11 +1163,11 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
       <p><span class="ch">CH<sub>3</sub>CHO</span> contient un carbone, un oxygène, un hydrogène voisin de cet oxygène… et pourtant ce n'est <strong>pas</strong> un acide carboxylique, et il n'a <strong>aucun</strong> caractère acide. Regarde bien à qui l'hydrogène est lié : dans <span class="ch">—CHO</span>, il est lié au <em>carbone</em>, pas à l'oxygène. La liaison C—H n'est pas polarisée, donc rien ne part.</p>
       <p>Le critère qui tranche entre aldéhyde et acide carboxylique : l'acide carboxylique porte <strong>deux</strong> atomes d'oxygène sur le même carbone, dont un avec un H. L'aldéhyde n'en porte qu'un.</p>
       </div>
-      <div class="methode"><div class="t">Lire une formule en trois secondes</div>
+      <div class="methode"><div class="t">Lire une formule</div>
       <ol>
         <li>Repère les atomes d'<strong>oxygène et d'azote</strong> : ce sont les seuls qui comptent.</li>
-        <li>Regarde si l'un d'eux porte un <strong>hydrogène</strong>. Si oui, tu tiens un acide potentiel.</li>
-        <li>Sinon, regarde si un azote porte un <strong>doublet non liant</strong> libre. Si oui, tu tiens une base.</li>
+        <li>Regarde si l'un d'eux porte un <strong>hydrogène</strong>. Si oui, c'est un acide potentiel.</li>
+        <li>Sinon, regarde si un azote porte un <strong>doublet non liant</strong> libre. Si oui, c'est une base.</li>
         <li>Si ni l'un ni l'autre, l'espèce est neutre du point de vue acide-base.</li>
       </ol>
       </div>
@@ -1812,8 +1812,8 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
       </div>
 
       <h3 style="margin-top:26px">III · Mesurer le pH</h3>
-      <p><strong>Doc 6 – Le pH.</strong> Introduit en 1909 par Søren Sørensen pour décrire le degré d'acidité sur une échelle de 0 à 14 : <span class="ch">pH = −log([H<sub>3</sub>O<sup>+</sup>]/c°)</span> avec <span class="ch">c° = 1 mol·L<sup>−1</sup></span>, et réciproquement <span class="ch">[H<sub>3</sub>O<sup>+</sup>] = c° × 10<sup>−pH</sup></span>.</p>
-      <p><strong>Doc 7 – Le pH-mètre.</strong> Un boîtier électronique et une électrode. Il doit être <strong>étalonné</strong> avec deux solutions tampons, dont le pH reste stable malgré un ajout d'acide, de base ou une dilution : d'abord celle de pH = 7, puis celle de pH = 4.</p>
+      <p><strong>Doc 6 : Le pH.</strong> Introduit en 1909 par Søren Sørensen pour décrire le degré d'acidité sur une échelle de 0 à 14 : <span class="ch">pH = −log([H<sub>3</sub>O<sup>+</sup>]/c°)</span> avec <span class="ch">c° = 1 mol·L<sup>−1</sup></span>, et réciproquement <span class="ch">[H<sub>3</sub>O<sup>+</sup>] = c° × 10<sup>−pH</sup></span>.</p>
+      <p><strong>Doc 7 : Le pH-mètre.</strong> Un boîtier électronique et une électrode. Il doit être <strong>étalonné</strong> avec deux solutions tampons, dont le pH reste stable malgré un ajout d'acide, de base ou une dilution : d'abord celle de pH = 7, puis celle de pH = 4.</p>
       <p><strong>Doc 8 : Régressi.</strong> <span class="m">Fichier &gt; Nouveau &gt; Clavier</span> pour saisir les valeurs. Le bouton <span class="m">Coord</span> de la fenêtre graphique change les grandeurs en abscisse et en ordonnée ; l'onglet <span class="m">Grandeur</span> et le bouton <span class="m">Y+</span> permettent d'en créer de nouvelles.</p>
 
       <div class="exo">
@@ -1994,7 +1994,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
         <p><strong>1.</strong> Une réaction acide-base met toujours en jeu <strong>deux</strong> couples : l'acide de l'un cède le H<sup>+</sup> que la base de l'autre capte. On repère les deux paires d'espèces qui ne diffèrent que d'un H<sup>+</sup> :</p>
         <p>· <span class="ch">C<sub>9</sub>H<sub>8</sub>O<sub>4</sub>(aq)/C<sub>9</sub>H<sub>7</sub>O<sub>4</sub><sup>−</sup>(aq)</span> : l'aspirine et sa base conjuguée, l'ion acétylsalicylate.<br>· <span class="ch">H<sub>3</sub>O<sup>+</sup>(aq)/H<sub>2</sub>O(l)</span> : le couple de l'eau côté acide.</p>
         <p><strong>2.</strong> L'eau part sous la forme <span class="ch">H<sub>2</sub>O</span> et arrive sous la forme <span class="ch">H<sub>3</sub>O<sup>+</sup></span> : elle a <strong>capté</strong> un ion hydrogène. Elle joue donc le rôle d'une <strong>base</strong>.</p>
-        <div class="def"><div class="t">Ce qu'il faut avoir compris</div>L'eau change de rôle selon ce qu'on met dedans : face à un acide elle est base, face à une base elle est acide. C'est exactement ce qu'on appelle son caractère <strong>amphotère</strong>, et c'est pour ça qu'elle apparaît dans deux couples : <span class="ch">H<sub>3</sub>O<sup>+</sup>/H<sub>2</sub>O</span> et <span class="ch">H<sub>2</sub>O/HO<sup>−</sup></span>.</div>
+        <div class="def"><div class="t">Ce qu'il faut avoir compris</div>L'eau change de rôle selon ce qu'on met dedans : face à un acide elle est base, face à une base elle est acide. C'est ce qu'on appelle son caractère <strong>amphotère</strong>, et c'est pour cela qu'elle apparaît dans deux couples : <span class="ch">H<sub>3</sub>O<sup>+</sup>/H<sub>2</sub>O</span> et <span class="ch">H<sub>2</sub>O/HO<sup>−</sup></span>.</div>
       </div></details>
       </div></details>
 
@@ -2167,7 +2167,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
         <p>La question mérite d'être posée, parce que ce groupe a lui aussi une liaison <span class="ch">O—H</span> polarisée : en théorie, il pourrait céder un ion hydrogène. En pratique il ne le fait pas, et la raison tient à ce que devient l'espèce <em>après</em> le départ du proton.</p>
         <p><strong>Du côté du carboxyle</strong>, l'ion formé est un carboxylate <span class="ch">—COO<sup>−</sup></span> : la charge négative se répartit sur <strong>deux</strong> atomes d'oxygène équivalents. Cette répartition stabilise l'ion, donc le départ du proton est facile.</p>
         <p><strong>Du côté de l'hydroxyle</strong>, l'ion formé serait un alcoolate <span class="ch">—O<sup>−</sup></span> : la charge resterait entièrement sur <strong>un seul</strong> oxygène, sans rien pour la répartir. L'ion est bien trop instable, et dans l'eau la liaison O—H de l'alcool ne se rompt pas.</p>
-        <p>C'est exactement pour ça que l'énoncé parle d'un <strong>triacide et non d'un tétraacide</strong> : la molécule porte quatre liaisons O—H, mais seules trois d'entre elles libèrent un proton en solution aqueuse.</p>
+        <p>C'est pour cette raison que l'énoncé parle d'un <strong>triacide et non d'un tétraacide</strong> : la molécule porte quatre liaisons O—H, mais seules trois d'entre elles libèrent un proton en solution aqueuse.</p>
         </div>
         <div class="def"><div class="t">Et pourtant, ce même —OH pourrait être une base</div>Son oxygène porte <strong>deux doublets non liants</strong>, comme celui de l'eau : il peut donc capter un ion hydrogène et devenir <span class="ch">—OH<sub>2</sub><sup>+</sup></span>. Ce caractère basique existe, mais il est si faible qu'il ne se manifeste qu'en milieu très acide. Le groupe hydroxyle est donc <strong>potentiellement amphotère et pratiquement spectateur</strong> : trop mauvais acide et trop mauvaise base pour intervenir ici.</div>
         <p><strong>2.</strong> Chacun des trois groupes carboxyle possède un hydrogène mobile : la molécule peut donc céder <strong>trois</strong> ions hydrogène, l'un après l'autre. C'est bien un triacide, et la réponse complète précise que le quatrième hydrogène, celui du groupe hydroxyle, ne part pas, pour la raison expliquée ci-dessus.</p>
@@ -2249,7 +2249,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
         <div class="eqc">[H<sub>3</sub>O<sup>+</sup>]<sub>max</sub> = x<sub>max</sub>/V = 9,2 × 10<sup>−5</sup> / 0,1000 = 9,2 × 10<sup>−4</sup> mol·L<sup>−1</sup></div>
         <p><strong>3.</strong> Le pH théorique correspondant, si tout le gaz avait réagi, vaut :</p>
         <div class="eqc">pH<sub>théo</sub> = −log(9,2 × 10<sup>−4</sup>) = 3,0</div>
-        <p>C'est exactement le pH mesuré. Tout le chlorure d'hydrogène a donc bien réagi : <strong>la réaction est totale</strong>, ce qui justifie d'écrire une flèche simple dans son équation.</p>
+        <p>On retrouve le pH mesuré. Tout le chlorure d'hydrogène a donc bien réagi : <strong>la réaction est totale</strong>, ce qui justifie d'écrire une flèche simple dans son équation.</p>
         <div class="def"><div class="t">Le même raisonnement dans l'autre sens</div>Avec l'acide éthanoïque de la fiche 12 du cours, le pH mesuré (2,8) est <em>supérieur</em> au pH théorique (2,00) : il s'est formé moins d'ions oxonium que prévu, donc une partie de l'acide n'a pas réagi et la réaction est limitée. C'est cette comparaison, et elle seule, qui permet de trancher.</div>
       </div></details>
       </div></details>
@@ -2300,7 +2300,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
         <p><strong>2.</strong> Couples en jeu : <span class="ch">H<sub>3</sub>O<sup>+</sup>/H<sub>2</sub>O</span> et <span class="ch">(CO<sub>2</sub>, H<sub>2</sub>O)/HCO<sub>3</sub><sup>−</sup></span>. L'ion oxonium cède, l'ion hydrogénocarbonate capte :</p>
         <div class="eqc">HCO<sub>3</sub><sup>−</sup>(aq) + H<sub>3</sub>O<sup>+</sup>(aq) → (CO<sub>2</sub>, H<sub>2</sub>O)(aq) + H<sub>2</sub>O(l)</div>
         <p><strong>3.</strong> L'acide carbonique formé se décompose en dioxyde de carbone dissous, qui passe dans les poumons et est <strong>expiré</strong>. Les ions oxonium excédentaires sont donc évacués sous forme de gaz : d'où l'accélération de la respiration pendant l'effort, qui n'est pas seulement une affaire d'oxygène.</p>
-        <div class="def"><div class="t">Ce que fait un tampon</div>L'ion hydrogénocarbonate consomme les ions oxonium qui arrivent, ce qui empêche le pH de chuter. C'est exactement le principe des solutions tampons utilisées pour étalonner le pH-mètre au TP 1.</div>
+        <div class="def"><div class="t">Ce que fait un tampon</div>L'ion hydrogénocarbonate consomme les ions oxonium qui arrivent, ce qui empêche le pH de chuter. C'est le principe des solutions tampons utilisées pour étalonner le pH-mètre au TP 1.</div>
       </div></details>
       </div></details>
 
@@ -2422,7 +2422,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
       <details class="rap"><summary><span class="lvl dmaison">Bac · analyse de documents</span>P1 · L'acidification des océans<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
       <p class="exo-comp">Savoir-faire : <strong>C1</strong> · <strong>C2</strong> · <strong>C5</strong> · <strong>C7</strong>, durée conseillée : 35 min</p>
       <div class="enonce">
-        <p><strong>Doc 1 – Le dioxyde de carbone et l'océan.</strong> La teneur de l'atmosphère en dioxyde de carbone est passée d'environ 280 ppm avant l'ère industrielle à plus de 420 ppm aujourd'hui. L'océan en absorbe environ le quart, ce qui limite le réchauffement mais modifie la chimie de l'eau de mer.</p>
+        <p><strong>Doc 1 : Le dioxyde de carbone et l'océan.</strong> La teneur de l'atmosphère en dioxyde de carbone est passée d'environ 280 ppm avant l'ère industrielle à plus de 420 ppm aujourd'hui. L'océan en absorbe environ le quart, ce qui limite le réchauffement mais modifie la chimie de l'eau de mer.</p>
         <p><strong>Doc 2 : Les couples de l'acide carbonique.</strong> <span class="ch">(CO<sub>2</sub>, H<sub>2</sub>O)(aq)/HCO<sub>3</sub><sup>−</sup>(aq)</span> et <span class="ch">HCO<sub>3</sub><sup>−</sup>(aq)/CO<sub>3</sub><sup>2−</sup>(aq)</span>.</p>
         <p><strong>Doc 3, pH moyen des eaux de surface.</strong> 8,20 vers 1850 ; 8,05 aujourd'hui.</p>
         <p><strong>Doc 4 : La calcification.</strong> Coraux, mollusques et plancton calcaire construisent leur squelette à partir d'ions calcium et d'ions carbonate <span class="ch">CO<sub>3</sub><sup>2−</sup>(aq)</span> dissous dans l'eau de mer.</p>
@@ -2476,7 +2476,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
         <div class="eqc">c = m/(M × V) = 94,5 / 36,5 = 2,6 mol·L<sup>−1</sup></div>
         <p><strong>2.</strong> L'acide est un monoacide et sa réaction avec l'eau est totale, donc <span class="ch">[H<sub>3</sub>O<sup>+</sup>] = c</span> :</p>
         <div class="eqc">pH = −log(2,6) = −0,41</div>
-        <p><strong>Commentaire attendu :</strong> la valeur est <strong>négative</strong>, donc hors de l'échelle usuelle de 0 à 14. Ce n'est pas une erreur de calcul, mais le signe que la relation sort de son <strong>domaine de validité</strong> : à une concentration de 2,6 mol·L<sup>−1</sup>, les ions sont si nombreux qu'ils interagissent, et le modèle du pH ne décrit plus correctement la solution. C'est exactement ce qu'on avait constaté sur la solution S₀ du TP 1.</p>
+        <p><strong>Commentaire attendu :</strong> la valeur est <strong>négative</strong>, donc hors de l'échelle usuelle de 0 à 14. Ce n'est pas une erreur de calcul, mais le signe que la relation sort de son <strong>domaine de validité</strong> : à une concentration de 2,6 mol·L<sup>−1</sup>, les ions sont si nombreux qu'ils interagissent, et le modèle du pH ne décrit plus correctement la solution. On l'avait déjà constaté sur la solution S₀ du TP 1.</p>
         <p><strong>3.</strong> Le gaz qui trouble l'eau de chaux est le <strong>dioxyde de carbone</strong>. L'ion carbonate est une base : il capte successivement deux ions hydrogène, d'abord pour donner l'ion hydrogénocarbonate, puis le dioxyde de carbone dissous, qui s'échappe. Bilan :</p>
         <div class="eqc">CaCO<sub>3</sub>(s) + 2 H<sub>3</sub>O<sup>+</sup>(aq) → Ca<sup>2+</sup>(aq) + CO<sub>2</sub>(g) + 3 H<sub>2</sub>O(l)</div>
         <p>Vérifications : les éléments sont conservés, et la charge vaut <span class="ch">+2</span> de chaque côté. Les couples mis en jeu sont <span class="ch">H<sub>3</sub>O<sup>+</sup>/H<sub>2</sub>O</span> d'une part, <span class="ch">(CO<sub>2</sub>, H<sub>2</sub>O)/HCO<sub>3</sub><sup>−</sup></span> et <span class="ch">HCO<sub>3</sub><sup>−</sup>/CO<sub>3</sub><sup>2−</sup></span> d'autre part : deux transferts successifs.</p>
@@ -2685,7 +2685,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
           <button class="qcm-opt" data-r="1">augmente d'une unité</button>
           <button class="qcm-opt" data-r="0">est divisé par dix</button>
           <button class="qcm-opt" data-r="0">ne change pas</button>
-          <div class="qcm-exp">Diviser la concentration par F augmente le pH de log F, soit 1 pour F = 10. C'est exactement ce que le TP 1 a cherché à vérifier.</div>
+          <div class="qcm-exp">Diviser la concentration par F augmente le pH de log F, soit 1 pour F = 10. C'est ce que le TP 1 cherchait à vérifier.</div>
         </div>
 
         <div class="exo"><div class="q">5. On double la concentration en ions oxonium. Le pH…</div>
@@ -2906,7 +2906,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
     <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M8 7.5h7M8 11h5"/></svg>Cours</h2>
     <div class="prose">
 
-      <p>Tout le chapitre répond à une seule question : <strong>comment connaître la composition d'une solution sans la transformer ?</strong> Deux grandeurs physiques le permettent (l'absorbance pour les espèces colorées, la conductivité pour les espèces ioniques) et toutes deux sont <em>proportionnelles à la concentration</em>. C'est cette proportionnalité qui rend possible le dosage par étalonnage.</p>
+      <p>Il s'agit ici de <strong>connaître la composition d'une solution sans la transformer</strong>. Deux grandeurs physiques le permettent, l'absorbance pour les espèces colorées et la conductivité pour les espèces ioniques, et toutes deux sont <em>proportionnelles à la concentration</em>. C'est cette proportionnalité qui rend possible le dosage par étalonnage.</p>
 
       <details class="rap" open><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4M17 12h4"/><rect x="8" y="7" width="8" height="10" rx="1"/></svg>1 · Mesurer sans détruire<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
       <div class="def"><div class="t">Méthode physique, méthode chimique</div>
@@ -3031,7 +3031,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
       </div>
       <div class="def"><div class="t">Deuxième information : quelle espèce est présente</div>La position de <span class="ch">λ<sub>max</sub></span> et l'allure générale du spectre sont une <strong>signature</strong> de l'espèce colorée. On compare le spectre de l'échantillon à des spectres de référence : s'ils présentent le même maximum et la même allure, c'est la même espèce.</div>
       <p>Le lien avec la couleur est direct : la longueur d'onde absorbée détermine la couleur perçue, qui en est la <strong>complémentaire</strong>. Un maximum vers 630 nm, de l'orange-rouge, donne une solution bleue ; un maximum vers 470 nm, du bleu, donne une solution jaune.</p>
-      <div class="piege"><div class="t">Deux espèces, deux spectres</div>Si deux espèces absorbent toutes les deux à la longueur d'onde choisie, les absorbances <strong>s'additionnent</strong> et le dosage est faussé. C'est exactement ce que le TP 2 cherche à écarter : on vérifie que le sulfate de cuivre n'absorbe pas là où on mesure le colorant.</div>
+      <div class="piege"><div class="t">Deux espèces, deux spectres</div>Si deux espèces absorbent toutes les deux à la longueur d'onde choisie, les absorbances <strong>s'additionnent</strong> et le dosage est faussé. Le TP 2 écarte ce risque : on vérifie que le sulfate de cuivre n'absorbe pas là où on mesure le colorant.</div>
 <div class="isch" id="isch-beer">
   <span class="isch-tag">Schéma interactif</span>
   <div class="isch-t">Le E131 dans le spectrophotomètre</div>
@@ -3233,7 +3233,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
       <p>Parce que chaque ion transporte sa charge <strong>indépendamment des autres</strong>. Le courant total qui traverse la cellule est la somme des courants portés par chaque espèce, exactement comme le débit d'une autoroute est la somme des débits de ses voies. Additionner les λ[X], c'est additionner des courants.</p>
       <p>Cette additivité est aussi la <strong>raison de la limite du modèle</strong> : elle suppose que les ions s'ignorent. Elle ne peut donc tenir qu'en solution diluée.</p>
       </div>
-      <div class="def"><div class="t">D'où vient l'unité de λ</div>De sa définition, comme toujours. <span class="ch">λ = σ / [X]</span>, donc l'unité est <span class="ch">(S·m<sup>−1</sup>) / (mol·m<sup>−3</sup>) = S·m²·mol<sup>−1</sup></span>. Le mètre carré n'a rien de mystérieux : c'est le résultat de la division de m<sup>−1</sup> par m<sup>−3</sup>. Et c'est <strong>cette unité qui impose</strong> d'exprimer les concentrations en mol·m<sup>−3</sup>, pas une convention arbitraire.</div>
+      <div class="def"><div class="t">D'où vient l'unité de λ</div>De sa définition, comme toujours. <span class="ch">λ = σ / [X]</span>, donc l'unité est <span class="ch">(S·m<sup>−1</sup>) / (mol·m<sup>−3</sup>) = S·m²·mol<sup>−1</sup></span>. Le mètre carré vient de la division de m<sup>−1</sup> par m<sup>−3</sup>. C'est <strong>cette unité qui impose</strong> d'exprimer les concentrations en mol·m<sup>−3</sup>, pas une convention arbitraire.</div>
       <div class="exemple"><div class="t">Pourquoi H₃O⁺ et HO⁻ conduisent deux à sept fois mieux que les autres ions</div>
       <p>Parce qu'ils ne se déplacent pas vraiment. Un ion sodium doit traverser physiquement la solution, en écartant les molécules d'eau sur son passage : c'est lent. Un ion oxonium, lui, peut se contenter de <strong>passer son proton à la molécule d'eau voisine</strong>, qui devient à son tour un ion oxonium et recommence.</p>
       <p>La charge progresse alors de proche en proche, par relais, sans qu'aucun atome ne parcoure vraiment la distance, comme une vague dans un stade avance bien plus vite que les spectateurs. D'où une conductivité molaire ionique exceptionnellement élevée.</p>
@@ -4009,7 +4009,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
         <p><strong>6.</strong> Avec <span class="ch">σ<sub>f</sub> = 878,4 mS·m<sup>−1</sup></span> et <span class="ch">c₂ = 100 mol·m<sup>−3</sup></span> :</p>
         <div class="eqc">878,4 = 5,0 × 50 + 7,6 c₁ + 19,8 × (50 − c₁) = 250 + 990 − 12,2 c₁</div>
         <div class="eqc">c₁ = <span class="frac"><span>1240 − 878,4</span><span>12,2</span></span> = 29,6 mol·m<sup>−3</sup> ≈ <strong>3,0 × 10<sup>−2</sup> mol·L<sup>−1</sup></strong></div>
-        <div class="def"><div class="t">Ce que prouve la convergence</div>Trois méthodes indépendantes (conductimétrie directe, spectrophotométrie, conductimétrie après précipitation) donnent 3,01 · 3,0 · 2,96 × 10<sup>−2</sup> mol·L<sup>−1</sup>. C'est exactement l'argument attendu en conclusion : la concordance de méthodes reposant sur des principes physiques différents est la meilleure validation possible d'un résultat.</div>
+        <div class="def"><div class="t">Ce que prouve la convergence</div>Trois méthodes indépendantes (conductimétrie directe, spectrophotométrie, conductimétrie après précipitation) donnent 3,01 · 3,0 · 2,96 × 10<sup>−2</sup> mol·L<sup>−1</sup>. C'est l'argument attendu en conclusion : la concordance de méthodes reposant sur des principes physiques différents est la meilleure validation possible d'un résultat.</div>
         <div class="piege"><div class="t">Pourquoi la conductivité augmente après précipitation</div>On pourrait croire l'inverse, puisqu'on retire des ions nickel de la solution. Mais on ajoute en même temps un large excès de soude, et l'ion <span class="ch">HO<sup>−</sup></span> a une conductivité molaire ionique deux fois supérieure à celle du nickel. Le bilan est positif : σ passe de 7,556 à 8,784 mS·cm<sup>−1</sup>.</div>
       </div></details>
       </div></details>
@@ -4072,7 +4072,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
         <p><strong>3.</strong> On écrit le résultat avec son incertitude :</p>
         <div class="eqc">σ = 2,730 ± 0,003 mS·cm<sup>−1</sup> &nbsp;&nbsp;soit&nbsp;&nbsp; 2,727 &lt; σ &lt; 2,733 mS·cm<sup>−1</sup></div>
         <div class="def"><div class="t">D'où vient le 2√3</div>L'appareil affiche 2,73, ce qui signifie que la vraie valeur est quelque part entre 2,725 et 2,735 : un intervalle de largeur d, sans qu'aucune position y soit plus probable qu'une autre. Pour une telle distribution uniforme, l'écart type vaut <span class="ch">d/(2√3)</span>. Ce n'est pas à démontrer, mais savoir que l'incertitude est <strong>plus petite</strong> que la résolution, et non égale, évite de surestimer l'erreur.</div>
-        <div class="piege"><div class="t">Le lien avec le TP 1 du chapitre 1</div>C'est exactement le raisonnement inverse de celui tenu sur le pH-mètre. Là, l'incertitude dominante n'était <em>pas</em> la résolution mais l'étalonnage et la dérive, d'où u(pH) = 0,1 et non 0,01. Ici, en revanche, l'énoncé impose de ne considérer que la résolution : d'où un résultat bien plus fin.</div>
+        <div class="piege"><div class="t">Le lien avec le TP 1 du chapitre 1</div>C'est le raisonnement inverse de celui tenu sur le pH-mètre. Là, l'incertitude dominante n'était <em>pas</em> la résolution mais l'étalonnage et la dérive, d'où u(pH) = 0,1 et non 0,01. Ici, en revanche, l'énoncé impose de ne considérer que la résolution : d'où un résultat bien plus fin.</div>
       </div></details>
       </div></details>
 
@@ -4131,7 +4131,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
         <div class="eqc">H—CO—NH—CH<sub>2</sub>—CH<sub>3</sub> &nbsp;&nbsp;(N-éthylméthanamide)</div>
         <p>La première porte un groupe <span class="ch">NH<sub>2</sub></span>, les deux autres un groupe <span class="ch">NH</span>.</p>
         <p><strong>3.</strong> Le spectre présente <strong>deux</strong> bandes dans la zone 3300 – 3500 cm<sup>−1</sup>. D'après l'indication de l'énoncé, cela correspond à un groupe <span class="ch">NH<sub>2</sub></span>, donc à un azote portant deux hydrogènes. X est le <strong>propanamide</strong>.</p>
-        <div class="def"><div class="t">Ce que l'exercice apprend vraiment</div>L'infrarouge ne distingue normalement pas deux isomères de la même famille. Ici il y parvient, mais <strong>uniquement</strong> grâce à une information supplémentaire fournie par l'énoncé : le décompte des bandes N—H. Sans cette donnée, le spectre aurait seulement dit « il y a un amide ». C'est la limite de la méthode, et savoir l'énoncer fait partie de la réponse.</div>
+        <div class="def"><div class="t">Ce que l'exercice apprend</div>L'infrarouge ne distingue normalement pas deux isomères de la même famille. Ici il y parvient, mais <strong>uniquement</strong> grâce à une information supplémentaire fournie par l'énoncé : le décompte des bandes N—H. Sans cette donnée, le spectre aurait seulement dit « il y a un amide ». C'est la limite de la méthode, et savoir l'énoncer fait partie de la réponse.</div>
         <div class="piege"><div class="t">Si le spectre n'avait montré qu'une bande</div>On ne pourrait pas trancher entre le N-méthyléthanamide et le N-éthylméthanamide : tous deux portent un seul N—H et un C=O, et leurs spectres se ressemblent dans la zone des groupes caractéristiques. Il faudrait une autre technique, ou la zone d'empreinte digitale, hors programme.</div>
       </div></details>
       </div></details>
@@ -4350,7 +4350,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
 
       <details class="corr"><summary>Voir la correction complète</summary><div class="in prose">
 
-        <p class="som-t">PARTIE A: IDENTIFIER</p>
+        <p class="som-t">PARTIE A : IDENTIFIER</p>
         <p><strong>A1.</strong> 525 nm correspond au <strong>vert</strong>. La solution absorbe donc le vert et laisse passer tout le reste du visible. L'œil perçoit la couleur complémentaire du vert, c'est-à-dire le <strong>pourpre</strong> : ce qui correspond bien au rose observé.</p>
         <p><strong>A2.</strong> On travaille à <span class="ch">λ = 525 nm</span>, le maximum d'absorption, pour deux raisons :</p>
         <ul>
@@ -4379,7 +4379,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
         <div class="eqc">k = <span class="frac"><span>0,240</span><span>10,0 × 10<sup>−5</sup></span></span> = 2,4 × 10<sup>3</sup> L·mol<sup>−1</sup></div>
         <p><strong>B5.</strong> Le coefficient directeur d'une droite <span class="ch">A = f(c)</span> vaut <span class="ch">k = ε × ℓ</span>, et non ε seul :</p>
         <div class="eqc">ε × ℓ = 2,4 × 10<sup>3</sup> × 1,0 = 2,4 × 10<sup>3</sup> L·mol<sup>−1</sup></div>
-        <p>C'est exactement la valeur trouvée expérimentalement. <strong>L'étalonnage est cohérent avec la donnée tabulée</strong>, ce qui valide à la fois le protocole et la cuve utilisée. Les unités concordent aussi : L·mol<sup>−1</sup>·cm<sup>−1</sup> × cm = L·mol<sup>−1</sup>.</p>
+        <p>On retrouve la valeur obtenue expérimentalement. <strong>L'étalonnage est cohérent avec la donnée tabulée</strong>, ce qui valide à la fois le protocole et la cuve utilisée. Les unités concordent aussi : L·mol<sup>−1</sup>·cm<sup>−1</sup> × cm = L·mol<sup>−1</sup>.</p>
         <p><strong>B6.</strong></p>
         <div class="eqc">c = <span class="frac"><span>A</span><span>k</span></span> = <span class="frac"><span>0,151</span><span>2,4 × 10<sup>3</sup></span></span> = 6,3 × 10<sup>−5</sup> mol·L<sup>−1</sup></div>
         <p>Cette valeur est bien à l'intérieur du domaine étalonné (entre S₃ et S₄), donc exploitable.</p>
@@ -4649,7 +4649,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
           <button class="qcm-opt" data-r="1">mol·m⁻³</button>
           <button class="qcm-opt" data-r="0">mmol·L⁻¹</button>
           <button class="qcm-opt" data-r="0">g·L⁻¹</button>
-          <div class="qcm-exp">Sinon l'erreur est d'un facteur mille. C'est exactement ce qui se passe à l'exercice 15 si on oublie la conversion : on trouve 4,96 × 10⁻³ au lieu de 4,96 S·m⁻¹.</div>
+          <div class="qcm-exp">Sinon l'erreur est d'un facteur mille. C'est ce qui arrive à l'exercice 15 si on oublie la conversion : on trouve 4,96 × 10⁻³ au lieu de 4,96 S·m⁻¹.</div>
         </div>
         <div class="exo"><div class="q">4. Une conductivité de 1 mS·cm⁻¹ vaut…</div>
           <button class="qcm-opt" data-r="0">1 S·m⁻¹</button>
@@ -4903,7 +4903,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
 <section class="part" id="c3-cours">
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M8 7.5h7M8 11h5"/></svg>Cours</h2>
 <div class="prose">
-<p>Le chapitre 2 mesurait sans toucher. Celui-ci fait <strong>réagir</strong> l'espèce à doser, et en tire sa quantité de matière avec une précision qu'aucune méthode physique n'atteint aussi simplement. Tout repose sur un seul instant : l'<strong>équivalence</strong>.</p>
+<p>Au chapitre 2, on mesurait sans toucher à la solution. Ici, on fait <strong>réagir</strong> l'espèce à doser pour en tirer sa quantité de matière, avec une précision qu'aucune méthode physique n'atteint aussi simplement. Tout repose sur un instant précis, l'<strong>équivalence</strong>.</p>
 <details class="rap"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v7L4 19a2 2 0 0 0 1.8 3h12.4A2 2 0 0 0 20 19l-5-9V3"/><path d="M8 3h8"/></svg>1 · Titrer : faire réagir pour mesurer<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
 
 <div class="def"><div class="t">Vocabulaire</div><p>Le <strong>réactif titré</strong> est l'espèce dont on cherche la quantité. Il est placé dans le bécher, avec un volume connu prélevé à la pipette jaugée.</p><p>Le <strong>réactif titrant</strong> est l'espèce de concentration connue placée dans la burette, qu'on verse progressivement.</p></div>
@@ -5237,7 +5237,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
 <p>Réaction support : <span class="ch">Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq) → AgCl(s)</span>.</p>
 <p><strong>Avant l'équivalence</strong>, chaque ion argent qui précipite est remplacé dans la solution par un ion sodium versé. Or λ(Ag<sup>+</sup>) > λ(Na<sup>+</sup>) : la solution perd un ion qui conduit bien et gagne un ion qui conduit moins. <strong>La conductivité diminue.</strong></p>
 <p><strong>Après l'équivalence</strong>, il n'y a plus d'ions argent : les ions Na<sup>+</sup> et Cl<sup>−</sup> versés s'ajoutent sans réagir. <strong>La conductivité augmente.</strong></p></div>
-<div class="def"><div class="t">Pourquoi la pente est si raide pour l'acide chlorhydrique</div>Avant l'équivalence, chaque ion H<sub>3</sub>O<sup>+</sup> (λ = 35,0 mS·m²·mol<sup>−1</sup>) est remplacé par un ion Na<sup>+</sup> (λ = 5,01). La perte nette vaut 30 par mole remplacée : σ chute fortement. Après, chaque ajout apporte Na<sup>+</sup> + HO<sup>−</sup>, soit 5,01 + 19,8 = 24,8 : σ remonte, un peu moins vite qu'elle n'était descendue. C'est exactement le V dissymétrique du schéma. Les ions H<sub>3</sub>O<sup>+</sup> et HO<sup>−</sup> se déplacent par relais de proton entre molécules d'eau : d'où leurs λ hors normes, vues au chapitre 2.</div>
+<div class="def"><div class="t">Pourquoi la pente est si raide pour l'acide chlorhydrique</div>Avant l'équivalence, chaque ion H<sub>3</sub>O<sup>+</sup> (λ = 35,0 mS·m²·mol<sup>−1</sup>) est remplacé par un ion Na<sup>+</sup> (λ = 5,01). La perte nette vaut 30 par mole remplacée : σ chute fortement. Après, chaque ajout apporte Na<sup>+</sup> + HO<sup>−</sup>, soit 5,01 + 19,8 = 24,8 : σ remonte, un peu moins vite qu'elle n'était descendue. D'où le V dissymétrique du schéma. Les ions H<sub>3</sub>O<sup>+</sup> et HO<sup>−</sup> se déplacent par relais de proton entre molécules d'eau : d'où leurs λ hors normes, vues au chapitre 2.</div>
 <div class="piege"><div class="t">Pourquoi ajouter 150 ou 200 mL d'eau au départ ?</div>Chaque ajout de titrant augmente aussi le volume, donc dilue tous les ions : les « droites » se courberaient. En noyant le bécher dans un grand volume d'eau, les quelques millilitres versés deviennent négligeables, et les segments restent droits. On n'a pas besoin de connaître ce volume d'eau précisément : il ne change pas la quantité de titré, seulement sa concentration.</div>
 <div class="isch" id="isch-conducto">
   <span class="isch-tag">Schéma interactif</span>
@@ -5610,7 +5610,7 @@ r.addEventListener("input",maj); maj();
 <p class="exo-comp">Savoir-faire : <strong>C1</strong></p>
 <div class="enonce">On titre V = 20,0 mL d'acide chlorhydrique de concentration c inconnue par la soude (Na<sup>+</sup> ; HO<sup>−</sup>) à c<sub>B</sub> = 1,00 × 10<sup>−1</sup> mol·L<sup>−1</sup>, avec suivi pH-métrique.<br><strong>1.</strong> Faire le schéma du montage. <strong>2.</strong> Écrire l'équation de la réaction. <strong>3.</strong> Tracer pH = f(V<sub>B</sub>). <strong>4.</strong> Déterminer V<sub>E</sub>. <strong>5.</strong> Calculer c.<div class="tb-wrap"><table class="tb"><tr><th>V<sub>B</sub> (mL)</th><th>0</th><th>4,0</th><th>8,0</th><th>12,0</th><th>16,0</th><th>18,0</th><th>18,5</th><th>18,8</th><th>19,0</th><th>19,2</th><th>19,5</th><th>20,0</th><th>22,0</th><th>25,0</th></tr><tr><td>pH</td><td>1,0</td><td>1,2</td><td>1,4</td><td>1,7</td><td>2,1</td><td>2,6</td><td>2,9</td><td>3,3</td><td>7,0</td><td>10,7</td><td>11,1</td><td>11,4</td><td>11,9</td><td>12,1</td></tr></table></div></div>
 <details class="corr"><summary>Un indice</summary><div class="in prose">Cherche le point qui se trouve au milieu du saut de pH.</div></details><details class="corr"><summary>Voir la correction</summary><div class="in prose">
-<p><strong>1.</strong> Burette graduée contenant la soude, au-dessus d'un bécher contenant les 20,0 mL d'acide prélevés à la pipette jaugée, un barreau aimanté sur agitateur, et la sonde d'un pH-mètre étalonné plongée dans la solution : le montage de la fiche 1 du cours.</p><p><strong>2.</strong> Couples H<sub>3</sub>O<sup>+</sup>/H<sub>2</sub>O et H<sub>2</sub>O/HO<sup>−</sup> :</p><div class="eqc">H<sub>3</sub>O<sup>+</sup>(aq) + HO<sup>−</sup>(aq) → 2 H<sub>2</sub>O(l)</div><p><strong>3. et 4.</strong> Le pH monte lentement jusqu'à 18,8 mL, puis bondit de 3,3 à 10,7 entre 18,8 et 19,2 mL. Le point de pH 7,0 est au milieu du saut : <strong>V<sub>E</sub> = 19,0 mL</strong>. Pour un acide fort titré par une base forte, le pH à l'équivalence vaut 7 : c'est une vérification.</p><p><strong>5.</strong> Réaction mole à mole :</p><div class="eqc">c = <span class="frac"><span>c<sub>B</sub> × V<sub>E</sub></span><span>V</span></span> = <span class="frac"><span>1,00 × 10<sup>−1</sup> × 19,0</span><span>20,0</span></span> = 9,50 × 10<sup>−2</sup> mol·L<sup>−1</sup></div><div class="piege"><div class="t">Les points resserrés ne sont pas là par hasard</div>L'expérimentateur a mesuré tous les 0,2 à 0,3 mL entre 18,5 et 19,5 mL, et tous les 4 mL au début. C'est exactement le protocole du TP 4 : des points rapprochés là où le pH varie vite, sinon le saut ne serait représenté que par deux points.</div>
+<p><strong>1.</strong> Burette graduée contenant la soude, au-dessus d'un bécher contenant les 20,0 mL d'acide prélevés à la pipette jaugée, un barreau aimanté sur agitateur, et la sonde d'un pH-mètre étalonné plongée dans la solution : le montage de la fiche 1 du cours.</p><p><strong>2.</strong> Couples H<sub>3</sub>O<sup>+</sup>/H<sub>2</sub>O et H<sub>2</sub>O/HO<sup>−</sup> :</p><div class="eqc">H<sub>3</sub>O<sup>+</sup>(aq) + HO<sup>−</sup>(aq) → 2 H<sub>2</sub>O(l)</div><p><strong>3. et 4.</strong> Le pH monte lentement jusqu'à 18,8 mL, puis bondit de 3,3 à 10,7 entre 18,8 et 19,2 mL. Le point de pH 7,0 est au milieu du saut : <strong>V<sub>E</sub> = 19,0 mL</strong>. Pour un acide fort titré par une base forte, le pH à l'équivalence vaut 7 : c'est une vérification.</p><p><strong>5.</strong> Réaction mole à mole :</p><div class="eqc">c = <span class="frac"><span>c<sub>B</sub> × V<sub>E</sub></span><span>V</span></span> = <span class="frac"><span>1,00 × 10<sup>−1</sup> × 19,0</span><span>20,0</span></span> = 9,50 × 10<sup>−2</sup> mol·L<sup>−1</sup></div><div class="piege"><div class="t">Les points resserrés ne sont pas là par hasard</div>L'expérimentateur a mesuré tous les 0,2 à 0,3 mL entre 18,5 et 19,5 mL, et tous les 4 mL au début. C'est le protocole du TP 4 : des points rapprochés là où le pH varie vite, sinon le saut ne serait représenté que par deux points.</div>
 </div></details>
 </div></details>
 <details class="rap"><summary><span class="lvl d1">Essentiel</span>13 · Titrage de l'ammoniaque<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
@@ -5773,7 +5773,7 @@ print("VE =", round(VE*1e3, 1), "mL")   # affiche 10.0 mL</pre><p>Le programme t
 <h3 style="margin-top:30px">Problèmes type bac</h3>
 <p class="exo-comp">Sujets inventés, sur le modèle des sujets officiels</p><details class="rap"><summary><span class="lvl dmaison">Bac · analyse de documents</span>P1 · Ce lait est-il encore frais ?<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
 <p class="exo-comp">Savoir-faire : <strong>C1</strong>, durée conseillée : 35 min</p>
-<div class="enonce"><p><strong>Doc 1 : L'acidité du lait.</strong> En vieillissant, le lait s'acidifie : des bactéries transforment le lactose en acide lactique C<sub>3</sub>H<sub>6</sub>O<sub>3</sub>, un monoacide de masse molaire 90,1 g·mol<sup>−1</sup>. On exprime l'acidité en <strong>degrés Dornic</strong> : 1 °D correspond à 0,1 g·L<sup>−1</sup> d'acide lactique. Un lait frais titre de 15 à 18 °D ; au-delà, il commence à tourner.</p><p><strong>Doc 2 – Le titrage.</strong> On titre 10,0 mL de lait par la soude à 0,050 mol·L<sup>−1</sup>, avec suivi pH-métrique :</p><div class="tb-wrap"><table class="tb"><tr><th>V<sub>B</sub> (mL)</th><th>0</th><th>2,0</th><th>3,0</th><th>4,0</th><th>4,2</th><th>4,3</th><th>4,4</th><th>4,5</th><th>4,6</th><th>5,0</th><th>6,0</th></tr><tr><td>pH</td><td>6,6</td><td>7,0</td><td>7,3</td><td>7,7</td><td>8,0</td><td>8,5</td><td>9,2</td><td>9,8</td><td>10,1</td><td>10,6</td><td>11,0</td></tr></table></div><p><strong>Doc 3 : Indicateurs.</strong> Bleu de bromothymol 6,0 – 7,6 · phénolphtaléine 8,2 – 10,0.</p><p><strong>1.</strong> Écrire l'équation de la réaction support, en notant l'acide lactique AH. <strong>2.</strong> Déterminer V<sub>E</sub>. <strong>3.</strong> En déduire la concentration en masse d'acide lactique, puis l'acidité en degrés Dornic. <strong>4.</strong> Ce lait est-il frais ? <strong>5.</strong> La méthode Dornic historique utilise un indicateur : lequel, et pourquoi ?</p></div>
+<div class="enonce"><p><strong>Doc 1 : L'acidité du lait.</strong> En vieillissant, le lait s'acidifie : des bactéries transforment le lactose en acide lactique C<sub>3</sub>H<sub>6</sub>O<sub>3</sub>, un monoacide de masse molaire 90,1 g·mol<sup>−1</sup>. On exprime l'acidité en <strong>degrés Dornic</strong> : 1 °D correspond à 0,1 g·L<sup>−1</sup> d'acide lactique. Un lait frais titre de 15 à 18 °D ; au-delà, il commence à tourner.</p><p><strong>Doc 2 : Le titrage.</strong> On titre 10,0 mL de lait par la soude à 0,050 mol·L<sup>−1</sup>, avec suivi pH-métrique :</p><div class="tb-wrap"><table class="tb"><tr><th>V<sub>B</sub> (mL)</th><th>0</th><th>2,0</th><th>3,0</th><th>4,0</th><th>4,2</th><th>4,3</th><th>4,4</th><th>4,5</th><th>4,6</th><th>5,0</th><th>6,0</th></tr><tr><td>pH</td><td>6,6</td><td>7,0</td><td>7,3</td><td>7,7</td><td>8,0</td><td>8,5</td><td>9,2</td><td>9,8</td><td>10,1</td><td>10,6</td><td>11,0</td></tr></table></div><p><strong>Doc 3 : Indicateurs.</strong> Bleu de bromothymol 6,0 – 7,6 · phénolphtaléine 8,2 – 10,0.</p><p><strong>1.</strong> Écrire l'équation de la réaction support, en notant l'acide lactique AH. <strong>2.</strong> Déterminer V<sub>E</sub>. <strong>3.</strong> En déduire la concentration en masse d'acide lactique, puis l'acidité en degrés Dornic. <strong>4.</strong> Ce lait est-il frais ? <strong>5.</strong> La méthode Dornic historique utilise un indicateur : lequel, et pourquoi ?</p></div>
 <details class="corr"><summary>Un indice</summary><div class="in prose">L'équivalence est au milieu de la partie la plus raide. Et le pH à l'équivalence sert pour la question 5.</div></details><details class="corr"><summary>Voir la correction</summary><div class="in prose">
 <p><strong>1.</strong></p><div class="eqc">AH(aq) + HO<sup>−</sup>(aq) → A<sup>−</sup>(aq) + H<sub>2</sub>O(l)</div><p><strong>2.</strong> La variation la plus rapide est entre 4,3 et 4,5 mL, centrée sur 4,4 mL : <strong>V<sub>E</sub> ≈ 4,4 mL</strong>, pour un pH à l'équivalence d'environ 9.</p><p><strong>3.</strong></p><div class="eqc">c = <span class="frac"><span>0,050 × 4,4</span><span>10,0</span></span> = 2,2 × 10<sup>−2</sup> mol·L<sup>−1</sup> &nbsp;⟹&nbsp; c<sub>m</sub> = 2,2 × 10<sup>−2</sup> × 90,1 = 1,98 g·L<sup>−1</sup></div><div class="eqc">acidité = 1,98 / 0,1 ≈ 19,8 °D</div><p><strong>4.</strong> 19,8 °D dépasse les 18 °D d'un lait frais : <strong>ce lait commence à tourner</strong>.</p><p><strong>5.</strong> La <strong>phénolphtaléine</strong> : le pH à l'équivalence, voisin de 9, est dans sa zone de virage (8,2 – 10,0). Le bleu de bromothymol virerait vers 7, bien avant l'équivalence : on sous-estimerait l'acidité.</p><div class="piege"><div class="t">Les deux conversions de la fin</div>On passe des mol·L<sup>−1</sup> aux g·L<sup>−1</sup> en multipliant par M, puis des g·L<sup>−1</sup> aux °D en divisant par 0,1. Inverser l'une ou l'autre donne un lait à 0,2 °D ou à 2 000 °D : <strong>le résultat doit tomber dans la plage du document</strong>, c'est le contrôle immédiat.</div>
 </div></details>
@@ -5782,7 +5782,7 @@ print("VE =", round(VE*1e3, 1), "mL")   # affiche 10.0 mL</pre><p>Le programme t
 <p class="exo-comp">Savoir-faire : <strong>C1</strong> · <strong>C2</strong> · <strong>C3</strong>, durée conseillée : 30 min</p>
 <div class="enonce"><p>L'étiquette d'un déboucheur indique : <strong>hydroxyde de sodium 20 %</strong>, densité 1,22. M(NaOH) = 40,0 g·mol<sup>−1</sup>.</p><p><strong>1.</strong> Calculer la concentration annoncée. <strong>2.</strong> On dilue le produit cent fois. Proposer un protocole. <strong>3.</strong> On titre 10,0 mL de la solution diluée par l'acide chlorhydrique à 5,0 × 10<sup>−2</sup> mol·L<sup>−1</sup>, après ajout de 200 mL d'eau, avec suivi conductimétrique. Prévoir V<sub>E</sub>. <strong>4.</strong> Justifier l'allure de la courbe. <em>λ en mS·m²·mol<sup>−1</sup> : H<sub>3</sub>O<sup>+</sup> 35,0 · HO<sup>−</sup> 19,8 · Cl<sup>−</sup> 7,63 · Na<sup>+</sup> 5,01.</em> <strong>5.</strong> L'intersection des droites donne V<sub>E</sub> = 11,9 mL. Calculer le titre massique réel et conclure. <strong>6.</strong> Quelles précautions ?</p></div>
 <details class="corr"><summary>Un indice</summary><div class="in prose">Pour la question 4, fais la liste des ions qui disparaissent, de ceux qui arrivent, et compare leurs λ.</div></details><details class="corr"><summary>Voir la correction</summary><div class="in prose">
-<p><strong>1.</strong></p><div class="eqc">c = <span class="frac"><span>0,20 × 1,22 × 1 000</span><span>40,0</span></span> = 6,10 mol·L<sup>−1</sup></div><p><strong>2.</strong> Pipette jaugée de 1,0 mL dans une fiole jaugée de 100,0 mL, complétée à l'eau distillée et homogénéisée. Solution diluée à 6,10 × 10<sup>−2</sup> mol·L<sup>−1</sup>.</p><p><strong>3.</strong> Mole à mole :</p><div class="eqc">V<sub>E</sub> = <span class="frac"><span>6,10 × 10<sup>−2</sup> × 10,0</span><span>5,0 × 10<sup>−2</sup></span></span> = 12,2 mL</div><p><strong>4.</strong> Ici c'est une <strong>base</strong> qu'on titre. Avant l'équivalence, chaque ion HO<sup>−</sup> (λ = 19,8) est remplacé par un ion Cl<sup>−</sup> (λ = 7,63) : σ diminue. Après, les ions H<sub>3</sub>O<sup>+</sup> et Cl<sup>−</sup> s'accumulent, soit 35,0 + 7,63 = 42,6 par mole : σ remonte très vite, bien plus vite qu'elle n'était descendue.</p><p><strong>5.</strong></p><div class="eqc">c<sub>diluée</sub> = <span class="frac"><span>5,0 × 10<sup>−2</sup> × 11,9</span><span>10,0</span></span> = 5,95 × 10<sup>−2</sup> mol·L<sup>−1</sup> &nbsp;⟹&nbsp; c = 5,95 mol·L<sup>−1</sup></div><div class="eqc">t = <span class="frac"><span>c × M</span><span>d × ρ<sub>eau</sub></span></span> = <span class="frac"><span>5,95 × 40,0</span><span>1 220</span></span> = 0,195 = 19,5 %</div><p>L'écart à l'étiquette vaut 2,5 % : le produit est <strong>conforme</strong> à l'arrondi près.</p><p><strong>6.</strong> Le produit est corrosif : blouse, gants, lunettes ; ne jamais pipeter à la bouche.</p><div class="def"><div class="t">Ce que l'exercice vérifie vraiment</div>Que la méthode de justification des pentes marche <em>dans l'autre sens</em>. Le cours traite un acide titré par une base ; ici c'est l'inverse, et la courbe n'est plus le même V : elle descend doucement, puis remonte en flèche. Réciter le cours ne suffit pas : il faut refaire le raisonnement ion par ion.</div>
+<p><strong>1.</strong></p><div class="eqc">c = <span class="frac"><span>0,20 × 1,22 × 1 000</span><span>40,0</span></span> = 6,10 mol·L<sup>−1</sup></div><p><strong>2.</strong> Pipette jaugée de 1,0 mL dans une fiole jaugée de 100,0 mL, complétée à l'eau distillée et homogénéisée. Solution diluée à 6,10 × 10<sup>−2</sup> mol·L<sup>−1</sup>.</p><p><strong>3.</strong> Mole à mole :</p><div class="eqc">V<sub>E</sub> = <span class="frac"><span>6,10 × 10<sup>−2</sup> × 10,0</span><span>5,0 × 10<sup>−2</sup></span></span> = 12,2 mL</div><p><strong>4.</strong> Ici c'est une <strong>base</strong> qu'on titre. Avant l'équivalence, chaque ion HO<sup>−</sup> (λ = 19,8) est remplacé par un ion Cl<sup>−</sup> (λ = 7,63) : σ diminue. Après, les ions H<sub>3</sub>O<sup>+</sup> et Cl<sup>−</sup> s'accumulent, soit 35,0 + 7,63 = 42,6 par mole : σ remonte très vite, bien plus vite qu'elle n'était descendue.</p><p><strong>5.</strong></p><div class="eqc">c<sub>diluée</sub> = <span class="frac"><span>5,0 × 10<sup>−2</sup> × 11,9</span><span>10,0</span></span> = 5,95 × 10<sup>−2</sup> mol·L<sup>−1</sup> &nbsp;⟹&nbsp; c = 5,95 mol·L<sup>−1</sup></div><div class="eqc">t = <span class="frac"><span>c × M</span><span>d × ρ<sub>eau</sub></span></span> = <span class="frac"><span>5,95 × 40,0</span><span>1 220</span></span> = 0,195 = 19,5 %</div><p>L'écart à l'étiquette vaut 2,5 % : le produit est <strong>conforme</strong> à l'arrondi près.</p><p><strong>6.</strong> Le produit est corrosif : blouse, gants, lunettes ; ne jamais pipeter à la bouche.</p><div class="def"><div class="t">Ce que l'exercice vérifie</div>Que la méthode de justification des pentes marche <em>dans l'autre sens</em>. Le cours traite un acide titré par une base ; ici c'est l'inverse, et la courbe n'est plus le même V : elle descend doucement, puis remonte en flèche. Réciter le cours ne suffit pas : il faut refaire le raisonnement ion par ion.</div>
 </div></details>
 </div></details>
 <details class="rap"><summary><span class="lvl dmaison">Bac · résolution de problème</span>P3 · Le sel de déneigement est-il conforme ?<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
@@ -5943,7 +5943,7 @@ for i in range(0, 41):
 <p>La lumière est une <strong>onde électromagnétique</strong> : elle se propage même dans le vide, à la célérité <span class="ch">c = 3,00 × 10<sup>8</sup> m·s<sup>−1</sup></span>. Une onde périodique est caractérisée par sa <strong>fréquence</strong> ν (le nombre d'oscillations par seconde, en hertz) et sa <strong>longueur d'onde</strong> λ (la distance parcourue pendant une période, en mètres).</p>
 <div class="formule"><div class="eqc">λ = <span class="frac"><span>c</span><span>ν</span></span> &nbsp;&nbsp;⇔&nbsp;&nbsp; ν = <span class="frac"><span>c</span><span>λ</span></span></div>
 <div class="fr">λ en m · c en m·s<sup>−1</sup> · ν en Hz (s<sup>−1</sup>)</div></div>
-<p>Pourquoi cette relation : pendant une période T = 1/ν, l'onde avance de c × T. C'est exactement la définition de λ. Donc λ = c × T = c/ν. Plus la fréquence est grande, plus la longueur d'onde est courte.</p>
+<p>Pourquoi cette relation : pendant une période T = 1/ν, l'onde avance de c × T. C'est la définition même de λ. Donc λ = c × T = c/ν. Plus la fréquence est grande, plus la longueur d'onde est courte.</p>
 <div class="tb-wrap"><table class="tb"><tr><th>Domaine</th><th>Longueur d'onde dans le vide</th><th>Exemple</th></tr><tr><td>Ultraviolet (UV)</td><td>de 10 nm à 400 nm</td><td>lampe à bronzer, stérilisation</td></tr><tr><td>Visible</td><td>de 400 nm (violet) à 800 nm (rouge)</td><td>laser rouge à 633 nm</td></tr><tr><td>Infrarouge (IR)</td><td>de 800 nm à 1 mm</td><td>télécommande (≈ 950 nm), rayonnement du corps humain (≈ 10 µm)</td></tr></table></div>
 <div class="piege"><div class="t">L'erreur d'unité la plus fréquente</div>Les longueurs d'onde sont données en nanomètres : <strong>1 nm = 10<sup>−9</sup> m</strong>. Dans λ = c/ν, la longueur d'onde doit être en mètres. 633 nm s'écrit 633 × 10<sup>−9</sup> m, et non 633 × 10<sup>−6</sup> m.</div>
 </div></details>
@@ -5976,7 +5976,7 @@ for i in range(0, 41):
 <section class="part" id="c4-cours">
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M8 7.5h7M8 11h5"/></svg>Cours</h2>
 <div class="prose">
-<p>En Première, le photon servait à expliquer les couleurs des spectres. Ici, il devient un vrai <strong>projectile</strong> : un grain de lumière qui peut arracher un électron à un métal, et dont l'énergie se convertit en courant électrique dans une cellule solaire. Le fil du chapitre tient en une phrase : <strong>un photon agit seul, et tout ce qui compte, c'est son énergie hν</strong>.</p>
+<p>En Première, le photon servait à expliquer les couleurs des spectres. Ici, on le traite comme un <strong>grain de lumière</strong> capable d'arracher un électron à un métal, et dont l'énergie se convertit en courant électrique dans une cellule solaire. Un photon agit seul, et <strong>seule compte son énergie hν</strong>.</p>
 
 <details class="rap"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13c1.5-3 3 3 4.5 0s3 3 4.5 0"/><path d="M14 11.5h7M18 8.5l3 3-3 3"/></svg>1 · La lumière, onde et particule : le photon<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
 <p>Selon l'expérience, la lumière se comporte de deux façons. Elle produit des <strong>interférences</strong> et de la <strong>diffraction</strong> : ce sont des comportements d'onde. Mais quand elle échange de l'énergie avec la matière, elle le fait par paquets indivisibles : c'est un comportement de particule. On parle de <strong>dualité onde-particule</strong> (ou onde-corpuscule) : ni l'image de l'onde ni celle de la particule ne suffit seule.</p>
@@ -6003,7 +6003,7 @@ for i in range(0, 41):
 <div data-anim="photon"></div>
 <div class="methode"><div class="t">Méthode : de la transition à la longueur d'onde</div><ol><li>Lire les deux niveaux sur le diagramme et calculer l'écart <span class="ch">|ΔE|</span> en eV.</li><li>Convertir en joules : multiplier par 1,60 × 10<sup>−19</sup>.</li><li>Calculer <span class="ch">λ = hc / |ΔE|</span>, en mètres, puis convertir en nm.</li><li>Situer λ : UV, visible ou IR. Contrôle rapide : λ (nm) ≈ 1 240 / |ΔE| (eV).</li></ol></div>
 <div class="exemple"><div class="t">La raie rouge de l'hydrogène (transition 3 → 2)</div><div class="eqc">|ΔE| = −1,51 − (−3,40) = 1,89 eV = 1,89 × 1,60 × 10<sup>−19</sup> = 3,024 × 10<sup>−19</sup> J</div><div class="eqc">λ = <span class="frac"><span>6,63 × 10<sup>−34</sup> × 3,00 × 10<sup>8</sup></span><span>3,024 × 10<sup>−19</sup></span></span> = 6,58 × 10<sup>−7</sup> m = 658 nm</div>C'est la raie Hα (656 nm mesurés ; l'écart vient de l'arrondi des niveaux), qui donne leur couleur rouge aux nébuleuses photographiées par les astronomes.</div>
-<div class="piege"><div class="t">Un atome ne prend pas « ce qu'il peut »</div>Un photon de 11 eV arrivant sur un atome d'hydrogène au repos n'est <strong>pas</strong> absorbé : aucun écart ne vaut 11 eV (1 → 2 vaut 10,2 eV, 1 → 3 vaut 12,1 eV). L'absorption est du tout ou rien. Seul un photon d'énergie supérieure à l'énergie d'ionisation (13,6 eV) peut être absorbé quelle que soit sa valeur : il arrache alors l'électron, et le surplus devient de l'énergie cinétique. C'est exactement l'idée de l'effet photoélectrique.</div>
+<div class="piege"><div class="t">Un atome ne prend pas « ce qu'il peut »</div>Un photon de 11 eV arrivant sur un atome d'hydrogène au repos n'est <strong>pas</strong> absorbé : aucun écart ne vaut 11 eV (1 → 2 vaut 10,2 eV, 1 → 3 vaut 12,1 eV). L'absorption est du tout ou rien. Seul un photon d'énergie supérieure à l'énergie d'ionisation (13,6 eV) peut être absorbé quelle que soit sa valeur : il arrache alors l'électron, et le surplus devient de l'énergie cinétique. C'est l'idée de l'effet photoélectrique.</div>
 <div class="isch" id="isch-niveaux">
   <span class="isch-tag">Schéma interactif</span>
   <div class="isch-t">Les niveaux de l'hydrogène : à toi de faire sauter l'électron</div>
@@ -6026,7 +6026,7 @@ for i in range(0, 41):
     <span><b id="isch-niveaux-dom">visible (rouge)</b></span>
   </div>
   <p class="isch-n" id="isch-niveaux-msg"></p>
-  <p class="isch-p">Niveaux du cours (arrondis) ; h = 6,63 × 10<sup>−34</sup> J·s, c = 3,00 × 10<sup>8</sup> m·s<sup>−1</sup>. Avec ces arrondis, la raie 3 → 2 sort à 658 nm, au lieu des 656 nm mesurés. La bande colorée ne montre que le visible (380 à 780 nm) ; les raies UV et IR sont comptées à côté.</p>
+  <p class="isch-p">Niveaux arrondis ; h = 6,63 × 10<sup>−34</sup> J·s, c = 3,00 × 10<sup>8</sup> m·s<sup>−1</sup>. Avec ces arrondis, la raie 3 → 2 sort à 658 nm, au lieu des 656 nm mesurés. La bande colorée ne montre que le visible (380 à 780 nm) ; les raies UV et IR sont comptées à côté.</p>
   <ol class="isch-defis">
     <li>Trouve les trois raies visibles qui arrivent toutes sur le niveau 2. <details><summary>Réponse</summary>3 → 2 (658 nm, rouge), 4 → 2 (488 nm, bleu-vert), 5 → 2 (435 nm, violet). Toutes les transitions qui finissent en n = 1 donnent de l'UV.</details></li>
     <li>Quelle transition correspond à un photon de 10,2 eV ? Est-il visible ? <details><summary>Réponse</summary>1 → 2 (absorption) ou 2 → 1 (émission) : 10,2 eV, λ ≈ 122 nm, ultraviolet, invisible.</details></li>
@@ -6164,7 +6164,7 @@ for i in range(0, 41):
 <div class="def"><div class="t">L'importance historique</div>Ces faits sont inexplicables par le modèle ondulatoire, qui triomphait depuis un siècle. Pour les expliquer, <strong>Einstein propose en 1905</strong> que la lumière est elle-même formée de quanta d'énergie hν (fiche 4). C'est l'un des actes de naissance de la <strong>physique quantique</strong>, et c'est pour ce travail, pas pour la relativité, qu'il reçoit le <strong>prix Nobel de physique en 1921</strong>. Millikan, qui voulait réfuter l'hypothèse, la confirme par ses mesures de 1916 et en tire une valeur précise de h.</div>
 </div></details>
 
-<details class="rap"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13c1.5-3 3 3 4.5 0s3 3 4.5 0"/><path d="M14 11.5h7M18 8.5l3 3-3 3"/></svg>4 · Le modèle particulaire explique tout : travail d'extraction et seuil<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
+<details class="rap"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13c1.5-3 3 3 4.5 0s3 3 4.5 0"/><path d="M14 11.5h7M18 8.5l3 3-3 3"/></svg>4 · Le modèle particulaire : travail d'extraction et seuil<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
 <p>L'idée d'Einstein : <strong>un photon interagit avec un seul électron</strong>, et lui cède <strong>toute</strong> son énergie hν d'un coup, ou rien. Le photon disparaît ; l'électron reçoit hν.</p>
 <div class="def"><div class="t">Travail d'extraction Φ (ou W<sub>0</sub>)</div>Énergie <strong>minimale</strong> qu'il faut fournir à un électron pour l'arracher à la surface d'un métal. Elle est propre au métal : les électrons sont plus ou moins liés selon l'élément.</div>
 <p>Il y a donc effet photoélectrique seulement si un photon apporte au moins Φ. La condition et le seuil s'en déduisent :</p>
@@ -6744,7 +6744,7 @@ function maj(){
 <p class="exo-comp">Sujets inventés, sur le modèle des sujets officiels</p>
 <details class="rap"><summary><span class="lvl dmaison">Bac · analyse de documents</span>P1 · Pourquoi l'appareil photo ne voit pas la chaleur ?<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
 <p class="exo-comp">Savoir-faire : <strong>C2</strong> · <strong>C7</strong> · <strong>C8</strong>, durée conseillée : 30 min</p>
-<div class="enonce"><p><strong>Doc. 1 – Le capteur d'un smartphone.</strong> Il est formé de millions de photosites en silicium. Dans chacun, un photon absorbé libère au plus un électron ; l'appareil compte les électrons accumulés pendant la pose. Le silicium ne libère un électron que si le photon apporte au moins 1,12 eV.</p><p><strong>Doc. 2 – Le rayonnement d'un corps.</strong> Tout corps rayonne ; la longueur d'onde où ce rayonnement est maximal vaut λ<sub>max</sub> ≈ 2,9 × 10<sup>−3</sup> / T (λ en m, T en kelvins). La peau humaine est à environ 306 K.</p><p><strong>Doc. 3 : Un filtre devant le capteur.</strong> Les constructeurs placent devant le capteur un filtre qui bloque les longueurs d'onde supérieures à 700 nm.</p><p><strong>1.</strong> Calculer la longueur d'onde maximale qu'un photosite au silicium peut détecter. <strong>2.</strong> Calculer λ<sub>max</sub> pour la peau humaine et l'énergie d'un photon à cette longueur d'onde. Conclure : un capteur de smartphone peut-il « voir » la chaleur du corps ? <strong>3.</strong> Proposer une raison à la présence du filtre du doc. 3. <strong>4.</strong> Expliquer pourquoi le nombre d'électrons accumulés traduit la luminosité de la scène.</p></div>
+<div class="enonce"><p><strong>Doc. 1 : Le capteur d'un smartphone.</strong> Il est formé de millions de photosites en silicium. Dans chacun, un photon absorbé libère au plus un électron ; l'appareil compte les électrons accumulés pendant la pose. Le silicium ne libère un électron que si le photon apporte au moins 1,12 eV.</p><p><strong>Doc. 2 : Le rayonnement d'un corps.</strong> Tout corps rayonne ; la longueur d'onde où ce rayonnement est maximal vaut λ<sub>max</sub> ≈ 2,9 × 10<sup>−3</sup> / T (λ en m, T en kelvins). La peau humaine est à environ 306 K.</p><p><strong>Doc. 3 : Un filtre devant le capteur.</strong> Les constructeurs placent devant le capteur un filtre qui bloque les longueurs d'onde supérieures à 700 nm.</p><p><strong>1.</strong> Calculer la longueur d'onde maximale qu'un photosite au silicium peut détecter. <strong>2.</strong> Calculer λ<sub>max</sub> pour la peau humaine et l'énergie d'un photon à cette longueur d'onde. Conclure : un capteur de smartphone peut-il « voir » la chaleur du corps ? <strong>3.</strong> Proposer une raison à la présence du filtre du doc. 3. <strong>4.</strong> Expliquer pourquoi le nombre d'électrons accumulés traduit la luminosité de la scène.</p></div>
 <details class="corr"><summary>Un indice</summary><div class="in prose">Question 3 : entre 700 nm et la limite de la question 1, le silicium est sensible à une lumière que l'œil ne voit pas.</div></details>
 <details class="corr"><summary>Voir la correction</summary><div class="in prose">
 <p><strong>1.</strong> λ<sub>0</sub> = hc / (1,12 × 1,60 × 10<sup>−19</sup>) = 1,11 × 10<sup>−6</sup> m ≈ <strong>1 110 nm</strong>.</p>
@@ -7125,7 +7125,7 @@ function maj(){
 <section class="part" id="c5-cours">
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M8 7.5h7M8 11h5"/></svg>Cours</h2>
 <div class="prose">
-<p>Une étoile, la Lune, une planète sont trop loin pour qu'on s'en approche. La lunette ne les rapproche pas : elle <strong>augmente l'angle</strong> sous lequel on les voit. Le fil du chapitre tient en deux phrases : <strong>l'objectif fabrique une petite image réelle de l'astre, l'oculaire la regarde comme une loupe</strong> ; et le gain se mesure par un rapport d'angles, <strong>G = α′/α</strong>, qui ne dépend que des deux distances focales.</p>
+<p>Une étoile, la Lune, une planète sont trop loin pour qu'on s'en approche. La lunette ne les rapproche pas : elle <strong>augmente l'angle</strong> sous lequel on les voit. <strong>L'objectif fabrique une petite image réelle de l'astre, que l'oculaire regarde comme une loupe</strong>, et le gain se mesure par un rapport d'angles, <strong>G = α′/α</strong>, qui ne dépend que des deux distances focales.</p>
 <div class="def"><div class="t">Le manuel</div>Manuel Lelivrescolaire en ligne, Physique-Chimie Terminale spécialité, chapitre 19 « Lunette astronomique » : cours p. 517-519, bilan p. 520, QCM p. 521, exercices p. 522 à 529.</div>
 
 <details class="rap"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>1 · Une lentille face à un objet à l'infini<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
@@ -7138,7 +7138,7 @@ function maj(){
 <div class="def"><div class="t">À retenir</div><ul><li>Objet à l'infini → <strong>image dans le plan focal image</strong> de la lentille.</li><li>Objet dans le plan focal objet → <strong>image à l'infini</strong> : les rayons issus d'un même point ressortent parallèles, dans la direction du rayon passant par O.</li></ul></div>
 <p><strong>La taille de l'image dans le plan focal.</strong> Dans le triangle rectangle OF′B′, l'angle en O vaut α (le rayon passant par O n'est pas dévié). Donc tan α = F′B′ / f′, et pour un petit angle :</p>
 <div class="formule"><div class="eqc">F′B′ = f′ × tan α ≈ f′ × α</div><div class="fr">α en rad · F′B′ et f′ dans la même unité</div></div>
-<div class="exemple"><div class="t">L'image de la Lune au foyer d'un objectif de 700 mm</div>La Lune est vue sous α = 9,0 × 10<sup>−3</sup> rad. Son image dans le plan focal mesure 700 × 9,0 × 10<sup>−3</sup> ≈ 6,3 mm. Avec un objectif de 2 000 mm, elle mesurerait 18 mm : <strong>plus la focale est longue, plus l'image est grande</strong>. C'est exactement la question 1 du TP 7.</div>
+<div class="exemple"><div class="t">L'image de la Lune au foyer d'un objectif de 700 mm</div>La Lune est vue sous α = 9,0 × 10<sup>−3</sup> rad. Son image dans le plan focal mesure 700 × 9,0 × 10<sup>−3</sup> ≈ 6,3 mm. Avec un objectif de 2 000 mm, elle mesurerait 18 mm : <strong>plus la focale est longue, plus l'image est grande</strong>. C'est la question 1 du TP 7.</div>
 </div></details>
 
 <details class="rap"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15 18 6l2 3.4L5 18.4z"/><path d="M11 12l-3 9M11 12l3 9"/></svg>2 · Le modèle de la lunette astronomique afocale<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
@@ -9122,7 +9122,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
 <li><strong>Fil de diamètre a ≡ fente de largeur a</strong> : on mesure un cheveu (≈ 80 µm), un fil de suture…</li>
 <li>Lumière blanche : centre blanc, bords irisés ; le rouge s'étale plus que le bleu.</li></ul>
 <h3>6 · Exploiter des mesures</h3>
-<ul><li><strong>L = k × (1/a)</strong>, k = 2λD : L = f(1/a) est une <strong>droite passant par l'origine</strong> de pente 2λD.</li>
+<ul><li><strong>L = k × (1/a)</strong> avec k = 2λD : L = f(1/a) est une <strong>droite passant par l'origine</strong> de pente 2λD.</li>
 <li>θ = f(1/a) : droite de pente <strong>λ</strong>.</li>
 <li>Étalonnage : pente k lue sur un point <strong>de la droite</strong>, puis a<sub>inconnu</sub> = k / L.</li>
 <li>Lire L entre les deux <strong>premiers minima</strong> du profil d'intensité, ou par l'<strong>échelle</strong> d'une photo.</li>
@@ -9436,7 +9436,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
 <p>Une ambulance passe, sirène allumée. Tant qu'elle s'approche, le son paraît <strong>plus aigu</strong> ; dès qu'elle s'éloigne, il devient <strong>plus grave</strong>, alors que la sirène émet toujours la même note. Le même effet s'entend au passage d'une voiture qui klaxonne ou d'une moto sur un circuit.</p>
 <div class="def"><div class="t">Définition</div>L'<strong>effet Doppler</strong> est la différence entre la fréquence <strong>reçue</strong> par un observateur et la fréquence <strong>émise</strong> par une source, quand la source et l'observateur sont <strong>en mouvement l'un par rapport à l'autre</strong>. Il concerne toutes les ondes périodiques, sonores comme électromagnétiques.</div>
 <div data-anim="doppler"></div>
-<p><strong>Pourquoi ?</strong> Chaque crête de l'onde part de l'endroit où se trouvait la source au moment de son émission, puis s'étend en cercle à la célérité v<sub>onde</sub>. Comme la source avance entre deux émissions, elle « rattrape » en partie la crête précédente :</p>
+<p>Chaque crête de l'onde part de l'endroit où se trouvait la source au moment de son émission, puis s'étend en cercle à la célérité v<sub>onde</sub>. Comme la source avance entre deux émissions, elle « rattrape » en partie la crête précédente :</p>
 <ul><li><strong>devant</strong> la source, les crêtes sont plus <strong>serrées</strong> : la longueur d'onde est plus courte, l'observateur en reçoit plus par seconde, la fréquence reçue est plus <strong>élevée</strong> (son plus aigu) ;</li>
 <li><strong>derrière</strong>, les crêtes sont plus <strong>espacées</strong> : longueur d'onde plus grande, fréquence reçue plus <strong>faible</strong> (son plus grave).</li></ul>
 <div class="formule"><div class="t">Décalage Doppler en fréquence</div><div class="eqc">Δf = f<sub>rec</sub> − f<sub>em</sub></div><div class="fr">Δf &gt; 0 si la source s'approche · Δf &lt; 0 si elle s'éloigne · en Hz</div></div>
@@ -10334,12 +10334,12 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
       <ul>
         <li><strong>« Proposer / élaborer un protocole »</strong> ; tu rédiges une démarche à partir des documents : matériel choisi (et pourquoi), étapes numérotées, grandeurs mesurées, schéma si utile. On note la <em>pertinence</em>, pas l'élégance littéraire.</li>
         <li><strong>« Mettre en œuvre »</strong> : tu réalises le montage et les mesures. On évalue les <em>gestes</em> : rinçages, lecture du ménisque, sécurité, organisation de la paillasse.</li>
-        <li><strong>« Exploiter / valider »</strong>, calculs, courbe, comparaison à une valeur de référence, conclusion avec incertitude.</li>
+        <li><strong>« Exploiter / valider »</strong> : calculs, courbe, comparaison à une valeur de référence, conclusion avec incertitude.</li>
       </ul>
       <div class="methode"><div class="t">Les appels au professeur</div>
         <ol>
           <li>Le sujet comporte des <strong>appels</strong> (« Appel n°1 », signalés par une main) : lève la main et fais vérifier <em>avant de continuer</em>.</li>
-          <li>Si tu es bloqué·e, appelle quand même : le professeur peut débloquer avec une aide (« coup de pouce »), au prix de quelques points seulement. Rester bloqué 20 minutes coûte bien plus cher.</li>
+          <li>Si tu es bloqué·e, appelle quand même : l'examinateur peut débloquer avec une aide (« coup de pouce »), au prix de quelques points seulement. Rester bloqué 20 minutes coûte bien plus cher.</li>
           <li>Verbalise ce que tu fais pendant les vérifications : « je rince la burette avec la solution titrante » montre que le geste est compris.</li>
         </ol>
       </div>
@@ -10446,12 +10446,12 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
           <defs><marker id="fle" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L6,3.5 L0,7 z" fill="currentColor"/></marker></defs>
           <g fill="currentColor" font-family="sans-serif" font-size="11" text-anchor="middle">
             <text x="64" y="60">peser m = n × M</text><text x="64" y="74" opacity=".7">coupelle + tare</text>
-            <text x="214" y="60">verser via entonnoir</text><text x="214" y="74" opacity=".7">rincer la coupelle !</text>
+            <text x="214" y="60">verser via entonnoir</text><text x="214" y="74" opacity=".7">rincer la coupelle</text>
             <text x="380" y="60">eau aux 2/3, agiter</text><text x="380" y="74" opacity=".7">jusqu'à dissolution</text>
             <text x="543" y="60">compléter au trait</text><text x="543" y="74" opacity=".7">boucher, retourner</text>
           </g>
         </svg>
-        <div class="cap">Le rinçage de la coupelle et de l'entonnoir (à l'eau distillée, vers la fiole) garantit que TOUT le solide pesé finit dans la solution.</div>
+        <div class="cap">Le rinçage de la coupelle et de l'entonnoir (à l'eau distillée, vers la fiole) garantit que <strong>tout</strong> le solide pesé finit dans la solution.</div>
       </div>
       <h4>Par dilution d'une solution mère</h4>
       <p>Le geste complet est schématisé dans les rappels du chapitre 1 (pipette jaugée → fiole jaugée). L'enchaînement à réciter : calculer <span class="m">V<sub class="u">m</sub> = C<sub class="u">f</sub>V<sub class="u">f</sub>/C<sub class="u">m</sub></span> → prélever à la pipette jaugée → verser en fiole jaugée → compléter au trait à l'eau distillée → homogénéiser.</p>
@@ -10484,7 +10484,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
           <rect x="204" y="30" width="20" height="130" fill="#E45C10" opacity=".14"/>
           <g fill="currentColor" font-family="sans-serif" font-size="11.5">
             <text x="250" y="52">burette graduée :</text><text x="250" y="66" font-weight="bold">solution titrante</text><text x="250" y="80" opacity=".7">concentration connue C₁</text>
-            <text x="268" y="252">bécher : solution titrée</text><text x="268" y="266" opacity=".7">volume précis V₂ (pipette !)</text><text x="268" y="280" opacity=".7">+ indicateur coloré</text>
+            <text x="268" y="252">bécher : solution titrée</text><text x="268" y="266" opacity=".7">volume précis V₂ (pipette)</text><text x="268" y="280" opacity=".7">+ indicateur coloré</text>
             <text x="290" y="322">agitateur magnétique</text>
             <text x="96" y="290" opacity=".7">potence</text>
           </g>
@@ -10495,7 +10495,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
             <text x="150" y="344">+ feuille blanche sous le bécher pour bien voir le virage</text>
           </g>
         </svg>
-        <div class="cap">Le montage canonique. La solution titrée est TOUJOURS prélevée à la pipette jaugée : son volume entre dans le calcul final.</div>
+        <div class="cap">Le montage canonique. La solution titrée est <strong>toujours</strong> prélevée à la pipette jaugée : son volume entre dans le calcul final.</div>
       </div>
       <div class="methode"><div class="t">Protocole</div>
         <ol>
@@ -10596,7 +10596,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
             <text x="252" y="180">entrée d'eau (en bas)</text>
             <text x="252" y="58">sortie d'eau (en haut)</text>
             <text x="252" y="110" font-weight="bold">réfrigérant à eau</text>
-            <text x="252" y="126" opacity=".7">ouvert en haut : jamais</text><text x="252" y="140" opacity=".7">de montage fermé !</text>
+            <text x="252" y="126" opacity=".7">ouvert en haut : jamais</text><text x="252" y="140" opacity=".7">de montage fermé</text>
             <text x="252" y="258">ballon + mélange</text>
             <text x="252" y="274" opacity=".7">+ grains de pierre ponce</text>
             <text x="252" y="288" opacity=".7">(ébullition régulière)</text>
@@ -10638,7 +10638,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
             <text x="214" y="24" opacity=".7">bouchon</text>
           </g>
         </svg>
-        <div class="cap">Qui est en haut ? Réponse par les densités du sujet, jamais par habitude : certains solvants organiques (dichlorométhane…) sont PLUS denses que l'eau.</div>
+        <div class="cap">Qui est en haut ? Réponse par les densités du sujet, jamais par habitude : certains solvants organiques (dichlorométhane…) sont <strong>plus</strong> denses que l'eau.</div>
       </div>
       <div class="methode"><div class="t">Le geste</div>
         <ol>
@@ -10674,7 +10674,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
             <text x="300" y="34">robinet</text>
           </g>
         </svg>
-        <div class="cap">L'aspiration accélère la filtration et essore le solide. On casse le vide (débrancher le tuyau) AVANT de fermer la trompe, sinon l'eau remonte dans la fiole.</div>
+        <div class="cap">L'aspiration accélère la filtration et essore le solide. On casse le vide (débrancher le tuyau) <strong>avant</strong> de fermer la trompe, sinon l'eau remonte dans la fiole.</div>
       </div>
       <h4>Chromatographie sur couche mince (CCM)</h4>
       <div class="fig">
@@ -10752,7 +10752,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
           <li><strong>Bornes</strong> : COM toujours ; l'autre fiche sur V pour une tension, sur A (ou mA) pour une intensité. Se tromper de borne en mode ampèremètre = court-circuit = fusible grillé.</li>
           <li><strong>Calibre</strong> : commencer par le plus grand, descendre jusqu'au plus petit calibre supérieur à la valeur mesurée (meilleure précision).</li>
           <li>Mode continu (⎓) ou alternatif (∿) selon le générateur.</li>
-          <li>Circuit ouvert pendant les branchements, vérification par le prof si demandé, puis on ferme.</li>
+          <li>Circuit ouvert pendant les branchements, vérification par l'examinateur si le sujet le demande, puis on ferme.</li>
         </ol>
       </div>
       <p>Application classique : la <strong>caractéristique U(I)</strong> d'un dipôle ; on fait varier la tension du générateur, on relève des couples (I, U), on trace U en fonction de I. Pour une résistance, la modélisation donne une droite passant par l'origine de pente R (loi d'Ohm <span class="m">U = R × I</span>) : modélisation à faire dans Latis Pro, voir plus bas.</p>
@@ -10823,7 +10823,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
         <div class="cap">❶ La <strong>boîte de paramétrage</strong> : trois pages qui s'échangent par les boutons du haut, Liste des courbes, Paramétrage de l'acquisition, Paramétrage de l'émission. ❷ Le <strong>plan de travail</strong> : jusqu'à quatre fenêtres graphiques. ❸ Le <strong>tableur</strong>, qui partage le plan de travail avec les graphes et les afficheurs.</div>
       </div>
       <p>Le bouton de bascule est la première chose à comprendre : au même endroit s'affichent <strong>tantôt les réglages de l'acquisition, tantôt la liste des courbes</strong>. Si tu cherches ta courbe et que tu vois des cases « nombre de points », tu es simplement sur la mauvaise page.</p>
-      <div class="def"><div class="t">Le principe qui explique tout le reste</div>Dans Latis Pro, <strong>chaque courbe transporte sa propre abscisse</strong>. C'est pour ça qu'on peut la lâcher n'importe où (sur un axe, dans une colonne du tableur, dans le champ d'un traitement) sans jamais préciser « en fonction de quoi ». Le glisser-déposer depuis la liste des courbes est donc le geste universel du logiciel.</div>
+      <div class="def"><div class="t">Le principe de base</div>Dans Latis Pro, <strong>chaque courbe transporte sa propre abscisse</strong>. C'est pour ça qu'on peut la lâcher n'importe où (sur un axe, dans une colonne du tableur, dans le champ d'un traitement) sans jamais préciser « en fonction de quoi ». Le glisser-déposer depuis la liste des courbes est donc le geste universel du logiciel.</div>
       <div class="tb-wrap"><table class="tb">
         <tr><th>Menu</th><th>Ce qu'on y trouve</th></tr>
         <tr><td>Traitements</td><td>Tableur, Feuille de calculs, Modélisation, Lissage, Calculs spécifiques (dérivée, intégrale, FFT), Vecteurs</td></tr>
@@ -10893,7 +10893,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
       </div>
       <div class="methode"><div class="t">La check-list, dans l'ordre</div>
         <ol>
-          <li><strong>Câbler d'abord.</strong> Les capteurs Eurosmart sont reconnus automatiquement et activent seuls leur entrée ; une tension prise aux douilles bananes, elle, se mesure entre l'entrée et la <strong>masse du boîtier</strong>, sans ce fil de masse, la courbe est du bruit.</li>
+          <li><strong>Câbler d'abord.</strong> Les capteurs Eurosmart sont reconnus automatiquement et activent seuls leur entrée. Une tension prise aux douilles bananes, elle, se mesure entre l'entrée et la <strong>masse du boîtier</strong> : sans ce fil de masse, la courbe est du bruit.</li>
           <li><strong>Activer la ou les voies</strong> en cliquant sur EA0, EA1… Clic droit sur le bouton → <em>Propriétés de la courbe</em> pour la renommer tout de suite en <span class="m">U<sub>C</sub></span> plutôt que « EA0 » : le compte-rendu sera lisible.</li>
           <li><strong>Choisir l'onglet</strong> du protocole (fiche suivante) : <em>Temporelle</em> dans neuf cas sur dix.</li>
           <li><strong>Régler l'échelle de temps.</strong> Entre le nombre de points et la durée totale, Latis Pro déduit <span class="m">Te = durée / nombre de points</span>. Pour un signal périodique, vise 3 à 5 périodes à l'écran et au moins une vingtaine de points par période : un son de 440 Hz a <span class="m">T ≈ 2,3 ms</span>, donc une durée d'environ 10 ms avec 1000 points.</li>
@@ -11069,7 +11069,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
         <ol>
           <li><strong>Afficher une courbe :</strong> glisse son nom depuis la liste vers une colonne. Double-clic sur l'en-tête de colonne pour faire apparaître aussi son abscisse.</li>
           <li><strong>Saisir des mesures à la main :</strong> menu <em>Variables → Nouvelle</em>, donne le nom et l'unité de l'ordonnée, puis tape les valeurs. C'est la porte d'entrée quand les mesures viennent d'une burette et d'un pH-mètre de paillasse, sans capteur.</li>
-          <li><strong>Calculer une colonne :</strong> clique sur la <em>case du nom</em> de la variable pour sélectionner toute la colonne, puis tape la formule dans la case <span class="m">fx</span>. Elle commence obligatoirement par <strong>=</strong> (par exemple <span class=)"m">= Upn * I</span>.</li>
+          <li><strong>Calculer une colonne :</strong> clique sur la <em>case du nom</em> de la variable pour sélectionner toute la colonne, puis tape la formule dans la case <span class="m">fx</span>. Elle commence obligatoirement par <strong>=</strong> (par exemple <span class="m">= Upn * I</span>).</li>
           <li><strong>Basculer l'affichage :</strong> le bouton <span class="m">Fx</span> montre les formules, le bouton <span class="m">3.48</span> montre les résultats.</li>
         </ol>
       </div>
@@ -11304,7 +11304,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
 </div>
 
 </main>
-<footer>Liaisons · Physique-Chimie de spécialité, Terminale · le thème et le mode clair / sombre sont retenus sur cet appareil seulement (fichier autonome, sans stockage local).</footer>
+<footer>Liaisons · Physique-chimie de spécialité, Terminale</footer>
 <script>
 document.documentElement.classList.add('js');
 
@@ -11389,7 +11389,7 @@ function go(id){
     var prem=page.querySelector('.part');
     onglet(page.dataset.onglet || (prem?prem.id:''), false);
   }
-  var noms={accueil:'', ch1:'Chapitre 1 · Transformations acides-bases', ch2:'Chapitre 2 · Méthodes physiques d\'analyse', ch3:'Chapitre 3 · Méthodes chimiques d\'analyse', ch4:'Chapitre 4 · La lumière, un flux de photons', ch5:'Chapitre 5 · La lunette astronomique', ch6:'Chapitre 6 · Interférences et diffraction', ch7:'Chapitre 7 · Propagation des ondes et effet Doppler', tpece:'TP · ECE, gestes et Latis Pro'};
+  var noms={accueil:'', ch1:'Chapitre 1 · Transformations acides-bases', ch2:'Chapitre 2 · Méthodes physiques d\'analyse', ch3:'Chapitre 3 · Méthodes chimiques d\'analyse', ch4:'Chapitre 4 · La lumière, un flux de photons', ch5:'Chapitre 5 · La lunette astronomique', ch6:'Chapitre 6 · Interférences et diffraction', ch7:'Chapitre 7 · Propagation des ondes et effet Doppler', tpece:'TP · ECE : gestes, montages et Latis Pro'};
   document.getElementById('crumb').textContent = noms[id] || '';
   window.scrollTo(0,0);
 }
