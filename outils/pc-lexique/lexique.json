@@ -1,0 +1,1196 @@
+[
+ {
+  "id": "electronegativite",
+  "ch": "ch1",
+  "mot": "Électronégativité",
+  "mots": [
+   "électronégativité",
+   "électronégatif",
+   "électronégatifs",
+   "électronégative",
+   "électronégatives"
+  ],
+  "def": "L'électronégativité mesure la capacité d'un atome à attirer vers lui les électrons d'une liaison.",
+  "place": "Une liaison entre un hydrogène et un atome plus électronégatif (F, O, Cl, N) est polarisée : l'hydrogène porte une charge partielle δ<sup>+</sup> et peut être cédé. C'est ainsi qu'on repère l'hydrogène acide d'une molécule.",
+  "piege": "Une liaison C—H n'est presque pas polarisée : les hydrogènes portés par un carbone ne sont pas acides.",
+  "voir": [
+   "acide",
+   "couple-acide-base"
+  ]
+ },
+ {
+  "id": "acide",
+  "ch": "ch1",
+  "seul": [
+   "ch1"
+  ],
+  "mot": "Acide (au sens de Brønsted)",
+  "mots": [
+   "acide",
+   "acides"
+  ],
+  "def": "Espèce chimique capable de <strong>céder</strong> un ou plusieurs ions hydrogène H<sup>+</sup>.",
+  "place": "Tout le chapitre 1 : un acide cède un ion hydrogène à la base d'un autre couple. Il devient sa base conjuguée.",
+  "piege": "Ce sont les électrons, pas les protons, qui signalent une oxydoréduction : une demi-équation redox peut contenir des H<sup>+</sup> sans être acide-base.",
+  "voir": [
+   "base",
+   "couple-acide-base",
+   "reaction-acide-base"
+  ],
+  "parties": [
+   "cours"
+  ]
+ },
+ {
+  "id": "base",
+  "ch": "ch1",
+  "seul": [
+   "ch1"
+  ],
+  "mot": "Base (au sens de Brønsted)",
+  "mots": [
+   "base",
+   "bases"
+  ],
+  "def": "Espèce chimique capable de <strong>capter</strong> un ou plusieurs ions hydrogène H<sup>+</sup>.",
+  "place": "Dans une réaction acide-base, la base d'un couple capte l'ion hydrogène cédé par l'acide d'un autre couple.",
+  "voir": [
+   "acide",
+   "amphotere",
+   "couple-acide-base"
+  ],
+  "parties": [
+   "cours"
+  ]
+ },
+ {
+  "id": "amphotere",
+  "ch": "ch1",
+  "mot": "Espèce amphotère",
+  "mots": [
+   "amphotère",
+   "amphotères"
+  ],
+  "def": "Une espèce amphotère possède à la fois un caractère acide et un caractère basique : elle peut céder ou capter un ion hydrogène, selon ce qu'elle rencontre.",
+  "place": "L'eau en est l'exemple type : acide face à l'ammoniac, base face à l'acide éthanoïque. Dans un polyacide, toutes les espèces intermédiaires sont amphotères.",
+  "piege": "Pour le prouver, il faut écrire deux demi-équations : une où l'espèce cède un H<sup>+</sup>, une où elle en capte un.",
+  "voir": [
+   "acide",
+   "base",
+   "polyacide"
+  ]
+ },
+ {
+  "id": "couple-acide-base",
+  "ch": "ch1",
+  "mot": "Couple acide-base",
+  "mots": [
+   "couple acide-base",
+   "couples acide-base",
+   "couple acide/base",
+   "couples acide/base"
+  ],
+  "def": "Deux espèces forment un couple acide-base, noté AH/A<sup>−</sup>, si l'on peut passer de l'une à l'autre par l'échange d'un seul ion hydrogène.",
+  "place": "La notation AH/A<sup>−</sup> n'est qu'une forme générique : l'acide peut être un ion positif et la base une molécule neutre, comme NH<sub>4</sub><sup>+</sup>/NH<sub>3</sub>. Seul compte l'écart d'un H<sup>+</sup> et d'une charge.",
+  "piege": "Fe<sup>3+</sup>/Fe<sup>2+</sup> échange un électron, pas un ion hydrogène : c'est un couple oxydant-réducteur.",
+  "voir": [
+   "reaction-acide-base",
+   "acide",
+   "base"
+  ]
+ },
+ {
+  "id": "reaction-acide-base",
+  "ch": "ch1",
+  "mot": "Réaction acide-base",
+  "mots": [
+   "réaction acide-base",
+   "réactions acide-base"
+  ],
+  "def": "Une réaction acide-base est un transfert d'ion hydrogène de l'acide d'un couple vers la base d'un autre couple.",
+  "place": "Chaque réactif se transforme en son conjugué. C'est aussi la réaction support des titrages pH-métriques du chapitre 3.",
+  "piege": "Une réaction acide-base met toujours en jeu deux couples différents.",
+  "voir": [
+   "couple-acide-base",
+   "titrage"
+  ]
+ },
+ {
+  "id": "polyacide",
+  "ch": "ch1",
+  "mot": "Polyacide",
+  "mots": [
+   "polyacide",
+   "polyacides",
+   "diacide",
+   "diacides",
+   "triacide",
+   "triacides"
+  ],
+  "def": "Un polyacide peut céder plusieurs protons. On dit diacide pour deux, triacide pour trois.",
+  "place": "Un polyacide à n protons donne n couples successifs et n + 1 espèces, obtenues en retirant les protons un par un et en ajustant la charge à chaque départ.",
+  "piege": "Seules la forme la plus protonée et la forme la plus déprotonée ne sont pas amphotères.",
+  "voir": [
+   "polybase",
+   "amphotere"
+  ]
+ },
+ {
+  "id": "polybase",
+  "ch": "ch1",
+  "mot": "Polybase",
+  "mots": [
+   "polybase",
+   "polybases"
+  ],
+  "def": "Une polybase peut en capter plusieurs {(des protons)}.",
+  "place": "Exemple : la putrescine NH<sub>2</sub>(CH<sub>2</sub>)<sub>4</sub>NH<sub>2</sub>, qui porte deux groupes amino.",
+  "voir": [
+   "polyacide",
+   "base"
+  ]
+ },
+ {
+  "id": "ph",
+  "ch": "ch1",
+  "mot": "pH",
+  "mots": [
+   "pH"
+  ],
+  "def": "pH = −log([H<sub>3</sub>O<sup>+</sup>]/c°) avec c° = 1 mol·L<sup>−1</sup>, et réciproquement [H<sub>3</sub>O<sup>+</sup>] = c° × 10<sup>−pH</sup>.",
+  "place": "Le pH « compte » l'exposant de la concentration en ions oxonium, avec le signe changé : [H<sub>3</sub>O<sup>+</sup>] = 10<sup>−3</sup> mol·L<sup>−1</sup> donne pH = 3. Diluer 10 fois une solution d'acide fort fait gagner 1 unité de pH.",
+  "voir": [
+   "acide",
+   "zone-de-virage"
+  ]
+ },
+ {
+  "id": "methode-physique",
+  "ch": "ch2",
+  "mot": "Méthode physique d'analyse",
+  "mots": [
+   "méthode physique",
+   "méthodes physiques"
+  ],
+  "def": "Une méthode physique mesure une grandeur physique de la solution (couleur, conductivité, absorption d'un rayonnement) <strong>sans faire réagir</strong> l'échantillon, qui ressort intact.",
+  "place": "Chapitre 2 : spectrophotométrie, conductimétrie, spectroscopie infrarouge, et le dosage par étalonnage.",
+  "voir": [
+   "methode-chimique",
+   "dosage-etalonnage"
+  ]
+ },
+ {
+  "id": "methode-chimique",
+  "ch": "ch2",
+  "mot": "Méthode chimique d'analyse",
+  "mots": [
+   "méthode chimique",
+   "méthodes chimiques"
+  ],
+  "def": "Une méthode chimique fait réagir l'espèce étudiée avec un réactif.",
+  "place": "C'est l'objet du chapitre 3 : le titrage.",
+  "piege": "Une méthode chimique est destructive : l'espèce dosée est consommée, on ne la récupère pas.",
+  "voir": [
+   "methode-physique",
+   "titrage"
+  ]
+ },
+ {
+  "id": "absorbance",
+  "ch": "ch2",
+  "mot": "Absorbance A",
+  "mots": [
+   "absorbance",
+   "absorbances"
+  ],
+  "def": "{Elle} mesure la lumière absorbée par la solution : A = 0 si elle n'absorbe rien, A = 1 si elle ne laisse passer qu'un dixième de la lumière.",
+  "place": "Mesurée au spectrophotomètre, elle sert à doser les espèces colorées par étalonnage (loi de Beer-Lambert).",
+  "piege": "« Incolore » ne veut pas dire « n'absorbe pas » : une espèce incolore peut absorber hors du visible.",
+  "voir": [
+   "beer-lambert",
+   "spectre-uv-visible",
+   "dosage-etalonnage"
+  ]
+ },
+ {
+  "id": "beer-lambert",
+  "ch": "ch2",
+  "mot": "Loi de Beer-Lambert",
+  "mots": [
+   "loi de Beer-Lambert",
+   "Beer-Lambert"
+  ],
+  "def": "L'absorbance est proportionnelle à la concentration et à l'épaisseur de solution traversée, à longueur d'onde fixée et pour des solutions diluées.",
+  "place": "Elle vient du fait que seul compte le nombre de molécules sur le chemin du faisceau. En pratique, on écrit A = k × c.",
+  "piege": "Elle n'est valable que pour des solutions diluées.",
+  "voir": [
+   "absorbance",
+   "dosage-etalonnage"
+  ]
+ },
+ {
+  "id": "spectre-uv-visible",
+  "ch": "ch2",
+  "mot": "Spectre UV-visible",
+  "mots": [
+   "spectre UV-visible",
+   "spectres UV-visible"
+  ],
+  "def": "Un spectre UV-visible est la courbe A = f(λ) : on balaie les longueurs d'onde et on relève l'absorbance pour chacune.",
+  "place": "Il donne deux informations : quelle espèce est présente (la forme et la position du spectre) et la longueur d'onde où l'on se place pour un dosage.",
+  "voir": [
+   "absorbance",
+   "beer-lambert"
+  ]
+ },
+ {
+  "id": "conductance",
+  "ch": "ch2",
+  "mot": "Conductance G",
+  "mots": [
+   "conductance",
+   "conductances"
+  ],
+  "def": "La conductance G est ce que l'appareil mesure : G = I/U = 1/R, en <strong>siemens (S)</strong>.",
+  "place": "C'est l'inverse de la résistance : elle mesure la facilité avec laquelle le courant passe dans la solution, entre les plaques de la sonde.",
+  "piege": "Elle dépend de la géométrie de la sonde : ce n'est pas une grandeur propre à la solution, contrairement à la conductivité.",
+  "voir": [
+   "conductivite"
+  ]
+ },
+ {
+  "id": "conductivite",
+  "ch": "ch2",
+  "mot": "Conductivité σ",
+  "mots": [
+   "conductivité",
+   "conductivités"
+  ],
+  "def": "{Elle} caractérise la solution elle-même, en S·m<sup>−1</sup>, et ne dépend plus de la sonde.",
+  "place": "Elle est proportionnelle à la concentration des ions : elle sert au dosage par étalonnage des espèces ioniques (chapitre 2) et au titrage conductimétrique (chapitre 3).",
+  "piege": "Le conductimètre affiche souvent des mS·cm<sup>−1</sup>, qui ne sont pas l'unité SI : 1 mS·cm<sup>−1</sup> = 0,1 S·m<sup>−1</sup>.",
+  "voir": [
+   "conductance",
+   "conductivite-molaire",
+   "kohlrausch"
+  ]
+ },
+ {
+  "id": "conductivite-molaire",
+  "ch": "ch2",
+  "mot": "Conductivité molaire ionique λ",
+  "mots": [
+   "conductivité molaire ionique",
+   "conductivités molaires ioniques"
+  ],
+  "def": "{Elle} mesure la <strong>capacité d'un ion à conduire le courant</strong>. Elle est tabulée et propre à chaque ion.",
+  "place": "Dans la loi de Kohlrausch, chaque ion apporte à la conductivité le produit de sa conductivité molaire ionique par sa concentration.",
+  "voir": [
+   "kohlrausch",
+   "conductivite"
+  ]
+ },
+ {
+  "id": "kohlrausch",
+  "ch": "ch2",
+  "mot": "Loi de Kohlrausch",
+  "mots": [
+   "loi de Kohlrausch",
+   "Kohlrausch"
+  ],
+  "def": "Chaque ion de la solution apporte sa part à la conductivité, proportionnelle à sa concentration.",
+  "place": "Elle justifie le dosage par étalonnage conductimétrique et les pentes des droites d'un titrage conductimétrique.",
+  "piege": "Les concentrations s'y écrivent en mol·m<sup>−3</sup> : une concentration en mol·m<sup>−3</sup> est mille fois plus grande qu'en mol·L<sup>−1</sup>.",
+  "voir": [
+   "conductivite-molaire",
+   "conductivite"
+  ]
+ },
+ {
+  "id": "dosage-etalonnage",
+  "ch": "ch2",
+  "mot": "Dosage par étalonnage",
+  "mots": [
+   "dosage par étalonnage",
+   "dosages par étalonnage",
+   "courbe d'étalonnage",
+   "droite d'étalonnage"
+  ],
+  "def": "On prépare plusieurs solutions étalons de concentrations connues, on mesure sur chacune la même grandeur physique, et on trace la courbe d'étalonnage.",
+  "place": "La grandeur mesurée (absorbance ou conductivité) doit être proportionnelle à la concentration : la droite d'étalonnage passe alors par l'origine.",
+  "voir": [
+   "absorbance",
+   "conductivite",
+   "methode-physique"
+  ],
+  "seul": [
+   "ch2",
+   "ch3"
+  ]
+ },
+ {
+  "id": "nombre-onde",
+  "ch": "ch2",
+  "mot": "Nombre d'onde σ",
+  "mots": [
+   "nombre d'onde",
+   "nombres d'onde"
+  ],
+  "def": "Grandeur portée en abscisse d'un spectre infrarouge. Plus σ est grand, plus la longueur d'onde est courte.",
+  "place": "Un axe gradué en nombres d'onde est directement un axe d'énergie de vibration : on compare les liaisons entre elles sans calcul.",
+  "voir": [
+   "elongation",
+   "deformation"
+  ]
+ },
+ {
+  "id": "elongation",
+  "ch": "ch2",
+  "seul": [
+   "ch2"
+  ],
+  "mot": "Vibration d'élongation (IR)",
+  "mots": [
+   "élongation",
+   "élongations"
+  ],
+  "def": "Une liaison peut s'allonger et se raccourcir.",
+  "place": "C'est le mouvement de vibration repéré par les bandes d'un spectre infrarouge, chacune associée à une liaison (O—H, C=O…).",
+  "voir": [
+   "deformation",
+   "nombre-onde"
+  ]
+ },
+ {
+  "id": "deformation",
+  "ch": "ch2",
+  "seul": [
+   "ch2"
+  ],
+  "mot": "Vibration de déformation (IR)",
+  "mots": [
+   "déformation",
+   "déformations"
+  ],
+  "def": "{Une liaison peut} changer d'angle avec sa voisine.",
+  "place": "Second mode de vibration d'une liaison, à côté de l'élongation.",
+  "voir": [
+   "elongation",
+   "nombre-onde"
+  ]
+ },
+ {
+  "id": "titrage",
+  "ch": "ch3",
+  "mot": "Titrage",
+  "mots": [
+   "titrage",
+   "titrages"
+  ],
+  "def": "Dosage par une réaction chimique, donc destructif.",
+  "place": "Un titrage n'est qu'un tableau d'avancement qu'on remplit goutte après goutte. On repère l'équivalence par un changement de couleur, par le pH ou par la conductivité.",
+  "voir": [
+   "titre",
+   "titrant",
+   "equivalence",
+   "methode-chimique"
+  ]
+ },
+ {
+  "id": "titre",
+  "ch": "ch3",
+  "mot": "Réactif titré",
+  "mots": [
+   "réactif titré",
+   "réactifs titrés",
+   "espèce titrée"
+  ],
+  "def": "L'espèce dont on cherche la quantité. Il est placé dans le bécher, avec un volume connu prélevé à la pipette jaugée.",
+  "place": "Sa quantité se déduit de la relation à l'équivalence.",
+  "voir": [
+   "titrant",
+   "equivalence"
+  ]
+ },
+ {
+  "id": "titrant",
+  "ch": "ch3",
+  "mot": "Réactif titrant",
+  "mots": [
+   "réactif titrant",
+   "réactifs titrants"
+  ],
+  "def": "L'espèce de concentration connue placée dans la burette, qu'on verse progressivement.",
+  "place": "Le volume versé à l'équivalence, V<sub>E</sub>, donne la quantité de réactif titré.",
+  "voir": [
+   "titre",
+   "equivalence"
+  ]
+ },
+ {
+  "id": "equivalence",
+  "ch": "ch3",
+  "mot": "Équivalence",
+  "mots": [
+   "équivalence"
+  ],
+  "def": "L'état du système pour lequel les réactifs ont été introduits dans les <strong>proportions stœchiométriques</strong> de la réaction support.",
+  "place": "Les deux réactifs sont épuisés ensemble. Pour a A + b B → …, cela donne n<sub>A</sub>/a = n<sub>B</sub>/b ; si a = b = 1, c<sub>A</sub> × V<sub>A</sub> = c<sub>B</sub> × V<sub>E</sub>.",
+  "piege": "Le pH à l'équivalence n'est pas toujours 7 : avec l'acide éthanoïque titré par la soude, il est basique.",
+  "voir": [
+   "titrage",
+   "titrant",
+   "zone-de-virage"
+  ]
+ },
+ {
+  "id": "ions-spectateurs",
+  "ch": "ch3",
+  "mot": "Ions spectateurs",
+  "mots": [
+   "ions spectateurs",
+   "ion spectateur"
+  ],
+  "def": "{Ils} ne réagissent pas, mais ils restent dans le bécher.",
+  "place": "En titrage conductimétrique, ils comptent dans la conductivité : il faut les repérer pour justifier les pentes des droites.",
+  "voir": [
+   "conductivite",
+   "titrage"
+  ]
+ },
+ {
+  "id": "titre-massique",
+  "ch": "ch3",
+  "mot": "Titre massique t",
+  "mots": [
+   "titre massique",
+   "titres massiques",
+   "pourcentage massique"
+  ],
+  "def": "La fraction de la masse de solution due au soluté : t = m<sub>soluté</sub> / m<sub>solution</sub>.",
+  "place": "Les étiquettes des produits du commerce donnent un titre massique et une densité ; on les convertit en concentration avant un titrage.",
+  "piege": "Un pourcentage en masse se lit toujours sur la masse totale de solution : 7 % = 0,07.",
+  "voir": [
+   "densite"
+  ]
+ },
+ {
+  "id": "densite",
+  "ch": "ch3",
+  "mot": "Densité d d'un liquide",
+  "mots": [
+   "densité"
+  ],
+  "def": "{Elle} compare sa masse volumique à celle de l'eau : d = ρ / ρ<sub>eau</sub>. Elle n'a pas d'unité.",
+  "place": "La densité lue sur l'étiquette donne la masse volumique, donc la masse de solution : c'est le point de départ des exercices sur les produits commerciaux.",
+  "voir": [
+   "titre-massique"
+  ]
+ },
+ {
+  "id": "indicateur",
+  "ch": "ch3",
+  "mot": "Indicateur coloré acido-basique",
+  "mots": [
+   "indicateur coloré acido-basique",
+   "indicateurs colorés acido-basiques",
+   "indicateur coloré",
+   "indicateurs colorés"
+  ],
+  "def": "Un couple dont l'acide et la base n'ont pas la même couleur. Sa teinte change sur un petit intervalle de pH : sa zone de virage.",
+  "place": "Il repère l'équivalence d'un titrage sans pH-mètre, à condition de bien le choisir.",
+  "piege": "Le critère : le pH à l'équivalence doit appartenir à sa zone de virage.",
+  "voir": [
+   "zone-de-virage",
+   "equivalence"
+  ]
+ },
+ {
+  "id": "zone-de-virage",
+  "ch": "ch3",
+  "mot": "Zone de virage",
+  "mots": [
+   "zone de virage",
+   "zones de virage"
+  ],
+  "def": "Sa teinte change sur un petit intervalle de pH : sa zone de virage.",
+  "place": "Celle de la phénolphtaléine (8,2 – 10,0) contient le pH à l'équivalence du titrage de l'acide éthanoïque par la soude.",
+  "piege": "Une zone de virage qui déborde sous le saut de pH fait changer la couleur trop tôt, avant l'équivalence.",
+  "voir": [
+   "indicateur",
+   "equivalence"
+  ]
+ },
+ {
+  "id": "dualite",
+  "ch": "ch4",
+  "mot": "Dualité onde-particule",
+  "mots": [
+   "dualité onde-particule",
+   "dualité onde-corpuscule"
+  ],
+  "def": "{La lumière} produit des interférences et de la diffraction : ce sont des comportements d'onde. Mais quand elle échange de l'énergie avec la matière, elle le fait par paquets indivisibles : c'est un comportement de particule.",
+  "place": "Ni l'image de l'onde ni celle de la particule ne suffit seule. L'effet photoélectrique est le phénomène qui impose la particule.",
+  "voir": [
+   "photon",
+   "effet-photoelectrique",
+   "diffraction",
+   "interferences"
+  ]
+ },
+ {
+  "id": "photon",
+  "ch": "ch4",
+  "mot": "Photon",
+  "mots": [
+   "photon",
+   "photons"
+  ],
+  "def": "Particule élémentaire associée à une onde électromagnétique de fréquence ν.",
+  "place": "Son énergie ne dépend que de sa fréquence : E = hν = hc/λ. Un photon est absorbé ou émis lors d'un changement d'état d'un électron, et son énergie vaut l'écart entre les deux états.",
+  "piege": "Une lumière plus intense apporte plus de photons par seconde, pas des photons plus énergétiques.",
+  "voir": [
+   "electronvolt",
+   "effet-photoelectrique",
+   "dualite"
+  ]
+ },
+ {
+  "id": "electronvolt",
+  "ch": "ch4",
+  "mot": "Électronvolt",
+  "mots": [
+   "électronvolt",
+   "électronvolts"
+  ],
+  "def": "Unité adaptée aux énergies atomiques. Des joules vers les électronvolts : diviser par 1,60 × 10<sup>−19</sup> ; dans l'autre sens : multiplier.",
+  "place": "1 eV = 1,60 × 10<sup>−19</sup> J. Les niveaux d'énergie des atomes et le travail d'extraction des métaux s'expriment en eV.",
+  "voir": [
+   "photon",
+   "travail-extraction"
+  ]
+ },
+ {
+  "id": "effet-photoelectrique",
+  "ch": "ch4",
+  "mot": "Effet photoélectrique",
+  "mots": [
+   "effet photoélectrique"
+  ],
+  "def": "L'émission d'électrons par un matériau, le plus souvent un métal, sous l'effet d'un rayonnement électromagnétique.",
+  "place": "Expliqué par Einstein en 1905 : un photon agit sur un seul électron. Il n'y a effet photoélectrique que si le photon apporte au moins le travail d'extraction Φ ; le reste devient l'énergie cinétique de l'électron.",
+  "piege": "L'intensité de la lumière change le nombre d'électrons émis, pas leur énergie cinétique.",
+  "voir": [
+   "travail-extraction",
+   "frequence-seuil",
+   "photon"
+  ]
+ },
+ {
+  "id": "travail-extraction",
+  "ch": "ch4",
+  "mot": "Travail d'extraction Φ",
+  "mots": [
+   "travail d'extraction",
+   "travaux d'extraction"
+  ],
+  "def": "Énergie <strong>minimale</strong> qu'il faut fournir à un électron pour l'arracher à la surface d'un métal.",
+  "place": "Bilan d'énergie d'Einstein : E<sub>photon</sub> = Φ + E<sub>c</sub>. L'énergie du photon sert d'abord à extraire l'électron.",
+  "voir": [
+   "effet-photoelectrique",
+   "frequence-seuil"
+  ]
+ },
+ {
+  "id": "frequence-seuil",
+  "ch": "ch4",
+  "mot": "Fréquence seuil ν<sub>0</sub>",
+  "mots": [
+   "fréquence seuil",
+   "fréquences seuils"
+  ],
+  "def": "{Fréquence} propre au métal : en dessous, aucun électron n'est émis, même avec un éclairage très intense et prolongé.",
+  "place": "L'effet a lieu si ν ≥ ν<sub>0</sub>, c'est-à-dire si λ ≤ λ<sub>0</sub>, avec ν<sub>0</sub> = Φ/h.",
+  "voir": [
+   "travail-extraction",
+   "effet-photoelectrique"
+  ]
+ },
+ {
+  "id": "fluorescence",
+  "ch": "ch4",
+  "mot": "Fluorescence",
+  "mots": [
+   "fluorescence"
+  ],
+  "def": "{L'espèce} absorbe un UV, réémet un photon de plus grande λ.",
+  "place": "Une partie de l'énergie absorbée est perdue sans rayonner : le photon réémis est moins énergétique, donc de plus grande longueur d'onde.",
+  "voir": [
+   "photon"
+  ]
+ },
+ {
+  "id": "rendement",
+  "ch": "ch4",
+  "seul": [
+   "ch4"
+  ],
+  "mot": "Rendement d'une cellule photovoltaïque",
+  "mots": [
+   "rendement"
+  ],
+  "def": "La part de la puissance lumineuse convertie en puissance électrique, au point de puissance maximale.",
+  "place": "η = P<sub>max</sub> / P<sub>reçue</sub>. Il se détermine au TP 6 à partir des courbes I = f(U) et P = f(U).",
+  "piege": "Le rendement ne dépend presque pas de l'éclairement : c'est la puissance produite qui suit l'ensoleillement.",
+  "voir": [
+   "puissance",
+   "photon"
+  ]
+ },
+ {
+  "id": "foyer-image",
+  "ch": "ch5",
+  "mot": "Foyer image F′",
+  "mots": [
+   "foyer image",
+   "foyers images"
+  ],
+  "def": "Le point de l'axe où convergent les rayons qui arrivent parallèles à l'axe.",
+  "place": "Un objet à l'infini a son image dans le plan focal image, qui passe par F′. Dans une lunette afocale, F′<sub>1</sub> est confondu avec F<sub>2</sub>.",
+  "voir": [
+   "foyer-objet",
+   "objet-infini",
+   "afocal"
+  ]
+ },
+ {
+  "id": "foyer-objet",
+  "ch": "ch5",
+  "mot": "Foyer objet F",
+  "mots": [
+   "foyer objet",
+   "foyers objets"
+  ],
+  "def": "Le symétrique de F′ par rapport à O : un rayon qui passe par F ressort parallèle à l'axe.",
+  "place": "Un objet placé dans le plan focal objet a son image à l'infini : c'est le rôle de l'oculaire de la lunette, et de la lentille L<sub>0</sub> au TP 7.",
+  "voir": [
+   "foyer-image",
+   "oculaire"
+  ]
+ },
+ {
+  "id": "objet-infini",
+  "ch": "ch5",
+  "mot": "Objet à l'infini",
+  "mots": [
+   "objet à l'infini",
+   "objets à l'infini"
+  ],
+  "def": "{Un objet est dit à l'infini} quand sa distance est très grande devant la distance focale de la lentille. Les rayons issus d'un même point de l'objet arrivent alors parallèles entre eux.",
+  "place": "Son image par une lentille convergente se forme dans le plan focal image. Un astre est un objet à l'infini.",
+  "voir": [
+   "foyer-image",
+   "afocal"
+  ]
+ },
+ {
+  "id": "pouvoir-separateur",
+  "ch": "ch5",
+  "mot": "Pouvoir séparateur de l'œil",
+  "mots": [
+   "pouvoir séparateur"
+  ],
+  "def": "L'œil ne distingue deux points que s'ils sont vus sous un angle supérieur à environ 3 × 10<sup>−4</sup> rad (environ 1 minute d'angle).",
+  "place": "Un détail est visible dans la lunette si l'angle α′ sous lequel on le voit dépasse le pouvoir séparateur de l'œil.",
+  "voir": [
+   "grossissement",
+   "diametre-apparent"
+  ]
+ },
+ {
+  "id": "objectif",
+  "ch": "ch5",
+  "seul": [
+   "ch5"
+  ],
+  "mot": "Objectif L<sub>1</sub>",
+  "mots": [
+   "objectif"
+  ],
+  "def": "Côté objet, grande focale.",
+  "place": "L'objectif donne de l'astre une image intermédiaire A<sub>1</sub>B<sub>1</sub>, réelle et renversée, dans son plan focal image.",
+  "voir": [
+   "oculaire",
+   "image-intermediaire",
+   "grossissement"
+  ]
+ },
+ {
+  "id": "oculaire",
+  "ch": "ch5",
+  "seul": [
+   "ch5"
+  ],
+  "mot": "Oculaire L<sub>2</sub>",
+  "mots": [
+   "oculaire",
+   "oculaires"
+  ],
+  "def": "Côté œil, petite focale.",
+  "place": "L'image intermédiaire lui sert d'objet. Placée dans son plan focal objet, elle donne une image à l'infini.",
+  "voir": [
+   "objectif",
+   "image-intermediaire",
+   "afocal"
+  ]
+ },
+ {
+  "id": "image-intermediaire",
+  "ch": "ch5",
+  "mot": "Image intermédiaire A<sub>1</sub>B<sub>1</sub>",
+  "mots": [
+   "image intermédiaire",
+   "images intermédiaires"
+  ],
+  "def": "L'objectif donne de l'astre une image intermédiaire A<sub>1</sub>B<sub>1</sub>, réelle et renversée, dans son plan focal image.{ }Cette image sert d'objet pour l'oculaire.",
+  "place": "Sa taille sert à établir le grossissement : α ≈ A<sub>1</sub>B<sub>1</sub>/f′<sub>1</sub> et α′ ≈ A<sub>1</sub>B<sub>1</sub>/f′<sub>2</sub>.",
+  "voir": [
+   "objectif",
+   "oculaire",
+   "grossissement"
+  ]
+ },
+ {
+  "id": "afocal",
+  "ch": "ch5",
+  "mot": "Système afocal",
+  "mots": [
+   "système afocal",
+   "afocal",
+   "afocale",
+   "afocales"
+  ],
+  "def": "{Un système optique qui} donne d'un objet à l'infini une image à l'infini : des rayons parallèles à l'entrée ressortent parallèles.",
+  "place": "Une lunette est afocale quand le foyer image de l'objectif est confondu avec le foyer objet de l'oculaire : l'œil observe sans accommoder.",
+  "piege": "Oculaire trop loin ou trop près de l'objectif : les rayons ressortent convergents ou divergents, et l'œil voit flou.",
+  "voir": [
+   "foyer-image",
+   "foyer-objet",
+   "grossissement"
+  ]
+ },
+ {
+  "id": "grossissement",
+  "ch": "ch5",
+  "mot": "Grossissement G",
+  "mots": [
+   "grossissement"
+  ],
+  "def": "Combien de fois l'objet paraît plus grand dans la lunette qu'à l'œil nu.",
+  "place": "G = α′/α ; pour une lunette afocale, G = f′<sub>1</sub>/f′<sub>2</sub> : une longue focale d'objectif et une courte focale d'oculaire.",
+  "piege": "Les angles s'expriment en radians, et doivent être petits. Le diamètre de l'objectif ne change pas le grossissement.",
+  "voir": [
+   "diametre-apparent",
+   "objectif",
+   "oculaire"
+  ]
+ },
+ {
+  "id": "diametre-apparent",
+  "ch": "ch5",
+  "mot": "Diamètre apparent",
+  "mots": [
+   "diamètre apparent",
+   "diamètres apparents"
+  ],
+  "def": "Angle sous lequel on voit un objet de taille h à la distance D, si l'angle est petit.",
+  "place": "α ≈ h/D. L'angle α sous lequel on verrait l'objet à l'œil nu est son diamètre apparent.",
+  "voir": [
+   "grossissement",
+   "pouvoir-separateur"
+  ]
+ },
+ {
+  "id": "onde-progressive",
+  "ch": "ch6",
+  "mot": "Onde progressive",
+  "mots": [
+   "onde progressive",
+   "ondes progressives"
+  ],
+  "def": "Une onde progressive est la propagation d'une perturbation, de proche en proche, sans transport de matière mais avec transport d'énergie.",
+  "place": "Rappel de Première sur lequel reposent la diffraction, les interférences et l'effet Doppler.",
+  "voir": [
+   "celerite",
+   "longueur-onde"
+  ]
+ },
+ {
+  "id": "celerite",
+  "ch": "ch6",
+  "mot": "Célérité v",
+  "mots": [
+   "célérité",
+   "célérités"
+  ],
+  "def": "La célérité v est la vitesse de propagation de la perturbation (m·s<sup>−1</sup>).",
+  "place": "Son dans l'air : v ≈ 340 m·s<sup>−1</sup> ; lumière dans le vide : c = 3,00 × 10<sup>8</sup> m·s<sup>−1</sup>.",
+  "piege": "Elle dépend du milieu, pas de l'amplitude.",
+  "voir": [
+   "onde-progressive",
+   "longueur-onde"
+  ]
+ },
+ {
+  "id": "longueur-onde",
+  "ch": "ch6",
+  "mot": "Longueur d'onde λ",
+  "mots": [
+   "longueur d'onde",
+   "longueurs d'onde"
+  ],
+  "def": "La longueur d'onde λ est la plus petite distance entre deux points du milieu qui vibrent en phase, par exemple entre deux crêtes successives d'une vague. C'est aussi la distance parcourue par l'onde pendant une période.",
+  "place": "λ = v × T = v/f. Elle fixe l'importance de la diffraction (θ = λ/a) et l'interfrange (i = λD/a).",
+  "voir": [
+   "celerite",
+   "diffraction",
+   "interfrange"
+  ]
+ },
+ {
+  "id": "monochromatique",
+  "ch": "ch6",
+  "mot": "Lumière monochromatique",
+  "mots": [
+   "lumière monochromatique",
+   "monochromatique",
+   "monochromatiques"
+  ],
+  "def": "Une lumière monochromatique ne contient qu'une seule radiation : c'est presque le cas d'un laser.",
+  "place": "Un laser est presque monochromatique : rouge à 650 nm, vert à 532 nm, violet à 405 nm.",
+  "voir": [
+   "lumiere-blanche",
+   "diffraction"
+  ]
+ },
+ {
+  "id": "lumiere-blanche",
+  "ch": "ch6",
+  "mot": "Lumière blanche",
+  "mots": [
+   "lumière blanche"
+  ],
+  "def": "{Elle est} polychromatique : elle contient toutes les radiations visibles.",
+  "place": "En lumière blanche, chaque couleur donne sa propre figure : la tache centrale de diffraction est blanche à bords irisés, la frange centrale d'interférences est blanche.",
+  "voir": [
+   "monochromatique",
+   "diffraction",
+   "interferences"
+  ]
+ },
+ {
+  "id": "synchrones",
+  "ch": "ch6",
+  "mot": "Signaux synchrones",
+  "mots": [
+   "synchrones",
+   "synchrone"
+  ],
+  "def": "Deux signaux synchrones ont la même fréquence.",
+  "place": "Deux sources cohérentes sont synchrones et gardent en plus un déphasage constant.",
+  "voir": [
+   "en-phase",
+   "coherentes"
+  ]
+ },
+ {
+  "id": "en-phase",
+  "ch": "ch6",
+  "mot": "En phase, en opposition de phase",
+  "mots": [
+   "en phase",
+   "en opposition de phase",
+   "opposition de phase"
+  ],
+  "def": "Ils sont en phase s'ils atteignent leurs maxima aux mêmes instants. Ils sont en opposition de phase si l'un atteint son maximum quand l'autre atteint son minimum (décalage d'une demi-période).",
+  "place": "Le long d'une onde progressive, deux points distants d'une longueur d'onde vibrent en phase ; deux points distants d'une demi-longueur d'onde vibrent en opposition de phase.",
+  "voir": [
+   "synchrones",
+   "constructives",
+   "destructives"
+  ]
+ },
+ {
+  "id": "diffraction",
+  "ch": "ch6",
+  "mot": "Diffraction",
+  "mots": [
+   "diffraction"
+  ],
+  "def": "La modification de la direction de propagation d'une onde qui rencontre une <strong>ouverture</strong> ou un <strong>obstacle</strong> : l'onde s'étale au-delà de ce que prévoit une propagation en ligne droite.",
+  "place": "Elle est d'autant plus marquée que l'ouverture est petite devant la longueur d'onde. L'onde diffractée garde la même longueur d'onde et la même fréquence.",
+  "voir": [
+   "angle-caracteristique",
+   "longueur-onde",
+   "interferences"
+  ]
+ },
+ {
+  "id": "angle-caracteristique",
+  "ch": "ch6",
+  "mot": "Angle caractéristique de diffraction θ",
+  "mots": [
+   "angle caractéristique",
+   "angles caractéristiques"
+  ],
+  "def": "L'écart angulaire entre la direction de propagation de l'onde incidente (le milieu de la tache centrale) et la direction de la première extinction.",
+  "place": "θ = λ/a, en radians. Sur un écran à la distance D, la tache centrale a pour largeur L = 2λD/a.",
+  "piege": "θ est un demi-angle : il va du milieu de la tache centrale à la première extinction, pas d'une extinction à l'autre.",
+  "voir": [
+   "diffraction",
+   "longueur-onde"
+  ]
+ },
+ {
+  "id": "interferences",
+  "ch": "ch6",
+  "mot": "Interférences",
+  "mots": [
+   "interférences",
+   "interférence"
+  ],
+  "def": "Le phénomène qui se produit quand deux ondes de même nature se superposent : en certains points, elles se renforcent (interférences constructives) ; en d'autres, elles s'affaiblissent, voire s'annulent (interférences destructives).",
+  "place": "Pour que la figure soit stable, il faut deux ondes cohérentes. Avec deux fentes, on obtient des franges espacées de l'interfrange i = λD/a.",
+  "voir": [
+   "coherentes",
+   "difference-marche",
+   "interfrange",
+   "constructives",
+   "destructives"
+  ]
+ },
+ {
+  "id": "constructives",
+  "ch": "ch6",
+  "mot": "Interférences constructives",
+  "mots": [
+   "interférences constructives",
+   "constructives"
+  ],
+  "def": "Sources en phase : si la différence de marche est un nombre entier de longueurs d'onde, les ondes arrivent en phase en M et s'ajoutent.",
+  "place": "δ = kλ : une crête arrive avec une crête. Avec des fentes d'Young, c'est une frange brillante.",
+  "voir": [
+   "destructives",
+   "difference-marche"
+  ]
+ },
+ {
+  "id": "destructives",
+  "ch": "ch6",
+  "mot": "Interférences destructives",
+  "mots": [
+   "interférences destructives",
+   "destructives"
+  ],
+  "def": "Si la différence de marche est un nombre demi-entier de longueurs d'onde, les ondes arrivent en opposition de phase en M et s'annulent.",
+  "place": "δ = (k + ½)λ. Avec des fentes d'Young, c'est une frange sombre.",
+  "voir": [
+   "constructives",
+   "difference-marche",
+   "en-phase"
+  ]
+ },
+ {
+  "id": "coherentes",
+  "ch": "ch6",
+  "mot": "Sources cohérentes",
+  "mots": [
+   "sources cohérentes",
+   "ondes cohérentes",
+   "cohérentes",
+   "cohérents"
+  ],
+  "def": "{Deux sources qui} émettent des ondes de <strong>même fréquence</strong> (elles sont synchrones) et présentent un <strong>déphasage constant</strong> au cours du temps.",
+  "place": "Deux haut-parleurs branchés sur le même générateur sont cohérents. En optique, on fabrique deux sources cohérentes en partageant la lumière d'une seule source : c'est le rôle des fentes d'Young.",
+  "piege": "Deux lampes, ou deux lasers différents, ne sont pas cohérents : pas d'interférences entre eux.",
+  "voir": [
+   "interferences",
+   "synchrones"
+  ]
+ },
+ {
+  "id": "difference-marche",
+  "ch": "ch6",
+  "mot": "Différence de marche δ",
+  "mots": [
+   "différence de marche",
+   "différences de marche"
+  ],
+  "def": "En un point M, la différence entre les distances parcourues par les deux ondes depuis leurs sources (différence de chemin optique pour la lumière).",
+  "place": "δ = d<sub>2</sub> − d<sub>1</sub>. δ = kλ : interférences constructives ; δ = (k + ½)λ : destructives.",
+  "voir": [
+   "constructives",
+   "destructives",
+   "interfrange"
+  ]
+ },
+ {
+  "id": "interfrange",
+  "ch": "ch6",
+  "mot": "Interfrange i",
+  "mots": [
+   "interfrange",
+   "interfranges"
+  ],
+  "def": "Distance entre deux franges brillantes voisines : x<sub>k+1</sub> − x<sub>k</sub>.",
+  "place": "Fentes d'Young : i = λD/a, à savoir établir à partir de δ = a x / D. Mesurer plusieurs interfranges d'un coup, puis diviser, réduit l'incertitude.",
+  "voir": [
+   "difference-marche",
+   "interferences"
+  ]
+ },
+ {
+  "id": "puissance",
+  "ch": "ch7",
+  "seul": [
+   "ch4",
+   "ch7"
+  ],
+  "mot": "Puissance",
+  "mots": [
+   "puissance",
+   "puissances"
+  ],
+  "def": "L'énergie transférée par unité de temps.",
+  "place": "En watts. Chapitre 4 : puissance lumineuse reçue et puissance électrique d'une cellule. Chapitre 7 : la puissance d'une source sonore se répartit sur une surface, d'où l'intensité sonore I = P/S.",
+  "voir": [
+   "intensite-sonore",
+   "rendement"
+  ],
+  "sauf": "^[\\s\\u00a0]*de[\\s\\u00a0]*10"
+ },
+ {
+  "id": "hauteur-son",
+  "ch": "ch7",
+  "mot": "Hauteur d'un son",
+  "mots": [
+   "hauteur d'un son",
+   "son aigu",
+   "son grave"
+  ],
+  "def": "La hauteur d'un son est liée à sa fréquence : un son aigu a une fréquence élevée, un son grave une fréquence basse.",
+  "place": "L'effet Doppler la modifie : une source qui s'approche paraît plus aiguë, une source qui s'éloigne plus grave.",
+  "voir": [
+   "effet-doppler"
+  ]
+ },
+ {
+  "id": "intensite-sonore",
+  "ch": "ch7",
+  "mot": "Intensité sonore I",
+  "mots": [
+   "intensité sonore",
+   "intensités sonores"
+  ],
+  "def": "La puissance transportée par l'onde sonore <strong>par unité de surface</strong> de réception, cette surface étant perpendiculaire à la direction de propagation.",
+  "place": "I = P/S, en W·m<sup>−2</sup>. Elle diminue avec la distance (dilution sphérique) et à la traversée d'un milieu absorbant.",
+  "piege": "Les intensités de plusieurs sources s'ajoutent, pas les niveaux.",
+  "voir": [
+   "niveau-sonore",
+   "attenuation-geometrique",
+   "puissance"
+  ]
+ },
+ {
+  "id": "niveau-sonore",
+  "ch": "ch7",
+  "mot": "Niveau d'intensité sonore L",
+  "mots": [
+   "niveau d'intensité sonore",
+   "niveaux d'intensité sonore"
+  ],
+  "def": "Traduit la perception de l'oreille, qui n'est pas proportionnelle à l'intensité. Intensité × 10 : +10 dB.",
+  "place": "L = 10 log(I/I<sub>0</sub>), en décibels, avec I<sub>0</sub> = 1,0 × 10<sup>−12</sup> W·m<sup>−2</sup>.",
+  "piege": "Deux sources identiques donnent +3 dB, pas le double du niveau.",
+  "voir": [
+   "intensite-sonore",
+   "attenuation-absorption"
+  ]
+ },
+ {
+  "id": "attenuation-geometrique",
+  "ch": "ch7",
+  "mot": "Atténuation géométrique",
+  "mots": [
+   "atténuation géométrique",
+   "dilution sphérique"
+  ],
+  "def": "L'intensité décroît comme 1/d<sup>2</sup> : quand la distance double, la surface est multipliée par 4 et l'intensité est divisée par 4.",
+  "place": "La puissance émise se répartit sur une sphère de surface 4πd<sup>2</sup> : I = P/(4πd<sup>2</sup>). Pour une source ponctuelle, L baisse de 6 dB quand la distance double.",
+  "piege": "Cette diminution ne vient d'aucune perte d'énergie : l'énergie est seulement répartie sur une plus grande surface.",
+  "voir": [
+   "attenuation-absorption",
+   "intensite-sonore"
+  ]
+ },
+ {
+  "id": "attenuation-absorption",
+  "ch": "ch7",
+  "mot": "Atténuation par absorption",
+  "mots": [
+   "atténuation par absorption"
+  ],
+  "def": "Le milieu traversé capte une partie de l'énergie.",
+  "place": "A = L<sub>sortie</sub> − L<sub>entrée</sub> : avec cette convention, A est négative quand le son est atténué (porte : 73 dB → 48 dB, A = −25 dB).",
+  "piege": "Certains sujets de bac prennent la convention inverse : lire la définition donnée par l'énoncé.",
+  "voir": [
+   "attenuation-geometrique",
+   "niveau-sonore"
+  ]
+ },
+ {
+  "id": "effet-doppler",
+  "ch": "ch7",
+  "mot": "Effet Doppler",
+  "mots": [
+   "effet Doppler"
+  ],
+  "def": "La différence entre la fréquence <strong>reçue</strong> par un observateur et la fréquence <strong>émise</strong> par une source, quand la source et l'observateur sont en mouvement l'un par rapport à l'autre.",
+  "place": "Il permet de mesurer des vitesses, du radar routier à la vitesse des galaxies. Pour une onde réfléchie par un objet mobile, le décalage se produit deux fois.",
+  "voir": [
+   "decalage-doppler",
+   "doppler-fizeau",
+   "hauteur-son"
+  ]
+ },
+ {
+  "id": "decalage-doppler",
+  "ch": "ch7",
+  "mot": "Décalage Doppler",
+  "mots": [
+   "décalage Doppler",
+   "décalages Doppler"
+  ],
+  "def": "Positif si la source s'approche (son plus aigu), négatif si elle s'éloigne (son plus grave).",
+  "place": "Δf = f<sub>rec</sub> − f<sub>em</sub>. Quand la source est lente devant l'onde, il est proportionnel à sa vitesse : c'est ce qui permet de la mesurer.",
+  "voir": [
+   "effet-doppler",
+   "doppler-fizeau"
+  ]
+ },
+ {
+  "id": "doppler-fizeau",
+  "ch": "ch7",
+  "mot": "Effet Doppler-Fizeau",
+  "mots": [
+   "effet Doppler-Fizeau",
+   "Doppler-Fizeau"
+  ],
+  "def": "Pour la lumière, la célérité c est la même pour l'émetteur et le récepteur ; la longueur d'onde change. Astre qui s'éloigne : raies décalées vers le rouge ; qui s'approche : vers le bleu.",
+  "place": "|Δλ|/λ = v/c. Il donne la vitesse des galaxies et a permis de détecter l'exoplanète 51 Pegasi b par l'oscillation des raies de son étoile.",
+  "voir": [
+   "effet-doppler",
+   "decalage-doppler"
+  ]
+ }
+]
