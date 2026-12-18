@@ -1,0 +1,555 @@
+{
+ "titre": {
+  "fr": "Les poèmes et le corpus",
+  "en": "The poems and the corpus"
+ },
+ "groupes": [
+  {
+   "id": "corpus",
+   "fr": "Le corpus et l’épreuve",
+   "en": "The corpus and the exam"
+  },
+  {
+   "id": "darkness",
+   "fr": "Darkness",
+   "en": "Darkness"
+  },
+  {
+   "id": "eve",
+   "fr": "Eve to Her Daughters",
+   "en": "Eve to Her Daughters"
+  },
+  {
+   "id": "morning",
+   "fr": "Morning in the Burned House",
+   "en": "Morning in the Burned House"
+  }
+ ],
+ "questions": [
+  {
+   "id": "format",
+   "p": "hub",
+   "g": "corpus",
+   "en": [
+    "How is the oral organised?",
+    "5 min presentation, then 10 min dialogue",
+    "10 min presentation, then 5 min dialogue",
+    "10 min presentation, then 10 min dialogue",
+    "15 min presentation, then 5 min dialogue",
+    "5 minutes of presentation on one key issue, then 10 minutes of dialogue with the examiner."
+   ],
+   "fr": [
+    "Comment se déroule l’oral ?",
+    "5 min de présentation, puis 10 min de dialogue",
+    "10 min de présentation, puis 5 min de dialogue",
+    "10 min de présentation, puis 10 min de dialogue",
+    "15 min de présentation, puis 5 min de dialogue",
+    "5 minutes de présentation sur une key issue, puis 10 minutes de dialogue avec l’examinateur."
+   ]
+  },
+  {
+   "id": "nb-issues",
+   "p": "issues",
+   "g": "corpus",
+   "en": [
+    "How many key issues can you be given?",
+    "8",
+    "6",
+    "10",
+    "5",
+    "One of the 8 key issues is given on the day."
+   ],
+   "fr": [
+    "Parmi combien de key issues tire-t-on le sujet ?",
+    "8",
+    "6",
+    "10",
+    "5",
+    "Le jour de l’oral, on reçoit une des 8 key issues."
+   ]
+  },
+  {
+   "id": "date-sower",
+   "p": "hub",
+   "g": "corpus",
+   "en": [
+    "When was Parable of the Sower published?",
+    "1993",
+    "1949",
+    "1995",
+    "1966",
+    "Butler, 1993. Orwell’s 1984 dates from 1949."
+   ],
+   "fr": [
+    "Quand paraît Parable of the Sower ?",
+    "1993",
+    "1949",
+    "1995",
+    "1966",
+    "Butler, 1993. Le 1984 d’Orwell date de 1949."
+   ]
+  },
+  {
+   "id": "hollow",
+   "p": "hub",
+   "g": "corpus",
+   "en": [
+    "Who wrote The Hollow Men (1925)?",
+    "Eliot",
+    "Yeats",
+    "Auden",
+    "Byron",
+    "Eliot, 1925; The Second Coming is by Yeats (1919), The Unknown Citizen by Auden (1939)."
+   ],
+   "fr": [
+    "Qui a écrit The Hollow Men (1925) ?",
+    "Eliot",
+    "Yeats",
+    "Auden",
+    "Byron",
+    "Eliot, 1925 ; The Second Coming est de Yeats (1919), The Unknown Citizen d’Auden (1939)."
+   ]
+  },
+  {
+   "id": "d-date",
+   "p": "darkness",
+   "g": "darkness",
+   "en": [
+    "When did Byron write Darkness?",
+    "July 1816",
+    "April 1815",
+    "June 1826",
+    "July 1806",
+    "July 1816, at the Villa Diodati."
+   ],
+   "fr": [
+    "Quand Byron écrit-il Darkness ?",
+    "Juillet 1816",
+    "Avril 1815",
+    "Juin 1826",
+    "Juillet 1806",
+    "Juillet 1816, à la villa Diodati."
+   ]
+  },
+  {
+   "id": "d-lieu",
+   "p": "darkness",
+   "g": "darkness",
+   "en": [
+    "Where was Darkness written?",
+    "On the shore of Lake Geneva",
+    "In an attic in central London",
+    "In a villa just outside Venice",
+    "On the shore of Lake Como",
+    "At the Villa Diodati, on the shore of Lake Geneva, close to the Shelleys."
+   ],
+   "fr": [
+    "Où Darkness a-t-il été écrit ?",
+    "Au bord du lac Léman",
+    "Dans une mansarde à Londres",
+    "Dans une villa près de Venise",
+    "Au bord du lac de Côme",
+    "À la villa Diodati, au bord du lac Léman, près des Shelley."
+   ]
+  },
+  {
+   "id": "d-volcan",
+   "p": "darkness",
+   "g": "darkness",
+   "en": [
+    "Which eruption veiled the sun in 1816?",
+    "Tambora",
+    "Krakatoa",
+    "Vesuvius",
+    "Etna",
+    "Tambora (Indonesia), April 1815: 1816 became “the Year Without a Summer”."
+   ],
+   "fr": [
+    "Quelle éruption a voilé le soleil en 1816 ?",
+    "Le Tambora",
+    "Le Krakatoa",
+    "Le Vésuve",
+    "L’Etna",
+    "Le Tambora (Indonésie), avril 1815 : 1816 devient « the Year Without a Summer »."
+   ]
+  },
+  {
+   "id": "d-forme",
+   "p": "darkness",
+   "g": "darkness",
+   "en": [
+    "In what form is Darkness written?",
+    "Blank verse",
+    "Free verse",
+    "Rhymed couplets",
+    "Sonnets",
+    "Blank verse: unrhymed iambic pentameter, the form of Paradise Lost."
+   ],
+   "fr": [
+    "Sous quelle forme Darkness est-il écrit ?",
+    "En blank verse",
+    "En vers libres",
+    "En distiques rimés",
+    "En sonnets",
+    "Blank verse : pentamètre iambique non rimé, la forme de Paradise Lost."
+   ]
+  },
+  {
+   "id": "d-vers",
+   "p": "darkness",
+   "g": "darkness",
+   "en": [
+    "How many lines does Darkness have?",
+    "82",
+    "36",
+    "66",
+    "120",
+    "82 lines; the last one is “She was the Universe”."
+   ],
+   "fr": [
+    "Combien de vers compte Darkness ?",
+    "82",
+    "36",
+    "66",
+    "120",
+    "82 vers ; le dernier est « She was the Universe »."
+   ]
+  },
+  {
+   "id": "d-feu",
+   "p": "darkness",
+   "g": "darkness",
+   "en": [
+    "In lines 9–21, what do men burn to have light?",
+    "Thrones, palaces and huts, then cities and forests",
+    "Books, churches and ships, then their harvests",
+    "Their clothes and furniture, then the bodies of the dead",
+    "Altars and temples, then the royal libraries",
+    "“The thrones… the huts… were burnt for beacons”, then the cities and the forests."
+   ],
+   "fr": [
+    "Aux vers 9–21, que brûlent les hommes pour avoir de la lumière ?",
+    "Trônes, palais et cabanes, puis villes et forêts",
+    "Livres, églises et navires, puis leurs récoltes",
+    "Vêtements et meubles, puis les corps des morts",
+    "Autels et temples, puis les bibliothèques royales",
+    "« The thrones… the huts… were burnt for beacons », puis les villes et les forêts."
+   ]
+  },
+  {
+   "id": "d-chien",
+   "p": "darkness",
+   "g": "darkness",
+   "en": [
+    "What does the one faithful dog do (lines 43–54)?",
+    "It guards its master’s corpse, then dies",
+    "It leads the last men to the altar fire",
+    "It attacks the two very last survivors",
+    "It is the last living creature eaten",
+    "The other dogs attack their masters; this one guards its master’s corpse and dies licking his hand."
+   ],
+   "fr": [
+    "Que fait le seul chien fidèle (vers 43–54) ?",
+    "Il garde le cadavre de son maître, puis meurt",
+    "Il guide les derniers hommes vers l’autel",
+    "Il attaque les deux derniers survivants",
+    "Il est la dernière créature mangée",
+    "Les autres chiens attaquent leurs maîtres ; celui-ci garde le cadavre du sien et meurt en lui léchant la main."
+   ]
+  },
+  {
+   "id": "d-ennemis",
+   "p": "darkness",
+   "g": "darkness",
+   "en": [
+    "Who are the last two survivors?",
+    "Two enemies near an altar",
+    "A mother and her child",
+    "A king and his priest",
+    "Two brothers in a ship",
+    "Two enemies rekindle a flame at an altar, see each other, shriek and die."
+   ],
+   "fr": [
+    "Qui sont les deux derniers survivants ?",
+    "Deux ennemis près d’un autel",
+    "Une mère et son jeune enfant",
+    "Un roi et son vieux prêtre",
+    "Deux frères sur un navire",
+    "Deux ennemis raniment une flamme près d’un autel, se voient, poussent un cri et meurent."
+   ]
+  },
+  {
+   "id": "d-fin",
+   "p": "darkness",
+   "g": "darkness",
+   "en": [
+    "In the last line, “She was the Universe”: who is “she”?",
+    "Darkness",
+    "The whole Earth",
+    "The pale Moon",
+    "Death",
+    "Line 82: Darkness is the Universe."
+   ],
+   "fr": [
+    "Au dernier vers, « She was the Universe » : qui est « she » ?",
+    "L’obscurité",
+    "La Terre entière",
+    "La pâle Lune",
+    "La mort",
+    "Vers 82 : Darkness est l’Univers."
+   ]
+  },
+  {
+   "id": "e-auteur",
+   "p": "eve",
+   "g": "eve",
+   "en": [
+    "Who wrote Eve to Her Daughters?",
+    "Judith Wright",
+    "Margaret Atwood",
+    "Mary Shelley",
+    "Octavia Butler",
+    "Judith Wright (1915–2000), a leading Australian poet."
+   ],
+   "fr": [
+    "Qui a écrit Eve to Her Daughters ?",
+    "Judith Wright",
+    "Margaret Atwood",
+    "Mary Shelley",
+    "Octavia Butler",
+    "Judith Wright (1915–2000), grande poétesse australienne."
+   ]
+  },
+  {
+   "id": "e-pays",
+   "p": "eve",
+   "g": "eve",
+   "en": [
+    "Where is Judith Wright from?",
+    "Australia",
+    "New Zealand",
+    "Ireland",
+    "Scotland",
+    "She was Australian, and campaigned for the environment and against war."
+   ],
+   "fr": [
+    "De quel pays est Judith Wright ?",
+    "L’Australie",
+    "La Nouvelle-Zélande",
+    "L’Irlande",
+    "L’Écosse",
+    "Elle est australienne, militante écologiste et pacifiste."
+   ]
+  },
+  {
+   "id": "e-date",
+   "p": "eve",
+   "g": "eve",
+   "en": [
+    "When did the poem appear?",
+    "1966",
+    "1949",
+    "1995",
+    "1939",
+    "1966, at the height of the Cold War."
+   ],
+   "fr": [
+    "Quand le poème paraît-il ?",
+    "1966",
+    "1949",
+    "1995",
+    "1939",
+    "1966, en pleine guerre froide."
+   ]
+  },
+  {
+   "id": "e-voix",
+   "p": "eve",
+   "g": "eve",
+   "en": [
+    "Who speaks in the poem?",
+    "An aged Eve, to her daughters",
+    "Adam, to his eldest sons",
+    "God, to Adam and to Eve",
+    "A daughter, to her old mother",
+    "An aged Eve speaks to her daughters about life after Eden."
+   ],
+   "fr": [
+    "Qui parle dans le poème ?",
+    "Ève vieillie, à ses filles",
+    "Adam, à ses fils aînés",
+    "Dieu, à Adam et à Ève",
+    "Une fille, à sa vieille mère",
+    "Ève, vieillie, parle à ses filles de l’après-Éden."
+   ]
+  },
+  {
+   "id": "e-adam",
+   "p": "eve",
+   "g": "eve",
+   "en": [
+    "According to Eve, what does Adam do after Eden?",
+    "He remakes the world through machines",
+    "He goes back alone to the garden of Eden",
+    "He leaves to found a city in the desert",
+    "He teaches his sons to farm the land",
+    "He remakes the world through machines and ends up making himself a god."
+   ],
+   "fr": [
+    "D’après Ève, que fait Adam après l’Éden ?",
+    "Il refait le monde par la machine",
+    "Il retourne seul au jardin d’Éden",
+    "Il part fonder une ville au désert",
+    "Il apprend à ses fils à cultiver la terre",
+    "Il refait le monde par la machine et finit par se faire dieu."
+   ]
+  },
+  {
+   "id": "e-fallout",
+   "p": "eve",
+   "g": "eve",
+   "en": [
+    "Which word marks the sky of the present at the end?",
+    "“fall-out”",
+    "“blackout”",
+    "“thunder”",
+    "“sunless”",
+    "“there was none of this fall-out.”"
+   ],
+   "fr": [
+    "Quel mot désigne le ciel du présent à la fin ?",
+    "« fall-out »",
+    "« blackout »",
+    "« thunder »",
+    "« sunless »",
+    "« there was none of this fall-out. »"
+   ]
+  },
+  {
+   "id": "m-date",
+   "p": "morning",
+   "g": "morning",
+   "en": [
+    "When was the collection Morning in the Burned House published?",
+    "1995",
+    "1985",
+    "1966",
+    "1993",
+    "1995; The Handmaid’s Tale dates from 1985."
+   ],
+   "fr": [
+    "Quand paraît le recueil Morning in the Burned House ?",
+    "1995",
+    "1985",
+    "1966",
+    "1993",
+    "1995 ; The Handmaid’s Tale date de 1985."
+   ]
+  },
+  {
+   "id": "m-roman",
+   "p": "morning",
+   "g": "morning",
+   "en": [
+    "Which novel did Margaret Atwood write?",
+    "The Handmaid’s Tale",
+    "The Last Man",
+    "Brave New World",
+    "The Day of the Triffids",
+    "Atwood (born 1939) wrote The Handmaid’s Tale (1985)."
+   ],
+   "fr": [
+    "Quel roman Margaret Atwood a-t-elle écrit ?",
+    "The Handmaid’s Tale",
+    "The Last Man",
+    "Brave New World",
+    "The Day of the Triffids",
+    "Atwood (née en 1939) a écrit The Handmaid’s Tale (1985)."
+   ]
+  },
+  {
+   "id": "m-pere",
+   "p": "morning",
+   "g": "morning",
+   "en": [
+    "The collection was written in part as an elegy for…",
+    "her father",
+    "her mother",
+    "her brother",
+    "her husband",
+    "Her father, who died after a long cancer."
+   ],
+   "fr": [
+    "Le recueil est en partie une élégie pour…",
+    "son père",
+    "sa mère",
+    "son frère",
+    "son mari",
+    "Son père, mort après un long cancer."
+   ]
+  },
+  {
+   "id": "m-place",
+   "p": "morning",
+   "g": "morning",
+   "en": [
+    "Where is the poem placed in its collection?",
+    "It closes it",
+    "It opens it",
+    "It stands at its centre",
+    "It was left out",
+    "It is the title poem, and it closes the collection."
+   ],
+   "fr": [
+    "Quelle place le poème occupe-t-il dans le recueil ?",
+    "Il le clôt",
+    "Il l’ouvre",
+    "Il en occupe le centre",
+    "Il en a été retiré",
+    "C’est le poème-titre, et il clôt le recueil."
+   ]
+  },
+  {
+   "id": "m-repas",
+   "p": "morning",
+   "g": "morning",
+   "en": [
+    "What is the voice doing in the burned house?",
+    "Eating breakfast",
+    "Washing dishes",
+    "Reading letters",
+    "Sweeping the floor",
+    "“there is no house, there is no breakfast, / yet here I am.”"
+   ],
+   "fr": [
+    "Que fait la voix dans la maison brûlée ?",
+    "Elle prend son petit-déjeuner",
+    "Elle fait la vaisselle du soir",
+    "Elle relit de vieilles lettres",
+    "Elle balaie le sol de la cuisine",
+    "« there is no house, there is no breakfast, / yet here I am. »"
+   ]
+  },
+  {
+   "id": "m-habits",
+   "p": "morning",
+   "g": "morning",
+   "en": [
+    "What is the child wearing at the end?",
+    "Green shorts and a yellow T-shirt",
+    "A blue dress and red sandals",
+    "A white nightdress and slippers",
+    "Grey trousers and a brown jumper",
+    "Barefoot on the “scorched floorboards”, in thin green shorts and a yellow T-shirt."
+   ],
+   "fr": [
+    "Que porte l’enfant à la fin ?",
+    "Un short vert et un T-shirt jaune",
+    "Une robe bleue et des sandales rouges",
+    "Une chemise de nuit blanche",
+    "Un pantalon gris et un pull brun",
+    "Pieds nus sur les « scorched floorboards », en short vert et T-shirt jaune."
+   ]
+  }
+ ]
+}
