@@ -416,7 +416,7 @@ ANIMS.pascalAnim = {
   etapes: [
     { d: 3, l: R`Ligne $0$ : $\binom00=1$. Chaque ligne commence et finit par $1$ : $\binom n0=\binom nn=1$.` },
     { d: 6, l: R`Pour remplir une case intérieure, on additionne les deux cases juste au-dessus : $\binom{n-1}{k-1}+\binom{n-1}{k}=\binom nk$. On descend ligne par ligne.` },
-    { d: 4, l: R`Pourquoi ? Pour choisir $k$ éléments parmi $n$, soit on prend un élément fixé $a$ (il reste $k-1$ à choisir parmi $n-1$), soit on ne le prend pas ($k$ parmi $n-1$).` },
+    { d: 4, l: R`Pour choisir $k$ éléments parmi $n$, soit on prend un élément fixé $a$ (il reste $k-1$ à choisir parmi $n-1$), soit on ne le prend pas ($k$ parmi $n-1$).` },
     { d: 4, l: R`La somme d'une ligne double à chaque fois : $1, 2, 4, 8, 16\dots$ C'est $\sum_{k=0}^n\binom nk=2^n$, le nombre de parties d'un ensemble à $n$ éléments.` }
   ],
   rendu: function (S, k, t) {

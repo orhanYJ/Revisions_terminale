@@ -29,7 +29,7 @@ var CH1 = {
 <li>Si tous les termes sont strictement positifs, on peut comparer $\frac{u_{n+1}}{u_n}$ à $1$.</li>
 <li>Si $u_n=f(n)$ avec $f$ croissante sur $[0;+\infty[$, alors $(u_n)$ est croissante.</li>
 <li>Une suite géométrique $u_n=u_0q^n$ avec $u_0>0$ est croissante si $q>1$, décroissante si $0<q<1$.</li></ul>
-[piege|Ne pas confondre]Si $u_{n+1}=f(u_n)$, le sens de variation de $f$ <b>ne donne pas</b> directement celui de $(u_n)$. Exemple : $f(x)=0{,}5x+2$ est croissante, mais avec $u_0=10$ la suite décroît ($10$ ; $7$ ; $5{,}5$…). C'est justement là que la récurrence sert (partie 4).[/]`,
+[piege|Ne pas confondre]Si $u_{n+1}=f(u_n)$, le sens de variation de $f$ <b>ne donne pas</b> directement celui de $(u_n)$. Exemple : $f(x)=0{,}5x+2$ est croissante, mais avec $u_0=10$ la suite décroît ($10$ ; $7$ ; $5{,}5$…). C'est là que la récurrence sert (partie 4).[/]`,
   cours: [
     { id: "principe", titre: "Le principe : initialisation et hérédité", html: R`
 <p>On veut démontrer qu'une propriété dépendant d'un entier $n$ est vraie pour <b>tous</b> les entiers à partir d'un rang $n_0$ : une infinité de cas. Impossible de tous les vérifier. L'idée de la récurrence : montrer qu'on peut passer de n'importe quel cas au suivant.</p>

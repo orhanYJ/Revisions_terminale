@@ -55,7 +55,7 @@
   function pageVideo(c) {
     var v = video(c);
     return (v.min ? '<p class="no-print">Environ ' + v.min + ' min</p>' : "") +
-      '<div class="video-c"><iframe src="serie/' + v.code + '.html?embed=1" title="Chapitre ' + c.num + " — " + esc(c.titre) + ' : le cours en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + v.code + '"></iframe></div>';
+      '<div class="video-c"><iframe src="serie/' + v.code + '.html?embed=1" title="Chapitre ' + c.num + " : " + esc(c.titre) + ', en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + v.code + '"></iframe></div>';
   }
   function enteteCh(c, onglet) {
     var h = '<div class="fil"><a href="#accueil">Accueil</a> › ' + esc(c.partie) + "</div>";
@@ -118,7 +118,7 @@
     return h;
   }
   function pageRetenir(c) {
-    return '<div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px"><button class="btn plein" type="button" data-imprime>' + ic("print") + ' Imprimer la fiche</button></div><div class="fiche"><h2 style="margin-top:.4em">À retenir — ' + esc(c.titre) + "</h2>" + riche(c.retenir) + "</div>";
+    return '<div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px"><button class="btn plein" type="button" data-imprime>' + ic("print") + ' Imprimer la fiche</button></div><div class="fiche"><h2 style="margin-top:.4em">À retenir : ' + esc(c.titre) + "</h2>" + riche(c.retenir) + "</div>";
   }
   function pageQCM(c) { return '<p>' + c.qcm.length + ' questions</p><div data-qcm="' + c.id + '"></div>'; }
   function pageCartes(c) { return '<p>' + c.cartes.length + ' cartes</p><div data-cartes="' + c.id + '"></div>'; }
