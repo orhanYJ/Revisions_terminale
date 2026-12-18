@@ -4,8 +4,9 @@ Les données du site sont des constantes JavaScript (React précompilé) : elles
 philo-lire.js (littéraux délimités puis évalués seuls dans un bac à sable node, rien du site n'est exécuté).
 
 Unités, dans l'ordre :
-- « Le cours » : les couples de termes (maillons) des parties ouvertes du chapitre, la liste des
-  déterminismes, l'explication du § sur Descartes, la citation de Leibniz ;
+- « Le cours » : tiré du cours public (COURS_PUBLIC, voir cours_public()) : distinctions, définitions,
+  exemples, citations, raisonnements, textes étudiés et leur vocabulaire ; les cartes de l'ancienne couche
+  (CHAPITRES) gardent leur clé quand le cours public dit la même chose, les autres sont réservées ;
 - une unité par notion (17) : les sens du mot, les auteurs clés, les distinctions de la notion
   (sauf celles qui sont déjà des repères du programme), puis les citations de la notion ;
 - « Les repères du programme » (REPERES, complétés par DISTINCTIONS) ;
@@ -20,6 +21,9 @@ jamais deux fois le même auteur parmi les réponses), et la citation à trous f
 Les formules non littérales (« ≈ paraphrase » du site, « esprit de… », « formule résumant… ») et les noms
 de concepts (« le voile d'ignorance ») deviennent des cartes « idée -> auteur », sans citation à trous.
 Les proverbes et formules sans auteur (« tradition ») ou d'attribution incertaine ne donnent pas de carte.
+
+Sans l'espace réservé, le site ne montre que le cours public (PHILO_VITRINE) : seules les cartes de
+cours_public() sont alors proposées, toutes les autres sont marquées « rs » (le moteur les retire).
 """
 import json, os, re, subprocess, unicodedata
 from commun import paquets, decouper
@@ -29,7 +33,6 @@ SOURCE = "philo/index.html"
 ICI = os.path.dirname(os.path.abspath(__file__))
 
 CONFIG = {
-    "reserve_seul": True,   # site masqué sans l'espace réservé (09/12/2026) : ni bouton, ni cartes dans l'appli
     "couleurs": {
         "fond": "var(--paper, #FAF7EE)", "fond2": "var(--ivory, #F3EFE4)",
         "encre": "var(--ink, #1C2438)", "encre2": "var(--ink-soft, #37405A)", "trait": "var(--rule, #C9C0AA)",
@@ -71,7 +74,7 @@ CONFIG = {
 # lecture des données
 
 NOMS = ["NOTIONS", "AUTEURS", "CITATIONS", "REPERES", "DISTINCTIONS", "GLOSSAIRE", "VOCABULAIRE",
-        "CHAPITRES", "PERIODE", "ICONES"]
+        "CHAPITRES", "PERIODE", "ICONES", "COURS_PUBLIC"]
 
 
 def lire(html):
@@ -193,6 +196,164 @@ def non_litt(src):
     return bool(NON_LITT.search(TITRES_ESPRIT.sub("", src)))
 
 
+# ----------------------------------------------------------------------------------------------
+# le cours public (COURS_PUBLIC de philo/index.html, posé par outils/philo-cours/installer.py) :
+# seules ces cartes s'affichent sans l'espace réservé (marque _public, les autres reçoivent rs)
+
+# même distinction que l'ancienne couche « Le cours » : on garde sa clé (donc la progression)
+CLE_COURS = {
+    "Liberté en droit / Liberté de fait": "cours|En droit / En fait",
+    "Liberté relative / Liberté absolue": "cours|Liberté absolue / Liberté relative",
+    "Méthode d'analyse / Méthode de synthèse": "cours|Analyse / Synthèse",
+    "Trois sortes de déterminismes": "cours|liste|Les trois déterminismes",
+}
+# cartes de l'ancienne couche sans équivalent public : réservées, rangées dans la section voisine
+PLACE_ANCIENNE = {"cours|Liberté / Contrainte": "determinismes", "cours|Cause / Effet": "auteur",
+                  "cours|Choix spontané / Choix délibéré": "faire"}
+# phrases recopiées du cours public (contrôlées contre la page) : raisonnements à restituer
+RAISONNEMENTS = [
+    ("descartes", "cours|prose|La liberté absolue\u00a0: Descartes",   # clé d'origine (espace insécable)
+     "La liberté absolue selon Descartes",
+     "Explique le raisonnement, étape par étape.", "Cinq étapes :", [
+        "Pour Descartes, notre puissance de choisir (d'« élire ») est la preuve de la liberté absolue.",
+        "Le sujet a l'intuition de sa liberté ; il ne la déduit pas.",
+        "La liberté absolue est une <strong>évidence</strong> : elle s'impose, au rang d'un axiome, d'un principe.",
+        "Le cogito est le résultat d'une méthode d'analyse : la méthode du doute.",
+        "Le cogito prouve la liberté absolue de la volonté : je suis capable de me libérer de toutes mes opinions, de douter de toutes les vérités, de me rendre indépendant de tout, même des motifs."]),
+    ("explication", "cours|prose|Liberté et responsabilité", "Liberté et responsabilité",
+     "Explique le lien, étape par étape.", "Trois étapes :", [
+        "Si la liberté existe, on peut attribuer des actions à des individus.",
+        "Si elle n'existe pas, je ne peux rien attribuer à personne.",
+        "La justice repose ainsi sur un principe de <strong>responsabilité</strong>."]),
+]
+# extraits des textes étudiés appris comme citations (recopiés mot pour mot, contrôlés contre la page)
+EXTRAITS = {
+    "thomas": "L'homme est libre : sans quoi conseils, exhortations, préceptes, interdictions, récompenses et châtiments seraient vains.",
+    "spinoza": "être captif de son plaisir et incapable de rien voir ni faire qui nous soit vraiment utile, c'est le pire esclavage, et la liberté n'est qu'à celui qui de son entier consentement vit sous la seule conduite de la Raison.",
+    "kant-gibet": "Il juge donc qu'il peut faire quelque chose, parce qu'il a la conscience de le devoir, et il reconnaît ainsi en lui-même la liberté qui, sans la loi morale, lui serait toujours demeurée inconnue.",
+}
+LEIBNIZ = "cit|quandonraisonnesurlalibertedelavolonteonnedemandepassilhommepeutfairecequilveutm"
+
+
+def minus(s):
+    """Première lettre en minuscule, après « terme : » (pas devant un guillemet ni une balise)."""
+    return s[:1].lower() + s[1:] if s[:1].isalpha() else s
+
+
+def point(s):
+    s = s.strip()
+    return s if re.search(r"[.!?…»]$", nu(s)) else s + "."
+
+
+def cours_public(CP, anciennes):
+    ch = CP["chapitres"][0]
+    anc = {c["k"]: c for c in anciennes}
+    textes = {t["id"]: t for t in CP["textes"]}
+    groupes, prises, defs = [], set(), {}
+    noms_sec = {}
+
+    def cle(k):
+        prises.add(k)
+        return k
+
+    def citation(texte, ref, auteur, idee, k=None):
+        return {"k": cle(k or "cit|" + cle_texte(texte)[:80]), "t": "Citation", "q": '<span class="pq-idee">' + esc(idee) + "</span>",
+                "qq": "Qui l'a dit, et avec quels mots ?", "cit": texte, "r": esc(auteur), "rc": auteur,
+                "x": '<p class="pq-src">' + esc(ref) + "</p>", "g": "auteur"}
+
+    for s in ch["sections"]:
+        noms_sec[s["id"]] = s["titre"]
+        cartes, derniere_dist = [], None
+        tout = " ".join(b.get("h", "") for b in s["blocs"])
+        for b in s["blocs"]:
+            t = b["t"]
+            if t == "dist":
+                paire = b["g"] + " / " + b["d"]
+                rc = nu(b["gd"]) + " / " + nu(b["dd"])
+                c = {"k": cle(CLE_COURS.get(paire, "cours|" + paire)), "t": "Distinction", "q": paire,
+                     "qq": "Quelle différence entre les deux termes ?",
+                     "r": "<b>" + b["g"] + "</b> : " + minus(point(b["gd"])) + "<br><b>" + b["d"] + "</b> : " + minus(point(b["dd"])),
+                     "g": "distinction", "inv": True, "qqi": "Quelle distinction ?", "qc": paire}
+                if len(rc) <= 110:
+                    c["rc"] = rc
+                cartes.append(c)
+                derniere_dist = c
+            elif t == "def":
+                if b["mot"] in defs:   # même mot défini deux fois (libre arbitre) : une seule carte, la seconde en détail
+                    d = defs[b["mot"]]
+                    d["x"] = d.get("x", "") + "<p>" + point(b["h"]) + "</p>"
+                    derniere_dist = derniere_dist or d
+                    continue
+                c = {"k": cle("cours|def|" + b["mot"]), "t": "Définition", "q": b["mot"], "qq": "Que veut dire ce mot ?",
+                     "r": point(b["h"]), "g": "definition", "inv": True, "qqi": "Quel mot ?", "qc": b["mot"]}
+                if len(nu(b["h"])) <= 110:
+                    c["rc"] = nu(b["h"])
+                defs[b["mot"]] = c
+                cartes.append(c)
+            elif t == "liste" and b.get("titre"):
+                cartes.append({"k": cle(CLE_COURS.get(b["titre"], "cours|liste|" + b["titre"])), "t": "À savoir énumérer",
+                               "q": b["titre"], "qq": "Lesquels ? Donne un exemple de chacun." if "détermin" in b["titre"] else "Lesquels ?",
+                               "r": "%d éléments :" % len(b["items"]), "pts": b["items"]})
+            elif t == "ex":
+                if b.get("titre"):
+                    cartes.append({"k": cle("cours|ex|" + b["titre"]), "t": "Exemple", "q": b["titre"],
+                                   "qq": "Que raconte-t-elle ?", "r": b["h"]})
+                    continue
+                cible = derniere_dist or (cartes[-1] if cartes else None)
+                assert cible, "exemple sans carte avant lui dans " + s["id"]
+                cible["x"] = cible.get("x", "") + "<p><b>Exemple.</b> " + b["h"] + "</p>"
+            elif t == "cit":
+                auteur = b["ref"].split(",")[0]
+                idee = re.sub(r"\s*:\s*" + re.escape(auteur) + "$", "", s["titre"])
+                k = LEIBNIZ if auteur == "Leibniz" else None
+                cartes.append(citation(b["h"], b["ref"], auteur, idee, k))
+            elif t == "textes":
+                for tid in b["ids"]:
+                    tx = textes[tid]
+                    if tid in EXTRAITS:
+                        e = EXTRAITS[tid]
+                        assert any(e in nu(p) for p in tx["texte"]), "extrait absent du texte " + tid
+                        cartes.append(citation(e, tx["auteur"] + ", " + tx["oeuvre"] + ", " + tx["ref"], tx["auteur"], s["titre"]))
+        for sid, k, q, qq, r, pts in RAISONNEMENTS:
+            if sid == s["id"]:
+                for x in pts:
+                    assert x in tout, "phrase absente du cours public : " + x[:60]
+                cartes.append({"k": cle(k), "t": "Raisonnement", "q": q, "qq": qq, "r": r, "pts": pts})
+        groupes.append([s["id"], cartes])
+
+    # les textes étudiés : l'œuvre et son auteur, le vocabulaire, les mouvements du texte
+    cartes = []
+    for tx in CP["textes"]:
+        cartes.append({"k": cle("cours|texte|" + tx["id"]), "t": "Texte étudié",
+                       "q": "<i>" + esc(tx["oeuvre"]) + "</i>, " + esc(tx["ref"]), "qq": "De quel auteur ?",
+                       "r": esc(tx["auteur"]), "rc": tx["auteur"], "qc": tx["oeuvre"], "g": "auteur"})
+    for tx in CP["textes"]:
+        for mot, sens in tx.get("vocab", []):
+            cartes.append({"k": cle("cours|voc|" + mot), "t": "Vocabulaire", "q": mot, "qq": "Que veut dire ce mot ?",
+                           "r": sens[:1].upper() + sens[1:], "rc": sens, "g": "definition", "inv": True,
+                           "qqi": "Quel mot ?", "qc": mot,
+                           "x": '<p class="pq-src">' + esc(tx["auteur"]) + ", " + esc(tx["oeuvre"]) + "</p>"})
+        if tx.get("decoupage"):
+            cartes.append({"k": cle("cours|mouv|" + tx["id"]), "t": "Les mouvements du texte",
+                           "q": esc(tx["auteur"]) + ", <i>" + esc(tx["oeuvre"]) + "</i>", "qq": "Quels sont les mouvements du texte ?",
+                           "r": "%d mouvements :" % len(tx["decoupage"]),
+                           "pts": ["<b>" + esc(a) + "</b> " + esc(b) for a, b in tx["decoupage"]]})
+    groupes.append(["textes", cartes])
+
+    for g in groupes:
+        for c in g[1]:
+            c["_public"] = True
+    # anciennes cartes du cours sans équivalent : réservées, dans la section voisine
+    place = {g[0]: g[1] for g in groupes}
+    for c in anciennes:
+        if c["k"] in prises:
+            continue
+        place[PLACE_ANCIENNE.get(c["k"], ch["sections"][-1]["id"])].append(c)
+    titres = dict(noms_sec, textes="Les textes étudiés")
+    return {"id": "cours", "titre": "Le cours · " + ch["n"] + ". " + ch["titre"], "court": "Le cours : " + ch["titre"].lower(),
+            "paquets": paquets([(titres[sid], cartes) for sid, cartes in groupes])}
+
+
 def extraire(html):
     D = lire(html)
     NOT = {n["id"]: n for n in D["NOTIONS"]}
@@ -209,6 +370,7 @@ def extraire(html):
         return par_nom.get(sans_acc(nom)) or par_nom.get(sans_acc(nom.split()[-1]))
 
     unites = []
+    anciennes_cours = []   # cartes de l'ancienne couche « Le cours » (CHAPITRES), reprises par cours_public()
 
     # ------------------------------------------------------------ le cours
     for ch in D["CHAPITRES"]:
@@ -261,10 +423,9 @@ def extraire(html):
                                    "q": s["nom"], "qq": "Explique le raisonnement, étape par étape.",
                                    "r": esc(nu(s.get("chapo", ""))), "pts": pts})
                 groupes.append((s["n"] + " " + s["nom"], cartes))
-        if groupes:
-            unites.append({"id": "cours", "titre": "Le cours · " + ch["n"] + ". " + ch["titre"] + " : " + ch["question"],
-                           "court": "Le cours : " + ch["titre"].lower(), "paquets": paquets(groupes),
-                           "ancre": ".inner > .chap-cross", "lien": "Apprendre ce chapitre par cœur"})
+        for _, cartes in groupes:
+            anciennes_cours.extend(cartes)
+    unites.append(cours_public(D["COURS_PUBLIC"], anciennes_cours))
 
     # ------------------------------------------------------------ repères
     reperes_cles = set()
@@ -502,5 +663,14 @@ def extraire(html):
                    "paquets": paquets([("Le glossaire", cartes), ("Les faux-amis", faux)]),
                    "ancre": '.inner > input.srch[placeholder^="Chercher un terme"]', "lien": "Apprendre le vocabulaire par cœur"})
 
+    # sans l'espace réservé, seul le cours public est montré (philo/index.html, PHILO_VITRINE) : toute carte
+    # qui n'en vient pas est réservée (rs), retirée par le moteur sans hub-reserve ; clés inchangées
+    for u in unites:
+        for p in u["paquets"]:
+            for c in p["cartes"]:
+                if not c.pop("_public", False):
+                    c["rs"] = 1
     css = ""
-    return {"nom": NOM, "css": css, "unites": unites}
+    liens = [{"ancre": ".inner > .vc-plan", "unite": "cours", "texte": "Apprendre ce chapitre par cœur"},
+             {"ancre": ".inner > .chap-cross", "unite": "cours", "texte": "Apprendre ce chapitre par cœur"}]
+    return {"nom": NOM, "css": css, "unites": unites, "liens": liens}

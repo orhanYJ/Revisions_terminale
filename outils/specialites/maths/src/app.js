@@ -161,6 +161,32 @@
     return h;
   }
 
+  /* ---------- lexique (LEXIQUE, src/lexique.js : définitions recopiées du cours) ---------- */
+  var PARTIES_LEX = [["", "Tout"], ["Analyse", "Analyse"], ["Algèbre et géométrie", "Algèbre et géométrie"], ["Probabilités", "Probabilités"]];
+  var LEX = (window.LEXIQUE || []).filter(function (e) { return PARCH[e.ch] && PARCH[e.ch].statut === "ok"; }).map(function (e) {
+    var p = TeX.plat(e.t); return { e: e, cle: norm(p).replace(/^[^a-z0-9]+/, ""), n: norm(p + " " + TeX.plat(e.d)) };
+  }).sort(function (a, b) { return a.cle.localeCompare(b.cle, "fr"); });
+  function pageLexique() {
+    var h = '<div class="fil"><a href="#accueil">Accueil</a></div><h1>Lexique</h1>';
+    h += '<div class="lex-outils"><label class="sr" for="lex-q">Chercher un terme</label><input id="lex-q" type="search" placeholder="Chercher (ex. convexe, primitive…)" autocomplete="off" spellcheck="false">';
+    h += '<div class="filtres" data-lexf role="group" aria-label="Partie du programme">' + PARTIES_LEX.map(function (x, i) { return '<button type="button"' + (i ? "" : ' class="on"') + ' data-p="' + esc(x[0]) + '" aria-pressed="' + (i ? "false" : "true") + '">' + esc(x[1]) + "</button>"; }).join("") + "</div></div>";
+    return h + '<div class="lex-l" id="lex-l"></div>';
+  }
+  function remplirLexique(page) {
+    var l = $("#lex-l", page); if (!l) return;
+    var mots = norm($("#lex-q", page).value).split(/\s+/).filter(Boolean), b = $("[data-lexf] button.on", page), pt = b ? b.getAttribute("data-p") : "";
+    var h = "", lettre = "";
+    LEX.forEach(function (x) {
+      var e = x.e, c = PARCH[e.ch];
+      if (pt && c.partie !== pt) return;
+      if (!mots.every(function (m) { return x.n.indexOf(m) >= 0; })) return;
+      var L = x.cle.charAt(0).toUpperCase();
+      if (L !== lettre) { lettre = L; h += '<h2 class="lex-lettre" aria-hidden="true">' + L + "</h2>"; }
+      h += '<article class="lex' + (c.partie === "Probabilités" ? " p" : c.partie === "Analyse" ? "" : " g") + '"><h3>' + F(e.t) + '</h3><div class="corps">' + F(e.d) + '</div><a class="lex-voir" href="#' + c.id + (e.s ? "/cours/" + e.s : "") + '">' + ic("retour") + " Chapitre " + c.num + " · " + esc(c.court) + "</a></article>";
+    });
+    l.innerHTML = h || '<p class="lex-vide">Aucun terme ne correspond</p>';
+  }
+
   /* ---------- QCM ---------- */
   function melange(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function questions(id) {
@@ -241,6 +267,13 @@
       };
     });
     $$("[data-imprime]", page).forEach(function (b) { b.onclick = function () { window.print(); }; });
+    if ($("#lex-l", page)) {
+      $("#lex-q", page).addEventListener("input", function () { remplirLexique(page); });
+      $$("[data-lexf] button", page).forEach(function (b) {
+        b.onclick = function () { $$("[data-lexf] button", page).forEach(function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); remplirLexique(page); };
+      });
+      remplirLexique(page);
+    }
     var f = $("[data-filtre]", page);
     if (f) $$("button", f).forEach(function (b) {
       b.onclick = function () {
@@ -303,6 +336,7 @@
     else if (p[0] === "epreuve") { html = PAGES.epreuve(); titre = "L'épreuve · CQFD"; }
     else if (p[0] === "ressources") { html = PAGES.ressources(); titre = "Ressources · CQFD"; }
     else if (p[0] === "entrainement") { html = pageEntrainement(p[1]); titre = "Entraînement · CQFD"; }
+    else if (p[0] === "lexique") { html = pageLexique(); titre = "Lexique · CQFD"; }
     else { html = pageAccueil(); actif = "accueil"; }
     html += '<div class="pied">CQFD, carnet de maths de Terminale, spécialité. D\'après le programme officiel (BO spécial n° 8 du 25 juillet 2019) et la définition de l\'épreuve (BO spécial n° 4 du 17 septembre 2026)</div>';
     $$("iframe[data-serie]", main).forEach(function (fr) { try { fr.contentWindow.postMessage({ type: "serie-pause" }, "*"); } catch (e) {} });
@@ -331,6 +365,7 @@
     });
     h += "<h6>Préparer le bac</h6>";
     h += '<a href="#entrainement">' + ic("cible") + " Entraînement</a>";
+    h += '<a href="#lexique">' + ic("lexique") + " Lexique</a>";
     h += '<a href="#epreuve">' + ic("copie") + " L'épreuve</a>";
     h += '<a href="#ressources">' + ic("livres") + " Ressources</a>";
     menu.innerHTML = h;
@@ -369,6 +404,7 @@
     });
     aj("L'épreuve écrite de spécialité", "Préparer le bac", PAGES.texteEpreuve, "#epreuve");
     aj("Ressources", "Préparer le bac", PAGES.texteRessources, "#ressources");
+    aj("Lexique", "Préparer le bac", LEX.map(function (x) { return x.e.t; }).join(" ; "), "#lexique");
   }
   function chercher(q) {
     var mots = norm(q).split(/\s+/).filter(function (m) { return m.length > 1; });

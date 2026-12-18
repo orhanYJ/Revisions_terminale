@@ -63,7 +63,7 @@ requestAnimationFrame(function (t) { t0 = avant = t; requestAnimationFrame(image
 function lancer() { sonder(1500, 1800); sonder(6000, 1800); }
 if (document.readyState === "complete") lancer(); else window.addEventListener("load", lancer);
 })();</script><!-- leger:fin --><!-- reserve:debut --><style>html:not(.reserve) .reserve-seul{display:none!important}</style><script>(function(){var r=false;try{r=localStorage.getItem("hub-reserve")==="1"}catch(e){}window.RESERVE=r;if(r)document.documentElement.classList.add("reserve")})()</script><!-- reserve:fin --><style id="reserve-site">html.reserve .sans-reserve{display:none!important}html:not(.reserve) .rs-titre{display:none!important}</style>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- acl-mode:debut --><script>(function(){var m=null;try{m=localStorage.getItem("acl-oral-mode")}catch(e){}var c=m==="clair"||(m!=="sombre"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);if(c)document.documentElement.classList.add("clair")})()</script><!-- acl-mode:fin --><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>1984 — Orwell · ACL Oral</title>
 <!-- apercu:debut -->
 <meta name="description" content="1984 (George Orwell) pour l'ACL oral : le roman partie par partie et ses citations.">
@@ -413,14 +413,179 @@ if (document.readyState === "complete") lancer(); else window.addEventListener("
     .compare tbody th{white-space:normal}
   }
 </style>
-<!-- mouvement:debut — couche maintenue à part (motion.css, motion.js) ; à conserver lors des mises à jour -->
+<!-- acl-plus:debut --><style id="acl-plus">/* ACL oral (hub, 1984, Butler) : mode clair, recherche, quiz de l'œuvre.
+   Source : outils/acl-oral/plus.css, posée dans les trois pages par outils/acl-oral/installer.py */
+
+/* ---------- mode clair : papier chaud, encre anthracite, braise ---------- */
+html.clair{
+  --char:#f4ede2;--char-2:#fbf7f0;--char-3:#ebe2d4;
+  --ash:#29231e;--ash-dim:#6a5d51;
+  --ember:#b44a17;--ember-soft:#a3441a;--ember-glow:#8e3a10;
+  --blood:#8f3324;--line:#d8cbb9;--gold:#86651a;
+  color-scheme:light
+}
+html:not(.clair){color-scheme:dark}
+html.clair nav.rail{background:linear-gradient(180deg,#efe6d8,#f7f1e7)}
+html.clair .navlink.active{background:#f2dfcc}
+html.clair .navlink .n{color:#b8a894}
+html.clair .hero::after{background:radial-gradient(120% 100% at 30% 120%,rgba(180,74,23,.13),transparent 70%)}
+html.clair .poem{background:linear-gradient(180deg,#fdf9f3,#f8f1e6)}
+html.clair .poem::before{background:linear-gradient(180deg,var(--ember-glow),var(--ember),var(--blood),#eadccb)}
+html.clair .poem .vln .ln{color:#ab9b8b}
+html.clair .poem .vln.hl{background:rgba(180,74,23,.08)}
+html.clair .bridge{background:linear-gradient(135deg,#fcf4e9,#f9f3eb)}
+html.clair .compare thead th{background:#f1e6d6}
+html.clair .compare tbody tr:nth-child(even) td{background:rgba(60,40,20,.025)}
+html.clair .seealso:hover{background:#f2e9dc}
+html.clair .qcard{background:linear-gradient(180deg,#fdf9f3,#faf4ea)}
+html.clair .tofill{color:#8a5a12;border-color:#d5b88a}
+html.clair .hero .wm{opacity:.09}
+@media(max-width:880px){html.clair nav.rail{box-shadow:0 0 40px rgba(60,40,20,.28)}html.clair .hero .wm{opacity:.08}}
+html.clair .mtoggle{background:var(--char-2)}
+/* bouton « Par cœur » posé dans la page : fond clair ; l'appli elle-même garde son identité sombre */
+html.clair .pq-ouvrir.pq-acl{background:rgba(251,247,240,.92);color:var(--ember-glow)}
+html.clair .pq-ouvrir.pq-acl:hover{background:rgba(180,74,23,.1);color:var(--ember-glow)}
+html.clair .pq-ouvrir.pq-acl .pq-pastille{box-shadow:0 0 0 2px var(--char-2)}
+html.clair #par-coeur{
+  --char:#12100e;--char-2:#1b1815;--char-3:#26211c;--ash:#ded3c9;--ash-dim:#9a8f84;
+  --ember:#d5642a;--ember-soft:#e89a5c;--ember-glow:#f0b877;--blood:#8f3324;--line:#332c25;--gold:#c9a24a;
+  color-scheme:dark
+}
+
+/* fondu des couleurs au changement de mode */
+html.aco-bascule,html.aco-bascule *,html.aco-bascule *::before,html.aco-bascule *::after{transition:background-color .35s ease,color .35s ease,border-color .35s ease,fill .35s ease!important}
+tr.aco-vise>td,tr.aco-vise>th{background:rgba(213,100,42,.12)}
+
+/* ---------- outils du menu : thème et recherche ---------- */
+.aco-theme{display:inline-flex;align-items:center;justify-content:center;vertical-align:top;margin:14px 0 0 8px;width:34px;height:29px;border:1px solid var(--line);
+  border-radius:6px;background:transparent;color:var(--ash-dim);cursor:pointer;transition:color .15s,border-color .15s}
+.aco-theme:hover{color:var(--ember-soft);border-color:var(--ember)}
+.aco-theme svg{width:16px;height:16px}
+.aco-theme .lune{display:none}
+html.clair .aco-theme .lune{display:block}
+html.clair .aco-theme .soleil{display:none}
+.aco-cherche{display:flex;align-items:center;gap:9px;width:100%;margin-top:12px;padding:8px 11px;border:1px solid var(--line);
+  border-radius:6px;background:var(--char-2);color:var(--ash-dim);font-family:'Spectral',Georgia,serif;font-size:14px;
+  font-style:italic;cursor:text;text-align:left;transition:border-color .15s,color .15s}
+.aco-cherche:hover{border-color:var(--ember);color:var(--ash)}
+.aco-cherche svg{flex:none;width:15px;height:15px;color:var(--ember)}
+.aco-cherche kbd{margin-left:auto;font-family:'JetBrains Mono',monospace;font-style:normal;font-size:10px;color:var(--ash-dim);
+  border:1px solid var(--line);border-radius:3px;padding:0 5px}
+@media(hover:none){.aco-cherche kbd{display:none}}
+.aco-msearch{display:none}
+@media(max-width:880px){
+  .aco-msearch{display:flex;position:fixed;top:14px;left:70px;z-index:70;width:46px;height:46px;border-radius:6px;
+    background:var(--char-2);border:1px solid var(--line);color:var(--ember);align-items:center;justify-content:center;cursor:pointer}
+  .aco-msearch svg{width:19px;height:19px}
+}
+.aco-theme:focus-visible,.aco-cherche:focus-visible,.aco-msearch:focus-visible{outline:2px solid var(--ember-soft);outline-offset:2px}
+
+/* ---------- fenêtre de recherche (plein écran, fond flouté) ---------- */
+.aco-srch{position:fixed;inset:0;z-index:150;display:flex;justify-content:center;align-items:flex-start;
+  padding:max(9vh,calc(env(safe-area-inset-top) + 12px)) 16px 16px;
+  background:rgba(10,8,6,.5);backdrop-filter:blur(7px) saturate(1.1);-webkit-backdrop-filter:blur(7px) saturate(1.1)}
+html.clair .aco-srch{background:rgba(70,50,30,.28)}
+.aco-srch[hidden]{display:none}
+.aco-panel{width:100%;max-width:680px;max-height:min(80vh,calc(var(--vvh,100vh) - 9vh - 16px));display:flex;flex-direction:column;
+  background:var(--char-2);border:1px solid var(--line);border-top:2px solid var(--ember);border-radius:8px;
+  box-shadow:0 26px 60px rgba(0,0,0,.45);overflow:hidden}
+html.clair .aco-panel{box-shadow:0 26px 60px rgba(60,40,20,.22)}
+.aco-barre{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;border-bottom:1px solid var(--line)}
+.aco-barre svg{flex:none;width:18px;height:18px;color:var(--ember)}
+.aco-sq{flex:1;min-width:0;border:0;background:none;outline:none;font:inherit;font-family:'Spectral',Georgia,serif;font-size:17px;color:var(--ash);padding:6px 0}
+.aco-sq::placeholder{color:var(--ash-dim);font-style:italic}
+.aco-sq::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.aco-x{flex:none;border:1px solid var(--line);background:transparent;color:var(--ash-dim);border-radius:999px;padding:6px 13px;
+  font-family:'Spectral',Georgia,serif;font-size:13.5px;cursor:pointer}
+.aco-x:hover{border-color:var(--ember);color:var(--ash)}
+.aco-res{overflow-y:auto;padding:10px 12px 12px;overscroll-behavior:contain}
+.aco-n{font-family:'Spectral',Georgia,serif;font-style:italic;font-size:13px;color:var(--ash-dim);margin:2px 4px 8px}
+.aco-vide{padding:22px 14px;text-align:center;color:var(--ash-dim);font-size:15px;font-style:italic;margin:0}
+.aco-r{display:block;width:100%;text-align:left;background:var(--char);border:1px solid var(--line);border-left:3px solid var(--ember);
+  border-radius:5px;padding:11px 14px;margin:0 0 9px;cursor:pointer;color:var(--ash);font-family:'Spectral',Georgia,serif;
+  transition:border-color .15s,background .15s}
+.aco-r:last-child{margin-bottom:0}
+.aco-r:hover,.aco-r:focus-visible{border-color:var(--ember);background:var(--char-3);outline:none}
+.aco-r .o{display:block;font-size:12.5px;font-style:italic;color:var(--ember-soft);margin-bottom:3px}
+.aco-r .x{display:block;font-size:14.5px;line-height:1.5;color:var(--ash);overflow-wrap:anywhere}
+.aco-r mark,.aco-vise mark{background:rgba(213,100,42,.28);color:inherit;border-radius:2px;padding:0 1px}
+html.clair .aco-r mark{background:rgba(180,74,23,.18)}
+@media(max-width:760px){
+  .aco-srch{padding:calc(env(safe-area-inset-top) + 10px) 10px 10px}
+  .aco-panel{max-height:calc(var(--vvh,100vh) - 20px - env(safe-area-inset-top))}
+}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.leger) .aco-srch.ouvre{animation:acoFond .2s ease-out}
+  html:not(.leger) .aco-srch.ouvre .aco-panel{animation:acoIn .26s cubic-bezier(.2,.8,.25,1)}
+}
+@keyframes acoFond{from{background:rgba(10,8,6,0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0)}}
+@keyframes acoIn{from{opacity:.4;transform:translateY(-10px) scale(.98)}}
+/* passage visé après un clic sur un résultat */
+.aco-vise{outline:2px solid var(--ember);outline-offset:4px;border-radius:3px}
+@media(prefers-reduced-motion:no-preference){html:not(.leger) .aco-vise{animation:acoVise 2.4s ease forwards}}
+@keyframes acoVise{0%{outline-color:var(--ember);background-color:rgba(213,100,42,.12)}70%{outline-color:var(--ember);background-color:rgba(213,100,42,.06)}100%{outline-color:transparent;background-color:transparent}}
+
+/* ---------- quiz de l'œuvre ---------- */
+.aco-modes{display:grid;gap:10px;margin:26px 0}
+.aco-mode{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 14px;text-align:left;width:100%;
+  background:var(--char-2);border:1px solid var(--line);border-left:3px solid var(--ember);border-radius:5px;padding:14px 18px;
+  cursor:pointer;color:var(--ash);font-family:'Spectral',Georgia,serif;transition:border-color .15s,background .15s}
+.aco-mode:hover{border-color:var(--ember);background:var(--char-3)}
+.aco-mode b{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:600;color:var(--ash);line-height:1.15}
+.aco-mode span{grid-column:1;font-size:13.5px;font-style:italic;color:var(--ash-dim)}
+.aco-mode i{grid-row:1/3;grid-column:2;font-style:normal;font-family:'JetBrains Mono',monospace;color:var(--ember)}
+.aco-mode.rep{border-left-color:var(--gold)}
+.aco-prog{display:flex;align-items:center;gap:12px;font-family:'Spectral',Georgia,serif;font-style:italic;font-size:13.5px;color:var(--ash-dim);margin:26px 0 12px}
+.aco-prog .bar{flex:1;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.aco-prog .bar i{display:block;height:100%;background:var(--ember);transition:width .35s ease}
+.aco-carte{background:var(--char-2);border:1px solid var(--line);border-radius:6px;padding:22px 24px}
+@media(max-width:600px){.aco-carte{padding:18px 16px}}
+.aco-tag{display:inline-block;font-family:'Spectral',Georgia,serif;font-style:italic;font-size:13px;color:var(--gold);margin-bottom:8px}
+.aco-qq{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:23px;line-height:1.25;color:var(--ash);margin:0 0 16px}
+.aco-opts{display:grid;gap:9px}
+.aco-opt{display:flex;gap:12px;align-items:baseline;text-align:left;width:100%;background:var(--char);border:1px solid var(--line);
+  border-radius:5px;padding:11px 14px;color:var(--ash);font-family:'Spectral',Georgia,serif;font-size:15.5px;line-height:1.45;cursor:pointer;
+  transition:border-color .15s,background .15s,opacity .2s}
+.aco-opt:hover:not(:disabled){border-color:var(--ember)}
+.aco-opt .l{flex:none;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ember);min-width:14px}
+.aco-opt:disabled{cursor:default}
+.aco-opt.ok{border-color:#5f9a54;background:rgba(95,154,84,.14)}
+.aco-opt.ok .l{color:#7fb672}
+.aco-opt.ko{border-color:var(--blood);background:rgba(143,51,36,.18)}
+.aco-opt.pale{opacity:.5}
+html.clair .aco-opt.ok{border-color:#3f7a36;background:rgba(63,122,54,.1)}
+html.clair .aco-opt.ok .l{color:#3f7a36}
+html.clair .aco-opt.ko{background:rgba(143,51,36,.08)}
+.aco-fb{margin-top:16px;padding:12px 15px;border-radius:5px;font-size:15px;line-height:1.55;background:var(--char);border-left:3px solid var(--line)}
+.aco-fb.bon{border-left-color:#5f9a54}
+.aco-fb.mauvais{border-left-color:var(--blood)}
+.aco-fb b{font-family:'Spectral',Georgia,serif;margin-right:6px;color:var(--ash)}
+.aco-fb .aco-revoir{display:inline-block;margin-top:6px;background:none;border:0;padding:0;color:var(--ember-soft);font:inherit;font-size:14px;
+  font-style:italic;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.aco-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.aco-btn{background:var(--ember);border:1px solid var(--ember);color:var(--char);font-family:'Spectral',Georgia,serif;font-weight:600;
+  font-size:14.5px;padding:9px 16px;border-radius:5px;cursor:pointer;transition:filter .15s}
+.aco-btn:hover{filter:brightness(1.08)}
+.aco-btn.creux{background:transparent;color:var(--ash);border-color:var(--line)}
+.aco-btn.creux:hover{border-color:var(--ember);color:var(--ember-soft);filter:none}
+.aco-bilan{background:var(--char-2);border:1px solid var(--line);border-top:2px solid var(--ember);border-radius:6px;padding:24px;text-align:center}
+.aco-score{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:52px;line-height:1;color:var(--ember-glow)}
+.aco-bilan p{margin:10px 0 0;color:var(--ash-dim);font-style:italic}
+.aco-opt:focus-visible,.aco-btn:focus-visible,.aco-mode:focus-visible{outline:2px solid var(--ember-soft);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.leger) .aco-carte.entre,html:not(.leger) .aco-bilan.entre{animation:acoCarte .32s ease}
+  html:not(.leger) .aco-opt.ko{animation:acoNon .32s ease}
+}
+@keyframes acoCarte{from{opacity:0;transform:translateY(8px)}}
+@keyframes acoNon{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+</style><!-- acl-plus:fin --><!-- mouvement:debut — couche maintenue à part (motion.css, motion.js) ; à conserver lors des mises à jour -->
 <link rel="stylesheet" href="motion.css?v=1">
 <script src="motion.js?v=1" defer></script>
 <!-- mouvement:fin -->
 <!-- compte:debut — connexion et synchronisation (../commun/compte/ ; outils/compte/build.py) ; à conserver lors des mises à jour -->
 <script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
-<!-- analyse:debut --><script src="../commun/analyse/analyse.js?v=b6de9967" data-site="acl-oral-1984" defer></script><!-- analyse:fin -->
+<!-- analyse:debut --><script src="../commun/analyse/analyse.js?v=bed85b3a" data-site="acl-oral-1984" defer></script><!-- analyse:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
 <script src="par-coeur.js?v=106a4b23" defer></script>
 <!-- par-coeur:fin -->
@@ -434,7 +599,7 @@ if (document.readyState === "complete") lancer(); else window.addEventListener("
 </head>
 <body>
 <button class="mtoggle" onclick="document.querySelector('nav.rail').classList.toggle('open')">☰</button>
-<div class="shell">
+<!--aco-msearch:debut--><button type="button" class="aco-msearch" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8" stroke-linecap="round"/></svg></button><!--aco-msearch:fin--><div class="shell">
   <nav class="rail">
     <div class="brand">
       <div class="kicker">BFI, Section anglaise</div>
@@ -442,7 +607,7 @@ if (document.readyState === "complete") lancer(); else window.addEventListener("
       <div class="sub">George Orwell, 1949</div>
       <div class="langtoggle" id="langtoggle">
         <button data-l="en" class="on">EN</button><button data-l="fr">FR</button>
-      </div>
+      </div><!--aco-outils:debut--><button type="button" class="aco-theme" aria-label="Mode clair / sombre"><svg class="soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button><button type="button" class="aco-cherche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8" stroke-linecap="round"/></svg><span data-lang="fr">Rechercher…</span><span data-lang="en">Search…</span><kbd>Ctrl K</kbd></button><!--aco-outils:fin-->
     </div>
     <div class="prog"><div class="lbl"><span class="cnt">0 / 8</span> <span data-lang="fr">parties révisées</span><span data-lang="en">parts reviewed</span></div><div class="bar"><i></i></div></div>
 
@@ -456,6 +621,7 @@ if (document.readyState === "complete") lancer(); else window.addEventListener("
     <div class="navlink reserve-seul" data-s="p6"><span class="n">6</span> <span data-lang="fr">Les 8 key issues</span><span data-lang="en">The 8 key issues</span></div>
     <div class="navlink reserve-seul" data-s="p7"><span class="n">7</span> <span data-lang="fr">Ponts entre œuvres</span><span data-lang="en">Bridges</span></div>
     <div class="navlink" data-s="p8"><span class="n"><span class="reserve-seul">8</span><span class="sans-reserve">5</span></span> <span data-lang="fr">Fiches-citations</span><span data-lang="en">Quotation cards</span></div>
+    <!--aco-nav:debut--><div class="navlink" data-s="aco-quiz"><span class="n">?</span> <span data-lang="fr">Quiz</span><span data-lang="en">Quiz</span></div><!--aco-nav:fin-->
 
     <div class="grp"><span data-lang="fr">Retour</span><span data-lang="en">Back</span></div>
     <a class="navlink ext" href="../acl-oral/"><span class="n">↵</span> <span data-lang="fr">Oral Dystopie : corpus complet</span><span data-lang="en">Oral Dystopia: full corpus</span></a>
@@ -792,7 +958,12 @@ if (document.readyState === "complete") lancer(); else window.addEventListener("
       </div>
     </section>
 
-  </main>
+  <!--aco-quiz:debut-->
+    <section id="aco-quiz" class="aco-quiz">
+      <div class="hero"><div class="eyebrow">Quiz</div><h2>Nineteen Eighty-Four</h2><div class="byl">28 questions</div></div>
+      <div class="body"><div id="aco-qzone"></div></div>
+    </section>
+  <!--aco-quiz:fin--></main>
 </div>
 <button class="totop" id="totop" aria-label="Haut de page">↑</button>
 
@@ -854,5 +1025,388 @@ if (document.readyState === "complete") lancer(); else window.addEventListener("
     });
   }
 </script>
-</body>
+<!-- acl-plus-js:debut --><div class="aco-srch" id="aco-srch" hidden><div class="aco-panel" role="dialog" aria-modal="true" aria-label="Recherche"><div class="aco-barre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8" stroke-linecap="round"/></svg><input class="aco-sq" id="aco-sq" type="search" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"><button class="aco-x" id="aco-x" type="button">Fermer</button></div><div class="aco-res" id="aco-res" aria-live="polite"></div></div></div><script>window.ACO_SITE="acl-oral-1984";window.ACO_QCM={"titre":{"fr":"Nineteen Eighty-Four","en":"Nineteen Eighty-Four"},"groupes":[{"id":"contexte","fr":"Le contexte","en":"The context"},{"id":"intrigue","fr":"L’intrigue","en":"The plot"},{"id":"monde","fr":"Le monde du roman","en":"The world of the novel"},{"id":"personnages","fr":"Personnages et citations","en":"Characters and quotations"}],"questions":[{"id":"blair","p":"p1","g":"contexte","en":["What was George Orwell’s real name?","Eric Blair","Edward Smith","Arthur Blake","Eric Parsons","Orwell is the pen name of Eric Blair (1903–1950)."],"fr":["Quel était le vrai nom de George Orwell ?","Eric Blair","Edward Smith","Arthur Blake","Eric Parsons","Orwell est le pseudonyme d’Eric Blair (1903–1950)."]},{"id":"publication","p":"p1","g":"contexte","en":["When was the novel published?","June 1949","June 1948","January 1950","July 1946","Orwell finished it in 1948 and published it in June 1949."],"fr":["Quand le roman est-il publié ?","Juin 1949","Juin 1948","Janvier 1950","Juillet 1946","Orwell l’achève en 1948 et le publie en juin 1949."]},{"id":"mort","p":"p1","g":"contexte","en":["Seven months after publication, Orwell died of…","tuberculosis","a heart attack","a war wound","typhoid fever","He died of tuberculosis in January 1950."],"fr":["Sept mois après la publication, Orwell meurt…","de la tuberculose","d’une crise cardiaque","d’une blessure de guerre","de la fièvre typhoïde","Il meurt de la tuberculose en janvier 1950."]},{"id":"espagne","p":"p1","g":"contexte","en":["In Spain (1936–37), on which side did Orwell fight?","The Republican side","The Nationalist side","The monarchist side","The Carlist side","He fought with the Republicans, and saw the Stalinist purges strike his own allies."],"fr":["En Espagne (1936–37), dans quel camp Orwell combat-il ?","Le camp républicain","Le camp nationaliste","Le camp monarchiste","Le camp carliste","Il combat chez les républicains, où il voit les purges staliniennes frapper ses propres alliés."]},{"id":"londres","p":"p2","g":"intrigue","en":["London is the chief city of…","Airstrip One","Eurasia Major","East Asia Two","Ingsoc Land","Winston lives in London, chief city of Airstrip One, in Oceania."],"fr":["Londres est la ville principale…","d’Airstrip One","de New Eurasia","d’Estasia Nord","de l’Angsoc","Winston vit à Londres, ville principale d’Airstrip One, en Océania."]},{"id":"travail","p":"p2","g":"intrigue","en":["Where does Winston work?","At the Records Department","At the Ministry of Love","At the Fiction Department","At the Ministry of Plenty","He is a clerk at the Records Department."],"fr":["Où Winston travaille-t-il ?","Au Commissariat aux Archives","Au Ministère de l’Amour","Au Commissariat aux Romans","Au Ministère de l’Abondance","Il est employé au Commissariat aux Archives."]},{"id":"journal","p":"p2","g":"intrigue","en":["What does Winston begin in Part 1?","A forbidden diary","A secret affair","A forbidden book","A coded letter","Part 1: Winston begins a forbidden diary."],"fr":["Que commence Winston dans la partie 1 ?","Un journal interdit","Une liaison secrète","Un livre interdit","Une lettre codée","Partie 1 : Winston commence un journal interdit."]},{"id":"chambre","p":"p2","g":"intrigue","en":["Where do Winston and Julia meet in Part 2?","In a rented room above a shop","In a flat at the Records Department","In a cellar under the canteen","In a hut in the countryside","Part 2: the affair with Julia, in the rented room above the shop."],"fr":["Où Winston et Julia se retrouvent-ils dans la partie 2 ?","Dans une chambre au-dessus d’une boutique","Dans un bureau vide du Commissariat","Dans une cave sous la cantine du Parti","Dans une cabane isolée à la campagne","Partie 2 : la liaison avec Julia, dans la chambre louée au-dessus de la boutique."]},{"id":"corail","p":"p2","g":"intrigue","en":["Which object belongs to the rented room (P2 ch.4)?","A coral paperweight","A cracked gilt mirror","An old brass lamp","An engraved silver spoon","P2 ch.4: the rented room, the coral paperweight."],"fr":["Quel objet appartient à la chambre louée (P2 ch.4) ?","Un presse-papiers en corail","Un miroir fêlé au cadre doré","Une lampe en cuivre ancienne","Une cuillère en argent gravée","P2 ch.4 : la chambre louée, le presse-papiers en corail."]},{"id":"fraternite","p":"p2","g":"intrigue","en":["Into what does O’Brien recruit Winston?","The Brotherhood","The Thought Police","The Inner Party","The Spies","O’Brien recruits him into the Brotherhood, which turns out to be false."],"fr":["Dans quoi O’Brien recrute-t-il Winston ?","La Fraternité","La Police de la Pensée","Le Parti intérieur","Les Espions","O’Brien le recrute dans la Fraternité, qui se révèle fausse."]},{"id":"ministere","p":"p2","g":"intrigue","en":["Where is Winston held in Part 3?","At the Ministry of Love","At the Ministry of Truth","At the Ministry of Plenty","At the Ministry of Peace","Part 3: the Ministry of Love, the sessions with O’Brien, then Room 101."],"fr":["Où Winston est-il détenu dans la partie 3 ?","Au Ministère de l’Amour","Au Ministère de la Vérité","Au Ministère de l’Abondance","Au Ministère de la Paix","Partie 3 : le Ministère de l’Amour, les séances avec O’Brien, puis la Salle 101."]},{"id":"salle101","p":"p2","g":"intrigue","en":["What does Winston face in Room 101?","Rats","Snakes","Dogs","Fire","P3 ch.5: Room 101, the rats, the betrayal of Julia."],"fr":["Qu’est-ce qui attend Winston dans la Salle 101 ?","Des rats","Des serpents","Des chiens","Le feu","P3 ch.5 : la Salle 101, les rats, la trahison de Julia."]},{"id":"incipit","p":"p2","g":"intrigue","en":["How does the novel open (P1 ch.1)?","A clock striking thirteen","A siren sounding at midnight","A telescreen falling silent","A bomb falling on London","The opening: the clock striking thirteen, then Big Brother and the telescreens."],"fr":["Comment s’ouvre le roman (P1 ch.1) ?","Une horloge qui sonne treize heures","Une sirène qui retentit à minuit","Un télécran qui se tait d’un coup","Une bombe qui tombe sur Londres","L’incipit : l’horloge qui sonne treize heures, puis Big Brother et les télécrans."]},{"id":"cafe","p":"p2","g":"intrigue","en":["Where is Winston in the last chapter (P3 ch.6)?","In a café","In the torture room","In the rented room","At his desk","P3 ch.6: the café, “He loved Big Brother”."],"fr":["Où est Winston dans le dernier chapitre (P3 ch.6) ?","Dans un café","Dans la salle de torture","Dans la chambre louée","À son bureau","P3 ch.6 : le café, « He loved Big Brother »."]},{"id":"telecran","p":"p3","g":"monde","en":["What makes the telescreen different from a television?","It receives and transmits at once","It never broadcasts after midnight","It only records the sounds","It only shows news from the front","It receives and transmits at once: you never know whether you are being watched."],"fr":["Qu’est-ce qui distingue le télécran d’une télévision ?","Il reçoit et émet en même temps","Il ne diffuse rien après minuit","Il n’enregistre que les sons","Il ne montre que les nouvelles du front","Il reçoit et émet en même temps : on ne sait jamais si l’on est observé."]},{"id":"novlangue","p":"p3","g":"monde","en":["What is Newspeak?","The Party’s official language","The language of the proles","The Brotherhood’s secret code","The old English of the past","Newspeak is the Party’s official language; it shrinks the vocabulary."],"fr":["Qu’est-ce que la novlangue ?","La langue officielle du Parti","La langue des prolétaires","Le code secret de la Fraternité","L’anglais ancien du passé","La novlangue est la langue officielle du Parti ; elle réduit le vocabulaire."]},{"id":"doublepensee","p":"p3","g":"monde","en":["What is doublethink?","Accepting two contradictory beliefs","Writing every report twice in a row","Watching two telescreens at once","Speaking Newspeak and English in turn","Doublethink: holding two contradictory beliefs at once and accepting both."],"fr":["Qu’est-ce que la doublepensée ?","Accepter deux croyances contradictoires","Rédiger chaque rapport deux fois de suite","Regarder deux télécrans en même temps","Parler novlangue et anglais tour à tour","La doublepensée : tenir à la fois deux croyances contradictoires et les accepter toutes deux."]},{"id":"goldstein","p":"p3","g":"monde","en":["At whose image do Party members shout during the Two Minutes Hate?","Goldstein","Big Brother","O’Brien","Parsons","Every day, Party members shout their hatred at the image of Emmanuel Goldstein, the public enemy."],"fr":["Devant l’image de qui les membres du Parti crient-ils pendant les Two Minutes Hate ?","Goldstein","Big Brother","O’Brien","Parsons","Chaque jour, les membres du Parti crient leur haine devant l’image d’Emmanuel Goldstein, l’ennemi public."]},{"id":"passe","p":"p3","g":"monde","en":["What is Winston’s actual job?","Falsifying records to fit the Party","Translating old books into Newspeak","Writing slogans for Hate Week rallies","Checking what the telescreens record","Winston falsifies the records so that the past always fits the Party’s present line."],"fr":["En quoi consiste le travail de Winston ?","Falsifier les archives pour coller au Parti","Traduire les vieux livres en novlangue","Écrire les slogans de la Semaine de la Haine","Vérifier ce qu’enregistrent les télécrans","Winston falsifie les archives pour que le passé colle toujours à la ligne présente du Parti."]},{"id":"age","p":"p4","g":"personnages","en":["How old is Winston?","39","29","45","52","Winston Smith is 39, physically weak (the varicose ulcer, the cough)."],"fr":["Quel âge a Winston ?","39 ans","29 ans","45 ans","52 ans","Winston Smith a 39 ans ; il est physiquement faible (l’ulcère, la toux)."]},{"id":"julia-cafe","p":"p4","g":"personnages","en":["What does Julia get on the black market?","Real coffee","Razor blades","Chocolate","Real sugar","Julia scorns political theory and gets real coffee on the black market."],"fr":["Que se procure Julia au marché noir ?","Du vrai café","Des lames de rasoir","Du chocolat","Du gin","Julia se moque de la théorie politique et se procure du vrai café au marché noir."]},{"id":"syme-dico","p":"p4","g":"personnages","en":["What does Syme work on?","The Newspeak dictionary","The Party’s songs","The history textbooks","The telescreen programmes","Syme works on the Newspeak dictionary, then disappears (P2 ch.5)."],"fr":["À quoi travaille Syme ?","Au dictionnaire de la novlangue","Aux chansons patriotiques du Parti","Aux manuels d’histoire du Parti","Aux programmes des télécrans","Syme travaille au dictionnaire de la novlangue, puis disparaît (P2 ch.5)."]},{"id":"parsons","p":"p4","g":"personnages","en":["Who denounces Parsons?","His daughter","His own wife","His neighbour","O’Brien","His seven-year-old daughter heard him say “Down with Big Brother” in his sleep; he says he is proud of her."],"fr":["Qui dénonce Parsons ?","Sa fille","Sa femme","Son voisin","O’Brien","Sa fille de sept ans l’a entendu dire « Down with Big Brother » dans son sommeil ; il se dit fier d’elle."]},{"id":"cit-julia","p":"p8","g":"personnages","en":["Who cries “Do it to Julia!”?","Winston","O’Brien","Parsons","Syme","Winston, in Room 101 (P3 ch.5)."],"fr":["Qui crie « Do it to Julia! » ?","Winston","O’Brien","Parsons","Syme","Winston, dans la Salle 101 (P3 ch.5)."]},{"id":"cit-orthodoxie","p":"p8","g":"personnages","en":["Who says “Orthodoxy is unconsciousness”?","Syme","Julia","O’Brien","Parsons","Syme, in P1 ch.5."],"fr":["Qui dit « Orthodoxy is unconsciousness » ?","Syme","Julia","O’Brien","Parsons","Syme, en P1 ch.5."]},{"id":"cit-proles","p":"p8","g":"personnages","en":["“If there is hope, it lies in the proles” is written by…","Winston, in his diary","Julia, in a note","Goldstein, in his book","Syme, in the dictionary","Winston, P1 ch.7, in the diary."],"fr":["« If there is hope, it lies in the proles » est écrit par…","Winston, dans son journal","Julia, dans un billet","Goldstein, dans son livre","Syme, dans le dictionnaire","Winston, P1 ch.7, dans le journal."]},{"id":"cit-pouvoir","p":"p8","g":"personnages","en":["Who says “The Party seeks power entirely for its own sake”?","O’Brien","Winston","Goldstein","Syme","O’Brien, P3 ch.3: power is its own end."],"fr":["Qui dit « The Party seeks power entirely for its own sake » ?","O’Brien","Winston","Goldstein","Syme","O’Brien, P3 ch.3 : le pouvoir est sa propre fin."]},{"id":"cit-reve","p":"p8","g":"personnages","en":["Where do the words “We shall meet in the place where there is no darkness” first appear?","In a dream","In the torture room","In the café","In the canteen","In a dream, in Part 1."],"fr":["Où les mots « We shall meet in the place where there is no darkness » apparaissent-ils d’abord ?","Dans un rêve","Dans la salle de torture","Dans le café","À la cantine","Dans un rêve, dans la partie 1."]}]};</script><script>/* ACL oral (hub, 1984, Butler) : mode clair / sombre, recherche, quiz de l'œuvre.
+   Source : outils/acl-oral/plus.js, posée dans les trois pages par outils/acl-oral/installer.py
+   (avec les questions du site dans window.ACO_QCM et son identifiant dans window.ACO_SITE).
+   Clés gardées sur l'appareil : acl-oral-mode (clair | sombre), acl-oral-quiz (quiz en cours, par site). */
+(function () {
+  "use strict";
+  var R = document.documentElement, SITE = window.ACO_SITE || "acl-oral", QCM = window.ACO_QCM || null;
+  var LS = null;
+  try { LS = window.localStorage; } catch (e) {}
+  function lire(k) { try { return LS ? LS.getItem(k) : null; } catch (e) { return null; } }
+  function ecrire(k, v) { try { if (LS) { if (v === null) LS.removeItem(k); else LS.setItem(k, v); } } catch (e) {} }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function fr() { return R.classList.contains("lang-fr"); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function bi(f, e) { return '<span data-lang="fr">' + f + '</span><span data-lang="en">' + e + "</span>"; }
+  function calme() {
+    return R.classList.contains("leger") || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
+  /* ================================================================ mode clair / sombre */
+  var MQ = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+  function choix() { var m = lire("acl-oral-mode"); return m === "clair" || m === "sombre" ? m : null; }
+  function clairEffectif() { var m = choix(); return m ? m === "clair" : !!(MQ && MQ.matches); }
+  function appliquerMode() {
+    var c = clairEffectif();
+    R.classList.toggle("clair", c);
+    $$('meta[name="theme-color"]').forEach(function (m) { m.setAttribute("content", c ? "#f4ede2" : "#12100e"); });
+    var b = $(".aco-theme");
+    if (b) {
+      b.setAttribute("aria-label", c ? "Passer en mode sombre" : "Passer en mode clair");
+      b.title = c ? "Mode sombre" : "Mode clair";
+    }
+  }
+  if (MQ) {
+    var suivre = function () { if (!choix()) appliquerMode(); };
+    if (MQ.addEventListener) MQ.addEventListener("change", suivre); else if (MQ.addListener) MQ.addListener(suivre);
+  }
+  var tb = $(".aco-theme");
+  if (tb) tb.addEventListener("click", function () {
+    var c = !clairEffectif();
+    ecrire("acl-oral-mode", c ? "clair" : "sombre");
+    if (!calme()) {
+      R.classList.add("aco-bascule");
+      clearTimeout(appliquerMode.t);
+      appliquerMode.t = setTimeout(function () { R.classList.remove("aco-bascule"); }, 450);
+    }
+    appliquerMode();
+  });
+  appliquerMode();
+
+  /* ================================================================ texte visible d'un élément */
+  var IGNORE = { SCRIPT: 1, STYLE: 1, svg: 1, SVG: 1, BUTTON: 1, NOSCRIPT: 1, TEMPLATE: 1, INPUT: 1, TEXTAREA: 1, SELECT: 1 };
+  var COUPE = { BR: 1, TD: 1, TH: 1, LI: 1, P: 1, DIV: 1, H1: 1, H2: 1, H3: 1, H4: 1, H5: 1, H6: 1, BLOCKQUOTE: 1, TR: 1, DT: 1, DD: 1 };
+  var HORS = ["ma", "reviewed", "partnav", "sceneidx", "pq-lien", "wm", "aco-quiz", "n"];
+  /* caché dans l'état actuel de la page (langue, espace réservé, mode express de Butler) */
+  function cache(el, langue) {
+    if (el.hidden) return true;
+    var c = el.classList, res = R.classList.contains("reserve");
+    if (!res && (c.contains("reserve-seul") || c.contains("rs-titre") || c.contains("reserve-titre"))) return true;
+    if (res && c.contains("sans-reserve")) return true;
+    var l = el.getAttribute("data-lang");
+    if (l && l !== langue) return true;
+    if (el.tagName === "P") {
+      var bref = R.classList.contains("mode-brief");
+      if (c.contains("full") && bref) return true;
+      if (c.contains("brief") && res && !bref) return true;
+    }
+    for (var i = 0; i < HORS.length; i++) if (c.contains(HORS[i])) return true;
+    if (el.style && el.style.display === "none") return true;
+    return false;
+  }
+  function texte(el, langue) {
+    var s = "", rang = /flex|grid/.test(getComputedStyle(el).display);
+    for (var n = el.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType === 3) s += n.nodeValue;
+      else if (n.nodeType === 1 && !IGNORE[n.tagName] && !cache(n, langue)) {
+        var t = texte(n, langue);
+        var coupe = COUPE[n.tagName] || rang || !/^(inline|contents)$/.test(getComputedStyle(n).display);
+        s += coupe ? " " + t + " " : t;
+      }
+    }
+    return s;
+  }
+  function propre(s) { return s.replace(/\s+/g, " ").replace(/\s+([,.;:!?)\]»])/g, "$1").trim(); }
+  function libelle(sec, langue) {
+    var l = $('.navlink[data-s="' + sec + '"]');
+    return l ? propre(texte(l, langue)) : "";
+  }
+
+  /* ================================================================ recherche */
+  var SRCH = $("#aco-srch"), SQ = $("#aco-sq"), RES = $("#aco-res"), XB = $("#aco-x");
+  var INDEX = null, CLE = "", tmr = null, hist = false, cible = null;
+  function norm1(ch) {
+    if (ch === "\u2019" || ch === "\u2018") return "'";
+    if (ch === "\u201c" || ch === "\u201d" || ch === "\u00ab" || ch === "\u00bb") return '"';
+    if (ch === "\u0153") return "o";
+    if (ch === "\u00e6") return "a";
+    var d = ch.normalize ? ch.normalize("NFD").charAt(0) : ch;
+    return d.toLowerCase().charAt(0) || ch;
+  }
+  /* une lettre normalisée par caractère : les positions restent celles du texte d'origine */
+  function norm(s) { var o = ""; for (var i = 0; i < s.length; i++) o += norm1(s.charAt(i)); return o; }
+  var SEL = "p,li,tr,blockquote,h2,h3,h4,h5,h6,dt,dd,.vln,.memq .q,.dek,.byl,.lead";
+  function construire() {
+    var langue = fr() ? "fr" : "en";
+    var cle = langue + (R.classList.contains("reserve") ? "r" : "") + (R.classList.contains("mode-brief") ? "b" : "");
+    if (INDEX && cle === CLE) return;
+    CLE = cle; INDEX = [];
+    $$("main section[id]").forEach(function (sec) {
+      if (sec.id === "aco-quiz" || cache(sec, langue)) return;
+      var lien = $('.navlink[data-s="' + sec.id + '"]');
+      if (!lien || lien.classList.contains("soon") || cache(lien, langue)) return;
+      var nom = libelle(sec.id, langue), vus = {};
+      $$(SEL, sec).forEach(function (el) {
+        if (el.querySelector(SEL)) return;
+        for (var a = el; a && a !== sec; a = a.parentElement) if (cache(a, langue) || IGNORE[a.tagName]) return;
+        var t = propre(texte(el, langue));
+        if (t.length < 3 || vus[t]) return;
+        vus[t] = 1;
+        INDEX.push({ sec: sec.id, nom: nom, el: el, t: t, n: norm(t), titre: /^H[2-6]$/.test(el.tagName) });
+      });
+    });
+  }
+  function extrait(r, mots) {
+    var i = r.n.indexOf(mots[0]), t = r.t;
+    var d = Math.max(0, i - 70), f = Math.min(t.length, i + 170);
+    if (t.length <= 240) { d = 0; f = t.length; }
+    var bout = t.slice(d, f), nb = r.n.slice(d, f), marques = [];
+    mots.forEach(function (m) {
+      for (var p = nb.indexOf(m); p > -1; p = nb.indexOf(m, p + m.length)) marques.push([p, p + m.length]);
+    });
+    marques.sort(function (a, b) { return a[0] - b[0]; });
+    var h = "", k = 0;
+    marques.forEach(function (m) {
+      if (m[0] < k) return;
+      h += esc(bout.slice(k, m[0])) + "<mark>" + esc(bout.slice(m[0], m[1])) + "</mark>";
+      k = m[1];
+    });
+    h += esc(bout.slice(k));
+    return (d > 0 ? "… " : "") + h + (f < t.length ? " …" : "");
+  }
+  function resultats() {
+    var q = SQ.value.trim(), F = fr();
+    if (q.length < 2) {
+      RES.innerHTML = q.length ? '<p class="aco-vide">' + (F ? "Au moins deux lettres" : "At least two letters") + "</p>" : "";
+      return;
+    }
+    construire();
+    var mots = norm(q).split(/\s+/).filter(Boolean), hits = [];
+    INDEX.forEach(function (r, i) {
+      var s = 0;
+      for (var j = 0; j < mots.length; j++) {
+        var c = r.n.split(mots[j]).length - 1;
+        if (!c) return;
+        s += Math.min(c, 4);
+      }
+      if (r.titre) s += 3;
+      hits.push({ r: r, s: s, i: i });
+    });
+    if (!hits.length) {
+      RES.innerHTML = '<p class="aco-vide">' + (F ? "Aucun résultat pour « " + esc(q) + " »" : "No results for “" + esc(q) + "”") + "</p>";
+      return;
+    }
+    hits.sort(function (a, b) { return b.s - a.s || a.i - b.i; });
+    var n = hits.length;
+    RES.innerHTML = '<p class="aco-n">' + n + (F ? (n > 1 ? " résultats" : " résultat") : (n > 1 ? " results" : " result")) + "</p>" +
+      hits.slice(0, 40).map(function (h) {
+        return '<button type="button" class="aco-r" data-i="' + h.i + '"><span class="o">' + esc(h.r.nom) + '</span><span class="x">' + extrait(h.r, mots) + "</span></button>";
+      }).join("");
+    RES.scrollTop = 0;
+  }
+  function majVvh() { if (window.visualViewport) R.style.setProperty("--vvh", window.visualViewport.height + "px"); }
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", majVvh);
+  function ouvrir() {
+    if (!SRCH) return;
+    if (!SRCH.hidden) { SQ.focus(); return; }
+    var F = fr();
+    SQ.placeholder = F ? "Chercher dans le site…" : "Search this site…";
+    SQ.setAttribute("aria-label", F ? "Rechercher" : "Search");
+    XB.textContent = F ? "Fermer" : "Close";
+    majVvh();
+    var r = $("nav.rail"); if (r) r.classList.remove("open");
+    SRCH.hidden = false;
+    SRCH.classList.remove("ouvre"); void SRCH.offsetWidth; SRCH.classList.add("ouvre");
+    R.style.overflow = "hidden";
+    SQ.focus(); SQ.select();
+    resultats();
+    if (!hist) { history.pushState({ acoSrch: 1 }, ""); hist = true; }
+  }
+  function cacher() {
+    SRCH.hidden = true;
+    R.style.overflow = "";
+    SQ.blur();
+  }
+  function fermer() {
+    if (!SRCH || SRCH.hidden) return;
+    if (hist && history.state && history.state.acoSrch) { history.back(); return; }
+    hist = false; cacher(); suite();
+  }
+  function suite() { if (cible) { var c = cible; cible = null; aller(c.sec, c.el); } }
+  window.addEventListener("popstate", function () {
+    hist = false;
+    if (SRCH && !SRCH.hidden) { cacher(); suite(); }
+  });
+  /* ouvre la partie et fait défiler jusqu'au passage, encadré un instant */
+  function aller(sec, el) {
+    var s = document.getElementById(sec);
+    if (s && !s.classList.contains("on") && window.goTab) window.goTab(sec);
+    if (!el) return;
+    for (var a = el.parentElement; a; a = a.parentElement) if (a.tagName === "DETAILS") a.open = true;
+    setTimeout(function () {
+      el.scrollIntoView({ block: "center", behavior: calme() ? "auto" : "smooth" });
+      el.classList.remove("aco-vise"); void el.offsetWidth; el.classList.add("aco-vise");
+      clearTimeout(el.acoT);
+      el.acoT = setTimeout(function () { el.classList.remove("aco-vise"); }, 2600);
+    }, 90);
+  }
+  if (window.ACO_TEST) window.ACO_TEST.index = function () { construire(); return INDEX; };
+  if (SRCH) {
+    $$(".aco-cherche,.aco-msearch").forEach(function (b) { b.addEventListener("click", ouvrir); });
+    XB.addEventListener("click", fermer);
+    SRCH.addEventListener("click", function (e) { if (e.target === SRCH) fermer(); });
+    SQ.addEventListener("input", function () { clearTimeout(tmr); tmr = setTimeout(resultats, 120); });
+    SQ.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { e.preventDefault(); fermer(); }
+      else if (e.key === "Enter") { clearTimeout(tmr); resultats(); SQ.blur(); }
+    });
+    RES.addEventListener("click", function (e) {
+      var b = e.target.closest(".aco-r");
+      if (!b || !INDEX) return;
+      var r = INDEX[+b.getAttribute("data-i")];
+      if (!r) return;
+      cible = { sec: r.sec, el: r.el };
+      fermer();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!SRCH.hidden) return;
+      var t = e.target || {}, saisie = /input|textarea|select/i.test(t.tagName || "") || t.isContentEditable;
+      if (((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) || (e.key === "/" && !saisie && !e.ctrlKey && !e.metaKey && !e.altKey)) {
+        e.preventDefault(); ouvrir();
+      }
+    });
+  }
+
+  /* ================================================================ quiz de l'œuvre */
+  var Z = $("#aco-qzone");
+  if (!Z || !QCM) return;
+  var QS = null, PAR = {}, GR = {};
+  QCM.questions.forEach(function (q) { PAR[q.id] = q; });
+  QCM.groupes.forEach(function (g) { GR[g.id] = g; });
+  function sauver() {
+    var tout = {};
+    try { tout = JSON.parse(lire("acl-oral-quiz") || "{}") || {}; } catch (e) {}
+    if (QS) tout[SITE] = QS; else delete tout[SITE];
+    ecrire("acl-oral-quiz", JSON.stringify(tout));
+  }
+  function charger() {
+    try {
+      var s = (JSON.parse(lire("acl-oral-quiz") || "{}") || {})[SITE];
+      if (!s || !s.l || !s.l.length) return null;
+      s.l = s.l.filter(function (id) { return PAR[id]; });
+      if (!s.l.length || s.pos >= s.l.length) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+  function melange(t) {
+    var a = t.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; }
+    return a;
+  }
+  function nomMode(m) {
+    if (m === "tout") return ["Toutes les questions", "All questions"];
+    if (m === "rapide") return ["Série rapide", "Quick round"];
+    if (m === "erreurs") return ["Mes erreurs", "My mistakes"];
+    return GR[m] ? [GR[m].fr, GR[m].en] : ["", ""];
+  }
+  function nq(n) { return bi(n + (n > 1 ? " questions" : " question"), n + (n > 1 ? " questions" : " question")); }
+  function entrer(el) { if (el && !calme()) { el.classList.remove("entre"); void el.offsetWidth; el.classList.add("entre"); } }
+  function accueil() {
+    QS = charger();
+    var h = '<div class="aco-modes">';
+    if (QS) {
+      var m = nomMode(QS.m);
+      h += '<button type="button" class="aco-mode rep" data-rep="1"><b>' + bi("Reprendre", "Resume") + "</b><span>" +
+        bi(esc(m[0]) + " · question " + (QS.pos + 1) + " / " + QS.l.length, esc(m[1]) + " · question " + (QS.pos + 1) + " / " + QS.l.length) +
+        "</span><i>→</i></button>";
+    }
+    var n = QCM.questions.length;
+    h += '<button type="button" class="aco-mode" data-m="tout"><b>' + bi("Toutes les questions", "All questions") + "</b><span>" + nq(n) + "</span><i>→</i></button>";
+    QCM.groupes.forEach(function (g) {
+      var k = QCM.questions.filter(function (q) { return q.g === g.id; }).length;
+      if (k) h += '<button type="button" class="aco-mode" data-m="' + esc(g.id) + '"><b>' + bi(esc(g.fr), esc(g.en)) + "</b><span>" + nq(k) + "</span><i>→</i></button>";
+    });
+    if (n > 12) h += '<button type="button" class="aco-mode" data-m="rapide"><b>' + bi("Série rapide", "Quick round") + "</b><span>" +
+      bi("10 questions au hasard", "10 random questions") + "</span><i>→</i></button>";
+    Z.innerHTML = h + "</div>";
+  }
+  function lancer(m, ids) {
+    var base;
+    if (ids) base = ids;
+    else if (m === "tout") base = QCM.questions.map(function (q) { return q.id; });
+    else if (m === "rapide") base = melange(QCM.questions.map(function (q) { return q.id; })).slice(0, 10);
+    else base = QCM.questions.filter(function (q) { return q.g === m; }).map(function (q) { return q.id; });
+    var o = {};
+    base.forEach(function (id) { o[id] = melange([0, 1, 2, 3]); });
+    QS = { m: m, l: melange(base), pos: 0, score: 0, faux: [], o: o, rep: null };
+    sauver();
+    question(true);
+  }
+  function question(defiler) {
+    var id = QS.l[QS.pos], q = PAR[id], E = q.en, F = q.fr, ordre = QS.o[id] || [0, 1, 2, 3];
+    var pct = Math.round(QS.pos / QS.l.length * 100), g = GR[q.g];
+    var h = '<div class="aco-prog"><span>' + bi("Question ", "Question ") + (QS.pos + 1) + " / " + QS.l.length + '</span><span class="bar"><i style="width:' + pct + '%"></i></span><span>' +
+      bi(QS.score + (QS.score > 1 ? " bonnes" : " bonne"), QS.score + " correct") + "</span></div>" +
+      '<div class="aco-carte">' + (g ? '<span class="aco-tag">' + bi(esc(g.fr), esc(g.en)) + "</span>" : "") +
+      '<p class="aco-qq">' + bi(esc(F[0]), esc(E[0])) + '</p><div class="aco-opts">';
+    ordre.forEach(function (oi, rang) {
+      h += '<button type="button" class="aco-opt" data-o="' + oi + '"><span class="l">' + String.fromCharCode(65 + rang) + "</span><span>" + bi(esc(F[oi + 1]), esc(E[oi + 1])) + "</span></button>";
+    });
+    h += '</div><div class="aco-retour"></div></div>';
+    Z.innerHTML = h;
+    entrer($(".aco-carte", Z));
+    if (QS.rep !== null && QS.rep !== undefined) corriger(QS.rep, false);
+    if (defiler) {
+      var s = document.getElementById("aco-quiz");
+      if (s && s.classList.contains("on")) Z.scrollIntoView({ block: "start", behavior: calme() ? "auto" : "smooth" });
+    }
+  }
+  function corriger(oi, nouveau) {
+    var id = QS.l[QS.pos], q = PAR[id], juste = oi === 0;
+    if (nouveau) {
+      QS.rep = oi;
+      if (juste) QS.score++; else QS.faux.push(id);
+      sauver();
+    }
+    $$(".aco-opt", Z).forEach(function (b) {
+      var v = +b.getAttribute("data-o");
+      b.disabled = true;
+      if (v === 0) b.classList.add("ok");
+      else if (v === oi) b.classList.add("ko");
+      else b.classList.add("pale");
+    });
+    var lf = libelle(q.p, "fr"), le = libelle(q.p, "en");
+    var revoir = (lf || le) ? '<br><button type="button" class="aco-revoir" data-p="' + esc(q.p) + '">' + bi("Revoir : " + esc(lf), "Go back to: " + esc(le)) + "</button>" : "";
+    var dernier = QS.pos >= QS.l.length - 1;
+    $(".aco-retour", Z).innerHTML = '<div class="aco-fb ' + (juste ? "bon" : "mauvais") + '"><b>' + (juste ? bi("Exact", "Correct") : bi("Non", "No")) + "</b>" +
+      bi(esc(q.fr[5]), esc(q.en[5])) + revoir + '</div><div class="aco-actions"><button type="button" class="aco-btn" data-suite="1">' +
+      (dernier ? bi("Voir le résultat", "See the result") : bi("Question suivante", "Next question")) + " →</button></div>";
+  }
+  function suivante() {
+    if (QS.pos >= QS.l.length - 1) { bilan(); return; }
+    QS.pos++; QS.rep = null; sauver();
+    question(true);
+  }
+  function bilan() {
+    var n = QS.l.length, s = QS.score, faux = QS.faux.filter(function (id, i, t) { return t.indexOf(id) === i; });
+    var pct = Math.round(s / n * 100), mf, me;
+    if (pct === 100) { mf = "Sans faute"; me = "No mistakes"; }
+    else if (pct >= 80) { mf = "Bien en place"; me = "Well known"; }
+    else if (pct >= 50) { mf = "L’essentiel est là, il manque des détails"; me = "The essentials are there, some details are missing"; }
+    else { mf = "Pas encore en place : relis les parties concernées"; me = "Not there yet: reread the parts concerned"; }
+    QS = null; sauver();
+    Z.innerHTML = '<div class="aco-bilan"><div class="aco-score">' + s + " / " + n + "</div><p>" + bi(mf, me) + "</p></div>" +
+      '<div class="aco-actions">' + (faux.length ? '<button type="button" class="aco-btn" data-faux="' + esc(faux.join(",")) + '">' +
+        bi(faux.length > 1 ? "Refaire mes " + faux.length + " erreurs" : "Refaire mon erreur", faux.length > 1 ? "Redo my " + faux.length + " mistakes" : "Redo my mistake") + "</button>" : "") +
+      '<button type="button" class="aco-btn creux" data-accueil="1">' + bi("Choisir une autre série", "Choose another round") + "</button></div>";
+    entrer($(".aco-bilan", Z));
+    Z.scrollIntoView({ block: "start", behavior: calme() ? "auto" : "smooth" });
+  }
+  Z.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b || !Z.contains(b)) return;
+    if (b.hasAttribute("data-rep")) { question(true); return; }
+    if (b.hasAttribute("data-m")) { lancer(b.getAttribute("data-m")); return; }
+    if (b.classList.contains("aco-opt")) { if (QS && (QS.rep === null || QS.rep === undefined)) corriger(+b.getAttribute("data-o"), true); return; }
+    if (b.hasAttribute("data-suite")) { suivante(); return; }
+    if (b.hasAttribute("data-faux")) { lancer("erreurs", b.getAttribute("data-faux").split(",")); return; }
+    if (b.hasAttribute("data-accueil")) { accueil(); return; }
+    if (b.classList.contains("aco-revoir")) { aller(b.getAttribute("data-p")); }
+  });
+  accueil();
+})();
+</script><!-- acl-plus-js:fin --></body>
 </html>

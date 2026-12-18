@@ -1,0 +1,82 @@
+/* Mode sombre de l'Atlas : écrit à la main (palette, zones restées claires, bouton).
+   La suite du bloc est générée par generer.py à partir des feuilles du site. */
+html[data-theme="dark"]{color-scheme:dark;
+  --ink:#E4DCCB; --paper:#101828; --paper-2:#172133; --paper-3:#1E2A3F;
+  --slate:#25345A; --slate-2:#2F4270; --ocean:#16283A; --ocean-2:#1D3348;
+  --hist:#A2433C; --hist-soft:#3A2326; --geo:#2E6A64; --geo-soft:#1A3330;
+  --line:#2F3B54; --line-2:#3E4C68; --muted:#ABA28E; --gold:#C9A25E; --gold-2:#A8853F;
+  --mo-ink:#25345A; --mo-gold:#C9A25E; --mo-wine:#A2433C; --mo-sea:#2E6A64;
+  --t-slate:#EADFC4; --t-slate-2:#D9CBA8; --t-hist:#EB9C91; --t-geo:#8ECDC2; --t-gold:#D6B16C; --t-gold-2:#D6B577; --t-paper:#F2ECDE;
+  --imperial:#A2433C;
+}
+/* les zones qui restent claires (planches de schémas et de cartes) et les zones déjà sombres
+   (menu latéral, barre du téléphone) gardent la palette d'origine, comme l'appli « Par cœur » (#par-coeur) */
+html[data-theme="dark"] :is(.sidebar,.mobile-bar,.schema:not(.qcm-boite,.tr-card),.g1-pl-fond,.g1-agr,#par-coeur){
+  --ink:#1F2433; --paper:#F2ECDE; --paper-2:#EAE2CF; --paper-3:#E2D9C3;
+  --slate:#17233F; --slate-2:#22325A; --ocean:#D8E3E6; --ocean-2:#C6D6DB;
+  --hist:#8E2F2A; --hist-soft:#E8D4CF; --geo:#2C5F5B; --geo-soft:#CFDDD8;
+  --line:#CBBFA3; --line-2:#B9AB89; --muted:#6B6350; --gold:#B8924F; --gold-2:#8E6F37;
+  --mo-ink:#17233F; --mo-gold:#B8924F; --mo-wine:#8E2F2A; --mo-sea:#3E6259;
+  --t-slate:#17233F; --t-slate-2:#22325A; --t-hist:#8E2F2A; --t-geo:#2C5F5B; --t-gold:#B8924F; --t-gold-2:#8E6F37; --t-paper:#F2ECDE;
+  --imperial:#9e2b25;
+}
+html[data-theme="dark"] :is(.sidebar,.mobile-bar){background-color:#0B1221}
+html[data-theme="dark"] .sidebar{border-right-color:rgba(184,146,79,.28)}
+html[data-theme="dark"] .schema:not(.qcm-boite,.tr-card){background:#EEE8DA;color:#1F2433;border-color:#3E4C68}
+html[data-theme="dark"] .g1-pl-fond{background:#EEE8DA}
+html[data-theme="dark"] iframe{color-scheme:light}
+html[data-theme="dark"] body{background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><path d='M0 60H120M60 0V120' stroke='%23C9A25E' stroke-opacity='.07' stroke-width='.8'/><path d='M0 0H120M0 120H120M0 0V120M120 0V120' stroke='%23C9A25E' stroke-opacity='.045' stroke-width='.8'/></svg>")}
+html[data-theme="dark"] ::selection{background:#C9A25E;color:#101828}
+html[data-theme="dark"] a{color:var(--t-gold)}
+html[data-theme="dark"] .sidebar a,html[data-theme="dark"] .schema:not(.qcm-boite,.tr-card) a{color:inherit}
+
+/* bascule clair / sombre, à côté de EN / FR */
+.lang-fab{display:flex;align-items:center;gap:8px}
+.theme-btn{display:inline-grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;
+  border:1px solid rgba(120,130,140,.4);background:var(--paper);color:var(--slate);
+  box-shadow:0 2px 10px rgba(20,20,18,.12);cursor:pointer;padding:0}
+.theme-btn svg{width:17px;height:17px;display:block}
+.theme-btn:hover{border-color:var(--gold)}
+.theme-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.theme-btn .ic-lune{display:block}.theme-btn .ic-soleil{display:none}
+html[data-theme="dark"] .theme-btn .ic-lune{display:none}
+html[data-theme="dark"] .theme-btn .ic-soleil{display:block}
+html[data-theme="dark"] .theme-btn{background:#172133;color:#D6B16C;border-color:#3E4C68;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.mobile-bar .lang-mob{display:flex;align-items:center;gap:8px}
+.mobile-bar .theme-btn{width:28px;height:28px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#F2ECDE;box-shadow:none}
+html[data-theme="dark"] .mobile-bar .theme-btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#D9B56E}
+html.mo .theme-btn{transition:background-color .2s,border-color .2s,color .2s}
+
+/* liens « Par cœur » posés dans la page (fiches claires d'origine) */
+html[data-theme="dark"] .pq-lien:not(.sidebar .pq-lien){background:#172133;color:#E4DCCB;border-color:#3E4C68;border-left-color:#EB9C91;box-shadow:0 6px 14px -10px rgba(0,0,0,.6)}
+
+/* passage d'un mode à l'autre : couleurs en fondu (pas en mode léger ni en mouvement réduit) */
+@media (prefers-reduced-motion:no-preference){
+  html.mo.theme-fondu body,html.mo.theme-fondu body *{transition:background-color .35s ease,color .35s ease,border-color .35s ease!important}
+}
+html.leger.theme-fondu body *{transition:none!important}
+
+/* boutons pleins dorés : texte sombre */
+html[data-theme="dark"] :is(.pdf-btn,.fiche-toggle.on,.or-group h3 span,.or-kind.term,.or-syll-th.fait .or-syll-t span){color:#101828}
+html[data-theme="dark"] .plate-bg{fill:#1A2439}
+html[data-theme="dark"] .plate.geo .plate-bg{fill:var(--ocean)}
+
+/* QCM et flashcards des chapitres (styles écrits dans le composant) : sombres eux aussi */
+html[data-theme="dark"] .qcm-boite [style*="background: rgb(255, 255, 255)"]{background:#1A2439!important}
+html[data-theme="dark"] .qcm-boite [style*="background: rgb(247, 242, 230)"]{background:#1E2A3F!important}
+html[data-theme="dark"] .qcm-boite [style*="background: rgb(243, 220, 218)"]{background:#45211E!important}
+html[data-theme="dark"] .qcm-boite [style*="background: rgb(228, 238, 223)"]{background:#1F3A2D!important}
+html[data-theme="dark"] .qcm-boite [style*="background: rgb(23, 35, 63)"]{background:#2F4270!important}
+html[data-theme="dark"] .qcm-boite :is([style^="color: rgb(42, 42, 40)"],[style*="; color: rgb(42, 42, 40)"]){color:#E4DCCB!important}
+html[data-theme="dark"] .qcm-boite :is([style^="color: rgb(23, 35, 63)"],[style*="; color: rgb(23, 35, 63)"]){color:#EADFC4!important}
+html[data-theme="dark"] .qcm-boite :is([style^="color: rgb(107, 99, 80)"],[style*="; color: rgb(107, 99, 80)"]){color:#ABA28E!important}
+html[data-theme="dark"] .qcm-boite :is([style^="color: rgb(142, 47, 42)"],[style*="; color: rgb(142, 47, 42)"]){color:#EB9C91!important}
+html[data-theme="dark"] .qcm-boite :is([style^="color: rgb(176, 141, 76)"],[style*="; color: rgb(176, 141, 76)"]){color:#D6B16C!important}
+html[data-theme="dark"] .qcm-boite [style*="solid rgb(205, 196, 174)"],html[data-theme="dark"] .qcm-boite [style*="solid rgb(227, 220, 203)"]{border-color:#3E4C68!important}
+html[data-theme="dark"] .qcm-boite [style*="solid rgb(23, 35, 63)"]{border-color:#8A97B8!important}
+html[data-theme="dark"] .qcm-boite [style*="solid rgb(142, 47, 42)"]{border-color:#EB9C91!important}
+html[data-theme="dark"] .qcm-boite [style*="solid rgb(62, 98, 89)"]{border-color:#6FAE9F!important}
+html[data-theme="dark"] .qcm-boite .mo-card{border-color:#3E4C68!important}
+html[data-theme="dark"] .qcm-boite .mo-card[style*="border-color: rgb(23, 35, 63)"]{border-top-color:#8A97B8!important}
+html[data-theme="dark"] .qcm-boite .mo-card[style*="border-color: rgb(176, 141, 76)"]{border-top-color:#C9A25E!important}

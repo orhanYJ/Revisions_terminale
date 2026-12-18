@@ -42,6 +42,7 @@ for (const c of Object.keys(CARTES.cartes || {})) if (seulTravaux(vizCarte[c])) 
 for (const s of Object.keys(CARTES.anims || {})) if (scene[s] && scene[s].every(a => !ANIMS[a])) { delete CARTES.anims[s]; rapport.scenes.push(s); }
 for (const id of Object.keys(CHAPS)) if (travaux(CHAPS[id].th)) { delete CHAPS[id]; rapport.chapitres.push(id); }
 for (const t of T) delete DOSSIERS[t];
+if (G.LEXIQUE_FC) for (const k of Object.keys(G.LEXIQUE_FC)) if (!CHAPS[k]) delete G.LEXIQUE_FC[k];
 if (G.VIDEOS) for (const v of Object.keys(G.VIDEOS)) if (travaux(v.split("-")[0])) delete G.VIDEOS[v];
 G.THEMES = THEMES.map(t => travaux(t.id) ? { id: t.id, n: t.n, titre: t.titre, h: t.h, statut: "travaux", ecrit27: t.ecrit27,
   intro: {}, axes: t.axes.map(() => ({})), otc: {} } : t);

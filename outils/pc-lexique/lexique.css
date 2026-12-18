@@ -1,0 +1,45 @@
+/* Lexique : mot repérable et bulle de définition (identité « Liaisons », juste en « Pleine lumière » et en sombre) */
+.gl{cursor:pointer;padding:0 1px;border-radius:3px;background:transparent;
+  border-bottom:1.5px dotted color-mix(in srgb,var(--orange) 60%,transparent);
+  transition:background-color .18s,border-color .18s}
+.gl:hover,.gl.act{background:color-mix(in srgb,var(--orange) 15%,transparent);border-bottom-color:var(--orange)}
+.glpop{position:fixed;z-index:90;left:0;top:0;width:max-content;max-width:min(350px,calc(100vw - 24px));
+  background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;
+  box-shadow:0 2px 4px rgba(0,0,0,.06),0 14px 34px rgba(40,20,5,.18);
+  padding:13px 16px 14px;font-size:.9rem;line-height:1.5;overflow-y:auto;overscroll-behavior:contain;
+  opacity:0;visibility:hidden;transform:translateY(6px);
+  transition:opacity .15s ease,transform .2s cubic-bezier(.2,.75,.3,1),visibility .15s}
+html[data-theme="sombre"] .glpop{box-shadow:0 2px 4px rgba(0,0,0,.4),0 14px 34px rgba(0,0,0,.5)}
+.glpop.on{opacity:1;visibility:visible;transform:none}
+.glpop .gltete{display:flex;align-items:center;gap:8px;margin:0 0 7px}
+.glpop .gl-at{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--f-cond,inherit);font-weight:700;font-size:.78rem;color:#fff;
+  background:radial-gradient(circle at 34% 30%,#FFA066,var(--orange) 55%,#B53A08)}
+html[data-theme="sombre"] .glpop .gl-at{color:#1B1A1E}
+html[data-identite="lumiere"] .glpop .gl-at{background:var(--orange)}
+.glpop .gl-ch{font-family:var(--f-mono,inherit);font-weight:600;font-size:.66rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--orange-deep)}
+.glpop .glmot{font-family:var(--f-cond,inherit);font-size:1.12rem;font-weight:700;line-height:1.25;
+  color:var(--ink);margin:0 0 6px}
+html[data-identite="lumiere"] .glpop .glmot{font-weight:400;font-size:1.3rem}
+.glpop .lbl{display:block;font-family:var(--f-mono,inherit);font-weight:600;font-size:.64rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.glpop .gldef{margin-top:2px}
+.glpop .glplace{background:var(--halo);border-radius:12px;padding:8px 11px;margin-top:10px;font-size:.86rem}
+.glpop .glplace .lbl{color:var(--orange-deep)}
+.glpop .glpiege{background:var(--ko-bg,var(--code));border-radius:12px;padding:8px 11px;margin-top:8px;font-size:.86rem}
+.glpop .glpiege .lbl{color:var(--ko,var(--orange-deep))}
+.glpop .glsec{margin-top:10px}
+.glpop .glvoir{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.glpop .glvoir button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink-2);border-radius:999px;
+  padding:4px 11px;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer}
+.glpop .glvoir button:hover,.glpop .glvoir button:focus-visible{border-color:var(--orange);color:var(--orange-deep)}
+.glpop .glclose{display:none;position:absolute;right:10px;top:10px;width:28px;height:28px;border-radius:50%;
+  border:1.5px solid var(--line);background:var(--bg);color:var(--ink-2);cursor:pointer;
+  place-items:center;font-size:16px;line-height:1}
+@media (hover:none){.glpop .glclose{display:grid}.glpop .gltete{margin-right:32px}}
+.glpop sub,.glpop sup{font-size:.72em;line-height:0}
+html.mo .glpop{transform:translateY(8px) scale(.94);transform-origin:var(--cx,50%) 0;
+  transition:opacity .16s ease,transform .32s cubic-bezier(.3,1.4,.5,1),visibility .16s}
+html.mo .glpop.on{transform:none}
+@media print{.gl{border:0;background:none}.glpop{display:none}}

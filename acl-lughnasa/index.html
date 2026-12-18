@@ -464,6 +464,172 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
 .vid-c iframe{display:block;width:100%;height:640px;border:0;background:transparent;}
 @media(min-width:700px){.vid-c{margin:0;}}
 </style>
+<!-- acl-sombre:debut -->
+<style id="acl-sombre">
+/* Mode sombre des trois sites d'ACL écrit (acl-ecrit, acl-lughnasa, acl-bricklane).
+   Posé par outils/acl-ecrit/installer.py dans le bloc « acl-sombre » du <head>.
+   La reliure (plat, barre d'outils, en-têtes de tableau) garde son bleu marine ; la page passe à l'encre de nuit,
+   les dorures restent. Réglage : html[data-theme="sombre"], posé par le script du même bloc. */
+html[data-theme="sombre"]{
+  color-scheme:dark;
+  --page:#12161F;
+  --page-2:#1A1F2B;
+  --surface:#171C27;
+  --rule:#2E3546;
+  --ink:#E9E4D8;
+  --ink-2:#A9AEBB;
+  --ribbon:#DC8193;
+  --gilt-dim:rgba(196,160,82,.32);
+  --or-texte:#D9B868;
+}
+html[data-theme="sombre"] body{background:var(--page);color:var(--ink);}
+/* surfaces blanches */
+html[data-theme="sombre"] .card,
+html[data-theme="sombre"] table,
+html[data-theme="sombre"] .filter input,
+html[data-theme="sombre"] .cit-entry,
+html[data-theme="sombre"] textarea.cit,
+html[data-theme="sombre"] textarea.cit.filled,
+html[data-theme="sombre"] .fiche-ref,
+html[data-theme="sombre"] .essay,
+html[data-theme="sombre"] .rw-after{background:var(--surface);}
+html[data-theme="sombre"] .card{box-shadow:none;}
+html[data-theme="sombre"] .card.soft{background:var(--page-2);}
+/* or foncé (lisible sur crème) : or clair sur la nuit */
+html[data-theme="sombre"] .eyebrow,
+html[data-theme="sombre"] .method-note .mn-label,
+html[data-theme="sombre"] ol.steps li::before,
+html[data-theme="sombre"] .cit-ki,
+html[data-theme="sombre"] .cit-entry .micro.span-note,
+html[data-theme="sombre"] .vref,
+html[data-theme="sombre"] .reveal,
+html[data-theme="sombre"] .rw-step,
+html[data-theme="sombre"] .search-res .hit .path{color:var(--or-texte);}
+/* le bleu marine utilisé comme couleur de texte devient doré */
+html[data-theme="sombre"] .tag,
+html[data-theme="sombre"] .gloss .term b,
+html[data-theme="sombre"] .cit-entry .micro b,
+html[data-theme="sombre"] .scene strong:first-of-type,
+html[data-theme="sombre"] .scene strong.titre-fait,
+html[data-theme="sombre"] .panel h5,
+html[data-theme="sombre"] .panel li strong,
+html[data-theme="sombre"] .fiche-ref b,
+html[data-theme="sombre"] .verdict .n{color:var(--gilt-2);}
+html[data-theme="sombre"] .cit-entry,
+html[data-theme="sombre"] .fiche-ref{border-left-color:#4A5D8A;}
+html[data-theme="sombre"] .recall .cit-entry.shown{border-left-color:var(--gilt);}
+html[data-theme="sombre"] .check input{accent-color:var(--gilt);}
+html[data-theme="sombre"] th{background:#1F2D4D;}
+html[data-theme="sombre"] .margin-note{background:rgba(220,129,147,.07);}
+html[data-theme="sombre"] .rw-before{background:rgba(220,129,147,.08);}
+html[data-theme="sombre"] .tag.red{border-bottom-color:rgba(220,129,147,.35);}
+html[data-theme="sombre"] .board{box-shadow:inset 0 -1px 0 var(--rule);}
+html[data-theme="sombre"] .sheet,
+html[data-theme="sombre"] .search{background:rgba(4,7,14,.7);}
+html[data-theme="sombre"] .search-res .hit mark{color:#fff;}
+/* liens « Par cœur » posés dans les pages */
+html[data-theme="sombre"] .pq-lien{background:var(--surface);border-color:var(--rule);border-left-color:var(--gilt);box-shadow:none;color:var(--ink);}
+/* l'appli « Par cœur » (Shadow DOM) garde son papier clair : ses couleurs viennent des variables de la page */
+html[data-theme="sombre"] #par-coeur{--page:#FBF9F3;--page-2:#F2EEE3;--rule:#DCD5C4;--ink:#1E2330;--ink-2:#5B6272;--ribbon:#8E2436;--gilt-dim:rgba(196,160,82,.34);color-scheme:light;}
+/* bouton de la barre d'outils */
+#btn-mode .lbl{display:none;}
+#btn-mode .ico{display:inline-flex;align-items:center;}
+#btn-mode svg{width:1.05rem;height:1.05rem;display:block;}
+#btn-mode .i-soleil{display:none;}
+html[data-theme="sombre"] #btn-mode .i-lune{display:none;}
+html[data-theme="sombre"] #btn-mode .i-soleil{display:block;}
+@media(min-width:700px){#btn-mode .lbl{display:inline;}#btn-mode .ico{display:none;}}
+html.mo #btn-mode svg{transition:transform .35s ease;}
+html.mo #btn-mode:active svg{transform:rotate(-30deg) scale(.9);}
+@media print{html[data-theme="sombre"]{color-scheme:light;--page:#FBF9F3;--page-2:#F2EEE3;--surface:#fff;--rule:#DCD5C4;--ink:#1E2330;--ink-2:#5B6272;--ribbon:#8E2436;}}
+/* QCM d'œuvre (outils/acl-ecrit/qcm.js) dans l'identité « reliure » : fiche blanche, filet doré, signet bordeaux */
+.qcm{max-width:var(--measure);margin:6px 0 10px;}
+.qcm-tete{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;
+  font-family:var(--display);font-style:italic;color:var(--ink-2);font-size:.98rem;}
+.qcm-barre{height:2px;background:var(--rule);margin:8px 0 18px;}
+.qcm-barre i{display:block;height:100%;background:var(--gilt);transition:width .3s ease;}
+.qcm-q{font-family:var(--display);font-size:1.22rem;line-height:1.4;font-weight:500;margin:0 0 14px;}
+.qcm-props{display:grid;gap:8px;}
+.qcm-p{display:block;width:100%;text-align:left;font-family:var(--body);font-size:.98rem;line-height:1.45;color:var(--ink);
+  background:var(--surface,#fff);border:1px solid var(--rule);border-left:2px solid var(--rule);border-radius:2px;
+  padding:11px 14px;cursor:pointer;transition:border-color .15s,background-color .15s;}
+.qcm-p:hover:not(:disabled){border-color:var(--gilt);border-left-color:var(--gilt);}
+.qcm-p:disabled{cursor:default;}
+.qcm-p.juste{border-color:#3E7C5E;border-left:4px solid #3E7C5E;background:rgba(62,124,94,.08);}
+.qcm-p.faux{border-color:var(--ribbon);border-left:4px solid var(--ribbon);background:rgba(142,36,54,.06);}
+.qcm-p.eteint{opacity:.55;}
+.qcm-expl{margin:16px 0 0;padding:13px 16px;font-size:.96rem;border-left:2px solid var(--gilt);background:rgba(196,160,82,.08);}
+.qcm-expl.ko{border-left-color:var(--ribbon);background:rgba(142,36,54,.045);}
+.qcm-expl b{font-family:var(--display);font-size:1.04rem;margin-right:4px;}
+.qcm-expl.ok b{color:#3E7C5E;}
+.qcm-expl.ko b{color:var(--ribbon);}
+.qcm-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0;}
+.qcm-suite{font-family:var(--body);font-size:.92rem;padding:10px 18px;border:1px solid var(--cloth);background:var(--cloth);
+  color:var(--gilt-2);border-radius:2px;cursor:pointer;}
+.qcm-suite:hover{background:var(--cloth-2);}
+.qcm-suite.qcm-second{background:none;color:var(--ink);border-color:var(--rule);}
+.qcm-suite.qcm-second:hover{border-color:var(--gilt);}
+.qcm-pied{margin:22px 0 0;padding-top:12px;border-top:1px solid var(--rule);}
+.qcm-lien{background:none;border:none;padding:0;font-family:var(--display);font-style:italic;font-size:.95rem;color:var(--ink-2);
+  cursor:pointer;text-decoration:underline;text-decoration-color:var(--gilt);text-underline-offset:3px;}
+.qcm-lien:hover{color:var(--ink);}
+.qcm-fin{font-family:var(--display);font-size:2.4rem;line-height:1;color:var(--ink);margin:6px 0 18px;}
+.qcm-h{margin:18px 0 8px;}
+.qcm-rates{list-style:none;padding:0!important;margin:0;border-top:1px solid var(--rule);}
+.qcm-rates li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:.95rem;}
+.qcm-rq{display:block;color:var(--ink-2);}
+.qcm-rr{display:block;font-weight:600;margin-top:2px;}
+html[data-theme="sombre"] .qcm-p.juste{border-color:#6FB38F;border-left-color:#6FB38F;background:rgba(111,179,143,.10);}
+html[data-theme="sombre"] .qcm-expl.ok b{color:#86C6A3;}
+html[data-theme="sombre"] .qcm-p.faux{background:rgba(220,129,147,.08);}
+html[data-theme="sombre"] .qcm-expl{background:rgba(196,160,82,.07);}
+html[data-theme="sombre"] .qcm-expl.ko{background:rgba(220,129,147,.06);}
+html[data-theme="sombre"] .qcm-suite{border-color:#2E3E60;background:#1F2D4D;}
+html.mo .qcm-expl{animation:qcm-entre .25s ease both;}
+@keyframes qcm-entre{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.qcm-barre i{transition:none}}
+</style>
+<script>
+/* Mode sombre des sites d'ACL écrit : suit le réglage du téléphone tant que l'élève n'a rien choisi ;
+   le bouton de la barre d'outils (#btn-mode) bascule et garde le choix sur l'appareil (localStorage « acl-ecrit-mode »,
+   clair | sombre, commun aux trois sites). Script en ligne dans le <head> : le thème est posé avant l'affichage. */
+(function () {
+  var d = document.documentElement, CLE = "acl-ecrit-mode";
+  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function lire() { try { var v = localStorage.getItem(CLE); return v === "clair" || v === "sombre" ? v : null; } catch (e) { return null; } }
+  function systeme() { return mq && mq.matches ? "sombre" : "clair"; }
+  function poser(m) { d.setAttribute("data-theme", m); etiquette(); }
+  function etiquette() {
+    var b = document.getElementById("btn-mode");
+    if (!b) return;
+    var en = d.getAttribute("data-currentlang") === "en", sombre = d.getAttribute("data-theme") === "sombre";
+    var t = sombre ? (en ? "Light mode" : "Mode clair") : (en ? "Dark mode" : "Mode sombre");
+    b.setAttribute("title", t);
+    b.setAttribute("aria-label", t);
+    b.setAttribute("aria-pressed", sombre ? "true" : "false");
+    var l = b.querySelector(".lbl");
+    if (l) l.textContent = sombre ? (en ? "Light" : "Clair") : (en ? "Dark" : "Sombre");
+  }
+  poser(lire() || systeme());
+  if (mq) {
+    var suivre = function () { if (!lire()) poser(systeme()); };
+    if (mq.addEventListener) mq.addEventListener("change", suivre); else if (mq.addListener) mq.addListener(suivre);
+  }
+  function brancher() {
+    var b = document.getElementById("btn-mode");
+    if (!b) return;
+    etiquette();
+    b.addEventListener("click", function () {
+      var m = d.getAttribute("data-theme") === "sombre" ? "clair" : "sombre";
+      try { localStorage.setItem(CLE, m); } catch (e) {}
+      poser(m);
+    });
+    new MutationObserver(etiquette).observe(d, { attributes: true, attributeFilter: ["data-currentlang"] });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", brancher); else brancher();
+})();
+</script>
+<!-- acl-sombre:fin -->
 <noscript><style>html.js .area,html.js .pane,html.js .leaf{display:block!important;}
 .topbar,.trail,.edge{display:none!important;}</style></noscript>
 <!-- mouvement:debut — couche maintenue à part (motion.css, motion.js) ; à conserver lors des mises à jour -->
@@ -473,7 +639,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
 <!-- compte:debut — connexion et synchronisation (../commun/compte/ ; outils/compte/build.py) ; à conserver lors des mises à jour -->
 <script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
-<!-- analyse:debut --><script src="../commun/analyse/analyse.js?v=b6de9967" data-site="acl-lughnasa" defer></script><!-- analyse:fin -->
+<!-- analyse:debut --><script src="../commun/analyse/analyse.js?v=bed85b3a" data-site="acl-lughnasa" defer></script><!-- analyse:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
 <script src="par-coeur.js?v=3b9b008a" defer></script>
 <!-- par-coeur:fin -->
@@ -522,7 +688,7 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
       <button data-route="entrainement" data-fr="S'entraîner" data-en="Practice">S'entraîner</button>
     </div>
     <div class="tools">
-      <button id="btn-search" title="Rechercher" aria-label="Rechercher"><span class="ico">&#8981;</span><span class="lbl">Rechercher</span></button>
+      <button id="btn-search" title="Rechercher" aria-label="Rechercher"><span class="ico">&#8981;</span><span class="lbl">Rechercher</span></button><button id="btn-mode" type="button" title="Mode sombre" aria-label="Mode sombre"><span class="ico"><svg class="i-lune" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.5 2.5a9.5 9.5 0 1 0 7 15.9 8 8 0 0 1-7-15.9z"/></svg><svg class="i-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></span><span class="lbl">Sombre</span></button>
       <span class="sep"></span>
       <button id="btn-fr" class="on">FR</button>
       <button id="btn-en">EN</button>
@@ -1487,6 +1653,10 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
     <p data-lang="en"><b>1.</b> Identify the type<span class="reserve-seul"> (A to E)</span>: it dictates the shape. <b>2.</b> Underline each word that commits you: the quantifier, the contested term, the verb (<em>present</em>, <em>use</em>, <em>explore</em>). <b>3.</b> Find in the bank <em>two entries that contradict each other</em> on those words. <b>4.</b> Write the thesis in one sentence, with a word of degree. <b>5.</b> Three paragraph heads, at least one of them on a <em>stage direction</em>. Only then do you write.</p>
   </div>
 </div>
+<div class="pane" id="entrainement-qcm" data-route="entrainement/qcm" data-fr="QCM sur la pièce" data-en="Quiz on the play">
+<h2 data-lang="fr">QCM sur la pièce</h2><h2 data-lang="en">Quiz on the play</h2>
+  <div class="qcm" data-qcm="acl-lughnasa"></div>
+</div>
 <div class="pane reserve-seul" id="entrainement-paires" data-route="entrainement/paires" data-fr="Sept paires contradictoires" data-en="Seven contradictory pairs">
 <h2 data-lang="fr">Sept paires contradictoires</h2><h2 data-lang="en">Seven contradictory pairs</h2>
 <p data-lang="fr">Une thèse naît d'une contradiction entre deux de tes propres citations. Une paire par enjeu.</p>
@@ -2152,4 +2322,141 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding:26px 18px 60px;t
   });
 })();
 </script>
+<!-- acl-qcm:debut -->
+<script type="application/json" id="qcm-data">[{"id":"l01","q":{"fr":"Où se déroule la pièce ?","en":"Where is the play set?"},"ok":{"fr":"Près de Ballybeg, Donegal","en":"Near Ballybeg, Donegal"},"ko":[{"fr":"À Donegal Town, Donegal","en":"In Donegal Town, Donegal"},{"fr":"À Glenties, Donegal","en":"In Glenties, Donegal"},{"fr":"Près de Dublin, Leinster","en":"Near Dublin, Leinster"}],"x":{"fr":"Dans le cottage des sœurs Mundy, près de Ballybeg, comté de Donegal. Glenties est le village des tantes de Friel ; Donegal Town, celui où ouvre l'usine.","en":"In the Mundy sisters' cottage outside Ballybeg, County Donegal. Glenties is where Friel's own aunts lived; Donegal Town is where the knitting factory opens."}},{"id":"l02","q":{"fr":"Quand se passe l'action ?","en":"When does the action take place?"},"ok":{"fr":"Août 1936","en":"August 1936"},"ko":[{"fr":"Août 1939","en":"August 1939"},{"fr":"Juillet 1936","en":"July 1936"},{"fr":"Septembre 1938","en":"September 1938"}],"x":{"fr":"L'acte I est un après-midi d'août 1936 ; l'acte II se passe trois semaines plus tard.","en":"Act One is one August afternoon in 1936; Act Two takes place three weeks later."}},{"id":"l03","q":{"fr":"Quel âge avait Michael cet été-là ?","en":"How old was Michael that summer?"},"ok":{"fr":"Sept ans","en":"Seven"},"ko":[{"fr":"Cinq ans","en":"Five"},{"fr":"Neuf ans","en":"Nine"},{"fr":"Douze ans","en":"Twelve"}],"x":{"fr":"Il avait sept ans. L'enfant n'est jamais incarné sur scène : Michael adulte dit ses répliques.","en":"He was seven. The child is never embodied onstage: the adult Michael speaks his lines."}},{"id":"l04","q":{"fr":"Qui est la mère de Michael ?","en":"Who is Michael's mother?"},"ok":{"fr":"Chris","en":"Chris"},"ko":[{"fr":"Agnes","en":"Agnes"},{"fr":"Rose","en":"Rose"},{"fr":"Maggie","en":"Maggie"}],"x":{"fr":"Chris, la cadette, a eu Michael hors mariage ; son père est Gerry Evans.","en":"Chris, the youngest sister, had Michael out of wedlock; his father is Gerry Evans."}},{"id":"l05","q":{"fr":"Laquelle des sœurs est institutrice ?","en":"Which sister is the schoolteacher?"},"ok":{"fr":"Kate","en":"Kate"},"ko":[{"fr":"Maggie","en":"Maggie"},{"fr":"Agnes","en":"Agnes"},{"fr":"Chris","en":"Chris"}],"x":{"fr":"Kate, l'aînée, est institutrice et fait vivre la maison.","en":"Kate, the eldest, teaches at the school and is the household's economic mainstay."}},{"id":"l06","q":{"fr":"Qui est Gerry Evans ?","en":"Who is Gerry Evans?"},"ok":{"fr":"Un vendeur gallois de gramophones","en":"A Welsh gramophone salesman"},"ko":[{"fr":"Un contremaître gallois d'usine","en":"A Welsh factory foreman"},{"fr":"Un vendeur irlandais de postes","en":"An Irish wireless salesman"},{"fr":"Un instituteur anglais","en":"An English schoolteacher"}],"x":{"fr":"Gerry, le père de Michael, est gallois et vend des gramophones ; il part se battre dans la guerre d'Espagne.","en":"Gerry, Michael's father, is Welsh and sells gramophones; he leaves to fight in the Spanish Civil War."}},{"id":"l07","q":{"fr":"Où Father Jack était-il missionnaire ?","en":"Where was Father Jack a missionary?"},"ok":{"fr":"En Ouganda","en":"In Uganda"},"ko":[{"fr":"Au Kenya","en":"In Kenya"},{"fr":"Au Nigeria","en":"In Nigeria"},{"fr":"En Rhodésie","en":"In Rhodesia"}],"x":{"fr":"Jack était missionnaire en Ouganda, à Ryanga, et a été rapatrié pour avoir adopté les rites ryangans.","en":"Jack was a missionary in Uganda, in Ryanga, and was sent home for embracing the Ryangan rites."}},{"id":"l08","q":{"fr":"Comment les sœurs appellent-elles leur poste de radio ?","en":"What do the sisters call their wireless?"},"ok":{"fr":"Marconi","en":"Marconi"},"ko":[{"fr":"Lughnasa","en":"Lughnasa"},{"fr":"Ryanga","en":"Ryanga"},{"fr":"Bernie","en":"Bernie"}],"x":{"fr":"Le poste s'appelle Marconi. Son arrivée est l'un des deux souvenirs qui ouvrent la pièce.","en":"The wireless is called Marconi. Its arrival is one of the two memories that open the play."}},{"id":"l09","q":{"fr":"Quels souvenirs Michael adulte évoque-t-il dans le monologue d'ouverture ?","en":"What does the adult Michael recall in the opening monologue?"},"ok":{"fr":"La radio et le retour de Jack","en":"The wireless and Jack's return"},"ko":[{"fr":"La danse et la demande de Gerry","en":"The dance and Gerry's proposal"},{"fr":"L'usine et le mot d'adieu","en":"The factory and the farewell note"},{"fr":"Les cerfs-volants et le coq mort","en":"The kites and the dead rooster"}],"x":{"fr":"Deux souvenirs de l'été 1936 : l'arrivée de la radio (Marconi) et le retour de Jack, rentré d'Afrique (p. 1–2).","en":"Two memories of summer 1936: the arrival of the wireless (Marconi) and Jack's return from Africa (pp. 1–2)."}},{"id":"l10","q":{"fr":"Qui est Danny Bradley ?","en":"Who is Danny Bradley?"},"ok":{"fr":"Un homme marié qu'aime Rose","en":"A married man Rose is drawn to"},"ko":[{"fr":"L'ancien cavalier de Maggie","en":"Maggie's old dancing partner"},{"fr":"L'homme qui achète les gants","en":"The man who buys the gloves"},{"fr":"Un ami gallois de Gerry","en":"A friend of Gerry's from Wales"}],"x":{"fr":"Rose est éprise de Danny Bradley, un homme marié (le poisson d'argent, « his Rosebud »). Le cavalier de Maggie était Brian McGuinness ; les gants, c'est Vera McLaughlin qui les achète.","en":"Rose is drawn to Danny Bradley, a married man (the silver fish, \"his Rosebud\"). Maggie's partner was Brian McGuinness; the gloves are bought by Vera McLaughlin."}},{"id":"l11","q":{"fr":"Où est parti Brian McGuinness, le cavalier de Maggie au concours de two-step ?","en":"Where did Brian McGuinness, Maggie's partner in a two-step competition, go later?"},"ok":{"fr":"En Australie","en":"To Australia"},"ko":[{"fr":"En Amérique","en":"To America"},{"fr":"En Angleterre","en":"To England"},{"fr":"En Écosse","en":"To Scotland"}],"x":{"fr":"Maggie raconte un concours de two-step avec Brian McGuinness, parti ensuite en Australie (p. 20–22).","en":"Maggie tells of a two-step competition with Brian McGuinness, who later left for Australia (pp. 20–22)."}},{"id":"l12","q":{"fr":"Qui supplie « I want to dance, Kate » ?","en":"Who pleads \"I want to dance, Kate\"?"},"ok":{"fr":"Agnes","en":"Agnes"},"ko":[{"fr":"Chris","en":"Chris"},{"fr":"Rose","en":"Rose"},{"fr":"Maggie","en":"Maggie"}],"x":{"fr":"Agnes (p. 14) : c'est la fête de Lughnasa, elle n'a que trente-cinq ans, elle veut danser. Kate refuse.","en":"Agnes (p. 14): it is the Festival of Lughnasa, she is only thirty-five, she wants to dance. Kate refuses."}},{"id":"l13","q":{"fr":"Quel air sort de Marconi et lance la danse des sœurs ?","en":"Which tune bursts from Marconi and starts the sisters' dance?"},"ok":{"fr":"The Mason's Apron","en":"The Mason's Apron"},"ko":[{"fr":"Anything Goes","en":"Anything Goes"},{"fr":"It is Time to Say Goodnight","en":"It is Time to Say Goodnight"},{"fr":"Danny Boy","en":"Danny Boy"}],"x":{"fr":"« The Mason's Apron » (p. 22). Gerry danse sur « Anything Goes » à l'acte II ; « It is Time to Say Goodnight » accompagne le tableau final.","en":"\"The Mason's Apron\" (p. 22). Gerry dances \"Anything Goes\" in Act Two; \"It is Time to Say Goodnight\" plays in the final tableau."}},{"id":"l14","q":{"fr":"Que met Maggie sur son visage avant de danser ?","en":"What does Maggie put on her face before she dances?"},"ok":{"fr":"De la farine","en":"Flour"},"ko":[{"fr":"De la suie","en":"Soot"},{"fr":"De la craie","en":"Chalk"},{"fr":"De la cendre","en":"Ashes"}],"x":{"fr":"Elle se fait un masque de farine (« patterns her face with an instant mask ») et danse seule, « a white-faced, frantic dervish » (p. 22–23).","en":"She \"patterns her face with an instant mask\" of flour and dances alone, \"a white-faced, frantic dervish\" (pp. 22–23)."}},{"id":"l15","q":{"fr":"Que jette Chris sur sa tête pendant la danse ?","en":"What does Chris throw over her head during the dance?"},"ok":{"fr":"Le surplis de Jack","en":"Jack's surplice"},"ko":[{"fr":"Le châle de Kate","en":"Kate's shawl"},{"fr":"Le canotier de Gerry","en":"Gerry's straw hat"},{"fr":"Le tricot d'Agnes","en":"Agnes's knitting"}],"x":{"fr":"Le surplis de Jack ; Kate crie « Oh, Christina – ! », mais sa protestation est couverte (p. 22–23).","en":"Jack's surplice; Kate cries out \"Oh, Christina – !\" but her protest is drowned (pp. 22–23)."}},{"id":"l16","q":{"fr":"Quelle sœur danse seule, sans un bruit ?","en":"Which sister dances alone and makes no sound?"},"ok":{"fr":"Kate","en":"Kate"},"ko":[{"fr":"Maggie","en":"Maggie"},{"fr":"Agnes","en":"Agnes"},{"fr":"Rose","en":"Rose"}],"x":{"fr":"Kate bondit la dernière et danse seule ; pendant toute la danse, elle « makes no sound ».","en":"Kate leaps up last and dances alone; throughout the dance she \"makes no sound\"."}},{"id":"l17","q":{"fr":"Comment finit la musique de la danse des sœurs ?","en":"How does the music of the sisters' dance end?"},"ok":{"fr":"Elle s'arrête net en pleine phrase","en":"It stops dead in mid-phrase"},"ko":[{"fr":"Elle se perd lentement en grésillements","en":"It slowly fades into static"},{"fr":"Kate éteint le poste d'un geste","en":"Kate switches the wireless off"},{"fr":"Jack entre et coupe la radio","en":"Jack comes in and stops it"}],"x":{"fr":"La musique s'arrête « abruptly in mid-phrase » ; les sœurs s'arrêtent une à une, Rose la dernière.","en":"The music stops \"abruptly in mid-phrase\"; the sisters stop one by one, Rose last."}},{"id":"l18","q":{"fr":"Que Gerry annonce-t-il à Chris ?","en":"What does Gerry tell Chris he is about to do?"},"ok":{"fr":"Rejoindre les Brigades internationales","en":"Join the International Brigade"},"ko":[{"fr":"Ouvrir une boutique de gramophones","en":"Open a gramophone shop in Dublin"},{"fr":"Travailler à l'usine de Donegal Town","en":"Work at the Donegal factory"},{"fr":"Partir en Afrique avec Father Jack","en":"Sail to Africa with Father Jack"}],"x":{"fr":"Il part en Espagne avec les Brigades internationales (p. 25–36), et le raconte encore à son retour, à l'acte II.","en":"He is going to Spain with the International Brigade (pp. 25–36), a story he tells again on his return in Act Two."}},{"id":"l19","q":{"fr":"Que répond Chris à la demande en mariage de Gerry ?","en":"What does Chris answer when Gerry proposes?"},"ok":{"fr":"Elle refuse et lui demande de danser","en":"She refuses and asks him to dance"},"ko":[{"fr":"Elle accepte si Kate est d'accord","en":"She accepts if Kate gives her consent"},{"fr":"Elle lui demande d'attendre un an","en":"She asks him to wait a year"},{"fr":"Elle accepte et fixe la date","en":"She accepts and names the day"}],"x":{"fr":"« But you'd walk out on me again » (p. 36) : elle refuse et lui demande de danser plutôt que de parler.","en":"\"But you'd walk out on me again\" (p. 36): she refuses, and asks him to dance rather than talk."}},{"id":"l20","q":{"fr":"Qui dit « What you have here, Kate, are two unpaid servants » ?","en":"Who says \"What you have here, Kate, are two unpaid servants\"?"},"ok":{"fr":"Agnes","en":"Agnes"},"ko":[{"fr":"Maggie","en":"Maggie"},{"fr":"Rose","en":"Rose"},{"fr":"Chris","en":"Chris"}],"x":{"fr":"Agnes (p. 25), après la liste des tâches qu'elle et Rose font pour la maison.","en":"Agnes (p. 25), after listing the tasks she and Rose do for the house."}},{"id":"l21","q":{"fr":"Dans sa confession à Maggie, que Kate craint-elle de perdre ?","en":"In her confession to Maggie, what does Kate fear losing?"},"ok":{"fr":"Son poste à l'école","en":"Her post at the school"},"ko":[{"fr":"Le cottage de la famille","en":"The family's cottage"},{"fr":"Ses économies pour Michael","en":"Her savings for Michael"},{"fr":"La pension de Father Jack","en":"Father Jack's pension"}],"x":{"fr":"Parmi ses craintes (p. 36–38) : la menace sur son poste, la vérité sur le garçon Sweeney, sa peur pour Rose.","en":"Among her fears (pp. 36–38): the threat to her job, the truth about the Sweeney boy, her fear for Rose."}},{"id":"l22","q":{"fr":"Combien de temps après l'acte I se passe l'acte II ?","en":"How long after Act One does Act Two take place?"},"ok":{"fr":"Trois semaines","en":"Three weeks"},"ko":[{"fr":"Trois jours","en":"Three days"},{"fr":"Trois mois","en":"Three months"},{"fr":"Quatre semaines","en":"Four weeks"}],"x":{"fr":"Trois semaines plus tard : Jack a retrouvé ses mots (p. 45).","en":"Three weeks later: Jack has recovered his words (p. 45)."}},{"id":"l23","q":{"fr":"De quelles fêtes Jack parle-t-il à l'acte II ?","en":"Whose festivals does Jack describe in Act Two?"},"ok":{"fr":"Celles de la Grande Déesse Obi","en":"The Great Goddess Obi's"},"ko":[{"fr":"Celles du dieu Lugh","en":"The pagan god Lugh's"},{"fr":"Celles des saints catholiques","en":"The Catholic saints'"},{"fr":"Celles de la lune des moissons","en":"The harvest moon's"}],"x":{"fr":"Les fêtes de la Grande Déesse Obi à Ryanga : sacrifice, incantations, danse (p. 45–52).","en":"The festivals of the Great Goddess Obi in Ryanga: sacrifice, incantation, dance (pp. 45–52)."}},{"id":"l24","q":{"fr":"Pourquoi Vera McLaughlin n'achètera-t-elle plus de gants ?","en":"Why will Vera McLaughlin buy no more gloves?"},"ok":{"fr":"Une usine a ouvert à Donegal Town","en":"A factory has opened in Donegal Town"},"ko":[{"fr":"Agnes et Rose ont cessé de tricoter","en":"Agnes and Rose have stopped knitting"},{"fr":"Kate a interdit ce travail","en":"Kate has forbidden the work"},{"fr":"Sa boutique de Ballybeg a fermé","en":"Her shop in Ballybeg has closed"}],"x":{"fr":"Chris apporte la nouvelle (p. 52–56) : l'usine de Donegal Town a ouvert. La révolution industrielle, dit Michael, a rattrapé Ballybeg.","en":"Chris brings the news (pp. 52–56): the Donegal Town factory has opened. The Industrial Revolution, Michael says, has caught up with Ballybeg."}},{"id":"l25","q":{"fr":"Où Rose va-t-elle avec Danny Bradley ?","en":"Where does Rose go with Danny Bradley?"},"ok":{"fr":"Au Lough Anna","en":"To Lough Anna"},"ko":[{"fr":"Aux feux des collines","en":"To the back-hills fires"},{"fr":"À Donegal Town","en":"To Donegal Town"},{"fr":"Au bal de la moisson","en":"To the harvest dance"}],"x":{"fr":"Elle revient dans ses beaux habits, un coquelicot à la main, raconte le Lough Anna avec Danny, puis dit qu'elle n'en dira pas plus (p. 56–63).","en":"She returns in her good clothes, a poppy in hand, tells of Lough Anna with Danny, then says she will tell no more (pp. 56–63)."}},{"id":"l26","q":{"fr":"Qu'arrive-t-il au coq blanc de Rose ?","en":"What happens to Rose's white rooster?"},"ok":{"fr":"Le renard le tue","en":"The fox kills it"},"ko":[{"fr":"Jack le sacrifie","en":"Jack sacrifices it"},{"fr":"Il est vendu au marché","en":"It is sold at market"},{"fr":"Maggie le cuisine","en":"Maggie cooks it"}],"x":{"fr":"Rose pose son coq blanc, tué par le renard, sur la nappe blanche (p. 64–73).","en":"Rose lays her white rooster, killed by the fox, on the white tablecloth (pp. 64–73)."}},{"id":"l27","q":{"fr":"Qu'échangent Father Jack et Gerry le dernier après-midi ?","en":"What do Father Jack and Gerry exchange on the last afternoon?"},"ok":{"fr":"Leurs chapeaux","en":"Their hats"},"ko":[{"fr":"Leurs manteaux","en":"Their coats"},{"fr":"Leurs montres","en":"Their watches"},{"fr":"Leurs gants","en":"Their gloves"}],"x":{"fr":"Jack, dans son vieil uniforme d'aumônier, échange son tricorne contre le canotier de Gerry.","en":"Jack, in his old chaplain's uniform, swaps his tricorn for Gerry's straw hat."}},{"id":"l28","q":{"fr":"De quelle main est écrit le mot d'adieu ?","en":"Whose hand is the farewell note written in?"},"ok":{"fr":"Celle d'Agnes","en":"Agnes's"},"ko":[{"fr":"Celle de Rose","en":"Rose's"},{"fr":"Celle de Kate","en":"Kate's"},{"fr":"Celle de Chris","en":"Chris's"}],"x":{"fr":"« We are gone for good. This is best for all. Do not try to find us. » Le mot est de la main résolue d'Agnes (p. 63).","en":"\"We are gone for good. This is best for all. Do not try to find us.\" It was written in Agnes's resolute hand (p. 63)."}},{"id":"l29","q":{"fr":"D'après Michael, que deviennent Agnes et Rose ?","en":"According to Michael, what becomes of Agnes and Rose?"},"ok":{"fr":"Elles meurent dans la misère à Londres","en":"They die destitute in London"},"ko":[{"fr":"Elles travaillent à la nouvelle usine","en":"They work at the new factory"},{"fr":"Elles suivent Gerry au pays de Galles","en":"They follow Gerry to Wales"},{"fr":"Elles partent pour l'Ouganda","en":"They leave for Uganda"}],"x":{"fr":"Agnes meurt de froid et de misère ; Rose finit ses jours dans un hospice de Southwark (p. 63–64).","en":"Agnes dies of exposure; Rose ends her days in a hospice in Southwark (pp. 63–64)."}},{"id":"l30","q":{"fr":"Quand Father Jack meurt-il ?","en":"When does Father Jack die?"},"ok":{"fr":"La veille de la Lughnasa suivante","en":"On the eve of the next Lughnasa"},"ko":[{"fr":"Le jour où Gerry part en Espagne","en":"On the day Gerry leaves for Spain"},{"fr":"Le jour du départ d'Agnes et Rose","en":"On the day Agnes and Rose leave"},{"fr":"Des années après, en Ouganda","en":"Years later, back in Uganda"}],"x":{"fr":"Il ne dit plus jamais la messe et meurt dans l'année, la veille de la Lughnasa suivante (p. 63–64).","en":"He never says Mass again and dies within the year, on the eve of the next Lughnasa (pp. 63–64)."}},{"id":"l31","q":{"fr":"Où Gerry est-il blessé ?","en":"Where is Gerry wounded?"},"ok":{"fr":"À Barcelone","en":"In Barcelona"},"ko":[{"fr":"À Saragosse","en":"In Zaragoza"},{"fr":"À Valence","en":"In Valencia"},{"fr":"À Séville","en":"In Seville"}],"x":{"fr":"Gerry est blessé à Barcelone. Michael apprend plus tard l'existence de sa famille secrète au pays de Galles (p. 63–64).","en":"Gerry is wounded in Barcelona. Michael later learns of his secret family in Wales (pp. 63–64)."}},{"id":"l32","q":{"fr":"Comment Michael apprend-il l'existence de la famille galloise de Gerry ?","en":"How does Michael learn of Gerry's family in Wales?"},"ok":{"fr":"Par la lettre d'un demi-frère","en":"From a half-brother's letter"},"ko":[{"fr":"Par Chris, bien des années après","en":"From Chris, many years later"},{"fr":"Par Gerry, sur son lit de mort","en":"From Gerry, on his deathbed"},{"fr":"Par les vieux papiers de Kate","en":"From Kate's old papers"}],"x":{"fr":"La lettre d'un demi-frère, qui porte le même nom que lui, révèle la famille secrète de Gerry.","en":"A letter from a half-brother who bears the same name reveals Gerry's secret family."}},{"id":"l33","q":{"fr":"Que montrent enfin les cerfs-volants dans le tableau final ?","en":"What do the kites show at last in the final tableau?"},"ok":{"fr":"Des visages peints et grimaçants","en":"Painted faces, cruel and grinning"},"ko":[{"fr":"Les prénoms des cinq sœurs Mundy","en":"The names of the five sisters"},{"fr":"La Grande Déesse des Ryangans","en":"The Ryangan Great Goddess"},{"fr":"Des dessins de la maison de Ballybeg","en":"Michael's drawings of the house"}],"x":{"fr":"Dans le tableau final (p. 74–75), les cerfs-volants révèlent leurs visages peints, cruels et grimaçants.","en":"In the final tableau (pp. 74–75) the kites reveal their painted faces, cruel and grinning."}},{"id":"l34","q":{"fr":"Où la pièce a-t-elle été créée, en 1990 ?","en":"Where was the play first staged, in 1990?"},"ok":{"fr":"À l'Abbey Theatre de Dublin","en":"The Abbey Theatre, Dublin"},"ko":[{"fr":"Au Lyric Theatre de Belfast","en":"The Lyric Theatre, Belfast"},{"fr":"Au Guildhall de Derry","en":"The Guildhall, Derry"},{"fr":"Au National Theatre de Londres","en":"The National Theatre, London"}],"x":{"fr":"À l'Abbey Theatre de Dublin, en 1990. Friel avait cofondé la Field Day Theatre Company.","en":"At the Abbey Theatre, Dublin, in 1990. Friel was a co-founder of the Field Day Theatre Company."}}]</script>
+<script>
+/* QCM d'œuvre des sites d'ACL écrit (Lughnasa, Brick Lane) : faits seulement (intrigue, qui dit quoi, personnages,
+   lieux, dates, contexte), jamais d'interprétation. Posé par outils/acl-ecrit/installer.py.
+   Données : <script type="application/json" id="qcm-data"> [{id, q, ok, ko:[3], x}], chaque texte {fr, en}.
+   Monté dans chaque <div class="qcm" data-qcm="<site>">. Reprise : localStorage « <site>-qcm »
+   = {o: ordre des id, g: graine du mélange des propositions, r: {id: proposition choisie (0 = la bonne)},
+   sous: 1 quand la partie ne reprend que les erreurs}. */
+(function () {
+  var hote = document.querySelector(".qcm[data-qcm]");
+  var src = document.getElementById("qcm-data");
+  if (!hote || !src) return;
+  var Q = [];
+  try { Q = JSON.parse(src.textContent); } catch (e) { return; }
+  if (!Q.length) return;
+  var PAR = {};
+  Q.forEach(function (q) { PAR[q.id] = q; });
+  var CLE = hote.getAttribute("data-qcm") + "-qcm";
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function bi(o) { return '<span data-lang="fr">' + esc(o.fr) + '</span><span data-lang="en">' + esc(o.en) + "</span>"; }
+  function bi2(fr, en) { return '<span data-lang="fr">' + fr + '</span><span data-lang="en">' + en + "</span>"; }
+  function hasard(n) { return Math.floor(Math.random() * n); }
+  function melange(t) { t = t.slice(); for (var i = t.length - 1; i > 0; i--) { var j = hasard(i + 1), x = t[i]; t[i] = t[j]; t[j] = x; } return t; }
+  /* ordre des quatre propositions d'une question, fixe pour une partie (même ordre après rechargement) */
+  function ordre(id, g) {
+    var h = g >>> 0;
+    for (var i = 0; i < id.length; i++) h = (Math.imul(h ^ id.charCodeAt(i), 2654435761) + 7) >>> 0;
+    var t = [0, 1, 2, 3];
+    for (var k = 3; k > 0; k--) { h = (Math.imul(h, 1103515245) + 12345) >>> 0; var j = h % (k + 1), x = t[k]; t[k] = t[j]; t[j] = x; }
+    return t;
+  }
+
+  function neuf() { return { o: melange(Q.map(function (q) { return q.id; })), g: hasard(1e9), r: {} }; }
+  function lire() {
+    try {
+      var e = JSON.parse(localStorage.getItem(CLE) || "null");
+      if (e && e.o && e.r) {
+        e.o = e.o.filter(function (id) { return PAR[id]; });
+        if (!e.sous) Q.forEach(function (q) { if (e.o.indexOf(q.id) < 0) e.o.push(q.id); });
+        if (!e.o.length) return neuf();
+        Object.keys(e.r).forEach(function (id) { if (!PAR[id]) delete e.r[id]; });
+        return e;
+      }
+    } catch (x) {}
+    return neuf();
+  }
+  var S = lire();
+  function garder() { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (x) {} }
+
+  function faites() { return S.o.filter(function (id) { return id in S.r; }); }
+  function justes() { return faites().filter(function (id) { return S.r[id] === 0; }).length; }
+  /* question affichée : la dernière répondue si on vient d'y répondre (vu), sinon la première non faite */
+  var vue = null;
+  function courante() {
+    if (vue && vue in S.r) return vue;
+    for (var i = 0; i < S.o.length; i++) if (!(S.o[i] in S.r)) return S.o[i];
+    return null;
+  }
+
+  function entete(n) {
+    var f = faites().length, b = justes();
+    return '<div class="qcm-tete"><span class="qcm-n">' +
+      bi2("Question " + n + " / " + S.o.length, "Question " + n + " / " + S.o.length) + '</span><span class="qcm-score">' +
+      (f ? bi2(b + " juste" + (b > 1 ? "s" : "") + " sur " + f, b + " right out of " + f) : "") +
+      '</span></div><div class="qcm-barre"><i style="width:' + Math.round(100 * f / S.o.length) + '%"></i></div>';
+  }
+
+  function rendre() {
+    var id = courante();
+    if (!id) return bilan();
+    var q = PAR[id], n = S.o.indexOf(id) + 1, rep = S.r[id], fait = rep !== undefined;
+    var props = [q.ok].concat(q.ko);
+    var h = entete(n) + '<p class="qcm-q">' + bi(q.q) + '</p><div class="qcm-props">';
+    ordre(id, S.g).forEach(function (k) {
+      var cls = "";
+      if (fait) cls = k === 0 ? " juste" : (k === rep ? " faux" : " eteint");
+      h += '<button type="button" class="qcm-p' + cls + '" data-k="' + k + '"' + (fait ? " disabled" : "") + ">" + bi(props[k]) + "</button>";
+    });
+    h += "</div>";
+    if (fait) {
+      h += '<div class="qcm-expl ' + (rep === 0 ? "ok" : "ko") + '"><b>' + (rep === 0 ? bi2("Juste", "Right") : bi2("Faux", "Wrong")) + "</b> " + bi(q.x) + "</div>";
+      var reste = S.o.length - faites().length;
+      h += '<div class="qcm-actions"><button type="button" class="qcm-suite" data-act="suite">' +
+        (reste ? bi2("Question suivante", "Next question") : bi2("Voir le bilan", "See the results")) + "</button></div>";
+    }
+    h += '<div class="qcm-pied"><button type="button" class="qcm-lien" data-act="zero">' + bi2("Recommencer", "Start again") + "</button></div>";
+    hote.innerHTML = h;
+  }
+
+  function bilan() {
+    var b = justes(), n = S.o.length;
+    var h = entete(n) + '<p class="qcm-fin">' + bi2(b + " / " + n, b + " / " + n) + "</p>";
+    var rates = S.o.filter(function (id) { return S.r[id] !== 0; });
+    if (rates.length) {
+      h += '<h4 class="qcm-h">' + bi2("À revoir", "To go over again") + '</h4><ul class="qcm-rates">';
+      rates.forEach(function (id) {
+        var q = PAR[id];
+        h += "<li><span class=\"qcm-rq\">" + bi(q.q) + "</span><span class=\"qcm-rr\">" + bi(q.ok) + "</span></li>";
+      });
+      h += "</ul>";
+    }
+    h += '<div class="qcm-actions">' +
+      (rates.length ? '<button type="button" class="qcm-suite" data-act="rates">' + bi2("Refaire les erreurs", "Retry the mistakes") + "</button>" : "") +
+      '<button type="button" class="qcm-suite' + (rates.length ? " qcm-second" : "") + '" data-act="zero">' + bi2("Recommencer", "Start again") + "</button></div>";
+    hote.innerHTML = h;
+  }
+
+  hote.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button") : null;
+    if (!b || !hote.contains(b)) return;
+    if (b.hasAttribute("data-k")) {
+      var id = courante();
+      if (!id || id in S.r) return;
+      S.r[id] = +b.getAttribute("data-k");
+      vue = id;
+      garder();
+      rendre();
+      var ex = hote.querySelector(".qcm-expl");
+      if (ex && ex.scrollIntoView) { try { ex.scrollIntoView({ block: "nearest" }); } catch (x) {} }
+      return;
+    }
+    var act = b.getAttribute("data-act");
+    if (act === "suite") { vue = null; rendre(); hote.scrollIntoView && hote.scrollIntoView({ block: "nearest" }); }
+    else if (act === "zero") { S = neuf(); vue = null; garder(); rendre(); }
+    else if (act === "rates") {
+      var rates = S.o.filter(function (id) { return S.r[id] !== 0; });
+      S = { o: melange(rates), g: hasard(1e9), r: {}, sous: 1 };
+      vue = null; garder(); rendre();
+    }
+  });
+
+  rendre();
+})();
+</script>
+<!-- acl-qcm:fin -->
 </body></html>

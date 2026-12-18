@@ -93,15 +93,17 @@ def main():
         skin = mod.CONFIG.get("skin") or site
         texte, d = donnees(site)
         n = sum(len(p["cartes"]) for u in d["unites"] for p in u["paquets"])
+        n_pub = sum(1 for u in d["unites"] for p in u["paquets"] for c in p["cartes"] if not c.get("rs"))
         sources.append({"site": site, "url": "../" + site + "/par-coeur-data.js?v=" + build.empreinte(texte), "nom": d["nom"]})
         if skin not in mats:
             nom, court, etiquette, groupe = MATIERES.get(skin, (d["nom"], d["nom"], d["nom"], "commun"))
-            mats[skin] = {"id": skin, "nom": nom, "court": court, "etiquette": etiquette, "g": groupe, "sites": [], "url": "../" + skin + "/", "total": 0}
+            mats[skin] = {"id": skin, "nom": nom, "court": court, "etiquette": etiquette, "g": groupe, "sites": [], "url": "../" + skin + "/", "total": 0, "publiques": 0}
         m = mats[skin]
         if mod.CONFIG.get("reserve_seul"):
             m["reserve"] = True
         m["sites"].append(site)
         m["total"] += n
+        m["publiques"] += n_pub   # cartes visibles sans l'espace réservé (sans « rs »)
         # mascotte autonome (styles inscrits dans le SVG par mascottes.js), la même pour tous les sites d'une matière
         f = os.path.join(APP, "mascottes", skin + ".svg")
         assert os.path.exists(f), "mascotte autonome absente : lancer node outils/par-coeur/mascottes.js (" + skin + ")"

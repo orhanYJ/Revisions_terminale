@@ -350,6 +350,11 @@ html[data-theme="dark"] body::after{opacity:.22}
 .qbilan.moyen .qscore{color:var(--bark)}
 .qbilan p{font-size:15px;color:var(--ink-2);margin:0;line-height:1.6}
 .qactions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+.qautre{text-align:center;margin-top:10px}
+.qchg{background:none;border:none;cursor:pointer;padding:8px 10px;font-family:var(--sans);font-size:13.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.qchg:hover{color:var(--leaf-2)}
+.qmode.qreprise{border-color:var(--leaf)}
+.qmode.qreprise b{color:var(--leaf-2)}
 
 /* --- panneau repliable : le detail d'un TP ou d'une activite --- */
 details.tp{
@@ -4389,7 +4394,8 @@ const TERMINALE = [
      t:"rappel" → prérequis de Première, avec renvoi vers la fiche (f)
      t:"cours"  → les idées du chapitre (l'essentiel)
      t:"tp"     → le détail des activités et des TP (minoritaire)
-   Correction immédiate, explication systématique, aucune persistance.
+   Correction immédiate, explication systématique ; la série en cours est
+   gardée sur l'appareil pour la reprendre (clé « svt-quiz », voir plus bas).
    ================================================================ */
 
 const QCM = {
@@ -4399,9 +4405,9 @@ t1u1: [
  /* ---- rappels de Première ---- */
  {t:"rappel", f:"p1", q:"Pendant la phase S, que devient le nombre de chromosomes ?",
   o:["Il ne change pas : seule la quantité d'ADN double",
-     "Il double, comme la quantité d'ADN",
+     "Il double, comme la quantité d'ADN qui passe de Q à 2Q",
      "Il double, puis revient à sa valeur initiale en métaphase",
-     "Il est divisé par deux"],
+     "Il diminue de moitié, car les chromatides se séparent"],
   b:0,
   e:"C'est le piège de tous les graphiques. La quantité d'ADN passe de Q à 2Q, mais chaque chromosome a simplement gagné une seconde chromatide : on en compte toujours autant."},
 
@@ -4415,82 +4421,82 @@ t1u1: [
 
  {t:"rappel", f:"p2", q:"Que signifie « réplication semi-conservative » ?",
   o:["Chaque molécule fille conserve un brin parental et acquiert un brin néoformé",
-     "La moitié seulement de l'ADN est répliquée à chaque cycle",
-     "Une molécule fille sur deux est entièrement neuve",
+     "La moitié seulement de l'ADN est répliquée à chaque cycle cellulaire",
+     "Une molécule fille sur deux est entièrement neuve, l'autre entièrement parentale",
      "La réplication conserve la séquence mais pas la structure en double hélice"],
   b:0,
   e:"C'est la conclusion de l'expérience de Meselson et Stahl. Ce brin parental conservé est précisément ce qui garantit la fidélité de la copie."},
 
  {t:"rappel", f:"p2", q:"Pourquoi un brin est-il synthétisé en continu et l'autre par fragments ?",
-  o:["Parce que les deux brins sont antiparallèles et que la polymérase ne travaille que dans le sens 5'→3'",
-     "Parce que deux enzymes différentes copient chacun des deux brins",
-     "Parce que l'un des deux brins est plus long que l'autre",
-     "Parce que la ligase ne peut intervenir que d'un seul côté de la fourche"],
+  o:["Parce que les deux brins sont antiparallèles et que la polymérase ne copie que dans un sens",
+     "Parce que deux enzymes différentes copient chacun des deux brins, à des vitesses différentes",
+     "Parce que l'un des deux brins est plus long que l'autre et doit être copié en plusieurs fois",
+     "Parce que la ligase ne peut intervenir que d'un seul côté de la fourche de réplication"],
   b:0,
-  e:"Une seule contrainte de sens explique toute l'asymétrie. Les fragments d'Okazaki sont ensuite reliés par la ligase."},
+  e:"La polymérase ne travaille que dans le sens 5'→3' : une seule contrainte de sens explique toute l'asymétrie. Les fragments d'Okazaki sont ensuite reliés par la ligase."},
 
  {t:"rappel", f:"p2", q:"D'où viennent les mutations, selon la fiche sur la réplication ?",
-  o:["Des rares erreurs qui échappent à la complémentarité des bases, à la relecture de la polymérase puis à la réparation",
-     "D'un fonctionnement anormal de l'hélicase",
-     "De l'absence de ligase sur le brin discontinu",
-     "De la dégradation de l'ADN entre deux cycles cellulaires"],
+  o:["Des rares erreurs de réplication qui échappent à la relecture de la polymérase puis à la réparation",
+     "D'un fonctionnement anormal de l'hélicase, qui casse l'ADN en ouvrant la double hélice",
+     "De l'absence de ligase sur le brin discontinu, qui laisse des fragments non reliés",
+     "De la dégradation spontanée de l'ADN entre deux cycles cellulaires, sans aucun lien avec la copie"],
   b:0,
   e:"Complémentarité, relecture, puis réparation : il reste environ une erreur pour 10⁹ nucléotides. C'est ce résidu qui fonde l'évolution clonale."},
 
  {t:"rappel", f:"p5", q:"Pourquoi une insertion de deux nucléotides est-elle en général plus grave qu'une substitution ?",
   o:["Parce qu'elle décale le cadre de lecture : tous les codons suivants deviennent faux",
-     "Parce qu'elle ajoute deux acides aminés à la protéine",
-     "Parce qu'elle empêche la transcription du gène",
-     "Parce qu'elle touche forcément le site actif de la protéine"],
+     "Parce qu'elle ajoute deux acides aminés supplémentaires au milieu de la protéine",
+     "Parce qu'elle empêche la transcription du gène en bloquant l'ARN polymérase",
+     "Parce qu'elle touche forcément le site actif de la protéine qui sera produite"],
   b:0,
   e:"Le critère est le multiple de trois. Une insertion ou une délétion de 3, 6, 9 nucléotides conserve le cadre ; toute autre valeur le décale."},
 
  {t:"rappel", f:"p11", q:"Quelle différence entre un oncogène et un gène suppresseur de tumeur ?",
   o:["L'oncogène est un accélérateur bloqué ; le gène suppresseur est un frein cassé",
      "L'oncogène est d'origine virale ; le gène suppresseur est d'origine humaine",
-     "L'oncogène agit chez l'adulte, le gène suppresseur chez l'embryon",
-     "Ce sont deux noms différents pour le même type de gène"],
+     "L'oncogène agit chez l'adulte ; le gène suppresseur seulement chez l'embryon",
+     "Ce sont deux noms différents pour le même type de gène qui contrôle la division"],
   b:0,
   e:"Deux dérèglements complémentaires, et c'est leur cumul qui fait le cancer. p53 est le gène suppresseur de référence."},
 
  /* ---- le cours ---- */
  {t:"cours", q:"Qu'est-ce qu'un clone cellulaire ?",
-  o:["Un ensemble de cellules génétiquement identiques issues de mitoses successives d'une même cellule",
-     "Un ensemble de cellules qui remplissent la même fonction dans un organe",
-     "Une cellule artificiellement copiée en laboratoire",
-     "Deux cellules issues de la fécondation d'un même ovule"],
+  o:["Un ensemble de cellules génétiquement identiques issues des mitoses d'une même cellule",
+     "Un ensemble de cellules qui remplissent la même fonction dans un même organe",
+     "Une cellule copiée artificiellement en laboratoire à partir d'un tissu prélevé",
+     "Un ensemble de cellules aux génomes tous différents, issues d'une même cellule souche"],
   b:0,
   e:"Le critère est génétique et généalogique : même origine, même information. Un clone peut être une seule cellule, ou des milliards."},
 
  {t:"cours", q:"Laquelle de ces fonctions n'est PAS assurée par le clonage cellulaire ?",
   o:["Le brassage des allèles entre les deux parents",
-     "La régénération des tissus lésés",
-     "La défense immunitaire",
-     "La reproduction asexuée des végétaux"],
+     "La régénération des tissus lésés après une blessure",
+     "La multiplication des lymphocytes lors d'une réponse immunitaire",
+     "La reproduction asexuée des végétaux par bouturage"],
   b:0,
   e:"Le brassage est le propre de la méiose, donc de la reproduction sexuée. La mitose, elle, ne fait que conserver : c'est exactement l'opposition qui ouvre l'unité 2."},
 
  {t:"cours", q:"Pourquoi une autogreffe de peau artificielle n'est-elle pas rejetée ?",
   o:["Parce que les cellules greffées portent les mêmes marqueurs que celles du receveur",
-     "Parce que la peau est un organe peu surveillé par le système immunitaire",
+     "Parce que la peau est un organe très peu surveillé par les cellules du système immunitaire",
      "Parce que les cellules cultivées en laboratoire perdent leurs marqueurs",
      "Parce qu'on administre systématiquement un traitement immunosuppresseur"],
   b:0,
   e:"Les cellules clonales sont identiques phénotypiquement et génétiquement. Le système immunitaire les reconnaît comme du « soi » et ne réagit pas."},
 
  {t:"cours", q:"Pourquoi qualifie-t-on la mitose de « reproduction conforme » ?",
-  o:["Chaque chromosome répliqué donne une chromatide à chacune des deux cellules filles, si bien que le caryotype est conservé",
-     "Parce qu'elle ne produit jamais d'erreur de réplication",
-     "Parce qu'elle se déroule toujours à la même vitesse dans tous les tissus",
-     "Parce qu'elle produit deux cellules de taille strictement identique"],
+  o:["Parce que chaque chromosome répliqué donne une chromatide à chaque cellule fille : le caryotype est conservé",
+     "Parce qu'elle ne laisse passer aucune erreur de réplication : les cellules filles sont toujours parfaites",
+     "Parce qu'elle se déroule toujours à la même vitesse et dans le même ordre dans tous les tissus du corps",
+     "Parce qu'elle produit deux cellules filles de taille et de forme strictement identiques à la cellule mère"],
   b:0,
   e:"Conforme ne veut pas dire infaillible : les erreurs existent, et c'est précisément le sujet de l'évolution clonale."},
 
  {t:"cours", q:"Qu'appelle-t-on un sous-clone ?",
-  o:["Un groupe de cellules portant une mutation apparue après le départ, donc génétiquement distinctes du reste du clone",
-     "Un clone de taille réduite, issu d'un tissu peu actif",
-     "Un clone dont les cellules se sont différenciées en plusieurs types",
-     "Un clone issu d'une cellule germinale plutôt que somatique"],
+  o:["Un groupe de cellules portant une mutation apparue en cours de route, absente du reste du clone",
+     "Un clone de taille réduite, issu d'une cellule appartenant à un tissu qui se divise peu",
+     "Un clone dont les cellules, toutes identiques, se sont différenciées en plusieurs types cellulaires",
+     "Un clone issu d'une cellule germinale plutôt que d'une cellule somatique de l'organisme"],
   b:0,
   e:"C'est l'unité de base de l'évolution clonale : une seule cellule mute, et toute sa descendance hérite de la mutation."},
 
@@ -4504,17 +4510,17 @@ t1u1: [
 
  {t:"cours", q:"Deux substitutions dans la séquence régulatrice du gène TERT ont pour conséquence :",
   o:["une surexpression du gène, qui confère la capacité de se diviser indéfiniment",
-     "une protéine TERT tronquée et non fonctionnelle",
-     "l'arrêt définitif du cycle cellulaire",
-     "le déclenchement immédiat de l'apoptose"],
+     "une protéine TERT plus courte et non fonctionnelle, incapable de protéger l'ADN",
+     "l'arrêt définitif du cycle cellulaire, la cellule ne pouvant plus se diviser",
+     "le déclenchement immédiat de l'apoptose par la protéine p53 de la cellule"],
   b:0,
   e:"On retrouve cette suractivation dans environ 90 % des cellules cancéreuses. C'est l'accélérateur bloqué."},
 
  {t:"cours", q:"Face à une lésion de l'ADN, que déclenche la protéine p53 ?",
-  o:["Soit l'arrêt de la division le temps de réparer, soit l'apoptose si les dégâts sont irréparables",
-     "La réparation directe de la lésion, qu'elle effectue elle-même",
-     "La multiplication accélérée des cellules saines voisines",
-     "L'expulsion de la cellule endommagée hors du tissu"],
+  o:["Soit l'arrêt de la division le temps de réparer, soit l'apoptose si les dégâts sont trop graves",
+     "La réparation directe de la lésion, qu'elle effectue elle-même en remplaçant les bases",
+     "La multiplication accélérée des cellules saines voisines pour remplacer la cellule lésée",
+     "L'expulsion de la cellule endommagée hors du tissu, puis sa destruction par les globules blancs"],
   b:0,
   e:"p53 est un facteur de transcription : elle n'effectue pas la réparation, elle active les gènes qui la réalisent. Sans elle, les cellules endommagées survivent et prolifèrent."},
 
@@ -4528,50 +4534,50 @@ t1u1: [
 
  {t:"cours", q:"Une mutation somatique :",
   o:["modifie le phénotype de l'individu mais n'est pas transmise à ses enfants",
-     "est transmise à toute la descendance de l'individu",
-     "ne modifie jamais le phénotype de l'individu",
-     "ne concerne que les cellules de la peau"],
+     "est transmise à toute la descendance de l'individu par ses gamètes",
+     "ne modifie jamais le phénotype de l'individu chez qui elle apparaît",
+     "ne concerne que les cellules de la peau exposées aux rayons UV"],
   b:0,
   e:"Elle n'affecte que le clone issu de la cellule touchée. C'est le point de départ des cancers, mais l'enfant ne l'héritera pas."},
 
  {t:"cours", q:"Une mutation germinale peut :",
   o:["ne rien changer chez l'individu et pourtant être transmise à toute sa descendance",
-     "toucher n'importe quelle cellule du corps",
-     "être réparée après la naissance par les systèmes enzymatiques",
-     "apparaître seulement après la puberté"],
+     "toucher n'importe quelle cellule du corps, puis passer dans les gamètes",
+     "être réparée après la naissance par les systèmes enzymatiques de la cellule",
+     "apparaître seulement après la puberté, quand les gamètes commencent à se former"],
   b:0,
   e:"Le phénotype de l'individu et la transmission à la descendance sont deux questions distinctes : une mutation germinale peut être invisible chez le porteur."},
 
  {t:"cours", q:"Une seule mutation suffit-elle à provoquer un cancer ?",
-  o:["Non : il faut une accumulation de mutations touchant à la fois l'accélérateur et les freins",
-     "Oui, si elle touche le gène p53",
-     "Oui, si elle touche une séquence régulatrice",
-     "Non, il en faut exactement deux : une sur p53 et une sur TERT"],
+  o:["Non : il faut une accumulation de mutations touchant l'accélérateur et les freins",
+     "Oui, dès lors qu'elle touche le gène p53, le frein principal du cycle cellulaire",
+     "Oui, si elle touche une séquence régulatrice, comme celle du gène TERT, et l'active",
+     "Non, il en faut exactement deux : une sur p53 et une sur la séquence de TERT"],
   b:0,
   e:"Le cancer est un processus, pas un événement. Dire « la mutation provoque le cancer » est la formulation à éviter en devoir."},
 
  {t:"cours", q:"De quoi dépendent les conséquences d'une mutation ?",
-  o:["De sa nature, de la portion du chromosome affectée et de la lignée cellulaire concernée",
-     "Uniquement de sa position dans la séquence codante",
-     "Uniquement de l'âge auquel elle survient",
-     "Du nombre de cellules du tissu où elle apparaît"],
+  o:["De sa nature, de la portion de chromosome touchée et de la lignée cellulaire",
+     "Uniquement de sa position dans la séquence codante du gène qu'elle touche",
+     "Uniquement de l'âge de l'individu et du moment de la vie où elle survient",
+     "Du nombre de cellules que compte le tissu dans lequel elle apparaît"],
   b:0,
   e:"C'est la phrase de conclusion de l'unité ; ses trois critères peuvent servir de plan à un paragraphe argumenté."},
 
  /* ---- détail des activités ---- */
  {t:"tp", q:"Une colonie rouge de levures ade2 présente après sept jours un secteur blanc. Comment l'expliquer ?",
-  o:["Une cellule a muté au cours de la multiplication, et toutes ses descendantes portent la mutation",
-     "Le pigment rouge s'est dégradé sous l'effet de la lumière dans cette zone",
-     "Des levures blanches d'une autre souche ont contaminé la boîte",
-     "Les cellules du centre de la colonie manquent de nutriments"],
+  o:["Une cellule a muté pendant la multiplication, et toutes ses descendantes portent la mutation",
+     "Le pigment rouge s'est dégradé sous l'effet de la lumière dans cette zone de la colonie",
+     "Des levures blanches d'une autre souche ont contaminé la boîte et poussé sur la colonie",
+     "Les cellules de cette zone manquent de nutriments et ne fabriquent plus le pigment rouge"],
   b:0,
   e:"C'est l'observation qui rend le sous-clone visible à l'œil nu, chez un organisme unicellulaire."},
 
  {t:"tp", q:"Le calcul du document 4 (10¹² cellules, 6,4 × 10⁹ nucléotides, taux de 2,66 × 10⁻⁹) montre surtout que :",
   o:["les mutations sont le bruit de fond inévitable de la réplication, présentes dès la naissance",
      "le taux de mutation humain est anormalement élevé par rapport aux autres espèces",
-     "chaque nouveau-né porte une mutation cancéreuse",
-     "la réparation de l'ADN est inefficace chez l'embryon"],
+     "chaque nouveau-né porte déjà une mutation cancéreuse dans la plupart de ses organes vitaux",
+     "la réparation de l'ADN est encore inefficace chez l'embryon, avant la naissance"],
   b:0,
   e:"La mutation n'est pas un accident rare et exceptionnel. Chacun naît déjà mosaïque : c'est la banalité du phénomène qui est à retenir."}
 ],
@@ -4581,8 +4587,8 @@ t1u2: [
  /* ---- rappels de Première ---- */
  {t:"rappel", f:"p1", q:"Que garantit la mitose à l'issue d'une division ?",
   o:["Deux cellules filles génétiquement identiques entre elles et à la cellule mère",
-     "Deux cellules filles dont les caryotypes diffèrent légèrement",
-     "Quatre cellules filles à n chromosomes",
+     "Deux cellules filles dont les caryotypes diffèrent légèrement de celui de la mère",
+     "Quatre cellules filles à n chromosomes, toutes génétiquement différentes",
      "Deux cellules filles dont l'une seulement reçoit l'information complète"],
   b:0,
   e:"C'est le point de départ de toute l'unité 2 : la méiose fait exactement l'inverse, et c'est pour cela qu'elle crée de la diversité."},
@@ -4590,7 +4596,7 @@ t1u2: [
  {t:"rappel", f:"p3", q:"Dans quel ordre se déroule l'expression d'un gène chez un eucaryote ?",
   o:["Transcription dans le noyau, épissage, puis traduction dans le cytoplasme",
      "Traduction dans le noyau, puis transcription dans le cytoplasme",
-     "Épissage, transcription, puis traduction, le tout dans le noyau",
+     "Épissage, transcription, puis traduction, ces trois étapes ayant lieu dans le noyau",
      "Transcription et traduction simultanées, dans le cytoplasme"],
   b:0,
   e:"L'ADN ne sort jamais du noyau : c'est l'ARN messager mature qui franchit les pores nucléaires et porte l'information jusqu'au ribosome."},
@@ -4598,7 +4604,7 @@ t1u2: [
  {t:"rappel", f:"p3", q:"Que permet l'épissage alternatif ?",
   o:["Obtenir plusieurs protéines différentes à partir d'un même gène",
      "Réparer les erreurs de transcription avant la traduction",
-     "Transcrire deux gènes en même temps",
+     "Transcrire deux gènes voisins en même temps dans le noyau",
      "Remplacer l'uracile par de la thymine dans l'ARN messager"],
   b:0,
   e:"C'est la principale explication du décalage entre environ 20 000 gènes et plusieurs centaines de milliers de protéines."},
@@ -4612,26 +4618,26 @@ t1u2: [
   e:"64 codons pour 20 acides aminés. Cette redondance est ce qui rend possibles les mutations silencieuses. L'universalité, elle, est une autre propriété."},
 
  {t:"rappel", f:"p5", q:"Les mutations aléatoires constituent la seule source de :",
-  o:["nouveaux allèles",
-     "nouveaux gènes uniquement chez les bactéries",
-     "nouvelles espèces, indépendamment de la sélection",
-     "nouveaux chromosomes"],
+  o:["nouveaux allèles d'un gène",
+     "nouveaux gènes chez les bactéries",
+     "nouvelles espèces sans sélection",
+     "nouveaux chromosomes homologues"],
   b:0,
   e:"Sans mutation, pas de version alternative d'un gène, donc rien à brasser en méiose, et rien à trier pour la sélection naturelle."},
 
  {t:"rappel", f:"p10", q:"Deux parents sains ont un enfant atteint d'une maladie génétique. Que peut-on en conclure ?",
-  o:["L'allèle responsable est récessif, et les deux parents sont hétérozygotes porteurs sains",
-     "L'allèle responsable est dominant, et l'un des parents le porte",
-     "Une mutation est apparue chez l'enfant après la naissance",
-     "La maladie est nécessairement multifactorielle"],
+  o:["L'allèle en cause est récessif, et les deux parents sont hétérozygotes porteurs sains",
+     "L'allèle en cause est dominant, et l'un des deux parents le porte sans l'exprimer",
+     "Une mutation est apparue chez l'enfant après sa naissance, dans ses cellules somatiques",
+     "La maladie est nécessairement multifactorielle, liée à plusieurs gènes et au milieu"],
   b:0,
   e:"C'est la signature de la récessivité dans un arbre généalogique, et le raisonnement inverse de celui du test-cross : on remonte du phénotype au génotype."},
 
  {t:"rappel", f:"p10", q:"Pourquoi ne dit-on pas « le gène de la mucoviscidose » ?",
-  o:["Parce que tout le monde possède le gène CFTR : c'est un de ses allèles mutés qui est responsable",
-     "Parce que la mucoviscidose est due à plusieurs gènes",
-     "Parce que la mucoviscidose n'est pas une maladie génétique",
-     "Parce que le gène en cause n'a pas encore été identifié"],
+  o:["Parce que tout le monde a le gène CFTR : c'est un de ses allèles mutés qui est en cause",
+     "Parce que la mucoviscidose est due à plusieurs gènes situés sur des chromosomes différents",
+     "Parce que la mucoviscidose n'est pas une maladie génétique mais une maladie infectieuse",
+     "Parce que le gène en cause n'a pas encore été identifié ni localisé sur un chromosome"],
   b:0,
   e:"Le gène est la position et la fonction ; l'allèle est la version. La même rigueur est attendue partout en génétique."},
 
@@ -4655,18 +4661,18 @@ t1u2: [
  {t:"cours", q:"Laquelle de ces deux divisions produit des clones ?",
   o:["La mitose seulement",
      "La méiose seulement",
-     "Les deux",
-     "Aucune des deux"],
+     "La mitose et la méiose",
+     "Aucune des deux divisions"],
   b:0,
   e:"La mitose répartit équitablement le matériel génétique. La méiose ne transmet que la moitié de l'information et la brasse : la reproduction sexuée ne produit pas de clones."},
 
  {t:"cours", q:"Après la fécondation, chaque paire d'allèles du zygote est constituée :",
-  o:["de deux allèles identiques (homozygotie) ou différents (hétérozygotie), selon le hasard de la rencontre",
-     "toujours de deux allèles différents, un par parent",
+  o:["de deux allèles, identiques ou différents selon le hasard de la rencontre des gamètes",
+     "toujours de deux allèles différents, l'un venant du père et l'autre de la mère",
      "toujours de deux allèles identiques, puisque les parents sont de la même espèce",
-     "d'un seul allèle, le second n'arrivant qu'à la première mitose"],
+     "d'un seul allèle, le second n'arrivant qu'au moment de la première mitose"],
   b:0,
-  e:"C'est le bilan à retenir de la première partie : deux génomes d'origine indépendante, réunis au hasard."},
+  e:"Deux allèles identiques (homozygotie) ou différents (hétérozygotie) : c'est le bilan à retenir de la première partie, deux génomes d'origine indépendante, réunis au hasard."},
 
  {t:"cours", q:"Un homme de génotype (A//O) et une femme (B//O) peuvent avoir des enfants de groupe :",
   o:["A, B, AB et O",
@@ -4678,9 +4684,9 @@ t1u2: [
 
  {t:"cours", q:"Pourquoi le génotype (A//B) donne-t-il le phénotype [AB] ?",
   o:["Parce que A et B sont codominants : aucun ne masque l'autre",
-     "Parce que A domine B, qui s'exprime partiellement",
+     "Parce que A domine B, qui s'exprime seulement en partie",
      "Parce que le phénotype AB est un mélange intermédiaire de A et de B",
-     "Parce que l'allèle O est absent"],
+     "Parce que l'allèle O est absent et ne masque plus rien"],
   b:0,
   e:"À distinguer nettement de la relation A/O ou B/O, qui est une dominance classique. Et ce n'est pas un mélange : les deux marqueurs sont bel et bien présents."},
 
@@ -4693,18 +4699,18 @@ t1u2: [
   e:"C'est la première loi dans la numérotation retenue ici, aussi appelée loi de ségrégation ou de disjonction des allèles."},
 
  {t:"cours", q:"Quelle loi de Mendel explique que toute la F1 soit violette et non rose ?",
-  o:["La loi de dominance",
+  o:["La loi de dominance des allèles",
      "La loi de pureté des gamètes",
      "La loi de ségrégation indépendante",
-     "Aucune : c'est un résultat expérimental inexpliqué par Mendel"],
+     "L'hérédité par mélange des caractères"],
   b:0,
   e:"L'allèle dominant masque l'expression du récessif chez l'hétérozygote, d'où l'uniformité de la F1, et la réfutation de l'hérédité par mélange."},
 
  {t:"cours", q:"En F2, le caractère blanc réapparaît après avoir totalement disparu en F1. Que prouve cette réapparition ?",
   o:["Les plants de la F1 portaient un allèle blanc, masqué mais bien transmis",
-     "Une nouvelle mutation est apparue dans la génération F2",
+     "Une nouvelle mutation est apparue au cours de la génération F2",
      "Les plants violets de la F1 n'étaient pas tous de même génotype",
-     "Le caractère blanc était apparu par mélange avec l'environnement"],
+     "Le caractère blanc de la F2 vient d'un mélange avec l'environnement"],
   b:0,
   e:"Un caractère qui disparaît puis réapparaît n'a pas été détruit : il a été transmis sans s'exprimer. Le rapport 3/4 – 1/4 le confirme."},
 
@@ -4719,158 +4725,158 @@ t1u2: [
  {t:"cours", q:"Combien de gamètes génétiquement différents le seul brassage interchromosomique peut-il produire chez l'humain ?",
   o:["2²³, soit environ 8 millions",
      "23, un par paire de chromosomes",
-     "2 × 23, soit 46",
-     "23², soit 529"],
+     "2 × 23, soit 46 combinaisons",
+     "23², soit 529 combinaisons"],
   b:0,
   e:"Chaque paire se range indépendamment des autres, avec deux possibilités : 2 puissance le nombre de paires. Et la fécondation en combine ensuite deux au hasard."},
 
  {t:"cours", q:"Le nombre de combinaisons possibles dans les gamètes est d'autant plus élevé que :",
   o:["le nombre de gènes à l'état hétérozygote est grand chez les parents",
-     "le nombre total de gènes de l'espèce est grand",
-     "les parents sont génétiquement proches",
-     "le nombre de chromatides par chromosome est élevé"],
+     "le nombre total de gènes que compte le génome de l'espèce est grand",
+     "les deux parents sont génétiquement proches l'un de l'autre",
+     "le nombre de chromatides par chromosome est élevé chez les parents"],
   b:0,
   e:"Un gène homozygote donne toujours le même allèle, quelle que soit l'orientation de la paire : il ne contribue pas à la diversité."},
 
  {t:"cours", q:"En quoi consiste un test-cross ?",
-  o:["Croiser un individu double hétérozygote de la F1 avec un double homozygote récessif",
-     "Croiser deux individus de la F1 entre eux",
-     "Croiser deux lignées pures contrastées",
-     "Croiser un individu de la F1 avec l'un de ses parents, au choix"],
+  o:["Croiser un double hétérozygote de la F1 avec un double homozygote récessif",
+     "Croiser deux individus de la F1 entre eux pour obtenir une génération F2",
+     "Croiser deux lignées pures qui diffèrent par deux caractères (P1 × P2)",
+     "Croiser un individu de la F1 avec l'un de ses deux parents, au choix"],
   b:0,
   e:"C'est le choix du second partenaire qui fait tout l'intérêt du montage."},
 
  {t:"cours", q:"Pourquoi croiser justement avec un double homozygote récessif ?",
-  o:["Parce qu'il ne transmet que des allèles récessifs : il ne masque rien, donc les phénotypes obtenus révèlent les gamètes de la F1",
-     "Parce qu'il produit davantage de descendants",
-     "Parce qu'il est le seul dont on connaisse le génotype avec certitude",
-     "Parce qu'il empêche tout crossing-over lors de la méiose"],
+  o:["Parce qu'il ne transmet que des allèles récessifs : les phénotypes révèlent les gamètes de la F1",
+     "Parce qu'il produit davantage de descendants que n'importe quel autre partenaire de la F1",
+     "Parce qu'il est le seul partenaire de la F1 dont on connaisse le génotype avec certitude",
+     "Parce qu'il empêche tout crossing-over, lors de sa propre méiose comme lors de celle de la F1"],
   b:0,
   e:"Le parent récessif est un révélateur transparent : le phénotype de chaque descendant traduit directement l'allèle reçu de la F1."},
 
  {t:"cours", q:"Un test-cross donne quatre phénotypes à 25 % chacun. Que conclure ?",
   o:["Les deux gènes sont indépendants : la F1 a produit des gamètes équiprobables",
-     "Les deux gènes sont partiellement liés",
-     "Un crossing-over s'est produit dans toutes les cellules",
-     "L'un des deux allèles est létal"],
+     "Les deux gènes sont partiellement liés : la F1 a produit surtout des gamètes parentaux",
+     "Un crossing-over s'est produit dans toutes les cellules de la F1",
+     "L'un des allèles de la F1 est létal à l'état homozygote récessif"],
   b:0,
   e:"Quatre classes égales, c'est la signature du brassage interchromosomique seul, donc de gènes portés par des paires différentes."},
 
  {t:"cours", q:"Un test-cross donne 40 %, 42,5 %, 7,5 % et 10 %. Que conclure ?",
   o:["Les gènes sont partiellement liés ; les deux classes minoritaires sont les recombinés",
-     "Les gènes sont indépendants, les écarts venant du petit effectif",
-     "Les gènes sont totalement liés, sans aucun échange possible",
-     "Les deux classes majoritaires sont les recombinés"],
+     "Les gènes sont indépendants, les écarts venant seulement du petit effectif",
+     "Les gènes sont totalement liés, sans aucun échange possible entre eux",
+     "Les gènes sont partiellement liés ; les deux classes majoritaires sont les recombinés"],
   b:0,
   e:"82,5 % de parentaux contre 17,5 % de recombinés : très loin des 25 % attendus. Les allèles voyagent ensemble la plupart du temps, sauf quand un crossing-over les sépare."},
 
  {t:"cours", q:"Qu'appelle-t-on un phénotype recombiné ?",
-  o:["Un phénotype portant une combinaison d'allèles nouvelle, différente de celle des deux parents",
-     "Un phénotype identique à celui de l'un des deux parents",
-     "Un phénotype obtenu par mutation lors de la méiose",
-     "Un phénotype qui n'apparaît qu'à la génération F1"],
+  o:["Un phénotype portant une combinaison d'allèles nouvelle, absente chez les deux parents",
+     "Un phénotype identique à celui de l'un des deux parents, issus chacun d'une lignée pure",
+     "Un phénotype obtenu par une mutation nouvelle survenue au cours de la méiose",
+     "Un phénotype qui n'apparaît qu'à la génération F1, puis disparaît en F2"],
   b:0,
   e:"C'est là qu'est créée la diversité génétique, et c'est le mot que l'on attend en conclusion de tout exercice de brassage."},
 
  {t:"cours", q:"Le crossing-over se produit :",
   o:["en prophase I, entre deux chromatides non sœurs de chromosomes homologues",
-     "en métaphase I, entre les deux chromosomes d'une même paire",
-     "en anaphase I, lors de la séparation des homologues",
+     "en métaphase I, entre les deux chromosomes homologues d'une même paire",
+     "en anaphase I, au moment de la séparation des chromosomes homologues",
      "en prophase I, entre les deux chromatides sœurs d'un même chromosome"],
   b:0,
   e:"Entre chromatides non sœurs : échanger entre chromatides sœurs, qui sont identiques, ne produirait strictement rien."},
 
  {t:"cours", q:"Quelle différence entre anaphase I et anaphase II ?",
   o:["L'anaphase I sépare les chromosomes homologues ; l'anaphase II sépare les chromatides",
-     "L'anaphase I sépare les chromatides ; l'anaphase II sépare les homologues",
-     "Les deux séparent les chromatides, mais dans des cellules différentes",
-     "L'anaphase II n'existe pas : la seconde division n'a pas d'anaphase"],
+     "L'anaphase I sépare les chromatides ; l'anaphase II sépare les chromosomes homologues",
+     "Les deux anaphases séparent les chromatides, mais dans des cellules différentes",
+     "L'anaphase II n'existe pas : la seconde division de méiose n'a pas d'anaphase"],
   b:0,
   e:"C'est l'anaphase I qui fait passer de 2n à n. En anaphase II, chaque chromosome perd simplement sa seconde chromatide."},
 
  {t:"cours", q:"Pourquoi les gamètes recombinés restent-ils minoritaires ?",
-  o:["Parce que le crossing-over ne se produit pas dans toutes les cellules, ni toujours au même endroit",
-     "Parce que les gamètes recombinés survivent moins bien",
-     "Parce qu'un crossing-over ne concerne qu'une chromatide sur quatre",
-     "Parce que la fécondation favorise les gamètes parentaux"],
+  o:["Parce que le crossing-over n'a pas lieu dans toutes les cellules, ni toujours au même endroit",
+     "Parce que les gamètes recombinés survivent moins bien que les gamètes parentaux",
+     "Parce qu'un crossing-over ne concerne jamais qu'une seule chromatide sur les quatre",
+     "Parce que la fécondation favorise les gamètes parentaux, au détriment des gamètes recombinés"],
   b:0,
   e:"Sur un bivalent où il a lieu, le crossing-over donne bien deux chromatides recombinées sur quatre. Mais il n'a lieu que dans une partie des cellules : d'où la dissymétrie observée."},
 
  {t:"cours", q:"Les deux brassages de la méiose :",
-  o:["se cumulent à chaque méiose, l'un sur des paires différentes, l'autre au sein d'une même paire",
-     "s'excluent : une cellule fait l'un ou l'autre",
-     "se produisent tous deux en anaphase I",
-     "ne concernent que les gènes situés sur les chromosomes sexuels"],
+  o:["se cumulent à chaque méiose, l'un entre paires différentes, l'autre au sein d'une paire",
+     "s'excluent : une cellule fait soit l'un, soit l'autre, jamais les deux à la fois",
+     "se produisent tous les deux en anaphase I, au moment où les homologues se séparent",
+     "ne concernent que les gènes situés sur les chromosomes sexuels X et Y de l'espèce"],
   b:0,
   e:"Interchromosomique et intrachromosomique ne sont pas deux hypothèses concurrentes mais deux mécanismes simultanés, dont les effets se multiplient."},
 
  /* ---- détail des activités ---- */
  {t:"tp", q:"Dans la convention d'écriture utilisée en TP, que signifie le signe + de l'allèle vg+ ?",
   o:["Qu'il s'agit de l'allèle sauvage, le plus répandu dans les populations naturelles",
-     "Qu'il s'agit de l'allèle dominant",
-     "Qu'il s'agit de l'allèle muté obtenu au laboratoire",
-     "Qu'il y a deux copies de cet allèle"],
+     "Qu'il s'agit de l'allèle dominant, qui masque l'allèle récessif chez l'hétérozygote",
+     "Qu'il s'agit de l'allèle muté obtenu au laboratoire par croisements successifs",
+     "Qu'il y a deux copies de cet allèle sur chacun des chromosomes de la paire"],
   b:0,
   e:"Sauvage et dominant coïncident souvent, mais ce sont deux notions distinctes : le signe + ne dit rien de la dominance, il désigne la version de référence."},
 
  {t:"tp", q:"Pourquoi la drosophile est-elle l'organisme modèle de la génétique ?",
-  o:["Génération rapide, descendance nombreuse, seulement quatre paires de chromosomes et des mutations visibles à l'œil",
-     "Parce que son génome est plus proche du génome humain que celui de la souris",
-     "Parce qu'elle se reproduit par parthénogenèse, ce qui simplifie les croisements",
-     "Parce qu'elle ne présente jamais de crossing-over"],
+  o:["Génération rapide, descendance nombreuse, peu de chromosomes et des mutations visibles",
+     "Un génome plus proche du génome humain que celui de la souris, et facile à lire",
+     "Une reproduction par parthénogenèse, qui simplifie beaucoup l'analyse des croisements",
+     "Une méiose sans aucun crossing-over, qui rend les résultats des croisements prévisibles"],
   b:0,
-  e:"C'est précisément sur elle qu'on a pu, pour la première fois, rattacher un gène à un chromosome donné."}
+  e:"Génération rapide, descendance nombreuse, seulement quatre paires de chromosomes et des mutations visibles à l'œil. C'est précisément sur elle qu'on a pu, pour la première fois, rattacher un gène à un chromosome donné."}
 ],
 
 t1u2b: [
 
  /* ---- rappels de Première ---- */
  {t:"rappel", f:"p1", q:"Qu'est-ce qu'un caryotype ?",
-  o:["La présentation ordonnée, par paires, des chromosomes d'une cellule photographiés en métaphase",
-     "La liste des gènes portés par un chromosome",
-     "La séquence complète de l'ADN d'un individu",
-     "L'ensemble des allèles d'un individu pour un gène donné"],
+  o:["La présentation ordonnée, par paires, des chromosomes d'une cellule en métaphase",
+     "La liste des gènes portés par chacun des chromosomes d'une cellule, rangés par paires",
+     "La séquence complète de l'ADN d'un individu, lue chromosome par chromosome",
+     "L'ensemble des allèles d'un individu pour un gène donné, sur ses deux homologues"],
   b:0,
   e:"C'est l'outil qui révèle les anomalies du nombre (47 chromosomes dans une trisomie) et certaines anomalies de structure, comme une translocation."},
 
  {t:"rappel", f:"p1", q:"Combien de chromosomes compte le caryotype d'un être humain sans anomalie ?",
   o:["46, soit 23 paires dont une paire de chromosomes sexuels",
-     "23, soit une seule paire de chaque chromosome",
-     "48, comme chez les autres grands singes",
-     "44, les chromosomes sexuels n'étant pas comptés"],
+     "23, soit un seul exemplaire de chaque chromosome du génome",
+     "48, comme chez les autres grands singes tels que le chimpanzé",
+     "44, les deux chromosomes sexuels n'étant pas comptés"],
   b:0,
   e:"Une trisomie en compte 47, une monosomie 45. Le chimpanzé en a 48 : la différence s'explique par une fusion de chromosomes dans la lignée humaine."},
 
  {t:"rappel", f:"p5", q:"Une mutation ponctuelle et un crossing-over inégal modifient-ils le génome à la même échelle ?",
-  o:["Non : la mutation ponctuelle touche un ou quelques nucléotides, le crossing-over inégal peut dupliquer ou supprimer un gène entier",
-     "Oui : tous deux changent un seul nucléotide",
-     "Non : le crossing-over inégal ne touche jamais les gènes",
-     "Oui : tous deux modifient le nombre de chromosomes"],
+  o:["Non : la mutation ponctuelle touche quelques nucléotides, le crossing-over inégal un gène entier",
+     "Oui : tous deux ne changent qu'un seul nucléotide de la séquence du gène touché",
+     "Non : le crossing-over inégal ne touche jamais les gènes eux-mêmes, seulement l'ADN qui les sépare",
+     "Oui : tous deux modifient le nombre de chromosomes du caryotype de la cellule"],
   b:0,
-  e:"La délétion d'un nucléotide (vue en Première) et la délétion d'un gène entier portent le même nom, mais pas à la même échelle."},
+  e:"Le crossing-over inégal peut dupliquer ou supprimer un gène entier. La délétion d'un nucléotide (vue en Première) et la délétion d'un gène entier portent le même nom, mais pas à la même échelle."},
 
  {t:"rappel", f:"p3", q:"Pourquoi deux protéines dont les gènes ont des séquences proches ont-elles souvent la même fonction ?",
-  o:["Parce que la séquence du gène détermine la séquence d'acides aminés, donc la structure 3D, dont dépend la fonction",
-     "Parce que deux gènes proches sont toujours exprimés dans les mêmes cellules",
-     "Parce que les protéines copient leur fonction sur celle de leur voisine",
-     "Ce n'est jamais le cas : une seule mutation change toujours la fonction"],
+  o:["Parce que la séquence du gène fixe celle des acides aminés, donc la structure, dont dépend la fonction",
+     "Parce que deux gènes proches sont toujours exprimés dans les mêmes cellules et au même moment",
+     "Parce que les protéines voisines dans la cellule finissent par copier la fonction l'une de l'autre",
+     "Ce n'est jamais le cas : une seule mutation suffit toujours à changer la fonction d'une protéine"],
   b:0,
   e:"C'est la chaîne gène → séquence d'acides aminés → structure → fonction. D'où le raisonnement sur les familles multigéniques : des gènes homologues codent des protéines de structure et de fonction voisines."},
 
  /* ---- cours ---- */
  {t:"cours", q:"Une paire de chromosomes homologues ne se sépare pas en anaphase I. Combien de gamètes anormaux obtient-on ?",
   o:["Quatre : deux à n + 1 et deux à n − 1",
-     "Deux : un à n + 1 et un à n − 1",
-     "Un seul, à n + 1",
-     "Aucun : la méiose II corrige l'erreur"],
+     "Deux : un à n + 1 et un à n − 1 chromosomes",
+     "Un seul, à n + 1, les trois autres normaux",
+     "Aucun : la méiose II corrige l'erreur, d'où 23 chromosomes partout"],
   b:0,
   e:"Toute la cellule fille qui reçoit les deux homologues donne deux gamètes n + 1 ; l'autre, qui n'en reçoit aucun, donne deux gamètes n − 1."},
 
  {t:"cours", q:"Les deux chromatides d'un chromosome ne se séparent pas en anaphase II, dans une seule des deux cellules. Combien de gamètes anormaux obtient-on ?",
   o:["Deux : un à n + 1 et un à n − 1, les deux autres étant normaux",
-     "Quatre, tous anormaux",
-     "Un seul",
-     "Trois"],
+     "Quatre : deux à n + 1 et deux à n − 1, aucun n'étant normal",
+     "Un seul, à n + 1, les trois autres gamètes étant normaux",
+     "Trois : un à n + 1 et deux à n − 1, le dernier normal"],
   b:0,
   e:"La méiose I s'est bien passée : l'autre cellule fille produit deux gamètes normaux. C'est la différence à connaître avec l'erreur en anaphase I."},
 
@@ -4883,147 +4889,147 @@ t1u2b: [
   e:"n + 1 + n = 2n + 1 = 47. Un seul chromosome est en trois exemplaires, pas tout le lot : ne pas confondre trisomie et triploïdie."},
 
  {t:"cours", q:"Quel est le caryotype d'une personne atteinte du syndrome de Turner ?",
-  o:["45 chromosomes, avec un seul chromosome X et aucun autre chromosome sexuel",
-     "47 chromosomes, avec deux X et un Y",
-     "47 chromosomes, avec trois chromosomes 21",
-     "46 chromosomes, avec deux chromosomes Y"],
+  o:["45 chromosomes, avec un seul chromosome X et aucun chromosome Y",
+     "47 chromosomes, avec deux chromosomes X et un chromosome Y",
+     "47 chromosomes, avec trois chromosomes 21 et une paire XX ou XY",
+     "46 chromosomes, avec deux chromosomes Y et aucun chromosome X"],
   b:0,
   e:"C'est une monosomie des chromosomes sexuels, notée X0. Elle ne touche que les filles, et la plupart des embryons X0 meurent avant la naissance."},
 
  {t:"cours", q:"Pourquoi la plupart des anomalies du nombre de chromosomes ne sont-elles pas viables ?",
-  o:["Parce qu'un chromosome en trop ou en moins dérègle la quantité de produits de centaines de gènes, et l'embryon meurt précocement",
-     "Parce qu'elles créent des allèles nouveaux toujours mortels",
-     "Parce que le chromosome surnuméraire est détruit par le système immunitaire",
-     "Elles sont au contraire presque toutes viables et sans symptômes"],
+  o:["Parce qu'un chromosome en trop ou en moins dérègle les quantités produites par des centaines de gènes",
+     "Parce qu'elles créent toujours des allèles nouveaux et mortels sur le chromosome en trop",
+     "Parce que le chromosome surnuméraire est repéré et détruit par le système immunitaire de l'embryon",
+     "Elles sont au contraire presque toutes viables, et le plus souvent sans aucun symptôme"],
   b:0,
-  e:"Aucun gène n'est modifié, mais l'équilibre des quantités l'est. Les rares anomalies viables touchent de petits chromosomes pauvres en gènes (21) ou les chromosomes sexuels."},
+  e:"L'embryon meurt alors précocement. Aucun gène n'est modifié, mais l'équilibre des quantités l'est. Les rares anomalies viables touchent de petits chromosomes pauvres en gènes (21) ou les chromosomes sexuels."},
 
  {t:"cours", q:"Qu'est-ce qu'une translocation ?",
-  o:["Le transfert d'un segment de chromosome sur un autre chromosome non homologue, d'une autre paire",
-     "L'échange de segments entre chromatides de deux chromosomes homologues",
-     "La perte d'un chromosome entier lors de la méiose",
-     "Le retournement d'un segment à l'intérieur d'un même chromosome"],
+  o:["Le transfert d'un segment de chromosome sur un chromosome non homologue, d'une autre paire",
+     "L'échange de segments entre les chromatides de deux chromosomes homologues d'une même paire",
+     "La perte d'un chromosome entier lors de la méiose, par défaut de séparation",
+     "Le retournement d'un segment à l'intérieur d'un même chromosome, sans changer de paire"],
   b:0,
   e:"Entre homologues, c'est un crossing-over (normal). Entre chromosomes de paires différentes, c'est une translocation (accident). Le retournement est une inversion."},
 
  {t:"cours", q:"Un parent porte une translocation équilibrée entre un chromosome 21 et un chromosome 14. Que peut-on dire ?",
-  o:["Il est en général en bonne santé, mais certains de ses gamètes sont déséquilibrés et peuvent donner une trisomie 21 chez son enfant",
-     "Il est forcément atteint de trisomie 21",
-     "Ses enfants seront tous atteints de trisomie 21",
-     "La translocation ne peut avoir aucune conséquence, ni sur lui ni sur sa descendance"],
+  o:["Il est en général sain, mais certains de ses gamètes sont déséquilibrés et peuvent donner une trisomie 21",
+     "Il est forcément atteint de trisomie 21, puisqu'il porte un chromosome 21 accroché au 14",
+     "Ses enfants seront tous atteints de trisomie 21, quel que soit le génotype de l'autre parent",
+     "La translocation est sans conséquence, ni pour lui ni pour ses enfants : les chromosomes 21 et 14 restent entiers"],
   b:0,
   e:"Aucun gène n'est perdu chez le porteur : il est sain. C'est la répartition des trois chromosomes concernés lors de sa méiose qui peut produire un gamète portant deux exemplaires des gènes du 21."},
 
  {t:"cours", q:"Qu'est-ce qu'un crossing-over inégal ?",
-  o:["Un crossing-over entre homologues mal appariés, dans lequel les portions échangées n'ont pas la même longueur",
-     "Un crossing-over qui ne se produit que dans une cellule sur deux",
-     "Un échange de segments entre deux chromosomes de paires différentes",
-     "Un crossing-over entre chromatides sœurs"],
+  o:["Un crossing-over entre homologues mal appariés, où les portions échangées n'ont pas la même longueur",
+     "Un crossing-over qui ne se produit que dans une cellule sur deux, au tout début de la prophase I",
+     "Un échange de segments entre deux chromosomes de paires différentes, non homologues",
+     "Un crossing-over entre les deux chromatides sœurs d'un même chromosome, déjà identiques"],
   b:0,
   e:"Le décalage de l'appariement fait que la cassure ne tombe pas au même niveau des gènes sur les deux chromatides."},
 
  {t:"cours", q:"Quelles sont les conséquences d'un crossing-over inégal sur les gamètes ?",
   o:["Un gamète porte une duplication du gène, un autre une délétion ; les deux autres sont normaux",
-     "Les quatre gamètes portent une duplication",
-     "Les gamètes ont un chromosome en trop",
-     "Aucune : les portions échangées se compensent"],
+     "Les quatre gamètes portent une duplication du gène, puisque l'échange a été inégal",
+     "Deux gamètes reçoivent un chromosome entier en trop, les deux autres un en moins",
+     "Aucune : les portions échangées se compensent exactement et les quatre gamètes restent normaux"],
   b:0,
   e:"Ce que l'une des chromatides gagne, l'autre le perd. Seules les deux chromatides qui n'ont pas participé à l'échange restent normales."},
 
  {t:"cours", q:"Qu'est-ce qu'une famille multigénique ?",
-  o:["Un ensemble de gènes d'un même génome présentant plus de 20 % de similitudes de séquence, issus d'un même gène ancestral",
-     "L'ensemble des allèles d'un même gène dans une population",
-     "L'ensemble des gènes portés par un même chromosome",
-     "Un ensemble de gènes identiques présents chez plusieurs espèces"],
+  o:["Un ensemble de gènes d'un même génome, à plus de 20 % de similitudes, issus d'un même gène ancestral",
+     "L'ensemble des allèles d'un même gène présents dans une population, à plus de 20 % de similitudes",
+     "L'ensemble des gènes portés par une même paire de chromosomes homologues, comme la paire 11",
+     "Un ensemble de gènes identiques à 100 %, présents à l'identique chez plusieurs espèces différentes"],
   b:0,
   e:"Attention : des allèles sont des versions d'un même gène ; les gènes d'une famille multigénique sont des gènes distincts, à des locus distincts, mais apparentés."},
 
  {t:"cours", q:"Dans quel ordre se forment les gènes d'une famille multigénique ?",
-  o:["Duplication d'un gène ancestral, puis mutations différentes sur chaque copie, et éventuellement transposition",
-     "Mutations sur le gène ancestral, puis fusion de plusieurs gènes",
-     "Transfert d'un gène depuis une autre espèce, puis duplication",
-     "Formation simultanée de tous les gènes au moment de la fécondation"],
+  o:["Duplication d'un gène ancestral, puis mutations différentes sur chaque copie, parfois transposition",
+     "Mutations successives sur le gène ancestral, puis fusion de plusieurs gènes en un seul",
+     "Transfert d'un gène depuis une autre espèce, puis mutations identiques sur chaque copie",
+     "Formation simultanée de tous les gènes de la famille, au moment même de la fécondation de l'œuf"],
   b:0,
   e:"Sans duplication, rien à faire diverger. Sans mutations indépendantes, les copies resteraient identiques. La transposition explique que certains gènes de la famille soient sur un autre chromosome."},
 
  {t:"cours", q:"Pourquoi le seuil de 20 % de similitudes permet-il de conclure à une parenté entre deux protéines ?",
-  o:["Parce que deux séquences sans lien ne se ressemblent qu'à environ 5 %, par hasard (20 acides aminés possibles)",
-     "Parce que toutes les protéines se ressemblent au moins à 20 %",
-     "Parce qu'au-dessous de 20 % les protéines ne sont pas fonctionnelles",
-     "Parce que 20 % correspond au taux de mutation par génération"],
+  o:["Parce que deux séquences sans lien ne se ressemblent qu'à environ 5 %, par pur hasard",
+     "Parce que toutes les protéines se ressemblent au moins à 20 %, quelle que soit leur origine",
+     "Parce qu'au-dessous de 20 % de similitudes, les protéines ne sont plus fonctionnelles",
+     "Parce que 20 % correspond au taux de mutation moyen d'un gène par génération"],
   b:0,
   e:"Avec 20 acides aminés, une coïncidence a une chance sur 20 à chaque position. Au-delà de 20 %, la ressemblance traduit une origine commune."},
 
  {t:"cours", q:"Les opsines S, M et L de la rétine humaine présentent plus de 40 % de similitudes. Qu'en conclut-on ?",
-  o:["Ce sont des protéines homologues, codées par une famille multigénique issue de duplications d'un gène ancestral",
-     "Ce sont trois allèles d'un même gène",
-     "Elles proviennent de trois transferts horizontaux indépendants",
-     "Leur ressemblance est due au hasard"],
+  o:["Ce sont des protéines homologues, codées par une famille multigénique issue de duplications",
+     "Ce sont trois allèles d'un même gène, portés par les deux chromosomes homologues d'une paire",
+     "Elles proviennent de trois transferts horizontaux indépendants, venus de bactéries",
+     "Leur ressemblance est due au hasard, comme pour toute paire de protéines de même taille"],
   b:0,
   e:"Les trois gènes sont à des locus différents (chromosome 7 pour S, chromosome X pour M et L) : ce ne sont pas des allèles. Leur diversification a permis la vision des couleurs."},
 
  {t:"cours", q:"Les populations à alimentation riche en amidon ont en moyenne plus de copies du gène de l'amylase salivaire. Quelle explication est correcte ?",
-  o:["Les duplications sont apparues au hasard ; dans ces milieux, les porteurs de nombreuses copies, qui digèrent mieux l'amidon, ont été favorisés par la sélection naturelle",
-     "Manger de l'amidon provoque la duplication du gène de l'amylase",
-     "Les individus ayant beaucoup de copies choisissent de manger plus d'amidon",
-     "Le gène s'est dupliqué pour permettre de digérer l'amidon"],
+  o:["Des duplications apparues au hasard ont été favorisées par la sélection là où l'on mange de l'amidon",
+     "Manger beaucoup d'amidon provoque, chez chaque individu, la duplication du gène de l'amylase",
+     "Les individus qui ont beaucoup de copies du gène choisissent pour cela de manger plus d'amidon",
+     "Le gène de l'amylase s'est dupliqué pour permettre à ces populations de mieux digérer l'amidon"],
   b:0,
-  e:"L'accident génétique fournit la variation, l'environnement trie. Les deux formulations à bannir : la causalité inversée (« le nombre de copies décide du régime ») et le finalisme (« pour digérer »)."},
+  e:"Les porteurs de nombreuses copies digèrent mieux l'amidon. L'accident génétique fournit la variation, l'environnement trie. Les deux formulations à bannir : la causalité inversée (« le nombre de copies décide du régime ») et le finalisme (« pour digérer »)."},
 
  {t:"cours", q:"L'humain a 46 chromosomes, le chimpanzé 48. Quel remaniement explique principalement cette différence ?",
-  o:["La fusion, dans la lignée humaine, de deux chromosomes en un seul, le chromosome 2",
-     "La perte de deux chromosomes entiers par non-disjonction",
-     "Une translocation entre les chromosomes 21 et 14",
+  o:["La fusion, dans la lignée humaine, de deux chromosomes ancestraux en un seul",
+     "La perte de deux chromosomes entiers par non-disjonction dans la lignée humaine",
+     "Une translocation entre deux chromosomes non homologues de paires différentes",
      "L'apparition de deux chromosomes supplémentaires chez le chimpanzé par duplication"],
   b:0,
   e:"Les deux chromosomes du chimpanzé correspondent, bande par bande, aux deux bras du chromosome 2 humain."},
 
  {t:"cours", q:"Comment des remaniements chromosomiques peuvent-ils participer à la spéciation ?",
-  o:["Chez un hybride, les chromosomes trop différents s'apparient mal en méiose : l'hybride est peu fertile, les échanges génétiques cessent et les populations divergent",
-     "Ils transforment directement un individu en une nouvelle espèce en une génération",
-     "Ils rendent les individus plus forts, qui éliminent les autres",
-     "Ils n'ont aucun lien avec la formation des espèces"],
+  o:["Chez l'hybride, des chromosomes trop différents s'apparient mal en méiose : il est peu fertile, les populations divergent",
+     "Ils transforment directement un individu en une nouvelle espèce, en une seule génération et sans aucun isolement préalable",
+     "Ils rendent certains individus plus forts, qui éliminent les autres et forment seuls une nouvelle espèce",
+     "Ils n'ont aucun lien avec la formation des espèces, qui dépend seulement des mutations ponctuelles des gènes"],
   b:0,
   e:"C'est une barrière génétique entre populations. Ajoutée à l'isolement géographique et au temps, elle mène à des espèces distinctes, à partir d'un ancêtre commun."},
 
  {t:"cours", q:"Quelle phrase sur l'humain et le chimpanzé est correcte ?",
   o:["Ils descendent d'un ancêtre commun, et chaque lignée a accumulé ses propres remaniements",
-     "L'humain descend du chimpanzé par une succession de remaniements",
-     "Le chimpanzé descend de l'humain par perte de chromosomes",
-     "Leurs caryotypes n'ont rien en commun"],
+     "L'humain descend du chimpanzé par une succession de remaniements chromosomiques",
+     "Le chimpanzé descend de l'humain par la perte progressive de plusieurs chromosomes",
+     "Leurs caryotypes n'ont rien en commun, faute d'ancêtre commun entre les deux espèces"],
   b:0,
   e:"Le chimpanzé est une espèce actuelle, pas notre ancêtre. La comparaison des caryotypes permet de reconstituer les remaniements survenus depuis l'ancêtre commun."},
 
  /* ---- TP ---- */
  {t:"tp", q:"Dans le TP sur les globines, que faut-il comparer pour montrer l'appartenance à une famille multigénique ?",
   o:["Les séquences nucléotidiques ET les séquences d'acides aminés",
-     "Seulement les séquences nucléotidiques",
-     "Seulement les structures 3D",
+     "Seulement les séquences nucléotidiques des gènes de globines",
+     "Seulement la forme des protéines, vue en modèle moléculaire",
      "Seulement le moment d'expression des gènes au cours de la vie"],
   b:0,
   e:"La définition porte sur les gènes, et ses conséquences sur les protéines : on compare les deux : c'est ce que demande la stratégie."},
 
  {t:"tp", q:"Le logiciel donne un tableau comparant toutes les séquences deux à deux. Quelle est la meilleure communication ?",
-  o:["Un tableau réduit retenant, pour chaque gène, la plus petite similitude obtenue",
-     "Recopier le tableau complet tel quel",
-     "Une phrase sans aucun chiffre",
-     "Une capture de l'écran du logiciel"],
+  o:["Un tableau réduit retenant, pour chaque gène, la plus petite similitude",
+     "Recopier le tableau complet tel quel, avec toutes les comparaisons",
+     "Une phrase de conclusion seule, sans aucune valeur de similitude",
+     "Une capture de l'écran du logiciel, collée sans tri ni sélection"],
   b:0,
   e:"La question porte sur un seuil (20 %) : la valeur décisive est le minimum. Le tableau complet est à écarter : une bonne communication ne retient que l'essentiel."},
 
  {t:"tp", q:"Sur l'arbre de parenté des globines, que représente chaque nœud ?",
   o:["Une duplication génique, accompagnée ou non d'un changement de chromosome",
-     "Une mutation ponctuelle",
-     "Une espèce ancestrale",
-     "Une non-disjonction en méiose"],
+     "Une mutation ponctuelle survenue dans le gène ancestral de la famille",
+     "Une espèce ancestrale commune à toutes les espèces qui portent ces gènes",
+     "Une non-disjonction en méiose, qui a donné un chromosome supplémentaire"],
   b:0,
   e:"D'où la règle : chaque nœud porte un D. Le nœud séparant α (chromosome 16) du groupe bêta (chromosome 11) porte D + T. Les mutations (M) se notent le long des branches."},
 
  {t:"tp", q:"Les gènes β et δ présentent environ 93 % de similitudes, β et α environ 57 %. Qu'en déduit-on ?",
-  o:["La duplication qui a séparé β et δ est beaucoup plus récente que celle qui a séparé α et β",
-     "Les gènes α et β ne font pas partie de la même famille",
-     "Le gène δ est plus ancien que le gène β",
-     "β et δ sont deux allèles du même gène"],
+  o:["La duplication qui a séparé β et δ est bien plus récente que celle qui a séparé α et β",
+     "Les gènes α et β ne font pas partie de la même famille multigénique, contrairement à β et δ",
+     "Le gène δ est plus ancien que le gène β, qui en serait une copie plus récente",
+     "β et δ sont deux allèles du même gène, portés au même locus du chromosome"],
   b:0,
   e:"Après une duplication, les copies accumulent des mutations avec le temps : plus elles se ressemblent, moins elles ont eu de temps pour diverger."}
 ],
@@ -5031,57 +5037,57 @@ t1u2b: [
 t1u3: [
  {t:"cours", q:"Pourquoi le génome se prête-t-il si bien au séquençage automatisé ?",
   o:["Il est écrit avec quatre bases seulement, un code facile à traiter par ordinateur",
-     "Il ne contient que des séquences codantes",
-     "Il est identique chez tous les êtres humains",
-     "Il ne compte qu'une vingtaine de gènes"],
+     "Il ne contient que des séquences codantes, sans aucune région non codante à trier",
+     "Il est identique chez tous les êtres humains, donc lisible une fois pour toutes",
+     "Il ne compte qu'une vingtaine de gènes, faciles à repérer dans toute la molécule"],
   b:0,
   e:"Quatre lettres, un enchaînement : c'est exactement ce que la bio-informatique sait stocker, comparer et analyser."},
 
  {t:"cours", q:"Comment a évolué le coût du séquençage d'un génome humain ?",
   o:["Plus de 70 millions d'euros en 2001, moins de 1 000 dollars en 2019",
-     "Il est resté stable depuis 2003",
-     "Il a doublé depuis le premier génome",
-     "Il n'a baissé que pour les génomes de bactéries"],
+     "Il est resté stable depuis le premier génome humain, publié en 2003",
+     "Il a doublé entre 2003 et 2019, du fait de machines plus coûteuses",
+     "Il n'a baissé qu'en 2019, et seulement pour les génomes de bactéries"],
   b:0,
   e:"Le premier génome humain (2003) avait coûté environ 2,7 milliards de dollars ; le coût a été divisé par plus de 10 000 en une dizaine d'années."},
 
  {t:"cours", q:"Deux parents sains ont un enfant atteint de mucoviscidose. Quel argument « pour » ce cas illustre-t-il ?",
   o:["L'analyse génétique est prédictive : on peut annoncer au couple le risque pour un enfant à venir",
-     "Le séquençage permet de guérir la mucoviscidose",
-     "La mucoviscidose est due à l'environnement",
-     "Le séquençage prouve que la maladie n'est pas héréditaire"],
+     "Le séquençage permet de guérir la mucoviscidose en corrigeant le gène CFTR de l'enfant",
+     "L'analyse montre que la mucoviscidose est due à l'environnement de la famille",
+     "Le séquençage prouve que la maladie n'est pas héréditaire, puisque les deux parents sont en bonne santé"],
   b:0,
   e:"Les deux parents sont hétérozygotes pour le gène CFTR : chaque nouvel enfant a un risque de 1 sur 4. La mutation la plus fréquente, ΔF508, représente 66 % des allèles mutés."},
 
  {t:"cours", q:"Qu'est-ce que le diagnostic préimplantatoire (DPI) ?",
-  o:["Le choix, lors d'une fécondation in vitro, d'un embryon qui ne développera pas la maladie recherchée",
-     "Une analyse du sang du père avant la conception",
-     "Une amniocentèse pratiquée en fin de grossesse",
-     "Le séquençage de l'enfant à la naissance"],
+  o:["Le choix, lors d'une fécondation in vitro, d'un embryon qui n'a pas la maladie recherchée",
+     "Une analyse du sang du père avant la conception, pour savoir s'il porte l'allèle",
+     "Une amniocentèse pratiquée en fin de grossesse pour étudier le caryotype du fœtus",
+     "Le séquençage complet du génome de l'enfant le jour de sa naissance, à la maternité"],
   b:0,
   e:"C'est une « médecine d'évitement ». Le DPN, lui, porte sur le fœtus (amniocentèse ; une prise de sang de la mère permet déjà un dépistage). Les deux posent la question de la dérive eugénique."},
 
  {t:"cours", q:"Lequel de ces faits est un argument CONTRE la confiance absolue dans l'ADN ?",
-  o:["En 2010, une plaque de 96 échantillons retournée a donné à des clients de 23andMe un ADN qui n'était pas le leur",
-     "Le FNAEG compare des traces à des profils de suspects",
-     "Le coût du séquençage a chuté",
-     "Des gènes de prédisposition au diabète ont été découverts"],
+  o:["Une plaque d'échantillons retournée a donné à des clients un ADN qui n'était pas le leur",
+     "Le FNAEG compare des traces d'ADN aux profils des suspects qu'il enregistre",
+     "Le coût du séquençage d'un génome humain a été divisé par plus de dix mille",
+     "Des gènes de prédisposition au diabète ont été découverts grâce au séquençage de nombreux génomes"],
   b:0,
-  e:"L'ADN n'est pas la « reine des preuves » : erreurs de manipulation, d'analyse, de logiciel. On compte au moins 11 erreurs judiciaires imputables à l'ADN aux États-Unis."},
+  e:"En 2010, une plaque de 96 échantillons retournée a donné à des clients de 23andMe un ADN qui n'était pas le leur. L'ADN n'est pas la « reine des preuves » : erreurs de manipulation, d'analyse, de logiciel. On compte au moins 11 erreurs judiciaires imputables à l'ADN aux États-Unis."},
 
  {t:"cours", q:"Que dit la loi française sur l'analyse génétique ?",
-  o:["Un particulier ne peut pas demander son séquençage ; l'examen est réservé à des fins médicales, de recherche, de paternité ou d'enquête, par des praticiens agréés",
-     "Tout le monde peut faire séquencer son ADN en ligne",
-     "Elle est interdite dans tous les cas",
-     "Elle n'est permise qu'aux entreprises privées"],
+  o:["Elle est réservée à des cas précis, sur demande de praticiens agréés, pas d'un particulier",
+     "Tout le monde peut faire séquencer son ADN en ligne et recevoir ses résultats chez soi",
+     "Elle est interdite dans tous les cas, même pour un diagnostic médical ou une enquête",
+     "Elle n'est permise qu'aux entreprises privées, sans contrôle d'un praticien agréé"],
   b:0,
-  e:"Les praticiens sont agréés par l'Agence de la biomédecine, annoncent eux-mêmes les résultats avec un accompagnement psychologique ; la CNIL veille à la confidentialité des données."},
+  e:"Un particulier ne peut pas demander son séquençage : l'examen est réservé à des fins médicales, de recherche, de paternité ou d'enquête. Les praticiens sont agréés par l'Agence de la biomédecine, annoncent eux-mêmes les résultats avec un accompagnement psychologique ; la CNIL veille à la confidentialité des données."},
 
  {t:"cours", q:"Qu'a décidé la Cour suprême des États-Unis en juin 2013 ?",
-  o:["L'ADN en tant que tel ne peut pas être breveté, seulement les procédés et produits développés autour",
-     "Tous les gènes humains appartiennent à l'État",
-     "Les tests génétiques sont interdits",
-     "Myriad Genetics garde l'exclusivité des tests BRCA"],
+  o:["L'ADN en tant que tel ne peut pas être breveté, seulement les procédés et produits qui l'utilisent",
+     "Tous les gènes humains appartiennent à l'État, qui seul peut autoriser leur analyse",
+     "Les tests génétiques sont interdits aux particuliers sur tout le territoire américain",
+     "Myriad Genetics garde l'exclusivité des tests BRCA, puisqu'elle a isolé ces gènes la première"],
   b:0,
   e:"Myriad Genetics détenait les brevets des gènes BRCA1 et BRCA2 et l'exclusivité des tests associés : la décision réaffirme la non-brevetabilité du vivant."}
 ],
@@ -5090,34 +5096,34 @@ t2: [
 
  /* ---- rappels de Première ---- */
  {t:"rappel", f:"p3", q:"Pourquoi une bactérie peut-elle fabriquer une protéine humaine à partir d'un gène humain ?",
-  o:["Parce que le code génétique est universel : les mêmes codons désignent les mêmes acides aminés chez tous les êtres vivants",
-     "Parce que les bactéries possèdent déjà tous les gènes humains",
-     "Parce que la bactérie transforme le gène humain en gène bactérien",
-     "Parce que les protéines humaines se fabriquent sans ARN messager"],
+  o:["Parce que le code génétique est universel : un même codon désigne partout le même acide aminé",
+     "Parce que les bactéries possèdent déjà dans leur chromosome tous les gènes humains",
+     "Parce que la bactérie réécrit d'abord le gène humain en gène bactérien, codon par codon",
+     "Parce que les protéines humaines se fabriquent sans ARN messager, directement à partir de l'ADN"],
   b:0,
   e:"C'est la propriété qui rend possibles tous les transferts horizontaux, naturels ou dirigés : un gène reste lisible quel que soit l'organisme qui le reçoit."},
 
  {t:"rappel", f:"p12", q:"Que fait un antibiotique dans une population de bactéries ?",
   o:["Il élimine les bactéries sensibles et sélectionne celles qui sont déjà résistantes",
      "Il provoque chez les bactéries les mutations qui les rendent résistantes",
-     "Il apprend aux bactéries à se défendre",
-     "Il agit aussi bien sur les bactéries que sur les virus"],
+     "Il renforce les bactéries, qui apprennent peu à peu à le supporter",
+     "Il agit de la même manière sur les bactéries que sur les virus qui les infectent"],
   b:0,
   e:"L'antibiotique trie, il ne crée rien. Le transfert horizontal ajoute une source de résistance : le gène peut être reçu d'une autre bactérie."},
 
  {t:"rappel", f:"p12", q:"Qu'est-ce qu'un plasmide ?",
-  o:["Une petite molécule d'ADN circulaire, présente chez les bactéries en plus du chromosome, qui se réplique indépendamment",
-     "Le chromosome principal d'une bactérie",
-     "Une protéine de la membrane bactérienne",
-     "Un organite des cellules végétales"],
+  o:["Une petite molécule d'ADN circulaire, en plus du chromosome bactérien, qui se réplique seule",
+     "Le chromosome principal d'une bactérie, une grande molécule d'ADN circulaire et unique",
+     "Une protéine de la membrane bactérienne qui fait passer l'ADN d'une cellule à l'autre",
+     "Un organite des cellules végétales qui contient son propre ADN, comme le chloroplaste"],
   b:0,
   e:"C'est lui qui passe d'une bactérie à l'autre lors de la conjugaison, et lui que l'humain utilise comme vecteur en transgenèse."},
 
  {t:"rappel", f:"p5", q:"Une mutation qui confère une résistance à un antibiotique est-elle fréquente ?",
   o:["Non : elle est rare, de l'ordre d'une bactérie sur un milliard",
-     "Oui : une bactérie sur deux",
-     "Elle n'apparaît qu'en présence de l'antibiotique",
-     "Elle est impossible chez les bactéries"],
+     "Oui : elle touche environ une bactérie sur deux dans une colonie",
+     "Elle n'apparaît qu'en présence de l'antibiotique, qui la provoque",
+     "Elle est impossible chez les bactéries, qui ne mutent jamais"],
   b:0,
   e:"D'où l'importance du transfert horizontal : l'acquisition d'un plasmide de résistance est environ dix millions de fois plus fréquente."},
 
@@ -5125,50 +5131,50 @@ t2: [
  {t:"cours", q:"Qu'est-ce qu'un transfert horizontal de gènes ?",
   o:["L'incorporation par un organisme du matériel génétique d'un autre organisme non apparenté",
      "La transmission des gènes des parents à leurs enfants lors de la reproduction sexuée",
-     "L'échange de portions de chromatides entre chromosomes homologues",
-     "La copie de l'ADN avant une division cellulaire"],
+     "L'échange de portions de chromatides entre deux chromosomes homologues en méiose",
+     "La copie de l'ADN d'une cellule, avant chaque division, par l'ADN polymérase"],
   b:0,
   e:"Il s'oppose au transfert vertical, des parents aux descendants. Le crossing-over, lui, est un brassage au sein de la reproduction sexuée."},
 
  {t:"cours", q:"Quelle propriété de l'ADN rend possibles les transferts horizontaux ?",
-  o:["Son universalité : même molécule, même structure et même code génétique chez tous les êtres vivants",
-     "Sa capacité à traverser toutes les membranes sans aide",
-     "Le fait qu'il soit différent dans chaque espèce",
-     "Sa présence uniquement dans le noyau"],
+  o:["Son universalité : même molécule, même structure et même code chez tous les êtres vivants",
+     "Sa capacité à traverser toutes les membranes cellulaires sans aucune aide extérieure",
+     "Sa grande diversité : une molécule et un code différents dans chaque espèce vivante",
+     "Sa présence uniquement dans le noyau des cellules, qui la protège pendant le transfert"],
   b:0,
   e:"Un gène transféré peut donc être lu et exprimé par l'organisme receveur."},
 
  {t:"cours", q:"Dans l'expérience de Griffith, que montre l'injection d'un mélange de pneumocoques S tués et de pneumocoques R vivants ?",
-  o:["La souris meurt et l'on retrouve des S vivants : les R ont été transformés par un facteur venu des S morts",
-     "La souris survit : les S tués ne peuvent plus rien transmettre",
-     "La souris meurt parce que les S tués ont ressuscité",
-     "Les R vivants détruisent les S tués"],
+  o:["La souris meurt, avec des S vivants : les R ont été transformés par un facteur des S morts",
+     "La souris survit : les S tués ne peuvent plus rien transmettre aux pneumocoques R vivants",
+     "La souris meurt, avec des S vivants : les S tués ont repris vie au contact des R",
+     "La souris survit, car les R vivants détruisent les S tués avant qu'ils puissent agir"],
   b:0,
   e:"Aucun des deux seul n'est mortel. Les R ont acquis la capacité de fabriquer une capsule : c'est le « facteur transformant », qui est l'ADN."},
 
  {t:"cours", q:"Qu'est-ce que la transformation bactérienne ?",
-  o:["L'absorption par une bactérie d'ADN libre présent dans le milieu, qui s'intègre à son ADN",
-     "Le transfert d'un plasmide par un pont cytoplasmique",
-     "L'injection d'ADN dans une bactérie par un virus",
-     "La division d'une bactérie en deux"],
+  o:["L'absorption par une bactérie d'ADN libre du milieu, qui s'intègre à son ADN",
+     "Le transfert d'un plasmide d'une bactérie à une autre par un pont cytoplasmique",
+     "L'injection d'ADN dans une bactérie par un virus qui l'infecte, le bactériophage",
+     "La division d'une bactérie en deux cellules filles génétiquement différentes"],
   b:0,
   e:"L'ADN libre provient de cellules détruites. C'est le mécanisme qu'avait observé Griffith."},
 
  {t:"cours", q:"Qu'est-ce que la conjugaison bactérienne ?",
-  o:["Le transfert d'un plasmide d'une bactérie à une autre, par un pont cytoplasmique",
-     "La fusion de deux bactéries en une seule",
-     "L'absorption d'ADN libre par une bactérie",
-     "La reproduction sexuée des bactéries"],
+  o:["Le transfert d'un plasmide d'une bactérie à une autre par un pont cytoplasmique",
+     "La fusion de deux bactéries en une seule, qui réunit leurs deux chromosomes",
+     "L'absorption par une bactérie d'ADN libre présent dans le milieu",
+     "La reproduction sexuée des bactéries, par formation puis fusion de gamètes"],
   b:0,
   e:"Le plasmide est copié : la donneuse le garde, la receveuse en reçoit un exemplaire. Cela peut se faire entre espèces différentes."},
 
  {t:"cours", q:"Pourquoi les résistances aux antibiotiques se répandent-elles si vite ?",
-  o:["Parce que les gènes de résistance, souvent portés par des plasmides, passent d'une bactérie à l'autre par conjugaison, même entre espèces",
-     "Parce que chaque bactérie mute dès qu'elle rencontre un antibiotique",
-     "Parce que les antibiotiques renforcent les bactéries",
-     "Parce que les virus transmettent les antibiotiques aux bactéries"],
+  o:["Parce que les gènes de résistance, souvent sur des plasmides, passent d'une bactérie à l'autre",
+     "Parce que chaque bactérie mute aussitôt qu'elle rencontre un antibiotique dans son milieu",
+     "Parce que les antibiotiques renforcent les bactéries, qui deviennent de plus en plus résistantes",
+     "Parce que les virus transmettent les antibiotiques eux-mêmes d'une bactérie à une autre"],
   b:0,
-  e:"Environ 80 % des résistances acquises le sont par plasmide (environ 1 bactérie sur 100, contre 1 sur 1 milliard pour une mutation). L'usage massif d'antibiotiques sélectionne ensuite les porteuses."},
+  e:"Ils passent par conjugaison, même entre espèces. Environ 80 % des résistances acquises le sont par plasmide (environ 1 bactérie sur 100, contre 1 sur 1 milliard pour une mutation). L'usage massif d'antibiotiques sélectionne ensuite les porteuses."},
 
  {t:"cours", q:"Lequel de ces mécanismes n'est pas un mécanisme de résistance bactérienne à un antibiotique ?",
   o:["La fabrication d'anticorps contre l'antibiotique",
@@ -5179,168 +5185,168 @@ t2: [
   e:"Les anticorps sont produits par les lymphocytes B des vertébrés, pas par les bactéries."},
 
  {t:"cours", q:"Que fait Agrobacterium tumefaciens à une plante ?",
-  o:["Elle insère un fragment de son plasmide pTi, l'ADN-T, dans le génome d'une cellule végétale, qui forme une tumeur (galle)",
-     "Elle absorbe des gènes de la plante pour devenir chlorophyllienne",
-     "Elle détruit les chromosomes de la plante",
-     "Elle transmet un plasmide à une autre bactérie par conjugaison"],
+  o:["Elle insère l'ADN-T de son plasmide dans le génome d'une cellule végétale, d'où une tumeur",
+     "Elle absorbe des gènes de la plante pour devenir elle-même capable de faire la photosynthèse",
+     "Elle détruit les chromosomes de la cellule végétale pour y loger son plasmide",
+     "Elle transmet son plasmide à une autre bactérie du sol par un pont cytoplasmique"],
   b:0,
-  e:"C'est une transgenèse naturelle : un gène bactérien s'exprime dans un organisme pluricellulaire et le détourne au profit de la bactérie."},
+  e:"L'ADN-T vient du plasmide pTi ; la tumeur de la plante est une galle. C'est une transgenèse naturelle : un gène bactérien s'exprime dans un organisme pluricellulaire et le détourne au profit de la bactérie."},
 
  {t:"cours", q:"Dans la production d'insuline par des bactéries, quel est le rôle du plasmide ?",
   o:["Il sert de vecteur : il transporte le gène humain de l'insuline dans la bactérie",
-     "Il fabrique lui-même l'insuline",
-     "Il détruit le chromosome bactérien pour faire de la place",
-     "Il empêche la bactérie de se diviser"],
+     "Il fabrique lui-même l'insuline, à la place des ribosomes de la bactérie",
+     "Il détruit le chromosome bactérien pour faire de la place au gène humain",
+     "Il empêche la bactérie de se diviser pour qu'elle produise plus d'insuline"],
   b:0,
   e:"Plasmide + gène humain = plasmide recombinant. La bactérie transformée exprime le gène et le transmet à toutes ses descendantes."},
 
  {t:"cours", q:"Dans quel ordre se déroule une transgenèse bactérienne ?",
-  o:["Identifier le gène d'intérêt, ouvrir le plasmide, insérer le gène, transférer le plasmide recombinant dans la bactérie, la laisser se multiplier",
-     "Multiplier les bactéries, puis ouvrir le plasmide, puis identifier le gène",
-     "Insérer le gène dans le chromosome humain, puis le transférer à la bactérie",
-     "Transférer le plasmide vide, puis y insérer le gène dans la bactérie"],
+  o:["Identifier le gène, ouvrir le plasmide, y insérer le gène, transférer le plasmide dans la bactérie, la multiplier",
+     "Multiplier les bactéries, ouvrir le plasmide, identifier le gène, puis l'insérer dans le chromosome",
+     "Identifier le gène, l'insérer dans un chromosome humain, puis transférer ce chromosome entier à la bactérie",
+     "Transférer le plasmide vide dans la bactérie, la multiplier, puis y insérer le gène humain"],
   b:0,
   e:"Le plasmide recombinant est construit avant d'être introduit dans la bactérie."},
 
  {t:"cours", q:"Qu'est-ce que la transcription inverse ?",
-  o:["La copie de l'ARN d'un rétrovirus en ADN double brin, qui peut s'intégrer au génome de l'hôte",
-     "La copie de l'ADN en ARN messager dans le noyau",
-     "La traduction d'une protéine en ARN",
-     "La destruction de l'ADN viral par la cellule"],
+  o:["La copie de l'ARN d'un rétrovirus en ADN, qui peut s'intégrer au génome de l'hôte",
+     "La copie de l'ADN en ARN messager dans le noyau, avant la traduction de la protéine",
+     "La traduction d'une protéine en ARN, à rebours du sens habituel de l'expression",
+     "La destruction de l'ADN d'un rétrovirus par la cellule infectée, grâce à ses enzymes"],
   b:0,
-  e:"« Inverse » parce qu'elle va de l'ARN vers l'ADN, à l'opposé de la transcription habituelle. C'est elle qui permet au rétrovirus d'écrire ses gènes dans nos chromosomes."},
+  e:"L'ADN obtenu est double brin. « Inverse » parce qu'elle va de l'ARN vers l'ADN, à l'opposé de la transcription habituelle. C'est elle qui permet au rétrovirus d'écrire ses gènes dans nos chromosomes."},
 
  {t:"cours", q:"Quelle part du génome humain est d'origine virale ?",
   o:["Environ 8 à 10 %",
      "Moins de 0,01 %",
-     "Environ la moitié",
-     "Aucune : les virus ne peuvent pas modifier un génome humain"],
+     "Environ 45 à 50 %",
+     "Entre 90 et 95 %"],
   b:0,
   e:"Ce sont des traces de rétrovirus intégrés dans des cellules germinales de nos ancêtres, puis transmis de génération en génération."},
 
  {t:"cours", q:"Quel est le rôle des syncytines ?",
-  o:["Elles permettent la fusion des membranes des cellules du trophoblaste de l'embryon lors de la formation du placenta",
-     "Elles transportent le dioxygène dans le sang",
-     "Elles dégradent les antibiotiques",
-     "Elles copient l'ARN viral en ADN"],
+  o:["Elles permettent la fusion des cellules du trophoblaste lors de la formation du placenta",
+     "Elles transportent le dioxygène dans le sang du fœtus, à travers le placenta",
+     "Elles dégradent les antibiotiques, comme les enzymes des bactéries résistantes",
+     "Elles copient l'ARN viral en ADN, comme l'enzyme des rétrovirus qui infectent la cellule"],
   b:0,
   e:"Une fonction identique à celle des protéines ENV des rétrovirus, qui font fusionner l'enveloppe du virus avec la membrane de la cellule infectée."},
 
  {t:"cours", q:"Quel argument prouve que le gène de la syncytine 1 provient d'un virus ?",
-  o:["Une très forte ressemblance de séquence avec une protéine de rétrovirus, alors que virus et primates sont extrêmement éloignés",
-     "Le simple fait que la syncytine et la protéine virale aient la même fonction",
-     "Le fait que la syncytine soit une protéine",
-     "Le fait que le placenta existe chez les mammifères"],
+  o:["Une très forte ressemblance de séquence avec une protéine de rétrovirus, malgré l'éloignement",
+     "Le simple fait que la syncytine et la protéine virale aient exactement la même fonction de fusion",
+     "Le fait que la syncytine soit une protéine, comme toutes celles que codent les virus",
+     "Le fait que le placenta n'existe que chez les mammifères, cibles de ce rétrovirus"],
   b:0,
   e:"La fonction commune est une analogie : elle ne prouve rien seule. C'est l'homologie de séquence (plus de 80 % de ressemblance entre organismes éloignés) qui signe un transfert horizontal récent."},
 
  {t:"cours", q:"Comment un gène viral a-t-il pu devenir héréditaire chez les primates ?",
-  o:["Le rétrovirus a infecté une cellule de la lignée germinale d'un ancêtre ; le gène intégré s'est ensuite transmis verticalement",
-     "Chaque primate est infecté par le virus à la naissance",
-     "Le virus est transmis par le lait maternel à chaque génération",
-     "Une infection d'une cellule de la peau suffit à transmettre le gène"],
+  o:["Le rétrovirus a infecté une cellule germinale d'un ancêtre ; le gène s'est ensuite transmis verticalement",
+     "Chaque primate est infecté par le virus à la naissance, puis le gène s'intègre à son génome",
+     "Le virus est transmis par le lait maternel à chaque génération, puis s'intègre au génome",
+     "Une infection d'une cellule de la peau suffit à transmettre le gène à toute la descendance de l'animal"],
   b:0,
   e:"Transfert horizontal d'abord (virus → cellule germinale), transmission verticale ensuite. Une cellule somatique infectée ne transmet rien à la descendance."},
 
  {t:"cours", q:"Que montrent les documents des manuels sur l'étendue des transferts horizontaux ?",
-  o:["Ils existent dans tout le vivant, entre organismes non apparentés, et apportent de nouvelles fonctions",
-     "Ils n'existent qu'entre bactéries",
-     "Ils ne concernent que les virus et l'humain",
-     "Les gènes transférés ne s'expriment jamais"],
+  o:["Ils existent dans tout le vivant, entre organismes non apparentés, et apportent des fonctions",
+     "Ils n'existent qu'entre bactéries, par conjugaison, par transformation ou par transduction",
+     "Ils ne concernent que les virus et l'humain, par l'intermédiaire des rétrovirus",
+     "Ils sont fréquents, mais les gènes transférés ne s'expriment jamais chez le receveur"],
   b:0,
   e:"Exemples : 109 gènes « étrangers » actifs chez les primates, 173 chez les nématodes ; dans la lignée verte, des gènes reçus ont apporté le métabolisme de l'amidon, la réparation de l'ADN, les vaisseaux conducteurs…"},
 
  {t:"cours", q:"Qu'est-ce que la transduction ?",
-  o:["Un transfert horizontal d'ADN bactérien par l'intermédiaire d'un virus de bactérie (bactériophage)",
-     "L'absorption d'ADN libre par une bactérie",
-     "Le transfert d'un plasmide par un pont cytoplasmique",
-     "La copie de l'ARN d'un rétrovirus en ADN"],
+  o:["Un transfert horizontal d'ADN bactérien par l'intermédiaire d'un virus de bactérie",
+     "L'absorption par une bactérie d'ADN libre présent dans le milieu extérieur",
+     "Le transfert d'un plasmide d'une bactérie à une autre par un pont cytoplasmique",
+     "La copie de l'ARN d'un rétrovirus en ADN, qui s'intègre au génome de l'hôte"],
   b:0,
-  e:"Il suffit de savoir que ce mécanisme existe : le programme ne demande pas de l'expliquer. Les trois autres réponses décrivent la transformation, la conjugaison et la transcription inverse."},
+  e:"Un virus de bactérie s'appelle un bactériophage. Il suffit de savoir que ce mécanisme existe : le programme ne demande pas de l'expliquer. Les trois autres réponses décrivent la transformation, la conjugaison et la transcription inverse."},
 
  /* ---- TP et activités ---- */
  {t:"tp", q:"Dans le TP syncytine, la syncytine 1 humaine est similaire à 87 % à la protéine du virus MSRV. Qu'en conclut-on ?",
-  o:["Que le gène de la syncytine 1 provient d'un transfert horizontal récent d'un gène de ce rétrovirus",
-     "Que l'humain descend du virus",
-     "Que la syncytine 1 a été transmise verticalement depuis le virus",
-     "Rien : 87 % est en dessous du seuil de 80 %"],
+  o:["Que le gène de la syncytine 1 provient d'un transfert horizontal récent depuis ce rétrovirus",
+     "Que l'humain descend du virus MSRV, dont il a hérité la syncytine 1 par filiation",
+     "Que la syncytine 1 a été transmise verticalement depuis ce virus jusqu'aux primates actuels",
+     "Rien : au-delà de 20 %, il s'agit seulement d'une famille multigénique commune"],
   b:0,
   e:"Au-delà de 80 % de ressemblance entre deux organismes aussi éloignés qu'un virus et un primate, seule une origine commune récente l'explique : un transfert horizontal."},
 
  {t:"tp", q:"Dans le TP syncytine, pourquoi une ressemblance de plus de 80 % entre les protéines de deux espèces éloignées trahit-elle un transfert horizontal récent ?",
-  o:["Parce qu'en transfert vertical, les mutations s'accumulent avec le temps et les gènes d'espèces éloignées devraient être très différents",
-     "Parce que toutes les protéines du vivant se ressemblent à plus de 80 %",
-     "Parce que les virus copient les protéines des espèces qu'ils infectent",
-     "Parce que 80 % est le seuil qui définit une famille multigénique"],
+  o:["Parce qu'en transfert vertical, les mutations accumulées rendraient très différents les gènes d'espèces éloignées",
+     "Parce que toutes les protéines du vivant se ressemblent à plus de 80 %, quelle que soit l'espèce",
+     "Parce que les virus copient fidèlement les protéines de toutes les espèces qu'ils infectent depuis toujours",
+     "Parce que 80 % est le seuil qui définit une famille multigénique au sein d'un même génome"],
   b:0,
   e:"Le seuil de la famille multigénique est de 20 %, et il sert à montrer une parenté ancienne. Ici, la ressemblance est si forte entre organismes si éloignés que le gène n'a pas eu le temps de diverger."},
 
  {t:"tp", q:"La syncytine 2 ne ressemble qu'à 20 % à la protéine du virus MSRV. Que peut-on en conclure ?",
   o:["Seulement qu'elle ne provient pas de ce virus-là ; cela ne prouve pas un transfert vertical",
-     "Qu'elle provient forcément d'un transfert vertical",
-     "Qu'elle provient du même virus que la syncytine 1",
-     "Que le TP est faux"],
+     "Qu'elle provient forcément d'un transfert vertical, depuis un ancêtre commun aux primates",
+     "Qu'elle provient du même virus MSRV que la syncytine 1, mais plus anciennement",
+     "Que le résultat du logiciel est faux, puisque les deux syncytines ont la même fonction"],
   b:0,
   e:"Une faible ressemblance avec un virus donné ne dit rien de l'origine du gène. La syncytine 2 provient en fait d'un autre rétrovirus."},
 
  {t:"tp", q:"Dans l'expérience de Griffith, à quoi sert le lot de souris injectées avec des pneumocoques S tués seuls ?",
-  o:["À montrer que les S tués ne sont pas mortels à eux seuls : la mort du lot « S tués + R vivants » vient donc d'une transformation des R",
-     "À montrer que les S tués ressuscitent",
-     "À vérifier que les souris sont en bonne santé",
-     "À mesurer la taille de la capsule"],
+  o:["À montrer que les S tués ne tuent pas seuls : la mort du lot mélangé vient d'une transformation des R",
+     "À montrer que les S tués peuvent reprendre vie une fois injectés dans une souris vivante et saine",
+     "À vérifier que les souris utilisées sont en bonne santé avant le début de l'expérience",
+     "À mesurer la taille de la capsule des pneumocoques S avant et après qu'ils ont été tués"],
   b:0,
   e:"C'est un témoin. Sans lui, on pourrait penser que les S tués suffisent à tuer la souris."},
 
  {t:"tp", q:"Que montrent les données sur Klebsiella pneumoniae ?",
-  o:["Que des gènes de résistance circulent entre bactéries de l'environnement, des animaux d'élevage et des humains, et que l'usage massif d'antibiotiques favorise leur sélection",
-     "Que cette bactérie ne vit que chez l'humain",
-     "Que les gènes de résistance ne passent jamais d'une espèce à l'autre",
-     "Que les élevages n'ont aucun lien avec la résistance aux antibiotiques"],
+  o:["Que des gènes de résistance circulent entre bactéries de l'environnement, des élevages et des humains",
+     "Que cette bactérie ne vit que chez l'humain et ne se trouve jamais dans l'environnement",
+     "Que les gènes de résistance ne passent jamais d'une espèce de bactérie à une autre, même proche",
+     "Que les élevages n'ont aucun lien avec la résistance aux antibiotiques chez l'humain"],
   b:0,
-  e:"Contacts, alimentation, rejets d'élevage et eaux usées relient les trois milieux : d'où l'appel des institutions internationales à limiter l'usage des antibiotiques."}
+  e:"L'usage massif d'antibiotiques favorise leur sélection. Contacts, alimentation, rejets d'élevage et eaux usées relient les trois milieux : d'où l'appel des institutions internationales à limiter l'usage des antibiotiques."}
 ],
 
 t2b: [
 
  /* ---- rappels ---- */
  {t:"rappel", f:"p1", q:"Qu'est-ce que la mitose ?",
-  o:["La division du noyau d'une cellule eucaryote, qui produit deux cellules filles identiques",
-     "La division d'une bactérie par étranglement",
-     "La division d'un chloroplaste",
-     "La formation des gamètes"],
+  o:["La division du noyau d'une cellule eucaryote, qui donne deux cellules filles identiques",
+     "La division d'une bactérie par étranglement médian, en deux cellules filles",
+     "La division d'un chloroplaste ou d'une mitochondrie à l'intérieur d'une cellule eucaryote",
+     "La formation des gamètes, qui produit quatre cellules filles différentes"],
   b:0,
   e:"Les organites, comme les bactéries, ne font pas de mitose : ils se divisent par étranglement médian. C'est même un argument de leur origine bactérienne."},
 
  {t:"rappel", f:"p3", q:"Quel est le rôle des ribosomes ?",
   o:["Ils assurent la traduction de l'ARN messager en protéine",
-     "Ils copient l'ADN avant la division",
-     "Ils produisent l'énergie de la cellule",
-     "Ils transportent le dioxygène"],
+     "Ils copient l'ADN de la cellule avant chaque division",
+     "Ils produisent l'énergie de la cellule par la respiration",
+     "Ils transportent le dioxygène jusqu'aux mitochondries"],
   b:0,
   e:"Mitochondries et chloroplastes possèdent leurs propres ribosomes, à ARN 16S comme ceux des bactéries."},
 
  /* ---- cours ---- */
  {t:"cours", q:"Qu'est-ce qu'une endosymbiose ?",
-  o:["Une association durable à bénéfices réciproques dans laquelle l'un des partenaires vit à l'intérieur des cellules ou des tissus de l'autre",
-     "Une relation où un organisme vit aux dépens d'un autre",
-     "La digestion d'une bactérie par une cellule",
-     "Une association entre deux individus de la même espèce"],
+  o:["Une association durable à bénéfices réciproques, l'un vivant dans les cellules de l'autre",
+     "Une relation durable où un organisme vit à l'intérieur d'un autre et se nourrit à ses dépens",
+     "La digestion complète d'une bactérie par la cellule qui vient de la phagocyter",
+     "Une association durable entre deux individus de la même espèce, sans échange"],
   b:0,
-  e:"Symbiose = association durable à bénéfices réciproques. Endo = à l'intérieur."},
+  e:"Symbiose = association durable à bénéfices réciproques. Endo = à l'intérieur : l'un des partenaires vit dans les cellules ou les tissus de l'autre."},
 
  {t:"cours", q:"Que propose la théorie de Lynn Margulis ?",
-  o:["Que mitochondries et chloroplastes descendent de bactéries phagocytées mais non digérées par des cellules eucaryotes primitives",
-     "Que les bactéries descendent des mitochondries",
-     "Que les chloroplastes sont apparus par mutation dans le noyau",
-     "Que les virus sont à l'origine des organites"],
+  o:["Que mitochondries et chloroplastes descendent de bactéries phagocytées mais non digérées",
+     "Que les bactéries actuelles descendent de mitochondries sorties des cellules eucaryotes",
+     "Que les chloroplastes sont apparus par mutation de gènes du noyau de la cellule",
+     "Que des virus intégrés au génome ont apporté les organites aux premières cellules"],
   b:0,
-  e:"Elle la formule dans les années 1960 : on parle de phagocytose incomplète suivie d'endosymbiose."},
+  e:"Les bactéries ont été phagocytées par des cellules eucaryotes primitives. Lynn Margulis formule cette théorie dans les années 1960 : on parle de phagocytose incomplète suivie d'endosymbiose."},
 
  {t:"cours", q:"Quel est l'argument principal en faveur de l'origine endosymbiotique des organites ?",
-  o:["Leur double membrane, comme celle d'une bactérie enfermée dans une vésicule après phagocytose",
-     "Leur couleur verte",
-     "Le fait qu'ils soient présents dans toutes les cellules",
-     "Le fait qu'ils n'aient aucun ADN"],
+  o:["Leur double membrane, comme celle d'une bactérie enfermée dans une vésicule de phagocytose",
+     "Leur couleur verte, identique à celle de toutes les bactéries photosynthétiques",
+     "Le fait qu'ils soient présents dans toutes les cellules de tous les êtres vivants, bactéries comprises",
+     "Le fait qu'ils n'aient aucun ADN propre, tout leur génome étant dans le noyau"],
   b:0,
   e:"La membrane interne correspond à celle de la bactérie, la membrane externe à celle de la vésicule de phagocytose."},
 
@@ -5354,9 +5360,9 @@ t2b: [
 
  {t:"cours", q:"De quel type de bactérie provient le chloroplaste ?",
   o:["D'une cyanobactérie, qui réalise la photosynthèse avec la RubisCo",
-     "D'une α-protéobactérie",
-     "D'un pneumocoque",
-     "D'Agrobacterium"],
+     "D'une α-protéobactérie, qui réalise la respiration dans la cellule",
+     "D'un pneumocoque, bactérie capsulée qui a absorbé de l'ADN libre",
+     "D'Agrobacterium, bactérie du sol qui insère son ADN dans les plantes"],
   b:0,
   e:"La mitochondrie, elle, provient d'une α-protéobactérie. Ce sont deux endosymbioses distinctes."},
 
@@ -5369,50 +5375,50 @@ t2b: [
   e:"Autotrophe ne veut pas dire qu'elle ne respire pas : ses cellules utilisent la matière organique produite par photosynthèse grâce à la respiration."},
 
  {t:"cours", q:"Pourquoi le génome du chloroplaste (87 gènes) est-il beaucoup plus petit que celui d'une cyanobactérie (1 500 à 10 000 gènes) ?",
-  o:["Parce que beaucoup de gènes de la bactérie ancestrale ont été transférés vers le noyau de la cellule hôte",
-     "Parce que le chloroplaste n'est pas d'origine bactérienne",
-     "Parce que les gènes ont été détruits par le système immunitaire",
-     "Parce que le chloroplaste copie ses gènes dans le noyau à chaque division"],
+  o:["Parce que beaucoup de gènes de la bactérie ancestrale ont été transférés vers le noyau de l'hôte",
+     "Parce que le chloroplaste n'est pas d'origine bactérienne mais vient du noyau de la cellule",
+     "Parce que ses gènes ont été détruits par le système immunitaire de la cellule hôte",
+     "Parce que le chloroplaste recopie tous ses gènes dans le noyau à chaque division"],
   b:0,
   e:"Environ 1 400 gènes transférés au noyau ; le noyau code désormais la plupart des protéines de l'organite, qui y sont importées."},
 
  {t:"cours", q:"La petite sous-unité de la RubisCo est codée par le noyau. Où agit-elle ?",
   o:["Dans le chloroplaste, après avoir été fabriquée dans le cytoplasme puis importée",
-     "Dans le noyau",
-     "Dans la mitochondrie",
-     "À l'extérieur de la cellule"],
+     "Dans le noyau, où elle reste après avoir été fabriquée dans le cytoplasme",
+     "Dans la mitochondrie, après avoir été fabriquée dans le cytoplasme puis importée",
+     "À l'extérieur de la cellule, après avoir été fabriquée puis sécrétée"],
   b:0,
   e:"C'est l'exemple de la relocalisation des protéines : environ 2 300 protéines codées par le noyau sont importées dans le chloroplaste."},
 
  {t:"cours", q:"Quels bénéfices chacun tire-t-il de l'endosymbiose ?",
-  o:["La cellule hôte devient capable de photosynthèse ou de respiration ; l'organite gagne un milieu stable et dépense moins d'énergie pour son génome",
-     "Seule la cellule hôte en tire un bénéfice",
-     "Seul l'organite en tire un bénéfice",
-     "Aucun : c'est une maladie de la cellule"],
+  o:["L'hôte devient capable de photosynthèse ou de respiration ; l'organite gagne un milieu stable",
+     "Seule la cellule hôte en tire un bénéfice : l'organite, prisonnier, y perd ses gènes",
+     "Seul l'organite en tire un bénéfice : la cellule hôte doit le nourrir, le protéger et le recopier",
+     "Aucun : c'est une infection de la cellule, que celle-ci n'a jamais réussi à éliminer"],
   b:0,
-  e:"Bénéfices réciproques : c'est la définition même d'une symbiose."},
+  e:"Bénéfices réciproques : c'est la définition même d'une symbiose. L'organite, en plus d'un milieu stable, dépense moins d'énergie pour son génome."},
 
  {t:"cours", q:"En quoi une endosymbiose contribue-t-elle à la complexification des génomes ?",
   o:["Le noyau de la cellule hôte hérite de gènes bactériens par transfert horizontal",
-     "Elle double le nombre de chromosomes du noyau",
-     "Elle supprime des gènes inutiles du noyau",
-     "Elle n'a aucun effet sur les génomes"],
+     "Elle double le nombre de chromosomes du noyau de la cellule hôte à chaque division",
+     "Elle supprime du noyau des gènes devenus inutiles à la cellule hôte",
+     "Elle n'a aucun effet sur les génomes, seulement sur le métabolisme"],
   b:0,
   e:"C'est pour cela que les endosymbioses font partie du chapitre 2 : un transfert horizontal massif, de la bactérie vers le noyau."},
 
  {t:"cours", q:"Quelle est la définition d'un être vivant autotrophe ?",
-  o:["Un être vivant capable de produire sa propre matière organique à partir de matière minérale, par photosynthèse",
-     "Un être vivant qui se nourrit d'autres êtres vivants",
-     "Un être vivant qui ne respire pas",
-     "Un être vivant qui vit seul, sans symbiose"],
+  o:["Un être vivant capable de produire sa matière organique à partir de matière minérale",
+     "Un être vivant qui se nourrit de la matière organique produite par d'autres êtres vivants",
+     "Un être vivant qui ne respire pas, puisqu'il produit lui-même son énergie",
+     "Un être vivant qui vit seul, sans aucune symbiose avec un autre organisme"],
   b:0,
-  e:"Hétérotrophe : incapable de produire sa matière organique, il utilise une matière organique préexistante, qu'il oxyde par la respiration."},
+  e:"Chez les plantes, c'est la photosynthèse qui le permet. Hétérotrophe : incapable de produire sa matière organique, il utilise une matière organique préexistante, qu'il oxyde par la respiration."},
 
  {t:"cours", q:"Les organites ont deux membranes alors qu'une bactérie n'en a qu'une. Est-ce un argument contre l'endosymbiose ?",
-  o:["Non : la double membrane est justement la preuve qu'une bactérie a été ingérée par une cellule hôte",
-     "Oui : cela prouve que les organites ne viennent pas de bactéries",
-     "Non, car les bactéries ont en réalité trois membranes",
-     "Oui, car la cellule hôte n'a pas de membrane"],
+  o:["Non : la double membrane prouve justement qu'une bactérie a été ingérée par une cellule hôte",
+     "Oui : cela prouve que les organites ne viennent pas de bactéries mais du noyau de l'hôte",
+     "Non, car les bactéries ont en réalité trois membranes, dont une seule a été perdue",
+     "Oui, car la cellule hôte n'a pas de membrane qui puisse entourer la bactérie"],
   b:0,
   e:"Dans le tableau des arguments, les deux arguments « contre » (double membrane, gènes moins nombreux) se retournent en arguments pour : ingestion de la bactérie, puis transfert de ses gènes vers le noyau."},
 
@@ -5426,18 +5432,18 @@ t2b: [
 
  /* ---- TP ---- */
  {t:"tp", q:"Dans le TP ECE, pourquoi compare-t-on les ARN ribosomiques 16S ?",
-  o:["Parce que chloroplastes et bactéries ont des ribosomes à ARN 16S : la comparaison de leurs séquences révèle un lien de parenté",
-     "Parce que l'ARN 16S code la RubisCo",
-     "Parce que l'ARN 16S n'existe que dans les cellules eucaryotes",
-     "Parce que c'est l'ARN des virus"],
+  o:["Parce que chloroplastes et bactéries ont des ribosomes à ARN 16S, dont les séquences révèlent la parenté",
+     "Parce que l'ARN 16S code la RubisCo, l'enzyme de la photosynthèse du chloroplaste",
+     "Parce que l'ARN 16S n'existe que dans les cellules eucaryotes, et jamais chez les bactéries",
+     "Parce que l'ARN 16S est celui des virus qui ont infecté les toutes premières cellules eucaryotes du vivant"],
   b:0,
   e:"La cellule eucaryote a des ribosomes à ARN 18S ; ceux de ses organites sont à ARN 16S, comme chez les procaryotes."},
 
  {t:"tp", q:"Nostoc et Chlorobium, présents dans le fichier du TP, sont :",
-  o:["Des bactéries photosynthétiques (Nostoc est une cyanobactérie)",
-     "Des plantes vertes eucaryotes",
-     "Des virus",
-     "Des champignons"],
+  o:["Des bactéries photosynthétiques, dont la cyanobactérie Nostoc",
+     "Des plantes vertes eucaryotes, proches des mousses et des algues",
+     "Des virus qui infectent les cellules végétales chlorophylliennes",
+     "Des champignons qui vivent en symbiose avec les plantes"],
   b:0,
   e:"Ce sont des bactéries, pas des eucaryotes : Nostoc est une cyanobactérie, Chlorobium une bactérie sulfureuse verte. Le chloroplaste doit se révéler plus proche de la cyanobactérie Nostoc que de l'autre bactérie photosynthétique."},
 
@@ -5462,29 +5468,29 @@ t3: [
   e:"La mutation crée les allèles ; la méiose et la fécondation les redistribuent ; la sélection et la dérive font varier leurs fréquences."},
 
  {t:"rappel", f:"p12", q:"Qu'est-ce qu'une pression de sélection ?",
-  o:["Une contrainte du milieu qui favorise les individus porteurs de certains allèles",
-     "Une mutation provoquée par le milieu",
-     "Le choix d'un partenaire sexuel",
-     "Une migration forcée"],
+  o:["Une contrainte du milieu qui favorise les porteurs de certains allèles",
+     "Une mutation provoquée par le milieu chez les individus qui en ont besoin",
+     "Le choix d'un partenaire sexuel selon certains caractères visibles",
+     "Une migration forcée d'individus vers une autre population de l'espèce"],
   b:0,
   e:"Exemple de Première : l'antibiotique élimine les bactéries sensibles et laisse se multiplier les résistantes."},
 
  /* ---- cours ---- */
  {t:"cours", q:"Pourquoi l'hérédité par mélange ne peut-elle pas expliquer la diversité des populations ?",
   o:["Parce qu'elle diluerait les variants jusqu'à les faire disparaître en quelques générations",
-     "Parce qu'elle créerait trop de mutations",
-     "Parce qu'elle ne s'applique qu'aux bactéries",
-     "Parce qu'elle suppose une population infinie"],
+     "Parce qu'elle créerait sans cesse trop de nouveaux variants à chaque génération",
+     "Parce qu'elle ne s'applique qu'aux bactéries, qui se reproduisent sans sexualité",
+     "Parce qu'elle suppose une population infinie, qui n'existe jamais vraiment dans la nature"],
   b:0,
   e:"Avec le mélange, tous les individus finiraient par se ressembler. Or les variants persistent : les allèles se transmettent intacts."},
 
  {t:"cours", q:"Qu'est-ce qu'une population ?",
-  o:["Un groupe d'individus de la même espèce, vivant dans une même zone, pouvant se reproduire et donner une descendance fertile",
-     "L'ensemble des individus d'une même espèce sur toute la planète",
-     "Un groupe d'individus d'espèces différentes vivant au même endroit",
-     "L'ensemble des allèles d'un individu"],
+  o:["Des individus d'une même espèce, dans une même zone, qui peuvent se reproduire entre eux",
+     "L'ensemble des individus d'une même espèce, répartis sur toute la surface de la planète",
+     "Un groupe d'individus d'espèces différentes qui vivent dans un même milieu",
+     "L'ensemble des allèles portés par les individus d'une même espèce, dans le monde"],
   b:0,
-  e:"L'ensemble des allèles présents dans la population, lui, est son patrimoine génétique."},
+  e:"Ils peuvent se reproduire et donner une descendance fertile. L'ensemble des allèles présents dans la population, lui, est son patrimoine génétique."},
 
  {t:"cours", q:"Une population de 100 individus compte 49 A//A, 42 A//m et 9 m//m. Quelle est la fréquence de l'allèle A ?",
   o:["0,7", "0,49", "0,91", "0,5"],
@@ -5492,7 +5498,10 @@ t3: [
   e:"f(A) = (2 × 49 + 42) / 200 = 140 / 200 = 0,7. Piège : 0,49 est la fréquence du génotype A//A, pas celle de l'allèle."},
 
  {t:"cours", q:"À l'équilibre de Hardy-Weinberg, quelle est la fréquence des hétérozygotes A//m ?",
-  o:["2pq", "pq", "p²", "p + q"],
+  o:["2pq",
+     "pq / 2",
+     "2p²",
+     "1 − pq"],
   b:0,
   e:"L'hétérozygote s'obtient de deux façons (A du père et m de la mère, ou l'inverse) : 2pq. Et p² + 2pq + q² = 1."},
 
@@ -5502,12 +5511,12 @@ t3: [
   e:"q = 1 − 0,8 = 0,2, donc q² = 0,04. 0,64 serait p² (A//A) et 0,32 serait 2pq (A//m)."},
 
  {t:"cours", q:"Que prédit la loi de Hardy-Weinberg ?",
-  o:["Les fréquences alléliques et génotypiques restent constantes de génération en génération : pas d'évolution",
-     "L'allèle dominant finit toujours par remplacer l'allèle récessif",
-     "Les allèles rares disparaissent toujours",
-     "Les fréquences alléliques changent à chaque génération"],
+  o:["Les fréquences alléliques et génotypiques restent constantes d'une génération à l'autre",
+     "L'allèle dominant finit toujours par remplacer l'allèle récessif dans la population",
+     "Les allèles rares finissent toujours par disparaître, quelle que soit la population",
+     "Les fréquences alléliques changent à chaque génération, au hasard des rencontres"],
   b:0,
-  e:"Un allèle récessif ne disparaît pas pour autant : dans ce modèle, sa fréquence reste la même. La dominance agit sur le phénotype, pas sur la fréquence."},
+  e:"Il n'y a donc pas d'évolution. Un allèle récessif ne disparaît pas pour autant : dans ce modèle, sa fréquence reste la même. La dominance agit sur le phénotype, pas sur la fréquence."},
 
  {t:"cours", q:"Laquelle de ces conditions ne fait PAS partie du modèle de Hardy-Weinberg ?",
   o:["Une population de petite taille",
@@ -5518,59 +5527,59 @@ t3: [
   e:"Le modèle suppose au contraire une population de taille infinie, en pratique très grande. Une petite population s'écarte de l'équilibre par dérive."},
 
  {t:"cours", q:"Que recouvre la panmixie ?",
-  o:["Équiprobabilité des gamètes, accouplements aléatoires, ségrégation aléatoire des allèles à la méiose",
-     "L'absence de mutations et de migrations",
-     "La reproduction entre individus apparentés",
-     "La sélection du meilleur partenaire"],
+  o:["Des gamètes équiprobables, des accouplements et une ségrégation des allèles aléatoires",
+     "L'absence de mutations, de migrations et de sélection naturelle dans la population",
+     "La reproduction préférentielle entre individus apparentés d'une même lignée",
+     "Le choix du meilleur partenaire selon des caractères visibles du phénotype"],
   b:0,
   e:"L'équiprobabilité des gamètes s'appelle la pangamie."},
 
  {t:"cours", q:"Une population compte 500 A//A, 200 A//m et 300 m//m. Que peut-on dire ?",
   o:["Elle s'écarte de l'équilibre : il manque des hétérozygotes par rapport aux 480 attendus",
-     "Elle est à l'équilibre, puisque p = 0,6",
-     "Elle est à l'équilibre, puisque p + q = 1",
-     "On ne peut rien dire sans connaître les phénotypes"],
+     "Elle est à l'équilibre, puisque p = 0,6 et que les trois génotypes sont présents",
+     "Elle est à l'équilibre, puisque p + q = 1, comme dans toute population de cette taille",
+     "On ne peut rien dire sans connaître les phénotypes des 1 000 individus"],
   b:0,
   e:"p = (1 000 + 200) / 2 000 = 0,6 ; attendus : 360, 480, 160. Il faut comparer les fréquences génotypiques observées et attendues."},
 
  {t:"cours", q:"Pourquoi une population réelle n'est-elle presque jamais à l'équilibre de Hardy-Weinberg ?",
-  o:["Parce que ses conditions (population infinie, panmixie, ni mutation, ni migration, ni sélection) ne sont jamais toutes réunies",
-     "Parce que la loi est fausse",
-     "Parce que les populations réelles sont haploïdes",
-     "Parce que les gamètes ne portent qu'un allèle"],
+  o:["Parce que toutes les conditions du modèle ne sont jamais réunies dans une population réelle",
+     "Parce que la loi de Hardy-Weinberg est fausse, et qu'elle a été réfutée par la génétique moderne",
+     "Parce que les populations réelles sont haploïdes, avec un seul allèle par gène",
+     "Parce que les gamètes ne portent qu'un allèle de chaque gène, et non les deux"],
   b:0,
-  e:"Le modèle sert de référence : un écart révèle qu'une force évolutive agit."},
+  e:"Ses conditions (population infinie, panmixie, ni mutation, ni migration, ni sélection) ne sont jamais toutes réunies. Le modèle sert de référence : un écart révèle qu'une force évolutive agit."},
 
  {t:"cours", q:"Des préférences sexuelles entre partenaires écartent une population de l'équilibre parce que…",
   o:["la reproduction ne se fait plus au hasard",
-     "elles provoquent des mutations",
+     "elles provoquent des mutations dans les gamètes",
      "elles augmentent la taille de la population",
-     "elles empêchent la méiose"],
+     "elles empêchent la méiose de se dérouler"],
   b:0,
   e:"C'est la condition de panmixie (accouplements aléatoires) qui n'est plus respectée."},
 
  /* ---- TP ---- */
  {t:"tp", q:"Dans l'activité 1, à quoi sert le scénario 1 (1 000 individus, deux allèles à 50 %) ?",
   o:["C'est le témoin : il montre des fréquences presque constantes, proches de l'équilibre",
-     "Il montre la dérive génétique",
-     "Il montre l'effet fondateur",
-     "Il montre la sélection naturelle"],
+     "Il montre la dérive génétique : les fréquences varient fortement au hasard",
+     "Il montre l'effet fondateur : quelques individus emportent un échantillon d'allèles",
+     "Il montre la sélection naturelle : un allèle augmente au détriment de l'autre"],
   b:0,
   e:"On compare les autres scénarios à ce témoin, où les conditions du modèle sont presque réunies."},
 
  {t:"tp", q:"Dans le scénario de la dérive (9 individus), on relance deux fois le logiciel. Que constate-t-on ?",
-  o:["Des résultats différents : l'évolution est aléatoire, un allèle est souvent fixé et l'autre perdu",
-     "Exactement la même courbe à chaque fois",
-     "Des fréquences parfaitement constantes",
-     "Toujours la disparition du même allèle"],
+  o:["Des résultats différents : l'évolution est aléatoire, un allèle est souvent fixé, l'autre perdu",
+     "Exactement la même courbe à chaque fois, puisque les conditions de départ sont identiques",
+     "Des fréquences parfaitement constantes, proches de l'équilibre de Hardy-Weinberg",
+     "Toujours la disparition du même allèle, celui qui est le moins avantageux des deux"],
   b:0,
   e:"La dérive est due au hasard de la reproduction : elle est imprévisible, et d'autant plus forte que la population est petite."},
 
  {t:"tp", q:"Dans le scénario de sélection, A//A a une valeur sélective de 1, A//B et B//B de 0,8. Que devient l'allèle A ?",
   o:["Sa fréquence augmente régulièrement : il tend vers la fixation",
-     "Il disparaît",
-     "Sa fréquence reste à 0,5",
-     "Sa fréquence varie au hasard"],
+     "Il disparaît peu à peu, car il est moins fréquent au départ",
+     "Sa fréquence reste à 0,5, car aucun génotype n'est éliminé",
+     "Sa fréquence varie au hasard d'une génération à l'autre"],
   b:0,
   e:"A//A laisse plus de descendants. Contrairement à la dérive, la sélection oriente l'évolution dans une direction donnée."}
 ],
@@ -5579,27 +5588,27 @@ t3b: [
 
  /* ---- rappels ---- */
  {t:"rappel", f:"p12", q:"Pourquoi l'usage massif d'un antibiotique augmente-t-il la proportion de bactéries résistantes ?",
-  o:["Parce qu'il élimine les bactéries sensibles et laisse se multiplier les résistantes, qui existaient déjà",
-     "Parce qu'il provoque chez les bactéries les mutations de résistance",
-     "Parce que les bactéries apprennent à résister",
-     "Parce qu'il augmente la taille de la population bactérienne"],
+  o:["Parce qu'il élimine les sensibles et laisse se multiplier les résistantes, qui existaient déjà",
+     "Parce qu'il provoque chez les bactéries les mutations qui les rendent résistantes",
+     "Parce que les bactéries apprennent peu à peu à résister à l'antibiotique utilisé",
+     "Parce qu'il augmente la taille de la population bactérienne, et donc le nombre de mutants résistants"],
   b:0,
   e:"C'est le même raisonnement que pour l'allèle Ace^R des moustiques : le milieu trie des variants qui préexistent."},
 
  {t:"rappel", f:"p6", q:"Que montre la présence d'ADN néandertalien dans le génome des humains actuels hors d'Afrique ?",
   o:["Que sapiens et Néandertaliens se sont reproduits entre eux",
      "Que les Néandertaliens descendent des humains actuels",
-     "Que les deux formes humaines n'ont jamais coexisté",
-     "Que l'ADN se transmet par l'alimentation"],
+     "Que les deux formes humaines n'ont jamais vécu en même temps",
+     "Que l'ADN néandertalien s'est transmis par l'alimentation"],
   b:0,
   e:"Cela interroge le critère biologique de l'espèce (interfécondité), comme le rappelle le bilan du chapitre 3."},
 
  /* ---- cours ---- */
  {t:"cours", q:"Qu'est-ce que la dérive génétique ?",
   o:["Une évolution aléatoire des fréquences alléliques, due au hasard de la reproduction",
-     "Une évolution des fréquences orientée par le milieu",
-     "L'apparition de nouveaux allèles par mutation",
-     "Le déplacement d'individus d'une population à une autre"],
+     "Une évolution des fréquences alléliques orientée par les contraintes du milieu",
+     "L'apparition de nouveaux allèles par mutation au hasard dans la population",
+     "Le déplacement d'individus d'une population à une autre de la même espèce"],
   b:0,
   e:"Elle est imprévisible : deux populations identiques au départ évoluent différemment."},
 
@@ -5612,76 +5621,76 @@ t3b: [
   e:"Dans une petite population, il est statistiquement inévitable que certains allèles ne soient transmis à aucun descendant."},
 
  {t:"cours", q:"Dans l'expérience de Buri, 107 populations de 16 drosophiles partent toutes avec une fréquence de 0,5 pour l'allèle bw75. Après 19 générations…",
-  o:["beaucoup de populations ont fixé l'allèle et beaucoup d'autres l'ont perdu",
-     "toutes les populations sont restées à 0,5",
-     "toutes les populations ont perdu l'allèle bw75",
-     "toutes les populations ont fixé l'allèle bw75"],
+  o:["beaucoup de populations ont fixé l'allèle bw75, beaucoup d'autres l'ont perdu",
+     "toutes les populations sont restées à une fréquence proche de 0,5",
+     "toutes les populations ont perdu l'allèle bw75 au profit de l'autre",
+     "toutes les populations ont fixé l'allèle bw75, qui est devenu le seul allèle présent"],
   b:0,
   e:"Les populations ont été traitées de la même façon et sans sélection : seule la dérive explique que leurs fréquences divergent."},
 
  {t:"cours", q:"Qu'est-ce que l'effet fondateur ?",
-  o:["Une petite population fondatrice n'emporte qu'un échantillon non représentatif des allèles de la population de départ",
-     "Les fondateurs d'une population transmettent leurs allèles avantageux",
+  o:["Une petite population fondatrice n'emporte qu'un échantillon non représentatif des allèles de départ",
+     "Les fondateurs d'une population lui transmettent surtout leurs allèles les plus avantageux pour le milieu",
      "Une population fondée par beaucoup d'individus garde exactement les fréquences de départ",
-     "La sélection des meilleurs fondateurs par le milieu"],
+     "La sélection, par le milieu, des meilleurs fondateurs d'une nouvelle population"],
   b:0,
   e:"Il s'y ajoute ensuite la dérive génétique, et souvent une reproduction non aléatoire au sein de la petite communauté."},
 
  {t:"cours", q:"Pourquoi le syndrome d'Ellis-van Creveld est-il fréquent chez les Amish de Pennsylvanie (q = 0,07) ?",
-  o:["Toutes les familles descendent d'un même couple d'immigrants porteur de la mutation, et la communauté se reproduit en son sein",
-     "La mutation donne un avantage sélectif aux Amish",
-     "La mutation apparaît plus souvent chez les Amish",
-     "Les Amish forment une population de très grande taille"],
+  o:["Les familles descendent d'un même couple porteur de la mutation, et se reproduisent entre elles",
+     "La mutation donne aux Amish un avantage sélectif dans leur mode de vie agricole",
+     "La mutation apparaît plus souvent chez les Amish que dans les autres populations",
+     "Les Amish forment une population de très grande taille, dans laquelle les allèles rares persistent"],
   b:0,
   e:"Dans toutes les familles étudiées, la mutation est la même : c'est un effet fondateur, renforcé par l'isolement et la petite taille de la communauté."},
 
  {t:"cours", q:"Chez les moustiques Culex pipiens traités aux insecticides, la fréquence de l'allèle Ace^R augmente parce que…",
-  o:["l'insecticide tue les larves sensibles : les porteurs de Ace^R survivent et laissent plus de descendants",
-     "l'insecticide provoque la mutation Ace^R",
-     "le hasard de la reproduction favorise Ace^R",
-     "les moustiques apprennent à résister"],
+  o:["l'insecticide tue les larves sensibles, et les porteurs de Ace^R laissent plus de descendants",
+     "l'insecticide provoque la mutation Ace^R chez les larves qui y sont exposées",
+     "le hasard de la reproduction favorise Ace^R dans les petites populations traitées",
+     "les moustiques apprennent à résister à l'insecticide, puis transmettent cette capacité à leurs larves"],
   b:0,
   e:"C'est la sélection naturelle. Mais Ace^R ralentit le développement : sans insecticide, il désavantage ses porteurs."},
 
  {t:"cours", q:"Qu'est-ce qui distingue la sélection naturelle de la dérive génétique ?",
-  o:["La sélection est orientée par le milieu et reproductible ; la dérive est due au hasard et imprévisible",
-     "La sélection n'agit que dans les petites populations",
-     "La dérive fait toujours augmenter l'allèle le plus avantageux",
-     "Aucune différence : ce sont deux noms du même phénomène"],
+  o:["La sélection est orientée par le milieu et reproductible ; la dérive est due au hasard",
+     "La sélection n'agit que dans les petites populations, la dérive que dans les grandes",
+     "La dérive fait toujours augmenter l'allèle le plus avantageux, la sélection non",
+     "Aucune différence : ce sont deux noms du même phénomène, le tri par le milieu"],
   b:0,
   e:"Relancer une expérience de sélection donne la même tendance ; relancer une dérive donne un résultat différent."},
 
  {t:"cours", q:"Deux papillons d'aspect très différent sont le mâle et la femelle d'une même espèce. Quel critère de l'espèce cet exemple met-il en défaut ?",
-  o:["Le critère phénotypique (ressemblance)",
-     "Le critère biologique (interfécondité)",
-     "Le critère moléculaire",
-     "Aucun critère"],
+  o:["Le critère phénotypique, fondé sur la ressemblance",
+     "Le critère biologique, fondé sur l'interfécondité",
+     "Le critère moléculaire, fondé sur les séquences d'ADN",
+     "Aucun critère, puisque mâle et femelle sont interféconds"],
   b:0,
   e:"C'est le dimorphisme sexuel. Le critère biologique, lui, ne s'applique pas aux fossiles ni aux organismes sans reproduction sexuée."},
 
  {t:"cours", q:"Pourquoi W. F. Doolittle propose-t-il un « réseau du vivant » plutôt qu'un arbre ?",
-  o:["Parce que les transferts horizontaux de gènes relient les espèces en plusieurs points, alors qu'un arbre suppose que les branches ne se croisent jamais",
-     "Parce que les espèces n'ont aucun ancêtre commun",
-     "Parce que les arbres phylogénétiques sont trop difficiles à construire",
-     "Parce que les bactéries ne possèdent pas d'ADN"],
+  o:["Parce que les transferts horizontaux relient les espèces en plusieurs points, ce qu'un arbre exclut",
+     "Parce que les espèces vivantes n'ont aucun ancêtre commun, ni proche ni lointain",
+     "Parce que les arbres phylogénétiques sont devenus trop difficiles à construire par ordinateur",
+     "Parce que les bactéries ne possèdent pas d'ADN comparable à celui des autres êtres vivants"],
   b:0,
-  e:"Chez les bactéries, la comparaison de gènes transférés indique la période du transfert, pas la parenté entre espèces."},
+  e:"Un arbre suppose que les branches ne se croisent jamais. Chez les bactéries, la comparaison de gènes transférés indique la période du transfert, pas la parenté entre espèces."},
 
  {t:"cours", q:"Que montre l'ADN extrait des restes de la grotte de Denisova ?",
-  o:["Une forme humaine distincte des sapiens et des Néandertaliens, connue presque uniquement par son ADN",
-     "Que les restes appartiennent à un sapiens",
-     "Que les restes appartiennent à un Néandertalien",
-     "Que l'ADN ne permet pas de distinguer des espèces"],
+  o:["Qu'il existait une forme humaine distincte des sapiens et des Néandertaliens",
+     "Que ces restes appartiennent à un sapiens venu d'Afrique, comme les humains actuels",
+     "Que ces restes appartiennent à un Néandertalien, comme ceux trouvés en Europe",
+     "Que l'ADN ancien ne permet pas de distinguer des formes humaines entre elles"],
   b:0,
-  e:"On ne connaît presque rien de la morphologie des Dénisoviens : c'est l'ADN qui les a révélés."},
+  e:"Cette forme humaine est connue presque uniquement par son ADN : on ne sait presque rien de la morphologie des Dénisoviens."},
 
  {t:"cours", q:"Selon le bilan du chapitre, quand parle-t-on d'« espèce en devenir » ?",
-  o:["Quand une population, différenciée par la sélection et la dérive, est assez isolée génétiquement pour ne plus échanger de gènes avec les autres",
-     "Quand une population compte moins de 16 individus",
-     "Quand une mutation apparaît dans une population",
-     "Quand deux espèces s'hybrident"],
+  o:["Quand une population différenciée ne peut plus échanger de gènes avec les autres",
+     "Quand une population compte moins de 16 individus et dérive très fortement",
+     "Quand une mutation nouvelle apparaît dans une population et s'y répand",
+     "Quand deux espèces s'hybrident et donnent une descendance en partie fertile"],
   b:0,
-  e:"La notion d'espèce est délicate : les espèces sont des ensembles hétérogènes de populations évoluant distinctement dans le temps."},
+  e:"Différenciée par la sélection et la dérive, la population est assez isolée génétiquement pour ne plus échanger de gènes avec les autres. La notion d'espèce est délicate : les espèces sont des ensembles hétérogènes de populations évoluant distinctement dans le temps."},
 
  /* ---- TP ---- */
  {t:"tp", q:"Dans l'activité 1, que modélise le scénario 3 (9 individus, 20 % pour le premier allèle au départ) ?",
@@ -5694,110 +5703,110 @@ t4: [
 
  /* ---- rappels ---- */
  {t:"rappel", f:"p9", q:"Dans un écosystème, quelle relation entre deux espèces est une symbiose au sens de la Première ?",
-  o:["La mycorhize : le champignon aide la plante à absorber les sels minéraux, la plante lui fournit des sucres",
-     "La prédation d'un lièvre par un renard",
-     "La compétition de deux plantes pour la lumière",
-     "Le parasitisme d'un ver dans un intestin"],
+  o:["La mycorhize : le champignon fournit des sels minéraux à la plante, qui lui fournit des sucres",
+     "La prédation : le renard capture le lièvre, dont il tire l'essentiel de sa nourriture",
+     "La compétition : deux plantes voisines se disputent la lumière, l'eau et les sels minéraux",
+     "Le parasitisme : un ver vit dans l'intestin de son hôte et se nourrit à ses dépens"],
   b:0,
   e:"En Première, la symbiose désigne une association à bénéfices réciproques. Le bilan du chapitre 4 l'élargit à toute association étroite et durable, parasitisme compris."},
 
  {t:"rappel", f:"p3", q:"De quoi dépend le phénotype d'un individu ?",
   o:["De son génotype, mais aussi de l'environnement",
-     "De son génotype seulement",
-     "De son environnement seulement",
-     "Uniquement des gènes de sa mère"],
+     "De son génotype seulement, sans effet du milieu",
+     "De son environnement seulement, quel que soit l'ADN",
+     "Uniquement des gènes que lui a transmis sa mère"],
   b:0,
   e:"Le chapitre 4 va plus loin : associations, phénotype étendu et apprentissage diversifient le phénotype sans changer le génome."},
 
  /* ---- cours ---- */
  {t:"cours", q:"Qu'appelle-t-on hérédité non génétique ?",
-  o:["La transmission, de génération en génération, d'informations non codées dans l'ADN",
-     "La transmission des mutations de l'ADN",
-     "La transmission des gènes du père seulement",
-     "L'absence de toute transmission entre générations"],
+  o:["La transmission, d'une génération à l'autre, d'informations non codées dans l'ADN",
+     "La transmission des mutations de l'ADN, d'une génération à la suivante, par les gamètes",
+     "La transmission des gènes du père seulement, sans ceux venant de la mère",
+     "L'absence de toute transmission d'information entre les générations successives"],
   b:0,
   e:"Exemples : la transmission de symbiotes, d'un habitat, de comportements appris."},
 
  {t:"cours", q:"Qu'est-ce que le ver de Roscoff gagne de son association avec des micro-algues ?",
-  o:["La capacité photosynthétique des algues : il devient autonome pour fabriquer sa matière carbonée",
-     "Un habitat et une protection",
-     "Une couleur qui l'aide à chasser",
-     "De nouveaux gènes"],
+  o:["La capacité photosynthétique des algues : il fabrique lui-même sa matière carbonée",
+     "Un habitat stable et une protection contre les prédateurs, comme les algues elles-mêmes",
+     "Une couleur verte qui l'aide à se dissimuler dans les algues pour chasser ses proies",
+     "De nouveaux gènes d'algue, intégrés à son génome, qui lui permettent de digérer"],
   b:0,
   e:"Les algues, elles, gagnent un habitat et un environnement stable. Son tube digestif régresse et disparaît chez l'adulte."},
 
  {t:"cours", q:"Que gagne l'être humain de son microbiote intestinal ?",
   o:["La digestion d'aliments sinon indigestes et une stimulation de son système immunitaire",
-     "Un habitat et une protection",
-     "De nouveaux gènes intégrés à son génome",
-     "Rien : c'est un parasitisme"],
+     "Un habitat et une protection, que lui fournissent les bactéries de l'intestin",
+     "De nouveaux gènes bactériens intégrés à son génome, qui digèrent à sa place",
+     "Rien : c'est un parasitisme, les bactéries vivant à ses dépens dans l'intestin grêle"],
   b:0,
   e:"C'est une association mutualiste : les bactéries, elles, gagnent un habitat et une protection."},
 
  {t:"cours", q:"Qu'est-ce qui caractérise une association parasitaire ?",
   o:["Un seul partenaire en tire bénéfice, au détriment de l'autre",
-     "Les deux partenaires en tirent bénéfice",
-     "Aucun partenaire n'en tire bénéfice",
-     "Les deux partenaires appartiennent à la même espèce"],
+     "Les deux partenaires en tirent un bénéfice, chacun à sa manière",
+     "Aucun des deux partenaires n'en tire le moindre bénéfice",
+     "Les deux partenaires appartiennent toujours à la même espèce"],
   b:0,
   e:"Exemple : le parasite du gammare, qui modifie le comportement du crustacé pour passer dans un oiseau."},
 
  {t:"cours", q:"Pourquoi dit-on que la symbiose diversifie le phénotype sans modifier le génome ?",
-  o:["Parce que l'association modifie le métabolisme, le comportement ou la survie de l'hôte, alors que ses gènes restent les mêmes",
-     "Parce que le symbiote transfère tous ses gènes à l'hôte",
-     "Parce que l'hôte mute au contact du symbiote",
-     "Parce que la symbiose n'a aucun effet sur l'hôte"],
+  o:["Parce qu'elle modifie le métabolisme, le comportement ou la survie de l'hôte sans changer ses gènes",
+     "Parce que le symbiote transfère tous ses gènes à l'hôte, qui les exprime à sa place",
+     "Parce que l'hôte mute au contact du symbiote, puis transmet ces mutations à ses petits",
+     "Parce que la symbiose n'a aucun effet sur l'hôte, ni sur son phénotype ni sur son génome, ni sur sa survie"],
   b:0,
   e:"Le ver de Roscoff devient autotrophe, le gammare parasité recherche la lumière : leurs génomes n'ont pas changé."},
 
  {t:"cours", q:"Qu'est-ce que le phénotype étendu ?",
-  o:["L'ensemble des caractères d'un organisme situés hors de son corps : son comportement et l'environnement qu'il construit",
-     "L'ensemble des gènes d'un organisme",
-     "Le phénotype d'un individu adulte",
-     "Les caractères d'un organisme visibles au microscope"],
+  o:["Les caractères d'un organisme situés hors de son corps : son comportement et ce qu'il construit",
+     "L'ensemble des gènes d'un organisme, y compris ceux qui ne s'expriment jamais",
+     "Le phénotype d'un individu adulte, bien plus complet que celui de l'embryon ou du jeune animal",
+     "Les caractères d'un organisme qui ne sont visibles qu'au microscope, comme ses cellules"],
   b:0,
   e:"Exemples : le fourreau de la larve de phrygane, le nid du jardinier satiné, la toile d'araignée, le port de Marseille."},
 
  {t:"cours", q:"Pourquoi les mésanges bleues ajoutent-elles des plantes aromatiques dans leur nid ?",
-  o:["Leurs terpènes agissent comme insecticides, bactéricides et fongicides et protègent la nichée",
-     "Pour attirer les prédateurs loin du nid",
-     "Pour nourrir les oisillons",
-     "Pour décorer le nid et attirer un mâle"],
+  o:["Leurs terpènes, insecticides, bactéricides et fongicides, protègent la nichée",
+     "Leur odeur attire les prédateurs loin du nid, ce qui protège la nichée",
+     "Leurs feuilles riches en sucres servent de nourriture aux oisillons",
+     "Leurs couleurs décorent le nid et attirent un mâle pour la reproduction"],
   b:0,
   e:"Le nid, et ce que l'oiseau y apporte, fait partie de son phénotype étendu."},
 
  {t:"cours", q:"Un oisillon élevé isolé de ses congénères chante très différemment de son espèce. Qu'en conclut-on ?",
   o:["Le chant n'est pas inné : il s'acquiert par apprentissage",
-     "Le chant est entièrement déterminé par les gènes",
-     "L'oisillon a subi une mutation",
-     "L'isolement n'a aucun effet sur le chant"],
+     "Le chant est entièrement déterminé par les gènes de l'espèce",
+     "L'oisillon a subi une mutation qui modifie son chant",
+     "L'isolement n'a aucun effet sur le chant d'un oiseau"],
   b:0,
   e:"C'est une transmission non génétique d'un comportement."},
 
  {t:"cours", q:"Chez les baleines à bosse du Pacifique, un nouveau chant apparaît en Australie puis se retrouve un ou deux ans plus tard plus à l'est. Que montre ce document ?",
   o:["Le chant se transmet d'une population à l'autre par apprentissage",
-     "Le chant est codé par un gène qui se répand très vite",
-     "Chaque population invente le même chant indépendamment",
-     "Seules les femelles transmettent le chant"],
+     "Le chant est codé par un gène qui se répand très vite vers l'est",
+     "Chaque population invente le même chant, indépendamment des autres",
+     "Seules les femelles transmettent le chant à leurs petits"],
   b:0,
   e:"Seuls les mâles chantent ; la diffusion du chant en quelques années est trop rapide pour être génétique."},
 
  {t:"cours", q:"Pourquoi la transmission culturelle est-elle un moteur évolutif ?",
-  o:["Les comportements appris varient selon les sources d'apprentissage et se maintiennent ou non selon leurs conséquences",
-     "Elle modifie l'ADN des individus",
-     "Elle supprime toute diversité entre individus",
-     "Elle ne concerne que l'espèce humaine"],
+  o:["Les comportements appris varient selon les sources et se maintiennent ou non selon leurs conséquences",
+     "Elle modifie l'ADN des individus qui apprennent, puis celui de leurs descendants",
+     "Elle supprime toute diversité entre individus, qui finissent tous par se comporter de la même façon",
+     "Elle ne concerne que l'espèce humaine, la seule capable d'apprendre de ses congénères"],
   b:0,
   e:"Elle a contribué à l'évolution technique et culturelle des espèces, en particulier dans les sociétés humaines."},
 
  /* ---- TP ---- */
  {t:"tp", q:"Sur le graphique du jeune chimpanzé, la casse des noix de Coula edulis…",
-  o:["s'acquiert bien plus tard que la consommation des fruits tendres, vers 45 à 60 mois",
-     "s'acquiert avant la consommation des fruits tendres",
-     "n'est jamais maîtrisée",
-     "est maîtrisée dès la naissance"],
+  o:["s'acquiert bien plus tard que la consommation des fruits tendres",
+     "s'acquiert avant même la consommation des fruits tendres",
+     "n'est jamais maîtrisée, même par les adultes du groupe",
+     "est maîtrisée dès la naissance, sans aucun apprentissage auprès des adultes"],
   b:0,
-  e:"La tâche est complexe et demande un outil : elle s'apprend longuement, par observation des adultes."}
+  e:"Elle s'acquiert vers 45 à 60 mois. La tâche est complexe et demande un outil : elle s'apprend longuement, par observation des adultes."}
 ]
 
 };
@@ -5827,6 +5836,90 @@ function qcmIdx(id, filtre){
   return l;
 }
 
+/* Reprise (18/12/2026, comme le QCM de la DNL) : la série en cours de chaque QCM est gardée sur l'appareil,
+   localStorage « svt-quiz » = {<id>: {m: mode, l: [empreintes de la série dans l'ordre tiré],
+   r: {empreinte: 1 juste | 0 faux} des questions faites, p: {h, i, o} réponse affichée et ordre de ses
+   propositions, fin: 1 quand le bilan est atteint}}. Les questions sont repérées par l'empreinte de leur
+   énoncé : une question ajoutée au chapitre se range à la fin (séries « cours », « rappel », « tout »),
+   une question retirée disparaît sans rien décaler. Choisir une série repart d'un nouvel ordre. */
+const QCM_CLE = "svt-quiz";
+function qcmHash(s){ let x = 5381; for(let i = 0; i < s.length; i++) x = ((x * 33) ^ s.charCodeAt(i)) >>> 0; return x.toString(36); }
+function qcmTout(){
+  try{ const t = JSON.parse(localStorage.getItem(QCM_CLE) || "{}"); return t && typeof t === "object" ? t : {}; }
+  catch(e){ return {}; }
+}
+function qcmGarder(){
+  if(!QS) return;
+  try{
+    const h = i => qcmHash(QCM[QS.id][i].q);
+    const r = {};
+    QS.liste.forEach((qi, k) => { if(QS.res[k] === true || QS.res[k] === false) r[h(qi)] = QS.res[k] ? 1 : 0; });
+    const qi = QS.liste[QS.pos];
+    const v = {m: QS.mode, l: QS.liste.map(h), r: r,
+      p: QS.repondu && QS.choix !== null && qi !== undefined ? {h: h(qi), i: QS.choix, o: QS.ordres[qi]} : null};
+    if(QS.fin) v.fin = 1;
+    const t = qcmTout(); t[QS.id] = v;
+    localStorage.setItem(QCM_CLE, JSON.stringify(t));
+  }catch(e){}
+}
+function qcmBase(id, mode){
+  if(mode === "rappel") return qcmIdx(id, q => q.t === "rappel");
+  if(mode === "cours")  return qcmIdx(id, q => q.t === "cours");
+  if(mode === "tout")   return qcmIdx(id, () => true);
+  return null;
+}
+/* état gardé → QS, ou null s'il n'y a rien d'utilisable */
+function qcmLire(id){
+  const e = qcmTout()[id];
+  if(!e || !Array.isArray(e.l) || !QCM[id]) return null;
+  const idx = {};
+  QCM[id].forEach((q, i) => { idx[qcmHash(q.q)] = i; });
+  const pris = new Set(), liste = [];
+  e.l.forEach(x => { const i = idx[x]; if(i !== undefined && !pris.has(i)){ pris.add(i); liste.push(i); } });
+  const mode = typeof e.m === "string" ? e.m : "tout";
+  const base = qcmBase(id, mode);
+  if(base) melange(base.filter(i => !pris.has(i))).forEach(i => liste.push(i));
+  if(!liste.length) return null;
+  const r = e.r && typeof e.r === "object" ? e.r : {};
+  const res = [];
+  let pos = 0;
+  while(pos < liste.length && (r[qcmHash(QCM[id][liste[pos]].q)] === 1 || r[qcmHash(QCM[id][liste[pos]].q)] === 0)){
+    res[pos] = r[qcmHash(QCM[id][liste[pos]].q)] === 1; pos++;
+  }
+  const S = {id: id, mode: mode, liste: liste, ordres: {}, pos: pos, score: 0, faux: [], res: res, repondu: false, choix: null, fin: false};
+  QCM[id].forEach((q, i) => { S.ordres[i] = melange([...Array(q.o.length).keys()]); });
+  res.forEach((ok, k) => { if(ok) S.score++; else S.faux.push(liste[k]); });
+  const p = e.p;
+  if(e.fin && pos >= liste.length){ S.fin = true; return S; }
+  if(p && pos > 0 && qcmHash(QCM[id][liste[pos - 1]].q) === p.h && typeof p.i === "number"){
+    const qi = liste[pos - 1], n = QCM[id][qi].o.length;
+    if(Array.isArray(p.o) && p.o.length === n && p.o.slice().sort((a, b) => a - b).every((v, k) => v === k)) S.ordres[qi] = p.o;
+    if(p.i >= 0 && p.i < n){ S.pos = pos - 1; S.repondu = true; S.choix = p.i; }
+  }
+  if(S.pos >= liste.length) S.fin = true;
+  return S;
+}
+function qcmEnCours(id){
+  const S = qcmLire(id);
+  return S && !S.fin && (S.pos > 0 || S.repondu) ? S : null;
+}
+
+/* à l'ouverture de la page d'un QCM : reprendre la série gardée, sinon choisir une série */
+function qcmOuvrir(id){
+  const S = qcmLire(id);
+  if(S && (S.pos > 0 || S.repondu || S.fin)) qcmReprendre(id);
+  else qcmAccueil(id);
+}
+function qcmReprendre(id){
+  const S = qcmLire(id);
+  if(!S){ qcmAccueil(id); return; }
+  QS = S;
+  if(QS.fin){ QS.pos = QS.liste.length - 1; qcmBilan(); return; }
+  const choix = QS.repondu ? QS.choix : null;
+  qcmRendre();
+  if(choix !== null){ QS.repondu = true; QS.choix = choix; qcmMontrer(choix); }
+}
+
 function qcmAccueil(id){
   const zone = document.getElementById("qcmzone");
   if(!zone || !QCM[id]) return;
@@ -5839,7 +5932,12 @@ function qcmAccueil(id){
     ["rapide", "Série rapide",        "10 questions au hasard"],
     ["tout",   "Tout, TP compris",    (nR + nC + nT) + " questions, dont " + nT + " de TP"]
   ];
-  zone.innerHTML = '<div class="qmodes">' + modes.map(m =>
+  const S = qcmEnCours(id);
+  const reprise = S
+    ? `<button class="qmode qreprise" onclick="qcmReprendre('${id}')">
+         <b>Reprendre la série</b><span>${(modes.find(m => m[0] === S.mode) || [0, "Mes erreurs"])[1]}, question ${S.pos + 1} / ${S.liste.length}, ${S.score} bonne${S.score > 1 ? "s" : ""}</span><span class="fl">→</span>
+       </button>` : "";
+  zone.innerHTML = '<div class="qmodes">' + reprise + modes.map(m =>
     `<button class="qmode" onclick="qcmInit('${id}','${m[0]}')">
        <b>${m[1]}</b><span>${m[2]}</span><span class="fl">→</span>
      </button>`).join("") + '</div>';
@@ -5853,9 +5951,11 @@ function qcmInit(id, mode, seulement){
   else if(mode === "rapide") base = melange(qcmIdx(id, q => q.t !== "tp")).slice(0, 10);
   else base = qcmIdx(id, () => true);
 
-  QS = {id: id, mode: mode || "tout", liste: melange(base), ordres: {}, pos: 0, score: 0, faux: [], repondu: false};
+  QS = {id: id, mode: seulement && seulement.length ? "erreurs" : (mode || "tout"), liste: melange(base),
+        ordres: {}, pos: 0, score: 0, faux: [], res: [], repondu: false, choix: null, fin: false};
   QCM[id].forEach((q, i) => { QS.ordres[i] = melange([...Array(q.o.length).keys()]); });
   qcmRendre();
+  qcmGarder();
 }
 
 function qcmRendre(){
@@ -5875,18 +5975,31 @@ function qcmRendre(){
     h += `<button class="qopt" data-o="${oi}" onclick="qcmChoisir(${oi})">
       <span class="qlet">${String.fromCharCode(65 + rang)}</span><span>${q.o[oi]}</span></button>`;
   });
-  h += `</div><div id="qfb"></div></div>`;
+  h += `</div><div id="qfb"></div></div>
+    <div class="qautre"><button class="qchg" onclick="qcmAccueil('${QS.id}')">Changer de série</button></div>`;
   zone.innerHTML = h;
   QS.repondu = false;
+  QS.choix = null;
 }
 
 function qcmChoisir(oi){
   if(!QS || QS.repondu) return;
   QS.repondu = true;
+  QS.choix = oi;
   const qi = QS.liste[QS.pos];
   const q = QCM[QS.id][qi];
   const juste = oi === q.b;
   if(juste) QS.score++; else QS.faux.push(qi);
+  QS.res[QS.pos] = juste;
+  qcmMontrer(oi);
+  qcmGarder();
+}
+
+/* correction affichée : après un choix, ou à la reprise d'une question déjà répondue */
+function qcmMontrer(oi){
+  const qi = QS.liste[QS.pos];
+  const q = QCM[QS.id][qi];
+  const juste = oi === q.b;
   document.querySelectorAll("#qcmzone .qopt").forEach(bt => {
     const v = Number(bt.dataset.o);
     bt.disabled = true;
@@ -5897,7 +6010,8 @@ function qcmChoisir(oi){
   const fiche = q.f && CH[q.f]
     ? ` <a class="qlien" href="#${q.f}">Revoir la fiche ${CH[q.f].num}, ${CH[q.f].title} →</a>` : "";
   const dernier = QS.pos >= QS.liste.length - 1;
-  document.getElementById("qfb").innerHTML =
+  const fb = document.getElementById("qfb");
+  if(fb) fb.innerHTML =
     `<div class="qfb ${juste ? "bon" : "mauvais"}">
        <b>${juste ? "Exact" : "Non"}</b> ${q.e}${fiche}
      </div>
@@ -5909,6 +6023,7 @@ function qcmSuivant(){
   if(QS.pos >= QS.liste.length - 1){ qcmBilan(); return; }
   QS.pos++;
   qcmRendre();
+  qcmGarder();
   const z = document.getElementById("qcmzone");
   if(z) z.scrollIntoView({block:"start", behavior:"smooth"});
 }
@@ -5916,6 +6031,8 @@ function qcmSuivant(){
 function qcmBilan(){
   const zone = document.getElementById("qcmzone");
   if(!zone || !QS) return;
+  QS.fin = true;
+  qcmGarder();
   const n = QS.liste.length, s = QS.score;
   const pct = Math.round(s / n * 100);
   let mot, ton;
@@ -5928,12 +6045,15 @@ function qcmBilan(){
   faux.forEach(i => { const t = QCM[QS.id][i].t; parCat[t] = (parCat[t] || 0) + 1; });
   const detail = Object.keys(parCat).length
     ? `<p class="qdet">Erreurs : ${Object.keys(parCat).map(k => parCat[k] + " en « " + QCAT[k].lab.toLowerCase() + " »").join(", ")}</p>` : "";
+  const encore = QS.mode !== "erreurs"
+    ? `<button class="qnext ghost" onclick="qcmInit('${QS.id}','${QS.mode}')">Recommencer (nouvel ordre)</button>` : "";
   zone.innerHTML = `<div class="qbilan ${ton}">
       <div class="qscore">${s} / ${n}</div>
       <p>${mot}</p>${detail}
     </div>
     <div class="qactions">
       ${faux.length ? `<button class="qnext" onclick="qcmInit('${QS.id}',null,[${faux.join(",")}])">${faux.length > 1 ? "Refaire mes " + faux.length + " erreurs" : "Refaire mon erreur"}</button>` : ""}
+      ${encore}
       <button class="qnext ghost" onclick="qcmAccueil('${QS.id}')">Choisir une autre série</button>
       <button class="qnext ghost" onclick="go('${QS.id}')">Retourner au cours</button>
     </div>`;
@@ -7539,7 +7659,7 @@ function render(){
   else if(CH[r]) html = pageChapitre(CH[r]);
   else html = pageAccueil();
   view.innerHTML = html;
-  if(r.startsWith("qcm-") && QCM[r.slice(4)]) qcmAccueil(r.slice(4));
+  if(r.startsWith("qcm-") && QCM[r.slice(4)]) qcmOuvrir(r.slice(4));
   if(r.startsWith("voc-") && VOCAB[r.slice(4)]) vocAccueil(r.slice(4));
   mountSchemas(view);
   mountAnims(view);
@@ -7981,7 +8101,7 @@ function tigeHTML(){
   const w = n > 1 ? (QS.pos / (n - 1)) * 100 : 0;
   let h = `<span class="t-fill" style="width:${w}%"></span>`;
   for(let i = 0; i < n; i++){
-    const r = MZ.res[i];
+    const r = QS.res && (QS.res[i] === true || QS.res[i] === false) ? QS.res[i] : MZ.res[i];
     const c = r === true ? "ok" : r === false ? "ko" : (i === QS.pos ? "cur" : "");
     h += `<i class="${c}${i === MZ.neuf ? " neuf" : ""}"></i>`;
   }
@@ -8008,14 +8128,21 @@ if(typeof window.qcmInit === "function"){
   const _i = window.qcmInit;
   window.qcmInit = function(){ MZ.res = []; MZ.serie = 0; MZ.neuf = -1; return _i.apply(this, arguments); };
 }
-apres("qcmRendre", function(){
+if(typeof window.qcmReprendre === "function"){
+  const _rp = window.qcmReprendre;
+  window.qcmReprendre = function(){ MZ.res = []; MZ.serie = 0; MZ.neuf = -1; return _rp.apply(this, arguments); };
+}
+function tigeRendre(){
   const z = document.getElementById("qcmzone"); if(!z || !QS) return;
   z.querySelectorAll(".qopt").forEach((b, i) => b.style.setProperty("--i", i));
   const bar = z.querySelector(".qprog .bar");
   if(bar){ const t = document.createElement("span"); t.className = "mo-tige"; t.innerHTML = tigeHTML(); bar.replaceWith(t); }
   MZ.neuf = -1;
   if(MZ.serie >= 3) badgeSerie(false);
-});
+}
+apres("qcmRendre", tigeRendre);
+/* série reprise au chargement de la page, avant que cette couche ne soit branchée */
+if(QS && document.querySelector("#qcmzone .qprog .bar")) tigeRendre();
 if(typeof window.qcmChoisir === "function"){
   const _c = window.qcmChoisir;
   window.qcmChoisir = function(oi){
@@ -8283,6 +8410,7 @@ function apres(nom, fn){
   window[nom] = function(){ const r = o.apply(this, arguments); try{ fn.apply(this, arguments); }catch(e){} return r; };
 }
 ["qcmRendre", "qcmChoisir", "vocRendre"].forEach(n => apres(n, densifier));
+densifier();
 
 /* ---------------- préparation de chaque page ---------------- */
 function preparer(sansAnim){
