@@ -2,7 +2,7 @@
      APPLI À PART (par-coeur/) : la dose du jour, toutes matières réunies.
      Ce bloc est inséré dans le moteur par outils/par-coeur/appli.py (absent des sites).
      Il réutilise tout le moteur (progression, exercices, bilan) et remplace l'accueil.
-     APPLI = { sources, matieres: [{ id, nom, court, etiquette, g, sites, url, total }], epreuve: "AAAA-MM-JJ" }
+     APPLI = { sources, matieres: [{ id, nom, court, etiquette, g, sites, url, total, publiques }], epreuve: "AAAA-MM-JJ" }
      ============================================================ */
   /* une matière « reserve » (site masqué) n'apparaît qu'avec l'espace réservé, et ses cartes ne se chargent pas */
   var MATS = APPLI.matieres.filter(function (m) { return !m.reserve || reserveOuverte(); }), MATI = {}, MAT_DE = {};
@@ -59,6 +59,8 @@
   function joursAvant() { var p = dateEpreuve().split("-"); return Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5) - aujourdhui(); }
 
   /* ---------- ce que dit la progression enregistrée, matière par matière (sans charger les cartes) ---------- */
+  /* cartes de la matière : sans l'espace réservé, les cartes « rs » ne sont pas proposées et ne comptent pas */
+  function totalDe(m) { return reserveOuverte() || m.publiques == null ? m.total : m.publiques; }
   function stats(m) {
     var d = aujourdhui(), st = { dues: 0, retard: 0, retardJ: 0, vues: 0, ok: 0, ko: 0, tmax: 0, dernier: null };
     for (var id in etat.cartes) {
@@ -72,7 +74,7 @@
     if (st.dernier === null && st.tmax) st.dernier = jourNum(new Date(st.tmax)) + DECALAGE;   /* progression d'avant la date d'activité */
     st.depuis = st.dernier === null ? null : d - st.dernier;
     st.rep = st.ok + st.ko; st.taux = st.rep ? st.ok / st.rep : null;
-    st.nouvelles = Math.max(0, m.total - st.vues);
+    st.nouvelles = Math.max(0, totalDe(m) - st.vues);
     return st;
   }
   /* priorité : des points par motif, la matière conseillée est celle qui en a le plus ; le motif le plus fort est la raison affichée.
@@ -346,7 +348,7 @@
       var m = x.m, st = x.st, on = ids.indexOf(m.id) >= 0;
       var ligne = [];
       if (st.dues) ligne.push(pluriel(st.dues, "à revoir", "à revoir"));
-      ligne.push(st.vues ? st.vues + " / " + m.total + " vues" : "pas encore commencée · " + m.total + " cartes");
+      ligne.push(st.vues ? st.vues + " / " + totalDe(m) + " vues" : "pas encore commencée · " + totalDe(m) + " cartes");
       if (st.rep >= 12 && x.raison.indexOf("% de réussite") < 0) ligne.push(Math.round(st.taux * 100) + " % de réussite");
       h += '<li class="mat' + (on ? ' on' : '') + (x.conseil ? ' conseil' : '') + '" data-s="' + esc(m.sites[0]) + '">' +
         '<label class="mat-l"><input type="checkbox" data-a="mat" data-m="' + esc(m.id) + '"' + (on ? ' checked' : '') + '>' +
