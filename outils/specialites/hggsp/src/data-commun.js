@@ -109,7 +109,7 @@ var EPREUVE = {
     ["Présenter le document", "Nature (discours, traité, carte, article…), auteur et sa fonction, date et contexte, destinataire, intention."],
     ["Problématiser", "Une question qui relie le document à l'enjeu du thème."],
     ["Analyser en paragraphes", "Pour chaque idée : cite brièvement le document (entre guillemets, avec la ligne), explique, puis apporte une connaissance extérieure qui éclaire ou contredit le passage."],
-    ["Porter un regard critique", "Qui parle, pour qui, pour quoi faire ? Ce que le document montre, ce qu'il tait, ce qui a changé depuis. Ce n'est pas « critiquer » l'auteur, c'est mesurer la portée et les limites du document."],
+    ["Porter un regard critique", "Qui parle, pour qui, pour quoi faire ? Ce que le document montre, ce qu'il tait, ce qui a changé depuis. Il ne s'agit pas de « critiquer » l'auteur mais de mesurer la portée et les limites du document."],
     ["Conclure", "Réponds à la problématique et dis ce que le document apporte à la compréhension du sujet."]
   ],
   grandOral: "Grand oral (nouvelle note de service applicable dès la session 2027) : coefficient 8, 20 minutes de préparation puis 20 minutes d'épreuve. Tu présentes au jury deux questions adossées à tes deux spécialités ; il en choisit une. Premier temps (10 min, debout) : tu expliques pourquoi tu as choisi la question, puis tu la développes et tu y réponds. Second temps (10 min) : échange avec le jury, qui peut t'interroger sur tout le programme du cycle terminal de tes spécialités en lien avec ta question. Chaque thème, axe, objet de travail conclusif et jalon du programme peut servir de support, y compris le thème 1, absent de l'écrit en 2027.",

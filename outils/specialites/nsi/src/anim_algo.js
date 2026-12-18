@@ -428,7 +428,7 @@ WIDGETS_EXT["algo-frise"] = function (z, opt, O) {
     { t: "1981-1999", m: 28, ev: [["1983", "TCP/IP", "r"], ["1991", "Web, Linux, Python", "l"]], msg: "Micro-ordinateurs dans les foyers, <b>Internet</b> (TCP/IP, 1983) et le <b>Web</b> (1989-1991). La valeur et le coût sont désormais surtout dans le logiciel." },
     { t: "depuis 2000", m: 22, ev: [["2007", "smartphone", "m"], ["2016", "AlphaGo", "l"]], msg: "Smartphones (SoC), informatique en nuage et <b>virtualisation</b> : une machine peut être un logiciel. Retour de matériels spécialisés (GPU) pour l’intelligence artificielle." }
   ];
-  function etapes() { return ERES.map(function (e, k) { return { k: k, msg: "<b>" + e.t + "</b> — " + e.msg }; }); }
+  function etapes() { return ERES.map(function (e, k) { return { k: k, msg: "<b>" + e.t + "</b> : " + e.msg }; }); }
   var COUL = { m: ["var(--bleu)", "var(--bleu-f)", "matériel"], l: ["var(--vert)", "var(--vert-f)", "logiciel"], i: ["var(--ambre)", "var(--ambre-f)", "idée"], r: ["var(--violet)", "var(--bg2)", "réseau"] };
   function prepare(sc) {
     var h = '<div class="aa"><div class="frise-v" style="position:relative;padding-left:18px;border-left:3px solid var(--ligne2);margin-left:8px">';

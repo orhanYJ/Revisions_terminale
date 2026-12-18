@@ -58,7 +58,7 @@
         { date: "≈ 20 000 km", titre: "L'orbite moyenne", texte: "Vers 20 000 km tournent les satellites de positionnement : GPS américain, Galileo européen, Beidou chinois.", montre: ["meo"], accent: ["meo"] },
         { date: "35 786 km", titre: "L'orbite géostationnaire", texte: "Un satellite y paraît immobile au-dessus de l'équateur : télécommunications et météo. Une orbite très convoitée, dont les positions se partagent entre États.", montre: ["geo"], accent: ["geo"] }
       ],
-      source: "Schéma du site (échelle logarithmique). Chiffres du cours : profondeurs, ligne de Kármán, orbites."
+      source: "Schéma du site (échelle logarithmique). Chiffres du chapitre : profondeurs, ligne de Kármán, orbites."
     };
     ranger("t1-intro", 1, "t1alt");
   })();
@@ -95,7 +95,7 @@
         { date: "Depuis 1978", titre: "Le syndrome de Kessler", texte: "Les débris se dispersent le long de l'orbite. Donald Kessler a décrit dès 1978 le risque d'une réaction en chaîne de collisions qui rendrait certaines orbites inutilisables.", montre: ["kessler"], accent: ["kessler"] },
         { date: "2019", titre: "L'espace, un milieu de conflictualité", texte: "Les États créent des forces spatiales : Space Force américaine (20 décembre 2019), Commandement de l'espace français (3 septembre 2019).", montre: ["forces"], accent: ["forces"] }
       ],
-      source: "Schéma du site, sans échelle ; positions des tirs symboliques. Dates et chiffres du cours."
+      source: "Schéma du site, sans échelle ; positions des tirs symboliques. Dates et chiffres du chapitre."
     };
     ranger("t1-a1", 3, "t1asat");
   })();
@@ -129,7 +129,7 @@
         { date: "Sept. 2025", titre: "Le seuil est atteint", texte: "La 60e ratification déclenche le compte à rebours prévu par le traité : 120 jours.", montre: ["r3", "r60", "delai"], accent: ["r60", "delai"] },
         { date: "17 janv. 2026", titre: "L'entrée en vigueur", texte: "Le traité s'applique. Mais il n'engage que ceux qui l'ont ratifié : les grandes puissances maritimes ne le font pas toujours, et les contrôles en haute mer restent difficiles.", montre: ["vig", "fin"], accent: ["vig"] }
       ],
-      source: "Schéma du site. Dates du cours ; seuil de 60 ratifications et délai de 120 jours fixés par le traité."
+      source: "Schéma du site. Dates du chapitre ; seuil de 60 ratifications et délai de 120 jours fixés par le traité."
     };
     ranger("t1-a2", 3, "t1bbnj");
   })();
@@ -146,7 +146,7 @@
       { date: "Déc. 2017", titre: "Hambantota", texte: "Le Sri Lanka, endetté, concède son port de Hambantota pour 99 ans à une société chinoise : un exemple du « collier de perles » dénoncé par les Américains.", montre: ["hamb"], accent: ["hamb"] },
       { date: "1er août 2017", titre: "Une base militaire à Djibouti", texte: "La Chine ouvre à Djibouti sa première base militaire à l'étranger, au débouché du détroit de Bab el-Mandeb : protéger les routes du commerce, c'est aussi projeter sa puissance.", montre: ["djib"], accent: ["djib"] }
     ],
-    source: "Fond Natural Earth ; trajet schématique, positions approximatives. Faits du cours (objet de travail conclusif et carte « Les océans, espaces de puissance »)."
+    source: "Fond Natural Earth ; trajet schématique, positions approximatives. Faits du chapitre (objet de travail conclusif et carte « Les océans, espaces de puissance »)."
   };
   ranger("t1-otc", 2, "malacca");
 
@@ -176,7 +176,7 @@
         { date: "25 févr. 2022", titre: "Le blocage du veto", texte: "Un membre permanent peut tout arrêter : la Russie oppose son veto à une résolution condamnant sa propre invasion de l'Ukraine.", montre: ["veto"], accent: ["veto"] },
         { date: "17 mars 2023", titre: "Juger les responsables", texte: "La justice internationale peut faire partie de la paix : la Cour pénale internationale juge des individus, la Cour internationale de justice règle les différends entre États.", montre: ["b5", "justice"], accent: ["justice"] }
       ],
-      source: "Schéma du site. Exemples et dates du cours (section « Les modes de résolution »)."
+      source: "Schéma du site. Exemples et dates du chapitre (section « Les modes de résolution »)."
     };
     ranger("t2-intro", 3, "t2resol");
   })();
@@ -206,7 +206,7 @@
         { date: "1808-1812", titre: "Les limites de l'anéantissement", texte: "En Espagne, la guérilla refuse la bataille (soulèvement de Madrid, 2 mai 1808) ; en Russie, la retraite et l'hiver détruisent la Grande Armée, entrée avec plus de 400 000 hommes.", montre: ["p4", "madrid", "russie"], accent: ["p4"] },
         { date: "Juin 1815", titre: "Le retour de l'équilibre", texte: "Acte final du congrès de Vienne (9 juin), défaite de Waterloo (18 juin) : les grandes puissances rétablissent un équilibre qui évite une guerre générale jusqu'en 1914.", montre: ["p5", "vienne"], accent: ["p5"] }
       ],
-      source: "Frise du site ; les bandes de couleur résument le type de guerre dominant. Dates du cours."
+      source: "Frise du site ; les bandes de couleur résument le type de guerre dominant. Dates du chapitre."
     };
     ranger("t2-a1", 2, "t2napo");
   })();
@@ -254,7 +254,7 @@
         { date: "7 oct. 2023", titre: "L'attaque et la guerre", texte: "Le Hamas tue environ 1 200 personnes et enlève 251 otages ; Israël riposte par une guerre dévastatrice à Gaza.", montre: ["oct7"], accent: ["oct7"] },
         { date: "Sept.-oct. 2025", titre: "Reconnaissances et cessez-le-feu", texte: "Plusieurs États occidentaux, dont la France (22 septembre), reconnaissent l'État de Palestine ; un cessez-le-feu entre en vigueur le 10 octobre 2025. Un cessez-le-feu n'est pas encore la paix.", montre: ["reco", "cessez"], accent: ["reco", "cessez"] }
       ],
-      source: "Frise du site, deux couloirs. Dates du cours."
+      source: "Frise du site, deux couloirs. Dates du chapitre."
     };
     ranger("t2-otc", 2, "t2oslo");
   })();
@@ -271,7 +271,7 @@
       { date: "1987-1998", titre: "La France face à Vichy", texte: "Klaus Barbie, chef de la Gestapo de Lyon (1987), Paul Touvier, de la Milice (1994), Maurice Papon, haut fonctionnaire de Vichy à Bordeaux (1998), sont condamnés.", montre: ["lyon", "vers", "bdx"], accent: ["lyon", "vers", "bdx"] },
       { date: "2011-2022", titre: "Les derniers procès", texte: "John Demjanjuk (Munich, 2011), Oskar Gröning (Lüneburg, 2015), Irmgard Furchner, secrétaire au camp du Stutthof (Itzehoe, 2022) : la justice juge encore des exécutants très âgés.", montre: ["mun", "lun", "itz"], accent: ["mun", "lun", "itz"] }
     ],
-    source: "Fond Natural Earth (frontières actuelles) ; positions approximatives. Dates du cours. Le procès Touvier s'est tenu devant la cour d'assises des Yvelines, à Versailles."
+    source: "Fond Natural Earth (frontières actuelles) ; positions approximatives. Dates du chapitre. Le procès Touvier s'est tenu devant la cour d'assises des Yvelines, à Versailles."
   };
   ranger("t3-otc", 3, "proces");
 
@@ -302,7 +302,7 @@
         { date: "1954-1972", titre: "Un patrimoine de l'humanité", texte: "Convention de La Haye (1954), campagne de Nubie pour sauver Abou Simbel (1960), puis convention de l'Unesco de 1972 : un patrimoine commun qu'aucun État ne possède seul.", montre: ["hum"], accent: ["hum"] },
         { date: "17 oct. 2003", titre: "Le patrimoine immatériel", texte: "Pratiques, savoir-faire, fêtes, repas : la convention de l'Unesco de 2003 protège ce qui se transmet de génération en génération et se recrée sans cesse.", montre: ["imm"], accent: ["imm"] }
       ],
-      source: "Schéma du site. Dates du cours."
+      source: "Schéma du site. Dates du chapitre."
     };
     ranger("t4-intro", 1, "t4mot");
   })();
@@ -333,7 +333,7 @@
         { date: "1996-2018", titre: "Financer au-delà de l'État", texte: "Fondation du patrimoine (1996), loi Aillagon sur le mécénat (2003), Loto du patrimoine (premier tirage le 14 septembre 2018) ; 846 millions d'euros de dons pour Notre-Dame.", montre: ["f1996", "a2003", "k2018"], accent: ["a2003"] },
         { date: "7 juil. 2016", titre: "Moderniser le droit", texte: "La loi LCAP remplace les secteurs sauvegardés par les « sites patrimoniaux remarquables » et intègre le patrimoine mondial dans le droit français.", montre: ["lcap"], accent: ["lcap"] }
       ],
-      source: "Frise du site en trois couloirs. Dates du cours."
+      source: "Frise du site en trois couloirs. Dates du chapitre."
     };
     ranger("t4-otc", 1, "t4etat");
   })();
@@ -363,7 +363,7 @@
         { date: "1987", titre: "Un bien à transmettre", texte: "Le rapport Brundtland définit le développement durable : répondre aux besoins du présent sans compromettre ceux des générations futures.", montre: ["dur"], cache: ["alerte"], accent: ["dur"] },
         { date: "Depuis 2000", titre: "Un puits de carbone", texte: "Avec le changement climatique, la forêt devient aussi un stock de carbone. Paul Crutzen propose le mot « Anthropocène » (2000), terme utilisé mais discuté par les géologues.", montre: ["carb"], cache: ["dur"], accent: ["carb"] }
       ],
-      source: "Schéma du site. Exemples et dates du cours (introduction et axe 1 du thème)."
+      source: "Schéma du site. Exemples et dates du chapitre (introduction et axe 1 du thème)."
     };
     ranger("t5-intro", 2, "t5regards");
   })();
@@ -395,7 +395,7 @@
         { date: "1769", titre: "Puiser dans les stocks", texte: "James Watt perfectionne la machine à vapeur : l'industrie mécanisée brûle le charbon, puis le pétrole. Pour la première fois, les sociétés puisent massivement dans ces stocks.", montre: ["watt"], accent: ["watt"] },
         { date: "1950-2025", titre: "La grande accélération", texte: "Le CO₂ passe d'environ 280 ppm avant l'ère industrielle à 430,5 ppm en mai 2025 (Mauna Loa) ; la population mondiale atteint 8 milliards le 15 novembre 2022.", montre: ["co2", "pop"], accent: ["co2"] }
       ],
-      source: "Schéma du site, sans échelle. Chiffres du cours (NOAA, ONU)."
+      source: "Schéma du site, sans échelle. Chiffres du chapitre (NOAA, ONU)."
     };
     ranger("t5-a1", 2, "t5energie");
   })();
@@ -430,7 +430,7 @@
         { date: "Années 1930", titre: "L'exode", texte: "Des centaines de milliers de personnes partent vers la Californie ; John Steinbeck raconte cet exode dans Les Raisins de la colère (1939).", montre: ["c5", "exode"], cache: ["c4"] },
         { date: "1935", titre: "L'État fédéral intervient", texte: "Le New Deal crée un service de conservation des sols : la catastrophe, produite par l'exploitation, conduit l'État à protéger les sols.", montre: ["soins", "c6"], cache: ["c5", "vent"], accent: ["soins"] }
       ],
-      source: "Coupe schématique du site, sans échelle. Faits du cours."
+      source: "Coupe schématique du site, sans échelle. Faits du chapitre."
     };
     ranger("t5-otc", 1, "t5dust");
   })();
@@ -460,7 +460,7 @@
         { date: "", titre: "Un nouveau paradigme", texte: "Une fois accepté, le nouveau paradigme devient à son tour la science normale.", montre: ["a4", "n5", "a5"], cache: ["marques"], accent: ["n5"] },
         { date: "1900-1927", titre: "Un exemple : la physique quantique", texte: "Entre 1900 et la fin des années 1920, la physique classique cède la place à la physique quantique ; au conseil Solvay de 1927, Einstein et Bohr débattent de son interprétation.", montre: ["ex"], accent: ["ex"] }
       ],
-      source: "Schéma du site d'après La Structure des révolutions scientifiques (Kuhn, 1962). Exemple du cours."
+      source: "Schéma du site d'après La Structure des révolutions scientifiques (Kuhn, 1962). Exemple du chapitre."
     };
     ranger("t6-intro", 2, "t6kuhn");
   })();
@@ -489,7 +489,7 @@
         { date: "2016-2022", titre: "La coopération européenne", texte: "L'UE n'a pas d'armée cyber, mais elle harmonise les règles (NIS, NIS 2) et sanctionne (premières sanctions le 30 juillet 2020, contre les auteurs de WannaCry et NotPetya).", montre: ["ue"], accent: ["ue"] },
         { date: "2017-2024", titre: "Protéger toute la société", texte: "Cybermalveillance.gouv.fr (2017) aide les particuliers ; pendant les Jeux de Paris 2024, l'ANSSI traite 548 événements ; la LPM 2024-2030 prévoit environ 4 milliards d'euros pour le cyber.", montre: ["cybm", "jo", "lpm"], accent: ["jo", "lpm"] }
       ],
-      source: "Schéma du site. Dates et chiffres du cours."
+      source: "Schéma du site. Dates et chiffres du chapitre."
     };
     ranger("t6-otc", 2, "t6cyberfr");
   })();

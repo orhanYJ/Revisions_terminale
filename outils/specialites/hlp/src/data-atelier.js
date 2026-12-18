@@ -13,7 +13,7 @@ HLP.ATELIER = [
       " ",
       { t: "l’année à peine a fini sa carrière,", m: 2, titre: "Personnification", n: "L’année « finit sa carrière » (sa course) : un an seulement a passé. Le temps est déjà un personnage." },
       "\n",
-      { t: "Et près des flots chéris qu’elle devait revoir,", m: 2, p: 1, titre: "L’absente", n: "« Elle » désigne la femme aimée, jamais nommée : l’absence est au cœur du poème. L’imparfait « devait » exprime un projet que la mort a brisé." },
+      { t: "Et près des flots chéris qu’elle devait revoir,", m: 2, p: 1, titre: "L’absente", n: "« Elle » désigne la femme aimée, jamais nommée : tout le poème tourne autour de cette absence. L’imparfait « devait » exprime un projet que la mort a brisé." },
       "\n",
       { t: "Regarde ! je viens seul m’asseoir sur cette pierre\nOù tu la vis s’asseoir !", m: 2, p: 1, titre: "La répétition qui fait entendre le manque", n: "Le même verbe, « s’asseoir », revient à la rime : le présent répète le passé, mais avec un mot de plus, « seul ». L’impératif « Regarde ! » prend le lac à témoin de cette solitude." },
       "\n[…]\n",
