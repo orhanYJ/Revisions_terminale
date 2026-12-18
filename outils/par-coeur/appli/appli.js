@@ -160,7 +160,7 @@
     if (!ids.length) return;
     var sites = [];
     ids.forEach(function (id) { sites = sites.concat(MATI[id].sites); });
-    patienter("Je prépare ta séance…", ids);
+    patienter("Préparation de la séance…", ids);
     chargerSites(sites, function () {
       var pl = planifier(ids, budget);
       if (!pl.et.length) { accueil(); annonce("Rien à revoir ni à découvrir dans ces matières pour l'instant"); return; }
@@ -172,7 +172,7 @@
     if (!ids.length) ids = VIS().filter(function (m) { return stats(m).vues; }).map(function (m) { return m.id; });
     var sites = [];
     ids.forEach(function (id) { sites = sites.concat(MATI[id].sites); });
-    patienter("Je mélange tes cartes…", ids);
+    patienter("Mélange des cartes…", ids);
     chargerSites(sites, function () {
       var garde = CARTES; CARTES = CARTES.filter(function (k) { return sites.indexOf(k.site) >= 0; });
       demarrer("libre");
@@ -205,7 +205,7 @@
     var m = MATI[id]; if (!m) return;
     if (!(history.state && history.state.apChap)) history.pushState({ apChap: 1 }, "");
     vueChap = id;
-    patienter("J'ouvre les chapitres…", [id]);
+    patienter("Ouverture des chapitres…", [id]);
     chargerSites(m.sites, function () { if (vueChap === id && !S) accueil(); }, erreurAppli);
   }
   window.addEventListener("popstate", function () {
