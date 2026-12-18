@@ -16,7 +16,8 @@
 
   /* t : sélecteur des blocs ; titre : où lire le texte qui sert d'empreinte ;
      avant : la zone se pose juste avant ce premier élément du bloc (navigation…), sinon à la fin du bloc ;
-     nom : complément du titre de la zone [fr, en] */
+     nom : complément du titre de la zone [fr, en] ;
+     tous : une zone sous chaque bloc, même sans partie réservée (sujets d'entraînement de Brick Lane) */
   var CIBLES = {
     "acl-lughnasa": [
       { t: ".cit-entry", titre: ".cit-head", cit: ".bq" },
@@ -27,7 +28,8 @@
     "acl-bricklane": [
       { t: ".cit-entry", titre: ".cit-head", cit: ".bq" },
       { t: "div[id^='chapitres-ch'].pane", nom: ["du chapitre", "of the chapter"] },
-      { t: "#roman-contexte" }
+      { t: "#roman-contexte" },
+      { t: "#entrainement-sujets .card", titre: ".tag", tous: true }
     ],
     "acl-oral": [
       { t: ".qcard", titre: ".qtext, blockquote", cit: ".qtext, blockquote" },
@@ -180,7 +182,7 @@
     var vus = {};
     liste.forEach(function (c) {
       document.querySelectorAll(c.t).forEach(function (bloc) {
-        if (!bloc.querySelector(".reserve-seul") || bloc.closest(".reserve-seul") || bloc.hasAttribute("data-ma")) return;
+        if ((!c.tous && !bloc.querySelector(".reserve-seul")) || bloc.closest(".reserve-seul") || bloc.hasAttribute("data-ma")) return;
         bloc.setAttribute("data-ma", "");
         var id = bloc.id;
         var t = c.titre ? bloc.querySelector(c.titre) : null;

@@ -1,0 +1,76 @@
+/* Mode sombre des trois sites d'ACL écrit (acl-ecrit, acl-lughnasa, acl-bricklane).
+   Posé par outils/acl-ecrit/installer.py dans le bloc « acl-sombre » du <head>.
+   La reliure (plat, barre d'outils, en-têtes de tableau) garde son bleu marine ; la page passe à l'encre de nuit,
+   les dorures restent. Réglage : html[data-theme="sombre"], posé par le script du même bloc. */
+html[data-theme="sombre"]{
+  color-scheme:dark;
+  --page:#12161F;
+  --page-2:#1A1F2B;
+  --surface:#171C27;
+  --rule:#2E3546;
+  --ink:#E9E4D8;
+  --ink-2:#A9AEBB;
+  --ribbon:#DC8193;
+  --gilt-dim:rgba(196,160,82,.32);
+  --or-texte:#D9B868;
+}
+html[data-theme="sombre"] body{background:var(--page);color:var(--ink);}
+/* surfaces blanches */
+html[data-theme="sombre"] .card,
+html[data-theme="sombre"] table,
+html[data-theme="sombre"] .filter input,
+html[data-theme="sombre"] .cit-entry,
+html[data-theme="sombre"] textarea.cit,
+html[data-theme="sombre"] textarea.cit.filled,
+html[data-theme="sombre"] .fiche-ref,
+html[data-theme="sombre"] .essay,
+html[data-theme="sombre"] .rw-after{background:var(--surface);}
+html[data-theme="sombre"] .card{box-shadow:none;}
+html[data-theme="sombre"] .card.soft{background:var(--page-2);}
+/* or foncé (lisible sur crème) : or clair sur la nuit */
+html[data-theme="sombre"] .eyebrow,
+html[data-theme="sombre"] .method-note .mn-label,
+html[data-theme="sombre"] ol.steps li::before,
+html[data-theme="sombre"] .cit-ki,
+html[data-theme="sombre"] .cit-entry .micro.span-note,
+html[data-theme="sombre"] .vref,
+html[data-theme="sombre"] .reveal,
+html[data-theme="sombre"] .rw-step,
+html[data-theme="sombre"] .search-res .hit .path{color:var(--or-texte);}
+/* le bleu marine utilisé comme couleur de texte devient doré */
+html[data-theme="sombre"] .tag,
+html[data-theme="sombre"] .gloss .term b,
+html[data-theme="sombre"] .cit-entry .micro b,
+html[data-theme="sombre"] .scene strong:first-of-type,
+html[data-theme="sombre"] .scene strong.titre-fait,
+html[data-theme="sombre"] .panel h5,
+html[data-theme="sombre"] .panel li strong,
+html[data-theme="sombre"] .fiche-ref b,
+html[data-theme="sombre"] .verdict .n{color:var(--gilt-2);}
+html[data-theme="sombre"] .cit-entry,
+html[data-theme="sombre"] .fiche-ref{border-left-color:#4A5D8A;}
+html[data-theme="sombre"] .recall .cit-entry.shown{border-left-color:var(--gilt);}
+html[data-theme="sombre"] .check input{accent-color:var(--gilt);}
+html[data-theme="sombre"] th{background:#1F2D4D;}
+html[data-theme="sombre"] .margin-note{background:rgba(220,129,147,.07);}
+html[data-theme="sombre"] .rw-before{background:rgba(220,129,147,.08);}
+html[data-theme="sombre"] .tag.red{border-bottom-color:rgba(220,129,147,.35);}
+html[data-theme="sombre"] .board{box-shadow:inset 0 -1px 0 var(--rule);}
+html[data-theme="sombre"] .sheet,
+html[data-theme="sombre"] .search{background:rgba(4,7,14,.7);}
+html[data-theme="sombre"] .search-res .hit mark{color:#fff;}
+/* liens « Par cœur » posés dans les pages */
+html[data-theme="sombre"] .pq-lien{background:var(--surface);border-color:var(--rule);border-left-color:var(--gilt);box-shadow:none;color:var(--ink);}
+/* l'appli « Par cœur » (Shadow DOM) garde son papier clair : ses couleurs viennent des variables de la page */
+html[data-theme="sombre"] #par-coeur{--page:#FBF9F3;--page-2:#F2EEE3;--rule:#DCD5C4;--ink:#1E2330;--ink-2:#5B6272;--ribbon:#8E2436;--gilt-dim:rgba(196,160,82,.34);color-scheme:light;}
+/* bouton de la barre d'outils */
+#btn-mode .lbl{display:none;}
+#btn-mode .ico{display:inline-flex;align-items:center;}
+#btn-mode svg{width:1.05rem;height:1.05rem;display:block;}
+#btn-mode .i-soleil{display:none;}
+html[data-theme="sombre"] #btn-mode .i-lune{display:none;}
+html[data-theme="sombre"] #btn-mode .i-soleil{display:block;}
+@media(min-width:700px){#btn-mode .lbl{display:inline;}#btn-mode .ico{display:none;}}
+html.mo #btn-mode svg{transition:transform .35s ease;}
+html.mo #btn-mode:active svg{transform:rotate(-30deg) scale(.9);}
+@media print{html[data-theme="sombre"]{color-scheme:light;--page:#FBF9F3;--page-2:#F2EEE3;--surface:#fff;--rule:#DCD5C4;--ink:#1E2330;--ink-2:#5B6272;--ribbon:#8E2436;}}
