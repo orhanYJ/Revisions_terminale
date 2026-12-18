@@ -306,7 +306,7 @@
     h += '<div class="chiffres"><div><b>' + CH.length + '</b><span>chapitres rédigés</span></div><div><b>' + nbQ + '</b><span>questions de QCM</span></div><div><b>' + nbC + '</b><span>cartes mémoire</span></div><div><b>' + Object.keys(CODE).filter(function (k) { return CODE[k].run !== false; }).length + '</b><span>extraits de code exécutés et vérifiés</span></div></div>';
     h += "<h2>Les chapitres</h2>";
     groupes().forEach(function (g) {
-      h += '<div class="dossier-acc mono"><span class="n">' + g.n + '</span> ' + g.dossier + '/ <span class="muet">— ' + esc(g.titre) + "</span></div><div class=\"grille\">";
+      h += '<div class="dossier-acc mono"><span class="n">' + g.n + '</span> ' + g.dossier + '/ <span class="muet"># ' + esc(g.titre) + "</span></div><div class=\"grille\">";
       g.ch.forEach(function (c) {
         if (c.enTravaux) { h += '<div class="carte-ch travaux" aria-disabled="true"><span class="fic">' + c.fichier + '</span><span class="nom">' + c.n + ". " + esc(c.titre) + '</span><span class="pied">En travaux</span></div>'; return; }
         h += '<a class="carte-ch" href="#' + c.id + '"><span class="fic">' + c.fichier + '</span><span class="nom">' + c.n + ". " + esc(c.titre) + '</span><span class="desc">' + esc(c.accroche) + '</span><span class="pied">' + c.idees.length + " notions · " + c.qcm.length + " QCM · " + c.cartes.length + " cartes</span></a>";
@@ -340,7 +340,7 @@
   function videoHTML(c) {
     var v = video(c);
     return (v.min ? '<p class="muet no-print">Environ ' + v.min + " min</p>" : "") +
-      '<div class="video-c no-print"><iframe src="serie/' + v.code + '.html?embed=1" title="Chapitre ' + c.n + " — " + esc(c.titre) + ' : le cours en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + v.code + '"></iframe></div>';
+      '<div class="video-c no-print"><iframe src="serie/' + v.code + '.html?embed=1" title="Chapitre ' + c.n + " : " + esc(c.titre) + ' en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + v.code + '"></iframe></div>';
   }
   function pageChapitre(c, r) {
     var sous = r.sous && !/^i\d+$/.test(r.sous) ? r.sous : "";
@@ -568,7 +568,7 @@
       c.idees.forEach(function (d, k) { INDEX.push({ t: texte(d.t), o: c.fichier + " · " + c.n + "." + (k + 1), x: texte(d.h), h: "#" + c.id + "/" + d.id }); });
       c.pieges.forEach(function (p) { INDEX.push({ t: texte(p.t), o: c.fichier + " · piège", x: texte(p.h), h: "#" + c.id }); });
       c.cartes.forEach(function (p) { INDEX.push({ t: texte(p.r), o: c.fichier + " · carte mémoire", x: texte(p.v), h: "#" + c.id + "/cartes" }); });
-      INDEX.push({ t: c.titre + " — exercices", o: c.fichier + " · exercices", x: c.ep.map(function (e) { return texte(e.titre + " " + e.enonce); }).join(" ") + " " + texte(c.ecrit.titre), h: "#" + c.id + "/exos" });
+      INDEX.push({ t: c.titre + " · exercices", o: c.fichier + " · exercices", x: c.ep.map(function (e) { return texte(e.titre + " " + e.enonce); }).join(" ") + " " + texte(c.ecrit.titre), h: "#" + c.id + "/exos" });
     });
     PROG.forEach(function (rb) { rb.items.forEach(function (it) { if (!it.ch) INDEX.push({ t: it.t, o: "programme.txt · bientôt · " + rb.t, x: texte(it.contenus + " " + it.capacites.join(" ")), h: "#programme/" + it.id }); }); });
     [[PAGE_EPREUVE, "#epreuve", "epreuve.md"], [PAGE_RESSOURCES, "#ressources", "ressources.url"]].forEach(function (p) {

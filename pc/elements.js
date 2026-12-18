@@ -126,7 +126,7 @@
         h += id ? '<a href="#" data-go="' + id + '"' + st + '><i></i>' + ti + "</a>" : '<a class="vide" aria-disabled="true"' + st + '><i></i>' + ti + "</a>";
       }
     }
-    if (document.getElementById("page-tpece")) h += '<h6>Outils</h6><a href="#" data-go="tpece"><i></i>TP · ECE — gestes et montages</a>';
+    if (document.getElementById("page-tpece")) h += '<h6>Outils</h6><a href="#" data-go="tpece"><i></i>TP · ECE : gestes, montages et Latis Pro</a>';
     h += '<svg class="el-fond" viewBox="0 0 200 170" aria-hidden="true"><g fill="none" stroke="var(--orange)" stroke-width="3"><path d="M100 14L140 37V83L100 106L60 83V37Z"/><path d="M140 83L178 105M100 106V150L136 166"/></g><g fill="var(--orange)"><circle cx="178" cy="105" r="8"/><circle cx="136" cy="166" r="7"/></g></svg>';
     nav.innerHTML = h;
     nav.addEventListener("click", function (e) {

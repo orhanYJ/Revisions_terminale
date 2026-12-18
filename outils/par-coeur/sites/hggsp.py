@@ -335,7 +335,7 @@ def chapitre(cid, C, th, deja, frise):
     dates = [c for c in fc if c["g"] in ("date", "chiffre")]
     groupes = [("Notions et repères", notions), ("Acteurs et auteurs", gens), ("Dates et chiffres", dates),
                ("Exemples précis", cartes_exemples(cid, C)), ("L'essentiel et le sujet", cartes_points(cid, C))]
-    return {"id": cid, "titre": "T%d · %s — %s" % (th["n"], partie, brut(C["t"]).rstrip(".")),
+    return {"id": cid, "titre": "T%d · %s · %s" % (th["n"], partie, brut(C["t"]).rstrip(".")),
             "court": "T%d %s · %s" % (th["n"], COURTS[partie], raccourci(C["t"])), "paquets": paquets(groupes)}
 
 

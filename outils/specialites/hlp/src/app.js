@@ -116,7 +116,7 @@
   function videoHTML(e) {
     var v = video(e);
     return (v.min ? '<div class="lecture"><p class="non-imp">Environ ' + v.min + " min</p></div>" : "") +
-      '<div class="video-c non-imp"><iframe src="serie/' + v.code + '.html?embed=1" title="Entrée ' + e.num + " — " + esc(e.titre) + ' : le cours en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + v.code + '"></iframe></div>';
+      '<div class="video-c non-imp"><iframe src="serie/' + v.code + '.html?embed=1" title="Entrée ' + e.num + " : " + esc(e.titre) + ' en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + v.code + '"></iframe></div>';
   }
   function pageEntree(e, sous) {
     var h = '<header class="page-entete"><p class="surtitre">' + NOM_SEM[sem(e)] + ' · <span class="nw">Entrée ' + e.num + "</span></p><h1>" + e.titre + '</h1><p class="chapo">' + e.chapo + "</p></header>";
@@ -155,7 +155,7 @@
   function textesHTML(e) {
     var h = '<div class="lecture"><p>' + e.textesIntro + "</p>";
     e.textes.forEach(function (t) {
-      h += '<article class="texte" id="' + t.id + '"><header><h3>' + t.auteur + " — <i>" + t.oeuvre + '</i></h3><span class="ref">' + t.ref + "</span></header>" +
+      h += '<article class="texte" id="' + t.id + '"><header><h3>' + t.auteur + ", <i>" + t.oeuvre + '</i></h3><span class="ref">' + t.ref + "</span></header>" +
         (t.extrait ? '<blockquote class="extrait' + (t.vers ? " vers" : "") + '">' + t.extrait + "</blockquote>" : "") +
         '<div class="corps"><h4>Contexte</h4><p>' + t.contexte + "</p><h4>Analyse littéraire</h4>" + t.analyse + "<h4>Enjeu philosophique</h4>" + t.enjeu +
         "<h4>Liens avec d’autres œuvres</h4><p>" + t.liens + "</p></div></article>";
@@ -179,7 +179,7 @@
       h += "<h3>Conclusion rédigée</h3><div class='redige'>" + c.concl + "</div>";
     });
     if (e.annales && e.annales.length) h += ORN + "<h2>Déjà tombé au bac</h2><p class='mute petit'>Sujets officiels de métropole</p><ul class='puces'>" +
-      e.annales.map(function (a) { return "<li><b>" + a[0] + "</b> — " + a[1] + "<br><i>" + a[2] + "</i></li>"; }).join("") + "</ul>";
+      e.annales.map(function (a) { return "<li><b>" + a[0] + "</b> : " + a[1] + "<br><i>" + a[2] + "</i></li>"; }).join("") + "</ul>";
     if (e.entrainement && e.entrainement.length) h += "<h2>Autres sujets d’essai, avec des pistes</h2>" +
       e.entrainement.map(function (x) { return '<details class="pli"><summary>' + x[0] + '</summary><div class="dedans">' + x[1] + "</div></details>"; }).join("");
     return h + "</div>";
@@ -234,7 +234,7 @@
     h += '<div data-anim="frise-mouvements"></div>';
     h += '<div class="frise lecture" id="frise">';
     friseComplete().forEach(function (p) {
-      h += '<div class="periode">' + p.nom + "<small>" + p.dates + " — " + p.def + "</small></div>";
+      h += '<div class="periode">' + p.nom + "<small>" + p.dates + " : " + p.def + "</small></div>";
       p.evts.forEach(function (ev) {
         h += '<div class="evt' + (ev[2] === "hist" ? " hist" : "") + '" data-f="' + ev[2] + '"><span class="an">' + ev[0] + "</span>" + ev[1] + "</div>";
       });
@@ -398,7 +398,7 @@
       INDEX.push({ t: "Sujet type bac : " + brut(e.sujet.ref), c: e.titre, h: "#" + e.id + "/sujet", x: brut(e.sujet.q1.q + " " + e.sujet.q2.q) });
     });
     D.NOTIONS.forEach(function (n) { INDEX.push({ t: brut(n.n), c: "Tableau des notions", h: "#notions", x: brut(n.d + " " + n.dist + " " + n.a) }); });
-    D.FRISE.forEach(function (p) { p.evts.forEach(function (ev) { INDEX.push({ t: ev[0] + " — " + brut(ev[1]).slice(0, 80), c: "Frise · " + brut(p.nom), h: "#frise", x: brut(ev[1]) }); }); });
+    D.FRISE.forEach(function (p) { p.evts.forEach(function (ev) { INDEX.push({ t: ev[0] + " : " + brut(ev[1]).slice(0, 80), c: "Frise · " + brut(p.nom), h: "#frise", x: brut(ev[1]) }); }); });
     D.S2.forEach(function (e) { if (!prevu2(e.num)) INDEX.push({ t: e.titre, c: "Semestre 2 · Bientôt", h: "#s2", x: brut(e.resume + " " + e.questions.join(" ")) }); });
     D.QUI.forEach(function (q) { INDEX.push({ t: "« " + brut(q.c) + " »", c: "Citation · " + q.a, h: "#qui", x: q.a + " " + q.o }); });
     D.PAGES_IDX.forEach(function (p) { INDEX.push(p); });

@@ -79,7 +79,7 @@
         {"t": "compare", "fr": "Ça dépend de toi.", "faux": "It depends of you.", "vrai": "It depends on you.", "pourquoi": "« De » ne se traduit pas mot à mot : <i>depend</i> veut <i>on</i>."},
         {"t": "compare", "fr": "Peux-tu m'expliquer la règle ?", "faux": "Can you explain me the rule?", "vrai": "Can you explain the rule to me?", "pourquoi": "On explique quelque chose <b>à</b> quelqu'un : <i>explain sth to sb</i>. Jamais <i>explain me</i>."},
         {"t": "compare", "fr": "Nous avons discuté du projet.", "faux": "We discussed about the project.", "vrai": "We discussed the project.", "pourquoi": "<i>Discuss</i> n'a pas de préposition."},
-        {"t": "astuce", "h": "Apprends chaque verbe dans une phrase courte, avec sa préposition (<i>It depends on…</i>, <i>I'm waiting for…</i>). Retiens aussi la petite liste des verbes sans préposition : <i>discuss, enter, answer, attend, lack, reach, marry, remember</i>."}
+        {"t": "astuce", "h": "Apprends chaque verbe dans une phrase courte, avec sa préposition (<i>It depends on…</i>, <i>I'm waiting for…</i>). Apprends aussi la petite liste des verbes sans préposition : <i>discuss, enter, answer, attend, lack, reach, marry, remember</i>."}
       ]
     }
   ]
