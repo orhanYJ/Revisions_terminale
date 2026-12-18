@@ -57,7 +57,7 @@
     });
     if (THEMES.some(function (t) { return t.statut !== "redige" && t.statut !== "travaux"; })) h += '<h2>À venir</h2>';
     THEMES.forEach(function (t) { if (t.statut !== "redige" && t.statut !== "travaux") h += '<a href="#' + t.id + '" data-r="' + t.id + '">' + ic("th" + t.n) + '<span>Thème ' + t.n + '</span><span class="bt">BIENTÔT</span></a>'; });
-    h += '<h2>Préparer le bac</h2><a href="#epreuve" data-r="epreuve">' + ic("stylo") + 'L\'épreuve</a><a href="#entrainement" data-r="entrainement">' + ic("cible") + 'Entraînement</a><a href="#ressources" data-r="ressources">' + ic("livre") + 'Ressources</a>';
+    h += '<h2>Préparer le bac</h2><a href="#epreuve" data-r="epreuve">' + ic("stylo") + 'L\'épreuve</a><a href="#entrainement" data-r="entrainement">' + ic("cible") + 'Entraînement</a><a href="#lexique" data-r="lexique">' + ic("lexique") + 'Lexique</a><a href="#ressources" data-r="ressources">' + ic("livre") + 'Ressources</a>';
     $("#nav").innerHTML = h;
     $("#nav-fermer").addEventListener("click", fermerNav);
   }
@@ -100,6 +100,7 @@
     else if (h === "epreuve") pageEpreuve();
     else if (h === "ressources") pageRessources();
     else if (h === "entrainement") pageEntrainement();
+    else if (h === "lexique") pageLexique();
     else { base = "accueil"; pageAccueil(); }
     $$("#nav a").forEach(function (a) { a.classList.toggle("actif", a.getAttribute("data-r") === base); });
     habiller(base);
@@ -712,6 +713,43 @@
     lance();
   }
 
+  /* ---------------- lexique ---------------- */
+  /* notions clés des dossiers des thèmes rédigés, puis cartes mémoire choisies dans LEXIQUE_FC (data-lexique.js) ;
+     un thème en travaux n'a plus ni dossier ni chapitres dans la page, il n'apporte donc rien ici */
+  function lexique() {
+    var l = [], vus = {};
+    function aj(t, d, src, lien, th) { var k = norm(t); if (vus[k]) return; vus[k] = 1; l.push({ t: t, d: d, src: src, lien: lien, th: th, cle: k.replace(/^[^a-z0-9]+/, ""), n: norm(t + " " + d) }); }
+    THEMES.forEach(function (t) { if (t.statut === "redige" && DOSSIERS[t.id]) DOSSIERS[t.id].notions.forEach(function (n) { aj(n[0], n[1], "T" + t.n + " · notion clé", ["#" + t.id + ":plan", "Dossier du thème " + t.n], t.id); }); });
+    var choix = typeof LEXIQUE_FC !== "undefined" ? LEXIQUE_FC : {};
+    ORDRE.forEach(function (id) { var c = CHAPS[id], pris = choix[id] || []; c.fc.forEach(function (f) { if (pris.indexOf(f[0]) >= 0) aj(f[0], f[1], c.code, ["#" + id, typo(c.t)], c.th); }); });
+    return l.sort(function (a, b) { return a.cle.localeCompare(b.cle, "fr"); });
+  }
+  var LEX = null;
+  function pageLexique() {
+    if (!LEX) LEX = lexique();
+    var ths = TH_RED.filter(function (t) { return LEX.some(function (e) { return e.th === t; }); });
+    var h = '<div class="page"><div class="fil"><a href="#accueil">Programme</a> · Lexique</div><h1 class="titre">Lexique<span class="ligne-rouge"></span></h1>';
+    h += '<div class="lex-outils"><label class="sr" for="lex-q">Chercher un terme</label><input id="lex-q" type="search" placeholder="Chercher (ex. ZEE, dissuasion…)" autocomplete="off" autocapitalize="off" spellcheck="false">';
+    if (ths.length > 1) h += '<div class="puces" id="lex-th" role="group" aria-label="Thème"><button data-th="" aria-pressed="true">Tout</button>' + ths.map(function (t) { return '<button data-th="' + t + '" aria-pressed="false">Thème ' + t.slice(1) + '</button>'; }).join("") + '</div>';
+    h += '</div><div id="lex-l"></div></div>';
+    APP.innerHTML = h;
+    function remplir() {
+      var mots = norm($("#lex-q").value).split(/\s+/).filter(Boolean), b = $("#lex-th button[aria-pressed='true']"), th = b ? b.getAttribute("data-th") : "";
+      var x = "", lettre = "";
+      LEX.forEach(function (e) {
+        if (th && e.th !== th) return;
+        if (!mots.every(function (m) { return e.n.indexOf(m) >= 0; })) return;
+        var L = e.cle.charAt(0).toUpperCase();
+        if (L !== lettre) { x += (lettre ? '</div>' : '') + '<h2 class="lex-lettre" aria-hidden="true">' + L + '</h2><div class="fiches-r">'; lettre = L; }
+        x += '<article class="fiche-r lex-f"><header><span>' + esc(e.src) + '</span></header><h4>' + typo(e.t) + '</h4><p>' + typo(e.d) + '</p><a class="lex-voir" href="' + e.lien[0] + '">' + e.lien[1] + ' →</a></article>';
+      });
+      $("#lex-l").innerHTML = x ? x + '</div>' : '<p class="vide-l">Aucun terme ne correspond</p>';
+    }
+    $("#lex-q").addEventListener("input", remplir);
+    $$("#lex-th button").forEach(function (b) { b.addEventListener("click", function () { $$("#lex-th button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); remplir(); }); });
+    remplir();
+  }
+
   /* ---------------- recherche plein écran ---------------- */
   var INDEX = null;
   function construireIndex() {
@@ -727,6 +765,7 @@
       DOSSIERS[t].frise.forEach(function (e) { INDEX.push({ t: e[3] + " (" + e[1] + ")", s: "Frise · thème " + t.slice(1), x: e[4], h: "#" + t + ":frise" }); });
     });
     THEMES.forEach(function (t) { if (t.statut === "travaux") return; INDEX.push({ t: "Thème " + t.n + " · " + t.titre, s: t.statut === "redige" ? "Dossier" : "Bientôt", x: t.obj + " " + [t.intro].concat(t.axes, [t.otc]).map(function (b) { return b.t + " " + b.j.join(" "); }).join(" "), h: "#" + t.id }); });
+    INDEX.push({ t: "Lexique", s: "Bac", x: lexique().map(function (e) { return sans(e.t); }).join(" ; "), h: "#lexique" });
     INDEX.push({ t: "L'épreuve écrite", s: "Bac", x: "durée 4 heures coefficient 16 dissertation étude critique grand oral thèmes évaluables 2027", h: "#epreuve" });
     INDEX.forEach(function (e) { e.n = norm(e.t + " " + e.x); e.nt = norm(e.t); });
   }

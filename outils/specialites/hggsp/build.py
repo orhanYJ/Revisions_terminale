@@ -100,6 +100,20 @@ def compacter(c):
     return c
 
 
+def lexique_fc():
+    """Chaque terme de LEXIQUE_FC (src/data-lexique.js) doit être le recto d'une carte mémoire de son chapitre."""
+    r = subprocess.run(["node", "-e", "const vm=require('vm'),fs=require('fs'),p=require('path');const c={};vm.createContext(c);"
+                        "for(const f of process.argv.slice(1))vm.runInContext(fs.readFileSync(f,'utf8'),c);"
+                        "const C=vm.runInContext('CHAPS',c),L=vm.runInContext('typeof LEXIQUE_FC===\"undefined\"?{}:LEXIQUE_FC',c),pb=[];"
+                        "for(const[id,l]of Object.entries(L)){if(!C[id]){pb.push('chapitre inconnu '+id);continue}"
+                        "const r=C[id].fc.map(x=>x[0]);for(const t of l)if(!r.includes(t))pb.push(id+' : '+t)}"
+                        "if(pb.length){console.error(pb.join('\\n'));process.exit(1)}"]
+                       + [os.path.join(SRC, f) for f in ["data-commun.js"] + sorted(os.path.basename(f) for f in glob.glob(os.path.join(SRC, "data-*.js")) if not f.endswith("data-commun.js"))],
+                       capture_output=True, text=True, encoding="utf-8")
+    if r.returncode:
+        sys.exit("LEXIQUE_FC : carte introuvable\n" + r.stderr[-1500:])
+
+
 def main():
     if "--sans-cartes" not in sys.argv or not os.path.exists(os.path.join(SRC, "cartes.json")):
         cartes()
@@ -108,6 +122,7 @@ def main():
         r = subprocess.run(["node", "--check", os.path.join(SRC, f)], capture_output=True, text=True)
         if r.returncode:
             sys.exit("Erreur de syntaxe dans " + f + "\n" + r.stderr)
+    lexique_fc()
     html = lire("shell.html")
     if EN_TRAVAUX:
         r = subprocess.run(["node", os.path.join(ICI, "travaux.js"), SRC, os.path.join(SRC, "cartes.json"), json.dumps(EN_TRAVAUX)] + fichiers,
