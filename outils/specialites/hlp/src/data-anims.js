@@ -50,7 +50,7 @@ Object.assign(HLP.ANIMS, {
       { montre: ["u"], legende: "<b>Il a une condition politique :</b> la liberté de faire un usage public de sa raison." },
       { montre: ["c"], legende: "<b>Conclusion :</b> un individu seul en sort difficilement, mais un public libre s’éclaire peu à peu." }
     ] },
-  "e1-kant-lecture": { type: "texte", atelier: 2, titre: "Lecture animée : Kant, « Qu’est-ce que les Lumières ? »", intro: "Les mouvements du texte (définition, devise, causes) s’allument au fil de la lecture." },
+  "e1-kant-lecture": { type: "texte", atelier: 2, titre: "Lecture animée : Kant, « Qu’est-ce que les Lumières ? »", intro: "Trois mouvements : la définition, la devise, les causes" },
   "e2-madeleine": { type: "graphe", titre: "La mémoire involontaire : comment revient le souvenir (Proust, 1913)", w: 640, h: 450,
     intro: "Le phénomène, pas à pas : une sensation présente fait revivre un passé que l’effort de mémoire ne retrouvait pas.",
     noeuds: [
@@ -74,7 +74,7 @@ Object.assign(HLP.ANIMS, {
       { montre: ["g"], legende: "<b>La révélation</b> est soudaine : c’est le propre de la mémoire involontaire." },
       { montre: ["h"], legende: "<b>Tout un monde renaît :</b> c’est le point de départ de Combray, et de toute la Recherche." }
     ] },
-  "e2-lac-lecture": { type: "texte", atelier: 0, titre: "Lecture animée : Lamartine, « Le Lac »", intro: "Les trois mouvements du poème et ses procédés s’allument vers après vers." },
+  "e2-lac-lecture": { type: "texte", atelier: 0, titre: "Lecture animée : Lamartine, « Le Lac »", intro: "Trois mouvements : la condition humaine, le retour au lac, la voix de l’aimée" },
   "e2-dire": { type: "graphe", titre: "Peut-on dire ce qu’on ressent ? Un schéma d’argumentation", w: 640, h: 430,
     intro: "Comment construire une réponse à la question du programme sur le langage commun et l’expérience singulière.",
     noeuds: [

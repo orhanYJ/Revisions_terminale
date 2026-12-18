@@ -541,7 +541,7 @@
         $$(".ev").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
         b.classList.add("vu");
         rejouer(info);
-        info.innerHTML = '<b class="tt" style="--c:' + couleur(D, e[2]) + '"></b><br><b>' + typo(e[3]) + '</b> — ' + typo(e[4]);
+        info.innerHTML = '<b class="tt" style="--c:' + couleur(D, e[2]) + '"></b><br><b>' + typo(e[3]) + '</b>. ' + typo(e[4]);
         var tt = $(".tt", info), d = sans(e[1]), n = 0;
         if (!MO()) tt.textContent = d;
         else { tt.textContent = ""; clearInterval(info._t); info._t = setInterval(function () { n++; tt.textContent = d.slice(0, n) + (n < d.length ? "▌" : ""); if (n >= d.length) clearInterval(info._t); }, 40); }
@@ -697,7 +697,7 @@
         qcm(z, melange(qs).slice(0, 15), true);
       } else {
         var fc = []; chaps().forEach(function (c) { fc = fc.concat(CHAPS[c].fc); });
-        (portee === "tout" ? Object.keys(DOSSIERS) : DOSSIERS[portee] ? [portee] : []).forEach(function (t) { (DOSSIERS[t].frise || []).forEach(function (e) { fc.push(["Date : " + sans(e[3]), e[1] + " — " + e[4]]); }); });
+        (portee === "tout" ? Object.keys(DOSSIERS) : DOSSIERS[portee] ? [portee] : []).forEach(function (t) { (DOSSIERS[t].frise || []).forEach(function (e) { fc.push(["Date : " + sans(e[3]), e[1] + ". " + e[4]]); }); });
         cartesMemoire(z, fc);
       }
     }
