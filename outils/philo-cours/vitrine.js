@@ -9,7 +9,7 @@ var COURS_PUBLIC={
    {n:"3",nom:"La liberté politique",sous:"La liberté du citoyen et l'État"}],
   sections:[
    {id:"determinismes",titre:"Liberté et déterminismes",notions:["liberte","nature"],blocs:[
-    {t:"p",h:"Être libre, c'est d'abord ne pas subir de contrainte : la liberté s'oppose à la contrainte. Une chose libre est une chose qui ne rencontre pas d'obstacle, et la liberté se définit d'abord comme un mouvement non contraint, sans obstacles."},
+    {t:"p",h:"Être libre, c'est d'abord ne subir aucune contrainte : en ce premier sens, la liberté s'oppose à la contrainte. Une chose libre ne rencontre pas d'obstacle, et la liberté se définit alors comme un mouvement non contraint, sans obstacles."},
     {t:"liste",titre:"Ce qui nous conditionne",items:["l'éducation","l'habitude","les sentiments : la crainte, la peur…","autrui","la hiérarchie","les capacités du corps","les lois de la nature"]},
     {t:"p",h:"La liberté rencontre donc un ensemble d'obstacles : ce sont les <strong>déterminismes</strong>."},
     {t:"liste",titre:"Trois sortes de déterminismes",items:["<strong>physiques</strong> : le corps, l'anatomie, les lois de la nature (la gravité…)","<strong>psychologiques</strong> : les sentiments, les émotions","<strong>socioculturels</strong> : l'époque, la langue, la géographie, l'environnement (très puissant), l'éducation, l'habitude, la famille"]},
@@ -17,7 +17,7 @@ var COURS_PUBLIC={
     {t:"p",h:"Les deux sont indépendantes : être privé de la liberté d'agir ne supprime pas la liberté de vouloir. En revanche, la liberté de volonté agit sur la liberté d'action : elle en est la <strong>cause</strong>. C'est donc elle qu'il faut interroger."}]},
    {id:"auteur",titre:"Suis-je l'auteur de ma volonté ?",notions:["liberte","science"],blocs:[
     {t:"p",h:"Tout déterminisme peut empêcher l'action : directement s'il est physique, indirectement s'il est psychologique, social ou culturel, puisqu'il agit alors sur la volonté."},
-    {t:"p",h:"La question de la liberté de volonté est donc de savoir si ma volonté peut être l'effet de causes extérieures à elle. Dire que cette liberté existe, c'est dire que ma volonté est la seule cause de mon action."},
+    {t:"p",h:"Pour la liberté de volonté, la question est donc de savoir si ma volonté peut être l'effet de causes extérieures à elle. Dire que cette liberté existe, c'est dire que ma volonté est la seule cause de mon action."},
     {t:"chaine"},
     {t:"p",h:"Si tout est l'effet d'une cause extérieure, chaque chose renvoie à une cause qui la précède : si je suis né, c'est parce que mes parents m'ont conçu ; s'ils sont nés, c'est parce que leurs parents les ont conçus, et ainsi de suite."},
     {t:"def",mot:"Libre arbitre",h:"La capacité de faire des choix sans que ces choix soient les effets de causes extérieures : mes choix ne sont influencés que par moi."},
@@ -28,7 +28,7 @@ var COURS_PUBLIC={
     {t:"dist",g:"Liberté en droit",gd:"La liberté formelle (<em>de jure</em>) : ce que la loi permet.",d:"Liberté de fait",dd:"La liberté réelle (<em>de facto</em>) : la puissance, la capacité réelle de faire ce que l'on veut. Elle dépend des moyens (financiers, physiques, intellectuels) d'atteindre la fin que l'on vise : l'objectif, le but, en grec le <em>télos</em>."},
     {t:"ex",h:"En droit, un pauvre est aussi libre qu'un riche ; en fait, celui qui a plus de moyens est plus libre de faire ce qu'il veut. La prison, elle, ôte la liberté de fait : elle empêche de donner à son corps le mouvement que l'on veut."},
     {t:"p",h:"La liberté de fait se dit elle-même en deux sens : la liberté d'action, qui est un pouvoir, et la liberté de volonté, qui est un choix."},
-    {t:"p",h:"Un choix libre peut être délibéré, et spontané, c'est-à-dire non contraint. Il peut aussi être un choix pour lequel on n'a aucune raison, voire toutes les raisons contre. Inversement, si je fais quelque chose d'utile parce que j'en ai envie, ou parce que des raisons m'y poussent, est-ce encore un choix libre ?"}]},
+    {t:"p",h:"Un choix libre peut être à la fois délibéré et spontané, c'est-à-dire non contraint. Il peut aussi être un choix pour lequel on n'a aucune raison, voire toutes les raisons contre. Inversement, si je fais quelque chose d'utile parce que j'en ai envie, ou parce que des raisons m'y poussent, est-ce encore un choix libre ?"}]},
    {id:"volonte",titre:"Volonté et désir",notions:["liberte","raison"],blocs:[
     {t:"dist",g:"Volonté",gd:"La dimension rationnelle : c'est là qu'est la liberté. Dans la volonté, je suis actif, à travers ma propre raison : je suis mon propre moteur.",d:"Désir",dd:"Les sentiments, l'irrationnel, le non-réfléchi : ce qui diffère de la raison."},
     {t:"p",h:"Être libre, ce serait alors s'affranchir de ses passions pour ne garder que le rationnel."},
@@ -44,21 +44,21 @@ var COURS_PUBLIC={
    {id:"motifs",titre:"Motifs et mobiles",notions:["liberte","raison","conscience"],blocs:[
     {t:"p",h:"Nos raisons d'agir, nos déterminations, sont de deux sortes."},
     {t:"dist",g:"Motifs",gd:"Des raisons rationnelles, morales, intellectuelles, plutôt conscientes et réfléchies. Par exemple : se protéger, exercer sa profession.",d:"Mobiles",dd:"Des raisons passionnelles (vengeance, haine, jalousie, rancœur), pas toujours conscientes, souvent subies : elles relèvent de l'affectivité."},
-    {t:"p",h:"La liberté de volonté correspond à une indépendance vis-à-vis des mobiles. Plus je suis libre, plus ma volonté est autonome et plus elle agit à partir de raisons rationnelles, les motifs."},
+    {t:"p",h:"La liberté de volonté consiste à être indépendant des mobiles. Plus je suis libre, plus ma volonté est autonome, et plus elle agit à partir de raisons rationnelles : les motifs."},
     {t:"dist",g:"Autonomie",gd:"Se donner à soi-même sa règle (en grec, <em>autos</em> : soi-même ; <em>nomos</em> : la loi).",d:"Hétéronomie",dd:"Recevoir sa règle d'autre chose que soi (en grec, <em>heteros</em> : autre)."},
     {t:"dist",g:"Liberté relative",gd:"L'indépendance vis-à-vis des mobiles : agir par des motifs.",d:"Liberté absolue",dd:"S'affranchir des mobiles et aussi des motifs."}]},
    {id:"descartes",titre:"La liberté absolue : Descartes",notions:["liberte","verite","conscience","raison"],blocs:[
     {t:"p",h:"Descartes (1596-1650) : <em>Méditations métaphysiques</em>, <em>Principes de la philosophie</em>, <em>Discours de la méthode</em>."},
     {t:"cit",h:"Que la liberté de notre volonté se connaît sans preuve, par la seule expérience que nous en avons.",ref:"Descartes, Principes de la philosophie, première partie, titre de l'article 39"},
-    {t:"p",h:"Pour Descartes, notre puissance de choisir (d'« élire ») est la preuve de la liberté absolue. C'est une expérience subjective, intérieure, propre à chaque sujet."},
-    {t:"p",h:"Cette expérience doit être <strong>immédiate</strong> : sans médiation, sans intermédiaire. Je n'ai pas besoin de réfléchir pour la faire, puisque la réflexion serait un intermédiaire entre le sujet et son choix. Le sujet a l'intuition de sa liberté ; il ne la déduit pas."},
+    {t:"p",h:"Pour Descartes, notre puissance de choisir (d'« élire ») est la preuve de la liberté absolue. C'est une expérience subjective : chacun la fait en lui-même."},
+    {t:"p",h:"Cette expérience doit être <strong>immédiate</strong>, sans médiation ni intermédiaire. Je n'ai pas besoin de réfléchir pour la faire, puisque la réflexion s'interposerait entre le sujet et son choix. Le sujet a l'intuition de sa liberté ; il ne la déduit pas."},
     {t:"dist",g:"Intuition",gd:"Une connaissance directe, sans raisonnement. Les axiomes sont connus ainsi : on ne les démontre pas.",d:"Déduction",dd:"Une connaissance indirecte, réfléchie, obtenue par inférence."},
-    {t:"p",h:"La liberté absolue est une <strong>évidence</strong> : elle s'impose, au rang d'un axiome, d'un principe. Il est évident, par exemple, que le tout est plus grand que la partie. Le but de la philosophie cartésienne est d'aiguiser l'esprit pour saisir l'évidence, en s'exerçant par exemple sur les mathématiques."},
+    {t:"p",h:"La liberté absolue est une <strong>évidence</strong> : elle s'impose, au rang d'un axiome, d'un principe. Il est évident, par exemple, que le tout est plus grand que la partie. La philosophie cartésienne cherche à aiguiser l'esprit pour qu'il saisisse l'évidence, en s'exerçant par exemple sur les mathématiques."},
     {t:"dist",g:"Méthode d'analyse",gd:"Aller du complexe au simple.",d:"Méthode de synthèse",dd:"Aller du simple au complexe."},
     {t:"h",h:"Le cogito"},
     {t:"p",h:"Le cogito est le résultat d'une méthode d'analyse : la méthode du doute. Dans les <em>Méditations métaphysiques</em>, Descartes doute de tout ce dont on peut douter : que la Terre soit ronde, que je sois là où je crois être, que ce corps soit le mien, puisque je pourrais rêver. Il va jusqu'à supposer un <strong>malin génie</strong>, une sorte de dieu trompeur."},
     {t:"def",mot:"Doute hyperbolique",h:"Le doute le plus général, étendu à tout : aux sens, aux vérités rationnelles (les sciences, les mathématiques), à l'existence même des choses."},
-    {t:"p",h:"À l'issue de ce doute, une seule chose reste indubitable : au moment où je doute, je ne peux pas douter que je doute. Je pense, donc je suis : c'est le <em>cogito</em> (« <em>cogito, ergo sum</em> »). Descartes découvre ainsi la première vérité dans l'ordre de la connaissance ; son but est de trouver les critères de la vérité."},
+    {t:"p",h:"À l'issue de ce doute, une seule chose reste indubitable : au moment où je doute, je ne peux pas douter que je doute. Je pense, donc je suis : c'est le <em>cogito</em> (« <em>cogito, ergo sum</em> »). Descartes découvre ainsi la première vérité dans l'ordre de la connaissance, car il cherche les critères de la vérité."},
     {t:"p",h:"Le cogito prouve la liberté absolue de la volonté : je suis capable de me libérer de toutes mes opinions, de douter de toutes les vérités, de me rendre indépendant de tout, même des motifs. Ce qui caractérise la liberté absolue, c'est cette indépendance à l'égard des motifs, que je peux suspendre en doutant de leur vérité."}]},
    {id:"indifference",titre:"La liberté d'indifférence",notions:["liberte","raison"],blocs:[
     {t:"def",mot:"Liberté d'indifférence",h:"Une situation théorique où il m'est indifférent de choisir A ou B."},
@@ -69,7 +69,7 @@ var COURS_PUBLIC={
     {t:"def",mot:"Libre arbitre",h:"La possibilité pour la volonté de prendre des décisions de façon absolument libre, indépendante de tout mobile et de tout motif."},
     {t:"balance"},
     {t:"p",h:"C'est l'entendement, la raison, qui perçoit les motifs et les mobiles de l'action ; mais c'est toujours la volonté qui tranche, indépendamment des données de l'entendement."},
-    {t:"p",h:"Prendre la moins bonne option juste pour prouver sa liberté, n'est-ce pas encore être déterminé ? Le désir de prouver sa liberté deviendrait alors un motif qui pousse à choisir la moins bonne option."},
+    {t:"p",h:"Prendre la moins bonne option juste pour prouver sa liberté, n'est-ce pas encore être déterminé ? Le désir de prouver sa liberté deviendrait alors le motif qui fait choisir cette option."},
     {t:"ex",h:"Un enfant qui dit « non » juste pour dire non : son motif est de mettre à l'épreuve son libre arbitre, et c'est déjà un exercice du libre arbitre."},
     {t:"cit",h:"Lorsqu'une raison fort évidente nous meut d'un côté, bien que, moralement parlant, nous ne puissions guère aller à l'opposé, absolument parlant, néanmoins, nous le pouvons. Car il nous est toujours permis de nous retenir de poursuivre un bien clairement connu, ou d'admettre une vérité évidente, pourvu seulement que nous pensions que c'est un bien de témoigner par là la liberté de notre franc arbitre.",ref:"Descartes, lettre au P. Mesland, 9 février 1645 (lettre écrite en latin, traduction)"},
     {t:"p",h:"Mais choisir sans raison n'est pas la meilleure manière d'être libre. Pour Descartes, l'indifférence est « le plus bas degré de la liberté » ; l'acte le plus libre est celui qui se détermine pour la meilleure raison."},
@@ -160,7 +160,7 @@ function VcAccueil(props){var go=props.go;
   RE("div",{className:"vc-acc-l"},
    RE("div",{className:"chap-txt",onClick:function(){go("v-notions");}},
     RE("div",{className:"chap-txt-t serif"},"Index des notions"),
-    RE("div",{className:"chap-txt-o"},(function(){var v={};COURS_PUBLIC.chapitres[0].sections.forEach(function(s){s.notions.forEach(function(id){v[id]=1;});});return NOTIONS.filter(function(n){return v[n.id];}).map(function(n){return n.nom;}).join(" · ");})())),
+    RE("div",{className:"chap-txt-o"},(function(){var v={};COURS_PUBLIC.chapitres[0].sections.concat(COURS_PUBLIC.textes).forEach(function(s){s.notions.forEach(function(id){v[id]=1;});});var sa=function(x){return x.nom.replace(/^(L'|La |Le )/,"");};return NOTIONS.filter(function(n){return v[n.id];}).sort(function(x,y){return sa(x).localeCompare(sa(y));}).map(function(n){return n.nom;}).join(" · ");})())),
    RE("div",{className:"chap-txt",onClick:function(){go("v-textes");}},
     RE("div",{className:"chap-txt-t serif"},"Textes étudiés"),
     RE("div",{className:"chap-txt-o"},COURS_PUBLIC.textes.map(function(t){return t.auteur;}).filter(function(a,i,l){return l.indexOf(a)===i;}).join(" · ")))));}
