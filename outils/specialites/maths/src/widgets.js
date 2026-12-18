@@ -157,7 +157,7 @@ var WIDGETS = (function () {
         timers.push(setTimeout(function () { tombe(i, i === stop - 1 && stop < nb ? 88 : (i === nb - 1 ? 66 : 34)); }, i * pas));
       })(i);
       timers.push(setTimeout(function () {
-        c.note.innerHTML = F(k === 0 ? "Tous les dominos sont tombés : $P(n)$ est vraie <b>pour tout entier</b> $n\\geq 0$. Même s'il y en avait une infinité !" : "Les dominos $0$ à $4$ sont tombés, puis tout s'arrête : $P(5)$, $P(6)$… ne sont pas démontrées. Vérifier quelques cas ne prouve rien.");
+        c.note.innerHTML = F(k === 0 ? "Tous les dominos sont tombés : $P(n)$ est vraie <b>pour tout entier</b> $n\\geq 0$. Et il y en a une infinité." : "Les dominos $0$ à $4$ sont tombés, puis tout s'arrête : $P(5)$, $P(6)$… ne sont pas démontrées. Vérifier quelques cas ne prouve rien.");
       }, stop * pas + 200));
     }
     var pousse = bouton(c.btns, "Pousser le domino 0", true);

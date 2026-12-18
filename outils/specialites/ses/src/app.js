@@ -637,7 +637,7 @@
       h += '<article class="fiche"><span class="kick">Fiche · ' + esc(q.champ) + '</span><h2>' + esc(q.titre) + "</h2>" + ch.retenir +
         "<h3>Mécanismes à savoir dérouler</h3>" + ch.chainesFiche.map(function (id) { return '<div class="fchaine"><b>' + esc(CHAINES[id].t) + " :</b> " + esc(texteChaine(CHAINES[id])) + "</div>"; }).join("") + "</article>";
     } else if (sous === "video" && VIDEOS[q.id] && VIDEOS[q.id].dispo) {
-      h += '<div class="video-c"><iframe src="serie/' + VIDEOS[q.id].code + '.html?embed=1" title="' + esc(q.code + " — " + q.titre) + ' : le chapitre en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + VIDEOS[q.id].code + '"></iframe></div>';
+      h += '<div class="video-c"><iframe src="serie/' + VIDEOS[q.id].code + '.html?embed=1" title="' + esc(q.code + " " + q.titre) + ' : le chapitre en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + VIDEOS[q.id].code + '"></iframe></div>';
     } else if (sous === "quiz") {
       h += '<div id="zq"></div>';
     } else if (sous === "cartes") {
@@ -683,7 +683,7 @@
       h += '<h2 class="sec"><span class="n">' + esc(q.code) + "</span>" + esc(q.court) + '</h2><div class="auts">' + AUTEURS.filter(function (a) { return a.ch === id; }).map(function (a) {
         var ini = a.n.split(/[\s-]+/).filter(function (x) { return /^[A-ZÉ]/.test(x); }).map(function (x) { return x.charAt(0); }).slice(-2).join("");
         var voir = a.aussi ? ' <small class="aut-voir">Chapitres : ' + [a.ch].concat(a.aussi).map(function (c) { return '<a href="#' + c + '">' + esc(QS[c].code) + " " + esc(QS[c].court) + "</a>"; }).join(" · ") + "</small>" : "";
-        return '<div class="aut"><span class="mono">' + esc(ini) + '</span><span class="an">' + esc(a.n) + "<small>" + esc(a.d) + '</small></span><span class="ad">' + a.l + voir + "</span></div>";
+        return '<div class="aut"><span class="mono">' + esc(ini) + '</span><span class="an">' + esc(a.n) + "<small>" + a.d + '</small></span><span class="ad">' + a.l + voir + "</span></div>";
       }).join("") + "</div>";
     });
     return { titre: "Auteurs", html: h };

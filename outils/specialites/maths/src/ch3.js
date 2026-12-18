@@ -25,7 +25,7 @@ var CH3 = {
     { id: "infini", titre: "Limite en $+\\infty$ ou en $-\\infty$", html: R`
 [def|Limite infinie en $+\infty$]$\lim_{x\to+\infty}f(x)=+\infty$ si tout intervalle $[A;+\infty[$ contient toutes les valeurs $f(x)$ pour $x$ assez grand.[/]
 [def|Limite finie en $+\infty$]$\lim_{x\to+\infty}f(x)=\ell$ si tout intervalle ouvert contenant $\ell$ contient toutes les valeurs $f(x)$ pour $x$ assez grand. La droite d'équation $y=\ell$ est alors <b>asymptote horizontale</b> à la courbe en $+\infty$.[/]
-<p>Mêmes définitions en $-\infty$ (« pour $x$ assez petit », c'est-à-dire $x\leq B$ pour un certain $B$). C'est exactement l'idée des suites, avec un réel $x$ à la place de l'entier $n$.</p>
+<p>Mêmes définitions en $-\infty$ (« pour $x$ assez petit », c'est-à-dire $x\leq B$ pour un certain $B$). C'est la même idée que pour les suites, avec un réel $x$ à la place de l'entier $n$.</p>
 [ex|$f(x)=2+\frac1x$]Quand $x\to+\infty$, $\frac1x\to0$ donc $f(x)\to2$ : asymptote horizontale $y=2$. Et $f(x)>2$ pour $x>0$ : la courbe est <b>au-dessus</b> de l'asymptote.[/]
 [piege|Pas de limite]$\cos x$ oscille entre $-1$ et $1$ : il n'a pas de limite en $+\infty$.[/]` },
     { id: "point", titre: "Limite en un réel $a$ ; asymptote verticale", html: R`

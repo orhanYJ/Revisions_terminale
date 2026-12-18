@@ -1003,7 +1003,7 @@ var WIDGETS = (function () {
         timers.push(setTimeout(function () { tombe(i, i === stop - 1 && stop < nb ? 88 : (i === nb - 1 ? 66 : 34)); }, i * pas));
       })(i);
       timers.push(setTimeout(function () {
-        c.note.innerHTML = F(k === 0 ? "Tous les dominos sont tombés : $P(n)$ est vraie <b>pour tout entier</b> $n\\geq 0$. Même s'il y en avait une infinité !" : "Les dominos $0$ à $4$ sont tombés, puis tout s'arrête : $P(5)$, $P(6)$… ne sont pas démontrées. Vérifier quelques cas ne prouve rien.");
+        c.note.innerHTML = F(k === 0 ? "Tous les dominos sont tombés : $P(n)$ est vraie <b>pour tout entier</b> $n\\geq 0$. Et il y en a une infinité." : "Les dominos $0$ à $4$ sont tombés, puis tout s'arrête : $P(5)$, $P(6)$… ne sont pas démontrées. Vérifier quelques cas ne prouve rien.");
       }, stop * pas + 200));
     }
     var pousse = bouton(c.btns, "Pousser le domino 0", true);
@@ -1653,7 +1653,7 @@ ANIMS.pascalAnim = {
   etapes: [
     { d: 3, l: R`Ligne $0$ : $\binom00=1$. Chaque ligne commence et finit par $1$ : $\binom n0=\binom nn=1$.` },
     { d: 6, l: R`Pour remplir une case intérieure, on additionne les deux cases juste au-dessus : $\binom{n-1}{k-1}+\binom{n-1}{k}=\binom nk$. On descend ligne par ligne.` },
-    { d: 4, l: R`Pourquoi ? Pour choisir $k$ éléments parmi $n$, soit on prend un élément fixé $a$ (il reste $k-1$ à choisir parmi $n-1$), soit on ne le prend pas ($k$ parmi $n-1$).` },
+    { d: 4, l: R`Pour choisir $k$ éléments parmi $n$, soit on prend un élément fixé $a$ (il reste $k-1$ à choisir parmi $n-1$), soit on ne le prend pas ($k$ parmi $n-1$).` },
     { d: 4, l: R`La somme d'une ligne double à chaque fois : $1, 2, 4, 8, 16\dots$ C'est $\sum_{k=0}^n\binom nk=2^n$, le nombre de parties d'un ensemble à $n$ éléments.` }
   ],
   rendu: function (S, k, t) {
@@ -1720,7 +1720,7 @@ var CH1 = {
 <li>Si tous les termes sont strictement positifs, on peut comparer $\frac{u_{n+1}}{u_n}$ à $1$.</li>
 <li>Si $u_n=f(n)$ avec $f$ croissante sur $[0;+\infty[$, alors $(u_n)$ est croissante.</li>
 <li>Une suite géométrique $u_n=u_0q^n$ avec $u_0>0$ est croissante si $q>1$, décroissante si $0<q<1$.</li></ul>
-[piege|Ne pas confondre]Si $u_{n+1}=f(u_n)$, le sens de variation de $f$ <b>ne donne pas</b> directement celui de $(u_n)$. Exemple : $f(x)=0{,}5x+2$ est croissante, mais avec $u_0=10$ la suite décroît ($10$ ; $7$ ; $5{,}5$…). C'est justement là que la récurrence sert (partie 4).[/]`,
+[piege|Ne pas confondre]Si $u_{n+1}=f(u_n)$, le sens de variation de $f$ <b>ne donne pas</b> directement celui de $(u_n)$. Exemple : $f(x)=0{,}5x+2$ est croissante, mais avec $u_0=10$ la suite décroît ($10$ ; $7$ ; $5{,}5$…). C'est là que la récurrence sert (partie 4).[/]`,
   cours: [
     { id: "principe", titre: "Le principe : initialisation et hérédité", html: R`
 <p>On veut démontrer qu'une propriété dépendant d'un entier $n$ est vraie pour <b>tous</b> les entiers à partir d'un rang $n_0$ : une infinité de cas. Impossible de tous les vérifier. L'idée de la récurrence : montrer qu'on peut passer de n'importe quel cas au suivant.</p>
@@ -2262,7 +2262,7 @@ var CH3 = {
     { id: "infini", titre: "Limite en $+\\infty$ ou en $-\\infty$", html: R`
 [def|Limite infinie en $+\infty$]$\lim_{x\to+\infty}f(x)=+\infty$ si tout intervalle $[A;+\infty[$ contient toutes les valeurs $f(x)$ pour $x$ assez grand.[/]
 [def|Limite finie en $+\infty$]$\lim_{x\to+\infty}f(x)=\ell$ si tout intervalle ouvert contenant $\ell$ contient toutes les valeurs $f(x)$ pour $x$ assez grand. La droite d'équation $y=\ell$ est alors <b>asymptote horizontale</b> à la courbe en $+\infty$.[/]
-<p>Mêmes définitions en $-\infty$ (« pour $x$ assez petit », c'est-à-dire $x\leq B$ pour un certain $B$). C'est exactement l'idée des suites, avec un réel $x$ à la place de l'entier $n$.</p>
+<p>Mêmes définitions en $-\infty$ (« pour $x$ assez petit », c'est-à-dire $x\leq B$ pour un certain $B$). C'est la même idée que pour les suites, avec un réel $x$ à la place de l'entier $n$.</p>
 [ex|$f(x)=2+\frac1x$]Quand $x\to+\infty$, $\frac1x\to0$ donc $f(x)\to2$ : asymptote horizontale $y=2$. Et $f(x)>2$ pour $x>0$ : la courbe est <b>au-dessus</b> de l'asymptote.[/]
 [piege|Pas de limite]$\cos x$ oscille entre $-1$ et $1$ : il n'a pas de limite en $+\infty$.[/]` },
     { id: "point", titre: "Limite en un réel $a$ ; asymptote verticale", html: R`
@@ -6259,7 +6259,7 @@ def seuil():
   function pageVideo(c) {
     var v = video(c);
     return (v.min ? '<p class="no-print">Environ ' + v.min + ' min</p>' : "") +
-      '<div class="video-c"><iframe src="serie/' + v.code + '.html?embed=1" title="Chapitre ' + c.num + " — " + esc(c.titre) + ' : le cours en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + v.code + '"></iframe></div>';
+      '<div class="video-c"><iframe src="serie/' + v.code + '.html?embed=1" title="Chapitre ' + c.num + " : " + esc(c.titre) + ', en vidéo" allow="fullscreen; autoplay" allowfullscreen loading="lazy" data-serie="' + v.code + '"></iframe></div>';
   }
   function enteteCh(c, onglet) {
     var h = '<div class="fil"><a href="#accueil">Accueil</a> › ' + esc(c.partie) + "</div>";
@@ -6322,7 +6322,7 @@ def seuil():
     return h;
   }
   function pageRetenir(c) {
-    return '<div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px"><button class="btn plein" type="button" data-imprime>' + ic("print") + ' Imprimer la fiche</button></div><div class="fiche"><h2 style="margin-top:.4em">À retenir — ' + esc(c.titre) + "</h2>" + riche(c.retenir) + "</div>";
+    return '<div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px"><button class="btn plein" type="button" data-imprime>' + ic("print") + ' Imprimer la fiche</button></div><div class="fiche"><h2 style="margin-top:.4em">À retenir : ' + esc(c.titre) + "</h2>" + riche(c.retenir) + "</div>";
   }
   function pageQCM(c) { return '<p>' + c.qcm.length + ' questions</p><div data-qcm="' + c.id + '"></div>'; }
   function pageCartes(c) { return '<p>' + c.cartes.length + ' cartes</p><div data-cartes="' + c.id + '"></div>'; }
