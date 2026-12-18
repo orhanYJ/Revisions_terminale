@@ -8,11 +8,11 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ICI, "src")
 SORTIE = os.path.join(ICI, "..", "..", "..", "maths", "index.html")
 DEBUT = ["mathml.js", "widgets.js", "anims.js"]
-FIN = ["programme.js", "pages.js", "app.js"]
+FIN = ["programme.js", "pages.js", "lexique.js", "app.js"]
 
 
 def scripts():
-    """Ordre : moteur, autres fichiers d'outils, chapitres ch1.js, ch2.js… (ordre numérique), programme, pages, app.
+    """Ordre : moteur, autres fichiers d'outils, chapitres ch1.js, ch2.js… (ordre numérique), programme, pages, lexique, app.
 
     Un nouveau chapitre s'enregistre tout seul : fichier src/chN.js qui définit var CHN = {...}, id "chN".
     """

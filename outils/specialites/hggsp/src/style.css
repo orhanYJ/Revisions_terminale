@@ -539,3 +539,17 @@ h1.titre{position:relative}
 .nav a.off .bt{white-space:nowrap}
 .dossier.off h3{color:var(--encre2)}
 .dossier.off .puces span{background:none;border-style:dashed}
+
+/* ---------- lexique : fiches de renseignement rangées par lettre ---------- */
+.lex-outils input[type=search]{width:100%;height:48px;border:1px solid var(--ligne);border-bottom:3px solid var(--rouge);border-radius:4px;background:var(--papier);color:var(--encre);padding:0 14px;font:500 16px var(--sans);margin:2px 0 10px}
+.lex-outils input[type=search]:focus{outline:2px solid var(--acier);outline-offset:1px}
+.lex-outils .puces button{min-height:36px;padding:4px 12px;border:1px solid var(--ligne);border-radius:999px;font:600 12.5px/1.2 var(--sans);color:var(--encre);background:var(--papier2);cursor:pointer}
+.lex-outils .puces button[aria-pressed="true"]{background:var(--encre);color:var(--papier);border-color:var(--encre)}
+.lex-lettre{font:800 26px/1 var(--titre);font-stretch:condensed;color:var(--rouge);margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--encre)}
+.lex-f{display:flex;flex-direction:column;overflow-wrap:break-word}
+.lex-f::after{display:none}
+.lex-f header{text-transform:uppercase}
+.lex-f p{flex:1}
+.lex-voir{display:inline-flex;align-items:center;min-height:36px;margin-top:6px;font:600 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rouge);text-decoration:none}
+.lex-voir:hover{text-decoration:underline}
+.vide-l{font:15px var(--sans);color:var(--encre2)}
