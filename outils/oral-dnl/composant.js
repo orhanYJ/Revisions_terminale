@@ -30,7 +30,7 @@ const OralChrono = ({ FR, t, on, basculer, remettre }) => {
     React.createElement("button", { onClick: basculer }, on ? "⏸ Pause" : fini ? (FR ? "↺ Recommencer" : "↺ Start again") : t === 0 ? (FR ? "▶ S'entraîner (4 min 30)" : "▶ Practise (4 min 30)") : (FR ? "▶ Reprendre" : "▶ Resume")),
     t > 0 && !fini && React.createElement("button", { className: "ghost", onClick: remettre, "aria-label": FR ? "Remettre à zéro" : "Reset" }, "↺"));
 };
-/* Sans l'espace réservé (07/12/2026, Cengiz : le plan d'une key issue et ce qu'il faut savoir d'un key term viennent de l'élève,
+/* Sans l'espace réservé (07/12/2026 : le plan d'une key issue et ce qu'il faut savoir d'un key term viennent de l'élève,
    comme « Mon analyse » des sites d'ACL) : notes à puces, discours, fiche PDF et réponses du jury masqués ; à la place, une zone
    d'écriture par section du format de l'épreuve (ORAL_MODELE), enregistrée sur l'appareil (localStorage « mes-analyses »,
    clés dnl:oral:<id>:<n>) et, avec un compte, dans le document « analyses » (fusion par zone, la plus récente gagne).
