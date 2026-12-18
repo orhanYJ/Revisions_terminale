@@ -1,0 +1,1069 @@
+{
+ "titre": {
+  "fr": "Parable of the Sower",
+  "en": "Parable of the Sower"
+ },
+ "groupes": [
+  {
+   "id": "ctx",
+   "fr": "Contexte et forme",
+   "en": "Context and form"
+  },
+  {
+   "id": "a2024",
+   "fr": "Chapitres 1 à 3 · 2024",
+   "en": "Chapters 1 to 3 · 2024"
+  },
+  {
+   "id": "a2025",
+   "fr": "Chapitres 4 à 9 · 2025",
+   "en": "Chapters 4 to 9 · 2025"
+  },
+  {
+   "id": "a2026",
+   "fr": "Chapitres 10 à 13 · 2026",
+   "en": "Chapters 10 to 13 · 2026"
+  },
+  {
+   "id": "a2027a",
+   "fr": "Chapitres 14 à 19 · 2027",
+   "en": "Chapters 14 to 19 · 2027"
+  },
+  {
+   "id": "a2027b",
+   "fr": "Chapitres 20 à 25 · 2027",
+   "en": "Chapters 20 to 25 · 2027"
+  }
+ ],
+ "questions": [
+  {
+   "id": "parution",
+   "p": "hub",
+   "g": "ctx",
+   "en": [
+    "When was Parable of the Sower published?",
+    "1993",
+    "1984",
+    "2003",
+    "1979",
+    "Octavia E. Butler (1947–2006) wrote it in California in the early 1990s; it came out in 1993."
+   ],
+   "fr": [
+    "Quand paraît Parable of the Sower ?",
+    "1993",
+    "1984",
+    "2003",
+    "1979",
+    "Octavia E. Butler (1947–2006) l’écrit en Californie au début des années 1990 ; il paraît en 1993."
+   ]
+  },
+  {
+   "id": "periode",
+   "p": "hub",
+   "g": "ctx",
+   "en": [
+    "Which period do the diary entries cover?",
+    "July 2024 to October 2027",
+    "January 2020 to July 2024",
+    "July 2027 to October 2030",
+    "March 2025 to December 2026",
+    "25 chapters, dated entries from July 2024 to October 2027."
+   ],
+   "fr": [
+    "Quelle période couvrent les entrées du journal ?",
+    "Juillet 2024 à octobre 2027",
+    "Janvier 2020 à juillet 2024",
+    "Juillet 2027 à octobre 2030",
+    "Mars 2025 à décembre 2026",
+    "25 chapitres, entrées datées de juillet 2024 à octobre 2027."
+   ]
+  },
+  {
+   "id": "epigraphes",
+   "p": "hub",
+   "g": "ctx",
+   "en": [
+    "What opens each chapter?",
+    "A verse from Earthseed: The Books of the Living",
+    "A passage from the Bible, chosen by her father",
+    "A headline from the radio news of the day",
+    "A letter that Lauren writes to her mother",
+    "Each chapter opens with a verse from Earthseed: The Books of the Living, which Lauren composes herself."
+   ],
+   "fr": [
+    "Qu’est-ce qui ouvre chaque chapitre ?",
+    "Un verset d’Earthseed: The Books of the Living",
+    "Un passage de la Bible choisi par son père",
+    "Un titre des nouvelles du jour à la radio",
+    "Une lettre que Lauren écrit à sa mère",
+    "Chaque chapitre s’ouvre sur un verset d’Earthseed: The Books of the Living, que Lauren compose elle-même."
+   ]
+  },
+  {
+   "id": "age15",
+   "p": "ch1",
+   "g": "a2024",
+   "en": [
+    "How old is Lauren in chapter 1?",
+    "Fifteen",
+    "Thirteen",
+    "Seventeen",
+    "Eighteen",
+    "She turns fifteen on the day her father turns fifty-five (20 July 2024)."
+   ],
+   "fr": [
+    "Quel âge a Lauren au chapitre 1 ?",
+    "Quinze ans",
+    "Treize ans",
+    "Dix-sept ans",
+    "Dix-huit ans",
+    "Elle a quinze ans le jour où son père en a cinquante-cinq (20 juillet 2024)."
+   ]
+  },
+  {
+   "id": "robledo",
+   "p": "ch1",
+   "g": "a2024",
+   "en": [
+    "What is Robledo?",
+    "Her walled neighbourhood near Los Angeles",
+    "A coastal town bought by a big company",
+    "The land that Bankole owns in the north",
+    "The college where her father teaches",
+    "Robledo is the walled neighbourhood, twenty miles from Los Angeles."
+   ],
+   "fr": [
+    "Qu’est-ce que Robledo ?",
+    "Le quartier muré de Lauren, près de Los Angeles",
+    "Une ville côtière rachetée par une entreprise",
+    "La terre que possède Bankole dans le nord",
+    "L’université où enseigne son père",
+    "Robledo est le quartier muré, à trente kilomètres de Los Angeles."
+   ]
+  },
+  {
+   "id": "cory",
+   "p": "ch1",
+   "g": "a2024",
+   "en": [
+    "Who is Cory?",
+    "Lauren’s stepmother",
+    "Lauren’s grandmother",
+    "Lauren’s best friend",
+    "Lauren’s older sister",
+    "Cory (Corazon) is Lauren’s Spanish-speaking stepmother."
+   ],
+   "fr": [
+    "Qui est Cory ?",
+    "La belle-mère de Lauren",
+    "La grand-mère de Lauren",
+    "La meilleure amie de Lauren",
+    "La sœur aînée de Lauren",
+    "Cory (Corazon) est la belle-mère hispanophone de Lauren."
+   ]
+  },
+  {
+   "id": "etoiles",
+   "p": "ch1",
+   "g": "a2024",
+   "en": [
+    "Who says “But we can afford the stars” at the end of chapter 1?",
+    "Cory",
+    "Lauren",
+    "Her father",
+    "Keith",
+    "The chapter closes on Cory’s line."
+   ],
+   "fr": [
+    "Qui dit « But we can afford the stars » à la fin du chapitre 1 ?",
+    "Cory",
+    "Lauren",
+    "Son père",
+    "Keith",
+    "Le chapitre se clôt sur la réplique de Cory."
+   ]
+  },
+  {
+   "id": "hyperempathie",
+   "p": "ch2",
+   "g": "a2024",
+   "en": [
+    "What is Lauren’s condition called?",
+    "Hyperempathy",
+    "Synaesthesia",
+    "Clairvoyance",
+    "Insomnia",
+    "Hyperempathy: she feels what she sees others feeling, or what she believes they feel."
+   ],
+   "fr": [
+    "Comment s’appelle la particularité de Lauren ?",
+    "L’hyperempathie",
+    "La synesthésie",
+    "La clairvoyance",
+    "La paramnésie",
+    "L’hyperempathie : elle ressent ce qu’elle voit les autres ressentir, ou ce qu’elle croit qu’ils ressentent."
+   ]
+  },
+  {
+   "id": "eglise",
+   "p": "ch2",
+   "g": "a2024",
+   "en": [
+    "What happened to her father’s church outside the walls?",
+    "It was burned down",
+    "It was sold off",
+    "It became a school",
+    "It was flooded",
+    "It was doused in gasoline and burned down with seven homeless people sleeping inside."
+   ],
+   "fr": [
+    "Qu’est-il arrivé à l’église de son père, hors des murs ?",
+    "Elle a été incendiée",
+    "Elle a été vendue",
+    "Elle est devenue une école",
+    "Elle a été inondée",
+    "Arrosée d’essence, elle a brûlé avec sept sans-abri qui dormaient à l’intérieur."
+   ]
+  },
+  {
+   "id": "mars",
+   "p": "ch3",
+   "g": "a2024",
+   "en": [
+    "Where does the astronaut die in chapter 3?",
+    "On Mars",
+    "On the Moon",
+    "In orbit",
+    "At take-off",
+    "An astronaut dies on Mars, and the neighbourhood judges the money wasted."
+   ],
+   "fr": [
+    "Où meurt l’astronaute au chapitre 3 ?",
+    "Sur Mars",
+    "Sur la Lune",
+    "En orbite",
+    "Au décollage",
+    "Une astronaute meurt sur Mars, et le quartier juge l’argent gaspillé."
+   ]
+  },
+  {
+   "id": "sims",
+   "p": "ch3",
+   "g": "a2024",
+   "en": [
+    "How does Mrs Sims die?",
+    "She kills herself",
+    "She dies in a fire",
+    "She is shot by thieves",
+    "She dies of cholera",
+    "After a robbery and the death of eleven relatives in a fire, she kills herself."
+   ],
+   "fr": [
+    "Comment meurt Mrs Sims ?",
+    "Elle se suicide",
+    "Elle meurt dans un incendie",
+    "Elle est tuée par des voleurs",
+    "Elle meurt du choléra",
+    "Après un vol et la mort de onze proches dans un incendie, elle se suicide."
+   ]
+  },
+  {
+   "id": "donner",
+   "p": "ch3",
+   "g": "a2024",
+   "en": [
+    "Who is elected in November 2024?",
+    "Donner",
+    "Moss",
+    "Yannis",
+    "Parrish",
+    "Donner, on a platform that suspends minimum wage and worker protection."
+   ],
+   "fr": [
+    "Qui est élu en novembre 2024 ?",
+    "Donner",
+    "Moss",
+    "Yannis",
+    "Parrish",
+    "Donner, sur un programme qui suspend le salaire minimum et la protection des travailleurs."
+   ]
+  },
+  {
+   "id": "garage",
+   "p": "ch4",
+   "g": "a2025",
+   "en": [
+    "Who sets the garage on fire in chapter 4?",
+    "Amy Dunn",
+    "Robin Balter",
+    "Keith",
+    "Tracy Dunn",
+    "Amy Dunn, aged three; Robin Balter sees the smoke and rings the bell."
+   ],
+   "fr": [
+    "Qui met le feu au garage au chapitre 4 ?",
+    "Amy Dunn",
+    "Robin Balter",
+    "Keith",
+    "Tracy Dunn",
+    "Amy Dunn, trois ans ; Robin Balter voit la fumée et sonne la cloche."
+   ]
+  },
+  {
+   "id": "pompiers",
+   "p": "ch4",
+   "g": "a2025",
+   "en": [
+    "Why does nobody call the fire service?",
+    "Because it charges",
+    "Because it is too far away",
+    "Because the phones are dead",
+    "Because the police forbid it",
+    "Nobody calls the fire service, which charges a fee."
+   ],
+   "fr": [
+    "Pourquoi personne n’appelle-t-il les pompiers ?",
+    "Parce qu’ils sont payants",
+    "Parce qu’ils sont trop loin",
+    "Parce que les téléphones sont coupés",
+    "Parce que la police l’interdit",
+    "Personne n’appelle les pompiers, qui sont payants."
+   ]
+  },
+  {
+   "id": "zahra",
+   "p": "ch4",
+   "g": "a2025",
+   "en": [
+    "Who is Zahra at the start of the novel?",
+    "One of Richard Moss’s wives",
+    "Joanne Garfield’s older cousin",
+    "Keith Olamina’s girlfriend",
+    "Harry Balter’s older sister",
+    "Richard Moss has a religion that legitimises his three wives, Zahra among them."
+   ],
+   "fr": [
+    "Qui est Zahra au début du roman ?",
+    "L’une des épouses de Richard Moss",
+    "La cousine aînée de Joanne Garfield",
+    "La petite amie de Keith Olamina",
+    "La grande sœur de Harry Balter",
+    "Richard Moss s’est fait une religion qui légitime ses trois épouses, dont Zahra."
+   ]
+  },
+  {
+   "id": "pluie",
+   "p": "ch5",
+   "g": "a2025",
+   "en": [
+    "What happens on 2 March 2025?",
+    "It rains for the first time in six years",
+    "The wall is breached for the first time",
+    "Keith leaves home for the first time",
+    "The father disappears on his way home",
+    "It rains for the first time in six years; it stops on 6 March."
+   ],
+   "fr": [
+    "Que se passe-t-il le 2 mars 2025 ?",
+    "Il pleut pour la première fois depuis six ans",
+    "Le mur est franchi pour la première fois",
+    "Keith quitte la maison pour la première fois",
+    "Le père disparaît en rentrant chez lui",
+    "Il pleut pour la première fois depuis six ans ; la pluie s’arrête le 6 mars."
+   ]
+  },
+  {
+   "id": "amy",
+   "p": "ch5",
+   "g": "a2025",
+   "en": [
+    "How does Amy Dunn die?",
+    "Shot through the gate from outside",
+    "In the fire she started in the garage",
+    "Of measles, for want of a vaccine",
+    "Drowned in a tub during the rain",
+    "A bullet fired from outside passes through the supposedly bulletproof gate."
+   ],
+   "fr": [
+    "Comment meurt Amy Dunn ?",
+    "Une balle tirée à travers le portail",
+    "Dans le feu qu’elle avait mis au garage",
+    "De la rougeole, faute de vaccin payable",
+    "Noyée dans une bassine pendant la pluie",
+    "Une balle tirée de l’extérieur traverse le portail, censé être blindé."
+   ]
+  },
+  {
+   "id": "manuels",
+   "p": "ch5",
+   "g": "a2025",
+   "en": [
+    "What does Lauren keep in her night-table drawer?",
+    "Survival manuals",
+    "Her mother’s letters",
+    "A loaded pistol",
+    "Her father’s sermons",
+    "Ten survival manuals, with which she plans her preparation."
+   ],
+   "fr": [
+    "Que garde Lauren dans le tiroir de sa table de nuit ?",
+    "Des manuels de survie",
+    "Les lettres de sa mère",
+    "Un pistolet chargé",
+    "Les sermons de son père",
+    "Dix manuels de survie, avec lesquels elle prépare son programme."
+   ]
+  },
+  {
+   "id": "joanne",
+   "p": "ch6",
+   "g": "a2025",
+   "en": [
+    "Who repeats Lauren’s warnings to her mother?",
+    "Joanne",
+    "Curtis",
+    "Aura",
+    "Marcus",
+    "“Joanne told”: she repeated the conversation to her mother."
+   ],
+   "fr": [
+    "Qui répète les avertissements de Lauren à sa mère ?",
+    "Joanne",
+    "Curtis",
+    "Aura",
+    "Marcus",
+    "« Joanne told » : elle a répété la conversation à sa mère."
+   ]
+  },
+  {
+   "id": "noe",
+   "p": "ch6",
+   "g": "a2025",
+   "en": [
+    "On what does the father preach the day after (9 March)?",
+    "Noah",
+    "Job",
+    "The prodigal son",
+    "The commandments",
+    "He preaches on Noah: God destroys, but Noah has plenty of hard work to do."
+   ],
+   "fr": [
+    "Sur quoi le père prêche-t-il le lendemain (9 mars) ?",
+    "Noé",
+    "Job",
+    "Le fils prodigue",
+    "Les commandements",
+    "Il prêche sur Noé : Dieu détruit, mais Noé a beaucoup de travail à faire."
+   ]
+  },
+  {
+   "id": "nom-earthseed",
+   "p": "ch7",
+   "g": "a2025",
+   "en": [
+    "When does the name Earthseed come to Lauren?",
+    "While weeding",
+    "During a sermon",
+    "In a dream",
+    "During target practice",
+    "The name comes to her while weeding, thinking of plants that seed themselves far away."
+   ],
+   "fr": [
+    "Quand le nom Earthseed vient-il à Lauren ?",
+    "En désherbant",
+    "Pendant un sermon",
+    "Dans un rêve",
+    "Pendant le tir",
+    "Le nom lui vient en désherbant, en pensant aux plantes qui se ressèment très loin."
+   ]
+  },
+  {
+   "id": "cahier",
+   "p": "ch7",
+   "g": "a2025",
+   "en": [
+    "In what does Lauren write the holy book?",
+    "A school exercise notebook",
+    "The margins of her Bible",
+    "An old computer file",
+    "Her grandmother’s diary",
+    "In a school exercise notebook, for want of computers."
+   ],
+   "fr": [
+    "Où Lauren écrit-elle le livre saint ?",
+    "Dans un cahier d’écolier",
+    "Dans les marges de sa Bible",
+    "Dans un vieux fichier d’ordinateur",
+    "Dans le journal de sa grand-mère",
+    "Dans un cahier d’écolier, faute d’ordinateur."
+   ]
+  },
+  {
+   "id": "keith-cle",
+   "p": "ch8",
+   "g": "a2025",
+   "en": [
+    "How does Keith come back after going out alone with Cory’s key?",
+    "Beaten, in his underpants",
+    "In expensive new clothes",
+    "With a fat roll of money",
+    "With a stolen revolver",
+    "Five men beat him and took the key; the lock must be changed."
+   ],
+   "fr": [
+    "Comment Keith revient-il après être sorti seul avec la clé de Cory ?",
+    "Battu, en sous-vêtements",
+    "Dans des vêtements neufs et chers",
+    "Avec une liasse de billets",
+    "Avec une arme volée",
+    "Cinq hommes l’ont battu et lui ont pris la clé ; il faut changer la serrure."
+   ]
+  },
+  {
+   "id": "bb",
+   "p": "ch9",
+   "g": "a2025",
+   "en": [
+    "What do his parents give Keith for his thirteenth birthday?",
+    "A BB gun",
+    "A bicycle",
+    "A radio",
+    "A watch",
+    "A BB gun of his own; he disappears with it."
+   ],
+   "fr": [
+    "Que reçoit Keith de ses parents pour ses treize ans ?",
+    "Une carabine à plombs",
+    "Une bicyclette neuve",
+    "Un poste de radio",
+    "Une montre en or",
+    "Une carabine à plombs à lui ; il disparaît avec."
+   ]
+  },
+  {
+   "id": "lire",
+   "p": "ch10",
+   "g": "a2026",
+   "en": [
+    "Why do Keith’s new companions take him in?",
+    "He can read and write",
+    "He has a loaded gun",
+    "He knows the neighbourhood",
+    "He has a lot of money",
+    "He can read and write, and none of them can."
+   ],
+   "fr": [
+    "Pourquoi les nouveaux compagnons de Keith l’accueillent-ils ?",
+    "Il sait lire et écrire",
+    "Il a une arme à feu",
+    "Il connaît bien le quartier",
+    "Il a beaucoup d’argent",
+    "Il sait lire et écrire, et aucun d’eux ne le sait."
+   ]
+  },
+  {
+   "id": "paints",
+   "p": "ch10",
+   "g": "a2026",
+   "en": [
+    "How does Keith describe the “paints”?",
+    "Shaved heads, painted skin, the fire drug",
+    "Masks, uniforms and company badges",
+    "Long hair, tattoos and stolen cars",
+    "Hoods, crosses and burning churches",
+    "Shaved heads, painted skin, the fire drug, killing rich people."
+   ],
+   "fr": [
+    "Comment Keith décrit-il les « paints » ?",
+    "Crânes rasés, peau peinte, la drogue du feu",
+    "Masques, uniformes et badges d’entreprise",
+    "Cheveux longs, tatouages et voitures volées",
+    "Cagoules, croix et églises incendiées",
+    "Crânes rasés, peau peinte, la drogue du feu, tuer les riches."
+   ]
+  },
+  {
+   "id": "olivar",
+   "p": "ch11",
+   "g": "a2026",
+   "en": [
+    "Who takes over the coastal town of Olivar?",
+    "KSF",
+    "Paracetco",
+    "Hanning Joss",
+    "Donner’s government",
+    "KSF, a Japanese-German-Canadian consortium."
+   ],
+   "fr": [
+    "Qui prend le contrôle de la ville côtière d’Olivar ?",
+    "KSF",
+    "Paracetco",
+    "Hanning Joss",
+    "Le gouvernement Donner",
+    "KSF, un consortium japonais, allemand et canadien."
+   ]
+  },
+  {
+   "id": "nord",
+   "p": "ch11",
+   "g": "a2026",
+   "en": [
+    "What does Lauren decide on 31 October 2026?",
+    "To go north at eighteen",
+    "To marry Curtis at eighteen",
+    "To apply to Olivar at eighteen",
+    "To take over the school at eighteen",
+    "At eighteen she will go north, with her grandparents’ old road maps."
+   ],
+   "fr": [
+    "Que décide Lauren le 31 octobre 2026 ?",
+    "Partir vers le nord à dix-huit ans",
+    "Épouser Curtis à dix-huit ans",
+    "Postuler à Olivar à dix-huit ans",
+    "Reprendre l’école à dix-huit ans",
+    "À dix-huit ans, elle partira vers le nord, avec les vieilles cartes routières de ses grands-parents."
+   ]
+  },
+  {
+   "id": "pere",
+   "p": "ch12",
+   "g": "a2026",
+   "en": [
+    "What happens to the father on 17 November 2026?",
+    "He does not come home",
+    "He is shot at the gate",
+    "He leaves for Olivar",
+    "He is arrested",
+    "His colleagues left him five blocks from the house; nobody knows anything."
+   ],
+   "fr": [
+    "Qu’arrive-t-il au père le 17 novembre 2026 ?",
+    "Il ne rentre pas",
+    "Il est abattu au portail",
+    "Il part pour Olivar",
+    "Il est arrêté",
+    "Ses collègues l’ont laissé à cinq rues de la maison ; personne ne sait rien."
+   ]
+  },
+  {
+   "id": "veuve",
+   "p": "ch12",
+   "g": "a2026",
+   "en": [
+    "Which parable does Lauren preach on after the search?",
+    "The importunate widow",
+    "The prodigal son",
+    "The good Samaritan",
+    "The unforgiving servant",
+    "The weak can overcome the strong if they persist."
+   ],
+   "fr": [
+    "Sur quelle parabole Lauren prêche-t-elle après les recherches ?",
+    "La veuve importune",
+    "Le fils prodigue",
+    "Le bon Samaritain",
+    "La brebis égarée",
+    "Les faibles peuvent vaincre les forts s’ils persistent."
+   ]
+  },
+  {
+   "id": "curtis",
+   "p": "ch13",
+   "g": "a2026",
+   "en": [
+    "Who asks Lauren to marry him in chapter 13?",
+    "Curtis",
+    "Harry",
+    "Bankole",
+    "Travis",
+    "Curtis Talcott, in a darkroom; she sets a condition."
+   ],
+   "fr": [
+    "Qui demande Lauren en mariage au chapitre 13 ?",
+    "Curtis",
+    "Harry",
+    "Bankole",
+    "Travis",
+    "Curtis Talcott, dans une chambre noire ; elle pose une condition."
+   ]
+  },
+  {
+   "id": "camion",
+   "p": "ch14",
+   "g": "a2027a",
+   "en": [
+    "How do the attackers get through the gate on 31 July 2027?",
+    "They crash a stolen truck through it",
+    "They dig a tunnel under the wall",
+    "They open it with a stolen key",
+    "They climb over it with ladders",
+    "They stole a truck to crash it through: the attack was prepared."
+   ],
+   "fr": [
+    "Comment les assaillants franchissent-ils le portail le 31 juillet 2027 ?",
+    "Ils l’enfoncent avec un camion volé",
+    "Ils creusent un tunnel sous le mur",
+    "Ils l’ouvrent avec une clé volée",
+    "Ils l’escaladent avec des échelles",
+    "Ils ont volé un camion pour l’enfoncer : l’attaque était préparée."
+   ]
+  },
+  {
+   "id": "citronnier",
+   "p": "ch14",
+   "g": "a2027a",
+   "en": [
+    "Where does Lauren recover her money after the fire?",
+    "Under the lemon tree",
+    "In a blue mixing bowl",
+    "In the floor safe",
+    "In her father’s office",
+    "Playing the late scavenger, she digs up the money packet under the lemon tree."
+   ],
+   "fr": [
+    "Où Lauren récupère-t-elle son argent après l’incendie ?",
+    "Sous le citronnier",
+    "Dans un saladier bleu",
+    "Dans le coffre du plancher",
+    "Dans le bureau de son père",
+    "En jouant la pilleuse tardive, elle déterre le paquet d’argent sous le citronnier."
+   ]
+  },
+  {
+   "id": "survivants",
+   "p": "ch14",
+   "g": "a2027a",
+   "en": [
+    "Which two neighbours survive and leave with her?",
+    "Zahra and Harry",
+    "Joanne and Curtis",
+    "Cory and Marcus",
+    "Aura and Robin",
+    "Zahra Moss and Harry Balter."
+   ],
+   "fr": [
+    "Quels deux voisins survivent et partent avec elle ?",
+    "Zahra et Harry",
+    "Joanne et Curtis",
+    "Cory et Marcus",
+    "Aura et Robin",
+    "Zahra Moss et Harry Balter."
+   ]
+  },
+  {
+   "id": "homme",
+   "p": "ch15",
+   "g": "a2027a",
+   "en": [
+    "How does Lauren travel on the road?",
+    "Disguised as a man",
+    "As Harry’s sister",
+    "As a water peddler",
+    "As a nurse",
+    "She travels as a man; Zahra cuts her hair."
+   ],
+   "fr": [
+    "Comment Lauren voyage-t-elle sur la route ?",
+    "Déguisée en homme",
+    "Comme la sœur de Harry",
+    "Comme vendeuse d’eau",
+    "Comme infirmière",
+    "Elle voyage en homme ; Zahra lui coupe les cheveux."
+   ]
+  },
+  {
+   "id": "lecture",
+   "p": "ch16",
+   "g": "a2027a",
+   "en": [
+    "What does Zahra ask Lauren on the first night?",
+    "To teach her to read",
+    "To teach her to shoot",
+    "To lend her money",
+    "To pray for her",
+    "“Richard wouldn’t let me. He said I already knew enough to suit him.”"
+   ],
+   "fr": [
+    "Que demande Zahra à Lauren la première nuit ?",
+    "De lui apprendre à lire",
+    "De lui apprendre à tirer",
+    "De lui prêter de l’argent",
+    "De prier pour elle",
+    "« Richard wouldn’t let me. He said I already knew enough to suit him. »"
+   ]
+  },
+  {
+   "id": "pacifique",
+   "p": "ch17",
+   "g": "a2027a",
+   "en": [
+    "What do they see for the first time in chapter 17?",
+    "The sea",
+    "Snow",
+    "A city with power",
+    "A working train",
+    "The Pacific: “almost half-a-world of water”, but none of it drinkable."
+   ],
+   "fr": [
+    "Que voient-ils pour la première fois au chapitre 17 ?",
+    "La mer",
+    "La neige",
+    "Une ville avec électricité",
+    "Un train qui roule",
+    "Le Pacifique : « almost half-a-world of water », mais imbuvable."
+   ]
+  },
+  {
+   "id": "convertis",
+   "p": "ch18",
+   "g": "a2027a",
+   "en": [
+    "Who are Lauren’s first two converts?",
+    "Travis and Zahra",
+    "Harry and Allie",
+    "Bankole and Jill",
+    "Natividad and Emery",
+    "“Travis Charles Douglas is my first convert. Zahra Moss is my second.”"
+   ],
+   "fr": [
+    "Qui sont les deux premiers convertis de Lauren ?",
+    "Travis et Zahra",
+    "Harry et Allie",
+    "Bankole et Jill",
+    "Natividad et Emery",
+    "« Travis Charles Douglas is my first convert. Zahra Moss is my second. »"
+   ]
+  },
+  {
+   "id": "seisme",
+   "p": "ch19",
+   "g": "a2027a",
+   "en": [
+    "What happens on 27 August 2027?",
+    "An earthquake",
+    "A great flood",
+    "A dust storm",
+    "A snowstorm",
+    "“Earthquake today”: the same day, they meet Bankole."
+   ],
+   "fr": [
+    "Que se passe-t-il le 27 août 2027 ?",
+    "Un séisme",
+    "Une inondation",
+    "Une tornade",
+    "Une tempête",
+    "« Earthquake today » : le même jour, ils rencontrent Bankole."
+   ]
+  },
+  {
+   "id": "yoruba",
+   "p": "ch19",
+   "g": "a2027a",
+   "en": [
+    "What do the names Bankole and Olamina have in common?",
+    "Both are Yoruba surnames",
+    "Both come from the Bible",
+    "Both are Spanish names",
+    "Both are made-up names",
+    "Two Yoruba surnames chosen in the 1960s by a father and a grandfather: “an instant bond”."
+   ],
+   "fr": [
+    "Qu’ont en commun les noms Bankole et Olamina ?",
+    "Ce sont deux noms yorubas",
+    "Ils viennent tous deux de la Bible",
+    "Ce sont deux noms espagnols",
+    "Ce sont deux noms inventés",
+    "Deux noms yorubas choisis dans les années 1960 par un père et un grand-père : « an instant bond »."
+   ]
+  },
+  {
+   "id": "justin",
+   "p": "ch20",
+   "g": "a2027b",
+   "en": [
+    "What does Bankole bring back out of the dark?",
+    "An orphaned child",
+    "A wounded old dog",
+    "A bag of food",
+    "A stolen rifle",
+    "His mother was hit by a stray bullet; the child is Justin, whom Allie adopts."
+   ],
+   "fr": [
+    "Que ramène Bankole de l’obscurité ?",
+    "Un enfant orphelin",
+    "Un chien blessé",
+    "Un sac de nourriture",
+    "Un fusil volé",
+    "Sa mère a été tuée par une balle perdue ; l’enfant, Justin, est adopté par Allie."
+   ]
+  },
+  {
+   "id": "mendocino",
+   "p": "ch22",
+   "g": "a2027b",
+   "en": [
+    "Where is Bankole’s land?",
+    "Near Cape Mendocino",
+    "In the hills south of Olivar",
+    "On the road north of Salinas",
+    "In the valley east of San Jose",
+    "Land near Cape Mendocino, two weeks away: “there’s room on it for you”."
+   ],
+   "fr": [
+    "Où se trouve la terre de Bankole ?",
+    "Près de Cape Mendocino",
+    "Dans les collines au sud d’Olivar",
+    "Sur la route au nord de Salinas",
+    "Dans la vallée à l’est de San Jose",
+    "Une terre près de Cape Mendocino, à deux semaines de marche : « there’s room on it for you »."
+   ]
+  },
+  {
+   "id": "esclavage",
+   "p": "ch23",
+   "g": "a2027b",
+   "en": [
+    "What have Emery and her daughter Tori escaped?",
+    "Debt slavery",
+    "A religious cult",
+    "A prison camp",
+    "The paints",
+    "Debt slavery: her two sons were sold against the debt."
+   ],
+   "fr": [
+    "À quoi Emery et sa fille Tori ont-elles échappé ?",
+    "L’esclavage pour dettes",
+    "Une secte religieuse",
+    "Un camp de prisonniers",
+    "Les « paints » du sud",
+    "L’esclavage pour dettes : ses deux fils ont été vendus contre la dette."
+   ]
+  },
+  {
+   "id": "jill",
+   "p": "ch24",
+   "g": "a2027b",
+   "en": [
+    "Who is killed, shot in the back while carrying Tori?",
+    "Jill Gilchrist",
+    "Allie Gilchrist",
+    "Natividad Douglas",
+    "Emery Solis",
+    "Jill Gilchrist; Lauren learns it from Allie’s grief."
+   ],
+   "fr": [
+    "Qui est tué, d’une balle dans le dos en portant Tori ?",
+    "Jill Gilchrist",
+    "Allie Gilchrist",
+    "Natividad Douglas",
+    "Emery Solis",
+    "Jill Gilchrist ; Lauren l’apprend par la douleur d’Allie."
+   ]
+  },
+  {
+   "id": "cheminee",
+   "p": "ch24",
+   "g": "a2027b",
+   "en": [
+    "What is left of the house on Bankole’s land?",
+    "A brick chimney",
+    "A stone barn",
+    "A wooden porch",
+    "A water tower",
+    "No house, no buildings: a brick chimney, “a tombstone amid the bones and ashes”."
+   ],
+   "fr": [
+    "Que reste-t-il de la maison sur la terre de Bankole ?",
+    "Une cheminée de briques",
+    "Une grange en pierre",
+    "Un vieux porche en bois",
+    "Un château d’eau rouillé",
+    "Ni maison ni bâtiments : une cheminée de briques, « a tombstone amid the bones and ashes »."
+   ]
+  },
+  {
+   "id": "soeur",
+   "p": "ch25",
+   "g": "a2027b",
+   "en": [
+    "Whose remains are on Bankole’s land?",
+    "His sister’s family",
+    "Former farm slaves",
+    "The sheriff’s men",
+    "Keith’s old gang",
+    "“She was my little sister”: he wants to know whether any of her children survived."
+   ],
+   "fr": [
+    "Les restes de qui se trouvent sur la terre de Bankole ?",
+    "La famille de sa sœur",
+    "D’anciens esclaves",
+    "Les hommes du shérif",
+    "La bande de Keith",
+    "« She was my little sister » : il veut savoir si l’un de ses enfants a pu survivre."
+   ]
+  },
+  {
+   "id": "acorn",
+   "p": "ch25",
+   "g": "a2027b",
+   "en": [
+    "What do they plant after burying their dead?",
+    "Oak trees",
+    "Lemon trees",
+    "Fruit trees",
+    "Rose bushes",
+    "They plant oak trees from acorns and call the place Acorn."
+   ],
+   "fr": [
+    "Que plantent-ils après avoir enterré leurs morts ?",
+    "Des chênes",
+    "Des citronniers",
+    "Des arbres fruitiers",
+    "Des rosiers",
+    "Ils plantent des chênes à partir de glands et appellent le lieu Acorn."
+   ]
+  },
+  {
+   "id": "nom-lieu",
+   "p": "ch25",
+   "g": "a2027b",
+   "en": [
+    "What name do they give to the new community?",
+    "Acorn",
+    "Earthseed",
+    "Olivar",
+    "Robledo",
+    "“…and decided to call this place Acorn.”"
+   ],
+   "fr": [
+    "Quel nom donnent-ils à la nouvelle communauté ?",
+    "Acorn",
+    "Earthseed",
+    "Olivar",
+    "Robledo",
+    "« …and decided to call this place Acorn. »"
+   ]
+  },
+  {
+   "id": "semeur",
+   "p": "ch25",
+   "g": "a2027b",
+   "en": [
+    "Which Bible passage closes the novel?",
+    "The parable of the sower",
+    "The parable of the widow",
+    "The story of Noah’s flood",
+    "The story of Job’s trials",
+    "Luke 8:5–8: three quarters of the seed is lost, the rest bears fruit a hundredfold."
+   ],
+   "fr": [
+    "Quel passage de la Bible clôt le roman ?",
+    "La parabole du semeur",
+    "La parabole de la veuve",
+    "L’histoire de Noé",
+    "Le livre de Job",
+    "Luc 8, 5–8 : les trois quarts de la semence sont perdus, le reste porte du fruit au centuple."
+   ]
+  }
+ ]
+}

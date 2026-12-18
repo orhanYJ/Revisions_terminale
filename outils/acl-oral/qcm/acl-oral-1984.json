@@ -1,0 +1,618 @@
+{
+ "titre": {
+  "fr": "Nineteen Eighty-Four",
+  "en": "Nineteen Eighty-Four"
+ },
+ "groupes": [
+  {
+   "id": "contexte",
+   "fr": "Le contexte",
+   "en": "The context"
+  },
+  {
+   "id": "intrigue",
+   "fr": "L’intrigue",
+   "en": "The plot"
+  },
+  {
+   "id": "monde",
+   "fr": "Le monde du roman",
+   "en": "The world of the novel"
+  },
+  {
+   "id": "personnages",
+   "fr": "Personnages et citations",
+   "en": "Characters and quotations"
+  }
+ ],
+ "questions": [
+  {
+   "id": "blair",
+   "p": "p1",
+   "g": "contexte",
+   "en": [
+    "What was George Orwell’s real name?",
+    "Eric Blair",
+    "Edward Smith",
+    "Arthur Blake",
+    "Eric Parsons",
+    "Orwell is the pen name of Eric Blair (1903–1950)."
+   ],
+   "fr": [
+    "Quel était le vrai nom de George Orwell ?",
+    "Eric Blair",
+    "Edward Smith",
+    "Arthur Blake",
+    "Eric Parsons",
+    "Orwell est le pseudonyme d’Eric Blair (1903–1950)."
+   ]
+  },
+  {
+   "id": "publication",
+   "p": "p1",
+   "g": "contexte",
+   "en": [
+    "When was the novel published?",
+    "June 1949",
+    "June 1948",
+    "January 1950",
+    "July 1946",
+    "Orwell finished it in 1948 and published it in June 1949."
+   ],
+   "fr": [
+    "Quand le roman est-il publié ?",
+    "Juin 1949",
+    "Juin 1948",
+    "Janvier 1950",
+    "Juillet 1946",
+    "Orwell l’achève en 1948 et le publie en juin 1949."
+   ]
+  },
+  {
+   "id": "mort",
+   "p": "p1",
+   "g": "contexte",
+   "en": [
+    "Seven months after publication, Orwell died of…",
+    "tuberculosis",
+    "a heart attack",
+    "a war wound",
+    "typhoid fever",
+    "He died of tuberculosis in January 1950."
+   ],
+   "fr": [
+    "Sept mois après la publication, Orwell meurt…",
+    "de la tuberculose",
+    "d’une crise cardiaque",
+    "d’une blessure de guerre",
+    "de la fièvre typhoïde",
+    "Il meurt de la tuberculose en janvier 1950."
+   ]
+  },
+  {
+   "id": "espagne",
+   "p": "p1",
+   "g": "contexte",
+   "en": [
+    "In Spain (1936–37), on which side did Orwell fight?",
+    "The Republican side",
+    "The Nationalist side",
+    "The monarchist side",
+    "The Carlist side",
+    "He fought with the Republicans, and saw the Stalinist purges strike his own allies."
+   ],
+   "fr": [
+    "En Espagne (1936–37), dans quel camp Orwell combat-il ?",
+    "Le camp républicain",
+    "Le camp nationaliste",
+    "Le camp monarchiste",
+    "Le camp carliste",
+    "Il combat chez les républicains, où il voit les purges staliniennes frapper ses propres alliés."
+   ]
+  },
+  {
+   "id": "londres",
+   "p": "p2",
+   "g": "intrigue",
+   "en": [
+    "London is the chief city of…",
+    "Airstrip One",
+    "Eurasia Major",
+    "East Asia Two",
+    "Ingsoc Land",
+    "Winston lives in London, chief city of Airstrip One, in Oceania."
+   ],
+   "fr": [
+    "Londres est la ville principale…",
+    "d’Airstrip One",
+    "de New Eurasia",
+    "d’Estasia Nord",
+    "de l’Angsoc",
+    "Winston vit à Londres, ville principale d’Airstrip One, en Océania."
+   ]
+  },
+  {
+   "id": "travail",
+   "p": "p2",
+   "g": "intrigue",
+   "en": [
+    "Where does Winston work?",
+    "At the Records Department",
+    "At the Ministry of Love",
+    "At the Fiction Department",
+    "At the Ministry of Plenty",
+    "He is a clerk at the Records Department."
+   ],
+   "fr": [
+    "Où Winston travaille-t-il ?",
+    "Au Commissariat aux Archives",
+    "Au Ministère de l’Amour",
+    "Au Commissariat aux Romans",
+    "Au Ministère de l’Abondance",
+    "Il est employé au Commissariat aux Archives."
+   ]
+  },
+  {
+   "id": "journal",
+   "p": "p2",
+   "g": "intrigue",
+   "en": [
+    "What does Winston begin in Part 1?",
+    "A forbidden diary",
+    "A secret affair",
+    "A forbidden book",
+    "A coded letter",
+    "Part 1: Winston begins a forbidden diary."
+   ],
+   "fr": [
+    "Que commence Winston dans la partie 1 ?",
+    "Un journal interdit",
+    "Une liaison secrète",
+    "Un livre interdit",
+    "Une lettre codée",
+    "Partie 1 : Winston commence un journal interdit."
+   ]
+  },
+  {
+   "id": "chambre",
+   "p": "p2",
+   "g": "intrigue",
+   "en": [
+    "Where do Winston and Julia meet in Part 2?",
+    "In a rented room above a shop",
+    "In a flat at the Records Department",
+    "In a cellar under the canteen",
+    "In a hut in the countryside",
+    "Part 2: the affair with Julia, in the rented room above the shop."
+   ],
+   "fr": [
+    "Où Winston et Julia se retrouvent-ils dans la partie 2 ?",
+    "Dans une chambre au-dessus d’une boutique",
+    "Dans un bureau vide du Commissariat",
+    "Dans une cave sous la cantine du Parti",
+    "Dans une cabane isolée à la campagne",
+    "Partie 2 : la liaison avec Julia, dans la chambre louée au-dessus de la boutique."
+   ]
+  },
+  {
+   "id": "corail",
+   "p": "p2",
+   "g": "intrigue",
+   "en": [
+    "Which object belongs to the rented room (P2 ch.4)?",
+    "A coral paperweight",
+    "A cracked gilt mirror",
+    "An old brass lamp",
+    "An engraved silver spoon",
+    "P2 ch.4: the rented room, the coral paperweight."
+   ],
+   "fr": [
+    "Quel objet appartient à la chambre louée (P2 ch.4) ?",
+    "Un presse-papiers en corail",
+    "Un miroir fêlé au cadre doré",
+    "Une lampe en cuivre ancienne",
+    "Une cuillère en argent gravée",
+    "P2 ch.4 : la chambre louée, le presse-papiers en corail."
+   ]
+  },
+  {
+   "id": "fraternite",
+   "p": "p2",
+   "g": "intrigue",
+   "en": [
+    "Into what does O’Brien recruit Winston?",
+    "The Brotherhood",
+    "The Thought Police",
+    "The Inner Party",
+    "The Spies",
+    "O’Brien recruits him into the Brotherhood, which turns out to be false."
+   ],
+   "fr": [
+    "Dans quoi O’Brien recrute-t-il Winston ?",
+    "La Fraternité",
+    "La Police de la Pensée",
+    "Le Parti intérieur",
+    "Les Espions",
+    "O’Brien le recrute dans la Fraternité, qui se révèle fausse."
+   ]
+  },
+  {
+   "id": "ministere",
+   "p": "p2",
+   "g": "intrigue",
+   "en": [
+    "Where is Winston held in Part 3?",
+    "At the Ministry of Love",
+    "At the Ministry of Truth",
+    "At the Ministry of Plenty",
+    "At the Ministry of Peace",
+    "Part 3: the Ministry of Love, the sessions with O’Brien, then Room 101."
+   ],
+   "fr": [
+    "Où Winston est-il détenu dans la partie 3 ?",
+    "Au Ministère de l’Amour",
+    "Au Ministère de la Vérité",
+    "Au Ministère de l’Abondance",
+    "Au Ministère de la Paix",
+    "Partie 3 : le Ministère de l’Amour, les séances avec O’Brien, puis la Salle 101."
+   ]
+  },
+  {
+   "id": "salle101",
+   "p": "p2",
+   "g": "intrigue",
+   "en": [
+    "What does Winston face in Room 101?",
+    "Rats",
+    "Snakes",
+    "Dogs",
+    "Fire",
+    "P3 ch.5: Room 101, the rats, the betrayal of Julia."
+   ],
+   "fr": [
+    "Qu’est-ce qui attend Winston dans la Salle 101 ?",
+    "Des rats",
+    "Des serpents",
+    "Des chiens",
+    "Le feu",
+    "P3 ch.5 : la Salle 101, les rats, la trahison de Julia."
+   ]
+  },
+  {
+   "id": "incipit",
+   "p": "p2",
+   "g": "intrigue",
+   "en": [
+    "How does the novel open (P1 ch.1)?",
+    "A clock striking thirteen",
+    "A siren sounding at midnight",
+    "A telescreen falling silent",
+    "A bomb falling on London",
+    "The opening: the clock striking thirteen, then Big Brother and the telescreens."
+   ],
+   "fr": [
+    "Comment s’ouvre le roman (P1 ch.1) ?",
+    "Une horloge qui sonne treize heures",
+    "Une sirène qui retentit à minuit",
+    "Un télécran qui se tait d’un coup",
+    "Une bombe qui tombe sur Londres",
+    "L’incipit : l’horloge qui sonne treize heures, puis Big Brother et les télécrans."
+   ]
+  },
+  {
+   "id": "cafe",
+   "p": "p2",
+   "g": "intrigue",
+   "en": [
+    "Where is Winston in the last chapter (P3 ch.6)?",
+    "In a café",
+    "In the torture room",
+    "In the rented room",
+    "At his desk",
+    "P3 ch.6: the café, “He loved Big Brother”."
+   ],
+   "fr": [
+    "Où est Winston dans le dernier chapitre (P3 ch.6) ?",
+    "Dans un café",
+    "Dans la salle de torture",
+    "Dans la chambre louée",
+    "À son bureau",
+    "P3 ch.6 : le café, « He loved Big Brother »."
+   ]
+  },
+  {
+   "id": "telecran",
+   "p": "p3",
+   "g": "monde",
+   "en": [
+    "What makes the telescreen different from a television?",
+    "It receives and transmits at once",
+    "It never broadcasts after midnight",
+    "It only records the sounds",
+    "It only shows news from the front",
+    "It receives and transmits at once: you never know whether you are being watched."
+   ],
+   "fr": [
+    "Qu’est-ce qui distingue le télécran d’une télévision ?",
+    "Il reçoit et émet en même temps",
+    "Il ne diffuse rien après minuit",
+    "Il n’enregistre que les sons",
+    "Il ne montre que les nouvelles du front",
+    "Il reçoit et émet en même temps : on ne sait jamais si l’on est observé."
+   ]
+  },
+  {
+   "id": "novlangue",
+   "p": "p3",
+   "g": "monde",
+   "en": [
+    "What is Newspeak?",
+    "The Party’s official language",
+    "The language of the proles",
+    "The Brotherhood’s secret code",
+    "The old English of the past",
+    "Newspeak is the Party’s official language; it shrinks the vocabulary."
+   ],
+   "fr": [
+    "Qu’est-ce que la novlangue ?",
+    "La langue officielle du Parti",
+    "La langue des prolétaires",
+    "Le code secret de la Fraternité",
+    "L’anglais ancien du passé",
+    "La novlangue est la langue officielle du Parti ; elle réduit le vocabulaire."
+   ]
+  },
+  {
+   "id": "doublepensee",
+   "p": "p3",
+   "g": "monde",
+   "en": [
+    "What is doublethink?",
+    "Accepting two contradictory beliefs",
+    "Writing every report twice in a row",
+    "Watching two telescreens at once",
+    "Speaking Newspeak and English in turn",
+    "Doublethink: holding two contradictory beliefs at once and accepting both."
+   ],
+   "fr": [
+    "Qu’est-ce que la doublepensée ?",
+    "Accepter deux croyances contradictoires",
+    "Rédiger chaque rapport deux fois de suite",
+    "Regarder deux télécrans en même temps",
+    "Parler novlangue et anglais tour à tour",
+    "La doublepensée : tenir à la fois deux croyances contradictoires et les accepter toutes deux."
+   ]
+  },
+  {
+   "id": "goldstein",
+   "p": "p3",
+   "g": "monde",
+   "en": [
+    "At whose image do Party members shout during the Two Minutes Hate?",
+    "Goldstein",
+    "Big Brother",
+    "O’Brien",
+    "Parsons",
+    "Every day, Party members shout their hatred at the image of Emmanuel Goldstein, the public enemy."
+   ],
+   "fr": [
+    "Devant l’image de qui les membres du Parti crient-ils pendant les Two Minutes Hate ?",
+    "Goldstein",
+    "Big Brother",
+    "O’Brien",
+    "Parsons",
+    "Chaque jour, les membres du Parti crient leur haine devant l’image d’Emmanuel Goldstein, l’ennemi public."
+   ]
+  },
+  {
+   "id": "passe",
+   "p": "p3",
+   "g": "monde",
+   "en": [
+    "What is Winston’s actual job?",
+    "Falsifying records to fit the Party",
+    "Translating old books into Newspeak",
+    "Writing slogans for Hate Week rallies",
+    "Checking what the telescreens record",
+    "Winston falsifies the records so that the past always fits the Party’s present line."
+   ],
+   "fr": [
+    "En quoi consiste le travail de Winston ?",
+    "Falsifier les archives pour coller au Parti",
+    "Traduire les vieux livres en novlangue",
+    "Écrire les slogans de la Semaine de la Haine",
+    "Vérifier ce qu’enregistrent les télécrans",
+    "Winston falsifie les archives pour que le passé colle toujours à la ligne présente du Parti."
+   ]
+  },
+  {
+   "id": "age",
+   "p": "p4",
+   "g": "personnages",
+   "en": [
+    "How old is Winston?",
+    "39",
+    "29",
+    "45",
+    "52",
+    "Winston Smith is 39, physically weak (the varicose ulcer, the cough)."
+   ],
+   "fr": [
+    "Quel âge a Winston ?",
+    "39 ans",
+    "29 ans",
+    "45 ans",
+    "52 ans",
+    "Winston Smith a 39 ans ; il est physiquement faible (l’ulcère, la toux)."
+   ]
+  },
+  {
+   "id": "julia-cafe",
+   "p": "p4",
+   "g": "personnages",
+   "en": [
+    "What does Julia get on the black market?",
+    "Real coffee",
+    "Razor blades",
+    "Chocolate",
+    "Real sugar",
+    "Julia scorns political theory and gets real coffee on the black market."
+   ],
+   "fr": [
+    "Que se procure Julia au marché noir ?",
+    "Du vrai café",
+    "Des lames de rasoir",
+    "Du chocolat",
+    "Du gin",
+    "Julia se moque de la théorie politique et se procure du vrai café au marché noir."
+   ]
+  },
+  {
+   "id": "syme-dico",
+   "p": "p4",
+   "g": "personnages",
+   "en": [
+    "What does Syme work on?",
+    "The Newspeak dictionary",
+    "The Party’s songs",
+    "The history textbooks",
+    "The telescreen programmes",
+    "Syme works on the Newspeak dictionary, then disappears (P2 ch.5)."
+   ],
+   "fr": [
+    "À quoi travaille Syme ?",
+    "Au dictionnaire de la novlangue",
+    "Aux chansons patriotiques du Parti",
+    "Aux manuels d’histoire du Parti",
+    "Aux programmes des télécrans",
+    "Syme travaille au dictionnaire de la novlangue, puis disparaît (P2 ch.5)."
+   ]
+  },
+  {
+   "id": "parsons",
+   "p": "p4",
+   "g": "personnages",
+   "en": [
+    "Who denounces Parsons?",
+    "His daughter",
+    "His own wife",
+    "His neighbour",
+    "O’Brien",
+    "His seven-year-old daughter heard him say “Down with Big Brother” in his sleep; he says he is proud of her."
+   ],
+   "fr": [
+    "Qui dénonce Parsons ?",
+    "Sa fille",
+    "Sa femme",
+    "Son voisin",
+    "O’Brien",
+    "Sa fille de sept ans l’a entendu dire « Down with Big Brother » dans son sommeil ; il se dit fier d’elle."
+   ]
+  },
+  {
+   "id": "cit-julia",
+   "p": "p8",
+   "g": "personnages",
+   "en": [
+    "Who cries “Do it to Julia!”?",
+    "Winston",
+    "O’Brien",
+    "Parsons",
+    "Syme",
+    "Winston, in Room 101 (P3 ch.5)."
+   ],
+   "fr": [
+    "Qui crie « Do it to Julia! » ?",
+    "Winston",
+    "O’Brien",
+    "Parsons",
+    "Syme",
+    "Winston, dans la Salle 101 (P3 ch.5)."
+   ]
+  },
+  {
+   "id": "cit-orthodoxie",
+   "p": "p8",
+   "g": "personnages",
+   "en": [
+    "Who says “Orthodoxy is unconsciousness”?",
+    "Syme",
+    "Julia",
+    "O’Brien",
+    "Parsons",
+    "Syme, in P1 ch.5."
+   ],
+   "fr": [
+    "Qui dit « Orthodoxy is unconsciousness » ?",
+    "Syme",
+    "Julia",
+    "O’Brien",
+    "Parsons",
+    "Syme, en P1 ch.5."
+   ]
+  },
+  {
+   "id": "cit-proles",
+   "p": "p8",
+   "g": "personnages",
+   "en": [
+    "“If there is hope, it lies in the proles” is written by…",
+    "Winston, in his diary",
+    "Julia, in a note",
+    "Goldstein, in his book",
+    "Syme, in the dictionary",
+    "Winston, P1 ch.7, in the diary."
+   ],
+   "fr": [
+    "« If there is hope, it lies in the proles » est écrit par…",
+    "Winston, dans son journal",
+    "Julia, dans un billet",
+    "Goldstein, dans son livre",
+    "Syme, dans le dictionnaire",
+    "Winston, P1 ch.7, dans le journal."
+   ]
+  },
+  {
+   "id": "cit-pouvoir",
+   "p": "p8",
+   "g": "personnages",
+   "en": [
+    "Who says “The Party seeks power entirely for its own sake”?",
+    "O’Brien",
+    "Winston",
+    "Goldstein",
+    "Syme",
+    "O’Brien, P3 ch.3: power is its own end."
+   ],
+   "fr": [
+    "Qui dit « The Party seeks power entirely for its own sake » ?",
+    "O’Brien",
+    "Winston",
+    "Goldstein",
+    "Syme",
+    "O’Brien, P3 ch.3 : le pouvoir est sa propre fin."
+   ]
+  },
+  {
+   "id": "cit-reve",
+   "p": "p8",
+   "g": "personnages",
+   "en": [
+    "Where do the words “We shall meet in the place where there is no darkness” first appear?",
+    "In a dream",
+    "In the torture room",
+    "In the café",
+    "In the canteen",
+    "In a dream, in Part 1."
+   ],
+   "fr": [
+    "Où les mots « We shall meet in the place where there is no darkness » apparaissent-ils d’abord ?",
+    "Dans un rêve",
+    "Dans la salle de torture",
+    "Dans le café",
+    "À la cantine",
+    "Dans un rêve, dans la partie 1."
+   ]
+  }
+ ]
+}
