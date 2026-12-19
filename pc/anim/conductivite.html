@@ -212,7 +212,7 @@ function draw(c){
     cells += `<g opacity="${op(o7)}" font-size="8" fill="${GRIS}"><line x1="${GX}" y1="${GY}" x2="${GX + GW}" y2="${GY}" stroke="${GRIS}"/><line x1="${GX}" y1="${GY}" x2="${GX}" y2="${GY - GH}" stroke="${GRIS}"/>`;
     for(const v of [5, 10, 15, 20]) cells += `<text x="${f(ex(v))}" y="${GY + 13}" text-anchor="middle">${v}</text>`;
     for(const v of [1, 2]) cells += `<text x="${GX - 5}" y="${f(ey(v) + 3)}" text-anchor="end">${v}</text>`;
-    cells += `<text x="${GX + GW}" y="${GY + 25}" text-anchor="end">c (mmol·L⁻¹)</text><text x="${GX + 4}" y="${GY - GH - 4}">σ (mS·cm⁻¹)</text></g>`;
+    cells += `<text x="${GX + GW}" y="${GY + 22}" text-anchor="end">c (mmol·L⁻¹)</text><text x="${GX + 4}" y="${GY - GH - 4}">σ (mS·cm⁻¹)</text></g>`;
     /* NaCl : σ = 0,126 mS·cm⁻¹ par mmol·L⁻¹ ; écart à la loi aux fortes concentrations */
     const reel = cc => .126*cc*(cc > 6 ? 1 - .016*(cc - 6) : 1);
     [1, 2, 4, 6, 10, 15, 20].forEach((cc, i) => { const col = cc > 6 ? KO : OR; chr += `<circle cx="${f(ex(cc))}" cy="${f(ey(reel(cc)))}" r="4" fill="${col}" opacity="${op(o7*k(64.4 + i*.7, 64.9 + i*.7))}"/>`; });

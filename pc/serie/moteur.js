@@ -1407,7 +1407,10 @@
     var glisse = false, reprise = false;
     prog.addEventListener("pointerdown", function (ev) { glisse = true; reprise = lecture; if (lecture) pause(); prog.setPointerCapture(ev.pointerId); prog.classList.add("glisse"); aller(tDe(ev)); });
     prog.addEventListener("pointermove", function (ev) {
-      var t = tDe(ev); bulle.style.left = (100 * t / EP.dur) + "%"; bulle.textContent = fmt(t) + " · " + nomChap(t);
+      var t = tDe(ev); bulle.textContent = fmt(t) + " · " + nomChap(t);
+      /* la bulle reste entière dans le lecteur, même tout au bord de la barre */
+      var W = prog.clientWidth, w = bulle.offsetWidth, x = W * t / EP.dur;
+      bulle.style.left = (w && W > w ? Math.min(Math.max(x, w / 2), W - w / 2) : x) + "px";
       if (glisse) aller(t);
     });
     prog.addEventListener("pointerup", function () { glisse = false; prog.classList.remove("glisse"); affiche.classList.add("off"); if (reprise) jouer(); });
