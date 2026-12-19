@@ -27,6 +27,7 @@
 .lg-a{fill:var(--ap-logo-a)}.lg-b{fill:var(--fond);stroke:var(--encre);stroke-width:2.2}.lg-c{fill:var(--acc)}
 .b-titre b{font-family:var(--f-titre);font-weight:800;font-size:1.2rem;letter-spacing:-.01em}
 .b-titre span{font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
+@media (max-width:374px){.barre{gap:6px;padding-left:10px;padding-right:10px}.b-titre span{font-size:.66rem;letter-spacing:.02em}}
 .rond{border:1px solid var(--ligne);box-shadow:var(--ombre);background:var(--fond)}
 .rond:active{transform:scale(.94);box-shadow:none}
 .pastille{border:1px solid var(--ligne);background:var(--fond);font-weight:800;box-shadow:none}
@@ -80,7 +81,7 @@
 /* matières */
 .sec{font-family:var(--f-titre);font-weight:800;letter-spacing:-.01em;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .sec small{font-family:var(--f-texte);font-size:.78rem;font-weight:700;color:var(--encre2);letter-spacing:0}
-.mats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.mats{list-style:none;margin:0 auto;padding:0;display:flex;flex-direction:column;gap:10px}
 .mat{position:relative;display:flex;align-items:stretch;background:var(--fond);border:1px solid var(--ligne);border-radius:20px;box-shadow:var(--ombre);transition:border-color .2s,background .2s}
 .mat.on{border-color:color-mix(in srgb,color-mix(in srgb,var(--m) var(--ap-m-pct),#fff) 60%,var(--ligne));background:color-mix(in srgb,var(--m) 5%,var(--fond))}
 .mat-l{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 6px 10px 10px;cursor:pointer}
@@ -105,7 +106,7 @@
 .ap-go{position:fixed;left:0;right:0;bottom:calc(var(--ap-nav-h) + max(0px,env(safe-area-inset-bottom)));z-index:3;max-width:none!important;padding:10px 16px 10px;
   background:linear-gradient(to top,var(--fond2) 55%,color-mix(in srgb,var(--fond2) 0%,transparent))}
 .ap-go .btn{display:flex;max-width:640px;margin:0 auto;min-height:62px}
-.ap-libre{margin-top:14px}
+.ap-libre{display:flex;margin-top:14px}
 .go svg{width:24px;height:24px}
 .btn.go:disabled{opacity:.6;background:color-mix(in srgb,var(--encre) 18%,var(--fond));color:var(--encre);box-shadow:none}
 
