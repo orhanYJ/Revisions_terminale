@@ -178,6 +178,9 @@ html[data-currentlang="fr"] [data-lang="en"],html[data-currentlang="en"] [data-l
 .tools button:hover{color:var(--gilt-2);border-color:var(--cloth-line);}
 .tools button.on{color:var(--cloth);background:var(--gilt);}
 .tools .sep{width:1px;height:16px;background:var(--cloth-line);margin:0 1px;}
+/* entre 700 et ~1300 px, onglets et outils ne tiennent pas sur une ligne : les outils passent dessous au lieu de masquer des onglets */
+@media(min-width:700px){.topbar-in{flex-wrap:wrap;}.areas{flex:1 0 auto;max-width:100%;}.tools{margin-left:auto;flex-wrap:wrap;justify-content:flex-end;max-width:100%;}.areas button{padding-left:14px;padding-right:14px;}}
+@media(min-width:700px) and (max-width:759px){.tools button{padding:6px 6px;}}
 #btn-search .lbl{display:none;}
 #btn-search .ico{font-size:1.15rem;}
 @media(min-width:700px){#btn-search .lbl{display:inline;}#btn-search .ico{display:none;}}
@@ -2004,6 +2007,7 @@ html.mo #btn-mode:active svg{transform:rotate(-30deg) scale(.9);}
   initGlossFilter();
   initBanks();
   measure();
+  if (window.ResizeObserver) { new ResizeObserver(measure).observe($('.topbar')); }
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
