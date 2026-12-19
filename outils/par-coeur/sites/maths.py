@@ -74,6 +74,7 @@ CSS = (
     ".nw{white-space:nowrap}"
     ".m-red{color:var(--rouge)}.m-blue{color:var(--acc)}.m-hl{background:var(--pq-surligne,rgba(255,226,74,.55))}"
     ".q math,.o-r math,.r math,.x math,.pts math{font-size:1.06em}"
+    ".o-r mfrac,.r mfrac{math-style:normal}"
     ".r ul,.x ul,.r ol,.x ol{margin:.4em 0;padding-left:1.25em}.r li,.x li{margin:.2em 0}"
     ".pq-ex{margin-top:8px;padding:8px 10px;border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 6%,var(--fond))}"
     ".pq-piege{margin-top:8px;padding:8px 10px;border-left:3px solid var(--rouge);background:color-mix(in srgb,var(--rouge) 6%,var(--fond))}"
