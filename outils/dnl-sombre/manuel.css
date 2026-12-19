@@ -58,8 +58,12 @@ html[data-theme="dark"] .pq-lien:not(.sidebar .pq-lien){background:#172133;color
 html.leger.theme-fondu body *{transition:none!important}
 
 /* boutons pleins dorés : texte sombre */
-html[data-theme="dark"] :is(.pdf-btn,.fiche-toggle.on,.or-group h3 span,.or-kind.term,.or-syll-th.fait .or-syll-t span){color:#101828}
+html[data-theme="dark"] :is(.pdf-btn,.fiche-toggle.on,.kf-card.num .kf-head,.or-group h3 span,.or-kind.term,.or-syll-th.fait .or-syll-t span){color:#101828}
+html[data-theme="dark"] .fiche-toggle.on{background:var(--gold)}
+html[data-theme="dark"] .tc-state.soon{color:var(--muted)}
 html[data-theme="dark"] .plate-bg{fill:#1A2439}
+/* panneau « Demander à une IA » (assistant.js : fond var(--asr-fond)) */
+html[data-theme="dark"]{--asr-fond:#172133}
 html[data-theme="dark"] .plate.geo .plate-bg{fill:var(--ocean)}
 
 /* QCM et flashcards des chapitres (styles écrits dans le composant) : sombres eux aussi */

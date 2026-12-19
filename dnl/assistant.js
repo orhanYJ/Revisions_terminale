@@ -20,7 +20,7 @@
   var COTE = "gauche";   /* bouton en bas à "gauche" ou à "droite" */
   var CONSIGNE = "I am a French Terminale student in the British section of the Baccalauréat français international, history and geography are taught and examined in English. Answer my question precisely and concisely, at final-year level: exact dates (day, month, year), figures, names, causes and consequences, in the right chronological order. If you are unsure of a point, say so clearly. Answer in the language of my question.";
   var COULEURS = {
-    fond: "#FBF8F0", fond2: "var(--paper, #F2ECDE)",
+    fond: "var(--asr-fond, #FBF8F0)", fond2: "var(--paper, #F2ECDE)",
     encre: "var(--ink, #1F2433)", encre2: "var(--muted, #6B6350)", ligne: "var(--line, #CBBFA3)",
     accent: "var(--slate, #17233F)", surAccent: "#FBF8F0"
   };

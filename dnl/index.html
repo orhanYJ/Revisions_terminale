@@ -714,6 +714,8 @@ body{
 .tc-chap.soon .tc-title{color:var(--muted)}
 .tc-state{color:var(--geo);flex-shrink:0}
 .tc-state.soon{font-size:11px;color:var(--muted);font-style:italic}
+.tc-chap.soon{flex-wrap:wrap;row-gap:1px}
+.tc-chap.soon .tc-state{flex-basis:100%;padding-left:60px}
 .tc-vide{margin:0;padding:0 8px;font-size:12px;color:var(--muted);font-style:italic}
 
 /* ---------- Chapitre : cartouche ---------- */
@@ -1313,8 +1315,12 @@ html[data-theme="dark"] .pq-lien:not(.sidebar .pq-lien){background:#172133;color
 html.leger.theme-fondu body *{transition:none!important}
 
 /* boutons pleins dorés : texte sombre */
-html[data-theme="dark"] :is(.pdf-btn,.fiche-toggle.on,.or-group h3 span,.or-kind.term,.or-syll-th.fait .or-syll-t span){color:#101828}
+html[data-theme="dark"] :is(.pdf-btn,.fiche-toggle.on,.kf-card.num .kf-head,.or-group h3 span,.or-kind.term,.or-syll-th.fait .or-syll-t span){color:#101828}
+html[data-theme="dark"] .fiche-toggle.on{background:var(--gold)}
+html[data-theme="dark"] .tc-state.soon{color:var(--muted)}
 html[data-theme="dark"] .plate-bg{fill:#1A2439}
+/* panneau « Demander à une IA » (assistant.js : fond var(--asr-fond)) */
+html[data-theme="dark"]{--asr-fond:#172133}
 html[data-theme="dark"] .plate.geo .plate-bg{fill:var(--ocean)}
 
 /* QCM et flashcards des chapitres (styles écrits dans le composant) : sombres eux aussi */
@@ -1639,7 +1645,7 @@ html[data-theme="dark"] .tr-pdf:not(:where(.schema:not(.qcm-boite,.tr-card),.sch
 <script src="par-coeur.js?v=d7d84f26" defer></script>
 <!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
-<script src="assistant.js?v=13" defer></script>
+<script src="assistant.js?v=14" defer></script>
 <!-- assistant:fin -->
 <!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=76ec20a6" data-site="dnl" data-dans=".sidebar &gt; .brand" data-ou="apres" defer></script><!-- retour:fin -->
 <!-- compteur:debut -->
