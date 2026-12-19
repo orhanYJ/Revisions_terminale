@@ -39,9 +39,9 @@
   };
 })();
 /* demenagement:fin */
-const CACHE = 'acl-lughnasa-v59';
+const CACHE = 'acl-lughnasa-v60';
 const PREFIXE = 'acl-lughnasa-';   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
-const ASSETS = [/* analyse */ '../commun/analyse/analyse.js?v=bed85b3a' /* fin analyse */, /* compte */ '../commun/compte/compte.js?v=e1d4c6d4', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', './index.html', './manifest.json', './icon-192.png', './icon-512.png', /* par-coeur */ './par-coeur.js?v=3b9b008a', './par-coeur-data.js?v=e21c5a1a'];
+const ASSETS = [/* analyse */ '../commun/analyse/analyse.js?v=bed85b3a' /* fin analyse */, /* compte */ '../commun/compte/compte.js?v=e1d4c6d4', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', './index.html', './manifest.json', './icon-192.png', './icon-512.png', /* par-coeur */ './par-coeur.js?v=46395eda', './par-coeur-data.js?v=e21c5a1a'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
