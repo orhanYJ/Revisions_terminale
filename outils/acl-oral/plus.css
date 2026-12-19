@@ -163,3 +163,22 @@ html.clair .aco-opt.ko{background:rgba(143,51,36,.08)}
 }
 @keyframes acoCarte{from{opacity:0;transform:translateY(8px)}}
 @keyframes acoNon{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+
+/* ---------- correctifs d'affichage (19/12/2026) ---------- */
+/* étiquettes « pivot work », « strong » d'un seul tenant ; « Work in progress » sous le titre plutôt que le titre sur trois lignes */
+.ki .strength{white-space:nowrap}
+.navlink.soon{flex-wrap:wrap;row-gap:2px}
+/* menu du téléphone : l'en-tête n'est plus sous les boutons ☰ et loupe, la fin du menu passe au-dessus du bouton « Demander à une IA » */
+@media(max-width:880px){nav.rail{padding-top:74px;padding-bottom:96px}}
+/* sur ordinateur, le bouton « Demander à une IA » et son panneau se placent à droite du menu au lieu de le recouvrir */
+@media(min-width:881px){html .asr-btn{left:278px}html .asr-pan{left:282px}}
+/* triangle des « Ponts entre œuvres » : étiquettes lisibles sur téléphone */
+@media(max-width:640px){
+  .tri .nt{font-size:29px}
+  .tri .ns{font-size:19px;transform:translateY(7px)}
+  .tri .elab + .node .nt{transform:translateY(-10px)}
+  .tri .elab + .node .ns{transform:translateY(-4px)}
+  .tri .elab text{font-size:20px;paint-order:stroke;stroke:var(--char);stroke-width:5px;stroke-linejoin:round}
+  .tri .elab text:nth-child(1){transform:translateX(-32px)}
+  .tri .elab text:nth-child(2){transform:translateX(32px)}
+}
