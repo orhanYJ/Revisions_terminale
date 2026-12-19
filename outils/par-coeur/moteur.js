@@ -1132,7 +1132,7 @@
       if (nx) { S.suite = nx; suite = '<button class="btn large" id="b-suite">Paquet suivant</button>'; }
     } else if (S.type === "revision") {
       var reste = duesDe(S.u).length;
-      sous = reste ? "Encore " + pluriel(reste, "carte à revoir", "cartes à revoir") + (S.u ? " dans ce chapitre" : "") : S.u ? "Les cartes de ce chapitre sont à jour" : "Toutes tes cartes de " + NOM.toLowerCase() + " sont à jour";
+      sous = reste ? "Encore " + pluriel(reste, "carte à revoir", "cartes à revoir") + (S.u ? " dans ce chapitre" : "") : S.u ? "Les cartes de ce chapitre sont à jour" : "Toutes tes cartes sont à jour";
       if (reste) suite = '<button class="btn large" id="b-encore">Encore ' + Math.min(PAQUET_REV, reste) + '</button>';
     } else if (S.type === "difficiles") {
       titreB = S.imposee ? "Cartes fragiles revues" : "Cartes difficiles revues";

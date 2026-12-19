@@ -125,6 +125,8 @@ html[data-currentlang="fr"] em[data-lang="fr"]{display:inline;}
 html[data-currentlang="en"] span[data-lang="en"],
 html[data-currentlang="en"] b[data-lang="en"],
 html[data-currentlang="en"] em[data-lang="en"]{display:inline;}
+/* l’autre langue reste cachée même sous une règle de classe plus précise (.mn-label, .fiche-ref b…) */
+html[data-currentlang="fr"] [data-lang="en"],html[data-currentlang="en"] [data-lang="fr"]{display:none !important;}
 
 ::selection{background:var(--gilt-dim);}
 :focus-visible{outline:2px solid var(--gilt);outline-offset:2px;}
@@ -579,7 +581,7 @@ html.mo #btn-mode:active svg{transform:rotate(-30deg) scale(.9);}
 <script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
-<script src="par-coeur.js?v=739094f8" defer></script>
+<script src="par-coeur.js?v=3ce2583e" defer></script>
 <!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=13" defer></script>
