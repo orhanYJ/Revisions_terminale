@@ -285,7 +285,7 @@
       /* ressources */
       ".v-rs,:host(.rs) .v-pf{display:none}:host(.rs) .v-rs{display:block}" +
       ":host(.rs) .feuille{max-height:min(92vh,900px)}@media (min-width:640px){:host(.rs) .feuille{width:min(760px,calc(100vw - 48px))}}" +
-      ".rs-outils{position:sticky;top:0;z-index:1;margin:0 -20px;padding:10px 20px 8px;background:var(--pf-fond)}" +
+      ".rs-outils{position:sticky;top:-6px;z-index:1;margin:0 -20px;padding:10px 20px 8px;background:var(--pf-fond);box-shadow:0 1px 0 color-mix(in srgb,var(--pf-encre) 10%,transparent)}" +
       ".rs-q{width:100%;font:inherit;font-size:1rem;padding:9px 12px;border:1.5px solid color-mix(in srgb,var(--pf-encre) 25%,transparent);border-radius:10px;background:transparent;color:inherit}" +
       /* groupes sur plusieurs lignes : tous visibles, aucun coupé au bord ; sur téléphone, l'en-tête n'est plus collant (trop haut) */
       ".rs-puces{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 2px}" +
