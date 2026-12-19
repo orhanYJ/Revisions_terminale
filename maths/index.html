@@ -467,12 +467,12 @@ html.mo .onglets a:hover{min-height:44px}
 
 /* encadrés */
 .boite>.lab{font-family:var(--sans)}
-.boite.def{background-image:linear-gradient(var(--papier2),var(--papier2)),repeating-linear-gradient(transparent 0 25.5px,var(--bleu-p) 25.5px 26.5px);background-clip:padding-box;border-left-width:4px;padding-top:30px}
+.boite.def{background-image:linear-gradient(var(--papier2),var(--papier2)),repeating-linear-gradient(transparent 0 25.5px,var(--bleu-p) 25.5px 26.5px);background-clip:padding-box;border-left-width:4px;padding-top:0}
 .boite.def{background:repeating-linear-gradient(var(--papier2) 0 25.5px,var(--bleu-p) 25.5px 26.5px)}
-.boite.def>.lab{position:absolute;top:0;left:0;right:0;padding:5px 12px;background:var(--bleu);color:var(--papier);border-radius:0 11px 0 0}
+.boite.def>.lab{display:block;margin:0 -14px 6px;padding:5px 12px;line-height:1.25;background:var(--bleu);color:var(--papier);border-radius:0 11px 0 0}
 .boite.prop,.boite.thm{border:2px solid var(--encre);border-left:2px solid var(--encre);border-radius:3px 14px 4px 12px;box-shadow:3px 3px 0 var(--surligne2)}
 .boite.thm{border-width:2px;outline:1px solid var(--encre);outline-offset:3px}
-.boite.prop>.lab,.boite.thm>.lab{background:var(--surligne2);color:#1B2A5E;padding:3px 8px;border-radius:3px;transform:rotate(-1.2deg)}
+.boite.prop>.lab,.boite.thm>.lab{background:var(--surligne2);color:#1B2A5E;padding:3px 8px;line-height:1.25;border-radius:3px;transform:rotate(-1.2deg)}
 .boite.piege{background-image:linear-gradient(var(--rouge-p),var(--rouge-p))}
 .boite.piege>.lab,.boite.meth>.lab,.boite.ex>.lab{font:700 1rem var(--main);text-transform:none;letter-spacing:0}
 .boite.piege>.lab::before{content:"✗ "}
