@@ -54,7 +54,7 @@ body.embed .lecteur{padding:0}
 .chap{display:flex;gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:11px;background:var(--ui2);border:1px solid var(--ligne);transition:border-color .2s,background .2s}
 .chap:hover{border-color:rgba(47,157,98,.5)}
 .chap.on{border-color:var(--safran);background:#102a1c}
-.chap .n{font-family:'Spectral',serif;font-size:22px;color:var(--safran-c);min-width:26px;text-align:center}
+.chap .n{flex:none;font-family:'Spectral',serif;font-size:22px;color:var(--safran-c);min-width:26px;text-align:center}
 .chap .t{font-size:13.5px;line-height:1.25}
 .chap .d{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ivoire2);opacity:.75}
 
