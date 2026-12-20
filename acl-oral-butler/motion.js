@@ -12,6 +12,9 @@
    E. les blocs du dessous arrivent quand on les atteint ; les vers d'un
       poème s'éclairent à mesure ; chez Butler, la scène atteinte par
       l'index rougeoie et le changement de mode fond le texte
+   F. d'une page à l'autre : transition de vue, la nouvelle page s'ouvre
+      sous un projecteur qui s'allume ; le tiroir du téléphone se range
+   G. les volets « Mon analyse » s'ouvrent en douceur
    Script maintenu à part de index.html. Il ne réécrit aucune fonction du
    site : il écoute les gestes et observe le DOM. Il ne cache jamais ce qui
    est déjà à l'écran. Aucune persistance.
@@ -261,6 +264,89 @@ var mo = new MutationObserver(function(ms){
   });
 });
 sections.forEach(function(s){ mo.observe(s, {attributes:true, attributeFilter:["class"], attributeOldValue:true}); });
+
+/* ---------- F. d'une page à l'autre, dans une transition de vue ----------
+   Le site change de page d'un coup (et remonte en défilant) : le changement
+   passe dans document.startViewTransition. L'ancienne page reste en place ;
+   la nouvelle s'ouvre comme sous un projecteur qui s'allume, de la droite
+   vers l'avant, de la gauche quand on revient en arrière ; elle arrive déjà
+   en haut. Sur téléphone, le tiroir du menu repart sur le côté pendant ce
+   temps. La langue passe en fondu. Sans transition de vue, mouvement réduit
+   ou mode léger : le site change de page comme avant. */
+var VT = !!document.startViewTransition, passe = false;
+function vtOk(){ return VT && !calme() && !R.classList.contains("leger") && !document.hidden && !window.__acoVT; }
+function transition(type, sens, maj){
+  if(!vtOk()){ maj(); return; }
+  window.__acoVT = 1;
+  R.setAttribute("data-vt", type);
+  R.setAttribute("data-vt-sens", sens || "avant");
+  function fin(){ window.__acoVT = 0; R.removeAttribute("data-vt"); R.removeAttribute("data-vt-sens"); }
+  var t;
+  try{ t = document.startViewTransition(maj); }
+  catch(e){ fin(); maj(); return; }
+  t.ready.catch(function(){});
+  t.finished.then(fin, fin);
+}
+function rejouerClic(el){ passe = true; try{ el.click(); } finally{ passe = false; } }
+function liens(){ return $$(".navlink[data-s]:not(.soon):not(.ext)"); }
+addEventListener("click", function(e){
+  if(passe || !e.target.closest || !vtOk()) return;
+  var l = e.target.closest(".navlink[data-s]:not(.soon):not(.ext)"), b;
+  if(l){
+    if(l.classList.contains("active")) return;
+    var sec = document.getElementById(l.dataset.s);
+    if(!sec) return;
+    e.stopPropagation();
+    var tous = liens(), ici = $(".navlink.active");
+    var sens = ici && tous.indexOf(l) < tous.indexOf(ici) ? "arriere" : "avant";
+    /* le tiroir ouvert (téléphone) est capturé à part : il glisse jusqu'à sa place fermée */
+    var tiroir = rail && rail.classList.contains("open") ? rail : null;
+    if(tiroir) tiroir.style.viewTransitionName = "aco-tiroir";
+    transition("page", sens, function(){
+      var tr = tiroir ? tiroir.style.transition : "";
+      if(tiroir) tiroir.style.transition = "none";
+      rejouerClic(l);
+      /* la nouvelle page arrive déjà en haut : pas de défilement visible, pas de fondu en double */
+      window.scrollTo({top:0, behavior:"instant"});
+      sec.style.animationName = "none";
+      if(tiroir){ void tiroir.offsetWidth; tiroir.style.transition = tr; }
+    });
+    if(tiroir) setTimeout(function(){ tiroir.style.viewTransitionName = ""; }, 900);
+    return;
+  }
+  if((b = e.target.closest("#langtoggle button")) && !b.classList.contains("on")){
+    e.stopPropagation();
+    transition("langue", "avant", function(){ rejouerClic(b); });
+  }
+}, true);
+/* une page qu'on quitte retrouve son entrée en fondu (pour un changement sans transition de vue) */
+sections.forEach(function(s){
+  new MutationObserver(function(){ if(!s.classList.contains("on") && s.style.animationName) s.style.animationName = ""; })
+    .observe(s, {attributes:true, attributeFilter:["class"]});
+});
+
+/* ---------- G. les volets « Mon analyse » s'ouvrent et se referment en douceur ---------- */
+document.addEventListener("click", function(e){
+  if(calme() || R.classList.contains("leger") || !e.target.closest) return;
+  var s = e.target.closest("summary");
+  if(!s || e.target.closest("a, button, input, textarea")) return;
+  var d = s.parentElement;
+  if(!d || d.tagName !== "DETAILS" || !d.animate) return;
+  e.preventDefault();
+  if(d._mo) d._mo.cancel();
+  var cs = getComputedStyle(d), h0 = d.offsetHeight, ouvrir = !d.open;
+  if(ouvrir) d.open = true;
+  var h1 = ouvrir ? d.offsetHeight : s.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+  var ov = d.style.overflow;
+  d.style.overflow = "clip";
+  var a = d.animate([{height:h0 + "px"}, {height:h1 + "px"}], {duration:Math.min(420, 200 + Math.abs(h1 - h0) * .3), easing:"cubic-bezier(.2,.8,.2,1)"});
+  d._mo = a;
+  if(ouvrir) [].forEach.call(d.children, function(el, k){
+    if(el !== s && el.animate) el.animate([{opacity:0, transform:"translateY(6px)"}, {opacity:1, transform:"none"}], {duration:320, delay:60 + 40 * k, easing:"cubic-bezier(.2,.8,.2,1)", fill:"backwards"});
+  });
+  a.onfinish = function(){ d._mo = null; d.style.overflow = ov; if(!ouvrir) d.open = false; };
+  a.oncancel = function(){ d._mo = null; d.style.overflow = ov; };
+}, true);
 
 /* ---------- démarrage ---------- */
 var ici = $("section.on");

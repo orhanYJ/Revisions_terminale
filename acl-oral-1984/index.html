@@ -574,13 +574,41 @@ html.clair .aco-opt.ko{background:rgba(143,51,36,.08)}
 .aco-opt:focus-visible,.aco-btn:focus-visible,.aco-mode:focus-visible{outline:2px solid var(--ember-soft);outline-offset:2px}
 @media(prefers-reduced-motion:no-preference){
   html:not(.leger) .aco-carte.entre,html:not(.leger) .aco-bilan.entre{animation:acoCarte .32s ease}
+  html:not(.leger) .aco-modes.entre > .aco-mode{animation:acoCarte .34s cubic-bezier(.2,.8,.2,1) backwards}
+  html:not(.leger) .aco-modes.entre > .aco-mode:nth-child(2){animation-delay:.04s}
+  html:not(.leger) .aco-modes.entre > .aco-mode:nth-child(3){animation-delay:.08s}
+  html:not(.leger) .aco-modes.entre > .aco-mode:nth-child(4){animation-delay:.12s}
+  html:not(.leger) .aco-modes.entre > .aco-mode:nth-child(n+5){animation-delay:.16s}
+  html:not(.leger) .aco-retour.entre > *{animation:acoCarte .3s cubic-bezier(.2,.8,.2,1) backwards}
+  html:not(.leger) .aco-retour.entre > * + *{animation-delay:.08s}
+  html:not(.leger)::view-transition-old(aco-recherche){animation:acoSort .24s ease-out both}
   html:not(.leger) .aco-opt.ko{animation:acoNon .32s ease}
 }
 @keyframes acoCarte{from{opacity:0;transform:translateY(8px)}}
+@keyframes acoSort{to{opacity:0;transform:translateY(-10px)}}
 @keyframes acoNon{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+
+/* ---------- correctifs d'affichage (19/12/2026) ---------- */
+/* étiquettes « pivot work », « strong » d'un seul tenant ; « Work in progress » sous le titre plutôt que le titre sur trois lignes */
+.ki .strength{white-space:nowrap}
+.navlink.soon{flex-wrap:wrap;row-gap:2px}
+/* menu du téléphone : l'en-tête n'est plus sous les boutons ☰ et loupe, la fin du menu passe au-dessus du bouton « Demander à une IA » */
+@media(max-width:880px){nav.rail{padding-top:74px;padding-bottom:96px}}
+/* sur ordinateur, le bouton « Demander à une IA » et son panneau se placent à droite du menu au lieu de le recouvrir */
+@media(min-width:881px){html .asr-btn{left:278px}html .asr-pan{left:282px}}
+/* triangle des « Ponts entre œuvres » : étiquettes lisibles sur téléphone */
+@media(max-width:640px){
+  .tri .nt{font-size:29px}
+  .tri .ns{font-size:19px;transform:translateY(7px)}
+  .tri .elab + .node .nt{transform:translateY(-10px)}
+  .tri .elab + .node .ns{transform:translateY(-4px)}
+  .tri .elab text{font-size:20px;paint-order:stroke;stroke:var(--char);stroke-width:5px;stroke-linejoin:round}
+  .tri .elab text:nth-child(1){transform:translateX(-32px)}
+  .tri .elab text:nth-child(2){transform:translateX(32px)}
+}
 </style><!-- acl-plus:fin --><!-- mouvement:debut — couche maintenue à part (motion.css, motion.js) ; à conserver lors des mises à jour -->
-<link rel="stylesheet" href="motion.css?v=1">
-<script src="motion.js?v=1" defer></script>
+<link rel="stylesheet" href="motion.css?v=2">
+<script src="motion.js?v=2" defer></script>
 <!-- mouvement:fin -->
 <!-- compte:debut — connexion et synchronisation (../commun/compte/ ; outils/compte/build.py) ; à conserver lors des mises à jour -->
 <script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
@@ -1215,20 +1243,29 @@ html.clair .aco-opt.ko{background:rgba(143,51,36,.08)}
     resultats();
     if (!hist) { history.pushState({ acoSrch: 1 }, ""); hist = true; }
   }
-  function cacher() {
-    SRCH.hidden = true;
-    R.style.overflow = "";
+  /* la recherche s'efface (transition de vue, motion.css) avant d'ouvrir la page choisie */
+  function cacher(apres) {
     SQ.blur();
+    function fait() { SRCH.hidden = true; R.style.overflow = ""; }
+    if (!calme() && document.startViewTransition && !window.__acoVT && !document.hidden) {
+      window.__acoVT = 1;
+      SRCH.style.viewTransitionName = "aco-recherche";
+      var fin = function () { window.__acoVT = 0; SRCH.style.viewTransitionName = ""; if (apres) apres(); };
+      try { document.startViewTransition(fait).finished.then(fin, fin); return; }
+      catch (e) { window.__acoVT = 0; SRCH.style.viewTransitionName = ""; }
+    }
+    fait();
+    if (apres) apres();
   }
   function fermer() {
     if (!SRCH || SRCH.hidden) return;
     if (hist && history.state && history.state.acoSrch) { history.back(); return; }
-    hist = false; cacher(); suite();
+    hist = false; cacher(suite);
   }
   function suite() { if (cible) { var c = cible; cible = null; aller(c.sec, c.el); } }
   window.addEventListener("popstate", function () {
     hist = false;
-    if (SRCH && !SRCH.hidden) { cacher(); suite(); }
+    if (SRCH && !SRCH.hidden) cacher(suite);
   });
   /* ouvre la partie et fait défiler jusqu'au passage, encadré un instant */
   function aller(sec, el) {
@@ -1236,12 +1273,13 @@ html.clair .aco-opt.ko{background:rgba(143,51,36,.08)}
     if (s && !s.classList.contains("on") && window.goTab) window.goTab(sec);
     if (!el) return;
     for (var a = el.parentElement; a; a = a.parentElement) if (a.tagName === "DETAILS") a.open = true;
+    /* la page change dans une transition de vue (motion.js) : on défile une fois la nouvelle page en place */
     setTimeout(function () {
       el.scrollIntoView({ block: "center", behavior: calme() ? "auto" : "smooth" });
       el.classList.remove("aco-vise"); void el.offsetWidth; el.classList.add("aco-vise");
       clearTimeout(el.acoT);
       el.acoT = setTimeout(function () { el.classList.remove("aco-vise"); }, 2600);
-    }, 90);
+    }, window.__acoVT ? 540 : 90);
   }
   if (window.ACO_TEST) window.ACO_TEST.index = function () { construire(); return INDEX; };
   if (SRCH) {
@@ -1322,6 +1360,7 @@ html.clair .aco-opt.ko{background:rgba(143,51,36,.08)}
     if (n > 12) h += '<button type="button" class="aco-mode" data-m="rapide"><b>' + bi("Série rapide", "Quick round") + "</b><span>" +
       bi("10 questions au hasard", "10 random questions") + "</span><i>→</i></button>";
     Z.innerHTML = h + "</div>";
+    entrer($(".aco-modes", Z));
   }
   function lancer(m, ids) {
     var base;
@@ -1374,6 +1413,7 @@ html.clair .aco-opt.ko{background:rgba(143,51,36,.08)}
     $(".aco-retour", Z).innerHTML = '<div class="aco-fb ' + (juste ? "bon" : "mauvais") + '"><b>' + (juste ? bi("Exact", "Correct") : bi("Non", "No")) + "</b>" +
       bi(esc(q.fr[5]), esc(q.en[5])) + revoir + '</div><div class="aco-actions"><button type="button" class="aco-btn" data-suite="1">' +
       (dernier ? bi("Voir le résultat", "See the result") : bi("Question suivante", "Next question")) + " →</button></div>";
+    if (nouveau) entrer($(".aco-retour", Z));
   }
   function suivante() {
     if (QS.pos >= QS.l.length - 1) { bilan(); return; }

@@ -104,6 +104,18 @@
     hote.innerHTML = h;
   }
 
+  /* question suivante, nouvelle partie, bilan : le contenu arrive de la droite (sous html.mo, posé par motion.js ;
+     jamais en mouvement réduit ni en mode léger). L'en-tête et la barre restent en place. */
+  function entre() {
+    var R = document.documentElement;
+    if (!R.classList.contains("mo") || R.classList.contains("leger") || !hote.animate) return;
+    [].forEach.call(hote.children, function (el, k) {
+      if (k < 2 || !el.animate) return;
+      el.animate([{ opacity: 0, transform: "translateX(14px)" }, { opacity: 1, transform: "none" }],
+        { duration: 300, delay: Math.min(k - 2, 4) * 45, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
+    });
+  }
+
   hote.addEventListener("click", function (e) {
     var b = e.target.closest ? e.target.closest("button") : null;
     if (!b || !hote.contains(b)) return;
@@ -119,12 +131,12 @@
       return;
     }
     var act = b.getAttribute("data-act");
-    if (act === "suite") { vue = null; rendre(); hote.scrollIntoView && hote.scrollIntoView({ block: "nearest" }); }
-    else if (act === "zero") { S = neuf(); vue = null; garder(); rendre(); }
+    if (act === "suite") { vue = null; rendre(); entre(); hote.scrollIntoView && hote.scrollIntoView({ block: "nearest" }); }
+    else if (act === "zero") { S = neuf(); vue = null; garder(); rendre(); entre(); }
     else if (act === "rates") {
       var rates = S.o.filter(function (id) { return S.r[id] !== 0; });
       S = { o: melange(rates), g: hasard(1e9), r: {}, sous: 1 };
-      vue = null; garder(); rendre();
+      vue = null; garder(); rendre(); entre();
     }
   });
 
