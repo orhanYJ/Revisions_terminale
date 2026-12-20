@@ -159,9 +159,18 @@ html.clair .aco-opt.ko{background:rgba(143,51,36,.08)}
 .aco-opt:focus-visible,.aco-btn:focus-visible,.aco-mode:focus-visible{outline:2px solid var(--ember-soft);outline-offset:2px}
 @media(prefers-reduced-motion:no-preference){
   html:not(.leger) .aco-carte.entre,html:not(.leger) .aco-bilan.entre{animation:acoCarte .32s ease}
+  html:not(.leger) .aco-modes.entre > .aco-mode{animation:acoCarte .34s cubic-bezier(.2,.8,.2,1) backwards}
+  html:not(.leger) .aco-modes.entre > .aco-mode:nth-child(2){animation-delay:.04s}
+  html:not(.leger) .aco-modes.entre > .aco-mode:nth-child(3){animation-delay:.08s}
+  html:not(.leger) .aco-modes.entre > .aco-mode:nth-child(4){animation-delay:.12s}
+  html:not(.leger) .aco-modes.entre > .aco-mode:nth-child(n+5){animation-delay:.16s}
+  html:not(.leger) .aco-retour.entre > *{animation:acoCarte .3s cubic-bezier(.2,.8,.2,1) backwards}
+  html:not(.leger) .aco-retour.entre > * + *{animation-delay:.08s}
+  html:not(.leger)::view-transition-old(aco-recherche){animation:acoSort .24s ease-out both}
   html:not(.leger) .aco-opt.ko{animation:acoNon .32s ease}
 }
 @keyframes acoCarte{from{opacity:0;transform:translateY(8px)}}
+@keyframes acoSort{to{opacity:0;transform:translateY(-10px)}}
 @keyframes acoNon{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
 
 /* ---------- correctifs d'affichage (19/12/2026) ---------- */

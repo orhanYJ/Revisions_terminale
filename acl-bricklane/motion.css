@@ -112,3 +112,43 @@ html.mo .sheet.open,html.mo .search.open{animation:mo-voile .25s ease-out}
 @keyframes mo-voile{from{background-color:rgba(14,23,41,0)}}
 @keyframes mo-plante{0%,100%{transform:rotate(0)}50%{transform:rotate(-10deg)}}
 html.mo #mo-tranche.t-fil.ecrit .t-tete{animation:mo-plante .45s ease-in-out infinite}
+
+/* =====================================================================
+   D'UN ÉCRAN À L'AUTRE — transitions de vue (motion.js, partie E)
+   html[data-vt] : page | onglet | volet | langue | theme ; data-vt-sens : avant | arriere.
+   L'ancienne image reste opaque sous la nouvelle (les zones identiques, barre
+   et couverture, ne pâlissent pas) ; la nouvelle feuille se découvre depuis
+   le dos de la reliure, une ombre de pli à son bord.
+   ===================================================================== */
+html.mo .sheet.open{view-transition-name:acl-sommaire}
+html.mo .search.open{view-transition-name:acl-recherche}
+@media (prefers-reduced-motion:no-preference){
+  html.mo[data-vt]::view-transition-old(root),html.mo[data-vt]::view-transition-new(root){mix-blend-mode:normal}
+  html.mo[data-vt]::view-transition-old(root){animation:none}
+  html.mo[data-vt="page"]::view-transition-new(root){animation:mo-vt-feuille .46s cubic-bezier(.3,.7,.2,1) both}
+  html.mo[data-vt="onglet"]::view-transition-new(root){animation:mo-vt-feuille .34s cubic-bezier(.3,.7,.2,1) both}
+  html.mo[data-vt-sens="arriere"]::view-transition-new(root){animation-name:mo-vt-feuille-retour}
+  html.mo[data-vt="volet"]::view-transition-new(root){animation:none}
+  html.mo[data-vt="langue"]::view-transition-new(root){animation:mo-vt-fondu .3s ease-out both}
+  html.mo[data-vt="theme"]::view-transition-new(root){animation:mo-vt-cercle .5s cubic-bezier(.4,0,.2,1) both}
+  /* le sommaire repart vers la gauche, la recherche s'efface vers le haut */
+  html.mo::view-transition-old(acl-sommaire){animation:mo-vt-sommaire .3s cubic-bezier(.4,0,.6,1) both}
+  html.mo::view-transition-old(acl-recherche){animation:mo-vt-recherche .26s ease-out both}
+}
+html.leger::view-transition-group(*),html.leger::view-transition-old(*),html.leger::view-transition-new(*){animation:none !important}
+@keyframes mo-vt-feuille{
+  from{opacity:.55;-webkit-mask-image:linear-gradient(90deg,#000 44%,rgba(0,0,0,.5) 49%,transparent 54%);mask-image:linear-gradient(90deg,#000 44%,rgba(0,0,0,.5) 49%,transparent 54%);
+    -webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:100% 0;mask-position:100% 0}
+  to{opacity:1;-webkit-mask-image:linear-gradient(90deg,#000 44%,rgba(0,0,0,.5) 49%,transparent 54%);mask-image:linear-gradient(90deg,#000 44%,rgba(0,0,0,.5) 49%,transparent 54%);
+    -webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:0 0;mask-position:0 0}
+}
+@keyframes mo-vt-feuille-retour{
+  from{opacity:.55;-webkit-mask-image:linear-gradient(270deg,#000 44%,rgba(0,0,0,.5) 49%,transparent 54%);mask-image:linear-gradient(270deg,#000 44%,rgba(0,0,0,.5) 49%,transparent 54%);
+    -webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:0 0;mask-position:0 0}
+  to{opacity:1;-webkit-mask-image:linear-gradient(270deg,#000 44%,rgba(0,0,0,.5) 49%,transparent 54%);mask-image:linear-gradient(270deg,#000 44%,rgba(0,0,0,.5) 49%,transparent 54%);
+    -webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:100% 0;mask-position:100% 0}
+}
+@keyframes mo-vt-fondu{from{opacity:0}}
+@keyframes mo-vt-cercle{from{clip-path:circle(0 at var(--vt-x,90%) var(--vt-y,24px))}to{clip-path:circle(150vmax at var(--vt-x,90%) var(--vt-y,24px))}}
+@keyframes mo-vt-sommaire{to{opacity:0;transform:translateX(-32px)}}
+@keyframes mo-vt-recherche{to{opacity:0;transform:translateY(-10px)}}

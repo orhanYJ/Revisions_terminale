@@ -39,7 +39,7 @@
   };
 })();
 /* demenagement:fin */
-const CACHE = 'acl-bricklane-v64';
+const CACHE = 'acl-bricklane-v65';
 const PREFIXE = 'acl-bricklane-';   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
 const ASSETS = [/* analyse */ '../commun/analyse/analyse.js?v=bed85b3a' /* fin analyse */, /* compte */ '../commun/compte/compte.js?v=e1d4c6d4', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', './index.html', './manifest.json', './icon-192.png', './icon-512.png', /* par-coeur */ './par-coeur.js?v=97a9124a', './par-coeur-data.js?v=75355182'];
 self.addEventListener('install', e => {
