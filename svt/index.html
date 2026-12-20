@@ -3988,6 +3988,9 @@ const TERMINALE = [
 <p>Les fréquences <b>génotypiques</b> sont, elles, les proportions de chaque génotype : 0,36 pour A//A, 0,48 pour A//m et 0,16 pour m//m.</p></div>
 
 <h2>C. La loi de Hardy-Weinberg</h2>
+
+<div data-anim="hardy"></div>
+
 <h3>1. Le tableau de croisement</h3>
 <p>On note <b>p</b> et <b>q</b> les fréquences des deux allèles d'un gène : f(A) = p et f(m) = q. Comme il n'y a que deux allèles, <b>p + q = 1</b>.</p>
 <p>Dans une population où les gamètes se rencontrent au hasard, un gamète porte l'allèle A avec la probabilité p et l'allèle m avec la probabilité q, qu'il soit mâle ou femelle. On en déduit les fréquences des génotypes chez les descendants :</p>
@@ -4089,6 +4092,8 @@ const TERMINALE = [
 <div class="box def"><h4>Définition</h4>
 <p>La <span class="kw">dérive génétique</span> est un phénomène d'évolution <b>aléatoire</b>, dû au hasard de la reproduction et de la descendance. Elle est <b>beaucoup plus forte sur une petite population</b>.</p></div>
 <p>Un schéma classique le montre sur une population de 9 individus : à la première génération, seuls 5 individus se reproduisent, et ils laissent un nombre différent de descendants (2, 1, 1, 1 et 3). La deuxième génération ne compte plus que 8 individus, dont les couleurs ne sont plus dans les mêmes proportions ; la troisième en compte 10. Au bout de dix générations, la composition allélique de la population est <b>impossible à prévoir</b>.</p>
+<div data-anim="derive"></div>
+
 <div class="box retenir"><h4>L'explication de l'écart</h4>
 <p>Dans une petite population, les allèles n'ont pas tous la même probabilité de se transmettre. Pour qu'un individu transmette à coup sûr tous ses allèles à la descendance, il faudrait que son nombre de descendants tende vers l'infini. En conséquence, il est <b>statistiquement inévitable</b> que certains allèles ne soient transmis à aucun enfant. Le nombre des allèles fluctue énormément : certains se retrouvent sur-représentés, d'autres sous-représentés.</p>
 <p>La dérive génétique est donc d'autant plus forte que la <b>taille de la population est petite</b>. Elle peut aller jusqu'à la <b>fixation</b> d'un allèle (fréquence 1) et à la disparition de l'autre.</p></div>
@@ -4121,6 +4126,8 @@ const TERMINALE = [
 <h2>D. La sélection naturelle</h2>
 <div class="box def"><h4>Définition</h4>
 <p>La <span class="kw">sélection naturelle</span> favorise les individus dont le génotype confère, dans un milieu donné, un meilleur taux de survie et de reproduction : ils laissent plus de descendants, et la fréquence de leurs allèles augmente de génération en génération. On le mesure par la <b>valeur sélective</b> de chaque génotype. Exemple : la phalène du bouleau de couleur noire, moins visible sur les troncs noircis, est moins chassée par ses prédateurs et laisse plus de descendants.</p></div>
+<div data-anim="selection"></div>
+
 <h3>Étude de cas : les moustiques <i>Culex pipiens</i> du Languedoc-Roussillon</h3>
 <p>Depuis 1968, la population de moustiques <i>Culex pipiens</i> est contrôlée dans le Languedoc-Roussillon par l'épandage d'insecticides sur les étendues d'eau où se développent les larves. Ce sont surtout des organophosphorés, qui tuent les larves en perturbant le fonctionnement de certaines synapses. Le gène <i>Ace</i> existe sous deux allèles : <b>Ace<sup>R</sup></b> confère une résistance aux organophosphorés, mais il ralentit aussi le développement des moustiques ; <b>Ace<sup>S</sup></b> ne protège pas. Dans les années 1990, les quantités d'insecticides épandues chaque année ont été fortement réduites, et un autre insecticide, le téméphos, a été employé.</p>
 <p><b>Ce qu'on observe</b> (dans l'une des populations suivies) : la fréquence de l'allèle Ace<sup>R</sup> reste proche de 0 jusqu'au début des années 1980, puis augmente rapidement jusqu'à environ 0,6 au milieu des années 1990 ; ensuite elle se stabilise.</p>
@@ -7355,7 +7362,10 @@ const ANIMS = {
   globines:"Une famille multigénique : les globines",
   thg:"Les transferts horizontaux de gènes",
   insuline:"Produire de l'insuline par transgenèse",
-  endosymbiose:"L'endosymbiose à l'origine du chloroplaste"
+  endosymbiose:"L'endosymbiose à l'origine du chloroplaste",
+  hardy:"Le modèle de Hardy-Weinberg",
+  derive:"La dérive génétique et l'effet fondateur",
+  selection:"La sélection naturelle : Culex pipiens"
 };
 /* ---------- vidéos des chapitres (svt/serie/chN.html) et carte mentale ----------
    dispo:true quand la vidéo est publiée ; la page #video-cN l'affiche, la carte mentale et les pages du chapitre y renvoient. */
