@@ -39,7 +39,7 @@
   };
 })();
 /* demenagement:fin */
-var CACHE = 'hlp-v86';
+var CACHE = 'hlp-v88';
 var PREFIXE = 'hlp-';   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
 var ASSETS = [/* compte */ '../commun/compte/compte.js?v=e1d4c6d4', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'assistant.js?v=16', 'polices/ebg.woff2', 'polices/ebg-it.woff2', 'polices/titrage.woff2', /* mouvement */ 'mouvement.css?v=9b9e121b', 'mouvement.js?v=64bbaa20' /* fin mouvement */, /* par-coeur */ './par-coeur.js?v=8089b3d8', './par-coeur-data.js?v=a9f6be46'];
 

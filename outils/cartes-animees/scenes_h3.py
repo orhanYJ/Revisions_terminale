@@ -552,7 +552,7 @@ def scenes():
         L("Six centres de mise à mort en Pologne occupée", "Six killing centres in occupied Poland"),
         L("À partir de décembre 1941, six centres de mise à mort fonctionnent en Pologne occupée : Chelmno, Treblinka, Sobibor, Belzec, Majdanek, Auschwitz. Les Juifs y sont gazés dès leur arrivée, sauf quelques esclaves forcés de faire disparaître les corps. À Auschwitz et Majdanek, le Zyklon B et la sélection pour le travail forcé.",
           "From December 1941, six killing centres operated in occupied Poland: Chelmno, Treblinka, Sobibor, Belzec, Majdanek, Auschwitz. Jews were gassed on arrival, except a few slaves forced to dispose of the bodies. At Auschwitz and Majdanek, Zyklon B and selection for slave labour."),
-        front="F41", pins=["chelmno", "treblinka", "sobibor", "majdanek", "belzec", "auschwitz"], cles=["reich", "occ", "su"])
+        front="F41", pins=["chelmno", "treblinka", "sobibor", "majdanek", "belzec", "auschwitz"], cles=["reich", "occ"])
     add("III.3", 16, [21.6, 52.4, 36], L("Juillet 1942", "July 1942"),
         L("Treblinka", "Treblinka"),
         L("Construit en juillet 1942 au nord-est de Varsovie, Treblinka reçoit des trains entiers venus des ghettos, surtout de Varsovie : 6 000 à 7 000 personnes par convoi, trompées par un panneau qui promet un bain puis du travail à l'est. Dès octobre 1942, ses chambres à gaz tuent 3 000 personnes par heure. Bilan : 876 000 morts.",
@@ -573,5 +573,5 @@ def scenes():
         L("Le génocide : 6 millions de Juifs assassinés", "The genocide: 6 million Jews murdered"),
         L("6 millions de Juifs sont assassinés, les deux tiers des Juifs d'Europe : gazés, fusillés, ou tués par le travail et les conditions de vie. La part des victimes varie selon les pays : 90 % en Pologne, 97 % en Lituanie, 71 % aux Pays-Bas, 28 % en France, 16 % en Italie. Le Nouvel Ordre européen se voulait une « entité raciale ».",
           "6 million Jews were murdered, two thirds of the Jews of Europe: gassed, shot, or killed by work and living conditions. The share of victims varied by country: 90% in Poland, 97% in Lithuania, 71% in the Netherlands, 28% in France, 16% in Italy. The New European Order was meant to be a “racial entity”."),
-        labels=["k_pol", "k_lit", "k_urss", "k_hon", "k_pb", "k_fra", "k_ita"], cles=["reich", "occ", "allie", "ital", "urss"])
+        labels=["k_pol", "k_lit", "k_urss", "k_hon", "k_pb", "k_fra", "k_ita"], cles=["reich", "occ", "allie", "ital", "urss", "su"])
     return appliquer(S, HL, TRI, DATES)

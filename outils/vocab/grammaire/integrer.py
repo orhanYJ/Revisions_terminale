@@ -175,6 +175,9 @@ def main():
             lec = lire(os.path.join(dl, f))
             verifier_lecon(lec, err)
             if lec.get("id") + ".json" != f: err.append(f"leçon {f} : nom de fichier différent de l'id")
+            for pg in lec["pages"]:
+                if isinstance(pg, dict) and isinstance(pg.get("titre"), str):
+                    pg["titre"] = re.sub(r" ([?!:;])", "\u00a0\\1", pg["titre"])
             lecons[lec.get("id")] = lec["pages"]
     for x in err: print("✗", x)
     if err: sys.exit(1)
@@ -183,7 +186,8 @@ def main():
         print("Points manquants :", ", ".join(manque)); sys.exit(1)
     sortie = []
     for (pid, _lot, niv, theme, titre, _contenu, redpen) in P:
-        p = dict(points[pid]); p.update({"id": pid, "niv": niv, "theme": theme, "titre": titre, "redpen": redpen})
+        p = dict(points[pid]); p.update({"id": pid, "niv": niv, "theme": theme, "redpen": redpen,
+                  "titre": re.sub(r" ([?!:;])", "\u00a0\\1", titre)})   # ponctuation haute jamais seule en début de ligne
         cles = ["id", "theme", "niv", "titre", "redpen", "accroche", "regle", "exemples", "piege", "exos"]
         if pid in lecons:
             p["lecon"] = lecons[pid]; cles.append("lecon")
