@@ -151,6 +151,95 @@ if(tabbar) tabbar.addEventListener("click", function(ev){
 var filet = document.querySelector(".filet-titre");
 if(filet && !calme()) rejouer(filet, "mo-trace", 1600);
 
+/* ---------- E. changer d'écran sans coupure (20/12/2026) ----------
+   Les gestes qui changent tout l'écran (onglet, thème, nouvelle série du quiz, tout
+   déplier / replier) sont rejoués dans une transition de vue : l'ancienne page glisse et
+   s'efface, la nouvelle arrive du côté de l'onglet choisi ; le thème nuit / jour s'étend
+   en cercle depuis son bouton. Le retour en haut se fait pendant la saisie, d'un coup. */
+var passe = false;
+function vt(fn, type, ms){
+  if(calme() || !document.startViewTransition){ fn(); return; }
+  R.setAttribute("data-mo-vt", type);
+  /* la nouvelle page est saisie telle qu'elle sera : sans les transitions de couleur du thème */
+  R.classList.add("mo-vt-net");
+  var t;
+  try{
+    t = document.startViewTransition(function(){
+      R.style.scrollBehavior = "auto";
+      passe = true;
+      try{ fn(); } finally { passe = false; }
+      if(ms) return new Promise(function(ok){ setTimeout(ok, ms); });
+    });
+  }catch(e){ R.removeAttribute("data-mo-vt"); R.classList.remove("mo-vt-net"); fn(); return; }
+  var net = function(){ R.style.scrollBehavior = ""; R.classList.remove("mo-vt-net"); }, fin = function(){ R.removeAttribute("data-mo-vt"); };
+  t.ready.then(net, net);
+  t.finished.then(fin, fin);
+}
+document.addEventListener("click", function(ev){
+  if(passe || calme() || !document.startViewTransition || !ev.target.closest) return;
+  var b = ev.target.closest("#tabbar button[data-tab], #themeToggle, #quizRestart, .panel-tools button");
+  if(!b || b.classList.contains("active")) return;
+  ev.preventDefault(); ev.stopImmediatePropagation();
+  var type = "fondu";
+  if(b.closest("#tabbar")){
+    var l = [].slice.call(tabbar.querySelectorAll("button[data-tab]")), avant = l.indexOf(tabbar.querySelector("button.active"));
+    R.style.setProperty("--mo-vs", l.indexOf(b) < avant ? "-1" : "1");
+    type = "onglet";
+  } else if(b.id === "themeToggle"){
+    var r = b.getBoundingClientRect();
+    R.style.setProperty("--mo-vx", (r.left + r.width / 2) + "px");
+    R.style.setProperty("--mo-vy", (r.top + r.height / 2) + "px");
+    type = "theme";
+  }
+  vt(function(){ b.click(); }, type, b.closest("#tabbar") ? 16 : 0);
+}, true);
+var qs = document.getElementById("quizSelect");
+if(qs) document.addEventListener("change", function(ev){
+  if(passe || ev.target !== qs || calme() || !document.startViewTransition) return;
+  ev.stopImmediatePropagation();
+  vt(function(){ qs.dispatchEvent(new Event("change")); }, "fondu", 0);
+}, true);
+
+/* ---------- F. une fiche se déplie et se replie en glissant ----------
+   La hauteur suit : le texte d'en dessous descend ou remonte au lieu de sauter.
+   À la fermeture, la fiche se replie d'abord, puis le geste du site est rejoué. */
+var replie = false;
+function hauteurFermee(c){
+  c.classList.add("collapsed"); var h = c.offsetHeight; c.classList.remove("collapsed"); return h;
+}
+function glisse(c, de, a, ms, apres){
+  c.style.overflow = "hidden";
+  var an = c.animate([{height:de + "px"}, {height:a + "px"}], {duration:ms, easing:"cubic-bezier(.3,.7,.2,1)"});
+  an.onfinish = an.oncancel = function(){ c.style.overflow = ""; if(apres) apres(); };
+}
+function geste(ev){
+  if(replie || calme() || !ev.target.closest) return;
+  if(ev.type === "keydown" && ev.key !== "Enter" && ev.key !== " ") return;
+  var h2 = ev.target.closest("section.card > h2[role=button]");
+  if(!h2) return;
+  var c = h2.parentNode;
+  if(c.classList.contains("collapsed")){
+    /* ouverture : le site déplie, la hauteur part de celle de la fiche fermée */
+    var de = c.offsetHeight;
+    requestAnimationFrame(function(){ if(!c.classList.contains("collapsed")) glisse(c, de, c.offsetHeight, Math.min(460, 260 + c.offsetHeight * .06)); });
+    return;
+  }
+  ev.preventDefault(); ev.stopImmediatePropagation();
+  if(c._moReplie) return;
+  c._moReplie = true;
+  var h = c.offsetHeight, f = hauteurFermee(c);
+  [].forEach.call(c.children, function(k){ if(k !== h2) k.animate([{opacity:1}, {opacity:0}], {duration:160, fill:"forwards"}); });
+  glisse(c, h, f, Math.min(380, 220 + h * .04), function(){
+    c._moReplie = false;
+    [].forEach.call(c.children, function(k){ k.getAnimations().forEach(function(a){ if(a.effect && a.effect.getComputedTiming().fill === "forwards") a.cancel(); }); });
+    replie = true;
+    try{ if(ev.type === "keydown") h2.dispatchEvent(new KeyboardEvent("keydown", {key:ev.key, bubbles:true})); else h2.click(); }
+    finally { replie = false; }
+  });
+}
+document.addEventListener("click", geste, true);
+document.addEventListener("keydown", geste, true);
+
 lecture();
 window.MO = {estCalme:calme};
 })();

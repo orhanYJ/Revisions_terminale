@@ -95,6 +95,14 @@ html.mo .serie-ep.on{animation:mo-ep-on 2.8s ease-in-out infinite}
 ::view-transition-new(root){animation:mo-vt-cercle .65s cubic-bezier(.3,.7,.2,1) both}
 html[data-mo-vt="onglet"]::view-transition-old(root){animation:mo-vt-sort .3s ease-in both}
 html[data-mo-vt="onglet"]::view-transition-new(root){animation:mo-vt-entre .42s cubic-bezier(.2,.8,.2,1) both}
+/* le menu du téléphone se déplie depuis la barre et s'y replie ; le reste de la page ne bouge pas */
+html[data-mo-vt="tiroir"] .mob-nav{view-transition-name:mo-tiroir}
+html[data-mo-vt="tiroir"]::view-transition-old(root),html[data-mo-vt="tiroir"]::view-transition-new(root){animation-duration:.22s}
+::view-transition-group(mo-tiroir){animation-duration:.3s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-new(mo-tiroir):only-child{animation:mo-vt-deplie .3s cubic-bezier(.2,.8,.2,1) both}
+::view-transition-old(mo-tiroir):only-child{animation:mo-vt-replie .22s cubic-bezier(.4,0,.6,1) both}
+@keyframes mo-vt-deplie{from{clip-path:inset(0 0 100% 0);transform:translateY(-8px);opacity:.4}to{clip-path:inset(0);transform:none;opacity:1}}
+@keyframes mo-vt-replie{to{clip-path:inset(0 0 100% 0);transform:translateY(-8px);opacity:0}}
 
 @keyframes mo-feuille{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.2)}
   12%{opacity:1;transform:translate(calc(var(--dx)*.3),calc(var(--dy)*.3)) rotate(calc(var(--r)*.25)) scale(1.15)}
