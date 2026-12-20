@@ -232,8 +232,8 @@ function draw(c){
   if(oO > 0){
     const hO = Math.min(PHI*1.18, 4.9*lin(t, 20.6, 24.4))*PX;
     sp += `<rect x="${XONDE - 5}" y="${f(YB - hO)}" width="10" height="${f(hO)}" rx="4" fill="none" stroke="${BLANC}" stroke-width="1.3" stroke-dasharray="3 3" opacity="${op(oO)}"/>`;
-    lab += label(XONDE - 4, 62, "si l'énergie s'accumulait…", BLANC, 8.4, oO*k(20.6, 21.2));
     const ox = oO*k(24.8, 25.4);
+    lab += label(XONDE - 18, 62, "si l'énergie s'accumulait…", BLANC, 8.4, oO*k(20.6, 21.2)*(1 - k(24.4, 25)));
     sp += croix(XONDE, YB - hO - 8, ox);
     lab += label(XONDE - 14, YB - hO - 24, "jamais observé", KO, 8.6, ox);
   }
@@ -253,7 +253,7 @@ function draw(c){
     cells += `<line x1="${gx(0)}" y1="${gy(0)}" x2="${gx(16.4)}" y2="${gy(0)}" stroke="${GRIS}"/><line x1="${gx(0)}" y1="${gy(0)}" x2="${gx(0)}" y2="${gy(2.3)}" stroke="${GRIS}"/>`;
     for(const nu of [4, 8, 12, 16]) cells += `<line x1="${gx(nu)}" y1="${gy(0)}" x2="${gx(nu)}" y2="${gy(0)+4}" stroke="${GRIS}"/><text x="${gx(nu)}" y="${gy(0)+13}" text-anchor="middle">${nu}</text>`;
     for(const E of [1, 2]) cells += `<text x="${gx(0)-5}" y="${gy(E)+3}" text-anchor="end">${E}</text><line x1="${gx(0)-3}" y1="${gy(E)}" x2="${gx(0)}" y2="${gy(E)}" stroke="${GRIS}"/>`;
-    cells += `<text x="${gx(16.4)}" y="${gy(0)+24}" text-anchor="end">fréquence ν (× 10¹⁴ Hz)</text><text x="${gx(0)+5}" y="${gy(2.3)+3}">Ec (eV)</text>`;
+    cells += `<text x="${gx(16.4)}" y="${gy(0)+21}" text-anchor="end">fréquence ν (× 10¹⁴ Hz)</text><text x="${gx(0)+5}" y="${gy(2.3)+3}">Ec (eV)</text>`;
     cells += `</g>`;
     for(const p of POINTS){
       const o = k(p.t, p.t + .5); if(o <= 0) continue;

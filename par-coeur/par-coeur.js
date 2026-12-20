@@ -384,6 +384,7 @@
   function accueil() {
     S = null;
     voile.classList.remove("seance");
+    ecran.style.paddingBottom = ""; if (obsPied) obsPied.disconnect();
     majBarre(false);
     var nd = dues().length, pro = prochainPaquet(), nv = vues(CARTES).length, na = acquises(CARTES).length;
     var ail = duesAilleurs(), ailH = Object.keys(ail).filter(function (s) { return etat.sites[s]; }).map(function (s) {
@@ -771,6 +772,7 @@
   function etape() {
     progres();
     ecran.scrollTop = 0;
+    ecran.style.paddingBottom = ""; if (obsPied) obsPied.disconnect();
     if (S.j >= S.etapes.length) return bilan();
     var it = S.etapes[S.j];
     S.site = siteDe(it.id || it.ids[0]);
@@ -1124,7 +1126,20 @@
     return '<div class="retour ' + c + '" role="status"><div class="r-tete">' + bristol(c === "ok" ? "joie" : "triste", 44, "mini", S && S.site) + '<b>' + t + '</b></div>' + (corps || "") + '</div>';
   }
   function reagir(bon) { animer(ecran.querySelector(".retour .bristol"), bon ? "saute" : "secoue"); son(bon ? "ok" : "ko"); vibre(bon ? 12 : [30, 40, 30]); }
-  function colorer() { var p = $("pied"), r = ecran.querySelector(".retour"); if (p && r) p.className = "pied " + (r.classList.contains("ok") ? "ok" : "ko"); }
+  function colorer() {
+    var p = $("pied"), r = ecran.querySelector(".retour"); if (p && r) p.className = "pied " + (r.classList.contains("ok") ? "ok" : "ko");
+    calerPied();
+    if (p && window.ResizeObserver) { obsPied = obsPied || new ResizeObserver(calerPied); obsPied.disconnect(); obsPied.observe(p); }
+  }
+  /* le pied grandit avec la correction : l'écran garde assez de marge en bas pour qu'on puisse faire défiler
+     jusqu'à la dernière réponse au-dessus de lui */
+  var obsPied = null;
+  function calerPied() {
+    var p = $("pied"); ecran.style.paddingBottom = "";
+    if (!p) return;
+    var base = parseFloat(getComputedStyle(ecran).paddingBottom) || 0, h = p.offsetHeight + 24;
+    if (h > base) ecran.style.paddingBottom = h + "px";
+  }
   function majCombo() {
     var c = barre.querySelector(".combo");
     if (!c) return;

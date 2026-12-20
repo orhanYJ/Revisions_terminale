@@ -163,7 +163,7 @@ function preparer(page){
       var a = anim(el, [{opacity:0, transform:"translateY(28px) scale(.985)"}, {opacity:1, transform:"none"}], {duration:620, easing:DOUX, fill:"backwards"});
       var b = el.tagName === "H3" ? null : anim(el, [{boxShadow:"inset 5px 0 0 " + couleur(l) + ", 0 0 30px " + couleur(l, .35)}, {boxShadow:"inset 0 0 0 transparent, 0 0 0 transparent"}], {duration:1300, delay:200, easing:"ease-out"});
       [a, b].forEach(function(x){ if(x) x.pause(); });
-      attente.set(el, function(){ [a, b].forEach(function(x){ if(x) x.play(); }); });
+      attente.set(el, function(fin){ [a, b].forEach(function(x){ if(x){ if(fin){ x.finish(); } else { x.play(); } } }); });
       io.observe(el);
     });
   });
@@ -181,7 +181,8 @@ function eclat(el){
   document.body.appendChild(e);
   setTimeout(function(){ e.remove(); }, 1000);
 }
-addEventListener("beforeprint", function(){ attente.forEach(function(f){ try{ f(); }catch(e){} }); attente.clear(); });
+/* à l'impression, tout ce qui attendait d'entrer à l'écran est posé à sa place finale (sinon la fiche s'imprime avec des trous) */
+addEventListener("beforeprint", function(){ attente.forEach(function(f, el){ try{ f(true); }catch(e){} if(io) io.unobserve(el); }); attente.clear(); });
 
 /* ---------- D. toucher une formule ---------- */
 document.addEventListener("click", function(ev){
