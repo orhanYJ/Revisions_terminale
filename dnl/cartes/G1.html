@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les espaces maritimes : le voyage d'un porte-conteneurs</title>
+<link rel="stylesheet" href="moteur.css?v=19">
+</head>
+<body>
+<div class="page">
+  <div class="kick">DNL History-Geography · G1</div>
+  <h1>Les espaces maritimes : le voyage d'un porte-conteneurs</h1>
+  <div id="carte"></div>
+  <p class="src">Fonds de carte : Natural Earth 1:50m (pays actuels). ZEE approchées par des bandes et des cercles de 200 milles autour des côtes et des îles ; tracés des routes, de la « ligne en neuf traits » et du câble simplifiés. Rendu : d3-geo (licence ISC).</p>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("embed") === "1") {
+    document.body.classList.add("embed-page");
+    var pg = document.querySelector(".page"); pg.style.padding = "0"; pg.style.maxWidth = "none";
+    pg.querySelector("h1").remove(); pg.querySelector(".kick").remove(); pg.querySelector(".src").remove();
+  }
+</script>
+<script src="d3-geo.min.js?v=19"></script>
+<script src="G1.data.js?v=19"></script>
+<script src="moteur.js?v=19"></script>
+</body>
+</html>
