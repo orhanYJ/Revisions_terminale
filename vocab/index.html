@@ -33,6 +33,8 @@ if (L.actif) return;
 L.actif = true;
 R.classList.add("leger");
 R.classList.remove("mo");
+var vt = document.getElementById("vt-pages");
+if (vt) vt.remove();
 if (garder) ecrire("animations-auto", "leger");
 suivis.forEach(function (s) {
 try {
@@ -62,6 +64,22 @@ requestAnimationFrame(function (t) { t0 = avant = t; requestAnimationFrame(image
 }
 function lancer() { sonder(1500, 1800); sonder(6000, 1800); }
 if (document.readyState === "complete") lancer(); else window.addEventListener("load", lancer);
+})();</script><script>(function () {
+var ls = null;
+try { ls = window.localStorage; } catch (e) {}
+function lire(k) { try { return ls ? ls.getItem(k) : null; } catch (e) { return null; } }
+var choix = (location.search.match(/[?&]anim=(leger|plein)/) || [])[1] || lire("animations");
+var faible = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+if (choix === "leger" || (choix !== "plein" && (lire("animations-auto") === "leger" || faible))) return;
+if (document.documentElement.classList.contains("leger")) return;
+if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+var s = document.createElement("style");
+s.id = "vt-pages";
+s.textContent = "@view-transition{navigation:auto;types:entre-pages}" +
+"html:active-view-transition-type(entre-pages)::view-transition-old(root){animation:none}" +
+"html:active-view-transition-type(entre-pages)::view-transition-new(root){animation:vt-pages .34s cubic-bezier(.2,.8,.2,1) both;mix-blend-mode:normal}" +
+"@keyframes vt-pages{from{opacity:0;transform:translateY(14px)}}";
+document.head.appendChild(s);
 })();</script><!-- leger:fin -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wordsmith — Vocabulaire anglais Terminale</title>
@@ -635,7 +653,34 @@ section.vue.on{display:block}
   html.mo .stat.feu:not(.eteint) svg{animation:flamme 1.4s ease-in-out infinite;transform-origin:50% 90%}
   html.mo .jour .btn{animation:appel 2.6s 1s ease-in-out infinite}
   html.mo mark{background-size:0 100%;background-repeat:no-repeat;animation:surligne .7s .25s ease-out forwards}
+  /* transitions entre les écrans (transitions de vue, posées par transition() ; data-vt sur <html> le temps du passage) */
+  html[data-vt]::view-transition-old(root),html[data-vt]::view-transition-new(root){mix-blend-mode:normal}
+  html[data-vt="onglet"] .barre-haut{view-transition-name:ws-haut}
+  html[data-vt="onglet"] nav.bas{view-transition-name:ws-bas}
+  html[data-vt="onglet"]::view-transition-group(ws-haut),html[data-vt="onglet"]::view-transition-group(ws-bas){animation-duration:.26s}
+  html[data-vt="onglet"]::view-transition-old(root){z-index:1;animation:ws-sort .22s cubic-bezier(.4,0,1,1) both}
+  html[data-vt="onglet"][data-vt-sens="arriere"]::view-transition-old(root){animation-name:ws-sort-d}
+  html[data-vt="onglet"]::view-transition-new(root){animation:none}
+  html[data-vt="seance"]::view-transition-old(root){animation:none}
+  html[data-vt="seance"]::view-transition-new(root){animation:ws-ecran-monte .34s cubic-bezier(.2,.9,.25,1) both}
+  html[data-vt="quitte"]::view-transition-old(root){z-index:1;animation:ws-ecran-descend .3s cubic-bezier(.4,0,.8,.6) both}
+  html[data-vt="quitte"]::view-transition-new(root){animation:none}
+  html[data-vt="fiche"] #modale.on>.carte{view-transition-name:ws-feuille}
+  html[data-vt="fiche"]::view-transition-group(root){animation-duration:.26s}
+  html[data-vt="fiche"]::view-transition-old(ws-feuille){animation:ws-feuille-sort .26s cubic-bezier(.4,0,.9,.6) both}
+  html[data-vt="theme"]::view-transition-old(root){z-index:1;animation:ws-fond .34s ease-out both}
+  html[data-vt="theme"]::view-transition-new(root){animation:none}
+  .ws-fantome{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+  .ws-fantome *{animation:none!important;transition:none!important}
+  .ws-fantome mark{background-size:100% 100%}
 }
+@keyframes ws-sort{to{opacity:0;transform:translateX(-18px)}}
+@keyframes ws-sort-d{to{opacity:0;transform:translateX(18px)}}
+@keyframes ws-ecran-monte{from{opacity:0;transform:translateY(30%)}45%{opacity:1}to{opacity:1;transform:none}}
+@keyframes ws-ecran-descend{60%{opacity:0}to{opacity:0;transform:translateY(30%)}}
+@keyframes ws-feuille-sort{to{transform:translateY(105%)}}
+@keyframes ws-fond{to{opacity:0}}
+@media print{.ws-fantome{display:none!important}}
 @keyframes monte{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes entre{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
 @keyframes feuille{from{transform:translateY(100%)}to{transform:none}}
@@ -3877,7 +3922,7 @@ function rendreProgres() {
   document.getElementById("son").onchange = function () { etat.son = this.checked; enregistrer(); if (this.checked) son("ok"); };
   document.querySelectorAll("[data-theme-choix]").forEach(function (b) {
     b.onclick = function () {
-      etat.theme = b.getAttribute("data-theme-choix"); enregistrer(); appliquerTheme();
+      etat.theme = b.getAttribute("data-theme-choix"); enregistrer(); transition("theme", appliquerTheme);
       document.querySelectorAll("[data-theme-choix]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
       var bl = b.querySelector(".blot"); animerBlot(bl, "saute"); son("ok");
     };
@@ -3962,7 +4007,14 @@ document.getElementById("f-import").addEventListener("change", function (e) {
 });
 
 function rendreTout() { rendreJour(); rendreMots(); rendreGram(); rendreProgres(); majBarre(); }
+var ORDRE_VUES = ["jour", "mots", "gram", "progres"], vueCourante = "jour";
 function montrer(v) {
+  var a = ORDRE_VUES.indexOf(vueCourante), b = ORDRE_VUES.indexOf(v);
+  vueCourante = v;
+  document.documentElement.setAttribute("data-vt-sens", b < a ? "arriere" : "avant");
+  transition(a === b || S ? "" : "onglet", function () { montrerVue(v); });
+}
+function montrerVue(v) {
   document.querySelectorAll("section.vue").forEach(function (s) { s.classList.toggle("on", s.id === "v-" + v); });
   document.querySelectorAll("nav.bas button").forEach(function (b) {
     if (b.getAttribute("data-vue") === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
@@ -3973,8 +4025,9 @@ function montrer(v) {
 document.querySelectorAll("nav.bas button").forEach(function (b) { b.onclick = function () { montrer(b.getAttribute("data-vue")); }; });
 
 /* ---------- fiche en feuille du bas ---------- */
-var modale = document.getElementById("modale");
+var modale = document.getElementById("modale"), jetonFiche = 0, fermeEn = -1;
 function ouvrirFiche(id) {
+  jetonFiche++;
   document.getElementById("m-corps").innerHTML = ficheHTML(PAR_ID[id]);
   modale.classList.add("on");
   document.body.classList.add("sans-ia");
@@ -3982,11 +4035,16 @@ function ouvrirFiche(id) {
   modale.querySelector(".fermer").focus();
 }
 function fermerFiche(retour) {
-  if (!modale.classList.contains("on")) return;
-  modale.classList.remove("on");
-  if (modale.getAttribute("data-garde") !== "1") document.body.classList.remove("sans-ia");   /* en séance, le bouton IA reste caché */
+  if (!modale.classList.contains("on") || fermeEn === jetonFiche) return;
+  fermeEn = jetonFiche;
+  var j = jetonFiche, garde = modale.getAttribute("data-garde") === "1";
   modale.setAttribute("data-garde", "");
-  modale.classList.remove("sur-seance");
+  transition("fiche", function () {
+    if (j !== jetonFiche) return;   /* une autre fiche s'est ouverte entre-temps */
+    modale.classList.remove("on");
+    if (!garde) document.body.classList.remove("sans-ia");   /* en séance, le bouton IA reste caché */
+    modale.classList.remove("sur-seance");
+  });
   if (!retour) { retourFiche = true; history.back(); }   /* ce retour ne doit pas quitter la séance */
 }
 var retourFiche = false;
@@ -4034,11 +4092,21 @@ function demarrer() {
         file: aSens.concat(aTrou, gNouv, rev), finNouveaux: aSens.length + aTrou.length + gNouv.length, j: 0, reprises: {}, bons: 0, total: 0, rates: [], transition: !!((nv.length || gn.length || rt.length) && rev.length),
         nNv: nv.length, nGn: gn.length + rt.length, xp: 0, combo: 0, comboMax: 0, xpAvant: etat.xp || 0 };
   majCombo();
-  seanceEl.classList.add("on");
-  document.body.classList.add("sans-ia");
-  document.body.style.overflow = "hidden";
   history.pushState({ seance: 1 }, "");
-  etape();
+  ouvrirSeance();
+}
+/* l'écran de séance monte par-dessus l'accueil ; le contenu de la première étape est déjà en place */
+function ouvrirSeance() {
+  corps.textContent = "";
+  transition("seance", function () {
+    if (!S) return;
+    jetonFiche++;
+    modale.classList.remove("on");
+    seanceEl.classList.add("on");
+    document.body.classList.add("sans-ia");
+    document.body.style.overflow = "hidden";
+    etape();
+  });
 }
 /* ---------- entraînement libre : des mots déjà vus, hors calendrier ----------
    Les boîtes ne bougent pas ; un mot raté revient seulement dès le lendemain.
@@ -4071,14 +4139,10 @@ function seancePoint(id) {
            finNouveaux: 0, j: 0, reprises: {}, bons: 0, total: 0, rates: [], transition: false, xp: 0, combo: 0, comboMax: 0, xpAvant: etat.xp || 0 };
 }
 function demarrerPoint(id) {
-  modale.classList.remove("on");
   S = seancePoint(id);
   majCombo();
-  seanceEl.classList.add("on");
-  document.body.classList.add("sans-ia");
-  document.body.style.overflow = "hidden";
   history.replaceState({ seance: 1 }, "");
-  etape();
+  ouvrirSeance();
 }
 function seanceLibre() {
   return { libre: true, decouvrir: [], i: 0, phase: "exo", file: fileLibre(), finNouveaux: 0, j: 0, reprises: {}, bons: 0, total: 0, rates: [], transition: false,
@@ -4088,11 +4152,8 @@ function demarrerLibre() {
   S = seanceLibre();
   if (!S.file.length) { S = null; return; }
   majCombo();
-  seanceEl.classList.add("on");
-  document.body.classList.add("sans-ia");
-  document.body.style.overflow = "hidden";
   history.pushState({ seance: 1 }, "");
-  etape();
+  ouvrirSeance();
 }
 function progres() {
   var fait = (S.phase === "decouvrir" ? S.i : S.decouvrir.length + S.j);
@@ -4585,6 +4646,7 @@ function ouvrirFicheG(id, o) {
   document.getElementById("m-corps").innerHTML = (o.seance ? '<h3 class="l-titre">L\'essentiel à retenir</h3>' : '') + ficheGram(p) + leconEntiere(p) +
     (o.seance ? '<div class="actions g-actions"><button class="btn" id="g-retour">Revenir à l\'exercice</button></div>' :
       '<div class="actions g-actions"><button class="btn" id="g-entr">S\'entraîner sur ce point</button></div>');
+  jetonFiche++;
   modale.setAttribute("data-garde", document.body.classList.contains("sans-ia") ? "1" : "");
   modale.classList.toggle("sur-seance", !!o.seance);   /* au-dessus de l'écran de séance */
   modale.classList.add("on");
@@ -4701,12 +4763,15 @@ function montrerNiveau(n, acc) {
 function quitter(retour) {
   if (!S) return;
   S = null;
-  seanceEl.classList.remove("on");
-  document.body.classList.remove("sans-ia");
-  document.body.style.overflow = "";
   if ("speechSynthesis" in window) speechSynthesis.cancel();
   if (!retour) history.back();
-  rendreTout();
+  transition("quitte", function () {
+    if (S) return;   /* une nouvelle séance a commencé entre-temps */
+    seanceEl.classList.remove("on");
+    document.body.classList.remove("sans-ia");
+    document.body.style.overflow = "";
+    rendreTout();
+  });
 }
 document.getElementById("s-quitter").onclick = function () {
   if (S && S.phase === "exo" && S.j < S.file.length && !confirm("Quitter la séance ? Les réponses déjà données sont enregistrées")) return;
@@ -4720,6 +4785,72 @@ window.addEventListener("popstate", function () {
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") { if (modale.classList.contains("on")) fermerFiche(); }
 });
+
+/* ---------- transitions entre les écrans ----------
+   transition(type, maj) : la mise à jour passe dans une transition de vue (data-vt sur <html> le temps
+   du passage, styles « transitions entre les écrans ») ; sans mouvement (html.mo absente, mode léger,
+   navigateur sans transition de vue), elle se fait tout de suite. */
+function calmeEcran() { var R = document.documentElement; return !R.classList.contains("mo") || R.classList.contains("leger") || document.hidden; }
+function transition(type, maj) {
+  var R = document.documentElement;
+  if (!type || calmeEcran() || !document.startViewTransition) { maj(); return; }
+  R.setAttribute("data-vt", type);
+  var vt;
+  try { vt = document.startViewTransition(maj); } catch (e) { R.removeAttribute("data-vt"); maj(); return; }
+  vt.ready.catch(function () {});
+  function fin() { if (R.getAttribute("data-vt") === type) R.removeAttribute("data-vt"); }
+  vt.finished.then(fin, fin);
+}
+/* étapes de la séance : l'étape qui s'en va glisse vers la gauche pendant que la suivante arrive */
+(function () {
+  var desc = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
+  if (!desc || !desc.set || !corps.animate) return;
+  var haut0 = 0, dernier = 0;
+  seanceEl.addEventListener("scroll", function () { haut0 = seanceEl.scrollTop; }, { passive: true });
+  Object.defineProperty(corps, "innerHTML", { configurable: true,
+    get: function () { return desc.get.call(this); },
+    set: function (v) { try { fantome(); } catch (e) {} desc.set.call(this, v); } });
+  function fantome() {
+    if (calmeEcran() || !seanceEl.classList.contains("on") || !corps.firstElementChild || Date.now() - dernier < 120) return;
+    var r = corps.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    dernier = Date.now();
+    var haut = r.top + seanceEl.scrollTop - haut0;   /* position avant un retour en haut fait juste avant */
+    var f = document.createElement("div"), c = corps.cloneNode(true);
+    f.className = "ws-fantome"; f.setAttribute("aria-hidden", "true"); f.inert = true;
+    c.removeAttribute("id");
+    [].forEach.call(c.querySelectorAll("[id]"), function (n) { n.removeAttribute("id"); });
+    c.style.cssText = "position:absolute;margin:0;box-sizing:border-box;left:" + r.left + "px;top:" + haut + "px;width:" + r.width + "px;height:" + r.height + "px";
+    f.appendChild(c);
+    seanceEl.appendChild(f);
+    var a = c.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(-26px)" }], { duration: 200, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" });
+    function ote() { f.remove(); }
+    a.onfinish = a.oncancel = ote;
+    setTimeout(ote, 800);
+  }
+})();
+/* les listes repliables (mots, grammaire, aide) s'ouvrent et se referment en douceur */
+document.addEventListener("click", function (e) {
+  if (calmeEcran()) return;
+  var s = e.target.closest ? e.target.closest("summary") : null;
+  if (!s || e.target.closest("a, button, input")) return;
+  var d = s.parentElement;
+  if (!d || d.tagName !== "DETAILS" || !d.animate) return;
+  e.preventDefault();
+  if (d._mv) d._mv.cancel();
+  var ouvrir = !d.open, h0 = d.offsetHeight;
+  if (ouvrir) d.open = true;
+  var cs = getComputedStyle(d), hs = s.offsetHeight + (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) + (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+  var h1 = ouvrir ? d.offsetHeight : hs;
+  var k = 0;
+  if (ouvrir) [].forEach.call(d.children, function (el) { if (el !== s && k < 6) el.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 300, delay: 40 + 40 * k++, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }); });
+  if (Math.max(h0, h1) > innerHeight * 2.2) { if (!ouvrir) d.open = false; return; }   /* très longue liste : pas de glissé de hauteur */
+  var ov = d.style.overflow; d.style.overflow = "clip";
+  var a = d.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: Math.min(440, 200 + Math.abs(h1 - h0) * .3), easing: "cubic-bezier(.2,.8,.2,1)" });
+  d._mv = a;
+  a.onfinish = function () { d._mv = null; d.style.overflow = ov; if (!ouvrir) d.open = false; };
+  a.oncancel = function () { d._mv = null; d.style.overflow = ov; };
+}, true);
 
 appliquerTheme();
 rendreTout();
