@@ -9,7 +9,7 @@ Trois sortes de cartes par page :
 - les questions détaillées à points clés (CARTES ci-dessous, champ « pts ») : exemples et mécanismes,
   rédigés d'après le texte de la page et ses corrections, sans rien y ajouter ;
 - des cartes « exemple -> ce qu'il montre » (groupe « exemple », pour le QCM et l'exercice « relier »),
-  des cartes « à savoir » (formules, conventions) et les phrases « à retenir mot pour mot » (citation à trous).
+  des cartes « à savoir » (formules, conventions) et les phrases « à retenir » (citation à trous).
 Les cartes rédigées à la main ne suivent pas le site toutes seules : si une page change, les relire ici.
 Une page nouvellement publiée reçoit d'office ses définitions (VOCAB) ; ses questions détaillées sont à écrire.
 """
@@ -156,7 +156,7 @@ GLOSSAIRE_PAGE = {
 # --------------------------------------------------------------------------------------------
 # Cartes rédigées d'après le texte de chaque page
 #   P = question détaillée à points clés ; E = exemple -> ce qu'il montre ;
-#   S = à savoir (carte de tête) ; C = phrase à retenir mot pour mot (citation à trous)
+#   S = à savoir (carte de tête) ; C = phrase à retenir (citation à trous)
 # --------------------------------------------------------------------------------------------
 def P(partie, cle, q, r, pts, x=None):
     return partie, {"k": cle, "t": "Explique", "q": q, "qq": "Explique, avec les points clés.", "r": r, "pts": pts, **({"x": x} if x else {})}
@@ -199,7 +199,7 @@ def S(partie, cle, q, r, x=None, qq="La réponse ?", t="À savoir", g=None):
 
 
 def C(partie, cle, q, r, cit):
-    return partie, {"k": cle, "t": "Mot pour mot", "q": q, "qq": "Complète la phrase à savoir mot pour mot.", "r": r, "cit": cit}
+    return partie, {"k": cle, "t": "À retenir", "q": q, "qq": "Complète la phrase à retenir.", "r": r, "cit": cit}
 
 
 CARTES = {
@@ -412,7 +412,7 @@ CARTES = {
            "plus tard, un crossing-over inégal a dédoublé le gène du X, d'où M et L, qui ont divergé : vision <b>trichromatique</b>"]),
         P("Accidents génétiques et évolution", "globines",
           "Montrer que les globines forment une famille multigénique : quels sont les quatre arguments ?",
-          "La conclusion du TP rassemble quatre types d'arguments :",
+          "La conclusion rassemble quatre types d'arguments :",
           ["<b>séquences</b> : plus de 20 % de similitudes (environ 41 % au minimum en nucléotides, 22 % en acides aminés), donc une origine commune",
            "<b>structure 3D</b> : les chaînes de globines ont des structures tridimensionnelles presque superposables",
            "<b>fonction</b> : toutes transportent le dioxygène, mais à des moments différents de la vie (embryon, fœtus, adulte)",
@@ -490,7 +490,7 @@ CARTES = {
     "t2": [
         C("Transferts horizontaux", "def-mot-pour-mot",
           "La définition du transfert horizontal de gènes",
-          "À savoir mot pour mot (chapitre 2)",
+          "À retenir (chapitre 2)",
           "Le transfert horizontal de gènes, aussi appelé transfert latéral, est un processus au cours duquel un organisme incorpore le matériel génétique d'un autre organisme non apparenté."),
         P("Transferts horizontaux", "vertical-horizontal",
           "Transfert vertical et transfert horizontal de gènes : quelles différences ?",
@@ -641,7 +641,7 @@ CARTES = {
           "À la génération suivante, f(A) = p<sup>2</sup> + pq = p(p + q) = p : la fréquence n'a pas bougé. Il n'y a donc pas d'évolution dans ce cadre."),
         C("Fréquences et loi de Hardy-Weinberg", "pas-evolution",
           "Ce que prédit la loi de Hardy-Weinberg",
-          "À savoir mot pour mot (chapitre 3)",
+          "À retenir (chapitre 3)",
           "Il n'y a donc pas d'évolution dans ce cadre de modélisation théorique."),
         P("Fréquences et loi de Hardy-Weinberg", "verifier-equilibre",
           "Comment vérifier si une population est à l'équilibre de Hardy-Weinberg ?",
@@ -769,7 +769,7 @@ CARTES = {
     "t4": [
         C("Mutualisme et parasitisme", "mutualiste-mot-pour-mot",
           "Le ver de Roscoff et ses micro-algues : la phrase à savoir",
-          "À savoir mot pour mot (chapitre 4)",
+          "À retenir (chapitre 4)",
           "On assiste à une association dont les deux partenaires tirent des bénéfices réciproques : on l'appelle une association mutualiste."),
         P("Mutualisme et parasitisme", "roscoff",
           "Le ver de Roscoff et ses micro-algues : décris l'association et ce qu'y gagne chaque partenaire.",
@@ -842,7 +842,7 @@ CARTES = {
            "un nouveau chant apparaît d'abord chez les baleines d'Australie, puis un ou deux ans plus tard chez les populations plus à l'est : il se transmet d'une population à l'autre"]),
         P("Les comportements appris", "moteur-evolutif",
           "Pourquoi la transmission culturelle et comportementale est-elle un moteur évolutif ?",
-          "Le bilan du chapitre :",
+          "Ce qu'il faut retenir :",
           ["des comportements se transmettent entre congénères par <b>observation</b> et <b>apprentissage</b>, sans les gènes",
            "un individu isolé ne les acquiert pas, ou incomplètement : ils ne sont pas innés",
            "les sources d'apprentissage varient (notamment dans les sociétés humaines) : les individus se <b>diversifient</b>",
