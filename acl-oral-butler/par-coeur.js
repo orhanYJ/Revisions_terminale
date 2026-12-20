@@ -779,7 +779,7 @@
   function compte(k) {
     var n = 0, i = 0;
     S.etapes.forEach(function (e, j) { if (e.k === k) { n++; if (j <= S.j) i++; } });
-    return i + " / " + n;
+    return i + "\u00a0/\u00a0" + n;
   }
   function entete(it, label) { return '<div class="etape">' + (it.reprise ? "Encore une fois" : nomS()) + ' · ' + label + (it.aide ? ' · un indice d\'abord' : '') + '</div>'; }
   function frHTML(k, ouvert) { return k.fr ? '<details class="fr-pli"' + (ouvert ? ' open' : '') + '><summary>En français</summary><div class="fr">' + k.fr + '</div></details>' : ''; }
