@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8"><!-- sombre-tete:debut — mode clair / sombre (outils/dnl-sombre/installer.py) --><script>(function(){var d=document.documentElement,m=null,q=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)");try{m=localStorage.getItem("dnl-mode")}catch(e){}function f(){var s=m==="sombre"||(m!=="clair"&&!!(q&&q.matches));d.setAttribute("data-theme",s?"dark":"light");var c=s?"#0B1221":"#F2ECDE";document.querySelectorAll('meta[name="theme-color"]').forEach(function(t){t.setAttribute("content",c)});}f();document.addEventListener("DOMContentLoaded",f);if(q&&q.addEventListener)q.addEventListener("change",f);window.dnlMode=function(v){m=v;try{localStorage.setItem("dnl-mode",v)}catch(e){}d.classList.add("theme-fondu");f();setTimeout(function(){d.classList.remove("theme-fondu")},450);dispatchEvent(new CustomEvent("dnl-mode"));};})();</script><!-- sombre-tete:fin -->
-<!-- leger:debut --><style>html.leger *,html.leger *::before,html.leger *::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;scroll-behavior:auto!important}</style><script>(function () {
+<meta charset="UTF-8"><!-- leger:debut --><style>html.leger *,html.leger *::before,html.leger *::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;scroll-behavior:auto!important}</style><script>(function () {
 var R = document.documentElement, ls = null;
 try { ls = window.localStorage; } catch (e) {}
 function lire(k) { try { return ls ? ls.getItem(k) : null; } catch (e) { return null; } }
@@ -33,6 +32,8 @@ if (L.actif) return;
 L.actif = true;
 R.classList.add("leger");
 R.classList.remove("mo");
+var vt = document.getElementById("vt-pages");
+if (vt) vt.remove();
 if (garder) ecrire("animations-auto", "leger");
 suivis.forEach(function (s) {
 try {
@@ -62,7 +63,25 @@ requestAnimationFrame(function (t) { t0 = avant = t; requestAnimationFrame(image
 }
 function lancer() { sonder(1500, 1800); sonder(6000, 1800); }
 if (document.readyState === "complete") lancer(); else window.addEventListener("load", lancer);
-})();</script><!-- leger:fin --><!-- reserve:debut --><style>html:not(.reserve) .reserve-seul{display:none!important}</style><script>(function(){var r=false;try{r=localStorage.getItem("hub-reserve")==="1"}catch(e){}window.RESERVE=r;if(r)document.documentElement.classList.add("reserve")})()</script><!-- reserve:fin -->
+})();</script><script>(function () {
+var ls = null;
+try { ls = window.localStorage; } catch (e) {}
+function lire(k) { try { return ls ? ls.getItem(k) : null; } catch (e) { return null; } }
+var choix = (location.search.match(/[?&]anim=(leger|plein)/) || [])[1] || lire("animations");
+var faible = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+if (choix === "leger" || (choix !== "plein" && (lire("animations-auto") === "leger" || faible))) return;
+if (document.documentElement.classList.contains("leger")) return;
+if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+var s = document.createElement("style");
+s.id = "vt-pages";
+s.textContent = "@view-transition{navigation:auto;types:entre-pages}" +
+"html:active-view-transition-type(entre-pages)::view-transition-old(root){animation:none}" +
+"html:active-view-transition-type(entre-pages)::view-transition-new(root){animation:vt-pages .34s cubic-bezier(.2,.8,.2,1) both;mix-blend-mode:normal}" +
+"@keyframes vt-pages{from{opacity:0;transform:translateY(14px)}}";
+document.head.appendChild(s);
+})();</script><!-- leger:fin -->
+<!-- sombre-tete:debut — mode clair / sombre (outils/dnl-sombre/installer.py) --><script>(function(){var d=document.documentElement,m=null,q=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)");try{m=localStorage.getItem("dnl-mode")}catch(e){}function f(){var s=m==="sombre"||(m!=="clair"&&!!(q&&q.matches));d.setAttribute("data-theme",s?"dark":"light");var c=s?"#0B1221":"#F2ECDE";document.querySelectorAll('meta[name="theme-color"]').forEach(function(t){t.setAttribute("content",c)});}f();document.addEventListener("DOMContentLoaded",f);if(q&&q.addEventListener)q.addEventListener("change",f);window.dnlMode=function(v){m=v;try{localStorage.setItem("dnl-mode",v)}catch(e){}d.classList.add("theme-fondu");f();setTimeout(function(){d.classList.remove("theme-fondu")},450);dispatchEvent(new CustomEvent("dnl-mode"));};})();</script><!-- sombre-tete:fin -->
+<!-- reserve:debut --><style>html:not(.reserve) .reserve-seul{display:none!important}</style><script>(function(){var r=false;try{r=localStorage.getItem("hub-reserve")==="1"}catch(e){}window.RESERVE=r;if(r)document.documentElement.classList.add("reserve")})()</script><!-- reserve:fin -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Revision Atlas — History &amp; Geography, Terminale BFI</title>
 <!-- apercu:debut -->
@@ -1644,7 +1663,7 @@ html[data-theme="dark"] .tr-pdf:not(:where(.schema:not(.qcm-boite,.tr-card),.sch
 <script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
-<script src="par-coeur.js?v=d281f472" defer></script>
+<script src="par-coeur.js?v=8a9a1377" defer></script>
 <!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=16" defer></script>

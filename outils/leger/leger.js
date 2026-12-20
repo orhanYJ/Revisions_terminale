@@ -44,6 +44,8 @@
     L.actif = true;
     R.classList.add("leger");
     R.classList.remove("mo");
+    var vt = document.getElementById("vt-pages");   /* plus de transition entre les pages (outils/leger/pages.js) */
+    if (vt) vt.remove();
     if (garder) ecrire("animations-auto", "leger");
     suivis.forEach(function (s) {
       try {

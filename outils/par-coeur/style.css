@@ -315,4 +315,16 @@ details p{font-size:.9rem;color:var(--encre2)}
   .opts .opt:nth-child(2){animation-delay:.05s}.opts .opt:nth-child(3){animation-delay:.1s}.opts .opt:nth-child(4){animation-delay:.15s}
   .nu-carte{animation:entre .4s cubic-bezier(.3,1.5,.5,1)}
   .jauge i,.prog i{transition-duration:1s}
+  /* passage d'un écran à l'autre (sortie() du moteur) : la copie de l'écran qui s'en va ne rejoue rien ; l'écran qui arrive monte en cascade */
+  .pc-fantome,.pc-fantome *{animation:none!important;transition:none!important}
+  .ecran.arrive>:not(.pied):not(.ap-nav):not(.ap-go):not(.ap-cale){animation:arrive .34s cubic-bezier(.2,.8,.2,1) both}
+  .ecran.arrive-r>:not(.pied):not(.ap-nav):not(.ap-go):not(.ap-cale){animation:arrive-r .34s cubic-bezier(.2,.8,.2,1) both}
+  .ecran.arrive>:nth-child(2),.ecran.arrive-r>:nth-child(2){animation-delay:.04s}
+  .ecran.arrive>:nth-child(3),.ecran.arrive-r>:nth-child(3){animation-delay:.08s}
+  .ecran.arrive>:nth-child(4),.ecran.arrive-r>:nth-child(4){animation-delay:.12s}
+  .ecran.arrive>:nth-child(n+5),.ecran.arrive-r>:nth-child(n+5){animation-delay:.16s}
+  @keyframes arrive{from{opacity:0;transform:translateX(24px)}}
+  @keyframes arrive-r{from{opacity:0;transform:translateX(-24px)}}
+  .voile.sort{animation:sort .22s cubic-bezier(.4,0,1,1) both;pointer-events:none}
+  @keyframes sort{to{opacity:0;transform:translateY(20px) scale(.985)}}
 }

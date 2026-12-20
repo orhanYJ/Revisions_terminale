@@ -70,6 +70,7 @@
   @starting-style { html.mo .voile.on { opacity: 0; } }
   html.mo #srch { transition: opacity .2s ease, display .2s allow-discrete; }
   html.mo #srch:not(.on) { opacity: 0; pointer-events: none; }
+  @starting-style { html.mo #srch.on { opacity: 0; } }
 
   /* ---------- petits gestes ---------- */
   /* la paire trouvée se verrouille, comme une vignette qu'on colle */

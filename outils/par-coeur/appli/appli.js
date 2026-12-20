@@ -208,10 +208,10 @@
     if (!(history.state && history.state.apChap)) history.pushState({ apChap: 1 }, "");
     vueChap = id;
     patienter("Ouverture des chapitres…", [id]);
-    chargerSites(m.sites, function () { if (vueChap === id && !S) accueil(); }, erreurAppli);
+    chargerSites(m.sites, function () { if (vueChap === id && !S) { sortie("fondu"); accueil(); } }, erreurAppli);
   }
   window.addEventListener("popstate", function () {
-    if (!S && vueChap && !(history.state && history.state.apChap)) { vueChap = null; accueil(); }
+    if (!S && vueChap && !(history.state && history.state.apChap)) { vueChap = null; sortie("retour"); accueil(); }
   });
   function chapHTML() {
     var m = MATI[vueChap], D = dues(), L = VIS();
@@ -237,6 +237,7 @@
     ecran.innerHTML = '<div class="vide">' + menagerie([], "dort") + '<p>Les cartes n\'ont pas pu être chargées. Vérifie la connexion</p><button class="btn acc" data-a="fermer">Revenir</button></div>';
   }
   function patienter(t, ids) {
+    sortie("avant");
     ecran.innerHTML = '<div class="vide attente">' + menagerie(ids, "") + '<p>' + esc(t) + '</p></div>';
   }
   /* bouton « Encore 5 minutes » du bilan */
@@ -301,10 +302,12 @@
     if (o === "jour") { if (dansHist) { history.back(); return; } }
     else if (dansHist) history.replaceState({ apOnglet: 1 }, "");
     else history.pushState({ apOnglet: 1 }, "");
+    sortie(rangOnglet(o) > rangOnglet(onglet) ? "avant" : "retour");
     onglet = o; brouillon = null; accueil();
   }
+  function rangOnglet(o) { for (var i = 0; i < ONGLETS.length; i++) if (ONGLETS[i][0] === o) return i; return 0; }
   window.addEventListener("popstate", function () {
-    if (!S && onglet !== "jour" && !(history.state && history.state.apOnglet)) { onglet = "jour"; accueil(); }
+    if (!S && onglet !== "jour" && !(history.state && history.state.apOnglet)) { onglet = "jour"; sortie("retour"); accueil(); }
   });
   function navHTML() {
     return '<nav class="ap-nav" aria-label="Sections de l\'appli">' + ONGLETS.map(function (o) {
