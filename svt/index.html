@@ -1259,8 +1259,9 @@ html[data-theme="dark"] .cm{--cm-etoile:#F08DB8}
 <script src="carte-mentale.js?v=7"></script>
 <!-- carte-mentale:fin -->
 <!-- mouvement:debut — couche maintenue à part (motion.css, motion.js) ; à conserver lors des mises à jour -->
-<link rel="stylesheet" href="motion.css?v=1">
-<script src="motion.js?v=1" defer></script>
+<link rel="stylesheet" href="motion.css?v=2">
+<script>/* écoute « hashchange » avant le routeur de la page : motion.js y branche ses transitions */addEventListener("hashchange",function(e){if(window.SVT_HASH)window.SVT_HASH(e);},true);</script>
+<script src="motion.js?v=2" defer></script>
 <!-- mouvement:fin -->
 <!-- compte:debut — connexion et synchronisation (../commun/compte/ ; outils/compte/build.py) ; à conserver lors des mises à jour -->
 <script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
@@ -7758,8 +7759,8 @@ SRES.addEventListener("click", e => {
   if(srchHist && history.state && history.state.srch) history.replaceState(null, "", "#" + id);
   else history.pushState(null, "", "#" + id);
   srchHist = false;
-  cacherRecherche();
-  render(); apresNav();
+  /* la fenêtre se ferme et la fiche éclot depuis le résultat touché (motion.js), sinon tout de suite */
+  (window.SVT_VT || function(t, f){ f(); })("page", function(){ cacherRecherche(); render(); apresNav(); });
 });
 document.addEventListener("keydown", e => {
   if(SRCH.hidden && ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K") || (e.key === "/" && !/input|textarea/i.test(e.target.tagName || "")))){
@@ -8025,7 +8026,8 @@ function preparerPage(){
   if(r.startsWith("red-")) Object.keys(REDK).forEach(k => delete REDK[k]);
 }
 function ouvrir(){
-  if(calme) return;
+  /* data-vt : la page change déjà dans une transition de vue (motion.js) */
+  if(calme || R.hasAttribute("data-vt")) return;
   const v = document.getElementById("view");
   if(!v || !v.animate) return;
   const r = v.getBoundingClientRect();

@@ -321,6 +321,136 @@ function qcm(){
   }
 }
 
+/* ---------- F. d'un écran à l'autre, sans coupure ----------
+   Chaque changement d'écran passe par une transition de vue : l'ancienne page
+   reste visible pendant que la nouvelle arrive.
+   - page plus profonde (index → chapitre, chapitre → QCM…) : la nouvelle page
+     éclot en cercle depuis le point touché ;
+   - retour (fil d'Ariane, barre du bas, bouton retour du téléphone) : la page
+     se replie vers le point touché et découvre celle d'en dessous ;
+   - chapitre précédent / suivant : la nouvelle page glisse par-dessus, du côté
+     où l'on va ;
+   - recherche fermée, question suivante, série choisie : l'ancien écran se fond ;
+   - thème : le nouveau thème éclot depuis le bouton.
+   Barre du haut, barre du bas et menu restent en place (vivants) pendant la
+   transition. Sans transition de vue (ancien navigateur), la couche de la page
+   garde son ouverture en cercle. Rien sous « réduire les animations » ni en
+   mode léger. */
+var VT_OK = !!document.startViewTransition;
+var vtEnCours = false, vtAttente = false, vtPasse = false;
+var ptX = null, ptY = null, ptT = 0;
+addEventListener("pointerdown", function(e){ ptX = e.clientX; ptY = e.clientY; ptT = Date.now(); }, {capture:true, passive:true});
+function vtPossible(){ return VT_OK && !vtEnCours && !calme() && !R.classList.contains("leger") && !document.hidden; }
+function origine(el){
+  if(ptX != null && Date.now() - ptT < 1500) return [ptX, ptY];
+  if(el && el.getBoundingClientRect){ var r = el.getBoundingClientRect(); if(r.width) return [r.left + r.width / 2, r.top + r.height / 2]; }
+  return [innerWidth / 2, innerHeight / 3];
+}
+function vtFin(){ vtEnCours = false; vtAttente = false; R.removeAttribute("data-vt"); R.removeAttribute("data-vt-sens"); }
+function vt(type, fn, o){
+  o = o || {};
+  if(!vtPossible()){ fn(); return false; }
+  var p = o.point || origine(o.el), W = innerWidth, H = innerHeight;
+  R.style.setProperty("--vt-x", Math.round(p[0]) + "px");
+  R.style.setProperty("--vt-y", Math.round(p[1]) + "px");
+  R.style.setProperty("--vt-r", Math.ceil(Math.hypot(Math.max(p[0], W - p[0]), Math.max(p[1], H - p[1])) + 4) + "px");
+  R.setAttribute("data-vt", type);
+  if(o.sens) R.setAttribute("data-vt-sens", o.sens); else R.removeAttribute("data-vt-sens");
+  vtEnCours = vtAttente = true;
+  var t;
+  try{ t = document.startViewTransition(function(){ vtAttente = false; fn(); }); }
+  catch(e){ vtFin(); fn(); return false; }
+  /* transition abandonnée (écran redimensionné, barre d'adresse…) : le contenu a changé, on l'anime sur place */
+  if(t.ready) t.ready.catch(function(){ if(o.repli) try{ o.repli(); }catch(e){} });
+  t.finished.then(vtFin, vtFin);
+  return true;
+}
+window.SVT_VT = vt;
+
+/* l'adresse change : un petit script du bloc « mouvement » de la page écoute avant le
+   routeur et appelle window.SVT_HASH */
+function routeDe(u){
+  var h = String(u || ""), i = h.indexOf("#");
+  h = i < 0 ? "" : h.slice(i + 1);
+  try{ h = decodeURIComponent(h); }catch(e){}
+  return h || "accueil";
+}
+var G = {CH: typeof CH !== "undefined" ? CH : {}, TH: typeof TH !== "undefined" ? TH : {}, ORDER: typeof ORDER !== "undefined" ? ORDER : {}};
+function profondeur(r){
+  if(r === "accueil") return 0;
+  if(r === "terminale" || r === "premiere" || r === "recherche") return 1;
+  if(G.TH[r]) return 2;
+  if(/^(qcm|voc|red|video)-/.test(r)) return 4;
+  return 3;
+}
+var pile = [routeDe(location.href)];
+window.SVT_HASH = function(e){
+  if(vtPasse) return;
+  var avant = routeDe(e.oldURL), apres = routeDe(e.newURL);
+  var arriere = pile.length > 1 && pile[pile.length - 2] === apres;
+  if(arriere) pile.pop(); else { pile.push(apres); if(pile.length > 40) pile.shift(); }
+  if(!vtPossible()) return;
+  var pa = profondeur(avant), pn = profondeur(apres), type = "page", sens = "";
+  var ca = G.CH[avant], cn = G.CH[apres];
+  if(pn === pa && ca && cn && ca.kind === cn.kind && G.ORDER[ca.kind]){
+    var l = G.ORDER[ca.kind];
+    type = "cote"; sens = l.indexOf(apres) < l.indexOf(avant) ? "prec" : "suiv";
+  } else if(arriere || pn < pa) type = "retour";
+  e.stopImmediatePropagation();
+  var ev = e;
+  vt(type, function(){
+    vtPasse = true;
+    try{ dispatchEvent(new HashChangeEvent("hashchange", {oldURL:ev.oldURL, newURL:ev.newURL})); }
+    finally{ vtPasse = false; }
+  }, {sens:sens, repli:function(){
+    anim(vue, [{opacity:.3, transform:"translateY(12px)"}, {opacity:1, transform:"none"}], {duration:340, easing:DOUX});
+  }});
+};
+
+/* thème clair / sombre : il éclot depuis le bouton */
+document.addEventListener("click", function(e){
+  var b = e.target && e.target.closest ? e.target.closest("#themebtn") : null;
+  if(!b || typeof b.onclick !== "function" || !vtPossible()) return;
+  e.stopImmediatePropagation();
+  vt("theme", function(){ b.onclick.call(b, e); }, {el:b});
+}, true);
+
+/* la fenêtre de recherche se fond au lieu de disparaître */
+function envelopper(nom, type, siClic){
+  var o = window[nom];
+  if(typeof o !== "function") return;
+  window[nom] = function(){
+    var soi = this, args = arguments;
+    if(vtAttente) return;                       /* déjà demandé, la transition n'a pas encore pris sa capture */
+    if(siClic && !(ptX != null && Date.now() - ptT < 900)) return o.apply(soi, args);
+    var r;
+    vt(type, function(){ r = o.apply(soi, args); });
+    return r;
+  };
+}
+envelopper("cacherRecherche", "ferme", false);
+/* QCM, cartes de vocabulaire : l'écran d'avant se fond dans le suivant */
+["qcmSuivant", "qcmAccueil", "qcmInit", "qcmReprendre", "vocInit", "vocAccueil"].forEach(function(n){ envelopper(n, "qcm", true); });
+
+/* le menu du téléphone : son voile se fond au lieu d'apparaître d'un coup (CSS) ;
+   la carte mentale repliée d'un chapitre s'ouvre et se referme en douceur */
+document.addEventListener("click", function(ev){
+  var s = ev.target && ev.target.closest ? ev.target.closest("details.cmini > summary") : null;
+  if(!s || calme() || R.classList.contains("leger")) return;
+  var d = s.parentElement;
+  if(!d.animate) return;
+  ev.preventDefault();
+  if(d._mo3) return;
+  var avant = d.offsetHeight, ouvrir = !d.open, cible;
+  if(ouvrir){ d.open = true; cible = d.offsetHeight; }
+  else { d.open = false; cible = d.offsetHeight; d.open = true; }
+  d._mo3 = true;
+  d.style.overflow = "hidden";
+  var a = d.animate([{height:avant + "px"}, {height:cible + "px"}],
+    {duration:Math.max(240, Math.min(520, Math.abs(cible - avant) * .5 + 200)), easing:ouvrir ? "cubic-bezier(.25,.85,.3,1)" : "cubic-bezier(.45,0,.65,1)"});
+  a.onfinish = a.oncancel = function(){ if(!ouvrir) d.open = false; d.style.overflow = ""; d._mo3 = false; };
+});
+
 /* ---------- l'observateur de la vue ---------- */
 var prevu = false;
 function balayer(){
