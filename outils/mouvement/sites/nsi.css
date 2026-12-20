@@ -115,4 +115,11 @@
   /* ---------- voile du menu (téléphone) : il s'efface au lieu de disparaître ---------- */
   html.mo .voile { display: block; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .26s ease, visibility 0s linear .26s; }
   html.mo .voile.on { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .2s ease, visibility 0s; }
+
+  /* ---------- recherche : la palette de commandes s'ouvre et se referme en fondu, l'invite descend d'un cran ---------- */
+  html.mo #srch { transition: opacity .2s ease, display .2s allow-discrete; }
+  html.mo #srch:not(.on) { opacity: 0; }
+  html.mo #srch .champ { transition: transform .22s cubic-bezier(.2, .8, .2, 1); }
+  html.mo #srch:not(.on) .champ { transform: translateY(-10px); }
+  @starting-style { html.mo #srch.on { opacity: 0; } html.mo #srch.on .champ { transform: translateY(-10px); } }
 }

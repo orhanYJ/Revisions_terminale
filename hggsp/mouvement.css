@@ -159,6 +159,8 @@
   html.mo .srch:not(.on) { opacity: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
   html.mo .srch .boite { transition: transform .2s ease-in; }
   html.mo .srch:not(.on) .boite { transform: translateY(-14px); }
+  /* à l'ouverture aussi : le voile part de transparent, la boîte descend */
+  @starting-style { html.mo .srch.on { opacity: 0; } html.mo .srch.on .boite { transform: translateY(-14px); } }
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-mv]::view-transition-image-pair(root) { background: none !important; }
