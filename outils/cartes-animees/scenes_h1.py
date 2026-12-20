@@ -175,7 +175,7 @@ def scenes():
     add("I.1", 15, [-74.0, 40.7, 9], L("1924-1929", "1924–1929"),
         L("La spéculation", "Speculation"),
         L("La Bourse triple en cinq ans ; en 1929, environ 10 % des ménages américains ont des actions. On achète non pour le dividende mais pour revendre plus cher, et à crédit : les courtiers prêtent jusqu'à 90 % du prix. Une baisse de 10 % ruine un tel acheteur.",
-          "The stock market tripled in five years; by 1929 about 10% of American households held shares. People bought not for the dividend but to resell higher — and on credit: brokers lent up to 90% of the price. A 10% fall wiped such a buyer out."),
+          "The stock market tripled in five years; by 1929 about 10% of American households held shares. People bought not for the dividend but to resell higher, and on credit: brokers lent up to 90% of the price. A 10% fall wiped such a buyer out."),
         pins=["newyork"], cles=["usa"])
     add("I.1", 14, [-96, 40, 3.0], L("Dès 1920", "From 1920"),
         L("L'économie réelle ralentit déjà", "The real economy is already slowing"),
@@ -207,7 +207,7 @@ def scenes():
     add("I.2", 15, [-38, 40, 1.0], L("1931-1936", "1931–1936"),
         L("L'étalon-or, courroie de transmission", "The gold standard, the transmission belt"),
         L("Pour défendre le dollar, la Réserve fédérale relève ses taux : l'or quitte les autres pays, qui doivent relever les leurs, le pire remède en pleine crise. Sortir de l'or est la porte de sortie : Royaume-Uni et Japon en 1931, États-Unis en 1933, France seulement en 1936. Plus on sort tôt, plus tôt on se redresse.",
-          "To defend the dollar, the Federal Reserve raised interest rates: gold left other countries, which had to raise theirs — the worst medicine in a slump. Leaving gold was the exit: Britain and Japan in 1931, the United States in 1933, France only in 1936. The earlier a country left, the earlier it recovered."),
+          "To defend the dollar, the Federal Reserve raised interest rates: gold left other countries, which had to raise theirs: the worst medicine in a slump. Leaving gold was the exit: Britain and Japan in 1931, the United States in 1933, France only in 1936. The earlier a country left, the earlier it recovered."),
         labels=["l_usa"], cles=["or31", "or33", "or36"])
     add("I.2", 15, [-62, -14, 1.9], L("1929-1932", "1929–1932"),
         L("La périphérie frappée par la chute des prix", "The periphery hit by falling prices"),
@@ -275,7 +275,7 @@ def scenes():
     add("II.2", 15, [-92, 38, 2.4], L("1933-1935", "1933–1935"),
         L("Le New Deal : Relief, Recovery, Reform", "The New Deal: Relief, Recovery, Reform"),
         L("Roosevelt, élu en 1932, lance le New Deal : les « cent jours » créent le Civilian Conservation Corps, la Tennessee Valley Authority et la garantie des dépôts ; en 1935, le Social Security Act (retraites, assurance chômage). Le Golden Gate est construit dès 1933. Comme l'Allemagne, l'État dépense, mais pour des ponts et des droits, pas pour une armée.",
-          "Roosevelt, elected in 1932, launched the New Deal: the “hundred days” created the Civilian Conservation Corps, the Tennessee Valley Authority and deposit insurance; in 1935 came the Social Security Act (pensions, unemployment insurance). The Golden Gate Bridge went up from 1933. Like Germany, the state spent — but on bridges and rights, not an army."), pins=["tva"], labels=["goldengate", "washington"], cles=["usa"])
+          "Roosevelt, elected in 1932, launched the New Deal: the “hundred days” created the Civilian Conservation Corps, the Tennessee Valley Authority and deposit insurance; in 1935 came the Social Security Act (pensions, unemployment insurance). The Golden Gate Bridge went up from 1933. Like Germany, the state spent, but on bridges and rights, not an army."), pins=["tva"], labels=["goldengate", "washington"], cles=["usa"])
     add("II.2", 15, [2.4, 47.5, 6.5], L("1934-1936", "1934–1936"),
         L("La France : le Front populaire", "France: the Front populaire"),
         L("Le 6 février 1934, les ligues d'extrême droite manifestent à Paris : on parle souvent d'un coup d'État manqué. Contre le fascisme, socialistes, communistes et radicaux forment le Front populaire, vainqueur en 1936 avec Léon Blum : 40 heures, deux semaines de congés payés, SNCF, hausse des salaires (accords de Matignon). Mais pas d'argent pour l'armée, et l'apaisement à l'extérieur.",
@@ -301,7 +301,7 @@ def scenes():
     add("II.3", 15, [118.5, 32, 7.0], L("1935-1937", "1935–1937"),
         L("Les lois de neutralité ; l'USS Panay", "The Neutrality Acts; the USS Panay"),
         L("Le Congrès vote les lois de neutralité : embargo sur les armes (1935), prêts interdits (1936), puis embargo permanent, voyages interdits sur les navires des pays en guerre et « cash and carry » pour les autres marchandises (1937). En décembre 1937, le Japon coule la canonnière USS Panay sur le Yangzi, puis s'excuse et paie : il y lit un permis d'aller plus loin.",
-          "Congress passed the Neutrality Acts: an arms embargo (1935), a ban on loans (1936), then a permanent embargo, no travel on ships of nations at war and “cash and carry” for other goods (1937). In December 1937 Japan sank the gunboat USS Panay on the Yangtze, then apologised and paid — and read the American tone as a licence to go further."),
+          "Congress passed the Neutrality Acts: an arms embargo (1935), a ban on loans (1936), then a permanent embargo, no travel on ships of nations at war and “cash and carry” for other goods (1937). In December 1937 Japan sank the gunboat USS Panay on the Yangtze, then apologised and paid, and read the American tone as a licence to go further."),
         pins=["nankin_p"], labels=["l_chine", "l_jap", "shanghai"], cles=["japon", "usa"])
     add("II.3", 15, [30, 18, 2.2], L("Octobre 1935", "October 1935"),
         L("L'Italie envahit l'Éthiopie", "Italy invades Ethiopia"),

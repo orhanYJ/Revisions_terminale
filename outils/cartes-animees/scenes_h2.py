@@ -177,7 +177,7 @@ def scenes():
     add("Intro", 14, [-25, 45, 1.2], L("1929", "1929"),
         L("Deux crises s'ouvrent en même temps", "Two crises open at once"),
         L("Deux photographies de la même année ouvrent le chapitre : la foule devant la Bourse de New York après le krach, et Hitler au congrès du parti nazi à Nuremberg. Crise du capitalisme et menace totalitaire : laquelle mène à la guerre, ou les deux ?",
-          "Two photographs from the same year open the chapter: the crowd outside the New York Stock Exchange after the crash, and Hitler at the Nazi Party Congress in Nuremberg. The crisis of capitalism and the totalitarian threat: which led to war — or both?"), pins=["newyork_r", "nuremberg"], cles=["usa", "weimar"])
+          "Two photographs from the same year open the chapter: the crowd outside the New York Stock Exchange after the crash, and Hitler at the Nazi Party Congress in Nuremberg. The crisis of capitalism and the totalitarian threat: which led to war, or both?"), pins=["newyork_r", "nuremberg"], cles=["usa", "weimar"])
     add("Intro", 15, [25, 50, 2.4], L("1922-1953", "1922–1953"),
         L("Trois régimes, une même trajectoire", "Three regimes, one trajectory"),
         L("Le totalitarisme veut le contrôle total de la société, par la contrainte (terreur et propagande), pour transformer l'homme selon une idéologie. Trois régimes : l'URSS de Staline (1924-1953), l'Italie fasciste (1922-1943), l'Allemagne nazie (1933-1945). La classe, la nation, la race : nés du renversement d'un cadre démocratique, ils mènent à la guerre et finissent tous par échouer.",
@@ -192,7 +192,7 @@ def scenes():
     add("I.1", 15, [38, 57, 2.6], L("Février - octobre 1917", "February – October 1917"),
         L("Russie : révolution, coup d'État bolchevik, guerre civile", "Russia: revolution, Bolshevik coup, civil war"),
         L("En février 1917, le tsar abdique. En octobre, les bolcheviks de Lénine et Trotski s'emparent du pouvoir avec l'appui des soviets, signent la paix avec l'Allemagne puis gagnent la guerre civile contre les Blancs (jusqu'en 1922). L'URSS est créée en 1922 : la fin de la propriété privée effraie l'Europe, c'est la « peur rouge ».",
-          "In February 1917 the Tsar abdicated. In October the Bolsheviks of Lenin and Trotsky seized power with the support of the soviets, made peace with Germany, then won the civil war against the Whites (until 1922). The USSR was created in 1922: the end of private property frightened Europe — the Red Scare."),
+          "In February 1917 the Tsar abdicated. In October the Bolsheviks of Lenin and Trotsky seized power with the support of the soviets, made peace with Germany, then won the civil war against the Whites (until 1922). The USSR was created in 1922: the end of private property frightened Europe: the Red Scare."),
         pins=["petrograd"], labels=["moscou", "l_urss"], cles=["stal"])
     add("I.1", 15, [11.5, 44.5, 5.5], L("1919-1920", "1919–1920"),
         L("Italie : la « victoire mutilée » et le Biennio Rosso", "Italy: the “mutilated victory” and the Biennio Rosso"),
@@ -207,7 +207,7 @@ def scenes():
     add("I.1", 16, [12.0, 51.2, 4.9], L("1919", "1919"),
         L("Le « Diktat » de Versailles et le coup de poignard dans le dos", "The Versailles “Diktat” and the stab in the back"),
         L("Le traité est imposé, pas négocié : clause de culpabilité, perte de l'Alsace-Lorraine et des territoires de l'Est, réparations énormes, Rhénanie démilitarisée, Sarre confiée à la SDN. Les militaires répandent le mythe du « coup de poignard dans le dos » : l'armée n'aurait pas été battue mais trahie, par les démocrates, les socialistes ou les Juifs.",
-          "The treaty was imposed, not negotiated: the War Guilt Clause, the loss of Alsace-Lorraine and the eastern territories, huge reparations, a demilitarised Rhineland, the Saar placed under the League. The military spread the “stab in the back” myth: the army had not been beaten but betrayed — by democrats, socialists or Jews."),
+          "The treaty was imposed, not negotiated: the War Guilt Clause, the loss of Alsace-Lorraine and the eastern territories, huge reparations, a demilitarised Rhineland, the Saar placed under the League. The military spread the “stab in the back” myth: the army had not been beaten but betrayed: by democrats, socialists or Jews."),
         labels=["l_alsace", "l_danzig", "l_sarre", "l_rhen"], cles=["weimar", "perdu", "sdn", "rhen"])
     add("I.1", 14, [11.6, 48.6, 7.5], L("Novembre 1923", "November 1923"),
         L("Le putsch manqué de Munich ; Mein Kampf", "The failed Munich putsch; Mein Kampf"),
@@ -218,7 +218,7 @@ def scenes():
     add("I.2", 15, [12.6, 42.4, 7.0], L("22-30 octobre 1922", "22–30 October 1922"),
         L("La marche sur Rome", "The March on Rome"),
         L("Les Chemises noires marchent sur Rome : environ 20 000 selon les estimations retenues, bien moins qu'espéré, non violents pendant la marche, mais chacun sait qu'ils peuvent l'être. La menace suffit : le roi Victor-Emmanuel III refuse l'état de siège et nomme Mussolini président du Conseil le 30 octobre. Une intimidation, pas un coup d'État.",
-          "The Blackshirts marched on Rome: about 20,000 by common estimates, far fewer than hoped — not violent during the march, but everyone knew they could be. The threat was enough: King Victor Emmanuel III refused martial law and appointed Mussolini prime minister on 30 October. Intimidation, not a coup."), pins=["rome_p"], cles=["fasc"],
+          "The Blackshirts marched on Rome: about 20,000 by common estimates, far fewer than hoped; not violent during the march, but everyone knew they could be. The threat was enough: King Victor Emmanuel III refused martial law and appointed Mussolini prime minister on 30 October. Intimidation, not a coup."), pins=["rome_p"], cles=["fasc"],
         arrows=[F((12.4, 43.3), (12.45, 42.05), ROUGE, 0.12, w=3, id="mr1"), F((11.6, 42.4), (12.35, 41.95), ROUGE, -0.2, w=3, id="mr2"),
                 F((13.4, 42.4), (12.6, 41.95), ROUGE, 0.2, w=3, id="mr3")])
     add("I.2", 15, [10.5, 51.5, 5.2], L("1928-1932", "1928–1932"),
@@ -255,7 +255,7 @@ def scenes():
     add("I.3", 15, [55, 52, 1.6], L("1929-1932", "1929–1932"),
         L("Les koulaks, ennemis de classe", "The kulaks, class enemies"),
         L("Sur le papier, un koulak possède plus de 8 acres ; en pratique, l'étiquette frappe tout paysan qui refuse la collectivisation. Terres et bêtes confisquées, beaucoup sont déportés (vers la Sibérie et le Kazakhstan). La collectivisation ruine l'agriculture : à Novossibirsk, en 1932, les vaches des kolkhozes donnent 1 à 3 litres de lait au lieu de 5 à 7, « les gens meurent de faim ».",
-          "On paper a kulak owned more than 8 acres; in practice the label struck any peasant who refused collectivisation. Land and animals were confiscated and many were deported (to Siberia and Kazakhstan). Collectivisation ruined farming: in Novosibirsk in 1932, kolkhoz cows gave 1 to 3 litres of milk instead of 5 to 7 — “people are starving”."),
+          "On paper a kulak owned more than 8 acres; in practice the label struck any peasant who refused collectivisation. Land and animals were confiscated and many were deported (to Siberia and Kazakhstan). Collectivisation ruined farming: in Novosibirsk in 1932, kolkhoz cows gave 1 to 3 litres of milk instead of 5 to 7: “people are starving”."),
         labels=["l_siberie", "l_kaz", "l_ukr32"], pins=["novosibirsk"], cles=["stal"],
         arrows=[F((33.0, 49.5), (62.0, 58.0), NOIR, -0.12, w=2.8, dash=True, id="kul1", dur=2.6), F((35.0, 48.5), (66.0, 48.5), NOIR, 0.08, w=2.8, dash=True, id="kul2", dur=2.6)])
     add("I.3", 16, [32, 48.8, 4.6], L("1932-1933", "1932–1933"),
@@ -318,7 +318,7 @@ def scenes():
     add("III.1", 16, [28, 20, 2.0], L("1911-1936", "1911–1936"),
         L("L'Éthiopie : un empire au nom de Rome", "Abyssinia: an empire in the name of Rome"),
         L("Mussolini invoque l'Empire romain : il achève la colonisation brutale de la Libye (commencée en 1911-1912), puis attaque l'Éthiopie en octobre 1935 ; ses troupes entrent à Addis-Abeba en mai 1936. La SDN débat des sanctions pendant sept mois, et en exclut le pétrole.",
-          "Mussolini invoked the Roman Empire: he completed the brutal colonisation of Libya (begun in 1911–1912), then attacked Ethiopia in October 1935; his troops entered Addis Ababa in May 1936. The League debated sanctions for seven months — and left out oil."),
+          "Mussolini invoked the Roman Empire: he completed the brutal colonisation of Libya (begun in 1911–1912), then attacked Ethiopia in October 1935; his troops entered Addis Ababa in May 1936. The League debated sanctions for seven months, and left out oil."),
         labels=["l_libye", "l_ethio", "rome"], pins=["addis"], cles=["fasc"],
         arrows=[F((39.0, 15.5), (38.9, 9.6), IT, 0.15, w=3, id="eth1"), F((45.0, 4.0), (40.0, 8.0), IT, -0.15, w=3, id="eth2")])
     add("III.1", 15, [28, 52, 2.4], L("1901-1925", "1901–1925"),
@@ -364,12 +364,12 @@ def scenes():
     add("III.3", 15, [15, 48, 6.0], L("12 mars 1938", "12 March 1938"),
         L("L'Anschluss", "The Anschluss"),
         L("Hitler menace le chancelier autrichien Schuschnigg et masse ses troupes à la frontière ; le nazi Seyss-Inquart devient chancelier et appelle l'armée allemande, qui entre en Autriche le 12 mars 1938 ; Hitler est à Vienne le 14. Le plébiscite, d'où opposants et Juifs (ensemble 8 % de la population) sont exclus, donne 99 % de oui.",
-          "Hitler bullied the Austrian chancellor Schuschnigg and massed troops on the border; the Nazi Seyss-Inquart became chancellor and invited the German army in — it crossed the border on 12 March 1938, and Hitler was in Vienna on the 14th. The plebiscite, from which opponents and Jews (together 8% of the population) were excluded, gave 99% yes."), pins=["vienne38"], labels=["l_aut"], cles=["nazi"],
+          "Hitler bullied the Austrian chancellor Schuschnigg and massed troops on the border; the Nazi Seyss-Inquart became chancellor and invited the German army in; it crossed the border on 12 March 1938, and Hitler was in Vienna on the 14th. The plebiscite, from which opponents and Jews (together 8% of the population) were excluded, gave 99% yes."), pins=["vienne38"], labels=["l_aut"], cles=["nazi"],
         arrows=[F((12.6, 48.3), (16.0, 48.2), ROUGE, -0.15, w=3.2, id="ans")])
     add("III.3", 16, [13.5, 50.0, 5.8], L("29-30 septembre 1938", "29–30 September 1938"),
         L("Munich : les Sudètes livrés sans les Tchèques", "Munich: the Sudetenland handed over without the Czechs"),
         L("Hitler exige les Sudètes (environ 3 millions de germanophones) et menace d'envahir la Tchécoslovaquie, dernière démocratie d'Europe centrale. À Munich, Hitler, Chamberlain, Daladier et Mussolini, qui se pose en modéré, les lui accordent ; les Tchèques ne sont pas invités. Hitler promet de ne pas menacer le reste du pays.",
-          "Hitler demanded the Sudetenland (about 3 million German speakers) and threatened to invade Czechoslovakia, the last democracy in central Europe. At Munich, Hitler, Chamberlain, Daladier and Mussolini — posing as a moderate — granted it; the Czechs were not invited. Hitler promised not to threaten the rest of the country."), pins=["munich"], labels=["l_sudetes", "prague"], cles=["nazi", "demo"],
+          "Hitler demanded the Sudetenland (about 3 million German speakers) and threatened to invade Czechoslovakia, the last democracy in central Europe. At Munich, Hitler, Chamberlain, Daladier and Mussolini (posing as a moderate) granted it; the Czechs were not invited. Hitler promised not to threaten the rest of the country."), pins=["munich"], labels=["l_sudetes", "prague"], cles=["nazi", "demo"],
         arrows=[F((12.0, 50.0), (13.8, 50.6), ROUGE, 0.2, w=2.6, id="sud1"), F((15.6, 51.0), (16.2, 50.2), ROUGE, -0.2, w=2.6, id="sud2")])
     add("III.3", 15, [18, 50, 4.2], L("15-31 mars 1939", "15–31 March 1939"),
         L("Prague : le mensonge qui met fin à l'apaisement", "Prague: the lie that ended appeasement"),
