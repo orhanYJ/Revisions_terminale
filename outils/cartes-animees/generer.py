@@ -4,7 +4,9 @@ Usage : python3 outils/cartes-animees/generer.py DOSSIER_DONNEES [H1 H2 H3] [--v
   --voix : enregistre les voix manquantes (voir voix.py) ; sans cette option, les fichiers existants sont réutilisés.
   DOSSIER_DONNEES : les fonds de carte (voir outils/fiches-dnl/cartes.py), téléchargés s'ils manquent.
 Chaque chapitre a son fichier de scènes (scenes_h3.py, ...) : caméra, couleurs, flèches, étiquettes,
-légendes bilingues. Le moteur commun est dnl/cartes/moteur.js (+ moteur.css, d3-geo.min.js).
+légendes bilingues. Un chapitre de géographie (scenes_g1.py) fournit ses propres pièces (fonction pieces : pays actuels
+de Natural Earth, ZEE approchées), garde l'ordre de ses scènes (CHRONO = False : le fil est un voyage, pas une
+chronologie) et peut donner une route suivie par un navire (ROUTE, champ nav des scènes). Le moteur commun est dnl/cartes/moteur.js (+ moteur.css, d3-geo.min.js).
 Après un changement de moteur.js, moteur.css ou des données, incrémenter V ci-dessous et le cache de dnl/sw.js.
 """
 import importlib, json, os, sys
@@ -18,7 +20,7 @@ import voix  # noqa: E402
 
 RACINE = os.path.abspath(os.path.join(ICI, "..", ".."))
 SORTIE = os.path.join(RACINE, "dnl", "cartes")
-V = 18
+V = 19
 
 PAGE = """<!doctype html>
 <html lang="fr">
@@ -56,11 +58,14 @@ SOURCES = ("Fonds de carte : frontières de 1930 (aourednik/historical-basemaps)
 
 def generer(code, dossier, produire_voix=False):
     sc = importlib.import_module("scenes_" + code.lower())
-    D, E = geo.charger_tout(dossier)
-    P = geo.pieces_monde(D, E)
+    if hasattr(sc, "pieces"):
+        P = sc.pieces(dossier)
+    else:
+        D, E = geo.charger_tout(dossier)
+        P = geo.pieces_monde(D, E)
     ordre = sc.ordre(P)
-    pieces = geo.encoder(P, ordre)
-    scenes = tri.trier(sc.scenes())
+    pieces = geo.encoder(P, ordre, getattr(sc, "ZOOMS", None), getattr(sc, "FIN", None))
+    scenes = tri.trier(sc.scenes()) if getattr(sc, "CHRONO", True) else sc.scenes()
     evenements.attacher(code, scenes)  # phrase courte lue par la voix (sans les explications)
     if hasattr(sc, "etat"):
         # carte calculée par date : état politique à la date de la scène (etat), plus les mises en valeur
@@ -96,10 +101,13 @@ def generer(code, dossier, produire_voix=False):
         "fronts": {k: {"pts": geo.ligne(v["pts"]), "occ": v["occ"]} for k, v in sc.FRONTS.items()},
         "scenes": scenes,
     }
+    for k in ("route", "ui"):          # route du navire et libellés du lecteur propres au chapitre (G1)
+        if hasattr(sc, k.upper() + "_DATA"):
+            data[k] = getattr(sc, k.upper() + "_DATA")()
     js = "/* Carte animée " + code + " — générée par outils/cartes-animees/generer.py : ne pas modifier à la main. */\nwindow.CARTE = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
     open(os.path.join(SORTIE, code + ".data.js"), "w", encoding="utf-8").write(js)
     open(os.path.join(SORTIE, code + ".html"), "w", encoding="utf-8").write(
-        PAGE.format(titre_fr=sc.TITRE["fr"], code=code, v=V, sources=SOURCES))
+        PAGE.format(titre_fr=sc.TITRE["fr"], code=code, v=V, sources=getattr(sc, "SOURCES", SOURCES)))
     tot = sum(s["d"] for s in scenes)
     print(f"{code} : {len(scenes)} scènes, {int(tot // 60)} min {int(tot % 60)} s, {len(js) // 1024} Ko, voix {nok}/{2 * len(scenes)} ({nv} enregistrées)")
 

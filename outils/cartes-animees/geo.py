@@ -157,16 +157,77 @@ from shapely.geometry import box as _box
 ZOOMS = _box(-12, 33, 50, 62)
 
 
-def encoder(P, ordre):
+def encoder(P, ordre, zooms=None, fin=None):
     """Encode les pièces dans l'ordre de dessin, en trois niveaux de détail (tolérances en degrés) :
-    g (globe entier) 0,2 ; m (un continent) 0,06 ; f (un pays, une région) 0,02, ou 0,004 pour la France."""
+    g (globe entier) 0,2 ; m (un continent) 0,06 ; f (un pays, une région) 0,02, ou 0,004 pour la France.
+    zooms : zone où le niveau fin sert (par défaut l'Europe des cartes d'histoire) ; fin(pid, f, zooms) : filtre facultatif."""
     out = []
+    zooms = ZOOMS if zooms is None else zooms
     for pid in ordre:
         g, f = P[pid]
         fin_tol = 0.004 if pid.startswith("fr_") else 0.02
         d = {"id": pid, "g": code(g, 0.2, 0.03), "m": code(f, 0.06, 0.004)}
         # le niveau fin ne sert qu'aux gros plans, tous en Europe : ailleurs, le moteur se contente de « m »
-        if f.intersects(ZOOMS):
+        if f.intersects(zooms) and (fin is None or fin(pid, f, zooms)):
             d["f"] = code(f, fin_tol, 0.0004)
         out.append(d)
     return out
+
+
+# ---------------------------------------------------------------- géographie : le monde actuel (carte animée G1)
+NE_URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson"
+MILLE = 1.852 / 111.32          # un mille marin en degrés de latitude
+
+
+def charger_ne(dossier):
+    """Pays actuels de Natural Earth 1:50m (même fond que les cartes de G1 du site), téléchargés s'ils manquent."""
+    import json, urllib.request
+    os.makedirs(dossier, exist_ok=True)
+    chemin = os.path.join(dossier, "ne_50m_admin_0_countries.geojson")
+    if not os.path.exists(chemin):
+        urllib.request.urlretrieve(NE_URL, chemin)
+    return json.load(open(chemin, encoding="utf-8"))
+
+
+def pays_actuels(ne, exclure=("ATA",)):
+    """Un pays = une pièce « p:<code ISO à trois lettres> » (ADM0_A3 de Natural Earth)."""
+    P = {}
+    for ft in ne["features"]:
+        a3 = ft["properties"]["ADM0_A3"]
+        if a3 in exclure:
+            continue
+        g = shape(ft["geometry"]).buffer(0)
+        P["p:" + a3] = (g, g)
+    return P
+
+
+def cercle(lon, lat, milles=200, n=96):
+    """Cercle géodésique de rayon donné (milles marins) autour d'un point : polygone en lon/lat."""
+    import math
+    d = milles * 1.852 / 6371.0
+    la1, lo1 = math.radians(lat), math.radians(lon)
+    pts = []
+    for k in range(n):
+        b = 2 * math.pi * k / n
+        la2 = math.asin(math.sin(la1) * math.cos(d) + math.cos(la1) * math.sin(d) * math.cos(b))
+        lo2 = lo1 + math.atan2(math.sin(b) * math.sin(d) * math.cos(la1), math.cos(d) - math.sin(la1) * math.sin(la2))
+        pts.append((math.degrees(lo2), math.degrees(la2)))
+    return Polygon(pts)
+
+
+def bande(g, milles=200):
+    """Bande de mer de la largeur donnée le long des côtes d'un territoire (approximation : tampon plan, longitudes
+    corrigées par le cosinus de la latitude moyenne du territoire)."""
+    import math
+    from shapely import affinity
+    c = math.cos(math.radians(g.centroid.y))
+    s = affinity.scale(g, xfact=c, yfact=1, origin=(0, 0))
+    b = s.buffer(milles * MILLE, resolution=12)
+    return affinity.scale(b, xfact=1 / c, yfact=1, origin=(0, 0))
+
+
+def zee(terres, iles, terre_totale):
+    """ZEE approchée : bande de 200 milles autour des territoires donnés et cercles de 200 milles autour des îles,
+    moins les terres émergées (signalée comme approximative sur la carte)."""
+    parts = [bande(t) for t in terres] + [cercle(x, y) for x, y in iles]
+    return unary_union(parts).difference(terre_totale).buffer(0)
