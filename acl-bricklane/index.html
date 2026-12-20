@@ -32,6 +32,8 @@ if (L.actif) return;
 L.actif = true;
 R.classList.add("leger");
 R.classList.remove("mo");
+var vt = document.getElementById("vt-pages");
+if (vt) vt.remove();
 if (garder) ecrire("animations-auto", "leger");
 suivis.forEach(function (s) {
 try {
@@ -61,7 +63,24 @@ requestAnimationFrame(function (t) { t0 = avant = t; requestAnimationFrame(image
 }
 function lancer() { sonder(1500, 1800); sonder(6000, 1800); }
 if (document.readyState === "complete") lancer(); else window.addEventListener("load", lancer);
-})();</script><!-- leger:fin --><!-- reserve:debut --><style>html:not(.reserve) .reserve-seul{display:none!important}</style><script>(function(){var r=false;try{r=localStorage.getItem("hub-reserve")==="1"}catch(e){}window.RESERVE=r;if(r)document.documentElement.classList.add("reserve")})()</script><!-- reserve:fin --><style id="reserve-site">html.reserve .sans-reserve{display:none!important}</style>
+})();</script><script>(function () {
+var ls = null;
+try { ls = window.localStorage; } catch (e) {}
+function lire(k) { try { return ls ? ls.getItem(k) : null; } catch (e) { return null; } }
+var choix = (location.search.match(/[?&]anim=(leger|plein)/) || [])[1] || lire("animations");
+var faible = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+if (choix === "leger" || (choix !== "plein" && (lire("animations-auto") === "leger" || faible))) return;
+if (document.documentElement.classList.contains("leger")) return;
+if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+var s = document.createElement("style");
+s.id = "vt-pages";
+s.textContent = "@view-transition{navigation:auto;types:entre-pages}" +
+"html:active-view-transition-type(entre-pages)::view-transition-old(root){animation:none}" +
+"html:active-view-transition-type(entre-pages)::view-transition-new(root){animation:vt-pages .34s cubic-bezier(.2,.8,.2,1) both;mix-blend-mode:normal}" +
+"@keyframes vt-pages{from{opacity:0;transform:translateY(14px)}}";
+document.head.appendChild(s);
+})();</script><!-- leger:fin -->
+<!-- reserve:debut --><style>html:not(.reserve) .reserve-seul{display:none!important}</style><script>(function(){var r=false;try{r=localStorage.getItem("hub-reserve")==="1"}catch(e){}window.RESERVE=r;if(r)document.documentElement.classList.add("reserve")})()</script><!-- reserve:fin --><style id="reserve-site">html.reserve .sans-reserve{display:none!important}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Brick Lane — ACL Écrit</title>
 <!-- apercu:debut -->
@@ -125,6 +144,8 @@ html[data-currentlang="fr"] em[data-lang="fr"]{display:inline;}
 html[data-currentlang="en"] span[data-lang="en"],
 html[data-currentlang="en"] b[data-lang="en"],
 html[data-currentlang="en"] em[data-lang="en"]{display:inline;}
+/* l’autre langue reste cachée même sous une règle de classe plus précise (.mn-label, .fiche-ref b…) */
+html[data-currentlang="fr"] [data-lang="en"],html[data-currentlang="en"] [data-lang="fr"]{display:none !important;}
 
 ::selection{background:var(--gilt-dim);}
 :focus-visible{outline:2px solid var(--gilt);outline-offset:2px;}
@@ -177,6 +198,9 @@ html[data-currentlang="en"] em[data-lang="en"]{display:inline;}
 .tools button:hover{color:var(--gilt-2);border-color:var(--cloth-line);}
 .tools button.on{color:var(--cloth);background:var(--gilt);}
 .tools .sep{width:1px;height:16px;background:var(--cloth-line);margin:0 1px;}
+/* entre 700 et ~1300 px, onglets et outils ne tiennent pas sur une ligne : les outils passent dessous au lieu de masquer des onglets */
+@media(min-width:700px){.topbar-in{flex-wrap:wrap;}.areas{flex:1 0 auto;max-width:100%;}.tools{margin-left:auto;flex-wrap:wrap;justify-content:flex-end;max-width:100%;}.areas button{padding-left:14px;padding-right:14px;}}
+@media(min-width:700px) and (max-width:759px){.tools button{padding:6px 6px;}}
 #btn-search .lbl{display:none;}
 #btn-search .ico{font-size:1.15rem;}
 @media(min-width:700px){#btn-search .lbl{display:inline;}#btn-search .ico{display:none;}}
@@ -619,15 +643,16 @@ html.mo .qcm-expl{animation:qcm-entre .25s ease both;}
 <noscript><style>html.js .area,html.js .pane,html.js .leaf{display:block!important;}
 .topbar,.trail,.edge{display:none!important;}</style></noscript>
 <!-- mouvement:debut — couche maintenue à part (motion.css, motion.js) ; à conserver lors des mises à jour -->
-<link rel="stylesheet" href="motion.css?v=2">
-<script src="motion.js?v=2" defer></script>
+<link rel="stylesheet" href="motion.css?v=3">
+<script>addEventListener("hashchange",function(e){if(window.MO_PAGE)window.MO_PAGE(e)},true)</script>
+<script src="motion.js?v=3" defer></script>
 <!-- mouvement:fin -->
 <!-- compte:debut — connexion et synchronisation (../commun/compte/ ; outils/compte/build.py) ; à conserver lors des mises à jour -->
 <script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
 <!-- analyse:debut --><script src="../commun/analyse/analyse.js?v=bed85b3a" data-site="acl-bricklane" defer></script><!-- analyse:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
-<script src="par-coeur.js?v=201826dd" defer></script>
+<script src="par-coeur.js?v=97a9124a" defer></script>
 <!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=16" defer></script>
@@ -3055,6 +3080,7 @@ html.mo .qcm-expl{animation:qcm-entre .25s ease both;}
   initGlossFilter();
   initBanks();
   measure();
+  if (window.ResizeObserver) { new ResizeObserver(measure).observe($('.topbar')); }
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
@@ -3170,6 +3196,18 @@ html.mo .qcm-expl{animation:qcm-entre .25s ease both;}
     hote.innerHTML = h;
   }
 
+  /* question suivante, nouvelle partie, bilan : le contenu arrive de la droite (sous html.mo, posé par motion.js ;
+     jamais en mouvement réduit ni en mode léger). L'en-tête et la barre restent en place. */
+  function entre() {
+    var R = document.documentElement;
+    if (!R.classList.contains("mo") || R.classList.contains("leger") || !hote.animate) return;
+    [].forEach.call(hote.children, function (el, k) {
+      if (k < 2 || !el.animate) return;
+      el.animate([{ opacity: 0, transform: "translateX(14px)" }, { opacity: 1, transform: "none" }],
+        { duration: 300, delay: Math.min(k - 2, 4) * 45, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
+    });
+  }
+
   hote.addEventListener("click", function (e) {
     var b = e.target.closest ? e.target.closest("button") : null;
     if (!b || !hote.contains(b)) return;
@@ -3185,12 +3223,12 @@ html.mo .qcm-expl{animation:qcm-entre .25s ease both;}
       return;
     }
     var act = b.getAttribute("data-act");
-    if (act === "suite") { vue = null; rendre(); hote.scrollIntoView && hote.scrollIntoView({ block: "nearest" }); }
-    else if (act === "zero") { S = neuf(); vue = null; garder(); rendre(); }
+    if (act === "suite") { vue = null; rendre(); entre(); hote.scrollIntoView && hote.scrollIntoView({ block: "nearest" }); }
+    else if (act === "zero") { S = neuf(); vue = null; garder(); rendre(); entre(); }
     else if (act === "rates") {
       var rates = S.o.filter(function (id) { return S.r[id] !== 0; });
       S = { o: melange(rates), g: hasard(1e9), r: {}, sous: 1 };
-      vue = null; garder(); rendre();
+      vue = null; garder(); rendre(); entre();
     }
   });
 

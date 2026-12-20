@@ -188,20 +188,29 @@
     resultats();
     if (!hist) { history.pushState({ acoSrch: 1 }, ""); hist = true; }
   }
-  function cacher() {
-    SRCH.hidden = true;
-    R.style.overflow = "";
+  /* la recherche s'efface (transition de vue, motion.css) avant d'ouvrir la page choisie */
+  function cacher(apres) {
     SQ.blur();
+    function fait() { SRCH.hidden = true; R.style.overflow = ""; }
+    if (!calme() && document.startViewTransition && !window.__acoVT && !document.hidden) {
+      window.__acoVT = 1;
+      SRCH.style.viewTransitionName = "aco-recherche";
+      var fin = function () { window.__acoVT = 0; SRCH.style.viewTransitionName = ""; if (apres) apres(); };
+      try { document.startViewTransition(fait).finished.then(fin, fin); return; }
+      catch (e) { window.__acoVT = 0; SRCH.style.viewTransitionName = ""; }
+    }
+    fait();
+    if (apres) apres();
   }
   function fermer() {
     if (!SRCH || SRCH.hidden) return;
     if (hist && history.state && history.state.acoSrch) { history.back(); return; }
-    hist = false; cacher(); suite();
+    hist = false; cacher(suite);
   }
   function suite() { if (cible) { var c = cible; cible = null; aller(c.sec, c.el); } }
   window.addEventListener("popstate", function () {
     hist = false;
-    if (SRCH && !SRCH.hidden) { cacher(); suite(); }
+    if (SRCH && !SRCH.hidden) cacher(suite);
   });
   /* ouvre la partie et fait défiler jusqu'au passage, encadré un instant */
   function aller(sec, el) {
@@ -209,12 +218,13 @@
     if (s && !s.classList.contains("on") && window.goTab) window.goTab(sec);
     if (!el) return;
     for (var a = el.parentElement; a; a = a.parentElement) if (a.tagName === "DETAILS") a.open = true;
+    /* la page change dans une transition de vue (motion.js) : on défile une fois la nouvelle page en place */
     setTimeout(function () {
       el.scrollIntoView({ block: "center", behavior: calme() ? "auto" : "smooth" });
       el.classList.remove("aco-vise"); void el.offsetWidth; el.classList.add("aco-vise");
       clearTimeout(el.acoT);
       el.acoT = setTimeout(function () { el.classList.remove("aco-vise"); }, 2600);
-    }, 90);
+    }, window.__acoVT ? 540 : 90);
   }
   if (window.ACO_TEST) window.ACO_TEST.index = function () { construire(); return INDEX; };
   if (SRCH) {
@@ -295,6 +305,7 @@
     if (n > 12) h += '<button type="button" class="aco-mode" data-m="rapide"><b>' + bi("Série rapide", "Quick round") + "</b><span>" +
       bi("10 questions au hasard", "10 random questions") + "</span><i>→</i></button>";
     Z.innerHTML = h + "</div>";
+    entrer($(".aco-modes", Z));
   }
   function lancer(m, ids) {
     var base;
@@ -347,6 +358,7 @@
     $(".aco-retour", Z).innerHTML = '<div class="aco-fb ' + (juste ? "bon" : "mauvais") + '"><b>' + (juste ? bi("Exact", "Correct") : bi("Non", "No")) + "</b>" +
       bi(esc(q.fr[5]), esc(q.en[5])) + revoir + '</div><div class="aco-actions"><button type="button" class="aco-btn" data-suite="1">' +
       (dernier ? bi("Voir le résultat", "See the result") : bi("Question suivante", "Next question")) + " →</button></div>";
+    if (nouveau) entrer($(".aco-retour", Z));
   }
   function suivante() {
     if (QS.pos >= QS.l.length - 1) { bilan(); return; }

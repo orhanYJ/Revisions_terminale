@@ -296,6 +296,7 @@
     racine.appendChild(voile);
     barre = voile.querySelector(".barre"); ecran = voile.querySelector(".ecran");
     voile.addEventListener("click", clic);
+    voile.addEventListener("click", volets, true);
     voile.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); retour(); } });
   }
   function styleSite(D) {   /* règles CSS du site utiles au rendu de ses cartes (fractions de PC…), une fois par site */
@@ -305,6 +306,70 @@
   }
   function annonce(t) { var a = voile.querySelector(".annonce"); a.textContent = ""; setTimeout(function () { a.textContent = t; }, 30); }
 
+  /* ---------- passage d'un écran à l'autre ----------
+     sortie(sens) : juste avant que l'écran soit remplacé, une copie de l'écran qui s'en va est posée par-dessus et
+     s'efface en glissant (« avant » vers la gauche, « retour » vers la droite, « fondu » sur place) ; l'écran suivant
+     arrive en cascade (classe « arrive »). Rien sous mouvement réduit ni en mode léger : l'écran change tout de suite. */
+  function mouvementOk() { return !reduit && !document.documentElement.classList.contains("leger") && !document.hidden && !!voile && voile.classList.contains("on"); }
+  var derniereSortie = 0;
+  function sortie(sens) {
+    if (!mouvementOk() || !ecran.firstElementChild || !ecran.animate || Date.now() - derniereSortie < 120) return;
+    var r = ecran.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    derniereSortie = Date.now();
+    var c = ecran.cloneNode(true), y = ecran.scrollTop, nav = ecran.querySelector(".ap-nav"), bas = nav ? Math.max(0, r.bottom - nav.getBoundingClientRect().top) : 0;
+    [].forEach.call(c.querySelectorAll(".ap-nav"), function (n) { n.remove(); });   /* la barre d'onglets de l'appli reste en place */
+    [].forEach.call(c.querySelectorAll("[id]"), function (n) { n.removeAttribute("id"); });
+    c.className = "ecran pc-fantome"; c.removeAttribute("tabindex"); c.setAttribute("aria-hidden", "true"); c.inert = true;
+    c.style.cssText = "position:absolute;margin:0;box-sizing:border-box;left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;overflow:hidden;pointer-events:none;z-index:1";
+    if (bas) c.style.clipPath = "inset(0 0 " + bas + "px 0)";   /* la barre d'onglets du bas reste nette */
+    voile.appendChild(c);
+    c.scrollTop = y;
+    var dx = sens === "retour" ? 26 : sens === "fondu" ? 0 : -26;
+    var a = c.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(" + dx + "px)" }], { duration: 200, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" });
+    function ote() { c.remove(); }
+    a.onfinish = a.oncancel = ote;
+    setTimeout(ote, 800);
+    ecran.classList.remove("arrive", "arrive-r"); void ecran.offsetWidth;
+    ecran.classList.add(sens === "retour" ? "arrive-r" : "arrive");
+    clearTimeout(sortie.t);
+    sortie.t = setTimeout(function () {   /* fin de l'arrivée : les blocs arrivés ne rejouent pas leur propre animation */
+      [].forEach.call(ecran.children, function (n) { if (!/\b(pied|ap-nav|ap-go|ap-cale)\b/.test(n.className)) n.style.animation = "none"; });
+      ecran.classList.remove("arrive", "arrive-r");
+    }, 700);
+  }
+  /* un chapitre du parcours se déplie ou se replie en glissant */
+  function plier(sec, o) {
+    if (!mouvementOk() || !sec.animate) { sec.classList.toggle("ouverte", o); return; }
+    if (sec._pl) sec._pl.cancel();
+    var h0 = sec.offsetHeight, h1, cs = getComputedStyle(sec), t = sec.firstElementChild;
+    if (o) { sec.classList.add("ouverte"); h1 = sec.offsetHeight; }
+    else h1 = t.offsetHeight + (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0) + (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);   /* repliée seulement à la fin du glissé */
+    var a = sec.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: Math.min(420, 180 + Math.abs(h1 - h0) * .3), easing: "cubic-bezier(.2,.8,.2,1)" });
+    sec._pl = a;
+    a.onfinish = function () { sec._pl = null; if (!o) sec.classList.remove("ouverte"); };
+    a.oncancel = function () { sec._pl = null; };
+  }
+  /* les volets (En français, Le détail, Comment ça marche) s'ouvrent et se referment en douceur */
+  function volets(e) {
+    if (!mouvementOk()) return;
+    var s = e.target.closest ? e.target.closest("summary") : null;
+    if (!s || e.target.closest("a, button, input")) return;
+    var d = s.parentElement;
+    if (!d || d.tagName !== "DETAILS" || !d.animate) return;
+    e.preventDefault();
+    if (d._mv) d._mv.cancel();
+    var ouvrir = !d.open, h0 = d.offsetHeight;
+    if (ouvrir) d.open = true;
+    var cs = getComputedStyle(d), hs = s.offsetHeight + (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) + (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+    var h1 = ouvrir ? d.offsetHeight : hs, ov = d.style.overflow;
+    d.style.overflow = "clip";
+    var a = d.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: Math.min(400, 180 + Math.abs(h1 - h0) * .3), easing: "cubic-bezier(.2,.8,.2,1)" });
+    d._mv = a;
+    a.onfinish = function () { d._mv = null; d.style.overflow = ov; if (!ouvrir) d.open = false; };
+    a.oncancel = function () { d._mv = null; d.style.overflow = ov; };
+  }
+
   function ouvrir(uniteId) {
     construire();
     etat = lire();
@@ -313,6 +378,7 @@
     ouvert = true;
     dernierFocus = document.activeElement;
     document.documentElement.style.overflow = "hidden";
+    voile.classList.remove("sort");
     voile.classList.add("on");
     if (APPLI) { voile.classList.add("page"); return APPLI_DEBUT(); }   /* appli : page pleine, jamais fermée */
     if (!reduit) { voile.classList.remove("entre"); void voile.offsetWidth; voile.classList.add("entre"); }
@@ -322,6 +388,7 @@
       uniteChoisie = null;
       UNITES.forEach(function (u) { if (u.id === uniteId) uniteChoisie = u; });
       if (uniteId) deplies[uniteId] = true;
+      sortie("fondu");
       accueil();
     });
   }
@@ -329,7 +396,10 @@
     if (!ouvert || APPLI) return;
     if (S) S = null;
     ouvert = false;
-    voile.classList.remove("on", "seance");
+    if (mouvementOk() && voile.animate) {   /* le calque s'efface avant de disparaître */
+      voile.classList.add("sort");
+      setTimeout(function () { if (!ouvert) voile.classList.remove("on", "seance", "sort"); }, 220);
+    } else voile.classList.remove("on", "seance");
     document.documentElement.style.overflow = "";
     majBouton();
     if (!parHistorique) history.back();
@@ -342,6 +412,7 @@
     if (!ouvert) return;
     if (S) {
       S = null; voile.classList.remove("seance");
+      sortie("retour");
       var f = attente; attente = null;
       if (f) f(); else accueil();
     } else if (!APPLI) fermer(true);
@@ -371,6 +442,7 @@
   function accueil() {
     S = null;
     voile.classList.remove("seance");
+    ecran.style.paddingBottom = ""; if (obsPied) obsPied.disconnect();
     majBarre(false);
     var nd = dues().length, pro = prochainPaquet(), nv = vues(CARTES).length, na = acquises(CARTES).length;
     var ail = duesAilleurs(), ailH = Object.keys(ail).filter(function (s) { return etat.sites[s]; }).map(function (s) {
@@ -468,7 +540,7 @@
     }
     if (a === "deplier") {
       var u = UNITES[+b.getAttribute("data-u")], sec = b.parentNode, o = !sec.classList.contains("ouverte");
-      deplies[u.id] = o; sec.classList.toggle("ouverte", o); b.setAttribute("aria-expanded", o);
+      deplies[u.id] = o; plier(sec, o); b.setAttribute("aria-expanded", o);
     }
   }
 
@@ -756,8 +828,10 @@
   }
   function progres() { var i = barre.querySelector(".prog i"); if (i) i.style.width = Math.min(100, Math.round(S.j / Math.max(1, S.etapes.length) * 100)) + "%"; }
   function etape() {
+    sortie("avant");
     progres();
     ecran.scrollTop = 0;
+    ecran.style.paddingBottom = ""; if (obsPied) obsPied.disconnect();
     if (S.j >= S.etapes.length) return bilan();
     var it = S.etapes[S.j];
     S.site = siteDe(it.id || it.ids[0]);
@@ -1111,7 +1185,20 @@
     return '<div class="retour ' + c + '" role="status"><div class="r-tete">' + bristol(c === "ok" ? "joie" : "triste", 44, "mini", S && S.site) + '<b>' + t + '</b></div>' + (corps || "") + '</div>';
   }
   function reagir(bon) { animer(ecran.querySelector(".retour .bristol"), bon ? "saute" : "secoue"); son(bon ? "ok" : "ko"); vibre(bon ? 12 : [30, 40, 30]); }
-  function colorer() { var p = $("pied"), r = ecran.querySelector(".retour"); if (p && r) p.className = "pied " + (r.classList.contains("ok") ? "ok" : "ko"); }
+  function colorer() {
+    var p = $("pied"), r = ecran.querySelector(".retour"); if (p && r) p.className = "pied " + (r.classList.contains("ok") ? "ok" : "ko");
+    calerPied();
+    if (p && window.ResizeObserver) { obsPied = obsPied || new ResizeObserver(calerPied); obsPied.disconnect(); obsPied.observe(p); }
+  }
+  /* le pied grandit avec la correction : l'écran garde assez de marge en bas pour qu'on puisse faire défiler
+     jusqu'à la dernière réponse au-dessus de lui */
+  var obsPied = null;
+  function calerPied() {
+    var p = $("pied"); ecran.style.paddingBottom = "";
+    if (!p) return;
+    var base = parseFloat(getComputedStyle(ecran).paddingBottom) || 0, h = p.offsetHeight + 24;
+    if (h > base) ecran.style.paddingBottom = h + "px";
+  }
   function majCombo() {
     var c = barre.querySelector(".combo");
     if (!c) return;

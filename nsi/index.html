@@ -33,6 +33,8 @@ if (L.actif) return;
 L.actif = true;
 R.classList.add("leger");
 R.classList.remove("mo");
+var vt = document.getElementById("vt-pages");
+if (vt) vt.remove();
 if (garder) ecrire("animations-auto", "leger");
 suivis.forEach(function (s) {
 try {
@@ -62,6 +64,22 @@ requestAnimationFrame(function (t) { t0 = avant = t; requestAnimationFrame(image
 }
 function lancer() { sonder(1500, 1800); sonder(6000, 1800); }
 if (document.readyState === "complete") lancer(); else window.addEventListener("load", lancer);
+})();</script><script>(function () {
+var ls = null;
+try { ls = window.localStorage; } catch (e) {}
+function lire(k) { try { return ls ? ls.getItem(k) : null; } catch (e) { return null; } }
+var choix = (location.search.match(/[?&]anim=(leger|plein)/) || [])[1] || lire("animations");
+var faible = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+if (choix === "leger" || (choix !== "plein" && (lire("animations-auto") === "leger" || faible))) return;
+if (document.documentElement.classList.contains("leger")) return;
+if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+var s = document.createElement("style");
+s.id = "vt-pages";
+s.textContent = "@view-transition{navigation:auto;types:entre-pages}" +
+"html:active-view-transition-type(entre-pages)::view-transition-old(root){animation:none}" +
+"html:active-view-transition-type(entre-pages)::view-transition-new(root){animation:vt-pages .34s cubic-bezier(.2,.8,.2,1) both;mix-blend-mode:normal}" +
+"@keyframes vt-pages{from{opacity:0;transform:translateY(14px)}}";
+document.head.appendChild(s);
 })();</script><!-- leger:fin -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>import bac — NSI Terminale</title>
@@ -805,12 +823,12 @@ html.mo .carte-ch.travaux:hover{transform:none}
 <script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
-<script src="par-coeur.js?v=66ebe51d" defer></script>
+<script src="par-coeur.js?v=e0dac499" defer></script>
 <!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=16" defer></script>
 <!-- assistant:fin -->
-<!-- mouvement:debut --><link rel="stylesheet" href="mouvement.css?v=c8f70daf"><script src="mouvement.js?v=146d23df"></script><!-- mouvement:fin -->
+<!-- mouvement:debut --><link rel="stylesheet" href="mouvement.css?v=e932021c"><script src="mouvement.js?v=146d23df"></script><!-- mouvement:fin -->
 <!-- compteur:debut -->
 <script>(function(){if(location.hostname!=="revisions-terminale.com")return;var s=document.createElement("script");s.type="module";s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",'{"token": "15bb51d0c7274d56bee418e28a6bc747"}');document.head.appendChild(s);})();</script>
 <!-- compteur:fin -->

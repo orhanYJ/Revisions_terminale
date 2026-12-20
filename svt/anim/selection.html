@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070B14">
+<title>La sélection naturelle : Culex pipiens</title>
+<link rel="stylesheet" href="moteur.css?v=7">
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <p><a href="../#t3b">← SVT Terminale</a> · Chapitre 3, partie II : les forces évolutives et la notion d'espèce</p>
+    <h1>La sélection naturelle : Culex pipiens</h1>
+  </header>
+  <div class="player">
+    <figure class="stage">
+      <svg id="scene" viewBox="0 0 400 430" role="img" aria-label="Animation : valeur sélective, sélection des moustiques Culex pipiens résistants aux insecticides, coût de la résistance et comparaison avec la dérive">
+        <defs>
+          <radialGradient id="field" cx="50%" cy="47%" r="62%"><stop offset="0" stop-color="#15223A"/><stop offset=".7" stop-color="#0B1322"/><stop offset="1" stop-color="#060A12"/></radialGradient>
+          <radialGradient id="cyto" gradientUnits="userSpaceOnUse" cx="200" cy="190" r="240"><stop offset="0" stop-color="#1A2E52"/><stop offset="1" stop-color="#0F1B33"/></radialGradient>
+          <radialGradient id="halo"><stop offset="0" stop-color="#F5C451" stop-opacity=".6"/><stop offset="1" stop-color="#F5C451" stop-opacity="0"/></radialGradient>
+          <radialGradient id="flash"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset=".4" stop-color="#FFF3C4" stop-opacity=".6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+          <filter id="glow" filterUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="530">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="2.6" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <clipPath id="cellClip"><path id="clipP" d="M0 0Z"/></clipPath>
+        </defs>
+        <rect width="400" height="430" fill="url(#field)"/>
+        <g id="world">
+          <g id="cells"></g>
+          <g id="ves" clip-path="url(#cellClip)"></g>
+          <g id="nucleus"></g>
+          <g id="spindle"></g>
+          <g id="chromo" filter="url(#glow)"></g>
+          <g id="letters" font-family="system-ui, sans-serif" font-weight="700" font-size="10.5" fill="#0A1222" text-anchor="middle"></g>
+          <g id="fx"></g>
+          <g id="callouts" font-family="system-ui, sans-serif" text-anchor="middle"></g>
+          <g id="labels" font-family="system-ui, sans-serif" text-anchor="middle"></g>
+        </g>
+      </svg>
+      <button class="bigplay" id="bigplay" type="button">
+        <span class="ic" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M2 1.5v15l13-7.5z" fill="currentColor"/></svg></span>
+        <span id="bigplayLabel">Lancer l'animation</span>
+      </button>
+    </figure>
+    <section class="panel" aria-label="Explications et commandes">
+      <ul class="legend">
+        <li><span class="sw" style="background:#B7D94C"></span>allèle A, puis AceR (résistance)</li>
+        <li><span class="sw" style="background:#3FD9C8"></span>allèle B, puis AceS</li>
+        <li><span class="sw" style="background:#9FB0CC"></span>dérive, pour comparer</li>
+      </ul>
+      <div class="cap" id="cap" aria-live="polite">
+        <p class="stepno" id="stepNo"></p>
+        <h2 id="capTitle"></h2>
+        <p class="txt" id="capText"></p>
+        <p class="state"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="7" r="2" fill="currentColor"/></svg><span id="capState"></span></p>
+        <div class="capact">
+          <button class="btn" id="optBtn" type="button" hidden></button>
+          <a class="btn primary" id="toQuiz" href="#quiz" hidden>Passer au quiz</a>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="scrub">
+          <input type="range" id="scrub" min="0" max="600" step="1" value="0" aria-label="Position dans l'animation">
+          <div class="ticks" id="ticks"></div>
+        </div>
+        <div class="bar">
+          <div class="side"><span class="time" id="time">0:00</span></div>
+          <button class="ctl" id="prev" type="button" aria-label="Étape précédente"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3v12M15 3 6 9l9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <button class="ctl play" id="play" type="button" aria-label="Lecture"><svg id="playIc" width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"></svg></button>
+          <button class="ctl" id="next" type="button" aria-label="Étape suivante"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15 3v12M3 3l9 6-9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <div class="side r"><button class="ctl" id="mute" type="button" aria-label="Couper le son" aria-pressed="false"><svg id="muteIc" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"></svg></button></div>
+        </div>
+        <label class="switch"><input type="checkbox" id="stepMode"><span class="tr"></span>Pause après chaque étape</label>
+      </div>
+    </section>
+  </div>
+  <p class="note">Schéma simplifié : quelques larves représentent la population. Les différences de vitesse de développement sont exagérées pour être visibles. La courbe d'AceR reprend l'allure du graphique de la population 1 ; ses valeurs sont approchées.</p>
+  <section class="quiz" id="quiz" aria-labelledby="quizTitle">
+    <h2 id="quizTitle">Vérifie que tu as compris</h2>
+    <div class="qcard" id="qcard">
+      <div id="qMain">
+        <div class="qhead"><span id="qNum"></span><span class="dots" id="qDots"></span></div>
+        <p class="qtext" id="qText"></p>
+        <div class="opts" id="qOpts"></div>
+        <p class="qex" id="qEx" hidden></p>
+        <button class="btn primary" id="qNext" type="button" hidden></button>
+      </div>
+      <div class="qend" id="qEnd" hidden>
+        <p class="big" id="qScore"></p>
+        <p id="qMsg"></p>
+        <button class="btn" id="qAgain" type="button">Recommencer le quiz</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="moteur.js?v=7"></script>
+<script>
+(() => {
+const {clamp, ease, lerp, f, op, flash, halo, mix, AMB, MAG, CYA} = ANIM.H;
+const W = '#F2F5FA', MU = '#9FB0CC', LIM = '#B7D94C', ROUGE = '#FF7A7A', GRIS = '#55627A';
+const kAt = (tt,a,b) => ease(clamp((tt-a)/(b-a),0,1));
+const vis = (t,a,b,fi=.6,fo=.6) => kAt(t,a,a+fi)*(1 - kAt(t,b-fo,b));
+function tx(x,y,s,o={}){
+  const {sz=11, col=W, a='middle', w=700, v=1, it=false} = o;
+  if(v <= 0) return '';
+  return `<text x="${f(x)}" y="${f(y)}" font-size="${sz}" font-weight="${w}" fill="${col}" text-anchor="${a}" opacity="${op(v)}"${it ? ' font-style="italic"' : ''}>${s}</text>`;
+}
+function boite(x,y,s,o={}){
+  const {sz=11.5, col=W, bord=AMB, v=1} = o;
+  if(v <= 0) return '';
+  const w = s.replace(/<[^>]+>/g,'').length*sz*.53 + 24;
+  return `<g opacity="${op(v)}"><rect x="${f(x-w/2)}" y="${f(y-sz-3)}" width="${f(w)}" height="${f(sz*2+6)}" rx="${f(sz)}" fill="#0A1222" fill-opacity=".9" stroke="${bord}" stroke-opacity=".7"/><text x="${f(x)}" y="${f(y)}" dy=".36em" font-size="${sz}" font-weight="700" fill="${col}" text-anchor="middle">${s}</text></g>`;
+}
+function ind(x,y,r,a1,a2,v=1,ring='#86A9DB'){
+  if(v <= 0) return '';
+  return `<g opacity="${op(v)}"><circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="#1A2E52" stroke="${ring}" stroke-width="1.6"/><circle cx="${f(x-r*.38)}" cy="${f(y)}" r="${f(r*.3)}" fill="${a1}"/><circle cx="${f(x+r*.38)}" cy="${f(y)}" r="${f(r*.3)}" fill="${a2}"/></g>`;
+}
+/* une larve qui ondule : vivante, elle se tortille ; morte, elle se fige, grise, et coule un peu */
+function larve(x,y,ang,col,v,t,ph,mort=0){
+  if(v <= 0) return '';
+  const pts = [], L = 24, amp = 3.2*(1 - mort);
+  for(let i = 0; i <= 8; i++){ const s = i/8, l = (s - .5)*L, o = amp*Math.sin(s*5.5 - t*7 + ph);
+    pts.push([x + Math.cos(ang)*l - Math.sin(ang)*o, y + Math.sin(ang)*l + Math.cos(ang)*o]); }
+  const d = 'M' + pts.map(p => f(p[0]) + ' ' + f(p[1])).join(' L');
+  const c = mix(col, GRIS, mort), h = pts[8];
+  return `<g opacity="${op(v)}"><path d="${d}" stroke="${c}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="${f(h[0])}" cy="${f(h[1])}" r="3.6" fill="${c}"/></g>`;
+}
+function moustique(x,y,s,col,v){
+  if(v <= 0) return '';
+  return `<g opacity="${op(v)}" transform="translate(${f(x)} ${f(y)}) scale(${f(s)})" stroke="${col}" stroke-linecap="round" fill="none"><path d="M-9 0 L9 0" stroke-width="3.4"/><circle cx="11" cy="0" r="2.6" fill="${col}" stroke="none"/><path d="M13 0 L20 1" stroke-width="1"/><path d="M-2 -1 Q-9 -14 -15 -10 Q-8 -4 -2 -1" fill="${col}" fill-opacity=".25" stroke-width="1"/><path d="M-6 1 L-10 9 M0 1 L-2 10 M5 1 L7 9" stroke-width="1"/></g>`;
+}
+let graine = 7;
+const rnd = () => (graine = (graine*16807) % 2147483647, (graine-1)/2147483646);
+
+/* ---------- 2. fréquence de A : valeurs sélectives 1 ; 0,8 ; 0,8 ---------- */
+const NG = 20;
+function suite(p0, bruit, s0){
+  graine = s0; let p = p0; const out = [p];
+  for(let g = 0; g < NG; g++){ const q = 1 - p; p = (p*p + .8*p*q)/(p*p + 1.6*p*q + .8*q*q); p = clamp(p + bruit*(rnd() - .5), 0, 1); out.push(p); }
+  return out;
+}
+const SEL = [suite(.5, .025, 3), suite(.5, .025, 17), suite(.5, .025, 29)];
+/* pour comparer : deux trajectoires de dérive (petite population), tirées au hasard */
+function hasard(s0){ graine = s0; let c = 10; const out = [.5]; for(let g = 0; g < NG; g++){ let n = 0; for(let k = 0; k < 20; k++) if(rnd() < c/20) n++; c = n; out.push(c/20); } return out; }
+const DER = [hasard(41), hasard(52)];
+const GX = g => 60 + g*14, GY = p => 250 - p*170;
+function trace(vals, u, X, Y){
+  const n = u*(vals.length - 1); if(n <= 0) return {d:'', fin:null};
+  let d = `M${f(X(0))} ${f(Y(vals[0]))}`, fin = [X(0), Y(vals[0])];
+  for(let i = 1; i <= Math.ceil(n); i++){ const v = Math.min(1, n - (i - 1)), x = lerp(X(i-1), X(i), v), y = lerp(Y(vals[i-1]), Y(vals[i]), v); d += ` L${f(x)} ${f(y)}`; fin = [x, y]; }
+  return {d, fin};
+}
+
+/* ---------- 3 et 4. la mare ---------- */
+const MARE = {x:200, y:252, rx:172, ry:92};
+const LARVES = (() => {
+  graine = 23; const out = [];
+  for(let essai = 0; out.length < 14 && essai < 4000; essai++){
+    const a = rnd()*6.2832, r = Math.sqrt(rnd())*.8, p = [MARE.x + Math.cos(a)*r*MARE.rx, MARE.y + Math.sin(a)*r*MARE.ry];
+    if(out.every(q => Math.hypot(q.x - p[0], q.y - p[1]) > 40)) out.push({x:p[0], y:p[1], ang:rnd()*3.14, ph:rnd()*6.28});
+  }
+  return out;
+})();
+const R1 = [3, 9];                                   /* deux larves AceR parmi 14 */
+const ENF = (() => {                                 /* la génération suivante : 12 larves, 10 AceR */
+  graine = 61; const out = [];
+  for(let essai = 0; out.length < 12 && essai < 4000; essai++){
+    const a = rnd()*6.2832, r = Math.sqrt(rnd())*.8, p = [MARE.x + Math.cos(a)*r*MARE.rx, MARE.y + Math.sin(a)*r*MARE.ry];
+    if(out.every(q => Math.hypot(q.x - p[0], q.y - p[1]) > 40)) out.push({x:p[0], y:p[1], ang:rnd()*3.14, ph:rnd()*6.28, R:out.length < 10});
+  }
+  return out;
+})();
+const GOUTTES = (() => { graine = 100; return Array.from({length:26}, () => ({x:40 + rnd()*320, d:rnd()*1.6, s:.8 + rnd()*.6})); })();
+
+/* ---------- 5. AceR dans la population 1 : allure du graphique ---------- */
+const AN0 = 1968, AN1 = 2000;
+const AX = a => 66 + (a - AN0)*(330 - 66)/(AN1 - AN0), AY = p => 268 - p*170;
+function aceR(a){
+  if(a < 1981) return .02 + .01*Math.sin(a*1.7);
+  if(a < 1995){ const u = (a - 1981)/14; return .03 + .57*(u*u*(3 - 2*u)); }
+  return .6 + .012*Math.sin(a*2.1);
+}
+
+function draw(c){
+  const {t, k} = c;
+  const st = {}; let cells = '', sp = '', ch = '', fx = '', lab = '';
+
+  /* ---------- 1. la valeur sélective ---------- */
+  const v1 = vis(t, 0, 12.2, .5, .8);
+  if(v1 > 0){
+    lab += tx(200, 30, 'Un modèle : trois génotypes', {sz:12, col:MU, v:v1});
+    const COLS = [[80, LIM, LIM, 'A//A', '1', 10], [200, LIM, CYA, 'A//B', '0,8', 8], [320, CYA, CYA, 'B//B', '0,8', 8]];
+    COLS.forEach(([x, a1, a2, nom, val, nd], i) => {
+      const vi = kAt(t, .4 + i*.3, 1 + i*.3)*v1;
+      cells += ind(x, 78, 18, a1, a2, vi, i === 0 ? LIM : i === 1 ? mix(LIM, CYA, .5) : CYA);
+      lab += tx(x, 116, nom, {sz:11, col:W, v:vi});
+      const vv = kAt(t, 2 + i*.3, 2.6 + i*.3)*v1;
+      lab += tx(x, 140, 'valeur sélective', {sz:9.5, col:MU, v:vv}) + tx(x, 164, val, {sz:18, col:i === 0 ? LIM : W, v:vv});
+      /* les descendants laissés par chaque génotype */
+      for(let n = 0; n < nd; n++){
+        const a = 4.2 + n*.38 + i*.05, vd = kAt(t, a, a + .4)*v1; if(vd <= 0) continue;
+        const dx = x - 24 + (n % 5)*12, dy = 196 + Math.floor(n/5)*14;
+        cells += `<circle cx="${dx}" cy="${dy}" r="4.6" fill="${i === 2 ? CYA : LIM}" fill-opacity="${i === 1 ? .7 : 1}" opacity="${op(vd)}"/>`;
+      }
+      lab += tx(x, 244, nd + ' descendants', {sz:10, col:MU, v:kAt(t, 8, 8.5)*v1});
+      st['d' + i] = [x, 196];
+    });
+    lab += tx(200, 290, 'A//A laisse le plus de descendants : il vaut 1', {sz:11, col:W, v:kAt(t,8.8,9.4)*v1});
+    lab += tx(200, 340, 'Exemple : la phalène noire, moins visible', {sz:10.5, col:MU, v:kAt(t,9.8,10.4)*v1});
+    lab += tx(200, 358, 'sur les troncs noircis, est moins chassée', {sz:10.5, col:MU, v:kAt(t,9.8,10.4)*v1});
+  }
+
+  /* ---------- 2. une évolution orientée ---------- */
+  const v2 = vis(t, 12, 25.2, .5, .8);
+  if(v2 > 0){
+    lab += tx(200, 30, 'Fréquence de A, génération après génération', {sz:12, col:MU, v:v2});
+    const va = kAt(t, 12.3, 12.9)*v2;
+    sp += `<g opacity="${op(va)}" stroke="${MU}" stroke-opacity=".6" stroke-width="1.2"><line x1="60" y1="250" x2="${GX(NG)}" y2="250"/><line x1="60" y1="80" x2="60" y2="250"/><line x1="60" y1="80" x2="${GX(NG)}" y2="80" stroke-dasharray="3 4" stroke-opacity=".35"/></g>`;
+    lab += tx(52, 84, '1', {sz:10, col:MU, a:'end', v:va}) + tx(52, GY(.5) + 4, '0,5', {sz:10, col:MU, a:'end', v:va}) + tx(52, 254, '0', {sz:10, col:MU, a:'end', v:va});
+    for(let g = 0; g <= NG; g += 5) lab += tx(GX(g), 266, String(g), {sz:9.5, col:MU, v:va});
+    lab += tx(200, 282, 'génération', {sz:10, col:MU, v:va});
+    SEL.forEach((s, i) => {
+      const {d, fin} = trace(s, kAt(t, 13.2 + i*1.6, 17.6 + i*1.6), GX, GY);
+      if(d) sp += `<path d="${d}" fill="none" stroke="${LIM}" stroke-width="2.4" stroke-linejoin="round" opacity="${op(v2*(1 - .25*i))}"/>`;
+      if(fin){ ch += `<circle cx="${f(fin[0])}" cy="${f(fin[1])}" r="4" fill="${LIM}" opacity="${op(v2)}"/>`; if(i === 0) st.s0 = fin; }
+    });
+    DER.forEach((s, i) => {
+      const {d, fin} = trace(s, kAt(t, 20.6, 23), GX, GY);
+      if(d) sp += `<path d="${d}" fill="none" stroke="${MU}" stroke-width="1.6" stroke-dasharray="4 3" stroke-linejoin="round" opacity="${op(.8*v2)}"/>`;
+      if(fin && i === 0) st.d0 = fin;
+    });
+    const vl1 = kAt(t,13.4,14)*v2, vl2 = kAt(t,20.6,21.2)*v2;
+    sp += `<line x1="70" y1="308" x2="90" y2="308" stroke="${LIM}" stroke-width="2.4" opacity="${op(vl1)}"/><line x1="70" y1="326" x2="90" y2="326" stroke="${MU}" stroke-width="1.6" stroke-dasharray="4 3" opacity="${op(vl2)}"/>`;
+    lab += tx(98, 312, 'sélection : trois essais, même résultat', {sz:10, col:LIM, a:'start', v:vl1});
+    lab += tx(98, 330, 'dérive, pour comparer : imprévisible', {sz:10, col:MU, a:'start', v:vl2});
+    lab += boite(200, 380, 'Orientée et reproductible : A tend vers la fixation', {sz:11, v:kAt(t,23.2,23.8)*v2});
+  }
+
+  /* ---------- 3 et 4. Culex pipiens et l'insecticide ---------- */
+  const v3 = vis(t, 25, 48.2, .5, .8);
+  if(v3 > 0){
+    lab += tx(200, 28, 'Culex pipiens, Languedoc-Roussillon', {sz:12, col:MU, v:v3});
+    lab += tx(200, 50, 'Gène Ace :', {sz:10.5, col:W, v:kAt(t,25.6,26.2)*v3});
+    lab += tx(200, 68, 'AceR résiste aux organophosphorés', {sz:10.5, col:LIM, v:kAt(t,25.9,26.5)*v3});
+    lab += tx(200, 86, 'AceS ne protège pas', {sz:10.5, col:CYA, v:kAt(t,26.2,26.8)*v3});
+    /* la mare : elle se teinte quand l'insecticide y tombe */
+    const tox = Math.max(kAt(t, 29.2, 31), kAt(t, 41.8, 43.4)) * (1 - kAt(t, 46.6, 47.6));
+    cells += `<ellipse cx="${MARE.x}" cy="${MARE.y}" rx="${MARE.rx}" ry="${MARE.ry}" fill="${mix('#123B5C', '#3E4A2A', .6*tox)}" stroke="#5EA6D8" stroke-opacity=".45" stroke-width="2" opacity="${op(kAt(t,25.2,25.9)*v3)}"/>`;
+    for(let i = 0; i < 3; i++){ const rr = .55 + i*.15; cells += `<ellipse cx="${MARE.x}" cy="${MARE.y}" rx="${f(MARE.rx*rr)}" ry="${f(MARE.ry*rr)}" fill="none" stroke="#5EA6D8" stroke-opacity="${op(.08*v3)}"/>`; }
+    /* épandage : 1re vague, puis 2e vague sur la génération suivante */
+    for(const [a0, b0] of [[28.4, 31.2], [41, 43.6]]){
+      if(t < a0 || t > b0 + .6) continue;
+      for(const g of GOUTTES){ const u = clamp((t - a0 - g.d*.6)/1.2, 0, 1); if(u <= 0 || u >= 1) continue;
+        const y = lerp(100, MARE.y - 30 + (g.x % 60), u); fx += `<path d="M${f(g.x)} ${f(y-5)} q3 5 0 7 q-3 -2 0 -7z" fill="${AMB}" opacity="${op(.85*(1 - u*.3)*v3)}"/>`; }
+    }
+    lab += tx(200, 110, "épandage d'insecticide sur l'eau des larves, depuis 1968", {sz:10, col:AMB, v:vis(t,28.2,32.6,.4,.6)*v3});
+    /* 1re génération : 14 larves, dont 2 AceR */
+    const vg1 = kAt(t, 25.6, 26.6)*v3*(1 - kAt(t, 37.6, 38.6));
+    LARVES.forEach((L, i) => {
+      const R = R1.includes(i), mort = R ? 0 : kAt(t, 31 + i*.08, 32.4 + i*.08);
+      const v = vg1*(R ? 1 : 1 - .6*kAt(t, 34, 35.4));
+      cells += larve(L.x, L.y + 6*mort, L.ang, R ? LIM : CYA, v, t, L.ph, mort);
+      if(R && t > 32) fx += halo(L.x, L.y, vis(t, 32, 37.4, .5, .6)*v3, 14);
+      if(i === R1[0]) st.r = [L.x, L.y];
+    });
+    /* les survivants se reproduisent : 12 larves, dont 10 AceR */
+    ENF.forEach((L, i) => {
+      const a = 38.8 + i*.14, v = kAt(t, a, a + .5)*v3;
+      const mort = L.R ? 0 : kAt(t, 43.4, 44.6);
+      cells += larve(L.x, L.y + 6*mort, L.ang, L.R ? LIM : CYA, v*(L.R ? 1 : 1 - .5*kAt(t, 45, 46)), t, L.ph, mort);
+      if(i === 0) st.e0 = [L.x, L.y];
+    });
+    const vc1 = vis(t, 26.6, 38.4, .5, .5), vc2 = kAt(t, 40, 40.6)*v3;
+    lab += tx(200, 372, 'AceR : 2 larves sur 14', {sz:12, col:LIM, v:vc1});
+    lab += tx(200, 372, 'génération suivante, AceR : 10 larves sur 12', {sz:12, col:LIM, v:vc2});
+    lab += boite(200, 404, "L'insecticide trie les porteurs : il ne crée pas AceR", {sz:11, v:vis(t,35,38.4,.5,.5)});
+    lab += boite(200, 404, 'Les larves AceR laissent plus de descendants', {sz:11, v:kAt(t,44.8,45.4)*v3});
+  }
+
+  /* ---------- 5. la fréquence d'AceR augmente ---------- */
+  const v5 = vis(t, 48, 61.2, .5, .8);
+  if(v5 > 0){
+    lab += tx(200, 30, "Fréquence d'AceR, population 1", {sz:12, col:MU, v:v5});
+    const va = kAt(t, 48.3, 48.9)*v5;
+    sp += `<g opacity="${op(va)}" stroke="${MU}" stroke-opacity=".6" stroke-width="1.2"><line x1="66" y1="268" x2="330" y2="268"/><line x1="66" y1="98" x2="66" y2="268"/></g>`;
+    lab += tx(58, 102, '1', {sz:10, col:MU, a:'end', v:va}) + tx(58, AY(.5) + 4, '0,5', {sz:10, col:MU, a:'end', v:va}) + tx(58, 272, '0', {sz:10, col:MU, a:'end', v:va});
+    for(const a of [1970, 1980, 1990, 2000]) lab += tx(AX(a), 284, String(a), {sz:9.5, col:MU, v:va});
+    /* bandes : insecticide épandu, puis réduit */
+    const vb = kAt(t, 48.8, 49.4)*v5;
+    sp += `<g opacity="${op(vb)}"><rect x="${AX(1968)}" y="60" width="${f(AX(1990) - AX(1968))}" height="12" rx="3" fill="${AMB}" fill-opacity=".75"/><rect x="${AX(1990)}" y="60" width="${f(AX(2000) - AX(1990))}" height="12" rx="3" fill="${AMB}" fill-opacity=".28"/></g>`;
+    lab += tx(AX(1968) + 4, 54, 'insecticide épandu chaque année', {sz:9.5, col:AMB, a:'start', v:vb});
+    lab += tx(AX(2000), 88, 'années 1990 : moins, et du téméphos', {sz:9.5, col:AMB, a:'end', v:kAt(t,55.6,56.2)*v5});
+    /* la courbe se trace année après année */
+    const an = lerp(AN0, AN1, kAt(t, 49.4, 56.4));
+    let d = '';
+    for(let a = AN0; a <= an + 1e-6; a += .25) d += (d ? ' L' : 'M') + f(AX(a)) + ' ' + f(AY(aceR(a)));
+    if(d) sp += `<path d="${d}" fill="none" stroke="${LIM}" stroke-width="2.6" stroke-linejoin="round" opacity="${op(v5)}"/>`;
+    ch += `<circle cx="${f(AX(an))}" cy="${f(AY(aceR(an)))}" r="4.5" fill="${LIM}" opacity="${op(va)}"/>`;
+    lab += tx(AX(an), AY(aceR(an)) - 12, String(Math.floor(an)), {sz:10, col:W, v:va*kAt(t,50,50.4)*(1 - kAt(t,56.4,57))});
+    st.bas = [AX(1975), AY(aceR(1975))]; st.hausse = [AX(1988), AY(aceR(1988))]; st.plat = [AX(1997), AY(aceR(1997))];
+    lab += tx(200, 322, "Proche de 0 jusqu'au début des années 1980,", {sz:10.5, col:W, v:kAt(t,57,57.6)*v5});
+    lab += tx(200, 340, "puis forte hausse jusqu'à environ 0,6, puis stable", {sz:10.5, col:W, v:kAt(t,57,57.6)*v5});
+    lab += boite(200, 388, "La pression de sélection fait monter AceR", {sz:11, v:kAt(t,58.4,59)*v5});
+  }
+
+  /* ---------- 6. le coût de la résistance ---------- */
+  const v6 = vis(t, 61, 73.2, .5, .8);
+  if(v6 > 0){
+    lab += tx(200, 30, 'Sans insecticide : qui se développe le plus vite ?', {sz:12, col:MU, v:v6});
+    const PIS = [['AceS', CYA, 96, 62.4, 66.4], ['AceR', LIM, 176, 62.4, 69.4]];
+    PIS.forEach(([nom, col, y, a, b], i) => {
+      const vp = kAt(t, 61.4 + i*.3, 62 + i*.3)*v6, u = clamp((t - a)/(b - a), 0, 1);
+      lab += tx(26, y + 4, nom, {sz:11, col, a:'start', v:vp});
+      sp += `<g opacity="${op(vp)}"><rect x="76" y="${y + 18}" width="260" height="6" rx="3" fill="#0A1222" stroke="${MU}" stroke-opacity=".3"/><rect x="76" y="${y + 18}" width="${f(260*u)}" height="6" rx="3" fill="${col}"/></g>`;
+      const x = 80 + 230*u;
+      if(u < 1) cells += larve(x, y, 0, col, vp, t, i);
+      else cells += moustique(x + 8, y - 2, 1.1, col, vp);
+      lab += tx(360, y + 4, u < 1 ? 'larve' : 'adulte', {sz:10, col:u < 1 ? MU : col, v:vp});
+      st['p' + i] = [x, y];
+    });
+    lab += tx(200, 236, 'AceR ralentit le développement', {sz:11.5, col:W, v:kAt(t,67,67.6)*v6});
+    lab += boite(200, 274, 'Sans insecticide, AceR désavantage ses porteurs', {sz:11, col:ROUGE, bord:ROUGE, v:kAt(t,69.6,70.2)*v6});
+    lab += tx(200, 326, "Années 1990 : moins d'insecticide épandu,", {sz:10.5, col:MU, v:kAt(t,70.6,71.2)*v6});
+    lab += tx(200, 344, "la progression d'AceR s'arrête", {sz:10.5, col:MU, v:kAt(t,70.6,71.2)*v6});
+  }
+
+  /* ---------- 7. l'avantage dépend du milieu ---------- */
+  const v7 = vis(t, 73, 85.2, .5, .8);
+  if(v7 > 0){
+    lab += tx(200, 30, "L'avantage d'un allèle dépend du milieu", {sz:12, col:MU, v:v7});
+    const MILIEUX = [[105, 'eau traitée', '#3E4A2A', true], [295, 'eau non traitée', '#123B5C', false]];
+    MILIEUX.forEach(([x, nom, fond, traite], m) => {
+      const vm = kAt(t, 73.4 + m*.6, 74 + m*.6)*v7;
+      cells += `<ellipse cx="${x}" cy="150" rx="88" ry="62" fill="${fond}" stroke="#5EA6D8" stroke-opacity=".45" stroke-width="2" opacity="${op(vm)}"/>`;
+      lab += tx(x, 70, nom, {sz:11, col:traite ? AMB : W, v:vm});
+      const pos = [[-48, -22, 1], [-10, -30, 0], [30, -16, 1], [52, 14, 0], [10, 20, 0], [-36, 22, 1]];
+      pos.forEach(([dx, dy, R], i) => {
+        const mort = traite && !R ? kAt(t, 75.6, 77) : 0;
+        cells += larve(x + dx, 150 + dy + 5*mort, i*.9, R ? LIM : CYA, vm*(1 - .5*mort), t, i + m*3, mort);
+      });
+      const vr = kAt(t, 77.4 + m*1.4, 78 + m*1.4)*v7;
+      lab += tx(x, 238, traite ? 'AceR survit' : 'AceS se développe plus vite', {sz:10.5, col:W, v:vr});
+      lab += tx(x, 268, traite ? 'AceR ↑' : 'AceR ↓', {sz:18, col:traite ? LIM : ROUGE, v:vr});
+      st['m' + m] = [x, 150];
+    });
+    lab += tx(200, 330, "L'avantage n'existe que dans un milieu donné :", {sz:10.5, col:W, v:kAt(t,80.6,81.2)*v7});
+    lab += tx(200, 348, 'ici, en présence d\'insecticide', {sz:10.5, col:W, v:kAt(t,80.6,81.2)*v7});
+    lab += boite(200, 394, 'Une direction prévisible, liée au milieu', {sz:11, v:kAt(t,82,82.6)*v7});
+  }
+
+  /* ---------- 8. dérive ou sélection ? ---------- */
+  const v8 = kAt(t, 85, 85.6);
+  if(v8 > 0){
+    lab += tx(200, 26, 'Dérive ou sélection ?', {sz:12, col:MU, v:v8});
+    const CX1 = 160, CX2 = 312;
+    lab += tx(CX1, 50, 'Dérive génétique', {sz:11.5, col:W, v:v8}) + tx(CX2, 50, 'Sélection naturelle', {sz:11.5, col:LIM, v:v8});
+    /* petits graphiques : trajectoires de hasard, trajectoires orientées */
+    const X1 = g => CX1 - 60 + g*6, X2 = g => CX2 - 60 + g*6, Y = p => 120 - p*52, ug = kAt(t, 85.6, 88);
+    sp += `<g opacity="${op(v8)}" stroke="${MU}" stroke-opacity=".5"><line x1="${CX1-60}" y1="120" x2="${CX1+60}" y2="120"/><line x1="${CX2-60}" y1="120" x2="${CX2+60}" y2="120"/></g>`;
+    [DER[0], DER[1], hasard(77)].forEach(s => { const {d} = trace(s, ug, X1, Y); if(d) sp += `<path d="${d}" fill="none" stroke="${MU}" stroke-width="1.6" stroke-dasharray="4 3" opacity="${op(v8)}"/>`; });
+    SEL.forEach(s => { const {d} = trace(s, ug, X2, Y); if(d) sp += `<path d="${d}" fill="none" stroke="${LIM}" stroke-width="1.8" opacity="${op(v8)}"/>`; });
+    const ROWS = [
+      ['Cause', ['le hasard de', 'la reproduction'], ['un avantage dans', 'un milieu donné']],
+      ['Direction', ['aléatoire,', 'imprévisible'], ['orientée,', 'reproductible']],
+      ['Taille', ['forte dans les', 'petites populations'], ['agit quelle que', 'soit la taille']],
+      ['Exemples', ['Buri, Amish,', 'groupe O'], ['Culex pipiens,', 'phalène du bouleau']]
+    ];
+    ROWS.forEach(([nom, g, d], i) => {
+      const y = 158 + i*50, vr = kAt(t, 88.4 + i*1.3, 89 + i*1.3);
+      if(vr <= 0) return;
+      sp += `<line x1="12" y1="${y - 18}" x2="388" y2="${y - 18}" stroke="${MU}" stroke-opacity="${op(.25*vr)}"/>`;
+      lab += tx(14, y + 4, nom, {sz:10.5, col:MU, a:'start', v:vr});
+      lab += tx(CX1, y - 1, g[0], {sz:10.5, col:W, v:vr}) + tx(CX1, y + 14, g[1], {sz:10.5, col:W, v:vr});
+      lab += tx(CX2, y - 1, d[0], {sz:10.5, col:W, v:vr}) + tx(CX2, y + 14, d[1], {sz:10.5, col:W, v:vr});
+    });
+    lab += boite(200, 392, "Pas de finalisme : l'allèle existait, le milieu trie", {sz:11, v:kAt(t,94.4,95)});
+  }
+  return {cells, sp, chr:ch, fx, lab, st};
+}
+
+const SCENES = [
+ {t:0, e:12, title:"La valeur sélective",
+  text:"La <strong>valeur sélective</strong> d'un génotype est la probabilité qu'il se transmette à la descendance. Elle vaut 1 pour le génotype au succès reproducteur maximal. Ici, A//A laisse plus de descendants que A//B et B//B. Exemple : la phalène noire, moins visible sur les troncs noircis, est moins chassée.",
+  state:"A//A = 1 ; A//B = 0,8 ; B//B = 0,8"},
+ {t:12, e:25, title:"Une évolution orientée",
+  text:"Génération après génération, la fréquence de A <strong>augmente régulièrement</strong> et tend vers la fixation. Contrairement à la dérive, le résultat <strong>se répète</strong> d'un essai à l'autre : la sélection fait évoluer les fréquences dans une direction donnée, celle de l'allèle favorable dans ce milieu.",
+  state:"Trois essais, la même courbe montante"},
+ {t:25, e:37, title:"Culex pipiens et les insecticides",
+  text:"Depuis 1968, dans le Languedoc-Roussillon, on épand des insecticides (surtout des organophosphorés) sur les eaux où se développent les larves. Le gène Ace a deux allèles : <strong>AceR</strong> confère la résistance, <strong>AceS</strong> ne protège pas. Les larves AceS meurent, les larves AceR survivent.",
+  state:"L'insecticide exerce une pression de sélection"},
+ {t:37, e:48, title:"Les survivants se reproduisent",
+  text:"Les larves AceR survivent et laissent <strong>plus de descendants</strong> : à la génération suivante, AceR est plus fréquent. L'allèle AceR existait déjà, apparu par <strong>mutation</strong> ; l'insecticide n'a fait que trier ses porteurs. Un moustique ne devient pas résistant « pour » survivre.",
+  state:"2 larves AceR sur 14, puis 10 sur 12"},
+ {t:48, e:61, title:"La fréquence d'AceR augmente",
+  text:"Dans la population 1, la fréquence d'AceR reste proche de 0 jusqu'au début des années 1980, puis <strong>augmente rapidement</strong> jusqu'à environ 0,6 au milieu des années 1990. Ensuite, elle <strong>se stabilise</strong>.",
+  state:"De presque 0 à environ 0,6"},
+ {t:61, e:73, title:"Le coût de la résistance",
+  text:"L'allèle AceR a un coût : il <strong>ralentit le développement</strong> des moustiques. Sans insecticide, il désavantage ses porteurs. Dans les années 1990, les quantités d'insecticide épandues ont été fortement réduites, et un autre insecticide, le téméphos, a été employé : la progression d'AceR s'arrête.",
+  state:"Un avantage avec insecticide, un handicap sans"},
+ {t:73, e:85, title:"L'avantage dépend du milieu",
+  text:"Dans l'eau traitée, AceR est favorisé ; dans l'eau non traitée, il est désavantagé. La sélection naturelle oriente l'évolution dans une <strong>direction prévisible</strong>, liée à l'environnement : l'allèle favorable dans ce milieu augmente.",
+  state:"Même allèle, effet opposé selon le milieu"},
+ {t:85, e:98, title:"Dérive ou sélection ?",
+  text:"La <strong>dérive</strong> vient du hasard de la reproduction : elle est imprévisible et forte dans les petites populations. La <strong>sélection</strong> vient d'un avantage de survie ou de reproduction dans un milieu donné : elle est orientée et agit quelle que soit la taille de la population.",
+  state:"Hasard et imprévisible, ou orientée et reproductible"}
+];
+
+const CALL = [
+  {a:5, b:8, text:"plus de descendants", lab:[200,286], col:LIM, anc:st=>[st.d0].filter(Boolean)},
+  {a:21.4, b:24.8, text:"dérive : imprévisible", lab:[280,58], anc:st=>[st.d0].filter(Boolean)},
+  {a:33.4, b:37, text:"AceR existait déjà, par mutation", lab:[200,140], col:LIM, anc:st=>[st.r].filter(Boolean)},
+  {a:52.6, b:55.4, text:"forte hausse", lab:[150,150], col:LIM, anc:st=>[st.hausse].filter(Boolean)},
+  {a:57.2, b:60.6, text:"stable vers 0,6", lab:[300,134], col:LIM, anc:st=>[st.plat].filter(Boolean)},
+  {a:66.6, b:69.6, text:"plus lent", lab:[250,150], col:LIM, anc:st=>[st.p1].filter(Boolean)}
+];
+
+const CUES = [[.2,'step'],[.5,'pop'],[2.2,'pinch'],[4.4,'pop'],[8.9,'pinch'],[12.2,'step'],[13.3,'whoosh'],[20.7,'swap'],[23.4,'final'],[25.2,'step'],[28.5,'whoosh'],[31.2,'error'],[33.6,'pinch'],[37.2,'step'],[39,'dup'],[41.1,'whoosh'],[43.5,'error'],[45,'pinch'],
+  [48.2,'step'],[52.6,'whoosh'],[58.6,'pinch'],[61.2,'step'],[66.4,'pop'],[69.4,'pop'],[69.8,'bad'],[73.2,'step'],[75.8,'error'],[77.6,'pop'],[79,'bad'],[85.2,'step'],[88.6,'pop'],[89.9,'pop'],[91.2,'pop'],[92.5,'pop'],[94.6,'final']];
+
+const QUIZ = [
+ {q:"Dans un modèle où A//A vaut 1, A//B 0,8 et B//B 0,8, que devient la fréquence de A au fil des générations ?", o:["Elle fluctue au hasard autour de sa valeur de départ","Elle augmente régulièrement et tend vers 1","Elle diminue jusqu'à la perte de l'allèle A"], a:1,
+  ex:"A//A laisse plus de descendants : la fréquence de A augmente dans une direction donnée, et le résultat se répète d'un essai à l'autre."},
+ {q:"Pourquoi la fréquence d'AceR a-t-elle augmenté chez Culex pipiens ?", o:["Les larves AceR survivent à l'insecticide et laissent plus de descendants","L'insecticide provoque chez les larves des mutations vers l'allèle AceR","Les larves deviennent résistantes pour réussir à survivre à l'insecticide"], a:0,
+  ex:"AceR existait déjà, apparu par mutation. L'insecticide tue les larves AceS : il trie les porteurs, il ne crée pas la résistance."},
+ {q:"Pourquoi la progression d'AceR s'arrête-t-elle dans les années 1990 ?", o:["Tous les moustiques de la population portaient déjà AceR","AceR a disparu de la population par dérive génétique","Sans insecticide, AceR désavantage ses porteurs"], a:2,
+  ex:"Avec moins d'insecticide épandu, le coût d'AceR (un développement plus lent) pèse davantage : son avantage dépend du milieu. Sa fréquence se stabilise vers 0,6."},
+ {q:"Qu'est-ce qui distingue la sélection naturelle de la dérive génétique ?", o:["Elle n'agit que dans les très petites populations","Elle oriente l'évolution dans une direction liée au milieu","Elle fait varier les fréquences sans direction prévisible"], a:1,
+  ex:"La dérive est aléatoire et forte dans les petites populations ; la sélection est orientée par un avantage dans un milieu donné, quelle que soit la taille de la population."}
+];
+
+ANIM.lancer({id:'selection', END:98, SCENES, CALL, CUES, QUIZ, draw, graine:13});
+})();
+</script>
+</body>
+</html>

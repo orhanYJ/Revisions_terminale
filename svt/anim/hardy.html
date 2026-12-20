@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070B14">
+<title>Le modèle de Hardy-Weinberg</title>
+<link rel="stylesheet" href="moteur.css?v=7">
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <p><a href="../#t3">← SVT Terminale</a> · Chapitre 3, partie I : l'évolution du génome au sein des populations</p>
+    <h1>Le modèle de Hardy-Weinberg</h1>
+  </header>
+  <div class="player">
+    <figure class="stage">
+      <svg id="scene" viewBox="0 0 400 430" role="img" aria-label="Animation : de l'hypothèse de l'hérédité par mélange à la loi de Hardy-Weinberg, son équilibre et les causes d'écart">
+        <defs>
+          <radialGradient id="field" cx="50%" cy="47%" r="62%"><stop offset="0" stop-color="#15223A"/><stop offset=".7" stop-color="#0B1322"/><stop offset="1" stop-color="#060A12"/></radialGradient>
+          <radialGradient id="cyto" gradientUnits="userSpaceOnUse" cx="200" cy="190" r="240"><stop offset="0" stop-color="#1A2E52"/><stop offset="1" stop-color="#0F1B33"/></radialGradient>
+          <radialGradient id="halo"><stop offset="0" stop-color="#F5C451" stop-opacity=".6"/><stop offset="1" stop-color="#F5C451" stop-opacity="0"/></radialGradient>
+          <radialGradient id="flash"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset=".4" stop-color="#FFF3C4" stop-opacity=".6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+          <filter id="glow" filterUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="530">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="2.6" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <clipPath id="cellClip"><path id="clipP" d="M0 0Z"/></clipPath>
+        </defs>
+        <rect width="400" height="430" fill="url(#field)"/>
+        <g id="world">
+          <g id="cells"></g>
+          <g id="ves" clip-path="url(#cellClip)"></g>
+          <g id="nucleus"></g>
+          <g id="spindle"></g>
+          <g id="chromo" filter="url(#glow)"></g>
+          <g id="letters" font-family="system-ui, sans-serif" font-weight="700" font-size="10.5" fill="#0A1222" text-anchor="middle"></g>
+          <g id="fx"></g>
+          <g id="callouts" font-family="system-ui, sans-serif" text-anchor="middle"></g>
+          <g id="labels" font-family="system-ui, sans-serif" text-anchor="middle"></g>
+        </g>
+      </svg>
+      <button class="bigplay" id="bigplay" type="button">
+        <span class="ic" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M2 1.5v15l13-7.5z" fill="currentColor"/></svg></span>
+        <span id="bigplayLabel">Lancer l'animation</span>
+      </button>
+    </figure>
+    <section class="panel" aria-label="Explications et commandes">
+      <ul class="legend">
+        <li><span class="sw" style="background:#FF5CA8"></span>allèle A</li>
+        <li><span class="sw" style="background:#3FD9C8"></span>allèle m</li>
+        <li><span class="sw" style="background:#9F9AB8"></span>hétérozygote A//m</li>
+      </ul>
+      <div class="cap" id="cap" aria-live="polite">
+        <p class="stepno" id="stepNo"></p>
+        <h2 id="capTitle"></h2>
+        <p class="txt" id="capText"></p>
+        <p class="state"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="7" r="2" fill="currentColor"/></svg><span id="capState"></span></p>
+        <div class="capact">
+          <button class="btn" id="optBtn" type="button" hidden></button>
+          <a class="btn primary" id="toQuiz" href="#quiz" hidden>Passer au quiz</a>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="scrub">
+          <input type="range" id="scrub" min="0" max="600" step="1" value="0" aria-label="Position dans l'animation">
+          <div class="ticks" id="ticks"></div>
+        </div>
+        <div class="bar">
+          <div class="side"><span class="time" id="time">0:00</span></div>
+          <button class="ctl" id="prev" type="button" aria-label="Étape précédente"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3v12M15 3 6 9l9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <button class="ctl play" id="play" type="button" aria-label="Lecture"><svg id="playIc" width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"></svg></button>
+          <button class="ctl" id="next" type="button" aria-label="Étape suivante"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15 3v12M3 3l9 6-9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <div class="side r"><button class="ctl" id="mute" type="button" aria-label="Couper le son" aria-pressed="false"><svg id="muteIc" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"></svg></button></div>
+        </div>
+        <label class="switch"><input type="checkbox" id="stepMode"><span class="tr"></span>Pause après chaque étape</label>
+      </div>
+    </section>
+  </div>
+  <p class="note">Schéma simplifié : 25 individus représentent une population de 1 000 dans les mêmes proportions (360 A//A, 480 A//m, 160 m//m). Les exemples chiffrés sont construits pour s'entraîner.</p>
+  <section class="quiz" id="quiz" aria-labelledby="quizTitle">
+    <h2 id="quizTitle">Vérifie que tu as compris</h2>
+    <div class="qcard" id="qcard">
+      <div id="qMain">
+        <div class="qhead"><span id="qNum"></span><span class="dots" id="qDots"></span></div>
+        <p class="qtext" id="qText"></p>
+        <div class="opts" id="qOpts"></div>
+        <p class="qex" id="qEx" hidden></p>
+        <button class="btn primary" id="qNext" type="button" hidden></button>
+      </div>
+      <div class="qend" id="qEnd" hidden>
+        <p class="big" id="qScore"></p>
+        <p id="qMsg"></p>
+        <button class="btn" id="qAgain" type="button">Recommencer le quiz</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="moteur.js?v=7"></script>
+<script>
+(() => {
+const {clamp, ease, lerp, f, op, flash, halo, mix, AMB, MAG, CYA} = ANIM.H;
+const W = '#F2F5FA', MU = '#9FB0CC', ROUGE = '#FF7A7A', VERT = '#B7D94C', BASE = '#5B78B0';
+const HET = mix(MAG, CYA, .5);
+const kAt = (tt,a,b) => ease(clamp((tt-a)/(b-a),0,1));
+/* visibilité d'un élément entre a et b, avec fondu d'entrée et de sortie */
+const vis = (t,a,b,fi=.6,fo=.6) => kAt(t,a,a+fi)*(1 - kAt(t,b-fo,b));
+function tx(x,y,s,o={}){
+  const {sz=11, col=W, a='middle', w=700, v=1, rot=null} = o;
+  if(v <= 0) return '';
+  return `<text x="${f(x)}" y="${f(y)}" font-size="${sz}" font-weight="${w}" fill="${col}" text-anchor="${a}" opacity="${op(v)}"${rot !== null ? ` transform="rotate(${rot} ${f(x)} ${f(y)})"` : ''}>${s}</text>`;
+}
+/* cartouche de texte centré */
+function boite(x,y,s,o={}){
+  const {sz=11.5, col=W, bord=AMB, v=1} = o;
+  if(v <= 0) return '';
+  const w = s.replace(/<[^>]+>/g,'').length*sz*.53 + 24;
+  return `<g opacity="${op(v)}"><rect x="${f(x-w/2)}" y="${f(y-sz-3)}" width="${f(w)}" height="${f(sz*2+6)}" rx="${f(sz)}" fill="#0A1222" fill-opacity=".9" stroke="${bord}" stroke-opacity=".7"/><text x="${f(x)}" y="${f(y)}" dy=".36em" font-size="${sz}" font-weight="700" fill="${col}" text-anchor="middle">${s}</text></g>`;
+}
+/* un individu diploïde : ses deux allèles en points de couleur */
+function ind(x,y,r,a1,a2,v=1,ring='#86A9DB',fond='#1A2E52'){
+  if(v <= 0) return '';
+  let s = `<g opacity="${op(v)}"><circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${fond}" stroke="${ring}" stroke-width="1.6"/>`;
+  if(a1) s += `<circle cx="${f(x-r*.38)}" cy="${f(y)}" r="${f(r*.3)}" fill="${a1}"/>`;
+  if(a2) s += `<circle cx="${f(x+r*.38)}" cy="${f(y)}" r="${f(r*.3)}" fill="${a2}"/>`;
+  return s + '</g>';
+}
+const gam = (x,y,c,v=1) => v > 0 ? `<circle cx="${f(x)}" cy="${f(y)}" r="5.5" fill="${c}" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="1.2" opacity="${op(v)}"/>` : '';
+const ringDe = g => g === 'AA' ? MAG : g === 'mm' ? CYA : HET;
+const allDe = g => g === 'AA' ? [MAG,MAG] : g === 'mm' ? [CYA,CYA] : [MAG,CYA];
+const arcPt = (A,B,h,u) => [lerp(A[0],B[0],u), lerp(A[1],B[1],u) - h*4*u*(1-u)];
+
+/* la population de 25 individus : 9 A//A, 12 A//m, 4 m//m, mélangés une fois pour toutes */
+const POP = (() => {
+  const l = [].concat(Array(9).fill('AA'), Array(12).fill('Am'), Array(4).fill('mm'));
+  let s = 7; const r = () => (s = (s*16807) % 2147483647, (s-1)/2147483646);
+  for(let i = l.length - 1; i > 0; i--){ const j = Math.floor(r()*(i+1)); [l[i], l[j]] = [l[j], l[i]]; }
+  return l.map((g,n) => ({g, x:58 + (n%5)*46, y:78 + Math.floor(n/5)*46}));
+})();
+/* les 50 allèles de la population, et leur case dans la barre : A depuis la gauche, m depuis la droite */
+const ALLELES = (() => {
+  const out = []; let nA = 0, nm = 0;
+  POP.forEach((p, n) => {
+    const [c1, c2] = allDe(p.g);
+    [[c1,-1],[c2,1]].forEach(([c, sgn]) => {
+      const slot = c === MAG ? nA++ : 49 - (nm++);
+      out.push({c, from:[p.x + sgn*15*.38, p.y], to:[53 + slot*6, 318]});
+    });
+  });
+  return out;
+})();
+/* le carré de croisement */
+const SQ = {x:110, y:100, s:200}, PA = .6;
+const SA = SQ.s*PA;
+const CELLS = {AA:[SQ.x + SA/2, SQ.y + SA/2], Am:[SQ.x + SA + (SQ.s-SA)/2, SQ.y + SA/2], mA:[SQ.x + SA/2, SQ.y + SA + (SQ.s-SA)/2], mm:[SQ.x + SA + (SQ.s-SA)/2, SQ.y + SA + (SQ.s-SA)/2]};
+/* rencontres au hasard : [allèle du gamète femelle, allèle du gamète mâle] */
+const RENC = [['A','A'],['A','m'],['m','A'],['A','A'],['m','m'],['A','A'],['m','A'],['A','m']];
+const R0 = 36.6, RD = .55;
+
+function draw(c){
+  const {t, k} = c;
+  const st = {}; let cells = '', sp = '', ch = '', fx = '', lab = '';
+
+  /* ---------- 1. l'hérédité par mélange ---------- */
+  const v1 = vis(t, 0, 11);
+  if(v1 > 0){
+    lab += tx(200, 30, "Hypothèse : l'hérédité par mélange", {sz:12, col:MU, v:v1});
+    const RY = [92, 168, 244, 320], RX = [110, 170, 230, 290];
+    RY.forEach((y, r) => {
+      const a = .8 + 2*r, vr = kAt(t, a, a + .7)*v1; if(vr <= 0) return;
+      lab += tx(22, y + 4, `génération ${r+1}`, {sz:10, col:MU, a:'start', v:vr});
+      if(r > 0) for(const px of [RX[0], RX[1]]) sp += `<line x1="${px}" y1="${RY[r-1] + 16}" x2="${RX[0]}" y2="${y - 16}" stroke="${MU}" stroke-opacity="${op(.5*vr)}" stroke-width="1.2"/>`;
+      RX.forEach((x, i) => {
+        const col = i === 0 ? mix(BASE, MAG, 1/Math.pow(2, r)) : BASE;
+        cells += `<circle cx="${x}" cy="${y}" r="16" fill="${col}" stroke="#E9EEF7" stroke-opacity=".5" stroke-width="1.4" opacity="${op(vr)}"/>`;
+      });
+      st['m' + r] = [RX[0], y];
+    });
+    lab += boite(200, 372, "Le variant se diluerait jusqu'à disparaître", {v:kAt(t,7.6,8.2)*v1});
+    lab += boite(200, 405, "Or les variants persistent : hypothèse fausse", {col:ROUGE, bord:ROUGE, v:kAt(t,8.8,9.4)*v1});
+  }
+
+  /* ---------- 2. les allèles se transmettent intacts ---------- */
+  const v2 = vis(t, 11, 22);
+  if(v2 > 0){
+    lab += tx(200, 30, "Les allèles se transmettent intacts", {sz:12, col:MU, v:v2});
+    const P1 = [120, 95], P2 = [280, 95], vp = kAt(t, 11.2, 12)*v2;
+    cells += ind(P1[0], P1[1], 17, MAG, MAG, vp, MAG) + ind(P2[0], P2[1], 17, CYA, CYA, vp, CYA);
+    lab += tx(P1[0], P1[1] - 25, 'A//A', {sz:10.5, col:MAG, v:vp}) + tx(P2[0], P2[1] - 25, 'm//m', {sz:10.5, col:CYA, v:vp});
+    /* gamètes des parents vers l'enfant */
+    const u = kAt(t, 12.6, 14.2), C1x = lerp(200, 140, kAt(t, 15, 16)), C1 = [C1x, 185];
+    if(t > 12.4 && t < 14.4){
+      ch += gam(...arcPt([P1[0], P1[1] + 20], [C1[0] - 7, C1[1]], 10, u), MAG, v2);
+      ch += gam(...arcPt([P2[0], P2[1] + 20], [C1[0] + 7, C1[1]], 10, u), CYA, v2);
+    }
+    const vc = kAt(t, 14.1, 14.5)*v2;
+    const ec = kAt(t, 16.4, 17.6); /* les deux allèles de chaque hétérozygote partent dans des gamètes distincts */
+    cells += ind(C1[0], C1[1], 17, ec <= 0 ? MAG : null, ec <= 0 ? CYA : null, vc, HET);
+    st.c1 = C1;
+    const C2 = [260, 185], vc2 = kAt(t, 15.4, 16)*v2;
+    cells += ind(C2[0], C2[1], 17, ec <= 0 ? MAG : null, ec <= 0 ? CYA : null, vc2, HET);
+    lab += tx(C1[0], C1[1] - 25, 'A//m', {sz:10.5, col:W, v:vc}) + tx(C2[0], C2[1] - 25, 'A//m', {sz:10.5, col:W, v:vc2});
+    sp += `<line x1="${P1[0]}" y1="${P1[1]+17}" x2="${C1[0]}" y2="${C1[1]-17}" stroke="${MU}" stroke-opacity="${op(.45*vc)}"/><line x1="${P2[0]}" y1="${P2[1]+17}" x2="${C1[0]}" y2="${C1[1]-17}" stroke="${MU}" stroke-opacity="${op(.45*vc)}"/>`;
+    lab += tx(200, 190, '×', {sz:16, col:MU, v:vc2});
+    /* gamètes des hétérozygotes */
+    const G = {a1:[115, 236], m1:[165, 236], a2:[235, 236], m2:[285, 236]};
+    if(ec > 0){
+      const dep = {a1:[C1[0]-6.5, 185], m1:[C1[0]+6.5, 185], a2:[C2[0]-6.5, 185], m2:[C2[0]+6.5, 185]};
+      const ev = ec*v2*(1 - kAt(t, 18, 18.2));
+      for(const key of Object.keys(G)){
+        const p = [lerp(dep[key][0], G[key][0], ec), lerp(dep[key][1], G[key][1], ec)];
+        ch += gam(p[0], p[1], key[0] === 'a' ? MAG : CYA, ev);
+      }
+      lab += tx(200, 263, 'gamètes : A ou m', {sz:10, col:MU, v:kAt(t,17.2,17.6)*v2*(1 - kAt(t,17.8,18.1))});
+    }
+    /* les quatre combinaisons */
+    const KIDS = [['a1','a2',95],['a1','m2',165],['m1','a2',235],['m1','m2',305]];
+    const uk = kAt(t, 18.1, 19.3);
+    KIDS.forEach(([g1, g2, x], n) => {
+      const c1 = g1[0] === 'a' ? MAG : CYA, c2 = g2[0] === 'a' ? MAG : CYA, Y = 312;
+      if(uk > 0 && uk < 1){
+        ch += gam(...arcPt(G[g1], [x - 6, Y], 14, uk), c1, v2) + gam(...arcPt(G[g2], [x + 6, Y], 14, uk), c2, v2);
+      }
+      const vk = kAt(t, 19.2, 19.6)*v2;
+      const gt = c1 === c2 ? (c1 === MAG ? 'AA' : 'mm') : 'Am';
+      cells += ind(x, Y, 16, c1, c2, vk, ringDe(gt));
+      lab += tx(x, Y + 30, gt === 'AA' ? 'A//A' : gt === 'mm' ? 'm//m' : 'A//m', {sz:10, col:ringDe(gt), v:vk});
+      st['k' + n] = [x, Y];
+    });
+    lab += tx(200, 398, 'Les allèles se séparent puis se réunissent, sans se mélanger', {sz:10.5, col:MU, v:kAt(t,20,20.6)*v2});
+  }
+
+  /* ---------- 3. une population et ses fréquences ---------- */
+  const v3 = vis(t, 22, 34.4, .5, .8);
+  if(v3 > 0){
+    const vg = v3*(1 - kAt(t, 33.4, 34.2));
+    POP.forEach((p, n) => {
+      const a = 22.3 + n*.05, vi = kAt(t, a, a + .5)*vg; if(vi <= 0) return;
+      const foc = {AA:[24,25.4], Am:[25.2,26.6], mm:[26.4,27.8]}[p.g];
+      const hl = vis(t, foc[0], foc[1], .3, .3);
+      cells += ind(p.x, p.y, 15, ...allDe(p.g), vi, hl > .05 ? mix(ringDe(p.g), '#FFFFFF', .2) : ringDe(p.g));
+      if(hl > 0) fx += `<circle cx="${p.x}" cy="${p.y}" r="20" fill="none" stroke="${AMB}" stroke-width="1.6" opacity="${op(hl)}"/>`;
+    });
+    st.i0 = [POP[0].x, POP[0].y];
+    lab += tx(330, 70, '25 individus', {sz:11, col:W, v:kAt(t,23,23.6)*vg});
+    lab += tx(330, 104, 'A//A : 9', {sz:12, col:MAG, v:kAt(t,24,24.5)*vg});
+    lab += tx(330, 136, 'A//m : 12', {sz:12, col:W, v:kAt(t,25.2,25.7)*vg});
+    lab += tx(330, 168, 'm//m : 4', {sz:12, col:CYA, v:kAt(t,26.4,26.9)*vg});
+    lab += tx(330, 210, '= 50 allèles', {sz:11, col:MU, v:kAt(t,27,27.5)*vg});
+    /* la barre des 50 allèles */
+    const vb = kAt(t, 26.8, 27.3)*v3;
+    if(vb > 0) sp += `<rect x="44" y="309" width="312" height="18" rx="9" fill="#0A1222" fill-opacity=".85" stroke="${MU}" stroke-opacity=".35" opacity="${op(vb)}"/>`;
+    ALLELES.forEach((al, n) => {
+      const a = 27.1 + n*.045, u = kAt(t, a, a + .9);
+      if(u <= 0) return;
+      const [x, y] = u < 1 ? arcPt(al.from, al.to, 30, u) : al.to;
+      ch += `<circle cx="${f(x)}" cy="${f(y)}" r="2.6" fill="${al.c}" opacity="${op(v3)}"/>`;
+    });
+    lab += tx(46, 345, '30 allèles A', {sz:10.5, col:MAG, a:'start', v:kAt(t,30.2,30.7)*v3});
+    lab += tx(354, 345, '20 allèles m', {sz:10.5, col:CYA, a:'end', v:kAt(t,30.2,30.7)*v3});
+    lab += tx(200, 375, 'f(A) = (2 × 9 + 12) / 50 = 0,6 = p', {sz:12.5, col:W, v:kAt(t,30.8,31.4)*v3});
+    lab += tx(200, 399, 'f(m) = (2 × 4 + 12) / 50 = 0,4 = q', {sz:12.5, col:W, v:kAt(t,31.6,32.2)*v3});
+    lab += tx(200, 421, 'p + q = 1', {sz:11, col:AMB, v:kAt(t,32.4,33)*v3});
+  }
+
+  /* ---------- 4 et 5. le tableau de croisement, la loi ---------- */
+  const v4 = vis(t, 34.2, 58, .7, .7);
+  if(v4 > 0){
+    const {x, y, s} = SQ, va = kAt(t, 34.4, 35.2)*v4;
+    /* gamètes mâles (en haut) et femelles (à gauche) */
+    sp += `<g opacity="${op(va)}"><rect x="${x}" y="${y-18}" width="${f(SA)}" height="10" rx="3" fill="${MAG}"/><rect x="${f(x+SA)}" y="${y-18}" width="${f(s-SA)}" height="10" rx="3" fill="${CYA}"/>` +
+      `<rect x="${x-18}" y="${y}" width="10" height="${f(SA)}" rx="3" fill="${MAG}"/><rect x="${x-18}" y="${f(y+SA)}" width="10" height="${f(s-SA)}" rx="3" fill="${CYA}"/></g>`;
+    lab += tx(x + s/2, y - 50, 'gamètes mâles', {sz:10.5, col:MU, v:va});
+    lab += tx(x + SA/2, y - 27, 'A · p = 0,6', {sz:11, col:MAG, v:va}) + tx(x + SA + (s-SA)/2, y - 27, 'm · q = 0,4', {sz:11, col:CYA, v:va});
+    lab += tx(x - 50, y + s/2, 'gamètes femelles', {sz:10.5, col:MU, v:va, rot:-90});
+    lab += tx(x - 27, y + SA/2, 'A · p', {sz:11, col:MAG, v:va, rot:-90}) + tx(x - 27, y + SA + (s-SA)/2, 'm · q', {sz:11, col:CYA, v:va, rot:-90});
+    /* le carré et ses cases */
+    const vq = kAt(t, 35, 35.8)*v4, rem = kAt(t, 41.4, 42.4);
+    const fills = {AA:MAG, Am:HET, mA:HET, mm:CYA};
+    const rects = {AA:[x, y, SA, SA], Am:[x+SA, y, s-SA, SA], mA:[x, y+SA, SA, s-SA], mm:[x+SA, y+SA, s-SA, s-SA]};
+    for(const key of Object.keys(rects)){
+      const [rx, ry, rw, rh] = rects[key];
+      sp += `<rect x="${f(rx)}" y="${f(ry)}" width="${f(rw)}" height="${f(rh)}" fill="${fills[key]}" fill-opacity="${op(.28*rem)}" stroke="${MU}" stroke-opacity=".55" stroke-width="1.4" opacity="${op(vq)}"/>`;
+    }
+    /* les deux cases hétérozygotes, mises en valeur */
+    const hz = vis(t, 46.4, 52.6, .5, .6);
+    if(hz > 0) for(const key of ['Am','mA']){ const [rx, ry, rw, rh] = rects[key]; fx += `<rect x="${f(rx+3)}" y="${f(ry+3)}" width="${f(rw-6)}" height="${f(rh-6)}" rx="4" fill="none" stroke="${AMB}" stroke-width="2.2" opacity="${op(hz*(.75 + .25*Math.sin(t*6)))}"/>`; }
+    /* rencontres au hasard */
+    RENC.forEach(([fe, ma], n) => {
+      const a = R0 + n*RD, u = kAt(t, a, a + .42);
+      const key = fe === 'A' ? (ma === 'A' ? 'AA' : 'mA') : (ma === 'A' ? 'Am' : 'mm');
+      const cell = rects[key], cx2 = cell[0] + cell[2]*(.25 + .5*((n*37) % 10)/10), cy2 = cell[1] + cell[3]*(.25 + .5*((n*53) % 10)/10);
+      const xm = ma === 'A' ? x + SA*(.2 + .6*((n*29) % 10)/10) : x + SA + (s-SA)*(.2 + .6*((n*31) % 10)/10);
+      const yf = fe === 'A' ? y + SA*(.2 + .6*((n*41) % 10)/10) : y + SA + (s-SA)*(.2 + .6*((n*43) % 10)/10);
+      const cM = ma === 'A' ? MAG : CYA, cF = fe === 'A' ? MAG : CYA;
+      if(u > 0 && u < 1){
+        ch += gam(lerp(xm, cx2 + 4, u), lerp(y - 13, cy2, u), cM, v4) + gam(lerp(x - 13, cx2 - 4, u), lerp(yf, cy2, u), cF, v4);
+      }
+      if(u >= 1) cells += ind(cx2, cy2, 7, cF, cM, v4*(1 - rem), ringDe(fe === ma ? (fe === 'A' ? 'AA' : 'mm') : 'Am'));
+      if(n === 1) st.renc = [cx2, cy2];
+    });
+    /* les fréquences des génotypes */
+    const vt = kAt(t, 42, 43)*v4, CTX = {AA:['A//A','p² = 0,36'], Am:['A//m','pq = 0,24'], mA:['A//m','pq = 0,24'], mm:['m//m','q² = 0,16']};
+    for(const key of Object.keys(CTX)){
+      const [cx2, cy2] = CELLS[key], fr = key === 'AA' ? 13 : 11.5;
+      lab += tx(cx2, cy2 - 4, CTX[key][0], {sz:10.5, col:MU, v:vt}) + tx(cx2, cy2 + 14, CTX[key][1], {sz:fr, col:W, v:vt});
+    }
+    st.Am = CELLS.Am; st.mA = CELLS.mA; st.AA = CELLS.AA;
+    lab += tx(200, 340, 'Les gamètes se rencontrent au hasard :', {sz:11, col:W, v:vis(t,42.6,46.2)});
+    lab += tx(200, 360, 'on multiplie leurs probabilités', {sz:11, col:W, v:vis(t,42.6,46.2)});
+    /* la loi */
+    lab += tx(200, 345, 'Hétérozygotes : pq + pq = 2pq = 0,48', {sz:12, col:AMB, v:vis(t,47.4,58)});
+    lab += tx(200, 366, 'A du père et m de la mère, ou l\'inverse', {sz:10.5, col:MU, v:vis(t,48.8,58)});
+    lab += boite(200, 394, 'p² + 2pq + q² = 1', {sz:16, v:vis(t,51.6,58)});
+    lab += tx(200, 424, '0,36 + 0,48 + 0,16 = 1, soit (p + q)² = 1', {sz:10.5, col:MU, v:vis(t,53.6,58)});
+  }
+
+  /* ---------- 6. un équilibre ---------- */
+  const v6 = vis(t, 58, 70.2, .6, .8);
+  if(v6 > 0){
+    lab += tx(200, 30, 'Génération après génération', {sz:12, col:MU, v:v6});
+    const Y0 = 290, H = 180, BW = 28;
+    sp += `<line x1="44" y1="${Y0}" x2="330" y2="${Y0}" stroke="${MU}" stroke-opacity="${op(.6*v6)}" stroke-width="1.2"/>`;
+    lab += tx(30, 104, 'p :', {sz:11, col:MAG, a:'start', v:kAt(t,58.6,59.2)*v6});
+    for(let g = 0; g < 6; g++){
+      const x0 = 70 + g*50 - BW/2, a = 58.8 + g*1.5, u = kAt(t, a, a + .8), vb = kAt(t, a, a + .3)*v6;
+      if(vb <= 0) continue;
+      let yy = Y0;
+      for(const [fr, col] of [[.16, CYA], [.48, HET], [.36, MAG]]){
+        const h = fr*H*u; yy -= h;
+        sp += `<rect x="${x0}" y="${f(yy)}" width="${BW}" height="${f(h)}" fill="${col}" fill-opacity=".85" stroke="#0A1222" stroke-width="1" opacity="${op(vb)}"/>`;
+      }
+      lab += tx(x0 + BW/2, 304, String(g + 1), {sz:10, col:MU, v:vb});
+      lab += tx(x0 + BW/2, 104, '0,6', {sz:10.5, col:MAG, v:kAt(t, a + .6, a + 1)*v6});
+      st['b' + g] = [x0 + BW/2, Y0 - H*u];
+    }
+    lab += tx(187, 320, 'génération', {sz:10, col:MU, v:kAt(t,59.6,60.2)*v6});
+    const vl = kAt(t, 60.4, 61)*v6;
+    lab += tx(340, Y0 - .16*H/2 + 4, 'm//m 0,16', {sz:10, col:CYA, a:'start', v:vl});
+    lab += tx(340, Y0 - (.16 + .24)*H + 4, 'A//m 0,48', {sz:10, col:W, a:'start', v:vl});
+    lab += tx(340, Y0 - (.64 + .18)*H + 4, 'A//A 0,36', {sz:10, col:MAG, a:'start', v:vl});
+    lab += tx(200, 350, 'Fréquence de A chez les descendants :', {sz:10.5, col:MU, v:kAt(t,64.4,65)*v6});
+    lab += tx(200, 373, 'p² + pq = p(p + q) = p', {sz:14, col:AMB, v:kAt(t,64.9,65.5)*v6});
+    lab += boite(200, 405, "Pas d'évolution dans ce cadre théorique", {v:kAt(t,66.8,67.4)*v6});
+  }
+
+  /* ---------- 7. observé ou attendu ---------- */
+  const v7 = vis(t, 70, 82.2, .6, .8);
+  if(v7 > 0){
+    lab += tx(200, 30, 'Observé ou attendu ?', {sz:12, col:MU, v:v7});
+    lab += tx(200, 56, '1 000 individus · p = 0,6 · q = 0,4', {sz:11, col:W, v:kAt(t,70.4,71)*v7});
+    const vlg = kAt(t, 70.8, 71.4)*v7;
+    sp += `<g opacity="${op(vlg)}"><rect x="96" y="72" width="12" height="10" rx="2" fill="${W}"/><rect x="206" y="72" width="12" height="10" rx="2" fill="none" stroke="${AMB}" stroke-dasharray="3 2"/></g>`;
+    lab += tx(113, 81, 'observé', {sz:10, col:W, a:'start', v:vlg}) + tx(223, 81, 'attendu : p², 2pq, q²', {sz:10, col:W, a:'start', v:vlg});
+    const Y0 = 290, SC = .3, m = kAt(t, 74.6, 76.4);
+    const OBS = [[360, 500], [480, 200], [160, 300]], EXP = [360, 480, 160], GX = [110, 200, 290], GT = ['AA','Am','mm'];
+    sp += `<line x1="56" y1="${Y0}" x2="344" y2="${Y0}" stroke="${MU}" stroke-opacity="${op(.6*v7)}" stroke-width="1.2"/>`;
+    GX.forEach((gx, i) => {
+      const vo = kAt(t, 71 + i*.3, 71.8 + i*.3)*v7, ve = kAt(t, 71.6 + i*.3, 72.4 + i*.3)*v7;
+      const ob = lerp(OBS[i][0], OBS[i][1], m), ho = ob*SC*kAt(t, 71 + i*.3, 71.8 + i*.3), he = EXP[i]*SC*kAt(t, 71.6 + i*.3, 72.4 + i*.3);
+      const col = ringDe(GT[i]);
+      sp += `<rect x="${gx-29}" y="${f(Y0-ho)}" width="26" height="${f(ho)}" rx="2" fill="${col}" fill-opacity=".85" opacity="${op(vo)}"/>`;
+      sp += `<rect x="${gx+3}" y="${f(Y0-he)}" width="26" height="${f(he)}" rx="2" fill="${col}" fill-opacity=".12" stroke="${AMB}" stroke-width="1.4" stroke-dasharray="4 3" opacity="${op(ve)}"/>`;
+      lab += tx(gx - 16, Y0 - ho - 6, String(Math.round(ob)), {sz:10, col:W, v:vo}) + tx(gx + 16, Y0 - he - 6, String(EXP[i]), {sz:10, col:AMB, v:ve});
+      lab += tx(gx, Y0 + 17, GT[i] === 'AA' ? 'A//A' : GT[i] === 'mm' ? 'm//m' : 'A//m', {sz:10.5, col, v:vo});
+      st['o' + i] = [gx - 16, Y0 - ho];
+    });
+    lab += tx(200, 336, 'Population 1 : observé = attendu, à l\'équilibre', {sz:11, col:VERT, v:vis(t,72.4,74.6,.5,.4)});
+    lab += tx(200, 336, 'Population 2 : 500, 200, 300, soit p = 1 200 / 2 000 = 0,6', {sz:10.5, col:W, v:vis(t,76,82.2,.5,.8)});
+    lab += tx(200, 360, "trop d'homozygotes, pas assez d'hétérozygotes", {sz:11, col:ROUGE, v:vis(t,77,82.2,.5,.8)});
+    lab += boite(200, 396, "Écart à l'équilibre : une condition n'est pas respectée", {sz:11, v:vis(t,78.4,82.2,.5,.8)});
+  }
+
+  /* ---------- 8. conditions et forces évolutives ---------- */
+  const v8 = kAt(t, 82, 82.6);
+  if(v8 > 0){
+    lab += tx(200, 30, 'Pourquoi les populations réelles s\'en écartent', {sz:12, col:MU, v:v8});
+    lab += tx(100, 64, 'Le modèle suppose', {sz:11, col:MU, v:v8}) + tx(300, 64, 'Dans la réalité', {sz:11, col:MU, v:v8});
+    const ROWS = [['Population de taille infinie', 'Petite population : dérive'], ['Aucune mutation', 'Mutations : nouveaux allèles'], ['Population isolée', 'Migrations : flux de gènes'], ['Aucune sélection', 'Sélection naturelle'], ['Accouplements au hasard', 'Préférences sexuelles']];
+    ROWS.forEach(([g, d], i) => {
+      const y = 104 + i*50, a = 82.8 + i*1.4, vg = kAt(t, a, a + .5), vd = kAt(t, a + .7, a + 1.2);
+      if(vg <= 0) return;
+      sp += `<rect x="12" y="${y-17}" width="176" height="30" rx="10" fill="#0A1222" fill-opacity=".8" stroke="${MU}" stroke-opacity=".35" opacity="${op(vg)}"/>`;
+      lab += tx(100, y + 2, g, {sz:10.5, col:mix(W, MU, vd), v:vg});
+      if(vd > 0){
+        sp += `<rect x="212" y="${y-17}" width="176" height="30" rx="10" fill="#0A1222" fill-opacity=".8" stroke="${AMB}" stroke-opacity=".6" opacity="${op(vd)}"/>`;
+        sp += `<path d="M191 ${y-2}h${f(16*vd)}" stroke="${AMB}" stroke-width="1.8" stroke-linecap="round"/><path d="M${f(203+4*vd)} ${y-6}l4 4l-4 4" fill="none" stroke="${AMB}" stroke-width="1.8" opacity="${op(vd)}"/>`;
+        lab += tx(300, y + 2, d, {sz:10.5, col:W, v:vd});
+      }
+      st['r' + i] = [300, y - 17];
+    });
+    lab += boite(200, 372, "Ces causes d'écart sont les forces évolutives", {sz:12, v:kAt(t,90.4,91)});
+    lab += tx(200, 408, "Le modèle sert de référence : un écart signale qu'une force agit", {sz:10.5, col:MU, v:kAt(t,92.2,92.8)});
+  }
+  return {cells, sp, chr:ch, fx, lab, st};
+}
+
+const SCENES = [
+ {t:0, e:11, title:"Une hypothèse fausse : l'hérédité par mélange",
+  text:"Si les caractères des parents se <strong>mélangeaient</strong> chez l'enfant, un variant serait dilué un peu plus à chaque génération, jusqu'à disparaître. Or les variants <strong>persistent</strong> : une population humaine reste très diverse.",
+  state:"Un variant qui pâlit de génération en génération"},
+ {t:11, e:22, title:"Les allèles se transmettent intacts",
+  text:"Par la méiose et la fécondation, chaque parent transmet un allèle <strong>entier</strong>. L'hétérozygote A//m garde ses deux allèles distincts : ils se séparent dans ses gamètes, et A//A comme m//m <strong>réapparaissent</strong> chez ses descendants. Mendel l'avait montré dès les années 1860.",
+  state:"A//A × m//m, puis A//m × A//m"},
+ {t:22, e:34, title:"Une population et ses fréquences alléliques",
+  text:"Une <strong>population</strong> réunit des individus de la même espèce, dans une même zone, interféconds. Chaque individu diploïde porte deux allèles : N individus portent 2N allèles. La <strong>fréquence allélique</strong> est la proportion d'un allèle parmi eux : f(A) = (2 × A//A + A//m) / 2N.",
+  state:"25 individus, 50 allèles : p = 0,6 et q = 0,4"},
+ {t:34, e:46, title:"Le tableau de croisement",
+  text:"Les gamètes se rencontrent <strong>au hasard</strong>. Un gamète porte A avec la probabilité p et m avec la probabilité q, qu'il soit mâle ou femelle. La probabilité de chaque génotype est le produit des deux : <strong>p × p</strong>, <strong>p × q</strong>, <strong>q × q</strong>.",
+  state:"p² = 0,36 ; pq = 0,24 deux fois ; q² = 0,16"},
+ {t:46, e:58, title:"La loi de Hardy-Weinberg",
+  text:"L'hétérozygote s'obtient de <strong>deux façons</strong> (A du père et m de la mère, ou l'inverse) : sa fréquence est <strong>2pq</strong>. D'où la loi : f(A//A) = p², f(A//m) = 2pq, f(m//m) = q², et <strong>p² + 2pq + q² = 1</strong>.",
+  state:"p² + 2pq + q² = 1, soit (p + q)² = 1"},
+ {t:58, e:70, title:"Un équilibre d'une génération à l'autre",
+  text:"Chez les descendants, la fréquence de A vaut p² + pq = p(p + q) = <strong>p</strong> : elle n'a pas bougé. Les fréquences génotypiques, qui s'en déduisent, restent constantes elles aussi. Il n'y a donc <strong>pas d'évolution</strong> dans ce cadre de modélisation théorique : aucun allèle ne disparaît.",
+  state:"p = 0,6 à chaque génération"},
+ {t:70, e:82, title:"Vérifier si une population est à l'équilibre",
+  text:"On calcule p et q, puis les effectifs attendus (p² × N, 2pq × N, q² × N), et on les compare aux effectifs observés. Deux populations peuvent avoir le même p = 0,6 : l'une est à l'équilibre, l'autre a <strong>trop d'homozygotes</strong>. C'est la comparaison des génotypes qui révèle l'écart.",
+  state:"Même p, mais une seule population à l'équilibre"},
+ {t:82, e:96, title:"Les conditions du modèle et les forces évolutives",
+  text:"Le modèle suppose une population très grande, diploïde à reproduction sexuée, des croisements au hasard (panmixie), sans migration, sans sélection ni mutation. Une population réelle ne réunit presque jamais tout cela : chaque condition non respectée est une cause d'écart. Ces causes sont les <strong>forces évolutives</strong>.",
+  state:"Mutations, migrations, sélection, préférences sexuelles, dérive"}
+];
+
+const CALL = [
+  {a:1.2, b:5.2, text:"un variant", lab:[300,60], col:MAG, anc:st=>[st.m0].filter(Boolean)},
+  {a:5.4, b:8.4, text:"des descendants de plus en plus semblables", lab:[250,282], anc:st=>[st.m2, st.m3].filter(Boolean)},
+  {a:14.6, b:16.2, text:"deux allèles distincts", lab:[300,140], anc:st=>[st.c1].filter(Boolean)},
+  {a:19.8, b:21.6, text:"A//A et m//m réapparaissent", lab:[200,360], anc:st=>[st.k0, st.k3].filter(Boolean)},
+  {a:27.4, b:30.2, text:"chaque individu porte 2 allèles", lab:[160,294], anc:st=>[st.i0].filter(Boolean)},
+  {a:37, b:40.8, text:"rencontre au hasard", lab:[200,330], anc:st=>[st.renc].filter(Boolean)},
+  {a:47, b:51.4, text:"l'hétérozygote compte deux fois", lab:[200,318], col:AMB, anc:st=>st.Am ? [[SQ.x + SA + 4, SQ.y + SA/2], [SQ.x + SA/2, SQ.y + SQ.s - 4]] : []},   /* bords des cases : les traits ne barrent pas les textes */
+  {a:61, b:64, text:"mêmes proportions à chaque génération", lab:[200,64], anc:st=>[st.b0, st.b2].filter(Boolean)},
+  {a:77.4, b:81.4, text:"observé ≠ attendu", lab:[290,104], col:'#FF7A7A', anc:st=>[st.o0, st.o2].filter(Boolean)}
+];
+
+const CUES = [[.2,'step'],[.9,'pop'],[2.9,'pop'],[4.9,'pop'],[6.9,'pop'],[9,'error'],[11.2,'step'],[13.8,'fuse'],[16.6,'split'],[19.3,'pop'],[22.2,'step'],[24,'pop'],[25.2,'pop'],[26.4,'pop'],[27.2,'whoosh'],[31,'pinch'],[34.4,'step'],
+  [36.9,'pair'],[38.6,'pair'],[40.3,'pair'],[42.2,'pop'],[46.2,'step'],[52,'final'],[58.2,'step'],[65,'pinch'],[67,'pop'],[70.2,'step'],[74.8,'swap'],[78.5,'error'],[82.2,'step'],[90.6,'final']];
+
+const QUIZ = [
+ {q:"Une population compte 9 A//A, 12 A//m et 4 m//m. Quelle est la fréquence de l'allèle A ?", o:["0,36","0,6","0,48"], a:1,
+  ex:"25 individus portent 50 allèles, dont 2 × 9 + 12 = 30 allèles A : f(A) = 30 / 50 = 0,6. Les valeurs 0,36 et 0,48 sont des fréquences de génotypes."},
+ {q:"Pourquoi la fréquence des hétérozygotes vaut-elle 2pq et non pq ?", o:["Parce qu'on les obtient de deux façons : A du père et m de la mère, ou l'inverse","Parce que les hétérozygotes laissent deux fois plus de descendants que les autres","Parce que chaque hétérozygote produit deux fois plus de gamètes que les autres"], a:0,
+  ex:"Dans le tableau de croisement, deux cases donnent A//m : p × q et q × p. Leur somme fait 2pq."},
+ {q:"Dans le cadre du modèle de Hardy-Weinberg, que deviennent les fréquences alléliques d'une génération à l'autre ?", o:["Elles se rapprochent peu à peu de 0,5","Elles diminuent pour l'allèle le plus rare","Elles restent constantes"], a:2,
+  ex:"La fréquence de A chez les descendants vaut p² + pq = p(p + q) = p : il n'y a pas d'évolution dans ce cadre théorique."},
+ {q:"Une population a p = 0,6 mais compte 500 A//A, 200 A//m et 300 m//m sur 1 000. Que conclure ?", o:["Elle est à l'équilibre, puisque sa fréquence p vaut bien 0,6","Elle s'écarte de l'équilibre : une condition du modèle manque","Elle est à l'équilibre, puisque p + q vaut toujours 1"], a:1,
+  ex:"À l'équilibre, on attendrait 360, 480 et 160. Il y a trop d'homozygotes et pas assez d'hétérozygotes : une condition du modèle n'est pas respectée."}
+];
+
+ANIM.lancer({id:'hardy', END:96, SCENES, CALL, CUES, QUIZ, draw, graine:3});
+})();
+</script>
+</body>
+</html>

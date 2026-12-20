@@ -10,6 +10,9 @@
       guide doré glisse d'un onglet et d'une entrée du rail à l'autre
    D. les blocs du dessous arrivent quand on les atteint ; une citation
       retrouvée s'écrit ; un paquet mélangé se redistribue
+   E. d'un écran à l'autre : transition de vue, la nouvelle feuille se
+      découvre depuis le dos de la reliure ; sommaire et recherche se rangent
+   F. les volets « Mon analyse » s'ouvrent en douceur
    Script maintenu à part de index.html. Il ne réécrit aucune fonction du
    site : il écoute les gestes et observe le DOM. Il ne cache jamais ce qui
    est déjà à l'écran. Aucune persistance.
@@ -335,10 +338,15 @@ function guides(sansAnim){ placeSouligne(sansAnim); placeSignet(); }
 /* la feuille tourne */
 function tourner(v){
   if(!v || calme()) return;
-  if(v.animate) v.animate([
+  /* dans une transition de vue, la feuille se découvre déjà : elle ne fait que finir de tourner, sans fondu */
+  var arriere = R.getAttribute("data-vt-sens") === "arriere", o = arriere ? "100% 50%" : "0 50%";
+  if(v.animate) v.animate(enVT ? [
+    {transform:"perspective(1400px) rotateY(" + (arriere ? 4 : -4) + "deg) translateX(" + (arriere ? -10 : 10) + "px)", transformOrigin:o},
+    {transform:"none", transformOrigin:o}
+  ] : [
     {opacity:0, transform:"perspective(1400px) rotateY(-7deg) translateX(16px)", transformOrigin:"0 50%"},
     {opacity:1, transform:"none", transformOrigin:"0 50%"}
-  ], {duration:520, easing:"cubic-bezier(.2,.8,.2,1)"});
+  ], {duration:enVT ? 460 : 520, easing:"cubic-bezier(.2,.8,.2,1)"});
   rejouer(v, "mo-tourne", 1400);
 }
 
@@ -412,6 +420,133 @@ document.addEventListener("click", function(ev){
     });
   }
 });
+
+/* ---------- E. d'un écran à l'autre, dans une transition de vue ----------
+   La page change dans document.startViewTransition : l'ancienne feuille reste
+   sous la nouvelle, qui se découvre depuis le dos de la reliure (de droite
+   quand on revient en arrière). Sommaire et recherche se rangent pendant ce
+   temps ; langue et mode clair / sombre passent en fondu. Sans transition de
+   vue (ancien navigateur), mouvement réduit ou mode léger : le site change
+   d'écran comme avant. */
+var VT = !!document.startViewTransition, enVT = false, passe = false;
+function vtOk(){ return VT && !calme() && !R.classList.contains("leger") && !document.hidden && !enVT; }
+function transition(type, sens, maj){
+  if(!vtOk()){ maj(); return; }
+  enVT = true;
+  R.setAttribute("data-vt", type);
+  R.setAttribute("data-vt-sens", sens || "avant");
+  function fin(){ enVT = false; R.removeAttribute("data-vt"); R.removeAttribute("data-vt-sens"); }
+  var t;
+  try{
+    t = document.startViewTransition(function(){
+      /* le site défile en douceur (scroll-behavior) : ici, la nouvelle feuille arrive déjà en place */
+      var sb = R.style.scrollBehavior;
+      R.style.scrollBehavior = "auto";
+      try{ maj(); } finally{ R.style.scrollBehavior = sb; }
+    });
+  }catch(e){ fin(); maj(); return; }
+  t.ready.catch(function(){});
+  t.finished.then(fin, fin);
+}
+/* rejoue un clic dans la transition : les écouteurs du site font le travail */
+function rejouerClic(el){ passe = true; try{ el.click(); } finally{ passe = false; } }
+
+/* l'ordre des pages dans le livre donne le sens du mouvement */
+var mainEl = $("#main");
+function cle(url){ var h = (url || "").split("#")[1] || ""; try{ h = decodeURIComponent(h); }catch(e){} return h.replace(/^\/+/, ""); }
+function rang(h){
+  if(!mainEl) return -1;
+  var segs = h.split("/").filter(Boolean), routes = $$("[data-route]", mainEl);
+  for(var k = segs.length; k > 0; k--){
+    var r = segs.slice(0, k).join("/");
+    for(var i = 0; i < routes.length; i++) if(routes[i].getAttribute("data-route") === r) return i;
+  }
+  return -1;
+}
+var sheetEl = $("#sheet"), searchEl = $("#search"), aRanger = null, aRangerT = 0;
+function ranger(el){ if(el){ el.classList.remove("open"); document.body.style.overflow = ""; } }
+
+/* la page pose dans son <head> un écouteur qui passe avant le routeur du site et appelle MO_PAGE */
+window.MO_PAGE = function(e){
+  if(passe) return;
+  var ferme = aRanger; aRanger = null; clearTimeout(aRangerT);
+  if(!vtOk()){ ranger(ferme); return; }
+  e.stopImmediatePropagation();
+  var av = cle(e.oldURL), ap = cle(e.newURL);
+  var type = (av.split("/")[0] || "") === (ap.split("/")[0] || "") ? "onglet" : "page";
+  var sens = rang(ap) < rang(av) ? "arriere" : "avant";
+  transition(type, sens, function(){
+    ranger(ferme);
+    passe = true;
+    try{ dispatchEvent(new HashChangeEvent("hashchange", {oldURL:e.oldURL, newURL:e.newURL})); }
+    finally{ passe = false; }
+  });
+};
+
+/* une entrée du sommaire ou un résultat de recherche : le volet se range pendant que la page tourne */
+function partirDe(volet, route){
+  if(("#" + route) === location.hash || cle("#" + route) === cle(location.href)) return false;
+  aRanger = volet;
+  clearTimeout(aRangerT);
+  aRangerT = setTimeout(function(){ if(aRanger){ ranger(aRanger); aRanger = null; } }, 400);
+  return true;
+}
+addEventListener("click", function(e){
+  if(passe || !e.target.closest || !vtOk()) return;
+  var t = e.target, el;
+  if(sheetEl && sheetEl.classList.contains("open")){
+    if((el = t.closest(".sheet-in a[href^='#']")) && partirDe(sheetEl, el.getAttribute("href").slice(1))){ e.stopPropagation(); return; }
+    if(t.closest("#sheet-close") || t === sheetEl){ e.stopPropagation(); transition("volet", "avant", function(){ ranger(sheetEl); }); return; }
+  }
+  if(searchEl && searchEl.classList.contains("open")){
+    if((el = t.closest(".search-res .hit")) && el.getAttribute("data-go") && partirDe(searchEl, el.getAttribute("data-go"))){
+      e.stopPropagation(); location.hash = el.getAttribute("data-go"); return;
+    }
+    if(t.closest("#search-close") || t === searchEl){ e.stopPropagation(); transition("volet", "avant", function(){ ranger(searchEl); }); return; }
+  }
+  if((el = t.closest("#btn-fr,#btn-en")) && !el.classList.contains("on")){
+    e.stopPropagation(); transition("langue", "avant", function(){ rejouerClic(el); }); return;
+  }
+  if((el = t.closest("#btn-mode"))){
+    var r = el.getBoundingClientRect();
+    R.style.setProperty("--vt-x", Math.round(r.left + r.width / 2) + "px");
+    R.style.setProperty("--vt-y", Math.round(r.top + r.height / 2) + "px");
+    e.stopPropagation(); transition("theme", "avant", function(){ rejouerClic(el); }); return;
+  }
+  if((el = t.closest("[data-showall]"))){
+    e.stopPropagation(); transition("onglet", "avant", function(){ rejouerClic(el); });
+  }
+}, true);
+addEventListener("keydown", function(e){
+  if(e.key !== "Escape" || !vtOk()) return;
+  var v = (searchEl && searchEl.classList.contains("open")) ? searchEl : (sheetEl && sheetEl.classList.contains("open")) ? sheetEl : null;
+  if(!v) return;
+  e.stopPropagation();
+  transition("volet", "avant", function(){ ranger(searchEl); ranger(sheetEl); });
+}, true);
+
+/* ---------- F. les volets « Mon analyse » s'ouvrent et se referment en douceur ---------- */
+document.addEventListener("click", function(e){
+  if(calme() || R.classList.contains("leger") || !e.target.closest) return;
+  var s = e.target.closest("summary");
+  if(!s || e.target.closest("a, button, input, textarea")) return;
+  var d = s.parentElement;
+  if(!d || d.tagName !== "DETAILS" || !d.animate) return;
+  e.preventDefault();
+  if(d._mo) d._mo.cancel();
+  var cs = getComputedStyle(d), h0 = d.offsetHeight, ouvrir = !d.open;
+  if(ouvrir) d.open = true;
+  var h1 = ouvrir ? d.offsetHeight : s.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+  var ov = d.style.overflow;
+  d.style.overflow = "clip";
+  var a = d.animate([{height:h0 + "px"}, {height:h1 + "px"}], {duration:Math.min(420, 200 + Math.abs(h1 - h0) * .3), easing:"cubic-bezier(.2,.8,.2,1)"});
+  d._mo = a;
+  if(ouvrir) [].forEach.call(d.children, function(el, k){
+    if(el !== s && el.animate) el.animate([{opacity:0, transform:"translateY(6px)"}, {opacity:1, transform:"none"}], {duration:320, delay:60 + 40 * k, easing:"cubic-bezier(.2,.8,.2,1)", fill:"backwards"});
+  });
+  a.onfinish = function(){ d._mo = null; d.style.overflow = ov; if(!ouvrir) d.open = false; };
+  a.oncancel = function(){ d._mo = null; d.style.overflow = ov; };
+}, true);
 
 /* ---------- l'enregistrement du fichier ne doit rien emporter de cette couche ---------- */
 if(typeof window.citSaveFile === "function"){

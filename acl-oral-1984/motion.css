@@ -91,3 +91,33 @@ html.mo .mo-repere{animation:mo-repere 1.8s ease-out}
 @keyframes mo-braise-btn{0%{box-shadow:0 0 0 0 rgba(213,100,42,.55)}100%{box-shadow:0 0 0 12px rgba(213,100,42,0)}}
 @keyframes mo-repere{0%{box-shadow:-14px 0 0 -11px rgba(240,184,119,0);background-color:rgba(213,100,42,0)}
   20%{box-shadow:-14px 0 0 -11px rgba(240,184,119,1);background-color:rgba(213,100,42,.12)}100%{box-shadow:-14px 0 0 -11px rgba(240,184,119,0);background-color:rgba(213,100,42,0)}}
+
+/* =====================================================================
+   D'UNE PAGE À L'AUTRE — transitions de vue (motion.js, partie F)
+   html[data-vt] : page | langue ; data-vt-sens : avant | arriere.
+   L'ancienne page reste opaque dessous ; la nouvelle s'ouvre comme sous un
+   projecteur qui s'allume (un disque de lumière qui s'élargit), depuis la
+   droite vers l'avant, depuis la gauche en arrière.
+   ===================================================================== */
+@media (prefers-reduced-motion:no-preference){
+  html.mo[data-vt]::view-transition-old(root),html.mo[data-vt]::view-transition-new(root){mix-blend-mode:normal}
+  html.mo[data-vt]::view-transition-old(root){animation:none}
+  html.mo[data-vt="page"]::view-transition-new(root){animation:mo-vt-projecteur .5s cubic-bezier(.3,.6,.2,1) both}
+  html.mo[data-vt="page"][data-vt-sens="arriere"]::view-transition-new(root){animation-name:mo-vt-projecteur-retour}
+  html.mo[data-vt="langue"]::view-transition-new(root){animation:mo-vt-fondu .3s ease-out both}
+  html.mo::view-transition-group(aco-tiroir){animation-duration:.4s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+}
+html.leger::view-transition-group(*),html.leger::view-transition-old(*),html.leger::view-transition-new(*){animation:none !important}
+@keyframes mo-vt-projecteur{
+  from{opacity:.65;-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 97%);mask-image:radial-gradient(closest-side,#000 78%,transparent 97%);
+    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:68% 34%;mask-position:68% 34%;-webkit-mask-size:8% 8%;mask-size:8% 8%}
+  to{opacity:1;-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 97%);mask-image:radial-gradient(closest-side,#000 78%,transparent 97%);
+    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:50% 40%;mask-position:50% 40%;-webkit-mask-size:340% 340%;mask-size:340% 340%}
+}
+@keyframes mo-vt-projecteur-retour{
+  from{opacity:.65;-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 97%);mask-image:radial-gradient(closest-side,#000 78%,transparent 97%);
+    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:32% 34%;mask-position:32% 34%;-webkit-mask-size:8% 8%;mask-size:8% 8%}
+  to{opacity:1;-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 97%);mask-image:radial-gradient(closest-side,#000 78%,transparent 97%);
+    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:50% 40%;mask-position:50% 40%;-webkit-mask-size:340% 340%;mask-size:340% 340%}
+}
+@keyframes mo-vt-fondu{from{opacity:0}}
