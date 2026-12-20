@@ -384,7 +384,6 @@
   function accueil() {
     S = null;
     voile.classList.remove("seance");
-    ecran.style.paddingBottom = ""; if (obsPied) obsPied.disconnect();
     majBarre(false);
     var nd = dues().length, pro = prochainPaquet(), nv = vues(CARTES).length, na = acquises(CARTES).length;
     var ail = duesAilleurs(), ailH = Object.keys(ail).filter(function (s) { return etat.sites[s]; }).map(function (s) {
@@ -772,7 +771,6 @@
   function etape() {
     progres();
     ecran.scrollTop = 0;
-    ecran.style.paddingBottom = ""; if (obsPied) obsPied.disconnect();
     if (S.j >= S.etapes.length) return bilan();
     var it = S.etapes[S.j];
     S.site = siteDe(it.id || it.ids[0]);
@@ -783,7 +781,7 @@
   function compte(k) {
     var n = 0, i = 0;
     S.etapes.forEach(function (e, j) { if (e.k === k) { n++; if (j <= S.j) i++; } });
-    return i + " / " + n;
+    return i + "\u00a0/\u00a0" + n;
   }
   function entete(it, label) { return '<div class="etape">' + (it.reprise ? "Encore une fois" : nomS()) + ' · ' + label + (it.aide ? ' · un indice d\'abord' : '') + '</div>'; }
   function frHTML(k, ouvert) { return k.fr ? '<details class="fr-pli"' + (ouvert ? ' open' : '') + '><summary>En français</summary><div class="fr">' + k.fr + '</div></details>' : ''; }
@@ -1126,20 +1124,7 @@
     return '<div class="retour ' + c + '" role="status"><div class="r-tete">' + bristol(c === "ok" ? "joie" : "triste", 44, "mini", S && S.site) + '<b>' + t + '</b></div>' + (corps || "") + '</div>';
   }
   function reagir(bon) { animer(ecran.querySelector(".retour .bristol"), bon ? "saute" : "secoue"); son(bon ? "ok" : "ko"); vibre(bon ? 12 : [30, 40, 30]); }
-  function colorer() {
-    var p = $("pied"), r = ecran.querySelector(".retour"); if (p && r) p.className = "pied " + (r.classList.contains("ok") ? "ok" : "ko");
-    calerPied();
-    if (p && window.ResizeObserver) { obsPied = obsPied || new ResizeObserver(calerPied); obsPied.disconnect(); obsPied.observe(p); }
-  }
-  /* le pied grandit avec la correction : l'écran garde assez de marge en bas pour qu'on puisse faire défiler
-     jusqu'à la dernière réponse au-dessus de lui */
-  var obsPied = null;
-  function calerPied() {
-    var p = $("pied"); ecran.style.paddingBottom = "";
-    if (!p) return;
-    var base = parseFloat(getComputedStyle(ecran).paddingBottom) || 0, h = p.offsetHeight + 24;
-    if (h > base) ecran.style.paddingBottom = h + "px";
-  }
+  function colorer() { var p = $("pied"), r = ecran.querySelector(".retour"); if (p && r) p.className = "pied " + (r.classList.contains("ok") ? "ok" : "ko"); }
   function majCombo() {
     var c = barre.querySelector(".combo");
     if (!c) return;
@@ -1160,7 +1145,7 @@
       if (nx) { S.suite = nx; suite = '<button class="btn large" id="b-suite">Paquet suivant</button>'; }
     } else if (S.type === "revision") {
       var reste = duesDe(S.u).length;
-      sous = reste ? "Encore " + pluriel(reste, "carte à revoir", "cartes à revoir") + (S.u ? " dans ce chapitre" : "") : S.u ? "Les cartes de ce chapitre sont à jour" : "Toutes tes cartes de " + NOM.toLowerCase() + " sont à jour";
+      sous = reste ? "Encore " + pluriel(reste, "carte à revoir", "cartes à revoir") + (S.u ? " dans ce chapitre" : "") : S.u ? "Les cartes de ce chapitre sont à jour" : "Toutes tes cartes" + (APPLI ? " de toutes les matières" : "") + " sont à jour";
       if (reste) suite = '<button class="btn large" id="b-encore">Encore ' + Math.min(PAQUET_REV, reste) + '</button>';
     } else if (S.type === "difficiles") {
       titreB = S.imposee ? "Cartes fragiles revues" : "Cartes difficiles revues";

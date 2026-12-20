@@ -255,9 +255,9 @@
       ".voile{position:absolute;inset:0;background:rgba(10,12,18,.45);opacity:0;transition:opacity .22s}" +
       ".feuille{position:absolute;left:0;right:0;bottom:0;max-height:min(88vh,760px);display:flex;flex-direction:column;background:var(--pf-fond);color:var(--pf-encre);" +
       "border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);transform:translateY(24px);opacity:0;transition:transform .26s cubic-bezier(.2,.8,.2,1),opacity .2s;font-size:15px;line-height:1.5}" +
-      ":host(.vue) .voile{opacity:1}:host(.vue) .feuille{transform:none;opacity:1}" +
+      ":host(.rt-ouvert) .voile{opacity:1}:host(.rt-ouvert) .feuille{transform:none;opacity:1}" +
       ":host(.sans-anim) .voile,:host(.sans-anim) .feuille{transition:none}" +
-      "@media (min-width:640px){.feuille{left:50%;right:auto;bottom:auto;top:50%;width:min(460px,calc(100vw - 32px));border-radius:18px;transform:translate(-50%,-46%)}:host(.vue) .feuille{transform:translate(-50%,-50%)}}" +
+      "@media (min-width:640px){.feuille{left:50%;right:auto;bottom:auto;top:50%;width:min(460px,calc(100vw - 32px));border-radius:18px;transform:translate(-50%,-46%)}:host(.rt-ouvert) .feuille{transform:translate(-50%,-50%)}}" +
       "header{display:flex;align-items:center;gap:12px;padding:16px 16px 10px 20px;border-bottom:1px solid color-mix(in srgb,var(--pf-encre) 12%,transparent)}" +
       "h2{margin:0;flex:1;font:inherit;font-size:1.15rem;font-weight:800;letter-spacing:.01em}" +
       ".x{width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:color-mix(in srgb,var(--pf-encre) 8%,transparent);color:inherit;font:inherit;font-size:1.1rem;cursor:pointer}" +
@@ -402,13 +402,13 @@
       if (mode === "rs") ressources();
       else { compte(); INST.carte(r.querySelector(".inst")); }
       try { history.pushState({ rtProfil: 1 }, ""); } catch (e) {}
-      requestAnimationFrame(function () { requestAnimationFrame(function () { hote.classList.add("vue"); }); });
+      requestAnimationFrame(function () { requestAnimationFrame(function () { hote.classList.add("rt-ouvert"); }); });
       setTimeout(function () { r.querySelector(".x").focus(); }, 30);
     }
     function cacher() {
       if (!ouverte) return;
       ouverte = false;
-      hote.classList.remove("vue");
+      hote.classList.remove("rt-ouvert");
       var d = hote.classList.contains("sans-anim") ? 0 : 240;
       setTimeout(function () { if (!ouverte) hote.classList.remove("ouverte"); }, d);
       if (retourFocus && retourFocus.isConnected) try { retourFocus.focus({ preventScroll: true }); } catch (e) {}

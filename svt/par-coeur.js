@@ -779,7 +779,7 @@
   function compte(k) {
     var n = 0, i = 0;
     S.etapes.forEach(function (e, j) { if (e.k === k) { n++; if (j <= S.j) i++; } });
-    return i + " / " + n;
+    return i + "\u00a0/\u00a0" + n;
   }
   function entete(it, label) { return '<div class="etape">' + (it.reprise ? "Encore une fois" : nomS()) + ' · ' + label + (it.aide ? ' · un indice d\'abord' : '') + '</div>'; }
   function frHTML(k, ouvert) { return k.fr ? '<details class="fr-pli"' + (ouvert ? ' open' : '') + '><summary>En français</summary><div class="fr">' + k.fr + '</div></details>' : ''; }
@@ -1143,7 +1143,7 @@
       if (nx) { S.suite = nx; suite = '<button class="btn large" id="b-suite">Paquet suivant</button>'; }
     } else if (S.type === "revision") {
       var reste = duesDe(S.u).length;
-      sous = reste ? "Encore " + pluriel(reste, "carte à revoir", "cartes à revoir") + (S.u ? " dans ce chapitre" : "") : S.u ? "Les cartes de ce chapitre sont à jour" : "Toutes tes cartes de " + (/^[A-Z][a-zà-ÿ-]+$/.test(NOM) ? NOM.toLowerCase() : NOM) + " sont à jour";
+      sous = reste ? "Encore " + pluriel(reste, "carte à revoir", "cartes à revoir") + (S.u ? " dans ce chapitre" : "") : S.u ? "Les cartes de ce chapitre sont à jour" : "Toutes tes cartes" + (APPLI ? " de toutes les matières" : "") + " sont à jour";
       if (reste) suite = '<button class="btn large" id="b-encore">Encore ' + Math.min(PAQUET_REV, reste) + '</button>';
     } else if (S.type === "difficiles") {
       titreB = S.imposee ? "Cartes fragiles revues" : "Cartes difficiles revues";
