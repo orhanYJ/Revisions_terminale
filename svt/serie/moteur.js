@@ -19,6 +19,11 @@
   var K = { iv: "#1b2a20", iv2: "#7d8a7e", sa: "#2f7d52", ci: "#b7d94c", ro: "#a5462b" };
 
   /* ---------- outils ---------- */
+  function romain(n) {   // numéro de chapitre du lecteur (les vidéos de SVT en ont plus de seize)
+    var r = "", v = [[50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
+    v.forEach(function (x) { while (n >= x[0]) { r += x[1]; n -= x[0]; } });
+    return r;
+  }
   function h(tag, cls, parent, html) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -1333,7 +1338,7 @@
     var chaps = h("div", "chapitres", L);
     var bChap = EP.scenes.map(function (s, i) {
       var b = h("button", "chap", chaps);
-      h("span", "n", b, i ? ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI"][i - 1] : "◆");
+      h("span", "n", b, i ? romain(i) : "◆");
       var tx = h("span", "", b); h("div", "t", tx, esc(s.chap)); h("div", "d", tx, fmt(s.t0));
       b.onclick = function () { aller(s.t0 + (i ? .05 : 0)); if (!lecture) jouer(); bouge(b, [{ transform: "scale(.95)" }, { transform: "scale(1.03)", offset: .5 }, { transform: "none" }], { duration: 420, easing: RESSORT }); };
       return b;
