@@ -31,3 +31,63 @@ html.mo .mo-plante{transform-origin:50% 100%;transform:rotate(var(--mo3-vent,0de
 /* le bouton d'étape d'un schéma invite au toucher */
 html.mo .schema .mo3-invite{animation:mo3-invite 1.1s ease-in-out 3}
 @keyframes mo3-invite{0%,100%{box-shadow:0 0 0 0 rgba(183,217,76,0)}50%{box-shadow:0 0 0 7px rgba(183,217,76,.45)}}
+
+/* =====================================================================
+   F. D'UN ÉCRAN À L'AUTRE (motion.js, section F) : transitions de vue
+   html[data-vt] n'est posé que pendant une transition, jamais sous
+   « réduire les animations » ni en mode léger.
+   ===================================================================== */
+/* barre du haut, barre du bas et menu restent vivants pendant le passage */
+html:is([data-vt="page"],[data-vt="retour"],[data-vt="cote"],[data-vt="qcm"]) header.top{view-transition-name:svt-tete}
+html:is([data-vt="page"],[data-vt="retour"],[data-vt="cote"],[data-vt="qcm"]) #bottomnav{view-transition-name:svt-nav}
+html:is([data-vt="page"],[data-vt="retour"],[data-vt="cote"],[data-vt="qcm"]) #side{view-transition-name:svt-cote}
+@media (prefers-reduced-motion: no-preference){
+  ::view-transition-group(svt-tete),::view-transition-group(svt-nav),::view-transition-group(svt-cote),
+  ::view-transition-new(svt-tete),::view-transition-new(svt-nav),::view-transition-new(svt-cote){animation:none}
+  ::view-transition-old(svt-tete),::view-transition-old(svt-nav),::view-transition-old(svt-cote){animation:none;opacity:0}
+  html[data-vt]::view-transition-old(root),html[data-vt]::view-transition-new(root){mix-blend-mode:normal}
+
+  /* plus profond : la nouvelle page éclot depuis le point touché */
+  html[data-vt="page"]::view-transition-old(root){animation:none}
+  html[data-vt="page"]::view-transition-new(root){animation:svt-eclot .46s cubic-bezier(.3,.7,.2,1) both}
+  /* retour : la page se replie vers le point touché */
+  html[data-vt="retour"]::view-transition-new(root){animation:none}
+  html[data-vt="retour"]::view-transition-old(root){z-index:1;animation:svt-replie .4s cubic-bezier(.55,0,.35,1) both}
+  /* chapitre voisin : la page glisse par-dessus, du côté où l'on va */
+  html[data-vt="cote"]::view-transition-old(root){animation:none}
+  html[data-vt="cote"]::view-transition-new(root){animation:svt-glisse .42s cubic-bezier(.3,.7,.2,1) both}
+  html[data-vt="cote"][data-vt-sens="prec"]::view-transition-new(root){animation-name:svt-glisse-prec}
+  /* recherche fermée, question suivante : l'écran d'avant se fond */
+  html:is([data-vt="ferme"],[data-vt="qcm"])::view-transition-new(root){animation:none}
+  html:is([data-vt="ferme"],[data-vt="qcm"])::view-transition-old(root){z-index:1;animation:svt-fond .22s ease-out both}
+  /* thème : il éclot depuis le bouton */
+  html[data-vt="theme"]::view-transition-old(root){animation:none}
+  html[data-vt="theme"]::view-transition-new(root){animation:svt-eclot .5s cubic-bezier(.4,0,.2,1) both}
+
+  @keyframes svt-eclot{
+    from{clip-path:circle(0 at var(--vt-x,50%) var(--vt-y,30%))}
+    to{clip-path:circle(var(--vt-r,150vmax) at var(--vt-x,50%) var(--vt-y,30%))}}
+  @keyframes svt-replie{
+    from{clip-path:circle(var(--vt-r,150vmax) at var(--vt-x,50%) var(--vt-y,30%))}
+    to{clip-path:circle(0 at var(--vt-x,50%) var(--vt-y,30%))}}
+  @keyframes svt-glisse{
+    from{-webkit-mask-image:linear-gradient(270deg,#000 40%,transparent 60%);mask-image:linear-gradient(270deg,#000 40%,transparent 60%);
+      -webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:0 0;mask-position:0 0}
+    to{-webkit-mask-image:linear-gradient(270deg,#000 40%,transparent 60%);mask-image:linear-gradient(270deg,#000 40%,transparent 60%);
+      -webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:100% 0;mask-position:100% 0}}
+  @keyframes svt-glisse-prec{
+    from{-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent 60%);mask-image:linear-gradient(90deg,#000 40%,transparent 60%);
+      -webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:100% 0;mask-position:100% 0}
+    to{-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent 60%);mask-image:linear-gradient(90deg,#000 40%,transparent 60%);
+      -webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:0 0;mask-position:0 0}}
+  @keyframes svt-fond{to{opacity:0}}
+
+  /* le voile du menu du téléphone se fond */
+  @media (max-width:1000px){
+    html.mo .backdrop{display:block;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .26s ease,visibility 0s .26s}
+    html.mo .backdrop.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .26s ease,visibility 0s}
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none !important}
+}

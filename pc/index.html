@@ -480,12 +480,48 @@ html.mo .qcm-exp.vu{animation:mo-exp .38s ease-out}
 
 /* — changement de page : ouverture circulaire depuis le point touché — */
 @media (prefers-reduced-motion:no-preference){
+  ::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
   ::view-transition-old(root){animation:none}
-  ::view-transition-new(root){animation:mo-revele .5s cubic-bezier(.3,.7,.2,1)}
+  ::view-transition-new(root){animation:mo-revele .48s cubic-bezier(.3,.7,.2,1) both}
+  /* retour au programme : la page se referme vers le point touché */
+  html[data-vt="retour"]::view-transition-new(root){animation:none}
+  html[data-vt="retour"]::view-transition-old(root){z-index:1;animation:mo-referme .42s cubic-bezier(.55,0,.35,1) both}
+  /* chapitre voisin, onglet : balayage du côté où l'on va */
+  html:is([data-vt="cote"],[data-vt="onglet"])::view-transition-new(root){animation:mo-balaye .42s cubic-bezier(.3,.7,.2,1) both}
+  html[data-vt="onglet"]::view-transition-new(root){animation-duration:.34s}
+  html:is([data-vt="cote"],[data-vt="onglet"])[data-vt-sens="prec"]::view-transition-new(root){animation-name:mo-balaye-prec}
+  /* la barre d'onglets glisse à sa place (collée sous l'en-tête) au lieu de sauter */
+  html[data-vt="onglet"] .page.on .pills{view-transition-name:pc-onglets}
+  ::view-transition-group(pc-onglets){animation-duration:.34s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+  ::view-transition-old(pc-onglets){animation:none;opacity:0}
+  ::view-transition-new(pc-onglets){animation:none}
+  /* recherche fermée : la fenêtre se fond */
+  html[data-vt="ferme"]::view-transition-new(root){animation:none}
+  html[data-vt="ferme"]::view-transition-old(root){z-index:1;animation:mo-fond .22s ease-out both}
+  /* menu des thèmes */
+  html.mo .el-menu:not([hidden]){transform-origin:100% 0;animation:mo-menu .22s cubic-bezier(.2,.8,.2,1)}
 }
 @keyframes mo-revele{
-  from{clip-path:circle(0% at var(--vx,50%) var(--vy,30%))}
-  to{clip-path:circle(150% at var(--vx,50%) var(--vy,30%))}}
+  from{clip-path:circle(0 at var(--vx,50%) var(--vy,30%))}
+  to{clip-path:circle(var(--vr,150vmax) at var(--vx,50%) var(--vy,30%))}}
+@keyframes mo-referme{
+  from{clip-path:circle(var(--vr,150vmax) at var(--vx,50%) var(--vy,30%))}
+  to{clip-path:circle(0 at var(--vx,50%) var(--vy,30%))}}
+@keyframes mo-balaye{
+  from{-webkit-mask-image:linear-gradient(270deg,#000 40%,transparent 60%);mask-image:linear-gradient(270deg,#000 40%,transparent 60%);
+    -webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:0 0;mask-position:0 0}
+  to{-webkit-mask-image:linear-gradient(270deg,#000 40%,transparent 60%);mask-image:linear-gradient(270deg,#000 40%,transparent 60%);
+    -webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:100% 0;mask-position:100% 0}}
+@keyframes mo-balaye-prec{
+  from{-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent 60%);mask-image:linear-gradient(90deg,#000 40%,transparent 60%);
+    -webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:100% 0;mask-position:100% 0}
+  to{-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent 60%);mask-image:linear-gradient(90deg,#000 40%,transparent 60%);
+    -webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes mo-fond{to{opacity:0}}
+@keyframes mo-menu{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none !important}
+}
 
 @media (prefers-reduced-motion:reduce){.mo-curseur{transition:none}}
 @media print{#mo-couche,#mo-faisceau,.btn-son,.mo-raies,.mo-badge,.mo-bilan,.mo-curseur,.mo-spectre{display:none !important}}
@@ -11652,42 +11688,115 @@ function curseur(page, sansAnim){
   if(sansAnim){ void c.offsetWidth; c.style.transition = ""; }
 }
 var finLue = false;
+var px = null, py = null, pt = 0;
+addEventListener("pointerdown", function(e){ px = e.clientX; py = e.clientY; pt = Date.now(); }, {capture:true, passive:true});
+/* Transitions de vue : l'ancien écran reste visible pendant que le nouveau arrive.
+   page : le chapitre s'ouvre en cercle depuis le point touché ; retour au programme :
+   la page se referme vers le point touché ; chapitre voisin, onglet : balayage du côté
+   où l'on va, la barre d'onglets glisse à sa place ; recherche fermée : fondu ;
+   thème : cercle depuis le bouton. html[data-vt] n'existe que pendant la transition. */
+var VT_OK = !!document.startViewTransition, vtEnCours = false, vtAttente = false;
+function vtPossible(){ return VT_OK && !vtEnCours && !calme() && !R.classList.contains("leger") && !document.hidden; }
+function vtFin(){ vtEnCours = vtAttente = false; R.removeAttribute("data-vt"); R.removeAttribute("data-vt-sens"); }
+function vt(type, fn, o){
+  o = o || {};
+  if(!vtPossible()) return fn();
+  var x, y;
+  if(o.el && o.el.getBoundingClientRect){ var b = o.el.getBoundingClientRect(); x = b.left + b.width / 2; y = b.top + b.height / 2; }
+  else if(px != null && Date.now() - pt < 1500){ x = px; y = py; }
+  else { x = innerWidth / 2; y = innerHeight / 3; }
+  R.style.setProperty("--vx", Math.round(x) + "px");
+  R.style.setProperty("--vy", Math.round(y) + "px");
+  R.style.setProperty("--vr", Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 4) + "px");
+  R.setAttribute("data-vt", type);
+  if(o.sens) R.setAttribute("data-vt-sens", o.sens); else R.removeAttribute("data-vt-sens");
+  vtEnCours = vtAttente = true;
+  var t;
+  try{ t = document.startViewTransition(function(){ vtAttente = false; return fn(); }); }
+  catch(e){ vtFin(); return fn(); }
+  /* transition abandonnée (écran redimensionné…) : le contenu a déjà changé, on l'anime sur place */
+  if(t.ready) t.ready.catch(function(){ if(o.repli) try{ o.repli(); }catch(e){} });
+  t.finished.then(vtFin, vtFin);
+}
+window.PC_VT = vt;
+function entree(el){
+  if(!el || !el.animate || calme() || R.classList.contains("leger")) return;
+  try{ el.animate([{opacity:.2, transform:"translateY(10px)"}, {opacity:1, transform:"none"}], {duration:320, easing:"cubic-bezier(.2,.8,.2,1)"}); }catch(e){}
+}
 var onglet0 = window.onglet;
 if(typeof onglet0 === "function"){
   window.onglet = function(id, defiler){
-    var r = onglet0.apply(this, arguments);
-    var page = document.querySelector(".page.on");
-    curseur(page, false);
-    var sec = page && page.querySelector(".part.vu");
-    if(sec && defiler !== false && !calme()){
-      sec.classList.remove("mo-entre"); void sec.offsetWidth; sec.classList.add("mo-entre");
+    var soi = this, args = arguments;
+    function faire(){
+      var r = onglet0.apply(soi, args);
+      var page = document.querySelector(".page.on");
+      curseur(page, false);
+      var sec = page && page.querySelector(".part.vu");
+      if(sec && defiler !== false && !calme() && !R.hasAttribute("data-vt")){
+        sec.classList.remove("mo-entre"); void sec.offsetWidth; sec.classList.add("mo-entre");
+      }
+      finLue = false;
+      requestAnimationFrame(faisceauMaj);
+      return r;
     }
-    finLue = false;
-    requestAnimationFrame(faisceauMaj);
-    return r;
+    var page = document.querySelector(".page.on"), cur = page && page.querySelector(".part.vu");
+    if(defiler === false || vtAttente || !cur || cur.id === id || !vtPossible()) return faire();
+    var parts = [].slice.call(page.querySelectorAll(".part")), i0 = parts.indexOf(cur), i1 = -1;
+    parts.forEach(function(p, i){ if(p.id === id) i1 = i; });
+    vt("onglet", faire, {sens:i1 >= 0 && i1 < i0 ? "prec" : "suiv", repli:function(){
+      var s = document.querySelector(".page.on .part.vu");
+      if(s){ s.classList.remove("mo-entre"); void s.offsetWidth; s.classList.add("mo-entre"); }
+    }});
   };
 }
-var px = null, py = null;
-addEventListener("pointerdown", function(e){ px = e.clientX; py = e.clientY; }, {capture:true, passive:true});
 var go0 = window.go;
 if(typeof go0 === "function"){
-  window.go = function(){
+  window.go = function(id){
     var args = arguments, soi = this;
-    if(calme() || !document.startViewTransition) return go0.apply(soi, args);
-    R.style.setProperty("--vx", (px == null ? innerWidth / 2 : px) + "px");
-    R.style.setProperty("--vy", (py == null ? innerHeight / 3 : py) + "px");
-    try{ document.startViewTransition(function(){ go0.apply(soi, args); }); }
-    catch(e){ go0.apply(soi, args); }
+    var cur = document.querySelector(".page.on"), avant = cur ? cur.id.slice(5) : "";
+    if(vtAttente || !vtPossible()){
+      var r = go0.apply(soi, args);
+      /* sans transition de vue : la page arrive en fondu */
+      if(!vtEnCours && avant !== id) entree(document.querySelector(".page.on"));
+      return r;
+    }
+    var type = "page", sens = "";
+    if(id === "accueil" && avant && avant !== "accueil") type = "retour";
+    else if(avant && avant !== "accueil" && avant !== id){
+      var ids = [].map.call(document.querySelectorAll(".page[id^='page-']"), function(p){ return p.id.slice(5); });
+      type = "cote"; sens = ids.indexOf(id) < ids.indexOf(avant) ? "prec" : "suiv";
+    }
+    vt(type, function(){ go0.apply(soi, args); }, {sens:sens, repli:function(){ entree(document.querySelector(".page.on")); }});
   };
 }
+/* thème clair / sombre, et thème du site (menu « Thème ») : le nouveau thème éclot depuis le bouton */
+var vtPasse = false;
+document.addEventListener("click", function(e){
+  if(vtPasse || !e.target || !e.target.closest) return;
+  var b = e.target.closest("#btnTheme"), m = b ? null : e.target.closest(".el-menu [data-id]");
+  if(!b && !m) return;
+  if(!vtPossible()) return;
+  e.stopImmediatePropagation();
+  if(b){ vt("theme", function(){ if(typeof window.basculeTheme === "function") window.basculeTheme(); }, {el:b}); return; }
+  var bi = document.getElementById("btnIdent");
+  vt("theme", function(){
+    return new Promise(function(fini){
+      var ok = false, mo = new MutationObserver(function(){ if(!ok){ ok = true; mo.disconnect(); fini(); } });
+      mo.observe(R, {attributes:true, attributeFilter:["data-identite", "data-theme"]});
+      setTimeout(function(){ if(!ok){ ok = true; mo.disconnect(); fini(); } }, 1500);
+      vtPasse = true;
+      try{ m.click(); } finally { vtPasse = false; }
+    });
+  }, {el:bi && bi.offsetParent ? bi : m});
+}, true);
 
-/* ---------- E. fiches qui se déplient ---------- */
+/* ---------- E. fiches (et réponses repliées) qui se déplient ---------- */
 document.addEventListener("click", function(ev){
-  if(calme()) return;
+  if(calme() || R.classList.contains("leger")) return;
   var s = ev.target.closest ? ev.target.closest("summary") : null;
   if(!s) return;
   var d = s.parentElement;
-  if(!d || d.tagName !== "DETAILS" || !(d.classList.contains("rap") || d.classList.contains("corr"))) return;
+  if(!d || d.tagName !== "DETAILS" || !d.closest(".page")) return;
   if(!d.animate) return;
   ev.preventDefault();
   if(d._mo) return;
@@ -12656,9 +12765,13 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
     if(!srchHist){history.pushState({srch:1},''); srchHist=true;}
   }
   function cacher(){
-    SRCH.hidden=true;
-    document.documentElement.style.overflow='';
-    SQ.blur();
+    function f(){
+      SRCH.hidden=true;
+      document.documentElement.style.overflow='';
+      SQ.blur();
+    }
+    /* la fenêtre se fond au lieu de disparaître (couche de mouvement), sinon tout de suite */
+    if(window.PC_VT){window.PC_VT('ferme', f);} else {f();}
   }
   function fermer(){
     if(SRCH.hidden){return;}
@@ -12710,8 +12823,8 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
     /* l'entrée d'historique de la fenêtre est remplacée : retour = page d'avant la recherche */
     if(srchHist&&history.state&&history.state.srch){history.replaceState(null,'');}
     srchHist=false;
-    cacher();
-    allerA(e);
+    /* la fenêtre se ferme et la page s'ouvre depuis le résultat touché, dans une seule transition */
+    (window.PC_VT||function(t,f){f();})('page', function(){ cacher(); allerA(e); });
   });
   document.addEventListener('keydown', function(ev){
     var tag=(ev.target&&ev.target.tagName)||'';
