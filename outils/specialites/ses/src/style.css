@@ -329,6 +329,7 @@ tr:last-child td{border-bottom:0}
 
 /* recherche */
 #srch{position:fixed;inset:0;z-index:90;display:none;background:color-mix(in srgb,var(--papier) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow-y:auto}
+html.leger #srch{background:var(--papier)}
 #srch.on{display:block}
 #srch .sbox{max-width:720px;margin:0 auto;padding:12px 16px 80px}
 #srch .sl{display:flex;gap:8px;align-items:center;position:sticky;top:0;padding:8px 0;background:transparent}
