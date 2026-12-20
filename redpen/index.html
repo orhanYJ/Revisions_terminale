@@ -185,16 +185,16 @@ main{max-width:940px;margin:0 auto;padding:34px 22px 90px}
 
 /* paires corrigées */
 .pairs{margin:14px 0;padding:0;list-style:none;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.pairs li{padding:9px 16px;display:flex;gap:11px;align-items:baseline}
+.pairs li{padding:9px 16px 9px 38px;position:relative}
 .pairs li.w{background:var(--red-soft)}
 .pairs li.r{background:var(--green-soft)}
 .pairs li.w + li.r{border-top:1px dashed var(--line)}
 .pairs li.r + li.w{border-top:1px solid var(--line)}
-.pairs li.w::before{content:"✗";color:var(--red);font-weight:700;flex:0 0 1em}
-.pairs li.r::before{content:"✓";color:var(--green);font-weight:700;flex:0 0 1em}
+.pairs li.w::before{content:"✗";color:var(--red);font-weight:700;position:absolute;left:16px}
+.pairs li.r::before{content:"✓";color:var(--green);font-weight:700;position:absolute;left:16px}
 .pairs .err{color:var(--red);text-decoration:line-through;text-decoration-thickness:1.5px}
 .pairs .fix{color:var(--green);font-weight:600}
-.pairs .why{color:var(--muted);font-size:.83rem;margin-left:auto;padding-left:12px;text-align:right;font-style:italic}
+.pairs .why{color:var(--muted);font-size:.83rem;float:right;margin:.15em 0 0 12px;text-align:right;font-style:italic}
 .ex{margin:8px 0;padding-left:0;list-style:none}
 .ex li{padding:3px 0 3px 1.4em;position:relative;color:var(--text-soft)}
 .ex li::before{content:"—";position:absolute;left:0;color:var(--accent)}
@@ -280,7 +280,9 @@ td b{color:var(--accent-vif)}
   .hero{padding:30px 16px 0}
   .hero h1{font-size:2rem}
   .bar-inner{padding:8px 10px 0}
-  nav.tabs button{padding:10px 10px 14px;font-size:.8rem}
+  nav.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -10px;padding:0 10px}
+  nav.tabs::-webkit-scrollbar{display:none}
+  nav.tabs button{padding:10px 10px 14px;font-size:.8rem;flex:0 0 auto}
   .bar-tools{margin-left:0;width:100%;justify-content:space-between;padding-top:0}
   .searchbox{flex:1 1 auto;min-width:0}
   .searchbox input{width:100%;min-width:0}
@@ -313,12 +315,12 @@ if ("serviceWorker" in navigator) {
 <script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
-<script src="assistant.js?v=13" defer></script>
+<script src="assistant.js?v=16" defer></script>
 <!-- assistant:fin -->
-<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=76ec20a6" data-site="redpen" data-dans="#themeToggle" data-ou="avant" defer></script><!-- retour:fin -->
 <!-- compteur:debut -->
 <script>(function(){if(location.hostname!=="revisions-terminale.com")return;var s=document.createElement("script");s.type="module";s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",'{"token": "15bb51d0c7274d56bee418e28a6bc747"}');document.head.appendChild(s);})();</script>
 <!-- compteur:fin -->
+<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=b8fa3dc4" data-site="redpen" data-dans="#themeToggle" data-ou="avant" defer></script><!-- retour:fin -->
 </head>
 <body class="dark">
 
@@ -2476,8 +2478,17 @@ tabbar.addEventListener("click", function(e){
   clearSearch();
   tabbar.querySelectorAll("button").forEach(function(b){ b.classList.toggle("active", b===btn); });
   panels.forEach(function(p){ p.classList.toggle("active", p.id===btn.dataset.tab); });
+  montrerOnglet();
   window.scrollTo({top:0});
 });
+/* sur téléphone, les onglets défilent de côté : l'onglet actif reste visible */
+function montrerOnglet(){
+  var tb = tabbar.querySelector("button.active");
+  if(!tb || tabbar.scrollWidth <= tabbar.clientWidth) return;
+  var g = tb.offsetLeft - tabbar.offsetLeft, d = g + tb.offsetWidth;
+  if(g < tabbar.scrollLeft + 10) tabbar.scrollLeft = g - 10;
+  else if(d > tabbar.scrollLeft + tabbar.clientWidth - 10) tabbar.scrollLeft = d - tabbar.clientWidth + 10;
+}
 
 /* ============================== RECHERCHE ============================== */
 var searchInput = document.getElementById("searchInput");
@@ -2660,7 +2671,8 @@ function ouvrirAncre(){
   panels.forEach(function(p){ p.classList.toggle("active", p===panel); });
   c.classList.remove("collapsed");
   var hh = c.querySelector("h2"); if(hh) hh.setAttribute("aria-expanded","true");
-  setTimeout(function(){ c.scrollIntoView({block:"start"}); window.scrollBy(0, -70); }, 60);
+  montrerOnglet();
+  setTimeout(function(){ var bar = document.querySelector(".bar"); window.scrollTo({top: c.getBoundingClientRect().top + window.scrollY - (bar ? bar.offsetHeight : 60) - 10}); }, 60);
 }
 window.addEventListener("hashchange", ouvrirAncre);
 ouvrirAncre();

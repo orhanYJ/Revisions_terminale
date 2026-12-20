@@ -563,12 +563,12 @@ def scenes():
         L("Le soulèvement du ghetto de Varsovie", "The Warsaw ghetto uprising"),
         L("Quand les troupes allemandes entrent dans le ghetto pour déporter les derniers habitants, les Juifs se soulèvent. Les Allemands détruisent le ghetto maison par maison. Le 16 mai, le commandant SS Stroop annonce à Himmler : « Il n'y a plus de quartier juif à Varsovie ! »",
           "When German troops entered the ghetto to deport its last inhabitants, the Jews rose up. The Germans destroyed the ghetto house by house. On 16 May, the SS commander Stroop told Himmler: “The Jewish Quarter of Warsaw is No More!”"),
-        pins=["varsovie"], cles=["occ"])
+        front="F42", pins=["varsovie"], cles=["occ"])
     add("III.3", 15, [22.05, 52.63, 12], L("2 août 1943", "2 August 1943"),
         L("La révolte de Treblinka", "The Treblinka revolt"),
         L("700 Juifs esclaves se soulèvent et mettent le feu au camp ; parmi ceux qui s'enfuient, environ 70 survivent jusqu'à la fin de la guerre. Un cheminot photographie la fumée. Le centre est fermé en octobre 1943.",
           "700 slave Jews rose up and set the camp on fire; of those who broke through, about 70 survived until the end of the war. A railway worker photographed the smoke. The centre was closed in October 1943."),
-        pins=["treblinka"], cles=["occ"])
+        front="F42", pins=["treblinka"], cles=["occ"])
     add("Bilan", 18, [17, 50, 3.0], L("Bilan", "Toll"),
         L("Le génocide : 6 millions de Juifs assassinés", "The genocide: 6 million Jews murdered"),
         L("6 millions de Juifs sont assassinés, les deux tiers des Juifs d'Europe : gazés, fusillés, ou tués par le travail et les conditions de vie. La part des victimes varie selon les pays : 90 % en Pologne, 97 % en Lituanie, 71 % aux Pays-Bas, 28 % en France, 16 % en Italie. Le Nouvel Ordre européen se voulait une « entité raciale ».",

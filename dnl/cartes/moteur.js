@@ -273,6 +273,82 @@
     if (ici) return avant ? 1 : clamp01((u - cdelay(i) * 0.6) / 0.8);
     return avant ? 1 - clamp01(u / 0.7) : 0;
   }
+  // fond sous un nom de mer ou de région, à la fin de la scène i (calculé une fois par scène)
+  var FOND = {};
+  function fondSombre(i, id, p) {
+    var k = i + "|" + id;
+    if (FOND[k] != null) return FOND[k];
+    var c = null;
+    for (var j = 0; j < PIECES.length; j++) {
+      var s = STY[i][j];
+      if (PIECES[j].clip || s[3] < 0.5) continue;
+      if (d3.geoContains(PIECES[j].g, p)) c = s;
+    }
+    var lum = c ? (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255 : 1;
+    return (FOND[k] = lum < 0.55);
+  }
+  // pose des noms : pastilles d'abord, puis villes, pays, mers ; un nom ne recouvre ni un autre nom, ni un point,
+  // ni le cartouche ou la légende posés sur la carte, et reste dans le cadre ; un nom de pays ou de mer qui ne trouve
+  // pas de place n'est pas écrit
+  function boite(e, dx, dy) {
+    ctx.font = e.opt.font;
+    var l = String(e.txt).split("\n"), w = 0;
+    l.forEach(function (x) { w = Math.max(w, ctx.measureText(x).width); });
+    var h = l.length * e.opt.lh, al = dx < 0 ? "right" : (dx === 0 ? "center" : "left");
+    var x = e.xy[0] + dx, y = e.xy[1] + dy;
+    var x0 = al === "center" ? x - w / 2 : (al === "right" ? x - w : x);
+    return { x: x0 - 1, y: y - h / 2 - 1, w: w + 2, h: h + 2, tx: x, ty: y, al: al };
+  }
+  function heurte(b, L) {
+    for (var k = 0; k < L.length; k++) {
+      var o = L[k];
+      if (Math.min(b.x + b.w, o.x + o.w) - Math.max(b.x, o.x) > 2 && Math.min(b.y + b.h, o.y + o.h) - Math.max(b.y, o.y) > 2) return true;
+    }
+    return false;
+  }
+  function dedans(b) { return b.x >= 2 && b.y >= 2 && b.x + b.w <= W - 2 && b.y + b.h <= H - 2; }
+  function caler(b) {
+    var x = Math.max(2, Math.min(W - 2 - b.w, b.x)), y = Math.max(2, Math.min(H - 2 - b.h, b.y));
+    return { x: x, y: y, w: b.w, h: b.h, tx: b.tx + (x - b.x), ty: b.ty + (y - b.y), al: b.al };
+  }
+  function couvertures() {
+    var r = [], vr = vue.getBoundingClientRect();
+    [leg].concat([].slice.call(root.querySelectorAll(".chip span"))).forEach(function (el) {
+      if (!el.textContent) return;
+      var b = el.getBoundingClientRect();
+      if (b.width && b.top < vr.bottom && b.bottom > vr.top) r.push({ x: b.left - vr.left, y: b.top - vr.top, w: b.width, h: b.height });
+    });
+    return r;
+  }
+  function poser(E, obst) {
+    var pris = couvertures().concat(obst), places = [];
+    E.forEach(function (e, n) { e.n = n; });
+    E.sort(function (a, b) { return a.rang - b.rang || a.n - b.n; });
+    E.forEach(function (e) {
+      if (e.xy[0] < 0 || e.xy[0] > W || e.xy[1] < 0 || e.xy[1] > H) return;   // point hors du cadre : rien à écrire
+      var c = [], h0 = boite(e, 0, 0).h;
+      if (e.rang <= 1) {
+        c.push([e.dx, e.dy]);
+        if (e.dx !== 0) c.push([-e.dx, e.dy]);
+        c.push([0, -(h0 / 2 + 9)], [0, h0 / 2 + 9]);
+        if (e.dx === 0) c.push([11, 0], [-11, 0]);
+      } else c.push([0, 0], [0, -(h0 + 3)], [0, h0 + 3]);
+      var choix = null;
+      for (var k = 0; k < c.length && !choix; k++) {
+        var b = boite(e, c[k][0], c[k][1]);
+        if (dedans(b) && !heurte(b, pris)) choix = b;
+      }
+      if (!choix) {
+        var b0 = caler(boite(e, c[0][0], c[0][1]));
+        if (e.rang <= 1 || !heurte(b0, pris)) choix = b0;
+      }
+      if (!choix) return;
+      pris.push(choix);
+      ctx.save(); ctx.globalAlpha = e.al;
+      texte(e.txt, choix.tx, choix.ty, { font: e.opt.font, col: e.opt.col, halo: e.opt.halo, lh: e.opt.lh, align: choix.al });
+      ctx.restore();
+    });
+  }
   function rendre(t) {
     if (PILOTE) T = t;   // la vidéo fixe l'instant : un redimensionnement redessine ce même instant
     if (!W) return;
@@ -345,7 +421,9 @@
       var d0 = cdelay(i) + 0.35 + k * (a.dt != null ? a.dt : 0.45);
       fleche(a, cam, deja ? 1 : ease((u - d0) / (a.dur || 1.9)), 1);
     });
-    // repères d'événements (pastilles qui pulsent)
+    if (i !== lastScene) majLegende(i);   // avant les noms : la légende posée sur la carte est un obstacle
+    // repères d'événements (pastilles qui pulsent) ; leur nom est posé plus bas avec les autres étiquettes
+    var poses = [], obst = [];
     var ids = SC[i].pins.concat(i > 0 ? SC[i - 1].pins : []);
     ids.forEach(function (id, k) {
       if (ids.indexOf(id) !== k) return;
@@ -357,10 +435,11 @@
       ctx.strokeStyle = "rgba(142,47,42," + (0.55 * (1 - ph)).toFixed(2) + ")"; ctx.lineWidth = 2.2; ctx.stroke();
       ctx.beginPath(); ctx.arc(xy[0], xy[1], 5.5, 0, 2 * Math.PI);
       ctx.fillStyle = "#8E2F2A"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#fff"; ctx.stroke();
-      var dx = L.dx != null ? (L.dx < 0 ? -11 : (L.dx === 0 ? 0 : 11)) : 11, nomP = L[LANG] || L.fr;
-      texte(nomP, xy[0] + dx, xy[1] + (L.dx === 0 ? (L.dy || -16) : 0), { font: "700 " + Math.round((W < 640 ? 13 : 14)) + "px Inter, system-ui, sans-serif",
-        col: "#8E2F2A", halo: "rgba(247,243,234,.96)", align: dx < 0 ? "right" : (dx === 0 ? "center" : "left"), lh: 15 });
       ctx.restore();
+      obst.push({ x: xy[0] - 6, y: xy[1] - 6, w: 12, h: 12 });
+      var dx = L.dx != null ? (L.dx < 0 ? -11 : (L.dx === 0 ? 0 : 11)) : 11, dy = L.dx === 0 ? (L.dy || -16) : 0;
+      poses.push({ txt: L[LANG] || L.fr, xy: xy, al: al, rang: 0, dx: dx, dy: dy,
+        opt: { font: "700 " + Math.round((W < 640 ? 13 : 14)) + "px Inter, system-ui, sans-serif", col: "#8E2F2A", halo: "rgba(247,243,234,.96)", lh: 15 } });
     });
     // étiquettes
     var lids = SC[i].labels.concat(i > 0 ? SC[i - 1].labels : []);
@@ -370,27 +449,32 @@
       var L = LB[id], al = alphaMembre(i, u, id, "labels");
       if (!L || al <= 0 || !vis(L.p, cam, 0.12)) return;
       var xy = proj(L.p), nom = L[LANG] || L.fr, z = petit ? 0.88 : 1;
-      ctx.save(); ctx.globalAlpha = al;
       if (L.t === "ville" || L.t === "evt") {
+        ctx.save(); ctx.globalAlpha = al;
         ctx.beginPath(); ctx.arc(xy[0], xy[1], 3.2, 0, 2 * Math.PI); ctx.fillStyle = INK; ctx.fill();
         ctx.lineWidth = 1.4; ctx.strokeStyle = "#fff"; ctx.stroke();
-        var dx = L.dx != null ? L.dx : 7, dy = L.dy || 0;
-        texte(nom, xy[0] + dx, xy[1] + dy, { font: (L.t === "evt" ? "700 " : "600 ") + Math.round(12.5 * z) + "px Inter, system-ui, sans-serif",
-          col: L.t === "evt" ? "#8E2F2A" : INK, halo: "rgba(247,243,234,.95)", align: dx < 0 ? "right" : (dx === 0 ? "center" : "left"), lh: 14 * z });
+        ctx.restore();
+        obst.push({ x: xy[0] - 4, y: xy[1] - 4, w: 8, h: 8 });
+        poses.push({ txt: nom, xy: xy, al: al, rang: 1, dx: L.dx != null ? L.dx : 7, dy: L.dy || 0,
+          opt: { font: (L.t === "evt" ? "700 " : "600 ") + Math.round(12.5 * z) + "px Inter, system-ui, sans-serif",
+            col: L.t === "evt" ? "#8E2F2A" : INK, halo: "rgba(247,243,234,.95)", lh: 14 * z } });
       } else if (L.t === "mer") {
-        texte(nom, xy[0], xy[1], { font: "italic 500 " + Math.round(12 * z) + "px Georgia, serif", col: "#4F6F84", halo: null, lh: 14 * z });
+        // nom de mer ou de région : sur un aplat sombre (l'URSS), il passe en clair pour rester lisible
+        var sombre = fondSombre(i, id, L.p);
+        poses.push({ txt: nom, xy: xy, al: al, rang: 3, dx: 0, dy: 0,
+          opt: { font: "italic 500 " + Math.round(12 * z) + "px Georgia, serif", col: sombre ? "#EEF2F6" : "#4F6F84", halo: sombre ? "rgba(23,35,63,.35)" : null, lh: 14 * z } });
       } else {
-        var blanc = L.c === "w";
-        texte(nom.toUpperCase(), xy[0], xy[1], { font: "700 " + Math.round((L.s || 12) * z) + "px Inter, system-ui, sans-serif", col: blanc ? "#fff" : INK,
-          halo: blanc ? "rgba(23,35,63,.35)" : "rgba(247,243,234,.92)", lh: 14 * z });
+        var blanc = L.c === "w" && fondSombre(i, id, L.p);   // nom blanc prévu pour un aplat sombre : à l'encre si le pays n'est pas colorié à cette date
+        poses.push({ txt: nom.toUpperCase(), xy: xy, al: al, rang: 2, dx: 0, dy: 0,
+          opt: { font: "700 " + Math.round((L.s || 12) * z) + "px Inter, system-ui, sans-serif", col: blanc ? "#fff" : INK,
+            halo: blanc ? "rgba(23,35,63,.35)" : "rgba(247,243,234,.92)", lh: 14 * z } });
       }
-      ctx.restore();
     });
+    poser(poses, obst);
     // anneau de lumière autour du globe en vue lointaine
     if (cam.k < 1.6) {
       var SP2 = trace("_sph", { type: "Sphere" }); ctx.lineWidth = 1.2; ctx.strokeStyle = "rgba(23,35,63,.25)"; contour(SP2);
     }
-    if (i !== lastScene) majLegende(i);
     var pct = t / TOT * 100;
     plein.style.width = pct + "%";
     if (document.activeElement !== range) range.value = t;

@@ -53,7 +53,7 @@
   var TEXTES = EN ? {
     titre: "Ask an AI · " + NOM,
     choix: "Which AI?",
-    note: "The AI can be wrong, check with your course. Don't write anything personal",
+    note: "The AI can be wrong, check what it says. Don't write anything personal",
     champ: "Your question…",
     bouton: "Open in ",
     fermer: "Close",
@@ -65,7 +65,7 @@
   } : {
     titre: "Demander à une IA · " + NOM,
     choix: "Quelle IA ?",
-    note: "L'IA peut se tromper, vérifie avec ton cours. N'écris rien de personnel",
+    note: "L'IA peut se tromper, vérifie ce qu'elle dit. N'écris rien de personnel",
     champ: "Ta question de cours…",
     bouton: "Ouvrir dans ",
     fermer: "Fermer",
@@ -122,6 +122,8 @@
     ".asr-ia[aria-pressed=true]{background:" + c.accent + ";border-color:" + c.accent + ";color:" + c.surAccent + "}" +
     ".asr-ia:focus-visible{outline:2px solid " + c.encre + ";outline-offset:2px}" +
     ".asr-info:empty,.asr-note:empty{display:none}" +
+    "@media (max-width:400px){.asr-ias{gap:4px}.asr-ia{padding:0 2px;font-size:12.5px;letter-spacing:-.01em}}" +
+    ".asr-btn.asr-loin{opacity:0;pointer-events:none}" +
     "@media print{.asr-btn,.asr-pan,.asr-voile{display:none!important}}" +
     /* ---------- mouvement (html.mo, sans réduction demandée) ---------- */
     "@media (prefers-reduced-motion:no-preference){" +
@@ -260,6 +262,12 @@
       window.visualViewport.addEventListener("scroll", caler);
     }
     setInterval(placer, 1500);
+    var attente = 0;
+    window.addEventListener("scroll", function () {
+      if (attente) return;
+      attente = requestAnimationFrame(function () { attente = 0; placer(); });
+    }, { passive: true });
+    document.addEventListener("click", function () { setTimeout(placer, 350); }, true);
   }
 
   // Remonte le bouton au-dessus d'une barre fixée en bas (barre de navigation SVT sur téléphone).
@@ -271,7 +279,45 @@
         bas = Math.round(window.innerHeight - r.top) + 10;
       }
     }
-    bouton.style.bottom = bas === 14 ? "" : bas + "px";
+    /* Ne pas cacher une commande qu'on ne peut pas faire défiler : menu ou lecteur fixés à l'écran, bas de la page.
+       Le bouton monte d'un ou deux crans, sinon il s'efface le temps que la commande soit là. */
+    var essai = [bas, bas + 62, bas + 124], libre = -1;
+    if (panneau && panneau.classList.contains("on")) libre = 0;
+    for (var i = 0; libre < 0 && i < essai.length; i++) if (!gene_(essai[i])) libre = i;
+    bouton.classList.toggle("asr-loin", libre < 0);
+    var b = libre < 0 ? bas : essai[libre];
+    bouton.style.bottom = b === 14 ? "" : b + "px";
+  }
+
+  var SELECT_CMD = "a[href],button,input,select,textarea,summary,label,[role=button],[role=tab],[role=link],[onclick],iframe,video,audio";
+  function gene_(b) {
+    var x = COTE === "droite" ? window.innerWidth - 40 : 40, y = window.innerHeight - b - 26;
+    if (y < 60 || !document.elementsFromPoint) return false;
+    var auBas = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+    var pts = [[x, y], [x - 18, y], [x + 18, y], [x, y - 18], [x, y + 18]];
+    for (var p = 0; p < pts.length; p++) {
+      var els = document.elementsFromPoint(pts[p][0], pts[p][1]);
+      for (var k = 0; k < els.length; k++) {
+        var el = els[k];
+        if (el === bouton || bouton.contains(el)) continue;
+        if (el === document.body || el === document.documentElement) break;
+        var cmd = el.closest ? el.closest(SELECT_CMD) : null;
+        if (cmd && cmd.tagName !== "IFRAME") {   /* une grande carte cliquable reste utilisable ailleurs */
+          var rc = cmd.getBoundingClientRect();
+          if (rc.width > window.innerWidth * 0.6 && rc.height > 90) cmd = null;
+        }
+        if (cmd && (auBas || fixe(cmd))) return true;
+        break;   /* seul l'élément le plus haut compte */
+      }
+    }
+    return false;
+  }
+  function fixe(el) {
+    for (var n = el; n && n.nodeType === 1 && n !== document.body; n = n.parentElement) {
+      var pos = getComputedStyle(n).position;
+      if (pos === "fixed" || pos === "sticky") return true;
+    }
+    return false;
   }
 
   // Sur téléphone, garde le panneau dans la zone visible, au-dessus du clavier.

@@ -112,7 +112,7 @@ nav.tabs button.att{background:var(--carta2);color:var(--inchiostro);font-weight
 /* ---------- Layout ---------- */
 .corpo{display:flex;max-width:1200px;margin:0 auto;gap:26px;padding:24px}
 aside{width:265px;flex-shrink:0}
-.indice{position:sticky;top:130px;max-height:calc(100vh - 150px);overflow:auto;padding-right:6px}
+.indice{position:sticky;top:130px;max-height:calc(100vh - 150px);overflow:auto;padding-right:6px;padding-bottom:64px}
 .gruppo h3{font-size:.8rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--grigio);
   font-family:"Segoe UI",sans-serif;margin:18px 0 6px;border-bottom:1px solid var(--linea);padding-bottom:4px}
 .indice a{display:flex;gap:8px;align-items:baseline;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--inchiostro);font-size:.88rem;line-height:1.35}
@@ -178,6 +178,15 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
   #btn-indice{display:block;width:100%;margin-bottom:10px;padding:10px;border:1px solid var(--linea);border-radius:10px;background:var(--carta2);font-size:.95rem;cursor:pointer;font-family:inherit}
   section.cap{padding:20px 18px}
   h1{font-size:1.5rem}
+  /* en-tête collant plus bas : onglets sur une ligne qui défile de côté */
+  header{padding:12px 14px 0}
+  h1{font-size:1.3rem}
+  h1 .picc{font-size:.8rem}
+  .h-top{gap:8px}
+  nav.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:8px -14px 0;padding:0 14px}
+  nav.tabs::-webkit-scrollbar{display:none}
+  nav.tabs button{flex:0 0 auto;padding:8px 14px;font-size:.9rem}
+  .tric{margin-top:0}
   #cerca{width:150px}
   #risultati{width:280px}
   .cerca-wrap{margin-left:0;width:100%}
@@ -192,12 +201,12 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
-<script src="assistant.js?v=13" defer></script>
+<script src="assistant.js?v=16" defer></script>
 <!-- assistant:fin -->
-<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=76ec20a6" data-site="italien" data-dans="#indice" data-ou="debut" defer></script><!-- retour:fin -->
 <!-- compteur:debut -->
 <script>(function(){if(location.hostname!=="revisions-terminale.com")return;var s=document.createElement("script");s.type="module";s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",'{"token": "15bb51d0c7274d56bee418e28a6bc747"}');document.head.appendChild(s);})();</script>
 <!-- compteur:fin -->
+<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=b8fa3dc4" data-site="italien" data-dans="#indice" data-ou="debut" defer></script><!-- retour:fin -->
 </head>
 <body>
 <header>
@@ -232,7 +241,7 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <h3>1. Articoli determinativi (le, la, les)</h3>
 <div class="tbl-scroll"><table>
 <tr><th>Devant…</th><th>Masc. sing.</th><th>Masc. plur.</th><th>Fém. sing.</th><th>Fém. plur.</th></tr>
-<tr><td>consonne « normale »</td><td><i>il</i> libro</td><td><i>i</i> libri</td><td><i>la</i> casa</td><td><i>le</i> case</td></tr>
+<tr><td>consonne « normale »</td><td><i>il</i> libro</td><td><i>i</i> libri</td><td><i>la</i> casa</td><td><i>le</i> case</td></tr>
 <tr><td>s+consonne, z, gn, ps, pn, x, y</td><td><i>lo</i> studente, <i>lo</i> zaino, <i>lo</i> gnocco</td><td><i>gli</i> studenti, <i>gli</i> zaini</td><td><i>la</i> studentessa</td><td><i>le</i> studentesse</td></tr>
 <tr><td>voyelle</td><td><i>l'</i>amico</td><td><i>gli</i> amici</td><td><i>l'</i>amica</td><td><i>le</i> amiche</td></tr>
 </table></div>
@@ -241,37 +250,37 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <h3>2. Articoli indeterminativi (un, une)</h3>
 <div class="tbl-scroll"><table>
 <tr><th>Devant…</th><th>Masculin</th><th>Féminin</th></tr>
-<tr><td>consonne « normale »</td><td><i>un</i> ragazzo</td><td><i>una</i> ragazza</td></tr>
+<tr><td>consonne « normale »</td><td><i>un</i> ragazzo</td><td><i>una</i> ragazza</td></tr>
 <tr><td>s+cons., z, gn, ps…</td><td><i>uno</i> studente, <i>uno</i> zaino</td><td><i>una</i> zia</td></tr>
 <tr><td>voyelle</td><td><i>un</i> amico (sans apostrophe)</td><td><i>un'</i>amica (avec apostrophe)</td></tr>
 </table></div>
 
 <h3>3. Articoli partitivi (du, de la, des)</h3>
-<p>Formés de <i>di</i> + article défini : <i>del pane, della pasta, dei ragazzi, degli amici, delle idee</i>. Le pluriel (<i>dei/degli/delle</i>) sert de pluriel à « un/una » : <i>Ho comprato dei libri</i> → J'ai acheté des livres.</p>
-<div class="nota"><b>Nota :</b> au négatif, le partitif disparaît souvent : <i>Non ho pane</i> ou <i>Non ho del pane</i> (la première forme est plus naturelle, contrairement au français « je n'ai pas <b>de</b> pain »).</div>
+<p>Formés de <i>di</i> + article défini : <i>del pane, della pasta, dei ragazzi, degli amici, delle idee</i>. Le pluriel (<i>dei/degli/delle</i>) sert de pluriel à « un/una » : <i>Ho comprato dei libri</i> → J'ai acheté des livres.</p>
+<div class="nota"><b>Nota :</b> au négatif, le partitif disparaît souvent : <i>Non ho pane</i> ou <i>Non ho del pane</i> (la première forme est plus naturelle, contrairement au français « je n'ai pas <b>de</b> pain »).</div>
 
 <h3>4. Emplois différents du français</h3>
-<p>L'italien met l'article défini là où le français ne le met pas toujours :</p>
-<p class="es"><i>L'Italia è bella. Mi piace il calcio. Il lunedì vado in piscina. Sono le tre. Ho i capelli neri.</i> <span class="tr">→ pays, goûts généraux, jour habituel (« le lundi » = tous les lundis), heure, parties du corps.</span></p>
+<p>L'italien met l'article défini là où le français ne le met pas toujours :</p>
+<p class="es"><i>L'Italia è bella. Mi piace il calcio. Il lunedì vado in piscina. Sono le tre. Ho i capelli neri.</i> <span class="tr">→ pays, goûts généraux, jour habituel (« le lundi » = tous les lundis), heure, parties du corps.</span></p>
 
 <div class="box evita"><h4>Da evitare : les pièges du francophone</h4><ul>
 <li><span class="ko">✗</span> <i>il studente</i> → <span class="ok">✓</span> <i>lo studente</i>. Devant s+consonne et z, c'est toujours <b>lo / uno / gli</b>.</li>
 <li><span class="ko">✗</span> <i>un'amico</i> → <span class="ok">✓</span> <i>un amico</i>. L'apostrophe sur <i>un'</i> n'existe qu'au <b>féminin</b>.</li>
 <li><span class="ko">✗</span> <i>gli case</i> → <span class="ok">✓</span> <i>le case</i>. <i>Gli</i> est uniquement masculin pluriel.</li>
-<li>Ne pas calquer « des » : <span class="ko">✗</span> <i>Ho mangiato des pasta</i>… le partitif italien est <i>di + articolo</i> et souvent facultatif.</li>
-<li><span class="ko">✗</span> <i>Vado a il cinema</i> → <span class="ok">✓</span> <i>Vado al cinema</i> : préposition + article se contractent presque toujours (voir cap. 4).</li>
+<li>Ne pas calquer « des » : <span class="ko">✗</span> <i>Ho mangiato des pasta</i>… le partitif italien est <i>di + articolo</i> et souvent facultatif.</li>
+<li><span class="ko">✗</span> <i>Vado a il cinema</i> → <span class="ok">✓</span> <i>Vado al cinema</i> : préposition + article se contractent presque toujours (voir cap. 4).</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave : les bons réflexes</h4><ul>
-<li>Réflexe « première lettre » : avant d'écrire un article, regarder le début du mot suivant (s+cons/z/gn → <i>lo/uno/gli</i> ; voyelle → <i>l'/gli/un/un'</i>).</li>
-<li><i>Il lunedì</i> = tous les lundis ; <i>lunedì</i> sans article = lundi prochain/dernier. Nuance utile à l'écrit.</li>
-<li>Devant les possessifs, article obligatoire : <i>la mia casa</i> (voir cap. 5), grosse différence avec le français.</li>
-<li>Astuce mémoire : quand le singulier masculin est <i>lo</i> ou <i>l'</i>, le pluriel est <i>gli</i>.</li>
+<li>Réflexe « première lettre » : avant d'écrire un article, regarder le début du mot suivant (s+cons/z/gn → <i>lo/uno/gli</i> ; voyelle → <i>l'/gli/un/un'</i>).</li>
+<li><i>Il lunedì</i> = tous les lundis ; <i>lunedì</i> sans article = lundi prochain/dernier. Nuance utile à l'écrit.</li>
+<li>Devant les possessifs, article obligatoire : <i>la mia casa</i> (voir cap. 5), grosse différence avec le français.</li>
+<li>Astuce mémoire : quand le singulier masculin est <i>lo</i> ou <i>l'</i>, le pluriel est <i>gli</i>.</li>
 </ul></div>
 </section>
 
 <section class="cap" id="g02" data-liv="A2" data-tab="gram" data-titolo="Nomi: genere e numero">
 <div class="cap-head"><span class="liv a2">A2</span><h2>I nomi : genere e numero (pluriels réguliers et pièges)</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Pas de « -s » du pluriel en italien : c'est la voyelle finale qui change.</p>
+<p class="intro">Pas de « -s » du pluriel en italien : c'est la voyelle finale qui change.</p>
 
 <h3>1. Les trois modèles de base</h3>
 <div class="tbl-scroll"><table>
@@ -294,26 +303,26 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 
 <h3>3. Invariables et irréguliers célèbres</h3>
 <ul>
-<li><b>Invariables :</b> mots accentués sur la finale (<i>la città → le città, il caffè → i caffè</i>), mots étrangers (<i>il film → i film, lo sport → gli sport</i>), abréviations (<i>la foto → le foto, il cinema → i cinema</i>).</li>
-<li><b>Masculins en -a :</b> <i>il problema → i problemi, il programma, il tema, il sistema, il clima, il poeta, il turista</i> (→ <i>i turisti / le turiste</i>).</li>
-<li><b>Féminins en -o :</b> <i>la mano → le mani</i> (la main), <i>la radio → le radio</i>.</li>
-<li><b>Pluriels en -a (féminins) :</b> <i>l'uovo → le uova, il braccio → le braccia, il dito → le dita, il paio → le paia, il centinaio → le centinaia</i>.</li>
-<li><b>À part :</b> <i>l'uomo → gli uomini</i>.</li>
+<li><b>Invariables :</b> mots accentués sur la finale (<i>la città → le città, il caffè → i caffè</i>), mots étrangers (<i>il film → i film, lo sport → gli sport</i>), abréviations (<i>la foto → le foto, il cinema → i cinema</i>).</li>
+<li><b>Masculins en -a :</b> <i>il problema → i problemi, il programma, il tema, il sistema, il clima, il poeta, il turista</i> (→ <i>i turisti / le turiste</i>).</li>
+<li><b>Féminins en -o :</b> <i>la mano → le mani</i> (la main), <i>la radio → le radio</i>.</li>
+<li><b>Pluriels en -a (féminins) :</b> <i>l'uovo → le uova, il braccio → le braccia, il dito → le dita, il paio → le paia, il centinaio → le centinaia</i>.</li>
+<li><b>À part :</b> <i>l'uomo → gli uomini</i>.</li>
 </ul>
-<p class="es"><i>Il problema è serio, i problemi sono seri. Mi lavo le mani. Ho comprato sei uova.</i> <span class="tr">→ noter les accords : problema masculin, mano féminin, uova féminin pluriel.</span></p>
+<p class="es"><i>Il problema è serio, i problemi sono seri. Mi lavo le mani. Ho comprato sei uova.</i> <span class="tr">→ noter les accords : problema masculin, mano féminin, uova féminin pluriel.</span></p>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
 <li><span class="ko">✗</span> <i>i problemas, le fotos</i> → jamais de -s. <span class="ok">✓</span> <i>i problemi, le foto</i>.</li>
 <li><span class="ko">✗</span> <i>la problema</i> → <span class="ok">✓</span> <i>il problema</i>. Les mots grecs en -ma sont masculins.</li>
 <li><span class="ko">✗</span> <i>il mano</i> → <span class="ok">✓</span> <i>la mano</i>. Et pluriel <i>le mani</i>.</li>
 <li><span class="ko">✗</span> <i>gli amichi</i> → <span class="ok">✓</span> <i>gli amici</i> (mais <i>i parchi</i>). Vérifier cas par cas les -co/-go.</li>
-<li><span class="ko">✗</span> <i>le braccie</i> → <span class="ok">✓</span> <i>le braccia</i>. Les parties du corps « doubles » ont souvent un pluriel en -a.</li>
+<li><span class="ko">✗</span> <i>le braccie</i> → <span class="ok">✓</span> <i>le braccia</i>. Les parties du corps « doubles » ont souvent un pluriel en -a.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Mémoriser la triade <b>-o→-i, -a→-e, -e→-i</b> jusqu'au réflexe : elle règle la grande majorité des cas.</li>
-<li>Un mot accentué sur la dernière voyelle (<i>città, università, caffè</i>) ne bouge jamais : seul l'article change.</li>
-<li>Pour -cia/-gia : consonne avant → <i>-ce/-ge</i> ; voyelle avant → <i>-cie/-gie</i>. (<i>arancia → arance</i>, <i>camicia → camicie</i>.)</li>
-<li>Les pluriels en -a (<i>uova, braccia, dita</i>) s'accordent au féminin : <i>le uova fresche</i>.</li>
+<li>Mémoriser la triade <b>-o→-i, -a→-e, -e→-i</b> jusqu'au réflexe : elle règle la grande majorité des cas.</li>
+<li>Un mot accentué sur la dernière voyelle (<i>città, università, caffè</i>) ne bouge jamais : seul l'article change.</li>
+<li>Pour -cia/-gia : consonne avant → <i>-ce/-ge</i> ; voyelle avant → <i>-cie/-gie</i>. (<i>arancia → arance</i>, <i>camicia → camicie</i>.)</li>
+<li>Les pluriels en -a (<i>uova, braccia, dita</i>) s'accordent au féminin : <i>le uova fresche</i>.</li>
 </ul></div>
 </section>
 
@@ -329,35 +338,35 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <p class="es"><i>Una ragazza intelligente, due ragazzi intelligenti, delle case grandi.</i> <span class="tr">→ les adjectifs en -e ont la même forme au masculin et au féminin.</span></p>
 
 <h3>2. La position</h3>
-<p>Position normale : <b>après</b> le nom (<i>una macchina rossa, un film interessante</i>). Avant le nom, l'adjectif prend souvent une valeur subjective ou figurée :</p>
+<p>Position normale : <b>après</b> le nom (<i>una macchina rossa, un film interessante</i>). Avant le nom, l'adjectif prend souvent une valeur subjective ou figurée :</p>
 <p class="es"><i>un uomo grande</i> (grand de taille) / <i>un grand'uomo</i> (un grand homme) · <i>un amico vecchio</i> (âgé) / <i>un vecchio amico</i> (de longue date) · <i>una famiglia povera</i> (pauvre) / <i>una povera famiglia</i> (malheureuse).</p>
 
 <h3>3. Bello, buono, grande, santo</h3>
 <ul>
-<li><b>Bello</b> devant le nom se comporte comme l'article défini : <i>bel libro, bello zaino, bell'amico, bei libri, begli occhi, bella casa, belle case</i>.</li>
-<li><b>Buono</b> au singulier se comporte comme l'article indéfini : <i>buon giorno, buono studente, buon'idea, buona sera</i>.</li>
+<li><b>Bello</b> devant le nom se comporte comme l'article défini : <i>bel libro, bello zaino, bell'amico, bei libri, begli occhi, bella casa, belle case</i>.</li>
+<li><b>Buono</b> au singulier se comporte comme l'article indéfini : <i>buon giorno, buono studente, buon'idea, buona sera</i>.</li>
 <li><b>Grande</b> peut devenir <i>gran</i> devant consonne (<i>un gran film</i>) et <i>grand'</i> devant voyelle (<i>un grand'uomo</i>).</li>
-<li><b>Santo</b> : <i>San Marco, Santo Stefano, Sant'Antonio, Santa Maria</i>.</li>
+<li><b>Santo</b> : <i>San Marco, Santo Stefano, Sant'Antonio, Santa Maria</i>.</li>
 </ul>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
 <li><span class="ko">✗</span> <i>una ragazza intelligenta</i> → <span class="ok">✓</span> <i>intelligente</i>. Les adjectifs en -e n'ont pas de féminin en -a.</li>
 <li><span class="ko">✗</span> <i>bello libro</i> → <span class="ok">✓</span> <i>bel libro</i>. Devant le nom, <i>bello</i> se décline comme l'article.</li>
 <li><span class="ko">✗</span> <i>i belli occhi</i> → <span class="ok">✓</span> <i>i begli occhi</i> (comme <i>gli</i>).</li>
-<li>Attention à l'accord avec des noms trompeurs : <i>il problema serio</i> (masc.), <i>la mano destra</i> (fém.).</li>
-<li>Ne pas antéposer systématiquement comme en anglais : <span class="ko">✗</span> <i>una rossa macchina</i> → <span class="ok">✓</span> <i>una macchina rossa</i>.</li>
+<li>Attention à l'accord avec des noms trompeurs : <i>il problema serio</i> (masc.), <i>la mano destra</i> (fém.).</li>
+<li>Ne pas antéposer systématiquement comme en anglais : <span class="ko">✗</span> <i>una rossa macchina</i> → <span class="ok">✓</span> <i>una macchina rossa</i>.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Accord toujours en genre et en nombre, y compris attribut : <i>Le case sono vecchie.</i></li>
-<li><i>Molto</i> adverbe est invariable (<i>sono molto stanche</i>) ; <i>molto</i> adjectif s'accorde (<i>molte case</i>). Même logique pour <i>troppo, poco, tanto</i>.</li>
-<li>Le duo « avant = figuré, après = littéral » (<i>vecchio amico / amico vecchio</i>) est un excellent point à placer à l'oral.</li>
-<li><i>Buon giorno / buona sera / buon appetito</i> : buono tronqué, à connaître en bloc.</li>
+<li>Accord toujours en genre et en nombre, y compris attribut : <i>Le case sono vecchie.</i></li>
+<li><i>Molto</i> adverbe est invariable (<i>sono molto stanche</i>) ; <i>molto</i> adjectif s'accorde (<i>molte case</i>). Même logique pour <i>troppo, poco, tanto</i>.</li>
+<li>Le duo « avant = figuré, après = littéral » (<i>vecchio amico / amico vecchio</i>) est un excellent point à placer à l'oral.</li>
+<li><i>Buon giorno / buona sera / buon appetito</i> : buono tronqué, à connaître en bloc.</li>
 </ul></div>
 </section>
 
 <section class="cap" id="g04" data-liv="A2" data-tab="gram" data-titolo="Preposizioni semplici e articolate">
 <div class="cap-head"><span class="liv a2">A2</span><h2>Le preposizioni : semplici e articolate</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Huit prépositions simples ; cinq d'entre elles fusionnent obligatoirement avec l'article défini.</p>
+<p class="intro">Huit prépositions simples ; cinq d'entre elles fusionnent obligatoirement avec l'article défini.</p>
 
 <h3>1. Le preposizioni articolate</h3>
 <div class="tbl-scroll"><table>
@@ -377,7 +386,7 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <tr><td>aller/être + pays, région</td><td><b>in</b></td><td><i>Vado in Italia, in Sicilia, in Francia.</i></td></tr>
 <tr><td>chez quelqu'un</td><td><b>da</b></td><td><i>Vado dal medico. Sono da Marco.</i></td></tr>
 <tr><td>provenance / agent / depuis</td><td><b>da</b></td><td><i>Vengo dalla stazione. Amato da tutti. Studio l'italiano da sei anni.</i></td></tr>
-<tr><td>« il y a » + durée écoulée</td><td><b>fa</b> (postposé)</td><td><i>Due anni fa.</i> → il y a deux ans.</td></tr>
+<tr><td>« il y a » + durée écoulée</td><td><b>fa</b> (postposé)</td><td><i>Due anni fa.</i> → il y a deux ans.</td></tr>
 <tr><td>possession, matière, contenu</td><td><b>di</b></td><td><i>Il libro di Marco, una maglia di lana, un bicchiere di vino.</i></td></tr>
 <tr><td>usage / destination</td><td><b>da</b></td><td><i>Una tazza da tè, gli occhiali da sole, qualcosa da mangiare.</i></td></tr>
 <tr><td>moyen de transport</td><td><b>in</b></td><td><i>In treno, in macchina, in aereo</i> (mais <i>a piedi</i>).</td></tr>
@@ -388,17 +397,17 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 
 <div class="box evita"><h4>Da evitare</h4><ul>
 <li><span class="ko">✗</span> <i>Vado in Roma</i> → <span class="ok">✓</span> <i>a Roma</i> (ville = a, pays/région = in).</li>
-<li><span class="ko">✗</span> <i>Vado al medico / a casa di il medico</i> → <span class="ok">✓</span> <i>dal medico</i>. « Chez » = <b>da</b>.</li>
-<li><span class="ko">✗</span> <i>C'è due anni</i> pour « il y a deux ans » → <span class="ok">✓</span> <i>due anni fa</i>. <i>C'è/ci sono</i> = existence uniquement.</li>
-<li><span class="ko">✗</span> <i>Studio l'italiano per sei anni / dopo sei anni</i> → <span class="ok">✓</span> <i>da sei anni</i> (action qui dure encore : présent).</li>
+<li><span class="ko">✗</span> <i>Vado al medico / a casa di il medico</i> → <span class="ok">✓</span> <i>dal medico</i>. « Chez » = <b>da</b>.</li>
+<li><span class="ko">✗</span> <i>C'è due anni</i> pour « il y a deux ans » → <span class="ok">✓</span> <i>due anni fa</i>. <i>C'è/ci sono</i> = existence uniquement.</li>
+<li><span class="ko">✗</span> <i>Studio l'italiano per sei anni / dopo sei anni</i> → <span class="ok">✓</span> <i>da sei anni</i> (action qui dure encore : présent).</li>
 <li><span class="ko">✗</span> <i>una tazza di tè</i> quand on veut dire une tasse À thé → <i>da tè</i> = usage, <i>di tè</i> = contenu.</li>
 <li><span class="ko">✗</span> <i>telefonare qualcuno</i> → <span class="ok">✓</span> <i>telefonare A qualcuno</i>.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Le tableau des <i>articolate</i> doit être récitable dans les deux sens : <i>nella, sugli, dall'…</i></li>
-<li><i>Da</i> a quatre visages : chez / provenance / depuis / usage. Le repérer dans les textes fait gagner beaucoup en compréhension.</li>
-<li>« Depuis » + présent italien : <i>Vivo qui da tre anni</i> = j'habite ici depuis trois ans. Structure très valorisée à l'écrit.</li>
-<li>Fiche mentale « verbe + prep » : ajouter chaque nouveau verbe rencontré avec sa préposition, jamais seul.</li>
+<li>Le tableau des <i>articolate</i> doit être récitable dans les deux sens : <i>nella, sugli, dall'…</i></li>
+<li><i>Da</i> a quatre visages : chez / provenance / depuis / usage. Le repérer dans les textes fait gagner beaucoup en compréhension.</li>
+<li>« Depuis » + présent italien : <i>Vivo qui da tre anni</i> = j'habite ici depuis trois ans. Structure très valorisée à l'écrit.</li>
+<li>Fiche mentale « verbe + prep » : ajouter chaque nouveau verbe rencontré avec sa préposition, jamais seul.</li>
 </ul></div>
 </section>
 
@@ -416,39 +425,39 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <tr><td>vous</td><td>il vostro</td><td>la vostra</td><td>i vostri</td><td>le vostre</td></tr>
 <tr><td>ils/elles</td><td>il loro</td><td>la loro</td><td>i loro</td><td>le loro</td></tr>
 </table></div>
-<p class="es"><i>La mia macchina, i miei libri, le sue idee.</i> <span class="tr">→ article + possessif + nom : c'est le schéma par défaut.</span></p>
+<p class="es"><i>La mia macchina, i miei libri, le sue idee.</i> <span class="tr">→ article + possessif + nom : c'est le schéma par défaut.</span></p>
 
 <h3>2. La règle de la famille</h3>
-<p><b>Pas d'article</b> avec les noms de famille au <b>singulier</b> : <i>mia madre, tuo padre, sua sorella, nostro zio</i>.</p>
-<p>Mais l'article <b>revient</b> si : pluriel (<i>i miei fratelli</i>), <i>loro</i> (<i>la loro madre</i>), nom modifié (<i>la mia sorella minore</i>), diminutif/affectif (<i>la mia mamma, il mio papà</i>).</p>
+<p><b>Pas d'article</b> avec les noms de famille au <b>singulier</b> : <i>mia madre, tuo padre, sua sorella, nostro zio</i>.</p>
+<p>Mais l'article <b>revient</b> si : pluriel (<i>i miei fratelli</i>), <i>loro</i> (<i>la loro madre</i>), nom modifié (<i>la mia sorella minore</i>), diminutif/affectif (<i>la mia mamma, il mio papà</i>).</p>
 
 <h3>3. Emplois particuliers</h3>
 <ul>
-<li><i>Suo</i> = « son/sa » (à lui ou à elle) ; <i>Suo</i> avec majuscule = « votre » de politesse (<i>il Suo passaporto</i>).</li>
-<li>Possessif après le nom = expressions : <i>a casa mia, colpa mia, da parte mia, mamma mia!</i></li>
-<li><i>Proprio</i> renforce ou remplace <i>suo/loro</i> quand le possesseur est le sujet : <i>Ognuno pensa ai propri interessi.</i></li>
-<li><i>I miei</i> tout seul = mes parents : <i>Stasera esco con i miei.</i></li>
+<li><i>Suo</i> = « son/sa » (à lui ou à elle) ; <i>Suo</i> avec majuscule = « votre » de politesse (<i>il Suo passaporto</i>).</li>
+<li>Possessif après le nom = expressions : <i>a casa mia, colpa mia, da parte mia, mamma mia!</i></li>
+<li><i>Proprio</i> renforce ou remplace <i>suo/loro</i> quand le possesseur est le sujet : <i>Ognuno pensa ai propri interessi.</i></li>
+<li><i>I miei</i> tout seul = mes parents : <i>Stasera esco con i miei.</i></li>
 </ul>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
 <li><span class="ko">✗</span> <i>Mia macchina è rossa</i> → <span class="ok">✓</span> <i>La mia macchina…</i> L'article est obligatoire (sauf famille sing.).</li>
 <li><span class="ko">✗</span> <i>La mia madre</i> → <span class="ok">✓</span> <i>mia madre</i>. Mais <span class="ok">✓</span> <i>la mia mamma</i>, <span class="ok">✓</span> <i>i miei genitori</i>.</li>
-<li><span class="ko">✗</span> <i>loro padre</i> → <span class="ok">✓</span> <i>il loro padre</i> : avec <i>loro</i>, l'article reste toujours, même devant un nom de famille au singulier.</li>
-<li>Ne pas confondre <i>suo</i> (à lui/elle) et <i>loro</i> (à eux) : « leur maison » = <i>la loro casa</i>, jamais <i>la sua casa</i>.</li>
+<li><span class="ko">✗</span> <i>loro padre</i> → <span class="ok">✓</span> <i>il loro padre</i> : avec <i>loro</i>, l'article reste toujours, même devant un nom de famille au singulier.</li>
+<li>Ne pas confondre <i>suo</i> (à lui/elle) et <i>loro</i> (à eux) : « leur maison » = <i>la loro casa</i>, jamais <i>la sua casa</i>.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Formule à retenir : <b>article + possessif</b>, exception unique = parent proche au singulier, non modifié.</li>
-<li><i>Loro</i> est invariable et garde toujours l'article : deux règles pour le prix d'une.</li>
-<li>Le possessif est souvent omis quand la possession est évidente : <i>Mi metto la giacca</i> (je mets <b>ma</b> veste), <i>Ho perso le chiavi.</i> Plus idiomatique que le calque du français.</li>
-<li>Placer <i>a casa mia / colpa mia</i> à l'oral : petit marqueur d'aisance.</li>
+<li>Formule à retenir : <b>article + possessif</b>, exception unique = parent proche au singulier, non modifié.</li>
+<li><i>Loro</i> est invariable et garde toujours l'article : deux règles pour le prix d'une.</li>
+<li>Le possessif est souvent omis quand la possession est évidente : <i>Mi metto la giacca</i> (je mets <b>ma</b> veste), <i>Ho perso le chiavi.</i> Plus idiomatique que le calque du français.</li>
+<li>Placer <i>a casa mia / colpa mia</i> à l'oral : petit marqueur d'aisance.</li>
 </ul></div>
 </section>
 <section class="cap" id="g06" data-liv="A2" data-tab="gram" data-titolo="I dimostrativi: questo e quello">
 <div class="cap-head"><span class="liv a2">A2</span><h2>I dimostrativi: <i>questo</i> e <i>quello</i></h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Deux démonstratifs seulement : <i>questo</i> (proche) et <i>quello</i> (éloigné). Le piège : devant un nom, <i>quello</i> se décline comme l'article défini.</p>
+<p class="intro">Deux démonstratifs seulement : <i>questo</i> (proche) et <i>quello</i> (éloigné). Le piège : devant un nom, <i>quello</i> se décline comme l'article défini.</p>
 
 <h3>1. Questo (ce…-ci, proche de moi)</h3>
-<p>Quatre formes régulières : <i>questo, questa, questi, queste</i> ; élision possible au singulier : <i>quest'anno, quest'idea</i>.</p>
+<p>Quatre formes régulières : <i>questo, questa, questi, queste</i> ; élision possible au singulier : <i>quest'anno, quest'idea</i>.</p>
 
 <h3>2. Quello adjectif (ce…-là, éloigné)</h3>
 <div class="tbl-scroll"><table>
@@ -460,23 +469,23 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 </table></div>
 
 <h3>3. Quello pronom</h3>
-<p>Comme pronom, formes régulières : <i>quello, quella, quelli, quelle</i>. <i>Preferisco quelli rossi.</i> → Je préfère ceux qui sont rouges. Aussi : <i>quello che</i> = ce que (voir cap. 21).</p>
+<p>Comme pronom, formes régulières : <i>quello, quella, quelli, quelle</i>. <i>Preferisco quelli rossi.</i> → Je préfère ceux qui sont rouges. Aussi : <i>quello che</i> = ce que (voir cap. 21).</p>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
 <li><span class="ko">✗</span> <i>quello ragazzo</i> → <span class="ok">✓</span> <i>quel ragazzo</i>. La forme pleine <i>quello</i> ne s'utilise devant un nom que si l'article serait <i>lo</i>.</li>
 <li><span class="ko">✗</span> <i>quelli studenti</i> → <span class="ok">✓</span> <i>quegli studenti</i>. <i>Quelli</i> est uniquement pronom.</li>
-<li>Pas de « -ci / -là » à traduire : <span class="ok">✓</span> <i>questo libro</i> = ce livre-ci ; le renforcement <i>qui/lì</i> existe (<i>questo qui, quello lì</i>) mais reste familier.</li>
+<li>Pas de « -ci / -là » à traduire : <span class="ok">✓</span> <i>questo libro</i> = ce livre-ci ; le renforcement <i>qui/lì</i> existe (<i>questo qui, quello lì</i>) mais reste familier.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Réutiliser la mécanique des articles : <i>quel/quei</i> ↔ <i>il/i</i> ; <i>quello/quegli</i> ↔ <i>lo/gli</i> ; <i>quell'/quegli</i> ↔ <i>l'/gli</i>. Rien de neuf à apprendre.</li>
-<li><i>Bello</i> suit exactement le même schéma (cap. 3) : deux mots, une seule règle.</li>
-<li><i>Quello che dici è vero</i> : « ce que » = <i>quello che / ciò che</i>, très utile à l'écrit.</li>
+<li>Réutiliser la mécanique des articles : <i>quel/quei</i> ↔ <i>il/i</i> ; <i>quello/quegli</i> ↔ <i>lo/gli</i> ; <i>quell'/quegli</i> ↔ <i>l'/gli</i>. Rien de neuf à apprendre.</li>
+<li><i>Bello</i> suit exactement le même schéma (cap. 3) : deux mots, une seule règle.</li>
+<li><i>Quello che dici è vero</i> : « ce que » = <i>quello che / ciò che</i>, très utile à l'écrit.</li>
 </ul></div>
 </section>
 
 <section class="cap" id="g07" data-liv="A2" data-tab="gram" data-titolo="Il presente indicativo">
 <div class="cap-head"><span class="liv a2">A2</span><h2>Il presente indicativo : les trois groupes et les irréguliers vitaux</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Le présent porte plus de poids qu'en français : il exprime aussi le futur proche et « être en train de ». Ses terminaisons sont la base de tout le système verbal.</p>
+<p class="intro">Le présent porte plus de poids qu'en français : il exprime aussi le futur proche et « être en train de ». Ses terminaisons sont la base de tout le système verbal.</p>
 
 <h3>1. Les trois conjugaisons</h3>
 <div class="tbl-scroll"><table>
@@ -488,12 +497,12 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <tr><td>voi</td><td>parlate</td><td>credete</td><td>dormite</td><td>finite</td></tr>
 <tr><td>loro</td><td>parlano</td><td>credono</td><td>dormono</td><td>fin<b>isc</b>ono</td></tr>
 </table></div>
-<p>Verbes en -isc courants : <i>finire, capire, preferire, pulire, spedire, costruire, colpire</i>. L'infixe -isc- disparaît à <i>noi</i> et <i>voi</i>.</p>
+<p>Verbes en -isc courants : <i>finire, capire, preferire, pulire, spedire, costruire, colpire</i>. L'infixe -isc- disparaît à <i>noi</i> et <i>voi</i>.</p>
 
 <h3>2. Particularités orthographiques</h3>
 <ul>
-<li>-care/-gare gardent le son dur : <i>cerchi, cerchiamo ; paghi, paghiamo</i> (ajout du h).</li>
-<li>-ciare/-giare ne doublent pas le i : <i>cominci, mangiamo</i> (pas <i>mangiiamo</i>).</li>
+<li>-care/-gare gardent le son dur : <i>cerchi, cerchiamo ; paghi, paghiamo</i> (ajout du h).</li>
+<li>-ciare/-giare ne doublent pas le i : <i>cominci, mangiamo</i> (pas <i>mangiiamo</i>).</li>
 </ul>
 
 <h3>3. Les irréguliers du quotidien (à réciter)</h3>
@@ -516,20 +525,20 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 </table></div>
 
 <h3>4. Emplois du présent</h3>
-<p class="es"><i>Domani parto per Napoli.</i> <span class="tr">→ futur proche : le présent suffit.</span> · <i>Vivo qui da due anni.</i> <span class="tr">→ « depuis » : présent obligatoire (le français dit pareil, l'anglais non).</span></p>
+<p class="es"><i>Domani parto per Napoli.</i> <span class="tr">→ futur proche : le présent suffit.</span> · <i>Vivo qui da due anni.</i> <span class="tr">→ « depuis » : présent obligatoire (le français dit pareil, l'anglais non).</span></p>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
-<li>Ne jamais oublier que le sujet est dans la terminaison : les pronoms <i>io, tu…</i> ne s'expriment que pour insister. <span class="ko">✗</span> <i>Io parlo, io vado, io penso…</i> à chaque phrase sonne très français.</li>
-<li><span class="ko">✗</span> <i>tu parlas, lui parle</i> → attention aux calques : <i>tu parli, lui parla</i>.</li>
-<li><span class="ko">✗</span> <i>cerciamo</i> → <span class="ok">✓</span> <i>cerchiamo</i> ; <span class="ko">✗</span> <i>pagiamo</i> → <span class="ok">✓</span> <i>paghiamo</i> : le h protège le son dur.</li>
+<li>Ne jamais oublier que le sujet est dans la terminaison : les pronoms <i>io, tu…</i> ne s'expriment que pour insister. <span class="ko">✗</span> <i>Io parlo, io vado, io penso…</i> à chaque phrase sonne très français.</li>
+<li><span class="ko">✗</span> <i>tu parlas, lui parle</i> → attention aux calques : <i>tu parli, lui parla</i>.</li>
+<li><span class="ko">✗</span> <i>cerciamo</i> → <span class="ok">✓</span> <i>cerchiamo</i> ; <span class="ko">✗</span> <i>pagiamo</i> → <span class="ok">✓</span> <i>paghiamo</i> : le h protège le son dur.</li>
 <li><span class="ko">✗</span> <i>capo, capi</i> pour capire → <span class="ok">✓</span> <i>capisco, capisci</i>. Vérifier si le verbe en -ire est du type -isc.</li>
-<li><i>Lui ha</i> avec h, <i>lui a</i> sans h n'existe pas : <b>ho, hai, ha, hanno</b> prennent un h muet (≠ <i>o</i> « ou », <i>a</i> « à », <i>anno</i> « année »).</li>
+<li><i>Lui ha</i> avec h, <i>lui a</i> sans h n'existe pas : <b>ho, hai, ha, hanno</b> prennent un h muet (≠ <i>o</i> « ou », <i>a</i> « à », <i>anno</i> « année »).</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>La 3e pers. pluriel est toujours accentuée comme le singulier : <i>PARlano, CREdono</i> (ne pas dire « parlAno »).</li>
-<li><i>Noi</i> finit toujours en <b>-iamo</b> au présent, dans les trois groupes (et aussi au subjonctif présent et à l'impératif) : point d'appui fiable.</li>
-<li>Présent + <i>da</i> = depuis : <i>Studio italiano da sette anni</i>, formule utile pour se présenter à l'oral.</li>
-<li>Les 14 irréguliers du tableau sont les plus fréquents : les apprendre en priorité.</li>
+<li>La 3e pers. pluriel est toujours accentuée comme le singulier : <i>PARlano, CREdono</i> (ne pas dire « parlAno »).</li>
+<li><i>Noi</i> finit toujours en <b>-iamo</b> au présent, dans les trois groupes (et aussi au subjonctif présent et à l'impératif) : point d'appui fiable.</li>
+<li>Présent + <i>da</i> = depuis : <i>Studio italiano da sette anni</i>, formule utile pour se présenter à l'oral.</li>
+<li>Les 14 irréguliers du tableau sont les plus fréquents : les apprendre en priorité.</li>
 </ul></div>
 </section>
 
@@ -538,22 +547,22 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <p class="intro">Le temps du passé n° 1 à l'oral comme à l'écrit. Il fonctionne comme le passé composé français, mais le choix de l'auxiliaire et les accords ont leurs propres règles.</p>
 
 <h3>1. Formation</h3>
-<p><b>Présent de <i>avere</i> ou <i>essere</i> + participe passé</b>. Participes réguliers : -are → -ato, -ere → -uto, -ire → -ito (<i>parlato, creduto, dormito</i>).</p>
+<p><b>Présent de <i>avere</i> ou <i>essere</i> + participe passé</b>. Participes réguliers : -are → -ato, -ere → -uto, -ire → -ito (<i>parlato, creduto, dormito</i>).</p>
 
-<h3>2. Essere ou avere ?</h3>
+<h3>2. Essere ou avere ?</h3>
 <div class="tbl-scroll"><table>
 <tr><th>Avere</th><th>Essere</th></tr>
-<tr><td>verbes transitifs (avec COD) : <i>Ho mangiato una pizza. Ho visto Maria.</i></td><td>mouvement/état : <i>andare, venire, arrivare, partire, entrare, uscire, tornare, restare, stare, nascere, morire, diventare</i></td></tr>
-<tr><td>beaucoup d'intransitifs : <i>ho dormito, ho camminato, ho viaggiato, ho riso</i></td><td>tous les réfléchis : <i>mi sono alzato/a</i></td></tr>
-<tr><td><i>piovere</i> : les deux (<i>ha/è piovuto</i>)</td><td>verbes type <i>piacere</i> : <i>mi è piaciuto, è successo, è costato, è sembrato, è bastato</i></td></tr>
+<tr><td>verbes transitifs (avec COD) : <i>Ho mangiato una pizza. Ho visto Maria.</i></td><td>mouvement/état : <i>andare, venire, arrivare, partire, entrare, uscire, tornare, restare, stare, nascere, morire, diventare</i></td></tr>
+<tr><td>beaucoup d'intransitifs : <i>ho dormito, ho camminato, ho viaggiato, ho riso</i></td><td>tous les réfléchis : <i>mi sono alzato/a</i></td></tr>
+<tr><td><i>piovere</i> : les deux (<i>ha/è piovuto</i>)</td><td>verbes type <i>piacere</i> : <i>mi è piaciuto, è successo, è costato, è sembrato, è bastato</i></td></tr>
 </table></div>
 <p class="es"><i>Sono andata a Roma e ho visitato i musei.</i> <span class="tr">→ mouvement avec essere (et accord), action transitive avec avere.</span></p>
-<div class="nota"><b>Cas malins :</b> <i>dovere/potere/volere</i> prennent en principe l'auxiliaire de l'infinitif qui suit : <i>Sono dovuto partire</i> / <i>Ho dovuto studiare</i> (mais <i>ho dovuto</i> partout est toléré). <i>Cambiare, cominciare, finire</i> : avere avec COD, essere sans (<i>Il film è finito / Ho finito i compiti</i>).</div>
+<div class="nota"><b>Cas malins :</b> <i>dovere/potere/volere</i> prennent en principe l'auxiliaire de l'infinitif qui suit : <i>Sono dovuto partire</i> / <i>Ho dovuto studiare</i> (mais <i>ho dovuto</i> partout est toléré). <i>Cambiare, cominciare, finire</i> : avere avec COD, essere sans (<i>Il film è finito / Ho finito i compiti</i>).</div>
 
 <h3>3. Les accords</h3>
 <ul>
-<li>Avec <b>essere</b> : accord avec le sujet, toujours. <i>Maria è partita. I ragazzi sono usciti.</i></li>
-<li>Avec <b>avere</b> : pas d'accord… sauf si un pronom COD <i>lo, la, li, le</i> précède : <i>La pizza? L'ho mangiata. I libri? Li ho letti.</i> (accord obligatoire ; avec <i>mi/ti/ci/vi</i> il est facultatif).</li>
+<li>Avec <b>essere</b> : accord avec le sujet, toujours. <i>Maria è partita. I ragazzi sono usciti.</i></li>
+<li>Avec <b>avere</b> : pas d'accord… sauf si un pronom COD <i>lo, la, li, le</i> précède : <i>La pizza? L'ho mangiata. I libri? Li ho letti.</i> (accord obligatoire ; avec <i>mi/ti/ci/vi</i> il est facultatif).</li>
 </ul>
 
 <h3>4. Participes irréguliers à connaître</h3>
@@ -563,20 +572,20 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <li><span class="ko">✗</span> <i>Ho andato</i> → <span class="ok">✓</span> <i>Sono andato/a</i>. Les verbes de mouvement + essere, avec accord.</li>
 <li><span class="ko">✗</span> <i>Maria è partito</i> → <span class="ok">✓</span> <i>è partita</i>. Avec essere, l'accord n'est pas une option.</li>
 <li><span class="ko">✗</span> <i>L'ho mangiato</i> en parlant de <i>la pizza</i> → <span class="ok">✓</span> <i>L'ho mangiata</i>.</li>
-<li><i>Vivere</i> : « j'ai vécu deux ans à Rome » = <i>Ho vissuto / Sono vissuto due anni a Roma</i> (les deux existent), mais avec COD, toujours avere : <i>Ho vissuto un'esperienza incredibile</i>.</li>
-<li><span class="ko">✗</span> <i>Sono stato andare</i>… ne pas empiler : le passé de <i>andare</i> = <i>sono andato</i>, celui de <i>stare</i> et <i>essere</i> = <i>sono stato</i> (identiques).</li>
+<li><i>Vivere</i> : « j'ai vécu deux ans à Rome » = <i>Ho vissuto / Sono vissuto due anni a Roma</i> (les deux existent), mais avec COD, toujours avere : <i>Ho vissuto un'esperienza incredibile</i>.</li>
+<li><span class="ko">✗</span> <i>Sono stato andare</i>… ne pas empiler : le passé de <i>andare</i> = <i>sono andato</i>, celui de <i>stare</i> et <i>essere</i> = <i>sono stato</i> (identiques).</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Astuce « la maison d'essere » : mouvement d'un point à un autre, changement d'état, naissance/mort, réfléchis, <i>piacere &amp; co</i>. Tout le reste → avere.</li>
-<li>L'accord après <i>lo/la/li/le</i> est un excellent marqueur de niveau à l'écrit : <i>Le foto? Le ho stampate.</i></li>
-<li><i>Essere</i> et <i>stare</i> partagent le participe <i>stato</i> : <i>Sono stato malato</i> (j'ai été malade), <i>Sono stato a Roma</i> (je suis allé/resté à Rome).</li>
-<li>Apprendre chaque participe irrégulier avec son auxiliaire : <i>è nato, è morto, è successo, ha fatto…</i></li>
+<li>Astuce « la maison d'essere » : mouvement d'un point à un autre, changement d'état, naissance/mort, réfléchis, <i>piacere &amp; co</i>. Tout le reste → avere.</li>
+<li>L'accord après <i>lo/la/li/le</i> est un excellent marqueur de niveau à l'écrit : <i>Le foto? Le ho stampate.</i></li>
+<li><i>Essere</i> et <i>stare</i> partagent le participe <i>stato</i> : <i>Sono stato malato</i> (j'ai été malade), <i>Sono stato a Roma</i> (je suis allé/resté à Rome).</li>
+<li>Apprendre chaque participe irrégulier avec son auxiliaire : <i>è nato, è morto, è successo, ha fatto…</i></li>
 </ul></div>
 </section>
 
 <section class="cap" id="g09" data-liv="A2" data-tab="gram" data-titolo="L'imperfetto e l'opposizione col passato prossimo">
 <div class="cap-head"><span class="liv a2">A2</span><h2>L'imperfetto : formes et duel avec le passato prossimo</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Le temps le plus régulier de l'italien : en dehors d'<i>essere</i>, seuls quelques verbes qui reprennent l'ancien radical sont irréguliers. La vraie difficulté n'est pas la forme, c'est le choix imperfetto / passato prossimo.</p>
+<p class="intro">Le temps le plus régulier de l'italien : en dehors d'<i>essere</i>, seuls quelques verbes qui reprennent l'ancien radical sont irréguliers. La vraie difficulté n'est pas la forme, c'est le choix imperfetto / passato prossimo.</p>
 
 <h3>1. Formation</h3>
 <div class="tbl-scroll"><table>
@@ -588,17 +597,17 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <tr><td>voi</td><td>parlavate</td><td>credevate</td><td>dormivate</td><td>eravate</td></tr>
 <tr><td>loro</td><td>parlavano</td><td>credevano</td><td>dormivano</td><td>erano</td></tr>
 </table></div>
-<p>Irréguliers (ils reprennent l'ancien radical) : <i>fare → facevo, dire → dicevo, bere → bevevo, tradurre → traducevo</i> (+ <i>porre → ponevo</i>).</p>
+<p>Irréguliers (ils reprennent l'ancien radical) : <i>fare → facevo, dire → dicevo, bere → bevevo, tradurre → traducevo</i> (+ <i>porre → ponevo</i>).</p>
 
 <h3>2. Emplois de l'imperfetto</h3>
 <ul>
-<li><b>Description</b> dans le passé : <i>Era una bella giornata, il sole splendeva.</i></li>
-<li><b>Habitude</b> : <i>Da bambino andavo al mare ogni estate.</i> → Quand j'étais petit, j'allais…</li>
-<li><b>Action-cadre</b> interrompue : <i>Dormivo quando hai chiamato.</i></li>
-<li><b>États mentaux et physiques</b> : <i>Avevo fame, ero stanco, volevo partire.</i></li>
+<li><b>Description</b> dans le passé : <i>Era una bella giornata, il sole splendeva.</i></li>
+<li><b>Habitude</b> : <i>Da bambino andavo al mare ogni estate.</i> → Quand j'étais petit, j'allais…</li>
+<li><b>Action-cadre</b> interrompue : <i>Dormivo quando hai chiamato.</i></li>
+<li><b>États mentaux et physiques</b> : <i>Avevo fame, ero stanco, volevo partire.</i></li>
 </ul>
 
-<h3>3. Le duel : imperfetto vs passato prossimo</h3>
+<h3>3. Le duel : imperfetto vs passato prossimo</h3>
 <div class="tbl-scroll"><table>
 <tr><th>Imperfetto = la toile de fond</th><th>Passato prossimo = l'événement</th></tr>
 <tr><td>Comment c'était (durée floue, pas de bornes)</td><td>Ce qui s'est passé (action complète, datable)</td></tr>
@@ -609,21 +618,21 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 </table></div>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
-<li><span class="ko">✗</span> <i>Quando ero arrivato, pioveva</i> pour « quand je suis arrivé » → <span class="ok">✓</span> <i>Quando sono arrivato, pioveva.</i> L'événement ponctuel reste au passato prossimo.</li>
-<li><span class="ko">✗</span> <i>parlavono</i> → <span class="ok">✓</span> <i>parlavano</i>. Et l'accent tonique reste sur -A- : <i>parlAvano</i>.</li>
+<li><span class="ko">✗</span> <i>Quando ero arrivato, pioveva</i> pour « quand je suis arrivé » → <span class="ok">✓</span> <i>Quando sono arrivato, pioveva.</i> L'événement ponctuel reste au passato prossimo.</li>
+<li><span class="ko">✗</span> <i>parlavono</i> → <span class="ok">✓</span> <i>parlavano</i>. Et l'accent tonique reste sur -A- : <i>parlAvano</i>.</li>
 <li><span class="ko">✗</span> <i>ero fatto, era detto</i> comme imparfaits de fare/dire → <span class="ok">✓</span> <i>facevo, dicevo</i>.</li>
-<li>Ne pas traduire « c'était » systématiquement par <i>è stato</i> : la description passée = <i>era</i>. <i>È stato</i> = bilan d'événement (<i>È stata una bella serata!</i>).</li>
+<li>Ne pas traduire « c'était » systématiquement par <i>è stato</i> : la description passée = <i>era</i>. <i>È stato</i> = bilan d'événement (<i>È stata una bella serata!</i>).</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Question-test : « Combien de temps ? Jusqu'à quand ? » Si la réponse est floue ou sans importance → imperfetto ; si l'action est bornée, close, et compte comme un fait → passato prossimo.</li>
-<li>Le couple <i>Mentre + imperfetto, passato prossimo</i> sert à raconter : <i>Mentre studiavo, è arrivato un messaggio.</i></li>
+<li>Question-test : « Combien de temps ? Jusqu'à quand ? » Si la réponse est floue ou sans importance → imperfetto ; si l'action est bornée, close, et compte comme un fait → passato prossimo.</li>
+<li>Le couple <i>Mentre + imperfetto, passato prossimo</i> sert à raconter : <i>Mentre studiavo, è arrivato un messaggio.</i></li>
 <li><i>Conoscere, sapere, volere, potere, dovere</i> changent de sens selon le temps (tableau ci-dessus).</li>
-<li>À l'oral, raconter = alterner : décor à l'imperfetto, actions au passato prossimo. S'entraîner en racontant sa journée.</li>
+<li>À l'oral, raconter = alterner : décor à l'imperfetto, actions au passato prossimo. S'entraîner en racontant sa journée.</li>
 </ul></div>
 </section>
 <section class="cap" id="g10" data-liv="A2" data-tab="gram" data-titolo="Il futuro semplice e anteriore">
 <div class="cap-head"><span class="liv a2">A2</span><h2>Il futuro : semplice e anteriore</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Terminaisons uniques pour tous les verbes ; seule la voyelle du radical change. Le futur italien sert aussi à exprimer une supposition.</p>
+<p class="intro">Terminaisons uniques pour tous les verbes ; seule la voyelle du radical change. Le futur italien sert aussi à exprimer une supposition.</p>
 
 <h3>1. Formation</h3>
 <div class="tbl-scroll"><table>
@@ -635,7 +644,7 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <tr><td>voi</td><td>parlerete</td><td>crederete</td><td>dormirete</td></tr>
 <tr><td>loro</td><td>parleranno</td><td>crederanno</td><td>dormiranno</td></tr>
 </table></div>
-<p>Noter : les verbes en -ARE passent à <b>-er-</b> (<i>parlerò</i>, pas <i>parlarò</i>). Orthographe : <i>cercherò, pagherò</i> (h) ; <i>comincerò, mangerò</i> (le i tombe).</p>
+<p>Noter : les verbes en -ARE passent à <b>-er-</b> (<i>parlerò</i>, pas <i>parlarò</i>). Orthographe : <i>cercherò, pagherò</i> (h) ; <i>comincerò, mangerò</i> (le i tombe).</p>
 
 <h3>2. Radicaux irréguliers (valables aussi au conditionnel)</h3>
 <div class="tbl-scroll"><table>
@@ -646,60 +655,60 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 </table></div>
 
 <h3>3. Le futuro anteriore</h3>
-<p><i>Avrò/sarò + participio</i> : action future antérieure à une autre. <i>Quando avrò finito, ti chiamerò.</i> → Quand j'aurai fini, je t'appellerai.</p>
+<p><i>Avrò/sarò + participio</i> : action future antérieure à une autre. <i>Quando avrò finito, ti chiamerò.</i> → Quand j'aurai fini, je t'appellerai.</p>
 
 <h3>4. Le futur de probabilité</h3>
 <p class="es"><i>Che ore sono? — Saranno le otto.</i> <span class="tr">→ Il doit être environ 8 h.</span> · <i>Dov'è Marco? — Sarà uscito.</i> <span class="tr">→ Il a dû sortir.</span></p>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
 <li><span class="ko">✗</span> <i>parlarò</i> → <span class="ok">✓</span> <i>parlerò</i>. Le -a- des verbes en -are devient -e-.</li>
-<li><span class="ko">✗</span> <i>volerò</i> pour « je voudrai » → <span class="ok">✓</span> <i>vorrò</i> (<i>volerò</i> est le futur de <i>volare</i>, voler).</li>
-<li><span class="ko">✗</span> <i>Quando finirò, ti chiamerò</i> n'est pas faux, mais après <i>quando/appena</i>, l'italien préfère marquer l'antériorité : <i>Quando avrò finito…</i></li>
-<li>Après <i>se</i> (si hypothétique), le futur est possible en italien, contrairement au français : <i>Se avrò tempo, verrò</i>, mais ne jamais y mettre de conditionnel.</li>
+<li><span class="ko">✗</span> <i>volerò</i> pour « je voudrai » → <span class="ok">✓</span> <i>vorrò</i> (<i>volerò</i> est le futur de <i>volare</i>, voler).</li>
+<li><span class="ko">✗</span> <i>Quando finirò, ti chiamerò</i> n'est pas faux, mais après <i>quando/appena</i>, l'italien préfère marquer l'antériorité : <i>Quando avrò finito…</i></li>
+<li>Après <i>se</i> (si hypothétique), le futur est possible en italien, contrairement au français : <i>Se avrò tempo, verrò</i>, mais ne jamais y mettre de conditionnel.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Un radical de futur appris = un conditionnel gratuit : <i>vorrò → vorrei, sarò → sarei</i> (mêmes radicaux, voir cap. 17).</li>
+<li>Un radical de futur appris = un conditionnel gratuit : <i>vorrò → vorrei, sarò → sarei</i> (mêmes radicaux, voir cap. 17).</li>
 <li>Le futur de probabilité (<i>Sarà stanco</i> = il doit être fatigué) est une tournure courante à l'oral.</li>
-<li>Accents obligatoires à l'écrit sur <i>-ò</i> et <i>-à</i> : <i>parlerò, parlerà</i>.</li>
-<li>Pour un futur proche et sûr, le présent suffit : <i>Domani vado a Roma.</i> Le futur ajoute distance ou incertitude.</li>
+<li>Accents obligatoires à l'écrit sur <i>-ò</i> et <i>-à</i> : <i>parlerò, parlerà</i>.</li>
+<li>Pour un futur proche et sûr, le présent suffit : <i>Domani vado a Roma.</i> Le futur ajoute distance ou incertitude.</li>
 </ul></div>
 </section>
 
 <section class="cap" id="g11" data-liv="A2" data-tab="gram" data-titolo="I verbi riflessivi">
 <div class="cap-head"><span class="liv a2">A2</span><h2>I verbi riflessivi e reciproci</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Même logique qu'en français (<i>mi, ti, si, ci, vi, si</i>), avec deux différences : l'auxiliaire est toujours <i>essere</i>, et le pronom s'accroche à l'infinitif.</p>
+<p class="intro">Même logique qu'en français (<i>mi, ti, si, ci, vi, si</i>), avec deux différences : l'auxiliaire est toujours <i>essere</i>, et le pronom s'accroche à l'infinitif.</p>
 
-<h3>1. Conjugaison type : alzarsi (se lever)</h3>
-<p class="es"><i>Mi alzo, ti alzi, si alza, ci alziamo, vi alzate, si alzano.</i> · Passé : <i>Mi sono alzato/a presto.</i></p>
+<h3>1. Conjugaison type : alzarsi (se lever)</h3>
+<p class="es"><i>Mi alzo, ti alzi, si alza, ci alziamo, vi alzate, si alzano.</i> · Passé : <i>Mi sono alzato/a presto.</i></p>
 
 <h3>2. Le pronom se déplace</h3>
 <ul>
-<li>Avec un infinitif, le pronom se soude à la fin : <i>Devo alzarmi presto</i> (ou <i>Mi devo alzare</i> : les deux sont corrects).</li>
-<li>À l'impératif affirmatif aussi : <i>Alzati! Sbrigati!</i> (voir cap. 16).</li>
-<li>Au gérondif : <i>alzandomi</i>.</li>
+<li>Avec un infinitif, le pronom se soude à la fin : <i>Devo alzarmi presto</i> (ou <i>Mi devo alzare</i> : les deux sont corrects).</li>
+<li>À l'impératif affirmatif aussi : <i>Alzati! Sbrigati!</i> (voir cap. 16).</li>
+<li>Au gérondif : <i>alzandomi</i>.</li>
 </ul>
 
 <h3>3. Réciproques et pronominaux courants</h3>
-<p class="es"><i>Ci vediamo domani! Ci sentiamo!</i> <span class="tr">→ On se voit demain ! On s'appelle ! (réciproque)</span></p>
-<p>Verbes très fréquents : <i>svegliarsi, alzarsi, lavarsi, vestirsi, divertirsi, annoiarsi, arrabbiarsi, sposarsi, fermarsi, ricordarsi (di), dimenticarsi (di), accorgersi (di), trovarsi, sentirsi, chiamarsi, iscriversi (a), laurearsi, trasferirsi, abituarsi (a).</i></p>
+<p class="es"><i>Ci vediamo domani! Ci sentiamo!</i> <span class="tr">→ On se voit demain ! On s'appelle ! (réciproque)</span></p>
+<p>Verbes très fréquents : <i>svegliarsi, alzarsi, lavarsi, vestirsi, divertirsi, annoiarsi, arrabbiarsi, sposarsi, fermarsi, ricordarsi (di), dimenticarsi (di), accorgersi (di), trovarsi, sentirsi, chiamarsi, iscriversi (a), laurearsi, trasferirsi, abituarsi (a).</i></p>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
 <li><span class="ko">✗</span> <i>Mi ho alzato</i> → <span class="ok">✓</span> <i>Mi sono alzato/a</i>. Réfléchi = <b>essere</b>, sans exception, avec accord.</li>
 <li><span class="ko">✗</span> <i>Devo mi alzare</i> → <span class="ok">✓</span> <i>Devo alzarmi</i> ou <i>Mi devo alzare</i>. Jamais le pronom coincé entre les deux verbes.</li>
 <li><span class="ko">✗</span> <i>Io chiamo Marco</i> pour se présenter → <span class="ok">✓</span> <i>Mi chiamo Marco</i> (<i>chiamare</i> = appeler quelqu'un).</li>
-<li>Attention aux verbes réfléchis en italien mais pas en français : <i>laurearsi</i> (obtenir son diplôme), <i>congratularsi con</i> (féliciter), <i>ammalarsi</i> (tomber malade).</li>
+<li>Attention aux verbes réfléchis en italien mais pas en français : <i>laurearsi</i> (obtenir son diplôme), <i>congratularsi con</i> (féliciter), <i>ammalarsi</i> (tomber malade).</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Formule passé : <b>mi/ti/si… + essere + participe accordé</b>. <i>Le ragazze si sono divertite.</i></li>
-<li><i>Ci vediamo, ci sentiamo, ci becchiamo</i> (fam.) : clôtures de dialogue courantes à l'oral.</li>
-<li>Beaucoup de verbes existent en version simple/pronominale avec nuance : <i>ricordare</i> (rappeler) / <i>ricordarsi di</i> (se souvenir de) ; <i>sentire</i> (entendre) / <i>sentirsi</i> (se sentir).</li>
-<li>La montée du pronom avec les modaux (<i>mi devo alzare</i>) est un signe d'italien naturel : varier les deux constructions.</li>
+<li>Formule passé : <b>mi/ti/si… + essere + participe accordé</b>. <i>Le ragazze si sono divertite.</i></li>
+<li><i>Ci vediamo, ci sentiamo, ci becchiamo</i> (fam.) : clôtures de dialogue courantes à l'oral.</li>
+<li>Beaucoup de verbes existent en version simple/pronominale avec nuance : <i>ricordare</i> (rappeler) / <i>ricordarsi di</i> (se souvenir de) ; <i>sentire</i> (entendre) / <i>sentirsi</i> (se sentir).</li>
+<li>La montée du pronom avec les modaux (<i>mi devo alzare</i>) est un signe d'italien naturel : varier les deux constructions.</li>
 </ul></div>
 </section>
 
 <section class="cap" id="g12" data-liv="A2" data-tab="gram" data-titolo="Piacere e costruzioni simili">
 <div class="cap-head"><span class="liv a2">A2</span><h2><i>Piacere</i> e i verbi «alla rovescia»</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">« J'aime la pizza » se dit littéralement « la pizza plaît à moi ». Le sujet grammatical est la chose aimée : tout découle de ce renversement.</p>
+<p class="intro">« J'aime la pizza » se dit littéralement « la pizza plaît à moi ». Le sujet grammatical est la chose aimée : tout découle de ce renversement.</p>
 
 <h3>1. La construction</h3>
 <div class="tbl-scroll"><table>
@@ -709,70 +718,70 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <tr><td>J'aime danser</td><td><i>Mi piace ballare</i></td><td>infinitif = singulier</td></tr>
 <tr><td>Marco aime le foot</td><td><i>A Marco piace il calcio</i></td><td>personne = <i>a</i> + nom ou pronom indirect</td></tr>
 </table></div>
-<p>Pronoms indirects : <i>mi, ti, gli/le, ci, vi, gli</i>, ou formes toniques : <i>a me, a te, a lui/a lei, a noi, a voi, a loro</i>.</p>
+<p>Pronoms indirects : <i>mi, ti, gli/le, ci, vi, gli</i>, ou formes toniques : <i>a me, a te, a lui/a lei, a noi, a voi, a loro</i>.</p>
 
 <h3>2. Au passé</h3>
 <p class="es"><i>Il film mi è piaciuto. La mostra ci è piaciuta molto. I musei? Non mi sono piaciuti.</i> <span class="tr">→ essere + accord avec la chose aimée.</span></p>
 
 <h3>3. La même famille</h3>
-<p><i>Mancare</i> (manquer : <i>Mi manchi</i> = tu me manques), <i>servire</i> (avoir besoin : <i>Mi serve una penna</i>), <i>bastare</i> (<i>Mi bastano dieci euro</i>), <i>interessare, sembrare, succedere, dispiacere</i> (<i>Mi dispiace</i> = je suis désolé), <i>fare male</i> (<i>Mi fa male la testa</i> = j'ai mal à la tête).</p>
+<p><i>Mancare</i> (manquer : <i>Mi manchi</i> = tu me manques), <i>servire</i> (avoir besoin : <i>Mi serve una penna</i>), <i>bastare</i> (<i>Mi bastano dieci euro</i>), <i>interessare, sembrare, succedere, dispiacere</i> (<i>Mi dispiace</i> = je suis désolé), <i>fare male</i> (<i>Mi fa male la testa</i> = j'ai mal à la tête).</p>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
 <li><span class="ko">✗</span> <i>Io piaccio la pizza</i> → <span class="ok">✓</span> <i>Mi piace la pizza</i>. (<i>Io piaccio</i> = je plais.)</li>
-<li><span class="ko">✗</span> <i>Mi piace gli spaghetti</i> → <span class="ok">✓</span> <i>Mi piacciono</i> : accord avec le sujet réel.</li>
-<li>Le sens s'inverse : <i>Mi manchi</i> = « tu me manques » (littéralement « tu manques à moi ») ; <span class="ko">✗</span> <i>Ti manco</i> ne veut pas dire « tu me manques » mais « je te manque ».</li>
-<li><span class="ko">✗</span> <i>A Marco gli piace</i> → doublon à éviter à l'écrit : <i>A Marco piace</i> suffit.</li>
-<li><span class="ko">✗</span> <i>Il film m'ha piaciuto</i> → <span class="ok">✓</span> <i>mi è piaciuto</i> : auxiliaire essere.</li>
+<li><span class="ko">✗</span> <i>Mi piace gli spaghetti</i> → <span class="ok">✓</span> <i>Mi piacciono</i> : accord avec le sujet réel.</li>
+<li>Le sens s'inverse : <i>Mi manchi</i> = « tu me manques » (littéralement « tu manques à moi ») ; <span class="ko">✗</span> <i>Ti manco</i> ne veut pas dire « tu me manques » mais « je te manque ».</li>
+<li><span class="ko">✗</span> <i>A Marco gli piace</i> → doublon à éviter à l'écrit : <i>A Marco piace</i> suffit.</li>
+<li><span class="ko">✗</span> <i>Il film m'ha piaciuto</i> → <span class="ok">✓</span> <i>mi è piaciuto</i> : auxiliaire essere.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Réflexe en deux questions : qui apprécie ? → pronom indirect. Qu'est-ce qui est apprécié ? → c'est le sujet, il commande le verbe.</li>
-<li><i>Mi piacerebbe + infinitif</i> = j'aimerais… : la formule courante pour exprimer un souhait à l'oral.</li>
-<li>Nuancer : <i>mi piace molto / mi piace un sacco (fam.) / non mi piace per niente / odio</i>.</li>
+<li>Réflexe en deux questions : qui apprécie ? → pronom indirect. Qu'est-ce qui est apprécié ? → c'est le sujet, il commande le verbe.</li>
+<li><i>Mi piacerebbe + infinitif</i> = j'aimerais… : la formule courante pour exprimer un souhait à l'oral.</li>
+<li>Nuancer : <i>mi piace molto / mi piace un sacco (fam.) / non mi piace per niente / odio</i>.</li>
 <li><i>Anche a me / Neanche a me</i> = moi aussi / moi non plus (en réponse à <i>mi piace</i>), et non <i>anch'io</i> dans ce cas.</li>
 </ul></div>
 </section>
 
 <section class="cap" id="g13" data-liv="A2" data-tab="gram" data-titolo="C'è, ci sono; le particelle ci e ne">
 <div class="cap-head"><span class="liv a2">A2</span><h2><i>C'è / ci sono</i> e le particelle <i>ci</i> e <i>ne</i></h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Deux petites particules omniprésentes. <i>Ci</i> remplace un lieu (« y »), <i>ne</i> remplace une quantité ou un complément en <i>di</i> (« en »).</p>
+<p class="intro">Deux petites particules omniprésentes. <i>Ci</i> remplace un lieu (« y »), <i>ne</i> remplace une quantité ou un complément en <i>di</i> (« en »).</p>
 
 <h3>1. C'è / ci sono (il y a)</h3>
-<p class="es"><i>C'è un problema. Ci sono molti turisti.</i> <span class="tr">→ accord obligatoire avec ce qui suit : singulier → c'è, pluriel → ci sono.</span></p>
-<p>Au passé : <i>c'era / c'erano</i> (description), <i>c'è stato / ci sono stati</i> (événement).</p>
+<p class="es"><i>C'è un problema. Ci sono molti turisti.</i> <span class="tr">→ accord obligatoire avec ce qui suit : singulier → c'è, pluriel → ci sono.</span></p>
+<p>Au passé : <i>c'era / c'erano</i> (description), <i>c'è stato / ci sono stati</i> (événement).</p>
 
 <h3>2. Ci (= y)</h3>
 <ul>
-<li>Lieu : <i>Vai a Roma? — Sì, ci vado domani.</i> → j'y vais.</li>
-<li>Avec <i>a</i> + chose : <i>Pensi all'esame? — Sì, ci penso sempre.</i> → j'y pense.</li>
-<li>Dans des verbes figés : <i>crederci</i> (y croire), <i>riuscirci</i> (y arriver), <i>tenerci</i> (y tenir), <i>metterci</i> (mettre du temps), <i>volerci</i> (falloir), voir cap. 22.</li>
+<li>Lieu : <i>Vai a Roma? — Sì, ci vado domani.</i> → j'y vais.</li>
+<li>Avec <i>a</i> + chose : <i>Pensi all'esame? — Sì, ci penso sempre.</i> → j'y pense.</li>
+<li>Dans des verbes figés : <i>crederci</i> (y croire), <i>riuscirci</i> (y arriver), <i>tenerci</i> (y tenir), <i>metterci</i> (mettre du temps), <i>volerci</i> (falloir), voir cap. 22.</li>
 </ul>
 
 <h3>3. Ne (= en)</h3>
 <ul>
-<li>Quantité : <i>Quanti caffè bevi? — Ne bevo tre.</i> → j'en bois trois. <i>Ne voglio un po'. Non ne ho.</i></li>
-<li>Complément en <i>di</i> : <i>Parliamo del progetto? — Sì, parliamone. Che ne pensi?</i> → qu'en penses-tu ?</li>
-<li>Au passé, <b>accord</b> avec la quantité : <i>Quante pizze hai mangiato? — Ne ho mangiate due.</i></li>
+<li>Quantité : <i>Quanti caffè bevi? — Ne bevo tre.</i> → j'en bois trois. <i>Ne voglio un po'. Non ne ho.</i></li>
+<li>Complément en <i>di</i> : <i>Parliamo del progetto? — Sì, parliamone. Che ne pensi?</i> → qu'en penses-tu ?</li>
+<li>Au passé, <b>accord</b> avec la quantité : <i>Quante pizze hai mangiato? — Ne ho mangiate due.</i></li>
 </ul>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
-<li><span class="ko">✗</span> <i>C'è molti turisti</i> → <span class="ok">✓</span> <i>Ci sono molti turisti</i>. L'accord est obligatoire (le français « il y a » est invariable, pas l'italien).</li>
-<li><span class="ko">✗</span> utiliser <i>c'è</i> pour le temps : « il y a deux ans » = <i>due anni fa</i> (cap. 4), jamais <i>c'è due anni</i>.</li>
-<li><span class="ko">✗</span> <i>Ho tre</i> pour « j'en ai trois » → <span class="ok">✓</span> <i>Ne ho tre</i>. Avec un nombre sans nom, <i>ne</i> est obligatoire.</li>
-<li><span class="ko">✗</span> <i>Ne ho mangiato due</i> (en parlant de pizzas) → <span class="ok">✓</span> <i>Ne ho mangiate due</i> : accord avec ne quantitatif.</li>
-<li>Ne pas confondre <i>ci</i> (y) et <i>ci</i> (nous) : <i>Ci vediamo</i> = on se voit ; <i>Ci vado</i> = j'y vais. Le contexte tranche.</li>
+<li><span class="ko">✗</span> <i>C'è molti turisti</i> → <span class="ok">✓</span> <i>Ci sono molti turisti</i>. L'accord est obligatoire (le français « il y a » est invariable, pas l'italien).</li>
+<li><span class="ko">✗</span> utiliser <i>c'è</i> pour le temps : « il y a deux ans » = <i>due anni fa</i> (cap. 4), jamais <i>c'è due anni</i>.</li>
+<li><span class="ko">✗</span> <i>Ho tre</i> pour « j'en ai trois » → <span class="ok">✓</span> <i>Ne ho tre</i>. Avec un nombre sans nom, <i>ne</i> est obligatoire.</li>
+<li><span class="ko">✗</span> <i>Ne ho mangiato due</i> (en parlant de pizzas) → <span class="ok">✓</span> <i>Ne ho mangiate due</i> : accord avec ne quantitatif.</li>
+<li>Ne pas confondre <i>ci</i> (y) et <i>ci</i> (nous) : <i>Ci vediamo</i> = on se voit ; <i>Ci vado</i> = j'y vais. Le contexte tranche.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Test rapide : le complément commence par <i>a</i>/lieu → <i>ci</i> ; par <i>di</i>/quantité → <i>ne</i>.</li>
-<li><i>Che ne pensi? / Che ne dici?</i> : deux ouvertures de dialogue idéales à l'oral d'interaction.</li>
-<li><i>Ce n'è / ce ne sono</i> : combinaison c'è + ne : <i>Quanti musei ci sono? — Ce ne sono molti.</i></li>
-<li>Répondre à une question avec <i>ci/ne</i> au lieu de répéter le nom : c'est ce qu'on attend en interaction.</li>
+<li>Test rapide : le complément commence par <i>a</i>/lieu → <i>ci</i> ; par <i>di</i>/quantité → <i>ne</i>.</li>
+<li><i>Che ne pensi? / Che ne dici?</i> : deux ouvertures de dialogue idéales à l'oral d'interaction.</li>
+<li><i>Ce n'è / ce ne sono</i> : combinaison c'è + ne : <i>Quanti musei ci sono? — Ce ne sono molti.</i></li>
+<li>Répondre à une question avec <i>ci/ne</i> au lieu de répéter le nom : c'est ce qu'on attend en interaction.</li>
 </ul></div>
 </section>
 <!-- ============ GRAMMATICA B1 ============ -->
 
 <section class="cap" id="g14" data-liv="B1" data-tab="gram" data-titolo="Pronomi diretti e indiretti">
 <div class="cap-head"><span class="liv b1">B1</span><h2>I pronomi diretti e indiretti</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">COD (diretto) et COI (indiretto) : les formes divergent à la 3e personne, exactement là où le français ne fait presque pas de différence.</p>
+<p class="intro">COD (diretto) et COI (indiretto) : les formes divergent à la 3e personne, exactement là où le français ne fait presque pas de différence.</p>
 
 <h3>1. Les formes atones (avant le verbe)</h3>
 <div class="tbl-scroll"><table>
@@ -790,35 +799,35 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 
 <h3>2. Position</h3>
 <ul>
-<li>Avant le verbe conjugué : <i>Ti chiamo stasera.</i></li>
-<li>Soudé à l'infinitif (qui perd son -e) : <i>Voglio vederti / Ti voglio vedere.</i></li>
-<li>Soudé au gérondif et à l'impératif : <i>vedendolo, chiamami!</i></li>
+<li>Avant le verbe conjugué : <i>Ti chiamo stasera.</i></li>
+<li>Soudé à l'infinitif (qui perd son -e) : <i>Voglio vederti / Ti voglio vedere.</i></li>
+<li>Soudé au gérondif et à l'impératif : <i>vedendolo, chiamami!</i></li>
 </ul>
 
 <h3>3. Accord au passato prossimo</h3>
 <p class="es"><i>Hai visto Maria? — Sì, l'ho vista. Hai comprato i biglietti? — Sì, li ho comprati.</i> <span class="tr">→ avec lo/la/li/le devant avere, l'accord du participe est obligatoire.</span></p>
 
 <h3>4. Formes toniques (après le verbe, pour insister)</h3>
-<p><i>me, te, lui, lei, noi, voi, loro</i> : <i>Cercano te, non me. Parlo con lui. Secondo me…</i></p>
+<p><i>me, te, lui, lei, noi, voi, loro</i> : <i>Cercano te, non me. Parlo con lui. Secondo me…</i></p>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
-<li><span class="ko">✗</span> <i>Lo telefono</i> → <span class="ok">✓</span> <i>Gli telefono</i>. Vérifier la construction italienne, pas la française : <i>telefonare A, chiedere A, rispondere A, dire A</i> → pronom indirect.</li>
-<li><span class="ko">✗</span> <i>Le vedo</i> pour « je le vois » → <span class="ok">✓</span> <i>Lo vedo</i>. <i>Le</i> = à elle (COI) ou les (fém. COD).</li>
-<li><span class="ko">✗</span> <i>Gli scrivo</i> pour « je lui écris » à une femme → <span class="ok">✓</span> <i>Le scrivo</i>. <i>Gli</i> ≠ <i>le</i> : distinction à maîtriser au niveau B1.</li>
-<li><span class="ko">✗</span> <i>aiutare a qualcuno</i> → <span class="ok">✓</span> <i>aiutare qualcuno</i> (COD) : <i>Lo aiuto</i>. De même <i>ascoltare, aspettare, cercare, guardare</i> sont directs (pas de préposition, comme en français « écouter, attendre, chercher qqn » ; c'est l'anglais, <i>listen to, wait for, look for</i>, qui peut induire en erreur).</li>
+<li><span class="ko">✗</span> <i>Lo telefono</i> → <span class="ok">✓</span> <i>Gli telefono</i>. Vérifier la construction italienne, pas la française : <i>telefonare A, chiedere A, rispondere A, dire A</i> → pronom indirect.</li>
+<li><span class="ko">✗</span> <i>Le vedo</i> pour « je le vois » → <span class="ok">✓</span> <i>Lo vedo</i>. <i>Le</i> = à elle (COI) ou les (fém. COD).</li>
+<li><span class="ko">✗</span> <i>Gli scrivo</i> pour « je lui écris » à une femme → <span class="ok">✓</span> <i>Le scrivo</i>. <i>Gli</i> ≠ <i>le</i> : distinction à maîtriser au niveau B1.</li>
+<li><span class="ko">✗</span> <i>aiutare a qualcuno</i> → <span class="ok">✓</span> <i>aiutare qualcuno</i> (COD) : <i>Lo aiuto</i>. De même <i>ascoltare, aspettare, cercare, guardare</i> sont directs (pas de préposition, comme en français « écouter, attendre, chercher qqn » ; c'est l'anglais, <i>listen to, wait for, look for</i>, qui peut induire en erreur).</li>
 <li><span class="ko">✗</span> <i>Li ho visto</i> → <span class="ok">✓</span> <i>Li ho visti</i>. Accord obligatoire.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Toute la difficulté tient en quatre cases : <b>lo/la/li/le</b> (COD) vs <b>gli/le/gli</b> (COI). Les réciter en binômes : <i>lo vedo / gli parlo ; la vedo / le parlo</i>.</li>
-<li>Question-test : le verbe se construit-il avec <i>a</i> ? (<i>parlare a, dare a, chiedere a</i>…) → indirect.</li>
-<li><i>La</i> majuscule = « vous » de politesse COD (<i>La ringrazio</i>), <i>Le</i> = COI (<i>Le scrivo per…</i>) : nécessaire pour une lettre formelle au bac.</li>
-<li>La double position avec modal (<i>ti voglio vedere / voglio vederti</i>) : les deux sont justes, alterner pour la fluidité.</li>
+<li>Toute la difficulté tient en quatre cases : <b>lo/la/li/le</b> (COD) vs <b>gli/le/gli</b> (COI). Les réciter en binômes : <i>lo vedo / gli parlo ; la vedo / le parlo</i>.</li>
+<li>Question-test : le verbe se construit-il avec <i>a</i> ? (<i>parlare a, dare a, chiedere a</i>…) → indirect.</li>
+<li><i>La</i> majuscule = « vous » de politesse COD (<i>La ringrazio</i>), <i>Le</i> = COI (<i>Le scrivo per…</i>) : nécessaire pour une lettre formelle au bac.</li>
+<li>La double position avec modal (<i>ti voglio vedere / voglio vederti</i>) : les deux sont justes, alterner pour la fluidité.</li>
 </ul></div>
 </section>
 
 <section class="cap" id="g15" data-liv="B1" data-tab="gram" data-titolo="I pronomi combinati">
 <div class="cap-head"><span class="liv b1">B1</span><h2>I pronomi combinati (<i>me lo, te la, glielo…</i>)</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Quand un COI et un COD se rencontrent, l'italien les fusionne : le COI passe en premier et son -i devient -e.</p>
+<p class="intro">Quand un COI et un COD se rencontrent, l'italien les fusionne : le COI passe en premier et son -i devient -e.</p>
 
 <h3>1. Le tableau</h3>
 <div class="tbl-scroll"><table>
@@ -830,32 +839,32 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <tr><td>vi</td><td>ve lo</td><td>ve la</td><td>ve li</td><td>ve le</td><td>ve ne</td></tr>
 <tr><td>si (réfléchi)</td><td>se lo</td><td>se la</td><td>se li</td><td>se le</td><td>se ne</td></tr>
 </table></div>
-<p class="es"><i>Mi presti il libro? — Sì, te lo presto. Hai dato le chiavi a Marco? — Sì, gliele ho date.</i> <span class="tr">→ noter l'accord : glieLE ho datE.</span></p>
+<p class="es"><i>Mi presti il libro? — Sì, te lo presto. Hai dato le chiavi a Marco? — Sì, gliele ho date.</i> <span class="tr">→ noter l'accord : glieLE ho datE.</span></p>
 
 <h3>2. Points de fonctionnement</h3>
 <ul>
-<li><b>Glielo</b> s'écrit en un mot et vaut pour « à lui », « à elle » et « à vous (Lei) » : le contexte précise.</li>
-<li>Avec infinitif/impératif, tout se soude : <i>Puoi prestarmelo? Dammelo! Parlagliene.</i></li>
-<li>Réfléchi + COD ou <i>ne</i> : <i>Me la cavo</i> (je me débrouille), <i>Se n'è andato</i> (il s'en est allé).</li>
+<li><b>Glielo</b> s'écrit en un mot et vaut pour « à lui », « à elle » et « à vous (Lei) » : le contexte précise.</li>
+<li>Avec infinitif/impératif, tout se soude : <i>Puoi prestarmelo? Dammelo! Parlagliene.</i></li>
+<li>Réfléchi + COD ou <i>ne</i> : <i>Me la cavo</i> (je me débrouille), <i>Se n'è andato</i> (il s'en est allé).</li>
 </ul>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
 <li><span class="ko">✗</span> <i>Mi lo presti?</i> → <span class="ok">✓</span> <i>Me lo presti?</i> Le -i devient -e devant lo/la/li/le/ne.</li>
-<li><span class="ko">✗</span> ordre français « le lui » : <span class="ok">✓</span> l'italien met toujours l'indirect d'abord : <i>glielo</i> (= le lui, littéralement « lui le »).</li>
+<li><span class="ko">✗</span> ordre français « le lui » : <span class="ok">✓</span> l'italien met toujours l'indirect d'abord : <i>glielo</i> (= le lui, littéralement « lui le »).</li>
 <li><span class="ko">✗</span> <i>gli lo, le lo</i> → <span class="ok">✓</span> <i>glielo</i>, soudé, avec -e-.</li>
-<li><span class="ko">✗</span> <i>Gliele ho dato</i> → <span class="ok">✓</span> <i>Gliele ho date</i> : l'accord suit le COD même dans un combiné.</li>
+<li><span class="ko">✗</span> <i>Gliele ho dato</i> → <span class="ok">✓</span> <i>Gliele ho date</i> : l'accord suit le COD même dans un combiné.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Règle unique : <b>indirect + direct</b>, -i → -e, 3e personne = <i>glie-</i> soudé.</li>
-<li>S'entraîner avec des mini-dialogues : <i>Chi ti ha regalato questa maglia? — Me l'ha regalata mia zia.</i></li>
-<li><i>Ce la faccio / non ce la faccio</i> (j'y arrive / je n'y arrive pas) : combiné figé très courant (cap. 22).</li>
+<li>Règle unique : <b>indirect + direct</b>, -i → -e, 3e personne = <i>glie-</i> soudé.</li>
+<li>S'entraîner avec des mini-dialogues : <i>Chi ti ha regalato questa maglia? — Me l'ha regalata mia zia.</i></li>
+<li><i>Ce la faccio / non ce la faccio</i> (j'y arrive / je n'y arrive pas) : combiné figé très courant (cap. 22).</li>
 <li>Employer à l'oral un <i>gliel'ho detto</i> bien accordé.</li>
 </ul></div>
 </section>
 
 <section class="cap" id="g16" data-liv="B1" data-tab="gram" data-titolo="L'imperativo">
 <div class="cap-head"><span class="liv b1">B1</span><h2>L'imperativo : ordres, conseils, politesse</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Trois choses à savoir : la 2e personne des verbes en -are finit en -a ; la négation au <i>tu</i> utilise l'infinitif ; la forme de politesse est en réalité un subjonctif.</p>
+<p class="intro">Trois choses à savoir : la 2e personne des verbes en -are finit en -a ; la négation au <i>tu</i> utilise l'infinitif ; la forme de politesse est en réalité un subjonctif.</p>
 
 <h3>1. Les formes</h3>
 <div class="tbl-scroll"><table>
@@ -865,35 +874,35 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <tr><td>(noi)</td><td>parliamo!</td><td>prendiamo!</td><td>dormiamo!</td><td>finiamo!</td></tr>
 <tr><td>(voi)</td><td>parlate!</td><td>prendete!</td><td>dormite!</td><td>finite!</td></tr>
 </table></div>
-<p>Impératifs courts irréguliers (tu) : <i>va' (vai), fa' (fai), da' (dai), sta' (stai), di'</i> ; et <i>sii</i> (essere), <i>abbi</i> (avere), <i>sappi</i> (sapere).</p>
+<p>Impératifs courts irréguliers (tu) : <i>va' (vai), fa' (fai), da' (dai), sta' (stai), di'</i> ; et <i>sii</i> (essere), <i>abbi</i> (avere), <i>sappi</i> (sapere).</p>
 
 <h3>2. La négation</h3>
 <p class="es"><i>(tu) Non parlare! Non ti preoccupare!</i> <span class="tr">→ non + infinitif à la 2e pers. sing.</span> · <i>(voi) Non parlate!</i> <span class="tr">→ forme normale.</span></p>
 
 <h3>3. Impératif + pronoms</h3>
 <ul>
-<li>Tu/noi/voi : pronom soudé après : <i>Ascoltami! Diamoci del tu! Scrivetele!</i></li>
-<li>Avec les formes courtes, la consonne double : <i>dimmi! (di' + mi), dammi!, fallo!, vacci!</i> (sauf gli : <i>digli</i>).</li>
-<li>Lei : pronom avant le verbe : <i>Mi dica! Si accomodi! Non si preoccupi!</i></li>
+<li>Tu/noi/voi : pronom soudé après : <i>Ascoltami! Diamoci del tu! Scrivetele!</i></li>
+<li>Avec les formes courtes, la consonne double : <i>dimmi! (di' + mi), dammi!, fallo!, vacci!</i> (sauf gli : <i>digli</i>).</li>
+<li>Lei : pronom avant le verbe : <i>Mi dica! Si accomodi! Non si preoccupi!</i></li>
 </ul>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
-<li><span class="ko">✗</span> <i>Parli!</i> pour tutoyer → <span class="ok">✓</span> <i>Parla!</i> En -are, le tu impératif finit en -a (l'inverse du présent : piège fréquent).</li>
+<li><span class="ko">✗</span> <i>Parli!</i> pour tutoyer → <span class="ok">✓</span> <i>Parla!</i> En -are, le tu impératif finit en -a (l'inverse du présent : piège fréquent).</li>
 <li><span class="ko">✗</span> <i>Non parla!</i> → <span class="ok">✓</span> <i>Non parlare!</i> Négation au tu = infinitif.</li>
-<li><span class="ko">✗</span> <i>Mi ascolta!</i> pour « écoute-moi » → <span class="ok">✓</span> <i>Ascoltami!</i> (pronom soudé), mais <span class="ok">✓</span> <i>Mi ascolti!</i> au Lei.</li>
-<li><span class="ko">✗</span> <i>dami, dime</i> → <span class="ok">✓</span> <i>dammi, dimmi</i> : double consonne après les impératifs courts.</li>
+<li><span class="ko">✗</span> <i>Mi ascolta!</i> pour « écoute-moi » → <span class="ok">✓</span> <i>Ascoltami!</i> (pronom soudé), mais <span class="ok">✓</span> <i>Mi ascolti!</i> au Lei.</li>
+<li><span class="ko">✗</span> <i>dami, dime</i> → <span class="ok">✓</span> <i>dammi, dimmi</i> : double consonne après les impératifs courts.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Mémo croisé -are : présent <i>tu parli / lui parla</i>, impératif <i>parla (tu) / parli (Lei)</i>. Les terminaisons s'échangent.</li>
-<li>Le Lei de l'impératif = subjonctif présent : apprendre l'un, c'est préparer l'autre (cap. 26).</li>
-<li>Expressions prêtes à l'emploi : <i>Senti… / Scusa! / Scusi! / Dai! (allez !) / Guarda… / Mi dica.</i></li>
-<li><i>Non ti preoccupare / Non preoccuparti</i> : les deux ordres du pronom sont admis à la forme négative du tu.</li>
+<li>Mémo croisé -are : présent <i>tu parli / lui parla</i>, impératif <i>parla (tu) / parli (Lei)</i>. Les terminaisons s'échangent.</li>
+<li>Le Lei de l'impératif = subjonctif présent : apprendre l'un, c'est préparer l'autre (cap. 26).</li>
+<li>Expressions prêtes à l'emploi : <i>Senti… / Scusa! / Scusi! / Dai! (allez !) / Guarda… / Mi dica.</i></li>
+<li><i>Non ti preoccupare / Non preoccuparti</i> : les deux ordres du pronom sont admis à la forme négative du tu.</li>
 </ul></div>
 </section>
 
 <section class="cap" id="g17" data-liv="B1" data-tab="gram" data-titolo="Il condizionale">
 <div class="cap-head"><span class="liv b1">B1</span><h2>Il condizionale : presente e passato</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Mêmes radicaux que le futur, terminaisons en -ei. Le conditionnel passé a un emploi que le français ignore : le « futur dans le passé ».</p>
+<p class="intro">Mêmes radicaux que le futur, terminaisons en -ei. Le conditionnel passé a un emploi que le français ignore : le « futur dans le passé ».</p>
 
 <h3>1. Formation</h3>
 <div class="tbl-scroll"><table>
@@ -905,40 +914,40 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <tr><td>voi</td><td>parlereste</td><td>sareste</td><td>vorreste</td></tr>
 <tr><td>loro</td><td>parlerebbero</td><td>sarebbero</td><td>vorrebbero</td></tr>
 </table></div>
-<p>Tous les radicaux irréguliers du futur s'appliquent : <i>avrei, dovrei, potrei, saprei, vedrei, verrei, rimarrei, farei, darei, starei, berrei</i>.</p>
+<p>Tous les radicaux irréguliers du futur s'appliquent : <i>avrei, dovrei, potrei, saprei, vedrei, verrei, rimarrei, farei, darei, starei, berrei</i>.</p>
 
 <h3>2. Emplois du présent</h3>
 <ul>
-<li>Politesse/souhait : <i>Vorrei un caffè. Mi piacerebbe visitare Venezia.</i></li>
-<li>Conseil : <i>Dovresti riposarti. Al posto tuo, non lo farei.</i></li>
-<li>Hypothèse (avec se + subjonctif, cap. 29) : <i>Se potessi, verrei.</i></li>
-<li>Information non vérifiée (style journalistique) : <i>Secondo la stampa, il ministro sarebbe pronto a dimettersi.</i></li>
+<li>Politesse/souhait : <i>Vorrei un caffè. Mi piacerebbe visitare Venezia.</i></li>
+<li>Conseil : <i>Dovresti riposarti. Al posto tuo, non lo farei.</i></li>
+<li>Hypothèse (avec se + subjonctif, cap. 29) : <i>Se potessi, verrei.</i></li>
+<li>Information non vérifiée (style journalistique) : <i>Secondo la stampa, il ministro sarebbe pronto a dimettersi.</i></li>
 </ul>
 
 <h3>3. Le conditionnel passé et le futur dans le passé</h3>
-<p><i>Avrei/sarei + participio</i> : <i>Avrei voluto vederti.</i> → J'aurais voulu te voir.</p>
-<p class="es"><i>Ha detto che sarebbe venuto.</i> <span class="tr">→ Il a dit qu'il <b>viendrait</b>. Après un verbe au passé, le « futur du passé » se rend par le conditionnel passé, jamais présent.</span></p>
+<p><i>Avrei/sarei + participio</i> : <i>Avrei voluto vederti.</i> → J'aurais voulu te voir.</p>
+<p class="es"><i>Ha detto che sarebbe venuto.</i> <span class="tr">→ Il a dit qu'il <b>viendrait</b>. Après un verbe au passé, le « futur du passé » se rend par le conditionnel passé, jamais présent.</span></p>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
 <li><span class="ko">✗</span> <i>Ha detto che verrebbe</i> → <span class="ok">✓</span> <i>Ha detto che sarebbe venuto.</i> Le calque du français est ici une vraie faute, très surveillée.</li>
-<li>Ne pas confondre <i>parleremo</i> (futur) et <i>parleremmo</i> (conditionnel) : le double m change tout. Prononcer et écrire les deux m.</li>
+<li>Ne pas confondre <i>parleremo</i> (futur) et <i>parleremmo</i> (conditionnel) : le double m change tout. Prononcer et écrire les deux m.</li>
 <li><span class="ko">✗</span> <i>Se sarei ricco…</i> → <span class="ok">✓</span> <i>Se fossi ricco…</i> Jamais de conditionnel après <i>se</i> hypothétique (cap. 29).</li>
 <li><span class="ko">✗</span> <i>volerei</i> → <span class="ok">✓</span> <i>vorrei</i>.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Futur appris = conditionnel connu : radical identique, terminaisons <i>-ei, -esti, -ebbe, -emmo, -este, -ebbero</i>.</li>
-<li><i>Vorrei, mi piacerebbe, dovrei, potrei</i> : le quatuor de la politesse et du conseil, à employer spontanément.</li>
-<li>Le conditionnel passé « futur dans le passé » (<i>sapevo che avrebbe vinto</i>) est un des marqueurs les plus nets du niveau B1+/B2.</li>
-<li>Le conditionnel journalistique (<i>ci sarebbero dieci feriti</i> = il y aurait dix blessés) : précieux pour commenter un article de presse.</li>
+<li>Futur appris = conditionnel connu : radical identique, terminaisons <i>-ei, -esti, -ebbe, -emmo, -este, -ebbero</i>.</li>
+<li><i>Vorrei, mi piacerebbe, dovrei, potrei</i> : le quatuor de la politesse et du conseil, à employer spontanément.</li>
+<li>Le conditionnel passé « futur dans le passé » (<i>sapevo che avrebbe vinto</i>) est un des marqueurs les plus nets du niveau B1+/B2.</li>
+<li>Le conditionnel journalistique (<i>ci sarebbero dieci feriti</i> = il y aurait dix blessés) : précieux pour commenter un article de presse.</li>
 </ul></div>
 </section>
 
 <section class="cap" id="g18" data-liv="B1" data-tab="gram" data-titolo="Il trapassato prossimo">
 <div class="cap-head"><span class="liv b1">B1</span><h2>Il trapassato prossimo : le plus-que-parfait</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Le temps de l'« avant l'avant » : une action passée antérieure à une autre action passée. Formation et emploi comme en français.</p>
+<p class="intro">Le temps de l'« avant l'avant » : une action passée antérieure à une autre action passée. Formation et emploi comme en français.</p>
 
 <h3>1. Formation</h3>
-<p><b>Imperfetto de avere/essere + participe passé</b> : <i>avevo parlato, ero andato/a, mi ero alzato/a</i>.</p>
+<p><b>Imperfetto de avere/essere + participe passé</b> : <i>avevo parlato, ero andato/a, mi ero alzato/a</i>.</p>
 <div class="tbl-scroll"><table>
 <tr><th></th><th>avec avere</th><th>avec essere</th></tr>
 <tr><td>io</td><td>avevo finito</td><td>ero partito/a</td></tr>
@@ -951,22 +960,22 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 
 <h3>2. Emploi</h3>
 <p class="es"><i>Quando sono arrivato, il film era già cominciato.</i> <span class="tr">→ le film avait commencé avant mon arrivée.</span> · <i>Non ho mangiato la torta che avevi preparato.</i></p>
-<p>Mots-signaux : <i>già, appena, prima, ancora</i> : <i>Non avevo mai visto niente di simile.</i></p>
+<p>Mots-signaux : <i>già, appena, prima, ancora</i> : <i>Non avevo mai visto niente di simile.</i></p>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
-<li>Choix d'auxiliaire et accords : exactement les mêmes règles qu'au passato prossimo. <span class="ko">✗</span> <i>Aveva partito</i> → <span class="ok">✓</span> <i>Era partito</i>.</li>
-<li>Ne pas employer le trapassato pour une simple antériorité chronologique dans un récit au passato prossimo enchaîné : <i>Mi sono alzato, ho fatto colazione e sono uscito</i> (pas de trapassato ici).</li>
-<li><span class="ko">✗</span> <i>Dopo che ho mangiato, ero uscito</i> → l'ordre logique : <span class="ok">✓</span> <i>Dopo che avevo mangiato, sono uscito.</i></li>
+<li>Choix d'auxiliaire et accords : exactement les mêmes règles qu'au passato prossimo. <span class="ko">✗</span> <i>Aveva partito</i> → <span class="ok">✓</span> <i>Era partito</i>.</li>
+<li>Ne pas employer le trapassato pour une simple antériorité chronologique dans un récit au passato prossimo enchaîné : <i>Mi sono alzato, ho fatto colazione e sono uscito</i> (pas de trapassato ici).</li>
+<li><span class="ko">✗</span> <i>Dopo che ho mangiato, ero uscito</i> → l'ordre logique : <span class="ok">✓</span> <i>Dopo che avevo mangiato, sono uscito.</i></li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Formule : imperfetto d'auxiliaire + participe. Si le passato prossimo est su, le trapassato est gratuit.</li>
-<li><i>Già</i> se place entre l'auxiliaire et le participe : <i>era già partito</i>.</li>
+<li>Formule : imperfetto d'auxiliaire + participe. Si le passato prossimo est su, le trapassato est gratuit.</li>
+<li><i>Già</i> se place entre l'auxiliaire et le participe : <i>era già partito</i>.</li>
 <li>Dans un récit au bac, une phrase avec trapassato bien placé (<i>non ci ero mai stato prima</i>) valorise immédiatement la copie.</li>
 </ul></div>
 </section>
 <section class="cap" id="g19" data-liv="B1" data-tab="gram" data-titolo="Il passato remoto">
 <div class="cap-head"><span class="liv b1">B1</span><h2>Il passato remoto : le savoir reconnaître (et un peu l'utiliser)</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">L'équivalent du passé simple. Indispensable en <b>compréhension</b> : tous les récits littéraires et historiques l'utilisent. En production, le passato prossimo suffit presque toujours.</p>
+<p class="intro">L'équivalent du passé simple. Indispensable en <b>compréhension</b> : tous les récits littéraires et historiques l'utilisent. En production, le passato prossimo suffit presque toujours.</p>
 
 <h3>1. Formes régulières</h3>
 <div class="tbl-scroll"><table>
@@ -980,7 +989,7 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 </table></div>
 
 <h3>2. Le schéma 1-3-6 des irréguliers</h3>
-<p>Les irréguliers ne le sont qu'aux personnes 1, 3 et 6 (io, lui, loro) ; les autres restent régulières. Exemple <i>prendere</i> : <i><b>presi</b>, prendesti, <b>prese</b>, prendemmo, prendeste, <b>presero</b></i>.</p>
+<p>Les irréguliers ne le sont qu'aux personnes 1, 3 et 6 (io, lui, loro) ; les autres restent régulières. Exemple <i>prendere</i> : <i><b>presi</b>, prendesti, <b>prese</b>, prendemmo, prendeste, <b>presero</b></i>.</p>
 <div class="tbl-scroll"><table>
 <tr><th>Verbe</th><th>io / lui / loro</th><th>Verbe</th><th>io / lui / loro</th></tr>
 <tr><td>essere</td><td>fui / fu / furono</td><td>vedere</td><td>vidi / vide / videro</td></tr>
@@ -997,40 +1006,40 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <p class="es"><i>Dante nacque a Firenze nel 1265 e morì a Ravenna nel 1321.</i> <span class="tr">→ le temps naturel des biographies et de l'histoire.</span></p>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
-<li>Ne pas confondre <i>parlò</i> (passé, accent) et <i>parlo</i> (présent) : l'accent écrit est décisif.</li>
-<li><span class="ko">✗</span> mélanger passato remoto et passato prossimo dans la même phrase de récit : choisir un registre et s'y tenir.</li>
+<li>Ne pas confondre <i>parlò</i> (passé, accent) et <i>parlo</i> (présent) : l'accent écrit est décisif.</li>
+<li><span class="ko">✗</span> mélanger passato remoto et passato prossimo dans la même phrase de récit : choisir un registre et s'y tenir.</li>
 <li>En compréhension, le schéma 1-3-6 et le contexte suffisent à identifier le verbe (<i>scrisse → scrivere, vide → vedere</i>).</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Priorité compréhension : savoir remonter de <i>fu, fece, disse, andò</i> à l'infinitif. C'est ce que testent les textes littéraires du bac.</li>
+<li>Priorité compréhension : savoir remonter de <i>fu, fece, disse, andò</i> à l'infinitif. C'est ce que testent les textes littéraires du bac.</li>
 <li>En production, une phrase de biographie au remoto (<i>Leonardo dipinse la Gioconda</i>) montre l'aisance sans risque.</li>
-<li>Astuce : beaucoup d'irréguliers du remoto partagent le radical du participe passé : <i>messo/misi, scritto/scrissi, deciso/decisi, chiesto/chiesi</i>.</li>
+<li>Astuce : beaucoup d'irréguliers du remoto partagent le radical du participe passé : <i>messo/misi, scritto/scrissi, deciso/decisi, chiesto/chiesi</i>.</li>
 </ul></div>
 </section>
 
 <section class="cap" id="g20" data-liv="B1" data-tab="gram" data-titolo="Comparativi e superlativi">
 <div class="cap-head"><span class="liv b1">B1</span><h2>Comparativi e superlativi (<i>più, meno, il più, -issimo</i>)</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Système simple (<i>più/meno… di</i>), une vraie difficulté (<i>di</i> ou <i>che</i> ?), et une famille d'irréguliers à double forme (<i>più buono / migliore</i>).</p>
+<p class="intro">Système simple (<i>più/meno… di</i>), une vraie difficulté (<i>di</i> ou <i>che</i> ?), et une famille d'irréguliers à double forme (<i>più buono / migliore</i>).</p>
 
 <h3>1. Le comparatif</h3>
 <ul>
-<li>Supériorité/infériorité : <i>Roma è più grande di Firenze. Questo libro è meno interessante di quello.</i></li>
-<li>Égalité : <i>(così)… come / (tanto)… quanto</i> : <i>È alto come me. Studia quanto te.</i></li>
+<li>Supériorité/infériorité : <i>Roma è più grande di Firenze. Questo libro è meno interessante di quello.</i></li>
+<li>Égalité : <i>(così)… come / (tanto)… quanto</i> : <i>È alto come me. Studia quanto te.</i></li>
 </ul>
 
-<h3>2. Di ou che ?</h3>
+<h3>2. Di ou che ?</h3>
 <div class="tbl-scroll"><table>
 <tr><th><b>di</b> : on compare deux êtres/choses sur une qualité</th><th><b>che</b> : tous les autres cas</th></tr>
-<tr><td>devant nom ou pronom : <i>Marco è più alto di Luca / di me.</i></td><td>deux adjectifs : <i>È più furbo che intelligente.</i></td></tr>
-<tr><td>devant un nombre : <i>più di venti euro</i></td><td>deux verbes : <i>È più facile dire che fare.</i></td></tr>
-<tr><td></td><td>deux quantités/noms comparés entre eux : <i>Bevo più tè che caffè.</i></td></tr>
-<tr><td></td><td>devant préposition : <i>È più bello in estate che in inverno.</i></td></tr>
+<tr><td>devant nom ou pronom : <i>Marco è più alto di Luca / di me.</i></td><td>deux adjectifs : <i>È più furbo che intelligente.</i></td></tr>
+<tr><td>devant un nombre : <i>più di venti euro</i></td><td>deux verbes : <i>È più facile dire che fare.</i></td></tr>
+<tr><td></td><td>deux quantités/noms comparés entre eux : <i>Bevo più tè che caffè.</i></td></tr>
+<tr><td></td><td>devant préposition : <i>È più bello in estate che in inverno.</i></td></tr>
 </table></div>
 
 <h3>3. Superlatifs</h3>
 <ul>
-<li>Relatif : <i>il più / il meno + adj (+ di)</i> : <i>È la città più bella d'Italia.</i> Pas de second article : <i>la città più bella</i> (≠ fr. « la ville <b>la</b> plus belle »).</li>
-<li>Absolu : <i>-issimo</i> : <i>bellissimo, buonissimo, stanchissima</i> ; ou <i>molto bello</i>.</li>
+<li>Relatif : <i>il più / il meno + adj (+ di)</i> : <i>È la città più bella d'Italia.</i> Pas de second article : <i>la città più bella</i> (≠ fr. « la ville <b>la</b> plus belle »).</li>
+<li>Absolu : <i>-issimo</i> : <i>bellissimo, buonissimo, stanchissima</i> ; ou <i>molto bello</i>.</li>
 </ul>
 
 <h3>4. Les irréguliers à connaître par cœur</h3>
@@ -1044,23 +1053,23 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <p class="es"><i>Questa pizza è migliore. Oggi sto meglio. Mia sorella maggiore.</i> <span class="tr">→ migliore = adjectif (meilleur), meglio = adverbe (mieux).</span></p>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
-<li><span class="ko">✗</span> <i>più meglio, più migliore</i> → <span class="ok">✓</span> <i>meglio, migliore</i> tout court : jamais de <i>più</i> devant un comparatif irrégulier.</li>
+<li><span class="ko">✗</span> <i>più meglio, più migliore</i> → <span class="ok">✓</span> <i>meglio, migliore</i> tout court : jamais de <i>più</i> devant un comparatif irrégulier.</li>
 <li><span class="ko">✗</span> <i>Questa pizza è meglio</i> → à l'écrit, préférer <span class="ok">✓</span> <i>è migliore</i> (adjectif avec un nom). <i>Meglio</i> = mieux (adverbe).</li>
-<li><span class="ko">✗</span> <i>più grande que</i>, <i>più che me</i> → <span class="ok">✓</span> <i>più grande di me</i>. Devant pronom/nom simple : <b>di</b>.</li>
-<li><span class="ko">✗</span> <i>la città la più bella</i> → <span class="ok">✓</span> <i>la città più bella</i> : l'article ne se répète pas.</li>
+<li><span class="ko">✗</span> <i>più grande que</i>, <i>più che me</i> → <span class="ok">✓</span> <i>più grande di me</i>. Devant pronom/nom simple : <b>di</b>.</li>
+<li><span class="ko">✗</span> <i>la città la più bella</i> → <span class="ok">✓</span> <i>la città più bella</i> : l'article ne se répète pas.</li>
 <li><span class="ko">✗</span> <i>Bevo più tè di caffè</i> → <span class="ok">✓</span> <i>più tè che caffè</i> (deux noms comparés entre eux).</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Test <i>di/che</i> : je compare deux entités sur une qualité → <i>di</i> ; je compare deux qualités, actions ou quantités → <i>che</i>.</li>
-<li>Retenir les paires <i>migliore/meglio</i> et <i>peggiore/peggio</i> : adjectif vs adverbe, l'erreur classique même chez les Italiens.</li>
-<li><i>Sempre più / sempre meno</i> = de plus en plus / de moins en moins : <i>La situazione è sempre più difficile</i>, connecteur d'argumentation précieux.</li>
-<li><i>-issimo</i> est productif et sympathique à l'oral : <i>interessantissimo, difficilissimo</i>.</li>
+<li>Test <i>di/che</i> : je compare deux entités sur une qualité → <i>di</i> ; je compare deux qualités, actions ou quantités → <i>che</i>.</li>
+<li>Retenir les paires <i>migliore/meglio</i> et <i>peggiore/peggio</i> : adjectif vs adverbe, l'erreur classique même chez les Italiens.</li>
+<li><i>Sempre più / sempre meno</i> = de plus en plus / de moins en moins : <i>La situazione è sempre più difficile</i>, connecteur d'argumentation précieux.</li>
+<li><i>-issimo</i> est productif et sympathique à l'oral : <i>interessantissimo, difficilissimo</i>.</li>
 </ul></div>
 </section>
 
 <section class="cap" id="g21" data-liv="B1" data-tab="gram" data-titolo="I pronomi relativi">
 <div class="cap-head"><span class="liv b1">B1</span><h2>I pronomi relativi (<i>che, cui, il quale, chi</i>)</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Deux mots règlent presque tout : <i>che</i> (sujet ou COD) et <i>cui</i> (après préposition).</p>
+<p class="intro">Deux mots règlent presque tout : <i>che</i> (sujet ou COD) et <i>cui</i> (après préposition).</p>
 
 <h3>1. Che, qui/que</h3>
 <p class="es"><i>Il ragazzo che parla è mio cugino. Il libro che leggo è bellissimo.</i> <span class="tr">→ che = sujet et COD, invariable.</span></p>
@@ -1068,30 +1077,30 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <h3>2. Cui, après préposition</h3>
 <p class="es"><i>L'amico con cui parto. La città in cui vivo. Il motivo per cui ti chiamo. La persona a cui penso.</i></p>
 <ul>
-<li><i>a cui</i> peut perdre son <i>a</i> : <i>la persona cui penso</i> (soutenu).</li>
-<li><b>il/la cui</b> + nom = dont (possession) : <i>Lo scrittore il cui romanzo ho letto…</i> → l'écrivain dont j'ai lu le roman. L'article s'accorde avec la chose possédée.</li>
+<li><i>a cui</i> peut perdre son <i>a</i> : <i>la persona cui penso</i> (soutenu).</li>
+<li><b>il/la cui</b> + nom = dont (possession) : <i>Lo scrittore il cui romanzo ho letto…</i> → l'écrivain dont j'ai lu le roman. L'article s'accorde avec la chose possédée.</li>
 </ul>
 
 <h3>3. Il quale / la quale / i quali / le quali</h3>
-<p>Variante soutenue et précise (elle lève les ambiguïtés de genre) : <i>la sorella di Marco, la quale vive a Milano… / l'amico del quale ti ho parlato.</i></p>
+<p>Variante soutenue et précise (elle lève les ambiguïtés de genre) : <i>la sorella di Marco, la quale vive a Milano… / l'amico del quale ti ho parlato.</i></p>
 
 <h3>4. Chi et quello che</h3>
 <ul>
-<li><i>Chi</i> = celui qui / ceux qui (personne, toujours singulier) : <i>Chi dorme non piglia pesci.</i></li>
-<li><i>Quello che / ciò che</i> = ce qui, ce que : <i>Non capisco quello che dici. Ciò che conta è partecipare.</i></li>
+<li><i>Chi</i> = celui qui / ceux qui (personne, toujours singulier) : <i>Chi dorme non piglia pesci.</i></li>
+<li><i>Quello che / ciò che</i> = ce qui, ce que : <i>Non capisco quello che dici. Ciò che conta è partecipare.</i></li>
 </ul>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
-<li><span class="ko">✗</span> <i>la città dove que vivo</i>, <i>con che</i> → après préposition, jamais <i>che</i> : <span class="ok">✓</span> <i>con cui, in cui</i>.</li>
-<li><span class="ko">✗</span> traduire « dont » par <i>di che</i> → <span class="ok">✓</span> <i>di cui</i> : <i>il film di cui parlo</i>. Et « dont » possessif = <i>il cui</i>.</li>
-<li><span class="ko">✗</span> <i>Chi sono venuti…</i> → <i>chi</i> commande toujours le singulier : <span class="ok">✓</span> <i>Chi è venuto ha capito.</i></li>
-<li><i>Dove</i> ne s'emploie que pour un lieu : <i>la città dove vivo</i> = <i>in cui vivo</i>, mais <span class="ko">✗</span> <i>il giorno dove…</i> → <span class="ok">✓</span> <i>il giorno in cui…</i></li>
+<li><span class="ko">✗</span> <i>la città dove que vivo</i>, <i>con che</i> → après préposition, jamais <i>che</i> : <span class="ok">✓</span> <i>con cui, in cui</i>.</li>
+<li><span class="ko">✗</span> traduire « dont » par <i>di che</i> → <span class="ok">✓</span> <i>di cui</i> : <i>il film di cui parlo</i>. Et « dont » possessif = <i>il cui</i>.</li>
+<li><span class="ko">✗</span> <i>Chi sono venuti…</i> → <i>chi</i> commande toujours le singulier : <span class="ok">✓</span> <i>Chi è venuto ha capito.</i></li>
+<li><i>Dove</i> ne s'emploie que pour un lieu : <i>la città dove vivo</i> = <i>in cui vivo</i>, mais <span class="ko">✗</span> <i>il giorno dove…</i> → <span class="ok">✓</span> <i>il giorno in cui…</i></li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Arbre de décision : pas de préposition → <i>che</i> ; préposition → <i>prep + cui</i> ; « dont » possessif → <i>il cui</i>.</li>
-<li><i>Cui</i> est invariable : seule la préposition (ou l'article dans <i>il cui</i>) change.</li>
-<li>Les proverbes en <i>chi</i> (<i>Chi va piano va sano e va lontano</i>) : utiles en ouverture ou en conclusion d'oral.</li>
-<li>Employer <i>ciò che</i> à l'écrit formel plutôt que <i>quello che</i> : petit gain stylistique.</li>
+<li>Arbre de décision : pas de préposition → <i>che</i> ; préposition → <i>prep + cui</i> ; « dont » possessif → <i>il cui</i>.</li>
+<li><i>Cui</i> est invariable : seule la préposition (ou l'article dans <i>il cui</i>) change.</li>
+<li>Les proverbes en <i>chi</i> (<i>Chi va piano va sano e va lontano</i>) : utiles en ouverture ou en conclusion d'oral.</li>
+<li>Employer <i>ciò che</i> à l'écrit formel plutôt que <i>quello che</i> : petit gain stylistique.</li>
 </ul></div>
 </section>
 
@@ -1121,30 +1130,30 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <tr><td><b>fregarsene</b> (fam.)</td><td>s'en ficher</td><td><i>Non me ne frega niente.</i> (registre familier)</td></tr>
 </table></div>
 
-<h3>3. Conjugaison type : andarsene</h3>
-<p class="es"><i>Me ne vado, te ne vai, se ne va, ce ne andiamo, ve ne andate, se ne vanno.</i> · Passé : <i>me ne sono andato/a.</i> · Impératif : <i>Vattene!</i></p>
+<h3>3. Conjugaison type : andarsene</h3>
+<p class="es"><i>Me ne vado, te ne vai, se ne va, ce ne andiamo, ve ne andate, se ne vanno.</i> · Passé : <i>me ne sono andato/a.</i> · Impératif : <i>Vattene!</i></p>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
-<li><span class="ko">✗</span> <i>Bisogna un'ora</i> → <span class="ok">✓</span> <i>Ci vuole un'ora</i>. (<i>Bisogna</i> existe mais seulement + infinitif : <i>Bisogna partire</i>.)</li>
-<li><span class="ko">✗</span> <i>Ci vuole due ore</i> → <span class="ok">✓</span> <i>Ci vogliono due ore</i> : volerci s'accorde.</li>
-<li><span class="ko">✗</span> <i>Me ne ho andato</i> → <span class="ok">✓</span> <i>Me ne sono andato</i> : essere, et accord.</li>
-<li><span class="ko">✗</span> traduire « partir » toujours par <i>partire</i> : quitter un lieu (s'en aller) = <i>andarsene</i> ; <i>partire</i> = partir en voyage/quitter en transport.</li>
-<li><i>Fregarsene</i> et <i>chissenefrega</i> sont familiers : à comprendre, à ne pas écrire dans une copie.</li>
+<li><span class="ko">✗</span> <i>Bisogna un'ora</i> → <span class="ok">✓</span> <i>Ci vuole un'ora</i>. (<i>Bisogna</i> existe mais seulement + infinitif : <i>Bisogna partire</i>.)</li>
+<li><span class="ko">✗</span> <i>Ci vuole due ore</i> → <span class="ok">✓</span> <i>Ci vogliono due ore</i> : volerci s'accorde.</li>
+<li><span class="ko">✗</span> <i>Me ne ho andato</i> → <span class="ok">✓</span> <i>Me ne sono andato</i> : essere, et accord.</li>
+<li><span class="ko">✗</span> traduire « partir » toujours par <i>partire</i> : quitter un lieu (s'en aller) = <i>andarsene</i> ; <i>partire</i> = partir en voyage/quitter en transport.</li>
+<li><i>Fregarsene</i> et <i>chissenefrega</i> sont familiers : à comprendre, à ne pas écrire dans une copie.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Duo à contraster en une phrase : <i>Per andare a scuola ci vogliono venti minuti, ma io ci metto mezz'ora.</i></li>
-<li><i>Ce l'ho fatta!</i> (j'ai réussi !) et <i>Non ce la faccio più</i> (je n'en peux plus) : deux phrases à connaître en bloc.</li>
-<li>Au passé, tous ces verbes prennent essere ; le participe s'accorde avec <i>la</i> pour les verbes en -sela (<i>se l'è cavata</i>), avec le sujet pour les verbes en -sene (<i>se ne sono andati</i>).</li>
-<li>En compréhension orale, repérer <i>ce/ne/la</i> collés au verbe = probablement un idiomatique : chercher le sens global, pas mot à mot.</li>
+<li>Duo à contraster en une phrase : <i>Per andare a scuola ci vogliono venti minuti, ma io ci metto mezz'ora.</i></li>
+<li><i>Ce l'ho fatta!</i> (j'ai réussi !) et <i>Non ce la faccio più</i> (je n'en peux plus) : deux phrases à connaître en bloc.</li>
+<li>Au passé, tous ces verbes prennent essere ; le participe s'accorde avec <i>la</i> pour les verbes en -sela (<i>se l'è cavata</i>), avec le sujet pour les verbes en -sene (<i>se ne sono andati</i>).</li>
+<li>En compréhension orale, repérer <i>ce/ne/la</i> collés au verbe = probablement un idiomatique : chercher le sens global, pas mot à mot.</li>
 </ul></div>
 </section>
 
 <section class="cap" id="g23" data-liv="B1" data-tab="gram" data-titolo="Il gerundio: stare + gerundio, stare per">
 <div class="cap-head"><span class="liv b1">B1</span><h2>Il gerundio : <i>stare + gerundio</i>, <i>stare per</i></h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Le gérondif italien s'emploie sans « en » : il exprime le déroulement (<i>sto studiando</i>), la manière, la cause ou la condition. Trois formes irrégulières seulement.</p>
+<p class="intro">Le gérondif italien s'emploie sans « en » : il exprime le déroulement (<i>sto studiando</i>), la manière, la cause ou la condition. Trois formes irrégulières seulement.</p>
 
 <h3>1. Formation</h3>
-<p>-are → <b>-ando</b> (<i>parlando</i>) ; -ere/-ire → <b>-endo</b> (<i>credendo, dormendo</i>). Irréguliers : <i>fare → facendo, dire → dicendo, bere → bevendo</i> (+ <i>tradurre → traducendo</i>).</p>
+<p>-are → <b>-ando</b> (<i>parlando</i>) ; -ere/-ire → <b>-endo</b> (<i>credendo, dormendo</i>). Irréguliers : <i>fare → facendo, dire → dicendo, bere → bevendo</i> (+ <i>tradurre → traducendo</i>).</p>
 
 <h3>2. Stare + gerundio (être en train de)</h3>
 <p class="es"><i>Sto studiando. Stavo dormendo quando hai chiamato. Cosa stai facendo?</i> <span class="tr">→ action en cours, présent ou imparfait. Jamais aux temps composés.</span></p>
@@ -1154,58 +1163,58 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 
 <h3>4. Le gérondif subordonné</h3>
 <ul>
-<li>Manière/moyen : <i>Ha imparato l'italiano guardando film.</i> → en regardant des films.</li>
-<li>Cause : <i>Essendo stanco, sono rimasto a casa.</i> → comme j'étais fatigué…</li>
-<li>Condition : <i>Studiando di più, avresti risultati migliori.</i></li>
-<li>Pronoms soudés : <i>vedendolo, parlandone, alzandosi.</i></li>
+<li>Manière/moyen : <i>Ha imparato l'italiano guardando film.</i> → en regardant des films.</li>
+<li>Cause : <i>Essendo stanco, sono rimasto a casa.</i> → comme j'étais fatigué…</li>
+<li>Condition : <i>Studiando di più, avresti risultati migliori.</i></li>
+<li>Pronoms soudés : <i>vedendolo, parlandone, alzandosi.</i></li>
 </ul>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
-<li><span class="ko">✗</span> <i>en parlando</i>, <i>in parlando</i> → le gérondif s'emploie seul : <span class="ok">✓</span> <i>parlando</i>.</li>
+<li><span class="ko">✗</span> <i>en parlando</i>, <i>in parlando</i> → le gérondif s'emploie seul : <span class="ok">✓</span> <i>parlando</i>.</li>
 <li><span class="ko">✗</span> <i>Sono studiando</i> → <span class="ok">✓</span> <i>Sto studiando</i>. C'est <i>stare</i>, pas <i>essere</i>.</li>
-<li><span class="ko">✗</span> <i>Sto per studiando</i> → <span class="ok">✓</span> <i>sto per studiare</i> : après <i>stare per</i>, infinitif.</li>
-<li>Le sujet du gérondif doit être celui de la principale : <span class="ko">✗</span> <i>Camminando per strada, la pioggia è cominciata</i> (c'est la pluie qui marche ?) → reformuler : <i>Mentre camminavo per strada, è cominciata la pioggia.</i></li>
+<li><span class="ko">✗</span> <i>Sto per studiando</i> → <span class="ok">✓</span> <i>sto per studiare</i> : après <i>stare per</i>, infinitif.</li>
+<li>Le sujet du gérondif doit être celui de la principale : <span class="ko">✗</span> <i>Camminando per strada, la pioggia è cominciata</i> (c'est la pluie qui marche ?) → reformuler : <i>Mentre camminavo per strada, è cominciata la pioggia.</i></li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li><i>Sto + gerundio</i> = « je suis en train de », mais l'italien l'emploie plus souvent que le français : réflexe utile pour décrire une image à l'oral.</li>
-<li>Décrire un document au bac : <i>Nella foto, un ragazzo sta usando il telefono…</i> : formule passe-partout.</li>
-<li><i>Pur + gerundio</i> = bien que : <i>Pur essendo giovane, è molto maturo.</i> Tournure soutenue, pour l'écrit (voir cap. 32).</li>
-<li>Trois irréguliers à retenir en chœur : <i>facendo, dicendo, bevendo</i>.</li>
+<li><i>Sto + gerundio</i> = « je suis en train de », mais l'italien l'emploie plus souvent que le français : réflexe utile pour décrire une image à l'oral.</li>
+<li>Décrire un document au bac : <i>Nella foto, un ragazzo sta usando il telefono…</i> : formule passe-partout.</li>
+<li><i>Pur + gerundio</i> = bien que : <i>Pur essendo giovane, è molto maturo.</i> Tournure soutenue, pour l'écrit (voir cap. 32).</li>
+<li>Trois irréguliers à retenir en chœur : <i>facendo, dicendo, bevendo</i>.</li>
 </ul></div>
 </section>
 
 <section class="cap" id="g24" data-liv="B1" data-tab="gram" data-titolo="Il si impersonale e il si passivante">
-<div class="cap-head"><span class="liv b1">B1</span><h2>Il <i>si</i> impersonale e passivante : « on »</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Le « on » français se traduit par <i>si</i> + verbe à la 3e personne. Petite subtilité : le verbe s'accorde avec ce qui suit.</p>
+<div class="cap-head"><span class="liv b1">B1</span><h2>Il <i>si</i> impersonale e passivante : « on »</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
+<p class="intro">Le « on » français se traduit par <i>si</i> + verbe à la 3e personne. Petite subtilité : le verbe s'accorde avec ce qui suit.</p>
 
 <h3>1. La construction</h3>
 <div class="tbl-scroll"><table>
 <tr><th>Type</th><th>Exemple</th><th>Accord</th></tr>
 <tr><td>si impersonale (sans COD)</td><td><i>In Italia si mangia bene. Si parte alle otto.</i></td><td>3e singulier</td></tr>
-<tr><td>si passivante (avec nom)</td><td><i>Si parla italiano. Si vendono case.</i></td><td>accord avec le nom : <i>si vendONO casE</i></td></tr>
+<tr><td>si passivante (avec nom)</td><td><i>Si parla italiano. Si vendono case.</i></td><td>accord avec le nom : <i>si vendONO casE</i></td></tr>
 </table></div>
 
 <h3>2. Particularités</h3>
 <ul>
-<li>Adjectif après <i>si</i> + essere/verbe d'état : <b>pluriel</b> : <i>Quando si è giovani, si è ottimisti.</i></li>
-<li>Verbe réfléchi : <i>si</i> devient <i>ci si</i> : <i>Ci si alza presto. Ci si diverte molto.</i></li>
-<li>Au passé : auxiliaire <b>essere</b> : <i>Si è parlato di politica. Si sono visti molti turisti.</i></li>
-<li>Alternatives à « on » : <i>uno</i> (<i>Uno non sa mai cosa dire</i>), la 2e personne générique (<i>tu</i>), <i>la gente</i> + singulier.</li>
+<li>Adjectif après <i>si</i> + essere/verbe d'état : <b>pluriel</b> : <i>Quando si è giovani, si è ottimisti.</i></li>
+<li>Verbe réfléchi : <i>si</i> devient <i>ci si</i> : <i>Ci si alza presto. Ci si diverte molto.</i></li>
+<li>Au passé : auxiliaire <b>essere</b> : <i>Si è parlato di politica. Si sono visti molti turisti.</i></li>
+<li>Alternatives à « on » : <i>uno</i> (<i>Uno non sa mai cosa dire</i>), la 2e personne générique (<i>tu</i>), <i>la gente</i> + singulier.</li>
 </ul>
 <p class="es"><i>Come si dice «devoir» in italiano? Come si scrive? Si può entrare?</i> <span class="tr">→ trois questions utiles à l'oral, toutes avec si.</span></p>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
-<li><span class="ko">✗</span> <i>On parla italiano</i>, <i>On si mangia</i>… → « on » n'existe pas : <span class="ok">✓</span> <i>si parla</i>.</li>
-<li><span class="ko">✗</span> <i>Si vende case</i> → <span class="ok">✓</span> <i>Si vendono case</i> : accord avec le nom pluriel.</li>
-<li><span class="ko">✗</span> <i>La gente sono</i> → <span class="ok">✓</span> <i>La gente è</i> : <i>gente</i> est singulier. <i>La gente pensa che…</i></li>
-<li><span class="ko">✗</span> <i>Si si alza presto</i> → <span class="ok">✓</span> <i>Ci si alza presto</i> : jamais deux si.</li>
-<li><span class="ko">✗</span> <i>Quando si è giovane</i> → <span class="ok">✓</span> <i>giovani</i> : adjectif au pluriel après si impersonnel.</li>
+<li><span class="ko">✗</span> <i>On parla italiano</i>, <i>On si mangia</i>… → « on » n'existe pas : <span class="ok">✓</span> <i>si parla</i>.</li>
+<li><span class="ko">✗</span> <i>Si vende case</i> → <span class="ok">✓</span> <i>Si vendono case</i> : accord avec le nom pluriel.</li>
+<li><span class="ko">✗</span> <i>La gente sono</i> → <span class="ok">✓</span> <i>La gente è</i> : <i>gente</i> est singulier. <i>La gente pensa che…</i></li>
+<li><span class="ko">✗</span> <i>Si si alza presto</i> → <span class="ok">✓</span> <i>Ci si alza presto</i> : jamais deux si.</li>
+<li><span class="ko">✗</span> <i>Quando si è giovane</i> → <span class="ok">✓</span> <i>giovani</i> : adjectif au pluriel après si impersonnel.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Réflexe accord : un nom pluriel suit ? → verbe au pluriel. (<i>Si studiano le lingue.</i>)</li>
-<li>Le <i>si</i> impersonnel sert à généraliser dans un essai : <i>Si dice spesso che… / Si potrebbe pensare che…</i></li>
-<li><i>Come si dice…?</i> : à utiliser sans complexe à l'oral en cas de trou de mémoire, bien mieux qu'un silence.</li>
-<li><i>La gente</i> = singulier, <i>le persone</i> = pluriel : choisir selon l'accord qu'on maîtrise.</li>
+<li>Réflexe accord : un nom pluriel suit ? → verbe au pluriel. (<i>Si studiano le lingue.</i>)</li>
+<li>Le <i>si</i> impersonnel sert à généraliser dans un essai : <i>Si dice spesso che… / Si potrebbe pensare che…</i></li>
+<li><i>Come si dice…?</i> : à utiliser sans complexe à l'oral en cas de trou de mémoire, bien mieux qu'un silence.</li>
+<li><i>La gente</i> = singulier, <i>le persone</i> = pluriel : choisir selon l'accord qu'on maîtrise.</li>
 </ul></div>
 </section>
 
@@ -1214,15 +1223,15 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <p class="intro">Quand le sujet ne change pas, l'italien adore raccourcir avec l'infinitif. Ces structures allègent le style et évitent bien des subjonctifs.</p>
 
 <h3>1. Prima di / dopo</h3>
-<p class="es"><i>Prima di uscire, chiudi la finestra.</i> <span class="tr">→ avant de sortir.</span> · <i>Dopo aver mangiato, sono uscito.</i> <span class="tr">→ après avoir mangé : dopo + infinitif PASSÉ obligatoire.</span> · <i>Dopo essersi alzata, ha fatto colazione.</i></p>
+<p class="es"><i>Prima di uscire, chiudi la finestra.</i> <span class="tr">→ avant de sortir.</span> · <i>Dopo aver mangiato, sono uscito.</i> <span class="tr">→ après avoir mangé : dopo + infinitif PASSÉ obligatoire.</span> · <i>Dopo essersi alzata, ha fatto colazione.</i></p>
 
 <h3>2. Autres structures infinitives</h3>
 <ul>
-<li><i>Senza + inf.</i> : <i>È partito senza salutare.</i> → sans dire au revoir.</li>
-<li><i>Invece di + inf.</i> : <i>Invece di studiare, gioca.</i> → au lieu d'étudier.</li>
-<li><i>Per + inf.</i> (but) : <i>Studio per riuscire.</i></li>
-<li><i>Da + inf.</i> (à faire) : <i>Ho molte cose da fare. È un film da vedere.</i></li>
-<li>Infinitif sujet : <i>Viaggiare è bello. Fumare fa male.</i> (sans article, contrairement à « le fait de… »)</li>
+<li><i>Senza + inf.</i> : <i>È partito senza salutare.</i> → sans dire au revoir.</li>
+<li><i>Invece di + inf.</i> : <i>Invece di studiare, gioca.</i> → au lieu d'étudier.</li>
+<li><i>Per + inf.</i> (but) : <i>Studio per riuscire.</i></li>
+<li><i>Da + inf.</i> (à faire) : <i>Ho molte cose da fare. È un film da vedere.</i></li>
+<li>Infinitif sujet : <i>Viaggiare è bello. Fumare fa male.</i> (sans article, contrairement à « le fait de… »)</li>
 </ul>
 
 <h3>3. Le participe passé absolu (style écrit)</h3>
@@ -1231,21 +1240,21 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <div class="box evita"><h4>Da evitare</h4><ul>
 <li><span class="ko">✗</span> <i>Dopo mangiare</i> → <span class="ok">✓</span> <i>Dopo aver mangiato</i>. Après <i>dopo</i>, l'infinitif est toujours composé.</li>
 <li><span class="ko">✗</span> <i>Prima di che esco</i> → <span class="ok">✓</span> <i>Prima di uscire</i> (même sujet) ou <i>Prima che io esca</i> (+ subjonctif si sujets différents, cap. 32).</li>
-<li><span class="ko">✗</span> <i>Sono contento di che…</i> → <span class="ok">✓</span> <i>Sono contento di + infinitif</i> (même sujet) : <i>Sono contento di essere qui.</i></li>
-<li><span class="ko">✗</span> <i>Il viaggiare è bello</i> pour une généralité → plus naturel : <i>Viaggiare è bello.</i></li>
+<li><span class="ko">✗</span> <i>Sono contento di che…</i> → <span class="ok">✓</span> <i>Sono contento di + infinitif</i> (même sujet) : <i>Sono contento di essere qui.</i></li>
+<li><span class="ko">✗</span> <i>Il viaggiare è bello</i> pour une généralité → plus naturel : <i>Viaggiare è bello.</i></li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Règle d'or : même sujet → infinitif (<i>penso di partire</i>) ; sujets différents → <i>che</i> + subjonctif (<i>penso che lui parta</i>). Elle prépare directement le chapitre du subjonctif.</li>
-<li><i>Dopo aver + participe</i> et <i>prima di + infinitif</i> : deux connecteurs de récit à placer dans toute production écrite.</li>
-<li><i>Da + infinitif</i> après nom = idée d'obligation/possibilité : <i>un problema da risolvere, niente da dire.</i></li>
-<li>Le participe absolu (<i>Detto questo…</i> = cela dit) : marqueur d'écrit soigné.</li>
+<li>Règle d'or : même sujet → infinitif (<i>penso di partire</i>) ; sujets différents → <i>che</i> + subjonctif (<i>penso che lui parta</i>). Elle prépare directement le chapitre du subjonctif.</li>
+<li><i>Dopo aver + participe</i> et <i>prima di + infinitif</i> : deux connecteurs de récit à placer dans toute production écrite.</li>
+<li><i>Da + infinitif</i> après nom = idée d'obligation/possibilité : <i>un problema da risolvere, niente da dire.</i></li>
+<li>Le participe absolu (<i>Detto questo…</i> = cela dit) : marqueur d'écrit soigné.</li>
 </ul></div>
 </section>
 <!-- ============ GRAMMATICA B2 ============ -->
 
 <section class="cap" id="g26" data-liv="B2" data-tab="gram" data-titolo="Il congiuntivo presente e passato">
 <div class="cap-head"><span class="liv b2">B2</span><h2>Il congiuntivo : presente e passato</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Le subjonctif italien est plus fréquent que le français : il suit systématiquement les verbes d'opinion (<i>penso che, credo che</i>), là où le français met l'indicatif.</p>
+<p class="intro">Le subjonctif italien est plus fréquent que le français : il suit systématiquement les verbes d'opinion (<i>penso che, credo che</i>), là où le français met l'indicatif.</p>
 
 <h3>1. Formation du présent</h3>
 <div class="tbl-scroll"><table>
@@ -1257,13 +1266,13 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <tr><td>che voi</td><td>parliate</td><td>crediate</td><td>dormiate</td><td>finiate</td></tr>
 <tr><td>che loro</td><td>parlino</td><td>credano</td><td>dormano</td><td>finiscano</td></tr>
 </table></div>
-<p>Trois personnes identiques au singulier → le pronom sujet devient utile : <i>che io parta, che tu parta.</i></p>
-<p>Irréguliers courants (souvent bâtis sur le présent en -o) : <i>essere → sia, avere → abbia, andare → vada, fare → faccia, dire → dica, venire → venga, potere → possa, volere → voglia, dovere → debba, sapere → sappia, stare → stia, dare → dia, uscire → esca, bere → beva, rimanere → rimanga, scegliere → scelga, piacere → piaccia.</i></p>
+<p>Trois personnes identiques au singulier → le pronom sujet devient utile : <i>che io parta, che tu parta.</i></p>
+<p>Irréguliers courants (souvent bâtis sur le présent en -o) : <i>essere → sia, avere → abbia, andare → vada, fare → faccia, dire → dica, venire → venga, potere → possa, volere → voglia, dovere → debba, sapere → sappia, stare → stia, dare → dia, uscire → esca, bere → beva, rimanere → rimanga, scegliere → scelga, piacere → piaccia.</i></p>
 
 <h3>2. Le congiuntivo passato</h3>
-<p><i>abbia/sia + participio</i> : <i>Penso che sia partito. Credo che abbiano capito.</i> → antériorité par rapport au présent.</p>
+<p><i>abbia/sia + participio</i> : <i>Penso che sia partito. Credo che abbiano capito.</i> → antériorité par rapport au présent.</p>
 
-<h3>3. Quand l'employer ? Les déclencheurs</h3>
+<h3>3. Quand l'employer ? Les déclencheurs</h3>
 <div class="tbl-scroll"><table>
 <tr><th>Catégorie</th><th>Déclencheurs</th><th>Exemple</th></tr>
 <tr><td>opinion</td><td><i>penso che, credo che, mi sembra che, immagino che, suppongo che</i></td><td><i>Penso che tu abbia ragione.</i></td></tr>
@@ -1273,26 +1282,26 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <tr><td>impersonnels</td><td><i>è importante che, bisogna che, è meglio che, è giusto che, sembra che</i></td><td><i>È importante che tu studi.</i></td></tr>
 <tr><td>conjonctions</td><td><i>benché, sebbene, affinché, purché, a meno che, prima che, senza che</i> (cap. 32)</td><td><i>Benché sia tardi, esco.</i></td></tr>
 </table></div>
-<p><b>Indicatif</b> en revanche après les verbes de certitude et de perception : <i>so che, è vero che, sono sicuro che, vedo che, dico che, secondo me + indicatif.</i></p>
+<p><b>Indicatif</b> en revanche après les verbes de certitude et de perception : <i>so che, è vero che, sono sicuro che, vedo che, dico che, secondo me + indicatif.</i></p>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
 <li><span class="ko">✗</span> <i>Penso che è una buona idea</i> → <span class="ok">✓</span> <i>Penso che <b>sia</b> una buona idea.</i> Après <i>penso/credo che</i>, subjonctif obligatoire (grande différence avec le français).</li>
-<li><span class="ko">✗</span> <i>Secondo me sia giusto</i> → <span class="ok">✓</span> <i>Secondo me È giusto</i> : <i>secondo me</i> prend l'indicatif (pas de <i>che</i>).</li>
-<li><span class="ko">✗</span> <i>Penso che io parta</i> quand le sujet est le même → préférer l'infinitif : <span class="ok">✓</span> <i>Penso <b>di</b> partire</i>.</li>
+<li><span class="ko">✗</span> <i>Secondo me sia giusto</i> → <span class="ok">✓</span> <i>Secondo me È giusto</i> : <i>secondo me</i> prend l'indicatif (pas de <i>che</i>).</li>
+<li><span class="ko">✗</span> <i>Penso che io parta</i> quand le sujet est le même → préférer l'infinitif : <span class="ok">✓</span> <i>Penso <b>di</b> partire</i>.</li>
 <li><span class="ko">✗</span> <i>Spero che stai bene</i> → <span class="ok">✓</span> <i>Spero che tu stia bene</i> (et exprimer le <i>tu</i>, sinon ambigu).</li>
-<li><span class="ko">✗</span> <i>che loro parlino</i> prononcé « parlIno » → accent sur PAR : <i>PARlino</i>.</li>
+<li><span class="ko">✗</span> <i>che loro parlino</i> prononcé « parlIno » → accent sur PAR : <i>PARlino</i>.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Repère pour -are : présent indicatif en -a → subjonctif en -i ; autres groupes : -e/-i → -a. Les terminaisons s'échangent, comme à l'impératif de politesse (cap. 16).</li>
-<li>Apprendre les subjonctifs irréguliers via la 1re personne du présent : <i>vado → vada, faccio → faccia, esco → esca, bevo → beva.</i></li>
-<li>Trio de sécurité pour l'oral : <i>Penso che sia… / Credo che ci siano… / Spero che vada bene.</i> Trois formes très fréquentes.</li>
-<li>Même sujet → <i>di</i> + infinitif ; sujets différents → <i>che</i> + subjonctif. Ce réflexe évite beaucoup de fautes.</li>
+<li>Repère pour -are : présent indicatif en -a → subjonctif en -i ; autres groupes : -e/-i → -a. Les terminaisons s'échangent, comme à l'impératif de politesse (cap. 16).</li>
+<li>Apprendre les subjonctifs irréguliers via la 1re personne du présent : <i>vado → vada, faccio → faccia, esco → esca, bevo → beva.</i></li>
+<li>Trio de sécurité pour l'oral : <i>Penso che sia… / Credo che ci siano… / Spero che vada bene.</i> Trois formes très fréquentes.</li>
+<li>Même sujet → <i>di</i> + infinitif ; sujets différents → <i>che</i> + subjonctif. Ce réflexe évite beaucoup de fautes.</li>
 </ul></div>
 </section>
 
 <section class="cap" id="g27" data-liv="B2" data-tab="gram" data-titolo="Il congiuntivo imperfetto e trapassato">
 <div class="cap-head"><span class="liv b2">B2</span><h2>Il congiuntivo imperfetto e trapassato</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Le subjonctif imparfait est vivant et obligatoire en italien courant : après un verbe principal au passé ou au conditionnel, et dans les hypothèses. Formation très régulière.</p>
+<p class="intro">Le subjonctif imparfait est vivant et obligatoire en italien courant : après un verbe principal au passé ou au conditionnel, et dans les hypothèses. Formation très régulière.</p>
 
 <h3>1. Formation de l'imperfetto congiuntivo</h3>
 <div class="tbl-scroll"><table>
@@ -1304,36 +1313,36 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <tr><td>che voi</td><td>parlaste</td><td>credeste</td><td>dormiste</td><td>foste</td></tr>
 <tr><td>che loro</td><td>parlassero</td><td>credessero</td><td>dormissero</td><td>fossero</td></tr>
 </table></div>
-<p>Irréguliers : <i>essere → fossi</i> ; <i>fare → facessi, dire → dicessi, bere → bevessi</i> (radical ancien) ; <i>dare → dessi, stare → stessi</i>.</p>
+<p>Irréguliers : <i>essere → fossi</i> ; <i>fare → facessi, dire → dicessi, bere → bevessi</i> (radical ancien) ; <i>dare → dessi, stare → stessi</i>.</p>
 
 <h3>2. Le trapassato congiuntivo</h3>
-<p><i>avessi/fossi + participio</i> : <i>Pensavo che fosse già partito. Se avessi saputo!</i></p>
+<p><i>avessi/fossi + participio</i> : <i>Pensavo che fosse già partito. Se avessi saputo!</i></p>
 
-<h3>3. Quand ? Deux déclencheurs principaux</h3>
+<h3>3. Quand ? Deux déclencheurs principaux</h3>
 <ul>
-<li><b>Principale au passé</b> : <i>Penso che sia giusto → Pensavo che fosse giusto. Volevo che tu venissi.</i></li>
-<li><b>Hypothèse irréelle</b> avec <i>se</i> (cap. 29) : <i>Se fossi ricco… Se avessi studiato…</i></li>
-<li>Aussi après conditionnel : <i>Vorrei che tu fossi qui.</i> → Je voudrais que tu sois là.</li>
+<li><b>Principale au passé</b> : <i>Penso che sia giusto → Pensavo che fosse giusto. Volevo che tu venissi.</i></li>
+<li><b>Hypothèse irréelle</b> avec <i>se</i> (cap. 29) : <i>Se fossi ricco… Se avessi studiato…</i></li>
+<li>Aussi après conditionnel : <i>Vorrei che tu fossi qui.</i> → Je voudrais que tu sois là.</li>
 </ul>
-<p class="es"><i>Magari fosse vero!</i> <span class="tr">→ Si seulement c'était vrai ! (magari + subj. imparfait = souhait).</span></p>
+<p class="es"><i>Magari fosse vero!</i> <span class="tr">→ Si seulement c'était vrai ! (magari + subj. imparfait = souhait).</span></p>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
-<li><span class="ko">✗</span> <i>Vorrei che tu sia qui</i> → <span class="ok">✓</span> <i>Vorrei che tu fossi qui</i> : après conditionnel, subjonctif imparfait.</li>
+<li><span class="ko">✗</span> <i>Vorrei che tu sia qui</i> → <span class="ok">✓</span> <i>Vorrei che tu fossi qui</i> : après conditionnel, subjonctif imparfait.</li>
 <li><span class="ko">✗</span> <i>Pensavo che era…</i> → <span class="ok">✓</span> <i>Pensavo che fosse…</i></li>
 <li><span class="ko">✗</span> <i>Se sarei / Se sarò ricco…</i> pour l'irréel → <span class="ok">✓</span> <i>Se fossi ricco…</i></li>
-<li>Ne pas confondre <i>parlasse</i> (subj.) et <i>parlerebbe</i> (cond.) : dans la subordonnée en <i>se</i>, toujours le subjonctif ; le conditionnel reste dans la principale.</li>
+<li>Ne pas confondre <i>parlasse</i> (subj.) et <i>parlerebbe</i> (cond.) : dans la subordonnée en <i>se</i>, toujours le subjonctif ; le conditionnel reste dans la principale.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Terminaisons en <b>-ssi</b> très reconnaissables : <i>parlassi, fossi, avessi</i>. Une seule série pour les trois groupes.</li>
-<li>Chaîne mentale : présent → <i>penso che sia</i> ; passé → <i>pensavo che fosse</i> ; conditionnel → <i>vorrei che fosse</i>.</li>
-<li><i>Se avessi saputo!</i> / <i>Magari!</i> : exclamations idiomatiques qui valorisent l'oral.</li>
-<li><i>Dessi</i> et <i>stessi</i> (dare, stare) gardent le -e- (pas de <i>dassi, stassi</i>) : les réviser ensemble.</li>
+<li>Terminaisons en <b>-ssi</b> très reconnaissables : <i>parlassi, fossi, avessi</i>. Une seule série pour les trois groupes.</li>
+<li>Chaîne mentale : présent → <i>penso che sia</i> ; passé → <i>pensavo che fosse</i> ; conditionnel → <i>vorrei che fosse</i>.</li>
+<li><i>Se avessi saputo!</i> / <i>Magari!</i> : exclamations idiomatiques qui valorisent l'oral.</li>
+<li><i>Dessi</i> et <i>stessi</i> (dare, stare) gardent le -e- (pas de <i>dassi, stassi</i>) : les réviser ensemble.</li>
 </ul></div>
 </section>
 
 <section class="cap" id="g28" data-liv="B2" data-tab="gram" data-titolo="La concordanza dei tempi">
 <div class="cap-head"><span class="liv b2">B2</span><h2>La concordanza dei tempi : faire s'accorder les temps</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Selon le temps de la principale et la chronologie (avant, pendant, après), quel temps mettre dans la subordonnée ?</p>
+<p class="intro">Selon le temps de la principale et la chronologie (avant, pendant, après), quel temps mettre dans la subordonnée ?</p>
 
 <h3>1. Principale au présent</h3>
 <div class="tbl-scroll"><table>
@@ -1350,22 +1359,22 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <tr><td>antérieur</td><td><i>Sapevo che era partito.</i></td><td><i>Pensavo che fosse partito.</i></td></tr>
 <tr><td>postérieur</td><td><i>Sapevo che sarebbe partito.</i> (cond. passé)</td><td><i>Pensavo che sarebbe partito.</i></td></tr>
 </table></div>
-<p class="es"><i>Ha detto che avrebbe telefonato appena fosse arrivato.</i> <span class="tr">→ discours au passé : futur → conditionnel passé, et subjonctif dans la temporelle.</span></p>
+<p class="es"><i>Ha detto che avrebbe telefonato appena fosse arrivato.</i> <span class="tr">→ discours au passé : futur → conditionnel passé, et subjonctif dans la temporelle.</span></p>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
-<li><span class="ko">✗</span> <i>Pensavo che sia partito</i> → <span class="ok">✓</span> <i>che fosse partito</i> : principale au passé → subjonctif imparfait/trapassato, jamais présent.</li>
-<li><span class="ko">✗</span> <i>Sapevo che partirà / partirebbe</i> → <span class="ok">✓</span> <i>che sarebbe partito</i> : le futur du passé = conditionnel passé (cap. 17).</li>
+<li><span class="ko">✗</span> <i>Pensavo che sia partito</i> → <span class="ok">✓</span> <i>che fosse partito</i> : principale au passé → subjonctif imparfait/trapassato, jamais présent.</li>
+<li><span class="ko">✗</span> <i>Sapevo che partirà / partirebbe</i> → <span class="ok">✓</span> <i>che sarebbe partito</i> : le futur du passé = conditionnel passé (cap. 17).</li>
 <li>Le tableau suit une logique temporelle (avant/pendant/après), pas arbitraire.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Mémoriser deux phrases-étalons et transposer : <i>Penso che sia / Pensavo che fosse</i> ; <i>So che verrà / Sapevo che sarebbe venuto.</i></li>
-<li>Question à se poser : 1) certitude ou opinion ? (indicatif/subjonctif) 2) avant, pendant, après la principale ? (temps).</li>
+<li>Mémoriser deux phrases-étalons et transposer : <i>Penso che sia / Pensavo che fosse</i> ; <i>So che verrà / Sapevo che sarebbe venuto.</i></li>
+<li>Question à se poser : 1) certitude ou opinion ? (indicatif/subjonctif) 2) avant, pendant, après la principale ? (temps).</li>
 </ul></div>
 </section>
 
 <section class="cap" id="g29" data-liv="B2" data-tab="gram" data-titolo="Il periodo ipotetico">
-<div class="cap-head"><span class="liv b2">B2</span><h2>Il periodo ipotetico : les trois types de « si »</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Trois degrés de réalité, trois combinaisons de temps. Le type 2 est le plus utile : c'est celui des essais et des débats (« si j'étais…, je ferais… »).</p>
+<div class="cap-head"><span class="liv b2">B2</span><h2>Il periodo ipotetico : les trois types de « si »</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
+<p class="intro">Trois degrés de réalité, trois combinaisons de temps. Le type 2 est le plus utile : c'est celui des essais et des débats (« si j'étais…, je ferais… »).</p>
 
 <h3>1. Les trois types</h3>
 <div class="tbl-scroll"><table>
@@ -1377,22 +1386,22 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 
 <h3>2. Variantes utiles</h3>
 <ul>
-<li>Mixte 3→2 (conséquence présente d'un passé) : <i>Se avessi accettato quel lavoro, ora vivrei a Milano.</i></li>
-<li>À l'oral familier, le type 3 s'entend avec double imparfait : <i>Se lo sapevo, venivo</i>, à comprendre, à ne pas écrire.</li>
-<li>Équivalents de <i>se</i> : <i>nel caso in cui + subj., a condizione che + subj., purché + subj.</i></li>
+<li>Mixte 3→2 (conséquence présente d'un passé) : <i>Se avessi accettato quel lavoro, ora vivrei a Milano.</i></li>
+<li>À l'oral familier, le type 3 s'entend avec double imparfait : <i>Se lo sapevo, venivo</i>, à comprendre, à ne pas écrire.</li>
+<li>Équivalents de <i>se</i> : <i>nel caso in cui + subj., a condizione che + subj., purché + subj.</i></li>
 </ul>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
 <li><span class="ko">✗</span> <i>Se sarei ricco…</i> → <span class="ok">✓</span> <i>Se fossi ricco…</i> Jamais de conditionnel après <i>se</i>. C'est la faute la plus remarquée en Italie : les Italiens eux-mêmes en plaisantent.</li>
-<li><span class="ko">✗</span> <i>Se fossi ricco, comprassi…</i> → <span class="ok">✓</span> <i>comprerei</i> : le subjonctif reste dans la subordonnée, le conditionnel dans la principale.</li>
-<li><span class="ko">✗</span> calquer le français « si j'aurais su » (fautif aussi en français) : la version correcte est <i>Se avessi saputo…</i></li>
-<li>Ne pas confondre <i>se</i> hypothétique et <i>se</i> interrogatif indirect (<i>Non so se verrà</i> : indicatif/futur possible ici).</li>
+<li><span class="ko">✗</span> <i>Se fossi ricco, comprassi…</i> → <span class="ok">✓</span> <i>comprerei</i> : le subjonctif reste dans la subordonnée, le conditionnel dans la principale.</li>
+<li><span class="ko">✗</span> calquer le français « si j'aurais su » (fautif aussi en français) : la version correcte est <i>Se avessi saputo…</i></li>
+<li>Ne pas confondre <i>se</i> hypothétique et <i>se</i> interrogatif indirect (<i>Non so se verrà</i> : indicatif/futur possible ici).</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Formules-étalons à réciter : <i>Se posso, vengo / Se potessi, verrei / Se avessi potuto, sarei venuto.</i> Tout le système en trois lignes.</li>
-<li>Type 2 pour argumenter : <i>Se ognuno facesse la sua parte, la situazione migliorerebbe.</i> Structure utile pour argumenter à l'écrit.</li>
-<li>Le type 1 accepte le futur des deux côtés (<i>Se avrò tempo, verrò</i>) : différence avec le français.</li>
-<li>Repérer le duo -ssi/-rei : <i>fossi…farei, avessi…avrei</i>, la musique du type 2.</li>
+<li>Formules-étalons à réciter : <i>Se posso, vengo / Se potessi, verrei / Se avessi potuto, sarei venuto.</i> Tout le système en trois lignes.</li>
+<li>Type 2 pour argumenter : <i>Se ognuno facesse la sua parte, la situazione migliorerebbe.</i> Structure utile pour argumenter à l'écrit.</li>
+<li>Le type 1 accepte le futur des deux côtés (<i>Se avrò tempo, verrò</i>) : différence avec le français.</li>
+<li>Repérer le duo -ssi/-rei : <i>fossi…farei, avessi…avrei</i>, la musique du type 2.</li>
 </ul></div>
 </section>
 <section class="cap" id="g30" data-liv="B2" data-tab="gram" data-titolo="La forma passiva">
@@ -1405,33 +1414,33 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <h3>2. Venire + participio (action en cours, temps simples seulement)</h3>
 <p class="es"><i>Il pane viene fatto ogni mattina. Le regole vengono spesso ignorate.</i> <span class="tr">→ insiste sur le processus, très fréquent dans la presse. Impossible aux temps composés.</span></p>
 
-<h3>3. Andare + participio (obligation : « doit être »)</h3>
-<p class="es"><i>Questo modulo va compilato entro venerdì. I rifiuti vanno riciclati.</i> <span class="tr">→ « doit être rempli », « doivent être recyclés ». Concis et très idiomatique.</span></p>
+<h3>3. Andare + participio (obligation : « doit être »)</h3>
+<p class="es"><i>Questo modulo va compilato entro venerdì. I rifiuti vanno riciclati.</i> <span class="tr">→ « doit être rempli », « doivent être recyclés ». Concis et très idiomatique.</span></p>
 
 <h3>4. Le si passivante (rappel)</h3>
 <p><i>Si vendono libri usati</i> = des livres d'occasion sont vendus (cap. 24). Alternative fréquente au passif complet quand l'agent n'importe pas.</p>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
-<li><span class="ko">✗</span> <i>è stato inventato per Napoli / par…</i> → l'agent = <b>da</b> : <span class="ok">✓</span> <i>da un cuoco napoletano</i>.</li>
-<li><span class="ko">✗</span> <i>è venuto fatto</i> → <span class="ok">✓</span> <i>viene fatto / è stato fatto</i> : venire passif n'existe qu'aux temps simples.</li>
-<li><span class="ko">✗</span> oublier l'accord : <i>Le lettere sono state spedite</i> (pas <i>spedito</i>).</li>
-<li>Ne pas abuser du passif là où l'italien préfère une tournure active : « on m'a dit » = <i>mi hanno detto / mi è stato detto</i> ; la première est plus naturelle à l'oral.</li>
+<li><span class="ko">✗</span> <i>è stato inventato per Napoli / par…</i> → l'agent = <b>da</b> : <span class="ok">✓</span> <i>da un cuoco napoletano</i>.</li>
+<li><span class="ko">✗</span> <i>è venuto fatto</i> → <span class="ok">✓</span> <i>viene fatto / è stato fatto</i> : venire passif n'existe qu'aux temps simples.</li>
+<li><span class="ko">✗</span> oublier l'accord : <i>Le lettere sono state spedite</i> (pas <i>spedito</i>).</li>
+<li>Ne pas abuser du passif là où l'italien préfère une tournure active : « on m'a dit » = <i>mi hanno detto / mi è stato detto</i> ; la première est plus naturelle à l'oral.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Trois nuances : <i>essere</i> = état/fait, <i>venire</i> = processus, <i>andare</i> = obligation. Les employer à bon escient est un marqueur B2 net.</li>
-<li><i>Va detto che… / Va sottolineato che…</i> (il faut dire que…) : introducteurs utiles pour un essai ou un commentaire.</li>
-<li>Transformer actif ↔ passif est un exercice classique de contrôle : s'entraîner avec des titres de presse.</li>
+<li>Trois nuances : <i>essere</i> = état/fait, <i>venire</i> = processus, <i>andare</i> = obligation. Les employer à bon escient est un marqueur B2 net.</li>
+<li><i>Va detto che… / Va sottolineato che…</i> (il faut dire que…) : introducteurs utiles pour un essai ou un commentaire.</li>
+<li>Transformer actif ↔ passif est un exercice classique de contrôle : s'entraîner avec des titres de presse.</li>
 </ul></div>
 </section>
 
 <section class="cap" id="g31" data-liv="B2" data-tab="gram" data-titolo="Il discorso indiretto">
 <div class="cap-head"><span class="liv b2">B2</span><h2>Il discorso indiretto : rapporter des paroles</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Rapporter ce que quelqu'un a dit : les temps, les pronoms et les marqueurs de lieu/temps glissent. Compétence utile pour résumer un texte ou un dialogue au bac.</p>
+<p class="intro">Rapporter ce que quelqu'un a dit : les temps, les pronoms et les marqueurs de lieu/temps glissent. Compétence utile pour résumer un texte ou un dialogue au bac.</p>
 
-<h3>1. Verbe introducteur au présent : rien ne change</h3>
+<h3>1. Verbe introducteur au présent : rien ne change</h3>
 <p class="es"><i>Dice: «Sono stanco» → Dice che è stanco.</i></p>
 
-<h3>2. Verbe introducteur au passé : les glissements</h3>
+<h3>2. Verbe introducteur au passé : les glissements</h3>
 <div class="tbl-scroll"><table>
 <tr><th>Discours direct</th><th>Discours indirect</th></tr>
 <tr><td>presente (<i>«Sono stanco»</i>)</td><td>imperfetto (<i>Ha detto che era stanco</i>)</td></tr>
@@ -1453,24 +1462,24 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <tr><td>venire →</td><td>souvent andare</td></tr>
 </table></div>
 <p class="es"><i>«Ti aspetto qui domani» → Ha detto che lo aspettava lì il giorno dopo.</i></p>
-<p>Question rapportée : <i>Mi ha chiesto se venivo / se sarei venuto. Mi ha chiesto dove abitavo.</i></p>
+<p>Question rapportée : <i>Mi ha chiesto se venivo / se sarei venuto. Mi ha chiesto dove abitavo.</i></p>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
-<li><span class="ko">✗</span> <i>Ha detto che verrà</i> → <span class="ok">✓</span> <i>che sarebbe venuto</i> : le futur du passé, encore lui (cap. 17, 28).</li>
+<li><span class="ko">✗</span> <i>Ha detto che verrà</i> → <span class="ok">✓</span> <i>che sarebbe venuto</i> : le futur du passé, encore lui (cap. 17, 28).</li>
 <li><span class="ko">✗</span> <i>Mi ha detto che vieni!</i> pour un ordre → <span class="ok">✓</span> <i>Mi ha detto DI venire</i>.</li>
 <li><span class="ko">✗</span> garder <i>oggi/domani/qui</i> tels quels quand le contexte a changé.</li>
-<li>Ne pas oublier de changer les possessifs : <i>«la mia casa» → la sua casa</i>.</li>
+<li>Ne pas oublier de changer les possessifs : <i>«la mia casa» → la sua casa</i>.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Trois glissements verbaux à automatiser : présent→imparfait, passé composé→plus-que-parfait, futur→conditionnel passé.</li>
+<li>Trois glissements verbaux à automatiser : présent→imparfait, passé composé→plus-que-parfait, futur→conditionnel passé.</li>
 <li>L'ordre rapporté avec <i>di + infinitif</i> est la forme la plus simple et la plus sûre.</li>
-<li>Compétence directement utile pour le compte rendu : <i>L'autore afferma che… / Il giornalista si chiede se…</i></li>
+<li>Compétence directement utile pour le compte rendu : <i>L'autore afferma che… / Il giornalista si chiede se…</i></li>
 </ul></div>
 </section>
 
 <section class="cap" id="g32" data-liv="B2" data-tab="gram" data-titolo="Connettivi e subordinate: benché, affinché, purché…">
 <div class="cap-head"><span class="liv b2">B2</span><h2>Connettivi e subordinate : concession, but, condition, cause</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Les connecteurs qui structurent une argumentation, classés en deux familles : ceux qui exigent le subjonctif et ceux qui se contentent de l'indicatif.</p>
+<p class="intro">Les connecteurs qui structurent une argumentation, classés en deux familles : ceux qui exigent le subjonctif et ceux qui se contentent de l'indicatif.</p>
 
 <h3>1. + Congiuntivo obligatoire</h3>
 <div class="tbl-scroll"><table>
@@ -1496,20 +1505,20 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <tr><td><b>infatti</b></td><td>en effet</td><td><i>Non è venuto: infatti era malato.</i></td></tr>
 <tr><td><b>invece / però / tuttavia</b></td><td>en revanche / pourtant</td><td><i>Io studio, lui invece gioca.</i></td></tr>
 </table></div>
-<div class="nota"><b>Attention à <i>perché</i> :</b> cause (+ indicatif : <i>Studio perché voglio riuscire</i>) mais but (+ subjonctif : <i>Parlo lentamente perché tutti capiscano</i>). Le mode change le sens.</div>
-<p>Raccourcis : <i>pur + gerundio</i> (= benché : <i>pur essendo stanco…</i>), <i>prima di / senza / per + infinitif</i> quand le sujet ne change pas (cap. 25).</p>
+<div class="nota"><b>Attention à <i>perché</i> :</b> cause (+ indicatif : <i>Studio perché voglio riuscire</i>) mais but (+ subjonctif : <i>Parlo lentamente perché tutti capiscano</i>). Le mode change le sens.</div>
+<p>Raccourcis : <i>pur + gerundio</i> (= benché : <i>pur essendo stanco…</i>), <i>prima di / senza / per + infinitif</i> quand le sujet ne change pas (cap. 25).</p>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
 <li><span class="ko">✗</span> <i>Benché è difficile</i> → <span class="ok">✓</span> <i>Benché sia difficile</i>. Benché/sebbene/nonostante + subjonctif, toujours.</li>
-<li><span class="ko">✗</span> <i>Anche se sia…</i> → <span class="ok">✓</span> <i>Anche se è…</i> : <i>anche se</i> prend l'indicatif (contrairement à <i>benché</i>).</li>
+<li><span class="ko">✗</span> <i>Anche se sia…</i> → <span class="ok">✓</span> <i>Anche se è…</i> : <i>anche se</i> prend l'indicatif (contrairement à <i>benché</i>).</li>
 <li><span class="ko">✗</span> <i>Prima che uscire</i> → <span class="ok">✓</span> <i>prima di uscire</i> (même sujet) / <i>prima che tu esca</i> (sujets différents).</li>
-<li>Ne pas traduire « donc » par <i>dunque</i> partout : varier <i>quindi, perciò, di conseguenza</i>.</li>
+<li>Ne pas traduire « donc » par <i>dunque</i> partout : varier <i>quindi, perciò, di conseguenza</i>.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Règle d'or : les connecteurs qui projettent vers l'incertain (but, concession, condition, « avant que ») → subjonctif ; ceux qui constatent (cause, conséquence, temps réel) → indicatif.</li>
-<li>Kit argumentation : <i>innanzitutto, inoltre, tuttavia, d'altra parte, in conclusione</i>, l'ossature d'un essai.</li>
+<li>Règle d'or : les connecteurs qui projettent vers l'incertain (but, concession, condition, « avant que ») → subjonctif ; ceux qui constatent (cause, conséquence, temps réel) → indicatif.</li>
+<li>Kit argumentation : <i>innanzitutto, inoltre, tuttavia, d'altra parte, in conclusione</i>, l'ossature d'un essai.</li>
 <li>Un <i>benché + subjonctif</i> se prépare à l'avance pour la copie.</li>
-<li><i>Pur + gérondif</i> : même sens que benché, sans subjonctif à conjuguer.</li>
+<li><i>Pur + gérondif</i> : même sens que benché, sans subjonctif à conjuguer.</li>
 </ul></div>
 </section>
 
@@ -1521,8 +1530,8 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <tr><th>Mot italien</th><th>Sens réel</th><th>Pour dire…</th><th>Il faut…</th></tr>
 <tr><td><i>fermare</i></td><td>arrêter</td><td>fermer</td><td><i>chiudere</i></td></tr>
 <tr><td><i>salire</i></td><td>monter</td><td>salir</td><td><i>sporcare</i></td></tr>
-<tr><td><i>attendere</i></td><td>attendre (soutenu)</td><td>—</td><td>courant : <i>aspettare</i></td></tr>
-<tr><td><i>sentire</i></td><td>entendre, sentir, ressentir</td><td>sentir (odeur act.)</td><td><i>annusare</i> ; « sentir bon » : <i>profumare</i></td></tr>
+<tr><td><i>attendere</i></td><td>attendre (soutenu)</td><td>—</td><td>courant : <i>aspettare</i></td></tr>
+<tr><td><i>sentire</i></td><td>entendre, sentir, ressentir</td><td>sentir (odeur act.)</td><td><i>annusare</i> ; « sentir bon » : <i>profumare</i></td></tr>
 <tr><td><i>cantina</i></td><td>cave</td><td>cantine</td><td><i>mensa</i></td></tr>
 <tr><td><i>camera</i></td><td>chambre</td><td>caméra</td><td><i>telecamera</i></td></tr>
 <tr><td><i>fattoria</i></td><td>ferme</td><td>usine</td><td><i>fabbrica</i></td></tr>
@@ -1531,7 +1540,7 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <tr><td><i>subire</i></td><td>subir</td><td>tout de suite = <i>subito</i></td><td>ne pas confondre</td></tr>
 <tr><td><i>guadagnare</i></td><td>gagner (argent)</td><td>gagner (match)</td><td><i>vincere</i></td></tr>
 <tr><td><i>domandare</i></td><td>demander (question)</td><td>demander (objet/service)</td><td><i>chiedere</i></td></tr>
-<tr><td><i>importante</i></td><td>important</td><td>« peu importe »</td><td><i>non importa</i></td></tr>
+<tr><td><i>importante</i></td><td>important</td><td>« peu importe »</td><td><i>non importa</i></td></tr>
 <tr><td><i>confrontare</i></td><td>comparer</td><td>affronter</td><td><i>affrontare</i></td></tr>
 <tr><td><i>regalare</i></td><td>offrir</td><td>régaler</td><td><i>offrire (da mangiare)</i></td></tr>
 </table></div>
@@ -1555,19 +1564,19 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 
 <h3>3. Les doubles consonnes, marqueur d'orthographe</h3>
 <p class="es"><i>anno</i> (année) / <i>ano</i> (anus) · <i>cassa</i> (caisse) / <i>casa</i> (maison) · <i>penna</i> (stylo) / <i>pena</i> (peine) · <i>sette</i> (sept) / <i>sete</i> (soif) · <i>capello</i> (cheveu) / <i>cappello</i> (chapeau).</p>
-<p>Le français simplifie souvent : <i>appartamento, professore (1 f, 2 s), indirizzo, ricco, pubblico, obbligo, febbraio</i>.</p>
+<p>Le français simplifie souvent : <i>appartamento, professore (1 f, 2 s), indirizzo, ricco, pubblico, obbligo, febbraio</i>.</p>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
-<li>Ne jamais « italianiser » un mot français au hasard à l'écrit : en cas de doute, reformuler avec un mot sûr ou une périphrase.</li>
-<li><span class="ko">✗</span> <i>professore</i> avec deux f, <i>publico</i>, <i>obligo</i> → vérifier les doubles : <i>professore, pubblico, obbligo</i>.</li>
-<li><i>Attualmente</i> = actuellement et <i>eventualmente</i> = éventuellement, le cas échéant (contrairement à l'anglais <i>actually, eventually</i>) ; mais <span class="ko">✗</span> <i>finalmente</i> ≠ « finalement » : <i>finalmente</i> = enfin (soulagement), « finalement » = <i>alla fine</i>.</li>
-<li><span class="ko">✗</span> <i>magazzino</i> = entrepôt ; le magasin = <i>negozio</i>.</li>
+<li>Ne jamais « italianiser » un mot français au hasard à l'écrit : en cas de doute, reformuler avec un mot sûr ou une périphrase.</li>
+<li><span class="ko">✗</span> <i>professore</i> avec deux f, <i>publico</i>, <i>obligo</i> → vérifier les doubles : <i>professore, pubblico, obbligo</i>.</li>
+<li><i>Attualmente</i> = actuellement et <i>eventualmente</i> = éventuellement, le cas échéant (contrairement à l'anglais <i>actually, eventually</i>) ; mais <span class="ko">✗</span> <i>finalmente</i> ≠ « finalement » : <i>finalmente</i> = enfin (soulagement), « finalement » = <i>alla fine</i>.</li>
+<li><span class="ko">✗</span> <i>magazzino</i> = entrepôt ; le magasin = <i>negozio</i>.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Tenir une liste personnelle « mes 20 pièges » et la relire avant chaque contrôle : les erreurs de calque sont récurrentes, donc prévisibles.</li>
-<li>Le trio <i>avere caldo / avere fame / avere 17 anni</i> : trois « être » français qui deviennent <i>avere</i>.</li>
-<li>En relecture de copie, chasser dans l'ordre : 1) penso che + subjonctif, 2) auxiliaires essere/avere, 3) doubles consonnes, 4) prépositions (a/in/da).</li>
-<li>La proximité FR/IT reste un atout majeur en compréhension : s'en servir pour lire, s'en méfier pour écrire.</li>
+<li>Tenir une liste personnelle « mes 20 pièges » et la relire avant chaque contrôle : les erreurs de calque sont récurrentes, donc prévisibles.</li>
+<li>Le trio <i>avere caldo / avere fame / avere 17 anni</i> : trois « être » français qui deviennent <i>avere</i>.</li>
+<li>En relecture de copie, chasser dans l'ordre : 1) penso che + subjonctif, 2) auxiliaires essere/avere, 3) doubles consonnes, 4) prépositions (a/in/da).</li>
+<li>La proximité FR/IT reste un atout majeur en compréhension : s'en servir pour lire, s'en méfier pour écrire.</li>
 </ul></div>
 </section>
 <!-- ============ CONIUGAZIONE ============ -->
@@ -1597,12 +1606,12 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <tr><td>voi</td><td>avete</td><td>avevate</td><td>avrete</td><td>aveste</td><td>avreste</td><td>abbiate</td><td>aveste</td></tr>
 <tr><td>loro</td><td>hanno</td><td>avevano</td><td>avranno</td><td>ebbero</td><td>avrebbero</td><td>abbiano</td><td>avessero</td></tr>
 </table></div>
-<div class="nota"><b>Temps composés :</b> passato prossimo (<i>ho avuto / sono stato</i>), trapassato (<i>avevo avuto / ero stato</i>), futuro anteriore (<i>avrò avuto / sarò stato</i>), condizionale passato (<i>avrei avuto / sarei stato</i>), congiuntivo passato (<i>abbia avuto / sia stato</i>), congiuntivo trapassato (<i>avessi avuto / fossi stato</i>).</div>
+<div class="nota"><b>Temps composés :</b> passato prossimo (<i>ho avuto / sono stato</i>), trapassato (<i>avevo avuto / ero stato</i>), futuro anteriore (<i>avrò avuto / sarò stato</i>), condizionale passato (<i>avrei avuto / sarei stato</i>), congiuntivo passato (<i>abbia avuto / sia stato</i>), congiuntivo trapassato (<i>avessi avuto / fossi stato</i>).</div>
 </section>
 
 <section class="cap" id="c02" data-liv="rif" data-tab="coniug" data-titolo="I verbi regolari: parlare, credere, dormire, finire">
 <div class="cap-head"><span class="liv b1">Rif.</span><h2>I verbi regolari : i quattro modelli</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Quatre modèles : -are, -ere, -ire et -ire avec infixe -isc-. Tout verbe régulier se conjugue sur l'un d'eux.</p>
+<p class="intro">Quatre modèles : -are, -ere, -ire et -ire avec infixe -isc-. Tout verbe régulier se conjugue sur l'un d'eux.</p>
 
 <h3>Parlare (participio: parlato)</h3>
 <div class="tbl-scroll"><table>
@@ -1638,7 +1647,7 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 </table></div>
 
 <h3>Finire, type -isc (participio: finito)</h3>
-<p>Identique à <i>dormire</i> sauf au présent (indicatif et subjonctif) et à l'impératif :</p>
+<p>Identique à <i>dormire</i> sauf au présent (indicatif et subjonctif) et à l'impératif :</p>
 <div class="tbl-scroll"><table>
 <tr><th></th><th>Presente</th><th>Cong. presente</th></tr>
 <tr><td>io</td><td>finisco</td><td>finisca</td></tr>
@@ -1648,12 +1657,12 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <tr><td>voi</td><td>finite</td><td>finiate</td></tr>
 <tr><td>loro</td><td>finiscono</td><td>finiscano</td></tr>
 </table></div>
-<p>Sur ce modèle : <i>capire, preferire, pulire, spedire, costruire, colpire, unire, guarire, chiarire, sostituire.</i></p>
+<p>Sur ce modèle : <i>capire, preferire, pulire, spedire, costruire, colpire, unire, guarire, chiarire, sostituire.</i></p>
 </section>
 
 <section class="cap" id="c03" data-liv="rif" data-tab="coniug" data-titolo="Gli irregolari essenziali (schede)">
 <div class="cap-head"><span class="liv b1">Rif.</span><h2>Gli irregolari essenziali : schede rapide</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Pour chaque verbe : seulement les temps irréguliers. Ce qui n'est pas indiqué se conjugue régulièrement.</p>
+<p class="intro">Pour chaque verbe : seulement les temps irréguliers. Ce qui n'est pas indiqué se conjugue régulièrement.</p>
 
 <div class="tbl-scroll"><table>
 <tr><th>Verbo</th><th>Presente</th><th>Futuro/Cond.</th><th>Pass. remoto (1-3-6)</th><th>Participio</th><th>Cong. pres.</th><th>Altro</th></tr>
@@ -1709,8 +1718,8 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <tr><td></td><td></td><td>vivere</td><td>vissuto</td></tr>
 </table></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Familles utiles : -ndere → -so (<i>prendere→preso, scendere→sceso, spendere→speso, accendere→acceso</i> ; mais <i>rispondere→risposto</i>) ; -ggere → -tto (<i>leggere→letto</i>) ; -mettere → -messo.</li>
-<li>Toujours avec l'auxiliaire : <i>è nato, è morto, ha fatto, ha detto…</i></li>
+<li>Familles utiles : -ndere → -so (<i>prendere→preso, scendere→sceso, spendere→speso, accendere→acceso</i> ; mais <i>rispondere→risposto</i>) ; -ggere → -tto (<i>leggere→letto</i>) ; -mettere → -messo.</li>
+<li>Toujours avec l'auxiliaire : <i>è nato, è morto, ha fatto, ha detto…</i></li>
 </ul></div>
 </section>
 <!-- ============ LESSICO ============ -->
@@ -1743,15 +1752,15 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <p class="es"><i>Allora… / Dunque… / Ecco… (alors, eh bien) · Cioè (c'est-à-dire) · Come si dice…? · Scusi, può ripetere? · Non ho capito bene · Vorrei aggiungere che… · Che ne pensi?</i></p>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
-<li><span class="ko">✗</span> <i>Secondo me sia…</i> → <span class="ok">✓</span> <i>Secondo me è…</i> ; mais <span class="ok">✓</span> <i>Penso che sia…</i> Ne pas mélanger les deux constructions.</li>
+<li><span class="ko">✗</span> <i>Secondo me sia…</i> → <span class="ok">✓</span> <i>Secondo me è…</i> ; mais <span class="ok">✓</span> <i>Penso che sia…</i> Ne pas mélanger les deux constructions.</li>
 <li><span class="ko">✗</span> <i>Sono d'accordo avec toi</i> → <span class="ok">✓</span> <i>d'accordo <b>con</b> te</i>.</li>
 <li><span class="ko">✗</span> <i>Anch'io</i> pour répondre à <i>Mi piace</i> → <span class="ok">✓</span> <i>Anche a me</i>.</li>
-<li><span class="ko">✗</span> <i>enfin</i> → <i>finalmente</i> pour conclure : <span class="ok">✓</span> <i>infine / per concludere</i> (<i>finalmente</i> = soulagement).</li>
+<li><span class="ko">✗</span> <i>enfin</i> → <i>finalmente</i> pour conclure : <span class="ok">✓</span> <i>infine / per concludere</i> (<i>finalmente</i> = soulagement).</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Apprendre chaque formule avec son mode : <i>penso che sia</i> est une seule unité mentale.</li>
-<li>Pour l'oral : trois débuts (<i>Allora, secondo me…</i>), trois transitions (<i>inoltre, però, quindi</i>), une conclusion (<i>insomma</i>) ; le squelette est prêt.</li>
-<li><i>Magari</i> mérite une fiche à lui seul : « peut-être » (<i>Magari arriva domani</i>), « si seulement ! » (<i>Magari!</i>, ou <i>magari</i> + subjonctif imparfait), « même, quitte à » (<i>Magari ci vado a piedi</i>).</li>
+<li>Apprendre chaque formule avec son mode : <i>penso che sia</i> est une seule unité mentale.</li>
+<li>Pour l'oral : trois débuts (<i>Allora, secondo me…</i>), trois transitions (<i>inoltre, però, quindi</i>), une conclusion (<i>insomma</i>) ; le squelette est prêt.</li>
+<li><i>Magari</i> mérite une fiche à lui seul : « peut-être » (<i>Magari arriva domani</i>), « si seulement ! » (<i>Magari!</i>, ou <i>magari</i> + subjonctif imparfait), « même, quitte à » (<i>Magari ci vado a piedi</i>).</li>
 </ul></div>
 </section>
 
@@ -1762,40 +1771,40 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <div class="tbl-scroll"><table>
 <tr><th>Verbo</th><th>Costruzione</th><th>Esempio</th></tr>
 <tr><td>andare (essere)</td><td>a + ville / in + pays / da + personne / a + inf.</td><td><i>Vado a Roma, in Italia, dal medico, a studiare.</i></td></tr>
-<tr><td>venire (essere)</td><td>a + inf. ; venire da = provenir</td><td><i>Vieni a vedere! Vengo da Milano.</i></td></tr>
+<tr><td>venire (essere)</td><td>a + inf. ; venire da = provenir</td><td><i>Vieni a vedere! Vengo da Milano.</i></td></tr>
 <tr><td>cominciare / iniziare</td><td><b>a</b> + inf.</td><td><i>Comincio a capire.</i></td></tr>
 <tr><td>finire / smettere</td><td><b>di</b> + inf.</td><td><i>Ho finito di mangiare. Smetti di parlare!</i></td></tr>
 <tr><td>riuscire (essere)</td><td><b>a</b> + inf.</td><td><i>Non riesco a dormire.</i> (= je n'arrive pas à)</td></tr>
-<tr><td>cercare</td><td><b>di</b> + inf. ; cercare qcs (COD)</td><td><i>Cerco di fare del mio meglio. Cerco le chiavi.</i></td></tr>
+<tr><td>cercare</td><td><b>di</b> + inf. ; cercare qcs (COD)</td><td><i>Cerco di fare del mio meglio. Cerco le chiavi.</i></td></tr>
 <tr><td>provare</td><td><b>a</b> + inf.</td><td><i>Prova a chiamarlo.</i></td></tr>
-<tr><td>pensare</td><td>a + qqn/qqch ; di + inf. ; che + subj.</td><td><i>Penso a te. Penso di partire. Penso che sia giusto.</i></td></tr>
-<tr><td>credere</td><td>a/in + qqch ; di + inf. ; che + subj.</td><td><i>Non ci credo. Credo di sì.</i></td></tr>
-<tr><td>chiedere</td><td>qcs <b>a</b> qcn ; di + inf.</td><td><i>Ho chiesto un favore a Marco. Mi ha chiesto di aiutarlo.</i></td></tr>
-<tr><td>dire</td><td>qcs a qcn ; di + inf.</td><td><i>Digli la verità. Mi ha detto di aspettare.</i></td></tr>
-<tr><td>sapere / conoscere</td><td>sapere + inf. (savoir faire) ; conoscere + nom</td><td><i>So nuotare. Conosco Roma.</i></td></tr>
+<tr><td>pensare</td><td>a + qqn/qqch ; di + inf. ; che + subj.</td><td><i>Penso a te. Penso di partire. Penso che sia giusto.</i></td></tr>
+<tr><td>credere</td><td>a/in + qqch ; di + inf. ; che + subj.</td><td><i>Non ci credo. Credo di sì.</i></td></tr>
+<tr><td>chiedere</td><td>qcs <b>a</b> qcn ; di + inf.</td><td><i>Ho chiesto un favore a Marco. Mi ha chiesto di aiutarlo.</i></td></tr>
+<tr><td>dire</td><td>qcs a qcn ; di + inf.</td><td><i>Digli la verità. Mi ha detto di aspettare.</i></td></tr>
+<tr><td>sapere / conoscere</td><td>sapere + inf. (savoir faire) ; conoscere + nom</td><td><i>So nuotare. Conosco Roma.</i></td></tr>
 <tr><td>avere bisogno / voglia</td><td><b>di</b> + nom/inf.</td><td><i>Ho bisogno di aiuto. Ho voglia di gelato.</i></td></tr>
 <tr><td>aiutare</td><td>qcn (COD) <b>a</b> + inf.</td><td><i>Lo aiuto a studiare.</i></td></tr>
 <tr><td>aspettare</td><td>qcn/qcs (COD, sans préposition)</td><td><i>Aspetto l'autobus. Ti aspetto.</i></td></tr>
 <tr><td>diventare (essere)</td><td>+ nom/adj (devenir)</td><td><i>È diventato famoso.</i></td></tr>
-<tr><td>sembrare (essere)</td><td>+ adj ; che + subj.</td><td><i>Sembra facile. Sembra che piova.</i></td></tr>
+<tr><td>sembrare (essere)</td><td>+ adj ; che + subj.</td><td><i>Sembra facile. Sembra che piova.</i></td></tr>
 <tr><td>bisogna (invar.)</td><td>+ inf. (il faut)</td><td><i>Bisogna partire presto.</i></td></tr>
 <tr><td>portare / prendere</td><td>porter, apporter / prendre</td><td><i>Porto io il dolce! Prendo un caffè.</i></td></tr>
 <tr><td>mettere / mettersi a</td><td>mettre / se mettre à</td><td><i>Si è messo a piovere.</i></td></tr>
-<tr><td>lasciare</td><td>laisser + COD ; + inf.</td><td><i>Lascia stare! Lasciami parlare.</i></td></tr>
+<tr><td>lasciare</td><td>laisser + COD ; + inf.</td><td><i>Lascia stare! Lasciami parlare.</i></td></tr>
 <tr><td>trovare / trovarsi</td><td>trouver / se trouver, se sentir</td><td><i>Mi trovo bene qui.</i></td></tr>
 <tr><td>succedere (essere)</td><td>arriver (événement)</td><td><i>Che cosa è successo?</i></td></tr>
 </table></div>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
-<li><span class="ko">✗</span> <i>aspettare per, cercare per</i> (calque anglais/français) → <span class="ok">✓</span> COD direct : <i>aspetto il treno, cerco lavoro</i>.</li>
-<li><span class="ko">✗</span> <i>riuscire de</i> → <span class="ok">✓</span> <i>riuscire A</i> ; <span class="ko">✗</span> <i>finire a</i> → <span class="ok">✓</span> <i>finire DI</i>. Les prépositions ne se devinent pas, elles s'apprennent.</li>
-<li><span class="ko">✗</span> <i>sapere Roma</i> → <span class="ok">✓</span> <i>conoscere Roma</i>. <i>Sapere</i> = savoir un fait/savoir faire ; <i>conoscere</i> = connaître qqn/un lieu.</li>
-<li><span class="ko">✗</span> <i>arrivare</i> pour « arriver à qqn » : « il m'est arrivé quelque chose » = <span class="ok">✓</span> <i>mi è successo qualcosa</i>.</li>
+<li><span class="ko">✗</span> <i>aspettare per, cercare per</i> (calque anglais/français) → <span class="ok">✓</span> COD direct : <i>aspetto il treno, cerco lavoro</i>.</li>
+<li><span class="ko">✗</span> <i>riuscire de</i> → <span class="ok">✓</span> <i>riuscire A</i> ; <span class="ko">✗</span> <i>finire a</i> → <span class="ok">✓</span> <i>finire DI</i>. Les prépositions ne se devinent pas, elles s'apprennent.</li>
+<li><span class="ko">✗</span> <i>sapere Roma</i> → <span class="ok">✓</span> <i>conoscere Roma</i>. <i>Sapere</i> = savoir un fait/savoir faire ; <i>conoscere</i> = connaître qqn/un lieu.</li>
+<li><span class="ko">✗</span> <i>arrivare</i> pour « arriver à qqn » : « il m'est arrivé quelque chose » = <span class="ok">✓</span> <i>mi è successo qualcosa</i>.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Le trio des semi-auxiliaires : <i>cominciare a / continuare a / finire di</i>, début, milieu, fin.</li>
-<li><i>Credo di sì / credo di no, penso di sì</i> : réponses courtes très naturelles.</li>
-<li><i>Bisogna + infinitif</i> (il faut) vs <i>ci vuole + nom</i> (il faut du/de la) : deux outils complémentaires (cap. 22).</li>
+<li>Le trio des semi-auxiliaires : <i>cominciare a / continuare a / finire di</i>, début, milieu, fin.</li>
+<li><i>Credo di sì / credo di no, penso di sì</i> : réponses courtes très naturelles.</li>
+<li><i>Bisogna + infinitif</i> (il faut) vs <i>ci vuole + nom</i> (il faut du/de la) : deux outils complémentaires (cap. 22).</li>
 <li>Chaque nouveau verbe → le noter en phrase complète, jamais isolé.</li>
 </ul></div>
 </section>
@@ -1805,7 +1814,7 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 
 <div class="tbl-scroll"><table>
 <tr><th>Parola</th><th>Senso</th><th>Esempio</th></tr>
-<tr><td><b>magari</b></td><td>peut-être / si seulement !</td><td><i>Magari vengo. — Vieni? — Magari!</i></td></tr>
+<tr><td><b>magari</b></td><td>peut-être / si seulement !</td><td><i>Magari vengo. — Vieni? — Magari!</i></td></tr>
 <tr><td><b>anzi</b></td><td>au contraire, et même</td><td><i>Non mi disturbi, anzi!</i></td></tr>
 <tr><td><b>addirittura</b></td><td>carrément, même</td><td><i>Ha addirittura pianto.</i></td></tr>
 <tr><td><b>mica</b> (fam.)</td><td>pas du tout (renforce la négation)</td><td><i>Non è mica facile!</i></td></tr>
@@ -1828,14 +1837,14 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 </table></div>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
-<li><span class="ko">✗</span> traduire <i>magari</i> par « magasin » ou l'ignorer : c'est un mot-clé du dialogue italien, intraduisible mot à mot.</li>
-<li><span class="ko">✗</span> <i>encore</i> → <i>ancora</i> systématique : « pas encore » = <i>non ancora</i>, mais « encore ! » (répétition agacée) = <i>di nuovo!</i></li>
-<li><span class="ko">✗</span> confondre « à peine » (<i>appena</i>) et « la peine » (<i>la pena</i>) : « ça vaut la peine » = <i>ne vale la pena</i>.</li>
-<li><i>Mica</i> est familier : courant à l'oral entre pairs, à éviter dans une lettre formelle.</li>
+<li><span class="ko">✗</span> traduire <i>magari</i> par « magasin » ou l'ignorer : c'est un mot-clé du dialogue italien, intraduisible mot à mot.</li>
+<li><span class="ko">✗</span> <i>encore</i> → <i>ancora</i> systématique : « pas encore » = <i>non ancora</i>, mais « encore ! » (répétition agacée) = <i>di nuovo!</i></li>
+<li><span class="ko">✗</span> confondre « à peine » (<i>appena</i>) et « la peine » (<i>la pena</i>) : « ça vaut la peine » = <i>ne vale la pena</i>.</li>
+<li><i>Mica</i> est familier : courant à l'oral entre pairs, à éviter dans une lettre formelle.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li><i>Sono appena arrivato</i> = « je viens d'arriver » : l'italien n'a pas « venir de », c'est <i>appena</i> + passé qui le rend.</li>
-<li>Réagir en un mot à l'oral : <i>Davvero? Appunto! Già! Magari! Insomma…</i> : la ponctuation orale de l'italien.</li>
+<li><i>Sono appena arrivato</i> = « je viens d'arriver » : l'italien n'a pas « venir de », c'est <i>appena</i> + passé qui le rend.</li>
+<li>Réagir en un mot à l'oral : <i>Davvero? Appunto! Già! Magari! Insomma…</i> : la ponctuation orale de l'italien.</li>
 </ul></div>
 </section>
 
@@ -1843,14 +1852,14 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 
 <section class="cap" id="s01" data-liv="eo" data-tab="seq" data-titolo="Descrivere e analizzare un documento (metodo EO)">
 <div class="cap-head"><span class="liv b1">EO</span><h2>Descrivere e analizzare un documento : la cassetta degli attrezzi</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Consigne : « <i>Descrivi nel dettaglio il documento</i> ».</p>
+<p class="intro">Consigne : « <i>Descrivi nel dettaglio il documento</i> ».</p>
 
 <h3>1. Le plan en quatre temps</h3>
 <div class="tbl-scroll"><table>
 <tr><th>Tappa</th><th>Cosa si fa</th><th>Durata indicativa</th></tr>
 <tr><td><b>1. Presentare</b></td><td>Nature du document, source, date, thème général en une phrase.</td><td>15 s</td></tr>
-<tr><td><b>2. Descrivere</b></td><td>Description organisée dans l'espace : premier plan → arrière-plan (ou gauche → droite). C'est le cœur de la note.</td><td>1 min 30</td></tr>
-<tr><td><b>3. Interpretare</b></td><td>Que veut montrer le document ? Quelle intention, quelle atmosphère ? On <b>nuance</b> (<i>sembra, si direbbe, probabilmente</i>).</td><td>45 s</td></tr>
+<tr><td><b>2. Descrivere</b></td><td>Description organisée dans l'espace : premier plan → arrière-plan (ou gauche → droite). C'est le cœur de la note.</td><td>1 min 30</td></tr>
+<tr><td><b>3. Interpretare</b></td><td>Que veut montrer le document ? Quelle intention, quelle atmosphère ? On <b>nuance</b> (<i>sembra, si direbbe, probabilmente</i>).</td><td>45 s</td></tr>
 <tr><td><b>4. Aprire</b></td><td>Lien avec la thématique de la séquence, avec l'actualité, avis personnel.</td><td>30 s</td></tr>
 </table></div>
 
@@ -1870,48 +1879,48 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <tr><td><i>l'inquadratura / il fuoricampo</i></td><td>le cadrage / le hors-champ</td></tr>
 </table></div>
 
-<h3>4. Nuancer : la marque des bonnes copies</h3>
+<h3>4. Nuancer : la marque des bonnes copies</h3>
 <p class="es"><i>Sembra che sia + subj. (on dirait que) · Si direbbe che… + subj. · Ho l'impressione che + subj. · Probabilmente / Forse / Magari · Potrebbe trattarsi di… (il pourrait s'agir de) · A quanto pare (apparemment) · Non è chiaro se… · Immagino che + subj. · Suppongo che + subj.</i></p>
-<div class="nota"><b>Pourquoi :</b> une photo ne « dit » rien de certain. L'examinateur valorise l'élève qui distingue <b>ce qu'il voit</b> (<i>Vedo una donna davanti a un tavolo</i>) de <b>ce qu'il déduit</b> (<i>Suppongo che stia votando</i>). C'est exactement la différence entre A2 et B2.</div>
+<div class="nota"><b>Pourquoi :</b> une photo ne « dit » rien de certain. L'examinateur valorise l'élève qui distingue <b>ce qu'il voit</b> (<i>Vedo una donna davanti a un tavolo</i>) de <b>ce qu'il déduit</b> (<i>Suppongo che stia votando</i>). C'est exactement la différence entre A2 et B2.</div>
 
 <h3>5. Interpretare e concludere</h3>
 <p class="es"><i>Il fotografo vuole mettere in evidenza / sottolineare / denunciare… · L'immagine trasmette un senso di… · Questa scena è simbolica perché… · Il documento si inserisce nel tema di… · Mi colpisce soprattutto… (ce qui me frappe surtout) · Per concludere, direi che…</i></p>
 
-<h3>6. Immaginare un dialogo (consigne « cosa dice X a Y »)</h3>
-<p class="es">On passe au discours direct, au présent, avec des formules d'adresse : <i>Vedi, amore mio… · Ti spiego: … · Lo capirai quando sarai grande. · Un giorno anche tu potrai… · È importante che tu sappia che… (+ subj.)</i></p>
+<h3>6. Immaginare un dialogo (consigne « cosa dice X a Y »)</h3>
+<p class="es">On passe au discours direct, au présent, avec des formules d'adresse : <i>Vedi, amore mio… · Ti spiego: … · Lo capirai quando sarai grande. · Un giorno anche tu potrai… · È importante che tu sappia che… (+ subj.)</i></p>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
-<li><span class="ko">✗</span> Décrire en vrac, objet par objet, sans organisation : on perd le point de « description structurée ». <span class="ok">✓</span> Toujours annoncer : <i>Comincio dal primo piano…</i></li>
-<li><span class="ko">✗</span> <i>Il documento parla di…</i> répété dix fois → varier : <i>affronta, tratta di, mette in scena, evoca</i>.</li>
+<li><span class="ko">✗</span> Décrire en vrac, objet par objet, sans organisation : on perd le point de « description structurée ». <span class="ok">✓</span> Toujours annoncer : <i>Comincio dal primo piano…</i></li>
+<li><span class="ko">✗</span> <i>Il documento parla di…</i> répété dix fois → varier : <i>affronta, tratta di, mette in scena, evoca</i>.</li>
 <li><span class="ko">✗</span> Affirmer l'interprétation comme un fait (<i>La donna vota</i>) sans l'avoir justifiée. <span class="ok">✓</span> <i>Dato che c'è un'urna, presumo che stia votando.</i></li>
 <li><span class="ko">✗</span> <i>Sembra che è…</i> → <span class="ok">✓</span> <i>Sembra che <b>sia</b>…</i> (subjonctif obligatoire après <i>sembra che</i>).</li>
-<li><span class="ko">✗</span> Traduire « image » par <i>immagine</i> quand il s'agit d'une photo : préférer <i>fotografia / scatto</i> pour être précis.</li>
+<li><span class="ko">✗</span> Traduire « image » par <i>immagine</i> quand il s'agit d'une photo : préférer <i>fotografia / scatto</i> pour être précis.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Le squelette minimal : <i>Si tratta di… · In primo piano vedo… · Sullo sfondo si nota… · Sembra che… · Il documento mette in evidenza…</i> Cinq phrases, et l'oral tient debout.</li>
-<li>Décrire = verbes de perception variés : <i>vedo, noto, si nota, si intravede, si distingue, si scorge</i>.</li>
-<li>Toujours relier la description au thème de la séquence dans la dernière phrase : c'est là que se gagne le point d'analyse.</li>
+<li>Le squelette minimal : <i>Si tratta di… · In primo piano vedo… · Sullo sfondo si nota… · Sembra che… · Il documento mette in evidenza…</i> Cinq phrases, et l'oral tient debout.</li>
+<li>Décrire = verbes de perception variés : <i>vedo, noto, si nota, si intravede, si distingue, si scorge</i>.</li>
+<li>Toujours relier la description au thème de la séquence dans la dernière phrase : c'est là que se gagne le point d'analyse.</li>
 </ul></div>
 </section>
 
 <section class="cap" id="s02" data-liv="eo" data-tab="seq" data-titolo="Il lessico della descrizione (immagini e persone)">
 <div class="cap-head"><span class="liv b1">EO</span><h2>Il lessico della descrizione : immagini, persone, atmosfera</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
 
-<h3>1. La fotografia : tecnica e composizione</h3>
+<h3>1. La fotografia : tecnica e composizione</h3>
 <div class="tbl-scroll"><table>
 <tr><th>Italiano</th><th>Français</th></tr>
 <tr><td><i>uno scatto / scattare una foto</i></td><td>un cliché / prendre une photo</td></tr>
 <tr><td><i>in bianco e nero / a colori</i></td><td>en noir et blanc / en couleurs</td></tr>
 <tr><td><i>un primo piano / un piano ravvicinato</i></td><td>un gros plan</td></tr>
 <tr><td><i>un campo lungo / una panoramica</i></td><td>un plan large / une vue d'ensemble</td></tr>
-<tr><td><i>l'angolazione: dall'alto / dal basso</i></td><td>l'angle : en plongée / en contre-plongée</td></tr>
+<tr><td><i>l'angolazione: dall'alto / dal basso</i></td><td>l'angle : en plongée / en contre-plongée</td></tr>
 <tr><td><i>sfocato / nitido</i></td><td>flou / net</td></tr>
 <tr><td><i>la luce, l'ombra, il contrasto, il chiaroscuro</i></td><td>la lumière, l'ombre, le contraste, le clair-obscur</td></tr>
 <tr><td><i>i toni chiari / scuri, le sfumature di grigio</i></td><td>les tons clairs / foncés, les nuances de gris</td></tr>
 <tr><td><i>l'immagine è datata / d'epoca / d'archivio</i></td><td>l'image est ancienne / d'époque / d'archive</td></tr>
 </table></div>
 
-<h3>2. Le persone : aspetto, abbigliamento, atteggiamento</h3>
+<h3>2. Le persone : aspetto, abbigliamento, atteggiamento</h3>
 <div class="tbl-scroll"><table>
 <tr><th>Italiano</th><th>Français</th></tr>
 <tr><td><i>una donna sulla trentina / di mezza età / anziana</i></td><td>une femme d'une trentaine d'années / d'âge mûr / âgée</td></tr>
@@ -1944,21 +1953,21 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 </table></div>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
-<li><span class="ko">✗</span> <i>porta</i> pour « elle porte dans ses bras » et « elle porte un manteau » sans distinguer : <span class="ok">✓</span> <i>indossa</i> un cappotto (vêtement), <i>porta in braccio</i> la bambina.</li>
+<li><span class="ko">✗</span> <i>porta</i> pour « elle porte dans ses bras » et « elle porte un manteau » sans distinguer : <span class="ok">✓</span> <i>indossa</i> un cappotto (vêtement), <i>porta in braccio</i> la bambina.</li>
 <li><span class="ko">✗</span> <i>guardare</i> = regarder ≠ <i>vedere</i> = voir. <span class="ok">✓</span> <i>Guarda la bambina</i> (action) / <i>Vedo una donna</i> (perception du spectateur).</li>
-<li><i>una immagine</i> → <i>un'immagine</i> : devant une voyelle, <i>una</i> s'élide presque toujours.</li>
-<li><span class="ko">✗</span> <i>La foto</i> est féminin et invariable : <span class="ok">✓</span> <i>le foto</i>, jamais <i>le fotos</i>.</li>
+<li><i>una immagine</i> → <i>un'immagine</i> : devant une voyelle, <i>una</i> s'élide presque toujours.</li>
+<li><span class="ko">✗</span> <i>La foto</i> est féminin et invariable : <span class="ok">✓</span> <i>le foto</i>, jamais <i>le fotos</i>.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
 <li>Trois verbes impersonnels (<i>si nota, si intravede, si scorge</i>) enrichissent une description.</li>
-<li>Décrire une personne = quatre couches : âge approximatif → cheveux/visage → vêtements → posture et regard.</li>
-<li>Terminer la description par l'atmosphère : c'est la transition naturelle vers l'interprétation.</li>
+<li>Décrire une personne = quatre couches : âge approximatif → cheveux/visage → vêtements → posture et regard.</li>
+<li>Terminer la description par l'atmosphère : c'est la transition naturelle vers l'interprétation.</li>
 </ul></div>
 </section>
 
 <section class="cap" id="s03" data-liv="sq" data-tab="seq" data-titolo="Sequenza 1, Protagoniste ieri e oggi: le donne tra vita privata e vita pubblica">
 <div class="cap-head"><span class="liv b2">Seq. 1</span><h2>Protagoniste ieri e oggi : le donne tra vita privata e vita pubblica</h2><div class="cap-tric"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div></div>
-<p class="intro">Séquence articulée autour de la photo d'une femme devant une urne et de trois articles de la Constitution italienne (art. 3, 29, 37). Introduction : <i>Tutti i cittadini hanno pari dignità sociale</i>.</p>
+<p class="intro">Séquence articulée autour de la photo d'une femme devant une urne et de trois articles de la Constitution italienne (art. 3, 29, 37). Introduction : <i>Tutti i cittadini hanno pari dignità sociale</i>.</p>
 
 <h3>1. EO : Descrivi nel dettaglio il documento (modello)</h3>
 <div class="nota"><b>Descrizione modello</b><br>
@@ -1966,12 +1975,12 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <i>Al centro dell'immagine, una giovane donna occupa tutta l'attenzione. Ha i capelli lunghi, scuri e sciolti, che le incorniciano il viso, e indossa un soprabito chiaro. È in piedi dietro un tavolo, leggermente china in avanti, e sembra compiere un gesto preciso con la mano destra. Il suo sguardo è rivolto verso il basso, concentrato su ciò che sta facendo, e sulle labbra si intravede l'accenno di un sorriso.</i><br><br>
 <i>In primo piano, a destra, si nota una grande urna di legno scuro, con un cartello bianco incollato sulla parte anteriore: è l'elemento che permette di capire la situazione. Sul tavolo si distinguono alcuni fogli e piccoli oggetti, forse schede elettorali o un timbro. A sinistra, sempre in primo piano, si scorge una bambina vestita di chiaro, di spalle rispetto all'obiettivo: è molto più piccola dell'urna e resta accanto alla madre, quasi nascosta dai mobili.</i><br><br>
 <i>La luce è diffusa e uniforme, senza contrasti forti; l'ambiente appare modesto, quasi spoglio. Proprio questa semplicità colpisce: un luogo banale (un'aula di scuola) ospita un gesto che invece è tutt'altro che banale. Suppongo infatti che la donna stia votando e che abbia portato con sé la figlia. La fotografia non è quindi un semplice scatto quotidiano: mette in scena, in modo discreto, l'ingresso delle donne nella vita pubblica, sotto lo sguardo della generazione successiva.</i></div>
-<p class="es"><b>Ossatura riutilizzabile :</b> <i>Si tratta di… → La scena si svolge in… → Al centro… → In primo piano… → Sullo sfondo… → La luce… → Suppongo che… → La fotografia mette in scena…</i></p>
+<p class="es"><b>Ossatura riutilizzabile :</b> <i>Si tratta di… → La scena si svolge in… → Al centro… → In primo piano… → Sullo sfondo… → La luce… → Suppongo che… → La fotografia mette in scena…</i></p>
 
 <h3>2. EO : Cosa dice questa donna alla sua bambina (modello)</h3>
-<p class="es"><i>« Vedi, tesoro? Sto mettendo un foglio dentro questa scatola di legno. Si chiama urna, e il foglio si chiama scheda. Su quella scheda ho scritto che cosa penso, e nessuno può sapere che cosa ho scelto: è un segreto, ed è giusto così. Si chiama votare.</i><br>
-<i>Una volta, le donne non potevano farlo: decidevano soltanto gli uomini. Adesso invece la mia voce conta quanto la loro. Ti ho portata con me perché voglio che tu lo veda con i tuoi occhi: un giorno toccherà a te. E quando sarai grande, spero che ti sembri normale, perché normale non lo è sempre stato. »</i></p>
-<div class="nota"><b>Ce qu'il faut remarquer :</b> tutoiement (<i>vedi, ti ho portata</i>), présent progressif (<i>sto mettendo</i>), imparfait pour le passé (<i>non potevano</i>), futur pour la promesse (<i>toccherà a te</i>), subjonctif après <i>spero che</i>. Un seul paragraphe contient quatre temps : c'est ce qui fait la richesse grammaticale valorisée à l'oral.</div>
+<p class="es"><i>« Vedi, tesoro? Sto mettendo un foglio dentro questa scatola di legno. Si chiama urna, e il foglio si chiama scheda. Su quella scheda ho scritto che cosa penso, e nessuno può sapere che cosa ho scelto: è un segreto, ed è giusto così. Si chiama votare.</i><br>
+<i>Una volta, le donne non potevano farlo: decidevano soltanto gli uomini. Adesso invece la mia voce conta quanto la loro. Ti ho portata con me perché voglio che tu lo veda con i tuoi occhi: un giorno toccherà a te. E quando sarai grande, spero che ti sembri normale, perché normale non lo è sempre stato. »</i></p>
+<div class="nota"><b>Ce qu'il faut remarquer :</b> tutoiement (<i>vedi, ti ho portata</i>), présent progressif (<i>sto mettendo</i>), imparfait pour le passé (<i>non potevano</i>), futur pour la promesse (<i>toccherà a te</i>), subjonctif après <i>spero che</i>. Un seul paragraphe contient quatre temps : c'est ce qui fait la richesse grammaticale valorisée à l'oral.</div>
 
 <h3>3. EO : Natura e tematica del testo (consegna 2)</h3>
 <div class="tbl-scroll"><table>
@@ -1988,11 +1997,11 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <tr><th>Articolo</th><th>Idea chiave</th><th>Lessico da riutilizzare</th></tr>
 <tr><td><b>Art. 3</b></td><td>Tous les citoyens ont une égale dignité sociale et sont égaux devant la loi, sans distinction de sexe, race, langue, religion, opinions politiques, conditions personnelles et sociales. La République doit lever les obstacles qui limitent en fait cette égalité.</td><td><i>pari dignità sociale · uguali davanti alla legge · senza distinzione di sesso · rimuovere gli ostacoli · limitare di fatto la libertà · l'effettiva partecipazione</i></td></tr>
 <tr><td><b>Art. 29</b></td><td>Le mariage repose sur l'égalité morale et juridique des époux.</td><td><i>il matrimonio · si basa su · l'eguaglianza morale e giuridica · i coniugi</i></td></tr>
-<tr><td><b>Art. 37</b></td><td>La travailleuse a les mêmes droits et, à travail égal, la même rémunération que le travailleur ; les conditions de travail doivent lui permettre d'assumer sa fonction familiale.</td><td><i>la donna lavoratrice · gli stessi diritti · a parità di lavoro · le retribuzioni · consentire l'adempimento · una speciale adeguata protezione</i></td></tr>
+<tr><td><b>Art. 37</b></td><td>La travailleuse a les mêmes droits et, à travail égal, la même rémunération que le travailleur ; les conditions de travail doivent lui permettre d'assumer sa fonction familiale.</td><td><i>la donna lavoratrice · gli stessi diritti · a parità di lavoro · le retribuzioni · consentire l'adempimento · una speciale adeguata protezione</i></td></tr>
 </table></div>
-<div class="nota"><b>Nuance à exploiter à l'oral :</b> l'art. 3 distingue l'égalité <i>di diritto</i> (proclamée) et l'égalité <i>di fatto</i> (réelle) : d'où <i>rimuovere gli ostacoli</i>. L'art. 37, lui, est daté : en assignant à la femme une « <i>essenziale funzione familiare</i> », il reflète la société de 1947. Le remarquer, c'est déjà analyser.</div>
+<div class="nota"><b>Nuance à exploiter à l'oral :</b> l'art. 3 distingue l'égalité <i>di diritto</i> (proclamée) et l'égalité <i>di fatto</i> (réelle) : d'où <i>rimuovere gli ostacoli</i>. L'art. 37, lui, est daté : en assignant à la femme une « <i>essenziale funzione familiare</i> », il reflète la société de 1947. Le remarquer, c'est déjà analyser.</div>
 
-<h3>5. Lessico della sequenza : donne, diritti, lavoro</h3>
+<h3>5. Lessico della sequenza : donne, diritti, lavoro</h3>
 <div class="tbl-scroll"><table>
 <tr><th>Italiano</th><th>Français</th></tr>
 <tr><td><i>la parità / l'uguaglianza / la disparità</i></td><td>la parité / l'égalité / l'inégalité</td></tr>
@@ -2013,24 +2022,24 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
 <h3>6. Repères historiques utilisables</h3>
 <p class="es"><i>1945-46: le donne italiane ottengono il diritto di voto e votano per la prima volta alle elezioni amministrative del marzo 1946, poi al referendum del 2 giugno 1946. · 1963: le donne possono accedere a tutte le professioni, magistratura compresa. · 1970: legge sul divorzio. · 1974: il referendum conferma il divorzio. · 1975: riforma del diritto di famiglia, parità tra i coniugi. · 1981: abolizione del «delitto d'onore».</i></p>
 
-<h3>7. Attività rompighiaccio : « Due verità, una bugia »</h3>
-<p>On énonce trois phrases à la première personne : deux vraies, une fausse. Les autres devinent laquelle est le mensonge.</p>
+<h3>7. Attività rompighiaccio : « Due verità, una bugia »</h3>
+<p>On énonce trois phrases à la première personne : deux vraies, une fausse. Les autres devinent laquelle est le mensonge.</p>
 <p class="es"><i>Preferisco l'inglese all'italiano. · Sono in Terminale ma ho sedici anni. · Non mi piace guardare le serie in televisione.</i></p>
-<div class="nota"><b>À retenir :</b> on dit <i>guardare le serie <b>in televisione</b></i>, <i>alla televisione</i> ou <i>alla TV</i>. Rappel : <i>preferire A <b>a</b> B</i> (<i>preferisco l'inglese all'italiano</i>), et l'âge se dit avec <i>avere</i> (<i>ho sedici anni</i>).</div>
-<p class="es"><b>Per formulare :</b> <i>Ho fatto / Sono stato a… · Non ho mai… · Da piccolo volevo… · Mi piace / Odio… · Secondo voi, qual è la bugia? · Scommetto che la bugia è la seconda. · Hai indovinato! / Ti sbagli.</i></p>
+<div class="nota"><b>À retenir :</b> on dit <i>guardare le serie <b>in televisione</b></i>, <i>alla televisione</i> ou <i>alla TV</i>. Rappel : <i>preferire A <b>a</b> B</i> (<i>preferisco l'inglese all'italiano</i>), et l'âge se dit avec <i>avere</i> (<i>ho sedici anni</i>).</div>
+<p class="es"><b>Per formulare :</b> <i>Ho fatto / Sono stato a… · Non ho mai… · Da piccolo volevo… · Mi piace / Odio… · Secondo voi, qual è la bugia? · Scommetto che la bugia è la seconda. · Hai indovinato! / Ti sbagli.</i></p>
 
 <div class="box evita"><h4>Da evitare</h4><ul>
 <li><span class="ko">✗</span> <i>La Costituzione parla de la parità</i> → <span class="ok">✓</span> <i>parla <b>della</b> parità</i>.</li>
 <li><span class="ko">✗</span> <i>gli uomini e le donne sono uguali davanti <b>a la</b> legge</i> → <span class="ok">✓</span> <i>davanti <b>alla</b> legge</i>.</li>
-<li><span class="ko">✗</span> <i>una donna lavoratore</i> → <span class="ok">✓</span> <i>una donna lavoratrice</i>. De même : <i>il lavoratore / la lavoratrice</i>, <i>lo scrittore / la scrittrice</i>, <i>il direttore / la direttrice</i>.</li>
-<li><span class="ko">✗</span> Raconter la photo au passé composé (<i>ha votato</i>) alors qu'on décrit une image : <span class="ok">✓</span> présent (<i>vota, sta votando</i>) ; l'image est un instant figé.</li>
-<li><i>attuale</i> = actuel, d'aujourd'hui ; « d'actualité » = <i>di attualità</i>.</li>
+<li><span class="ko">✗</span> <i>una donna lavoratore</i> → <span class="ok">✓</span> <i>una donna lavoratrice</i>. De même : <i>il lavoratore / la lavoratrice</i>, <i>lo scrittore / la scrittrice</i>, <i>il direttore / la direttrice</i>.</li>
+<li><span class="ko">✗</span> Raconter la photo au passé composé (<i>ha votato</i>) alors qu'on décrit une image : <span class="ok">✓</span> présent (<i>vota, sta votando</i>) ; l'image est un instant figé.</li>
+<li><i>attuale</i> = actuel, d'aujourd'hui ; « d'actualité » = <i>di attualità</i>.</li>
 </ul></div>
 <div class="box punti"><h4>Punti chiave</h4><ul>
-<li>Le fil de la séquence : <b>texte = principe / photo = pratique</b>. Cette opposition structure toute la réponse.</li>
+<li>Le fil de la séquence : <b>texte = principe / photo = pratique</b>. Cette opposition structure toute la réponse.</li>
 <li>Trois dates suffisent (1946, 1970-74, 1975) pour montrer qu'on maîtrise le contexte italien sans réciter une chronologie.</li>
-<li>Réutiliser le lexique juridique de l'art. 3 (<i>pari dignità, rimuovere gli ostacoli, di fatto</i>) dans l'expression personnelle : c'est le meilleur moyen de prouver qu'on a compris le texte.</li>
-<li>Pour l'ouverture : comparer 1947 et aujourd'hui (<i>Il principio esiste da quasi ottant'anni, ma il divario salariale esiste ancora.</i>)</li>
+<li>Réutiliser le lexique juridique de l'art. 3 (<i>pari dignità, rimuovere gli ostacoli, di fatto</i>) dans l'expression personnelle : c'est le meilleur moyen de prouver qu'on a compris le texte.</li>
+<li>Pour l'ouverture : comparer 1947 et aujourd'hui (<i>Il principio esiste da quasi ottant'anni, ma il divario salariale esiste ancora.</i>)</li>
 </ul></div>
 </section>
   </main>
@@ -2091,6 +2100,13 @@ mark{background:#F5E29B;padding:0 2px;border-radius:3px}
     cap.classList.add('att');
     tabAtt = cap.getAttribute('data-tab');
     tabsBtns.forEach(function(b){ b.classList.toggle('att', b.getAttribute('data-tab') === tabAtt); });
+    /* sur téléphone, les onglets défilent de côté : l'onglet actif reste visible */
+    var nav = document.querySelector('nav.tabs'), bt = nav && nav.querySelector('button.att');
+    if(bt && nav.scrollWidth > nav.clientWidth){
+      var g = bt.offsetLeft - nav.offsetLeft, d = g + bt.offsetWidth;
+      if(g < nav.scrollLeft + 14) nav.scrollLeft = g - 14;
+      else if(d > nav.scrollLeft + nav.clientWidth - 14) nav.scrollLeft = d - nav.clientWidth + 14;
+    }
     costruisciIndice();
     Array.prototype.slice.call(indice.querySelectorAll('a')).forEach(function(a){
       a.classList.toggle('att', a.getAttribute('data-cap') === id);

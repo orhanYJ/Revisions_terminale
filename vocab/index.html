@@ -187,6 +187,8 @@ h2{font-size:1.45rem;margin:26px 0 12px}
 .stat.xp{color:var(--acc-d)}
 [data-theme="minuit"] .stat.xp{color:var(--acc)}
 .stat.nivo{color:var(--pri)}
+/* téléphone étroit : la série, les XP et le niveau tiennent dans la barre */
+@media (max-width:400px){.barre-haut .wrap{gap:2px}.logo{font-size:1.2rem;gap:6px}.logo svg{width:30px;height:30px}.stat{padding:4px;gap:3px;font-size:1.02rem}.stat svg{width:21px;height:21px}}
 
 /* ---------- surfaces ---------- */
 .carte{background:var(--surface);border:var(--b) solid var(--ligne);border-radius:var(--r);box-shadow:0 4px 0 var(--ligne);padding:18px}
@@ -259,7 +261,7 @@ h2{font-size:1.45rem;margin:26px 0 12px}
 .unite .u-ic{margin-left:auto;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.35);display:grid;place-items:center}
 .unite .u-ic svg{width:28px;height:28px}
 .unite.suite{background:var(--surface);color:var(--texte2);box-shadow:0 5px 0 var(--ligne);border-color:var(--ligne);margin-top:10px}
-.chemin{position:relative;margin:4px 0 6px}
+.chemin{position:relative;margin:30px 0 6px}
 .chemin-trace{position:absolute;left:50%;top:0;transform:translateX(-50%);overflow:visible}
 .chemin-trace polyline{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .t-fond{stroke:var(--ligne);stroke-width:12;stroke-dasharray:1 18}
@@ -548,8 +550,9 @@ nav.bas div{display:flex;max-width:600px;width:100%;padding:6px 10px}
 nav.bas button{flex:1;border:var(--b) solid transparent;background:transparent;border-radius:14px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--titre);font-size:.82rem;letter-spacing:.03em;color:var(--texte2);min-height:60px}
 nav.bas svg{width:30px;height:30px}
 nav.bas button[aria-current="page"]{color:var(--pri);background:var(--pri-l);border-color:var(--pri)}
-.vue{display:none}
-.vue.on{display:block}
+/* section.vue : la classe « vue » sert aussi au panneau Profil / Ressources commun, qui doit rester visible */
+section.vue{display:none}
+section.vue.on{display:block}
 
 /* ---------- Blot ---------- */
 .blot{display:inline-block;flex:none;line-height:0;cursor:default}
@@ -662,6 +665,8 @@ nav.bas button[aria-current="page"]{color:var(--pri);background:var(--pri-l);bor
 .tuile .c-feu{color:var(--flamme)}
 body.sans-ia .asr-btn{display:none!important}
 body:not(.sans-ia) #seance .pied{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+/* en séance, la barre du bas est cachée : le bouton IA reprend sa place sous les boutons du pied */
+body:has(#seance.on) .asr-btn{bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}
 .badge .medaille text{font-family:var(--titre)}
 
 </style>
@@ -669,12 +674,12 @@ body:not(.sans-ia) #seance .pied{padding-bottom:calc(88px + env(safe-area-inset-
 <script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
-<script src="assistant.js?v=15" defer></script>
+<script src="assistant.js?v=16" defer></script>
 <!-- assistant:fin -->
-<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=76ec20a6" data-site="vocab" data-dans="#v-progres &gt; .profil" data-ou="apres" defer></script><!-- retour:fin -->
 <!-- compteur:debut -->
 <script>(function(){if(location.hostname!=="revisions-terminale.com")return;var s=document.createElement("script");s.type="module";s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",'{"token": "15bb51d0c7274d56bee418e28a6bc747"}');document.head.appendChild(s);})();</script>
 <!-- compteur:fin -->
+<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=b8fa3dc4" data-site="vocab" data-dans="#v-progres &gt; .profil" data-ou="apres" defer></script><!-- retour:fin -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -3958,7 +3963,7 @@ document.getElementById("f-import").addEventListener("change", function (e) {
 
 function rendreTout() { rendreJour(); rendreMots(); rendreGram(); rendreProgres(); majBarre(); }
 function montrer(v) {
-  document.querySelectorAll(".vue").forEach(function (s) { s.classList.toggle("on", s.id === "v-" + v); });
+  document.querySelectorAll("section.vue").forEach(function (s) { s.classList.toggle("on", s.id === "v-" + v); });
   document.querySelectorAll("nav.bas button").forEach(function (b) {
     if (b.getAttribute("data-vue") === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
@@ -4101,7 +4106,7 @@ function etape() {
   if (S.phase === "decouvrir") {
     if (S.i >= S.decouvrir.length) { S.phase = "exo"; return etape(); }
     var m = PAR_ID[S.decouvrir[S.i]];
-    corps.innerHTML = '<div class="etape">Mot nouveau · ' + (S.i + 1) + ' / ' + S.decouvrir.length + '</div>' +
+    corps.innerHTML = '<div class="etape">Mot nouveau · ' + (S.i + 1) + '\u00a0/\u00a0' + S.decouvrir.length + '</div>' +
       '<div class="carte">' + ficheHTML(m) + '</div>' +
       '<div class="pied"><button class="btn large" id="suite">' + (S.i + 1 < S.decouvrir.length ? "Mot suivant" : "Aux exercices") + '</button></div>';
     document.getElementById("suite").onclick = function () { S.i++; etape(); };
@@ -4128,7 +4133,7 @@ function etape() {
 }
 function entete(it, nom) {
   var dansNv = S.j < S.finNouveaux;
-  var pos = dansNv ? (S.j + 1) + ' / ' + S.finNouveaux : (S.j - S.finNouveaux + 1) + ' / ' + (S.file.length - S.finNouveaux);
+  var pos = dansNv ? (S.j + 1) + '\u00a0/\u00a0' + S.finNouveaux : (S.j - S.finNouveaux + 1) + '\u00a0/\u00a0' + (S.file.length - S.finNouveaux);
   return '<div class="etape">' + (it.reprise ? "Encore une fois" : S.point ? "Entraînement" : S.libre ? "Entraînement libre" : (dansNv ? (it.reprise2 ? "On reprend" : it.g ? "Grammaire du jour" : "Mots du jour") : "Révisions")) + ' · ' + nom + ' · ' + pos + '</div>';
 }
 
@@ -4373,7 +4378,7 @@ function etapeRegle(it) {
   }
   var n = p.lecon.length, k = it.pg || 0, der = k === n, pts = "";
   for (var i = 0; i <= n; i++) pts += '<i class="' + (i < k ? "fait" : i === k ? "ici" : "") + '"></i>';
-  corps.innerHTML = '<div class="etape">Grammaire du jour · la leçon · ' + (k + 1) + ' / ' + (n + 1) + '</div>' +
+  corps.innerHTML = '<div class="etape">Grammaire du jour · la leçon · ' + (k + 1) + '\u00a0/\u00a0' + (n + 1) + '</div>' +
     '<div class="l-pts" aria-hidden="true">' + pts + '</div>' +
     '<div class="carte">' + (der ? '<h3 class="l-titre">L\'essentiel à retenir</h3>' + ficheGram(p) :
       (k === 0 ? '<div class="fiche gram">' + teteLecon(p) + '</div>' : '') + '<h3 class="l-titre">' + (k + 1) + '. ' + esc(p.lecon[k].titre) + '</h3>' + blocsLecon(p.lecon[k])) + '</div>' +
@@ -4388,7 +4393,7 @@ function etapeRegle(it) {
 /* reprise d'un point raté : l'essentiel, puis trois exercices */
 function etapeRappel(it) {
   var p = GPAR_ID[it.g];
-  corps.innerHTML = '<div class="etape">On reprend · ' + esc(p.titre) + '</div>' + revoirHTML(p) +
+  corps.innerHTML = '<div class="etape">On reprend · ' + esc(p.titre).replace(/ ([?!:;])/g, '\u00a0$1') + '</div>' + revoirHTML(p) +
     '<div class="carte"><p class="petit muted" style="margin:0 0 10px">Ce point t\'a posé problème la dernière fois. Relis l\'essentiel, puis trois exercices</p>' +
     '<h3 class="l-titre">L\'essentiel à retenir</h3>' + ficheGram(p) + '</div>' +
     '<div class="pied"><button class="btn large" id="suite">Aux exercices</button></div>';

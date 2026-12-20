@@ -86,7 +86,7 @@
     var st = stats(m), J = Math.max(7, joursAvant()), P = [];
     if (st.dues) P.push({ p: st.dues + st.retardJ * .15, t: st.retard ? pluriel(st.retard, "carte en retard", "cartes en retard") : pluriel(st.dues, "carte à revoir", "cartes à revoir") + " aujourd'hui" });
     if (st.vues && st.depuis !== null && st.depuis >= 3) P.push({ p: Math.min(st.depuis, 30) * 2.2, t: "pas révisée depuis " + pluriel(st.depuis, "jour") });
-    if (st.rep >= 12 && st.taux < .8) P.push({ p: (.8 - st.taux) * 120, t: Math.round(st.taux * 100) + " % de réussite" });
+    if (st.rep >= 12 && st.taux < .8) P.push({ p: (.8 - st.taux) * 120, t: Math.round(st.taux * 100) + "\u00a0% de réussite" });
     if (st.nouvelles) P.push({ p: Math.min(20, st.nouvelles / J * 5), t: pluriel(st.nouvelles, "carte", "cartes") + " à découvrir avant l'épreuve" });
     P.sort(function (a, b) { return b.p - a.p; });
     var score = P.reduce(function (a, x) { return a + x.p; }, 0);
@@ -349,7 +349,7 @@
       var ligne = [];
       if (st.dues) ligne.push(pluriel(st.dues, "à revoir", "à revoir"));
       ligne.push(st.vues ? st.vues + " / " + totalDe(m) + " vues" : "pas encore commencée · " + totalDe(m) + " cartes");
-      if (st.rep >= 12 && x.raison.indexOf("% de réussite") < 0) ligne.push(Math.round(st.taux * 100) + " % de réussite");
+      if (st.rep >= 12 && x.raison.indexOf("% de réussite") < 0) ligne.push(Math.round(st.taux * 100) + "\u00a0% de réussite");
       h += '<li class="mat' + (on ? ' on' : '') + (x.conseil ? ' conseil' : '') + '" data-s="' + esc(m.sites[0]) + '">' +
         '<label class="mat-l"><input type="checkbox" data-a="mat" data-m="' + esc(m.id) + '"' + (on ? ' checked' : '') + '>' +
         '<span class="medaille" data-s="' + esc(m.sites[0]) + '">' + masc(m, x.score > 0 ? "" : "dort", 46) + '</span>' +
@@ -473,7 +473,7 @@
     if (L.length) h += '<ul class="ap-detail">' + L.map(function (p) {
       var t = [];
       if (p.neuves) t.push(pluriel(p.neuves, "nouvelle", "nouvelles"));
-      if (p.total) t.push(pluriel(p.total, "réponse") + " · " + Math.round(p.bons / p.total * 100) + " % justes");
+      if (p.total) t.push(pluriel(p.total, "réponse") + " · " + Math.round(p.bons / p.total * 100) + "\u00a0% justes");
       return '<li><span class="medaille" data-s="' + esc(p.m.sites[0]) + '">' + masc(p.m, p.total && p.bons / p.total < .6 ? "triste" : "joie", 40) + '</span><span><b>' + esc(p.m.nom) + '</b><small>' + esc(t.join(" · ")) + '</small></span></li>';
     }).join("") + '</ul>';
     return h;
@@ -534,16 +534,16 @@
   }
   function semaineHTML(plein) {
     var w = semaine(), taux = w.tot.n ? pct(w.tot.b, w.tot.n) : null;
-    var resume = [hm(w.sec), pluriel(w.tot.n, "réponse")].concat(taux === null ? [] : [taux + " % justes"]).join(" · ");
+    var resume = [hm(w.sec), pluriel(w.tot.n, "réponse")].concat(taux === null ? [] : [taux + "\u00a0% justes"]).join(" · ");
     var h = plein ? '<section class="semaine plein"><div class="sem-tete"><span class="sem-t"><b>Ta semaine</b><small>' + esc(resume) + '</small></span></div><div class="sem-corps">'
       : '<details class="semaine"' + (semaineOuverte ? ' open' : '') + '><summary><span class="sem-t"><b>Ta semaine</b><small>' + esc(resume) + '</small></span>' + IC.chevron + '</summary><div class="sem-corps">';
     h += '<div class="sem-bloc"><div class="sem-tt"><b>Temps</b><span>' + hm(w.sec) + ' sur 7 jours</span></div>' +
       barres(w.jours.map(function (j, i) { var m = Math.round(j.s / 60); return { v: j.s, txt: j.s ? (m ? m : "<1") : "", l: JOURS_L[jourSem(j.j)], auj: i === 6 }; }), "temps",
         "Minutes par jour : " + w.jours.map(function (j) { return JOURS_C[jourSem(j.j)] + " " + Math.round(j.s / 60) + " min"; }).join(", ")) + '</div>';
-    h += '<div class="sem-chiffres"><div><b>' + w.tot.n + '</b><span>réponses</span></div><div><b>' + (taux === null ? "—" : taux + " %") + '</b><span>justes</span></div>' +
+    h += '<div class="sem-chiffres"><div><b>' + w.tot.n + '</b><span>réponses</span></div><div><b>' + (taux === null ? "—" : taux + "\u00a0%") + '</b><span>justes</span></div>' +
       '<div><b>' + w.tot.v + '</b><span>nouvelles</span></div><div><b>' + w.tot.a + '</b><span>acquises</span></div></div>';
     if (w.mats.length) h += '<ul class="sem-mats">' + w.mats.map(function (p) {
-      var t = [pluriel(p.n, "réponse")]; if (p.n) t.push(pct(p.b, p.n) + " % justes"); if (p.v) t.push(pluriel(p.v, "nouvelle")); if (p.a) t.push(pluriel(p.a, "acquise"));
+      var t = [pluriel(p.n, "réponse")]; if (p.n) t.push(pct(p.b, p.n) + "\u00a0% justes"); if (p.v) t.push(pluriel(p.v, "nouvelle")); if (p.a) t.push(pluriel(p.a, "acquise"));
       return '<li data-s="' + esc(p.m.sites[0]) + '"><span class="medaille" data-s="' + esc(p.m.sites[0]) + '">' + masc(p.m, p.n && p.b / p.n < .6 ? "triste" : "joie", 30) + '</span>' +
         '<span class="sem-mn"><b>' + esc(p.m.nom) + '</b><small>' + esc(t.join(" · ")) + '</small></span><span class="sem-jauge" aria-hidden="true"><i style="width:' + pct(p.b, p.n) + '%"></i></span></li>';
     }).join("") + '</ul>';

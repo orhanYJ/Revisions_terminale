@@ -398,6 +398,7 @@ table.t th{font-family:var(--ui);font-size:.74rem;letter-spacing:.08em;text-tran
 
 /* ---------- recherche ---------- */
 .srch{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;background:color-mix(in srgb,var(--fond) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html.leger .srch{background:var(--fond)}
 .srch.on{display:flex}
 .srch .barre-s{display:flex;gap:8px;align-items:center;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--filet)}
 .srch .barre-s input{flex:1}
@@ -792,16 +793,16 @@ table.t th{background:transparent;border-bottom:3px double var(--filet2);color:v
 <script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
-<script src="par-coeur.js?v=631d7204" defer></script>
+<script src="par-coeur.js?v=8089b3d8" defer></script>
 <!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
-<script src="assistant.js?v=13" defer></script>
+<script src="assistant.js?v=16" defer></script>
 <!-- assistant:fin -->
 <!-- mouvement:debut --><link rel="stylesheet" href="mouvement.css?v=9b9e121b"><script src="mouvement.js?v=64bbaa20"></script><!-- mouvement:fin -->
-<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=76ec20a6" data-site="hlp" data-dans="#menu .m-tete" data-ou="apres" defer></script><!-- retour:fin -->
 <!-- compteur:debut -->
 <script>(function(){if(location.hostname!=="revisions-terminale.com")return;var s=document.createElement("script");s.type="module";s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",'{"token": "15bb51d0c7274d56bee418e28a6bc747"}');document.head.appendChild(s);})();</script>
 <!-- compteur:fin -->
+<!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=b8fa3dc4" data-site="hlp" data-dans="#menu .m-tete" data-ou="apres" defer></script><!-- retour:fin -->
 </head>
 <body>
 <header class="tete">
@@ -831,7 +832,7 @@ window.HLP = {"ENTREES":[{"id":"e1","num":"I","titre":"Éducation, transmission 
   var D = window.HLP, NS = "http://www.w3.org/2000/svg";
   var reduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var IC = {
-    debut: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5l-10 7 10 7z" fill="currentColor"/></svg>',
+    debut: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5v14" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M19 5l-10 7 10 7z" fill="currentColor"/></svg>',
     prec: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5l-9 7 9 7z" fill="currentColor"/></svg>',
     lire: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"/></svg>',
     pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" fill="currentColor"/></svg>',

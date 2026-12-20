@@ -308,6 +308,7 @@ table.t th{font-family:var(--ui);font-size:.74rem;letter-spacing:.08em;text-tran
 
 /* ---------- recherche ---------- */
 .srch{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;background:color-mix(in srgb,var(--fond) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html.leger .srch{background:var(--fond)}
 .srch.on{display:flex}
 .srch .barre-s{display:flex;gap:8px;align-items:center;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--filet)}
 .srch .barre-s input{flex:1}

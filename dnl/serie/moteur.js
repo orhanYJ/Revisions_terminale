@@ -405,8 +405,22 @@
     o.entree = "aucune";
     var e = o.el; e.classList.add("v-chapitre");
     var num = h("div", "num", e, esc(v.num)), tt = h("div", "tt", e), sp = lettres(tt, v.t), trait = h("div", "trait", e);
+    // un titre plus large que la bande de papier est réduit, ou passe sur deux lignes
+    var ajuste = false, POL = "52px 'Special Elite'";
+    if (document.fonts) document.fonts.load(POL).catch(function () {});
+    function ajuster() {
+      var cs = getComputedStyle(tt), fs = parseFloat(cs.fontSize) || 52, L = 860;
+      var cx = document.createElement("canvas").getContext("2d"); cx.font = fs + "px " + cs.fontFamily;
+      var w = cx.measureText(insec(v.t)).width;
+      if (!(w > L)) return;
+      var f1 = fs * L / w;
+      if (f1 >= 42) { tt.style.fontSize = f1 + "px"; tt.style.top = (parseFloat(cs.top) + (fs - f1) * .6) + "px"; return; }
+      var f2 = Math.max(30, Math.min(44, fs * 1.8 * L / w));
+      tt.style.fontSize = f2 + "px"; tt.style.lineHeight = "1.15"; tt.style.left = tt.style.right = "200px"; tt.style.top = (425 - 1.15 * f2) + "px";
+    }
     return function (t, st) {
       var tl = st.tl;
+      if (!ajuste && (!document.fonts || document.fonts.check(POL))) { ajuste = true; ajuster(); }
       op(num, E(P(tl, 0, .8)) * .9); tr(num, "scale(" + (1.25 - 0.25 * E(P(tl, 0, 1.2)) + 0.02 * tl) + ")");
       animLettres(sp, tl, .35, .03, .6, true);
       tr(trait, "scaleX(" + E(P(tl, .7, .9)) + ")");
@@ -625,6 +639,13 @@
       return { li: li, b: b, tx: tx, sp: sp };
     });
     var kl = cles(v, [].concat.apply([], lis.map(function (l) { return l.sp; })));
+    // liste trop haute pour l'image : le texte des lignes est réduit (k < 1), voir caler()
+    o.retrecir = function (k) {
+      lis.forEach(function (l) { l.tx.style.fontSize = ""; l.li.style.marginBottom = ""; });
+      if (k >= 1) return;
+      var fs = parseFloat(getComputedStyle(lis[0].tx).fontSize), mb = parseFloat(getComputedStyle(lis[0].li).marginBottom);
+      lis.forEach(function (l) { l.tx.style.fontSize = (fs * k).toFixed(1) + "px"; l.li.style.marginBottom = (mb * k * k).toFixed(1) + "px"; });
+    };
     return function (t, st) {
       allume(kl, t);
       var tk = lis.map(function (_, i) { return et(v, String(i + 1), .3 + i * .5); });
@@ -1153,6 +1174,17 @@
       return o;
     });
     var sousOn = false, dernierSous = -1;
+    // une carte de texte plus haute que prévu (texte français plus long, étape ajoutée) remonte pour rester dans l'image
+    var CALE = { def: 1, note: 1, cit: 1, liste: 1, dialogue: 1, formule: 1, exo: 1, pause: 1, mot: 1, tag: 1 };
+    function caler(o) {
+      if (!CALE[o.v.type] || !o.el.style.top) { o.cale = true; return; }
+      if (o.top0 == null) o.top0 = parseFloat(o.el.style.top);
+      // mesuré à chaque image tant que des polices se chargent, puis fixé
+      if (!document.fonts || document.fonts.status === "loaded") o.cale = true;
+      if (o.retrecir) { o.retrecir(1); for (var k = 1; o.el.offsetHeight > H - 70 && k > .7; ) { k -= .04; o.retrecir(k); } }
+      var top = Math.max(56, Math.min(o.top0, H - 14 - o.el.offsetHeight));
+      if (top !== parseFloat(o.el.style.top)) o.el.style.top = top + "px";
+    }
 
     function rendu(t) {
       // fonds
@@ -1180,6 +1212,7 @@
         var v = o.v;
         if (t < v.t0 || t > v.t1 + (v.type === "tableau" ? 1 : .7)) { if (o.vis) { o.el.style.display = "none"; o.vis = false; } return; }
         if (!o.vis) { o.el.style.display = o.disp; o.vis = true; }
+        if (!o.cale) caler(o);
         if (v.type === "titre" || v.type === "chapitre" || v.type === "generique") plein = true;
         var a = E(P(t, v.t0, .7)), out = EIO(P(t, v.t1, .6));
         if (v.type !== "tableau") o.el.style.opacity = (o.entree === "aucune" ? 1 : a) * (1 - out);
