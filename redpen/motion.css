@@ -75,3 +75,18 @@ html.mo #mo-encre.ecrit .e-plume svg{animation:mo-plume .5s ease-in-out infinite
 @keyframes mo-trace{to{stroke-dashoffset:0}}
 @keyframes mo-secoue{0%,100%{transform:none}25%{transform:translateX(-5px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
 @keyframes mo-plume{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg) translateY(1px)}}
+
+/* E. changer d'écran : l'ancienne page s'efface en glissant, la nouvelle arrive du côté de
+   l'onglet choisi ; la barre d'onglets reste en place ; le thème s'étend en cercle */
+html.mo-vt-net *,html.mo-vt-net *::before,html.mo-vt-net *::after{transition:none!important}
+html[data-mo-vt]:not([data-mo-vt="theme"]) .bar{view-transition-name:mo-barre}
+html[data-mo-vt]::view-transition-group(mo-barre){animation-duration:.3s}
+html[data-mo-vt="onglet"]::view-transition-old(root){animation:mo-vt-sort .26s cubic-bezier(.4,0,.6,1) both}
+html[data-mo-vt="onglet"]::view-transition-new(root){animation:mo-vt-entre .38s cubic-bezier(.2,.8,.2,1) both}
+html[data-mo-vt="fondu"]::view-transition-old(root),html[data-mo-vt="fondu"]::view-transition-new(root){animation-duration:.3s}
+html[data-mo-vt="theme"]::view-transition-old(root),html[data-mo-vt="theme"]::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html[data-mo-vt="theme"]::view-transition-new(root){animation:mo-vt-cercle .5s cubic-bezier(.4,0,.2,1) both}
+@keyframes mo-vt-sort{to{opacity:0;transform:translateX(calc(var(--mo-vs,1) * -28px))}}
+@keyframes mo-vt-entre{from{opacity:0;transform:translateX(calc(var(--mo-vs,1) * 36px))}}
+@keyframes mo-vt-cercle{from{clip-path:circle(0 at var(--mo-vx,90%) var(--mo-vy,40px))}to{clip-path:circle(150vmax at var(--mo-vx,90%) var(--mo-vy,40px))}}
+

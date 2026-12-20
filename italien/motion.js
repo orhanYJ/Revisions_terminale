@@ -111,6 +111,13 @@ if(indice) new MutationObserver(segnaIndice).observe(indice, {childList:true});
 /* ---------- E. changer de chapitre dans une transition de vue ---------- */
 var passa = false;
 function senza(fn){ passa = true; try{ fn(); } finally{ passa = false; } }
+/* dans la transition, le retour en haut du site se fait d'un coup : la nouvelle page est
+   saisie déjà en haut, au lieu de remonter en glissant sous les yeux pendant le fondu */
+var scrollSite = window.scrollTo;
+window.scrollTo = function(a, b){
+  if(passa && a && typeof a === "object") a = {top:a.top, left:a.left, behavior:"instant"};
+  return scrollSite.apply(window, b === undefined ? [a] : [a, b]);
+};
 function transizione(fn, verso){
   if(calme() || !document.startViewTransition){ senza(fn); return; }
   R.setAttribute("data-mo-verso", verso || "salto");
@@ -237,6 +244,30 @@ function lettura(){
 addEventListener("scroll", function(){ if(!tick){ tick = true; requestAnimationFrame(lettura); } }, {passive:true});
 addEventListener("resize", function(){ cursore(true); lettura(); });
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ cursore(true); });
+
+/* ---------- F. l'index du téléphone se déplie et se replie ---------- */
+var btnIndice = document.getElementById("btn-indice"), ripiega = false;
+function altezza(el, da, a, ms, dopo){
+  el.style.overflow = "hidden";
+  var an = el.animate([{height:da + "px", opacity:da ? 1 : 0}, {height:a + "px", opacity:a ? 1 : 0}], {duration:ms, easing:"cubic-bezier(.3,.7,.2,1)"});
+  an.onfinish = an.oncancel = function(){ el.style.overflow = ""; if(dopo) dopo(); };
+}
+if(btnIndice && indice) document.addEventListener("click", function(ev){
+  if(ripiega || calme() || !ev.target.closest || ev.target.closest("#btn-indice") !== btnIndice) return;
+  if(indice.classList.contains("aperto")){
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    if(indice._moChiude) return;
+    indice._moChiude = true;
+    altezza(indice, indice.offsetHeight, 0, 260, function(){
+      indice._moChiude = false;
+      ripiega = true; try{ btnIndice.click(); } finally { ripiega = false; }
+    });
+  } else {
+    requestAnimationFrame(function(){
+      if(indice.classList.contains("aperto")) altezza(indice, 0, indice.offsetHeight, 340);
+    });
+  }
+}, true);
 
 /* ---------- état initial ---------- */
 ultima = capAtt();

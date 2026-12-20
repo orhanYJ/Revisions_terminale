@@ -198,11 +198,14 @@ document.body.appendChild(boutonSon);
 /* ---------- C. changer de page dans une transition de vue ---------- */
 var px = null, py = null, passe = false;
 addEventListener("pointerdown", function(e){ px = e.clientX; py = e.clientY; }, {capture:true, passive:true});
-var NAVIGUE = ".navitem, .index-cell, .authlink, .backlink, .dom-notion-link, .acard, .txcard, .rc-auteur, .tp-item, .serie-ban";
+/* .chap-txt et .vc-lien : cartes et liens du cours public (accueil, chapitre, index des notions) */
+var NAVIGUE = ".navitem, .index-cell, .authlink, .backlink, .dom-notion-link, .acard, .txcard, .rc-auteur, .tp-item, .serie-ban, .chap-txt, .vc-lien, .mx-lien, .hf-ago";
 document.addEventListener("click", function(ev){
   if(passe || calme() || !document.startViewTransition || !window.ReactDOM || !ReactDOM.flushSync) return;
-  var t = ev.target.closest ? ev.target.closest(NAVIGUE + ", .btnrow .pill, .chap-tabs .chap-tab") : null;
+  var t = ev.target.closest ? ev.target.closest(NAVIGUE + ", .btnrow .pill, .chap-tabs .chap-tab, .burger") : null;
   if(!t || !root.contains(t) || t.disabled) return;
+  /* le menu du téléphone se déplie et se replie sous la barre, la page reste en place */
+  if(t.classList.contains("burger")){ R.setAttribute("data-mo-vt", "tiroir"); rejouer(t, ev, 0); return; }
   var onglet = t.classList.contains("pill") || t.classList.contains("chap-tab");
   if(onglet && t.classList.contains("on")) return;
   if(t.classList.contains("navitem") && t.classList.contains("on")) return;
@@ -216,15 +219,27 @@ document.addEventListener("click", function(ev){
     R.style.setProperty("--vs", freres.indexOf(t) < avant ? "-1" : "1");
     R.setAttribute("data-mo-vt", "onglet");
   } else R.removeAttribute("data-mo-vt");
+  /* les liens du cours public vers une section ou un texte défilent jusqu'à leur ancre 30 ms après le rendu */
+  rejouer(t, ev, t.matches(".vc-lien, .chap-txt, .vc-nts .authlink") ? 45 : 30);
+}, true);
+/* le clic est rejoué dans la transition ; le défilement doux du site est suspendu le temps
+   de saisir la nouvelle page, pour qu'elle arrive déjà en haut (ou sur son ancre) au lieu
+   de glisser sous les yeux ; l'attente couvre le défilement vers l'ancre du cours public */
+function rejouer(t, ev, attendre){
+  ev.preventDefault(); ev.stopImmediatePropagation();
+  function fin(){ R.removeAttribute("data-mo-vt"); }
+  function net(){ R.style.scrollBehavior = ""; }
   try{
     var vt = document.startViewTransition(function(){
+      R.style.scrollBehavior = "auto";
       passe = true;
       try{ ReactDOM.flushSync(function(){ t.click(); }); } finally { passe = false; }
-      return new Promise(function(ok){ setTimeout(ok, 30); });
+      return new Promise(function(ok){ setTimeout(ok, attendre); });
     });
-    vt.finished.then(function(){ R.removeAttribute("data-mo-vt"); }, function(){ R.removeAttribute("data-mo-vt"); });
-  }catch(e){ passe = true; try{ t.click(); } finally { passe = false; } }
-}, true);
+    vt.ready.then(net, net);
+    vt.finished.then(fin, fin);
+  }catch(e){ net(); fin(); passe = true; try{ t.click(); } finally { passe = false; } }
+}
 
 /* ---------- A. l'accueil ---------- */
 var idees = null;
@@ -509,6 +524,48 @@ function balayerBlocs(inner){
     anim(b, [{opacity:0, clipPath:"inset(0 0 100% 0)", transform:"translateY(-8px)"}, {opacity:1, clipPath:"inset(0 0 0 0)", transform:"none"}], {duration:500, easing:DOUX});
   });
 }
+
+/* ---------- E ter. les volets s'ouvrent et se referment en glissant ----------
+   Approfondir, domaines, citations, transitions, et dans le menu le choix du thème et
+   l'affichage : à l'ouverture la hauteur se déploie (le texte d'en dessous descend au lieu
+   de sauter) ; à la fermeture le volet se replie, puis le clic d'origine est rejoué. */
+var VOLETS = [[".approf-btn", ".approf", ".approf-body"], [".domcard-head", ".domcard", ".domcard-body"],
+  [".citecard-toggle", ".citecard", ".citecard-approf"], [".dtrans-head", ".dtrans", ".dtrans-body"],
+  [".theme-toggle", ".themepick", ".theme-panel"], [".disp-toggle", ".dispset", ".disp-panel"]];
+var rejoue = false;
+document.addEventListener("click", function(ev){
+  if(rejoue || calme() || !ev.target.closest) return;
+  for(var i = 0; i < VOLETS.length; i++){
+    var v = VOLETS[i], t = ev.target.closest(v[0]);
+    if(!t || !root.contains(t)) continue;
+    var boite = t.closest(v[1]);
+    if(!boite) return;
+    var b = $(v[2], boite);
+    if(b && b.offsetHeight > 1){
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      if(b._moReplie) return;
+      b._moReplie = true;
+      var hb = b.offsetHeight;
+      b.style.overflow = "hidden";
+      var a = anim(b, [{height:hb + "px", opacity:1}, {height:"0px", opacity:0, paddingTop:"0px", paddingBottom:"0px", marginTop:"0px", marginBottom:"0px"}],
+        {duration:Math.round(Math.min(320, 170 + hb * .12)), easing:"cubic-bezier(.4,0,.6,1)", fill:"forwards"});
+      var fini = function(){ b.style.overflow = ""; b._moReplie = false; rejoue = true; try{ t.click(); } finally { rejoue = false; } if(a) a.cancel(); };
+      if(a) a.onfinish = fini; else fini();
+    } else {
+      requestAnimationFrame(function(){
+        var n = $(v[2], boite);
+        if(!n || vus.has(n)) return;
+        vus.add(n);
+        var hn = n.offsetHeight;
+        if(hn < 2) return;
+        n.style.overflow = "hidden";
+        var o = anim(n, [{height:"0px", opacity:0}, {height:hn + "px", opacity:1}], {duration:Math.round(Math.min(420, 220 + hn * .15)), easing:DOUX});
+        if(o) o.onfinish = o.oncancel = function(){ n.style.overflow = ""; }; else n.style.overflow = "";
+      });
+    }
+    return;
+  }
+}, true);
 
 /* ---------- E bis. les séries vidéo : la bannière s'avance, l'écran s'allume, les épisodes se distribuent ---------- */
 function series(inner){
