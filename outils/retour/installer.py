@@ -88,6 +88,7 @@ def ressources():
         d = json.loads(brut)
         assert site in SITES, "ressources d'un site inconnu : " + nom
         vus = set()
+        assert d["groupes"] or d.get("travaux"), "liste vide sans « travaux » : " + nom
         for g in d["groupes"]:
             assert g["t"] and g["l"], (nom, g.get("t"))
             for e in g["l"]:

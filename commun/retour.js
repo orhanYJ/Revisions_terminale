@@ -35,7 +35,7 @@
   var R = '<svg class="g" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M1 2.2C2.6 1.6 4.3 1.7 5.5 2.6v8.2C4.3 10 2.6 9.9 1 10.5zM11 2.2C9.4 1.6 7.7 1.7 6.5 2.6v8.2c1.2-.8 2.9-.9 4.5-.3z"/></svg>';
   var LR = "<span class='l'>Ressources</span>";
   /* versions des fichiers de ressources (empreintes), posées par outils/retour/installer.py */
-  var RES = {"acl-bricklane": "3b93e571", "acl-ecrit": "31c4468c", "acl-lughnasa": "afdeace4", "acl-oral": "09705df2", "acl-oral-1984": "26283e94", "acl-oral-butler": "cd2efaa1", "dnl": "3efe12ea", "italien": "4130b695", "medecine": "2f562997", "pc": "e21fef27", "philo": "5bae06a1", "redpen": "dc8c0f9e", "svt": "b22fe21c", "vocab": "66fd074d"};
+  var RES = {"acl-bricklane": "3b93e571", "acl-ecrit": "31c4468c", "acl-lughnasa": "afdeace4", "acl-oral": "09705df2", "acl-oral-1984": "26283e94", "acl-oral-butler": "cd2efaa1", "dnl": "3efe12ea", "italien": "4130b695", "medecine": "2f562997", "pc": "e21fef27", "philo": "66e9d0e0", "redpen": "dc8c0f9e", "svt": "b22fe21c", "vocab": "66fd074d"};
   /* lien en ligne de menu (pleine largeur) ; lien en bouton d'une barre (dans une rangée flex) */
   var LIGNE = "display:block;margin:0", BOUTON = "display:block;margin:0;flex:none";
 
@@ -368,6 +368,7 @@
         return x.json();
       }).then(function (d) {
         donnees = d;
+        if (d.travaux) { v.innerHTML = "<p class='rs-vide'>En travaux</p>"; return; }
         var total = d.groupes.reduce(function (s, g) { return s + g.l.length; }, 0);
         v.innerHTML = "<div class='rs-outils'><input class='rs-q' type='search' placeholder='Chercher parmi " + total + " ressources' aria-label='Chercher une ressource'>" +
           "<div class='rs-puces' role='group' aria-label='Groupes'><button type='button' class='rs-puce' data-g='-1' aria-pressed='true'>Tout</button>" +

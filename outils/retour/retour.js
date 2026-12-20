@@ -368,6 +368,7 @@
         return x.json();
       }).then(function (d) {
         donnees = d;
+        if (d.travaux) { v.innerHTML = "<p class='rs-vide'>En travaux</p>"; return; }
         var total = d.groupes.reduce(function (s, g) { return s + g.l.length; }, 0);
         v.innerHTML = "<div class='rs-outils'><input class='rs-q' type='search' placeholder='Chercher parmi " + total + " ressources' aria-label='Chercher une ressource'>" +
           "<div class='rs-puces' role='group' aria-label='Groupes'><button type='button' class='rs-puce' data-g='-1' aria-pressed='true'>Tout</button>" +
