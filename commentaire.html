@@ -2,6 +2,23 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<!-- vt-pages:debut --><script>(function () {
+var ls = null;
+try { ls = window.localStorage; } catch (e) {}
+function lire(k) { try { return ls ? ls.getItem(k) : null; } catch (e) { return null; } }
+var choix = (location.search.match(/[?&]anim=(leger|plein)/) || [])[1] || lire("animations");
+var faible = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+if (choix === "leger" || (choix !== "plein" && (lire("animations-auto") === "leger" || faible))) return;
+if (document.documentElement.classList.contains("leger")) return;
+if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+var s = document.createElement("style");
+s.id = "vt-pages";
+s.textContent = "@view-transition{navigation:auto;types:entre-pages}" +
+"html:active-view-transition-type(entre-pages)::view-transition-old(root){animation:none}" +
+"html:active-view-transition-type(entre-pages)::view-transition-new(root){animation:vt-pages .34s cubic-bezier(.2,.8,.2,1) both;mix-blend-mode:normal}" +
+"@keyframes vt-pages{from{opacity:0;transform:translateY(14px)}}";
+document.head.appendChild(s);
+})();</script><!-- vt-pages:fin -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commentaire · Révisions Terminale</title>
 <!-- apercu:debut -->
