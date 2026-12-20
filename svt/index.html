@@ -524,6 +524,10 @@ html[data-theme="dark"] .box.pas ol li::before{color:#0F1712}
 .gl:hover,.gl.act{background:color-mix(in srgb,var(--lime) 38%,transparent);border-bottom-color:var(--leaf)}
 html[data-theme="dark"] .gl:hover,html[data-theme="dark"] .gl.act{
   background:color-mix(in srgb,var(--lime) 28%,transparent)}
+/* dans les encadrés colorés, le pointillé vert se perdait sur le fond : il prend la couleur du texte */
+.box .gl{border-bottom:1.5px dotted color-mix(in srgb,currentColor 62%,transparent)}
+.box .gl:hover,.box .gl.act,html[data-theme="dark"] .box .gl:hover,html[data-theme="dark"] .box .gl.act{
+  background:color-mix(in srgb,currentColor 14%,transparent);border-bottom-color:currentColor}
 
 .glpop{
   position:fixed;z-index:80;width:max-content;max-width:min(340px,calc(100vw - 24px));
@@ -7533,7 +7537,7 @@ function glRegex(){
 const GL_SKIP = "h1,h2,h3,h4,summary,figure,button,svg,.gl,.glpop,.tag,.crumb,.notion,.notions,.rappel,.soon,.pager,nav";
 function tagGlossaire(root){
   if(!GL_RE) GL_RE = glRegex();
-  const compte = {};
+  const compte = {}, parBloc = new Map();
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(n){
       if(!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
@@ -7547,11 +7551,17 @@ function tagGlossaire(root){
     const txt = node.nodeValue;
     GL_RE.lastIndex = 0;
     let m, dernier = 0, frag = null;
+    /* deux premières occurrences de la page, plus la première de chaque encadré coloré (définition, à retenir…) */
+    const bloc = node.parentElement.closest(".box");
+    let vus = null;
+    if(bloc){ vus = parBloc.get(bloc); if(!vus){ vus = new Set(); parBloc.set(bloc, vus); } }
     while((m = GL_RE.exec(txt)) !== null){
       const id = GL_MAP[m[1].toLowerCase()];
       if(!id) continue;
       compte[id] = (compte[id] || 0) + 1;
-      if(compte[id] > 2) continue;
+      const premierDuBloc = vus && !vus.has(id);
+      if(vus) vus.add(id);
+      if(compte[id] > 2 && !premierDuBloc) continue;
       frag = frag || document.createDocumentFragment();
       if(m.index > dernier) frag.appendChild(document.createTextNode(txt.slice(dernier, m.index)));
       const sp = document.createElement("span");
