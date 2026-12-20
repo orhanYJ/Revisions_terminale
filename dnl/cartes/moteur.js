@@ -18,6 +18,8 @@
           arret: "Pause at each date", voix: "Voice", plein: "Full screen", quitter: "Exit full screen", partie: "Part",
           sansVoix: "Voice is not available on this device.", hors: "extra", ouvrir: "Open full size" }
   };
+  // libellés propres à une carte (G1 : « étape » plutôt que « date »)
+  if (C.ui) Object.keys(C.ui).forEach(function (l) { if (UI[l]) Object.keys(C.ui[l]).forEach(function (k) { UI[l][k] = C.ui[l][k]; }); });
   var SEA = "#D9E5EB", LAND = "#EFE8D8", EDGE = "#B9AB89", INK = "#17233F", PAPER = "#F7F3EA";
 
   /* ---------- couleurs ---------- */
@@ -72,8 +74,30 @@
   var LB = C.labels || {};
   SC.forEach(function (s) {
     (s.arrows || []).forEach(function (a) { a.P = a.pts.map(function (p) { return [p[0] / 100, p[1] / 100]; }); });
-    s.labels = s.labels || []; s.pins = s.pins || []; s.arrows = s.arrows || [];
+    s.labels = s.labels || []; s.pins = s.pins || []; s.arrows = s.arrows || []; s.marques = s.marques || [];
   });
+  // route d'un navire (G1) : polyligne [lon, lat] et abscisse curviligne relative ; nav = [s0, s1] dans chaque scène
+  var RT = null;
+  if (C.route) {
+    RT = { P: C.route.map(function (p) { return [p[0] / 100, p[1] / 100]; }), L: [0] };
+    for (var r = 1; r < RT.P.length; r++) RT.L.push(RT.L[r - 1] + d3.geoDistance(RT.P[r - 1], RT.P[r]));
+    var tot = RT.L[RT.L.length - 1];
+    RT.L = RT.L.map(function (x) { return x / tot; });
+  }
+  function routeAt(s) {
+    s = Math.max(0, Math.min(1, s));
+    var L = RT.L, j = 0;
+    while (j < L.length - 2 && L[j + 1] < s) j++;
+    var f = L[j + 1] > L[j] ? (s - L[j]) / (L[j + 1] - L[j]) : 0;
+    return { p: d3.geoInterpolate(RT.P[j], RT.P[j + 1])(Math.max(0, Math.min(1, f))), j: j };
+  }
+  // morceau de route entre deux abscisses, en LineString
+  function routeEntre(a, b) {
+    var A = routeAt(a), B = routeAt(b), c = [A.p];
+    for (var j = A.j + 1; j <= B.j; j++) c.push(RT.P[j]);
+    c.push(B.p);
+    return { type: "LineString", coordinates: c };
+  }
 
   /* ---------- temps ---------- */
   var RHO = 1.42, RHO2 = RHO * RHO, RHO4 = RHO2 * RHO2;
@@ -105,6 +129,18 @@
     TC.push(z.S < 0.02 ? 0 : Math.max(1.3, Math.min(5.2, z.S * 0.8 + 0.7)) * (s.lent || 1));
   });
   START.push(TOT);
+  // la caméra suit le navire quand une scène le fait avancer d'une escale à l'autre (caméra centrée sur lui avant et après)
+  var SUIT = SC.map(function (s, i) {
+    if (!RT || !s.nav || s.nav[0] === s.nav[1] || i === 0 || !TC[i]) return false;
+    var a = SC[i - 1].cam, b = s.cam;
+    return d3.geoDistance([a[0], a[1]], routeAt(s.nav[0]).p) < 0.02 && d3.geoDistance([b[0], b[1]], routeAt(s.nav[1]).p) < 0.02;
+  });
+  function navS(i, u) {
+    var n = SC[i].nav;
+    if (!n) return null;
+    if (n[0] === n[1]) return n[0];
+    return n[0] + (n[1] - n[0]) * ease(u / (TC[i] || 3));
+  }
   function sceneAt(t) { var i = 0; while (i < N - 1 && t >= START[i + 1]) i++; return i; }
   var ease = function (x) { x = Math.max(0, Math.min(1, x)); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
   var clamp01 = function (x) { return Math.max(0, Math.min(1, x)); };
@@ -193,6 +229,7 @@
     var i = sceneAt(t), u = t - START[i], b = SC[i].cam;
     if (i > 0 && TC[i] > 0 && u < TC[i]) {
       var z = ZP[i].f(ease(u / TC[i]));
+      if (SUIT[i]) return { c: routeAt(navS(i, u)).p, k: z.k, i: i, u: u };
       return { c: z.c, k: z.k, i: i, u: u };
     }
     return { c: [b[0], b[1]], k: b[2], i: i, u: u };
@@ -256,6 +293,39 @@
     ctx.lineTo(e[0] - Math.cos(ang - 0.45) * hl, e[1] - Math.sin(ang - 0.45) * hl);
     ctx.lineTo(e[0] - Math.cos(ang + 0.45) * hl, e[1] - Math.sin(ang + 0.45) * hl);
     ctx.closePath(); ctx.stroke(); ctx.fill();
+    ctx.restore();
+  }
+  // symboles des lieux de géographie : port (carré), détroit (losange), base navale (triangle)
+  var SYM = { port: "#17233F", detroit: "#8E2F2A", base: "#3E5A7A" };
+  function symbole(t, xy, al, r) {
+    ctx.save(); ctx.globalAlpha = al;
+    ctx.beginPath();
+    if (t === "port") ctx.rect(xy[0] - r, xy[1] - r, 2 * r, 2 * r);
+    else if (t === "detroit") { ctx.moveTo(xy[0], xy[1] - r * 1.35); ctx.lineTo(xy[0] + r * 1.35, xy[1]); ctx.lineTo(xy[0], xy[1] + r * 1.35); ctx.lineTo(xy[0] - r * 1.35, xy[1]); ctx.closePath(); }
+    else { ctx.moveTo(xy[0], xy[1] - r * 1.4); ctx.lineTo(xy[0] + r * 1.3, xy[1] + r); ctx.lineTo(xy[0] - r * 1.3, xy[1] + r); ctx.closePath(); }
+    ctx.fillStyle = SYM[t]; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = "#fff"; ctx.stroke();
+    ctx.restore();
+  }
+  // porte-conteneurs vu de dessus, orienté selon la route (ang en radians, à l'écran)
+  function navire(xy, ang, l, sillage) {
+    ctx.save();
+    ctx.translate(xy[0], xy[1]); ctx.rotate(ang);
+    var w = l * 0.3, h = l / 2;
+    if (sillage > 0) {
+      ctx.globalAlpha = 0.55 * sillage; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(-h, -w * 0.35); ctx.lineTo(-h - l * 0.9, -w * 1.2); ctx.moveTo(-h, w * 0.35); ctx.lineTo(-h - l * 0.9, w * 1.2); ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    ctx.beginPath();
+    ctx.moveTo(h, 0); ctx.lineTo(h - w * 0.9, -w / 2); ctx.lineTo(-h, -w / 2); ctx.lineTo(-h, w / 2); ctx.lineTo(h - w * 0.9, w / 2); ctx.closePath();
+    ctx.lineWidth = 3; ctx.strokeStyle = "rgba(247,243,234,.95)"; ctx.stroke();
+    ctx.fillStyle = "#17233F"; ctx.fill();
+    var cols = ["#B8564C", "#B8924F", "#4F7CA6", "#3E6259", "#C98E3F"], x0 = -h + l * 0.2, x1 = h - w * 1.05, n = 5, pas = (x1 - x0) / n;
+    for (var k = 0; k < n; k++) {
+      ctx.fillStyle = cols[k % cols.length]; ctx.fillRect(x0 + k * pas + 0.6, -w / 2 + 1.4, pas - 1.2, w / 2 - 1.8);
+      ctx.fillStyle = cols[(k + 2) % cols.length]; ctx.fillRect(x0 + k * pas + 0.6, 0.4, pas - 1.2, w / 2 - 1.8);
+    }
+    ctx.fillStyle = "#fff"; ctx.fillRect(-h + l * 0.05, -w / 2 + 1, l * 0.1, w - 2);
     ctx.restore();
   }
   function texte(t, x, y, opt) {
@@ -421,9 +491,44 @@
       var d0 = cdelay(i) + 0.35 + k * (a.dt != null ? a.dt : 0.45);
       fleche(a, cam, deja ? 1 : ease((u - d0) / (a.dur || 1.9)), 1);
     });
+    // route du navire : ce qui reste à parcourir en pointillé léger, le chemin parcouru en trait plein, puis le navire
+    var obstNav = [];
+    if (RT) {
+      var sN = navS(i, u);
+      if (sN != null) {
+        ctx.save(); ctx.lineJoin = "round"; ctx.lineCap = "round";
+        if (sN < 0.999) {
+          ctx.setLineDash([5, 6]); ctx.strokeStyle = "rgba(28,79,124,.42)"; ctx.lineWidth = 1.6;
+          ctx.beginPath(); path(routeEntre(sN, 1)); ctx.stroke(); ctx.setLineDash([]);
+        }
+        if (sN > 0.0005) {
+          var fait = routeEntre(0, sN);
+          ctx.strokeStyle = "rgba(247,243,234,.9)"; ctx.lineWidth = 5; ctx.beginPath(); path(fait); ctx.stroke();
+          ctx.strokeStyle = "#1C4F7C"; ctx.lineWidth = 2.6; ctx.beginPath(); path(fait); ctx.stroke();
+        }
+        ctx.restore();
+        var pos = routeAt(sN).p;
+        if (vis(pos, cam)) {
+          var e = 0.0012, pa = proj(routeAt(Math.max(0, sN - e)).p), pb = proj(routeAt(Math.min(1, sN + e)).p);
+          var xyN = proj(pos), lN = Math.max(22, Math.min(34, 20 + cam.k * 0.7));
+          var bouge = SC[i].nav[0] !== SC[i].nav[1] && u < (TC[i] || 3) ? 1 : 0;
+          navire(xyN, Math.atan2(pb[1] - pa[1], pb[0] - pa[0]), lN, bouge);
+          obstNav.push({ x: xyN[0] - lN * 0.6, y: xyN[1] - lN * 0.6, w: lN * 1.2, h: lN * 1.2 });
+        }
+      }
+    }
     if (i !== lastScene) majLegende(i);   // avant les noms : la légende posée sur la carte est un obstacle
     // repères d'événements (pastilles qui pulsent) ; leur nom est posé plus bas avec les autres étiquettes
-    var poses = [], obst = [];
+    var poses = [], obst = obstNav || [];
+    // marques : ports, détroits et bases déjà rencontrés, gardés sur la carte sans leur nom
+    var mids = SC[i].marques.concat(i > 0 ? SC[i - 1].marques : []);
+    mids.forEach(function (id, k) {
+      if (mids.indexOf(id) !== k || SC[i].labels.indexOf(id) >= 0 || SC[i].pins.indexOf(id) >= 0) return;
+      var L = LB[id], al = alphaMembre(i, u, id, "marques");
+      if (!L || al <= 0 || !vis(L.p, cam, 0.05)) return;
+      var xy = proj(L.p);
+      if (SYM[L.t]) symbole(L.t, xy, al * 0.85, 3.2); else { ctx.save(); ctx.globalAlpha = al * 0.85; ctx.beginPath(); ctx.arc(xy[0], xy[1], 2.6, 0, 2 * Math.PI); ctx.fillStyle = "#8E2F2A"; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = "#fff"; ctx.stroke(); ctx.restore(); }
+    });
     var ids = SC[i].pins.concat(i > 0 ? SC[i - 1].pins : []);
     ids.forEach(function (id, k) {
       if (ids.indexOf(id) !== k) return;
@@ -449,15 +554,18 @@
       var L = LB[id], al = alphaMembre(i, u, id, "labels");
       if (!L || al <= 0 || !vis(L.p, cam, 0.12)) return;
       var xy = proj(L.p), nom = L[LANG] || L.fr, z = petit ? 0.88 : 1;
-      if (L.t === "ville" || L.t === "evt") {
-        ctx.save(); ctx.globalAlpha = al;
-        ctx.beginPath(); ctx.arc(xy[0], xy[1], 3.2, 0, 2 * Math.PI); ctx.fillStyle = INK; ctx.fill();
-        ctx.lineWidth = 1.4; ctx.strokeStyle = "#fff"; ctx.stroke();
-        ctx.restore();
+      if (L.t === "ville" || L.t === "evt" || SYM[L.t]) {
+        if (SYM[L.t]) symbole(L.t, xy, al, 4.2);
+        else {
+          ctx.save(); ctx.globalAlpha = al;
+          ctx.beginPath(); ctx.arc(xy[0], xy[1], 3.2, 0, 2 * Math.PI); ctx.fillStyle = INK; ctx.fill();
+          ctx.lineWidth = 1.4; ctx.strokeStyle = "#fff"; ctx.stroke();
+          ctx.restore();
+        }
         obst.push({ x: xy[0] - 4, y: xy[1] - 4, w: 8, h: 8 });
-        poses.push({ txt: nom, xy: xy, al: al, rang: 1, dx: L.dx != null ? L.dx : 7, dy: L.dy || 0,
-          opt: { font: (L.t === "evt" ? "700 " : "600 ") + Math.round(12.5 * z) + "px Inter, system-ui, sans-serif",
-            col: L.t === "evt" ? "#8E2F2A" : INK, halo: "rgba(247,243,234,.95)", lh: 14 * z } });
+        poses.push({ txt: nom, xy: xy, al: al, rang: 1, dx: L.dx != null ? L.dx : (SYM[L.t] ? 9 : 7), dy: L.dy || 0,
+          opt: { font: (L.t === "evt" || L.t === "detroit" ? "700 " : "600 ") + Math.round(12.5 * z) + "px Inter, system-ui, sans-serif",
+            col: L.t === "evt" || L.t === "detroit" ? "#8E2F2A" : INK, halo: "rgba(247,243,234,.95)", lh: 14 * z } });
       } else if (L.t === "mer") {
         // nom de mer ou de région : sur un aplat sombre (l'URSS), il passe en clair pour rester lisible
         var sombre = fondSombre(i, id, L.p);
@@ -484,18 +592,24 @@
   function ecrireLeg(s) {
       legD.textContent = s.date[LANG];
       legT.textContent = s.titre[LANG];
-      legX.innerHTML = (s.texte[LANG] || "").replace(/\[hors\]/g, '<span class="hors">' + UI[LANG].hors + "</span>");
+      legX.innerHTML = (s.texte[LANG] || "").replace(/\[hors\]/g, '<span class="hors">' + UI[LANG].hors + "</span>").replace(/\n/g, "<br>");
       legK.innerHTML = (s.cles || []).map(function (k) {
         var c = (C.cles || {})[k];
         if (!c) return "";
         var f = c.c[0], h = c.c[1], st;
-        if (f === "line") st = "background:none;border:0;border-top:3px solid " + h + ";height:0;margin-top:5px";
+        if (SYM[f] || f === "ship") return '<span class="k">' + cleSvg(f) + c[LANG] + "</span>";
+        if (f === "line" || f === "dash") st = "background:none;border:0;border-top:3px " + (f === "dash" ? "dashed " : "solid ") + h + ";height:0;margin-top:5px";
         else if (h) st = "background:repeating-linear-gradient(45deg," + h + " 0 2px," + (f || "#F7F3EA") + " 2px 5px)";
         else st = "background:" + f;
         return '<span class="k"><i style="' + st + '"></i>' + c[LANG] + "</span>";
       }).join("");
       chipP.textContent = s.part ? (s.part + " · ") : "";
       chipD.textContent = (C.parties && C.parties[s.part]) ? C.parties[s.part][LANG] : "";
+  }
+  function cleSvg(f) {
+    var d = f === "port" ? '<rect x="3" y="2" width="8" height="8"' : f === "detroit" ? '<path d="M7 0L13 6L7 12L1 6Z"' : f === "base" ? '<path d="M7 1L13 11L1 11Z"' :
+      '<path d="M13 6L10 2.5H1V9.5H10Z"';
+    return '<svg class="ks" viewBox="0 0 14 12" width="14" height="12" aria-hidden="true">' + d + ' fill="' + (SYM[f] || "#17233F") + '" stroke="#fff" stroke-width="1"/></svg>';
   }
   // sur téléphone, la légende est sous la carte : on lui donne la hauteur de la plus longue,
   // pour que rien ne saute d'une date à l'autre
