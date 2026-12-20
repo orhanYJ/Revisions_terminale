@@ -41,9 +41,9 @@
 /* demenagement:fin */
 // Network-first for pages, cache-first for static assets.
 // The page must never go stale: a published change has to appear on next load.
-const CACHE = 'acloral-v70';
+const CACHE = 'acloral-v71';
 const PREFIXE = 'acloral-';   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
-const ASSETS = [/* analyse */ '../commun/analyse/analyse.js?v=bed85b3a' /* fin analyse */, /* compte */ '../commun/compte/compte.js?v=e1d4c6d4', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', './index.html', './manifest.json', './icon-192.png', './icon-512.png', /* par-coeur */ './par-coeur.js?v=5a73c319', './par-coeur-data.js?v=395cc323'];
+const ASSETS = [/* analyse */ '../commun/analyse/analyse.js?v=bed85b3a' /* fin analyse */, /* compte */ '../commun/compte/compte.js?v=e1d4c6d4', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', './index.html', './manifest.json', './icon-192.png', './icon-512.png', /* par-coeur */ './par-coeur.js?v=969baa0c', './par-coeur-data.js?v=395cc323'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
