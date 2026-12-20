@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070B14">
+<title>La dérive génétique et l'effet fondateur</title>
+<link rel="stylesheet" href="moteur.css?v=7">
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <p><a href="../#t3b">← SVT Terminale</a> · Chapitre 3, partie II : les forces évolutives et la notion d'espèce</p>
+    <h1>La dérive génétique et l'effet fondateur</h1>
+  </header>
+  <div class="player">
+    <figure class="stage">
+      <svg id="scene" viewBox="0 0 400 430" role="img" aria-label="Animation : le hasard de la reproduction fait fluctuer les fréquences alléliques, jusqu'à la fixation ou la perte ; drosophiles de Buri ; effet fondateur chez les Amish, les Huttérites et les Amérindiens">
+        <defs>
+          <radialGradient id="field" cx="50%" cy="47%" r="62%"><stop offset="0" stop-color="#15223A"/><stop offset=".7" stop-color="#0B1322"/><stop offset="1" stop-color="#060A12"/></radialGradient>
+          <radialGradient id="cyto" gradientUnits="userSpaceOnUse" cx="200" cy="190" r="240"><stop offset="0" stop-color="#1A2E52"/><stop offset="1" stop-color="#0F1B33"/></radialGradient>
+          <radialGradient id="halo"><stop offset="0" stop-color="#F5C451" stop-opacity=".6"/><stop offset="1" stop-color="#F5C451" stop-opacity="0"/></radialGradient>
+          <radialGradient id="flash"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset=".4" stop-color="#FFF3C4" stop-opacity=".6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+          <filter id="glow" filterUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="530">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="2.6" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <clipPath id="cellClip"><path id="clipP" d="M0 0Z"/></clipPath>
+        </defs>
+        <rect width="400" height="430" fill="url(#field)"/>
+        <g id="world">
+          <g id="cells"></g>
+          <g id="ves" clip-path="url(#cellClip)"></g>
+          <g id="nucleus"></g>
+          <g id="spindle"></g>
+          <g id="chromo" filter="url(#glow)"></g>
+          <g id="letters" font-family="system-ui, sans-serif" font-weight="700" font-size="10.5" fill="#0A1222" text-anchor="middle"></g>
+          <g id="fx"></g>
+          <g id="callouts" font-family="system-ui, sans-serif" text-anchor="middle"></g>
+          <g id="labels" font-family="system-ui, sans-serif" text-anchor="middle"></g>
+        </g>
+      </svg>
+      <button class="bigplay" id="bigplay" type="button">
+        <span class="ic" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M2 1.5v15l13-7.5z" fill="currentColor"/></svg></span>
+        <span id="bigplayLabel">Lancer l'animation</span>
+      </button>
+    </figure>
+    <section class="panel" aria-label="Explications et commandes">
+      <ul class="legend">
+        <li><span class="sw" style="background:#FF5CA8"></span>allèle suivi (bw75 chez Buri)</li>
+        <li><span class="sw" style="background:#3FD9C8"></span>autre allèle</li>
+        <li><span class="sw" style="background:#F5C451"></span>allèle rare, groupe O</li>
+      </ul>
+      <div class="cap" id="cap" aria-live="polite">
+        <p class="stepno" id="stepNo"></p>
+        <h2 id="capTitle"></h2>
+        <p class="txt" id="capText"></p>
+        <p class="state"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="7" r="2" fill="currentColor"/></svg><span id="capState"></span></p>
+        <div class="capact">
+          <button class="btn" id="optBtn" type="button" hidden></button>
+          <a class="btn primary" id="toQuiz" href="#quiz" hidden>Passer au quiz</a>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="scrub">
+          <input type="range" id="scrub" min="0" max="600" step="1" value="0" aria-label="Position dans l'animation">
+          <div class="ticks" id="ticks"></div>
+        </div>
+        <div class="bar">
+          <div class="side"><span class="time" id="time">0:00</span></div>
+          <button class="ctl" id="prev" type="button" aria-label="Étape précédente"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3v12M15 3 6 9l9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <button class="ctl play" id="play" type="button" aria-label="Lecture"><svg id="playIc" width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"></svg></button>
+          <button class="ctl" id="next" type="button" aria-label="Étape suivante"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15 3v12M3 3l9 6-9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <div class="side r"><button class="ctl" id="mute" type="button" aria-label="Couper le son" aria-pressed="false"><svg id="muteIc" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"></svg></button></div>
+        </div>
+        <label class="switch"><input type="checkbox" id="stepMode"><span class="tr"></span>Pause après chaque étape</label>
+      </div>
+    </section>
+  </div>
+  <p class="note">Schéma simplifié. Les couleurs des 9 individus et les courbes de fréquence sont des exemples. L'histogramme de Buri est simulé par le hasard du tirage (16 individus, soit 32 allèles par population) : il reproduit l'allure des résultats, pas leurs effectifs exacts. Les populations fondatrices sont dessinées avec quelques individus.</p>
+  <section class="quiz" id="quiz" aria-labelledby="quizTitle">
+    <h2 id="quizTitle">Vérifie que tu as compris</h2>
+    <div class="qcard" id="qcard">
+      <div id="qMain">
+        <div class="qhead"><span id="qNum"></span><span class="dots" id="qDots"></span></div>
+        <p class="qtext" id="qText"></p>
+        <div class="opts" id="qOpts"></div>
+        <p class="qex" id="qEx" hidden></p>
+        <button class="btn primary" id="qNext" type="button" hidden></button>
+      </div>
+      <div class="qend" id="qEnd" hidden>
+        <p class="big" id="qScore"></p>
+        <p id="qMsg"></p>
+        <button class="btn" id="qAgain" type="button">Recommencer le quiz</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="moteur.js?v=7"></script>
+<script>
+(() => {
+const {clamp, ease, lerp, f, op, flash, halo, mix, AMB, MAG, CYA} = ANIM.H;
+const W = '#F2F5FA', MU = '#9FB0CC', ORA = '#FFB86B', ROUGE = '#FF7A7A';
+const kAt = (tt,a,b) => ease(clamp((tt-a)/(b-a),0,1));
+const vis = (t,a,b,fi=.6,fo=.6) => kAt(t,a,a+fi)*(1 - kAt(t,b-fo,b));
+function tx(x,y,s,o={}){
+  const {sz=11, col=W, a='middle', w=700, v=1} = o;
+  if(v <= 0) return '';
+  return `<text x="${f(x)}" y="${f(y)}" font-size="${sz}" font-weight="${w}" fill="${col}" text-anchor="${a}" opacity="${op(v)}">${s}</text>`;
+}
+function boite(x,y,s,o={}){
+  const {sz=11.5, col=W, bord=AMB, v=1} = o;
+  if(v <= 0) return '';
+  const w = s.replace(/<[^>]+>/g,'').length*sz*.53 + 24;
+  return `<g opacity="${op(v)}"><rect x="${f(x-w/2)}" y="${f(y-sz-3)}" width="${f(w)}" height="${f(sz*2+6)}" rx="${f(sz)}" fill="#0A1222" fill-opacity=".9" stroke="${bord}" stroke-opacity=".7"/><text x="${f(x)}" y="${f(y)}" dy=".36em" font-size="${sz}" font-weight="700" fill="${col}" text-anchor="middle">${s}</text></g>`;
+}
+/* un individu, coloré par l'allèle (ou le groupe) qu'il porte */
+function pt(x,y,r,col,v=1,ring=null){
+  if(v <= 0) return '';
+  return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${col}" stroke="${ring || '#E9EEF7'}" stroke-opacity="${ring ? 1 : .45}" stroke-width="${ring ? 2 : 1.2}" opacity="${op(v)}"/>`;
+}
+const arcPt = (A,B,h,u) => [lerp(A[0],B[0],u), lerp(A[1],B[1],u) - h*4*u*(1-u)];
+let graine = 11;
+const rnd = () => (graine = (graine*16807) % 2147483647, (graine-1)/2147483646);
+/* points répartis au hasard dans une ellipse, sans trop se toucher */
+function semis(n, cx, cy, rx, ry, d, s0){
+  graine = s0; const out = [];
+  for(let essai = 0; out.length < n && essai < 5000; essai++){
+    const a = rnd()*6.2832, r = Math.sqrt(rnd());
+    const p = [cx + Math.cos(a)*r*rx, cy + Math.sin(a)*r*ry];
+    if(out.every(q => Math.hypot(q[0]-p[0], q[1]-p[1]) > d)) out.push(p);
+  }
+  return out;
+}
+
+/* ---------- 1. trois générations d'une population de 9 individus ---------- */
+const M = 'M', C = 'C', COUL = {M:MAG, C:CYA};
+const G1 = [C,M,C,M,M,C,M,C,C];
+const D1 = {1:2, 2:1, 4:1, 6:3, 8:1};                 /* 5 reproducteurs : 2, 1, 1, 1 et 3 descendants */
+const G2P = [1,1,2,4,6,6,6,8], G2 = G2P.map(i => G1[i]);
+const D2 = {0:3, 2:2, 4:2, 5:3};
+const G3P = [0,0,0,2,2,4,4,5,5,5], G3 = G3P.map(i => G2[i]);
+const RY = [82, 167, 252];
+const xG1 = i => 52 + i*31, xG2 = i => 176 + (i - 3.5)*31, xG3 = i => 176 + (i - 4.5)*27;
+
+/* ---------- 2. courbes d'exemple : fréquence de l'allèle magenta ---------- */
+const RUN1 = [.44,.75,.8,.7,.9,1,1,1,1,1,1], RUN2 = [.44,.33,.44,.22,.25,.1,.11,0,0,0,0];
+const BIG = [.44,.45,.44,.43,.44,.45,.44,.44,.45,.44,.44];
+const GXa = 60, GXb = 340, GYa = 80, GYb = 250;
+const gx = g => GXa + g*(GXb - GXa)/10, gy = p => GYb - p*(GYb - GYa);
+function courbe(vals, u, col, w=2.4){
+  const n = u*(vals.length - 1); if(n <= 0) return {d:'', fin:null};
+  let d = `M${f(gx(0))} ${f(gy(vals[0]))}`, fin = [gx(0), gy(vals[0])];
+  for(let i = 1; i <= Math.ceil(n); i++){
+    const v = Math.min(1, n - (i - 1)), x = lerp(gx(i-1), gx(i), v), y = lerp(gy(vals[i-1]), gy(vals[i]), v);
+    d += ` L${f(x)} ${f(y)}`; fin = [x, y];
+  }
+  return {d:`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`, fin};
+}
+
+/* ---------- 3. Buri : 107 populations de 16 drosophiles (32 allèles), 19 générations, tirées au hasard ---------- */
+const NG = 19, BURI = (() => {
+  graine = 133; const P = [];
+  for(let i = 0; i < 107; i++){ let c = 16; const tr = [c]; for(let g = 1; g <= NG; g++){ let n = 0; for(let k = 0; k < 32; k++) if(rnd() < c/32) n++; c = n; tr.push(c); } P.push(tr); }
+  return P;
+})();
+/* rang de chaque population dans sa classe, à chaque génération, et hauteur des colonnes */
+const RANG = [], UNITE = [];
+for(let g = 0; g <= NG; g++){
+  const cpt = Array(33).fill(0); RANG.push(BURI.map(tr => cpt[tr[g]]++));
+  UNITE.push(Math.min(6.5, 228/Math.max(...cpt)));
+}
+const FIXE = BURI.filter(tr => tr[NG] === 32).length, PERDU = BURI.filter(tr => tr[NG] === 0).length;
+const B0 = 29, BP = .55, BX = cl => 40 + cl*10, BY0 = 326;
+
+/* ---------- 4. effet fondateur ---------- */
+const MERE = semis(30, 112, 175, 82, 92, 19, 21);
+const MERE_C = MERE.map((_, i) => i < 3 ? AMB : i < 15 ? CYA : MAG);
+const FOND = [0, 1, 3, 5, 9, 17];                     /* 6 fondateurs tirés au hasard : 2 rares, 3 cyan, 1 magenta */
+const NOUV = semis(20, 300, 165, 66, 74, 19, 5);
+const NOUV_C = NOUV.map((_, i) => i < 7 ? AMB : i < 18 ? CYA : MAG);
+
+/* ---------- 5. un couple fondateur ---------- */
+const COUPLE = [[180, 72], [220, 72]];
+const ARBRE = [
+  {y:142, n:4, porteurs:[0, 2]},
+  {y:207, n:8, porteurs:[0, 1, 5]},
+  {y:272, n:12, porteurs:[1, 3, 8, 11]}
+];
+
+/* ---------- 7. groupe O ---------- */
+const ASIE = semis(14, 92, 170, 62, 74, 21, 8), ASIE_C = ASIE.map((_, i) => i < 8 ? AMB : i < 11 ? MAG : CYA);
+const AMER = semis(14, 308, 170, 62, 74, 21, 12), AMER_C = AMER.map((_, i) => i === 13 ? MAG : AMB);
+const VOYAGE = [0, 2, 4, 6];
+function terre(cx, cy, rx, ry, ph){
+  let d = '';
+  for(let i = 0; i <= 40; i++){ const a = i/40*6.2832, w = 1 + .07*Math.sin(3*a + ph) + .05*Math.sin(5*a - ph);
+    d += (i ? 'L' : 'M') + f(cx + Math.cos(a)*rx*w) + ' ' + f(cy + Math.sin(a)*ry*w); }
+  return d + 'Z';
+}
+
+function draw(c){
+  const {t, k} = c;
+  const st = {}; let cells = '', sp = '', ch = '', fx = '', lab = '';
+
+  /* ---------- 1. le hasard de la reproduction ---------- */
+  const v1 = vis(t, 0, 12.2, .5, .8);
+  if(v1 > 0){
+    lab += tx(200, 30, 'Une population de 9 individus', {sz:12, col:MU, v:v1});
+    lab += tx(350, 52, 'allèle magenta', {sz:10, col:MU, v:kAt(t,.6,1.2)*v1});
+    const gens = [
+      {L:G1, x:xG1, y:RY[0], a:.3, D:D1, dimA:2, kids:null},
+      {L:G2, x:xG2, y:RY[1], a:4.8, D:D2, dimA:6.2, P:G2P, from:xG1, fy:RY[0], ta:3.4},
+      {L:G3, x:xG3, y:RY[2], a:8.8, D:null, P:G3P, from:xG2, fy:RY[1], ta:7.4}
+    ];
+    gens.forEach((G, r) => {
+      const vr = kAt(t, G.a, G.a + .6)*v1; if(vr <= 0 && !G.P) return;
+      if(G.P){ /* liens de parenté */
+        G.P.forEach((pi, i) => {
+          const u = kAt(t, G.ta + i*.12, G.ta + i*.12 + 1.1); if(u <= 0) return;
+          const x0 = G.from(pi), y0 = G.fy + 12, x1 = G.x(i), y1 = G.y - 12;
+          sp += `<line x1="${f(x0)}" y1="${y0}" x2="${f(lerp(x0,x1,u))}" y2="${f(lerp(y0,y1,u))}" stroke="${AMB}" stroke-opacity="${op(.55*v1)}" stroke-width="1.3"/>`;
+        });
+      }
+      G.L.forEach((col, i) => {
+        const a = G.a + i*.06, vi = kAt(t, a, a + .4)*v1; if(vi <= 0) return;
+        const nr = G.D && !(i in G.D), dim = G.D ? kAt(t, G.dimA, G.dimA + .8) : 0;
+        const rep = G.D && (i in G.D) ? dim : 0;
+        cells += pt(G.x(i), G.y, 11, COUL[col], vi*(1 - (nr ? .7*dim : 0)), rep > .5 ? AMB : null);
+        if(G.D && (i in G.D)) lab += tx(G.x(i), G.y - 17, String(G.D[i]), {sz:10, col:AMB, v:kAt(t, G.dimA + .3, G.dimA + .9)*v1});
+      });
+      lab += tx(22, G.y + 4, 'G' + (r + 1), {sz:11, col:MU, a:'start', v:vr});
+      const nm = G.L.filter(x => x === M).length, pc = Math.round(100*nm/G.L.length);
+      const vc = kAt(t, G.a + .8, G.a + 1.3)*v1;
+      lab += tx(350, G.y + 2, pc + ' %', {sz:15, col:MAG, v:vc}) + tx(350, G.y + 18, `${nm} sur ${G.L.length}`, {sz:9.5, col:MU, v:vc});
+      st['g' + r] = [G.x(0), G.y];
+    });
+    st.nr = [xG1(0), RY[0]]; st.r6 = [xG1(6), RY[0]];
+    lab += boite(200, 330, 'Dans 10 générations : une composition imprévisible', {sz:11, v:kAt(t,10,10.6)*v1});
+  }
+
+  /* ---------- 2. fixation ou perte ---------- */
+  const v2 = vis(t, 12, 24.2, .5, .8);
+  if(v2 > 0){
+    lab += tx(200, 30, "Fréquence de l'allèle magenta", {sz:12, col:MU, v:v2});
+    const va = kAt(t, 12.3, 12.9)*v2;
+    sp += `<g opacity="${op(va)}" stroke="${MU}" stroke-opacity=".6" stroke-width="1.2"><line x1="${GXa}" y1="${GYb}" x2="${GXb}" y2="${GYb}"/><line x1="${GXa}" y1="${GYa}" x2="${GXa}" y2="${GYb}"/><line x1="${GXa}" y1="${GYa}" x2="${GXb}" y2="${GYa}" stroke-dasharray="3 4" stroke-opacity=".35"/></g>`;
+    lab += tx(GXa - 8, GYa + 4, '1', {sz:10, col:MU, a:'end', v:va}) + tx(GXa - 8, gy(.5) + 4, '0,5', {sz:10, col:MU, a:'end', v:va}) + tx(GXa - 8, GYb + 4, '0', {sz:10, col:MU, a:'end', v:va});
+    for(let g = 0; g <= 10; g += 2) lab += tx(gx(g), GYb + 15, String(g + 1), {sz:9.5, col:MU, v:va});
+    lab += tx(200, GYb + 30, 'génération', {sz:10, col:MU, v:va});
+    const c1 = courbe(RUN1, kAt(t, 13, 16.4), MAG), c2 = courbe(RUN2, kAt(t, 16.8, 20.2), ORA), c3 = courbe(BIG, kAt(t, 20.4, 22.2), W, 2);
+    sp += `<g opacity="${op(v2)}">${c3.d}${c2.d}${c1.d}</g>`;
+    if(c1.fin) { ch += pt(c1.fin[0], c1.fin[1], 4, MAG, v2); st.c1 = c1.fin; }
+    if(c2.fin) { ch += pt(c2.fin[0], c2.fin[1], 4, ORA, v2); st.c2 = c2.fin; }
+    if(c3.fin) ch += pt(c3.fin[0], c3.fin[1], 3.5, W, v2);
+    lab += tx(GXb, GYa - 8, 'fixation', {sz:10.5, col:MAG, a:'end', v:kAt(t,16.2,16.7)*v2});
+    lab += tx(GXb, GYb - 8, 'perte', {sz:10.5, col:ORA, a:'end', v:kAt(t,20,20.5)*v2});
+    const vl = v2;
+    lab += tx(70, 312, '● 9 individus, 1er essai', {sz:10, col:MAG, a:'start', v:kAt(t,13,13.5)*vl});
+    lab += tx(70, 330, '● 9 individus, 2e essai', {sz:10, col:ORA, a:'start', v:kAt(t,16.8,17.3)*vl});
+    lab += tx(70, 348, '● 1 000 individus : presque stable', {sz:10, col:W, a:'start', v:kAt(t,20.4,20.9)*vl});
+    lab += boite(200, 392, 'Plus la population est petite, plus la dérive est forte', {sz:11, v:kAt(t,22.2,22.8)*v2});
+  }
+
+  /* ---------- 3. les drosophiles de Buri ---------- */
+  const v3 = vis(t, 24, 44.2, .5, .8);
+  if(v3 > 0){
+    lab += tx(200, 30, 'Les drosophiles de Buri (1956)', {sz:12, col:MU, v:v3});
+    /* une population au départ */
+    const vi = vis(t, 24.2, 27.6, .5, .6);
+    if(vi > 0){
+      cells += `<rect x="52" y="78" width="132" height="132" rx="18" fill="#0A1222" fill-opacity=".8" stroke="${MU}" stroke-opacity=".4" opacity="${op(vi)}"/>`;
+      for(let i = 0; i < 16; i++){
+        const x = 70 + (i % 4)*32, y = 96 + Math.floor(i/4)*32;
+        cells += `<g opacity="${op(vi)}"><circle cx="${x}" cy="${y}" r="11" fill="#1A2E52" stroke="#86A9DB" stroke-width="1.3"/><circle cx="${x-4.2}" cy="${y}" r="3.3" fill="${MAG}"/><circle cx="${x+4.2}" cy="${y}" r="3.3" fill="${CYA}"/></g>`;
+      }
+      lab += tx(118, 230, '16 drosophiles bw75//bw', {sz:10.5, col:W, v:vi}) + tx(118, 246, '8 mâles, 8 femelles', {sz:10, col:MU, v:vi});
+      lab += tx(290, 110, '× 107 populations', {sz:13, col:W, v:kAt(t,24.8,25.3)*vi});
+      lab += tx(290, 140, 'fréquence de bw75 : 0,5', {sz:11, col:MAG, v:kAt(t,25.4,25.9)*vi});
+      lab += tx(290, 170, 'à chaque génération,', {sz:10.5, col:MU, v:kAt(t,26,26.5)*vi});
+      lab += tx(290, 186, '8 + 8 tirées au hasard', {sz:10.5, col:MU, v:kAt(t,26,26.5)*vi});
+    }
+    /* l'histogramme */
+    const vh = kAt(t, 27.2, 27.8)*v3;
+    if(vh > 0){
+      const gf = clamp((t - B0)/BP, 0, NG), g0 = Math.floor(gf), g1 = Math.min(NG, g0 + 1), u = ease(clamp((gf - g0)/.75, 0, 1));
+      const un = lerp(UNITE[g0], UNITE[g1], u);
+      sp += `<line x1="34" y1="${BY0 + 1}" x2="374" y2="${BY0 + 1}" stroke="${MU}" stroke-opacity="${op(.6*vh)}" stroke-width="1.2"/>`;
+      let car = '';
+      BURI.forEach((tr, i) => {
+        const x = lerp(BX(tr[g0]), BX(tr[g1]), u), r = lerp(RANG[g0][i], RANG[g1][i], u), cl = lerp(tr[g0], tr[g1], u)/32;
+        const col = tr[g1] === 32 && u > .9 ? MAG : tr[g1] === 0 && u > .9 ? CYA : mix(CYA, MAG, cl);
+        car += `<rect x="${f(x - 4)}" y="${f(BY0 - (r + 1)*un + .5)}" width="8" height="${f(Math.max(.8, un - 1))}" rx="${un > 4 ? 1.5 : .5}" fill="${col}"/>`;
+      });
+      cells += `<g opacity="${op(vh)}">${car}</g>`;
+      const top = BURI.filter(tr => tr[g0] === 16).length;
+      st.tour = [BX(16), BY0 - top*un];
+      st.perdu = [BX(0), BY0 - PERDU*UNITE[NG]]; st.fixe = [BX(32), BY0 - FIXE*UNITE[NG]];
+      lab += tx(44, BY0 + 16, '0', {sz:10, col:CYA, v:vh}) + tx(BX(16), BY0 + 16, '0,5', {sz:10, col:MU, v:vh}) + tx(BX(32), BY0 + 16, '1', {sz:10, col:MAG, v:vh});
+      lab += tx(200, BY0 + 32, 'fréquence de bw75 dans chaque population', {sz:10, col:MU, v:vh});
+      lab += tx(366, 56, `génération ${Math.round(gf)} sur ${NG}`, {sz:11, col:W, a:'end', v:vh});
+      const vf = kAt(t, 39.4, 40)*v3;
+      lab += tx(BX(0) + 4, st.perdu[1] - 10, `perdu : ${PERDU}`, {sz:10.5, col:CYA, a:'start', v:vf}) + tx(BX(32) - 4, st.fixe[1] - 10, `fixé : ${FIXE}`, {sz:10.5, col:MAG, a:'end', v:vf});
+      lab += boite(200, 402, 'Même protocole, pas de sélection : le hasard seul', {sz:11, v:kAt(t,40.6,41.2)*v3});
+    }
+  }
+
+  /* ---------- 4. l'effet fondateur ---------- */
+  const v4 = vis(t, 44, 56.2, .5, .8);
+  if(v4 > 0){
+    lab += tx(200, 30, "L'effet fondateur", {sz:12, col:MU, v:v4});
+    const vm = kAt(t, 44.3, 45)*v4;
+    cells += `<path d="${terre(112, 175, 100, 110, 1)}" fill="#14233C" stroke="${MU}" stroke-opacity=".35" opacity="${op(vm)}"/>`;
+    lab += tx(112, 54, 'population initiale', {sz:10.5, col:W, v:vm});
+    const vn = kAt(t, 46, 46.6)*v4;
+    cells += `<path d="${terre(300, 165, 84, 92, 3)}" fill="#14233C" stroke="${MU}" stroke-opacity=".35" opacity="${op(vn)}"/>`;
+    lab += tx(300, 60, 'nouveau milieu', {sz:10.5, col:W, v:vn});
+    const um = kAt(t, 47, 49.2);
+    MERE.forEach((p, i) => {
+      const fi = FOND.indexOf(i), col = MERE_C[i];
+      if(fi < 0){ cells += pt(p[0], p[1], 7.5, col, vm*(1 - .55*kAt(t, 46.4, 47))); return; }
+      const dest = NOUV[[0, 1, 7, 8, 9, 18][fi]];
+      const hl = kAt(t, 45.8, 46.4);
+      const [x, y] = um > 0 ? arcPt(p, dest, 40, um) : p;
+      cells += pt(x, y, 7.5, col, vm, hl > .5 ? '#FFFFFF' : null);
+      if(fi === 0) st.f0 = [x, y];
+    });
+    const vmg = vis(t, 46.8, 50.2, .4, .6);
+    if(vmg > 0) sp += `<g opacity="${op(vmg)}" stroke="${AMB}" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M186 120 Q205 100 226 112"/><path d="M219 106l7 6l-8 4"/></g>`;
+    lab += tx(205, 94, 'migration', {sz:10, col:AMB, v:vmg});
+    /* la population fondatrice se reproduit : la dérive s'ajoute */
+    NOUV.forEach((p, i) => {
+      if([0, 7, 8, 9, 1, 18].includes(i)) return;
+      const a = 50.2 + i*.08, vi = kAt(t, a, a + .4)*v4;
+      cells += pt(p[0], p[1], 7.5, NOUV_C[i], vi);
+    });
+    lab += tx(300, 272, '6 fondateurs, puis la dérive', {sz:10, col:MU, v:kAt(t,49.4,50)*v4});
+    /* les fréquences comparées */
+    const vb = kAt(t, 52, 52.6)*v4, BXa = 130, BL = 240;
+    const barre = (y, parts, titre) => {
+      let x = BXa, s = '';
+      parts.forEach(([fr, col]) => { const w = fr*BL*kAt(t, 52, 53.2); s += `<rect x="${f(x)}" y="${y - 8}" width="${f(w)}" height="16" fill="${col}" fill-opacity=".9"/>`; x += w; });
+      lab += tx(BXa - 8, y + 4, titre, {sz:10, col:W, a:'end', v:vb});
+      return s;
+    };
+    sp += `<g opacity="${op(vb)}">${barre(306, [[.5, MAG], [.4, CYA], [.1, AMB]], 'initiale')}${barre(332, [[.1, MAG], [.55, CYA], [.35, AMB]], 'nouvelle')}</g>`;
+    st.rare = [BXa + .9*BL + 12, 306]; st.rare2 = [BXa + .65*BL + 40, 332];
+    lab += boite(200, 392, 'Un échantillon tiré au hasard, non représentatif', {sz:11, v:kAt(t,53.4,54)*v4});
+  }
+
+  /* ---------- 5. les Amish ---------- */
+  const v5 = vis(t, 56, 66.2, .5, .8);
+  if(v5 > 0){
+    lab += tx(200, 30, 'Les Amish de Pennsylvanie', {sz:12, col:MU, v:v5});
+    const vc = kAt(t, 56.3, 57)*v5;
+    COUPLE.forEach(([x, y], i) => {
+      cells += `<g opacity="${op(vc)}"><circle cx="${x}" cy="${y}" r="12" fill="#1A2E52" stroke="#86A9DB" stroke-width="1.5"/>${i === 0 ? `<circle cx="${x}" cy="${y}" r="4.2" fill="${AMB}"/>` : ''}</g>`;
+    });
+    lab += tx(200, 50, "un couple d'immigrants", {sz:10.5, col:W, v:vc});
+    st.couple = COUPLE[0];
+    let prev = [[200, 84]];
+    ARBRE.forEach((R, r) => {
+      const a = 57.6 + r*1.5, xs = Array.from({length:R.n}, (_, i) => 200 + (i - (R.n - 1)/2)*(R.n > 8 ? 25 : R.n > 4 ? 34 : 44));
+      xs.forEach((x, i) => {
+        const vi = kAt(t, a + i*.05, a + i*.05 + .5)*v5; if(vi <= 0) return;
+        const par = prev[Math.min(prev.length - 1, Math.floor(i*prev.length/R.n))];
+        sp += `<line x1="${f(par[0])}" y1="${f(par[1])}" x2="${f(x)}" y2="${R.y - 10}" stroke="${MU}" stroke-opacity="${op(.35*vi)}"/>`;
+        const port = R.porteurs.includes(i);
+        cells += `<g opacity="${op(vi)}"><circle cx="${f(x)}" cy="${R.y}" r="9" fill="#1A2E52" stroke="#86A9DB" stroke-width="1.3"/>${port ? `<circle cx="${f(x)}" cy="${R.y}" r="3.4" fill="${AMB}"/>` : ''}</g>`;
+        if(r === 2 && i === 3) st.porteur = [x, R.y];
+      });
+      prev = xs.map(x => [x, R.y + 10]);
+    });
+    lab += tx(200, 312, "Syndrome d'Ellis-van Creveld : la même mutation", {sz:10.5, col:W, v:kAt(t,62,62.6)*v5});
+    lab += tx(200, 328, 'dans toutes les familles étudiées', {sz:10.5, col:W, v:kAt(t,62,62.6)*v5});
+    lab += tx(110, 360, 'Amish : q = 0,07', {sz:13, col:AMB, v:kAt(t,62.8,63.3)*v5});
+    lab += tx(290, 360, 'ailleurs : exceptionnel', {sz:12, col:MU, v:kAt(t,63.2,63.7)*v5});
+    lab += boite(200, 400, 'Un effet fondateur', {sz:11.5, v:kAt(t,64,64.6)*v5});
+  }
+
+  /* ---------- 6. Huttérites et Amish ---------- */
+  const v6 = vis(t, 66, 77.2, .5, .8);
+  if(v6 > 0){
+    lab += tx(200, 30, 'Deux communautés comparées à leur origine', {sz:12, col:MU, v:v6});
+    const X0 = 140, PX = 3.3;
+    const GR = [
+      ['Groupe sanguin A (%)', [[25, 32, '25 à 32'], [35, 35, '35'], [66, 66, '66']]],
+      ['Allèle HLA A11 (%)', [[4.5, 7.4, '4,5 à 7,4'], [0, 0, '0'], [14, 14, '14']]],
+      ['Groupe Kell K (%)', [[3, 5, '3 à 5'], [14, 14, '14'], [.2, .2, '0,2']]]
+    ];
+    const NOMS = [['Europe, É.-U.', MU], ['Huttérites', CYA], ['Amish', MAG]];
+    GR.forEach(([titre, vals], g) => {
+      const y = 66 + g*102, a = 66.4 + g*1.6, vg = kAt(t, a, a + .5)*v6; if(vg <= 0) return;
+      lab += tx(14, y, titre, {sz:10.5, col:W, a:'start', v:vg});
+      vals.forEach(([lo, hi, txt], i) => {
+        const yy = y + 16 + i*20, u = kAt(t, a + .3 + i*.15, a + 1.1 + i*.15), [nom, col] = NOMS[i];
+        lab += tx(X0 - 8, yy + 8, nom, {sz:9.5, col:MU, a:'end', v:vg});
+        const wl = lo*PX*u, wh = hi*PX*u;
+        sp += `<g opacity="${op(vg)}"><rect x="${X0}" y="${yy}" width="${f(Math.max(wl, .01))}" height="11" rx="2" fill="${col}" fill-opacity=".9"/>${hi > lo ? `<rect x="${f(X0 + wl)}" y="${yy}" width="${f(wh - wl)}" height="11" rx="2" fill="${col}" fill-opacity=".4"/>` : ''}</g>`;
+        if(hi === 0) sp += `<line x1="${X0}" y1="${yy - 1}" x2="${X0}" y2="${yy + 12}" stroke="${col}" stroke-width="2" opacity="${op(vg)}"/>`;
+        lab += tx(X0 + Math.max(wh, 0) + 6, yy + 9, txt, {sz:10, col:W, a:'start', v:kAt(t, a + 1, a + 1.4)*v6});
+        st['g' + g + i] = [X0 + wh, yy + 5];
+      });
+    });
+    lab += boite(200, 396, "Loin de l'origine européenne, et différentes entre elles", {sz:10.5, v:kAt(t,72,72.6)*v6});
+  }
+
+  /* ---------- 7. le groupe O chez les Amérindiens ---------- */
+  const v7 = kAt(t, 77, 77.6);
+  if(v7 > 0){
+    lab += tx(200, 30, 'Le groupe O chez les Amérindiens', {sz:12, col:MU, v:v7});
+    lab += tx(200, 50, 'une explication proposée', {sz:10, col:AMB, v:v7});
+    cells += `<path d="${terre(92, 170, 80, 96, 2)}" fill="#14233C" stroke="${MU}" stroke-opacity=".35" opacity="${op(v7)}"/>`;
+    cells += `<path d="${terre(308, 170, 80, 96, 4)}" fill="#14233C" stroke="${MU}" stroke-opacity=".35" opacity="${op(kAt(t,78.4,79))}"/>`;
+    lab += tx(92, 82, 'Asie', {sz:11, col:W, v:v7}) + tx(308, 82, 'Amérique', {sz:11, col:W, v:kAt(t,78.4,79)});
+    const uv = kAt(t, 79.4, 81.8);
+    ASIE.forEach((p, i) => {
+      const vi = kAt(t, 77.2 + i*.05, 77.6 + i*.05);
+      const j = VOYAGE.indexOf(i);
+      if(j < 0){ cells += pt(p[0], p[1], 8, ASIE_C[i], vi); return; }
+      const dest = AMER[[0, 3, 6, 9][j]], [x, y] = uv > 0 ? arcPt(p, dest, 46, uv) : p;
+      cells += pt(x, y, 8, ASIE_C[i], vi, kAt(t, 78.8, 79.2) > .5 ? '#FFFFFF' : null);
+      if(j === 0) st.voy = [x, y];
+    });
+    lab += tx(200, 262, 'un petit groupe', {sz:10, col:AMB, v:vis(t, 79.2, 82.4, .4, .5)});
+    AMER.forEach((p, i) => {
+      if([0, 3, 6, 9].includes(i)) return;
+      const a = 82.4 + i*.09; cells += pt(p[0], p[1], 8, AMER_C[i], kAt(t, a, a + .4));
+    });
+    lab += tx(92, 290, 'groupe O : souvent 50 à 70 %', {sz:10, col:W, v:kAt(t,78,78.5)});
+    lab += tx(308, 290, 'groupe O : 90 à 100 %', {sz:10, col:AMB, v:kAt(t,84,84.5)});
+    const vlg = kAt(t, 77.8, 78.4);
+    lab += `<g opacity="${op(vlg)}">${pt(150, 322, 5, AMB)}${pt(212, 322, 5, MAG)}${pt(262, 322, 5, CYA)}</g>` + tx(160, 326, 'groupe O', {sz:9.5, col:MU, a:'start', v:vlg}) + tx(222, 326, 'A', {sz:9.5, col:MU, a:'start', v:vlg}) + tx(272, 326, 'B', {sz:9.5, col:MU, a:'start', v:vlg});
+    lab += tx(200, 362, 'puis la dérive a pu faire disparaître A et B', {sz:10.5, col:MU, v:kAt(t,85,85.6)});
+    lab += boite(200, 396, "Un effet fondateur à l'échelle d'un continent", {sz:11, v:kAt(t,86,86.6)});
+  }
+  return {cells, sp, chr:ch, fx, lab, st};
+}
+
+const SCENES = [
+ {t:0, e:12, title:"Le hasard de la reproduction",
+  text:"Dans une population de 9 individus, seuls 5 se reproduisent, et ils laissent un nombre différent de descendants (2, 1, 1, 1 et 3). Certains allèles ne sont transmis <strong>à aucun descendant</strong> : les proportions changent par le seul hasard. C'est la <strong>dérive génétique</strong>.",
+  state:"9, puis 8, puis 10 individus"},
+ {t:12, e:24, title:"Fixation ou perte",
+  text:"D'une génération à l'autre, la fréquence d'un allèle <strong>fluctue au hasard</strong>. Elle peut atteindre 1 (l'allèle est <strong>fixé</strong>) ou 0 (il est <strong>perdu</strong>). Deux essais identiques donnent deux résultats différents ; dans une grande population, la fréquence bouge à peine.",
+  state:"La dérive est d'autant plus forte que la population est petite"},
+ {t:24, e:44, title:"Les drosophiles de Buri",
+  text:"En 1956, Peter Buri élève <strong>107 populations</strong> de 16 drosophiles hétérozygotes bw75//bw : la fréquence de bw75 vaut 0,5 partout. À chaque génération, 8 mâles et 8 femelles sont tirés au hasard. En 19 générations, les fréquences <strong>s'étalent entre 0 et 1</strong> ; beaucoup de populations fixent bw75, autant le perdent.",
+  state:"Même protocole, pas de sélection : le hasard seul"},
+ {t:44, e:56, title:"L'effet fondateur",
+  text:"Une petite sous-population se sépare de la population initiale, par exemple lors d'une migration. Elle n'emporte qu'un <strong>échantillon non représentatif</strong>, tiré au hasard, de ses allèles : ses fréquences peuvent être très différentes. La <strong>dérive</strong> s'y ajoute ensuite, d'autant plus forte que la population est petite.",
+  state:"6 fondateurs, des fréquences bouleversées"},
+ {t:56, e:66, title:"Un couple fondateur : les Amish",
+  text:"Chez les Amish de Pennsylvanie, le <strong>syndrome d'Ellis-van Creveld</strong> (nanisme et doigts surnuméraires) est relativement fréquent : q = 0,07, alors que la maladie est exceptionnelle ailleurs. Toutes les familles touchées portent la même mutation et descendent d'<strong>un même couple</strong> d'immigrants.",
+  state:"Un allèle rare devenu fréquent dans une communauté"},
+ {t:66, e:77, title:"Huttérites et Amish",
+  text:"Ces deux communautés d'origine européenne ont des fréquences très éloignées de celles des Européens, et différentes entre elles : HLA A11 est <strong>absent</strong> chez les Huttérites, le groupe A est <strong>bien plus fréquent</strong> chez les Amish. Peu de fondateurs, des mariages au sein de la communauté, une petite taille : effet fondateur et dérive.",
+  state:"D'après McLellan et collaborateurs, 1987"},
+ {t:77, e:90, title:"Le groupe O chez les Amérindiens",
+  text:"Le groupe O est fréquent presque partout (souvent 50 à 70 %), mais il atteint 90 à 100 % chez les Amérindiens. <strong>Explication proposée</strong> : l'Amérique a été peuplée par un petit groupe venu d'Asie, qui portait par hasard beaucoup d'allèles O ; la dérive a pu ensuite faire disparaître A et B.",
+  state:"Un effet fondateur à l'échelle d'un continent"}
+];
+
+const CALL = [
+  {a:2.4, b:5.4, text:"aucun descendant", lab:[150,124], col:'#FF7A7A', anc:st=>[st.nr].filter(Boolean)},
+  {a:13.6, b:16.6, text:"la fréquence fluctue", lab:[250,64], col:MAG, anc:st=>[st.c1].filter(Boolean)},
+  {a:27.8, b:30.6, text:"au départ, toutes à 0,5", lab:[290,80], anc:st=>[st.tour].filter(Boolean)},
+  {a:46, b:49.6, text:"6 fondateurs", lab:[112,292], anc:st=>[st.f0].filter(Boolean)},
+  {a:57.2, b:61, text:"porteur de l'allèle", lab:[320,104], col:AMB, anc:st=>[st.couple].filter(Boolean)},
+  {a:73.4, b:76.6, text:"allèle absent", lab:[300,176], col:CYA, anc:st=>[st.g11].filter(Boolean)}
+];
+
+const CUES = [[.2,'step'],[.4,'pop'],[2.2,'error'],[3.6,'split'],[5,'pop'],[6.4,'error'],[7.6,'split'],[9,'pop'],[10.2,'pop'],[12.2,'step'],[16.2,'pinch'],[20,'bad'],[22.4,'pop'],[24.2,'step'],[25,'pop'],[27.8,'whoosh'],[39.6,'pinch'],[41,'final'],
+  [44.2,'step'],[47,'whoosh'],[49.4,'pop'],[52.2,'pop'],[56.2,'step'],[57.8,'pop'],[59.3,'pop'],[60.8,'pop'],[63,'pinch'],[66.2,'step'],[66.6,'pop'],[68.2,'pop'],[69.8,'pop'],[72.2,'pinch'],[77.2,'step'],[79.6,'whoosh'],[82.6,'pop'],[86.2,'final']];
+
+const QUIZ = [
+ {q:"Dans l'expérience de Buri, pourquoi les 107 populations finissent-elles avec des fréquences si différentes ?", o:["Parce que la couleur des yeux change la survie des mouches en élevage","Par le hasard du tirage des reproducteurs dans de très petites populations","Parce que chaque population a été élevée selon un protocole différent"], a:1,
+  ex:"Le protocole est le même partout et la couleur des yeux ne change pas la survie : seul le hasard du tirage, dans des populations de 16 individus, fait diverger les fréquences."},
+ {q:"Comment la force de la dérive génétique dépend-elle de la taille de la population ?", o:["Elle est d'autant plus forte que la population est petite","Elle est d'autant plus forte que la population est grande","Elle est la même quelle que soit la taille de la population"], a:0,
+  ex:"Dans une petite population, il est statistiquement inévitable que certains allèles ne soient transmis à aucun descendant : les fréquences fluctuent beaucoup."},
+ {q:"Qu'est-ce qui caractérise l'effet fondateur ?", o:["La population fondatrice reçoit sans cesse des allèles de la population mère","La population fondatrice garde exactement les fréquences de la population mère","La population fondatrice n'emporte qu'un échantillon non représentatif des allèles"], a:2,
+  ex:"Une petite sous-population ne porte qu'un échantillon tiré au hasard des allèles de la population initiale ; la dérive s'y ajoute ensuite."},
+ {q:"Chez les Amish, l'allèle du syndrome d'Ellis-van Creveld atteint q = 0,07. Qu'est-ce qui explique cette fréquence ?", o:["La mutation est apparue à de nombreuses reprises dans la communauté","Toutes les familles touchées descendent d'un même couple d'immigrants","Le syndrome donne un avantage de survie dans cette communauté"], a:1,
+  ex:"La mutation est la même dans toutes les familles amish étudiées : elle vient d'un couple fondateur, et la petite taille de la communauté a fait le reste."}
+];
+
+ANIM.lancer({id:'derive', END:90, SCENES, CALL, CUES, QUIZ, draw, graine:9});
+})();
+</script>
+</body>
+</html>
