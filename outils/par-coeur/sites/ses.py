@@ -101,6 +101,8 @@ def _phrase1(h):
     t = _sans(h)
     m = re.match(r"(.+?)(?:\.\s|\s;\s|$)", t)
     p = m.group(1).rstrip(".") if m else t
+    if p.count("(") != p.count(")"):  # coupé dans une parenthèse (« ex. »)
+        p = re.sub(r"\s*\([^)]*$", "", p)
     return p if len(p) <= 110 else None
 
 
