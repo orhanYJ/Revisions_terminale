@@ -186,7 +186,7 @@ def scenes():
         L("Le krach de Wall Street", "The Wall Street Crash"),
         L("Jeudi noir (24 octobre) : la panique commence. Lundi 28 et mardi 29 : la Bourse perd environ 13 % puis 12 % en une séance ; 16 millions d'actions changent de mains le 29. Tout le monde vend, personne n'achète. Le Dow Jones tombe de 381 (septembre 1929) à 41 (juillet 1932).",
           "Black Thursday (24 October): the panic began. Monday 28 and Tuesday 29: the market lost about 13% then 12% in a single session; 16 million shares changed hands on the 29th. Everyone sold, nobody bought. The Dow Jones fell from 381 (September 1929) to 41 (July 1932)."),
-        pins=["newyork"], cles=["usa", "crise"])
+        pins=["newyork"], cles=["crise"])
     add("I.2", 14, [-90, 39, 2.4], L("1930-1932", "1930–1932"),
         L("Les faillites bancaires : la Grande Dépression", "Bank failures: the Great Depression"),
         L("La confiance disparaît ; les épargnants retirent leur argent, les banques font faillite (environ 5 000 en 1932, sans garantie des dépôts avant 1933). Entreprises et ménages réduisent leurs dépenses, la production chute, les licenciements s'enchaînent : un krach dure quelques jours, une dépression des années.",
@@ -323,7 +323,7 @@ def scenes():
         L("Prague, puis la Pologne : la guerre", "Prague, then Poland: war"),
         L("En mars 1939, l'Allemagne occupe toute la Tchécoslovaquie : Munich n'a rien acheté. Le 1er septembre 1939, elle envahit la Pologne ; la France et le Royaume-Uni déclarent la guerre. À chaque concession, la tension européenne s'était aggravée.",
           "In March 1939 Germany occupied the whole of Czechoslovakia: Munich had bought nothing. On 1 September 1939 it invaded Poland; France and Britain declared war. Every concession had made European turmoil worse."),
-        labels=["varsovie"], pins=["prague"], cles=["reich", "occ"],
+        labels=["varsovie"], pins=["prague"], cles=["reich", "occ", "allie"],
         arrows=[F((14.4, 52.4), (20.4, 52.2), ROUGE, -0.12, id="pl1"), F((20.6, 54.1), (21.1, 52.5), ROUGE, 0.1, id="pl2"), F((19.6, 49.3), (21.7, 50.8), ROUGE, 0.12, id="pl4")])
     add("II.3", 16, [-40, 40, 1.25], L("Novembre 1939", "November 1939"),
         L("Le « cash and carry » : l'arsenal de la démocratie", "Cash and carry: the Arsenal of Democracy"),

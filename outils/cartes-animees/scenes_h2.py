@@ -140,6 +140,7 @@ def etat(k):
 
 
 HL = {
+    "Russie : révolution, coup d'État bolchevik, guerre civile": {"urss": [USSR, None]},
     "Trois régimes, une même trajectoire": {"germany": [G33, None], "italie": [IT, None], "urss": [USSR, None], "austria": [AUTO, None]},
     "Le « Diktat » de Versailles et le coup de poignard dans le dos": {"fr_annex": [DEMO, "#5E1C19"], "danzig": [NEUTRE, "#6B6350"], "rhenanie": [None, "#17233F"]},
     "L'Holodomor : la famine organisée en Ukraine": {"ukraine32": ["#3B2F2F", "#8E2F2A"]},

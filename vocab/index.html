@@ -734,7 +734,7 @@ body:has(#seance.on) .asr-btn{bottom:calc(14px + env(safe-area-inset-bottom,0px)
 <input type="file" id="f-import" accept="application/json,.json" class="sr" aria-hidden="true" tabindex="-1">
 <div class="sr" aria-live="polite" id="annonce"></div>
 
-<script src="grammaire.js?v=4"></script>
+<script src="grammaire.js?v=5"></script>
 <script>
 /* ============================================================
    DONNÉES — listes de mots
@@ -3913,7 +3913,7 @@ function rendreMots() {
   var v = document.getElementById("v-mots");
   if (!v.querySelector("#filtre")) {
     v.innerHTML = '<h2 id="t-mots" style="margin-top:6px">Les listes</h2>' +
-      '<label class="sr" for="filtre">Chercher un mot</label><input id="filtre" class="filtre" type="search" placeholder="Chercher un mot (anglais ou français)…" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+      '<label class="sr" for="filtre">Chercher un mot</label><input id="filtre" class="filtre" type="search" placeholder="Mot anglais ou français…" autocomplete="off" autocapitalize="off" spellcheck="false">' +
       '<div id="listes"></div><p class="petit muted">Pastilles : boîte de révision du mot. Liste décochée : plus de mots nouveaux, mais les révisions continuent</p>';
     var f = v.querySelector("#filtre");
     f.value = filtre;
