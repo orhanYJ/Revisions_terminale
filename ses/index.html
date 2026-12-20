@@ -418,6 +418,7 @@ tr:last-child td{border-bottom:0}
 
 /* recherche */
 #srch{position:fixed;inset:0;z-index:90;display:none;background:color-mix(in srgb,var(--papier) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow-y:auto}
+html.leger #srch{background:var(--papier)}
 #srch.on{display:block}
 #srch .sbox{max-width:720px;margin:0 auto;padding:12px 16px 80px}
 #srch .sl{display:flex;gap:8px;align-items:center;position:sticky;top:0;padding:8px 0;background:transparent}
@@ -634,7 +635,7 @@ html.mo .tk-fen{overflow:hidden}
 <script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
-<script src="par-coeur.js?v=ef09698a" defer></script>
+<script src="par-coeur.js?v=5ee598ae" defer></script>
 <!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=16" defer></script>
