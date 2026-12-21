@@ -219,6 +219,34 @@ module.exports = {
   },
   /* ---------- Géographie, thème 1 « Maritime Areas and Geopolitics » : les cartes sont celles du site (cartes-geo.js),
      légende comprise ; la fiche ne fait qu'ajouter des repères. ---------- */
+  H4: {
+    frise: [
+      ["Aug. 1941", "Atlantic Charter (Roosevelt and Churchill)", "Charte de l'Atlantique (Roosevelt et Churchill)"],
+      ["July 1944", "Bretton Woods: IMF and World Bank", "Bretton Woods : FMI et Banque mondiale"],
+      ["Feb. 1945", "Yalta: free elections, zones, the UN", "Yalta : élections libres, zones, l'ONU"],
+      ["July–Aug. 1945", "Potsdam; Hiroshima and Nagasaki", "Potsdam ; Hiroshima et Nagasaki"],
+      ["Nov. 1945", "Nuremberg trial opens", "Ouverture du procès de Nuremberg"],
+      ["Mar. 1946", "Churchill's Iron Curtain speech", "Discours du rideau de fer de Churchill"],
+      ["Mar.–June 1947", "Truman Doctrine; Marshall Plan announced", "Doctrine Truman ; plan Marshall annoncé"],
+      ["Feb. 1948", "Prague coup", "Coup de Prague"],
+      ["June 1948", "Berlin blockade begins (lifted May 1949)", "Début du blocus de Berlin (levé en mai 1949)"],
+      ["1949", "NATO; Comecon; Germany divided (FRG, GDR)", "OTAN ; Comecon ; Allemagne divisée (RFA, RDA)"]
+    ],
+    schema: {
+      type: "tableau",
+      titre: ["From allies to rivals: the two superpowers, 1945–1949", "D'alliés à rivaux : les deux superpuissances, 1945-1949"],
+      colonnes: [["United States", "États-Unis"], ["USSR", "URSS"]],
+      lignes: [
+        [["Model", "Modèle"], ["Liberal democracy, capitalism", "Démocratie libérale, capitalisme"], ["Communism, planned economy", "Communisme, économie planifiée"]],
+        [["Reading of the other", "Lecture de l'autre"], ["Kennan's Long Telegram (1946): expansion to contain", "Long télégramme de Kennan (1946) : une expansion à endiguer"], ["Stalin (1946): security, “loyal” neighbours", "Staline (1946) : sécurité, voisins « loyaux »"]],
+        [["Doctrine", "Doctrine"], ["Truman Doctrine (March 1947): containment", "Doctrine Truman (mars 1947) : l'endiguement"], ["Zhdanov Doctrine (Sept. 1947): two camps", "Doctrine Jdanov (sept. 1947) : deux camps"]],
+        [["Parties and ideas", "Partis et idées"], ["Iron Curtain speech (Fulton, 1946)", "Discours du rideau de fer (Fulton, 1946)"], ["Cominform (1947)", "Kominform (1947)"]],
+        [["Economy", "Économie"], ["Marshall Plan: $13 billion, 16 countries", "Plan Marshall : 13 milliards de dollars, 16 pays"], ["Comecon (1949)", "Comecon (1949)"]],
+        [["Europe", "Europe"], ["Airlift wins the Berlin crisis (1948–49)", "Le pont aérien gagne la crise de Berlin (1948-49)"], ["Prague coup (1948), salami tactics in Hungary", "Coup de Prague (1948), tactique du salami en Hongrie"]],
+        [["Alliance", "Alliance"], ["NATO (April 1949)", "OTAN (avril 1949)"], ["Warsaw Pact (1955)", "Pacte de Varsovie (1955)"]]
+      ]
+    }
+  },
   G1: {
     /* Géographie : un chapitre par thème. G1 = tout le thème 1 « Maritime Areas and Geopolitics », parties I à V ;
        les cartes sont celles du site (cartes-geo.js), légende comprise ; la fiche ne fait qu'ajouter des repères. */
