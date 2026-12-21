@@ -70,3 +70,50 @@ ESSAY = {
           "Répondre à la question : l'opposition idéologique et le vide de puissance laissé par la guerre sont les causes profondes ; mais les choix des deux superpuissances font la guerre froide, et le débat sur le principal responsable reste ouvert."]],
     ],
 }
+
+# Morts de la guerre par pays, en millions (militaires, civils) : tableau de l'étude de documents sur le lendemain de la guerre
+MORTS = {
+    "titre": ["The dead of the Second World War, by country", "Les morts de la Seconde Guerre mondiale, par pays"],
+    "unite": ["million dead", "millions de morts"],
+    "mil": ["Soldiers", "Militaires"], "civ": ["Civilians", "Civils"],
+    "pays": [
+        [["USSR", "URSS"], 8.8, 16.0], [["China", "Chine"], 3.0, 17.0], [["Germany", "Allemagne"], 5.0, 2.0], [["Poland", "Pologne"], 0.3, 5.7],
+        [["Japan", "Japon"], 2.0, 0.68], [["United States", "États-Unis"], 0.4, 0.0], [["France", "France"], 0.217, 0.35], [["United Kingdom", "Royaume-Uni"], 0.27, 0.115],
+    ],
+    "note": ["Estimates, which vary between sources: in all, between 50 and 70 million dead. In Poland and China, civilians were the great majority of the victims.",
+             "Estimations, qui varient selon les sources : en tout, entre 50 et 70 millions de morts. En Pologne et en Chine, les civils sont la grande majorité des victimes."],
+}
+
+# Les trois conférences des Trois Grands
+CONF = {
+    "titre": ["The three conferences of the Big Three", "Les trois conférences des Trois Grands"],
+    "lignes": [["Who", "Qui"], ["Agreed", "Accords"], ["Strain", "Tensions"]],
+    "conf": [
+        [["Tehran", "Téhéran"], ["Nov.–Dec. 1943", "nov.-déc. 1943"],
+         ["Roosevelt, Churchill, Stalin", "Roosevelt, Churchill, Staline"],
+         ["The landing in France set for 1944; first talks on Poland, Germany and the war against Japan", "Le débarquement en France fixé à 1944 ; premières discussions sur la Pologne, l'Allemagne et la guerre contre le Japon"],
+         ["Few: an alliance still held together by the war", "Peu : une alliance encore tenue par la guerre"]],
+        [["Yalta", "Yalta"], ["Feb. 1945", "févr. 1945"],
+         ["Roosevelt, Churchill, Stalin", "Roosevelt, Churchill, Staline"],
+         ["Free elections in liberated Europe; Germany divided into zones; the UN with a veto; the Curzon line; the USSR to attack Japan within three months",
+          "Élections libres dans l'Europe libérée ; Allemagne divisée en zones ; l'ONU avec un veto ; la ligne Curzon ; l'URSS attaquera le Japon dans les trois mois"],
+         ["“Free elections” read one way in the West, another in Moscow", "Des « élections libres » lues d'une façon à l'Ouest, d'une autre à Moscou"]],
+        [["Potsdam", "Potsdam"], ["July–Aug. 1945", "juill.-août 1945"],
+         ["Truman, Churchill then Attlee, Stalin", "Truman, Churchill puis Attlee, Staline"],
+         ["The “4 Ds” for Germany; reparations taken from each zone", "Les « 4 D » pour l'Allemagne ; les réparations prises dans chaque zone"],
+         ["The quarrel over reparations; Truman announces the bomb: suspicion replaces cooperation", "La querelle des réparations ; Truman annonce la bombe : la méfiance remplace la coopération"]],
+    ],
+}
+
+# Action et réponse : la spirale de la méfiance ; sens 1 = de l'Ouest vers l'Est, -1 = de l'Est vers l'Ouest
+MIROIR = {
+    "titre": ["Action and response: the spiral of mistrust (1946–1955)", "Action et réponse : la spirale de la méfiance (1946-1955)"],
+    "ouest": ["United States and the West", "États-Unis et Occident"], "est": ["USSR", "URSS"],
+    "lignes": [
+        [1, ["Fulton, March 1946: Churchill's “iron curtain”", "Fulton, mars 1946 : le « rideau de fer » de Churchill"], ["Pravda, March 1946: Stalin calls Churchill “a firebrand of war”", "Pravda, mars 1946 : Staline traite Churchill de « fauteur de guerre »"]],
+        [1, ["Truman Doctrine, March 1947: containment", "Doctrine Truman, mars 1947 : l'endiguement"], ["Zhdanov Doctrine and the Cominform, Sept. 1947: the two camps", "Doctrine Jdanov et Kominform, sept. 1947 : les deux camps"]],
+        [1, ["Marshall Plan, June 1947: $13 billion for western Europe", "Plan Marshall, juin 1947 : 13 milliards de dollars pour l'Europe de l'Ouest"], ["Refusal of “dollar enslavement”, then the Comecon, 1949", "Refus de l'« asservissement au dollar », puis le Comecon, 1949"]],
+        [-1, ["The airlift: West Berlin supplied by air until May 1949", "Le pont aérien : Berlin-Ouest ravitaillée par les airs jusqu'en mai 1949"], ["Blockade of the western sectors of Berlin, June 1948", "Blocus des secteurs occidentaux de Berlin, juin 1948"]],
+        [1, ["NATO, April 1949", "OTAN, avril 1949"], ["Warsaw Pact, 1955", "Pacte de Varsovie, 1955"]],
+    ],
+}
