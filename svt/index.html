@@ -80,7 +80,7 @@ s.textContent = "@view-transition{navigation:auto;types:entre-pages}" +
 "html:active-view-transition-type(entre-pages)::view-transition-new(root){animation:vt-pages .34s cubic-bezier(.2,.8,.2,1) both;mix-blend-mode:normal}" +
 "@keyframes vt-pages{from{opacity:0;transform:translateY(14px)}}";
 document.head.appendChild(s);
-})();</script><!-- leger:fin -->
+})();</script><!-- leger:fin --><!-- reserve:debut --><style>html:not(.reserve) .reserve-seul{display:none!important}</style><script>(function(){var r=false;try{r=localStorage.getItem("hub-reserve")==="1"}catch(e){}window.RESERVE=r;if(r)document.documentElement.classList.add("reserve")})()</script><!-- reserve:fin -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#F7F4EC" media="(prefers-color-scheme: light)">
@@ -1298,6 +1298,11 @@ html[data-theme="dark"] .cm{--cm-etoile:#F08DB8}
 <script>(function(){if(location.hostname!=="revisions-terminale.com")return;var s=document.createElement("script");s.type="module";s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",'{"token": "15bb51d0c7274d56bee418e28a6bc747"}');document.head.appendChild(s);})();</script>
 <!-- compteur:fin -->
 <!-- retour:debut --><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installer=e;dispatchEvent(new Event("installer-pret"))})</script><script src="../commun/retour.js?v=9a45838c" data-site="svt" data-dans="#side" data-ou="debut" defer></script><!-- retour:fin -->
+<style id="geofig">
+.geofig{margin:18px 0;padding:14px 12px 10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-s)}
+.geofig svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+.geofig figcaption{margin-top:8px;font-size:.88em;color:var(--ink-2);text-align:center}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1954,7 +1959,7 @@ const GLOSSAIRE = {"cycle-cellulaire": {"mot": "Cycle cellulaire", "mots": ["cyc
 , "cyanobacterie": {"mot": "Cyanobactérie", "mots": ["cyanobactérie", "cyanobactéries"], "definition": "Bactérie capable de photosynthèse, possédant la RubisCo.", "place": "C'est l'ancêtre des chloroplastes : même fonction, même enzyme, ARN 16S le plus proche.", "voir": ["chloroplaste", "endosymbiose"]}
 , "rubisco": {"mot": "RubisCo", "mots": ["RubisCo", "Rubisco"], "definition": "Enzyme de la photosynthèse qui fixe le CO2 dans la matière organique au début du cycle de Calvin.", "place": "Partagée par les cyanobactéries et les chloroplastes. Sa petite sous-unité est codée par le noyau et importée dans le chloroplaste : un exemple de transfert de gènes vers le noyau.", "voir": ["chloroplaste", "cyanobacterie"]}
 , "arn-16s": {"mot": "ARN ribosomique 16S", "mots": ["ARN 16S"], "definition": "ARN de la petite sous-unité des ribosomes des procaryotes, des mitochondries et des chloroplastes (environ 1 500 nucléotides).", "place": "La cellule eucaryote possède, elle, un ARN 18S. Comparer les ARN 16S permet de reconstituer la parenté entre organites et bactéries.", "voir": ["ribosome", "endosymbiose"]}
-, "transduction": {"mot": "Transduction", "mots": ["transduction"], "definition": "Transfert horizontal d'ADN bactérien par l'intermédiaire d'un virus de bactérie, le bactériophage.", "place": "Il suffit de savoir que ce mécanisme existe, à côté de la transformation et de la conjugaison.", "voir": ["transfert-horizontal", "transformation", "conjugaison"]}, "population": {"mot": "Population", "mots": ["population", "populations"], "definition": "Groupe d'individus de la même espèce, vivant dans une même zone, pouvant se reproduire entre eux et engendrer une descendance fertile.", "place": "C'est l'échelle du chapitre 3 : l'évolution se mesure sur les fréquences des allèles d'une population, pas sur un individu.", "voir": ["frequence-allelique", "hardy-weinberg"]}, "frequence-allelique": {"mot": "Fréquence allélique", "mots": ["fréquence allélique", "fréquences alléliques"], "definition": "Proportion d'un allèle parmi tous les exemplaires du gène présents dans une population. Pour deux allèles : p + q = 1.", "place": "Pour un gène à deux allèles : f(A) = (2 × A//A + A//m) / 2N, car chaque individu diploïde porte deux exemplaires du gène.", "piege": "Ne pas confondre avec la fréquence d'un génotype : f(A//A) n'est pas f(A).", "voir": ["population", "hardy-weinberg"]}, "hardy-weinberg": {"mot": "Loi de Hardy-Weinberg", "mots": ["Hardy-Weinberg", "équilibre de Hardy-Weinberg"], "definition": "Modèle de 1908 : dans une population idéale, les fréquences alléliques restent constantes et les génotypes suivent p² + 2pq + q² = 1.", "place": "Il ne décrit aucune population réelle : il sert de référence, et un écart révèle une force évolutive.", "voir": ["panmixie", "frequence-allelique", "derive-genetique"]}, "panmixie": {"mot": "Panmixie", "mots": ["panmixie"], "definition": "Croisements au hasard entre les individus d'une population : gamètes équiprobables (pangamie), accouplements sans préférence, ségrégation aléatoire des allèles.", "place": "Condition du modèle de Hardy-Weinberg. Des préférences sexuelles ou la consanguinité la rompent.", "voir": ["hardy-weinberg"]}, "derive-genetique": {"mot": "Dérive génétique", "mots": ["dérive génétique"], "definition": "Variation aléatoire et imprévisible des fréquences alléliques, due au hasard de la reproduction.", "place": "Sa force est inversement proportionnelle à la taille de la population : dans une petite population, des allèles sont fixés ou perdus en quelques générations.", "piege": "Elle ne dépend pas de l'avantage des allèles : c'est ce qui la distingue de la sélection naturelle.", "voir": ["effet-fondateur", "selection-naturelle", "hardy-weinberg"]}, "effet-fondateur": {"mot": "Effet fondateur", "mots": ["effet fondateur"], "definition": "Une petite population qui se sépare d'une plus grande n'emporte qu'un échantillon non représentatif, tiré au hasard, de ses allèles.", "place": "La dérive génétique s'ajoute ensuite, d'autant plus forte que la population fondatrice est petite.", "voir": ["derive-genetique", "population"]}, "valeur-selective": {"mot": "Valeur sélective", "mots": ["valeur sélective", "valeurs sélectives"], "definition": "Probabilité qu'un génotype se transmette à la descendance ; elle vaut 1 pour le génotype au succès reproducteur maximal.", "place": "Si tous les génotypes ont la même valeur sélective, la population n'est pas soumise à la sélection naturelle.", "voir": ["selection-naturelle", "avantage-selectif"]}, "mutualisme": {"mot": "Mutualisme", "mots": ["mutualisme", "mutualiste", "mutualistes"], "definition": "Association entre deux espèces dont les deux partenaires tirent un bénéfice réciproque.", "place": "Chapitre 4 : le ver de Roscoff et ses micro-algues, le microbiote intestinal et l'être humain.", "voir": ["symbiose", "parasitisme"]}, "parasitisme": {"mot": "Parasitisme", "mots": ["parasitisme", "parasitaire", "parasitaires"], "definition": "Association où un seul partenaire, le parasite, tire bénéfice de la relation, au détriment de l'autre, l'hôte.", "place": "Le parasite du gammare modifie le comportement du crustacé, qui remonte à la surface et se fait manger par les oiseaux : le phénotype de l'hôte change sans que son génome change.", "voir": ["mutualisme", "symbiose"]}, "phenotype-etendu": {"mot": "Phénotype étendu", "mots": ["phénotype étendu"], "definition": "Ensemble des caractères d'un organisme situés hors de son corps : son comportement et l'environnement qu'il construit.", "place": "Fourreau de la larve de phrygane, nid d'oiseau, toile d'araignée, port de Marseille.", "voir": ["phenotype"]}, "microbiote": {"mot": "Microbiote", "mots": ["microbiote"], "definition": "Ensemble des micro-organismes, surtout des bactéries, qui vivent dans un organisme, par exemple dans l'intestin.", "place": "Association mutualiste : les bactéries trouvent un habitat ; l'être humain digère des aliments sinon indigestes et voit son système immunitaire stimulé.", "voir": ["mutualisme"]}};
+, "transduction": {"mot": "Transduction", "mots": ["transduction"], "definition": "Transfert horizontal d'ADN bactérien par l'intermédiaire d'un virus de bactérie, le bactériophage.", "place": "Il suffit de savoir que ce mécanisme existe, à côté de la transformation et de la conjugaison.", "voir": ["transfert-horizontal", "transformation", "conjugaison"]}, "population": {"mot": "Population", "mots": ["population", "populations"], "definition": "Groupe d'individus de la même espèce, vivant dans une même zone, pouvant se reproduire entre eux et engendrer une descendance fertile.", "place": "C'est l'échelle du chapitre 3 : l'évolution se mesure sur les fréquences des allèles d'une population, pas sur un individu.", "voir": ["frequence-allelique", "hardy-weinberg"]}, "frequence-allelique": {"mot": "Fréquence allélique", "mots": ["fréquence allélique", "fréquences alléliques"], "definition": "Proportion d'un allèle parmi tous les exemplaires du gène présents dans une population. Pour deux allèles : p + q = 1.", "place": "Pour un gène à deux allèles : f(A) = (2 × A//A + A//m) / 2N, car chaque individu diploïde porte deux exemplaires du gène.", "piege": "Ne pas confondre avec la fréquence d'un génotype : f(A//A) n'est pas f(A).", "voir": ["population", "hardy-weinberg"]}, "hardy-weinberg": {"mot": "Loi de Hardy-Weinberg", "mots": ["Hardy-Weinberg", "équilibre de Hardy-Weinberg"], "definition": "Modèle de 1908 : dans une population idéale, les fréquences alléliques restent constantes et les génotypes suivent p² + 2pq + q² = 1.", "place": "Il ne décrit aucune population réelle : il sert de référence, et un écart révèle une force évolutive.", "voir": ["panmixie", "frequence-allelique", "derive-genetique"]}, "panmixie": {"mot": "Panmixie", "mots": ["panmixie"], "definition": "Croisements au hasard entre les individus d'une population : gamètes équiprobables (pangamie), accouplements sans préférence, ségrégation aléatoire des allèles.", "place": "Condition du modèle de Hardy-Weinberg. Des préférences sexuelles ou la consanguinité la rompent.", "voir": ["hardy-weinberg"]}, "derive-genetique": {"mot": "Dérive génétique", "mots": ["dérive génétique"], "definition": "Variation aléatoire et imprévisible des fréquences alléliques, due au hasard de la reproduction.", "place": "Sa force est inversement proportionnelle à la taille de la population : dans une petite population, des allèles sont fixés ou perdus en quelques générations.", "piege": "Elle ne dépend pas de l'avantage des allèles : c'est ce qui la distingue de la sélection naturelle.", "voir": ["effet-fondateur", "selection-naturelle", "hardy-weinberg"]}, "effet-fondateur": {"mot": "Effet fondateur", "mots": ["effet fondateur"], "definition": "Une petite population qui se sépare d'une plus grande n'emporte qu'un échantillon non représentatif, tiré au hasard, de ses allèles.", "place": "La dérive génétique s'ajoute ensuite, d'autant plus forte que la population fondatrice est petite.", "voir": ["derive-genetique", "population"]}, "valeur-selective": {"mot": "Valeur sélective", "mots": ["valeur sélective", "valeurs sélectives"], "definition": "Probabilité qu'un génotype se transmette à la descendance ; elle vaut 1 pour le génotype au succès reproducteur maximal.", "place": "Si tous les génotypes ont la même valeur sélective, la population n'est pas soumise à la sélection naturelle.", "voir": ["selection-naturelle", "avantage-selectif"]}, "mutualisme": {"mot": "Mutualisme", "mots": ["mutualisme", "mutualiste", "mutualistes"], "definition": "Association entre deux espèces dont les deux partenaires tirent un bénéfice réciproque.", "place": "Chapitre 4 : le ver de Roscoff et ses micro-algues, le microbiote intestinal et l'être humain.", "voir": ["symbiose", "parasitisme"]}, "parasitisme": {"mot": "Parasitisme", "mots": ["parasitisme", "parasitaire", "parasitaires"], "definition": "Association où un seul partenaire, le parasite, tire bénéfice de la relation, au détriment de l'autre, l'hôte.", "place": "Le parasite du gammare modifie le comportement du crustacé, qui remonte à la surface et se fait manger par les oiseaux : le phénotype de l'hôte change sans que son génome change.", "voir": ["mutualisme", "symbiose"]}, "phenotype-etendu": {"mot": "Phénotype étendu", "mots": ["phénotype étendu"], "definition": "Ensemble des caractères d'un organisme situés hors de son corps : son comportement et l'environnement qu'il construit.", "place": "Fourreau de la larve de phrygane, nid d'oiseau, toile d'araignée, port de Marseille.", "voir": ["phenotype"]}, "microbiote": {"mot": "Microbiote", "mots": ["microbiote"], "definition": "Ensemble des micro-organismes, surtout des bactéries, qui vivent dans un organisme, par exemple dans l'intestin.", "place": "Association mutualiste : les bactéries trouvent un habitat ; l'être humain digère des aliments sinon indigestes et voit son système immunitaire stimulé.", "voir": ["mutualisme"]}, "chronologie-relative": {"mot": "Chronologie relative", "mots": ["chronologie relative"], "definition": "Ensemble de méthodes et de principes qui placent les structures et les événements géologiques les uns par rapport aux autres dans le temps.", "place": "Elle repose sur cinq principes : continuité, superposition, recoupement, inclusion, identité paléontologique. Elle donne un ordre, pas un âge en années.", "voir": ["datation-absolue", "fossile-stratigraphique"]}, "datation-absolue": {"mot": "Datation absolue", "mots": ["datation absolue", "radiochronologie"], "definition": "Ensemble de méthodes qui donnent un âge chiffré à une roche ou à un minéral, le plus souvent grâce à la désintégration d'éléments radioactifs.", "place": "Elle date surtout des roches magmatiques ou métamorphiques ; elle encadre l'âge des roches sédimentaires par les roches volcaniques voisines.", "voir": ["chronologie-relative", "demi-vie", "fermeture-systeme"]}, "actualisme": {"mot": "Principe d'actualisme", "mots": ["actualisme"], "definition": "Les processus qui s'exerçaient dans le passé s'exercent toujours : les mêmes causes provoquent les mêmes effets.", "place": "On interprète les roches anciennes à partir des phénomènes observables aujourd'hui.", "voir": ["chronologie-relative"]}, "strate": {"mot": "Strate", "mots": ["strate", "strates"], "definition": "Couche de matériaux sédimentaires, déposée à l'horizontale, qui constitue un terrain.", "place": "Les principes de continuité et de superposition s'appliquent aux strates. Une strate inclinée ou plissée a été déformée après son dépôt.", "voir": ["chronologie-relative"]}, "fossile-stratigraphique": {"mot": "Fossile stratigraphique", "mots": ["fossile stratigraphique", "fossiles stratigraphiques"], "definition": "Espèce fossile à courte durée d'existence, à grande extension géographique et abondante, qui permet de dater des terrains et de les corréler.", "place": "Trilobites (Primaire), ammonites (Secondaire), foraminifères comme les nummulites (Tertiaire).", "piege": "Tous les fossiles ne sont pas stratigraphiques : une espèce qui a vécu très longtemps, comme les milioles, date mal.", "voir": ["foraminifere", "chronologie-relative"]}, "foraminifere": {"mot": "Foraminifère", "mots": ["foraminifère", "foraminifères"], "definition": "Être unicellulaire, surtout marin, protégé par une coquille minérale, le test.", "place": "Abondants, présents dans tous les océans et à évolution rapide, ce sont de très bons fossiles stratigraphiques, par exemple à la limite Crétacé–Paléocène.", "voir": ["fossile-stratigraphique"]}, "demi-vie": {"mot": "Demi-vie (période)", "mots": ["demi-vie", "demi-vies"], "definition": "Durée au bout de laquelle la moitié des éléments radioactifs pères s'est désintégrée.", "place": "Elle est propre à chaque élément : 5 730 ans pour le carbone 14, 49,9 milliards d'années pour le rubidium 87. Elle fixe les âges qu'un chronomètre peut mesurer.", "voir": ["element-pere", "datation-absolue"]}, "element-pere": {"mot": "Élément père, élément fils", "mots": ["élément père", "éléments pères", "élément fils", "éléments fils"], "definition": "L'élément père est un isotope radioactif qui se désintègre ; l'élément fils, radiogénique, est celui qu'il produit.", "place": "Le rapport fils / père ne dépend que du temps écoulé depuis la fermeture du système : c'est le chronomètre.", "voir": ["demi-vie", "fermeture-systeme"]}, "fermeture-systeme": {"mot": "Fermeture du système", "mots": ["fermeture du système", "température de fermeture"], "definition": "Moment où plus aucun élément n'entre ni ne sort d'un échantillon : la mort pour un être vivant, le passage sous la température de fermeture pour un minéral.", "place": "L'âge mesuré est celui de la fermeture. Des minéraux d'une même roche se ferment à des températures différentes et donnent des âges différents.", "piege": "Dater un minéral ne date pas forcément la fusion du magma : on date le moment où ce minéral s'est fermé.", "voir": ["datation-absolue", "isochrone"]}, "isochrone": {"mot": "Isochrone", "mots": ["isochrone", "isochrones"], "definition": "Droite sur laquelle s'alignent les échantillons d'une même roche dans un diagramme ⁸⁷Sr/⁸⁶Sr en fonction de ⁸⁷Rb/⁸⁶Sr.", "place": "Sa pente a augmente avec le temps : t = ln(a + 1) / λ. Son ordonnée à l'origine est le rapport initial (⁸⁷Sr/⁸⁶Sr)₀.", "voir": ["fermeture-systeme", "demi-vie"]}, "diagenese": {"mot": "Diagenèse", "mots": ["diagenèse"], "definition": "Transformation d'un sédiment en roche sédimentaire, par compression et déshydratation.", "place": "Elle suit le dépôt des sédiments en couches horizontales.", "voir": ["strate"]}};
 </script>
 <script>
 /* =======================================================================
@@ -4282,12 +4287,246 @@ const TERMINALE = [
   {
     id:"t-t1b", title:"B. À la recherche du passé géologique de notre planète",
     chapters:[
-      { id:"t5", num:"1B1", title:"Le temps et les roches",
-        lede:"Dater les événements géologiques : chronologie relative et radiochronologie.",
-        objectifs:["Appliquer les principes de la chronologie relative",
-          "Exploiter la loi de décroissance radioactive pour dater une roche",
-          "Choisir le couple d'isotopes adapté à la durée à mesurer"],
-        rappels:[["p7","Structure du globe"],["p8","Dynamique de la lithosphère"]] },
+      { id:"t5", reserve:true, num:"Chapitre B1", chap:{num:"B1", title:"Le temps et les roches"},
+        title:"Le temps et les roches",
+        lede:"Ordonner les événements géologiques, puis leur donner un âge : chronologie relative, fossiles stratigraphiques, radiochronologie.",
+        notions:["chronologie relative","superposition","recoupement","inclusion","identité paléontologique","fossile stratigraphique","demi-vie","fermeture du système","isochrone"],
+        objectifs:["Appliquer les principes de la chronologie relative pour ordonner les événements d'une coupe",
+          "Expliquer ce qui fait un bon fossile stratigraphique et dater une roche par un assemblage de fossiles",
+          "Relier les subdivisions des temps géologiques aux changements de faune et de flore",
+          "Choisir un chronomètre radioactif selon l'âge et la composition de l'objet",
+          "Expliquer la fermeture du système et calculer un âge par la méthode Rb/Sr",
+          "Montrer la complémentarité de la chronologie relative et de la datation absolue"],
+        rappels:[["p8","Dorsale, basalte et gabbro"],["p7","Croûte, manteau, chaleur radioactive"]],
+        html:`<h2>A. Situer les événements les uns par rapport aux autres</h2>
+<p>Pour reconstituer l'histoire d'une région, le géologue dispose de deux approches complémentaires. La <span class="kw">chronologie relative</span> range les événements (dépôts, plis, failles, intrusions de magma) les uns par rapport aux autres dans le temps, à partir de l'observation géométrique des roches. La <span class="kw">datation absolue</span> donne ensuite un âge chiffré à certaines roches ou à certaines structures.</p>
+<div class="box def"><h4>Définitions</h4>
+<p><b>Chronologie relative</b> : ensemble de méthodes et de principes qui permettent de placer chronologiquement des structures et des événements géologiques les uns par rapport aux autres.</p>
+<p><b>Datation absolue</b> : ensemble de méthodes qui permettent de donner un âge chiffré à une roche ou à un minéral.</p></div>
+<div class="box def"><h4>Le principe d'actualisme</h4>
+<p>Les processus qui s'exerçaient dans le passé s'exercent toujours : les lois physico-chimiques n'ont pas changé, et les mêmes causes provoquent les mêmes effets. On se sert donc du présent pour interpréter le passé. Un sable déposé aujourd'hui par une rivière permet, par exemple, de comprendre un grès formé il y a des millions d'années.</p></div>
+<h3>Les strates</h3>
+<p>Les principes de la chronologie relative s'appliquent d'abord aux <span class="kw">strates</span>, les couches de matériaux qui constituent un terrain sédimentaire. L'étude de leur succession s'appelle la <b>stratigraphie</b>.</p>
+<div class="box plus"><h4>Pour comprendre : comment se forme une strate</h4>
+<p>Les sédiments se déposent au fond de l'eau (mer, océan, lac) en couches horizontales : c'est le principe d'<b>horizontalité primaire</b>. Ces dépôts sont ensuite compressés, se déshydratent et se transforment : le sédiment devient une roche sédimentaire. Cette transformation s'appelle la <b>diagenèse</b>. Des strates inclinées ou plissées ont donc été déformées après leur dépôt.</p></div>
+
+<h3>1. Le principe de continuité</h3>
+<p>Une même strate a le même âge en tout point. Tous les sédiments d'une couche se sont déposés à la même époque, ce qui est d'autant plus vrai que la couche est peu épaisse. Une strate qu'on suit d'un bout à l'autre d'une falaise, ou d'une rive à l'autre d'une vallée, date donc partout du même moment.</p>
+
+<h3>2. Le principe de superposition</h3>
+<p>Les sédiments se déposent les uns sur les autres : dans une série de strates, <b>la couche la plus profonde est la plus ancienne, la plus superficielle est la plus récente</b>.</p>
+<p>Le principe reste valable sur des strates déformées, à condition que la série n'ait pas été retournée par les mouvements tectoniques. En cas de doute, des <b>critères de polarité</b> indiquent le haut et le bas d'origine d'une couche : des traces de racines ou des terriers d'animaux, par exemple, partent de l'ancienne surface vers le bas.</p>
+
+<h3>3. Le principe de recoupement</h3>
+<p>Une structure qui en recoupe une autre est plus récente que la structure recoupée. Une faille qui traverse des strates s'est formée après leur dépôt ; un filon de magma est plus récent que la roche qu'il traverse ; une <b>surface d'érosion</b> est plus récente que les couches qu'elle tronque. De même, un pli est plus récent que les couches qu'il déforme.</p>
+<div class="box piege"><h4>Encadrer l'âge d'une faille</h4>
+<p>Une faille est plus récente que le terrain le plus récent qu'elle coupe et décale. Si un terrain la recouvre sans être décalé, le déplacement a eu lieu avant le dépôt de ce terrain. L'âge de la faille est ainsi encadré entre les deux.</p></div>
+<figure class="geofig" role="img" aria-label="Cinq strates déposées de A à E, puis une faille normale qui les recoupe toutes et décale le bloc de droite vers le haut">
+<svg viewBox="0 0 340 172">
+<g font-size="10" style="fill:var(--ink)">
+<text x="78" y="14" text-anchor="middle" font-weight="700">1. Dépôt des strates</text>
+<text x="252" y="14" text-anchor="middle" font-weight="700">2. Formation de la faille</text>
+</g>
+<defs><clipPath id="gf-g"><polygon points="190,36 270,36 242,144 190,144"/></clipPath><clipPath id="gf-d"><polygon points="270,36 322,36 322,158 238.5,158"/></clipPath>
+<marker id="gf-fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink-2)"/></marker></defs>
+<g stroke="var(--ink)" stroke-width=".8"><rect x="18" y="122" width="120" height="22" style="fill:var(--clay-soft)"/><rect x="18" y="104" width="120" height="18" style="fill:var(--water-soft)"/><rect x="18" y="80" width="120" height="24" style="fill:var(--lime-soft)"/><rect x="18" y="58" width="120" height="22" style="fill:var(--bark-soft)"/><rect x="18" y="36" width="120" height="22" style="fill:var(--leaf-soft)"/></g>
+<g stroke="var(--ink)" stroke-width=".8" clip-path="url(#gf-g)"><rect x="190" y="122" width="132" height="22" style="fill:var(--clay-soft)"/><rect x="190" y="104" width="132" height="18" style="fill:var(--water-soft)"/><rect x="190" y="80" width="132" height="24" style="fill:var(--lime-soft)"/><rect x="190" y="58" width="132" height="22" style="fill:var(--bark-soft)"/><rect x="190" y="36" width="132" height="22" style="fill:var(--leaf-soft)"/></g>
+<g stroke="var(--ink)" stroke-width=".8" clip-path="url(#gf-d)"><rect x="190" y="136" width="132" height="22" style="fill:var(--clay-soft)"/><rect x="190" y="118" width="132" height="18" style="fill:var(--water-soft)"/><rect x="190" y="94" width="132" height="24" style="fill:var(--lime-soft)"/><rect x="190" y="72" width="132" height="22" style="fill:var(--bark-soft)"/><rect x="190" y="50" width="132" height="22" style="fill:var(--leaf-soft)"/><rect x="190" y="36" width="132" height="14" style="fill:var(--panel)" stroke="none"/></g>
+<line x1="272" y1="28" x2="237" y2="164" stroke="var(--clay)" stroke-width="2.2" stroke-dasharray="5 3"/>
+<g font-size="11" font-weight="700" style="fill:var(--ink)" text-anchor="middle">
+<text x="78" y="137">A</text><text x="78" y="117">B</text><text x="78" y="96">C</text><text x="78" y="73">D</text><text x="78" y="51">E</text>
+<text x="205" y="137">A</text><text x="205" y="117">B</text><text x="205" y="96">C</text><text x="205" y="73">D</text><text x="205" y="51">E</text>
+<text x="306" y="151">A</text><text x="306" y="131">B</text><text x="306" y="110">C</text><text x="306" y="87">D</text><text x="306" y="65">E</text>
+</g>
+<path d="M150 90h26" stroke="var(--ink-2)" stroke-width="1.4" marker-end="url(#gf-fl)"/>
+<text x="276" y="26" font-size="9" style="fill:var(--clay)">faille</text>
+</svg>
+<figcaption>La faille recoupe les cinq strates : A, B, C, D puis E se sont déposées dans cet ordre (superposition), la faille s'est formée ensuite (recoupement).</figcaption>
+</figure>
+
+<h3>4. Le principe d'inclusion</h3>
+<p>Tout élément (fragment de roche, galet, cristal) inclus dans une roche est plus ancien que la roche qui le contient : <b>le contenant est plus jeune que son contenu</b>.</p>
+<p><b>Exemple : un basalte à olivine.</b> Ce basalte contient de gros cristaux d'olivine pris dans une pâte de petits cristaux, la matrice microlithique. Une roche magmatique se forme par refroidissement progressif d'un magma ; en laboratoire, on montre que l'olivine cristallise vers 1 200 °C, alors que les microlithes de la matrice cristallisent vers 800 °C. Les cristaux d'olivine se sont donc formés avant la matrice qui les renferme.</p>
+
+<h3>5. Le principe d'identité paléontologique</h3>
+<p>Deux terrains qui contiennent les mêmes <span class="kw">fossiles stratigraphiques</span> ont le même âge, même s'ils sont très éloignés l'un de l'autre. Ce principe permet d'établir des <b>corrélations d'âge</b> entre des terrains sédimentaires de régions différentes.</p>
+<div class="box def"><h4>Un bon fossile stratigraphique</h4>
+<p>Pour servir à dater, une espèce fossile doit avoir :</p>
+<ul>
+<li>une <b>courte durée d'existence</b> à l'échelle des temps géologiques, pour dater une période aussi précise que possible ;</li>
+<li>une <b>grande extension géographique</b>, pour relier des régions éloignées ;</li>
+<li>une <b>grande abondance</b> dans les sédiments, pour être facile à trouver.</li>
+</ul></div>
+<p><b>Exemple : les côtes du Dorset et du Yorkshire.</b> Les falaises de Lyme Regis (sud de l'Angleterre) et de Robin Hood's Bay (nord-est), distantes de plus de 400 km, exposent des roches du Jurassique inférieur différentes : marnes et calcaires d'un côté, schistes et grès de l'autre. Les mêmes espèces d'ammonites s'y succèdent : les niveaux qui contiennent la même espèce ont le même âge, même si la roche change. Les ammonites conviennent parce qu'elles étaient abondantes, largement réparties et que leurs espèces se succédaient rapidement ; les grands reptiles marins trouvés dans ces falaises, comme les plésiosaures, sont trop rares et trop localisés pour servir à dater.</p>
+
+<h3>Reconstituer une histoire géologique</h3>
+<p>En combinant les principes, on ordonne tous les événements visibles sur une coupe.</p>
+<p><b>Exemple : une coupe de Provence.</b> Du plus ancien au plus récent :</p>
+<ol>
+<li>des calcaires à rudistes se déposent, puis sont <b>plissés</b> ;</li>
+<li>une <b>surface d'érosion</b> tronque ces couches déjà plissées : elle est postérieure au plissement (recoupement) ;</li>
+<li>des dépôts fluvio-lacustres, puis des calcaires et grès, puis des calcaires et une molasse se déposent sur cette surface, dans cet ordre (superposition) ;</li>
+<li>une <b>faille inverse</b> recoupe toute la série jusqu'aux calcaires et à la molasse : elle a joué après leur dépôt (recoupement).</li>
+</ol>
+<p>Une seconde lecture est possible : si le pli affecte aussi les dépôts fluvio-lacustres et les calcaires et grès, mais pas la molasse, le plissement se place entre les calcaires et grès et la molasse. C'est la géométrie exacte des couches qui tranche.</p>
+
+<h2>B. Les fossiles stratigraphiques et le découpage des temps géologiques</h2>
+<p>Dès le XIX<sup>e</sup> siècle, les naturalistes constatent que les fossiles contenus dans les terrains sédimentaires changent d'une couche à l'autre, et d'autant plus que les couches sont éloignées dans l'empilement. Des terrains de même âge contiennent des fossiles semblables, voire identiques : les fossiles deviennent un outil de chronologie relative.</p>
+<h3>Des exemples de fossiles stratigraphiques</h3>
+<div class="tablewrap"><table>
+<tr><th>Groupe</th><th>Ère</th><th>Exemple</th></tr>
+<tr><td>Trilobites</td><td>Primaire (Paléozoïque)</td><td><i>Elrathia kingi</i>, du Cambrien</td></tr>
+<tr><td>Ammonites</td><td>Secondaire (Mésozoïque)</td><td><i>Dactylioceras commune</i>, du Toarcien (Jurassique inférieur)</td></tr>
+<tr><td>Foraminifères : nummulites</td><td>Tertiaire (Cénozoïque)</td><td>Calcaires à nummulites de l'Éocène</td></tr>
+<tr><td>Foraminifères : globotruncanidés</td><td>Secondaire</td><td><i>Globotruncana</i>, de la fin du Crétacé</td></tr>
+</table></div>
+<h3>Les foraminifères, des microfossiles particuliers</h3>
+<p>Les foraminifères sont des êtres unicellulaires, surtout marins, protégés par une coquille minérale appelée <b>test</b>, observable à la loupe. Ils réunissent toutes les qualités d'un bon fossile stratigraphique :</p>
+<ul>
+<li>ils sont <b>très abondants</b> : quelques grammes de roche en contiennent des centaines, et un petit échantillon suffit, même prélevé par forage ;</li>
+<li>ils vivent dans tous les océans, d'où une <b>grande extension géographique</b> ;</li>
+<li>ils ont <b>évolué rapidement</b>, avec des phases d'explosion de la biodiversité et des extinctions massives : beaucoup d'espèces n'ont existé que peu de temps.</li>
+</ul>
+<p>Un <b>assemblage</b> de foraminifères, c'est-à-dire l'ensemble des espèces présentes dans une roche, permet donc de la situer dans une période géologique précise.</p>
+<p><b>Exemple : le calcaire de Paris.</b> Il contient à la fois des milioles, des alvéolines et des nummulites. Ces trois groupes n'ont coexisté qu'au Paléogène : c'est l'intervalle commun à leurs durées d'existence qui date la roche. Les alvéolines, qui ont existé moins longtemps que les milioles, situent le dépôt dans un intervalle plus étroit : ce sont de meilleurs fossiles stratigraphiques. Tous les foraminifères ne sont donc pas de bons fossiles stratigraphiques : les milioles, qui traversent une longue partie des temps géologiques, datent mal.</p>
+<p>Un bon <b>marqueur d'une limite</b> est un fossile présent d'un côté de la limite et absent de l'autre. Les fusulinidés, présents au Permien et disparus à la limite Permien–Trias, marquent ainsi cette limite.</p>
+<p><b>Exemple : la limite Crétacé–Paléocène à Bidart</b> (Pyrénées-Atlantiques). La falaise montre des marnes du Maastrichtien (dernier étage du Crétacé) surmontées de calcaires du Danien (premier étage du Paléocène). Les foraminifères du Crétacé (<i>Globotruncana</i>, <i>Rugoglobigerina</i>, <i>Heterohelix</i>…) disparaissent tous à la limite et sont remplacés par d'autres espèces au Paléocène (<i>Parvularugoglobigerina eugubina</i>, <i>Globoconusa daubjergensis</i>, <i>Subbotina</i>). On retrouve le même changement au Mexique, de part et d'autre d'une couche d'argile d'environ 50 cm sans aucun foraminifère. Abondants, présents sur plusieurs continents, cantonnés d'un côté de la limite, ces foraminifères en sont de bons marqueurs.</p>
+
+<h3>Le découpage des temps géologiques</h3>
+<p>L'apparition et la disparition de groupes ou d'espèces fossiles servent à découper les temps géologiques en intervalles emboîtés.</p>
+<ul>
+<li><b>Les ères</b> : Primaire (Paléozoïque), Secondaire (Mésozoïque), Tertiaire et Quaternaire (Cénozoïque). Leurs limites correspondent à une extinction de <b>la plus grande partie des espèces</b> : chaque ère a donc des espèces qui la caractérisent.</li>
+<li><b>Les périodes</b> : chaque ère est divisée en périodes, par exemple le Trias, le Jurassique et le Crétacé pour le Secondaire. Les limites entre périodes reposent sur la disparition massive, mais pas totale, de certaines familles d'êtres vivants.</li>
+<li><b>Les étages</b> : chaque période est divisée en époques (par exemple le Crétacé inférieur), elles-mêmes divisées en étages, dont les limites reposent sur un <b>changement de l'assemblage</b> des espèces fossiles. Par exemple, la base du Valanginien (Crétacé inférieur) est marquée par la disparition des ammonites <i>L. rosriformis</i> et <i>K. moutoniana</i> et par l'apparition de <i>L. valdensis</i> et <i>P. villersensis</i>.</li>
+</ul>
+<div class="tablewrap"><table>
+<tr><th>Ère</th><th>Périodes, de la plus récente à la plus ancienne</th><th>Début de l'ère</th></tr>
+<tr><td>Cénozoïque (Tertiaire et Quaternaire)</td><td>Quaternaire, Néogène, Paléogène</td><td>66 Ma</td></tr>
+<tr><td>Mésozoïque (Secondaire)</td><td>Crétacé, Jurassique, Trias</td><td>252 Ma</td></tr>
+<tr><td>Paléozoïque (Primaire)</td><td>Permien, Carbonifère, Dévonien, Silurien, Ordovicien, Cambrien</td><td>539 Ma</td></tr>
+</table></div>
+<p class="small">Âges arrondis de l'échelle internationale (Ma = millions d'années). Exemple complémentaire : la crise de la fin du Permien (environ 252 Ma) a fait disparaître la grande majorité des espèces marines, celle de la limite Crétacé–Paléogène (66 Ma) les ammonites et les dinosaures non aviens.</p>
+<div class="box retenir"><h4>Atouts et limites des fossiles pour dater</h4>
+<p><b>Atouts</b> : ils permettent des corrélations entre des régions très éloignées ; les microfossiles s'observent simplement, à la loupe, sur un petit échantillon ; leur évolution rapide permet un découpage fin du temps.</p>
+<p><b>Limites</b> : ils ne concernent que les roches sédimentaires qui contiennent des fossiles ; ils ne donnent qu'un ordre, pas un âge chiffré ; un fossile peut être arraché à une roche ancienne et redéposé dans une plus récente ; l'absence d'une espèce dans une roche ne prouve pas qu'elle n'existait pas encore.</p></div>
+
+<h2>C. Dater en années : la radiochronologie</h2>
+<h3>La désintégration radioactive, un chronomètre naturel</h3>
+<p>La plupart des roches contiennent, à l'état de traces, des isotopes <b>radioactifs</b> : ces atomes instables, les <span class="kw">éléments pères</span>, se désintègrent spontanément en d'autres atomes, les <span class="kw">éléments fils</span> (radiogéniques).</p>
+<ul>
+<li>La désintégration est un phénomène <b>continu et irréversible</b>, qui ne dépend ni de la température ni de la pression.</li>
+<li>Chaque élément radioactif a sa <span class="kw">demi-vie</span> (ou période, notée t<sub>1/2</sub>) : la durée au bout de laquelle la moitié des éléments pères s'est désintégrée.</li>
+<li>La quantité d'éléments pères suit la <b>loi de désintégration radioactive</b> : <b>P = P<sub>0</sub> × e<sup>−λt</sup></b>, où P<sub>0</sub> est la quantité initiale et λ la constante de désintégration, propre à chaque élément (λ = ln 2 / t<sub>1/2</sub>).</li>
+</ul>
+<figure class="geofig" role="img" aria-label="Courbe de décroissance des éléments pères et courbe de croissance des éléments fils : la moitié des pères reste après une demi-vie, un quart après deux, un huitième après trois">
+<svg viewBox="0 0 340 180">
+<g stroke="var(--ink-2)" stroke-width="1"><line x1="40" y1="150" x2="325" y2="150"/><line x1="40" y1="150" x2="40" y2="18"/></g>
+<g stroke="var(--line-2)" stroke-dasharray="3 3"><line x1="40" y1="90" x2="100" y2="90"/><line x1="100" y1="90" x2="100" y2="150"/><line x1="40" y1="120" x2="160" y2="120"/><line x1="160" y1="120" x2="160" y2="150"/><line x1="40" y1="135" x2="220" y2="135"/><line x1="220" y1="135" x2="220" y2="150"/></g>
+<path d="M40 30 C70 62 92 86 100 90 C130 106 145 116 160 120 C190 129 205 133 220 135 C250 142 280 145 320 147" fill="none" stroke="var(--clay)" stroke-width="2.4"/>
+<path d="M40 150 C70 118 92 94 100 90 C130 74 145 64 160 60 C190 51 205 47 220 45 C250 38 280 35 320 33" fill="none" stroke="var(--leaf)" stroke-width="2.4"/>
+<g font-size="9.5" style="fill:var(--ink)">
+<text x="34" y="33" text-anchor="end">P₀</text><text x="34" y="93" text-anchor="end">P₀/2</text><text x="34" y="123" text-anchor="end">P₀/4</text><text x="34" y="138" text-anchor="end">P₀/8</text>
+<text x="100" y="163" text-anchor="middle">t½</text><text x="160" y="163" text-anchor="middle">2 t½</text><text x="220" y="163" text-anchor="middle">3 t½</text><text x="318" y="163" text-anchor="end">temps</text>
+<text x="246" y="128" style="fill:var(--clay)" font-weight="700">éléments pères</text>
+<text x="246" y="28" style="fill:var(--leaf)" font-weight="700">éléments fils</text>
+</g>
+</svg>
+<figcaption>À chaque demi-vie, la quantité d'éléments pères est divisée par deux ; les éléments fils s'accumulent d'autant.</figcaption>
+</figure>
+<p>Le rapport entre la quantité d'éléments fils et d'éléments pères ne dépend donc que du temps écoulé depuis la formation de l'objet étudié. En mesurant ce rapport, on détermine l'âge des minéraux d'une roche : c'est un véritable « chronomètre ».</p>
+
+<h3>Choisir le bon chronomètre</h3>
+<p>Plusieurs couples père / fils sont utilisés. Ils se distinguent par la demi-vie de l'élément père, et donc par les âges qu'ils peuvent mesurer, ainsi que par les objets qui contiennent l'élément père.</p>
+<div class="tablewrap"><table>
+<tr><th>Élément père → élément fils</th><th>Demi-vie</th><th>Domaine de datation</th><th>Objets datés</th></tr>
+<tr><td><sup>238</sup>U → <sup>206</sup>Pb</td><td>4,53 × 10<sup>9</sup> ans</td><td>10 Ma à 4 500 Ma</td><td>Minéraux riches en uranium (zircon)</td></tr>
+<tr><td><sup>40</sup>K → <sup>40</sup>Ar</td><td>1,31 × 10<sup>9</sup> ans</td><td>1 Ma à 4 500 Ma</td><td rowspan="2">Feldspaths potassiques, amphiboles, pyroxènes, micas (muscovite, biotite)</td></tr>
+<tr><td><sup>87</sup>Rb → <sup>87</sup>Sr</td><td>49,9 × 10<sup>9</sup> ans</td><td>10 Ma à 4 500 Ma</td></tr>
+<tr><td><sup>14</sup>C → <sup>14</sup>N</td><td>5 730 ans</td><td>moins de 40 000 ans</td><td>Os, bois, matières organiques</td></tr>
+</table></div>
+<p>Le choix d'un chronomètre dépend donc de deux choses :</p>
+<ul>
+<li><b>l'âge supposé de l'objet</b>, estimé par la chronologie relative : avec une demi-vie de 5 730 ans, le carbone 14 ne date que des objets récents ; pour une roche de plusieurs centaines de millions d'années, il faut un élément à très longue demi-vie ;</li>
+<li><b>la composition de l'objet</b> : il doit contenir l'élément père au départ. Un os contient du carbone et se date par le carbone 14 ; un feldspath n'en contient pas, mais contient du potassium et du rubidium.</li>
+</ul>
+
+<h3>La fermeture du système</h3>
+<p>Pour qu'un chronomètre fonctionne, les éléments pères et fils doivent rester piégés dans l'échantillon : plus aucun échange avec l'extérieur. Le système est alors dit <span class="kw">fermé</span>, et l'âge mesuré est celui de cette fermeture.</p>
+<ul>
+<li><b>Pour un être vivant</b>, le système se ferme à la <b>mort</b> : les échanges avec le milieu s'arrêtent.</li>
+<li><b>Pour une roche magmatique</b>, le système se ferme quand un cristal, en refroidissant, passe sous sa <b>température de fermeture</b> (ou de blocage). C'est à partir de ce moment seulement que l'élément fils s'accumule dans le cristal.</li>
+</ul>
+<p>Les minéraux d'une même roche ne cristallisent pas tous à la même température : ils ne se ferment pas au même moment, et donnent des âges différents.</p>
+<p><b>Exemple : le pluton granitique de Carion (Madagascar).</b> Ce granite provient du refroidissement lent d'un magma en profondeur. Ses minéraux donnent les âges suivants : zircon (U/Pb) 532,1 ± 5,1 Ma ; hornblende (Ar/Ar) 513,2 ± 3,4 Ma ; biotite (Ar/Ar) 481,9 ± 3,0 Ma ; feldspath potassique (Ar/Ar) 466,0 ± 4,4 Ma. Le zircon, qui se ferme à la plus haute température, a enregistré le début du refroidissement ; le feldspath, le plus tardif, sa fin, environ 65 millions d'années plus tard. La datation absolue donne donc un ordre de grandeur de l'âge de la roche, mais un âge précis demande de préciser quel événement on date : la cristallisation du magma ou la fin de son refroidissement.</p>
+<div class="box piege"><h4>Quelles roches date-t-on ?</h4>
+<p>La radiochronologie date des roches <b>magmatiques</b> ou <b>métamorphiques</b>, entières ou par leurs minéraux isolés : c'est leur cristallisation qui ferme le système. Une roche sédimentaire est faite de débris de roches plus anciennes, qui ont chacun leur âge. On la date donc indirectement, par les roches volcaniques qui l'encadrent ou la recoupent.</p></div>
+<h3>Relative et absolue : deux méthodes complémentaires</h3>
+<p><b>Exemple : l'âge de Lucy.</b> Le squelette de l'australopithèque « Lucy » a été découvert à Hadar (Éthiopie), dans des roches sédimentaires que leurs fossiles placent entre 3 et 4 millions d'années. On ne peut pas dater ces sédiments directement, mais la couche est encadrée par deux roches volcaniques : une coulée de basalte en dessous, une couche de cendres au-dessus. Elles contiennent du potassium et se datent par le couple <sup>40</sup>K / <sup>40</sup>Ar, dont le domaine (1 Ma à 4 500 Ma) convient ; le carbone 14, limité à 40 000 ans, ne conviendrait pas.</p>
+<ul>
+<li>Rapport <sup>40</sup>Ar / <sup>40</sup>K du basalte : 2,1 × 10<sup>−4</sup>, soit environ <b>3,6 Ma</b>.</li>
+<li>Rapport <sup>40</sup>Ar / <sup>40</sup>K des cendres : 1,7 × 10<sup>−4</sup>, soit environ <b>2,9 Ma</b>.</li>
+<li>Par superposition, la couche de Lucy s'est déposée après le basalte et avant les cendres : Lucy a <b>entre 2,9 et 3,6 millions d'années</b>. Exemple complémentaire : des datations plus fines la placent vers 3,2 millions d'années.</li>
+</ul>
+<p>La chronologie relative ordonne les événements ; la datation absolue de couches volcaniques encadre ensuite l'âge de couches sédimentaires qu'on ne peut pas dater directement.</p>
+
+<h2>D. Dater un granite par la méthode rubidium–strontium</h2>
+<p>Cette méthode date des roches magmatiques anciennes, comme les granites de la croûte continentale. Elle repose sur la désintégration du <sup>87</sup>Rb en <sup>87</sup>Sr.</p>
+<ul>
+<li>Quand un magma refroidit, ses différents minéraux reçoivent des quantités de rubidium et de strontium différentes, mais <b>le même rapport isotopique initial</b> (<sup>87</sup>Sr/<sup>86</sup>Sr)<sub>0</sub>, car les isotopes d'un même élément ne se séparent pas lors de la cristallisation.</li>
+<li>On mesure, dans plusieurs échantillons de la même roche (roche totale ou minéraux), le rapport <sup>87</sup>Sr/<sup>86</sup>Sr et le rapport <sup>87</sup>Rb/<sup>86</sup>Sr. Le <sup>86</sup>Sr, stable et non radiogénique, sert de référence.</li>
+<li>Au moment de la fermeture du système (t = 0), tous les points sont sur une droite horizontale. Ensuite, chaque échantillon perd du <sup>87</sup>Rb et gagne autant de <sup>87</sup>Sr, d'autant plus qu'il contenait de rubidium : les points restent alignés sur une droite, l'<span class="kw">isochrone</span>, dont la pente augmente avec le temps.</li>
+</ul>
+<div class="box retenir"><h4>L'équation de l'isochrone</h4>
+<p><sup>87</sup>Sr/<sup>86</sup>Sr = a × <sup>87</sup>Rb/<sup>86</sup>Sr + (<sup>87</sup>Sr/<sup>86</sup>Sr)<sub>0</sub></p>
+<p>La pente vaut <b>a = e<sup>λt</sup> − 1</b>, donc <b>t = ln(a + 1) / λ</b>, avec λ = 1,42 × 10<sup>−11</sup> an<sup>−1</sup> pour le <sup>87</sup>Rb. La pente étant très petite, on peut aussi utiliser l'approximation t ≈ a / λ. L'ordonnée à l'origine donne le rapport initial (<sup>87</sup>Sr/<sup>86</sup>Sr)<sub>0</sub>.</p></div>
+<figure class="geofig" role="img" aria-label="Diagramme isochrone : à la fermeture du système les points sont alignés sur une droite horizontale, puis la droite tourne autour de son ordonnée à l'origine et sa pente augmente avec le temps">
+<svg viewBox="0 0 340 190">
+<g stroke="var(--ink-2)" stroke-width="1"><line x1="44" y1="160" x2="325" y2="160"/><line x1="44" y1="160" x2="44" y2="16"/></g>
+<line x1="44" y1="128" x2="318" y2="128" stroke="var(--water)" stroke-width="2"/>
+<line x1="44" y1="128" x2="318" y2="88" stroke="var(--leaf)" stroke-width="2"/>
+<line x1="44" y1="128" x2="318" y2="40" stroke="var(--clay)" stroke-width="2"/>
+<g style="fill:var(--ink)">
+<circle cx="110" cy="128" r="3.4"/><circle cx="200" cy="128" r="3.4"/><circle cx="280" cy="128" r="3.4"/>
+<circle cx="110" cy="118.4" r="3.4"/><circle cx="200" cy="105.2" r="3.4"/><circle cx="280" cy="93.5" r="3.4"/>
+<circle cx="110" cy="106.8" r="3.4"/><circle cx="200" cy="77.9" r="3.4"/><circle cx="280" cy="52.2" r="3.4"/>
+</g>
+<g stroke="var(--ink-3)" stroke-width=".8" stroke-dasharray="2 2"><line x1="200" y1="128" x2="200" y2="105.2"/><line x1="200" y1="105.2" x2="200" y2="77.9"/></g>
+<g font-size="9.5" style="fill:var(--ink)">
+<text x="46" y="12">⁸⁷Sr/⁸⁶Sr</text><text x="322" y="176" text-anchor="end">⁸⁷Rb/⁸⁶Sr</text>
+<text x="50" y="142">(⁸⁷Sr/⁸⁶Sr)₀</text>
+<text x="322" y="139" text-anchor="end" style="fill:var(--water)" font-weight="700">t = 0 (fermeture)</text>
+<text x="322" y="85" text-anchor="end" style="fill:var(--leaf)" font-weight="700">t₁</text>
+<text x="322" y="37" text-anchor="end" style="fill:var(--clay)" font-weight="700">t₂ &gt; t₁</text>
+</g>
+</svg>
+<figcaption>Chaque échantillon gagne du ⁸⁷Sr en proportion de son rubidium : la droite pivote autour de son ordonnée à l'origine, et sa pente a mesure le temps écoulé depuis la fermeture du système.</figcaption>
+</figure>
+<p><b>Exemple : deux granites du Limousin.</b> Les massifs de Piégut-Pluviers et de Saint-Mathieu, à la limite entre le Limousin et la Dordogne, se sont-ils mis en place en même temps ?</p>
+<div class="tablewrap"><table>
+<tr><th>Granite</th><th>Isochrone</th><th>Pente a</th><th>Âge t = ln(a + 1) / λ</th></tr>
+<tr><td>Piégut-Pluviers</td><td>y = 4,44 × 10<sup>−3</sup> x + 0,707</td><td>0,0044385</td><td>312 ± 14 Ma</td></tr>
+<tr><td>Saint-Mathieu</td><td>y = 4,30 × 10<sup>−3</sup> x + 0,718</td><td>0,0043013</td><td>302 ± 17 Ma</td></tr>
+</table></div>
+<p>Calcul pour Piégut-Pluviers : t = ln(1,0044385) / 1,42 × 10<sup>−11</sup> = 4,43 × 10<sup>−3</sup> / 1,42 × 10<sup>−11</sup> ≈ 3,12 × 10<sup>8</sup> ans, soit 312 Ma (l'approximation t ≈ a / λ donne 313 Ma). Avec les marges d'erreur, Piégut-Pluviers a entre 298 et 326 Ma, Saint-Mathieu entre 285 et 319 Ma : les deux intervalles se recouvrent, les deux granites peuvent être contemporains. Ils datent de la même formation de montagnes, l'<b>orogenèse hercynienne</b>, dont le Massif central est un reste.</p>
+<div class="box piege"><h4>Pour tracer et exploiter une isochrone</h4>
+<p>Axes : <sup>87</sup>Rb/<sup>86</sup>Sr en abscisse, <sup>87</sup>Sr/<sup>86</sup>Sr en ordonnée, chacun avec son nom ; un titre qui nomme la roche ; une échelle qui fait tenir tous les points ; la droite de régression et son équation affichées. On lit la pente a, on calcule t avec ln(a + 1) / λ, on donne l'âge avec son incertitude, puis on répond à la question posée.</p></div>
+
+<h2>E. Construire l'échelle des temps géologiques</h2>
+<ul>
+<li>Les <b>critères paléontologiques</b>, apparition et disparition de groupes et d'espèces fossiles, placent des coupures d'ordres différents dans les temps géologiques : ères, périodes, étages. La superposition de ces intervalles aboutit à l'<b>échelle stratigraphique</b>.</li>
+<li>La <b>datation absolue</b> donne un âge chiffré à ces coupures. Une coulée de lave qui recoupe des strates à fossiles stratigraphiques, par exemple, est plus récente qu'elles : son âge radiométrique donne un âge maximal aux couches qu'elle traverse.</li>
+<li>La synthèse de la chronologie relative et de la datation absolue permet de reconstituer l'histoire géologique d'une région.</li>
+</ul>
+<div class="box retenir"><h4>À retenir</h4>
+<ul>
+<li>La chronologie relative ordonne les événements grâce à cinq principes : continuité, superposition, recoupement, inclusion, identité paléontologique.</li>
+<li>Un bon fossile stratigraphique a une courte durée d'existence, une grande extension géographique et une grande abondance. Les foraminifères en sont l'exemple type.</li>
+<li>Ères, périodes et étages sont délimités par des changements de faune et de flore fossiles, de l'extinction de la plupart des espèces au simple changement d'assemblage.</li>
+<li>La radiochronologie mesure le rapport élément fils / élément père. La désintégration est continue et irréversible ; chaque élément a sa demi-vie.</li>
+<li>Le chronomètre se choisit selon l'âge supposé de l'objet et sa composition. L'âge mesuré est celui de la fermeture du système : des minéraux qui se ferment à des températures différentes donnent des âges différents.</li>
+<li>Méthode Rb/Sr : les points s'alignent sur une isochrone de pente a ; t = ln(a + 1) / λ.</li>
+<li>Chronologie relative et datation absolue sont complémentaires pour reconstituer une histoire géologique et construire l'échelle des temps.</li>
+</ul></div>` },
       { id:"t6", num:"1B2", title:"Les traces du passé mouvementé de la Terre",
         lede:"Lire l'histoire d'un océan disparu dans les ophiolites et les chaînes de montagnes, traces d'une subduction puis d'une collision.",
         objectifs:["Identifier les marqueurs d'une ancienne subduction et d'une collision",
@@ -5726,6 +5965,181 @@ t3b: [
   e:"Des fréquences de départ différentes de 50 %, dans une petite population : c'est un échantillon non représentatif, puis la dérive s'y ajoute."}
 ],
 
+t5: [
+
+ /* ---- rappels ---- */
+ {t:"rappel", f:"p8", q:"Comment varie l'âge du plancher océanique quand on s'éloigne d'une dorsale ?",
+  o:["Il diminue régulièrement, car le plancher le plus éloigné vient d'être formé",
+     "Il reste le même partout, car tout le plancher s'est formé en même temps",
+     "Il augmente régulièrement, car il naît à la dorsale puis s'en écarte",
+     "Il varie au hasard, car le plancher se forme en tout point de l'océan"],
+  b:2,
+  e:"Le plancher océanique se forme à la dorsale puis s'en écarte : il est d'autant plus vieux qu'il est loin de la dorsale. Aucun plancher océanique actuel n'a plus d'environ 200 Ma."},
+
+ {t:"rappel", f:"p8", q:"Pourquoi un basalte et un gabbro de même composition n'ont-ils pas la même taille de cristaux ?",
+  o:["Le gabbro a refroidi lentement en profondeur, le basalte rapidement en surface",
+     "Le basalte a refroidi lentement en profondeur, le gabbro rapidement en surface",
+     "Le gabbro contient plus d'eau, ce qui empêche la croissance de ses cristaux",
+     "Le basalte est plus ancien, et ses cristaux ont été usés par l'érosion"],
+  b:0,
+  e:"Même magma, deux vitesses de refroidissement : lent en profondeur (gabbro, gros cristaux), rapide en surface (basalte, petits cristaux et verre). La cristallisation d'un magma est aussi le moment où se ferme le chronomètre radioactif."},
+
+ /* ---- chronologie relative ---- */
+ {t:"cours", q:"Que permet la chronologie relative ?",
+  o:["Donner un âge chiffré à une roche grâce à ses isotopes radioactifs",
+     "Mesurer la vitesse à laquelle une couche sédimentaire s'est déposée",
+     "Calculer la profondeur à laquelle une roche magmatique a cristallisé",
+     "Ranger les événements géologiques les uns par rapport aux autres"],
+  b:3,
+  e:"La chronologie relative ordonne les événements (dépôts, plis, failles, intrusions) à partir de l'observation géométrique des roches. L'âge chiffré relève de la datation absolue."},
+
+ {t:"cours", q:"Que dit le principe d'actualisme ?",
+  o:["Les roches actuelles sont toutes plus récentes que les fossiles qu'elles contiennent",
+     "Les processus géologiques actuels s'exerçaient déjà dans le passé, avec les mêmes effets",
+     "Les couches les plus récentes se trouvent toujours au-dessus des plus anciennes",
+     "Les espèces fossiles actuelles permettent de dater toutes les roches sédimentaires"],
+  b:1,
+  e:"Les lois physico-chimiques n'ont pas changé : les mêmes causes provoquent les mêmes effets. On interprète donc le passé à partir des phénomènes observables aujourd'hui."},
+
+ {t:"cours", q:"Une faille recoupe cinq strates A, B, C, D et E, déposées de bas en haut. Quel est l'ordre des événements ?",
+  o:["La faille, puis le dépôt de E, D, C, B et enfin A",
+     "Le dépôt de A, B et C, puis la faille, puis le dépôt de D et E",
+     "Le dépôt de A, B, C, D et E, puis la faille qui les recoupe",
+     "Le dépôt de E, D, C, B et A, puis la faille qui les recoupe"],
+  b:2,
+  e:"Par superposition, A est la plus ancienne et E la plus récente. Par recoupement, la faille qui traverse les cinq couches s'est formée après leur dépôt."},
+
+ {t:"cours", q:"Une couche n'est pas décalée par une faille qu'elle recouvre. Que peut-on en déduire ?",
+  o:["La faille a joué après le dépôt de cette couche",
+     "La faille a joué avant le dépôt de cette couche",
+     "La faille et cette couche ont exactement le même âge",
+     "La couche s'est déposée avant toutes celles que la faille coupe"],
+  b:1,
+  e:"Une faille est plus récente que le terrain le plus récent qu'elle décale, et plus ancienne qu'un terrain qui la recouvre sans être décalé : son âge est encadré entre les deux."},
+
+ {t:"cours", q:"Dans un basalte, de gros cristaux d'olivine sont pris dans une matrice de microlithes. Lequel est le plus ancien ?",
+  o:["Les cristaux d'olivine, inclus dans la matrice qui les contient",
+     "Les microlithes de la matrice, qui entourent les cristaux d'olivine",
+     "Les deux à la fois, car ils proviennent du même magma refroidi",
+     "Aucun des deux, car le principe d'inclusion ne vaut que pour les galets"],
+  b:0,
+  e:"Principe d'inclusion : le contenu est plus ancien que le contenant. L'olivine cristallise vers 1 200 °C, les microlithes de la matrice vers 800 °C, donc plus tard au cours du refroidissement."},
+
+ {t:"cours", q:"Quelle série de critères fait un bon fossile stratigraphique ?",
+  o:["Longue durée d'existence, petite aire de répartition, grande abondance",
+     "Courte durée d'existence, petite aire de répartition, grande rareté",
+     "Longue durée d'existence, grande extension géographique, grande rareté",
+     "Courte durée d'existence, grande extension géographique, grande abondance"],
+  b:3,
+  e:"Une courte durée d'existence date précisément ; une grande extension géographique relie des régions éloignées ; l'abondance permet de le trouver facilement."},
+
+ {t:"cours", q:"Pourquoi utilise-t-on les ammonites pour corréler les falaises de Lyme Regis et de Robin Hood's Bay ?",
+  o:["Elles étaient rares, localisées et leurs espèces ont vécu très longtemps",
+     "Elles étaient abondantes, répandues et leurs espèces se succédaient vite",
+     "Elles vivaient sur la terre ferme et se fossilisaient dans toutes les roches",
+     "Elles sont les seuls fossiles présents dans les roches du Jurassique inférieur"],
+  b:1,
+  e:"Les mêmes espèces d'ammonites dans deux falaises éloignées datent du même moment les niveaux qui les contiennent, même si la roche change. Les plésiosaures, trop rares et trop localisés, ne servent pas à dater."},
+
+ {t:"cours", q:"Le calcaire de Paris contient des milioles, des alvéolines et des nummulites. Comment le date-t-on ?",
+  o:["Par l'intervalle de temps où les trois groupes ont coexisté, le Paléogène",
+     "Par la durée d'existence du groupe le plus ancien, celui des milioles",
+     "Par le rapport entre ses isotopes radioactifs mesuré au laboratoire",
+     "Par l'épaisseur de la couche, qui donne directement sa durée de dépôt"],
+  b:0,
+  e:"Les trois groupes n'ont coexisté qu'au Paléogène : c'est l'intervalle commun à leurs durées d'existence qui date la roche. Les alvéolines, à durée plus courte, sont un meilleur marqueur que les milioles."},
+
+ {t:"cours", q:"Qu'est-ce qui fixe les limites entre les ères ?",
+  o:["Un simple changement dans l'assemblage de quelques espèces fossiles",
+     "Une durée fixe de cent millions d'années entre deux ères successives",
+     "Une extinction qui fait disparaître la plus grande partie des espèces",
+     "Une grande éruption volcanique datée par la radiochronologie"],
+  b:2,
+  e:"Les limites d'ères correspondent à des extinctions massives (fin du Permien, limite Crétacé–Paléogène). Les limites d'étages, elles, reposent sur de simples changements d'assemblages."},
+
+ {t:"cours", q:"À Bidart, pourquoi les foraminifères sont-ils de bons marqueurs de la limite Crétacé–Paléocène ?",
+  o:["Les mêmes espèces se retrouvent des deux côtés de la limite, en Europe seulement",
+     "Ils sont présents d'un seul côté de la limite, abondants et sur plusieurs continents",
+     "Ils sont très rares, si bien que leur présence signale un événement exceptionnel",
+     "Leur test contient du potassium, qui permet de dater la limite par K/Ar"],
+  b:1,
+  e:"Les espèces du Crétacé disparaissent toutes à la limite et d'autres apparaissent au Paléocène. On retrouve ce changement au Mexique : les espèces sont abondantes et largement réparties."},
+
+ /* ---- datation absolue ---- */
+ {t:"cours", q:"Qu'est-ce que la demi-vie d'un élément radioactif ?",
+  o:["La durée au bout de laquelle tous les éléments pères ont disparu",
+     "La durée nécessaire pour que les éléments fils deviennent radioactifs",
+     "La durée au bout de laquelle la moitié des éléments pères s'est désintégrée",
+     "La moitié de l'âge de la roche dans laquelle l'élément a été mesuré"],
+  b:2,
+  e:"À chaque demi-vie, la quantité d'éléments pères est divisée par deux : P = P₀ × e^(−λt), avec λ = ln 2 / t½. La désintégration est continue et irréversible."},
+
+ {t:"cours", q:"Pourquoi ne peut-on pas dater un granite de 300 Ma par le carbone 14 ?",
+  o:["Le carbone 14 ne se désintègre qu'à très haute température",
+     "Sa demi-vie de 5 730 ans le limite à des objets récents et organiques",
+     "Le granite contient trop de carbone pour que la mesure soit possible",
+     "Le carbone 14 ne date que les roches formées au fond des océans"],
+  b:1,
+  e:"Le carbone 14 date des os, du bois ou de la matière organique de moins de 40 000 ans environ. Un granite de 300 Ma se date par Rb/Sr, U/Pb ou K/Ar, à demi-vie très longue."},
+
+ {t:"cours", q:"Que représente l'âge obtenu en datant un minéral d'une roche magmatique ?",
+  o:["L'âge de la fusion du manteau qui a produit le magma",
+     "L'âge de la dernière érosion qui a mis la roche à l'affleurement",
+     "L'âge des premiers éléments radioactifs apparus sur la Terre",
+     "L'âge où le minéral est passé sous sa température de fermeture"],
+  b:3,
+  e:"Le chronomètre démarre quand le système se ferme : le minéral, en refroidissant, passe sous sa température de fermeture et l'élément fils commence à s'y accumuler."},
+
+ {t:"cours", q:"Dans le granite de Carion, le zircon donne 532 Ma et le feldspath potassique 466 Ma. Pourquoi ?",
+  o:["Les deux minéraux se sont fermés à des températures différentes",
+     "Le feldspath a été ajouté au granite par un second magma plus tardif",
+     "L'une des deux mesures est fausse, car une roche n'a qu'un seul âge",
+     "Le zircon a été apporté par l'érosion d'une roche plus ancienne"],
+  b:0,
+  e:"Le zircon se ferme à haute température, au début du refroidissement ; le feldspath bien plus tard. Les âges différents mesurent les étapes du refroidissement d'un même magma."},
+
+ {t:"cours", q:"Pourquoi ne date-t-on pas directement une roche sédimentaire par radiochronologie ?",
+  o:["Elle ne contient jamais aucun élément radioactif mesurable",
+     "Elle se dépose trop lentement pour qu'un chronomètre puisse démarrer",
+     "Ses grains viennent de roches plus anciennes, qui ont chacun leur âge",
+     "Ses fossiles perturbent la mesure des isotopes au laboratoire"],
+  b:2,
+  e:"Une roche sédimentaire est faite de débris de roches plus anciennes. On l'encadre par les roches volcaniques qui la surmontent, la supportent ou la recoupent, comme pour Lucy."},
+
+ {t:"cours", q:"Dans la méthode Rb/Sr, que mesure la pente a de l'isochrone ?",
+  o:["Le rapport initial ⁸⁷Sr/⁸⁶Sr du magma au moment de sa cristallisation",
+     "Le temps écoulé depuis la fermeture du système, par t = ln(a + 1) / λ",
+     "La quantité de strontium perdue par la roche au cours de l'érosion",
+     "La profondeur de cristallisation du granite, par t = a × λ"],
+  b:1,
+  e:"La pente vaut e^(λt) − 1 : elle augmente avec le temps. L'ordonnée à l'origine, elle, donne le rapport initial (⁸⁷Sr/⁸⁶Sr)₀, le même pour tous les minéraux d'un même magma."},
+
+ /* ---- exemples chiffrés ---- */
+ {t:"tp", q:"Le basalte sous Lucy date de 3,6 Ma, les cendres au-dessus de 2,9 Ma. Quel âge pour Lucy ?",
+  o:["Plus de 3,6 Ma, car Lucy est plus ancienne que la coulée de basalte",
+     "Moins de 2,9 Ma, car Lucy est plus récente que la couche de cendres",
+     "Exactement 3,25 Ma, au milieu des deux âges mesurés",
+     "Entre 2,9 et 3,6 Ma, par superposition entre les deux couches"],
+  b:3,
+  e:"La couche de Lucy s'est déposée après le basalte et avant les cendres. La datation absolue des deux roches volcaniques encadre l'âge de la couche sédimentaire."},
+
+ {t:"tp", q:"Deux granites ont 312 ± 14 Ma et 302 ± 17 Ma. Que peut-on conclure ?",
+  o:["Ils ne peuvent pas être contemporains, car leurs âges sont différents",
+     "Ils peuvent être contemporains, car leurs intervalles d'âge se recouvrent",
+     "Le premier est forcément plus ancien de 10 millions d'années exactement",
+     "Aucune conclusion n'est possible sans connaître leurs fossiles"],
+  b:1,
+  e:"298 à 326 Ma d'un côté, 285 à 319 Ma de l'autre : les intervalles se chevauchent. Les granites de Piégut-Pluviers et de Saint-Mathieu peuvent dater de la même orogenèse hercynienne."},
+
+ {t:"tp", q:"Une isochrone Rb/Sr a pour pente a = 0,0044385. Avec λ = 1,42 × 10⁻¹¹ an⁻¹, quel âge donne-t-elle ?",
+  o:["Environ 31 Ma",
+     "Environ 3 120 Ma",
+     "Environ 312 Ma",
+     "Environ 3,12 Ma"],
+  b:2,
+  e:"t = ln(1 + a) / λ = 4,43 × 10⁻³ / 1,42 × 10⁻¹¹ ≈ 3,12 × 10⁸ ans, soit 312 Ma."}
+],
+
 t4: [
 
  /* ---- rappels ---- */
@@ -6311,6 +6725,41 @@ const VOCAB = {
    {m:"Culture animale", prof:true, u:"t4",
     d:"Ensemble des savoirs et des pratiques qui se partagent et se transmettent socialement au sein d'un groupe d'animaux ; cette transmission n'est pas un héritage génétique."}
   ]
+ },
+ "B1": {
+  titre: "Thème 1B, chapitre 1 : Le temps et les roches",
+  nomListe: "Les définitions du chapitre",
+  unites: ["t5"],
+  mots: [
+   {m:"Chronologie relative", prof:true, u:"t5",
+    d:"Ensemble de méthodes et de principes qui permettent de placer chronologiquement des structures et des événements géologiques les uns par rapport aux autres."},
+   {m:"Datation absolue", prof:true, u:"t5",
+    d:"Ensemble de méthodes qui permettent de donner un âge chiffré à une roche ou à un minéral."},
+   {m:"Principe d'actualisme", prof:true, u:"t5",
+    d:"Les processus qui s'exerçaient dans le passé s'exercent toujours : les mêmes causes provoquent les mêmes effets, et le présent sert à interpréter le passé."},
+   {m:"Principe de continuité", prof:true, u:"t5",
+    d:"Une même strate a le même âge en tout point."},
+   {m:"Principe de superposition", prof:true, u:"t5",
+    d:"Dans une série de strates non retournée, une couche est plus récente que celle qu'elle recouvre."},
+   {m:"Principe de recoupement", prof:true, u:"t5",
+    d:"Une structure (faille, filon, surface d'érosion) est plus récente que les terrains qu'elle recoupe."},
+   {m:"Principe d'inclusion", prof:true, u:"t5",
+    d:"Tout élément inclus dans une roche (fragment, galet, cristal) est plus ancien que la roche qui le contient."},
+   {m:"Principe d'identité paléontologique", prof:true, u:"t5",
+    d:"Deux terrains qui contiennent les mêmes fossiles stratigraphiques ont le même âge."},
+   {m:"Fossile stratigraphique", prof:true, u:"t5",
+    d:"Espèce fossile à courte durée d'existence, à grande extension géographique et abondante, qui permet d'établir des corrélations d'âge entre des terrains éloignés."},
+   {m:"Élément radioactif", prof:true, u:"t5",
+    d:"Isotope naturel instable (élément père) qui se désintègre spontanément en un autre élément (élément fils, radiogénique) en émettant des rayonnements."},
+   {m:"Demi-vie (période)", prof:true, u:"t5",
+    d:"Durée au bout de laquelle la moitié de la quantité d'éléments radioactifs pères s'est désintégrée."},
+   {m:"Fermeture du système", prof:false, u:"t5",
+    d:"Moment où les échanges d'éléments entre un échantillon et son milieu s'arrêtent : la mort pour un être vivant, le passage sous la température de fermeture pour un minéral. L'âge mesuré est celui de la fermeture."},
+   {m:"Isochrone", prof:false, u:"t5",
+    d:"Droite sur laquelle s'alignent les échantillons d'une même roche dans un diagramme ⁸⁷Sr/⁸⁶Sr en fonction de ⁸⁷Rb/⁸⁶Sr. Sa pente a donne l'âge : t = ln(a + 1) / λ."},
+   {m:"Ère, période, étage", prof:false, u:"t5",
+    d:"Subdivisions emboîtées des temps géologiques, de la plus grande à la plus petite, délimitées par des changements de faune et de flore fossiles."}
+  ]
  }
 };
 
@@ -6782,6 +7231,38 @@ t3b: [
   ]}
 ],
 
+t5: [
+ {id:"datations", titre:"Les méthodes de datation du géologue", duree:"40 min",
+  consigne:"<b>Présenter les méthodes de datation utilisées par le géologue sur le terrain et en laboratoire.</b> Rédige un texte argumenté, appuyé sur des observations et des exemples précis (question de synthèse du bac 2023, La Réunion).",
+  source:"Réponse rédigée",
+  corrige:`<p class="pintit">Introduction</p>
+<p>Les objets géologiques, de la lame mince à la chaîne de montagnes, gardent la trace d'événements passés : dépôts, plissements, failles, mises en place de magmas. Pour reconstituer leur histoire, le géologue doit les dater. Il dispose de deux approches : ordonner les événements sur le terrain, puis leur donner un âge chiffré au laboratoire.</p>
+<p class="pintit">Sur le terrain : la chronologie relative</p>
+<p>La chronologie relative range les événements les uns par rapport aux autres, en s'appuyant sur le principe d'actualisme. Par superposition, dans une série non retournée, une strate est plus récente que celle qu'elle recouvre ; par continuité, une même strate a le même âge en tout point. Par recoupement, une faille, un filon ou une surface d'érosion sont plus récents que les terrains qu'ils coupent : sur une coupe de Provence, une surface d'érosion tronque des calcaires à rudistes déjà plissés, donc postérieurs au plissement, et une faille inverse qui décale toute la série a joué en dernier. Par inclusion, un élément inclus est plus ancien que la roche qui le contient : dans un basalte, les cristaux d'olivine, formés vers 1 200 °C, sont plus anciens que la matrice cristallisée vers 800 °C.</p>
+<p>Enfin, le principe d'identité paléontologique relie des terrains éloignés : deux couches qui contiennent les mêmes fossiles stratigraphiques, à courte durée d'existence, grande extension géographique et grande abondance, ont le même âge. Les mêmes ammonites permettent ainsi de corréler les falaises de Lyme Regis et de Robin Hood's Bay, et les foraminifères marquent la limite Crétacé–Paléocène à Bidart comme au Mexique. Ces changements de faune servent aussi à découper les temps géologiques en ères, périodes et étages.</p>
+<p><i>Ces méthodes donnent un ordre, mais pas d'âge en années.</i></p>
+<p class="pintit">Au laboratoire : la datation absolue</p>
+<p>La radiochronologie repose sur la désintégration des éléments radioactifs, continue et irréversible : chaque élément père a sa demi-vie, et la quantité restante suit P = P<sub>0</sub> e<sup>−λt</sup>. Mesurer le rapport entre élément fils et élément père donne le temps écoulé depuis la fermeture du système, c'est-à-dire depuis que le minéral est passé sous sa température de fermeture. Le chronomètre se choisit selon l'âge supposé de l'objet et sa composition : carbone 14 pour un os de moins de 40 000 ans, K/Ar, Rb/Sr ou U/Pb pour des roches magmatiques anciennes. Pour un granite, plusieurs minéraux s'alignent sur une isochrone Rb/Sr dont la pente a donne l'âge, t = ln(a + 1) / λ : le granite de Piégut-Pluviers a ainsi 312 ± 14 Ma.</p>
+<p class="pintit">Des méthodes complémentaires</p>
+<p>On ne date pas directement une roche sédimentaire, mais on peut l'encadrer : la couche de Lucy, entre une coulée de basalte de 3,6 Ma et des cendres de 2,9 Ma, a entre 2,9 et 3,6 Ma par superposition.</p>
+<p class="pintit">Conclusion</p>
+<p>Sur le terrain, la chronologie relative ordonne les événements ; au laboratoire, la radiochronologie leur donne un âge chiffré. Combinées, elles reconstituent l'histoire géologique d'une région et ont permis de construire l'échelle des temps géologiques.</p>`,
+  points:[
+   "Introduction : deux approches, ordonner puis chiffrer",
+   "Superposition et continuité",
+   "Recoupement : faille, surface d'érosion, exemple d'une coupe",
+   "Inclusion : olivine dans un basalte",
+   "Identité paléontologique : critères d'un fossile stratigraphique",
+   "Exemple de corrélation : ammonites ou foraminifères",
+   "Transition : un ordre sans âge chiffré",
+   "Désintégration radioactive, demi-vie, P = P₀ e^(−λt)",
+   "Fermeture du système",
+   "Choix du chronomètre selon l'âge et la composition",
+   "Méthode Rb/Sr et isochrone, exemple chiffré",
+   "Complémentarité : l'exemple de Lucy",
+   "Conclusion : histoire d'une région et échelle des temps"
+  ]}
+],
 t4: [
  {id:"nongen", titre:"Une diversité qui ne vient pas des gènes", duree:"30 min",
   consigne:"<b>Montrer, à l'aide d'exemples précis, que le phénotype des êtres vivants peut se diversifier sans modification de leur génome.</b> Réponds par une introduction, un développement structuré et une conclusion.",
@@ -6995,6 +7476,8 @@ function indexAll(tree, kind){
     CH[c.id] = c; ORDER[kind].push(c.id);
   })); });
 }
+/* page marquée reserve:true : rédigée, mais visible seulement dans l'espace réservé (window.RESERVE) jusqu'à sa publication */
+if(!window.RESERVE) TERMINALE.forEach(th => th.parts.forEach(pa => pa.chapters.forEach(c => { if(c.reserve){ delete c.html; delete c.chap; delete c.notions; } })));
 indexAll(PREMIERE,"p");
 indexAll(TERMINALE,"t");
 
