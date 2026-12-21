@@ -16,6 +16,9 @@ sys.path.insert(0, os.path.dirname(ICI))
 import idees, meta, ws, annexes, qcm   # noqa: E402
 from commun import typo_fr, verifier_texte, PAGE   # noqa: E402
 
+# False : chapitre publié pour tous (21/12/2026, Cengiz : « Publier H4 pour tous ») ; True : seulement dans l'espace réservé
+RESERVE = False
+
 INTERDITS_TOUT = ("Mme ", "M. Ros", "Orhan", r"\bin class\b", r"\ben classe\b", "the course", r"\ble cours\b(?! normal| de )",
                   "orksheet", r"\bslides?\b", "diapositive")
 
@@ -65,7 +68,8 @@ def chapitre(attente):
         "keyFigures": {"people": [[n, en(r)] for n, r, _ in meta.PEOPLE], "numbers": [[en(n), en(m)] for n, _, m, _ in meta.NUMBERS]},
         "sections": secs,
         "vocab": [{"group": en(g[0]), "frGroup": fr(g[1]), "items": [[en(a), fr(b), en(c), fr(d)] for a, b, c, d in items]} for g, items in meta.VOCAB],
-        "exam": [], "keyIssues": attente["keyIssues"], "keyTerms": attente["keyTerms"], "reserve": True,
+        "exam": [], "keyIssues": attente["keyIssues"], "keyTerms": attente["keyTerms"],
+        **({"reserve": True} if RESERVE else {}),
         "fr": {"theme": attente["fr"]["theme"], "title": attente["fr"]["title"],
                "objective": fr(meta.OBJECTIVE_FR), "bigPicture": fr(meta.BIG_FR),
                "timeline": [[fr(d), fr(e)] for _, d, _, e in meta.TIMELINE],
@@ -156,9 +160,9 @@ def main():
     html, n = re.subn(r"(?m)^const H4 = .*;\n(?:const H4_ATTENTE = .*;\n)?", lambda _: ligne + "\n", html)
     assert n == 1
     # 2. CHAPTERS : H4 complet seulement dans l'espace réservé
-    if "H4: window.RESERVE ? H4 : H4_ATTENTE," not in html:
-        assert html.count("\n  H4,\n") == 1
-        html = html.replace("\n  H4,\n", "\n  H4: window.RESERVE ? H4 : H4_ATTENTE,\n")
+    gate, plain = "\n  H4: window.RESERVE ? H4 : H4_ATTENTE,\n", "\n  H4,\n"
+    html = html.replace(plain, gate) if RESERVE else html.replace(gate, plain)
+    assert html.count(gate if RESERVE else plain) == 1
     # 3. données et composants
     items, refs = questions()
     cartes = [[en(a), fr(b), en(c), fr(d)] for a, b, c, d in meta.ESSAY]
@@ -197,10 +201,15 @@ def main():
     rep = [('const TRAIN_CHAPS = ["H1", "H2", "H3", "G1"];', 'const TRAIN_CHAPS = ["H1", "H2", "H3"].concat(window.RESERVE ? ["H4"] : [], ["G1"]);'),
            (sc0, sc1),
            ('TRAIN_FROM("H3", H3_QCM), TRAIN_FROM("G1", G1_QCM)', 'TRAIN_FROM("H3", H3_QCM), window.RESERVE ? TRAIN_FROM("H4", H4_QCM) : [], TRAIN_FROM("G1", G1_QCM)')]
-    for a, b in rep:
-        if b not in html:
-            assert html.count(a) == 1, a
-            html = html.replace(a, b)
+    pub = [('const TRAIN_CHAPS = ["H1", "H2", "H3", "H4", "G1"];'),
+           ('const TRAIN_SCOPES = [["all", "All", "Tout"], ["H1", "H1", "H1"], ["H2", "H2", "H2"], ["H3", "H3", "H3"], ["H4", "H4", "H4"], ["G1", "G1", "G1"], ["1re", "1re", "1re"], ["X", "Across chapters", "Entre chapitres"]];'),
+           ('TRAIN_FROM("H3", H3_QCM), TRAIN_FROM("H4", H4_QCM), TRAIN_FROM("G1", G1_QCM)')]
+    for (a, b), c in zip(rep, pub):
+        cible = b if RESERVE else c
+        if cible not in html:
+            src = [x for x in (a, b, c) if x != cible and x in html]
+            assert len(src) == 1 and html.count(src[0]) == 1, cible
+            html = html.replace(src[0], cible)
     open(PAGE, "w", encoding="utf-8").write(html)
     nb = sum(len(s["ideas"]) for s in C["sections"])
     print("H4 : %d parties, %d idées, %d questions (%d renvois), %d études de documents" % (len(C["sections"]), nb, len(items), len(refs), len(ws.WS)))
