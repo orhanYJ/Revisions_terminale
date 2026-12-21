@@ -90,6 +90,17 @@ CHAPITRES = {
                      "fr": ["Seconde Guerre mondiale", "Deuxième Guerre mondiale", "1939-1945", "défaite de 1940", "Vichy",
                             "Blitz", "Barbarossa", "Stalingrad", "Shoah", "génocide des Juifs", "histoire terminale",
                             "bac histoire", "histoire géographie", "question problématisée", "analyse de document"]}),
+    "G1": dict(num=1, dates={"en": "THEME 1", "fr": "THÈME 1"}, img="g1-e1-pasirpanjang.jpg",
+               gros={"en": "Maritime Areas and Geopolitics", "fr": "Les espaces maritimes"},
+               plan={"en": "", "fr": ""},
+               tags={"en": ["maritime areas", "geopolitics", "maritimisation", "globalisation", "containerisation",
+                            "choke points", "EEZ", "Arctic routes", "South China Sea", "sea power", "France maritime power",
+                            "DNL geography", "European section", "geography in English", "Terminale geography",
+                            "bac geography", "essay DBQ"],
+                     "fr": ["espaces maritimes", "géopolitique", "maritimisation", "mondialisation", "conteneurisation",
+                            "détroits", "ZEE", "routes arctiques", "mer de Chine méridionale", "puissance maritime",
+                            "France puissance maritime", "géographie terminale", "bac géographie", "histoire géographie",
+                            "composition", "étude de documents", "cours complet"]}),
 }
 
 # clé → (chapitre, langue, épisodes, partie, nombre de parties)
@@ -292,19 +303,26 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#15130f}
 <script>/* titre trop grand : on réduit */var g=document.querySelector(".gros"),f=112;
 while((g.scrollWidth>g.clientWidth||g.offsetHeight>330)&&f>56){f-=4;g.style.fontSize=f+"px"}</script>
 </body></html>""" % dict(base=base, src=(MINI_DIR + C["img"][1:]) if C["img"].startswith("/") else base + "img/" + C["img"], lang=lang, sur=e(T["sur"] % C["num"]), gros=gros, pill1=e(pill1),
-                         pill2=e(T["pills"][1]), dates=e(C["dates"]), lg="ENGLISH" if lang == "en" else "FRANÇAIS")
+                         pill2=e(T["pills"][1]), dates=e(C["dates"][lang] if isinstance(C["dates"], dict) else C["dates"]), lg="ENGLISH" if lang == "en" else "FRANÇAIS")
 
 
 def kit_episode(code, dossier):
     """Kit d'un seul épisode (publication en série, comme la philo) : <code>-youtube.txt, <code>.<langue>.srt, miniature."""
     ep = episode(code)
-    lang = "fr" if re.match(r"h\df-", code) else "en"
-    chap = "H" + code[1]
-    C, T = CHAPITRES[chap], TXT[lang]
+    lang = "fr" if re.match(r"[hg]\df-", code) else "en"
+    chap = code[0].upper() + code[1]
+    geo = chap.startswith("G")
+    C, T = CHAPITRES[chap], dict(TXT[lang])
+    if geo:
+        T["mat"] = "Geography" if lang == "en" else "Géographie"
+        if lang == "fr":
+            T["pills"] = (T["pills"][0], "Composition & étude de doc")
     n = int(code.split("-")[-1])
     notion = ep["notion"]
     ep_lbl = "Ep." if lang == "en" else "Ép."
     suff = ["DNL History Terminale", "DNL History", ""] if lang == "en" else ["Histoire Terminale", "Histoire", ""]
+    if geo:
+        suff = ["DNL Geography Terminale", "DNL Geography", ""] if lang == "en" else ["Géographie Terminale", "Géographie", ""]
     for sf in suff:
         titre = "%s %d · %s | %s" % (ep_lbl, n, ep["titre"], C["gros"][lang]) + (" · " + sf if sf else "")
         if len(titre) <= 100:
@@ -316,18 +334,32 @@ def kit_episode(code, dossier):
                  "Animated maps, archive images, key dates, figures and documents. About %d min." % (n, notion, C["num"], round(ep["dur"] / 60)))
         serie = "The whole series, episode by episode: see the playlist « %s · DNL History »." % notion
         contenu = "Content: the DNL History course of Terminale, as written on the revision site; animated maps of the site."
+        if geo:
+            intro = ("Episode %d of the series « %s » (theme %d of Terminale geography, in English: DNL / European section). "
+                     "Maps, photographs, key figures and documents. About %d min." % (n, notion, C["num"], round(ep["dur"] / 60)))
+            serie = "The whole series, episode by episode: see the playlist « %s · DNL Geography »." % notion
+            contenu = "Content: the DNL Geography course of Terminale, as written on the revision site; maps of the site."
     else:
         intro = ("Épisode %d de la série « %s » (chapitre %d d'histoire de Terminale). "
                  "Cartes animées, images d'archives, dates, chiffres et documents clés. Environ %d min." % (n, notion, C["num"], round(ep["dur"] / 60)))
         serie = "Toute la série, épisode par épisode : voir la playlist « %s · Histoire Terminale »." % notion
         contenu = "Contenu : le cours d'histoire de Terminale, tel qu'il est rédigé sur le site de révision ; cartes animées du site."
+        if geo:
+            intro = ("Épisode %d de la série « %s » (thème %d de géographie de Terminale). "
+                     "Cartes, photographies, chiffres et documents clés. Environ %d min." % (n, notion, C["num"], round(ep["dur"] / 60)))
+            serie = "Toute la série, épisode par épisode : voir la playlist « %s · Géographie Terminale »." % notion
+            contenu = "Contenu : le cours de géographie de Terminale, tel qu'il est rédigé sur le site de révision ; cartes du site."
     assert len(titre) <= 100, (len(titre), titre)
     vus, ch = set(), []
     for s in ep["scenes"]:
         c = s.get("chap")
         if c and c not in vus:
             vus.add(c); ch.append([s["t0"], c])
-    ch.insert(0, [0, ep["titre"]])
+    if ch and ch[0][0] < 10:   # YouTube : chaque chapitre dure au moins 10 s, le premier part de 0:00
+        ch[0][0] = 0
+    else:
+        ch.insert(0, [0, ep["titre"]])
+    ch = [x for i, x in enumerate(ch) if i == 0 or x[0] - ch[i - 1][0] >= 10]
     chapitres = ["%s %s" % (hms(t), c) for t, c in ch]
     credits = [c for c in ep.get("credits", []) if not re.match(r"(Content|Contenu|Narration|Voix|Music|Musique)", c)]
     base = code.replace("f-", "-")
@@ -353,7 +385,7 @@ def kit_episode(code, dossier):
     blocs = ["TITRE (%d caractères)" % len(titre), titre, "", "DESCRIPTION (%d caractères)" % len(desc_txt), desc_txt, "",
              "TAGS", ", ".join(tags), "", "COMMENTAIRE ÉPINGLÉ (%d caractères)" % len(comm), comm, "",
              "RÉGLAGES CONSEILLÉS"] + [x % code if "%s" in x else x for x in T["reglages"]] + [
-             "Playlist : « %s » (un épisode après l'autre, dans l'ordre)." % (notion + (" · DNL History" if lang == "en" else " · Histoire Terminale"))]
+             "Playlist : « %s » (un épisode après l'autre, dans l'ordre)." % (notion + ((" · DNL Geography" if lang == "en" else " · Géographie Terminale") if geo else (" · DNL History" if lang == "en" else " · Histoire Terminale")))]
     os.makedirs(dossier, exist_ok=True)
     open(os.path.join(dossier, code + "-youtube.txt"), "w", encoding="utf-8").write("\n".join(blocs) + "\n")
     sous = []
@@ -362,7 +394,7 @@ def kit_episode(code, dossier):
     open(os.path.join(dossier, "%s.%s.srt" % (code, lang)), "w", encoding="utf-8").write(
         "\n".join("%d\n%s --> %s\n%s\n" % (i, hms(a_, True), hms(b_, True), x) for i, (a_, b_, x) in enumerate(sous, 1)))
     C2 = dict(C, img=img, gros={lang: ep["titre"]})
-    T2 = dict(T, sur=(T["mat"] + " · Ch. %d" + (" · Ep. %d" % n if lang == "en" else " · Ép. %d" % n)))
+    T2 = dict(T, sur=(T["mat"] + (" · Theme %d" if lang == "en" else " · Thème %d") * geo + " · Ch. %d" * (not geo) + (" · Ep. %d" % n if lang == "en" else " · Ép. %d" % n)))
     T2["pills"] = (C["gros"][lang] + " · %d min" % round(ep["dur"] / 60) + "%.0s%.0s", T["pills"][1] if n == len(SERIE_N[chap]) - 1 else
                    ("Episode %d/%d" % (n, len(SERIE_N[chap])) if lang == "en" else "Épisode %d/%d" % (n, len(SERIE_N[chap]))))
     open(os.path.join(dossier, code + "-miniature.html"), "w", encoding="utf-8").write(
@@ -370,7 +402,7 @@ def kit_episode(code, dossier):
     print("%s : %s · %d chapitres · %d sous-titres · description %d · image %s" % (code, titre, len(chapitres), len(sous), len(desc_txt), img))
 
 
-SERIE_N = {"H1": range(1, 7), "H2": range(1, 10), "H3": range(1, 8)}
+SERIE_N = {"H1": range(1, 7), "H2": range(1, 10), "H3": range(1, 8), "G1": range(1, 9)}
 
 # Photo de miniature imposée quand la première image de l'épisode est déjà prise par un autre épisode de la même
 # série (chaque miniature d'une série doit avoir sa propre photo) ; chemin « / » = fichier de outils/serie-dnl/miniatures.
@@ -382,6 +414,10 @@ MINI = {
     "h3-4": ("/h3-lettland-1941.jpg", "German advance through Latvia, 1941 (Bundesarchiv, Bild 101I-009-0870-23A, via Wikimedia Commons, CC BY-SA 3.0 DE).", "avance allemande en Lettonie, 1941 (Bundesarchiv, Bild 101I-009-0870-23A, via Wikimedia Commons, CC BY-SA 3.0 DE)."),
     "h3-5": ("/h3-treblinka-stones.jpg", "the stones of the Treblinka memorial (Adrian Grycuk, via Wikimedia Commons, CC BY-SA 3.0 PL).", "les pierres du mémorial de Treblinka (Adrian Grycuk, via Wikimedia Commons, CC BY-SA 3.0 PL)."),
     "h3-6": ("h3-churchill.jpg", "Winston Churchill, Ottawa, December 1941, by Yousuf Karsh (Library and Archives Canada, via Wikimedia Commons, CC BY 2.0).", "Winston Churchill, Ottawa, décembre 1941, par Yousuf Karsh (Bibliothèque et Archives Canada, via Wikimedia Commons, CC BY 2.0)."),
+    "g1-2": ("g1-e2-nodules.jpg", "manganese nodules (Hannes Grobe, via Wikimedia Commons, CC BY-SA 4.0).", "nodules de manganèse (Hannes Grobe, via Wikimedia Commons, CC BY-SA 4.0)."),
+    "g1-5": ("g1-e5-fiery-cross.jpg", "Fiery Cross Reef, 2020 (SkySat, via Wikimedia Commons, CC BY 2.0).", "le récif de Fiery Cross, 2020 (SkySat, via Wikimedia Commons, CC BY 2.0)."),
+    "g1-7": ("g1-e3-hormuz.jpg", "the Strait of Hormuz seen from space (NASA, MODIS Land Rapid Response Team, via Wikimedia Commons, public domain).", "le détroit d'Ormuz vu de l'espace (NASA, MODIS Land Rapid Response Team, via Wikimedia Commons, domaine public)."),
+    "g1-8": ("g1-e1-yangshan.jpg", "Yangshan Deep-water Harbour (Alex Needham, via Wikimedia Commons, public domain).", "le port en eau profonde de Yangshan (Alex Needham, via Wikimedia Commons, domaine public)."),
     "h3-7": ("/h3-stalingrad-ruins.jpg", "Stalingrad in ruins, 1942 (Heine, Bundesarchiv, Bild 183-B22800, via Wikimedia Commons, CC BY-SA 3.0 DE).", "Stalingrad en ruines, 1942 (Heine, Bundesarchiv, Bild 183-B22800, via Wikimedia Commons, CC BY-SA 3.0 DE)."),
 }
 
