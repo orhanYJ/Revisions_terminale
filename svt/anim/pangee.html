@@ -47,12 +47,13 @@
     </figure>
     <section class="panel" aria-label="Explications et commandes">
       <ul class="legend">
-        <li><span class="sw" style="background:#DCC48E"></span>Laurasie, au début (Amérique du Nord, Europe, Asie)</li>
-        <li><span class="sw" style="background:#B9C79A"></span>Gondwana, au début (Amérique du Sud, Afrique, Inde, Antarctique, Australie)</li>
-        <li><span class="sw" style="background:#D39A66"></span>continents dont parle l'étape</li>
-        <li><span class="sw" style="background:#D6CBB0"></span>terres</li>
-        <li><span class="sw" style="background:#294A6B"></span>océan</li>
-        <li><span class="sw" style="background:#7A2E22"></span>repères : France, Alpes, Afar</li>
+        <li><span class="sw" style="background:#DEC58E"></span>Laurasie, au début (Amérique du Nord, Europe, Asie)</li>
+        <li><span class="sw" style="background:#B9C898"></span>Gondwana, au début (Amérique du Sud, Afrique, Inde, Antarctique, Australie)</li>
+        <li><span class="sw" style="background:#D88C58"></span>continents dont parle l'étape</li>
+        <li><span class="sw" style="background:#D9CDB0"></span>terres</li>
+        <li><span class="sw" style="background:#7FB0D4"></span>mers peu profondes, au bord des continents</li>
+        <li><span class="sw" style="background:#21466A"></span>océan</li>
+        <li><span class="sw" style="background:#8E3122"></span>repères : France, Alpes, Afar</li>
       </ul>
       <div class="cap" id="cap" aria-live="polite">
         <p class="stepno" id="stepNo"></p>
@@ -164,7 +165,7 @@ const milieu = (a, b) => { const m = [a[0]+b[0], a[1]+b[1], a[2]+b[2]], n = Math
    les continents dont parle l'étape passent en orange */
 const GR = ['an','as','eu','ai','af','ar','in','ma','au','at'];
 const LAUR = {an:1, eu:1, ai:1};
-const TERRE = '#D6CBB0', TL = '#DCC48E', TG = '#B9C79A', FOCUS = '#D39A66', OCEAN = '#294A6B', MER = '#BFD7EE';
+const TERRE = '#D9CDB0', TL = '#DEC58E', TG = '#B9C898', FOCUS = '#D88C58', MER = '#D3E5F4', MERH = '#173452';
 const ADRIA = G.A.adria[2];
 /* qui est en orange, et quand */
 const FOC = [[13, 28, ['an','af']], [28, 44, ['eu','af']], [44, 59, ['as','af']], [59, 88, ['eu','af']], [88, 103, ['ar','af']]];
@@ -196,9 +197,19 @@ const PERIODES = [[299,252,'Permien'],[252,201,'Trias'],[201,145,'Jurassique'],[
 const periode = a => (PERIODES.find(p => a <= p[0] + .01 && a > p[1] - .01) || PERIODES[0]);
 /* projection fixe : la carte ne se déplace jamais, seuls les continents bougent */
 const CLO = 12;
-const proj = d3.geoNaturalEarth1().rotate([-CLO, 0]).scale(94).translate([200, 204]).precision(.8);
+const proj = d3.geoNaturalEarth1().rotate([-CLO, 0]).scale(94).translate([200, 231]).precision(.8);
 const gp = d3.geoPath(proj);
 const SPH = gp({type:'Sphere'}), GRAT = gp(d3.geoGraticule().step([30,30])());
+
+const EQ = gp({type:'LineString', coordinates:[[CLO - 179.9, 0], [CLO - 60, 0], [CLO, 0], [CLO + 60, 0], [CLO + 179.9, 0]]});
+const clair = (c, k) => mix(c, '#FFFFFF', k), sombre = (c, k) => mix(c, '#000000', k);
+const DEFS = `<defs>
+ <radialGradient id="pgOc" cx="200" cy="231" r="290" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2F5C84"/><stop offset=".55" stop-color="#21466A"/><stop offset="1" stop-color="#0E2136"/></radialGradient>
+ <pattern id="pgGrain" width="48" height="48" patternUnits="userSpaceOnUse"><g fill="#3A2E18" fill-opacity=".10"><circle cx="11.3" cy="5.0" r="0.55"/><circle cx="23.0" cy="4.3" r="0.45"/><circle cx="19.3" cy="44.1" r="0.45"/><circle cx="10.7" cy="25.8" r="0.55"/><circle cx="37.4" cy="39.7" r="0.55"/><circle cx="10.3" cy="44.5" r="0.7"/><circle cx="38.7" cy="38.4" r="0.45"/><circle cx="7.9" cy="13.9" r="0.7"/><circle cx="46.1" cy="40.7" r="0.55"/><circle cx="4.2" cy="29.1" r="0.7"/><circle cx="18.6" cy="11.9" r="0.45"/><circle cx="22.7" cy="4.3" r="0.7"/><circle cx="40.3" cy="0.3" r="0.55"/><circle cx="27.5" cy="42.4" r="0.7"/><circle cx="9.4" cy="20.3" r="0.55"/><circle cx="20.7" cy="7.7" r="0.55"/><circle cx="12.5" cy="38.3" r="0.45"/><circle cx="2.2" cy="30.1" r="0.55"/><circle cx="24.9" cy="31.1" r="0.7"/><circle cx="16.5" cy="47.9" r="0.45"/><circle cx="3.2" cy="43.8" r="0.7"/><circle cx="30.4" cy="13.3" r="0.55"/><circle cx="20.9" cy="28.3" r="0.7"/><circle cx="26.8" cy="43.4" r="0.45"/><circle cx="40.3" cy="34.0" r="0.55"/><circle cx="36.7" cy="29.5" r="0.45"/><circle cx="5.9" cy="44.9" r="0.55"/><circle cx="22.0" cy="2.1" r="0.7"/><circle cx="4.0" cy="46.3" r="0.55"/><circle cx="35.3" cy="46.1" r="0.45"/><circle cx="15.5" cy="15.4" r="0.45"/><circle cx="37.2" cy="19.7" r="0.7"/><circle cx="32.6" cy="3.7" r="0.7"/><circle cx="9.2" cy="21.3" r="0.45"/><circle cx="12.0" cy="28.7" r="0.45"/><circle cx="15.9" cy="0.5" r="0.45"/><circle cx="21.8" cy="17.5" r="0.55"/><circle cx="47.9" cy="27.4" r="0.55"/><circle cx="47.1" cy="20.3" r="0.45"/><circle cx="5.5" cy="3.0" r="0.7"/><circle cx="8.1" cy="32.5" r="0.45"/><circle cx="29.1" cy="26.2" r="0.7"/><circle cx="12.0" cy="47.9" r="0.45"/><circle cx="40.1" cy="14.1" r="0.55"/><circle cx="31.3" cy="9.6" r="0.45"/><circle cx="11.6" cy="19.7" r="0.45"/><circle cx="10.5" cy="21.3" r="0.7"/><circle cx="42.7" cy="39.9" r="0.55"/><circle cx="9.0" cy="1.8" r="0.55"/><circle cx="11.6" cy="10.0" r="0.45"/><circle cx="20.0" cy="12.6" r="0.55"/><circle cx="2.5" cy="44.5" r="0.7"/><circle cx="5.6" cy="27.3" r="0.7"/><circle cx="31.4" cy="38.0" r="0.7"/><circle cx="1.9" cy="18.6" r="0.55"/><circle cx="10.1" cy="41.9" r="0.45"/><circle cx="16.2" cy="31.5" r="0.7"/><circle cx="15.1" cy="20.2" r="0.45"/><circle cx="31.4" cy="32.9" r="0.55"/><circle cx="16.2" cy="18.8" r="0.55"/><circle cx="3.6" cy="46.6" r="0.7"/><circle cx="32.1" cy="2.1" r="0.7"/><circle cx="6.1" cy="46.5" r="0.7"/><circle cx="41.1" cy="41.8" r="0.7"/><circle cx="30.5" cy="27.3" r="0.7"/><circle cx="19.4" cy="18.7" r="0.45"/><circle cx="10.1" cy="7.5" r="0.7"/><circle cx="42.1" cy="5.6" r="0.55"/><circle cx="42.1" cy="26.4" r="0.45"/><circle cx="7.8" cy="29.2" r="0.7"/></g></pattern>
+ <linearGradient id="pgHaut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08111F" stop-opacity=".92"/><stop offset=".6" stop-color="#08111F" stop-opacity=".55"/><stop offset="1" stop-color="#08111F" stop-opacity="0"/></linearGradient>
+ <linearGradient id="pgBas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08111F" stop-opacity="0"/><stop offset=".45" stop-color="#08111F" stop-opacity=".6"/><stop offset="1" stop-color="#08111F" stop-opacity=".92"/></linearGradient>
+</defs>`;
+const SERIF = `font-family="Georgia,'Noto Serif','Times New Roman',serif"`;
 
 function draw(c){
   const {t} = c;
@@ -207,7 +218,11 @@ function draw(c){
   const st = {};
   let cells = '', sp = '', fx = '', lab = '';
 
-  cells += `<path d="${SPH}" fill="${OCEAN}"/><path d="${GRAT}" fill="none" stroke="#9CC4E8" stroke-opacity=".10" stroke-width=".6"/>`;
+  /* l'océan : un bleu profond, plus clair au centre ; les parallèles à peine visibles, l'équateur en tirets */
+  cells += DEFS + `<rect x="-20" y="-20" width="440" height="470" fill="url(#pgOc)"/>`;
+  cells += `<path d="${GRAT}" fill="none" stroke="#B4D2EC" stroke-opacity=".07" stroke-width=".6"/>`;
+  cells += `<path d="${EQ}" fill="none" stroke="#B4D2EC" stroke-opacity=".28" stroke-width=".8" stroke-dasharray="3 3"/>`;
+
   const qk = QS.map((_, k) => quat(k, Math.max(age, .4)));
   const parG = {};
   for(const p of PARTS){
@@ -217,75 +232,97 @@ function draw(c){
     const d = gp({type:'Polygon', coordinates:[ring]});
     if(d){ const g = p.k === ADRIA ? 'af' : GR[p.g]; (parG[g] = parG[g] || []).push(d); }
   }
+  const tout = Object.values(parG).map(L => L.join('')).join('');
+  /* plateaux continentaux : un liseré de mer peu profonde autour des terres */
+  cells += `<path d="${tout}" fill="none" stroke="#5B8FB8" stroke-opacity=".16" stroke-width="17" stroke-linejoin="round"/>`;
+  cells += `<path d="${tout}" fill="none" stroke="#7FB0D4" stroke-opacity=".30" stroke-width="9.5" stroke-linejoin="round"/>`;
+  /* les continents de l'étape : un halo chaud */
   const kPan = 1 - kAt(t, 24, 29);
+  const W8 = {};
+  for(const g of GR) if(parG[g]){ W8[g] = poids(g, t);
+    if(W8[g] > .01) cells += `<path d="${parG[g].join('')}" fill="none" stroke="#F0A867" stroke-opacity="${op(.42*W8[g])}" stroke-width="11" stroke-linejoin="round"/>`; }
+  /* une ombre douce sous les terres, le trait de côte, puis les terres, éclairées par le haut à gauche */
+  cells += `<path d="${tout}" transform="translate(1.6 2.4)" fill="#06101C" fill-opacity=".35" stroke="#06101C" stroke-opacity=".35" stroke-width="4.5" stroke-linejoin="round"/>`;
+  cells += `<path d="${tout}" fill="none" stroke="#0C1B2C" stroke-opacity=".7" stroke-width="5.4" stroke-linejoin="round"/>`;
+  let grad = '<defs>';
   for(const g of GR) if(parG[g]){
-    const base = mix(TERRE, LAUR[g] ? TL : TG, kPan), col = mix(base, FOCUS, poids(g, t));
-    cells += `<path d="${parG[g].join('')}" fill="${col}" stroke="${col}" stroke-width="4.5" stroke-linejoin="round"/>`;
+    const base = mix(TERRE, LAUR[g] ? TL : TG, kPan), col = mix(base, FOCUS, W8[g]);
+    grad += `<linearGradient id="pgL${g}" x1="40" y1="60" x2="330" y2="350" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${clair(col, .16)}"/><stop offset="1" stop-color="${sombre(col, .13)}"/></linearGradient>`;
   }
-  cells += `<path d="${SPH}" fill="none" stroke="#9CC4E8" stroke-opacity=".45" stroke-width="1.1"/>`;
+  cells += grad + '</defs>';
+  for(const g of GR) if(parG[g])
+    cells += `<path d="${parG[g].join('')}" fill="url(#pgL${g})" stroke="url(#pgL${g})" stroke-width="4.5" stroke-linejoin="round"/>`;
+  cells += `<path d="${tout}" fill="url(#pgGrain)"/>`;
 
-  /* noms : fondus lents, jamais plus de quelques-uns à la fois */
-  const nom = (v, s, va, o={}) => { if(va <= 0) return ''; const p = P(v); return tx(p[0] + (o.dx||0), p[1] + (o.dy||0), s, {sz:o.sz||10, col:o.col||'#3A3020', v:va, w:800, it:o.it||0, halo:o.halo||'#EFE6D0'}); };
-  const mer = (v, s, va, o={}) => nom(v, s, va, Object.assign({col:MER, it:1, sz:10.5, halo:OCEAN}, o));
+  /* noms : les continents en capitales espacées, les océans en italique, comme sur un atlas */
+  const nom = (v, s, va, o={}) => { if(va <= 0) return ''; const p = P(v);
+    return `<text x="${f(p[0] + (o.dx||0))}" y="${f(p[1] + (o.dy||0))}" dy=".36em" font-size="${o.sz||9}" font-weight="800" letter-spacing="${o.ls == null ? 1.3 : o.ls}" fill="#3B301D" text-anchor="middle" stroke="#F1E8D2" stroke-opacity=".85" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" opacity="${op(va)}"${o.serif ? ' ' + SERIF : ''}>${s}</text>`; };
+  const merXY = (x, y, s, va, o={}) => va <= 0 ? '' :
+    `<text x="${f(x)}" y="${f(y)}" dy=".36em" ${SERIF} font-size="${o.sz||10.5}" font-style="italic" letter-spacing=".5" fill="${MER}" text-anchor="${o.a||'middle'}" stroke="${MERH}" stroke-opacity=".8" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke" opacity="${op(va*.95)}">${s}</text>`;
+  const mer = (v, s, va, o={}) => { const p = P(v); return merXY(p[0] + (o.dx||0), p[1] + (o.dy||0), s, va, o); };
   const V = (a, b) => vis(t, a, b, 1.4, 1.4);
 
-  lab += nom(pos('af', age), 'PANGÉE', V(1, 13), {sz:16, dy:-8});
-  lab += nom(pos('eu', age), 'LAURASIE', V(3, 14), {sz:11, dx:-30, dy:-14});
-  lab += nom(pos('afSW', age), 'GONDWANA', V(3, 14), {sz:11, dy:22});
-  lab += tx(46, 112, 'Panthalassa', {sz:11, it:1, col:MER, v:V(4, 16), halo:OCEAN, a:'start'});
-  lab += mer(milieu(pos('ai', age), pos('inN', age)), 'Téthys', V(4, 58), {dx:8});
+  lab += nom(pos('af', age), 'PANGÉE', V(1, 13), {sz:17, dy:-8, ls:6, serif:1});
+  lab += nom(pos('eu', age), 'LAURASIE', V(3, 14), {sz:10, dx:-30, dy:-14, ls:3});
+  lab += nom(pos('afSW', age), 'GONDWANA', V(3, 14), {sz:10, dy:22, ls:3});
+  lab += merXY(48, 112, 'Panthalassa', V(4, 16), {sz:12, a:'start'});
+  lab += mer(milieu(pos('ai', age), pos('inN', age)), 'Téthys', V(4, 58), {dx:8, sz:11.5});
   lab += mer(milieu(pos('naE', age), pos('afW', age)), 'Atlantique central', V(25, 43), {dx:-14, sz:10});
   lab += mer(milieu(pos('saE', age), pos('afSW', age)), 'Atlantique Sud', V(47, 58), {dx:4, dy:22, sz:10});
-  lab += mer(milieu(pos('naE', age), pos('afW', age)), 'Atlantique', V(59, END + 2), {dx:-10});
-  lab += mer(milieu(pos('in', age), pos('afSW', age)), 'océan Indien', V(62, END + 2), {dx:10, dy:16, sz:10});
+  lab += mer(milieu(pos('naE', age), pos('afW', age)), 'Atlantique', V(59, END + 2), {dx:-10, sz:11});
+  lab += mer(milieu(pos('in', age), pos('afSW', age)), 'océan Indien', V(62, END + 2), {dx:10, dy:16, sz:10.5});
+  lab += merXY(48, 224, 'équateur', V(2, END + 2), {sz:8, a:'start'});
   const vC = V(104, END + 2);
-  lab += nom(pos('an', age), 'AMÉRIQUE DU NORD', vC, {sz:9});
-  lab += nom(pos('as', age), 'AMÉRIQUE DU SUD', vC, {sz:9});
-  lab += nom(pos('af', age), 'AFRIQUE', V(13, END + 2), {sz:10, dx:8});
-  lab += nom(pos('eu', age), 'EUROPE', V(29, END + 2), {sz:9.5, dy:-12});
-  lab += nom(pos('ai', age), 'ASIE', vC, {sz:10});
-  lab += nom(pos('in', age), 'INDE', vC, {sz:9});
-  lab += nom(pos('au', age), 'AUSTRALIE', vC, {sz:9});
-  lab += nom(pos('at', age), 'ANTARCTIQUE', vC, {sz:9, dy:-4});
-  lab += nom(pos('an', age), 'AMÉRIQUE DU NORD', V(14, 27), {sz:9});
-  lab += nom(pos('as', age), 'AMÉRIQUE DU SUD', V(45, 58), {sz:9, dx:-30, dy:10});
-  lab += nom(pos('ar', age), 'ARABIE', V(89, 102), {sz:9, dx:6});
+  lab += nom(pos('an', age), 'AMÉRIQUE DU NORD', vC, {sz:8});
+  lab += nom(pos('as', age), 'AMÉRIQUE DU SUD', vC, {sz:8});
+  lab += nom(pos('af', age), 'AFRIQUE', V(13, END + 2), {sz:9.5, dx:8, ls:2});
+  lab += nom(pos('eu', age), 'EUROPE', V(29, END + 2), {sz:8.5, dy:-12});
+  lab += nom(pos('ai', age), 'ASIE', vC, {sz:10, ls:3});
+  lab += nom(pos('in', age), 'INDE', vC, {sz:8});
+  lab += nom(pos('au', age), 'AUSTRALIE', vC, {sz:8});
+  lab += nom(pos('at', age), 'ANTARCTIQUE', vC, {sz:8, dy:-4, ls:2});
+  lab += nom(pos('an', age), 'AMÉRIQUE DU NORD', V(14, 27), {sz:8});
+  lab += nom(pos('as', age), 'AMÉRIQUE DU SUD', V(45, 58), {sz:8, dx:-30, dy:10});
+  lab += nom(pos('ar', age), 'ARABIE', V(89, 102), {sz:8, dx:6});
 
   /* repères : un seul ton, sobres */
-  const RG = '#7A2E22';
+  const RG = '#8E3122', RGH = '#F4ECD6';
+  const rep = (x, y, s, v, dx, dy) => v <= 0 ? '' : `<text x="${f(x + dx)}" y="${f(y + dy)}" dy=".36em" font-size="9" font-weight="800" letter-spacing=".4" fill="${RG}" text-anchor="start" stroke="${RGH}" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke" opacity="${op(v)}">${s}</text>`;
   const pf = P(pos('france', age)); st.france = pf;
-  fx += `<circle cx="${f(pf[0])}" cy="${f(pf[1])}" r="3" fill="${RG}" stroke="#F4EEDD" stroke-width="1.2"/>`;
-  lab += tx(pf[0] + 6, pf[1] - 6, 'France', {sz:9.5, a:'start', col:RG, halo:'#EFE6D0', v:1 - kAt(t, 27, 29)});
+  { const v = 1 - kAt(t, 27, 29);
+    const vp = 1 - kAt(t, 80, 83); if(vp > 0) fx += `<circle cx="${f(pf[0])}" cy="${f(pf[1])}" r="3" fill="${RG}" stroke="${RGH}" stroke-width="1.3" opacity="${op(vp)}"/>`;
+    lab += rep(pf[0], pf[1], 'France', v, 6, -7); }
   st.alpin = P(milieu(pos('eu2', age), pos('adria', age)));
   { const va = V(30, 72); if(va > 0){ const p = st.alpin;
-      fx += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="7.5" fill="none" stroke="${MER}" stroke-width="1.6" opacity="${op(va)}"/>`;
-      lab += tx(p[0] + 10, p[1] - 12, 'océan alpin', {sz:9.5, it:1, col:MER, halo:OCEAN, a:'start', v:va}); } }
+      fx += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="8" fill="#BFE0F7" fill-opacity="${op(.16*va)}" stroke="#D8ECFA" stroke-width="1.2" stroke-dasharray="2.4 1.8" opacity="${op(va)}"/>`;
+      lab += merXY(p[0] + 11, p[1] - 12, 'océan alpin', va, {sz:10, a:'start'}); } }
   if(age <= 40){
     const p = P(pos('alpes', age)), v = kAt(t, 80, 83);
     if(v > 0){
-      fx += `<path d="M${f(p[0]-5.5)} ${f(p[1]+3)}L${f(p[0])} ${f(p[1]-5)}L${f(p[0]+5.5)} ${f(p[1]+3)}Z" fill="#FFFFFF" stroke="${RG}" stroke-width="1.2" opacity="${op(v)}"/>`;
-      lab += tx(p[0] + 8, p[1] + 9, 'Alpes', {sz:9.5, a:'start', col:RG, halo:'#EFE6D0', v});
+      fx += `<path d="M${f(p[0]-5.5)} ${f(p[1]+3.2)}L${f(p[0])} ${f(p[1]-5)}L${f(p[0]+5.5)} ${f(p[1]+3.2)}Z" fill="#FBF6EA" stroke="${RG}" stroke-width="1.3" stroke-linejoin="round" opacity="${op(v)}"/>`;
+      lab += rep(p[0], p[1], 'Alpes', v, 8, 9);
     }
   }
   if(age <= 31){
     const p = P(pos('afar', age)), v = kAt(t, 90, 93);
     if(v > 0){
-      fx += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="3.6" fill="${RG}" stroke="#F4EEDD" stroke-width="1.2" opacity="${op(v)}"/>`;
-      lab += tx(p[0] + 7, p[1] + 9, 'Afar', {sz:9.5, a:'start', col:RG, halo:'#EFE6D0', v});
+      fx += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="3.4" fill="${RG}" stroke="${RGH}" stroke-width="1.3" opacity="${op(v)}"/>`;
+      lab += rep(p[0], p[1], 'Afar', v, 7, 1);
     }
   }
 
-  /* date et frise, en gris */
-  const pe = periode(age);
-  lab += `<rect x="40" y="10" width="124" height="42" rx="10" fill="#0E1A28" fill-opacity=".85" stroke="#9CC4E8" stroke-opacity=".35"/>`;
-  lab += `<text x="50" y="28" font-size="18" font-weight="800" fill="${W}" text-anchor="start">${age < .5 ? "aujourd'hui" : Math.round(age) + ' Ma'}</text>`;
-  lab += `<text x="50" y="44" font-size="10.5" font-weight="700" fill="${MU}" text-anchor="start">${pe[2]}</text>`;
-  const X0 = 44, X1 = 356, xa = a => X1 - (X1 - X0)*a/300;
-  lab += `<rect x="${X0 - 4}" y="398" width="${X1 - X0 + 8}" height="28" rx="8" fill="#0E1A28" fill-opacity=".7"/>`;
-  lab += `<rect x="${X0}" y="414" width="${X1 - X0}" height="5" rx="2.5" fill="#4A5A6C"/><rect x="${f(xa(age))}" y="414" width="${f(X1 - xa(age))}" height="5" rx="2.5" fill="#9CB0C4"/>`;
-  for(const [a] of PERIODES.slice(1)) lab += `<path d="M${f(xa(a))} 413v7" stroke="#0E1A28" stroke-width="1.2"/>`;
-  for(const a of [300, 250, 200, 150, 100, 50, 0]) lab += `<text x="${f(xa(a))}" y="408" font-size="8.5" font-weight="700" fill="${MU}" text-anchor="middle">${a}</text>`;
-  lab += `<circle cx="${f(xa(age))}" cy="416.5" r="4" fill="${W}" stroke="#0E1A28" stroke-width="1.4"/>`;
+  /* bandeaux sombres en haut et en bas : la date et la frise s'y lisent sans cadre */
+  lab += `<path d="M-20 -20H420V62H-20Z" fill="#0B1626"/><path d="M-20 62H420" stroke="#B4D2EC" stroke-opacity=".18"/><path d="M-20 384H420V450H-20Z" fill="#0B1626"/><path d="M-20 384H420" stroke="#B4D2EC" stroke-opacity=".18"/>`;
+  const pe = periode(age), A = age < .5 ? '' : String(Math.round(age));
+  lab += A ? `<text x="44" y="32" text-anchor="start" font-size="25" font-weight="800" fill="#F6F2E8" letter-spacing="-.3">${A}<tspan font-size="12" font-weight="700" fill="#C7D3E1" dx="4">millions d'années</tspan></text>`
+           : `<text x="44" y="32" text-anchor="start" font-size="22" font-weight="800" fill="#F6F2E8">Aujourd'hui</text>`;
+  lab += `<text x="44" y="50" text-anchor="start" font-size="9" font-weight="800" letter-spacing="2.2" fill="#93A6BC">${pe[2].toUpperCase()}</text>`;
+  /* la frise : un trait fin, les périodes en repères discrets */
+  const X0 = 44, X1 = 356, xa = a => X1 - (X1 - X0)*a/300, xg = xa(age);
+  lab += `<path d="M${X0} 410H${X1}" stroke="#3C4D62" stroke-width="3" stroke-linecap="round"/><path d="M${X0} 410H${f(xg)}" stroke="#C9D6E4" stroke-width="3" stroke-linecap="round"/>`;
+  for(const [a] of PERIODES.slice(1)) lab += `<circle cx="${f(xa(a))}" cy="410" r="1.4" fill="#0B1626"/>`;
+  for(const a of [300, 250, 200, 150, 100, 50, 0]) lab += `<text x="${f(xa(a))}" y="398" font-size="8" font-weight="700" fill="#7F93AA" text-anchor="middle">${a}</text>`;
+  lab += `<circle cx="${f(xg)}" cy="410" r="8" fill="#F6F2E8" fill-opacity=".14"/><circle cx="${f(xg)}" cy="410" r="4.2" fill="#F6F2E8" stroke="#0B1626" stroke-width="1.4"/>`;
 
   return {tf:'', cells, sp, fx, lab, st};
 }
