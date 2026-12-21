@@ -15,7 +15,7 @@
   </header>
   <div class="player">
     <figure class="stage">
-      <svg id="scene" viewBox="0 0 400 430" role="img" aria-label="Animation : le globe terrestre de 300 millions d'années à aujourd'hui ; la Pangée se fragmente, l'Atlantique et l'océan alpin s'ouvrent, l'Afrique remonte vers l'Europe, l'Afar commence à se déchirer">
+      <svg id="scene" viewBox="0 0 400 430" role="img" aria-label="Animation : la carte du monde de 300 millions d'années à aujourd'hui ; la Pangée se fragmente, l'Atlantique et l'océan alpin s'ouvrent, l'Afrique remonte vers l'Europe, l'Afar commence à se déchirer">
         <defs>
           <radialGradient id="field" cx="50%" cy="47%" r="62%"><stop offset="0" stop-color="#15223A"/><stop offset=".7" stop-color="#0B1322"/><stop offset="1" stop-color="#060A12"/></radialGradient>
           <radialGradient id="cyto" gradientUnits="userSpaceOnUse" cx="200" cy="190" r="240"><stop offset="0" stop-color="#1A2E52"/><stop offset="1" stop-color="#0F1B33"/></radialGradient>
@@ -47,12 +47,12 @@
     </figure>
     <section class="panel" aria-label="Explications et commandes">
       <ul class="legend">
-        <li><span class="sw" style="background:linear-gradient(90deg,#D49A5C,#E6BD6A,#C48B57)"></span>continents de la Laurasie (Amérique du Nord, Europe, Asie)</li>
-        <li><span class="sw" style="background:linear-gradient(90deg,#76AE66,#92C274,#5FA88C)"></span>continents du Gondwana (Amérique du Sud, Afrique, Inde…)</li>
-        <li><span class="sw" style="background:#C6D3D6"></span>Antarctique</li>
-        <li><span class="sw" style="background:#17406E"></span>océan</li>
-        <li><span class="sw" style="background:#FFE7A3"></span>France</li>
-        <li><span class="sw" style="background:#FF7A50"></span>Afar</li>
+        <li><span class="sw" style="background:#E3B567"></span>Laurasie (Amérique du Nord, Europe, Asie)</li>
+        <li><span class="sw" style="background:#8CC06C"></span>Gondwana (Amérique du Sud, Afrique, Inde, Antarctique, Australie)</li>
+        <li><span class="sw" style="background:#1B4A7A"></span>océan</li>
+        <li><span class="sw" style="background:#C0392B"></span>France</li>
+        <li><span class="sw" style="background:#FFFFFF"></span>Alpes</li>
+        <li><span class="sw" style="background:#FF5A36"></span>Afar</li>
       </ul>
       <div class="cap" id="cap" aria-live="polite">
         <p class="stepno" id="stepNo"></p>
@@ -80,7 +80,7 @@
       </div>
     </section>
   </div>
-  <p class="note">Positions des continents d'après le modèle de plaques de Müller et al. (2022), calculées avec GPlates. Les continents gardent leurs contours actuels : les côtes et les mers de l'époque étaient différentes.</p>
+  <p class="note">Positions des continents d'après le modèle de plaques de Müller et al. (2022), calculées avec GPlates. Pour qu'on les reconnaisse, les continents gardent leurs contours actuels.</p>
   <section class="quiz" id="quiz" aria-labelledby="quizTitle">
     <h2 id="quizTitle">Vérifie que tu as compris</h2>
     <div class="qcard" id="qcard">
@@ -111,9 +111,9 @@ const G = window.GEO_MONDE, d3 = window.d3;
 const kAt = (tt,a,b) => ease(clamp((tt-a)/(b-a),0,1));
 const vis = (t,a,b,fi=.6,fo=.6) => kAt(t,a,a+fi)*(1 - kAt(t,b-fo,b));
 function tx(x,y,s,o={}){
-  const {sz=11, col=W, a='middle', w=700, v=1, it=0} = o;
+  const {sz=11, col=W, a='middle', w=700, v=1, it=0, halo='#0A1222'} = o;
   if(v <= 0) return '';
-  return `<text x="${f(x)}" y="${f(y)}" dy=".36em" font-size="${sz}" font-weight="${w}" fill="${col}" text-anchor="${a}"${it?' font-style="italic"':''} stroke="#0A1222" stroke-width="3" paint-order="stroke" opacity="${op(v)}">${s}</text>`;
+  return `<text x="${f(x)}" y="${f(y)}" dy=".36em" font-size="${sz}" font-weight="${w}" fill="${col}" text-anchor="${a}"${it?' font-style="italic"':''} stroke="${halo}" stroke-width="3" paint-order="stroke" opacity="${op(v)}">${s}</text>`;
 }
 function boite(x,y,s,o={}){
   const {sz=11, col=W, bord=AMB, v=1} = o;
@@ -147,36 +147,24 @@ const ll = v => [Math.atan2(v[1], v[0])/RAD, Math.asin(clamp(v[2], -1, 1))/RAD];
 /* sens des anneaux : une rotation le conserve, il suffit de le fixer une fois sur la carte actuelle */
 for(const p of PARTS){
   const ring = p.r.map(ll); ring.push(ring[0]);
-  p.inv = d3.geoArea({type:'Polygon', coordinates:[ring]}) > 2*Math.PI;
+  const ar = d3.geoArea({type:'Polygon', coordinates:[ring]});
+  p.inv = ar > 2*Math.PI;
+  /* les petites îles émiettent la carte : on ne garde que les terres de plus de 4 degrés carrés */
+  p.petit = Math.min(ar, 4*Math.PI - ar)/(RAD*RAD) < 4;
 }
 const ANC = {};
 for(const k in G.A){ const [lo, la, b] = G.A[k]; ANC[k] = {v: vec(lo, la), b}; }
 const pos = (k, age) => rotv(quat(ANC[k].b, age), ANC[k].v);
 const milieu = (a, b) => { const m = [a[0]+b[0], a[1]+b[1], a[2]+b[2]], n = Math.hypot(...m); return m.map(x => x/n); };
 
-/* couleurs : continents de la Laurasie en tons chauds, du Gondwana en verts */
+/* couleurs : Laurasie en ocre, Gondwana en vert ; chaque bloc reçoit un contour épais de sa couleur,
+   qui referme les petites fissures entre blocs (les plateaux continentaux faisaient partie des continents) */
 const GR = ['an','as','eu','ai','af','ar','in','ma','au','at'];
-const ADRIA = G.A.adria[2];
-const COUL = {an:'#D49A5C', eu:'#E6BD6A', ai:'#C48B57', as:'#76AE66', af:'#92C274', ar:'#AECB7A', in:'#5FA88C', ma:'#86B98F', au:'#A2C16A', at:'#C6D3D6', ap:'#7FD6AE'};
-const OCEAN = '#17406E';
+const LAUR = {an:1, eu:1, ai:1};
+const CL = '#E3B567', CG = '#8CC06C', OCEAN = '#1B4A7A';
 
-/* ---------- la chronologie : âge et caméra en fonction du temps ---------- */
 const SC = [0, 13, 28, 44, 59, 73, 88, 103], END = 116;
 const AGE = [[0,300],[3,300],[11,252],[14,252],[25,200],[30,200],[40,150],[46,150],[56,100],[61,100],[70,66],[75,66],[85,30],[90,30],[100,0],[END,0]];
-/* caméra : [t, longitude, latitude du centre, zoom] */
-const CAM = [[0,[12,-8],1],[13,[12,-8],1],[22,[-5,5],1],[28,[-5,5],1],[31,'alpin',1.9],[41,'alpin',1.9],[44,[0,-8],1],[57,[0,-8],1],[60,[15,5],.95],[71,[15,5],.95],
-  [75,'alpin',2.1],[86,'alpin',2.1],[89.5,'afar',2.2],[101,'afar',2.2],[104,[-8,8],1],[END,[-8,8],1]];
-function centre(c, age){
-  if(Array.isArray(c)) return vec(c[0], c[1]);
-  if(c === 'alpin') return milieu(pos('eu2', age), pos('adria', age));
-  return pos(c, age);
-}
-function camera(t, age){
-  let i = 0; while(i < CAM.length - 2 && t > CAM[i+1][0]) i++;
-  const a = CAM[i], b = CAM[i+1], u = ease(clamp((t - a[0])/(b[0] - a[0]), 0, 1));
-  const va = centre(a[1], age), vb = centre(b[1], age), v = va.map((x, j) => lerp(x, vb[j], u)), n = Math.hypot(...v);
-  return {v: v.map(x => x/n), z: lerp(a[2], b[2], u)};
-}
 function interp(K, t){
   if(t <= K[0][0]) return K[0].slice(1);
   for(let i = 0; i < K.length - 1; i++){
@@ -191,95 +179,91 @@ const periode = a => (PERIODES.find(p => a <= p[0] + .01 && a > p[1] - .01) || P
 
 function draw(c){
   const {t} = c;
-  const age = ageAt(t), cam = camera(t, age), [clo, cla] = ll(cam.v), zm = cam.z;
-  const R = 176*zm;
-  const proj = d3.geoOrthographic().rotate([-clo, -cla]).scale(R).translate([200, 212]).clipAngle(90).precision(1.2);
+  const age = ageAt(t);
+  /* la carte reste centrée sur l'Afrique, qui bouge peu */
+  const clo = ll(pos('af', age))[0] - 8;
+  const proj = d3.geoNaturalEarth1().rotate([-clo, 0]).scale(94).translate([200, 204]).precision(.8);
   const gp = d3.geoPath(proj);
-  const vc = vec(clo, cla);
   const P = v => proj(ll(v));
-  const front = v => v[0]*vc[0] + v[1]*vc[1] + v[2]*vc[2];
   const st = {};
   let cells = '', sp = '', fx = '', lab = '';
 
-  /* globe, graticule */
   const sph = gp({type:'Sphere'});
   cells += `<path d="${sph}" fill="${OCEAN}"/>`;
-  cells += `<path d="${gp(d3.geoGraticule().step([20,20])())}" fill="none" stroke="#5AB8FF" stroke-opacity=".13" stroke-width=".6"/>`;
-
-  /* continents */
-  const qk = QS.map((_, k) => quat(k, age));
-  const parG = {};
+  cells += `<path d="${gp(d3.geoGraticule().step([30,30])())}" fill="none" stroke="#5AB8FF" stroke-opacity=".12" stroke-width=".6"/>`;
+  /* à 0 Ma exactement, l'anneau de l'Antarctique longe la couture de la carte et se remplit à l'envers */
+  const qk = QS.map((_, k) => quat(k, Math.max(age, .4)));
+  const dL = [], dG = [];
   for(const p of PARTS){
-    const q = qk[p.k];
-    let ring = p.r.map(v => ll(rotv(q, v))); ring.push(ring[0]);
+    if(p.petit) continue;
+    let ring = p.r.map(v => ll(rotv(qk[p.k], v))); ring.push(ring[0]);
     if(p.inv) ring = ring.reverse();
     const d = gp({type:'Polygon', coordinates:[ring]});
-    if(d){ const g = p.k === ADRIA ? 'ap' : GR[p.g]; (parG[g] = parG[g] || []).push(d); }
+    if(d) (LAUR[GR[p.g]] ? dL : dG).push(d);
   }
-  for(const g of GR.concat(['ap'])) if(parG[g]){ const d = parG[g].join(''); cells += `<path d="${d}" fill="${COUL[g]}" stroke="${COUL[g]}" stroke-width=".7" stroke-linejoin="round"/>`; }
-  cells += `<path d="${sph}" fill="none" stroke="#7FB6E6" stroke-opacity=".5" stroke-width="1.2"/>`;
+  const terre = (d, col) => `<path d="${d.join('')}" fill="${col}" stroke="${col}" stroke-width="4.5" stroke-linejoin="round"/>`;
+  cells += terre(dL, CL) + terre(dG, CG);
+  cells += `<path d="${sph}" fill="none" stroke="#7FB6E6" stroke-opacity=".55" stroke-width="1.2"/>`;
 
-  /* repères */
-  const pf = pos('france', age), pp = P(pf);
-  if(front(pf) > .1){
-    fx += `<circle cx="${f(pp[0])}" cy="${f(pp[1])}" r="3.6" fill="#FFE7A3" stroke="#0A1222" stroke-width="1.4"/>`;
-    lab += tx(pp[0] - 7, pp[1] - 7, 'France', {sz:10, a:'end', col:'#FFE7A3'});
-    st.france = pp;
-  }
-  /* noms des grands ensembles */
-  const nom = (k, s, a, b, o={}) => { const v = pos(k, age); if(front(v) < .25) return ''; const p = P(v); st[k] = p; return tx(p[0] + (o.dx||0), p[1] + (o.dy||0), s, {sz:o.sz||10.5, col:o.col||W, v:vis(t,a,b,.8,.8), w:800}); };
-  /* Pangée */
-  lab += nom('af', 'PANGÉE', 2, 12.6, {sz:15, dy:-30, col:'#FFF6DC'});
-  { const m = milieu(pos('an', age), pos('eu', age)); if(front(m) > .25){ const p = P(m); lab += tx(p[0], p[1] - 4, 'LAURASIE', {sz:11, col:'#FFE2B8', v:vis(t, 4, 12.6, .8, .8), w:800}); } }
-  lab += nom('afSW', 'GONDWANA', 4, 12.6, {sz:11, dy:24, col:'#D8F5C8'});
-  if(t < 13){
-    const vP = vis(t, 4.5, 12.6, .8, .8);
-    lab += tx(64, 150, 'Panthalassa', {sz:11, it:1, col:'#9FD0FF', v:vP});
-    const te = milieu(pos('ai', age), pos('inN', age)); if(front(te) > .2){ const p = P(te); lab += tx(p[0] + 18, p[1], 'Téthys', {sz:11, it:1, col:'#9FD0FF', v:vP}); st.tethys = [p[0] + 18, p[1]]; }
-  }
-  /* océans qui naissent */
-  const ocean = (a, b, s, ta, tb, o={}) => { const m = milieu(pos(a, age), pos(b, age)); if(front(m) < .2) return ''; const p = P(m); return tx(p[0] + (o.dx||0), p[1] + (o.dy||0), s, {sz:o.sz||10.5, it:1, col:'#9FD0FF', v:vis(t, ta, tb, 1, .8)}); };
-  { const m = milieu(pos('naE', age), pos('afW', age)); if(front(m) > .2) st.atlc = P(m); }
-  { const m = milieu(pos('eu2', age), pos('adria', age)); if(front(m) > .2) st.alpin = P(m); }
-  { const m = milieu(pos('saE', age), pos('afSW', age)); if(front(m) > .2) st.atls = P(m); }
-  lab += ocean('naE', 'afW', 'Atlantique central', 24, 28.5, {dx:-6});
-  lab += ocean('saE', 'afSW', 'Atlantique Sud', 52, 57.5, {dx:-8});
-  lab += ocean('naE', 'afW', 'Atlantique', 63, 72, {dx:-6});
-  lab += ocean('saE', 'afSW', 'Atlantique', 104, END + 1, {dx:-8});
-  { const va = pos('adria', age); if(front(va) > .3){ const p = P(va); lab += tx(p[0] + 6, p[1] + 16, 'Apulie', {sz:10, col:'#BFF5DD', v:vis(t, 32, 42.5, .8, .8) + vis(t, 76, 86.5, .8, .8)}); } }
-  { const va = pos('eu', age); if(front(va) > .3){ const p = P(va); lab += tx(p[0], p[1], 'EUROPE', {sz:10.5, w:800, col:'#FFE9B8', v:vis(t, 32, 42.5, .8, .8)}); } }
+  const nom = (v, s, va, o={}) => { if(va <= 0) return ''; const p = P(v); return tx(p[0] + (o.dx||0), p[1] + (o.dy||0), s, {sz:o.sz||10, col:o.col||'#14261A', v:va, w:800, it:o.it||0, halo:o.halo}); };
+  const mer = (v, s, va, o={}) => nom(v, s, va, Object.assign({col:'#CFE8FF', it:1, sz:10.5, halo:'#0D2A4A'}, o));
+
+  /* repères qui suivent leur plaque */
+  const pf = P(pos('france', age)); st.france = pf;
+  fx += `<circle cx="${f(pf[0])}" cy="${f(pf[1])}" r="3.4" fill="#C0392B" stroke="#FFF6DC" stroke-width="1.3"/>`;
+  lab += tx(pf[0] + 6, pf[1] - 6, 'France', {sz:9.5, a:'start', col:'#5A1A12', halo:'#F3D79A', v:1 - kAt(t, 58, 60)});
+
+  /* la Pangée et ses deux moitiés */
+  lab += nom(pos('af', age), 'PANGÉE', vis(t, 1.5, 12.6, .8, .8), {sz:17, dy:-8, col:'#0E1A12', halo:'#E8DDB8'});
+  lab += nom(pos('eu', age), 'LAURASIE', vis(t, 4, 27.5, .8, .8), {sz:11.5, dy:-4, col:'#4A3410', halo:'#F0D48F'});
+  lab += nom(pos('afSW', age), 'GONDWANA', vis(t, 4, 27.5, .8, .8), {sz:11.5, dy:22, col:'#12341A', halo:'#B9DDA2'});
+  /* océans */
+  const pan = proj([clo - 150, 12]);
+  if(pan) lab += tx(Math.max(pan[0], 52), pan[1], 'Panthalassa', {sz:11, it:1, col:'#CFE8FF', v:vis(t, 4.5, 27.5, .8, .8), halo:'#0D2A4A', a:'start'});
+  st.tethys = P(milieu(pos('ai', age), pos('inN', age)));
+  lab += mer(milieu(pos('ai', age), pos('inN', age)), 'Téthys', vis(t, 4.5, 58.5, .8, .8), {dx:8});
+  st.atlc = P(milieu(pos('naE', age), pos('afW', age)));
+  st.alpin = P(milieu(pos('eu2', age), pos('adria', age)));
+  st.atls = P(milieu(pos('saE', age), pos('afSW', age)));
+  lab += mer(milieu(pos('naE', age), pos('afW', age)), 'Atlantique central', vis(t, 24.5, 43.5, 1, .8), {dx:-14, sz:10});
+  lab += mer(milieu(pos('saE', age), pos('afSW', age)), 'Atlantique Sud', vis(t, 51, 58.5, 1, .8), {dx:4, dy:22, sz:10});
+  lab += mer(milieu(pos('naE', age), pos('afW', age)), 'Atlantique', vis(t, 59, END + 1, 1, .1), {dx:-10});
+  lab += mer(milieu(pos('in', age), pos('afSW', age)), 'océan Indien', vis(t, 59, END + 1, 1, .1), {dx:10, dy:16, sz:10});
+  /* l'océan alpin : trop étroit pour se voir à cette échelle, on le désigne */
+  { const va = vis(t, 31, 72.5, .8, .8); if(va > 0){ const p = st.alpin;
+      fx += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(7 + 1.5*Math.sin(t*3))}" fill="none" stroke="#7FE0FF" stroke-width="2" opacity="${op(va)}"/>`; } }
+  /* continents d'aujourd'hui, nommés quand ils se sont séparés */
+  const vC = vis(t, 52, END + 1, 1, .1);
+  lab += nom(pos('an', age), 'AMÉRIQUE DU NORD', vC, {sz:9, col:'#4A3410', halo:'#F0D48F'});
+  lab += nom(pos('as', age), 'AMÉRIQUE DU SUD', vC, {sz:9, col:'#12341A', halo:'#B9DDA2'});
+  lab += nom(pos('af', age), 'AFRIQUE', vC, {sz:10, col:'#12341A', halo:'#B9DDA2'});
+  lab += nom(pos('eu', age), 'EUROPE', vis(t, 59, END + 1, 1, .1), {sz:9.5, dy:-12, col:'#4A3410', halo:'#F0D48F'});
+  lab += nom(pos('ai', age), 'ASIE', vis(t, 59, END + 1, 1, .1), {sz:10, col:'#4A3410', halo:'#F0D48F'});
+  lab += nom(pos('in', age), 'INDE', vis(t, 46, END + 1, 1, .1), {sz:9, col:'#12341A', halo:'#B9DDA2'});
+  lab += nom(pos('au', age), 'AUSTRALIE', vis(t, 46, END + 1, 1, .1), {sz:9, col:'#12341A', halo:'#B9DDA2'});
+  lab += nom(pos('at', age), 'ANTARCTIQUE', vis(t, 46, END + 1, 1, .1), {sz:9, dy:-4, col:'#12341A', halo:'#B9DDA2'});
   /* les Alpes, l'Afar */
   if(age <= 40){
-    const pa = pos('alpes', age), p = P(pa), v = kAt(t, 80, 84);
-    if(front(pa) > .1 && v > 0){
-      const s = 7*(.6 + .4*v);
-      fx += `<path d="M${f(p[0]-s)} ${f(p[1]+s*.55)}L${f(p[0])} ${f(p[1]-s*.75)}L${f(p[0]+s)} ${f(p[1]+s*.55)}Z" fill="#F4F1EA" stroke="#0A1222" stroke-width="1.2" opacity="${op(v)}"/>`;
-      lab += tx(p[0] + 10, p[1] + 6, 'Alpes', {sz:10, a:'start', v:v*(1 - kAt(t, 86.5, 88.5)) + vis(t, 104, END + 1)});
+    const p = P(pos('alpes', age)), v = kAt(t, 80, 84);
+    if(v > 0){
+      const s = 6.5*(.6 + .4*v);
+      fx += `<path d="M${f(p[0]-s)} ${f(p[1]+s*.55)}L${f(p[0])} ${f(p[1]-s*.75)}L${f(p[0]+s)} ${f(p[1]+s*.55)}Z" fill="#FFFFFF" stroke="#3A2A10" stroke-width="1.2" opacity="${op(v)}"/>`;
+      lab += tx(p[0] + 8, p[1] + 9, 'Alpes', {sz:10, a:'start', col:'#3A2A10', halo:'#F0D48F', v});
       st.alpes = p;
     }
   }
   if(age <= 31){
-    const pa = pos('afar', age), p = P(pa), v = kAt(t, 90, 93);
-    if(front(pa) > .1 && v > 0){
-      fx += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(4 + 2*Math.sin(t*3)**2)}" fill="#FF7A50" stroke="#0A1222" stroke-width="1.3" opacity="${op(v)}"/>`;
-      lab += tx(p[0] - 9, p[1] + 3, 'Afar', {sz:10.5, a:'end', col:'#FFB08F', v});
+    const p = P(pos('afar', age)), v = kAt(t, 90, 93);
+    if(v > 0){
+      fx += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(3.6 + 1.6*Math.sin(t*3)**2)}" fill="#FF5A36" stroke="#FFF6DC" stroke-width="1.3" opacity="${op(v)}"/>`;
+      lab += tx(p[0] + 7, p[1] + 8, 'Afar', {sz:10, a:'start', col:'#5A1A12', halo:'#B9DDA2', v});
       st.afar = p;
-      const mr = milieu(pos('ar', age), pos('afE', age));
-      if(front(mr) > .2 && t > 94){ const q = P(mr); lab += tx(q[0] - 2, q[1] - 22, 'mer Rouge', {sz:10, it:1, col:'#9FD0FF', v:vis(t, 95, 101.5, 1, .6)}); }
     }
-  }
-  /* noms des continents aujourd'hui */
-  if(t > 103){
-    const v = vis(t, 104.5, END + 1, 1, .1);
-    lab += nom('af', 'AFRIQUE', 104.5, END + 1, {sz:10, dy:4});
-    lab += nom('as', 'AMÉRIQUE DU SUD', 104.5, END + 1, {sz:9, dx:14});
-    lab += nom('an', 'AMÉRIQUE DU NORD', 104.5, END + 1, {sz:9});
-    if(v < 0) lab += '';
   }
 
   /* date et frise des périodes */
   const pe = periode(age);
-  lab += `<rect x="40" y="10" width="118" height="42" rx="10" fill="#0A1222" fill-opacity=".82" stroke="${pe[3]}" stroke-opacity=".8"/>`;
+  lab += `<rect x="40" y="10" width="118" height="42" rx="10" fill="#0A1222" fill-opacity=".85" stroke="${pe[3]}" stroke-opacity=".8"/>`;
   lab += `<text x="50" y="28" font-size="18" font-weight="800" fill="${W}" text-anchor="start">${age < .5 ? "aujourd'hui" : Math.round(age) + ' Ma'}</text>`;
   lab += `<text x="50" y="44" font-size="10.5" font-weight="700" fill="${pe[3]}" text-anchor="start">${pe[2]}</text>`;
   const X0 = 44, X1 = 356, xa = a => X1 - (X1 - X0)*a/300;
@@ -293,41 +277,41 @@ function draw(c){
 
 const SCENES = [
  {t:0, e:13, title:"Vers 300 Ma : la Pangée",
-  text:"À la fin du cycle hercynien, presque tous les continents sont réunis en un seul, la <strong>Pangée</strong>, entourée d'un océan unique, la Panthalassa. Au nord, la Laurasie (Amérique du Nord, Europe, Asie) ; au sud, le Gondwana (Amérique du Sud, Afrique, Inde, Antarctique, Australie). À l'est s'ouvre un grand golfe, la Téthys.",
-  state:"Les continents ont leurs contours actuels : seule leur position change"},
+  text:"À la fin du cycle hercynien, presque toutes les terres forment un seul continent, la <strong>Pangée</strong>, entouré d'un océan unique, la Panthalassa. Au nord, la <strong>Laurasie</strong> (Amérique du Nord, Europe, Asie) ; au sud, le <strong>Gondwana</strong> (Amérique du Sud, Afrique, Inde, Antarctique, Australie). À l'est, un grand golfe : la Téthys.",
+  state:"Ocre : Laurasie ; vert : Gondwana"},
  {t:13, e:28, title:"Trias : la Pangée se déchire",
   text:"Des <strong>rifts</strong> fracturent le supercontinent. Vers <strong>200 Ma</strong>, l'Amérique du Nord se sépare de l'Afrique : l'<strong>Atlantique central</strong> s'ouvre. Ses deux bords deviennent des marges passives.",
   state:"Début du cycle alpin"},
  {t:28, e:44, title:"Jurassique : l'océan alpin s'ouvre",
-  text:"Vers <strong>180 Ma</strong>, l'ouverture se prolonge vers l'est entre l'Europe et l'Afrique. Un océan étroit naît entre la plaque européenne et la plaque apulienne, rattachée à l'Afrique : l'<strong>océan alpin</strong>. Ses roches deviendront les ophiolites des Alpes.",
-  state:"Zoom sur l'Europe et l'Afrique"},
+  text:"Vers <strong>180 Ma</strong>, l'ouverture se prolonge vers l'est, entre l'Europe et l'Afrique. Un océan étroit naît entre la plaque européenne et la plaque apulienne, rattachée à l'Afrique : l'<strong>océan alpin</strong> (cercle bleu). Il est trop étroit pour se voir à l'échelle du globe : l'animation suivante le montre de près.",
+  state:"Cercle bleu : l'océan alpin"},
  {t:44, e:59, title:"Crétacé : l'Atlantique Sud",
-  text:"Le Gondwana se disloque à son tour. Vers <strong>130 Ma</strong>, l'Amérique du Sud et l'Afrique s'écartent : l'<strong>Atlantique Sud</strong> s'ouvre. L'Inde, Madagascar, l'Antarctique et l'Australie se séparent de l'Afrique.",
+  text:"Le Gondwana se disloque à son tour. Vers <strong>130 Ma</strong>, l'Amérique du Sud et l'Afrique s'écartent : l'<strong>Atlantique Sud</strong> s'ouvre. L'Inde, l'Antarctique et l'Australie se séparent de l'Afrique.",
   state:"Les côtes qui s'emboîtent sont des marges passives"},
  {t:59, e:73, title:"Fin du Crétacé : l'Afrique remonte",
-  text:"L'Atlantique s'élargit et s'ouvre au nord. L'Afrique tourne et se rapproche de l'Europe : dès <strong>80 Ma</strong> environ, la lithosphère de l'océan alpin plonge en <strong>subduction</strong>. La fin du Crétacé, à <strong>66 Ma</strong>, sert de date repère.",
+  text:"L'Atlantique s'élargit. L'Afrique se rapproche de l'Europe : dès <strong>80 Ma</strong> environ, la lithosphère de l'océan alpin plonge en <strong>subduction</strong>. La fin du Crétacé, à <strong>66 Ma</strong>, sert de date repère.",
   state:"L'océan alpin commence à disparaître"},
  {t:73, e:88, title:"Paléogène : la collision alpine",
   text:"L'océan alpin a disparu dans la subduction. Vers <strong>30 Ma</strong>, la plaque apulienne entre en collision avec l'Europe : la croûte s'épaissit, la <strong>chaîne alpine</strong> se forme. Des restes de l'océan, les ophiolites, restent pris dans la suture.",
-  state:"Zoom sur l'Europe"},
+  state:"Triangle blanc : les Alpes"},
  {t:88, e:103, title:"Néogène : un nouveau rift, l'Afar",
-  text:"Vers <strong>30 Ma</strong>, un autre continent commence à se déchirer : l'Arabie s'écarte de l'Afrique. La <strong>mer Rouge</strong> et le golfe d'Aden s'ouvrent, et un rift traverse l'Éthiopie. Ces trois branches se rejoignent dans l'<strong>Afar</strong>, où l'on observe aujourd'hui un rift actif.",
-  state:"Zoom sur l'Afrique de l'Est"},
+  text:"Vers <strong>30 Ma</strong>, un autre continent commence à se déchirer : l'Arabie s'écarte de l'Afrique. La <strong>mer Rouge</strong> et le golfe d'Aden s'ouvrent, et un rift traverse l'Éthiopie. Ces trois branches se rejoignent dans l'<strong>Afar</strong>, un rift actif aujourd'hui.",
+  state:"Point rouge : l'Afar"},
  {t:103, e:END, title:"Aujourd'hui",
   text:"L'Atlantique continue de s'élargir de quelques centimètres par an. Les Alpes sont une chaîne jeune, encore en relief. L'Afar montre le début possible d'un nouvel océan. La fragmentation de la Pangée continue.",
   state:"300 millions d'années en deux minutes"}
 ];
 
 const CALL = [
- {a:15, b:23.5, text:"rift entre deux continents", lab:[300,96], anc:st=>[st.atlc].filter(Boolean)},
- {a:31, b:40, text:"océan alpin", lab:[290,110], col:'#9FD0FF', anc:st=>[st.alpin].filter(Boolean)},
- {a:46.5, b:51.5, text:"l'Amérique du Sud s'écarte", lab:[110,330], anc:st=>[st.atls].filter(Boolean)},
- {a:77, b:84.5, text:"l'Apulie percute l'Europe", lab:[300,330], anc:st=>[st.alpin].filter(Boolean)},
- {a:93.5, b:100.5, text:"trois rifts se rejoignent", lab:[110,330], col:'#FFB08F', anc:st=>[st.afar].filter(Boolean)}
+ {a:15, b:23.5, text:"rift : l'Atlantique va s'ouvrir", lab:[110,352], anc:st=>[st.atlc].filter(Boolean)},
+ {a:31, b:40, text:"océan alpin, entre Europe et Apulie", lab:[250,352], col:'#9FD0FF', anc:st=>[st.alpin].filter(Boolean)},
+ {a:46.5, b:51.5, text:"l'Amérique du Sud s'écarte", lab:[110,352], anc:st=>[st.atls].filter(Boolean)},
+ {a:77, b:84.5, text:"l'Apulie percute l'Europe", lab:[270,352], anc:st=>[st.alpes].filter(Boolean)},
+ {a:93.5, b:100.5, text:"trois rifts se rejoignent", lab:[270,352], col:'#FFB08F', anc:st=>[st.afar].filter(Boolean)}
 ];
 
-const CUES = [[.2,'step'],[13.1,'step'],[14.5,'whoosh'],[28.1,'step'],[30,'whoosh'],[44.1,'step'],[45,'whoosh'],[59.1,'step'],[73.1,'step'],[75,'whoosh'],
-  [80,'fuse'],[88.1,'step'],[89,'whoosh'],[91,'pop'],[103.1,'step'],[105,'final']];
+const CUES = [[.2,'step'],[13.1,'step'],[28.1,'step'],[30,'pop'],[44.1,'step'],[59.1,'step'],[73.1,'step'],
+  [80,'fuse'],[88.1,'step'],[91,'pop'],[103.1,'step'],[105,'final']];
 
 const QUIZ = [
  {q:"Quel océan commence à s'ouvrir vers 200 Ma, entre l'Amérique du Nord et l'Afrique ?", o:["L'océan alpin","L'Atlantique central","L'Atlantique Sud"], a:1,

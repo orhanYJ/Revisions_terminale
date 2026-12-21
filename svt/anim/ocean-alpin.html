@@ -15,7 +15,7 @@
   </header>
   <div class="player">
     <figure class="stage">
-      <svg id="scene" viewBox="0 0 400 430" role="img" aria-label="Animation : la région des Alpes vue d'en haut de 250 millions d'années à aujourd'hui ; un rift sépare l'Europe et la plaque apulienne, l'océan alpin s'ouvre, puis se referme par subduction, et la collision forme les Alpes">
+      <svg id="scene" viewBox="0 0 400 430" role="img" aria-label="Animation : carte schématique de la région des Alpes de 250 millions d'années à aujourd'hui ; l'Afrique et la plaque apulienne s'écartent de l'Europe, l'océan alpin s'ouvre, puis se referme par subduction, et la collision forme les Alpes">
         <defs>
           <radialGradient id="field" cx="50%" cy="47%" r="62%"><stop offset="0" stop-color="#15223A"/><stop offset=".7" stop-color="#0B1322"/><stop offset="1" stop-color="#060A12"/></radialGradient>
           <radialGradient id="cyto" gradientUnits="userSpaceOnUse" cx="200" cy="190" r="240"><stop offset="0" stop-color="#1A2E52"/><stop offset="1" stop-color="#0F1B33"/></radialGradient>
@@ -47,14 +47,15 @@
     </figure>
     <section class="panel" aria-label="Explications et commandes">
       <ul class="legend">
-        <li><span class="sw" style="background:#E6BD6A"></span>plaque européenne</li>
-        <li><span class="sw" style="background:#7FD6AE"></span>plaque apulienne (Adria)</li>
-        <li><span class="sw" style="background:#D9A0C0"></span>Ibérie</li>
-        <li><span class="sw" style="background:#92C274"></span>Afrique</li>
-        <li><span class="sw" style="background:#4E5C5A"></span>autres blocs</li>
-        <li><span class="sw" style="background:#FFA53A"></span>rift</li>
-        <li><span class="sw" style="background:#55B4FF"></span>dorsale</li>
-        <li><span class="sw" style="background:#FF5A5A"></span>subduction</li>
+        <li><span class="sw" style="background:#E3B567"></span>plaque européenne (avec l'Ibérie)</li>
+        <li><span class="sw" style="background:#7FD6AE"></span>plaque apulienne, rattachée à l'Afrique</li>
+        <li><span class="sw" style="background:#8CC06C"></span>Afrique</li>
+        <li><span class="sw" style="background:#F1E2BC"></span>croûte continentale amincie</li>
+        <li><span class="sw" style="background:#3F8FD4"></span>océan alpin</li>
+        <li><span class="sw" style="background:#FF9A3C"></span>rift</li>
+        <li><span class="sw" style="background:#BDF0FF"></span>dorsale</li>
+        <li><span class="sw" style="background:#FF4D4D"></span>subduction</li>
+        <li><span class="sw" style="background:#F4EEE2"></span>chaîne alpine</li>
       </ul>
       <div class="cap" id="cap" aria-live="polite">
         <p class="stepno" id="stepNo"></p>
@@ -82,7 +83,7 @@
       </div>
     </section>
   </div>
-  <p class="note">Positions des plaques et de leurs limites d'après le modèle de Müller et al. (2022), calculées avec GPlates. Contours actuels des terres ; les reliefs des Alpes sont schématiques.</p>
+  <p class="note">Carte schématique, vue d'en haut : formes et distances simplifiées. L'Europe est tenue fixe ; l'Afrique et la plaque apulienne bougent ensemble.</p>
   <section class="quiz" id="quiz" aria-labelledby="quizTitle">
     <h2 id="quizTitle">Vérifie que tu as compris</h2>
     <div class="qcard" id="qcard">
@@ -101,214 +102,231 @@
     </div>
   </section>
 </main>
-<script src="d3-geo.min.js"></script>
-<script src="geo-alpes.js?v=1"></script>
 <script src="moteur.js?v=7"></script>
 
 <script>
 (() => {
 const {clamp, ease, lerp, f, op, AMB} = ANIM.H;
 const W = '#F2F5FA', MU = '#9FB0CC';
-const G = window.GEO_ALPES, d3 = window.d3;
 const kAt = (tt,a,b) => ease(clamp((tt-a)/(b-a),0,1));
 const vis = (t,a,b,fi=.6,fo=.6) => kAt(t,a,a+fi)*(1 - kAt(t,b-fo,b));
 function tx(x,y,s,o={}){
-  const {sz=11, col=W, a='middle', w=700, v=1, it=0} = o;
+  const {sz=11, col=W, a='middle', w=700, v=1, it=0, halo='#0A1222'} = o;
   if(v <= 0) return '';
-  return `<text x="${f(x)}" y="${f(y)}" dy=".36em" font-size="${sz}" font-weight="${w}" fill="${col}" text-anchor="${a}"${it?' font-style="italic"':''} stroke="#0A1222" stroke-width="3" paint-order="stroke" opacity="${op(v)}">${s}</text>`;
+  return `<text x="${f(x)}" y="${f(y)}" dy=".36em" font-size="${sz}" font-weight="${w}" fill="${col}" text-anchor="${a}"${it?' font-style="italic"':''} stroke="${halo}" stroke-width="3" paint-order="stroke" opacity="${op(v)}">${s}</text>`;
 }
 
-/* ---------- le modèle de plaques ---------- */
-const RAD = Math.PI/180;
-const vec = (lo, la) => [Math.cos(la*RAD)*Math.cos(lo*RAD), Math.cos(la*RAD)*Math.sin(lo*RAD), Math.sin(la*RAD)];
-const ll = v => [Math.atan2(v[1], v[0])/RAD, Math.asin(clamp(v[2], -1, 1))/RAD];
-const deco = e => { const r = []; let x = e[0], y = e[1]; r.push([x/10, y/10]); for(let i = 2; i < e.length; i += 2){ x += e[i]; y += e[i+1]; r.push([x/10, y/10]); } return r; };
-const PARTS = G.P.map(([k, g, e]) => ({k, g, r: deco(e).map(([a, b]) => vec(a, b))}));
-const QS = G.Q.map(q => q.map(v => v/1e4));
-function quat(k, age){
-  const T = G.T, n = T.length, a = clamp(age, T[0], T[n-1]);
-  const i = Math.min(n - 2, Math.floor(a/10)), u = (a - T[i])/10, q = QS[k];
-  let d = 0; for(let j = 0; j < 4; j++) d += q[i*4+j]*q[(i+1)*4+j];
-  const s = d < 0 ? -1 : 1, o = [0,0,0,0];
-  for(let j = 0; j < 4; j++) o[j] = q[i*4+j]*(1-u) + s*q[(i+1)*4+j]*u;
-  const m = Math.hypot(o[0], o[1], o[2], o[3]); return o.map(v => v/m);
+/* ---------- carte schématique : l'Europe reste fixe, l'Afrique et la plaque apulienne bougent ensemble ---------- */
+/* bord sud-est de l'Europe (et de l'Ibérie), du nord-est au sud-ouest ; c'est aussi le bord nord-ouest de l'Apulie quand les deux plaques sont soudées */
+const B = [[410,92],[360,104],[330,122],[305,132],[282,154],[255,162],[232,184],[205,194],[185,216],[158,228],[140,250],[122,282],[110,312],[75,320],[30,324],[-10,326]];
+const IA = 2, IO = 12;            /* l'Apulie borde B[IA..] ; la partie océanique s'arrête vers B[IO] */
+const U = [.56, .83];             /* direction de l'écartement, vers le sud-est */
+const EUROPE = [[-10,-10],[410,-10]].concat(B);
+const AF = B.slice(IA).concat([[-10,470],[450,470],[450,284],[372,272],[338,245],[318,205],[322,160]]);
+/* écartement (px) en fonction de l'âge : rifting, océan, subduction, collision */
+const S = [[250,0],[232,0],[200,5],[184,11],[172,24],[155,46],[135,64],[115,70],[96,70],[85,64],[62,38],[46,10],[36,0],[20,-9],[0,-16]];
+function ecart(age){
+  for(let i = 0; i < S.length - 1; i++){ const [a0, s0] = S[i], [a1, s1] = S[i+1]; if(age <= a0 && age >= a1) return lerp(s0, s1, (a0 - age)/(a0 - a1)); }
+  return age > 250 ? 0 : S[S.length-1][1];
 }
-function rotv([w,x,y,z], v){
-  const c1 = [y*v[2]-z*v[1], z*v[0]-x*v[2], x*v[1]-y*v[0]], c2 = [y*c1[2]-z*c1[1], z*c1[0]-x*c1[2], x*c1[1]-y*c1[0]];
-  return [v[0]+2*w*c1[0]+2*c2[0], v[1]+2*w*c1[1]+2*c2[1], v[2]+2*w*c1[2]+2*c2[2]];
+const dec = (pts, s) => pts.map(([x, y]) => [x + U[0]*s, y + U[1]*s]);
+const chemin = pts => 'M' + pts.map(p => f(p[0]) + ' ' + f(p[1])).join('L');
+const poly = pts => chemin(pts) + 'Z';
+const long = pts => { let L = 0; for(let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]); return L; };
+function surLigne(pts, u){ /* point à la fraction u de la ligne, et sa direction */
+  let L = long(pts)*u;
+  for(let i = 1; i < pts.length; i++){ const dx = pts[i][0]-pts[i-1][0], dy = pts[i][1]-pts[i-1][1], l = Math.hypot(dx, dy);
+    if(L <= l){ const k = L/l; return {p:[pts[i-1][0] + dx*k, pts[i-1][1] + dy*k], d:[dx/l, dy/l]}; } L -= l; }
+  const n = pts.length; return {p:pts[n-1], d:[1,0]};
 }
-for(const p of PARTS){ const ring = p.r.map(ll); ring.push(ring[0]); p.inv = d3.geoArea({type:'Polygon', coordinates:[ring]}) > 2*Math.PI; }
-const ANC = {}; for(const k in G.A){ const [lo, la, b] = G.A[k]; if(b !== null) ANC[k] = {v: vec(lo, la), b}; }
-const pos = (k, age) => rotv(quat(ANC[k].b, age), ANC[k].v);
-const milieu = (a, b) => { const m = [a[0]+b[0], a[1]+b[1], a[2]+b[2]], n = Math.hypot(...m); return m.map(x => x/n); };
-const B = G.B.map(fr => fr.map(([ty, pol, e]) => ({ty, pol, c: deco(e)})));
 
-/* couleurs par bloc */
-const EU = G.A.eu2[2], AP = G.A.adria[2], IB = G.A.iber[2], CO = G.A.corse[2], SA = G.A.sard[2];
-const GR = ['an','as','eu','ai','af','ar','in','ma','au','at'];
-function couleur(p){
-  if(p.k === EU || p.k === CO || p.k === SA) return '#E6BD6A';
-  if(p.k === AP) return '#7FD6AE';
-  if(p.k === IB) return '#D9A0C0';
-  const g = GR[p.g]; if(g === 'af' || g === 'ar') return '#92C274';
-  return '#8C8F80';
-}
-const LCOL = ['#FFA53A', '#55B4FF', '#FF5A5A', '#7CD67C'];
+const CE = '#E3B567', CA = '#7FD6AE', CF = '#8CC06C', CM = '#F1E2BC', CO = '#3F8FD4', FOND = '#1B4A7A';
+const ENC = {"W": 96, "H": 64, "d": "M85.3,64.1L89.9,63.7L90.2,64.3L91.2,63.5L91.1,64.4L87.9,65.4L84.8,65L84.6,64.2ZM82.3,54.2L84.1,54.8L85.5,56.1L85.4,56.6L84.6,56.3L81.2,54.8ZM54.6,7.1L53.5,10.2L52.2,7.8L52.7,6.7L53.3,7.4L54,6.1ZM35.7,54.7L36.4,55L35.7,56.1L34.6,55.4L33.9,55.1L34.9,54.5L35.8,54.2ZM50.5,51.8L50.4,56.9L49.2,56.7L48.3,57.6L48,55.1L47.3,51.7L48.1,51.9L49.5,50.7ZM50,46.1L50.2,48.1L49.4,50.3L48.4,48.4L48.4,46.9L49.7,46.3L49.8,45.4ZM64.5,58.9L63.6,61.3L64.2,62.4L63.8,63.6L58.3,61.3L57.3,60.6L57.9,59.5L60.4,60ZM29,-2L27,0.4L30.4,0.5L30.8,1.2L29.1,3.8L27.8,4.3L28.8,4.7L26.9,5L29.6,5.9L30.7,9.7L32.5,11.7L32.7,13.2L31.4,12.7L32.9,14.1L32.4,15.3L34.6,15.5L35.4,16.9L34.4,18.7L32.7,19.7L34.5,20.2L34.4,20.7L32.3,21.7L26.1,21.2L24.6,22.4L23.7,21.8L20.8,22.4L24,19.5L26,19.7L27,18.8L27.5,18.3L25.3,19L22.4,17.1L24.6,16.1L25,14.4L23.9,14.5L24.8,13.7L27.5,13.5L27.1,12.9L27.7,11.1L26.6,9.9L27.7,8.6L24.2,8.6L25.5,5.2L25.2,4.5L24.4,5.2L24.8,4.3L23.3,6.7L24.9,2.6L24,3.2L23.3,2.5L24.4,1.5L24.6,-0.7L25.5,-0.8L25.3,-1.9ZM20.6,7.1L22.5,7L23.3,9.3L21.5,10.6L21.5,13.8L20.6,15.7L14,16.8L14.5,16.2L13.4,16.2L14.5,15.6L13.1,15.4L14.1,14.8L13.3,14.4L14.4,14.5L14.9,13.7L16.5,13.6L14.4,13.5L16.5,12L14.6,10.9L15.8,10L15.2,8.5L17.8,9.1L18.8,8L17.7,7.7L18.8,6.5L19.9,6.4L19.8,7.2L20.6,6.2L21.1,6.6ZM60.2,-2L61.1,-1.7L60.7,3.8L60,5.7L57.7,6.3L57.4,8.1L55.2,8.2L54.3,5.6L54.9,5.6L55,4.6L52.9,1.3L51.9,-2ZM49,-2L47.1,0.1L44.9,0.1L42.9,-2ZM12.1,66L13.1,64.2L14.7,64.1L15.4,66ZM25.6,66L27.3,65.9L30.6,64.2L36.7,63.4L39.1,63.5L40.3,64.3L43.2,63.1L46.6,63.8L50.8,62.3L51.2,62.9L52,62.7L52.6,64.1L54.1,63L52.8,66ZM98,59L96.5,57.9L93,58.8L94.6,57.4L92.4,58.1L92.9,57.4L91.5,56.2L91.6,55.2L89.3,54.8L89.4,53.7L90.1,54.5L91.1,53.9L90.1,53.3L90.5,52.7L89.5,51.7L89.8,50.8L88,51.3L87.9,49.9L88.9,48.4L93.9,47.2L93.6,46.6L95.4,45.7L93.7,45.6L93.5,44.8L98,43.9ZM98,28.3L95,28.8L95.3,28.2L94.3,28.1L96.2,27.4L95.1,27.6L94.1,26.1L94.8,27.7L94.1,27.5L92.8,28.6L92.2,30.9L91.1,31.6L91.6,34.1L90.2,34.3L90.6,38.5L89.8,39.1L89.1,42.1L91.3,44.3L93.3,44.8L93.3,45.5L90.1,46.4L87.9,49.6L88.8,47.8L87.3,48.1L84.9,47.5L82.1,48.8L83.7,50.3L82.2,50.1L82.9,51L81.6,50.4L82.3,51.2L81.7,51.2L80.3,49.6L79.7,50L79.9,51.4L82,53.6L81,53.4L81.5,54.1L80.4,54.8L84,56L84.4,57.3L84.3,57.7L83,56.9L82,57.5L83.3,58.6L81.5,58.6L83.1,61.7L81.9,60.9L81.3,61.9L80.2,60.4L79.9,61.4L79,60.5L79.1,59.5L77.6,58.3L79,56.7L81.7,57.3L82.1,56.6L80.3,56.1L77.3,56.8L76.3,55.5L77,54.9L75,54.3L72.4,51.5L72.4,47.3L70.1,45.7L66.4,44.4L67.9,44.7L66,43.3L64,43.1L62.1,41.4L62.7,41L60.5,38.2L59.1,39.6L58.5,36.9L55.7,38L56.1,41.6L58.8,43.4L61.2,47.2L62.6,48L64.8,47.9L64.4,49.1L70.5,52.3L70.4,53.5L69.1,52.3L67,52L66.3,54.2L67.7,55.1L68,56.2L66.8,57L65.7,59.6L64.7,59.5L65.8,56.6L64.3,53.6L53.7,47.2L52.3,45.5L51.5,42.6L48.8,41.3L42.7,45.3L38,43.6L36.1,45.4L36.3,48.4L33.6,50.1L31.2,50.6L30.7,51.7L27.7,54.9L28.7,57.3L26.9,58.4L26.2,60.4L24,60.9L22.4,62.6L17.3,62L13.9,63.6L12.4,61.5L13,60.7L11.7,59.4L9.2,59.7L6.5,59.1L7.7,55L8.1,55.2L6.9,54.9L6.9,54.2L8.2,53.2L7.3,54L6.5,53.7L9.5,48.4L10.4,44L9.7,41.5L13.4,40.1L19.9,42.2L24.8,43.2L26.5,42.7L28,37L28.9,38.7L27.8,36.4L28.1,34.7L26.4,33L26.3,31.9L27.2,31.8L22.3,29.4L21.7,28.6L22.7,28L21.8,27.1L24.9,26.7L25.8,27.7L28.4,27.7L27.8,24.5L29,24.7L29.1,25.6L32.1,25.7L31.8,24.9L34.2,23.9L35.1,21.5L39.8,20.4L38.3,19.9L39.9,20.2L39.3,19.1L41,15.8L42.4,14.9L44.7,14.4L45.4,14.9L45.4,13.8L46.1,13.6L47.7,14.5L47.9,13.1L50,14L47.9,11.8L48.5,11.1L47.9,8.4L47,7.9L47.1,4.8L47.9,5.2L48.8,4.5L48.9,3.6L47.6,4.6L47.5,3.7L50.9,1.3L50.6,4.7L51.7,5.2L49.5,8.2L50.1,11.3L52.1,11.5L51.9,12.6L52.8,12.8L54.8,11.1L55.6,11.2L58.5,13.3L57.1,12L58.1,12.5L63.9,9.2L65.5,9.4L65,9.3L65.8,10.4L66.8,10.2L69.2,6.1L68.6,8.1L69.6,8.1L68.5,3L68.9,0.8L70.5,-0.7L72,1L73.1,1L73.7,0.2L73.3,-2L98,-2Z", "r": [[32, 29.1], [59.7, 29.3], [61.1, 47], [30.4, 46.8]]};
 
-/* les Alpes (contour schématique, sur la plaque européenne) */
-const ALPES = [[7.3,43.8],[6.2,44.1],[5.7,44.7],[5.7,45.2],[6.1,45.9],[6.6,46.3],[7.5,46.75],[8.3,47.0],[9.7,47.4],[11.4,47.45],[13.0,47.7],[15.0,47.9],[16.1,47.8],[15.5,47.0],[14.4,46.4],[13.2,46.15],[11.0,45.8],[9.7,45.85],[8.6,45.75],[7.9,45.55],[7.35,45.05],[7.45,44.4],[8.2,44.2],[7.3,43.8]].map(([a,b]) => vec(a,b));
-
-/* ---------- chronologie ---------- */
 const SC = [0, 12, 26, 42, 56, 72, 88, 104], END = 118;
-const AGE = [[0,250],[4,250],[11,232],[13,230],[24,190],[27,190],[38,162],[43,160],[54,112],[57,110],[69,72],[73,70],[85,36],[89,35],[100,8],[103,0],[END,0]];
+const AGE = [[0,250],[3,250],[11,232],[13,232],[24,190],[27,184],[40,160],[43,155],[54,120],[57,96],[70,70],[73,66],[86,40],[89,36],[102,8],[105,0],[END,0]];
 function interp(K, t){
-  if(t <= K[0][0]) return K[0][1];
-  for(let i = 0; i < K.length - 1; i++){ const a = K[i], b = K[i+1]; if(t <= b[0]) return lerp(a[1], b[1], ease(clamp((t - a[0])/(b[0] - a[0]), 0, 1))); }
-  return K[K.length-1][1];
+  if(t <= K[0][0]) return K[0].slice(1);
+  for(let i = 0; i < K.length - 1; i++){ const a = K[i], b = K[i+1];
+    if(t <= b[0]){ const u = ease(clamp((t - a[0])/(b[0] - a[0]), 0, 1)); return a.slice(1).map((v, j) => lerp(v, b[j+1], u)); } }
+  return K[K.length-1].slice(1);
 }
-const PERIODES = [[260,252,'Permien','#E07A5F'],[252,201,'Trias','#A26BB8'],[201,145,'Jurassique','#4FA3C7'],[145,66,'Crétacé','#7DBB5A'],[66,23,'Paléogène','#E8A64A'],[23,2.6,'Néogène','#E5D05A'],[2.6,0,'Quat.','#F0E2A0']];
+const ageAt = t => interp(AGE, t)[0];
+const PERIODES = [[299,252,'Permien','#E07A5F'],[252,201,'Trias','#A26BB8'],[201,145,'Jurassique','#4FA3C7'],[145,66,'Crétacé','#7DBB5A'],[66,23,'Paléogène','#E8A64A'],[23,2.6,'Néogène','#E5D05A'],[2.6,0,'Quat.','#F0E2A0']];
 const periode = a => (PERIODES.find(p => a <= p[0] + .01 && a > p[1] - .01) || PERIODES[0]);
+
+function fleche(x, y, dx, dy, v, col='#FFFFFF'){
+  if(v <= 0) return '';
+  const L = Math.hypot(dx, dy), ux = dx/L, uy = dy/L, nx = -uy, ny = ux, w = 7, h = 12;
+  const x2 = x + dx, y2 = y + dy, bx = x2 - ux*h, by = y2 - uy*h;
+  return `<g opacity="${op(v*.92)}"><path d="M${f(x)} ${f(y)}L${f(bx)} ${f(by)}" stroke="${col}" stroke-width="5" stroke-linecap="round"/><path d="M${f(x2)} ${f(y2)}L${f(bx + nx*w)} ${f(by + ny*w)}L${f(bx - nx*w)} ${f(by - ny*w)}Z" fill="${col}"/></g>`;
+}
 
 function draw(c){
   const {t} = c;
-  const age = interp(AGE, t);
-  const mid = milieu(pos('euAlp', age), pos('adAlp', age)), c0 = milieu(mid, milieu(mid, pos('afrN', age)));
-  const kz = kAt(t, 103.5, 108), c1 = pos('queyras', age), cm = c0.map((x, j) => lerp(x, c1[j], kz)), nn = Math.hypot(...cm), ce = cm.map(x => x/nn);
-  const ech = 860*Math.pow(2300/860, kz);
-  const [clo, cla] = ll(ce);
-  const proj = d3.geoAzimuthalEqualArea().rotate([-clo, -cla]).scale(ech).translate([200, 200]).clipExtent([[-20,-20],[420,450]]).precision(1.2);
-  const gp = d3.geoPath(proj), P = v => proj(ll(v));
+  const age = ageAt(t), s = ecart(age);
   const st = {};
   let cells = '', sp = '', fx = '', lab = '';
+  const T = ([x, y]) => [x + U[0]*s, y + U[1]*s];
 
-  cells += `<rect x="-20" y="-20" width="440" height="470" fill="#17406E"/>`;
-  cells += `<path d="${gp(d3.geoGraticule().step([5,5])())}" fill="none" stroke="#5AB8FF" stroke-opacity=".12" stroke-width=".6"/>`;
-  const qk = QS.map((_, k) => quat(k, age)), parC = {};
-  for(const p of PARTS){
-    let ring = p.r.map(v => ll(rotv(qk[p.k], v))); ring.push(ring[0]);
-    if(p.inv) ring = ring.reverse();
-    const d = gp({type:'Polygon', coordinates:[ring]});
-    if(d){ const col = couleur(p); (parC[col] = parC[col] || []).push(d); }
+  /* fond : les autres océans (Téthys, liaison vers l'Atlantique) */
+  cells += `<rect x="-20" y="-20" width="440" height="470" fill="${FOND}"/>`;
+  /* Afrique et plaque apulienne, d'un seul tenant */
+  const af = dec(AF, s);
+  cells += `<path d="${poly(af)}" fill="${CF}"/>`;
+  /* la plaque apulienne : le promontoire au nord de l'Afrique */
+  const ap = dec([[330,122],[305,132],[282,154],[255,162],[232,184],[205,194],[185,216],[158,228],[140,250],[150,262],[200,252],[262,258],[300,262],[338,245],[318,205],[322,160]], s);
+  cells += `<path d="${poly(ap)}" fill="${CA}"/>`;
+  cells += `<path d="${chemin(dec([[150,262],[200,252],[262,258],[300,262],[338,245]], s))}" fill="none" stroke="#2E6B4E" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>`;
+
+  /* croûte amincie des deux marges, puis l'océan alpin entre elles */
+  const bo = B.slice(IA, IO + 1);
+  const w = Math.max(0, Math.min(s/2, 7));
+  if(s > .3){
+    cells += `<path d="${poly(bo.concat(dec(bo, w).reverse()))}" fill="${CM}"/>`;
+    cells += `<path d="${poly(dec(bo, s - w).concat(dec(bo, s).reverse()))}" fill="${CM}"/>`;
+    /* liaison vers l'Atlantique, au sud-ouest */
+    const bc = B.slice(IO);
+    cells += `<path d="${poly(bc.concat(dec(bc, s).reverse()))}" fill="${s > 14 ? CO : CM}" opacity="${s > 14 ? .9 : 1}"/>`;
   }
-  for(const col of ['#8C8F80', '#92C274', '#D9A0C0', '#E6BD6A', '#7FD6AE']) if(parC[col]) cells += `<path d="${parC[col].join('')}" fill="${col === '#8C8F80' ? '#4E5C5A' : col}" stroke="${col === '#8C8F80' ? '#4E5C5A' : col}" stroke-width=".8" stroke-linejoin="round"${col === '#8C8F80' ? ' fill-opacity=".85"' : ''}/>`;
+  const vO = clamp((s - 2*w)/6, 0, 1);
+  if(s > 2*w + .2){
+    const oc = dec(bo, w).concat(dec(bo, s - w).reverse());
+    cells += `<path d="${poly(oc)}" fill="${CO}"/>`;
+    /* bandes de même âge, symétriques par rapport à la dorsale */
+    if(age < 175 && age > 60) for(let k = 1; k < 4; k++){ const e = (s - 2*w)/2*k/4;
+      cells += `<path d="${chemin(dec(bo, s/2 - e))}M${chemin(dec(bo, s/2 + e)).slice(1)}" fill="none" stroke="#7CC2FF" stroke-opacity=".28" stroke-width="1"/>`; }
+  }
+  /* Europe et Ibérie, fixes */
+  cells += `<path d="${poly(EUROPE)}" fill="${CE}"/>`;
+  cells += `<path d="${chemin([[-10,326],[30,324],[75,320],[110,312],[122,282],[96,268],[70,262],[40,258],[-10,262]])}" fill="none" stroke="#9C7A3A" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>`;
 
-  /* le relief des Alpes */
-  const va = kAt(t, 86, 96);
-  if(va > 0){
-    let r = ALPES.map(v => ll(rotv(qk[EU], v))); r.push(r[0]);
-    const d = gp({type:'Polygon', coordinates:[r]});
-    if(d) cells += `<path d="${d}" fill="#F2EEE4" fill-opacity="${op(.85*va)}" stroke="#8C7A5A" stroke-width="1" stroke-opacity="${op(va)}"/>`;
+  /* rift, puis dorsale */
+  const mid = dec(bo, s/2);
+  const vR = vis(t, 13, 27.5, 1, 1.2);
+  if(vR > 0) sp += `<path d="${chemin(mid)}" fill="none" stroke="#FF9A3C" stroke-width="2.6" stroke-dasharray="7 5" opacity="${op(vR)}"/>`;
+  const vD = kAt(t, 25.5, 28)*(1 - kAt(t, 58, 64));
+  if(vD > 0){
+    sp += `<path d="${chemin(mid)}" fill="none" stroke="#BDF0FF" stroke-width="3.2" opacity="${op(vD)}"/>`;
+    sp += `<path d="${chemin(mid)}" fill="none" stroke="#1B4A7A" stroke-width="1" opacity="${op(vD)}"/>`;
+  }
+  st.rift = surLigne(mid, .45).p;
+  st.dorsale = surLigne(mid, .55).p;
+  st.ocean = surLigne(dec(bo, s/2 + s/5), .35).p;
+  st.marge = surLigne(dec(bo, w/2), .62).p;
+  /* futures ophiolites : morceaux de plancher océanique */
+  const vP = kAt(t, 43, 46)*(1 - kAt(t, 80, 86));
+  if(vP > 0) for(let k = 0; k < 7; k++){ const q = surLigne(dec(bo, s*(.3 + .4*((k*37)%10)/10)), .12 + k*.12).p;
+    fx += `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="2.3" fill="#2F9E6A" stroke="#E8FFF4" stroke-width=".8" opacity="${op(vP)}"/>`; }
+
+  /* subduction sous l'Apulie : triangles du côté de la plaque qui chevauche */
+  const vS = kAt(t, 57, 60)*(1 - kAt(t, 88, 91));
+  if(vS > 0){
+    const fr = dec(bo, s);
+    let d = chemin(fr), dents = '';
+    const n = 13;
+    for(let k = 0; k < n; k++){ const {p, d:dd} = surLigne(fr, (k + .5)/n), nx = -dd[1], ny = dd[0], sg = (nx*U[0] + ny*U[1]) > 0 ? 1 : -1;
+      const a = [p[0] - dd[0]*4, p[1] - dd[1]*4], b = [p[0] + dd[0]*4, p[1] + dd[1]*4], c2 = [p[0] + sg*nx*7, p[1] + sg*ny*7];
+      dents += `M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}L${f(c2[0])} ${f(c2[1])}Z`; }
+    sp += `<g opacity="${op(vS)}"><path d="${d}" fill="none" stroke="#FF4D4D" stroke-width="3"/><path d="${dents}" fill="#FF4D4D"/></g>`;
+    st.subd = surLigne(fr, .5).p;
   }
 
-  /* limites de plaques : les deux instantanés du modèle qui encadrent l'âge, en fondu */
-  const i0 = Math.floor(age/10), u = age/10 - i0, po0 = P(milieu(pos('euAlp', age), pos('adAlp', age))), best = {};
-  const trace = (fr, o) => {
-    if(!fr || o <= .02) return '';
-    let s = '';
-    for(const b of fr){
-      if(b.ty === 3) continue;
-      const pts = b.c.map(p => proj(p)).filter(Boolean);
-      if(pts.length < 2) continue;
-      const d = 'M' + pts.map(p => f(p[0]) + ' ' + f(p[1])).join('L');
-      s += `<path d="${d}" fill="none" stroke="${LCOL[b.ty]}" stroke-width="${b.ty === 3 ? 1.6 : 2.6}" stroke-linecap="round" stroke-linejoin="round" opacity="${op(o)}"/>`;
-      if(b.ty === 2 && b.pol){
-        let acc = 0;
-        for(let j = 1; j < pts.length; j++){
-          const [x1, y1] = pts[j-1], [x2, y2] = pts[j], L = Math.hypot(x2 - x1, y2 - y1); if(L < .01) continue;
-          const ux = (x2 - x1)/L, uy = (y2 - y1)/L, nx = -uy*b.pol, ny = ux*b.pol;
-          for(let d0 = (12 - acc) % 12; d0 < L; d0 += 12){
-            const x = x1 + ux*d0, y = y1 + uy*d0;
-            s += `<path d="M${f(x - ux*3.2)} ${f(y - uy*3.2)}L${f(x + nx*5)} ${f(y + ny*5)}L${f(x + ux*3.2)} ${f(y + uy*3.2)}Z" fill="${LCOL[2]}" opacity="${op(o)}"/>`;
-          }
-          acc = (acc + L) % 12;
-        }
-      }
-      const nomT = ['rift', 'dorsale', 'subd'][b.ty];
-      if(nomT && po0) for(const q of pts){ const dd = Math.hypot(q[0] - po0[0], q[1] - po0[1]); if(dd < (best[nomT] || 1e9)){ best[nomT] = dd; st[nomT] = q; } }
+  /* la chaîne alpine : bande de relief le long de la suture */
+  const vA = kAt(t, 86, 100);
+  if(vA > 0){
+    const ax = dec(B.slice(IA, 11), s/2), hw = 4 + 12*vA;
+    const g1 = dec(ax, -hw*.7), g2 = dec(ax, hw);
+    fx += `<path d="${poly(g1.concat(g2.reverse()))}" fill="#F4EEE2" stroke="#6B4E2A" stroke-width="1.2" opacity="${op(Math.min(1, vA*2))}"/>`;
+    let m = '';
+    for(let k = 0; k < 16; k++){ const {p} = surLigne(ax, (k + .5)/16), q = [p[0] + U[0]*(k%2 ? 4 : -2)*vA, p[1] + U[1]*(k%2 ? 4 : -2)*vA];
+      m += `M${f(q[0]-4)} ${f(q[1]+2.5)}L${f(q[0])} ${f(q[1]-3.5)}L${f(q[0]+4)} ${f(q[1]+2.5)}`; }
+    fx += `<path d="${m}" fill="none" stroke="#6B4E2A" stroke-width="1.3" stroke-linejoin="round" opacity="${op(vA)}"/>`;
+    st.alpes = surLigne(ax, .5).p;
+    /* sites des Alpes d'aujourd'hui */
+    const vF = kAt(t, 105, 107.5);
+    if(vF > 0){
+      const site = (u, dv, nom, col, a, dx, dy) => { const q = surLigne(dec(ax, dv), u).p; st[nom] = q;
+        fx += `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="3.6" fill="${col}" stroke="#0A1222" stroke-width="1.2" opacity="${op(vF)}"/>`;
+        lab += tx(q[0] + dx, q[1] + dy, nom === 'oisans' ? 'Oisans' : nom === 'chen' ? 'Chenaillet' : 'mont Viso', {sz:10, a, col:'#14261A', halo:'#F4EEE2', v:vF}); };
+      site(.54, -13, 'oisans', '#E3B567', 'end', -6, -2);
+      site(.40, 1, 'chen', '#2F9E6A', 'start', 7, 5);
+      site(.60, 7, 'viso', '#2F9E6A', 'start', 7, 5);
     }
-    return s;
-  };
-  sp += trace(B[Math.min(B.length - 1, i0)], 1 - u) + trace(B[Math.min(B.length - 1, i0 + 1)], u);
+  }
+
+  /* mouvements de l'Afrique et de l'Apulie */
+  const [ox, oy] = T([196, 290]);
+  fx += fleche(ox, oy, U[0]*40, U[1]*40, vis(t, 14, 55, 1, 1));
+  fx += fleche(ox + U[0]*40, oy + U[1]*40, -U[0]*40, -U[1]*40, vis(t, 57, 98, 1, 1));
 
   /* noms */
-  const nom = (k, s, a, b, o={}) => { const p = P(pos(k, age)); if(!p) return ''; return tx(p[0] + (o.dx||0), p[1] + (o.dy||0), s, {sz:o.sz||10.5, col:o.col||W, w:800, v:vis(t, a, b, .8, .8), it:o.it}); };
-  lab += nom('geneve', 'PLAQUE EUROPÉENNE', 1, END + 1, {dy:-34, col:'#FFE9B8'});
-  lab += nom('adria', 'PLAQUE APULIENNE', 1, END + 1, {dy:14, col:'#BFF5DD'});
-  lab += nom('iber', 'Ibérie', 1, 60, {sz:10, col:'#F6D3E6'});
-  lab += nom('afrN', 'AFRIQUE', 1, END + 1, {col:'#D8F5C8'});
-  /* l'océan alpin et les futures ophiolites */
-  const mo = milieu(pos('euAlp', age), pos('adAlp', age)), po = P(mo);
-  if(po){
-    st.ocean = po;
-    lab += tx(po[0], po[1] - 18, 'océan alpin', {sz:12, it:1, col:'#9FD0FF', v:vis(t, 27, 80, 1, 1.2)});
-    const vo = vis(t, 30, 84, 1, 1.5);
-    if(vo > 0) for(const [dx, dy] of [[-6,4],[0,8],[6,3],[2,-2]]) fx += `<circle cx="${f(po[0] + dx)}" cy="${f(po[1] + dy)}" r="2.4" fill="#3E9A72" stroke="#0A1222" stroke-width=".8" opacity="${op(vo)}"/>`;
-  }
-  /* marge européenne */
-  const pe = P(pos('oisans', age));
-  if(pe) st.marge = pe;
-  /* les sites d'aujourd'hui */
-  if(age < 20){
-    const vs = kAt(t, 104, 107);
-    const site = (k, s, dx, dy, col, a='start') => { const p = P(pos(k, age)); if(!p) return; fx += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="3.2" fill="${col}" stroke="#0A1222" stroke-width="1.2" opacity="${op(vs)}"/>`; lab += tx(p[0] + dx, p[1] + dy, s, {sz:9.5, a, v:vs}); st[k] = p; };
-    site('chen', 'Chenaillet', 7, -5, '#3E9A72');
-    site('viso', 'mont Viso', 7, 6, '#3E9A72');
-    site('oisans', 'Oisans', -7, 0, '#FF9A6B', 'end');
-    site('mtblanc', 'mont Blanc', 7, 0, '#FF9A6B');
-    site('digne', 'Digne', -7, 0, '#FF9A6B', 'end');
-    const pg = milieu(pos('provence', age), pos('corse', age)), q = P(pg);
-    if(q) lab += tx(q[0] - 14, q[1] + 6, 'golfe du Lion', {sz:9.5, it:1, col:'#9FD0FF', v:vis(t, 95, 103.5, 1, .8)});
-  }
-  { const p = P(pos('france', age)); if(p){ fx += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="3.4" fill="#FFE7A3" stroke="#0A1222" stroke-width="1.3"/>`; lab += tx(p[0] - 6, p[1] - 6, 'Paris', {sz:9.5, a:'end', col:'#FFE7A3'}); } }
+  lab += tx(150, 92, 'PLAQUE EUROPÉENNE', {sz:12, w:800, col:'#4A3410', halo:'#F0D48F'});
+  const pP = [150, 128]; fx += `<circle cx="${pP[0]}" cy="${pP[1]}" r="3.2" fill="#C0392B" stroke="#FFF6DC" stroke-width="1.2"/>`;
+  lab += tx(pP[0] + 6, pP[1] - 6, 'Paris', {sz:9.5, a:'start', col:'#5A1A12', halo:'#F3D79A'});
+  lab += tx(46, 292, 'IBÉRIE', {sz:10, w:800, col:'#4A3410', halo:'#F0D48F'});
+  { const q = T([268, 222]); lab += tx(q[0], q[1], 'PLAQUE', {sz:10.5, w:800, col:'#0F3A2A', halo:'#BFF0DA'}); lab += tx(q[0], q[1] + 13, 'APULIENNE', {sz:10.5, w:800, col:'#0F3A2A', halo:'#BFF0DA'}); }
+  { const q = T([110, 340]); lab += tx(q[0], Math.min(q[1], 372), 'AFRIQUE', {sz:12, w:800, col:'#12341A', halo:'#B9DDA2'}); }
+  { const q = T([360, 196]); lab += tx(Math.min(q[0], 350), q[1], 'Téthys', {sz:10.5, it:1, col:'#CFE8FF', halo:'#0D2A4A', v:kAt(t, 2, 4)}); }
+  { const q = surLigne(dec(bo, s/2), .3).p; lab += tx(q[0] - 2, q[1] - 1, 'OCÉAN ALPIN', {sz:11, w:800, it:1, col:'#FFFFFF', halo:'#1E5E9A', v:vis(t, 30, 82, 1, 1)}); }
+  { const q = surLigne(dec(B.slice(IO), s/2), .55).p; lab += tx(q[0], q[1], '← vers l\'Atlantique', {sz:9.5, it:1, col:'#CFE8FF', halo:'#0D2A4A', v:vis(t, 30, 75, 1, 1)}); }
+  lab += tx(150, 160, 'PANGÉE : un seul continent', {sz:10.5, it:1, col:'#4A3410', halo:'#F0D48F', v:vis(t, 1.5, 12, .8, .8)});
+  if(vA > .3) lab += tx(st.alpes[0] - 44, st.alpes[1] - 26, 'ALPES', {sz:13, w:800, col:'#3A2A10', halo:'#F4EEE2', v:kAt(t, 92, 96)});
 
-  /* date */
-  const pr = periode(age);
-  lab += `<rect x="40" y="10" width="118" height="42" rx="10" fill="#0A1222" fill-opacity=".82" stroke="${pr[3]}" stroke-opacity=".8"/>`;
+  /* encart : où se trouve la carte aujourd'hui */
+  lab += `<g transform="translate(262 10)"><rect x="-3" y="-3" width="${ENC.W + 6}" height="${ENC.H + 17}" rx="7" fill="#0A1222" fill-opacity=".85" stroke="#7FB6E6" stroke-opacity=".5"/>`
+    + `<rect width="${ENC.W}" height="${ENC.H}" fill="#1B4A7A"/><path d="${ENC.d}" fill="#B9AE92"/>`
+    + `<path d="M${ENC.r.map(p => p.join(' ')).join('L')}Z" fill="none" stroke="#FF5A5A" stroke-width="1.6"/>`
+    + `<text x="${ENC.W/2}" y="${ENC.H + 9}" font-size="8" font-weight="700" fill="${MU}" text-anchor="middle">la carte, aujourd'hui</text></g>`;
+
+  /* date et frise des périodes */
+  const pe = periode(age);
+  lab += `<rect x="40" y="10" width="118" height="42" rx="10" fill="#0A1222" fill-opacity=".85" stroke="${pe[3]}" stroke-opacity=".8"/>`;
   lab += `<text x="50" y="28" font-size="18" font-weight="800" fill="${W}" text-anchor="start">${age < .5 ? "aujourd'hui" : Math.round(age) + ' Ma'}</text>`;
-  lab += `<text x="50" y="44" font-size="10.5" font-weight="700" fill="${pr[3]}" text-anchor="start">${pr[2]}</text>`;
+  lab += `<text x="50" y="44" font-size="10.5" font-weight="700" fill="${pe[3]}" text-anchor="start">${pe[2]}</text>`;
   const X0 = 44, X1 = 356, xa = a => X1 - (X1 - X0)*a/250;
-  lab += `<rect x="${X0 - 4}" y="398" width="${X1 - X0 + 8}" height="28" rx="8" fill="#0A1222" fill-opacity=".7"/>`;
-  for(const [a, b, , col] of PERIODES){ const a2 = Math.min(a, 250); lab += `<rect x="${f(xa(a2))}" y="415" width="${f(xa(b) - xa(a2))}" height="6" fill="${col}" fill-opacity="${a >= age && b <= age ? .95 : .35}"/>`; }
-  for(const a of [250, 200, 150, 100, 50, 0]) lab += `<text x="${f(xa(a))}" y="409" font-size="8.5" font-weight="700" fill="${MU}" text-anchor="middle">${a}</text>`;
-  lab += `<path d="M${f(xa(age))} 412v12" stroke="${W}" stroke-width="2.4"/><circle cx="${f(xa(age))}" cy="418" r="4" fill="${W}" stroke="#0A1222" stroke-width="1.4"/>`;
+  lab += `<rect x="${X0 - 4}" y="398" width="${X1 - X0 + 8}" height="28" rx="8" fill="#0A1222" fill-opacity=".75"/>`;
+  for(const [a, b, , col] of PERIODES){ if(b >= 250) continue; const a2 = Math.min(a, 250); lab += `<rect x="${f(xa(a2))}" y="414" width="${f(xa(b) - xa(a2))}" height="6" fill="${col}" fill-opacity="${a >= age && b <= age ? .95 : .35}"/>`; }
+  for(const a of [250, 200, 150, 100, 50, 0]) lab += `<text x="${f(xa(a))}" y="408" font-size="8.5" font-weight="700" fill="${MU}" text-anchor="middle">${a}</text>`;
+  lab += `<path d="M${f(xa(age))} 411v12" stroke="${W}" stroke-width="2.4"/><circle cx="${f(xa(age))}" cy="417" r="4" fill="${W}" stroke="#0A1222" stroke-width="1.4"/>`;
 
   return {tf:'', cells, sp, fx, lab, st};
 }
 
 const SCENES = [
- {t:0, e:12, title:"Vers 250 Ma : avant l'océan",
-  text:"Tous les continents forment la Pangée. Entre la future Europe et la plaque apulienne, rattachée à l'Afrique, il n'y a pas encore d'océan. Les terres ont leurs contours actuels : le bleu entre les blocs n'est pas un océan, ce sont des terres disparues ou des mers peu profondes.",
-  state:"Vue d'en haut, la plaque européenne au centre"},
+ {t:0, e:12, title:"Vers 250 Ma : pas encore d'océan",
+  text:"Au Trias, l'Europe et l'Afrique font partie de la Pangée. La <strong>plaque apulienne</strong> (en turquoise, sous l'Italie et l'Adriatique d'aujourd'hui) est un promontoire de l'Afrique, collé à l'Europe. Là où se dressent aujourd'hui les Alpes, il n'y a pas d'océan.",
+  state:"Encart : la région de la carte, aujourd'hui"},
  {t:12, e:26, title:"Trias : le rifting",
-  text:"Des forces d'extension étirent la lithosphère entre l'Europe et l'Afrique. Des <strong>rifts</strong> (en orange) découpent la croûte en <strong>blocs basculés</strong>, comme ceux de l'Oisans, sur le bord européen.",
-  state:"Orange : rift continental"},
+  text:"L'Afrique commence à s'écarter de l'Europe (flèche). La lithosphère s'étire : un <strong>rift</strong> (pointillés orange) amincit la croûte et la découpe en <strong>blocs basculés</strong>, comme ceux de l'Oisans, sur le bord européen.",
+  state:"Beige : croûte continentale amincie"},
  {t:26, e:42, title:"Vers 180 Ma : l'océan alpin s'ouvre",
-  text:"La croûte continentale se rompt. Une <strong>dorsale</strong> (en bleu) produit de la lithosphère océanique entre la plaque européenne et la plaque apulienne : c'est l'<strong>océan alpin</strong>. Il se raccorde à l'Atlantique central, qui s'ouvre au même moment.",
-  state:"Bleu : dorsale ; points verts : les futures ophiolites"},
- {t:42, e:56, title:"Jurassique et Crétacé : un océan étroit",
-  text:"L'océan alpin reste étroit : quelques centaines de kilomètres. Sa dorsale lente fabrique gabbros, basaltes en coussins et serpentinites. Ses deux bords, la marge européenne et la marge apulienne, sont des <strong>marges passives</strong> couvertes de sédiments.",
-  state:"Les roches des ophiolites alpines naissent ici"},
+  text:"La croûte continentale finit par se rompre. Une <strong>dorsale</strong> (trait bleu clair) fabrique de la lithosphère océanique entre la plaque européenne et la plaque apulienne : c'est l'<strong>océan alpin</strong>. Au sud-ouest, il se raccorde à l'Atlantique central, qui s'ouvre au même moment.",
+  state:"Bleu clair : la lithosphère océanique de l'océan alpin"},
+ {t:42, e:56, title:"Jurassique : un océan étroit",
+  text:"L'océan alpin atteint quelques centaines de kilomètres de large. Sa dorsale lente fabrique gabbros, basaltes en coussins et serpentinites (points verts) : les roches des futures <strong>ophiolites</strong>. Ses deux bords amincis sont des <strong>marges passives</strong> couvertes de sédiments.",
+  state:"Les bandes parallèles à la dorsale ont le même âge"},
  {t:56, e:72, title:"Crétacé : la subduction",
-  text:"L'Afrique change de mouvement et se rapproche de l'Europe. Dès <strong>80 Ma</strong> environ, la lithosphère de l'océan alpin plonge sous la plaque apulienne : c'est la <strong>subduction</strong> (en rouge, les triangles du côté de la plaque qui chevauche). En profondeur, elle se transforme : schistes bleus, puis éclogites.",
-  state:"Rouge : subduction"},
- {t:72, e:88, title:"Paléogène : l'océan disparaît",
-  text:"Presque tout l'océan a plongé dans le manteau. Il n'en reste que des lambeaux : certains remontent après la subduction, comme au mont Viso (éclogites) ; d'autres, comme le Chenaillet, sont charriés sur le continent sans avoir plongé (obduction).",
-  state:"La plaque apulienne arrive au contact de l'Europe"},
+  text:"L'Afrique change de sens et remonte vers l'Europe (flèche). Dès <strong>80 Ma</strong> environ, la lithosphère de l'océan alpin plonge sous la plaque apulienne : c'est la <strong>subduction</strong> (trait rouge ; les triangles sont du côté de la plaque qui chevauche). En profondeur, les roches deviennent schistes bleus, puis éclogites.",
+  state:"Rouge : subduction ; la dorsale s'arrête"},
+ {t:72, e:88, title:"Paléogène : l'océan se referme",
+  text:"L'océan alpin rétrécit jusqu'à disparaître. Presque tout a plongé dans le manteau. Il en reste des lambeaux : certains remontent après la subduction, comme au mont Viso (éclogites) ; d'autres, comme le Chenaillet, sont charriés sur le continent sans avoir plongé (obduction).",
+  state:"Les deux marges se rapprochent"},
  {t:88, e:104, title:"Vers 30 Ma : la collision",
-  text:"La plaque apulienne entre en <strong>collision</strong> avec la plaque européenne. La croûte se plisse, chevauche et s'épaissit : la <strong>chaîne alpine</strong> se forme, avec sa racine. À l'ouest, le bloc corso-sarde s'écarte de la Provence : le golfe du Lion devient une marge passive.",
-  state:"Blanc : la chaîne alpine (contour schématique)"},
+  text:"Les deux bords continentaux se rencontrent : c'est la <strong>collision</strong>. La croûte se plisse, chevauche et s'épaissit : la <strong>chaîne alpine</strong> se forme le long de la <strong>suture</strong>, la cicatrice de l'océan disparu.",
+  state:"Blanc : la chaîne alpine"},
  {t:104, e:END, title:"Aujourd'hui",
   text:"Les ophiolites du Chenaillet et du mont Viso marquent la suture de l'océan alpin. Les blocs basculés de l'Oisans sont ceux de l'ancienne marge européenne, soulevés en altitude. Les Alpes sont l'aboutissement d'un cycle de Wilson presque complet.",
   state:"De la Pangée aux Alpes"}
 ];
 
 const CALL = [
- {a:15, b:24.5, text:"rift : la croûte s'étire", lab:[300,84], col:'#FFC27A', anc:st=>[st.rift].filter(Boolean)},
- {a:18, b:24.5, text:"blocs basculés (futur Oisans)", lab:[110,340], anc:st=>[st.marge].filter(Boolean)},
- {a:29, b:40.5, text:"dorsale de l'océan alpin", lab:[300,340], col:'#9FD0FF', anc:st=>[st.dorsale].filter(Boolean)},
- {a:45, b:54.5, text:"futures ophiolites", lab:[300,340], col:'#7FD6AE', anc:st=>[st.ocean].filter(Boolean)},
- {a:60, b:70.5, text:"subduction sous l'Apulie", lab:[300,340], col:'#FF9A9A', anc:st=>[st.subd].filter(Boolean)},
- {a:105.5, b:END, text:"ophiolites de la suture", lab:[300,340], col:'#7FD6AE', anc:st=>[st.chen, st.viso].filter(Boolean)}
+ {a:15, b:24.5, text:"rift : la croûte s'étire", lab:[300,384], col:'#FFC27A', anc:st=>[st.rift].filter(Boolean)},
+ {a:29, b:40.5, text:"dorsale de l'océan alpin", lab:[300,384], col:'#9FD0FF', anc:st=>[st.dorsale].filter(Boolean)},
+ {a:46, b:54.5, text:"futures ophiolites", lab:[300,384], col:'#7FD6AE', anc:st=>[st.ocean].filter(Boolean)},
+ {a:60, b:70.5, text:"subduction sous l'Apulie", lab:[300,384], col:'#FF9A9A', anc:st=>[st.subd].filter(Boolean)},
+ {a:92, b:102, text:"suture : l'océan a disparu", lab:[300,384], anc:st=>[st.alpes].filter(Boolean)},
+ {a:107.5, b:END, text:"ophiolites de la suture", lab:[300,384], col:'#7FD6AE', anc:st=>[st.chen, st.viso].filter(Boolean)}
 ];
 
 const CUES = [[.2,'step'],[12.1,'step'],[14,'whoosh'],[26.1,'step'],[27.5,'split'],[42.1,'step'],[56.1,'step'],[58,'whoosh'],[72.1,'step'],[88.1,'step'],[90,'fuse'],[104.1,'step'],[106,'final']];
