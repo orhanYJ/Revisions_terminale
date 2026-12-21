@@ -447,7 +447,7 @@ def jury(base, en, fr, t):
 
 # ---------------------------------------------------------------- extraction
 
-COURT = {"H1": "The Crash of 1929", "H2": "Totalitarian regimes", "H3": "World War Two", "G1": "Maritime areas"}
+COURT = {"H1": "The Crash of 1929", "H2": "Totalitarian regimes", "H3": "World War Two", "H4": "End of WWII and Cold War", "G1": "Maritime areas"}
 
 
 def extraire(html):
@@ -465,8 +465,12 @@ def extraire(html):
                 if C.get("pending") or not any(s.get("ideas") for s in C.get("sections", [])):
                     continue   # chapitre en attente : aucune carte
                 u = chapitre(code, C, COURT.get(code, nom))
+                if C.get("reserve"):   # chapitre visible seulement dans l'espace réservé : toutes ses cartes aussi
+                    for p in u["paquets"]:
+                        for c in p["cartes"]:
+                            c["rs"] = 1
                 unites.append(u)
-                liens.append({"ancre": ".tab-body > #ess-" + code, "unite": u["id"], "place": "avant",   # onglet Cours seulement
+                liens.append({"ancre": ("html.reserve " if C.get("reserve") else "") + ".tab-body > #ess-" + code, "unite": u["id"], "place": "avant",   # onglet Cours seulement
                               "texte": "Apprendre ce chapitre par cœur"})
             # l'oral du thème, après ses chapitres
             th = next((t for t in syl if t.get("fait") and t["subject"] == subj and t["theme"][0].split(":")[0] == re.split(r" —|:", theme["name"])[0]), None)
