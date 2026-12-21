@@ -4368,6 +4368,8 @@ const TERMINALE = [
 <p>Une lacune n'est pas toujours visible dans la géométrie : quand les couches restent parallèles, seuls les fossiles stratigraphiques la révèlent, parce que des zones de fossiles attendues manquent entre deux couches.</p>
 <p class="small">Exemple complémentaire : à Siccar Point, en Écosse, des grès du Dévonien presque horizontaux reposent sur des couches du Silurien redressées à la verticale. James Hutton y vit en 1788 la preuve que les temps géologiques sont immenses.</p>
 
+<div data-anim="chronorel"></div>
+
 <h3>Reconstituer une histoire géologique</h3>
 <p>En combinant les principes, on ordonne tous les événements visibles sur une coupe.</p>
 <p><b>Exemple : une coupe de Provence.</b> Du plus ancien au plus récent :</p>
@@ -4430,6 +4432,7 @@ const TERMINALE = [
 <p><b>Limites</b> : ils ne concernent que les roches sédimentaires qui contiennent des fossiles ; ils ne donnent qu'un ordre, pas un âge chiffré ; un fossile peut être arraché à une roche ancienne et redéposé dans une plus récente ; l'absence d'une espèce dans une roche ne prouve pas qu'elle n'existait pas encore.</p></div>
 
 <h2>C. Dater en années : la radiochronologie</h2>
+<div data-anim="radiochrono"></div>
 <h3>La désintégration radioactive, un chronomètre naturel</h3>
 <p>La plupart des roches contiennent, à l'état de traces, des isotopes <b>radioactifs</b> : ces atomes instables, les <span class="kw">éléments pères</span>, se désintègrent spontanément en d'autres atomes, les <span class="kw">éléments fils</span> (radiogéniques).</p>
 <ul>
@@ -4608,6 +4611,8 @@ const TERMINALE = [
 <li>Quand l'eau atteint le manteau, sous 400 °C environ, elle transforme l'olivine et les pyroxènes de la péridotite en <b>serpentine</b>, un minéral hydraté : la roche devient une <b>péridotite serpentinisée</b> (ou serpentinite).</li>
 </ul>
 
+<div data-anim="dorsale"></div>
+
 <h3>Les ophiolites, morceaux de lithosphère océanique dans les montagnes</h3>
 <div class="box def"><h4>Ophiolite</h4>
 <p>Portion de lithosphère océanique retrouvée sur un continent. Une série ophiolitique complète superpose, de bas en haut : péridotites (souvent serpentinisées), gabbros, basaltes en coussins, puis sédiments océaniques.</p></div>
@@ -4679,6 +4684,7 @@ const TERMINALE = [
 <h3>Dater le métamorphisme</h3>
 <p>Le trajet devient un <b>trajet pression-température-temps</b> quand on date les minéraux formés à chaque étape. Un minéral formé au pic (grenat, zircon recristallisé) date l'enfouissement maximal ; un minéral formé pendant la remontée date l'exhumation. Comme toujours en radiochronologie, l'âge obtenu est celui de la fermeture du système du minéral. Les sédiments posés sur les ophiolites (radiolarites, fossiles) datent, eux, l'océan lui-même.</p>
 <p class="small">Exemple complémentaire : les éclogites du mont Viso donnent des âges d'environ 45 à 50 Ma. La subduction de l'océan alpin était alors en cours, avant la collision.</p>
+<div data-anim="ophiolite"></div>
 <div class="box retenir"><h4>Ce qui prouve un océan disparu</h4>
 <ul>
 <li>Des <b>ophiolites</b> : péridotites serpentinisées, gabbros, basaltes en coussins, alignées le long d'une <b>suture</b>.</li>
@@ -4696,6 +4702,8 @@ const TERMINALE = [
 <tr><td>3. Mer étroite</td><td>Le fond du rift passe sous le niveau de la mer ; les deux continents s'éloignent et une dorsale commence à produire de la croûte océanique.</td><td>Mer Rouge</td></tr>
 <tr><td>4. Océan</td><td>L'océan s'élargit. Ses bords, où la croûte continentale amincie passe à la croûte océanique, deviennent des <b>marges passives</b>, recouvertes de sédiments.</td><td>Océan Atlantique</td></tr>
 </table></div>
+
+<div data-anim="rifting"></div>
 
 <h3>La fragmentation de la Pangée</h3>
 <p>À la fin du cycle hercynien, vers 300 Ma, les collisions successives ont réuni presque tous les continents en un seul, la <b>Pangée</b>. Ce supercontinent se fragmente à partir du Trias : l'Atlantique central s'ouvre vers 200 Ma, l'océan alpin, entre l'Europe et l'Afrique, vers 180 Ma, puis l'Atlantique sud au Crétacé. Les côtes d'Amérique du Sud et d'Afrique, qui s'emboîtent, sont des marges passives nées de cette fragmentation.</p>
@@ -4746,7 +4754,9 @@ const TERMINALE = [
 <tr><td>5. Collision</td><td>Deux continents se rencontrent, une chaîne se forme</td><td>Alpes</td><td>Ophiolites et suture, plis, chevauchements, racine, granites</td></tr>
 <tr><td>6. Aplanissement</td><td>L'érosion rase la chaîne</td><td>Massif central, Ardennes</td><td>Roches profondes à l'affleurement, pénéplaine</td></tr>
 </table></div>
+<div data-anim="wilson"></div>
 <p>L'histoire des Alpes est un cycle de Wilson presque complet : la Pangée (vers 245 Ma), le rifting et la marge passive de l'Oisans (Jurassique), l'océan alpin (vers 180 Ma), la subduction (à partir de 80 Ma environ), la collision (vers 30 Ma). Il ne manque que l'aplanissement. Le cycle hercynien, lui, est allé jusqu'au bout, et c'est son aplanissement qui a laissé la Pangée prête à se fragmenter.</p>
+<div data-anim="alpes"></div>
 
 <div class="box retenir"><h4>À retenir</h4>
 <ul>
@@ -8386,6 +8396,13 @@ function pageRecherche(q){
 
 /* ---------- schémas ---------- */
 const ANIMS = {
+  chronorel:"Lire une coupe : la chronologie relative",
+  radiochrono:"Dater en années : la radiochronologie",
+  ophiolite:"La vie d'une lithosphère océanique, de la dorsale à la montagne",
+  rifting:"Un continent se déchire : du rift à la marge passive",
+  wilson:"Le cycle de Wilson : la vie d'un océan",
+  dorsale:"Naissance et vieillissement de la lithosphère océanique",
+  alpes:"Des Alpes : de la Pangée à la chaîne de montagnes",
   mitose:"La mitose",
   replication:"La réplication de l'ADN",
   expression:"De l'ADN à la protéine",

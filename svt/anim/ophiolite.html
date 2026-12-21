@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070B14">
+<title>La vie d'une lithosphère océanique, de la dorsale à la montagne</title>
+<link rel="stylesheet" href="moteur.css?v=7">
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <p><a href="../#t6">← SVT Terminale</a> · Chapitre B2 : les traces du passé mouvementé de la Terre</p>
+    <h1>La vie d'une lithosphère océanique, de la dorsale à la montagne</h1>
+  </header>
+  <div class="player">
+    <figure class="stage">
+      <svg id="scene" viewBox="0 0 400 430" role="img" aria-label="Animation : une lithosphère océanique naît à la dorsale, s'hydrate, plonge en subduction où elle devient schiste bleu puis éclogite, puis se retrouve dans une chaîne de collision, obduite ou exhumée, le long d'une suture ; un diagramme pression-température suit la roche">
+        <defs>
+          <radialGradient id="field" cx="50%" cy="47%" r="62%"><stop offset="0" stop-color="#15223A"/><stop offset=".7" stop-color="#0B1322"/><stop offset="1" stop-color="#060A12"/></radialGradient>
+          <radialGradient id="cyto" gradientUnits="userSpaceOnUse" cx="200" cy="190" r="240"><stop offset="0" stop-color="#1A2E52"/><stop offset="1" stop-color="#0F1B33"/></radialGradient>
+          <radialGradient id="halo"><stop offset="0" stop-color="#F5C451" stop-opacity=".6"/><stop offset="1" stop-color="#F5C451" stop-opacity="0"/></radialGradient>
+          <radialGradient id="flash"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset=".4" stop-color="#FFF3C4" stop-opacity=".6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+          <filter id="glow" filterUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="530">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="2.6" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <clipPath id="cellClip"><path id="clipP" d="M0 0Z"/></clipPath>
+        </defs>
+        <rect width="400" height="430" fill="url(#field)"/>
+        <g id="world">
+          <g id="cells"></g>
+          <g id="ves" clip-path="url(#cellClip)"></g>
+          <g id="nucleus"></g>
+          <g id="spindle"></g>
+          <g id="chromo" filter="url(#glow)"></g>
+          <g id="letters" font-family="system-ui, sans-serif" font-weight="700" font-size="10.5" fill="#0A1222" text-anchor="middle"></g>
+          <g id="fx"></g>
+          <g id="callouts" font-family="system-ui, sans-serif" text-anchor="middle"></g>
+          <g id="labels" font-family="system-ui, sans-serif" text-anchor="middle"></g>
+        </g>
+      </svg>
+      <button class="bigplay" id="bigplay" type="button">
+        <span class="ic" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M2 1.5v15l13-7.5z" fill="currentColor"/></svg></span>
+        <span id="bigplayLabel">Lancer l'animation</span>
+      </button>
+    </figure>
+    <section class="panel" aria-label="Explications et commandes">
+      <ul class="legend">
+        <li><span class="sw" style="background:#3D4A6B"></span>basalte en coussins</li>
+        <li><span class="sw" style="background:#6E8F6F"></span>gabbro</li>
+        <li><span class="sw" style="background:#5E6A2E"></span>péridotite</li>
+        <li><span class="sw" style="background:#B89A7A"></span>croûte continentale</li>
+        <li><span class="sw" style="background:#F5C451"></span>roche suivie</li>
+      </ul>
+      <div class="cap" id="cap" aria-live="polite">
+        <p class="stepno" id="stepNo"></p>
+        <h2 id="capTitle"></h2>
+        <p class="txt" id="capText"></p>
+        <p class="state"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="7" r="2" fill="currentColor"/></svg><span id="capState"></span></p>
+        <div class="capact">
+          <button class="btn" id="optBtn" type="button" hidden></button>
+          <a class="btn primary" id="toQuiz" href="#quiz" hidden>Passer au quiz</a>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="scrub">
+          <input type="range" id="scrub" min="0" max="600" step="1" value="0" aria-label="Position dans l'animation">
+          <div class="ticks" id="ticks"></div>
+        </div>
+        <div class="bar">
+          <div class="side"><span class="time" id="time">0:00</span></div>
+          <button class="ctl" id="prev" type="button" aria-label="Étape précédente"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3v12M15 3 6 9l9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <button class="ctl play" id="play" type="button" aria-label="Lecture"><svg id="playIc" width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"></svg></button>
+          <button class="ctl" id="next" type="button" aria-label="Étape suivante"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15 3v12M3 3l9 6-9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <div class="side r"><button class="ctl" id="mute" type="button" aria-label="Couper le son" aria-pressed="false"><svg id="muteIc" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"></svg></button></div>
+        </div>
+        <label class="switch"><input type="checkbox" id="stepMode"><span class="tr"></span>Pause après chaque étape</label>
+      </div>
+    </section>
+  </div>
+  <p class="note">Schéma simplifié : épaisseurs, inclinaisons et vitesses exagérées ; domaines de pression et de température approximatifs. L'océan, puis la collision, sont dessinés à des échelles différentes.</p>
+  <section class="quiz" id="quiz" aria-labelledby="quizTitle">
+    <h2 id="quizTitle">Vérifie que tu as compris</h2>
+    <div class="qcard" id="qcard">
+      <div id="qMain">
+        <div class="qhead"><span id="qNum"></span><span class="dots" id="qDots"></span></div>
+        <p class="qtext" id="qText"></p>
+        <div class="opts" id="qOpts"></div>
+        <p class="qex" id="qEx" hidden></p>
+        <button class="btn primary" id="qNext" type="button" hidden></button>
+      </div>
+      <div class="qend" id="qEnd" hidden>
+        <p class="big" id="qScore"></p>
+        <p id="qMsg"></p>
+        <button class="btn" id="qAgain" type="button">Recommencer le quiz</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="moteur.js?v=7"></script>
+<script>
+(() => {
+const {clamp, ease, sm, lerp, f, op, mix, AMB, MAG, CYA} = ANIM.H;
+const W = '#F2F5FA', MU = '#9FB0CC';
+const EAU = '#17406E', ASTH = '#4A2A50', SEDC = '#D9C27A', RADIO = '#C0604A';
+const BAS = '#3D4A6B', GAB = '#6E8F6F', PERI = '#5E6A2E', SERP = '#3FA37A', CCONT = '#B89A7A', CLM = '#56604A', MAGMA = '#FF6A2B', H2O = '#5AB8FF';
+const FAC = {amph:'#2E8B5E', sv:'#8FD18A', sb:'#5B86FF', ecl:'#E0455A'};
+const kAt = (tt,a,b) => ease(clamp((tt-a)/(b-a),0,1));
+const vis = (t,a,b,fi=.6,fo=.6) => kAt(t,a,a+fi)*(1 - kAt(t,b-fo,b));
+const P = pts => 'M' + pts.map(p => f(p[0]) + ' ' + f(p[1])).join('L');
+const poly = (pts, fill, o=1, extra='') => o > 0 ? `<path d="${P(pts)}Z" fill="${fill}" opacity="${op(o)}" ${extra}/>` : '';
+function tx(x,y,s,o={}){
+  const {sz=11, col=W, a='middle', w=700, v=1} = o;
+  if(v <= 0) return '';
+  return `<text x="${f(x)}" y="${f(y)}" dy=".36em" font-size="${sz}" font-weight="${w}" fill="${col}" text-anchor="${a}" stroke="#0A1222" stroke-width="3" paint-order="stroke" opacity="${op(v)}">${s}</text>`;
+}
+function boite(x,y,s,o={}){
+  const {sz=11, col=W, bord=AMB, v=1} = o;
+  if(v <= 0) return '';
+  const w = s.replace(/<[^>]+>/g,'').length*sz*.53 + 22;
+  return `<g opacity="${op(v)}"><rect x="${f(x-w/2)}" y="${f(y-sz-2)}" width="${f(w)}" height="${f(sz*2+4)}" rx="${f(sz)}" fill="#0A1222" fill-opacity=".92" stroke="${bord}" stroke-opacity=".75"/><text x="${f(x)}" y="${f(y)}" dy=".36em" font-size="${sz}" font-weight="700" fill="${col}" text-anchor="middle">${s}</text></g>`;
+}
+
+/* ================= première coupe : de la dorsale à la subduction ================= */
+const SL = 78, XR = 40, UT = 150, XT = XR + UT;
+const Aq = d => Math.sqrt(clamp(d/UT, 0, 1));
+const topF = d => 96 + 30*Aq(d);          /* toit du basalte */
+const sedF = d => 7*Aq(d);                /* épaisseur des sédiments */
+const baseF = d => 8 + 52*Aq(d);          /* base de la lithosphère, sous le toit */
+const SLAB = [];
+{ let x = XT, y = topF(UT);
+  for(let s=0; s<=320; s+=2){ const th = (14 + 34*sm(s/130))*Math.PI/180; SLAB.push({x, y, th}); x += 2*Math.cos(th); y += 2*Math.sin(th); } }
+function sAt(arr, s){
+  const i = clamp(Math.floor(s/2), 0, arr.length-2), u = clamp((s - i*2)/2, 0, 1), a = arr[i], b = arr[i+1];
+  const th = lerp(a.th, b.th, u);
+  return {x:lerp(a.x, b.x, u), y:lerp(a.y, b.y, u), nx:-Math.sin(th), ny:Math.cos(th)};
+}
+function topY(arr, x){ for(let i=1; i<arr.length; i++) if(arr[i].x >= x){ const a = arr[i-1], b = arr[i]; return lerp(a.y, b.y, (x - a.x)/(b.x - a.x)); } return 999; }
+/* point à la distance u de la dorsale (u < 0 : plaque de gauche), o sous le toit du basalte (o < 0 : sédiments) */
+function pt(u, o){
+  if(u <= UT) return [XR + u, topF(Math.abs(u)) + o];
+  const p = sAt(SLAB, u - UT); return [p.x + p.nx*o, p.y + p.ny*o];
+}
+const baseO = u => u <= UT ? baseF(Math.abs(u)) : 60;
+const sedO = u => u <= UT ? sedF(Math.abs(u)) : sedF(UT)*clamp(1 - (u-UT)/24, 0, 1);
+const UMIN = -42, UMAX = UT + 300;
+function band(u0, u1, o1, o2, step=3){
+  const a = [], b = [], F = o => typeof o === 'function' ? o : () => o, g1 = F(o1), g2 = F(o2);
+  for(let u=u0; u<=u1+.001; u+=step) a.push(pt(u, g1(u)));
+  for(let u=u1; u>=u0-.001; u-=step) b.push(pt(u, g2(u)));
+  return a.concat(b);
+}
+const CTOP = [[XT, topF(UT)], [200,112], [212,96], [226,82], [240,72], [258,66], [290,64], [400,64]];
+const XS = []; for(let x=XT; x<=400; x+=4) XS.push(x);
+
+/* la roche suivie : sa distance à la dorsale au cours du temps */
+function uP(t){
+  if(t < 12) return 6;
+  if(t < 20) return lerp(6, 16, sm((t-12)/8));
+  if(t < 31) return lerp(16, UT, sm((t-20)/11));
+  if(t < 43) return lerp(UT, UT + 80, sm((t-31)/12));
+  if(t < 53) return lerp(UT + 80, UT + 150, sm((t-43)/10));
+  return UT + 150;
+}
+/* gouttes d'eau libérées par la plaque qui plonge */
+const GOUT = Array.from({length:12}, (_,i) => ({s:40 + (i*37) % 110, ph:i*.37}));
+
+function secA(t, st){
+  let s = `<rect x="0" y="${SL}" width="400" height="${300-SL}" fill="${ASTH}"/>`;
+  s += poly([[XR-3,104],[XR+3,104],[XR+26,200],[XR-26,200]], MAGMA, .22);
+  const water = [[0,SL],[231.6,SL],[226,82],[212,96],[200,112],[XT,topF(UT) - sedF(UT)]];
+  for(let u=UT; u>=UMIN; u-=3) water.push(pt(u, -sedO(u)));
+  s += poly(water, EAU);
+  s += `<path d="M0 ${SL}H231.6" stroke="#7FB4E6" stroke-width="1.4" stroke-opacity=".7"/>`;
+  /* la plaque océanique */
+  s += poly(band(UMIN, UMAX, 14, baseO), PERI);
+  s += poly(band(UMIN, UMAX, 5, 14), GAB);
+  s += poly(band(UMIN, UMAX, 0, 5), BAS);
+  s += poly(band(UMIN, UT + 24, u => -sedO(u), 0), SEDC);
+  /* faciès du métagabbro, révélés au fil des étapes */
+  const ZON = [['amph', UMIN, 30, 13], ['sv', 30, UT + 20, 23], ['sb', UT + 20, UT + 100, 35], ['ecl', UT + 100, UMAX, 46]];
+  for(const [k, a, b, t0] of ZON){ const o = kAt(t, t0, t0 + 2); if(o > 0) s += poly(band(a, b, 5, 14), FAC[k], .9*o); }
+  /* serpentinisation du haut du manteau */
+  const so = kAt(t, 15.5, 17.5)*.85;
+  if(so > 0) s += poly(band(UMIN, UT + 40, 14, 21), SERP, so);
+  /* chambre magmatique */
+  s += `<ellipse cx="${XR}" cy="${f(topF(0)+8)}" rx="7" ry="3.2" fill="#FF8A3D" opacity=".9"/>`;
+  /* le continent */
+  const clm = XS.filter(x => topY(SLAB, x) > 151);
+  if(clm.length) s += poly(clm.map(x => [x,150]).concat(clm.slice().reverse().map(x => [x, Math.min(200, topY(SLAB, x))])), CLM);
+  s += poly(CTOP.concat(XS.slice().reverse().map(x => [x, Math.min(150, topY(SLAB, x))])), CCONT);
+  s += tx(110, 90, 'océan', {sz:10.5, col:'#9CC8F2', v:kAt(t,.5,1.5)*(1 - kAt(t,31,33))});
+  s += tx(330, 52, 'continent', {sz:10.5, col:'#E9D3B8', v:kAt(t,.5,1.5)});
+  st.ridge = [XR, topF(0) - 1];
+  st.sed = pt(110, -3); st.bas = pt(100, 2.5); st.gab = pt(90, 9.5); st.peri = pt(80, 34);
+  st.loop = [XR + 20, topF(20) + 6]; st.serp = pt(60, 17.5);
+  const pd = sAt(SLAB, 92); st.drop = [pd.x, pd.y - 14];
+  return s;
+}
+
+function fxA(t){
+  let s = '';
+  /* circulation hydrothermale près de la dorsale */
+  const hv = vis(t, 11, 24, 1, 1.2);
+  if(hv > 0){
+    for(const sd of [-1, 1]){
+      const cx = XR + sd*20, cy = topF(20) + 5;
+      for(let n=0; n<7; n++){ const a = (t*1.6*sd + n*6.283/7); s += `<circle cx="${f(cx + 14*Math.cos(a))}" cy="${f(cy + 5*Math.sin(a))}" r="1.8" fill="${H2O}" opacity="${op(.9*hv)}"/>`; }
+    }
+    for(let n=0; n<5; n++){ const ph = ((t*.8 + n/5) % 1); s += `<circle cx="${f(XR + 2*Math.sin(n*2 + t))}" cy="${f(96 - ph*16)}" r="${f(1.6 + ph*1.4)}" fill="#2A3144" opacity="${op(.8*hv*(1 - ph))}"/>`; }
+  }
+  /* la plaque avance : petits chevrons sur les sédiments */
+  const cv = vis(t, 20, 54, 1, 1.5);
+  if(cv > 0) for(let n=0; n<6; n++){
+    const u = ((t - 20)*14 + n*46) % (UT + 110); if(u < 6) continue;
+    const p = pt(u, -sedO(u) - 4), q = pt(u + 4, -sedO(u + 4) - 4), a = Math.atan2(q[1]-p[1], q[0]-p[0])*180/Math.PI;
+    s += `<path d="M-3 -3L2 0L-3 3" fill="none" stroke="${W}" stroke-width="1.4" stroke-linecap="round" opacity="${op(.6*cv)}" transform="translate(${f(p[0])} ${f(p[1])}) rotate(${f(a)})"/>`;
+  }
+  /* l'eau quitte la plaque qui plonge */
+  const gv = vis(t, 33.5, 62, 1, 1.5);
+  if(gv > 0) for(const g of GOUT){
+    const ph = ((t*.3 + g.ph) % 1), p = sAt(SLAB, g.s);
+    s += `<circle cx="${f(p.x - 3 + 3*Math.sin(ph*6 + g.s))}" cy="${f(p.y - 4 - ph*30)}" r="1.9" fill="${H2O}" opacity="${op(gv*Math.sin(Math.PI*ph))}"/>`;
+  }
+  return s;
+}
+
+/* ================= seconde coupe : la collision ================= */
+const SLB = [];
+{ let x = 205, y = 124;
+  for(let s=0; s<=320; s+=2){ const th = (24 + 28*sm(s/100))*Math.PI/180; SLB.push({x, y, th}); x += 2*Math.cos(th); y += 2*Math.sin(th); } }
+const bump = x => Math.exp(-Math.pow((x-205)/58, 2));
+
+function secB(t, st){
+  const uc = kAt(t, 63, 75), v = kAt(t, 77, 88);
+  const E = lerp(70, 203, uc);
+  const topB = x => 100 - 46*v*bump(x), moho = x => 160 + 48*v*bump(x);
+  const w = kAt(t, 73, 80);                                          /* la marge de gauche s'engage sous la plaque d'en face */
+  const mohoL = x => 160 + 58*v*Math.exp(-Math.pow((x - 160)/55, 2));   /* racine sous la chaîne */
+  const tap = x => clamp((x - (E - 44))/44, 0, 1);                     /* biseau de la marge */
+  const tl = x => topB(x) + 16*tap(x)*(1 - w), bl = x => lerp(mohoL(x), 125, tap(x));
+  const tr = x => Math.min(x < 215 ? lerp(124, 100, clamp((x-200)/15, 0, 1)) : 100, topB(x));
+  const br = x => Math.min(moho(x), x < 205 ? 124 : topY(SLB, x));
+  let s = `<rect x="0" y="100" width="400" height="200" fill="${ASTH}"/>`;
+  /* l'océan qui se ferme */
+  const eo = 1 - kAt(t, 74, 78);
+  if(eo > 0) s += `<rect x="${f(E-30)}" y="100" width="${f(245 - E)}" height="26" fill="${EAU}" opacity="${op(eo)}"/>`;
+  /* la lithosphère océanique qui plonge */
+  const top = [], bot = [];
+  for(let x=E; x<205; x+=4) top.push([x, 124]);
+  for(const p of SLB) top.push([p.x, p.y]);
+  for(let i=SLB.length-1; i>=0; i--){ const p = SLB[i]; bot.push([p.x - Math.sin(p.th)*55, p.y + Math.cos(p.th)*55]); }
+  bot.push([E, 179]);
+  s += poly(top.concat(bot), PERI);
+  const crB = (s0, s1, col) => { const a = [], b = []; for(let q=s0; q<=s1; q+=2){ const p = sAt(SLB, q); a.push([p.x, p.y]); } for(let q=s1; q>=s0; q-=2){ const p = sAt(SLB, q); b.push([p.x + p.nx*11, p.y + p.ny*11]); } return poly(a.concat(b), col, .95); };
+  if(E < 205) s += poly([[E,124],[205,124],[205,135],[E,135]], FAC.sv, .95);
+  s += crB(0, 34, FAC.sv) + crB(34, 96, FAC.sb) + crB(96, 320, FAC.ecl);
+  /* continent de gauche (emporté par la plaque) */
+  const XL = []; for(let x=-10; x<=E; x+=4) XL.push(x); XL.push(E);
+  s += poly(XL.map(x => [x, bl(x)]).concat(XL.slice().reverse().map(x => [x, Math.max(lerp(210, 179, tap(x)), bl(x) + 14)])), CLM);
+  s += poly(XL.map(x => [x, tl(x)]).concat(XL.slice().reverse().map(x => [x, bl(x)])), CCONT);
+  /* continent de droite */
+  const XR2 = []; for(let x=200; x<=404; x+=4) XR2.push(x);
+  const XC = XR2.filter(x => x >= 205 && topY(SLB, x) > br(x) + 1);
+  if(XC.length) s += poly(XC.map(x => [x, br(x)]).concat(XC.slice().reverse().map(x => [x, Math.min(208, topY(SLB, x))])), CLM);
+  s += poly(XR2.map(x => [x, tr(x)]).concat(XR2.slice().reverse().map(x => [x, br(x)])), mix(CCONT, '#A0866A', .4));
+  /* la marge de gauche s'engage sous le continent d'en face, en biseau sur la plaque */
+  let T = null;
+  if(w > 0){
+    const se = 6 + 40*w, pT = sAt(SLB, se); T = [pT.x, pT.y];
+    const wedge = [[E, tl(E)], T];
+    for(let q=se; q>=0; q-=2){ const p = sAt(SLB, q); wedge.push([p.x, p.y]); }
+    wedge.push([E, 125]);
+    s += poly(wedge, CCONT);
+  }
+  /* le Moho, en tirets */
+  const mv = kAt(t, 64, 66);
+  if(mv > 0){
+    s += `<path d="${P(XL.map(x => [x, bl(x)]))}" fill="none" stroke="${W}" stroke-width="1.2" stroke-dasharray="4 3" opacity="${op(.75*mv)}"/>`;
+    const xm = XR2.filter(x => x > 240 && moho(x) < topY(SLB, x));
+    if(xm.length) s += `<path d="${P(xm.map(x => [x, moho(x)]))}" fill="none" stroke="${W}" stroke-width="1.2" stroke-dasharray="4 3" opacity="${op(.75*mv)}"/>`;
+    s += tx(28, bl(28) + 10, 'Moho', {sz:10, col:MU, v:mv});
+  }
+  /* la suture, jalonnée d'ophiolites */
+  const su = kAt(t, 73.5, 76);
+  const SUT = T ? [[E, tl(E) + 3], T] : [[E, tl(E) + 3], [205, 124]];
+  if(su > 0) s += `<path d="${P(SUT)}" fill="none" stroke="#1E4A38" stroke-width="7" stroke-linejoin="round" opacity="${op(su)}"/><path d="${P(SUT)}" fill="none" stroke="${SERP}" stroke-width="3.4" stroke-linejoin="round" opacity="${op(su)}"/>`;
+  /* l'ophiolite charriée sur le continent */
+  const ov = kAt(t, 65.5, 67);
+  let sheet = null;
+  if(ov > 0){
+    /* une nappe posée sur le continent : sa base suit la surface, y compris quand la chaîne se soulève */
+    const u = sm(clamp((t - 66)/9, 0, 1)), xc = lerp(196, 242, u);
+    const base = x => lerp(127 - (x - xc)*.25, tr(x) + .8, u);
+    const XS2 = []; for(let x=xc-22; x<=xc+22.01; x+=2) XS2.push(x);
+    const lay = (o1, o2, c) => poly(XS2.map(x => [x, base(x) - o1]).concat(XS2.slice().reverse().map(x => [x, base(x) - o2])), c, ov, 'stroke="#0A1222" stroke-width=".4"');
+    s += lay(0, 4, PERI) + lay(4, 7, GAB) + lay(7, 9.4, BAS) + lay(9.4, 11.8, RADIO);
+    sheet = [xc, base(xc) - 10.6];
+  }
+  /* la roche suivie : une éclogite qui remonte */
+  let ecl;
+  if(t < 68){ const p = sAt(SLB, 150); ecl = [p.x + p.nx*6, p.y + p.ny*6]; }
+  else if(t < 78){ const u = sm((t-68)/10), p = sAt(SLB, lerp(150, 6, u)), o = lerp(6, -3, u); ecl = [p.x + p.nx*o, p.y + p.ny*o]; }
+  else { const p = sAt(SLB, 6), a = [p.x - p.nx*3, p.y - p.ny*3], b = [222, tr(222) + 15], u = sm(clamp((t-78)/6, 0, 1)); ecl = [lerp(a[0], b[0], u), lerp(a[1], b[1], u)]; }
+  s += tx(40, tl(40) - 12, 'continent', {sz:10.5, col:'#E9D3B8', v:kAt(t,63,64.5)*(1 - kAt(t,80,81.5))});
+  s += tx(345, tr(345) - 12, 'continent', {sz:10.5, col:'#E9D3B8', v:kAt(t,63,64.5)*(1 - kAt(t,80,81.5))});
+  s += tx(205, topB(205) - 13, 'chaîne de montagnes', {sz:10.5, col:'#E9D3B8', v:kAt(t,84,85.5)*(1 - kAt(t,92,93))});
+  st.sheet = sheet; st.eclB = ecl; const su18 = sAt(SLB, 18); st.suture = [su18.x, su18.y]; st.root = [160, bl(160)];
+  st.sutTop = [203, topB(203) + 8];
+  return s;
+}
+
+/* ================= la loupe sur la roche suivie ================= */
+const LX = 104, LY = 368, LR = 44;
+const CRY = (() => {
+  let sd = 5; const r = () => (sd = (sd*16807) % 2147483647, (sd-1)/2147483646);
+  const out = []; let n = 0;
+  while(out.length < 22 && n < 800){ n++; const a = r()*6.283, d = Math.sqrt(r())*(LR - 6), x = LX + Math.cos(a)*d, y = LY + Math.sin(a)*d;
+    if(out.some(c => Math.hypot(c.x - x, c.y - y) < 12)) continue; out.push({x, y, a:r()*180, s:5 + r()*2, q:r()}); }
+  return out;
+})();
+const TYPE = {
+  gabbro: q => q < .55 ? 'plag' : 'pyx',
+  amph: q => q < .5 ? 'plag' : 'horn',
+  sv: q => q < .4 ? 'chlo' : q < .75 ? 'act' : 'plag',
+  sb: q => q < .65 ? 'glau' : q < .8 ? 'chlo' : 'plag',
+  ecl: q => q < .45 ? 'grt' : 'jad',
+  retro: q => q < .45 ? 'cour' : q < .8 ? 'jad' : 'horn'
+};
+const NOM = {gabbro:'Gabbro', amph:'Faciès amphibolite', sv:'Faciès schistes verts', sb:'Faciès schistes bleus', ecl:'Faciès éclogite', retro:'Éclogite qui remonte'};
+const MIN = {gabbro:'plagioclase + pyroxène', amph:'plagioclase + hornblende', sv:'chlorite + actinote', sb:'glaucophane', ecl:'grenat + jadéite', retro:"grenat cerclé d'amphibole"};
+const SETS = [['gabbro',4,13.6], ['amph',12.4,23.6], ['sv',22.4,34.6], ['sb',33.4,45.6], ['ecl',44.4,70.6], ['retro',69.4,101]];
+function cristal(type, c, o){
+  if(o <= 0) return '';
+  const s = c.s, g = inner => `<g transform="translate(${f(c.x)} ${f(c.y)}) rotate(${f(c.a)})" opacity="${op(o)}">${inner}</g>`;
+  const hex = (r, col, extra='') => `<path d="${P(Array.from({length:6}, (_,i) => [r*Math.cos(i*Math.PI/3), r*Math.sin(i*Math.PI/3)]))}Z" fill="${col}" ${extra}/>`;
+  switch(type){
+    case 'plag': return g(`<rect x="${f(-s*1.15)}" y="${f(-s*.4)}" width="${f(s*2.3)}" height="${f(s*.8)}" rx="1" fill="#E9EEF5"/>`);
+    case 'pyx': return g(`<rect x="${f(-s*.7)}" y="${f(-s*.55)}" width="${f(s*1.4)}" height="${f(s*1.1)}" rx="1.5" fill="#22302A" stroke="#56705F" stroke-width=".8"/>`);
+    case 'horn': return g(`<path d="M${f(-s*1.3)} 0L${f(-s*.5)} ${f(-s*.5)}L${f(s*1.3)} 0L${f(s*.5)} ${f(s*.5)}Z" fill="#2E7D5B" stroke="#164A35" stroke-width=".8"/>`);
+    case 'chlo': return g(`<ellipse rx="${f(s*.9)}" ry="${f(s*.55)}" fill="#8FD18A"/><path d="M${f(-s*.6)} 0H${f(s*.6)}" stroke="#5E9A5A" stroke-width=".7"/>`);
+    case 'act': return g(`<rect x="${f(-s*1.4)}" y="-1.1" width="${f(s*2.8)}" height="2.2" rx="1" fill="#4FB06A"/>`);
+    case 'glau': return g(`<rect x="${f(-s*1.35)}" y="-1.6" width="${f(s*2.7)}" height="3.2" rx="1" fill="#5B86FF" stroke="#2E4FB0" stroke-width=".6"/>`);
+    case 'grt': return g(hex(s*.9, '#E0455A', 'stroke="#8E1F2E" stroke-width=".8"') + `<circle cx="${f(-s*.25)}" cy="${f(-s*.25)}" r="${f(s*.22)}" fill="#FFB3BE" opacity=".7"/>`);
+    case 'jad': return g(`<rect x="${f(-s*1)}" y="${f(-s*.4)}" width="${f(s*2)}" height="${f(s*.8)}" rx="1" fill="#B9E6C8" stroke="#6FA884" stroke-width=".6"/>`);
+    case 'cour': return g(`<circle r="${f(s*1.25)}" fill="#2E7D5B" stroke="#E9EEF5" stroke-width="1.4" stroke-dasharray="2 1.5"/>` + hex(s*.75, '#E0455A', 'stroke="#8E1F2E" stroke-width=".8"'));
+  }
+  return '';
+}
+function loupe(t, from){
+  const lv = kAt(t, 3.5, 5);
+  if(lv <= 0) return {nuc:'', lab:''};
+  let nuc = `<defs><clipPath id="lpc"><circle cx="${LX}" cy="${LY}" r="${LR}"/></clipPath></defs>`;
+  if(from) nuc += `<line x1="${f(from[0])}" y1="${f(from[1])}" x2="${LX}" y2="${LY - LR}" stroke="${AMB}" stroke-width="1" stroke-dasharray="3 3" opacity="${op(.45*lv)}"/>`;
+  nuc += `<circle cx="${LX}" cy="${LY}" r="${LR + 3}" fill="#0A1222" stroke="${AMB}" stroke-width="1.6" opacity="${op(lv)}"/>`;
+  let inner = `<circle cx="${LX}" cy="${LY}" r="${LR}" fill="#1B2335"/>`, lab = '';
+  for(const [k, a, b] of SETS){
+    const w = vis(t, a, b, 1.2, 1.2)*lv; if(w <= 0) continue;
+    for(const c of CRY) inner += cristal(TYPE[k](c.q), c, w);
+    lab += tx(LX, 313, NOM[k], {sz:11, col:W, v:w});
+    lab += tx(LX, 423, MIN[k], {sz:10, col:MU, v:w});
+  }
+  nuc += `<g clip-path="url(#lpc)" opacity="${op(lv)}">${inner}</g>`;
+  return {nuc, lab};
+}
+
+/* ================= le diagramme pression-température ================= */
+const X = T => 232 + T*.208, Y = Pg => 326 + Pg*28;
+const ETAPES = [[0,700,.1],[12,700,.1],[20,600,.2],[31,330,.3],[43,380,1.1],[53,520,2.4],[68,520,2.4],[75,600,1.3],[82,470,.5]];
+function ptPT(t){
+  if(t <= ETAPES[0][0]) return [ETAPES[0][1], ETAPES[0][2]];
+  for(let i=1; i<ETAPES.length; i++){ const a = ETAPES[i-1], b = ETAPES[i]; if(t <= b[0]){ const u = sm((t - a[0])/(b[0] - a[0])); return [lerp(a[1], b[1], u), lerp(a[2], b[2], u)]; } }
+  const z = ETAPES[ETAPES.length-1]; return [z[1], z[2]];
+}
+function encart(t, st){
+  const v = kAt(t, 7, 9);
+  if(v <= 0) return {sp:'', ch:'', lab:''};
+  let sp = `<g opacity="${op(v)}"><rect x="214" y="305" width="182" height="121" rx="8" fill="#0A1222" fill-opacity=".92" stroke="${MU}" stroke-opacity=".35"/>`;
+  const R = (pts, c) => `<path d="${P(pts.map(([T,p]) => [X(T), Y(p)]))}Z" fill="${c}" fill-opacity=".22" stroke="${c}" stroke-opacity=".5" stroke-width=".8"/>`;
+  sp += R([[300,0],[500,0],[500,.8],[300,.8]], FAC.sv) + R([[500,0],[750,0],[750,1.1],[500,1.1]], FAC.amph) + R([[150,.75],[430,.75],[450,1.6],[150,1.6]], FAC.sb) + R([[430,1.55],[750,1.4],[750,3],[430,3]], FAC.ecl);
+  sp += `<path d="M${X(0)} ${Y(0)}H${X(750)}M${X(0)} ${Y(0)}V${Y(3)}" stroke="${MU}" stroke-width="1.2"/>`;
+  sp += `<path d="M${X(0)} ${Y(2)}H${X(750)}" stroke="${MU}" stroke-opacity=".3" stroke-dasharray="2 3"/>`;
+  sp += '</g>';
+  let lab = '';
+  lab += tx(310, 314, 'température →', {sz:10, col:MU, v});
+  lab += `<text x="224" y="${f(Y(1.5))}" font-size="10" font-weight="700" fill="${MU}" text-anchor="middle" transform="rotate(-90 224 ${f(Y(1.5))})" opacity="${op(v)}">← pression</text>`;
+  lab += tx(X(750) - 2, Y(2) - 6, '2 GPa', {sz:10, col:MU, a:'end', v:.8*v});
+  lab += tx(X(400), Y(.4), 'verts', {sz:10, col:'#BDE8B9', v});
+  lab += tx(X(625), Y(.55), 'amphib.', {sz:10, col:'#8FD9B0', v});
+  lab += tx(X(290), Y(1.18), 'bleus', {sz:10, col:'#A9C0FF', v});
+  lab += tx(X(590), Y(2.45), 'éclogites', {sz:10, col:'#FF9AA8', v});
+  /* la trace de la roche */
+  let ch = '';
+  const t0 = 10;
+  if(t > t0){
+    const aller = [], retour = [];
+    for(let tau=t0; tau<=Math.min(t, 53); tau+=.25){ const q = ptPT(tau); aller.push([X(q[0]), Y(q[1])]); }
+    for(let tau=68; tau<=t; tau+=.25){ const q = ptPT(tau); retour.push([X(q[0]), Y(q[1])]); }
+    if(aller.length > 1) ch += `<path d="${P(aller)}" fill="none" stroke="${AMB}" stroke-width="2.2" stroke-linecap="round" opacity="${op(v)}"/>`;
+    if(retour.length > 1) ch += `<path d="${P(retour)}" fill="none" stroke="${CYA}" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round" opacity="${op(v)}"/>`;
+    const q = ptPT(t), pc = [X(q[0]), Y(q[1])];
+    ch += `<circle cx="${f(pc[0])}" cy="${f(pc[1])}" r="7" fill="${AMB}" opacity=".3"/><circle cx="${f(pc[0])}" cy="${f(pc[1])}" r="3.6" fill="${W}" stroke="${AMB}" stroke-width="1.4"/>`;
+    st.pt = pc;
+  }
+  const mid = ptPT(40); st.inset = [X(mid[0]), Y(mid[1])];
+  const hl = vis(t, 54, 62, .8, .8);
+  if(hl > 0) sp += `<rect x="212" y="303" width="186" height="125" rx="9" fill="none" stroke="${AMB}" stroke-width="2.2" opacity="${op(hl*(.6 + .4*Math.sin(t*4)))}"/>`;
+  lab += tx(X(470), Y(2.85), 'aller', {sz:10, col:AMB, v:kAt(t,44,46)*v});
+  lab += tx(X(700), Y(.85), 'retour', {sz:10, col:CYA, v:kAt(t,74,76)*v});
+  return {sp, ch, lab};
+}
+
+function marqueur(p, col=AMB){
+  if(!p) return '';
+  const [x, y] = p;
+  return `<circle cx="${f(x)}" cy="${f(y)}" r="9" fill="${col}" opacity=".3"/><path d="M${f(x)} ${f(y-5.5)}L${f(x+4.5)} ${f(y)}L${f(x)} ${f(y+5.5)}L${f(x-4.5)} ${f(y)}Z" fill="${W}" stroke="${col}" stroke-width="1.5"/>`;
+}
+
+function draw(c){
+  const {t} = c;
+  const st = {};
+  let cells = `<defs><clipPath id="secC"><rect x="0" y="0" width="400" height="300"/></clipPath></defs>`, fx = '', lab = '';
+  const vA = 1 - kAt(t, 61, 64), vB = kAt(t, 62, 65);
+  let roche = null;
+  if(vA > 0){
+    cells += `<g clip-path="url(#secC)" opacity="${op(vA)}">${secA(t, st)}</g>`;
+    fx += `<g opacity="${op(vA)}">${fxA(t)}</g>`;
+    roche = pt(uP(t), 9.5); st.roche = roche;
+  }
+  if(vB > 0){
+    cells += `<g clip-path="url(#secC)" opacity="${op(vB)}">${secB(t, st)}</g>`;
+  }
+  cells += `<path d="M0 300.5H400" stroke="${MU}" stroke-opacity=".3"/>`;
+  const rp = vB > .5 ? st.eclB : roche;
+  const L = loupe(t, rp && rp[1] < 300 ? rp : null);
+  const I = encart(t, st);
+  let ch = I.ch;
+  if(vA > 0) ch += `<g opacity="${op(vA)}">${marqueur(roche)}</g>`;
+  if(vB > 0 && st.eclB) ch += `<g opacity="${op(vB)}">${marqueur(st.eclB, t > 70 ? CYA : AMB)}</g>`;
+  lab += L.lab + I.lab;
+  /* les réactions, en tête */
+  const RX = [[13,21.5,'plagioclase + pyroxène + eau → hornblende'],[24,32,'plagioclase + hornblende + eau → chlorite + actinote'],[35,43,'plagioclase + chlorite + actinote → glaucophane + eau'],[46,54,'plagioclase + glaucophane → grenat + jadéite + eau']];
+  for(const [a, b, s] of RX) lab += boite(200, 18, s, {sz:10.5, v:vis(t, a, b, .8, .8)});
+  lab += boite(200, 18, 'ophiolites + sédiments marins + roches HP-BT', {sz:10.5, v:kAt(t,93,94.5)});
+  lab += boite(200, 44, '= un océan disparu', {sz:11, col:AMB, v:kAt(t,94.5,96)});
+  return {cells, nuc:L.nuc, sp:I.sp, chr:ch, fx, lab, st};
+}
+
+const SCENES = [
+ {t:0, e:11, title:"À la dorsale, une lithosphère naît",
+  text:"Sous la dorsale, le manteau fond en partie. Le magma forme la <strong>croûte océanique</strong> : basaltes en coussins en surface, <strong>gabbros</strong> en dessous. Plus bas, le manteau lithosphérique est fait de <strong>péridotites</strong>. En s'éloignant de la dorsale, la lithosphère s'épaissit et des sédiments la recouvrent.",
+  state:"Basalte, gabbro, péridotite, puis sédiments"},
+ {t:11, e:22, title:"L'eau de mer hydrate la jeune croûte",
+  text:"Près de la dorsale, l'eau de mer s'infiltre, se réchauffe et circule dans la croûte : c'est le <strong>métamorphisme hydrothermal</strong>. Dans le gabbro, le pyroxène devient <strong>hornblende</strong> (faciès amphibolite). Sous 400 °C environ, les péridotites du haut du manteau se changent en <strong>serpentine</strong>.",
+  state:"Haute température, basse pression : hydratation"},
+ {t:22, e:32, title:"En s'éloignant, la croûte refroidit",
+  text:"La plaque s'écarte de la dorsale et se refroidit. L'hydratation continue : de la <strong>chlorite</strong> et de l'<strong>actinote</strong> apparaissent. Le métagabbro passe dans le faciès des <strong>schistes verts</strong>, à basse pression et basse température.",
+  state:"Faciès schistes verts"},
+ {t:32, e:43, title:"La subduction : la pression monte vite",
+  text:"La vieille lithosphère océanique, devenue plus dense, plonge sous le continent. La plaque reste froide : la <strong>pression augmente vite, la température lentement</strong>. La <strong>glaucophane</strong>, une amphibole bleue, apparaît : faciès des <strong>schistes bleus</strong>. Ces réactions libèrent de l'eau.",
+  state:"Haute pression, basse température : déshydratation"},
+ {t:43, e:54, title:"Plus profond : les éclogites",
+  text:"Encore plus bas, la roche devient une <strong>éclogite</strong>, à <strong>grenat</strong> et <strong>jadéite</strong>. Elle a perdu son eau et elle est plus dense : elle entraîne la plaque vers le fond.",
+  state:"Faciès éclogite : très haute pression"},
+ {t:54, e:62, title:"Le trajet pression-température, à l'aller",
+  text:"Chaque association de minéraux correspond à un domaine de pression et de température. En les lisant dans l'ordre, on trace le <strong>trajet P-T</strong> de la roche : refroidissement près de la surface, puis forte hausse de pression et faible hausse de température dans la subduction.",
+  state:"Amphibolite, schistes verts, schistes bleus, éclogites"},
+ {t:62, e:78, title:"La collision : obduction et exhumation",
+  text:"L'océan se referme et deux continents se rencontrent. Un morceau de lithosphère océanique peut être <strong>charrié sur le continent</strong> sans plonger : c'est l'<strong>obduction</strong>, et ses roches restent peu transformées, comme au Chenaillet. D'autres roches remontent des profondeurs : c'est l'<strong>exhumation</strong>, comme pour les éclogites du mont Viso. La pression baisse, et une couronne d'amphibole se forme autour des grenats : la <strong>rétromorphose</strong>.",
+  state:"Trajet retour : la pression baisse"},
+ {t:78, e:90, title:"La suture et la chaîne de montagnes",
+  text:"Là où l'océan a disparu, une ligne d'ophiolites marque la <strong>suture</strong> entre les deux continents. La croûte raccourcie s'épaissit : en surface, une <strong>chaîne de montagnes</strong> ; en profondeur, une <strong>racine</strong>, où le Moho descend vers 50 km.",
+  state:"Suture, relief et racine crustale"},
+ {t:90, e:100, title:"Bilan : la trace d'un océan disparu",
+  text:"Trois indices prouvent qu'un océan a existé entre deux continents : des <strong>ophiolites</strong> alignées le long d'une suture, des <strong>sédiments marins</strong> comme les radiolarites, et des roches du <strong>métamorphisme de haute pression et basse température</strong>, schistes bleus et éclogites.",
+  state:"Ophiolites, sédiments marins, roches HP-BT"}
+];
+
+const CALL = [
+  {a:1, b:4, text:"dorsale", lab:[55,52], anc:st=>[st.ridge].filter(Boolean)},
+  {a:1.4, b:4, text:"sédiments", lab:[175,40], anc:st=>[st.sed].filter(Boolean)},
+  {a:4.1, b:6.6, text:"basalte en coussins", lab:[175,40], anc:st=>[st.bas].filter(Boolean)},
+  {a:6.7, b:9.4, text:"gabbro", lab:[175,40], anc:st=>[st.gab].filter(Boolean)},
+  {a:9.4, b:11.4, text:"péridotite", lab:[175,40], anc:st=>[st.peri].filter(Boolean)},
+  {a:12.2, b:15.8, text:"eau de mer chaude", lab:[150,46], col:'#5AB8FF', anc:st=>[st.loop].filter(Boolean)},
+  {a:16, b:21.6, text:"serpentinisation, sous 400 °C", lab:[160,46], col:'#3FA37A', anc:st=>[st.serp].filter(Boolean)},
+  {a:24, b:31, text:"la croûte refroidit et vieillit", lab:[150,46], anc:st=>[st.roche].filter(Boolean)},
+  {a:34.5, b:39.5, text:"la plaque plonge", lab:[110,240], anc:st=>[st.roche].filter(Boolean)},
+  {a:39.8, b:43.6, text:"l'eau est libérée", lab:[330,170], col:'#5AB8FF', anc:st=>[st.drop].filter(Boolean)},
+  {a:46.5, b:53.5, text:"roche plus dense", lab:[120,250], col:'#E0455A', anc:st=>[st.roche].filter(Boolean)},
+  {a:55, b:61.5, text:"pression ↑ vite, température ↑ lentement", lab:[230,282], anc:st=>[st.inset].filter(Boolean)},
+  {a:68, b:75, text:"ophiolite charriée : obduction", lab:[110,40], anc:st=>[st.sheet].filter(Boolean)},
+  {a:75.5, b:81, text:"éclogite qui remonte : exhumation", lab:[290,40], col:CYA, anc:st=>[st.eclB].filter(Boolean)},
+  {a:81, b:87.5, text:"suture jalonnée d'ophiolites", lab:[300,170], col:'#3FA37A', anc:st=>[st.suture].filter(Boolean)},
+  {a:84, b:89.8, text:"racine : Moho vers 50 km", lab:[90,270], anc:st=>[st.root].filter(Boolean)},
+  {a:90.5, b:99.8, text:"ophiolites", lab:[310,200], col:'#3FA37A', anc:st=>[st.suture].filter(Boolean)},
+  {a:91.2, b:99.8, text:"radiolarites", lab:[330,76], col:'#C0604A', anc:st=>[st.sheet].filter(Boolean)},
+  {a:91.9, b:99.8, text:"éclogites", lab:[90,250], col:'#E0455A', anc:st=>[st.eclB].filter(Boolean)}
+];
+
+const CUES = [[.2,'step'],[11,'step'],[12,'pop'],[16,'mut'],[22,'step'],[32,'step'],[33,'whoosh'],[43,'step'],[46,'mut'],[54,'step'],[62,'step'],[64,'fuse'],[70,'swap'],[78,'step'],[80,'pinch'],[90,'step'],[96,'final']];
+
+const QUIZ = [
+ {q:"Près de la dorsale, que fait l'eau de mer chaude au gabbro ?", o:["Elle l'hydrate : la hornblende remplace le pyroxène","Elle le fond : un magma remonte vers la surface","Elle le dissout : le gabbro disparaît peu à peu"], a:0,
+  ex:"C'est le métamorphisme hydrothermal : plagioclase + pyroxène + eau → hornblende. La roche reste solide, elle gagne de l'eau."},
+ {q:"Dans une subduction, pourquoi passe-t-on aux schistes bleus puis aux éclogites ?", o:["La température monte vite, la pression lentement","La pression monte vite, la température lentement","La pression et la température baissent ensemble"], a:1,
+  ex:"La plaque plongeante reste froide : elle descend vite, donc la pression augmente bien plus vite que la température. C'est un métamorphisme de haute pression et basse température."},
+ {q:"Que montre une couronne d'amphibole autour d'un grenat d'éclogite ?", o:["Le grenat s'est formé près de la dorsale","Le grenat a fondu au contact du manteau","La roche est remontée : la pression a baissé"], a:2,
+  ex:"Le grenat n'était plus stable à plus basse pression : une couronne d'amphibole et de plagioclase l'entoure. C'est la rétromorphose, trace de l'exhumation."},
+ {q:"Pourquoi les ophiolites du Chenaillet sont-elles peu transformées ?", o:["Elles se sont formées bien après la collision","Elles ont été charriées sur le continent sans subduction","Elles ont été protégées par une épaisse calotte de glace"], a:1,
+  ex:"Elles ont été obduites : charriées sur le continent sans plonger en profondeur. À l'inverse, celles du mont Viso ont subi la subduction et sont devenues des éclogites."}
+];
+
+ANIM.lancer({id:'ophiolite', END:100, SCENES, CALL, CUES, QUIZ, draw, graine:5});
+})();
+
+</script>
+</body>
+</html>
