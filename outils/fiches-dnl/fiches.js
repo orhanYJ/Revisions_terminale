@@ -220,6 +220,13 @@ module.exports = {
   /* ---------- Géographie, thème 1 « Maritime Areas and Geopolitics » : les cartes sont celles du site (cartes-geo.js),
      légende comprise ; la fiche ne fait qu'ajouter des repères. ---------- */
   H4: {
+    /* cartes dessinées par h4.py, légendes écrites par outils/dnl-hist/h4/integrer.py dans h4-cartes.json */
+    carte: require("./h4-cartes.json").europe49,
+    zooms: [
+      Object.assign({ fichier: "victoire", label: ["Map", "Carte"] }, require("./h4-cartes.json").victoire),
+      Object.assign({ fichier: "pacifique", label: ["Map", "Carte"] }, require("./h4-cartes.json").pacifique),
+      Object.assign({ fichier: "allemagne", label: ["Map", "Carte"], cote: true }, require("./h4-cartes.json").allemagne)
+    ],
     frise: [
       ["Aug. 1941", "Atlantic Charter (Roosevelt and Churchill)", "Charte de l'Atlantique (Roosevelt et Churchill)"],
       ["July 1944", "Bretton Woods: IMF and World Bank", "Bretton Woods : FMI et Banque mondiale"],

@@ -30,7 +30,7 @@ SECTIONS = [
     ]},
 
     # ------------------------------------------------------------------ I.1 (points vus en classe, relevé d'Orhan du 21/12/2026)
-    {"num": "I.1", "title": "The victory of the Allies", "frTitle": "La victoire des Alliés", "schemas": [], "ideas": [
+    {"num": "I.1", "title": "The victory of the Allies", "frTitle": "La victoire des Alliés", "schemas": ["h4victoire", "h4pacifique"], "ideas": [
         I("On the Eastern front, the Red Army carried the main weight of the land war and drove the Germans back to Berlin, which gave the USSR the strongest hand in eastern Europe",
           "After Stalingrad, the Soviet armies advanced westward without stopping until the end of the war. American Lend-Lease supplied them with food, oil and equipment until 1945. In January 1945 a new offensive carried the Red Army across Poland in a few weeks, and in April Soviet troops fought their way into Berlin, where Hitler killed himself in his bunker on 30 April. The army that liberated a country also occupied it: by May 1945, Soviet troops stood across the whole of eastern and central Europe.",
           "The Vistula-Oder offensive, January 1945: the Red Army crossed Poland and stopped on the Oder, less than 100 km from Berlin. This shows the speed of the Soviet advance in the last months of the war.\nAlso: Hitler killed himself on 30 April 1945.",
@@ -76,7 +76,7 @@ SECTIONS = [
     ]},
 
     # ------------------------------------------------------------------ I.2
-    {"num": "I.2", "title": "The cost of WWII", "frTitle": "Le coût de la Seconde Guerre mondiale", "schemas": ["h4ws1"], "ideas": [
+    {"num": "I.2", "title": "The cost of WWII", "frTitle": "Le coût de la Seconde Guerre mondiale", "schemas": ["h4morts", "h4ws1"], "ideas": [
         I("Europe was the hardest-hit region, and the war killed more civilians than soldiers",
           "The Second World War was a total war: armies targeted cities, occupiers starved and deported whole populations, and the Nazis carried out the genocide of the Jews. Civilians therefore made up the majority of the dead, unlike in the First World War. Eastern Europe suffered most, because the war of annihilation was fought there and the front crossed it twice.",
           "About 60 million dead, around 60% of them civilians: the USSR lost over 20 million people, about 15% of its population, and Poland about a fifth of its population. This shows a war waged against whole peoples.\nAlso: China lost about 20 million, most of them civilians.",
@@ -116,7 +116,7 @@ SECTIONS = [
     ]},
 
     # ------------------------------------------------------------------ I.3
-    {"num": "I.3", "title": "The creation of post-war international institutions", "frTitle": "La création des institutions internationales d'après-guerre", "schemas": ["h4ws2", "h4ws3"], "ideas": [
+    {"num": "I.3", "title": "The creation of post-war international institutions", "frTitle": "La création des institutions internationales d'après-guerre", "schemas": ["h4conf", "h4ws2", "h4ws3"], "ideas": [
         I("The United Nations began as a wartime alliance, built on the hopes the Western leaders set out for the world after victory",
           "Before the United States even entered the war, Roosevelt and Churchill met secretly on a ship in the Atlantic and set out their “hopes for a better world”: democratic governments everywhere, free trade and prosperity, and reduced armaments. Roosevelt then proposed that all the Allies fighting the Axis be called the United Nations. The name first described a military coalition, and only later a permanent organisation.",
           "The Atlantic Charter, August 1941, then the Declaration by United Nations, January 1942: 26 nations pledged to fight the Axis together. This shows the UN born as an alliance before becoming an institution.",
@@ -168,7 +168,7 @@ SECTIONS = [
     ]},
 
     # ------------------------------------------------------------------ II.1
-    {"num": "II.1", "title": "US foreign policy in the 1945-49 period", "frTitle": "La politique étrangère des États-Unis de 1945 à 1949", "schemas": ["h4ws4"], "ideas": [
+    {"num": "II.1", "title": "US foreign policy in the 1945-49 period", "frTitle": "La politique étrangère des États-Unis de 1945 à 1949", "schemas": ["h4miroir", "h4ws4"], "ideas": [
         I("Victory ended American isolationism: the United States now tied its own interest to the fate of democracy in the world",
           "After 1918 the United States had refused to join the League of Nations and withdrawn from world affairs. The Second World War convinced American leaders that this withdrawal had let the dictators prosper and that the war had in the end reached them anyway. For the United States, its own security and prosperity and the global interest of democracy were now tied: isolationism was no longer an option, and the country took on a radically new world role.",
           "The UN, founded in San Francisco and given its headquarters in New York: the country that had stayed out of the League now housed its successor. This shows the end of American isolationism.",
@@ -214,7 +214,7 @@ SECTIONS = [
     ]},
 
     # ------------------------------------------------------------------ II.2 (d'après le diaporama et les worksheets seulement)
-    {"num": "II.2", "title": "The Soviet foreign policy in the post-war period", "frTitle": "La politique étrangère soviétique d'après-guerre", "schemas": ["h4ws5", "h4berlin", "h4blocs", "h4check"], "ideas": [
+    {"num": "II.2", "title": "The Soviet foreign policy in the post-war period", "frTitle": "La politique étrangère soviétique d'après-guerre", "schemas": ["h4europe49", "h4allemagne", "h4ws5", "h4berlin", "h4blocs", "h4check"], "ideas": [
         I("For the USSR, national self-interest and the promotion of international communism had become one and the same policy",
           "The Soviet Union was the undisputed global representative of an ideology, communism. Defending its national interest and spreading communism could therefore no longer be separated. Stalin justified Soviet policy by the USSR's sacrifices in the war, which had ensured the liberation of Europe, and by its need for security: he wanted governments loyal to the USSR in the neighbouring countries. What Moscow called security, the West read as expansion.",
           "Stalin's reply to Churchill in Pravda, March 1946: after its losses, the USSR wanted neighbours with governments “loyal” to it, and asked how this could be called “expansionist”. This shows security and expansion as two readings of the same policy.\nAlso: Stalin admitted to only about 7 million Soviet dead.",
@@ -259,8 +259,12 @@ SECTIONS = [
           "La Hongrie : les communistes de Mátyás Rákosi subissent une lourde défaite aux élections libres de 1945, mais, soutenu par Staline, Rákosi pousse Ferenc Nagy à l'exil et devient le dirigeant de la Hongrie en 1947. Cela montre une démocratie démantelée tranche par tranche."),
     ]},
 
-    # ------------------------------------------------------------------ Bac
-    {"num": "Bac", "title": "At the exam: a cartoon DBQ and an essay on the causes of the Cold War", "frTitle": "À l'épreuve : une étude de dessin de presse et un essay sur les causes de la guerre froide", "schemas": ["h4ws6", "h4essay"], "ideas": [
+    {"num": "✓", "title": "Test yourself", "frTitle": "Teste-toi", "schemas": ["h4quiz"], "ideas": []},
+]
+
+# Méthode d'épreuve : hors du cours (Cengiz, 21/12/2026 : « supprime les trucs de type bac, ça n'a rien à faire dans le cours ») ;
+# integrer.py la place dans l'onglet Réviser, sous-onglet « Sujets corrigés » (champ examSchemas du chapitre).
+EXAMEN = {"num": "Bac", "title": "At the exam: a cartoon DBQ and an essay on the causes of the Cold War", "frTitle": "À l'épreuve : une étude de dessin de presse et un essay sur les causes de la guerre froide", "schemas": ["h4ws6", "h4essay"], "ideas": [
         I("A “How useful” question on a cartoon is answered by weighing what its author shows against what his point of view leaves out",
           "Start with a clear judgement, then present the document: author, date, newspaper, context and a precise description of what it shows. Its usefulness comes from its content, read with your own knowledge, and from its provenance: a cartoonist expresses an opinion and wants to convince his readers. Its limits come from the same place: it gives one side's point of view and leaves out the other side and the causes of the events.",
           "David Low's cartoon in the Daily Herald, 30 June 1950: Truman and the UN run to war in Korea past the grave of the League of Nations. This shows how a cartoon reveals the principles of the UN in action, but only from the Western side.",
@@ -273,7 +277,4 @@ SECTIONS = [
           "Pour évaluer les causes de la guerre froide, distinguer les causes profondes des événements qui déclenchent la rupture, et peser la responsabilité de chaque camp",
           "Les causes profondes sont l'opposition idéologique entre communisme et capitalisme, les dégâts de la guerre et l'essor de deux superpuissances face à face dans une Europe en ruines, et les changements politiques nés de l'occupation et de la libération. Les déclencheurs sont les désaccords de Yalta et de Potsdam, la politique soviétique en Europe de l'Est, la doctrine Truman et l'aide Marshall, le blocus de Berlin et les alliances qui suivent. Un bon essay se conclut par un jugement : la guerre froide était-elle inévitable, et qui en porte la principale responsabilité ?",
           "« Assess the underlying causes of the Cold War » : l'idéologie, le vide de puissance laissé par la guerre, puis le choc des intérêts de sécurité de Yalta au blocus de Berlin. Cela montre un plan qui pèse les causes au lieu d'énumérer les événements."),
-    ]},
-
-    {"num": "✓", "title": "Test yourself", "frTitle": "Teste-toi", "schemas": ["h4quiz"], "ideas": []},
-]
+    ]}

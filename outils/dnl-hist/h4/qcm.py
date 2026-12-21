@@ -358,7 +358,7 @@ Q = [
      "Rákosi's communists lost the free election of 1945, yet with Stalin's support Rákosi pushed Ferenc Nagy into exile and became leader in 1947.",
      "Les communistes de Rákosi perdent l'élection libre de 1945, mais, soutenu par Staline, Rákosi pousse Ferenc Nagy à l'exil et prend la tête du pays en 1947."),
     # Bac
-    (6, 0, "d", "In a “How useful” question on a cartoon, what is the main limit of its provenance?",
+    (None, None, "d", "In a “How useful” question on a cartoon, what is the main limit of its provenance?",
      "Dans une question « How useful » sur un dessin de presse, quelle est la principale limite de sa provenance ?",
      [("A cartoonist gives one side's opinion", "Un dessinateur donne l'opinion d'un camp"),
       ("A cartoon is always drawn years later", "Un dessin est toujours fait des années après"),
@@ -366,7 +366,7 @@ Q = [
       ("A cartoonist never knows the events", "Un dessinateur ne connaît jamais les faits")], 0,
      "David Low's cartoon of 30 June 1950 shows the UN and Truman acting in Korea, but only from the Western side.",
      "Le dessin de David Low du 30 juin 1950 montre l'ONU et Truman agir en Corée, mais seulement du point de vue occidental."),
-    (6, 1, "e", "Which of these is an underlying cause of the Cold War, rather than a trigger?",
+    (None, None, "e", "Which of these is an underlying cause of the Cold War, rather than a trigger?",
      "Laquelle de ces causes est une cause profonde de la guerre froide, et non un déclencheur ?",
      [("The blockade of West Berlin", "Le blocus de Berlin-Ouest"), ("Truman's speech to Congress", "Le discours de Truman au Congrès"),
       ("The clash of the two ideologies", "Le choc des deux idéologies"), ("The communist coup in Prague", "Le coup communiste de Prague")], 2,
