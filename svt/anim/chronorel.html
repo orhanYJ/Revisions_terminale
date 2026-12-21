@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070B14">
+<title>Lire une coupe : la chronologie relative</title>
+<link rel="stylesheet" href="moteur.css?v=7">
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <p><a href="../#t5">← SVT Terminale</a> · Chapitre B1 : le temps et les roches</p>
+    <h1>Lire une coupe : la chronologie relative</h1>
+  </header>
+  <div class="player">
+    <figure class="stage">
+      <svg id="scene" viewBox="0 0 400 430" role="img" aria-label="Animation : des strates se déposent, se plissent, sont érodées, recouvertes en discordance, décalées par une faille et traversées par un filon ; deux régions éloignées sont corrélées par leurs fossiles">
+        <defs>
+          <radialGradient id="field" cx="50%" cy="47%" r="62%"><stop offset="0" stop-color="#15223A"/><stop offset=".7" stop-color="#0B1322"/><stop offset="1" stop-color="#060A12"/></radialGradient>
+          <radialGradient id="cyto" gradientUnits="userSpaceOnUse" cx="200" cy="190" r="240"><stop offset="0" stop-color="#1A2E52"/><stop offset="1" stop-color="#0F1B33"/></radialGradient>
+          <radialGradient id="halo"><stop offset="0" stop-color="#F5C451" stop-opacity=".6"/><stop offset="1" stop-color="#F5C451" stop-opacity="0"/></radialGradient>
+          <radialGradient id="flash"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset=".4" stop-color="#FFF3C4" stop-opacity=".6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+          <filter id="glow" filterUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="530">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="2.6" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <clipPath id="cellClip"><path id="clipP" d="M0 0Z"/></clipPath>
+        </defs>
+        <rect width="400" height="430" fill="url(#field)"/>
+        <g id="world">
+          <g id="cells"></g>
+          <g id="ves" clip-path="url(#cellClip)"></g>
+          <g id="nucleus"></g>
+          <g id="spindle"></g>
+          <g id="chromo" filter="url(#glow)"></g>
+          <g id="letters" font-family="system-ui, sans-serif" font-weight="700" font-size="10.5" fill="#0A1222" text-anchor="middle"></g>
+          <g id="fx"></g>
+          <g id="callouts" font-family="system-ui, sans-serif" text-anchor="middle"></g>
+          <g id="labels" font-family="system-ui, sans-serif" text-anchor="middle"></g>
+        </g>
+      </svg>
+      <button class="bigplay" id="bigplay" type="button">
+        <span class="ic" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M2 1.5v15l13-7.5z" fill="currentColor"/></svg></span>
+        <span id="bigplayLabel">Lancer l'animation</span>
+      </button>
+    </figure>
+    <section class="panel" aria-label="Explications et commandes">
+      <ul class="legend">
+        <li><span class="sw" style="background:#CFA866"></span>strates sédimentaires</li>
+        <li><span class="sw" style="background:#FF7A3A"></span>magma du filon</li>
+        <li><span class="sw" style="background:#FF7A7A"></span>faille</li>
+        <li><span class="sw" style="background:#F5C451"></span>surface d'érosion, lacune</li>
+      </ul>
+      <div class="cap" id="cap" aria-live="polite">
+        <p class="stepno" id="stepNo"></p>
+        <h2 id="capTitle"></h2>
+        <p class="txt" id="capText"></p>
+        <p class="state"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="7" r="2" fill="currentColor"/></svg><span id="capState"></span></p>
+        <div class="capact">
+          <button class="btn" id="optBtn" type="button" hidden></button>
+          <a class="btn primary" id="toQuiz" href="#quiz" hidden>Passer au quiz</a>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="scrub">
+          <input type="range" id="scrub" min="0" max="600" step="1" value="0" aria-label="Position dans l'animation">
+          <div class="ticks" id="ticks"></div>
+        </div>
+        <div class="bar">
+          <div class="side"><span class="time" id="time">0:00</span></div>
+          <button class="ctl" id="prev" type="button" aria-label="Étape précédente"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3v12M15 3 6 9l9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <button class="ctl play" id="play" type="button" aria-label="Lecture"><svg id="playIc" width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"></svg></button>
+          <button class="ctl" id="next" type="button" aria-label="Étape suivante"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15 3v12M3 3l9 6-9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <div class="side r"><button class="ctl" id="mute" type="button" aria-label="Couper le son" aria-pressed="false"><svg id="muteIc" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"></svg></button></div>
+        </div>
+        <label class="switch"><input type="checkbox" id="stepMode"><span class="tr"></span>Pause après chaque étape</label>
+      </div>
+    </section>
+  </div>
+  <p class="note">Schéma simplifié : épaisseurs, pli, rejet de la faille et largeur du filon sont exagérés ; la frise range les événements dans l'ordre, sans échelle de temps.</p>
+  <section class="quiz" id="quiz" aria-labelledby="quizTitle">
+    <h2 id="quizTitle">Vérifie que tu as compris</h2>
+    <div class="qcard" id="qcard">
+      <div id="qMain">
+        <div class="qhead"><span id="qNum"></span><span class="dots" id="qDots"></span></div>
+        <p class="qtext" id="qText"></p>
+        <div class="opts" id="qOpts"></div>
+        <p class="qex" id="qEx" hidden></p>
+        <button class="btn primary" id="qNext" type="button" hidden></button>
+      </div>
+      <div class="qend" id="qEnd" hidden>
+        <p class="big" id="qScore"></p>
+        <p id="qMsg"></p>
+        <button class="btn" id="qAgain" type="button">Recommencer le quiz</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="moteur.js?v=7"></script>
+<script>
+(() => {
+const {clamp, ease, lerp, f, op, flash, halo, mix, AMB, MAG, CYA} = ANIM.H;
+const W = '#F2F5FA', MU = '#9FB0CC', ROUGE = '#FF7A7A', MER = '#1E5286', ENCRE = '#0A1222';
+const kAt = (tt,a,b) => ease(clamp((tt-a)/(b-a),0,1));
+/* visibilité d'un élément entre a et b, avec fondu d'entrée et de sortie */
+const vis = (t,a,b,fi=.6,fo=.6) => kAt(t,a,a+fi)*(1 - kAt(t,b-fo,b));
+function tx(x,y,s,o={}){
+  const {sz=11, col=W, a='middle', w=700, v=1} = o;
+  if(v <= 0) return '';
+  return `<text x="${f(x)}" y="${f(y)}" font-size="${sz}" font-weight="${w}" fill="${col}" text-anchor="${a}" opacity="${op(v)}">${s}</text>`;
+}
+function boite(x,y,s,o={}){
+  const {sz=11.5, col=W, bord=AMB, v=1} = o;
+  if(v <= 0) return '';
+  const w = s.replace(/<[^>]+>/g,'').length*sz*.53 + 24;
+  return `<g opacity="${op(v)}"><rect x="${f(x-w/2)}" y="${f(y-sz-3)}" width="${f(w)}" height="${f(sz*2+6)}" rx="${f(sz)}" fill="#0A1222" fill-opacity=".9" stroke="${bord}" stroke-opacity=".7"/><text x="${f(x)}" y="${f(y)}" dy=".36em" font-size="${sz}" font-weight="700" fill="${col}" text-anchor="middle">${s}</text></g>`;
+}
+
+/* ---------- la coupe ---------- */
+const COL = {S:'#5E4B62', A:'#9A6B45', B:'#CFA866', C:'#7FA06A', D:'#AFA79A', E:'#DCC27A'};
+const X0 = 40, X1 = 360, XS = Array.from({length:46}, (_,i) => 20 + 360*i/45);   /* tracé un peu plus large que le cadre : le compartiment décalé reste plein */
+const g = x => Math.exp(-(((x-200)/95)**2));           /* forme du pli : un anticlinal centré */
+const LAY = {A:[330,300], B:[300,270], C:[270,240]};  /* [base, toit] avant le plissement */
+const DEP = {A:[1.2,3.8], B:[4.2,6.8], C:[7.2,9.8], D:[43,47.5], E:[59.6,63.6]};
+const LF = 222, DTOP = 196, ETOP = 170;               /* surface d'érosion, toits de D et de E */
+const P1 = [226,346], P2 = [276.6,196];                /* la faille, du bas de la coupe au toit de D */
+const SX = (P2[0]-P1[0])/(P1[1]-P2[1]);
+const faultX = y => P1[0] + (P1[1]-y)*SX;
+const LEN = Math.hypot(P2[0]-P1[0], P2[1]-P1[1]), UX = (P1[0]-P2[0])/LEN, UY = (P1[1]-P2[1])/LEN;
+const FIL = 112;                                       /* abscisse du filon */
+
+const pli = t => 70*kAt(t,21,29);
+const erod = t => t < 31.6 ? -1e9 : lerp(162, LF, kAt(t,32,39.5));
+const ctop = (x,F) => LAY.C[1] - F*g(x);
+const poly = (top, bot) => 'M' + XS.map(x => `${f(x)} ${f(top(x))}`).join(' L') + ' L' + XS.slice().reverse().map(x => `${f(x)} ${f(bot(x))}`).join(' L') + 'Z';
+const couche = (d, c) => `<path d="${d}" fill="${c}" stroke="${ENCRE}" stroke-opacity=".55" stroke-width=".8"/>`;
+
+/* pluie de sédiments pendant un dépôt */
+function pluie(t, a, b, yb, c){
+  if(t < a || t > b) return '';
+  let s = ''; const v = vis(t, a, b, .3, .5);
+  for(let i = 0; i < 14; i++){
+    const x = 52 + ((i*67) % 300), per = 1.5 + (i % 4)*.2;
+    const u = (((t - a)/per + i*.37) % 1);
+    s += `<circle cx="${f(x)}" cy="${f(lerp(70, yb, u))}" r="1.7" fill="${c}" opacity="${op(v*(1 - u*.3))}"/>`;
+  }
+  return s;
+}
+/* une ammonite stylisée */
+function ammonite(x, y, r, v=1){
+  if(v <= 0) return '';
+  const pts = [];
+  for(let i = 0; i <= 40; i++){ const th = i/40*4.4*Math.PI, rr = r*(.12 + .88*i/40); pts.push(`${f(x + rr*Math.cos(th))} ${f(y + rr*Math.sin(th))}`); }
+  let cotes = '';
+  for(let i = 0; i < 12; i++){ const th = i/12*2*Math.PI; cotes += `<line x1="${f(x + r*.62*Math.cos(th))}" y1="${f(y + r*.62*Math.sin(th))}" x2="${f(x + r*Math.cos(th))}" y2="${f(y + r*Math.sin(th))}" stroke="#3A2A1A" stroke-width=".8"/>`; }
+  return `<g opacity="${op(v)}"><circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="#E9D8B4" stroke="#3A2A1A" stroke-width="1.1"/>${cotes}<path d="M${pts.join(' L')}" fill="none" stroke="#3A2A1A" stroke-width="1.1"/></g>`;
+}
+function nummulite(x, y, r, v=1){
+  if(v <= 0) return '';
+  return `<g opacity="${op(v)}"><ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(r)}" ry="${f(r*.55)}" fill="#EFE6D0" stroke="#3A2A1A" stroke-width="1"/><ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(r*.6)}" ry="${f(r*.32)}" fill="none" stroke="#3A2A1A" stroke-width=".7"/><circle cx="${f(x)}" cy="${f(y)}" r="1.2" fill="#3A2A1A"/></g>`;
+}
+
+/* la frise des événements, sous la coupe */
+const EV = [{x:44,n:'A',t:2.6},{x:76,n:'B',t:5.6},{x:108,n:'C',t:8.6},{x:150,n:'pli',t:25},{x:196,n:'érosion',t:35},{x:240,n:'D',t:45},{x:278,n:'faille',t:56.5},{x:314,n:'E',t:61.6},{x:354,n:'filon',t:68.5}];
+const EVCOL = {A:COL.A, B:COL.B, C:COL.C, D:COL.D, E:COL.E, pli:AMB, 'érosion':AMB, faille:ROUGE, filon:'#FF8A4A'};
+
+function draw(c){
+  const {t} = c;
+  const st = {};
+  let cells = '', sp = '', fx = '', lab = '';
+  const vcol = vis(t, 75.4, 85.2, .8, .8);   /* vue des deux régions éloignées */
+  const vc = 1 - vcol;
+
+  if(vc > 0){
+    const F = pli(t), L = erod(t);
+    let vieux = `<rect x="0" y="322" width="400" height="40" fill="${COL.S}"/>`;
+    /* socle, puis A, B, C plissés et rabotés */
+    vieux += couche(poly(x => Math.max(LAY.A[0] - F*g(x), L), () => 346), COL.S);
+    for(const key of ['A','B','C']){
+      const kd = kAt(t, DEP[key][0], DEP[key][1]); if(kd <= 0) continue;
+      const [b, tp] = LAY[key], top0 = lerp(b, tp, kd);
+      vieux += couche(poly(x => Math.max(top0 - F*g(x), L), x => Math.max(b - F*g(x), L)), COL[key]);
+      vieux += tx(54, Math.max((b + top0)/2 - F*g(54), L) + 4, key, {sz:11, col:ENCRE, v:kAt(t, DEP[key][0]+.6, DEP[key][1])});
+    }
+    /* D, horizontal, sur la surface d'érosion */
+    const kD = kAt(t, DEP.D[0], DEP.D[1]);
+    if(kD > 0){
+      const lev = lerp(238, DTOP, kD), bas = x => Math.max(ctop(x,70), LF);
+      vieux += couche(poly(x => Math.min(bas(x), lev), bas), COL.D);
+      vieux += tx(54, (bas(54) + Math.min(bas(54), lev))/2 + 4, 'D', {sz:11, col:ENCRE, v:kAt(t, 44.5, 46.5)});
+    }
+    /* la faille : le compartiment de droite glisse le long du plan */
+    const kf = kAt(t, 54.4, 55.6), sl = 14*kAt(t, 55.4, 58.6), dx = UX*sl, dy = UY*sl;
+    let coupe = '';
+    if(kf > 0){
+      const gauche = `${-10} ${-10} ${f(faultX(-10))} ${-10} ${f(faultX(450))} 450 ${-10} 450`;
+      const droite = `${f(faultX(-10))} ${-10} 410 ${-10} 410 450 ${f(faultX(450))} 450`;
+      coupe += `<defs><clipPath id="cr-g"><polygon points="${gauche}"/></clipPath><clipPath id="cr-d"><polygon points="${droite}"/></clipPath></defs>`;
+      coupe += `<g clip-path="url(#cr-g)">${vieux}</g><g clip-path="url(#cr-d)" transform="translate(${f(dx)} ${f(dy)})">${vieux}</g>`;
+      const Q = [lerp(P1[0], P2[0], kf), lerp(P1[1], P2[1], kf)];
+      coupe += `<line x1="${P1[0]}" y1="${P1[1]}" x2="${f(Q[0])}" y2="${f(Q[1])}" stroke="${ROUGE}" stroke-width="2.4"/>`;
+      /* petites flèches du glissement */
+      const va = vis(t, 55.2, 60.5);
+      if(va > 0){
+        const m = [lerp(P1[0],P2[0],.45), lerp(P1[1],P2[1],.45)];
+        sp += `<g opacity="${op(va)}" stroke="${AMB}" stroke-width="1.6" fill="none"><path d="M${f(m[0]+12)} ${f(m[1]-14)} l${f(UX*16)} ${f(UY*16)} m-4 -5 l4 5 l-6 1"/><path d="M${f(m[0]-12)} ${f(m[1]+10)} l${f(-UX*16)} ${f(-UY*16)} m4 5 l-4 -5 l6 -1"/></g>`;
+      }
+      st.f = [P2[0] - 3, P2[1] + 6];
+    } else coupe += vieux;
+    /* E, horizontale, par-dessus la faille */
+    const kE = kAt(t, DEP.E[0], DEP.E[1]);
+    if(kE > 0){
+      const bas = x => x <= P2[0] + dx*.5 ? DTOP : DTOP + dy, lev = lerp(212, ETOP, kE);
+      coupe += couche(poly(x => Math.min(bas(x), lev), bas), COL.E);
+      coupe += tx(54, (DTOP + Math.min(DTOP, lev))/2 + 4, 'E', {sz:11, col:ENCRE, v:kAt(t, 61, 63)});
+    }
+    /* le filon et ses enclaves */
+    const kF = kAt(t, 65.2, 70.6);
+    if(kF > 0){
+      const yh = lerp(346, ETOP, kF), refr = kAt(t, 71, 74.4);
+      const cf = mix('#FF7A3A', '#7A5E6E', refr);
+      const ys = []; for(let y = 346; y >= yh - .1; y -= 6) ys.push(Math.max(y, yh));
+      if(ys[ys.length-1] > yh) ys.push(yh);
+      const gx = y => FIL - 7 - 1.8*Math.sin(y/9), dxr = y => FIL + 7 + 1.8*Math.sin(y/11 + 1);
+      const d = 'M' + ys.map(y => `${f(gx(y))} ${f(y)}`).join(' L') + ' L' + ys.slice().reverse().map(y => `${f(dxr(y))} ${f(y)}`).join(' L') + 'Z';
+      coupe += `<path d="${d}" fill="${cf}" stroke="#2A1A22" stroke-width=".9"/>`;
+      if(refr < 1) coupe += `<path d="${d}" fill="none" stroke="#FFD27A" stroke-width="3" opacity="${op(.55*(1-refr))}" filter="url(#glow)"/>`;
+      /* la tête du filon brille pendant la montée */
+      if(kF < 1) fx += `<circle cx="${FIL}" cy="${f(yh)}" r="9" fill="url(#halo)" opacity=".9"/>`;
+      const ENC = [[-3,249,0],[2.5,257,1],[-2,264,2],[3,244,3]];
+      const monte = 16*kAt(t, 67.2, 72.4);
+      st.enc = [];
+      ENC.forEach(([ox, y0, i]) => {
+        const y = y0 - monte*(.7 + .1*i), x = FIL + ox + 1.5*Math.sin(t*1.3 + i);
+        if(yh > y0) return;
+        const r = 4.6, rot = 20*i + 30*kAt(t,67.2,72.4);
+        coupe += `<rect x="${f(x-r)}" y="${f(y-r*.8)}" width="${f(r*2)}" height="${f(r*1.6)}" fill="${COL.B}" stroke="${ENCRE}" stroke-width=".8" transform="rotate(${f(rot)} ${f(x)} ${f(y)})"/>`;
+        st.enc.push([x, y]);
+      });
+    }
+    /* la mer, derrière les dépôts */
+    const mer = Math.max(1 - kAt(t, 19.4, 21), 0) + kAt(t, 41, 43.5)*(1 - kAt(t, 64.5, 66.5));
+    let fond = '';
+    if(mer > 0){
+      fond += `<rect x="${X0}" y="66" width="${X1-X0}" height="280" fill="${MER}" opacity="${op(.55*mer)}"/>`;
+      const wv = []; for(let x = X0; x <= X1; x += 8) wv.push(`${x} ${f(66 + 1.8*Math.sin(x/14 + t*1.6))}`);
+      fond += `<path d="M${wv.join(' L')}" fill="none" stroke="#9CC7F0" stroke-width="1.4" opacity="${op(.8*mer)}"/>`;
+      fond += tx(X1 - 8, 84, 'mer', {sz:10, col:'#9CC7F0', a:'end', w:600, v:mer});
+    }
+    const terre = kAt(t, 21, 23)*(1 - kAt(t, 41, 43));
+    if(terre > 0) fond += tx(X1 - 8, 84, 'région émergée', {sz:10, col:MU, a:'end', w:600, v:terre});
+    cells += `<g opacity="${op(vc)}"><defs><clipPath id="cr-cadre"><rect x="${X0}" y="62" width="${X1-X0}" height="284"/></clipPath></defs><g clip-path="url(#cr-cadre)">${fond}${coupe}</g><rect x="${X0}" y="62" width="${X1-X0}" height="284" fill="none" stroke="${MU}" stroke-opacity=".35"/></g>`;
+
+    /* dépôts : la pluie de sédiments */
+    fx += pluie(t, ...DEP.A, 300, COL.A) + pluie(t, ...DEP.B, 270, COL.B) + pluie(t, ...DEP.C, 240, COL.C) + pluie(t, ...DEP.D, 205, COL.D) + pluie(t, ...DEP.E, 180, COL.E);
+    /* compression : flèches de part et d'autre */
+    const vp = vis(t, 20.6, 29.6);
+    if(vp > 0){
+      const d = 8*kAt(t,21,29);
+      sp += `<g opacity="${op(vp)}" stroke="${AMB}" stroke-width="2.4" fill="${AMB}"><line x1="${f(14+d)}" y1="290" x2="${f(32+d)}" y2="290"/><path d="M${f(38+d)} 290 l-8 -5 v10z"/><line x1="${f(386-d)}" y1="290" x2="${f(368-d)}" y2="290"/><path d="M${f(362-d)} 290 l8 -5 v10z"/></g>`;
+    }
+    /* érosion : éclats emportés */
+    if(t > 31.6 && t < 40.5){
+      const ve = vis(t, 31.8, 40.4);
+      for(let i = 0; i < 16; i++){
+        const u = ((t - 32)*.8 + i*.21) % 1, x0 = 120 + (i*53) % 160;
+        fx += `<rect x="${f(x0 + 40*u)}" y="${f(L - 4 - 50*u)}" width="2.6" height="2.6" fill="${i % 2 ? COL.C : COL.B}" opacity="${op(ve*(1-u))}"/>`;
+      }
+      fx += `<line x1="${X0}" y1="${f(L)}" x2="${X1}" y2="${f(L)}" stroke="${AMB}" stroke-width="1.2" stroke-dasharray="5 4" opacity="${op(.8*ve)}"/>`;
+    }
+    /* repères des légendes */
+    st.A = [300, 315 - F*g(300)];
+    st.Bl = [72, 285 - F*g(72)]; st.Br = [328, 285 - F*g(328)];
+    st.er = [200, LF]; st.disc = [170, LF];
+    /* continuité : B s'allume d'un bout à l'autre */
+    const vb = vis(t, 12, 19.4);
+    if(vb > 0){
+      const u = kAt(t, 12.4, 16), xm = lerp(X0, X1, u);
+      const pts = XS.filter(x => x >= X0 && x <= xm);
+      if(pts.length > 1) fx += `<path d="M${pts.map(x => `${f(x)} 276`).join(' L')}" stroke="${AMB}" stroke-width="3" fill="none" stroke-linecap="round" opacity="${op(.9*vb)}" filter="url(#glow)"/>`;
+    }
+
+    /* la frise */
+    let fr = `<line x1="26" y1="394" x2="370" y2="394" stroke="${MU}" stroke-width="1.4"/><path d="M376 394 l-8 -4.5 v9z" fill="${MU}"/>`;
+    fr += tx(376, 380, 'temps', {sz:10, col:MU, a:'end', w:600});
+    const vl = kAt(t, 45.4, 46.6);
+    if(vl > 0){
+      fr += `<g opacity="${op(vl)}"><rect x="126" y="386" width="${f(96*vl)}" height="16" fill="${AMB}" fill-opacity=".12" stroke="${AMB}" stroke-opacity=".7" stroke-dasharray="3 3"/></g>`;
+      fr += tx(174, 380, 'lacune', {sz:10, col:AMB, v:vl});
+    }
+    EV.forEach((e, i) => {
+      const v = kAt(t, e.t, e.t + .6); if(v <= 0) return;
+      const col = EVCOL[e.n];
+      fr += `<circle cx="${e.x}" cy="394" r="${f(4.5*v)}" fill="${col}" stroke="${ENCRE}" stroke-width=".8"/>`;
+      fr += tx(e.x, 414, e.n, {sz:10, col: e.n.length > 1 ? col : W, v});
+      /* bilan : chaque événement s'allume dans l'ordre */
+      const tb = 86.2 + i*.82;
+      fr += halo(e.x, 394, vis(t, tb, tb + 1.6, .25, .5), 6);
+    });
+    lab += `<g opacity="${op(vc)}">${fr}</g>`;
+    if(t > 85){
+      const vb2 = vis(t, 92.2, 99, .5, .5);
+      lab += boite(200, 36, 'Neuf événements, dans l\'ordre', {v:vb2});
+    }
+    lab += boite(200, 36, 'Le filon recoupe tout : il est le plus récent', {v:vis(t, 72.6, 75.4)});
+    lab += boite(200, 36, 'Après D, avant E', {col:ROUGE, bord:ROUGE, v:vis(t, 61.6, 64)});
+    lab += boite(200, 36, 'Il manque du temps entre C et D', {v:vis(t, 48.4, 52.8)});
+  }
+
+  /* ---------- deux régions éloignées ---------- */
+  if(vcol > 0){
+    const COLS = [
+      {x:70, k:[75.6,77.4], L:[{h:44,c:'#8E7A9A'},{h:52,c:'#CFA866',fos:'amm'},{h:34,c:'#7FA06A'},{h:40,c:'#AFA79A',fos:'num'}]},
+      {x:250, k:[76.2,78], L:[{h:30,c:'#9A6B45'},{h:38,c:'#5F7FA0'},{h:58,c:'#DCC27A',fos:'amm'},{h:30,c:'#B98DA8',fos:'num'}]}
+    ];
+    const P = {amm:[], num:[]};
+    let s = '';
+    COLS.forEach((C, j) => {
+      const oy = 150*(1 - kAt(t, ...C.k));
+      let y = 330;
+      C.L.forEach(l => {
+        const y1 = y - l.h;
+        s += `<rect x="${C.x}" y="${f(y1 + oy)}" width="80" height="${l.h}" fill="${l.c}" stroke="${ENCRE}" stroke-opacity=".6" stroke-width=".8"/>`;
+        if(l.fos){
+          const cy = (y + y1)/2 + oy, t0 = l.fos === 'amm' ? 78.4 : 80.4, v = kAt(t, t0, t0 + .7);
+          if(l.fos === 'amm'){ s += ammonite(C.x + 24, cy, 9*v, v) + ammonite(C.x + 56, cy + 3, 7*v, v); }
+          else { s += nummulite(C.x + 22, cy, 7*v, v) + nummulite(C.x + 46, cy - 2, 6*v, v) + nummulite(C.x + 62, cy + 3, 6.5*v, v); }
+          P[l.fos][j] = [C.x + (j === 0 ? 80 : 0), cy];
+        }
+        y = y1;
+      });
+      s += tx(C.x + 40, 356 + oy, `région ${j+1}`, {sz:11, col:MU});
+    });
+    /* les corrélations */
+    [['amm', 79.2], ['num', 81.2]].forEach(([n, t0]) => {
+      const u = kAt(t, t0, t0 + 1.4), [A, B] = P[n];
+      if(u <= 0 || !A || !B) return;
+      s += `<line x1="${f(A[0])}" y1="${f(A[1])}" x2="${f(lerp(A[0], B[0], u))}" y2="${f(lerp(A[1], B[1], u))}" stroke="${AMB}" stroke-width="1.8" stroke-dasharray="5 4"/>`;
+      if(u >= 1) s += tx((A[0] + B[0])/2, (A[1] + B[1])/2 - 6, 'même âge', {sz:10, col:AMB});
+    });
+    s += `<g opacity="${op(kAt(t, 77.6, 78.4))}" stroke="${MU}" stroke-width="1.2" fill="${MU}"><line x1="160" y1="352" x2="240" y2="352"/><path d="M156 352 l7 -4 v8z"/><path d="M244 352 l-7 -4 v8z"/></g>`;
+    s += tx(200, 372, 'des centaines de kilomètres', {sz:10, col:MU, v:kAt(t, 77.6, 78.4)});
+    cells += `<g opacity="${op(vcol)}">${s}</g>`;
+    st.amm1 = P.amm[0] ? [P.amm[0][0] - 56, P.amm[0][1]] : null;
+    st.amm2 = P.amm[1] ? [P.amm[1][0] + 24, P.amm[1][1]] : null;
+    lab += boite(200, 40, 'Roches différentes, mêmes fossiles', {v:vis(t, 76.4, 81) * vcol});
+    lab += boite(200, 40, 'Mêmes fossiles stratigraphiques : même âge', {v:vis(t, 82, 85) * vcol});
+  }
+  return {cells, sp, fx, lab, st};
+}
+
+const SCENES = [
+ {t:0, e:11, title:"Les strates se déposent : superposition",
+  text:"Les sédiments se déposent au fond de la mer en couches horizontales, les <strong>strates</strong>. Dans une série qui n'a pas été retournée, une couche est <strong>plus récente</strong> que celle qu'elle recouvre : c'est le principe de <strong>superposition</strong>.",
+  state:"A, puis B, puis C"},
+ {t:11, e:20, title:"Une même strate a partout le même âge",
+  text:"Une strate se suit d'un bout à l'autre de la coupe. Elle s'est déposée en même temps sur toute son étendue : c'est le principe de <strong>continuité</strong>.",
+  state:"B a le même âge à gauche et à droite"},
+ {t:20, e:31, title:"La compression plisse les couches",
+  text:"Des forces de <strong>compression</strong> déforment les strates déjà déposées : elles se plissent. La région émerge. Le pli affecte A, B et C : il est <strong>plus récent</strong> qu'elles.",
+  state:"A, B et C se plissent"},
+ {t:31, e:41, title:"L'érosion rabote le pli",
+  text:"Hors de l'eau, l'<strong>érosion</strong> enlève le sommet du pli. Une <strong>surface d'érosion</strong> tranche les couches plissées : elle les recoupe, elle leur est donc postérieure.",
+  state:"La surface d'érosion tronque A, B et C"},
+ {t:41, e:53, title:"Discordance et lacune",
+  text:"La mer revient et dépose D à l'horizontale sur la surface d'érosion. Le contact entre D et les couches plissées est une <strong>discordance</strong>. Entre C et D, aucune roche ne garde la trace du plissement et de l'érosion : c'est une <strong>lacune</strong>, du temps qui manque.",
+  state:"D repose en discordance sur A, B et C"},
+ {t:53, e:64, title:"Une faille : le principe de recoupement",
+  text:"Une <strong>faille</strong> décale A, B, C et D : une structure est plus récente que les couches qu'elle recoupe. E se dépose ensuite par-dessus sans être décalée. L'âge de la faille est <strong>encadré</strong> : après D, avant E.",
+  state:"La faille a joué après D et avant E"},
+ {t:64, e:75, title:"Un filon et ses enclaves : inclusion",
+  text:"Un magma monte et forme un <strong>filon</strong> qui recoupe toute la série. En traversant B, il en arrache des fragments, les <strong>enclaves</strong>. Tout élément inclus dans une roche est <strong>plus ancien</strong> que la roche qui le contient : c'est le principe d'<strong>inclusion</strong>.",
+  state:"Les enclaves de B sont plus anciennes que le filon"},
+ {t:75, e:85, title:"Mêmes fossiles, même âge",
+  text:"Deux régions éloignées n'ont pas les mêmes roches. Mais des couches contiennent les mêmes <strong>fossiles stratigraphiques</strong> : elles ont le même âge, et on peut les <strong>corréler</strong>. C'est le principe d'<strong>identité paléontologique</strong>.",
+  state:"Mêmes ammonites, même âge ; mêmes nummulites, même âge"},
+ {t:85, e:95, title:"Lire l'histoire de la coupe",
+  text:"En combinant les principes, on ordonne tous les événements : dépôt de A, B et C ; plissement ; érosion ; dépôt de D ; faille ; dépôt de E ; mise en place du filon. Ces principes donnent un <strong>ordre</strong>, pas un âge en années.",
+  state:"Neuf événements, du plus ancien au plus récent"}
+];
+
+const CALL = [
+  {a:2.6, b:9.8, text:"la plus ancienne, en bas", lab:[250,120], anc:st=>[st.A]},
+  {a:12.6, b:19.2, text:"même strate, même âge", lab:[200,130], anc:st=>[st.Bl, st.Br]},
+  {a:34.6, b:40.6, text:"surface d'érosion", lab:[290,130], anc:st=>[st.er]},
+  {a:47.2, b:52.6, text:"discordance", lab:[300,130], anc:st=>[st.disc]},
+  {a:57.6, b:63.4, text:"faille : ne recoupe pas E", lab:[290,120], col:ROUGE, anc:st=>st.f ? [st.f] : []},
+  {a:68.6, b:74.6, text:"enclaves de B", lab:[230,120], anc:st=>(st.enc || []).slice(0,2)},
+  {a:79.6, b:84.4, text:"mêmes ammonites", lab:[200,110], anc:st=>[st.amm1, st.amm2].filter(Boolean)}
+];
+
+const CUES = [[.2,'step'],[1.3,'pop'],[4.3,'pop'],[7.3,'pop'],[11.1,'step'],[12.6,'pinch'],[20.1,'step'],[21.5,'swap'],[31.1,'step'],[32.4,'whoosh'],[41.1,'step'],[43.2,'pop'],[45.6,'flip'],[53.1,'step'],[54.6,'split'],[59.8,'pop'],[64.1,'step'],[65.6,'spark'],[75.1,'step'],[78.6,'pair'],[80.6,'pair'],[85.1,'step'],[94.2,'final']];
+
+const QUIZ = [
+ {q:"Une faille décale les couches A à D, mais pas la couche E qui la recouvre. Quand a-t-elle joué ?", o:["Avant le dépôt de A","Après D et avant E","Après le dépôt de E"], a:1,
+  ex:"Elle recoupe A, B, C et D : elle leur est postérieure. E la recouvre sans être décalée : elle est antérieure à E."},
+ {q:"Un filon renferme des fragments de la couche B. Que peut-on en déduire ?", o:["Les fragments sont plus récents que le filon","Le filon et B ont exactement le même âge","Les fragments sont plus anciens que le filon"], a:2,
+  ex:"Principe d'inclusion : un élément inclus dans une roche existait avant elle. Les enclaves de B sont plus anciennes que le filon."},
+ {q:"Que représente une lacune ?", o:["Du temps dont aucune roche ne garde la trace","Une couche qui ne contient aucun fossile","Un vide laissé par l'érosion d'une faille"], a:0,
+  ex:"Rien ne s'est déposé, ou l'érosion a enlevé ce qui s'était déposé. Sous une discordance, la lacune couvre le plissement et l'érosion."},
+ {q:"Deux couches de régions éloignées contiennent les mêmes ammonites. Quel principe dit qu'elles ont le même âge ?", o:["Le principe de superposition des strates","Le principe d'identité paléontologique","Le principe de continuité des couches"], a:1,
+  ex:"Deux terrains qui contiennent les mêmes fossiles stratigraphiques ont le même âge, même s'ils sont faits de roches différentes."}
+];
+
+ANIM.lancer({id:'chronorel', END:95.5, SCENES, CALL, CUES, QUIZ, draw, graine:5});
+})();
+</script>
+</body>
+</html>

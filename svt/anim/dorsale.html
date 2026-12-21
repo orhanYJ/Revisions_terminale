@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070B14">
+<title>Naissance et vieillissement de la lithosphère océanique</title>
+<link rel="stylesheet" href="moteur.css?v=7">
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <p><a href="../#t6">← SVT Terminale</a> · Chapitre B2 : les traces du passé mouvementé de la Terre</p>
+    <h1>Naissance et vieillissement de la lithosphère océanique</h1>
+  </header>
+  <div class="player">
+    <figure class="stage">
+      <svg id="scene" viewBox="0 0 400 430" role="img" aria-label="Animation : sous la dorsale, la péridotite fond en partie et donne gabbro et basalte ; en s'éloignant, la lithosphère refroidit, s'épaissit et s'hydrate (hornblende, chlorite et actinote, serpentine)">
+        <defs>
+          <radialGradient id="field" cx="50%" cy="47%" r="62%"><stop offset="0" stop-color="#15223A"/><stop offset=".7" stop-color="#0B1322"/><stop offset="1" stop-color="#060A12"/></radialGradient>
+          <radialGradient id="cyto" gradientUnits="userSpaceOnUse" cx="200" cy="190" r="240"><stop offset="0" stop-color="#1A2E52"/><stop offset="1" stop-color="#0F1B33"/></radialGradient>
+          <radialGradient id="halo"><stop offset="0" stop-color="#F5C451" stop-opacity=".6"/><stop offset="1" stop-color="#F5C451" stop-opacity="0"/></radialGradient>
+          <radialGradient id="flash"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset=".4" stop-color="#FFF3C4" stop-opacity=".6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+          <filter id="glow" filterUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="530">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="2.6" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <clipPath id="cellClip"><path id="clipP" d="M0 0Z"/></clipPath>
+        </defs>
+        <rect width="400" height="430" fill="url(#field)"/>
+        <g id="world">
+          <g id="cells"></g>
+          <g id="ves" clip-path="url(#cellClip)"></g>
+          <g id="nucleus"></g>
+          <g id="spindle"></g>
+          <g id="chromo" filter="url(#glow)"></g>
+          <g id="letters" font-family="system-ui, sans-serif" font-weight="700" font-size="10.5" fill="#0A1222" text-anchor="middle"></g>
+          <g id="fx"></g>
+          <g id="callouts" font-family="system-ui, sans-serif" text-anchor="middle"></g>
+          <g id="labels" font-family="system-ui, sans-serif" text-anchor="middle"></g>
+        </g>
+      </svg>
+      <button class="bigplay" id="bigplay" type="button">
+        <span class="ic" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M2 1.5v15l13-7.5z" fill="currentColor"/></svg></span>
+        <span id="bigplayLabel">Lancer l'animation</span>
+      </button>
+    </figure>
+    <section class="panel" aria-label="Explications et commandes">
+      <ul class="legend">
+        <li><span class="sw" style="background:#D9C27A"></span>sédiments</li>
+        <li><span class="sw" style="background:#3D4A6B"></span>basalte</li>
+        <li><span class="sw" style="background:#6E8F6F"></span>gabbro</li>
+        <li><span class="sw" style="background:#5E6A2E"></span>péridotite</li>
+        <li><span class="sw" style="background:#FF6A2B"></span>magma</li>
+        <li><span class="sw" style="background:#5AB8FF"></span>eau de mer</li>
+      </ul>
+      <div class="cap" id="cap" aria-live="polite">
+        <p class="stepno" id="stepNo"></p>
+        <h2 id="capTitle"></h2>
+        <p class="txt" id="capText"></p>
+        <p class="state"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="7" r="2" fill="currentColor"/></svg><span id="capState"></span></p>
+        <div class="capact">
+          <button class="btn" id="optBtn" type="button" hidden></button>
+          <a class="btn primary" id="toQuiz" href="#quiz" hidden>Passer au quiz</a>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="scrub">
+          <input type="range" id="scrub" min="0" max="600" step="1" value="0" aria-label="Position dans l'animation">
+          <div class="ticks" id="ticks"></div>
+        </div>
+        <div class="bar">
+          <div class="side"><span class="time" id="time">0:00</span></div>
+          <button class="ctl" id="prev" type="button" aria-label="Étape précédente"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3v12M15 3 6 9l9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <button class="ctl play" id="play" type="button" aria-label="Lecture"><svg id="playIc" width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"></svg></button>
+          <button class="ctl" id="next" type="button" aria-label="Étape suivante"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15 3v12M3 3l9 6-9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <div class="side r"><button class="ctl" id="mute" type="button" aria-label="Couper le son" aria-pressed="false"><svg id="muteIc" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"></svg></button></div>
+        </div>
+        <label class="switch"><input type="checkbox" id="stepMode"><span class="tr"></span>Pause après chaque étape</label>
+      </div>
+    </section>
+  </div>
+  <p class="note">Schéma simplifié : épaisseurs exagérées ; températures, profondeurs, solidus et domaines de pression et de température approximatifs.</p>
+  <section class="quiz" id="quiz" aria-labelledby="quizTitle">
+    <h2 id="quizTitle">Vérifie que tu as compris</h2>
+    <div class="qcard" id="qcard">
+      <div id="qMain">
+        <div class="qhead"><span id="qNum"></span><span class="dots" id="qDots"></span></div>
+        <p class="qtext" id="qText"></p>
+        <div class="opts" id="qOpts"></div>
+        <p class="qex" id="qEx" hidden></p>
+        <button class="btn primary" id="qNext" type="button" hidden></button>
+      </div>
+      <div class="qend" id="qEnd" hidden>
+        <p class="big" id="qScore"></p>
+        <p id="qMsg"></p>
+        <button class="btn" id="qAgain" type="button">Recommencer le quiz</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="moteur.js?v=7"></script>
+<script>
+(() => {
+const {clamp, ease, sm, lerp, f, op, mix, AMB, MAG, CYA} = ANIM.H;
+const W = '#F2F5FA', MU = '#9FB0CC';
+const EAU = '#17406E', ASTH = '#4A2A50', SED = '#D9C27A', BAS = '#3D4A6B', GAB = '#6E8F6F', PERI = '#5E6A2E', SERP = '#3FA37A', MAGMA = '#FF6A2B', H2O = '#5AB8FF', NOIR = '#151515';
+const FAC = {amph:'#2E8B5E', sv:'#8FD18A', sb:'#5B86FF', ecl:'#E0455A'};
+const kAt = (tt,a,b) => ease(clamp((tt-a)/(b-a),0,1));
+const vis = (t,a,b,fi=.6,fo=.6) => kAt(t,a,a+fi)*(1 - kAt(t,b-fo,b));
+const P = pts => 'M' + pts.map(p => f(p[0]) + ' ' + f(p[1])).join('L');
+const poly = (pts, fill, o=1, extra='') => o > 0 ? `<path d="${P(pts)}Z" fill="${fill}" opacity="${op(o)}" ${extra}/>` : '';
+function tx(x,y,s,o={}){
+  const {sz=11, col=W, a='middle', w=700, v=1} = o;
+  if(v <= 0) return '';
+  return `<text x="${f(x)}" y="${f(y)}" dy=".36em" font-size="${sz}" font-weight="${w}" fill="${col}" text-anchor="${a}" stroke="#0A1222" stroke-width="3" paint-order="stroke" opacity="${op(v)}">${s}</text>`;
+}
+function boite(x,y,s,o={}){
+  const {sz=11, col=W, bord=AMB, v=1} = o;
+  if(v <= 0) return '';
+  const w = s.replace(/<[^>]+>/g,'').length*sz*.53 + 22;
+  return `<g opacity="${op(v)}"><rect x="${f(x-w/2)}" y="${f(y-sz-2)}" width="${f(w)}" height="${f(sz*2+4)}" rx="${f(sz)}" fill="#0A1222" fill-opacity=".92" stroke="${bord}" stroke-opacity=".75"/><text x="${f(x)}" y="${f(y)}" dy=".36em" font-size="${sz}" font-weight="700" fill="${col}" text-anchor="middle">${s}</text></g>`;
+}
+const rnd = (() => { let s = 9; return () => (s = (s*16807) % 2147483647, (s-1)/2147483646); })();
+
+/* ================= la coupe de la dorsale (y de 0 à 300) ================= */
+const AX = 200, MER = 40;
+const dN = x => clamp(Math.abs(x - AX)/200, 0, 1);
+const top = x => 92 + 26*Math.sqrt(dN(x));            /* toit du basalte = fond de l'océan */
+const sedH = x => 7*Math.sqrt(dN(x));                 /* épaisseur des sédiments */
+const moho = x => top(x) + 20;
+const base = x => top(x) + 22 + 115*Math.sqrt(dN(x));  /* base de la lithosphère : isotherme 1300 °C */
+const XS = []; for(let x=0; x<=400; x+=4) XS.push(x);
+const curve = g => XS.map(x => [x, g(x)]);
+const between = (g1, g2) => curve(g1).concat(curve(g2).reverse());
+/* isotherme T : interpolation entre le fond de l'océan et la base de la lithosphère */
+const iso = T => x => top(x) + (T/1300)*(base(x) - top(x));
+
+/* écoulement de l'asthénosphère : remonte sous l'axe puis s'écarte */
+const FLUX = Array.from({length:16}, (_, i) => ({side: i%2 ? 1 : -1, x0: 4 + (i>>1)*7, ph: rnd()}));
+function fluxPt(p, s){ return [AX + p.side*(p.x0 + 170*s*s*s), 300 - 120*Math.sqrt(s) - 10*s]; }
+
+/* coussins : position sur le fond près de l'axe, instant de formation */
+const PILL = [[-6,0],[6,.3],[-14,.6],[0,.9],[14,1.2],[-22,1.5],[22,1.8],[-8,2.1],[8,2.4],[-30,2.7],[30,3],[0,3.3],[-16,3.6],[16,3.9]];
+/* failles et circulation hydrothermale */
+const FAILLES = [236, 270, 306, 344, 164, 130, 94, 56];
+function boucle(fx, prof){
+  const side = Math.sign(fx - AX), xs = AX + side*16;
+  return [[fx, top(fx) - 1], [fx - side*5, top(fx) + prof], [xs + side*6, top(xs) + 15], [xs, top(xs) - 1]];
+}
+function surBoucle(L, u){
+  const seg = []; let tot = 0;
+  for(let i=1; i<L.length; i++){ const d = Math.hypot(L[i][0]-L[i-1][0], L[i][1]-L[i-1][1]); seg.push(d); tot += d; }
+  let s = u*tot;
+  for(let i=0; i<seg.length; i++){ if(s <= seg[i]){ const v = s/seg[i]; return [lerp(L[i][0], L[i+1][0], v), lerp(L[i][1], L[i+1][1], v)]; } s -= seg[i]; }
+  return L[L.length-1];
+}
+
+/* la roche suivie */
+function roche(t){
+  if(t < 12){ const u = sm(clamp((t - 1)/9, 0, 1)); return [206, lerp(286, 168, u)]; }
+  if(t < 24){ const u = sm(clamp((t - 14)/8, 0, 1)); return [lerp(206, 203, u), lerp(168, top(203) + 14, u)]; }
+  if(t < 32) return [212, top(212) + 13];
+  if(t < 41) return [AX + 6, top(AX + 6) - 2];
+  if(t < 96){ const u = sm(clamp((t - 44)/48, 0, 1)), x = lerp(214, 356, u); return [x, top(x) + 14]; }
+  const x = 318; return [x, moho(x) + 7];
+}
+
+function coupe(t, st){
+  let s = '';
+  const vS = 1 - .55*kAt(t, 106, 108);
+  /* eau, asthénosphère */
+  s += `<rect x="0" y="${MER}" width="400" height="80" fill="${EAU}"/>`;
+  s += `<path d="M0 ${MER}H400" stroke="#9CC8FF" stroke-opacity=".5"/>`;
+  s += `<rect x="0" y="120" width="400" height="180" fill="${ASTH}"/>`;
+  /* lithosphère */
+  s += poly(between(moho, base), PERI);
+  s += poly(between(x => top(x) + 6, moho), GAB);
+  s += poly(between(top, x => top(x) + 6), BAS);
+  s += poly(between(x => top(x) - sedH(x), top), SED);
+  s += `<path d="${P(curve(base))}" fill="none" stroke="#C9B27A" stroke-opacity=".35" stroke-dasharray="3 3"/>`;
+  /* zone serpentinisée : haut du manteau sous les failles, plus froid que 400 °C */
+  const vSp = kAt(t, 97, 101);
+  if(vSp > 0){
+    const zone = x => Math.max(moho(x), Math.min(iso(400)(x), moho(x) + 18));
+    const g = x => dN(x) > .2 ? zone(x) : moho(x);
+    s += poly(between(moho, g), SERP, .85*vSp);
+    st.serp = [330, moho(330) + 5];
+  }
+  /* chambre magmatique et zone de fusion partielle */
+  const vF = kAt(t, 11, 14);
+  if(vF > 0){
+    let z = `<path d="M${AX} 112L${AX - 34} 200L${AX + 34} 200Z" fill="${MAGMA}" opacity="${op(.16*vF)}"/>`;
+    for(let i=0; i<34; i++){
+      const a = (i*.618) % 1, b = (i*.381) % 1, yy = lerp(118, 196, b), half = 34*(yy - 112)/88, xx = AX + (a*2 - 1)*half;
+      const fm = kAt(t, 12 + (i % 9)*.3, 13 + (i % 9)*.3);
+      z += `<circle cx="${f(xx)}" cy="${f(yy)}" r="${f(1.6*fm)}" fill="${MAGMA}" opacity="${op(.9*vF)}"/>`;
+    }
+    /* gouttes qui montent vers la chambre */
+    for(let i=0; i<10; i++){
+      const u = ((t*.35 + i/10) % 1), xx = AX + Math.sin(i*2.3)*8*(1 - u), yy = lerp(190, 112, u);
+      z += `<circle cx="${f(xx)}" cy="${f(yy)}" r="2.2" fill="#FFB347" opacity="${op(vF*kAt(t, 14, 16)*(1 - u*.3))}"/>`;
+    }
+    s += z;
+    st.fusion = [AX + 14, 170];
+  }
+  const vC = kAt(t, 15, 18);
+  if(vC > 0){
+    s += `<ellipse cx="${AX}" cy="${f(top(AX) + 13)}" rx="${f(20*vC)}" ry="${f(5.5*vC)}" fill="${MAGMA}" stroke="#FFC48A" stroke-width="1"/>`;
+    st.chambre = [AX - 14, top(AX) + 13];
+    /* bord de la chambre qui cristallise lentement : gabbro */
+    const vG = kAt(t, 24, 30);
+    for(let i=0; i<12; i++){
+      const a = Math.PI*(.08 + i/11*.84), side = i % 2 ? 1 : -1, xx = AX + side*Math.cos(a)*19, yy = top(AX) + 13 + Math.sin(a)*5;
+      const g = kAt(t, 24 + i*.4, 25.5 + i*.4);
+      if(g > 0 && vG > 0) s += `<rect x="${f(xx - 2.2*g)}" y="${f(yy - .9*g)}" width="${f(4.4*g)}" height="${f(1.8*g)}" fill="#E9EEF5" transform="rotate(${f(side*a*30)} ${f(xx)} ${f(yy)})"/>`;
+    }
+  }
+  /* coussins de basalte au contact de l'eau */
+  for(const [dx, d] of PILL){
+    const t0 = 32.5 + d*1.4, g = kAt(t, t0, t0 + .9); if(g <= 0) continue;
+    const x = AX + dx, y = top(x) - 3.6*g, chaud = 1 - kAt(t, t0 + .6, t0 + 3);
+    s += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(5*g)}" ry="${f(3.8*g)}" fill="${mix(BAS, MAGMA, chaud)}" stroke="#0A1222" stroke-width=".8"/>`;
+    if(chaud > .2) s += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(2.6*g)}" ry="${f(1.8*g)}" fill="#FFC48A" opacity="${op(chaud)}"/>`;
+  }
+  if(t > 32) st.pill = [AX + 6, top(AX + 6) - 3];
+  /* isothermes : elles s'enfoncent loin de la dorsale */
+  const vI = kAt(t, 50, 53)*(1 - kAt(t, 104, 106));
+  if(vI > 0){
+    const reveal = 200*kAt(t, 50, 56);
+    let z = `<defs><clipPath id="isoC"><rect x="${f(AX - reveal)}" y="0" width="${f(2*reveal)}" height="300"/></clipPath></defs><g clip-path="url(#isoC)" opacity="${op(vI)}">`;
+    for(const T of [400, 800, 1300]){
+      const c = T === 1300 ? '#FFC48A' : T === 400 ? '#8FE0C0' : '#E9B07A';
+      z += `<path d="${P(curve(iso(T)))}" fill="none" stroke="${c}" stroke-width="${T === 1300 ? 1.6 : 1.1}" stroke-dasharray="${T === 1300 ? '' : '4 3'}"/>`;
+    }
+    z += '</g>';
+    s += z;
+    st.iso = [370, iso(1300)(370)];
+  }
+  /* failles */
+  const vFa = kAt(t, 55, 58);
+  if(vFa > 0) FAILLES.forEach((fx, i) => {
+    const g = kAt(t, 55 + i*.35, 56.5 + i*.35); if(g <= 0) return;
+    const side = Math.sign(fx - AX), x0 = fx, y0 = top(fx) - sedH(fx), x1 = fx - side*5, y1 = top(fx) + 19;
+    s += `<path d="M${f(x0)} ${f(y0)}L${f(lerp(x0, x1, g))} ${f(lerp(y0, y1, g))}" stroke="#0A1222" stroke-width="1.6"/>`;
+  });
+  if(t > 55) st.faille = [FAILLES[1] - 3, top(FAILLES[1]) + 8];
+  /* circulation hydrothermale */
+  const vH = kAt(t, 61, 63)*(1 - kAt(t, 104, 106));
+  if(vH > 0){
+    FAILLES.forEach((fx, j) => {
+      const L = boucle(fx, 18 + (t > 96 ? 10 : 0));
+      for(let i=0; i<5; i++){
+        const u = (t*.12 + i/5 + j*.13) % 1, [x, y] = surBoucle(L, u);
+        const chaud = Math.sin(Math.PI*clamp(u*1.3, 0, 1));
+        s += `<circle cx="${f(x)}" cy="${f(y)}" r="2.3" fill="${mix(H2O, '#FF8A5B', chaud)}" stroke="#0A1222" stroke-width=".5" opacity="${op(vH)}"/>`;
+      }
+    });
+    /* fumeurs noirs */
+    for(const side of [-1, 1]){
+      const xs = AX + side*16, y0 = top(xs) - 1;
+      s += `<path d="M${f(xs - 2)} ${f(y0)}L${f(xs - 1)} ${f(y0 - 7)}H${f(xs + 1)}L${f(xs + 2)} ${f(y0)}Z" fill="#2A2A2A" opacity="${op(vH)}"/>`;
+      for(let i=0; i<7; i++){
+        const u = (t*.3 + i/7) % 1;
+        s += `<circle cx="${f(xs + Math.sin(u*9 + i)*3*u)}" cy="${f(y0 - 7 - u*34)}" r="${f(1.5 + u*3)}" fill="${NOIR}" opacity="${op(vH*(1 - u)*.85)}"/>`;
+      }
+    }
+    st.eau = surBoucle(boucle(FAILLES[1], 18), .35);
+    st.fumeur = [AX + 16, top(AX + 16) - 14];
+  }
+  /* eau qui descend jusqu'au manteau, sous 400 °C */
+  const vM = kAt(t, 96, 98)*(1 - kAt(t, 104, 106));
+  if(vM > 0) [270, 306, 344, 130, 94, 56].forEach(fx => {
+    for(let i=0; i<3; i++){
+      const u = (t*.25 + i/3) % 1, x = fx - Math.sign(fx - AX)*5, y = lerp(top(fx) + 19, moho(fx) + 12, u);
+      s += `<circle cx="${f(x)}" cy="${f(y)}" r="1.6" fill="${H2O}" opacity="${op(vM*(1 - u*.5))}"/>`;
+    }
+  });
+  /* remontée de l'asthénosphère */
+  const vA = vis(t, 0, 24, 1, 1.5);
+  if(vA > 0){
+    for(const p of FLUX){
+      for(let i=0; i<3; i++){
+        const s0 = (t*.09 + p.ph + i/3) % 1, [x, y] = fluxPt(p, s0), [x2, y2] = fluxPt(p, Math.min(1, s0 + .03));
+        if(y < base(x) + 2) continue;
+        const a = Math.atan2(y2 - y, x2 - x)*180/Math.PI;
+        s += `<path d="M-3 -2.2L2.6 0L-3 2.2" fill="none" stroke="#FFB38A" stroke-width="1.3" stroke-linecap="round" transform="translate(${f(x)} ${f(y)}) rotate(${f(a)})" opacity="${op(vA*.85)}"/>`;
+      }
+    }
+  }
+  /* écartement des plaques */
+  const vE = kAt(t, 44, 46);
+  if(vE > 0) for(const side of [-1, 1]){
+    const x = AX + side*(150 + 6*Math.sin(t*1.5)), y = 34;
+    s += `<path d="M${f(x - side*16)} ${y}H${f(x + side*10)}" stroke="${W}" stroke-width="1.8" opacity="${op(vE*.8)}"/><path d="M${f(x + side*10)} ${y - 4}L${f(x + side*16)} ${y}L${f(x + side*10)} ${y + 4}Z" fill="${W}" opacity="${op(vE*.8)}"/>`;
+  }
+  st.ridge = [AX, top(AX) - 2];
+  st.sed = [330, top(330) - sedH(330)/2];
+  st.bas = [280, top(280) + 3];
+  st.gab = [150, top(150) + 13];
+  st.peri = [270, moho(270) + 30];
+  st.asth = [80, 282];
+  return `<g opacity="${op(vS)}">${s}</g>`;
+}
+
+/* ================= la loupe ================= */
+const LX = 104, LY = 368, LR = 44;
+const CRY = (() => {
+  let sd = 5; const r = () => (sd = (sd*16807) % 2147483647, (sd-1)/2147483646);
+  const out = []; let n = 0;
+  while(out.length < 22 && n < 800){ n++; const a = r()*6.283, d = Math.sqrt(r())*(LR - 6), x = LX + Math.cos(a)*d, y = LY + Math.sin(a)*d;
+    if(out.some(c => Math.hypot(c.x - x, c.y - y) < 12)) continue; out.push({x, y, a:r()*180, s:5 + r()*2, q:r()}); }
+  return out;
+})();
+const MICRO = (() => { const out = []; for(let i=0; i<70; i++){ const a = rnd()*6.283, d = Math.sqrt(rnd())*(LR - 3); out.push({x:LX + Math.cos(a)*d, y:LY + Math.sin(a)*d, a:rnd()*180}); } return out; })();
+const hex = (r, col, extra='') => `<path d="${P(Array.from({length:6}, (_,i) => [r*Math.cos(i*Math.PI/3), r*Math.sin(i*Math.PI/3)]))}Z" fill="${col}" ${extra}/>`;
+function cristal(type, c, o, g=1){
+  if(o <= 0 || g <= 0) return '';
+  const s = c.s*g, G = inner => `<g transform="translate(${f(c.x)} ${f(c.y)}) rotate(${f(c.a)})" opacity="${op(o)}">${inner}</g>`;
+  switch(type){
+    case 'oli': return G(hex(s*.85, '#9DB04A', 'stroke="#5D6B22" stroke-width=".8"'));
+    case 'pyx': return G(`<rect x="${f(-s*.7)}" y="${f(-s*.55)}" width="${f(s*1.4)}" height="${f(s*1.1)}" rx="1.5" fill="#22302A" stroke="#56705F" stroke-width=".8"/>`);
+    case 'plag': return G(`<rect x="${f(-s*1.15)}" y="${f(-s*.4)}" width="${f(s*2.3)}" height="${f(s*.8)}" rx="1" fill="#E9EEF5"/>`);
+    case 'horn': return G(`<path d="M${f(-s*1.3)} 0L${f(-s*.5)} ${f(-s*.5)}L${f(s*1.3)} 0L${f(s*.5)} ${f(s*.5)}Z" fill="#2E7D5B" stroke="#164A35" stroke-width=".8"/>`);
+    case 'chlo': return G(`<ellipse rx="${f(s*.9)}" ry="${f(s*.55)}" fill="#8FD18A"/><path d="M${f(-s*.6)} 0H${f(s*.6)}" stroke="#5E9A5A" stroke-width=".7"/>`);
+    case 'act': return G(`<rect x="${f(-s*1.4)}" y="-1.1" width="${f(s*2.8)}" height="2.2" rx="1" fill="#4FB06A"/>`);
+    case 'serp': return G(hex(s*.85, '#3FA37A', 'stroke="#1E6B4C" stroke-width=".8"') + `<path d="M${f(-s*.6)} ${f(-s*.2)}L${f(s*.6)} ${f(s*.25)}M${f(-s*.3)} ${f(s*.5)}L${f(s*.2)} ${f(-s*.5)}" stroke="#BDF0D8" stroke-width=".7"/>`);
+  }
+  return '';
+}
+/* chaque phase : [début, fin, titre, minéraux, fonction de dessin] */
+const lerpType = (q, a) => q < a;
+const PHASES = [
+ [3, 12.5, 'Péridotite du manteau', 'olivine + pyroxènes', (t, w) => CRY.map(c => cristal(c.q < .6 ? 'oli' : 'pyx', c, w)).join('')],
+ [12.5, 24, 'Fusion partielle', '', (t, w) => {
+   let s = CRY.map(c => cristal(c.q < .6 ? 'oli' : 'pyx', c, w)).join('');
+   const g = kAt(t, 13, 21);
+   CRY.forEach((c, i) => { if(i % 2) return; const r = 1.2 + 3.6*g; s += `<circle cx="${f(c.x + 6.5)}" cy="${f(c.y + 5)}" r="${f(r)}" fill="${MAGMA}" opacity="${op(w*.95)}"/>`; });
+   return s; }],
+ [24, 32, 'Gabbro : refroidi lentement', 'grands cristaux', (t, w) => {
+   const g = .25 + .75*kAt(t, 24.5, 30);
+   return `<circle cx="${LX}" cy="${LY}" r="${LR}" fill="${MAGMA}" opacity="${op(w*.55*(1 - kAt(t, 25, 31)))}"/>` + CRY.map(c => cristal(c.q < .55 ? 'plag' : 'pyx', c, w, g)).join(''); }],
+ [32, 41.5, 'Basalte : refroidi brutalement', 'microlites dans du verre', (t, w) => {
+   let s = `<circle cx="${LX}" cy="${LY}" r="${LR}" fill="#26262E" opacity="${op(w)}"/>`;
+   const g = kAt(t, 33, 37);
+   MICRO.forEach((m, i) => { if(i/MICRO.length > g) return; s += `<rect x="${f(m.x - 2.6)}" y="${f(m.y - .5)}" width="5.2" height="1" fill="#E9EEF5" transform="rotate(${f(m.a)} ${f(m.x)} ${f(m.y)})" opacity="${op(w*.9)}"/>`; });
+   CRY.slice(0, 3).forEach(c => { s += cristal('oli', c, w*.9, .8); });
+   return s; }],
+ [41.5, 71, 'Gabbro de la croûte', 'plagioclase + pyroxène', (t, w) => CRY.map(c => cristal(c.q < .55 ? 'plag' : 'pyx', c, w)).join('')],
+ [71, 83, 'Faciès amphibolite', 'plagioclase + hornblende', (t, w) => {
+   const g = kAt(t, 72, 79);
+   return CRY.map(c => {
+     if(c.q < .55) return cristal('plag', c, w);
+     const ring = `<g transform="translate(${f(c.x)} ${f(c.y)}) rotate(${f(c.a)})" opacity="${op(w)}"><rect x="${f(-c.s*.7 - 2.2*g)}" y="${f(-c.s*.55 - 2.2*g)}" width="${f(c.s*1.4 + 4.4*g)}" height="${f(c.s*1.1 + 4.4*g)}" rx="2.5" fill="#2E7D5B"/></g>`;
+     return ring + cristal('pyx', c, w*(1 - kAt(t, 78, 81))) + cristal('horn', c, w*kAt(t, 78, 81));
+   }).join(''); }],
+ [83, 95.5, 'Faciès schistes verts', 'chlorite + actinote', (t, w) => {
+   const g = kAt(t, 84, 90);
+   return CRY.map(c => {
+     const avant = c.q < .55 ? cristal('plag', c, w*(1 - g)) : cristal('horn', c, w*(1 - g));
+     const apres = c.q < .45 ? cristal('chlo', c, w*g) : c.q < .8 ? cristal('act', c, w*g) : cristal('plag', c, w*g);
+     return avant + apres;
+   }).join(''); }],
+ [95.5, 124, 'Péridotite serpentinisée', 'serpentine', (t, w) => {
+   const g = kAt(t, 98, 103);
+   return CRY.map(c => cristal(c.q < .6 ? 'oli' : 'pyx', c, w*(1 - g)) + cristal('serp', c, w*g)).join(''); }]
+];
+function loupe(t, from){
+  const lv = kAt(t, 2.5, 4);
+  if(lv <= 0) return {nuc:'', lab:''};
+  let nuc = `<defs><clipPath id="lpc"><circle cx="${LX}" cy="${LY}" r="${LR}"/></clipPath></defs>`;
+  if(from) nuc += `<line x1="${f(from[0])}" y1="${f(from[1])}" x2="${LX}" y2="${LY - LR}" stroke="${AMB}" stroke-width="1" stroke-dasharray="3 3" opacity="${op(.5*lv)}"/>`;
+  nuc += `<circle cx="${LX}" cy="${LY}" r="${LR + 3}" fill="#0A1222" stroke="${AMB}" stroke-width="1.6" opacity="${op(lv)}"/>`;
+  let inner = `<circle cx="${LX}" cy="${LY}" r="${LR}" fill="#1B2335"/>`, lab = '';
+  for(const [a, b, nom, min, fn] of PHASES){
+    const w = vis(t, a, b, 1, 1)*lv; if(w <= 0) continue;
+    inner += fn(t, w);
+    lab += tx(LX, 313, nom, {sz:10.5, col:W, v:w});
+    const m = min || `liquide : ${Math.round(15*kAt(t, 13, 21))} %`;
+    lab += tx(LX, 423, m, {sz:10, col:min ? MU : '#FFB347', v:w});
+  }
+  /* jauge d'eau de la roche */
+  const vj = vis(t, 71, 106, 1, 1)*lv;
+  if(vj > 0){
+    const h = 60*(.15 + .45*kAt(t, 73, 80) + .4*kAt(t, 85, 92)), x0 = 160, y0 = 398;
+    nuc += `<g opacity="${op(vj)}"><rect x="${x0}" y="${y0 - 60}" width="9" height="60" rx="3" fill="#0A1222" stroke="${MU}" stroke-opacity=".6"/><rect x="${x0 + 1.5}" y="${f(y0 - h + 1)}" width="6" height="${f(h - 2.5)}" rx="2" fill="${H2O}"/></g>`;
+    lab += tx(x0 + 4.5, y0 + 9, 'eau', {sz:10, col:H2O, v:vj});
+  }
+  nuc += `<g clip-path="url(#lpc)" opacity="${op(lv)}">${inner}</g>`;
+  return {nuc, lab};
+}
+
+/* ================= le graphique ================= */
+const GX0 = 214, GY0 = 305, GW = 182, GH = 121;
+function cadre(v){ return `<rect x="${GX0}" y="${GY0}" width="${GW}" height="${GH}" rx="8" fill="#0A1222" fill-opacity=".92" stroke="${MU}" stroke-opacity=".35" opacity="${op(v)}"/>`; }
+/* 1. température en fonction de la profondeur (T de 0 à 1500 °C, profondeur de 0 à 100 km) */
+const TX = T => 238 + clamp(T - 1000, 0, 600)*.25, ZY = z => 322 + z*.92;
+const SOLIDUS = z => 1120 + 4*z, ADIAB = z => 1300 + .5*z;
+const vieux = z => z < 90 ? 1300*z/90 : 1300 + .5*(z - 90);
+function grapheTZ(t, st){
+  const v = vis(t, 2, 71, 1.5, 1.2);
+  if(v <= 0) return {sp:'', ch:'', lab:''};
+  let sp = cadre(v) + `<g opacity="${op(v)}">`, ch = '', lab = '';
+  sp += `<path d="M${TX(0)} ${ZY(0)}H${TX(1500)}M${TX(0)} ${ZY(0)}V${ZY(100)}" stroke="${MU}" stroke-width="1.2"/>`;
+  for(const T of [1200, 1400]) sp += `<path d="M${f(TX(T))} ${ZY(0)}v-3" stroke="${MU}"/>`;
+  sp += '</g>';
+  lab += tx(TX(1000) + 2, 314, '1000', {sz:10, col:MU, a:'start', v}) + tx(TX(1200), 314, '1200', {sz:10, col:MU, v}) + tx(TX(1400), 314, '1400', {sz:10, col:MU, v}) + tx(TX(1600) - 2, 314, '°C', {sz:10, col:MU, a:'end', v});
+  lab += `<text x="226" y="${ZY(50)}" font-size="10" font-weight="700" fill="${MU}" text-anchor="middle" transform="rotate(-90 226 ${ZY(50)})" opacity="${op(v)}">profondeur ↓</text>`;
+  /* solidus */
+  const sol = []; for(let z=0; z<=95; z+=5) sol.push([TX(SOLIDUS(z)), ZY(z)]);
+  const sol2 = sol;
+  sp += `<path d="${P(sol2)}" fill="none" stroke="${MAGMA}" stroke-width="1.6" opacity="${op(v*kAt(t, 3, 5))}"/>`;
+  lab += tx(TX(1480) + 4, ZY(88), 'solidus', {sz:10, col:'#FFB38A', a:'start', v:v*kAt(t, 3, 5)*(1 - kAt(t, 49, 50.5))});
+  /* géotherme sous la dorsale */
+  const vg = kAt(t, 4.5, 6.5);
+  const geo = []; for(let z=0; z<=100; z+=2) geo.push([TX(z < 8 ? 1300*z/8 : ADIAB(z)), ZY(z)]);
+  sp += `<path d="${P(geo)}" fill="none" stroke="${AMB}" stroke-width="1.8" opacity="${op(v*vg)}"/>`;
+  lab += tx(TX(1300) - 4, ZY(92), 'géotherme', {sz:10, col:AMB, a:'end', v:v*vg*(1 - kAt(t, 49, 50))});
+  /* fusion : zone entre géotherme et solidus */
+  const vz = kAt(t, 9, 11)*(1 - kAt(t, 49, 51));
+  if(vz > 0){
+    const zc = 51.4, pts = [];
+    for(let z=zc; z>=8; z-=2) pts.push([TX(ADIAB(z)), ZY(z)]);
+    for(let z=8; z<=zc; z+=2) pts.push([TX(SOLIDUS(z)), ZY(z)]);
+    sp += poly(pts, MAGMA, .3*vz*v);
+    lab += tx(TX(1330), ZY(30), 'fusion', {sz:10, col:'#FFB347', a:'start', v:vz*v});
+  }
+  /* le point de péridotite qui remonte */
+  if(t > 1 && t < 24){
+    const u = sm(clamp((t - 1)/9, 0, 1)), z = lerp(100, 36, u), T = ADIAB(z), fond = z < 51.4;
+    const p = [TX(T), ZY(z)];
+    ch += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="6.5" fill="${fond ? MAGMA : AMB}" opacity=".35"/><circle cx="${f(p[0])}" cy="${f(p[1])}" r="3.4" fill="${W}" stroke="${fond ? MAGMA : AMB}" stroke-width="1.4" opacity="${op(v)}"/>`;
+    st.ptTZ = p;
+  }
+  /* loin de la dorsale : géotherme plus froid, base de la lithosphère plus profonde */
+  const vo = kAt(t, 50, 52.5);
+  if(vo > 0){
+    const old = []; for(let z=0; z<=100; z+=1) if(vieux(z) >= 1000) old.push([TX(vieux(z)), ZY(z)]);
+    sp += `<path d="${P(old)}" fill="none" stroke="${CYA}" stroke-width="1.8" opacity="${op(v*vo)}"/>`;
+    lab += tx(TX(1030), ZY(60), 'loin', {sz:10, col:CYA, a:'start', v:v*vo});
+    lab += tx(TX(1300) + 4, ZY(60), 'dorsale', {sz:10, col:AMB, a:'start', v:v*vo});
+    const vb = kAt(t, 52.5, 54.5);
+    sp += `<path d="M${TX(1000)} ${f(ZY(8))}H${TX(1300)}M${TX(1000)} ${f(ZY(90))}H${TX(1300)}" stroke="#FFC48A" stroke-width="1" stroke-dasharray="3 3" opacity="${op(v*vb)}"/>`;
+    lab += tx(TX(1010), ZY(16), 'base, près de la dorsale', {sz:10, col:'#FFC48A', a:'start', v:v*vb});
+    lab += tx(TX(1600) - 2, ZY(98), 'base, loin de la dorsale', {sz:10, col:'#FFC48A', a:'end', v:v*vb});
+    st.baseTZ = [TX(1150), ZY(90)];
+  }
+  return {sp, ch, lab};
+}
+/* 2. diagramme pression-température (pression vers le bas) */
+const X = T => 232 + T*.208, Y = Pg => 326 + Pg*28;
+const ETAPES = [[71,680,.2],[79,640,.25],[84,600,.25],[92,360,.3],[96,360,.3]];
+function ptPT(t){
+  if(t <= ETAPES[0][0]) return [ETAPES[0][1], ETAPES[0][2]];
+  for(let i=1; i<ETAPES.length; i++){ const a = ETAPES[i-1], b = ETAPES[i]; if(t <= b[0]){ const u = sm((t - a[0])/(b[0] - a[0])); return [lerp(a[1], b[1], u), lerp(a[2], b[2], u)]; } }
+  const z = ETAPES[ETAPES.length-1]; return [z[1], z[2]];
+}
+function graphePT(t, st){
+  const v = kAt(t, 70, 72)*(1 - kAt(t, 106, 108));
+  if(v <= 0) return {sp:'', ch:'', lab:''};
+  let sp = cadre(v) + `<g opacity="${op(v)}">`, ch = '', lab = '';
+  const R = (pts, c, o=.22) => `<path d="${P(pts.map(([T,p]) => [X(T), Y(p)]))}Z" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-opacity=".5" stroke-width=".8"/>`;
+  const hA = .22 + .25*vis(t, 72, 83, 1, 1), hV = .22 + .25*vis(t, 84, 95, 1, 1);
+  sp += R([[300,0],[500,0],[500,.8],[300,.8]], FAC.sv, hV) + R([[500,0],[750,0],[750,1.1],[500,1.1]], FAC.amph, hA);
+  sp += R([[150,.75],[430,.75],[450,1.6],[150,1.6]], FAC.sb, .1) + R([[430,1.55],[750,1.4],[750,3],[430,3]], FAC.ecl, .1);
+  sp += `<path d="M${X(0)} ${Y(0)}H${X(750)}M${X(0)} ${Y(0)}V${Y(3)}" stroke="${MU}" stroke-width="1.2"/>`;
+  sp += `<path d="M${X(0)} ${Y(2)}H${X(750)}" stroke="${MU}" stroke-opacity=".3" stroke-dasharray="2 3"/>`;
+  sp += '</g>';
+  lab += tx(310, 314, 'température →', {sz:10, col:MU, v});
+  lab += `<text x="224" y="${f(Y(1.5))}" font-size="10" font-weight="700" fill="${MU}" text-anchor="middle" transform="rotate(-90 224 ${f(Y(1.5))})" opacity="${op(v)}">← pression</text>`;
+  lab += tx(X(750) - 2, Y(2) - 6, '2 GPa', {sz:10, col:MU, a:'end', v:.8*v});
+  lab += tx(X(452), Y(.55), 'verts', {sz:10, col:'#BDE8B9', v});
+  lab += tx(X(625), Y(.62), 'amphib.', {sz:10, col:'#8FD9B0', v});
+  lab += tx(X(290), Y(1.2), 'bleus', {sz:10, col:'#A9C0FF', v:.6*v});
+  lab += tx(X(630), Y(2.8), 'éclogites', {sz:10, col:'#FF9AA8', v:.6*v});
+  /* repère des 400 °C */
+  const v4 = kAt(t, 96, 98);
+  if(v4 > 0){
+    sp += `<path d="M${f(X(400))} ${Y(0)}V${Y(2.9)}" stroke="#8FE0C0" stroke-width="1.4" stroke-dasharray="4 3" opacity="${op(v*v4)}"/>`;
+    sp += `<path d="M${X(150)} ${Y(0)}H${f(X(400))}V${Y(.9)}H${X(150)}Z" fill="${SERP}" fill-opacity=".25" opacity="${op(v*v4)}"/>`;
+    lab += tx(X(400) + 3, Y(2.4), '400 °C', {sz:10, col:'#8FE0C0', a:'start', v:v*v4});
+    lab += tx(X(378), Y(.62), 'serpentine', {sz:10, col:'#BDF0D8', a:'end', v:v*v4});
+    st.p400 = [X(400), Y(1.6)];
+  }
+  /* trace de la roche */
+  const tr = [];
+  for(let tau=71; tau<=Math.min(t, 96); tau+=.25){ const q = ptPT(tau); tr.push([X(q[0]), Y(q[1])]); }
+  if(tr.length > 1) ch += `<path d="${P(tr)}" fill="none" stroke="${AMB}" stroke-width="2.2" stroke-linecap="round" opacity="${op(v)}"/>`;
+  const q = t < 96 ? ptPT(t) : [330, .35], pc = [X(q[0]), Y(q[1])];
+  const vp = t < 96 ? 1 : kAt(t, 97, 99);
+  ch += `<circle cx="${f(pc[0])}" cy="${f(pc[1])}" r="7" fill="${t < 96 ? AMB : SERP}" opacity="${op(.3*v*vp)}"/><circle cx="${f(pc[0])}" cy="${f(pc[1])}" r="3.6" fill="${W}" stroke="${t < 96 ? AMB : SERP}" stroke-width="1.4" opacity="${op(v*vp)}"/>`;
+  st.ptPT = pc;
+  lab += tx(X(610), Y(1.0), 'refroidit', {sz:10, col:AMB, v:v*vis(t, 86, 96, 1, 1)});
+  return {sp, ch, lab};
+}
+
+function marqueur(p, col=AMB){
+  if(!p) return '';
+  const [x, y] = p;
+  return `<circle cx="${f(x)}" cy="${f(y)}" r="8" fill="${col}" opacity=".3"/><path d="M${f(x)} ${f(y-5)}L${f(x+4)} ${f(y)}L${f(x)} ${f(y+5)}L${f(x-4)} ${f(y)}Z" fill="${W}" stroke="${col}" stroke-width="1.4"/>`;
+}
+
+function draw(c){
+  const {t} = c;
+  const st = {};
+  let cells = `<defs><clipPath id="secC"><rect x="0" y="0" width="400" height="300"/></clipPath></defs>`, fx = '', lab = '';
+  cells += `<g clip-path="url(#secC)">${coupe(t, st)}</g>`;
+  cells += `<path d="M0 300.5H400" stroke="${MU}" stroke-opacity=".3"/>`;
+  const rp = roche(t), vr = kAt(t, .5, 1.5)*(1 - kAt(t, 106, 108));
+  const fondu = t >= 12 && t < 24;
+  if(vr > 0) fx += `<g opacity="${op(vr)}">${marqueur(rp, fondu ? MAGMA : (t >= 96 ? SERP : AMB))}</g>`;
+  st.roche = rp;
+  const L = loupe(t, vr > .5 ? rp : null);
+  const G1 = grapheTZ(t, st), G2 = graphePT(t, st);
+  /* noms des couches, l'une après l'autre */
+  const NOMS = [[42, 'sédiments', 352, 56, 352, x => top(x) - sedH(x)/2, SED], [43.4, 'basalte en coussins', 268, 76, 268, x => top(x) + 3, '#C9D3F0'], [44.8, 'gabbro', 118, 64, 118, x => top(x) + 13, '#CFE8D0'],
+    [46.2, 'péridotite du manteau lithosphérique', 300, 196, 0, null, '#E3E8B8'], [47.6, 'asthénosphère', 200, 270, 0, null, '#E3C8E8']];
+  for(const [a, s, lx, ly, ax, g, col] of NOMS){
+    const v = vis(t, a, 50, .8, .8); if(v <= 0) continue;
+    if(g) lab += `<line x1="${lx}" y1="${ly + 7}" x2="${ax}" y2="${f(g(ax))}" stroke="${col}" stroke-width="1" opacity="${op(v*.8)}"/><circle cx="${ax}" cy="${f(g(ax))}" r="2.2" fill="${col}" opacity="${op(v)}"/>`;
+    lab += tx(lx, ly, s, {sz:10.5, col, v});
+  }
+  lab += tx(AX, top(AX) - 16, 'dorsale', {sz:10.5, col:AMB, v:vis(t, 1, 8, .8, .8)});
+  /* encarts de réactions */
+  lab += boite(200, 18, 'plagioclase + pyroxène + eau → hornblende', {sz:10.5, v:vis(t, 72.5, 83, .8, .8)});
+  lab += boite(200, 18, 'plagioclase + hornblende + eau → chlorite + actinote', {sz:10, v:vis(t, 84.5, 95.5, .8, .8)});
+  lab += boite(200, 18, 'olivine + pyroxènes + eau → serpentine', {sz:10.5, col:'#BDF0D8', bord:SERP, v:vis(t, 97, 106, .8, .8)});
+  lab += boite(200, 18, 'fusion partielle : 10 à 15 % de la péridotite', {sz:10.5, col:'#FFB347', bord:MAGMA, v:vis(t, 14, 23.5, .8, .8)});
+  lab += boite(200, 18, 'même magma, deux roches', {sz:10.5, v:vis(t, 25, 41, .8, .8)});
+  /* bilan */
+  const B = [[108.5, 'plus froide'], [109.7, 'plus épaisse'], [110.9, 'plus dense'], [112.1, 'hydratée']];
+  B.forEach(([a, s], i) => { lab += boite(i % 2 ? 290 : 110, 70 + Math.floor(i/2)*40, s, {sz:12, col:AMB, v:kAt(t, a, a + .8)}); });
+  lab += tx(200, 30, 'En vieillissant, la lithosphère océanique devient', {sz:11, col:W, v:kAt(t, 107.5, 108.5)});
+  lab += boite(200, 176, 'Ce sont ces roches que gardent les ophiolites', {sz:11, v:kAt(t, 114, 115)});
+  lab += boite(200, 214, 'La suite : la subduction', {sz:11, col:CYA, bord:CYA, v:kAt(t, 116.5, 117.5)});
+  return {cells, nuc:L.nuc, sp:G1.sp + G2.sp, chr:G1.ch + G2.ch, fx, lab:L.lab + G1.lab + G2.lab + lab, st};
+}
+
+const SCENES = [
+ {t:0, e:12, title:"Sous la dorsale, le manteau remonte",
+  text:"Sous la dorsale, l'<strong>asthénosphère</strong> chaude remonte. Une péridotite qui monte garde presque toute sa chaleur, mais la pression baisse : sa température dépasse bientôt celle de son <strong>solidus</strong>, la température à laquelle elle commence à fondre. C'est la fusion par <strong>décompression</strong>.",
+  state:"La péridotite franchit son solidus"},
+ {t:12, e:24, title:"Une fusion partielle de 10 à 15 %",
+  text:"La péridotite ne fond pas entièrement : seulement <strong>10 à 15 %</strong> environ. Des gouttes de liquide naissent entre les cristaux d'olivine et de pyroxène, se rejoignent et montent : un <strong>magma de composition basaltique</strong> s'accumule dans une chambre magmatique, sous l'axe de la dorsale.",
+  state:"Fusion partielle : magma basaltique"},
+ {t:24, e:32, title:"Refroidi lentement : le gabbro",
+  text:"Dans la chambre, en profondeur, le magma refroidit <strong>lentement</strong> : les cristaux ont le temps de grandir. On obtient un <strong>gabbro</strong>, à texture <strong>grenue</strong>, fait de grands cristaux de plagioclase et de pyroxène.",
+  state:"Refroidissement lent : texture grenue"},
+ {t:32, e:41.5, title:"Refroidi brutalement : le basalte en coussins",
+  text:"Le magma qui sort sur le fond refroidit <strong>brutalement</strong> au contact de l'eau de mer : il forme des boules, les <strong>coussins</strong> (pillow-lavas). Le <strong>basalte</strong> n'a que de petits cristaux, les microlites, dans du verre. Gabbro et basalte ont la <strong>même composition</strong> : seule la vitesse de refroidissement change.",
+  state:"Refroidissement brutal : microlites et verre"},
+ {t:41.5, e:50, title:"La lithosphère océanique formée",
+  text:"De haut en bas : des <strong>sédiments</strong>, qui s'accumulent en s'éloignant de la dorsale, les <strong>basaltes en coussins</strong>, les <strong>gabbros</strong>, puis le manteau lithosphérique fait de <strong>péridotite</strong> (olivine et pyroxènes). Les plaques s'écartent de part et d'autre de la dorsale.",
+  state:"Sédiments, basalte, gabbro, péridotite"},
+ {t:50, e:61, title:"En s'éloignant, elle refroidit et s'épaissit",
+  text:"Plus la lithosphère s'éloigne de la dorsale, plus elle est ancienne et froide : les <strong>isothermes s'enfoncent</strong>. Sa base, vers 1300 °C, descend : la lithosphère <strong>s'épaissit</strong> et devient plus dense. En refroidissant, elle <strong>se fracture</strong>.",
+  state:"Plus froide, plus épaisse, fracturée"},
+ {t:61, e:71, title:"L'eau de mer circule dans la croûte",
+  text:"L'eau de mer s'infiltre par les failles, se réchauffe en profondeur, puis remonte et ressort, parfois par des cheminées noires, les fumeurs. Elle réagit avec les roches restées solides : c'est le <strong>métamorphisme hydrothermal</strong>.",
+  state:"Circulation hydrothermale"},
+ {t:71, e:83, title:"À haute température, la hornblende",
+  text:"Près de la dorsale, la croûte est encore chaude et la pression faible. Dans le gabbro, les pyroxènes se bordent puis se remplacent par une amphibole, la <strong>hornblende</strong> : plagioclase + pyroxène + eau → hornblende. C'est le <strong>faciès amphibolite</strong>.",
+  state:"Haute température, basse pression"},
+ {t:83, e:95.5, title:"En refroidissant, chlorite et actinote",
+  text:"La croûte continue de refroidir. De nouveaux minéraux apparaissent : <strong>chlorite</strong> et <strong>actinote</strong> (plagioclase + hornblende + eau → chlorite + actinote). C'est le <strong>faciès schistes verts</strong>. Ces minéraux contiennent de l'eau : <strong>la croûte s'hydrate</strong>.",
+  state:"Basse température, basse pression : hydratation"},
+ {t:95.5, e:106.5, title:"Sous 400 °C, la serpentine",
+  text:"Quand l'eau atteint le manteau, là où la température est inférieure à <strong>400 °C environ</strong>, elle transforme l'olivine et les pyroxènes de la péridotite en <strong>serpentine</strong>, un minéral hydraté. La roche devient une <strong>péridotite serpentinisée</strong> (serpentinite).",
+  state:"Serpentinisation du manteau"},
+ {t:106.5, e:124, title:"Une lithosphère vieillie",
+  text:"En vieillissant, la lithosphère océanique est devenue <strong>plus froide</strong>, <strong>plus épaisse</strong>, <strong>plus dense</strong> et <strong>hydratée</strong>. Ce sont ces roches, basaltes, gabbros métamorphisés et péridotites serpentinisées, qu'on retrouve dans les <strong>ophiolites</strong>. La suite de leur histoire, c'est la subduction.",
+  state:"Prête à plonger en subduction"}
+];
+
+const CALL = [
+  {a:2, b:7.5, text:"l'asthénosphère chaude remonte", lab:[110,235], col:'#FFB38A', anc:st=>[[AX - 8, 250]]},
+  {a:7.5, b:11.8, text:"le point franchit le solidus", lab:[290,282], col:MAGMA, anc:st=>[st.ptTZ].filter(Boolean)},
+  {a:15, b:20, text:"gouttes de magma", lab:[300,200], col:MAGMA, anc:st=>[st.fusion].filter(Boolean)},
+  {a:18, b:23.5, text:"chambre magmatique", lab:[90,60], col:'#FFC48A', anc:st=>[st.chambre].filter(Boolean)},
+  {a:35.5, b:40.5, text:"coussins de basalte", lab:[300,60], anc:st=>[st.pill].filter(Boolean)},
+  {a:53.5, b:58, text:"base de la lithosphère, 1300 °C", lab:[290,60], col:'#FFC48A', anc:st=>[st.iso].filter(Boolean)},
+  {a:57, b:61, text:"failles", lab:[330,60], anc:st=>[st.faille].filter(Boolean)},
+  {a:62, b:66.5, text:"l'eau de mer descend et chauffe", lab:[300,60], col:H2O, anc:st=>[st.eau].filter(Boolean)},
+  {a:66.5, b:70.8, text:"fumeur noir", lab:[300,60], anc:st=>[st.fumeur].filter(Boolean)},
+  {a:75, b:82, text:"gabbro chaud", lab:[300,60], anc:st=>[st.roche].filter(Boolean)},
+  {a:88, b:95, text:"la croûte refroidit en s'éloignant", lab:[250,60], anc:st=>[st.roche].filter(Boolean)},
+  {a:100, b:105.5, text:"péridotite serpentinisée", lab:[290,60], col:SERP, anc:st=>[st.serp].filter(Boolean)}
+];
+
+const CUES = [[.2,'step'],[9.2,'spark'],[12.2,'step'],[16,'pop'],[24.2,'step'],[27,'pinch'],[32.2,'step'],[33,'pop'],[34.5,'pop'],[36,'pop'],[41.7,'step'],[42.2,'pop'],[43.6,'pop'],[45,'pop'],[46.4,'pop'],
+  [50.2,'step'],[55.5,'split'],[61.2,'step'],[62,'whoosh'],[71.2,'step'],[78.5,'mut'],[83.2,'step'],[89,'mut'],[95.7,'step'],[101,'mut'],[106.7,'step'],[108.5,'pop'],[109.7,'pop'],[110.9,'pop'],[112.1,'pop'],[117.5,'final']];
+
+const QUIZ = [
+ {q:"Pourquoi la péridotite fond-elle en partie sous une dorsale ?", o:["Parce que l'eau de mer abaisse sa température de fusion","Parce qu'elle remonte sans se refroidir et passe son solidus","Parce que la croûte qui la recouvre la réchauffe par en haut"], a:1,
+  ex:"En remontant, la péridotite garde presque sa chaleur alors que la pression diminue : elle dépasse la température de son solidus. C'est la fusion par décompression, partielle (10 à 15 %)."},
+ {q:"Gabbro et basalte ont la même composition. Qu'est-ce qui les distingue ?", o:["La vitesse de refroidissement du magma","La proportion d'olivine dans le magma","La quantité d'eau de mer dans le magma"], a:0,
+  ex:"Refroidi lentement en profondeur, le magma donne des grands cristaux (gabbro, texture grenue). Refroidi brutalement au contact de l'eau, il donne des microlites et du verre (basalte)."},
+ {q:"En s'éloignant de la dorsale, comment évolue la lithosphère océanique ?", o:["Elle se réchauffe et devient moins dense","Elle garde la même épaisseur et se déshydrate","Elle refroidit, s'épaissit et devient plus dense"], a:2,
+  ex:"Les isothermes s'enfoncent : la base de la lithosphère (vers 1300 °C) descend. L'eau de mer qui circule dans les failles hydrate ses roches."},
+ {q:"Dans quelles conditions se forme la serpentine dans le manteau ?", o:["Au contact de l'eau, au-dessus de 800 °C","Au contact de l'eau, sous 400 °C environ","Sans eau, à très haute pression"], a:1,
+  ex:"L'eau de mer qui atteint le manteau, sous 400 °C environ, transforme l'olivine et les pyroxènes en serpentine, un minéral hydraté : la péridotite est serpentinisée."}
+];
+
+ANIM.lancer({id:'dorsale', END:124, SCENES, CALL, CUES, QUIZ, draw, graine:6});
+})();
+</script>
+</body>
+</html>
