@@ -101,7 +101,7 @@
   </section>
 </main>
 <script src="d3-geo.min.js"></script>
-<script src="geo-monde.js?v=1"></script>
+<script src="geo-monde.js?v=2"></script>
 <script src="moteur.js?v=7"></script>
 
 <script>
@@ -126,16 +126,15 @@ function boite(x,y,s,o={}){
 /* ---------- le modèle de plaques : rotations interpolées, contours actuels ---------- */
 const RAD = Math.PI/180;
 const vec = (lo, la) => [Math.cos(la*RAD)*Math.cos(lo*RAD), Math.cos(la*RAD)*Math.sin(lo*RAD), Math.sin(la*RAD)];
-const PARTS = G.P.map(([k, g, e]) => {
-  const r = []; let x = e[0], y = e[1]; r.push(vec(x/10, y/10));
-  for(let i = 2; i < e.length; i += 2){ x += e[i]; y += e[i+1]; r.push(vec(x/10, y/10)); }
-  return {k, g, r};
-});
+const dec = e => { const r = []; let x = e[0], y = e[1]; r.push(vec(x/10, y/10));
+  for(let i = 2; i < e.length; i += 2){ x += e[i]; y += e[i+1]; r.push(vec(x/10, y/10)); } return r; };
+const PARTS = G.P.map(([k, g, e, ne]) => ({k, g, r: dec(e), ne: ne || 0}));
+const PLAT = G.S.map(([k, e]) => ({k, r: dec(e)}));
 const QS = G.Q.map(q => q.map(v => v/1e4));
 /* interpolation cubique (Catmull-Rom) des quaternions entre les étapes de 10 Ma : la vitesse des plaques varie sans à-coup */
 function quat(k, age){
   const T = G.T, n = T.length, a = clamp(age, T[0], T[n-1]);
-  const i = Math.min(n - 2, Math.floor(a/10)), u = (a - T[i])/10, q = QS[k];
+  const pas = T[1] - T[0], i = Math.min(n - 2, Math.floor(a/pas)), u = (a - T[i])/pas, q = QS[k];
   const get = j => { j = clamp(j, 0, n - 1); return [q[j*4], q[j*4+1], q[j*4+2], q[j*4+3]]; };
   const p1 = get(i), al = (ref, v) => { let d = 0; for(let j = 0; j < 4; j++) d += ref[j]*v[j]; return d < 0 ? v.map(x => -x) : v; };
   const p0 = al(p1, get(i - 1)), p2 = al(p1, get(i + 1)), p3 = al(p2, get(i + 2));
@@ -149,12 +148,12 @@ function rotv([w,x,y,z], v){
 }
 const ll = v => [Math.atan2(v[1], v[0])/RAD, Math.asin(clamp(v[2], -1, 1))/RAD];
 /* sens des anneaux : une rotation le conserve, il suffit de le fixer une fois sur la carte actuelle */
-for(const p of PARTS){
+for(const p of PARTS.concat(PLAT)){
   const ring = p.r.map(ll); ring.push(ring[0]);
   const ar = d3.geoArea({type:'Polygon', coordinates:[ring]});
   p.inv = ar > 2*Math.PI;
-  /* les petites îles émiettent la carte : on ne garde que les terres de plus de 4 degrés carrés */
-  p.petit = Math.min(ar, 4*Math.PI - ar)/(RAD*RAD) < 4;
+  /* les petites îles émiettent la carte : on ne garde que les terres de plus de 2 degrés carrés */
+  p.petit = Math.min(ar, 4*Math.PI - ar)/(RAD*RAD) < 2;
 }
 const ANC = {};
 for(const k in G.A){ const [lo, la, b] = G.A[k]; ANC[k] = {v: vec(lo, la), b}; }
@@ -166,7 +165,6 @@ const milieu = (a, b) => { const m = [a[0]+b[0], a[1]+b[1], a[2]+b[2]], n = Math
 const GR = ['an','as','eu','ai','af','ar','in','ma','au','at'];
 const LAUR = {an:1, eu:1, ai:1};
 const TERRE = '#D9CDB0', TL = '#DEC58E', TG = '#B9C898', FOCUS = '#D88C58', MER = '#D3E5F4', MERH = '#173452';
-const ADRIA = G.A.adria[2];
 /* qui est en orange, et quand */
 const FOC = [[13, 28, ['an','af']], [28, 44, ['eu','af']], [44, 59, ['as','af']], [59, 88, ['eu','af']], [88, 103, ['ar','af']]];
 function poids(g, t){
@@ -177,6 +175,8 @@ function poids(g, t){
 
 /* l'âge suit une courbe douce, sans arrêt : la carte ne fait que glisser */
 const SC = [0, 13, 28, 44, 59, 73, 88, 103], END = 118;
+/* tout le minutage est écrit sur 118 s, puis ralenti : 2 min 30 au total */
+const SL = 150/118;
 const KA = [[0,300],[2.5,300],[13,262],[28,200],[44,140],[59,100],[73,66],[88,34],[103,10],[111,0],[END,0]];
 const ageAt = (() => {
   const n = KA.length, x = KA.map(p => p[0]), y = KA.map(p => p[1]), d = [], m = new Array(n).fill(0);
@@ -212,7 +212,7 @@ const DEFS = `<defs>
 const SERIF = `font-family="Georgia,'Noto Serif','Times New Roman',serif"`;
 
 function draw(c){
-  const {t} = c;
+  const t = c.t/SL;
   const age = ageAt(t);
   const P = v => proj(ll(v));
   const st = {};
@@ -224,26 +224,27 @@ function draw(c){
   cells += `<path d="${EQ}" fill="none" stroke="#B4D2EC" stroke-opacity=".28" stroke-width=".8" stroke-dasharray="3 3"/>`;
 
   const qk = QS.map((_, k) => quat(k, Math.max(age, .4)));
+  const trace = p => { let ring = p.r.map(v => ll(rotv(qk[p.k], v))); ring.push(ring[0]);
+    if(p.inv) ring = ring.reverse(); return gp({type:'Polygon', coordinates:[ring]}); };
   const parG = {};
   for(const p of PARTS){
-    if(p.petit) continue;
-    let ring = p.r.map(v => ll(rotv(qk[p.k], v))); ring.push(ring[0]);
-    if(p.inv) ring = ring.reverse();
-    const d = gp({type:'Polygon', coordinates:[ring]});
-    if(d){ const g = p.k === ADRIA ? 'af' : GR[p.g]; (parG[g] = parG[g] || []).push(d); }
+    if(p.petit || (p.ne && age > p.ne)) continue;
+    const d = trace(p);
+    if(d) (parG[GR[p.g]] = parG[GR[p.g]] || []).push(d);
   }
   const tout = Object.values(parG).map(L => L.join('')).join('');
-  /* plateaux continentaux : un liseré de mer peu profonde autour des terres */
-  cells += `<path d="${tout}" fill="none" stroke="#5B8FB8" stroke-opacity=".16" stroke-width="17" stroke-linejoin="round"/>`;
-  cells += `<path d="${tout}" fill="none" stroke="#7FB0D4" stroke-opacity=".30" stroke-width="9.5" stroke-linejoin="round"/>`;
+  /* plateaux continentaux (croûte continentale sous une mer peu profonde) : un bleu clair autour des terres */
+  let plat = '';
+  for(const p of PLAT){ if(p.petit) continue; const d = trace(p); if(d) plat += d; }
+  cells += `<path d="${plat}" fill="#6FA3CC" fill-opacity=".22" stroke="#8DBEE0" stroke-opacity=".22" stroke-width="1" stroke-linejoin="round"/>`;
   /* les continents de l'étape : un halo chaud */
   const kPan = 1 - kAt(t, 24, 29);
   const W8 = {};
   for(const g of GR) if(parG[g]){ W8[g] = poids(g, t);
-    if(W8[g] > .01) cells += `<path d="${parG[g].join('')}" fill="none" stroke="#F0A867" stroke-opacity="${op(.42*W8[g])}" stroke-width="11" stroke-linejoin="round"/>`; }
+    if(W8[g] > .01) cells += `<path d="${parG[g].join('')}" fill="none" stroke="#F0A867" stroke-opacity="${op(.42*W8[g])}" stroke-width="6" stroke-linejoin="round"/>`; }
   /* une ombre douce sous les terres, le trait de côte, puis les terres, éclairées par le haut à gauche */
-  cells += `<path d="${tout}" transform="translate(1.6 2.4)" fill="#06101C" fill-opacity=".35" stroke="#06101C" stroke-opacity=".35" stroke-width="4.5" stroke-linejoin="round"/>`;
-  cells += `<path d="${tout}" fill="none" stroke="#0C1B2C" stroke-opacity=".7" stroke-width="5.4" stroke-linejoin="round"/>`;
+  cells += `<path d="${tout}" transform="translate(1.2 1.8)" fill="#06101C" fill-opacity=".32" stroke="none"/>`;
+  cells += `<path d="${tout}" fill="none" stroke="#0C1B2C" stroke-opacity=".55" stroke-width="1.6" stroke-linejoin="round"/>`;
   let grad = '<defs>';
   for(const g of GR) if(parG[g]){
     const base = mix(TERRE, LAUR[g] ? TL : TG, kPan), col = mix(base, FOCUS, W8[g]);
@@ -251,7 +252,7 @@ function draw(c){
   }
   cells += grad + '</defs>';
   for(const g of GR) if(parG[g])
-    cells += `<path d="${parG[g].join('')}" fill="url(#pgL${g})" stroke="url(#pgL${g})" stroke-width="4.5" stroke-linejoin="round"/>`;
+    cells += `<path d="${parG[g].join('')}" fill="url(#pgL${g})" stroke="url(#pgL${g})" stroke-width=".6" stroke-linejoin="round"/>`;
   cells += `<path d="${tout}" fill="url(#pgGrain)"/>`;
 
   /* noms : les continents en capitales espacées, les océans en italique, comme sur un atlas */
@@ -351,7 +352,7 @@ const SCENES = [
   state:"En orange : l'Arabie et l'Afrique ; point rouge : l'Afar"},
  {t:103, e:END, title:"Aujourd'hui",
   text:"L'Atlantique continue de s'élargir de quelques centimètres par an. Les Alpes sont une chaîne jeune, encore en relief. L'Afar montre le début possible d'un nouvel océan. La fragmentation de la Pangée continue.",
-  state:"300 millions d'années en deux minutes"}
+  state:"300 millions d'années en deux minutes et demie"}
 ];
 
 const CALL = [];
@@ -369,7 +370,8 @@ const QUIZ = [
   ex:"Depuis environ 30 Ma, l'Arabie s'écarte de l'Afrique. La mer Rouge, le golfe d'Aden et le rift éthiopien se rejoignent dans l'Afar, un rift actif."}
 ];
 
-ANIM.lancer({id:'pangee', END, SCENES, CALL, CUES, QUIZ, draw, graine:7});
+ANIM.lancer({id:'pangee', END: 150, SCENES: SCENES.map(s => ({...s, t: s.t*SL, e: s.e*SL})), CALL,
+  CUES: CUES.map(([a, b]) => [a*SL, b]), QUIZ, draw, graine:7});
 })();
 </script>
 </body>
