@@ -47,15 +47,18 @@
     </figure>
     <section class="panel" aria-label="Explications et commandes">
       <ul class="legend">
-        <li><span class="sw" style="background:#B89A7A"></span>croûte continentale</li>
-        <li><span class="sw" style="background:#3B5B6B"></span>manteau lithosphérique</li>
-        <li><span class="sw" style="background:#4A2A50"></span>asthénosphère</li>
-        <li><span class="sw" style="background:linear-gradient(90deg,#2F4A5C 0 40%,#7E9466 40%)"></span>croûte océanique : basalte, gabbro</li>
-        <li><span class="sw" style="background:#4FA3A0"></span>anté-rift (Trias)</li>
-        <li><span class="sw" style="background:#A9C25E"></span>syn-rift</li>
-        <li><span class="sw" style="background:#AEB4BD"></span>post-rift</li>
-        <li><span class="sw" style="background:#C0583F"></span>radiolarites</li>
-        <li><span class="sw" style="background:#3E9A72"></span>ophiolites</li>
+        <li><span class="sw" style="background:linear-gradient(90deg,#F5A77A 0 50%,#E48A58 50%);box-shadow:inset -2px 0 0 #7A3A1C"></span>croûte continentale (granite) : plaque européenne, plaque apulienne</li>
+        <li><span class="sw" style="background:#93D35A"></span>manteau lithosphérique</li>
+        <li><span class="sw" style="background:#2E9A40"></span>manteau asthénosphérique</li>
+        <li><span class="sw" style="background:linear-gradient(90deg,#C2664A 0 50%,#9A5444 50%)"></span>croûte océanique : basalte, gabbro</li>
+        <li><span class="sw" style="background:#4E9C86"></span>péridotite serpentinisée</li>
+        <li><span class="sw" style="background:#B79BE0"></span>sédiments anté-rift (Trias)</li>
+        <li><span class="sw" style="background:#F2CF55"></span>sédiments syn-rift</li>
+        <li><span class="sw" style="background:#AEB4BD"></span>sédiments post-rift</li>
+        <li><span class="sw" style="background:#9C2F5B"></span>radiolarites</li>
+        <li><span class="sw" style="background:#EFE6C6;box-shadow:inset 0 0 0 1px #A89A6A"></span>molasse (sédiments)</li>
+        <li><span class="sw" style="background:#1E8A4E"></span>ophiolites</li>
+        <li><span class="sw" style="background:#2266B8"></span>eau de mer</li>
       </ul>
       <div class="cap" id="cap" aria-live="polite">
         <p class="stepno" id="stepNo"></p>
@@ -83,7 +86,7 @@
       </div>
     </section>
   </div>
-  <p class="note">Coupe schématique ouest-est : épaisseurs exagérées par rapport aux distances, largeur de l'océan et durées non à l'échelle, dates arrondies.</p>
+  <p class="note">Coupe schématique ouest-est : épaisseurs exagérées par rapport aux distances, largeur de l'océan et durées non à l'échelle, dates arrondies. Couleurs des couches : celles de Tectoglob3D.</p>
   <section class="quiz" id="quiz" aria-labelledby="quizTitle">
     <h2 id="quizTitle">Vérifie que tu as compris</h2>
     <div class="qcard" id="qcard">
@@ -107,8 +110,94 @@
 (() => {
 const {clamp, ease, sm, lerp, f, op, mix, AMB} = ANIM.H;
 const W = '#F2F5FA', MU = '#9FB0CC', ROUGE = '#FF7A7A';
-const ASTH = '#4A2A50', EAU = '#17406E', CEU = '#B89A7A', CAP = '#C2A27E', CLM = '#3B5B6B', OMAN = '#3C5E55', SERP = '#6FA07E';
-const GAB = '#7E9466', BAS = '#2F4A5C', RAD = '#C0583F', ANTE = '#4FA3A0', SYN = '#A9C25E', SYNL = '#5E7430', POST = '#AEB4BD', MAGMA = '#FF6A2B', OPHI = '#3E9A72', MOL = '#E8D08A';
+
+/* ---------- légende commune des coupes de géologie, d'après Tectoglob3D ----------
+   Couches : mêmes noms et mêmes familles de couleurs que Tectoglob3D (croûte orangée,
+   manteau lithosphérique vert clair, manteau asthénosphérique vert), éclaircies ou
+   assombries pour rester lisibles sur le fond sombre du lecteur.
+   Roches et failles : conventions de la carte géologique au millionième du BRGM
+   (affichée par Tectoglob3D) et des manuels : granite « + », basalte « v », gabbro « × »,
+   péridotite pointillée, faille normale à barbules, faille inverse / chevauchement à triangles. */
+const TG = {
+  CC:   '#F5A77A',  // croûte continentale (granite, gneiss)
+  CCm:  '#B5683F',  //   ses croix « + »
+  BAS:  '#C2664A',  // basalte (croûte océanique, en haut)
+  BASm: '#7E3A28',  //   ses « v »
+  GAB:  '#9A5444',  // gabbro (croûte océanique, en bas)
+  GABm: '#5E2D24',  //   ses « × »
+  CO:   '#B05C47',  // croûte océanique dessinée d'un seul ton (petite échelle)
+  ML:   '#93D35A',  // manteau lithosphérique (péridotite)
+  MLm:  '#5E9A2E',  //   ses points
+  MA:   '#2E9A40',  // manteau asthénosphérique
+  SERP: '#4E9C86',  // serpentinite (péridotite hydratée)
+  SERPm:'#2D6A58',
+  SED:  '#EFE6C6',  // sédiments
+  SEDm: '#A89A6A',
+  OPHI: '#1E8A4E',  // ophiolites dessinées d'un seul bloc (vert foncé du BRGM)
+  EAU:  '#2266B8',  // eau de mer
+  MAGMA:'#FF4A2B',  // magma
+  VOLC: '#FF3B2B',  // volcan (triangle)
+  LIM:  '#0B0F14',  // contour fin des couches
+  FAILLE:'#F2F5FA'  // failles et chevauchements (traits clairs sur le fond sombre)
+};
+/* motifs : à mettre une fois dans la couche `cells` (ou `sp`) de chaque image, avant les formes qui s'en servent */
+const TG_DEFS = `<defs>
+ <pattern id="tgGranite" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="${TG.CC}"/><path d="M2.3 4.5h4.4M4.5 2.3v4.4" stroke="${TG.CCm}" stroke-width=".9" stroke-opacity=".75"/></pattern>
+ <pattern id="tgBasalte" width="8" height="7" patternUnits="userSpaceOnUse"><rect width="8" height="7" fill="${TG.BAS}"/><path d="M2 2.2l2 2.8 2-2.8" fill="none" stroke="${TG.BASm}" stroke-width=".85" stroke-opacity=".85"/></pattern>
+ <pattern id="tgGabbro" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="${TG.GAB}"/><path d="M2.3 2.3l3.4 3.4M5.7 2.3l-3.4 3.4" stroke="${TG.GABm}" stroke-width=".85" stroke-opacity=".85"/></pattern>
+ <pattern id="tgPeridotite" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="${TG.ML}"/><circle cx="2" cy="2" r=".7" fill="${TG.MLm}"/><circle cx="5.5" cy="5.3" r=".7" fill="${TG.MLm}"/></pattern>
+ <pattern id="tgSerpentinite" width="8" height="6" patternUnits="userSpaceOnUse"><rect width="8" height="6" fill="${TG.SERP}"/><path d="M0 3q2-1.6 4 0t4 0" fill="none" stroke="${TG.SERPm}" stroke-width=".8"/></pattern>
+ <pattern id="tgSediments" width="8" height="6" patternUnits="userSpaceOnUse"><rect width="8" height="6" fill="${TG.SED}"/><circle cx="2" cy="2" r=".55" fill="${TG.SEDm}"/><circle cx="6" cy="4.4" r=".55" fill="${TG.SEDm}"/></pattern>
+</defs>`;
+/* faille normale : trait + barbules du côté du compartiment qui descend (côté gauche du sens a→b si cote>0) */
+function tgFailleNormale(x1, y1, x2, y2, cote = 1, o = 1){
+  const L = Math.hypot(x2-x1, y2-y1), ux = (x2-x1)/L, uy = (y2-y1)/L, nx = -uy*cote, ny = ux*cote;
+  let d = `M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`;
+  for(let s = 6; s < L - 3; s += 9){ const x = x1 + ux*s, y = y1 + uy*s; d += `M${x.toFixed(1)} ${y.toFixed(1)}l${(nx*3.2).toFixed(1)} ${(ny*3.2).toFixed(1)}`; }
+  return `<path d="${d}" fill="none" stroke="${TG.FAILLE}" stroke-width="1.3" stroke-linecap="round" opacity="${o}"/>`;
+}
+/* faille inverse ou chevauchement : trait + triangles pleins posés sur le compartiment chevauchant (côté gauche de a→b si cote>0) */
+function tgChevauchement(x1, y1, x2, y2, cote = 1, o = 1, col = TG.FAILLE){
+  const L = Math.hypot(x2-x1, y2-y1), ux = (x2-x1)/L, uy = (y2-y1)/L, nx = -uy*cote, ny = ux*cote;
+  let s = `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${col}" stroke-width="1.4" stroke-linecap="round" opacity="${o}"/>`;
+  for(let p = 7; p < L - 4; p += 12){ const x = x1 + ux*p, y = y1 + uy*p;
+    s += `<path d="M${(x-ux*2.6).toFixed(1)} ${(y-uy*2.6).toFixed(1)}L${(x+ux*2.6).toFixed(1)} ${(y+uy*2.6).toFixed(1)}L${(x+nx*3.6).toFixed(1)} ${(y+ny*3.6).toFixed(1)}Z" fill="${col}" opacity="${o}"/>`; }
+  return s;
+}
+/* demi-flèches du mouvement relatif de part et d'autre d'une faille (sens a→b pour le compartiment de gauche) */
+function tgDemiFleches(x, y, ang, o = 1){
+  const c = Math.cos(ang), s = Math.sin(ang), nx = -s, ny = c, k = 6;
+  const f = (sx, sy, sg) => { const ax = x + nx*sx*4, ay = y + ny*sx*4, bx = ax + c*k*sg, by = ay + s*k*sg;
+    return `M${(ax - c*k*sg).toFixed(1)} ${(ay - s*k*sg).toFixed(1)}L${bx.toFixed(1)} ${by.toFixed(1)}l${(-c*3*sg + nx*sx*2.2).toFixed(1)} ${(-s*3*sg + ny*sx*2.2).toFixed(1)}`; };
+  return `<path d="${f(1, 0, 1)}${f(-1, 0, -1)}" fill="none" stroke="${TG.FAILLE}" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="${o}"/>`;
+}
+/* foyer sismique : couleur selon la profondeur, comme Tectoglob3D (cyan en surface, jaune vers 500 km, rouge vers 700 km) */
+function tgFoyer(x, y, profKm, r = 2.2, o = 1){
+  const h = Math.max(0, Math.min(.5, .7 - profKm/1000))*360;
+  return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="hsl(${h.toFixed(0)},100%,55%)" stroke="#0B0F14" stroke-width=".6" opacity="${o}"/>`;
+}
+/* ---------- fin de la légende commune ---------- */
+/* plaque apulienne : même croûte continentale (granite), teinte voisine et contour plus sombre pour la distinguer de l'européenne */
+const CAPc = '#E48A58', CAPm = '#9C4F28', CAPb = '#7A3A1C';
+const DEFS_AP = `<defs><pattern id="tgGraniteAp" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="${CAPc}"/><path d="M2.3 4.5h4.4M4.5 2.3v4.4" stroke="${CAPm}" stroke-width=".9" stroke-opacity=".75"/></pattern></defs>`;
+/* failles tracées dans la croûte claire : trait sombre */
+const FS = '#2A1A12';
+const failleN = (x1, y1, x2, y2, cote, o) => tgFailleNormale(x1, y1, x2, y2, cote, o).split(`stroke="${TG.FAILLE}"`).join(`stroke="${FS}"`);
+/* chevauchement le long d'une ligne brisée (même trait et mêmes triangles que tgChevauchement), tracé jusqu'à la fraction len */
+function chevLigne(pts, cote = 1, o = 1, col = FS, len = 1){
+  if(o <= 0 || pts.length < 2 || len <= 0) return '';
+  const cum = [0]; for(let i = 1; i < pts.length; i++) cum.push(cum[i-1] + Math.hypot(pts[i][0] - pts[i-1][0], pts[i][1] - pts[i-1][1]));
+  const Lt = cum[cum.length - 1]*Math.min(1, len); if(Lt < 2) return '';
+  const at = d => { let i = 1; while(i < pts.length - 1 && cum[i] < d) i++; const a = pts[i-1], b = pts[i], l = (cum[i] - cum[i-1]) || 1, u = clamp((d - cum[i-1])/l, 0, 1);
+    return {x: lerp(a[0], b[0], u), y: lerp(a[1], b[1], u), ux: (b[0] - a[0])/l, uy: (b[1] - a[1])/l}; };
+  const tr = []; for(let i = 0; i < pts.length && cum[i] < Lt; i++) tr.push(pts[i]); { const e = at(Lt); tr.push([e.x, e.y]); }
+  let s = `<path d="${dPath(tr)}" fill="none" stroke="${col}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="${op(o)}"/>`;
+  for(let d = 7; d < Lt - 4; d += 12){ const {x, y, ux, uy} = at(d), nx = -uy*cote, ny = ux*cote;
+    s += `<path d="M${f(x - ux*2.6)} ${f(y - uy*2.6)}L${f(x + ux*2.6)} ${f(y + uy*2.6)}L${f(x + nx*3.6)} ${f(y + ny*3.6)}Z" fill="${col}" opacity="${op(o)}"/>`; }
+  return s;
+}
+const ASTH = TG.MA, EAU = TG.EAU, CEU = 'url(#tgGranite)', CAP = 'url(#tgGraniteAp)', CLM = TG.ML, OMAN = TG.ML, SERP = 'url(#tgSerpentinite)';
+const GAB = 'url(#tgGabbro)', BAS = 'url(#tgBasalte)', RAD = '#9C2F5B', ANTE = '#B79BE0', SYN = '#F2CF55', SYNL = '#8A6A10', POST = '#AEB4BD', MAGMA = TG.MAGMA, OPHI = TG.OPHI, MOL = 'url(#tgSediments)';
 const kAt = (tt,a,b) => ease(clamp((tt-a)/(b-a),0,1));
 const vis = (t,a,b,fi=.6,fo=.6) => kAt(t,a,a+fi)*(1 - kAt(t,b-fo,b));
 const dPath = pts => 'M' + pts.map(p => f(p[0]) + ' ' + f(p[1])).join('L');
@@ -314,6 +403,7 @@ function draw(c){
   }
 
   /* fond : asthénosphère, puis la mer jusqu'au fond solide */
+  cells += TG_DEFS + DEFS_AP;
   cells += `<rect x="${XA}" y="180" width="${XB - XA}" height="270" fill="${ASTH}"/>`;
   { const top = [], bot = [];
     for(let x = XA; x <= XB; x += 2){ top.push([x, SEA]); bot.unshift([x, Math.max(SEA, topAt(x))]); }
@@ -326,6 +416,8 @@ function draw(c){
   st.asth = [200, BASEL - 40*E.rr + 8];
   if(xsO.length > 1){
     cells += poly(bande(xsO, (x, n) => fl(E, dmO[n]) + 9, (x, n) => obase(E, dmO[n])), OMAN, 1, `stroke="${OMAN}" stroke-width=".8"`);
+    /* sous la plaque apulienne, la base de la plaque qui plonge reste visible : même manteau lithosphérique des deux côtés */
+    if(E.sub > 0){ const xb = xsO.filter(x => x > XB0); if(xb.length > 1) nuc += line(ligneP(xb, x => obase(E, Math.abs(x - E.s - 200))), TG.MLm, 1.1, .9*E.sub); }
     /* serpentinisation du manteau, loin de la dorsale */
     if(E.serp > 0){
       let seg = [];
@@ -333,8 +425,8 @@ function draw(c){
       xsO.forEach((x, n) => { if(dmO[n] > 12 || E.ol > .5) seg.push(x); else flush(); }); flush();
     }
     /* croûte océanique : gabbro, basalte, radiolarites */
-    nuc += poly(bande(xsO, (x, n) => fl(E, dmO[n]) + 3, (x, n) => fl(E, dmO[n]) + 9), GAB, 1, `stroke="${GAB}" stroke-width=".6"`);
-    nuc += poly(bande(xsO, (x, n) => fl(E, dmO[n]), (x, n) => fl(E, dmO[n]) + 3), BAS, 1, `stroke="${BAS}" stroke-width=".6"`);
+    nuc += poly(bande(xsO, (x, n) => fl(E, dmO[n]) + 3, (x, n) => fl(E, dmO[n]) + 9), GAB, 1, `stroke="${TG.GAB}" stroke-width=".6"`);
+    nuc += poly(bande(xsO, (x, n) => fl(E, dmO[n]), (x, n) => fl(E, dmO[n]) + 3), BAS, 1, `stroke="${TG.BAS}" stroke-width=".6"`);
     if(E.rad > 0) nuc += poly(bande(xsO, (x, n) => fl(E, dmO[n]) - 3*E.rad*sm((dmO[n] - 14)/30), (x, n) => fl(E, dmO[n])), RAD);
     const ancre = (x, dz) => M(x, fl(E, Math.abs(x - E.s - 200)) + dz);
     st.croute = ancre(200 - 55 + E.s, 5);
@@ -353,11 +445,11 @@ function draw(c){
   }
 
   /* 2. croûtes continentales : l'européenne (courbée avec sa plaque), puis l'apulienne par-dessus */
-  function croute(xs, cs, couleur, courbe){
+  function croute(xs, cs, couleur, courbe, bord){
     const B = courbe ? bande : (xs2, zt, zb) => xs2.map((x, n) => [x, zt(x, n)]).concat(xs2.map((x, n) => [x, zb(x, n)]).reverse());
     const L = courbe ? ligneP : (xs2, z) => xs2.map((x, n) => [x, z(x, n)]);
     let s = '';
-    s += poly(B(xs, (x, n) => cs[n].top, (x, n) => cs[n].bot), couleur, 1, `stroke="${couleur}" stroke-width=".8"`);
+    s += poly(B(xs, (x, n) => cs[n].top, (x, n) => cs[n].bot), couleur, 1, `stroke="${bord}" stroke-width="1.1"`);
     s += poly(B(xs, (x, n) => cs[n].top, (x, n) => Math.min(cs[n].top + 5, cs[n].bot)), ANTE, .95);
     if(E.dep > 0){
       s += poly(B(xs, (x, n) => cs[n].syn, (x, n) => cs[n].top), SYN, .95);
@@ -377,7 +469,7 @@ function draw(c){
     if(E.post > 0) s += poly(B(xs, (x, n) => cs[n].post, (x, n) => cs[n].syn), POST, .95);
     return s;
   }
-  ch += croute(xsE, cE, CEU, true);
+  ch += croute(xsE, cE, CEU, true, TG.CC);
   /* failles normales de la marge européenne (courbées avec elle) */
   const vf = E.rr*(1 - .6*E.kc);
   if(E.rr > .02){
@@ -386,22 +478,22 @@ function draw(c){
       if(x > eE - 1) continue;
       const cH = col(E, -1, x + .6), cL = col(E, -1, x - .6);
       const z0 = Math.min(cH.syn, cH.top), z1 = Math.max(cL.bot, cH.bot) - 2;
-      const pts = []; for(let k = 0; k <= 6; k++) pts.push(M(x - 9*k/6, lerp(z0, z1, k/6)));
-      ch += line(pts, '#3A2A1E', 1.4, vf);
-      if(uu === 1/3) st.faille = M(x - 3, lerp(z0, z1, .3));
+      const a = M(x, z0), b = M(x + 9, z1);
+      ch += failleN(a[0], a[1], b[0], b[1], -1, op(vf));
+      if(uu === 1/3) st.faille = M(x + 3, lerp(z0, z1, .3));
     }
   }
   /* la croûte européenne entrée dans la fosse, sous l'Apulie */
   if(eE > XT + 6){ const x = Math.min(XT + 24, (XT + eE)/2), cc = col(E, -1, x); st.coin = M(x, (surf(cc) + cc.bot)/2); }
   /* la croûte apulienne repose sur la plaque qui plonge sous elle */
   const cA2 = cA.map((c, n) => { const y = E.sub > 0 ? toitPAt(xsA[n]) : null; return (y !== null && y < c.bot && y > c.top + 4) ? Object.assign({}, c, {bot: y}) : c; });
-  ch += croute(xsA, cA2, CAP, false);
+  ch += croute(xsA, cA2, CAP, false, CAPb);
   if(E.rr > .02){
     for(const uu of [0, 1/3, 2/3]){
       const x = 270 + E.d - uu*70;
       const cH = col(E, 1, x - .6), cL = col(E, 1, x + .6);
       const y0 = Math.min(cH.syn, cH.top), y1 = Math.max(cL.bot, cH.bot) - 2;
-      ch += line([[x, y0], [x + 9, y1]], '#3A2A1E', 1.4, vf);
+      ch += failleN(x, y0, x - 9, y1, 1, op(vf));
     }
     const cb = col(E, 1, 270 + E.d - 70*(1/3 + .5/3));
     st.bloc = [270 + E.d - 70*(1/3 + .5/3), cb.top + 6];
@@ -419,7 +511,7 @@ function draw(c){
   const vh = 1 - kAt(t, 10, 12)*.55;
   for(const [gx, gy] of [[40, 186], [355, 190]]){
     const x = gx < 200 ? gx + E.s - E.d*.5 : gx + E.d*.5;
-    ch += `<ellipse cx="${f(x)}" cy="${gy}" rx="18" ry="10" fill="#E89AB0" opacity="${op(.45*vh)}"/>`;
+    ch += `<ellipse cx="${f(x)}" cy="${gy}" rx="18" ry="10" fill="#E89AB0" opacity="${op(.7*vh)}"/>`;
   }
   st.socle = [40 + E.s - E.d*.5 + 10, 186];
   st.trias = [80 + E.s, col(E, -1, 80 + E.s).top + 2.5];
@@ -436,12 +528,24 @@ function draw(c){
       const pts = [];
       for(let k = 0; k <= 14; k++){ const u = k/14, x = lerp(x0, x1, u), z = lerp(z0, z1, 1 - (1 - u)**1.8); pts.push(M(x, Math.max(z, surf(col(E, -1, x)) + .5))); }
       const len = kAt(nap, j*.2, j*.2 + .6);
-      if(len > 0) fx += `<path d="${dPath(pts)}" pathLength="1" fill="none" stroke="#3A2A1E" stroke-width="1.2" stroke-opacity=".8" stroke-dasharray="${f(len)} 1"/>`;
+      /* le chevauchement monte vers l'ouest : triangles sur le compartiment du dessus (chevauchant) */
+      fx += chevLigne(pts, 1, .9, FS, len);
       if(j === 0) st.nappe = pts[7];
     }
     /* un rétrochevauchement côté apulien */
     const xa0 = XT + 10, xa1 = XT + 46, ca0 = col(E, 1, xa0), ca1 = col(E, 1, xa1), len = kAt(nap, .4, 1);
-    if(len > 0) fx += `<path d="M${f(xa0)} ${f(ca0.bot - 8)} Q${f(XT + 30)} ${f(ca0.bot - 16)} ${f(xa1)} ${f(surf(ca1) + 1)}" pathLength="1" fill="none" stroke="#3A2A1E" stroke-width="1.1" stroke-opacity=".7" stroke-dasharray="${f(len)} 1"/>`;
+    if(len > 0){
+      const q0 = [xa0, ca0.bot - 8], qc = [XT + 30, ca0.bot - 16], q1 = [xa1, surf(ca1) + 1], qp = [];
+      for(let k = 0; k <= 12; k++){ const u = k/12; qp.push([(1-u)*(1-u)*q0[0] + 2*u*(1-u)*qc[0] + u*u*q1[0], (1-u)*(1-u)*q0[1] + 2*u*(1-u)*qc[1] + u*u*q1[1]]); }
+      fx += chevLigne(qp, -1, .85, FS, len);
+    }
+  }
+
+  /* le plan de subduction, puis de collision : un chevauchement, triangles sur la plaque apulienne (chevauchante) */
+  if(E.sub > 0){
+    const pl = [];
+    for(const p of toitP){ if(p[0] < eA - 3) continue; if(p[1] > col(E, 1, p[0]).base) break; pl.push(p); }
+    fx += chevLigne(pl, -1, .95*E.sub, FS);
   }
 
   /* la suture : le contact entre la croûte européenne entrée dans la fosse et la plaque apulienne, jalonné d'ophiolites */
@@ -449,7 +553,6 @@ function draw(c){
   if(vsu > 0){
     const sut = [[XT, toitA(XT) + 1]].concat(toitP.filter(p => p[0] > XT + 1 && p[0] < XT + 46));
     if(sut.length > 2){
-      fx += line(sut, '#1E6B4E', 2, vsu, 'stroke-dasharray="5 3"');
       for(const u of [.2, .48, .76]){
         const k = Math.min(sut.length - 2, Math.floor(u*(sut.length - 1))), p = sut[k], q = sut[k+1];
         const ang = Math.atan2(q[1] - p[1], q[0] - p[0])*180/Math.PI;
@@ -468,9 +571,9 @@ function draw(c){
     const up = (k) => base.map(([x, y], n) => [x, y - k*Math.sin(Math.PI*(n/(xs.length - 1)))**.4]);
     const L1 = up(4), L2 = up(7), L3 = up(10), L4 = up(11.5);
     const vo = kAt(t, 97.5, 99);
-    fx += poly(L1.concat(base.slice().reverse()), OMAN, vo);
-    fx += poly(L2.concat(L1.slice().reverse()), GAB, vo);
-    fx += poly(L3.concat(L2.slice().reverse()), BAS, vo);
+    fx += poly(L1.concat(base.slice().reverse()), TG.ML, vo);
+    fx += poly(L2.concat(L1.slice().reverse()), TG.GAB, vo);
+    fx += poly(L3.concat(L2.slice().reverse()), TG.BAS, vo);
     fx += poly(L4.concat(L3.slice().reverse()), RAD, vo);
     fx += line(L4, '#0A1222', .6, vo*.6);
     st.chen = [cx, L4[Math.floor(L4.length/2)][1]];
@@ -490,7 +593,7 @@ function draw(c){
       const ph = (t*.35 + i/8) % 1, gauche = i % 2 === 0;
       const xs0 = XT - 30 + (i % 4)*6, xs1 = gauche ? XT - 150 : XT + 110;
       const x = lerp(xs0, xs1, ph), y = lerp(110, 150, ph) - 18*Math.sin(Math.PI*ph);
-      fx += `<circle cx="${f(x)}" cy="${f(y)}" r="1.6" fill="${MOL}" opacity="${op(vmol*(1 - kAt(t, 132, 134))*(1 - ph)*.9)}"/>`;
+      fx += `<circle cx="${f(x)}" cy="${f(y)}" r="1.6" fill="${TG.SED}" opacity="${op(vmol*(1 - kAt(t, 132, 134))*(1 - ph)*.9)}"/>`;
     }
   }
 
@@ -528,8 +631,9 @@ function draw(c){
 
   /* noms des plaques et de l'océan */
   const vn = 1 - kAt(t, 133, 135);
-  lab += tx(P + 50, 132, 'EUROPE', {sz:10.5, col:'#E7D3B8', v:vn});
-  lab += tx(P + 342, 132, 'APULIE (AFRIQUE)', {sz:10.5, col:'#EBD5B5', v:vn});
+  lab += tx(P + 8, 127, 'plaque européenne', {sz:10.5, col:'#FFD2B3', a:'start', v:vn});
+  lab += tx(P + 392, 127, 'plaque apulienne', {sz:10.5, col:'#F4B88E', a:'end', v:vn*(1 - kAt(t, 127.4, 128.4))});
+  lab += tx(P + 392, 138, '(Afrique)', {sz:9, col:'#F4B88E', a:'end', w:600, v:vn*(1 - kAt(t, 127.4, 128.4))});
   const vo = kAt(t, 34, 36)*(1 - kAt(t, 84, 88));
   if(vo > 0) lab += tx((eE + XT)/2 + (E.s > 0 ? 0 : 0), SEA + 9, 'océan alpin', {sz:10, col:'#BCD8FF', v:vo});
 
@@ -555,7 +659,7 @@ const SCENES = [
   text:"Au Trias, l'Europe et l'Apulie, un promontoire de l'Afrique, appartiennent au même continent, la <strong>Pangée</strong>, assemblé par les collisions du cycle hercynien. Une mer peu profonde le recouvre : des grès et des <strong>évaporites</strong> s'y déposent. Ce sont les futurs sédiments <strong>anté-rift</strong>.",
   state:"Croûte continentale d'un seul tenant, environ 30 km"},
  {t:12, e:22, title:"Trias–Jurassique : le continent se déchire",
-  text:"La lithosphère s'étire. La croûte s'amincit et se casse le long de <strong>failles normales</strong> en <strong>blocs basculés</strong> : chaque bloc s'enfonce et pivote, et la couche du Trias, déjà déposée, bascule avec lui. Sous le rift, l'asthénosphère chaude remonte.",
+  text:"La lithosphère s'étire. La croûte s'amincit et se casse le long de <strong>failles normales</strong> en <strong>blocs basculés</strong> : chaque bloc s'enfonce et pivote, et la couche du Trias, déjà déposée, bascule avec lui. Sous le rift, le manteau asthénosphérique chaud remonte.",
   state:"Extension : failles normales, blocs basculés"},
  {t:22, e:32, title:"Le syn-rift en éventail : l'Oisans",
   text:"Pendant que les blocs basculent, les calcaires du Jurassique inférieur et moyen remplissent les creux. Ils sont plus épais contre chaque faille, et les couches les plus anciennes sont les plus inclinées : un <strong>éventail syn-rift</strong>. C'est la future marge européenne, que l'on retrouve aujourd'hui dans l'Oisans.",
@@ -596,7 +700,7 @@ const CALL = [
  {a:13.5, b:21.6, text:"faille normale", sx:96, sy:104, anc:st=>[st.faille].filter(Boolean)},
  {a:15, b:21.6, text:"bloc basculé", sx:300, sy:104, anc:st=>[st.bloc].filter(Boolean)},
  {a:17, b:21.6, text:"anté-rift (Trias) basculé", sx:110, sy:250, anc:st=>[st.ante].filter(Boolean)},
- {a:19, b:21.6, text:"l'asthénosphère remonte", sx:300, sy:300, anc:st=>[st.asth].filter(Boolean)},
+ {a:19, b:21.6, text:"le manteau asthénosphérique remonte", sx:300, sy:300, anc:st=>[st.asth].filter(Boolean)},
  {a:23, b:31.6, text:"syn-rift en éventail", sx:96, sy:104, anc:st=>[st.syn].filter(Boolean)},
  {a:25.5, b:31.6, text:"future marge européenne : l'Oisans", sx:150, sy:250, anc:st=>[st.oisans].filter(Boolean)},
  {a:33.5, b:43.6, text:"dorsale", sx:200, sy:104, anc:st=>[st.dorsale].filter(Boolean)},
