@@ -101,7 +101,7 @@
   </section>
 </main>
 <script src="d3-geo.min.js"></script>
-<script src="geo-monde.js?v=2"></script>
+<script src="geo-monde.js?v=3"></script>
 <script src="moteur.js?v=7"></script>
 
 <script>
@@ -130,6 +130,8 @@ const dec = e => { const r = []; let x = e[0], y = e[1]; r.push(vec(x/10, y/10))
   for(let i = 2; i < e.length; i += 2){ x += e[i]; y += e[i+1]; r.push(vec(x/10, y/10)); } return r; };
 const PARTS = G.P.map(([k, g, e, ne]) => ({k, g, r: dec(e), ne: ne || 0}));
 const PLAT = G.S.map(([k, e]) => ({k, r: dec(e)}));
+/* formes simplifiées des âges anciens : chaque continent d'un seul tenant, sans les détroits, les golfes ni les îles d'aujourd'hui */
+const SIMP = G.G.map(([k, g, e, n]) => ({k, g, n, r: dec(e)}));
 const QS = G.Q.map(q => q.map(v => v/1e4));
 /* interpolation cubique (Catmull-Rom) des quaternions entre les étapes de 10 Ma : la vitesse des plaques varie sans à-coup */
 function quat(k, age){
@@ -148,7 +150,7 @@ function rotv([w,x,y,z], v){
 }
 const ll = v => [Math.atan2(v[1], v[0])/RAD, Math.asin(clamp(v[2], -1, 1))/RAD];
 /* sens des anneaux : une rotation le conserve, il suffit de le fixer une fois sur la carte actuelle */
-for(const p of PARTS.concat(PLAT)){
+for(const p of PARTS.concat(PLAT, SIMP)){
   const ring = p.r.map(ll); ring.push(ring[0]);
   const ar = d3.geoArea({type:'Polygon', coordinates:[ring]});
   p.inv = ar > 2*Math.PI;
@@ -232,7 +234,16 @@ function draw(c){
     const d = trace(p);
     if(d) (parG[GR[p.g]] = parG[GR[p.g]] || []).push(d);
   }
+  /* les contours d'aujourd'hui n'apparaissent que peu à peu : avant 130 Ma, des formes simples */
+  const lis = (a, b) => { const k = clamp((a - age)/(a - b), 0, 1); return k*k*(3 - 2*k); };
+  /* deux niveaux de formes simples (très simple, puis moins), puis les côtes d'aujourd'hui */
+  const w0 = 1 - lis(108, 92), w1 = 1 - lis(66, 50);
+  const kS = Math.max(w0, w1), kDet = 1 - w1;
+  const parS = {}, parS1 = {};
+  for(const p of SIMP){ if((p.n ? w1 : w0) <= .005) continue; const d = trace(p);
+    if(d){ const o = p.n ? parS1 : parS; (o[GR[p.g]] = o[GR[p.g]] || []).push(d); } }
   const tout = Object.values(parG).map(L => L.join('')).join('');
+  const toutS = Object.values(parS).map(L => L.join('')).join(''), toutS1 = Object.values(parS1).map(L => L.join('')).join('');
   /* plateaux continentaux (croûte continentale sous une mer peu profonde) : un bleu clair autour des terres */
   let plat = '';
   for(const p of PLAT){ if(p.petit) continue; const d = trace(p); if(d) plat += d; }
@@ -241,19 +252,24 @@ function draw(c){
   const kPan = 1 - kAt(t, 24, 29);
   const W8 = {};
   for(const g of GR) if(parG[g]){ W8[g] = poids(g, t);
-    if(W8[g] > .01) cells += `<path d="${parG[g].join('')}" fill="none" stroke="#F0A867" stroke-opacity="${op(.42*W8[g])}" stroke-width="6" stroke-linejoin="round"/>`; }
+    if(W8[g] > .01) cells += `<path d="${(w0 > .5 && parS[g] ? parS[g] : w1 > .5 && parS1[g] ? parS1[g] : parG[g]).join('')}" fill="none" stroke="#F0A867" stroke-opacity="${op(.42*W8[g])}" stroke-width="6" stroke-linejoin="round"/>`; }
   /* une ombre douce sous les terres, le trait de côte, puis les terres, éclairées par le haut à gauche */
-  cells += `<path d="${tout}" transform="translate(1.2 1.8)" fill="#06101C" fill-opacity=".32" stroke="none"/>`;
-  cells += `<path d="${tout}" fill="none" stroke="#0C1B2C" stroke-opacity=".55" stroke-width="1.6" stroke-linejoin="round"/>`;
+  for(const [d, w] of [[toutS, w0], [toutS1, (1 - w0)*w1], [tout, kDet]]) if(w > .005){
+    cells += `<path d="${d}" transform="translate(1.2 1.8)" fill="#06101C" fill-opacity="${op(.32*w)}" stroke="none"/>`;
+    cells += `<path d="${d}" fill="none" stroke="#0C1B2C" stroke-opacity="${op(.55*w)}" stroke-width="1.6" stroke-linejoin="round"/>`;
+  }
   let grad = '<defs>';
   for(const g of GR) if(parG[g]){
     const base = mix(TERRE, LAUR[g] ? TL : TG, kPan), col = mix(base, FOCUS, W8[g]);
     grad += `<linearGradient id="pgL${g}" x1="40" y1="60" x2="330" y2="350" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${clair(col, .16)}"/><stop offset="1" stop-color="${sombre(col, .13)}"/></linearGradient>`;
   }
   cells += grad + '</defs>';
+  /* les terres actuelles, recouvertes au début par les formes simples qui s'effacent peu à peu */
   for(const g of GR) if(parG[g])
     cells += `<path d="${parG[g].join('')}" fill="url(#pgL${g})" stroke="url(#pgL${g})" stroke-width=".6" stroke-linejoin="round"/>`;
-  cells += `<path d="${tout}" fill="url(#pgGrain)"/>`;
+  for(const [o, w] of [[parS1, w1], [parS, w0]]) if(w > .005) for(const g of GR) if(o[g])
+    cells += `<path d="${o[g].join('')}" fill="url(#pgL${g})" stroke="url(#pgL${g})" stroke-width=".6" stroke-linejoin="round" opacity="${op(w)}"/>`;
+  for(const [d, w] of [[toutS, w0], [toutS1, (1 - w0)*w1], [tout, kDet]]) if(w > .005) cells += `<path d="${d}" fill="url(#pgGrain)" opacity="${op(w)}"/>`;
 
   /* noms : les continents en capitales espacées, les océans en italique, comme sur un atlas */
   const nom = (v, s, va, o={}) => { if(va <= 0) return ''; const p = P(v);
