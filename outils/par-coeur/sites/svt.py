@@ -899,6 +899,8 @@ def extraire(html):
                 u = ch["id"]
                 if not ch.get("html") or not ch.get("chap"):
                     continue   # page en attente : aucune carte (content gate)
+                if ch.get("reserve"):
+                    continue   # page encore réservée (reserve:true) : pas de cartes avant sa publication
                 num = ch["chap"]["num"]
                 defs = []
                 voc = sorted((w for w in (V.get(num) or {}).get("mots", []) if w.get("u") == u), key=lambda w: not w.get("prof"))

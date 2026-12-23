@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070B14">
+<title>La fragmentation de la Pangée</title>
+<link rel="stylesheet" href="moteur.css?v=7">
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <p><a href="../#t6">← SVT Terminale</a> · Chapitre B2 : les traces du passé mouvementé de la Terre</p>
+    <h1>La fragmentation de la Pangée</h1>
+  </header>
+  <div class="player">
+    <figure class="stage">
+      <svg id="scene" viewBox="0 0 400 430" role="img" aria-label="Animation : la carte du monde de 300 millions d'années à aujourd'hui ; la Pangée se fragmente, l'Atlantique et l'océan alpin s'ouvrent, l'Afrique remonte vers l'Europe, l'Afar commence à se déchirer">
+        <defs>
+          <radialGradient id="field" cx="50%" cy="47%" r="62%"><stop offset="0" stop-color="#15223A"/><stop offset=".7" stop-color="#0B1322"/><stop offset="1" stop-color="#060A12"/></radialGradient>
+          <radialGradient id="cyto" gradientUnits="userSpaceOnUse" cx="200" cy="190" r="240"><stop offset="0" stop-color="#1A2E52"/><stop offset="1" stop-color="#0F1B33"/></radialGradient>
+          <radialGradient id="halo"><stop offset="0" stop-color="#F5C451" stop-opacity=".6"/><stop offset="1" stop-color="#F5C451" stop-opacity="0"/></radialGradient>
+          <radialGradient id="flash"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset=".4" stop-color="#FFF3C4" stop-opacity=".6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+          <filter id="glow" filterUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="530">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="2.6" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <clipPath id="cellClip"><path id="clipP" d="M0 0Z"/></clipPath>
+        </defs>
+        <rect width="400" height="430" fill="url(#field)"/>
+        <g id="world">
+          <g id="cells"></g>
+          <g id="ves" clip-path="url(#cellClip)"></g>
+          <g id="nucleus"></g>
+          <g id="spindle"></g>
+          <g id="chromo" filter="url(#glow)"></g>
+          <g id="letters" font-family="system-ui, sans-serif" font-weight="700" font-size="10.5" fill="#0A1222" text-anchor="middle"></g>
+          <g id="fx"></g>
+          <g id="callouts" font-family="system-ui, sans-serif" text-anchor="middle"></g>
+          <g id="labels" font-family="system-ui, sans-serif" text-anchor="middle"></g>
+        </g>
+      </svg>
+      <button class="bigplay" id="bigplay" type="button">
+        <span class="ic" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M2 1.5v15l13-7.5z" fill="currentColor"/></svg></span>
+        <span id="bigplayLabel">Lancer l'animation</span>
+      </button>
+    </figure>
+    <section class="panel" aria-label="Explications et commandes">
+      <ul class="legend">
+        <li><span class="sw" style="background:#DEC58E"></span>Laurasie, au début (Amérique du Nord, Europe, Asie)</li>
+        <li><span class="sw" style="background:#B9C898"></span>Gondwana, au début (Amérique du Sud, Afrique, Inde, Antarctique, Australie)</li>
+        <li><span class="sw" style="background:#D88C58"></span>continents dont parle l'étape</li>
+        <li><span class="sw" style="background:#D9CDB0"></span>terres</li>
+        <li><span class="sw" style="background:#7FB0D4"></span>mers peu profondes, au bord des continents</li>
+        <li><span class="sw" style="background:#21466A"></span>océan</li>
+        <li><span class="sw" style="background:#8E3122"></span>repères : France, Alpes, Afar</li>
+      </ul>
+      <div class="cap" id="cap" aria-live="polite">
+        <p class="stepno" id="stepNo"></p>
+        <h2 id="capTitle"></h2>
+        <p class="txt" id="capText"></p>
+        <p class="state"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="7" r="2" fill="currentColor"/></svg><span id="capState"></span></p>
+        <div class="capact">
+          <button class="btn" id="optBtn" type="button" hidden></button>
+          <a class="btn primary" id="toQuiz" href="#quiz" hidden>Passer au quiz</a>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="scrub">
+          <input type="range" id="scrub" min="0" max="600" step="1" value="0" aria-label="Position dans l'animation">
+          <div class="ticks" id="ticks"></div>
+        </div>
+        <div class="bar">
+          <div class="side"><span class="time" id="time">0:00</span></div>
+          <button class="ctl" id="prev" type="button" aria-label="Étape précédente"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3v12M15 3 6 9l9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <button class="ctl play" id="play" type="button" aria-label="Lecture"><svg id="playIc" width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"></svg></button>
+          <button class="ctl" id="next" type="button" aria-label="Étape suivante"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15 3v12M3 3l9 6-9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <div class="side r"><button class="ctl" id="mute" type="button" aria-label="Couper le son" aria-pressed="false"><svg id="muteIc" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"></svg></button></div>
+        </div>
+        <label class="switch"><input type="checkbox" id="stepMode"><span class="tr"></span>Pause après chaque étape</label>
+      </div>
+    </section>
+  </div>
+  <p class="note">Positions des continents d'après le modèle de plaques de Müller et al. (2022), calculées avec GPlates. Pour qu'on les reconnaisse, les continents gardent leurs contours actuels.</p>
+  <section class="quiz" id="quiz" aria-labelledby="quizTitle">
+    <h2 id="quizTitle">Vérifie que tu as compris</h2>
+    <div class="qcard" id="qcard">
+      <div id="qMain">
+        <div class="qhead"><span id="qNum"></span><span class="dots" id="qDots"></span></div>
+        <p class="qtext" id="qText"></p>
+        <div class="opts" id="qOpts"></div>
+        <p class="qex" id="qEx" hidden></p>
+        <button class="btn primary" id="qNext" type="button" hidden></button>
+      </div>
+      <div class="qend" id="qEnd" hidden>
+        <p class="big" id="qScore"></p>
+        <p id="qMsg"></p>
+        <button class="btn" id="qAgain" type="button">Recommencer le quiz</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="d3-geo.min.js"></script>
+<script src="geo-monde.js?v=3"></script>
+<script src="moteur.js?v=7"></script>
+
+<script>
+(() => {
+const {clamp, ease, lerp, f, op, mix, AMB} = ANIM.H;
+const W = '#F2F5FA', MU = '#9FB0CC';
+const G = window.GEO_MONDE, d3 = window.d3;
+const kAt = (tt,a,b) => ease(clamp((tt-a)/(b-a),0,1));
+const vis = (t,a,b,fi=.6,fo=.6) => kAt(t,a,a+fi)*(1 - kAt(t,b-fo,b));
+function tx(x,y,s,o={}){
+  const {sz=11, col=W, a='middle', w=700, v=1, it=0, halo='#0A1222'} = o;
+  if(v <= 0) return '';
+  return `<text x="${f(x)}" y="${f(y)}" dy=".36em" font-size="${sz}" font-weight="${w}" fill="${col}" text-anchor="${a}"${it?' font-style="italic"':''} stroke="${halo}" stroke-width="3" paint-order="stroke" opacity="${op(v)}">${s}</text>`;
+}
+function boite(x,y,s,o={}){
+  const {sz=11, col=W, bord=AMB, v=1} = o;
+  if(v <= 0) return '';
+  const w = s.replace(/<[^>]+>/g,'').length*sz*.54 + 22;
+  return `<g opacity="${op(v)}"><rect x="${f(x-w/2)}" y="${f(y-sz-2)}" width="${f(w)}" height="${f(sz*2+4)}" rx="${f(sz)}" fill="#0A1222" fill-opacity=".9" stroke="${bord}" stroke-opacity=".7"/><text x="${f(x)}" y="${f(y)}" dy=".36em" font-size="${sz}" font-weight="700" fill="${col}" text-anchor="middle">${s}</text></g>`;
+}
+
+/* ---------- le modèle de plaques : rotations interpolées, contours actuels ---------- */
+const RAD = Math.PI/180;
+const vec = (lo, la) => [Math.cos(la*RAD)*Math.cos(lo*RAD), Math.cos(la*RAD)*Math.sin(lo*RAD), Math.sin(la*RAD)];
+const dec = e => { const r = []; let x = e[0], y = e[1]; r.push(vec(x/10, y/10));
+  for(let i = 2; i < e.length; i += 2){ x += e[i]; y += e[i+1]; r.push(vec(x/10, y/10)); } return r; };
+const PARTS = G.P.map(([k, g, e, ne]) => ({k, g, r: dec(e), ne: ne || 0}));
+const PLAT = G.S.map(([k, e]) => ({k, r: dec(e)}));
+/* formes simplifiées des âges anciens : chaque continent d'un seul tenant, sans les détroits, les golfes ni les îles d'aujourd'hui */
+const SIMP = G.G.map(([k, g, e, n]) => ({k, g, n, r: dec(e)}));
+const QS = G.Q.map(q => q.map(v => v/1e4));
+/* interpolation cubique (Catmull-Rom) des quaternions entre les étapes de 10 Ma : la vitesse des plaques varie sans à-coup */
+function quat(k, age){
+  const T = G.T, n = T.length, a = clamp(age, T[0], T[n-1]);
+  const pas = T[1] - T[0], i = Math.min(n - 2, Math.floor(a/pas)), u = (a - T[i])/pas, q = QS[k];
+  const get = j => { j = clamp(j, 0, n - 1); return [q[j*4], q[j*4+1], q[j*4+2], q[j*4+3]]; };
+  const p1 = get(i), al = (ref, v) => { let d = 0; for(let j = 0; j < 4; j++) d += ref[j]*v[j]; return d < 0 ? v.map(x => -x) : v; };
+  const p0 = al(p1, get(i - 1)), p2 = al(p1, get(i + 1)), p3 = al(p2, get(i + 2));
+  const u2 = u*u, u3 = u2*u, o = [0,0,0,0];
+  for(let j = 0; j < 4; j++) o[j] = .5*((2*p1[j]) + (-p0[j] + p2[j])*u + (2*p0[j] - 5*p1[j] + 4*p2[j] - p3[j])*u2 + (-p0[j] + 3*p1[j] - 3*p2[j] + p3[j])*u3);
+  const m = Math.hypot(o[0], o[1], o[2], o[3]); return o.map(v => v/m);
+}
+function rotv([w,x,y,z], v){
+  const c1 = [y*v[2]-z*v[1], z*v[0]-x*v[2], x*v[1]-y*v[0]], c2 = [y*c1[2]-z*c1[1], z*c1[0]-x*c1[2], x*c1[1]-y*c1[0]];
+  return [v[0]+2*w*c1[0]+2*c2[0], v[1]+2*w*c1[1]+2*c2[1], v[2]+2*w*c1[2]+2*c2[2]];
+}
+const ll = v => [Math.atan2(v[1], v[0])/RAD, Math.asin(clamp(v[2], -1, 1))/RAD];
+/* sens des anneaux : une rotation le conserve, il suffit de le fixer une fois sur la carte actuelle */
+for(const p of PARTS.concat(PLAT, SIMP)){
+  const ring = p.r.map(ll); ring.push(ring[0]);
+  const ar = d3.geoArea({type:'Polygon', coordinates:[ring]});
+  p.inv = ar > 2*Math.PI;
+  /* les petites îles émiettent la carte : on ne garde que les terres de plus de 2 degrés carrés */
+  p.petit = Math.min(ar, 4*Math.PI - ar)/(RAD*RAD) < 2;
+}
+const ANC = {};
+for(const k in G.A){ const [lo, la, b] = G.A[k]; ANC[k] = {v: vec(lo, la), b}; }
+const pos = (k, age) => rotv(quat(ANC[k].b, age), ANC[k].v);
+const milieu = (a, b) => { const m = [a[0]+b[0], a[1]+b[1], a[2]+b[2]], n = Math.hypot(...m); return m.map(x => x/n); };
+
+/* couleurs : les terres en un seul ton ; la Laurasie et le Gondwana se distinguent à peine au début ;
+   les continents dont parle l'étape passent en orange */
+const GR = ['an','as','eu','ai','af','ar','in','ma','au','at'];
+const LAUR = {an:1, eu:1, ai:1};
+const TERRE = '#D9CDB0', TL = '#DEC58E', TG = '#B9C898', FOCUS = '#D88C58', MER = '#D3E5F4', MERH = '#173452';
+/* qui est en orange, et quand */
+const FOC = [[13, 28, ['an','af']], [28, 44, ['eu','af']], [44, 59, ['as','af']], [59, 88, ['eu','af']], [88, 103, ['ar','af']]];
+function poids(g, t){
+  let w = 0;
+  for(const [a, b, L] of FOC) if(L.includes(g)) w = Math.max(w, kAt(t, a + .3, a + 2.3)*(1 - kAt(t, b - 1, b + 1)));
+  return w;
+}
+
+/* l'âge suit une courbe douce, sans arrêt : la carte ne fait que glisser */
+const SC = [0, 13, 28, 44, 59, 73, 88, 103], END = 118;
+/* tout le minutage est écrit sur 118 s, puis ralenti : 2 min 30 au total */
+const SL = 150/118;
+const KA = [[0,300],[2.5,300],[13,262],[28,200],[44,140],[59,100],[73,66],[88,34],[103,10],[111,0],[END,0]];
+const ageAt = (() => {
+  const n = KA.length, x = KA.map(p => p[0]), y = KA.map(p => p[1]), d = [], m = new Array(n).fill(0);
+  for(let i = 0; i < n - 1; i++) d.push((y[i+1] - y[i])/(x[i+1] - x[i]));
+  for(let i = 1; i < n - 1; i++){
+    if(d[i-1]*d[i] <= 0){ m[i] = 0; continue; }
+    const h0 = x[i] - x[i-1], h1 = x[i+1] - x[i], w1 = 2*h1 + h0, w2 = h1 + 2*h0;
+    m[i] = (w1 + w2)/(w1/d[i-1] + w2/d[i]);
+  }
+  return t => {
+    if(t <= x[0]) return y[0]; if(t >= x[n-1]) return y[n-1];
+    let i = 0; while(t > x[i+1]) i++;
+    const h = x[i+1] - x[i], s = (t - x[i])/h, s2 = s*s, s3 = s2*s;
+    return (2*s3 - 3*s2 + 1)*y[i] + (s3 - 2*s2 + s)*h*m[i] + (-2*s3 + 3*s2)*y[i+1] + (s3 - s2)*h*m[i+1];
+  };
+})();
+const PERIODES = [[299,252,'Permien'],[252,201,'Trias'],[201,145,'Jurassique'],[145,66,'Crétacé'],[66,23,'Paléogène'],[23,2.6,'Néogène'],[2.6,0,'Quaternaire']];
+const periode = a => (PERIODES.find(p => a <= p[0] + .01 && a > p[1] - .01) || PERIODES[0]);
+/* projection fixe : la carte ne se déplace jamais, seuls les continents bougent */
+const CLO = 12;
+const proj = d3.geoNaturalEarth1().rotate([-CLO, 0]).scale(94).translate([200, 231]).precision(.8);
+const gp = d3.geoPath(proj);
+const SPH = gp({type:'Sphere'}), GRAT = gp(d3.geoGraticule().step([30,30])());
+
+const EQ = gp({type:'LineString', coordinates:[[CLO - 179.9, 0], [CLO - 60, 0], [CLO, 0], [CLO + 60, 0], [CLO + 179.9, 0]]});
+const clair = (c, k) => mix(c, '#FFFFFF', k), sombre = (c, k) => mix(c, '#000000', k);
+const DEFS = `<defs>
+ <radialGradient id="pgOc" cx="200" cy="231" r="290" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2F5C84"/><stop offset=".55" stop-color="#21466A"/><stop offset="1" stop-color="#0E2136"/></radialGradient>
+ <pattern id="pgGrain" width="48" height="48" patternUnits="userSpaceOnUse"><g fill="#3A2E18" fill-opacity=".10"><circle cx="11.3" cy="5.0" r="0.55"/><circle cx="23.0" cy="4.3" r="0.45"/><circle cx="19.3" cy="44.1" r="0.45"/><circle cx="10.7" cy="25.8" r="0.55"/><circle cx="37.4" cy="39.7" r="0.55"/><circle cx="10.3" cy="44.5" r="0.7"/><circle cx="38.7" cy="38.4" r="0.45"/><circle cx="7.9" cy="13.9" r="0.7"/><circle cx="46.1" cy="40.7" r="0.55"/><circle cx="4.2" cy="29.1" r="0.7"/><circle cx="18.6" cy="11.9" r="0.45"/><circle cx="22.7" cy="4.3" r="0.7"/><circle cx="40.3" cy="0.3" r="0.55"/><circle cx="27.5" cy="42.4" r="0.7"/><circle cx="9.4" cy="20.3" r="0.55"/><circle cx="20.7" cy="7.7" r="0.55"/><circle cx="12.5" cy="38.3" r="0.45"/><circle cx="2.2" cy="30.1" r="0.55"/><circle cx="24.9" cy="31.1" r="0.7"/><circle cx="16.5" cy="47.9" r="0.45"/><circle cx="3.2" cy="43.8" r="0.7"/><circle cx="30.4" cy="13.3" r="0.55"/><circle cx="20.9" cy="28.3" r="0.7"/><circle cx="26.8" cy="43.4" r="0.45"/><circle cx="40.3" cy="34.0" r="0.55"/><circle cx="36.7" cy="29.5" r="0.45"/><circle cx="5.9" cy="44.9" r="0.55"/><circle cx="22.0" cy="2.1" r="0.7"/><circle cx="4.0" cy="46.3" r="0.55"/><circle cx="35.3" cy="46.1" r="0.45"/><circle cx="15.5" cy="15.4" r="0.45"/><circle cx="37.2" cy="19.7" r="0.7"/><circle cx="32.6" cy="3.7" r="0.7"/><circle cx="9.2" cy="21.3" r="0.45"/><circle cx="12.0" cy="28.7" r="0.45"/><circle cx="15.9" cy="0.5" r="0.45"/><circle cx="21.8" cy="17.5" r="0.55"/><circle cx="47.9" cy="27.4" r="0.55"/><circle cx="47.1" cy="20.3" r="0.45"/><circle cx="5.5" cy="3.0" r="0.7"/><circle cx="8.1" cy="32.5" r="0.45"/><circle cx="29.1" cy="26.2" r="0.7"/><circle cx="12.0" cy="47.9" r="0.45"/><circle cx="40.1" cy="14.1" r="0.55"/><circle cx="31.3" cy="9.6" r="0.45"/><circle cx="11.6" cy="19.7" r="0.45"/><circle cx="10.5" cy="21.3" r="0.7"/><circle cx="42.7" cy="39.9" r="0.55"/><circle cx="9.0" cy="1.8" r="0.55"/><circle cx="11.6" cy="10.0" r="0.45"/><circle cx="20.0" cy="12.6" r="0.55"/><circle cx="2.5" cy="44.5" r="0.7"/><circle cx="5.6" cy="27.3" r="0.7"/><circle cx="31.4" cy="38.0" r="0.7"/><circle cx="1.9" cy="18.6" r="0.55"/><circle cx="10.1" cy="41.9" r="0.45"/><circle cx="16.2" cy="31.5" r="0.7"/><circle cx="15.1" cy="20.2" r="0.45"/><circle cx="31.4" cy="32.9" r="0.55"/><circle cx="16.2" cy="18.8" r="0.55"/><circle cx="3.6" cy="46.6" r="0.7"/><circle cx="32.1" cy="2.1" r="0.7"/><circle cx="6.1" cy="46.5" r="0.7"/><circle cx="41.1" cy="41.8" r="0.7"/><circle cx="30.5" cy="27.3" r="0.7"/><circle cx="19.4" cy="18.7" r="0.45"/><circle cx="10.1" cy="7.5" r="0.7"/><circle cx="42.1" cy="5.6" r="0.55"/><circle cx="42.1" cy="26.4" r="0.45"/><circle cx="7.8" cy="29.2" r="0.7"/></g></pattern>
+ <linearGradient id="pgHaut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08111F" stop-opacity=".92"/><stop offset=".6" stop-color="#08111F" stop-opacity=".55"/><stop offset="1" stop-color="#08111F" stop-opacity="0"/></linearGradient>
+ <linearGradient id="pgBas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08111F" stop-opacity="0"/><stop offset=".45" stop-color="#08111F" stop-opacity=".6"/><stop offset="1" stop-color="#08111F" stop-opacity=".92"/></linearGradient>
+</defs>`;
+const SERIF = `font-family="Georgia,'Noto Serif','Times New Roman',serif"`;
+
+function draw(c){
+  const t = c.t/SL;
+  const age = ageAt(t);
+  const P = v => proj(ll(v));
+  const st = {};
+  let cells = '', sp = '', fx = '', lab = '';
+
+  /* l'océan : un bleu profond, plus clair au centre ; les parallèles à peine visibles, l'équateur en tirets */
+  cells += DEFS + `<rect x="-20" y="-20" width="440" height="470" fill="url(#pgOc)"/>`;
+  cells += `<path d="${GRAT}" fill="none" stroke="#B4D2EC" stroke-opacity=".07" stroke-width=".6"/>`;
+  cells += `<path d="${EQ}" fill="none" stroke="#B4D2EC" stroke-opacity=".28" stroke-width=".8" stroke-dasharray="3 3"/>`;
+
+  const qk = QS.map((_, k) => quat(k, Math.max(age, .4)));
+  const trace = p => { let ring = p.r.map(v => ll(rotv(qk[p.k], v))); ring.push(ring[0]);
+    if(p.inv) ring = ring.reverse(); return gp({type:'Polygon', coordinates:[ring]}); };
+  const parG = {};
+  for(const p of PARTS){
+    if(p.petit || (p.ne && age > p.ne)) continue;
+    const d = trace(p);
+    if(d) (parG[GR[p.g]] = parG[GR[p.g]] || []).push(d);
+  }
+  /* les contours d'aujourd'hui n'apparaissent que peu à peu : avant 130 Ma, des formes simples */
+  const lis = (a, b) => { const k = clamp((a - age)/(a - b), 0, 1); return k*k*(3 - 2*k); };
+  /* deux niveaux de formes simples (très simple, puis moins), puis les côtes d'aujourd'hui */
+  const w0 = 1 - lis(108, 92), w1 = 1 - lis(66, 50);
+  const kS = Math.max(w0, w1), kDet = 1 - w1;
+  const parS = {}, parS1 = {};
+  for(const p of SIMP){ if((p.n ? w1 : w0) <= .005) continue; const d = trace(p);
+    if(d){ const o = p.n ? parS1 : parS; (o[GR[p.g]] = o[GR[p.g]] || []).push(d); } }
+  const tout = Object.values(parG).map(L => L.join('')).join('');
+  const toutS = Object.values(parS).map(L => L.join('')).join(''), toutS1 = Object.values(parS1).map(L => L.join('')).join('');
+  /* plateaux continentaux (croûte continentale sous une mer peu profonde) : un bleu clair autour des terres */
+  let plat = '';
+  for(const p of PLAT){ if(p.petit) continue; const d = trace(p); if(d) plat += d; }
+  cells += `<path d="${plat}" fill="#6FA3CC" fill-opacity=".22" stroke="#8DBEE0" stroke-opacity=".22" stroke-width="1" stroke-linejoin="round"/>`;
+  /* les continents de l'étape : un halo chaud */
+  const kPan = 1 - kAt(t, 24, 29);
+  const W8 = {};
+  for(const g of GR) if(parG[g]){ W8[g] = poids(g, t);
+    if(W8[g] > .01) cells += `<path d="${(w0 > .5 && parS[g] ? parS[g] : w1 > .5 && parS1[g] ? parS1[g] : parG[g]).join('')}" fill="none" stroke="#F0A867" stroke-opacity="${op(.42*W8[g])}" stroke-width="6" stroke-linejoin="round"/>`; }
+  /* une ombre douce sous les terres, le trait de côte, puis les terres, éclairées par le haut à gauche */
+  for(const [d, w] of [[toutS, w0], [toutS1, (1 - w0)*w1], [tout, kDet]]) if(w > .005){
+    cells += `<path d="${d}" transform="translate(1.2 1.8)" fill="#06101C" fill-opacity="${op(.32*w)}" stroke="none"/>`;
+    cells += `<path d="${d}" fill="none" stroke="#0C1B2C" stroke-opacity="${op(.55*w)}" stroke-width="1.6" stroke-linejoin="round"/>`;
+  }
+  let grad = '<defs>';
+  for(const g of GR) if(parG[g]){
+    const base = mix(TERRE, LAUR[g] ? TL : TG, kPan), col = mix(base, FOCUS, W8[g]);
+    grad += `<linearGradient id="pgL${g}" x1="40" y1="60" x2="330" y2="350" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${clair(col, .16)}"/><stop offset="1" stop-color="${sombre(col, .13)}"/></linearGradient>`;
+  }
+  cells += grad + '</defs>';
+  /* les terres actuelles, recouvertes au début par les formes simples qui s'effacent peu à peu */
+  for(const g of GR) if(parG[g])
+    cells += `<path d="${parG[g].join('')}" fill="url(#pgL${g})" stroke="url(#pgL${g})" stroke-width=".6" stroke-linejoin="round"/>`;
+  for(const [o, w] of [[parS1, w1], [parS, w0]]) if(w > .005) for(const g of GR) if(o[g])
+    cells += `<path d="${o[g].join('')}" fill="url(#pgL${g})" stroke="url(#pgL${g})" stroke-width=".6" stroke-linejoin="round" opacity="${op(w)}"/>`;
+  for(const [d, w] of [[toutS, w0], [toutS1, (1 - w0)*w1], [tout, kDet]]) if(w > .005) cells += `<path d="${d}" fill="url(#pgGrain)" opacity="${op(w)}"/>`;
+
+  /* noms : les continents en capitales espacées, les océans en italique, comme sur un atlas */
+  const nom = (v, s, va, o={}) => { if(va <= 0) return ''; const p = P(v);
+    return `<text x="${f(p[0] + (o.dx||0))}" y="${f(p[1] + (o.dy||0))}" dy=".36em" font-size="${o.sz||9}" font-weight="800" letter-spacing="${o.ls == null ? 1.3 : o.ls}" fill="#3B301D" text-anchor="middle" stroke="#F1E8D2" stroke-opacity=".85" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" opacity="${op(va)}"${o.serif ? ' ' + SERIF : ''}>${s}</text>`; };
+  const merXY = (x, y, s, va, o={}) => va <= 0 ? '' :
+    `<text x="${f(x)}" y="${f(y)}" dy=".36em" ${SERIF} font-size="${o.sz||10.5}" font-style="italic" letter-spacing=".5" fill="${MER}" text-anchor="${o.a||'middle'}" stroke="${MERH}" stroke-opacity=".8" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke" opacity="${op(va*.95)}">${s}</text>`;
+  const mer = (v, s, va, o={}) => { const p = P(v); return merXY(p[0] + (o.dx||0), p[1] + (o.dy||0), s, va, o); };
+  const V = (a, b) => vis(t, a, b, 1.4, 1.4);
+
+  lab += nom(pos('af', age), 'PANGÉE', V(1, 13), {sz:17, dy:-8, ls:6, serif:1});
+  lab += nom(pos('eu', age), 'LAURASIE', V(3, 14), {sz:10, dx:-30, dy:-14, ls:3});
+  lab += nom(pos('afSW', age), 'GONDWANA', V(3, 14), {sz:10, dy:22, ls:3});
+  lab += merXY(48, 112, 'Panthalassa', V(4, 16), {sz:12, a:'start'});
+  lab += mer(milieu(pos('ai', age), pos('inN', age)), 'Téthys', V(4, 58), {dx:8, sz:11.5});
+  lab += mer(milieu(pos('naE', age), pos('afW', age)), 'Atlantique central', V(25, 43), {dx:-14, sz:10});
+  lab += mer(milieu(pos('saE', age), pos('afSW', age)), 'Atlantique Sud', V(47, 58), {dx:4, dy:22, sz:10});
+  lab += mer(milieu(pos('naE', age), pos('afW', age)), 'Atlantique', V(59, END + 2), {dx:-10, sz:11});
+  lab += mer(milieu(pos('in', age), pos('afSW', age)), 'océan Indien', V(62, END + 2), {dx:10, dy:16, sz:10.5});
+  lab += merXY(48, 224, 'équateur', V(2, END + 2), {sz:8, a:'start'});
+  const vC = V(104, END + 2);
+  lab += nom(pos('an', age), 'AMÉRIQUE DU NORD', vC, {sz:8});
+  lab += nom(pos('as', age), 'AMÉRIQUE DU SUD', vC, {sz:8});
+  lab += nom(pos('af', age), 'AFRIQUE', V(13, END + 2), {sz:9.5, dx:8, ls:2});
+  lab += nom(pos('eu', age), 'EUROPE', V(29, END + 2), {sz:8.5, dy:-12});
+  lab += nom(pos('ai', age), 'ASIE', vC, {sz:10, ls:3});
+  lab += nom(pos('in', age), 'INDE', vC, {sz:8});
+  lab += nom(pos('au', age), 'AUSTRALIE', vC, {sz:8});
+  lab += nom(pos('at', age), 'ANTARCTIQUE', vC, {sz:8, dy:-4, ls:2});
+  lab += nom(pos('an', age), 'AMÉRIQUE DU NORD', V(14, 27), {sz:8});
+  lab += nom(pos('as', age), 'AMÉRIQUE DU SUD', V(45, 58), {sz:8, dx:-30, dy:10});
+  lab += nom(pos('ar', age), 'ARABIE', V(89, 102), {sz:8, dx:6});
+
+  /* repères : un seul ton, sobres */
+  const RG = '#8E3122', RGH = '#F4ECD6';
+  const rep = (x, y, s, v, dx, dy) => v <= 0 ? '' : `<text x="${f(x + dx)}" y="${f(y + dy)}" dy=".36em" font-size="9" font-weight="800" letter-spacing=".4" fill="${RG}" text-anchor="start" stroke="${RGH}" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke" opacity="${op(v)}">${s}</text>`;
+  const pf = P(pos('france', age)); st.france = pf;
+  { const v = 1 - kAt(t, 27, 29);
+    const vp = 1 - kAt(t, 80, 83); if(vp > 0) fx += `<circle cx="${f(pf[0])}" cy="${f(pf[1])}" r="3" fill="${RG}" stroke="${RGH}" stroke-width="1.3" opacity="${op(vp)}"/>`;
+    lab += rep(pf[0], pf[1], 'France', v, 6, -7); }
+  st.alpin = P(milieu(pos('eu2', age), pos('adria', age)));
+  { const va = V(30, 72); if(va > 0){ const p = st.alpin;
+      fx += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="8" fill="#BFE0F7" fill-opacity="${op(.16*va)}" stroke="#D8ECFA" stroke-width="1.2" stroke-dasharray="2.4 1.8" opacity="${op(va)}"/>`;
+      lab += merXY(p[0] + 11, p[1] - 12, 'océan alpin', va, {sz:10, a:'start'}); } }
+  if(age <= 40){
+    const p = P(pos('alpes', age)), v = kAt(t, 80, 83);
+    if(v > 0){
+      fx += `<path d="M${f(p[0]-5.5)} ${f(p[1]+3.2)}L${f(p[0])} ${f(p[1]-5)}L${f(p[0]+5.5)} ${f(p[1]+3.2)}Z" fill="#FBF6EA" stroke="${RG}" stroke-width="1.3" stroke-linejoin="round" opacity="${op(v)}"/>`;
+      lab += rep(p[0], p[1], 'Alpes', v, 8, 9);
+    }
+  }
+  if(age <= 31){
+    const p = P(pos('afar', age)), v = kAt(t, 90, 93);
+    if(v > 0){
+      fx += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="3.4" fill="${RG}" stroke="${RGH}" stroke-width="1.3" opacity="${op(v)}"/>`;
+      lab += rep(p[0], p[1], 'Afar', v, 7, 1);
+    }
+  }
+
+  /* bandeaux sombres en haut et en bas : la date et la frise s'y lisent sans cadre */
+  lab += `<path d="M-20 -20H420V62H-20Z" fill="#0B1626"/><path d="M-20 62H420" stroke="#B4D2EC" stroke-opacity=".18"/><path d="M-20 384H420V450H-20Z" fill="#0B1626"/><path d="M-20 384H420" stroke="#B4D2EC" stroke-opacity=".18"/>`;
+  const pe = periode(age), A = age < .5 ? '' : String(Math.round(age));
+  lab += A ? `<text x="44" y="32" text-anchor="start" font-size="25" font-weight="800" fill="#F6F2E8" letter-spacing="-.3">${A}<tspan font-size="12" font-weight="700" fill="#C7D3E1" dx="4">millions d'années</tspan></text>`
+           : `<text x="44" y="32" text-anchor="start" font-size="22" font-weight="800" fill="#F6F2E8">Aujourd'hui</text>`;
+  lab += `<text x="44" y="50" text-anchor="start" font-size="9" font-weight="800" letter-spacing="2.2" fill="#93A6BC">${pe[2].toUpperCase()}</text>`;
+  /* la frise : un trait fin, les périodes en repères discrets */
+  const X0 = 44, X1 = 356, xa = a => X1 - (X1 - X0)*a/300, xg = xa(age);
+  lab += `<path d="M${X0} 410H${X1}" stroke="#3C4D62" stroke-width="3" stroke-linecap="round"/><path d="M${X0} 410H${f(xg)}" stroke="#C9D6E4" stroke-width="3" stroke-linecap="round"/>`;
+  for(const [a] of PERIODES.slice(1)) lab += `<circle cx="${f(xa(a))}" cy="410" r="1.4" fill="#0B1626"/>`;
+  for(const a of [300, 250, 200, 150, 100, 50, 0]) lab += `<text x="${f(xa(a))}" y="398" font-size="8" font-weight="700" fill="#7F93AA" text-anchor="middle">${a}</text>`;
+  lab += `<circle cx="${f(xg)}" cy="410" r="8" fill="#F6F2E8" fill-opacity=".14"/><circle cx="${f(xg)}" cy="410" r="4.2" fill="#F6F2E8" stroke="#0B1626" stroke-width="1.4"/>`;
+
+  return {tf:'', cells, sp, fx, lab, st};
+}
+
+const SCENES = [
+ {t:0, e:13, title:"Vers 300 Ma : la Pangée",
+  text:"À la fin du cycle hercynien, presque toutes les terres forment un seul continent, la <strong>Pangée</strong>, entouré d'un océan unique, la Panthalassa. Au nord, la <strong>Laurasie</strong> (Amérique du Nord, Europe, Asie) ; au sud, le <strong>Gondwana</strong> (Amérique du Sud, Afrique, Inde, Antarctique, Australie). À l'est, un grand golfe : la Téthys.",
+  state:"Teinte chaude : Laurasie ; teinte verte : Gondwana"},
+ {t:13, e:28, title:"Trias : la Pangée se déchire",
+  text:"Des <strong>rifts</strong> fracturent le supercontinent. Vers <strong>200 Ma</strong>, l'Amérique du Nord se sépare de l'Afrique : l'<strong>Atlantique central</strong> s'ouvre. Ses deux bords deviennent des marges passives.",
+  state:"En orange : l'Amérique du Nord et l'Afrique, qui s'écartent"},
+ {t:28, e:44, title:"Jurassique : l'océan alpin s'ouvre",
+  text:"Vers <strong>180 Ma</strong>, l'ouverture se prolonge vers l'est, entre l'Europe et l'Afrique. Un océan étroit naît entre la plaque européenne et la plaque apulienne, rattachée à l'Afrique : l'<strong>océan alpin</strong> (cercle bleu). Il est trop étroit pour se voir à l'échelle du globe : l'animation suivante le montre de près.",
+  state:"En orange : l'Europe et l'Afrique ; cercle bleu : l'océan alpin"},
+ {t:44, e:59, title:"Crétacé : l'Atlantique Sud",
+  text:"Le Gondwana se disloque à son tour. Vers <strong>130 Ma</strong>, l'Amérique du Sud et l'Afrique s'écartent : l'<strong>Atlantique Sud</strong> s'ouvre. L'Inde, l'Antarctique et l'Australie se séparent de l'Afrique.",
+  state:"En orange : l'Amérique du Sud et l'Afrique, qui s'écartent"},
+ {t:59, e:73, title:"Fin du Crétacé : l'Afrique remonte",
+  text:"L'Atlantique s'élargit. L'Afrique se rapproche de l'Europe : dès <strong>80 Ma</strong> environ, la lithosphère de l'océan alpin plonge en <strong>subduction</strong>. La fin du Crétacé, à <strong>66 Ma</strong>, sert de date repère.",
+  state:"En orange : l'Afrique et l'Europe, qui se rapprochent"},
+ {t:73, e:88, title:"Paléogène : la collision alpine",
+  text:"L'océan alpin a disparu dans la subduction. Vers <strong>30 Ma</strong>, la plaque apulienne entre en collision avec l'Europe : la croûte s'épaissit, la <strong>chaîne alpine</strong> se forme. Des restes de l'océan, les ophiolites, restent pris dans la suture.",
+  state:"Triangle blanc : les Alpes"},
+ {t:88, e:103, title:"Néogène : un nouveau rift, l'Afar",
+  text:"Vers <strong>30 Ma</strong>, un autre continent commence à se déchirer : l'Arabie s'écarte de l'Afrique. La <strong>mer Rouge</strong> et le golfe d'Aden s'ouvrent, et un rift traverse l'Éthiopie. Ces trois branches se rejoignent dans l'<strong>Afar</strong>, un rift actif aujourd'hui.",
+  state:"En orange : l'Arabie et l'Afrique ; point rouge : l'Afar"},
+ {t:103, e:END, title:"Aujourd'hui",
+  text:"L'Atlantique continue de s'élargir de quelques centimètres par an. Les Alpes sont une chaîne jeune, encore en relief. L'Afar montre le début possible d'un nouvel océan. La fragmentation de la Pangée continue.",
+  state:"300 millions d'années en deux minutes et demie"}
+];
+
+const CALL = [];
+
+const CUES = [[.2,'step'],[13.1,'step'],[28.1,'step'],[44.1,'step'],[59.1,'step'],[73.1,'step'],[88.1,'step'],[103.1,'step'],[106,'final']];
+
+const QUIZ = [
+ {q:"Quel océan commence à s'ouvrir vers 200 Ma, entre l'Amérique du Nord et l'Afrique ?", o:["L'océan alpin","L'Atlantique central","L'Atlantique Sud"], a:1,
+  ex:"La rupture entre l'Amérique du Nord et l'Afrique, vers 200 Ma, ouvre l'Atlantique central. L'Atlantique Sud s'ouvre plus tard, vers 130 Ma."},
+ {q:"Entre quelles plaques l'océan alpin s'ouvre-t-il, vers 180 Ma ?", o:["Entre l'Europe et l'Amérique du Nord","Entre l'Afrique et l'Amérique du Sud","Entre l'Europe et la plaque apulienne"], a:2,
+  ex:"L'océan alpin naît entre la plaque européenne et la plaque apulienne, rattachée à l'Afrique. Sa fermeture donnera les Alpes."},
+ {q:"Pourquoi les côtes d'Afrique et d'Amérique du Sud s'emboîtent-elles ?", o:["Ce sont deux bords d'un même rift, devenus des marges passives","Elles ont été taillées par la même érosion marine","Elles ont été rapprochées par une subduction récente"], a:0,
+  ex:"L'Atlantique Sud s'est ouvert entre elles vers 130 Ma : ce sont les deux bords d'un même continent déchiré, aujourd'hui des marges passives."},
+ {q:"Que montre l'Afar aujourd'hui ?", o:["Une chaîne de collision en cours d'érosion","Un rift : l'Arabie s'écarte de l'Afrique","Une subduction sous la plaque arabique"], a:1,
+  ex:"Depuis environ 30 Ma, l'Arabie s'écarte de l'Afrique. La mer Rouge, le golfe d'Aden et le rift éthiopien se rejoignent dans l'Afar, un rift actif."}
+];
+
+ANIM.lancer({id:'pangee', END: 150, SCENES: SCENES.map(s => ({...s, t: s.t*SL, e: s.e*SL})), CALL,
+  CUES: CUES.map(([a, b]) => [a*SL, b]), QUIZ, draw, graine:7});
+})();
+</script>
+</body>
+</html>

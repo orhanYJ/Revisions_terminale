@@ -45,13 +45,14 @@
    Les animations (anim/*.html) sont des pages à part : elles ont leur propre
    entrée de cache, pour ne jamais écraser la page d'accueil. Même chose pour les
    vidéos des chapitres (serie/*.html) ; leurs MP3 passent par le réseau. */
-const CACHE = "svt-v88";
+const CACHE = "svt-v101";
 const PREFIXE = "svt-";   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
 const ANIMS = ["mitose", "replication", "expression", "enzyme", "globe", "tectonique",
   "ecosysteme", "immunite", "anticorps", "clonal", "meiose", "nondisj", "coinegal", "globines",
-  "thg", "insuline", "endosymbiose", "hardy", "derive", "selection"];
+  "thg", "insuline", "endosymbiose", "hardy", "derive", "selection",
+  "chronorel", "radiochrono", "ophiolite", "rifting", "wilson", "dorsale", "alpes", "pangee", "ocean-alpin"];
 const ASSETS = [/* compte */ '../commun/compte/compte.js?v=e1d4c6d4', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, "./", "index.html", "manifest.json", "icon-192.png", "icon-512.png",
-  "anim/moteur.css?v=7", "anim/moteur.js?v=7", "carte-mentale.js?v=7", /* par-coeur */ './par-coeur.js?v=ae650843', './par-coeur-data.js?v=5cb1bdac'].concat(ANIMS.map((a) => "anim/" + a + ".html"));
+  "anim/moteur.css?v=7", "anim/moteur.js?v=7", "anim/d3-geo.min.js", "anim/geo-monde.js?v=3", "carte-mentale.js?v=7", /* par-coeur */ './par-coeur.js?v=ae650843', './par-coeur-data.js?v=5cb1bdac'].concat(ANIMS.map((a) => "anim/" + a + ".html"));
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));
