@@ -11,7 +11,7 @@ Usage : python3 outils/reserve/installer.py   (rejouable ; nouveau site : l'ajou
 import os, re, sys
 
 RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITES = ["philo", "dnl", "svt", "acl-ecrit", "acl-lughnasa", "acl-bricklane", "acl-oral", "acl-oral-1984", "acl-oral-butler"]
+SITES = ["philo", "dnl", "svt", "pc", "acl-ecrit", "acl-lughnasa", "acl-bricklane", "acl-oral", "acl-oral-1984", "acl-oral-butler"]
 
 BLOC = ('<!-- reserve:debut --><style>html:not(.reserve) .reserve-seul{display:none!important}</style>'
         '<script>(function(){var r=false;try{r=localStorage.getItem("hub-reserve")==="1"}catch(e){}'

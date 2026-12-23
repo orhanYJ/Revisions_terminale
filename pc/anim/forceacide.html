@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1A120B">
+<title>Force des acides et des bases</title>
+<link rel="stylesheet" href="moteur.css?v=4">
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <p><a href="../#anim-forceacide">← Retour au cours</a> · Chapitre 9 : acide fort et acide faible, taux d'avancement, constante d'acidité, autoprotolyse de l'eau, diagrammes de prédominance et de distribution, indicateur coloré, solution tampon</p>
+    <h1>Force des acides et des bases</h1>
+  </header>
+  <div class="player">
+    <figure class="stage">
+      <svg id="scene" viewBox="0 0 400 430" role="img" aria-label="Animation : acide chlorhydrique et acide éthanoïque à la même concentration, vus à l'échelle des molécules ; pH et taux d'avancement final ; constante d'acidité et échelle des pKA ; autoprotolyse de l'eau ; diagrammes de prédominance et de distribution avec un pH qui varie ; teinte du bleu de bromothymol ; solution tampon qui reçoit un acide fort, comparée à l'eau pure">
+        <defs>
+          <radialGradient id="field" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#1E1A2E"/><stop offset=".7" stop-color="#110E1A"/><stop offset="1" stop-color="#08070D"/></radialGradient>
+          <radialGradient id="cyto" gradientUnits="userSpaceOnUse" cx="200" cy="190" r="240"><stop offset="0" stop-color="#1A2E52"/><stop offset="1" stop-color="#0F1B33"/></radialGradient>
+          <radialGradient id="halo"><stop offset="0" stop-color="#FF8B3E" stop-opacity=".65"/><stop offset="1" stop-color="#FF8B3E" stop-opacity="0"/></radialGradient>
+          <radialGradient id="flash"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset=".4" stop-color="#FFE3C4" stop-opacity=".6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+          <linearGradient id="virage" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F2D33C"/><stop offset=".69" stop-color="#3FB37F"/><stop offset="1" stop-color="#2F6FD6"/></linearGradient>
+          <filter id="glow" filterUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="530">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <clipPath id="cellClip"><path id="clipP" d="M0 0Z"/></clipPath>
+        </defs>
+        <rect width="400" height="430" fill="url(#field)"/>
+        <g id="world">
+          <g id="cells"></g>
+          <g id="ves" clip-path="url(#cellClip)"></g>
+          <g id="nucleus"></g>
+          <g id="spindle"></g>
+          <g id="chromo" filter="url(#glow)"></g>
+          <g id="letters" font-family="system-ui, sans-serif" font-weight="700" font-size="10.5" fill="#0A1222" text-anchor="middle"></g>
+          <g id="fx"></g>
+          <g id="callouts" font-family="system-ui, sans-serif" text-anchor="middle"></g>
+          <g id="labels" font-family="system-ui, sans-serif" text-anchor="middle"></g>
+        </g>
+      </svg>
+      <button class="bigplay" id="bigplay" type="button">
+        <span class="ic" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M2 1.5v15l13-7.5z" fill="currentColor"/></svg></span>
+        <span id="bigplayLabel">Lancer l'animation</span>
+      </button>
+    </figure>
+    <section class="panel" aria-label="Explications et commandes">
+      <ul class="legend">
+        <li><span class="sw" style="background:#8D96A8"></span>acide AH (ici CH₃COOH), avec son H</li>
+        <li><span class="sw" style="background:#120E1C;border:2px solid #A8C8FF"></span>base A⁻ (ion chargé négativement)</li>
+        <li><span class="sw" style="background:#5FD07A"></span>HCl, puis ion Cl⁻</li>
+        <li><span class="sw" style="background:#FF8B3E"></span>ion oxonium H₃O⁺</li>
+        <li><span class="sw" style="background:#FF5A4E"></span>oxygène (étape 4)</li>
+      </ul>
+      <div class="cap" id="cap" aria-live="polite">
+        <p class="stepno" id="stepNo"></p>
+        <h2 id="capTitle"></h2>
+        <p class="txt" id="capText"></p>
+        <p class="state"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="7" r="2" fill="currentColor"/></svg><span id="capState"></span></p>
+        <div class="capact">
+          <button class="btn" id="optBtn" type="button" hidden></button>
+          <a class="btn primary" id="toQuiz" href="#quiz" hidden>Passer au quiz</a>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="scrub">
+          <input type="range" id="scrub" min="0" max="600" step="1" value="0" aria-label="Position dans l'animation">
+          <div class="ticks" id="ticks"></div>
+        </div>
+        <div class="bar">
+          <div class="side"><span class="time" id="time">0:00</span></div>
+          <button class="ctl" id="prev" type="button" aria-label="Étape précédente"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3v12M15 3 6 9l9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <button class="ctl play" id="play" type="button" aria-label="Lecture"><svg id="playIc" width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"></svg></button>
+          <button class="ctl" id="next" type="button" aria-label="Étape suivante"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15 3v12M3 3l9 6-9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <div class="side r"><button class="ctl" id="mute" type="button" aria-label="Couper le son" aria-pressed="false"><svg id="muteIc" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"></svg></button></div>
+        </div>
+        <label class="switch"><input type="checkbox" id="stepMode"><span class="tr"></span>Pause après chaque étape</label>
+      </div>
+    </section>
+  </div>
+  <p class="note">Modèles moléculaires simplifiés : tailles et distances non respectées, molécules d'eau du solvant non dessinées. Les nombres de particules sont proportionnels aux quantités réelles aux étapes 1, 2, 5 et 7 : 25 molécules d'acide par bécher (1 sur 25 = 4 %), puis 10 CH₃COOH et 10 CH₃COO⁻ dans le tampon, une particule représentant 1,0 × 10⁻³ mol. L'étape 4 n'est pas à l'échelle : dans l'eau pure, environ une molécule sur 550 millions est un ion H₃O⁺. Valeurs à 25 °C, calculées avec pK<sub>A</sub>(CH₃COOH / CH₃COO⁻) = 4,76 et K<sub>e</sub> = 1,0 × 10⁻¹⁴. Les teintes du bleu de bromothymol sont approchées.</p>
+  <section class="quiz" id="quiz" aria-labelledby="quizTitle">
+    <h2 id="quizTitle">Vérifie que tu as compris</h2>
+    <div class="qcard" id="qcard">
+      <div id="qMain">
+        <div class="qhead"><span id="qNum"></span><span class="dots" id="qDots"></span></div>
+        <p class="qtext" id="qText"></p>
+        <div class="opts" id="qOpts"></div>
+        <p class="qex" id="qEx" hidden></p>
+        <button class="btn primary" id="qNext" type="button" hidden></button>
+      </div>
+      <div class="qend" id="qEnd" hidden>
+        <p class="big" id="qScore"></p>
+        <p id="qMsg"></p>
+        <button class="btn" id="qAgain" type="button">Recommencer le quiz</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="moteur.js?v=4"></script>
+<script>
+(() => {
+const {clamp, ease, lerp, f, op, mix, flash} = ANIM.H;
+const BLANC = '#F2F5FA', GRIS = '#9C93AE', OR = '#FFD24A', VERT = '#7CE08A', KO = '#FF6B5B', ORANGE = '#FF8B3E', BLEU = '#A8C8FF', ROSE = '#FFC9A8';
+const C_O = '#FF5A4E', C_H = '#E8ECF4', C_Cl = '#5FD07A', C_C = '#8D96A8';
+const JAUNE = '#F2D33C', VERTI = '#3FB37F', BLEUI = '#2F6FD6';
+const kAt = (tt,a,b) => ease(clamp((tt-a)/(b-a),0,1));
+const lin = (tt,a,b) => clamp((tt-a)/(b-a),0,1);
+const virg = (x,n=1) => x.toFixed(n).replace('.', ',');
+const vis = (t, a, b) => kAt(t, a, a + .8)*(1 - kAt(t, b - .8, b));
+const PKA = 4.76, PKI = 7.1;
+const fracA = (pH, pKA) => 1/(1 + Math.pow(10, pKA - pH));   /* part de la forme basique A⁻ */
+
+/* ---------- texte : indices notés _{…}, pastille centrée ---------- */
+function riche(txt, size){
+  let ouverts = 0;
+  const s = txt.replace(/([_^])\{([^}]*)\}/g, (m, q, sub) => { ouverts++; const d = q === '_' ? .3 : -.42; return `<tspan dy="${f(d*size)}" font-size="${f(.72*size)}">${sub}</tspan><tspan dy="${f(-d*size)}">`; });
+  return s + '</tspan>'.repeat(ouverts);
+}
+const longueur = txt => txt.replace(/[_^]\{([^}]*)\}/g, (m, sub) => sub.slice(0, Math.ceil(sub.length*.72))).length;
+function pill(x, y, txt, col=BLANC, size=8.6, o=1){
+  if(o <= 0) return '';
+  const w = Math.min(392, longueur(txt)*size*.54 + 18);
+  return `<g opacity="${op(o)}"><rect x="${f(x - w/2)}" y="${f(y - size)}" width="${f(w)}" height="${f(size*2)}" rx="${f(size)}" fill="#0A1222" fill-opacity=".86"/><text x="${f(x)}" y="${f(y)}" dy=".36em" font-size="${size}" font-weight="700" fill="${col}" text-anchor="middle">${riche(txt, size)}</text></g>`;
+}
+function texte(x, y, txt, col, size, o, ancre='middle', poids=700){
+  if(o <= 0) return '';
+  return `<text x="${f(x)}" y="${f(y)}" font-size="${size}" font-weight="${poids}" fill="${col}" text-anchor="${ancre}" opacity="${op(o)}">${riche(txt, size)}</text>`;
+}
+/* interpolation par paliers [[instant, valeur], …] */
+function paliers(P, t){
+  if(t <= P[0][0]) return P[0][1];
+  for(let i = 1; i < P.length; i++) if(t <= P[i][0]) return lerp(P[i-1][1], P[i][1], ease((t - P[i-1][0])/(P[i][0] - P[i-1][0])));
+  return P[P.length - 1][1];
+}
+
+/* ---------- briques (même style que l'animation acide-base du chapitre 1) ---------- */
+function atome(x, y, r, col, txt, o){
+  if(o <= 0) return '';
+  return `<g opacity="${op(o)}"><circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${col}"/><circle cx="${f(x - r*.32)}" cy="${f(y - r*.34)}" r="${f(r*.38)}" fill="#FFFFFF" opacity=".35"/>` +
+    (txt ? `<text x="${f(x)}" y="${f(y + r*.36)}" font-size="${f(Math.max(8, r*.85))}" font-weight="800" fill="#1A1424" text-anchor="middle">${txt}</text>` : '') + `</g>`;
+}
+function liaison(a, b, o, w=3.4){ return o > 0 ? `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="#C9CEDA" stroke-width="${w}" stroke-linecap="round" opacity="${op(o)}"/>` : ''; }
+function charge(x, y, s, o){
+  if(o <= 0) return '';
+  const col = s === '+' ? '#FFB0A8' : BLEU;
+  return `<g opacity="${op(o)}"><circle cx="${f(x)}" cy="${f(y)}" r="7" fill="#120E1C" stroke="${col}" stroke-width="1.4"/><text x="${f(x)}" y="${f(y + 3.6)}" font-size="11" font-weight="800" fill="${col}" text-anchor="middle">${s === '+' ? '+' : '−'}</text></g>`;
+}
+const H_R = 8;
+/* une molécule AH à l'échelle du bécher : d = 0, AH entière ; d = 1, A⁻ (anneau de charge) et H₃O⁺ (orange).
+   perdu : le H s'en va et disparaît (pH imposé par ailleurs) au lieu de devenir H₃O⁺ */
+function mol(x, y, base, d, o, perdu=false, sansH=false){
+  if(o <= 0) return '';
+  const bx = x - 3*d, by = y + 2*d;
+  let s = `<circle cx="${f(bx)}" cy="${f(by)}" r="5.6" fill="${base}" opacity="${op(o)}"/>`;
+  if(d > 0) s += `<circle cx="${f(bx)}" cy="${f(by)}" r="7.4" fill="none" stroke="${BLEU}" stroke-width="1.3" opacity="${op(o*d)}"/>`;
+  if(!sansH){
+    const hx = lerp(x + 7.6, x + 14, d), hy = lerp(y, y - 10, d);
+    if(perdu) s += `<circle cx="${f(hx)}" cy="${f(hy)}" r="3.2" fill="${C_H}" opacity="${op(o*(1 - d))}"/>`;
+    else s += `<circle cx="${f(hx)}" cy="${f(hy)}" r="${f(lerp(3.2, 4.4, d))}" fill="${mix(C_H, ORANGE, d)}" opacity="${op(o)}"/>`;
+  }
+  return s;
+}
+const ion = (x, y, o) => o > 0 ? `<circle cx="${f(x)}" cy="${f(y)}" r="4.4" fill="${ORANGE}" opacity="${op(o)}"/>` : '';
+function becher(bx, by, w, h, o, col='#5AA9FF', fo=.07){
+  if(o <= 0) return '';
+  return `<path d="M${bx} ${by} L${bx} ${by + h} Q${bx} ${by + h + 8} ${bx + 8} ${by + h + 8} L${bx + w - 8} ${by + h + 8} Q${bx + w} ${by + h + 8} ${bx + w} ${by + h} L${bx + w} ${by}" fill="${col}" fill-opacity="${fo}" stroke="#9AA3BC" stroke-width="1.4" opacity="${op(o)}"/>`;
+}
+/* pH-mètre : écran au-dessus du bécher, sonde plongée dedans */
+function phmetre(x, y, val, o, eclat=0){
+  if(o <= 0) return '';
+  let s = `<g opacity="${op(o)}"><line x1="${x + 24}" y1="${y + 20}" x2="${x + 24}" y2="${y + 130}" stroke="#C9CEDA" stroke-width="2.2"/><rect x="${x + 20}" y="${y + 122}" width="8" height="14" rx="3" fill="#C9CEDA"/>`;
+  s += `<rect x="${x}" y="${y}" width="52" height="20" rx="5" fill="#0A1222" stroke="${eclat > 0 ? mix('#5A6478', OR, eclat) : '#5A6478'}" stroke-width="1.2"/>`;
+  s += `<text x="${x + 26}" y="${y + 14}" font-size="10.5" font-weight="800" fill="${VERT}" text-anchor="middle">pH ${val}</text></g>`;
+  return s;
+}
+
+/* ---------- étapes 1-2 : deux béchers de 25 molécules ---------- */
+const BECHERS = [[30, 74], [212, 74]], BW = 158, BH = 160;
+const MOLS = Array.from({length:25}, (_, i) => [14 + (i % 5)*29 + (Math.floor(i/5) % 2)*8, 22 + Math.floor(i/5)*28]);
+const bouge = (i, t) => [2*Math.sin(t*1.1 + i*1.7), 2*Math.cos(t*.9 + i*2.3)];
+/* acide éthanoïque : à chaque instant, une molécule sur 25 est dissociée ; une autre prend le relais (équilibre dynamique) */
+const SUITE = [12, 3, 21, 7, 16, 1, 23, 10, 5, 18, 14, 0, 20];
+const EV = SUITE.map((i, n) => ({i, t0:2.6 + 1.9*n}));
+function dFaible(i, t){
+  let d = 0;
+  for(const e of EV) if(e.i === i) d = Math.max(d, kAt(t, e.t0, e.t0 + .7)*(1 - kAt(t, e.t0 + 1.9, e.t0 + 2.6)));
+  return d;
+}
+const enCours = t => { let best = null; for(const e of EV) if(t >= e.t0 + .7 && t < e.t0 + 1.9) best = e; return best; };
+
+/* ---------- étape 3 : échelle des pKA ---------- */
+const ECH = {y0:160, sc:16.6, x:200};
+const COUPLES = [
+  [0, 'H₃O⁺', 'H₂O', '', '', '0'],
+  [3.75, 'HCOOH', 'HCOO⁻', 'acide méthanoïque', 'ion méthanoate', '3,75'],
+  [4.76, 'CH₃COOH', 'CH₃COO⁻', 'acide éthanoïque', 'ion éthanoate', '4,76'],
+  [9.25, 'NH₄⁺', 'NH₃', 'ion ammonium', 'ammoniac', '9,25'],
+  [14, 'H₂O', 'HO⁻', '', '', '14']
+];
+
+/* ---------- étape 5 : diagrammes du couple CH₃COOH / CH₃COO⁻ ---------- */
+const G5 = {x0:50, x1:370, p0:1, p1:9, yh:244, yb:380};
+const gx5 = pH => G5.x0 + (pH - G5.p0)/(G5.p1 - G5.p0)*(G5.x1 - G5.x0);
+const gy5 = pc => G5.yb - pc/100*(G5.yb - G5.yh);
+const P5 = [[47,2.5],[49.6,2.5],[55.6,7.5],[56.2,7.5],[58.6,4.76]];
+const B5 = [240, 40, 130, 116];
+const M5 = Array.from({length:20}, (_, i) => [17 + (i % 5)*24 + (Math.floor(i/5) % 2)*6, 18 + Math.floor(i/5)*26]);
+const RANG = [7, 13, 2, 18, 10, 4, 15, 0, 11, 19, 6, 9, 16, 3, 12, 1, 17, 8, 14, 5];
+
+/* ---------- étape 6 : bleu de bromothymol ---------- */
+const P6 = [[62,4.5],[63.6,4.5],[69,9.5],[69.6,9.5],[71.6,7.1]];
+const gx6 = pH => 40 + (pH - 4)/6*320;
+const teinte = pH => { const u = pH < PKI ? clamp((pH - 6.0)/(PKI - 6.0), 0, 1)*.5 : .5 + clamp((pH - PKI)/(7.6 - PKI), 0, 1)*.5; return u < .5 ? mix(JAUNE, VERTI, u*2) : mix(VERTI, BLEUI, u*2 - 1); };
+const nomTeinte = pH => pH < 6.0 ? 'jaune' : pH > 7.6 ? 'bleue' : 'verte (teinte sensible)';
+const I6 = Array.from({length:12}, (_, i) => [24 + (i % 4)*34 + (Math.floor(i/4) % 2)*12, 60 + Math.floor(i/4)*40]);
+const RI = [5, 0, 9, 3, 11, 7, 1, 10, 4, 8, 2, 6];
+
+/* ---------- étape 7 : eau pure et solution tampon ---------- */
+const M7 = Array.from({length:20}, (_, i) => [18 + (i % 5)*29 + (Math.floor(i/4) % 2)*0, 26 + Math.floor(i/5)*32]);
+const BASE7 = i => (i + Math.floor(i/5)) % 2 === 1;      /* une particule sur deux est CH₃COO⁻ (damier) */
+const CIBLE7 = 11;                                         /* le CH₃COO⁻ qui capte le H⁺ ajouté */
+const T_GOUTTE = 76.2, T_ARR = 77.8, T_CAPT = 79.4;
+
+function draw(c){
+  const {t, k} = c;
+  const st = {};
+  let cells = '', nuc = '', sp = '', chr = '', fx = '', lab = '';
+
+  /* ===== 1-2 : acide fort, acide faible ===== */
+  const v12 = vis(t, -1, 24.4);
+  if(v12 > 0){
+    lab += texte(200, 14, 'même concentration apportée : c = 1,0 × 10⁻² mol·L⁻¹', GRIS, 8.6, v12, 'middle', 600);
+    BECHERS.forEach(([bx, by], j) => {
+      cells += becher(bx, by, BW, BH, v12);
+      lab += texte(bx + BW/2, 36, j === 0 ? 'acide chlorhydrique' : 'acide éthanoïque', BLANC, 9.4, v12);
+      MOLS.forEach(([mx, my], i) => {
+        const [dx, dy] = bouge(i + 25*j, t), x = bx + mx + dx, y = by + my + dy;
+        const d = j === 0 ? kAt(t, 1.4 + i*.05, 2.4 + i*.05) : dFaible(i, t);
+        chr += mol(x, y, j === 0 ? C_Cl : C_C, d, v12);
+        if(j === 0 && i === 6) st.cl = [x - 3*d, y + 2*d];
+        if(j === 0 && i === 18) st.h3o = [x + 14*d, y - 10*d];
+      });
+    });
+    const e = enCours(t);
+    if(e){ const [mx, my] = MOLS[e.i], [dx, dy] = bouge(e.i + 25, t); st.faible = [BECHERS[1][0] + mx + dx - 3, BECHERS[1][1] + my + dy + 2]; st.faibleH = [BECHERS[1][0] + mx + dx + 14, BECHERS[1][1] + my + dy - 10]; }
+    /* étape 1 */
+    const o1 = v12*(1 - k(11.6, 12.2));
+    lab += pill(BECHERS[0][0] + BW/2, 258, '25 sur 25 ont réagi', ROSE, 8.8, k(3, 3.8)*o1);
+    lab += pill(BECHERS[1][0] + BW/2, 258, '1 sur 25, à chaque instant', BLEU, 8.8, k(4.6, 5.4)*o1);
+    lab += pill(200, 292, 'HCl + H₂O → Cl⁻ + H₃O⁺ : réaction totale', OR, 9, k(5.8, 6.6)*o1);
+    lab += pill(200, 320, 'CH₃COOH + H₂O ⇄ CH₃COO⁻ + H₃O⁺ : réaction limitée', OR, 9, k(7, 7.8)*o1);
+    lab += pill(200, 348, 'les deux sens ont lieu en même temps : équilibre dynamique', BLANC, 8.6, k(8.4, 9.2)*o1);
+    lab += pill(200, 380, 'acide fort : réaction totale avec l\'eau', VERT, 9, k(9.8, 10.6)*o1);
+    lab += pill(200, 406, 'acide faible : réaction limitée avec l\'eau', VERT, 9, k(10.4, 11.2)*o1);
+    /* étape 2 */
+    const o2 = v12*k(12.2, 13);
+    lab += phmetre(BECHERS[0][0] + BW - 60, 46, '2,0', o2, clamp(1 - Math.abs(t - 13.4)/.6, 0, 1));
+    lab += phmetre(BECHERS[1][0] + BW - 60, 46, '3,4', o2, clamp(1 - Math.abs(t - 13.4)/.6, 0, 1));
+    lab += pill(BECHERS[0][0] + BW/2, 258, '[H₃O⁺] = 1,0 × 10⁻² mol·L⁻¹', ROSE, 8.4, v12*k(14, 14.8));
+    lab += pill(BECHERS[1][0] + BW/2, 258, '[H₃O⁺] = 4,1 × 10⁻⁴ mol·L⁻¹', BLEU, 8.4, v12*k(14.8, 15.6));
+    lab += pill(200, 292, '[H₃O⁺] = c° × 10^{−pH}', BLANC, 9, v12*k(14, 14.8));
+    lab += pill(200, 322, 'taux d\'avancement final : τ = x_{f} / x_{max} = [H₃O⁺]_{f} / c', OR, 8.8, v12*k(16.4, 17.2));
+    lab += pill(BECHERS[0][0] + BW/2, 352, 'τ = 1 (100 %)', ROSE, 9.4, v12*k(18, 18.8));
+    lab += pill(BECHERS[1][0] + BW/2, 352, 'τ = 0,041 (4 %)', BLEU, 9.4, v12*k(19, 19.8));
+    lab += pill(200, 386, 'même c, pH plus grand : l\'acide éthanoïque est plus faible', VERT, 8.8, v12*k(20.8, 21.6));
+  }
+
+  /* ===== 3 : constante d'acidité, échelle des pKA ===== */
+  const v3 = vis(t, 24.2, 37.2);
+  if(v3 > 0){
+    lab += texte(200, 18, 'constante d\'acidité du couple AH / A⁻ (sans unité)', GRIS, 8.6, v3, 'middle', 600);
+    const of = v3*k(24.8, 25.6);
+    lab += texte(146, 54, 'K_{A} =', OR, 13, of, 'end');
+    lab += texte(236, 44, '[H₃O⁺]_{éq} × [A⁻]_{éq}', OR, 11, of);
+    lab += `<line x1="160" y1="51" x2="312" y2="51" stroke="${OR}" stroke-width="1.4" opacity="${op(of)}"/>`;
+    lab += texte(236, 67, '[AH]_{éq} × c°', OR, 11, of);
+    lab += pill(200, 94, 'acide éthanoïque : K_{A} = (4,1 × 10⁻⁴)² / (1,0 × 10⁻² − 4,1 × 10⁻⁴) = 1,7 × 10⁻⁵', BLANC, 8, v3*k(26.2, 27));
+    lab += pill(200, 120, 'pK_{A} = −log K_{A} = 4,76', VERT, 8.8, v3*k(27.4, 28.2));
+    /* l'axe */
+    const oa = v3*k(28.4, 29.2), Y = p => ECH.y0 + p*ECH.sc;
+    sp += `<line x1="${ECH.x}" y1="${Y(0) - 8}" x2="${ECH.x}" y2="${f(Y(14) + 8)}" stroke="#C9CEDA" stroke-width="2" opacity="${op(oa)}"/>`;
+    lab += texte(ECH.x, Y(0) - 14, 'pK_{A}', BLANC, 9, oa);
+    lab += texte(150, Y(0) - 14, 'acides', ROSE, 8.6, oa);
+    lab += texte(250, Y(0) - 14, 'bases', BLEU, 8.6, oa);
+    COUPLES.forEach(([p, ac, ba, nA, nB, val], n) => {
+      const o = v3*k(29 + n*.55, 29.6 + n*.55), y = Y(p), hl = p === PKA ? k(31.6, 32.4) : 0;
+      sp += `<line x1="${ECH.x - 6}" y1="${f(y)}" x2="${ECH.x + 6}" y2="${f(y)}" stroke="#C9CEDA" stroke-width="2" opacity="${op(o)}"/>`;
+      if(hl > 0) sp += `<rect x="50" y="${f(y - 8)}" width="300" height="16" rx="8" fill="${OR}" fill-opacity="${op(.16*hl)}" opacity="${op(o)}"/>`;
+      lab += texte(178, y + 3.5, ac, ROSE, 9.4, o, 'end');
+      lab += texte(222, y + 3.5, ba, BLEU, 9.4, o, 'start');
+      lab += `<g opacity="${op(o)}"><rect x="${ECH.x - 15}" y="${f(y - 6.5)}" width="30" height="13" rx="6.5" fill="#0A1222" stroke="#5A6478"/><text x="${ECH.x}" y="${f(y + 3)}" font-size="8" font-weight="800" fill="${BLANC}" text-anchor="middle">${val}</text></g>`;
+      if(nA) lab += texte(120, y + 3, nA, GRIS, 7.6, o, 'end', 600);
+      if(nB) lab += texte(280, y + 3, nB, GRIS, 7.6, o, 'start', 600);
+    });
+    lab += texte(14, Y(0) - 26, 'HCl, HNO₃ : acides forts, transformés entièrement en H₃O⁺', GRIS, 7.8, v3*k(30.8, 31.6), 'start', 600);
+    /* flèches de force */
+    const ofl = v3*k(32.6, 33.4);
+    sp += `<g opacity="${op(ofl)}" stroke="${ROSE}" stroke-width="2" fill="none" stroke-linecap="round"><line x1="30" y1="${f(Y(14))}" x2="30" y2="${f(Y(0) + 4)}"/><path d="M25 ${f(Y(0) + 11)} L30 ${f(Y(0) + 4)} L35 ${f(Y(0) + 11)}"/></g>`;
+    sp += `<g opacity="${op(ofl)}" stroke="${BLEU}" stroke-width="2" fill="none" stroke-linecap="round"><line x1="370" y1="${f(Y(0))}" x2="370" y2="${f(Y(14) - 4)}"/><path d="M365 ${f(Y(14) - 11)} L370 ${f(Y(14) - 4)} L375 ${f(Y(14) - 11)}"/></g>`;
+    lab += `<text transform="translate(21 ${f(Y(7))}) rotate(-90)" font-size="8.4" font-weight="700" fill="${ROSE}" text-anchor="middle" opacity="${op(ofl)}">acide de plus en plus fort</text>`;
+    lab += `<text transform="translate(383 ${f(Y(7))}) rotate(90)" font-size="8.4" font-weight="700" fill="${BLEU}" text-anchor="middle" opacity="${op(ofl)}">base de plus en plus forte</text>`;
+    lab += pill(200, 412, 'pK_{A} petit (K_{A} grand) : acide fort, base conjuguée faible', VERT, 8.6, v3*k(34, 34.8));
+    st.eth = [ECH.x + 15, Y(PKA)];
+  }
+
+  /* ===== 4 : autoprotolyse de l'eau ===== */
+  const v4 = vis(t, 37, 47.2);
+  if(v4 > 0){
+    const M = {chr:'', sp:'', fx:''};
+    const A = [140, 120], B = [260, 120];
+    const hA = [[A[0] - 15, A[1] - 19], [A[0] - 15, A[1] + 19]], hB = [[B[0] + 15, B[1] - 19]];
+    const H0 = [B[0] - 24, B[1]], cible = [A[0] + 24, A[1]];
+    /* le H⁺ passe de la molécule de droite à celle de gauche, puis revient : équilibre */
+    const u = kAt(t, 38.4, 40.4)*(1 - kAt(t, 43.6, 45.4));
+    const H = [lerp(H0[0], cible[0], u), lerp(H0[1], cible[1], u) - 36*4*u*(1 - u)];
+    hA.forEach(h => { M.chr += liaison(A, h, v4); });
+    hB.forEach(h => { M.chr += liaison(B, h, v4); });
+    M.chr += liaison(B, H0, v4*(1 - lin(u, .05, .25))) + liaison(A, cible, v4*lin(u, .8, .97));
+    M.chr += atome(A[0], A[1], 14, C_O, 'O', v4) + atome(B[0], B[1], 14, C_O, 'O', v4);
+    hA.concat(hB).forEach(h => { M.chr += atome(h[0], h[1], H_R, C_H, 'H', v4); });
+    M.chr += atome(H[0], H[1], H_R, C_H, 'H', v4);
+    const oi = v4*lin(u, .85, 1);
+    M.sp += charge(A[0] - 2, A[1] - 34, '+', oi) + charge(B[0] + 2, B[1] - 34, '−', oi);
+    M.fx += flash(cible[0], cible[1], 40.4, 1);
+    const TF = 'translate(200 112) scale(1.2) translate(-200 -120)', tp = p => [200 + (p[0] - 200)*1.2, 112 + (p[1] - 120)*1.2];
+    chr += `<g transform="${TF}">${M.chr}</g>`; sp += `<g transform="${TF}">${M.sp}</g>`; fx += `<g transform="${TF}">${M.fx}</g>`;
+    st.hT = tp(H);
+    lab += texte(tp(A)[0], 172, 'H₃O⁺', ORANGE, 10, oi) + texte(tp(B)[0], 172, 'HO⁻', BLEU, 10, oi);
+    lab += pill(200, 230, '2 H₂O ⇄ H₃O⁺ + HO⁻ : autoprotolyse de l\'eau', OR, 9.2, v4*k(40.8, 41.6));
+    lab += pill(200, 260, 'K_{e} = [H₃O⁺]_{éq} × [HO⁻]_{éq} / (c°)² = 1,0 × 10⁻¹⁴ à 25 °C', VERT, 8.8, v4*k(41.8, 42.6));
+    lab += pill(200, 290, 'eau pure : [H₃O⁺] = [HO⁻] = 1,0 × 10⁻⁷ mol·L⁻¹, pH = 7,0', BLANC, 8.6, v4*k(43, 43.8));
+    lab += pill(200, 316, 'environ une molécule sur 550 millions est un ion H₃O⁺', GRIS, 8.2, v4*k(43.8, 44.6));
+    lab += pill(200, 348, 'soude à 1,0 × 10⁻² mol·L⁻¹ : [H₃O⁺] = K_{e} × (c°)² / [HO⁻]', BLANC, 8.4, v4*k(44.8, 45.6));
+    lab += pill(200, 374, '= 1,0 × 10⁻¹² mol·L⁻¹, donc pH = 12,0', BLANC, 8.6, v4*k(45.2, 46));
+    lab += pill(200, 406, 'couples H₃O⁺ / H₂O (pK_{A} = 0) et H₂O / HO⁻ (pK_{A} = 14)', OR, 8.4, v4*k(45.8, 46.6));
+  }
+
+  /* ===== 5 : prédominance et distribution ===== */
+  const v5 = vis(t, 47, 62.2);
+  if(v5 > 0){
+    const pH = paliers(P5, t), fA = fracA(pH, PKA), pA = 100*fA, pAH = 100 - pA;
+    lab += texte(200, 16, 'couple CH₃COOH / CH₃COO⁻, pK_{A} = 4,76', GRIS, 8.8, v5, 'middle', 600);
+    /* bécher : 20 molécules, la part de CH₃COO⁻ suit le pH */
+    const [bx, by, bw, bh] = B5;
+    cells += becher(bx, by, bw, bh, v5);
+    M5.forEach(([mx, my], i) => {
+      const [dx, dy] = bouge(i, t), d = clamp(fA*20 - RANG[i], 0, 1);
+      chr += mol(bx + mx + dx, by + my + dy, C_C, d, v5, true);
+    });
+    lab += pill(120, 52, 'pH = ' + virg(pH, 2), VERT, 11, v5);
+    lab += pill(120, 84, 'CH₃COOH : ' + virg(pAH, 1) + ' %', ROSE, 9.4, v5);
+    lab += pill(120, 112, 'CH₃COO⁻ : ' + virg(pA, 1) + ' %', BLEU, 9.4, v5);
+    lab += texte(120, 140, 'pH imposé par ajout d\'acide ou de base', GRIS, 7.8, v5, 'middle', 600);
+    /* diagramme de prédominance */
+    const xk = gx5(PKA), op5 = v5*k(48, 48.8);
+    sp += `<g opacity="${op(op5)}"><rect x="${G5.x0}" y="180" width="${f(xk - G5.x0)}" height="20" fill="${ROSE}" fill-opacity=".22" stroke="${ROSE}" stroke-opacity=".6"/><rect x="${f(xk)}" y="180" width="${f(G5.x1 - xk)}" height="20" fill="${BLEU}" fill-opacity=".22" stroke="${BLEU}" stroke-opacity=".6"/></g>`;
+    lab += texte((G5.x0 + xk)/2, 194, 'CH₃COOH prédomine', ROSE, 8.6, op5);
+    lab += texte((xk + G5.x1)/2, 194, 'CH₃COO⁻ prédomine', BLEU, 8.6, op5);
+    lab += texte(xk, 174, 'pK_{A} = 4,76', OR, 8.6, op5);
+    lab += texte(G5.x1, 213, 'pH', GRIS, 8, op5, 'end', 600);
+    lab += texte(14, 168, 'prédominance', GRIS, 7.8, op5, 'start', 600);
+    /* diagramme de distribution */
+    const od = v5*k(48.6, 49.4);
+    let s = `<g opacity="${op(od)}"><line x1="${G5.x0}" y1="${G5.yb}" x2="${G5.x1}" y2="${G5.yb}" stroke="#7D8AA8"/><line x1="${G5.x0}" y1="${G5.yh}" x2="${G5.x0}" y2="${G5.yb}" stroke="#7D8AA8"/>`;
+    for(const p of [0, 50, 100]) s += `<line x1="${G5.x0 - 4}" y1="${f(gy5(p))}" x2="${G5.x1}" y2="${f(gy5(p))}" stroke="#7D8AA8" stroke-opacity="${p ? .25 : 0}"/><text x="${G5.x0 - 7}" y="${f(gy5(p) + 3)}" font-size="7.6" fill="${GRIS}" text-anchor="end">${p} %</text>`;
+    for(let p = G5.p0; p <= G5.p1; p++) s += `<line x1="${f(gx5(p))}" y1="${G5.yb}" x2="${f(gx5(p))}" y2="${G5.yb + 4}" stroke="#7D8AA8"/><text x="${f(gx5(p))}" y="${G5.yb + 13}" font-size="7.6" fill="${GRIS}" text-anchor="middle">${p}</text>`;
+    s += `<line x1="${f(xk)}" y1="${G5.yh - 6}" x2="${f(xk)}" y2="${G5.yb}" stroke="${OR}" stroke-dasharray="3 3" stroke-opacity=".7"/></g>`;
+    sp += s;
+    let cAH = '', cA = '';
+    for(let p = G5.p0; p <= G5.p1 + 1e-9; p += .05){ const a = 100*fracA(p, PKA); cAH += (cAH ? 'L' : 'M') + f(gx5(p)) + ' ' + f(gy5(100 - a)); cA += (cA ? 'L' : 'M') + f(gx5(p)) + ' ' + f(gy5(a)); }
+    const tr = k(49, 50.6);
+    chr += `<path d="${cAH}" fill="none" stroke="${ROSE}" stroke-width="2.2" stroke-dasharray="600" stroke-dashoffset="${f(600*(1 - tr))}" opacity="${op(od)}"/>`;
+    chr += `<path d="${cA}" fill="none" stroke="${BLEU}" stroke-width="2.2" stroke-dasharray="600" stroke-dashoffset="${f(600*(1 - tr))}" opacity="${op(od)}"/>`;
+    lab += texte(gx5(1.4), gy5(100) - 6, '% CH₃COOH', ROSE, 8, od*tr, 'start');
+    lab += texte(gx5(8.8), gy5(100) - 6, '% CH₃COO⁻', BLEU, 8, od*tr, 'end');
+    lab += texte(14, 236, 'distribution', GRIS, 7.8, od, 'start', 600);
+    /* curseur de pH */
+    const oc = v5*k(49.2, 49.8), xc = gx5(pH);
+    sp += `<line x1="${f(xc)}" y1="176" x2="${f(xc)}" y2="${G5.yb}" stroke="${VERT}" stroke-width="1.6" opacity="${op(oc)}"/>`;
+    fx += `<circle cx="${f(xc)}" cy="${f(gy5(pAH))}" r="4.2" fill="${ROSE}" opacity="${op(oc)}"/><circle cx="${f(xc)}" cy="${f(gy5(pA))}" r="4.2" fill="${BLEU}" opacity="${op(oc)}"/>`;
+    st.croix = [xk, gy5(50)];
+    /* message selon le pH */
+    const om = v5*k(50, 50.8);
+    const msg = Math.abs(pH - PKA) < .06 ? 'pH = pK_{A} : 50 % de chaque forme' : pH < PKA ? 'pH < pK_{A} : l\'acide CH₃COOH prédomine' : 'pH > pK_{A} : la base CH₃COO⁻ prédomine';
+    const col = Math.abs(pH - PKA) < .06 ? OR : pH < PKA ? ROSE : BLEU;
+    lab += pill(200, 412, msg, col, 9, om);
+  }
+
+  /* ===== 6 : indicateur coloré ===== */
+  const v6 = vis(t, 62, 73.2);
+  if(v6 > 0){
+    const pH = paliers(P6, t), fI = fracA(pH, PKI), coul = teinte(pH);
+    lab += texte(200, 16, 'bleu de bromothymol (BBT) : couple HInd / Ind⁻, pK_{A} ≈ 7,1', GRIS, 8.6, v6, 'middle', 600);
+    cells += becher(30, 36, 150, 160, v6, coul, .62);
+    I6.forEach(([mx, my], i) => {
+      const [dx, dy] = bouge(i + 40, t), d = clamp(fI*12 - RI[i], 0, 1), x = 30 + mx + dx, y = 36 + my + dy;
+      chr += `<circle cx="${f(x)}" cy="${f(y)}" r="6" fill="${mix(JAUNE, BLEUI, d)}" stroke="#0A1222" stroke-width="1" opacity="${op(v6)}"/>`;
+      chr += `<circle cx="${f(lerp(x + 8, x + 15, d))}" cy="${f(lerp(y, y - 9, d))}" r="3" fill="${C_H}" opacity="${op(v6*(1 - d))}"/>`;
+    });
+    lab += pill(290, 52, 'pH = ' + virg(pH, 1), VERT, 11, v6);
+    lab += pill(290, 84, 'HInd (jaune) : ' + virg(100*(1 - fI), 1) + ' %', JAUNE, 9, v6);
+    lab += pill(290, 112, 'Ind⁻ (bleu) : ' + virg(100*fI, 1) + ' %', '#7FA8FF', 9, v6);
+    lab += pill(290, 146, 'teinte : ' + nomTeinte(pH), coul === JAUNE ? JAUNE : BLANC, 9, v6);
+    /* bande de teintes */
+    const ob = v6*k(62.8, 63.6), x6 = gx6(6.0), x76 = gx6(7.6);
+    sp += `<g opacity="${op(ob)}"><rect x="40" y="236" width="${f(x6 - 40)}" height="22" fill="${JAUNE}" fill-opacity=".75"/><rect x="${f(x6)}" y="236" width="${f(x76 - x6)}" height="22" fill="url(#virage)" fill-opacity=".85"/><rect x="${f(x76)}" y="236" width="${f(360 - x76)}" height="22" fill="${BLEUI}" fill-opacity=".85"/><rect x="40" y="236" width="320" height="22" fill="none" stroke="#C9CEDA" stroke-opacity=".6"/></g>`;
+    for(let p = 4; p <= 10; p++) lab += texte(gx6(p), 216, String(p), GRIS, 7.8, ob, 'middle', 600);
+    lab += texte(gx6(5), 250.5, 'jaune', '#3A2E00', 8.6, ob);
+    lab += texte(gx6(8.8), 250.5, 'bleu', '#F2F5FA', 8.6, ob);
+    lab += texte(374, 251, 'pH', GRIS, 8, ob, 'end', 600);
+    /* zone de virage */
+    const oz = v6*k(70, 70.8);
+    sp += `<g opacity="${op(oz)}" stroke="${OR}" stroke-width="1.4" fill="none"><path d="M${f(x6)} 264 L${f(x6)} 270 L${f(x76)} 270 L${f(x76)} 264"/><line x1="${f(gx6(PKI))}" y1="230" x2="${f(gx6(PKI))}" y2="264" stroke-dasharray="2 2"/></g>`;
+    lab += texte((x6 + x76)/2, 284, 'zone de virage : 6,0 à 7,6', OR, 8.8, oz);
+    /* curseur */
+    const xc = gx6(pH), oc = v6*k(63.2, 63.8);
+    sp += `<path d="M${f(xc)} 233 L${f(xc - 6)} 223 L${f(xc + 6)} 223 Z" fill="${VERT}" opacity="${op(oc)}"/><line x1="${f(xc)}" y1="233" x2="${f(xc)}" y2="261" stroke="${VERT}" stroke-width="2" opacity="${op(oc)}"/>`;
+    st.bbt = [180, 150];
+    lab += pill(200, 316, 'hors de la zone de virage, une forme impose sa couleur', BLANC, 8.8, v6*k(68.4, 69.2));
+    lab += pill(200, 344, 'zone de virage ≈ pK_{A} ± 1', VERT, 9.2, v6*k(70.6, 71.4));
+    lab += pill(200, 376, 'titrage : on choisit l\'indicateur dont la zone de virage', BLANC, 8.6, v6*k(71.4, 72.2));
+    lab += pill(200, 400, 'est contenue dans le saut de pH', BLANC, 8.6, v6*k(71.4, 72.2));
+  }
+
+  /* ===== 7 : solution tampon ===== */
+  const v7 = vis(t, 73, 87.2);
+  if(v7 > 0){
+    lab += texte(200, 14, '100 mL dans chaque bécher · ajout de 1,0 × 10⁻³ mol de H₃O⁺', GRIS, 8.4, v7, 'middle', 600);
+    BECHERS.forEach(([bx, by], j) => {
+      cells += becher(bx, by, BW, BH, v7);
+      lab += texte(bx + BW/2, 36, j === 0 ? 'eau pure' : 'tampon : 0,10 mol·L⁻¹ de chaque', BLANC, j === 0 ? 9.4 : 8.6, v7);
+    });
+    /* les gouttes */
+    const g = kAt(t, T_GOUTTE, T_ARR);
+    BECHERS.forEach(([bx, by], j) => {
+      const xg = bx + BW/2 - 14, og = v7*k(74.6, 75.4)*(1 - k(81, 81.8));
+      sp += `<g opacity="${op(og)}"><rect x="${xg - 4}" y="52" width="8" height="13" rx="2" fill="#C9CEDA"/><path d="M${xg - 2.5} 65 L${xg} 72 L${xg + 2.5} 65 Z" fill="#C9CEDA"/><ellipse cx="${xg}" cy="52" rx="7" ry="4.5" fill="#6E7891"/></g>`;
+    });
+    /* eau pure : l'ion ajouté reste libre */
+    const xw = BECHERS[0][0] + BW/2 - 14;
+    if(t >= T_GOUTTE - .2){
+      const ph = [xw, lerp(74, BECHERS[0][1] + 70, g)], wob = g >= 1 ? [6*Math.sin(t*.9), 4*Math.cos(t*1.2)] : [0, 0];
+      chr += ion(ph[0] + wob[0], ph[1] + wob[1], v7);
+    }
+    /* tampon : 10 CH₃COOH et 10 CH₃COO⁻ */
+    const [tx, ty] = BECHERS[1];
+    let cible = null;
+    M7.forEach(([mx, my], i) => {
+      const [dx, dy] = bouge(i + 60, t), x = tx + mx + dx, y = ty + my + dy;
+      if(!BASE7(i)) chr += mol(x, y, C_C, 0, v7);
+      else if(i !== CIBLE7) chr += mol(x, y, C_C, 1, v7, false, true);
+      else cible = [x, y];
+    });
+    const xb = tx + BW/2 - 14;
+    if(cible){
+      const [x, y] = cible;
+      if(t < T_ARR + .2){
+        chr += mol(x, y, C_C, 1, v7, false, true);
+        if(t >= T_GOUTTE - .2) chr += ion(xb, lerp(74, ty + 14, g), v7);
+      } else {
+        /* l'ion H₃O⁺ va vers le CH₃COO⁻, lui cède H⁺ : CH₃COOH + H₂O (eau non dessinée) */
+        const u = kAt(t, T_ARR + .2, T_CAPT), w = kAt(t, T_CAPT, T_CAPT + 1.2);
+        const hx = lerp(xb, x + 14, u), hy = lerp(ty + 14, y - 10, u);
+        if(w <= 0){ chr += mol(x, y, C_C, 1, v7, false, true) + ion(hx, hy, v7); }
+        else chr += mol(x, y, C_C, 1 - w, v7);
+        st.capt = [x, y];
+      }
+      fx += flash(x + 6, y - 4, T_CAPT + .8, 1);
+    }
+    lab += phmetre(BECHERS[0][0] + BW - 60, 46, t < T_ARR ? '7,00' : '2,00', v7*k(73.6, 74.4), clamp(1 - Math.abs(t - T_ARR - .2)/.6, 0, 1));
+    lab += phmetre(BECHERS[1][0] + BW - 60, 46, t < T_CAPT + 1.2 ? '4,76' : '4,67', v7*k(73.6, 74.4), clamp(1 - Math.abs(t - T_CAPT - 1.4)/.6, 0, 1));
+    const nAH = t < T_CAPT + .8 ? 10 : 11, nA = 20 - nAH;
+    lab += pill(BECHERS[0][0] + BW/2, 258, 'H₃O⁺ ajouté : il reste libre', ROSE, 8.4, v7*k(78.4, 79.2));
+    lab += pill(BECHERS[1][0] + BW/2, 258, nAH + ' CH₃COOH · ' + nA + ' CH₃COO⁻', BLEU, 8.4, v7*k(74.6, 75.4));
+    lab += pill(200, 290, 'CH₃COO⁻ + H₃O⁺ → CH₃COOH + H₂O', OR, 9.2, v7*k(81, 81.8));
+    lab += pill(200, 318, 'eau pure : le pH chute de 7,00 à 2,00', KO, 9, v7*k(82, 82.8));
+    lab += pill(200, 344, 'tampon : il passe de 4,76 à 4,67 seulement', VERT, 9, v7*k(82.8, 83.6));
+    lab += pill(200, 376, 'pH = pK_{A} + log([A⁻]_{éq} / [AH]_{éq}) = 4,76 + log(9 / 11)', BLANC, 8.4, v7*k(84, 84.8));
+    lab += pill(200, 406, 'tampon : AH et A⁻ en quantités voisines, pH ≈ pK_{A}', VERT, 8.8, v7*k(85, 85.8));
+  }
+
+  /* ===== 8 : bilan ===== */
+  const v8 = vis(t, 87, 99);
+  if(v8 > 0){
+    lab += texte(200, 22, 'à retenir', GRIS, 9.4, v8, 'middle', 700);
+    const L = [
+      ['acide fort : réaction totale avec l\'eau, τ = 1', ROSE],
+      ['acide faible : réaction limitée, τ < 1, pH > −log(c / c°)', BLEU],
+      ['K_{A} = [H₃O⁺]_{éq} [A⁻]_{éq} / ([AH]_{éq} c°) ; pK_{A} = −log K_{A}', OR],
+      ['pK_{A} petit : acide fort ; pK_{A} grand : base conjuguée forte', OR],
+      ['K_{e} = [H₃O⁺]_{éq} [HO⁻]_{éq} / (c°)² = 1,0 × 10⁻¹⁴ à 25 °C', VERT],
+      ['pH < pK_{A} : AH prédomine ; pH > pK_{A} : A⁻ prédomine', BLANC],
+      ['pH = pK_{A} : 50 % de chaque forme', BLANC],
+      ['indicateur : zone de virage ≈ pK_{A} ± 1, dans le saut de pH', JAUNE],
+      ['tampon : pH ≈ pK_{A}, varie peu par ajout modéré ou dilution', VERT]
+    ];
+    L.forEach(([txt, col], n) => { lab += pill(200, 56 + n*41, txt, col, 8.6, v8*k(87.6 + n*.9, 88.4 + n*.9)); });
+  }
+  return {cells, nuc, sp, chr, fx, lab, st};
+}
+
+const SCENES = [
+ {t:0, e:12, title:"1. Même concentration, deux comportements",
+  text:"On dissout dans l'eau, à la même concentration apportée c = 1,0 × 10<sup>−2</sup> mol·L<sup>−1</sup>, du chlorure d'hydrogène HCl et de l'acide éthanoïque CH<sub>3</sub>COOH. Dans le premier bécher, <strong>toutes</strong> les molécules HCl ont cédé leur H<sup>+</sup> à l'eau : il n'y a plus que des ions Cl<sup>−</sup> et H<sub>3</sub>O<sup>+</sup>. Dans le second, <strong>une molécule sur 25 seulement</strong> est dissociée à chaque instant, et ce n'est jamais la même : des molécules se dissocient pendant que des ions se recombinent. Les deux sens ont lieu en même temps, à la même vitesse : c'est un <strong>équilibre dynamique</strong>, noté ⇄. HCl est un <strong>acide fort</strong> (réaction totale avec l'eau), l'acide éthanoïque un <strong>acide faible</strong>.",
+  state:"Acide fort : réaction totale · acide faible : réaction limitée, équilibre"},
+ {t:12, e:24, title:"2. Le pH et le taux d'avancement final",
+  text:"Le pH-mètre indique <strong>2,0</strong> pour l'acide chlorhydrique et <strong>3,4</strong> pour l'acide éthanoïque. Avec [H<sub>3</sub>O<sup>+</sup>] = c° × 10<sup>−pH</sup> : 1,0 × 10<sup>−2</sup> mol·L<sup>−1</sup> d'un côté, 4,1 × 10<sup>−4</sup> mol·L<sup>−1</sup> de l'autre. Le taux d'avancement final τ = x<sub>f</sub> / x<sub>max</sub> vaut ici [H<sub>3</sub>O<sup>+</sup>]<sub>f</sub> / c : <strong>τ = 1</strong> pour l'acide fort, <strong>τ = 0,041</strong> (environ 4 %) pour l'acide éthanoïque. À concentration égale, l'acide le plus faible donne le pH le plus grand.",
+  state:"τ = 1 : acide fort · τ < 1 : acide faible"},
+ {t:24, e:37, title:"3. La constante d'acidité et l'échelle des pKA",
+  text:"À l'équilibre, le quotient de réaction du couple AH / A<sup>−</sup> atteint une valeur qui ne dépend que de la température : la <strong>constante d'acidité</strong> K<sub>A</sub> = [H<sub>3</sub>O<sup>+</sup>]<sub>éq</sub> × [A<sup>−</sup>]<sub>éq</sub> / ([AH]<sub>éq</sub> × c°), sans unité. Pour l'acide éthanoïque, avec les concentrations de l'étape 2 : K<sub>A</sub> = 1,7 × 10<sup>−5</sup>, soit <strong>pK<sub>A</sub> = −log K<sub>A</sub> = 4,76</strong>. Plus K<sub>A</sub> est grand (pK<sub>A</sub> petit), plus l'acide cède facilement H<sup>+</sup> : <strong>plus pK<sub>A</sub> est petit, plus l'acide est fort</strong>, et plus sa base conjuguée est faible. L'acide méthanoïque (3,75) est plus fort que l'acide éthanoïque (4,76) ; l'ammoniac (couple NH<sub>4</sub><sup>+</sup> / NH<sub>3</sub>, 9,25) est une base plus forte que l'ion éthanoate.",
+  state:"pKA petit : acide fort · pKA grand : base forte"},
+ {t:37, e:47, title:"4. L'autoprotolyse de l'eau",
+  text:"Même pure, l'eau contient quelques ions : une molécule d'eau cède H<sup>+</sup> à une autre, 2 H<sub>2</sub>O ⇄ H<sub>3</sub>O<sup>+</sup> + HO<sup>−</sup>, et la réaction inverse a lieu aussitôt. C'est l'<strong>autoprotolyse de l'eau</strong>. Sa constante est le <strong>produit ionique de l'eau</strong> : K<sub>e</sub> = [H<sub>3</sub>O<sup>+</sup>]<sub>éq</sub> × [HO<sup>−</sup>]<sub>éq</sub> / (c°)<sup>2</sup> = <strong>1,0 × 10<sup>−14</sup></strong> à 25 °C. Dans l'eau pure, [H<sub>3</sub>O<sup>+</sup>] = [HO<sup>−</sup>] = 1,0 × 10<sup>−7</sup> mol·L<sup>−1</sup> et pH = 7,0. K<sub>e</sub> relie les deux concentrations dans toute solution aqueuse : dans une solution de soude à 1,0 × 10<sup>−2</sup> mol·L<sup>−1</sup>, [H<sub>3</sub>O<sup>+</sup>] = 1,0 × 10<sup>−12</sup> mol·L<sup>−1</sup> et pH = 12,0. L'eau appartient à deux couples : H<sub>3</sub>O<sup>+</sup> / H<sub>2</sub>O (pK<sub>A</sub> = 0) et H<sub>2</sub>O / HO<sup>−</sup> (pK<sub>A</sub> = 14).",
+  state:"Ke = 1,0 × 10⁻¹⁴ à 25 °C · eau pure : pH = 7,0"},
+ {t:47, e:62, title:"5. Diagrammes de prédominance et de distribution",
+  text:"On impose le pH d'une solution d'acide éthanoïque (par ajout d'acide ou de base) et on regarde sa composition. La relation <strong>pH = pK<sub>A</sub> + log([A<sup>−</sup>]<sub>éq</sub> / [AH]<sub>éq</sub>)</strong> découle de K<sub>A</sub>. Si <strong>pH &lt; pK<sub>A</sub></strong>, l'acide CH<sub>3</sub>COOH prédomine ; si <strong>pH &gt; pK<sub>A</sub></strong>, c'est la base CH<sub>3</sub>COO<sup>−</sup> : c'est le <strong>diagramme de prédominance</strong>. Le <strong>diagramme de distribution</strong> donne les pourcentages des deux formes en fonction du pH : les deux courbes se croisent à 50 % pour <strong>pH = pK<sub>A</sub></strong>. Une unité plus loin (pH = pK<sub>A</sub> ± 1), une forme est dix fois plus abondante que l'autre (91 % contre 9 %).",
+  state:"pH < pKA : AH prédomine · pH > pKA : A⁻ prédomine"},
+ {t:62, e:73, title:"6. Un indicateur coloré : le bleu de bromothymol",
+  text:"Un indicateur coloré est un couple acide-base HInd / Ind<sup>−</sup> dont les deux formes n'ont pas la même couleur. Pour le bleu de bromothymol (pK<sub>A</sub> ≈ 7,1), HInd est <strong>jaune</strong> et Ind<sup>−</sup> est <strong>bleu</strong>. Quand le pH monte, la forme bleue devient majoritaire et la solution change de teinte. Entre environ 6,0 et 7,6, aucune forme ne l'emporte assez pour imposer sa couleur : la solution est <strong>verte</strong>, c'est la <strong>teinte sensible</strong>. Cet intervalle est la <strong>zone de virage</strong>, environ pK<sub>A</sub> ± 1. Pour repérer l'équivalence d'un titrage, on choisit un indicateur dont la zone de virage est <strong>contenue dans le saut de pH</strong>.",
+  state:"Zone de virage ≈ pKA ± 1, dans le saut de pH"},
+ {t:73, e:87, title:"7. Une solution tampon",
+  text:"Le bécher de droite contient autant d'acide éthanoïque que d'ions éthanoate (0,10 mol·L<sup>−1</sup> de chacun) : son pH vaut pK<sub>A</sub> = 4,76. On ajoute dans chaque bécher la même petite quantité d'acide fort, 1,0 × 10<sup>−3</sup> mol d'ions H<sub>3</sub>O<sup>+</sup>. Dans l'eau pure, rien ne les consomme : le pH chute de 7,00 à 2,00. Dans le tampon, un ion CH<sub>3</sub>COO<sup>−</sup> capte le H<sup>+</sup> : CH<sub>3</sub>COO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> → CH<sub>3</sub>COOH + H<sub>2</sub>O. Le rapport [A<sup>−</sup>] / [AH] passe de 10 / 10 à 9 / 11, et le pH de 4,76 à <strong>4,67</strong> seulement. Une <strong>solution tampon</strong> contient un acide faible et sa base conjuguée en quantités voisines : son pH est proche du pK<sub>A</sub> et <strong>varie peu</strong> par ajout modéré d'acide ou de base, ou par dilution modérée (le rapport [A<sup>−</sup>] / [AH] ne change pas quand on dilue).",
+  state:"Tampon : pH ≈ pKA, peu sensible aux ajouts modérés"},
+ {t:87, e:98, title:"8. Bilan",
+  text:"La force d'un acide se lit sur sa réaction avec l'eau : <strong>totale</strong> pour un acide fort (τ = 1), <strong>limitée</strong> pour un acide faible (τ &lt; 1). Pour un acide faible, la constante d'acidité K<sub>A</sub> mesure cette force : plus pK<sub>A</sub> est petit, plus l'acide est fort. Le pK<sub>A</sub> sert aussi de repère sur l'axe des pH : il sépare les domaines de prédominance de l'acide et de la base, fixe la zone de virage d'un indicateur et le pH d'une solution tampon. Le produit ionique de l'eau, K<sub>e</sub> = 1,0 × 10<sup>−14</sup> à 25 °C, relie [H<sub>3</sub>O<sup>+</sup>] et [HO<sup>−</sup>] dans toute solution aqueuse.",
+  state:"Acide fort, acide faible, KA, Ke, prédominance, indicateur, tampon"}
+];
+
+const CALL = [
+  {a:4.2, b:10.6, text:"Cl⁻ et H₃O⁺ partout", lab:[109,56], anc:st => st.cl && st.h3o ? [st.cl, st.h3o] : [], col:ROSE},
+  {a:5, b:11.4, text:"un CH₃COO⁻ et un H₃O⁺", lab:[291,56], anc:st => st.faible ? [st.faible, st.faibleH] : [], col:BLEU},
+  {a:31.8, b:35.4, text:"pKA calculé à l'étape 2", lab:[290,274], anc:st => st.eth ? [st.eth] : [], col:OR},
+  {a:39, b:43.2, text:"un H⁺ passe d'une molécule à l'autre", lab:[200,32], anc:st => st.hT ? [st.hT] : [], col:OR},
+  {a:58.8, b:62, text:"50 % / 50 % : pH = pKA", lab:[296,302], anc:st => st.croix ? [st.croix] : [], col:OR},
+  {a:79.6, b:83.4, text:"CH₃COO⁻ capte H⁺", lab:[291,228], anc:st => st.capt ? [st.capt] : [], col:BLEU}
+];
+
+const CUES = [[.2,'step'],[1.6,'spark'],[2.8,'pop'],[6,'good'],[12.2,'step'],[13.2,'pop'],[19,'good'],[24.4,'step'],[25.4,'pop'],[29,'dup'],[32,'pinch'],[37.2,'step'],[39.8,'flip'],[44.6,'flip'],[47.2,'step'],[50,'whoosh'],[56.4,'whoosh'],[59,'good'],[62.2,'step'],[64,'whoosh'],[70,'pinch'],[73.2,'step'],[76.4,'pop'],[80,'fuse'],[83,'good'],[87.2,'step'],[95.4,'final']];
+
+const QUIZ = [
+ {q:"Deux acides ont la même concentration apportée, 1,0 × 10⁻² mol·L⁻¹. Le premier donne un pH de 2,0, le second un pH de 3,4. On en déduit que…",
+  o:["le second est un acide faible : sa réaction avec l'eau est limitée","le second est un acide fort : sa réaction avec l'eau est totale","le premier est un acide faible : sa réaction avec l'eau est limitée"], a:0,
+  ex:"Si la réaction avec l'eau était totale, on aurait [H<sub>3</sub>O<sup>+</sup>] = c, donc pH = 2,0 : c'est le cas du premier. Pour le second, [H<sub>3</sub>O<sup>+</sup>] = 10<sup>−3,4</sup> ≈ 4 × 10<sup>−4</sup> mol·L<sup>−1</sup>, donc τ ≈ 4 % : réaction limitée, acide faible."},
+ {q:"L'acide méthanoïque a un pKA de 3,75, l'acide éthanoïque un pKA de 4,76. Lequel est l'acide le plus fort ?",
+  o:["l'acide méthanoïque, car son pKA est le plus petit","l'acide éthanoïque, car son pKA est le plus grand","aucun des deux, car leurs pKA sont trop proches"], a:0,
+  ex:"Plus pK<sub>A</sub> est petit, plus K<sub>A</sub> est grand et plus l'acide cède facilement H<sup>+</sup> à l'eau. L'acide méthanoïque (K<sub>A</sub> ≈ 1,8 × 10<sup>−4</sup>) est environ dix fois plus fort que l'acide éthanoïque (K<sub>A</sub> ≈ 1,7 × 10<sup>−5</sup>)."},
+ {q:"Une solution contenant le couple CH₃COOH / CH₃COO⁻ (pKA = 4,76) est amenée à pH 6,0. Quelle forme prédomine ?",
+  o:["l'ion éthanoate CH₃COO⁻, car pH > pKA","l'acide éthanoïque CH₃COOH, car pH > pKA","l'acide éthanoïque CH₃COOH, car pH < 7"], a:0,
+  ex:"Au-dessus du pK<sub>A</sub>, la base prédomine. Ici [CH<sub>3</sub>COO<sup>−</sup>] / [CH<sub>3</sub>COOH] = 10<sup>6,0 − 4,76</sup> ≈ 17 : environ 95 % d'ions éthanoate."},
+ {q:"On ajoute 1,0 × 10⁻³ mol d'ions H₃O⁺ à 100 mL d'eau pure, et la même quantité à 100 mL d'une solution tampon CH₃COOH / CH₃COO⁻ (0,10 mol·L⁻¹ de chaque, pH = 4,76). Les pH obtenus sont environ…",
+  o:["2,0 pour l'eau pure et 4,7 pour le tampon","4,7 pour l'eau pure et 2,0 pour le tampon","2,0 pour l'eau pure et 2,0 pour le tampon"], a:0,
+  ex:"Dans l'eau, [H<sub>3</sub>O<sup>+</sup>] ≈ 1,0 × 10<sup>−3</sup> / 0,101 ≈ 1,0 × 10<sup>−2</sup> mol·L<sup>−1</sup> : pH = 2,0. Dans le tampon, CH<sub>3</sub>COO<sup>−</sup> capte les H<sup>+</sup> : 9,0 × 10<sup>−3</sup> mol de base pour 1,1 × 10<sup>−2</sup> mol d'acide, pH = 4,76 + log(9 / 11) ≈ 4,67."}
+];
+
+ANIM.lancer({id:'forceacide', END:98, SCENES, CALL, CUES, QUIZ, draw, graine:19});
+})();
+</script>
+</body>
+</html>
