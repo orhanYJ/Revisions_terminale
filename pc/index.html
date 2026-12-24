@@ -10372,7 +10372,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
     </svg>
     <div class="sur">Thème 1 · Constitution et transformations de la matière</div>
     <h1>Chapitre 8 : Sens d'évolution spontanée d'un système chimique</h1>
-    <div class="grand-eq">Q<sub>r</sub> &lt; K : sens direct &nbsp;&nbsp;·&nbsp;&nbsp; Q<sub>r,éq</sub> = K(T) &nbsp;&nbsp;·&nbsp;&nbsp; Q<sub>max</sub> = n(e<sup>−</sup>) × F</div>
+    <div class="grand-eq">Q<sub>r</sub> &lt; K : sens direct &nbsp;&nbsp;·&nbsp;&nbsp; Q<sub>r,éq</sub> = K(T)</div>
   </div>
   <nav class="pills">
     <a href="#c8-rappels">Rappels lycée</a>
@@ -10385,7 +10385,7 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
 <section class="part" id="c8-rappels">
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Rappels lycée</h2>
 <div class="prose">
-<p>Le chapitre s'appuie sur le tableau d'avancement et l'oxydoréduction de première, sur le calcul des concentrations et sur la relation entre charge et intensité.</p>
+<p>Le chapitre s'appuie sur le tableau d'avancement et l'oxydoréduction de première, et sur le calcul des concentrations.</p>
 
 <details class="rap"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Avancement, réactif limitant, avancement maximal</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
 <p>Le <strong>tableau d'avancement</strong> suit les quantités de matière de chaque espèce en fonction de l'avancement x (en mol), à partir des coefficients de l'équation. Pour a A + b B → c C + d D : n(A) = n<sub>i</sub>(A) − a·x, n(C) = n<sub>i</sub>(C) + c·x.</p>
@@ -10406,13 +10406,6 @@ plt.legend(); plt.xlabel("t (s)"); plt.show()</pre>
 <div class="formule"><div class="t">Concentration en quantité de matière</div><div class="eqc">c = <span class="frac"><span>n</span><span>V</span></span> &nbsp;⟺&nbsp; n = c × V</div><div class="fr">n en mol · V en L · c en mol·L<sup>−1</sup></div></div>
 <ul><li>Quand on <strong>mélange</strong> deux solutions de volumes V<sub>1</sub> et V<sub>2</sub>, chaque espèce se retrouve dans le volume total : [X]<sub>i</sub> = n(X) / (V<sub>1</sub> + V<sub>2</sub>). C'est l'erreur la plus fréquente dans le calcul d'un quotient de réaction initial.</li>
 <li>Une solution ionique apporte ses deux ions : une solution de sulfate de cuivre de concentration c contient [Cu<sup>2+</sup>] = [SO<sub>4</sub><sup>2−</sup>] = c.</li></ul>
-</div></details>
-
-<details class="rap"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>Charge électrique et intensité</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
-<p>Un courant électrique est un déplacement de porteurs de charge : des électrons dans les métaux, des ions dans les solutions. Le sens conventionnel du courant est <strong>opposé</strong> à celui du déplacement des électrons.</p>
-<div class="formule"><div class="t">Charge transportée par un courant constant</div><div class="eqc">Q = I × Δt</div><div class="fr">Q en coulomb (C) · I en ampère (A) · Δt en seconde (s)</div></div>
-<ul><li>Charge élémentaire : e = 1,602 × 10<sup>−19</sup> C ; constante d'Avogadro : N<sub>A</sub> = 6,022 × 10<sup>23</sup> mol<sup>−1</sup>.</li>
-<li>Une tension se mesure au voltmètre branché en dérivation, borne COM du côté du point de potentiel le plus bas pour lire une valeur positive.</li></ul>
 </div></details>
 </div>
 </section>
@@ -10839,7 +10832,7 @@ print("Qr,éq =", np.mean(Qr), "; u(Qr,éq) =", np.std(Qr, ddof=1))</pre>
 </div></details>
 
 <details class="rap"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 8h4M15 16h4"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="8" r="2"/></svg>6 · Oxydants et réducteurs usuels<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
-<p>Les réactions d'oxydoréduction spontanées sont partout : désinfection, conservation des aliments, corrosion, piles. Certains oxydants et réducteurs reviennent sans cesse et doivent être connus.</p>
+<p>Les réactions d'oxydoréduction spontanées sont partout : désinfection, conservation des aliments, corrosion. Certains oxydants et réducteurs reviennent sans cesse et doivent être connus.</p>
 <p><strong>Oxydants usuels</strong></p><ul><li>eau de Javel (ion hypochlorite) : <span class="ch">ClO<sup>−</sup>/Cl<sup>−</sup></span></li><li>dioxygène : <span class="ch">O<sub>2</sub>/H<sub>2</sub>O</span></li><li>dichlore : <span class="ch">Cl<sub>2</sub>/Cl<sup>−</sup></span></li></ul><p><strong>Réducteurs usuels</strong></p><ul><li>acide ascorbique (vitamine C) : <span class="ch">C<sub>6</sub>H<sub>6</sub>O<sub>6</sub>/C<sub>6</sub>H<sub>8</sub>O<sub>6</sub></span></li><li>dihydrogène : <span class="ch">H<sup>+</sup>/H<sub>2</sub></span></li><li>métaux (fer, zinc, aluminium…) : <span class="ch">M<sup>n+</sup>/M</span></li></ul>
 <p>Leurs demi-équations, en milieu acide :</p>
 <ul><li><span class="ch">ClO<sup>−</sup> + 2 H<sup>+</sup> + 2 e<sup>−</sup> =</span> <span class="ch">Cl<sup>−</sup> + H<sub>2</sub>O</span></li>
@@ -10849,320 +10842,27 @@ print("Qr,éq =", np.mean(Qr), "; u(Qr,éq) =", np.std(Qr, ddof=1))</pre>
 <li><span class="ch">2 H<sup>+</sup> + 2 e<sup>−</sup> = H<sub>2</sub></span> ; <span class="ch">M<sup>n+</sup> + n e<sup>−</sup> = M</span></li></ul>
 <ul><li>L'eau de Javel et le dichlore désinfectent parce qu'ils oxydent les molécules des micro-organismes. Le dichlore est un gaz toxique pour la même raison.</li>
 <li>L'acide ascorbique est ajouté aux aliments et aux boissons comme antioxydant : il réagit avec le dioxygène dissous avant que celui-ci n'oxyde l'aliment.</li>
-<li>Le dioxygène de l'air oxyde la plupart des métaux (rouille du fer, ternissement de l'argent) ; avec le dihydrogène, il est le couple de la pile à combustible : 2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O.</li></ul>
+<li>Le dioxygène de l'air oxyde la plupart des métaux (rouille du fer, ternissement de l'argent).</li></ul>
 <div class="def"><div class="t">Les métaux du bloc s, des réducteurs puissants</div>Les métaux des deux premières colonnes du tableau périodique (lithium, sodium, potassium ; magnésium, calcium) n'ont qu'<strong>un ou deux électrons de valence</strong>, sur une sous-couche s. En les cédant, ils prennent la configuration électronique stable du gaz noble qui les précède : ils <strong>perdent très facilement ces électrons</strong>, ce qui en fait des réducteurs très forts. Le sodium réagit vivement avec l'eau : <span class="ch">2 Na(s) + 2 H<sub>2</sub>O(l) →</span> <span class="ch">2 Na<sup>+</sup>(aq) + 2 HO<sup>−</sup>(aq) + H<sub>2</sub>(g)</span>.</div>
-<div class="exemple"><div class="t">Pourquoi le lithium dans les batteries</div>Le lithium, premier métal du bloc s, cède son électron très facilement et il est très léger : il permet de stocker beaucoup d'énergie dans peu de masse. Pour la même raison, il réagit violemment avec l'eau (K = 3,0 × 10<sup>37</sup> pour la réaction avec l'eau) : une batterie percée peut prendre feu.</div>
+<div class="exemple"><div class="t">Le lithium et l'eau</div>Le lithium, premier métal du bloc s, cède son électron très facilement : il réagit violemment avec l'eau en dégageant du dihydrogène (K = 3,0 × 10<sup>37</sup>). On le conserve à l'abri de l'humidité.</div>
 <div class="piege"><div class="t">Oxydant ou oxydé</div>Un oxydant <strong>est réduit</strong> (il gagne des électrons) ; un réducteur <strong>est oxydé</strong>. L'eau de Javel oxyde une tache : c'est l'ion ClO<sup>−</sup> qui est réduit en Cl<sup>−</sup>.</div>
 </div></details>
 
-<details class="rap"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"/><path d="M7 18V8l5-4 5 4v10"/><path d="M10 12h4"/></svg>7 · Transfert spontané d'électrons : par contact ou par un circuit<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
+<details class="rap"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"/><path d="M7 18V8l5-4 5 4v10"/><path d="M10 12h4"/></svg>7 · Transfert spontané d'électrons par contact<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
 <p>Plongeons une lame de zinc dans une solution bleue de sulfate de cuivre. Après quelques minutes, la lame se couvre d'un dépôt rouge de cuivre et la solution se décolore.</p>
 <div class="formule"><div class="t">Réaction spontanée entre le zinc et les ions cuivre</div><div class="eqc"><span class="ch">Cu<sup>2+</sup>(aq) + 2 e<sup>−</sup> = Cu(s)</span> &nbsp;(réduction)</div><div class="eqc"><span class="ch">Zn(s) = Zn<sup>2+</sup>(aq) + 2 e<sup>−</sup></span> &nbsp;(oxydation)</div><div class="eqc"><span class="ch">Zn(s) + Cu<sup>2+</sup>(aq) →</span> <span class="ch">Zn<sup>2+</sup>(aq) + Cu(s)</span></div><div class="fr">K ≈ 10<sup>37</sup> à 25 °C : la transformation est totale</div></div>
-<ul><li><strong>Par contact</strong> : les électrons passent directement des atomes de zinc aux ions Cu<sup>2+</sup> qui touchent la lame. L'énergie libérée part en chaleur : on ne peut pas s'en servir.</li>
-<li><strong>Par un circuit extérieur</strong> : si l'on <strong>sépare</strong> les réactifs dans deux récipients (le zinc d'un côté, les ions Cu<sup>2+</sup> de l'autre) et qu'on relie les deux par un fil et par un pont salin, les électrons ne peuvent plus passer directement. Ils empruntent le fil : la réaction devient un courant électrique utilisable. C'est le principe de la pile.</li></ul>
-<div class="piege"><div class="t">Séparer les réactifs, c'est l'idée de la pile</div>Si le zinc touche la solution de sulfate de cuivre dans la pile, la réaction se fait sur place, sans courant : la pile se décharge pour rien. Chaque réactif doit rester dans sa demi-pile.</div>
+<ul><li>Q<sub>r,i</sub> = [Zn<sup>2+</sup>]<sub>i</sub> / [Cu<sup>2+</sup>]<sub>i</sub> = 0 &lt; K : le système évolue dans le sens direct, et K est si grand que la transformation est totale.</li>
+<li>Les électrons passent <strong>directement</strong> des atomes de zinc aux ions Cu<sup>2+</sup> qui touchent la lame : c'est un transfert spontané d'électrons <strong>par contact</strong> entre les réactifs. L'énergie libérée part en chaleur.</li></ul>
+<div class="piege"><div class="t">Le sens compte</div>Le zinc s'oxyde et les ions cuivre se réduisent, pas l'inverse : une lame de cuivre plongée dans une solution d'ions zinc reste intacte. Pour cette réaction, K ≈ 10<sup>−37</sup> : l'équilibre est atteint presque sans transformation.</div>
 </div></details>
 
-<details class="rap"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v12M18 7v12"/><path d="M4 7h4M16 7h4"/><path d="M8 13h8" stroke-dasharray="2 2"/><path d="M6 3h12"/></svg>8 · La pile : constitution et fonctionnement<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
-<div class="def"><div class="t">Une pile</div>Une pile est un dispositif qui convertit de l'<strong>énergie chimique</strong> en <strong>énergie électrique</strong> grâce à une réaction d'oxydoréduction <strong>spontanée</strong>. Elle est formée de <strong>deux demi-piles</strong> (chacune : une électrode, souvent un métal, plongée dans une solution, l'électrolyte, contenant l'oxydant ou le réducteur conjugué) reliées par un <strong>pont salin</strong> ou une membrane.</div>
-<div class="fig"><svg viewBox="0 0 340 236" role="img" aria-label="Pile Daniell : à gauche une lame de zinc dans une solution de sulfate de zinc, à droite une lame de cuivre dans une solution de sulfate de cuivre, reliées par un pont salin ; au-dessus, un circuit extérieur avec une résistance. Les électrons vont du zinc vers le cuivre dans les fils, le courant en sens inverse. Dans le pont salin, les anions migrent vers le zinc, les cations vers le cuivre.">
-<g font-family="Charter,Georgia,serif" font-size="11" fill="currentColor" text-anchor="middle">
-<rect x="22" y="132" width="116" height="70" fill="#9aa3bc" opacity=".16"/><rect x="202" y="132" width="116" height="70" fill="#3d8fd6" opacity=".22"/>
-<path d="M20 108v92a6 6 0 0 0 6 6h108a6 6 0 0 0 6-6v-92M200 108v92a6 6 0 0 0 6 6h108a6 6 0 0 0 6-6v-92" fill="none" stroke="currentColor" stroke-width="1.8"/>
-<path d="M112 168V92h116v76" fill="none" stroke="currentColor" stroke-width="13" stroke-linejoin="round" opacity=".55"/>
-<path d="M112 168V92h116v76" fill="none" stroke="var(--surface, #fff)" stroke-width="9" stroke-linejoin="round"/>
-<text x="170" y="86" font-size="10.5">pont salin (K<tspan font-size="8" dy="-4">+</tspan><tspan dy="4"> ; NO</tspan><tspan font-size="8" dy="3">3</tspan><tspan font-size="8" dy="-7">−</tspan><tspan dy="4">)</tspan></text>
-<path d="M162 100h-24M138 100l6-3.5v7z" stroke="#e0457b" stroke-width="1.6" fill="#e0457b"/><text x="182" y="104" font-size="9.5" fill="#e0457b">NO<tspan font-size="7" dy="3">3</tspan><tspan font-size="7" dy="-7">−</tspan></text>
-<path d="M190 112h24M214 112l-6-3.5v7z" stroke="#3d8fd6" stroke-width="1.6" fill="#3d8fd6"/><text x="168" y="116" font-size="9.5" fill="#3d8fd6">K<tspan font-size="7" dy="-4">+</tspan></text>
-<rect x="58" y="60" width="13" height="118" fill="#9aa3bc" stroke="currentColor" stroke-width="1.2"/>
-<rect x="269" y="60" width="13" height="118" fill="#c8743a" stroke="currentColor" stroke-width="1.2"/>
-<path d="M64 60V26h82M194 26h82v34" fill="none" stroke="currentColor" stroke-width="1.6"/>
-<rect x="146" y="18" width="48" height="16" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="170" y="12" font-size="10">résistance</text>
-<path d="M86 18h40M126 18l-7-4v8z" stroke="var(--orange)" stroke-width="2" fill="var(--orange)"/><text x="106" y="12" font-weight="700" fill="var(--orange)">e<tspan font-size="8" dy="-4">−</tspan></text>
-<path d="M256 36h-40M216 36l7-4v8z" stroke="currentColor" stroke-width="1.6" fill="currentColor"/><text x="236" y="50" font-weight="700">I</text>
-<text x="38" y="72" font-weight="700">−</text><text x="300" y="72" font-weight="700">+</text>
-<text x="80" y="226" font-size="10.5">Zn : anode (oxydation)</text><text x="260" y="226" font-size="10.5">Cu : cathode (réduction)</text>
-<text x="96" y="194" font-size="9.5">Zn<tspan font-size="7" dy="-4">2+</tspan><tspan dy="4"> ; SO</tspan><tspan font-size="7" dy="3">4</tspan><tspan font-size="7" dy="-7">2−</tspan></text>
-<text x="246" y="194" font-size="9.5">Cu<tspan font-size="7" dy="-4">2+</tspan><tspan dy="4"> ; SO</tspan><tspan font-size="7" dy="3">4</tspan><tspan font-size="7" dy="-7">2−</tspan></text>
-</g></svg><div class="cap">Pile Daniell en fonctionnement. Dans les fils, ce sont les électrons qui se déplacent, du zinc vers le cuivre ; le courant va en sens inverse. Dans le pont salin et les solutions, ce sont des ions.</div></div>
-<ul><li>L'<strong>anode</strong> est l'électrode où se produit l'<strong>oxydation</strong> : elle fournit des électrons au circuit, c'est la <strong>borne −</strong>. Dans la pile Daniell : <span class="ch">Zn(s) = Zn<sup>2+</sup>(aq) + 2 e<sup>−</sup></span>.</li>
-<li>La <strong>cathode</strong> est l'électrode où se produit la <strong>réduction</strong> : elle reçoit les électrons, c'est la <strong>borne +</strong>. Ici : <span class="ch">Cu<sup>2+</sup>(aq) + 2 e<sup>−</sup> = Cu(s)</span>.</li>
-<li>Dans le <strong>circuit extérieur</strong>, les électrons vont de l'anode vers la cathode ; le courant va de la borne + vers la borne −.</li>
-<li>Dans le <strong>pont salin</strong> (un tube ou une bande de papier imbibés d'une solution ionique, par exemple de nitrate de potassium), ce sont des <strong>ions</strong> qui se déplacent : les anions vers l'anode, les cations vers la cathode. Ils <strong>ferment le circuit</strong> et maintiennent chaque solution <strong>électriquement neutre</strong> (côté zinc, des ions Zn<sup>2+</sup> apparaissent ; côté cuivre, des ions Cu<sup>2+</sup> disparaissent).</li>
-<li>Le pont salin <strong>sépare</strong> les deux solutions : les ions Cu<sup>2+</sup> n'atteignent pas le zinc.</li></ul>
-<div data-anim="pile"></div>
-<div class="methode"><div class="t">Moyen mnémotechnique</div>Anode, oxydation : deux voyelles. Cathode, réduction : deux consonnes. Dans une pile, l'anode est la borne −.</div>
-<div class="exemple"><div class="t">Modéliser une pile en écriture conventionnelle</div>On écrit parfois la pile Daniell ⊖ Zn(s) | Zn<sup>2+</sup>(aq) || Cu<sup>2+</sup>(aq) | Cu(s) ⊕ : une barre simple sépare l'électrode de sa solution, la double barre représente le pont salin, la borne − est à gauche.</div>
-<div class="piege"><div class="t">Pas d'électrons dans les solutions</div>Les électrons circulent seulement dans les métaux (électrodes et fils). Dans les solutions et le pont salin, le courant est porté par les ions. Un schéma qui fait traverser le pont salin par des électrons est faux.</div>
-</div></details>
-
-<details class="rap"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-4"/><path d="M9 3h6"/></svg>9 · Tension à vide, polarité et usure<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
-<div class="def"><div class="t">Tension à vide</div>La <strong>tension à vide</strong> E, aussi appelée <strong>force électromotrice</strong>, est la tension entre la borne + et la borne − de la pile quand elle <strong>ne débite pas</strong> de courant. Elle se mesure avec un voltmètre branché directement aux bornes de la pile. Elle est toujours positive : E = U<sub>+−</sub>.</div>
-<ul><li><strong>Trouver la polarité</strong> : on branche le voltmètre aux bornes de la pile. S'il affiche une valeur positive, la borne V (rouge) est reliée à la borne + de la pile et la borne COM à la borne −. Valeur négative : c'est l'inverse.</li>
-<li>Connaissant la polarité, on en déduit l'anode (borne −, oxydation), la cathode (borne +, réduction) et l'équation de fonctionnement.</li>
-<li>Exemple : pile Daniell, E ≈ 1,1 V, zinc à la borne −. Une pile alcaline du commerce : E ≈ 1,5 V.</li></ul>
-<p><strong>Pourquoi la pile s'use-t-elle ?</strong> Quand elle débite, la réaction se fait dans le sens direct : Q<sub>r</sub> = [Zn<sup>2+</sup>] / [Cu<sup>2+</sup>] augmente et se rapproche de K. La pile fonctionne tant que Q<sub>r</sub> &lt; K. Quand <strong>Q<sub>r</sub> atteint K</strong>, le système est à l'équilibre, plus aucun électron n'est transféré : la pile est <strong>usée</strong>, sa tension est nulle. Comme K est souvent très grand, cela revient en pratique à l'épuisement d'un réactif (ici les ions Cu<sup>2+</sup>, ou le zinc).</p>
-<div class="isch" id="isch-pile">
-  <span class="isch-tag">Schéma interactif</span>
-  <div class="isch-t">Construis ta pile</div>
-  <div class="isch-p">Demi-pile de gauche</div>
-  <div class="isch-b" id="isch-pile-g" role="group" aria-label="Métal de la demi-pile de gauche">
-    <button type="button" class="isch-btn on" data-m="Zn" aria-pressed="true">Zinc</button>
-    <button type="button" class="isch-btn" data-m="Fe" aria-pressed="false">Fer</button>
-    <button type="button" class="isch-btn" data-m="Pb" aria-pressed="false">Plomb</button>
-    <button type="button" class="isch-btn" data-m="Cu" aria-pressed="false">Cuivre</button>
-    <button type="button" class="isch-btn" data-m="Ag" aria-pressed="false">Argent</button>
-  </div>
-  <div class="isch-p">Demi-pile de droite</div>
-  <div class="isch-b" id="isch-pile-d" role="group" aria-label="Métal de la demi-pile de droite">
-    <button type="button" class="isch-btn" data-m="Zn" aria-pressed="false">Zinc</button>
-    <button type="button" class="isch-btn" data-m="Fe" aria-pressed="false">Fer</button>
-    <button type="button" class="isch-btn" data-m="Pb" aria-pressed="false">Plomb</button>
-    <button type="button" class="isch-btn on" data-m="Cu" aria-pressed="true">Cuivre</button>
-    <button type="button" class="isch-btn" data-m="Ag" aria-pressed="false">Argent</button>
-  </div>
-  <svg class="isch-svg" id="isch-pile-svg" viewBox="0 0 340 292" role="img" aria-label="Schéma de la pile : deux béchers contenant chacun une lame de métal plongée dans une solution de ses ions, reliés par un pont salin ; circuit extérieur avec un voltmètre ou une résistance ; bornes, anode, cathode, sens des électrons, du courant et des ions du pont salin ; demi-équations sous chaque bécher">
-    <g id="isch-pile-fig"></g>
-  </svg>
-  <div class="isch-b" id="isch-pile-circ" role="group" aria-label="Circuit extérieur">
-    <button type="button" class="isch-btn" data-c="v" aria-pressed="false">Voltmètre</button>
-    <button type="button" class="isch-btn on" data-c="r" aria-pressed="true">Résistance</button>
-    <button type="button" class="isch-btn" id="isch-pile-pont" aria-pressed="false">Retirer le pont salin</button>
-  </div>
-  <div class="isch-c">
-    <label class="isch-r"><span><span id="isch-pile-lm">Masse de la lame de zinc (anode)</span> <b id="isch-pile-mv">1,0 g</b></span><input type="range" id="isch-pile-m" min="0.1" max="5" step="0.1" value="1" aria-label="Masse de la lame de l'anode, de 0,1 à 5 grammes"></label>
-    <label class="isch-r"><span><span id="isch-pile-lc">Concentration en ions Cu<sup>2+</sup> (cathode)</span> <b id="isch-pile-cv">0,10 mol·L<sup>−1</sup></b></span><input type="range" id="isch-pile-c" min="0.01" max="1" step="0.01" value="0.1" aria-label="Concentration de la solution de la cathode, de 0,01 à 1 mole par litre"></label>
-    <label class="isch-r"><span><span>Volume de la solution de la cathode</span> <b id="isch-pile-vv">50 mL</b></span><input type="range" id="isch-pile-v" min="10" max="200" step="10" value="50" aria-label="Volume de la solution de la cathode, de 10 à 200 millilitres"></label>
-    <label class="isch-r"><span><span>Intensité débitée I</span> <b id="isch-pile-iv">20 mA</b></span><input type="range" id="isch-pile-i" min="1" max="100" step="1" value="20" aria-label="Intensité du courant débité, de 1 à 100 milliampères"></label>
-  </div>
-  <div class="isch-o" id="isch-pile-lect"></div>
-  <p class="isch-n" id="isch-pile-msg"></p>
-  <p class="isch-p">Le métal le plus réducteur des deux est oxydé et devient l'anode. Ordre utilisé, du plus réducteur au moins réducteur : zinc, fer, plomb, cuivre, argent (classement des couples d'après leurs potentiels standard, hors programme). Tension à vide : valeur indicative pour des solutions de même concentration ; seule la mesure au voltmètre la donne pour une pile réelle. Pont salin au nitrate de potassium (K<sup>+</sup> ; NO<sub>3</sub><sup>−</sup>), qui ne réagit avec aucune des solutions. Capacité : n(e<sup>−</sup>)<sub>max</sub> est la plus petite des deux valeurs, lame de l'anode entièrement oxydée ou ions de la cathode entièrement réduits ; F = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup>, 1 A·h = 3 600 C, intensité supposée constante. M en g·mol<sup>−1</sup> : Zn 65,4 ; Fe 55,8 ; Pb 207,2 ; Cu 63,5 ; Ag 107,9.</p>
-  <ol class="isch-defis">
-    <li>Zinc à gauche, cuivre à droite : c'est la pile Daniell. Repère l'anode, la borne +, le sens des électrons et celui du courant dans le circuit extérieur, puis écris l'équation de fonctionnement. <details><summary>Réponse</summary>Le zinc est oxydé : <span class="ch">Zn(s) → Zn<sup>2+</sup>(aq) + 2 e<sup>−</sup></span>, la lame de zinc est l'anode, borne −. Les ions cuivre sont réduits sur la lame de cuivre : <span class="ch">Cu<sup>2+</sup>(aq) + 2 e<sup>−</sup> → Cu(s)</span>, cathode, borne +. Les électrons vont de la lame de zinc vers la lame de cuivre par les fils, le courant circule en sens inverse, de la borne + vers la borne −. Équation : <span class="ch">Zn(s) + Cu<sup>2+</sup>(aq)</span> <span class="ch">→ Zn<sup>2+</sup>(aq) + Cu(s)</span>. Tension à vide : environ 1,1 V.</details></li>
-    <li>Remplace le zinc par l'argent. Le cuivre est-il toujours la cathode ? <details><summary>Réponse</summary>Non. Face à l'argent, c'est le cuivre le plus réducteur : il est oxydé, <span class="ch">Cu(s) → Cu<sup>2+</sup>(aq) + 2 e<sup>−</sup></span>, la lame de cuivre devient l'anode, borne −. Les ions argent sont réduits : <span class="ch">Ag<sup>+</sup>(aq) + e<sup>−</sup> → Ag(s)</span>, cathode, borne +. Équation : <span class="ch">Cu(s) + 2 Ag<sup>+</sup>(aq)</span> <span class="ch">→ Cu<sup>2+</sup>(aq) + 2 Ag(s)</span>. Le rôle d'une électrode dépend de la demi-pile qui lui fait face.</details></li>
-    <li>Pile Daniell avec une lame de zinc de 1,0 g et 50 mL de solution de sulfate de cuivre à 0,10 mol·L<sup>−1</sup>, qui débite 20 mA. Calcule la capacité et la durée de fonctionnement. <details><summary>Réponse</summary>Lame de zinc : n(e<sup>−</sup>) = 2 × 1,0 / 65,4 = 3,1 × 10<sup>−2</sup> mol. Ions cuivre : n(e<sup>−</sup>) = 2 × 0,10 × 50 × 10<sup>−3</sup> = 1,0 × 10<sup>−2</sup> mol. Les ions Cu<sup>2+</sup> limitent : n(e<sup>−</sup>)<sub>max</sub> = 1,0 × 10<sup>−2</sup> mol, Q<sub>max</sub> = 1,0 × 10<sup>−2</sup> × 9,65 × 10<sup>4</sup> = 9,7 × 10<sup>2</sup> C, soit 0,27 A·h. Δt = Q<sub>max</sub> / I = 965 / 0,020 = 4,8 × 10<sup>4</sup> s, environ 13 h.</details></li>
-  </ol>
-</div>
-<script>
-(function(){
-  var svg = document.getElementById('isch-pile-svg'); if(!svg) return;
-  var $ = function(s){ return document.getElementById('isch-pile-' + s); };
-  var BLEU = '#3d8fd6';
-  var calme = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var FARADAY = 9.65e4;
-  /* E : potentiel standard (V), seulement pour classer les couples et donner un ordre de grandeur de la tension */
-  var MET = {
-    Zn: {nom:'zinc', ion:'Zn²⁺', ionH:'Zn<sup>2+</sup>', z:2, M:65.4, E:-0.76, sol:'Zn²⁺(aq) ; SO₄²⁻(aq)', lame:'#9aa7b0', eau:null},
-    Fe: {nom:'fer', ion:'Fe²⁺', ionH:'Fe<sup>2+</sup>', z:2, M:55.8, E:-0.44, sol:'Fe²⁺(aq) ; SO₄²⁻(aq)', lame:'#62676b', eau:'#7cb342'},
-    Pb: {nom:'plomb', ion:'Pb²⁺', ionH:'Pb<sup>2+</sup>', z:2, M:207.2, E:-0.13, sol:'Pb²⁺(aq) ; 2 NO₃⁻(aq)', lame:'#6f7d92', eau:null},
-    Cu: {nom:'cuivre', ion:'Cu²⁺', ionH:'Cu<sup>2+</sup>', z:2, M:63.5, E:0.34, sol:'Cu²⁺(aq) ; SO₄²⁻(aq)', lame:'#c46a2b', eau:BLEU},
-    Ag: {nom:'argent', ion:'Ag⁺', ionH:'Ag<sup>+</sup>', z:1, M:107.9, E:0.80, sol:'Ag⁺(aq) ; NO₃⁻(aq)', lame:'#c3c7cd', eau:null}
-  };
-  var g = 'Zn', d = 'Cu', circ = 'r', pont = true;
-
-  function F(a){ return a.toFixed(1); }
-  function v(a, n){ return a.toFixed(n).replace('.', ','); }
-  function sci(x, ns){
-    var e = Math.floor(Math.log10(x) + 1e-12), m = x/Math.pow(10, e);
-    if(parseFloat(m.toFixed(ns - 1)) >= 10){ m /= 10; e++; }
-    if(e === 0) return v(m, ns - 1);
-    return v(m, ns - 1) + ' × 10<sup>' + (e < 0 ? '−' : '') + Math.abs(e) + '</sup>';
-  }
-  /* deux chiffres significatifs, écriture décimale entre 0,01 et 1 000 */
-  function d2(x){
-    if(x >= 0.01 && x < 1000){
-      var e = Math.floor(Math.log10(x) + 1e-12), r = Math.round(x/Math.pow(10, e - 1))*Math.pow(10, e - 1);
-      if(r >= Math.pow(10, e + 1)) e++;
-      return v(r, Math.max(0, 1 - e));
-    }
-    return sci(x, 2);
-  }
-  function duree(s){
-    if(s < 60) return d2(s) + ' s';
-    if(s < 3600) return d2(s/60) + ' min';
-    if(s < 86400*2) return d2(s/3600) + ' h';
-    return d2(s/86400) + ' jours';
-  }
-  function demiOx(m){ return m + '(s) → ' + MET[m].ion + '(aq) + ' + (MET[m].z === 1 ? '' : MET[m].z + ' ') + 'e⁻'; }
-  function demiRed(m){ return MET[m].ion + '(aq) + ' + (MET[m].z === 1 ? '' : MET[m].z + ' ') + 'e⁻ → ' + m + '(s)'; }
-  function equation(a, c){
-    var za = MET[a].z, zc = MET[c].z, ca = zc === za ? 1 : zc, cc = zc === za ? 1 : za;
-    function k(n){ return n === 1 ? '' : n + ' '; }
-    return ['<span class="ch">' + k(ca) + a + '(s) + ' + k(cc) + MET[c].ionH + '(aq)</span>', '<span class="ch">→ ' + k(ca) + MET[a].ionH + '(aq) + ' + k(cc) + c + '(s)</span>'];
-  }
-  function fl(x1, x2, y, col){
-    var dir = x2 > x1 ? 1 : -1;
-    return '<line x1="' + F(x1) + '" y1="' + y + '" x2="' + F(x2 - dir*5) + '" y2="' + y + '" stroke="' + col + '" stroke-width="1.8"/>' +
-      '<path d="M' + F(x2) + ' ' + y + ' L' + F(x2 - dir*7) + ' ' + (y - 3.5) + ' L' + F(x2 - dir*7) + ' ' + (y + 3.5) + ' Z" fill="' + col + '"/>';
-  }
-  function voy(n){ return /^[aeiouéè]/.test(n); }
-  function de(n){ return (voy(n) ? 'd\'' : 'de ') + n; }
-  function le(n){ return (voy(n) ? 'l\'' : 'le ') + n; }
-
-  function dessiner(){
-    var an = MET[g].E < MET[d].E ? 'g' : 'd';
-    var A = an === 'g' ? g : d, Cth = an === 'g' ? d : g;
-    var debite = pont && circ === 'r';
-    var XG = 82, XD = 258, s = '';
-    /* béchers et solutions */
-    [[XG, g], [XD, d]].forEach(function(b){
-      var x0 = b[0] - 68, x1 = b[0] + 68, M = MET[b[1]];
-      s += '<rect x="' + (x0 + 2) + '" y="140" width="' + (x1 - x0 - 4) + '" height="98" fill="' + (M.eau || '#8fb3c9') + '" opacity="' + (M.eau ? (b[1] === 'Cu' ? .32 : .22) : .14) + '"/>';
-      s += '<path d="M' + x0 + ' 118 V232 Q' + x0 + ' 240 ' + (x0 + 8) + ' 240 H' + (x1 - 8) + ' Q' + x1 + ' 240 ' + x1 + ' 232 V118" fill="none" stroke="currentColor" stroke-width="2"/>';
-      s += '<line x1="' + (x0 + 2) + '" y1="140" x2="' + (x1 - 2) + '" y2="140" stroke="currentColor" stroke-width=".7" opacity=".5"/>';
-    });
-    /* pont salin : en place, ou soulevé hors des solutions */
-    var py = pont ? 104 : 90, pb = pont ? 152 : 112;
-    var tube = 'M124 ' + pb + ' V' + (py + 4) + ' Q124 ' + py + ' 128 ' + py + ' H212 Q216 ' + py + ' 216 ' + (py + 4) + ' V' + pb;
-    s += '<path d="' + tube + '" fill="none" stroke="currentColor" stroke-width="12" stroke-linejoin="round" opacity="' + (pont ? .55 : .25) + '"' + (pont ? '' : ' stroke-dasharray="4 3"') + '/>';
-    s += '<path d="' + tube + '" fill="none" stroke="var(--surface)" stroke-width="8" stroke-linejoin="round"/>';
-    s += '<path d="' + tube + '" fill="none" stroke="#d9c27a" stroke-width="8" stroke-linejoin="round" opacity="' + (pont ? .35 : .15) + '"/>';
-    s += '<text x="170" y="' + (pont ? 78 : 76) + '" font-size="9" text-anchor="middle" fill="var(--muted)">' + (pont ? 'pont salin (K⁺ ; NO₃⁻)' : 'pont salin retiré') + '</text>';
-    if(debite){
-      var xc = an === 'g' ? 1 : -1;
-      s += '<text x="' + (170 + xc*24) + '" y="98" font-size="9" font-weight="700" text-anchor="middle" fill="' + BLEU + '">' + (xc > 0 ? 'K⁺ →' : '← K⁺') + '</text>';
-      s += '<text x="' + (170 - xc*24) + '" y="98" font-size="9" font-weight="700" text-anchor="middle" fill="var(--orange-deep)">' + (xc > 0 ? '← NO₃⁻' : 'NO₃⁻ →') + '</text>';
-    }
-    /* lames */
-    [[XG, g], [XD, d]].forEach(function(b){
-      var M = MET[b[1]];
-      s += '<rect x="' + (b[0] - 12) + '" y="84" width="24" height="142" rx="2" fill="' + M.lame + '" stroke="currentColor" stroke-width="1.2"/>';
-      s += '<text x="' + b[0] + '" y="218" font-size="10" font-weight="800" text-anchor="middle" fill="#1a1a1a" stroke="rgba(255,255,255,.75)" stroke-width="2.5" paint-order="stroke">' + b[1] + '</text>';
-    });
-    /* circuit extérieur */
-    s += '<path d="M' + XG + ' 84 V34 H' + (circ === 'v' ? 156 : 150) + ' M' + (circ === 'v' ? 184 : 190) + ' 34 H' + XD + ' V84" fill="none" stroke="currentColor" stroke-width="1.6"/>';
-    if(circ === 'v'){
-      s += '<circle cx="170" cy="34" r="14" fill="var(--surface)" stroke="currentColor" stroke-width="1.6"/>';
-      s += '<text x="170" y="38.5" font-size="13" font-weight="800" text-anchor="middle">V</text>';
-      var cg = an === 'g';
-      s += '<text x="' + (cg ? 152 : 188) + '" y="48" font-size="7" text-anchor="' + (cg ? 'end' : 'start') + '" fill="var(--muted)">COM</text>';
-      s += '<text x="170" y="64" font-size="10.5" font-weight="800" text-anchor="middle" fill="var(--orange-deep)">' + (pont ? 'E ≈ ' + d2(MET[Cth].E - MET[A].E) + ' V' : '0 V') + '</text>';
-    } else {
-      s += '<rect x="150" y="27" width="40" height="14" rx="2" fill="var(--surface)" stroke="currentColor" stroke-width="1.6"/>';
-      s += '<text x="170" y="22" font-size="9.5" font-weight="700" text-anchor="middle">R</text>';
-      if(!pont) s += '<text x="170" y="60" font-size="10" font-weight="700" text-anchor="middle" fill="var(--orange-deep)">I = 0</text>';
-    }
-    if(debite){
-      var xa = an === 'g' ? XG : XD, xk = an === 'g' ? XD : XG, sg = xk > xa ? 1 : -1;
-      /* électrons : de l'anode vers la cathode ; courant : en sens inverse */
-      var seg = [[XG + 14, 144], [196, XD - 14]];
-      seg.forEach(function(z){
-        var a = sg > 0 ? z[0] : z[1], b = sg > 0 ? z[1] : z[0];
-        s += fl(a, b, 22, 'var(--orange)');
-        s += fl(b, a, 47, 'currentColor');
-      });
-      s += '<text x="' + F((seg[0][0] + seg[0][1])/2) + '" y="16" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--orange-deep)">e⁻</text>';
-      s += '<text x="' + F((seg[1][0] + seg[1][1])/2) + '" y="16" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--orange-deep)">e⁻</text>';
-      s += '<text x="' + F((seg[0][0] + seg[0][1])/2) + '" y="60" font-size="9.5" font-weight="700" text-anchor="middle">I</text>';
-      s += '<text x="' + F((seg[1][0] + seg[1][1])/2) + '" y="60" font-size="9.5" font-weight="700" text-anchor="middle">I</text>';
-      if(!calme){
-        var ch = 'M' + xa + ' 84 V34 H' + xk + ' V84';
-        s += '<path d="' + ch + '" fill="none" stroke="var(--orange)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 13" opacity=".9"><animate attributeName="stroke-dashoffset" from="13.1" to="0" dur="0.9s" repeatCount="indefinite"/></path>';
-      }
-    }
-    /* bornes, anode et cathode */
-    [[XG, 'g'], [XD, 'd']].forEach(function(b){
-      var estA = an === b[1], gauche = b[1] === 'g', tx = gauche ? b[0] - 17 : b[0] + 17, ta = gauche ? 'end' : 'start';
-      s += '<text x="' + tx + '" y="96" font-size="10.5" font-weight="800" text-anchor="' + ta + '">borne ' + (estA ? '−' : '+') + '</text>';
-      s += '<text x="' + tx + '" y="109" font-size="9.5" text-anchor="' + ta + '" fill="var(--muted)">' + (estA ? 'anode' : 'cathode') + '</text>';
-      var M = b[1] === 'g' ? g : d;
-      s += '<text x="' + b[0] + '" y="254" font-size="9" text-anchor="middle" fill="var(--muted)">' + MET[M].sol + '</text>';
-      s += '<text x="' + b[0] + '" y="269" font-size="9.5" font-weight="700" text-anchor="middle">' + (estA ? demiOx(M) : demiRed(M)) + '</text>';
-      s += '<text x="' + b[0] + '" y="283" font-size="9" text-anchor="middle" fill="' + (estA ? 'var(--orange-deep)' : BLEU) + '">' + (estA ? 'oxydation' : 'réduction') + '</text>';
-    });
-    $('fig').innerHTML = s;
-    return {an:an, A:A, C:Cth, debite:debite};
-  }
-
-  function lire(){
-    var P = dessiner(), A = MET[P.A], Cm = MET[P.C];
-    var m = parseFloat($('m').value), c = parseFloat($('c').value), V = parseFloat($('v').value), I = parseFloat($('i').value);
-    var na = A.z*m/A.M, nc = Cm.z*c*V/1000, ne = Math.min(na, nc), Q = ne*FARADAY, dt = Q/(I/1000), E = Cm.E - A.E;
-    $('lm').textContent = 'Masse de la lame ' + de(A.nom) + ' (anode)';
-    $('mv').textContent = v(m, 1) + ' g';
-    $('lc').innerHTML = 'Concentration en ions ' + Cm.ionH + ' (cathode)';
-    $('cv').innerHTML = v(c, 2) + ' mol·L<sup>−1</sup>';
-    $('vv').textContent = V + ' mL';
-    $('iv').textContent = I + ' mA';
-    var eq = equation(P.A, P.C);
-    var o = '';
-    o += '<span>Anode, borne − : <b>' + A.nom + '</b></span>';
-    o += '<span>Cathode, borne + : <b>' + Cm.nom + '</b></span>';
-    o += '<span>' + (P.debite ? 'I = <b>' + I + ' mA</b>' : 'I = <b>0</b>') + '</span>';
-    o += '<span>' + (circ === 'v' && pont ? 'E ≈ <b>' + d2(E) + ' V</b> (valeur indicative)' : (circ === 'v' ? 'Voltmètre : <b>0 V</b>' : 'E ≈ <b>' + d2(E) + ' V</b> à vide')) + '</span>';
-    o += '<span>Équation : ' + eq[0] + ' ' + eq[1] + '</span>';
-    o += '<span>n(e<sup>−</sup>)<sub>max</sub> = <b>' + sci(ne, 2) + ' mol</b></span>';
-    o += '<span>Q<sub>max</sub> = <b>' + sci(Q, 2) + ' C</b> = <b>' + d2(Q/3600) + ' A·h</b></span>';
-    o += '<span>Δt = Q<sub>max</sub> / I = <b>' + sci(dt, 2) + ' s</b>, soit <b>' + duree(dt) + '</b></span>';
-    $('lect').innerHTML = o;
-    /* message */
-    var t = '';
-    if(!pont){
-      t = 'Sans pont salin, les deux solutions ne sont plus reliées : le circuit est ouvert, <strong>aucun courant ne circule</strong> (I = 0) et ' + (circ === 'v' ? 'le voltmètre affiche 0 V' : 'la pile ne débite pas') + '. Le pont salin ferme le circuit en laissant passer des ions, tout en séparant les réactifs : la lame ' + de(A.nom) + ' et les ions ' + Cm.ionH + ' ne sont pas en contact, et le transfert d\'électrons doit passer par le circuit extérieur.';
-    } else if(circ === 'v'){
-      t = 'Circuit ouvert : le voltmètre ne laisse passer aucun courant et mesure la <strong>tension à vide</strong> E, positive quand sa borne COM est reliée à la borne −. Ici, E ≈ ' + d2(E) + ' V. La lame ' + de(A.nom) + ' est la borne − : c\'est elle qui sera oxydée, l\'anode, dès que la pile débitera.';
-    } else {
-      t = le(A.nom).replace(/^l/, 'L') + ' est plus réducteur que ' + le(Cm.nom) + ' : il est <strong>oxydé</strong>, sa lame est l\'<strong>anode</strong>, borne −. Les électrons qu\'il libère parcourent le circuit extérieur jusqu\'à la lame ' + de(Cm.nom) + ', où les ions ' + Cm.ionH + ' les captent : <strong>réduction</strong> à la <strong>cathode</strong>, borne +. Le courant circule en sens inverse des électrons, de la borne + vers la borne − à l\'extérieur de la pile. Dans le pont salin, ce sont des <strong>ions</strong> qui se déplacent : K<sup>+</sup> vers la cathode, NO<sub>3</sub><sup>−</sup> vers l\'anode, ce qui garde chaque solution électriquement neutre.';
-    }
-    t += ' Capacité : ' + (na < nc ? 'la lame ' + de(A.nom) + ' limite (' + sci(na, 2) + ' mol d\'électrons, contre ' + sci(nc, 2) + ' mol pour les ions ' + Cm.ionH + ').' : 'les ions ' + Cm.ionH + ' limitent (' + sci(nc, 2) + ' mol d\'électrons, contre ' + sci(na, 2) + ' mol pour la lame ' + de(A.nom) + ').');
-    $('msg').innerHTML = t;
-  }
-
-  function boutons(){
-    [['g', g], ['d', d]].forEach(function(p){
-      [].forEach.call(document.querySelectorAll('#isch-pile-' + p[0] + ' .isch-btn'), function(b){
-        var on = b.getAttribute('data-m') === p[1]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-    });
-    [].forEach.call(document.querySelectorAll('#isch-pile-circ [data-c]'), function(b){
-      var on = b.getAttribute('data-c') === circ; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    var pb = $('pont');
-    pb.classList.toggle('on', !pont); pb.setAttribute('aria-pressed', pont ? 'false' : 'true');
-    pb.textContent = pont ? 'Retirer le pont salin' : 'Remettre le pont salin';
-  }
-  /* même métal des deux côtés : on échange */
-  ['g', 'd'].forEach(function(cote){
-    [].forEach.call(document.querySelectorAll('#isch-pile-' + cote + ' .isch-btn'), function(b){
-      b.addEventListener('click', function(){
-        var mm = b.getAttribute('data-m');
-        if(cote === 'g'){ if(mm === d) d = g; g = mm; } else { if(mm === g) g = d; d = mm; }
-        boutons(); lire();
-      });
-    });
-  });
-  [].forEach.call(document.querySelectorAll('#isch-pile-circ [data-c]'), function(b){
-    b.addEventListener('click', function(){ circ = b.getAttribute('data-c'); boutons(); lire(); });
-  });
-  $('pont').addEventListener('click', function(){ pont = !pont; boutons(); lire(); });
-  ['m', 'c', 'v', 'i'].forEach(function(k){ $(k).addEventListener('input', lire); });
-  boutons(); lire();
-})();
-</script>
-<div class="exemple"><div class="t">La pile alcaline</div>La pile la plus vendue associe le zinc (anode) et le dioxyde de manganèse MnO<sub>2</sub> (cathode), dans une pâte de potasse (K<sup>+</sup> ; HO<sup>−</sup>) qui joue le rôle d'électrolyte et de séparateur. À l'anode : <span class="ch">Zn + 2 HO<sup>−</sup> →</span> <span class="ch">ZnO + H<sub>2</sub>O + 2 e<sup>−</sup></span> ; à la cathode : <span class="ch">2 MnO<sub>2</sub> + H<sub>2</sub>O + 2 e<sup>−</sup> →</span> <span class="ch">Mn<sub>2</sub>O<sub>3</sub> + 2 HO<sup>−</sup></span>.</div>
-<div class="piege"><div class="t">Tension à vide et tension en fonctionnement</div>Quand la pile débite, la tension à ses bornes est inférieure à E (une partie se perd dans la pile elle-même). E se mesure toujours en circuit ouvert, avec un voltmètre seul.</div>
-</div></details>
-
-<details class="rap"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M10 2h4"/><path d="M9 14h6M9 10h6" opacity=".5"/></svg>10 · Capacité et durée de fonctionnement<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
-<p>La quantité d'électricité qu'une pile peut fournir est fixée par la quantité de réactif dont elle dispose : on la calcule avec un tableau d'avancement.</p>
-<div class="formule"><div class="t">Capacité électrique d'une pile</div><div class="eqc">Q<sub>max</sub> = n(e<sup>−</sup>)<sub>max</sub> × F</div><div class="eqc">F = N<sub>A</sub> × e = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup></div><div class="fr">Q<sub>max</sub> en coulomb (C) · n(e<sup>−</sup>)<sub>max</sub> en mol · F : constante de Faraday, charge d'une mole d'électrons</div></div>
-<div class="formule"><div class="t">Durée de fonctionnement à intensité constante</div><div class="eqc">Q<sub>max</sub> = I × Δt &nbsp;⟺&nbsp; Δt = <span class="frac"><span>Q<sub>max</sub></span><span>I</span></span></div><div class="fr">Δt en s si I en A et Q<sub>max</sub> en C · 1 A·h = 3 600 C</div></div>
-<div class="methode"><div class="t">Calculer la capacité d'une pile</div><ol><li>Calculer les quantités initiales des réactifs (n = m/M pour un métal, n = c × V pour un ion).</li><li>Trouver le réactif limitant et x<sub>max</sub> avec le tableau d'avancement de l'équation de fonctionnement.</li><li>Lire dans une demi-équation le nombre d'électrons échangés : pour Zn = Zn<sup>2+</sup> + 2 e<sup>−</sup>, n(e<sup>−</sup>)<sub>max</sub> = 2 x<sub>max</sub>.</li><li>Q<sub>max</sub> = n(e<sup>−</sup>)<sub>max</sub> × F, puis Δt = Q<sub>max</sub> / I.</li></ol></div>
-<div class="exemple"><div class="t">Pile Daniell</div>Une pile contient une lame de zinc de masse 2,0 g (M(Zn) = 65,4 g·mol<sup>−1</sup>) et 100 mL de sulfate de cuivre à 0,10 mol·L<sup>−1</sup>. n(Zn) = 2,0 / 65,4 = 3,1 × 10<sup>−2</sup> mol ; n(Cu<sup>2+</sup>) = 0,10 × 0,100 = 1,0 × 10<sup>−2</sup> mol. Les ions Cu<sup>2+</sup> sont limitants : x<sub>max</sub> = 1,0 × 10<sup>−2</sup> mol, n(e<sup>−</sup>)<sub>max</sub> = 2,0 × 10<sup>−2</sup> mol. Q<sub>max</sub> = 2,0 × 10<sup>−2</sup> × 9,65 × 10<sup>4</sup> = 1,9 × 10<sup>3</sup> C, soit 0,54 A·h. Si elle débite 20 mA : Δt = 1,93 × 10<sup>3</sup> / 0,020 = 9,6 × 10<sup>4</sup> s, environ 27 h.</div>
-<div class="exemple"><div class="t">Une pile du commerce</div>Une pile alcaline de capacité 1 125 mA·h alimente une télécommande qui consomme 1,5 mA : Δt = 1 125 / 1,5 = 750 h.</div>
-<div class="piege"><div class="t">Les unités de la capacité</div>La capacité est une charge : en coulomb, ou en ampère-heure (A·h) sur les emballages. 1 mA·h = 3,6 C. Ce n'est ni une énergie ni une puissance.</div>
-</div></details>
-
-<details class="rap"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>11 · Bilan<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
+<details class="rap"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>8 · Bilan<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
 <ul><li>Transformation <strong>non totale</strong> : tous les réactifs et produits coexistent à l'état final, τ = x<sub>f</sub>/x<sub>max</sub> &lt; 1, équation avec ⇄.</li>
 <li><strong>Équilibre dynamique</strong> : les deux réactions continuent à la même vitesse, la composition ne change plus.</li>
 <li><strong>Q<sub>r</sub></strong> : produits sur réactifs, puissances des coefficients, sans solides ni solvant, sans unité. À l'équilibre, <strong>Q<sub>r,éq</sub> = K(T)</strong>, indépendant de la composition initiale ; K &gt; 10<sup>4</sup> : totale.</li>
 <li><strong>Critère</strong> : Q<sub>r</sub> &lt; K, sens direct ; Q<sub>r</sub> &gt; K, sens indirect ; Q<sub>r</sub> = K, équilibre. Un ajout de réactif à l'équilibre relance le sens direct.</li>
 <li><strong>Oxydants usuels</strong> : eau de Javel, dioxygène, dichlore. <strong>Réducteurs usuels</strong> : acide ascorbique, dihydrogène, métaux, surtout ceux du bloc s.</li>
-<li><strong>Pile</strong> : réactifs séparés dans deux demi-piles, pont salin ; anode = oxydation = borne − ; cathode = réduction = borne + ; électrons dans les fils, ions dans les solutions.</li>
-<li><strong>Tension à vide</strong> E au voltmètre, circuit ouvert ; la pile est usée quand Q<sub>r</sub> = K.</li>
-<li><strong>Capacité</strong> Q<sub>max</sub> = n(e<sup>−</sup>)<sub>max</sub> × F = I × Δt, avec F = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup>.</li></ul>
+<li><strong>Transfert par contact</strong> : le réducteur cède directement ses électrons à l'oxydant qui le touche ; l'énergie libérée part en chaleur.</li></ul>
 </div></details>
 </div>
 </section>
@@ -11183,15 +10883,8 @@ print("Qr,éq =", np.mean(Qr), "; u(Qr,éq) =", np.std(Qr, ddof=1))</pre>
 <article class="fx"><div class="fx-h"><h4 class="fx-nom">Constante d'équilibre</h4><span class="fx-st fx-st-savoir">À connaître</span></div><div class="fx-eq"><i>Q</i><sub>r,éq</sub> = <i>K</i>(<i>T</i>)</div><p class="fx-d">À l'équilibre, le quotient de réaction prend une valeur qui ne dépend que de la réaction et de la température, pas de la composition initiale.</p><ul class="fx-g"><li><span class="fx-s"><i>Q</i><sub>r,éq</sub></span><span class="fx-n">quotient de réaction à l'équilibre</span><span class="fx-u">sans unité</span></li><li><span class="fx-s"><i>K</i>(<i>T</i>)</span><span class="fx-n">constante d'équilibre à la température T</span><span class="fx-u">sans unité</span></li></ul><p class="fx-v"><span class="fx-vl">Transformation considérée comme totale :</span> <span class="fx-in"><i>K</i> &gt; 10<sup>4</sup></span></p><p class="fx-v"><span class="fx-vl">Réaction écrite dans l'autre sens :</span> <span class="fx-in">constante 1/<i>K</i></span></p></article>
 <article class="fx"><div class="fx-h"><h4 class="fx-nom">Critère d'évolution spontanée</h4><span class="fx-st fx-st-savoir">À connaître</span></div><div class="fx-eq"><i>Q</i><sub>r</sub> &lt; <i>K</i> : sens direct<br><i>Q</i><sub>r</sub> &gt; <i>K</i> : sens indirect<br><i>Q</i><sub>r</sub> = <i>K</i> : équilibre</div><p class="fx-d">Un système évolue spontanément de façon que Q<sub>r</sub> se rapproche de K. On compare Q<sub>r,i</sub> à K pour prévoir le sens.</p><ul class="fx-g"><li><span class="fx-s"><i>Q</i><sub>r,i</sub></span><span class="fx-n">quotient de réaction dans l'état initial</span><span class="fx-u">sans unité</span></li></ul><p class="fx-p">Le critère dit dans quel sens le système peut évoluer, pas à quelle vitesse.</p><p class="fx-o">Ajouter un réactif à l'équilibre fait passer Q<sub>r</sub> sous K : le système repart dans le sens direct.</p></article>
 </div>
-<h3 class="fx-gr">Piles</h3>
-<div class="fx-grille">
-<article class="fx"><div class="fx-h"><h4 class="fx-nom">Demi-équations d'une pile</h4><span class="fx-st fx-st-savoir">À connaître</span></div><div class="fx-eq">anode (−) : <span class="ch">Red<sub>1</sub> = Ox<sub>1</sub> + n e<sup>−</sup></span><br>cathode (+) : <span class="ch">Ox<sub>2</sub> + n e<sup>−</sup> = Red<sub>2</sub></span></div><p class="fx-d">À l'anode, oxydation : elle fournit les électrons au circuit, c'est la borne −. À la cathode, réduction : elle les reçoit, c'est la borne +. Pile Daniell : Zn = Zn<sup>2+</sup> + 2 e<sup>−</sup> et Cu<sup>2+</sup> + 2 e<sup>−</sup> = Cu.</p><ul class="fx-g"><li><span class="fx-s">Ox, Red</span><span class="fx-n">oxydant et réducteur d'un couple</span><span class="fx-u">·</span></li><li><span class="fx-s"><i>n</i></span><span class="fx-n">nombre d'électrons échangés</span><span class="fx-u">sans unité</span></li></ul><p class="fx-p">Électrons dans les fils, de l'anode vers la cathode ; ions dans les solutions et le pont salin.</p></article>
-<article class="fx"><div class="fx-h"><h4 class="fx-nom">Constante de Faraday</h4><span class="fx-st fx-st-donnee">Donnée par l'énoncé</span></div><div class="fx-eq"><i>F</i> = <i>N</i><sub>A</sub> × <i>e</i> = 9,65 × 10<sup>4</sup> <span class="ch">C·mol<sup>−1</sup></span></div><p class="fx-d">Charge d'une mole d'électrons.</p><ul class="fx-g"><li><span class="fx-s"><i>N</i><sub>A</sub></span><span class="fx-n">constante d'Avogadro, 6,022 × 10<sup>23</sup></span><span class="fx-u">mol<sup>−1</sup></span></li><li><span class="fx-s"><i>e</i></span><span class="fx-n">charge élémentaire, 1,602 × 10<sup>−19</sup></span><span class="fx-u">C</span></li></ul></article>
-<article class="fx"><div class="fx-h"><h4 class="fx-nom">Capacité d'une pile</h4><span class="fx-st fx-st-savoir">À connaître</span></div><div class="fx-eq"><i>Q</i><sub>max</sub> = <i>n</i>(<span class="ch">e<sup>−</sup></span>)<sub>max</sub> × <i>F</i></div><p class="fx-d">Charge maximale que la pile peut faire circuler. n(e<sup>−</sup>)<sub>max</sub> se déduit de x<sub>max</sub> et d'une demi-équation : 2 x<sub>max</sub> pour Zn = Zn<sup>2+</sup> + 2 e<sup>−</sup>.</p><ul class="fx-g"><li><span class="fx-s"><i>Q</i><sub>max</sub></span><span class="fx-n">capacité électrique</span><span class="fx-u">C</span></li><li><span class="fx-s"><i>n</i>(<span class="ch">e<sup>−</sup></span>)<sub>max</sub></span><span class="fx-n">quantité maximale d'électrons échangés</span><span class="fx-u">mol</span></li><li><span class="fx-s"><i>F</i></span><span class="fx-n">constante de Faraday</span><span class="fx-u">C·mol<sup>−1</sup></span></li></ul><p class="fx-v"><span class="fx-vl">Conversion :</span> <span class="fx-in"><span class="ch">1 A·h = 3 600 C ; 1 mA·h = 3,6 C</span></span></p></article>
-<article class="fx"><div class="fx-h"><h4 class="fx-nom">Durée de fonctionnement</h4><span class="fx-st fx-st-savoir">À connaître</span></div><div class="fx-eq"><i>Q</i><sub>max</sub> = <i>I</i> × Δ<i>t</i><br>Δ<i>t</i> = <span class="frac"><span><i>Q</i><sub>max</sub></span><span><i>I</i></span></span></div><p class="fx-d">Pour une pile qui débite un courant d'intensité constante I jusqu'à son usure.</p><ul class="fx-g"><li><span class="fx-s">Δ<i>t</i></span><span class="fx-n">durée de fonctionnement</span><span class="fx-u">s</span></li><li><span class="fx-s"><i>I</i></span><span class="fx-n">intensité du courant débité</span><span class="fx-u">A</span></li><li><span class="fx-s"><i>Q</i><sub>max</sub></span><span class="fx-n">capacité de la pile</span><span class="fx-u">C</span></li></ul><p class="fx-p">Capacité en mA·h et intensité en mA : Δt sort directement en heures.</p></article>
-</div>
 <!--fx:fin-->
-<div class="piege"><div class="t">Quatre réflexes avant de calculer</div><ul><li>Calculer les concentrations <strong>dans le mélange</strong>, avec le volume total.</li><li>Retirer de Q<sub>r</sub> les <strong>solides</strong> et le <strong>solvant</strong>, mettre chaque concentration à la puissance de son coefficient.</li><li>Conclure le sens d'évolution en comparant <strong>Q<sub>r,i</sub> à K</strong>, jamais Q<sub>r</sub> à 1.</li><li>Pour une pile, compter les <strong>électrons</strong> avec la demi-équation : n(e<sup>−</sup>)<sub>max</sub> n'est pas x<sub>max</sub>.</li></ul></div>
+<div class="piege"><div class="t">Trois réflexes avant de calculer</div><ul><li>Calculer les concentrations <strong>dans le mélange</strong>, avec le volume total.</li><li>Retirer de Q<sub>r</sub> les <strong>solides</strong> et le <strong>solvant</strong>, mettre chaque concentration à la puissance de son coefficient.</li><li>Conclure le sens d'évolution en comparant <strong>Q<sub>r,i</sub> à K</strong>, jamais Q<sub>r</sub> à 1.</li></ul></div>
 </div>
 </section>
 
@@ -11199,35 +10892,29 @@ print("Qr,éq =", np.mean(Qr), "; u(Qr,éq) =", np.std(Qr, ddof=1))</pre>
 <h2><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>Exercices</h2>
 <div class="prose">
 <p>Énoncés du manuel et des sujets de bac reformulés : mêmes données, mêmes questions. Les figures sont décrites en mots, avec les valeurs utiles</p>
-<div class="methode"><div class="t">Les exercices conseillés du manuel (chapitre 6)</div><p><span class="lvl d1">Obligatoires</span> 12 · 15 · 18 · 27 · 34 · 37</p><p><span class="lvl d2">Revoir les bases</span> le QCM p. 162 · 7 · 9 · 20</p><p><span class="lvl d3">Aller plus loin</span> 36</p></div>
-<h3 style="margin-top:24px">Les douze savoir-faire, et où on les travaille</h3>
+<div class="methode"><div class="t">Les exercices conseillés du manuel (chapitre 6)</div><p><span class="lvl d1">Obligatoires</span> 12 · 15 · 37</p><p><span class="lvl d2">Revoir les bases</span> le QCM p. 162 (question 1) · 7</p></div>
+<h3 style="margin-top:24px">Les savoir-faire, et où on les travaille</h3>
 <div class="tb-wrap"><table class="tb"><tr><th>Savoir-faire</th><th>Exercices</th></tr>
 <tr><td><strong>C1</strong> : Relier le caractère non total d'une transformation à la présence, à l'état final du système, de tous les réactifs et de tous les produits</td><td>12 · 37 · M1</td></tr>
-<tr><td><strong>C2</strong> : Déterminer le sens de l'évolution spontanée d'un système</td><td>7 · 15 · 34 · 36 · M1 · M2 · M4</td></tr>
+<tr><td><strong>C2</strong> : Déterminer le sens de l'évolution spontanée d'un système</td><td>7 · 15 · M1 · M2 · M3</td></tr>
 <tr><td><strong>C3</strong> : Déterminer un taux d'avancement final à partir de données sur la composition de l'état final et le relier au caractère total ou non total de la transformation</td><td>37 · M1 · M2</td></tr>
-<tr><td><strong>C4</strong> : Modéliser et schématiser, à partir de résultats expérimentaux, le fonctionnement d'une pile</td><td>9 · 18 · 20 · 34 · 36 · M4</td></tr>
-<tr><td><strong>C5</strong> : Déterminer la capacité électrique d'une pile à partir de sa constitution initiale</td><td>20 · 27 · 36 · M4</td></tr>
+
+
 <tr><td><strong>C6</strong> : Citer des oxydants et des réducteurs usuels : eau de Javel, dioxygène, dichlore, acide ascorbique, dihydrogène, métaux</td><td>12 · 15 · M3</td></tr>
-<tr><td><strong>C7</strong> : Justifier les stratégies de séparation des réactifs dans deux demi-piles et l'utilisation d'un pont salin</td><td>9 · 34 · 36 · M4</td></tr>
+
 <tr><td><strong>C8</strong> : Justifier le caractère réducteur des métaux du bloc s</td><td>M3</td></tr>
 <tr><td><strong>C9</strong> : Mettre en évidence la présence de tous les réactifs dans l'état final d'un système siège d'une transformation non totale, par un nouvel ajout de réactif</td><td>M1</td></tr>
 <tr><td><strong>C10</strong> : Déterminer la valeur du quotient de réaction à l'état final d'un système, siège d'une transformation non totale, et montrer son indépendance vis-à-vis de la composition initiale du système à une température donnée</td><td>M2</td></tr>
-<tr><td><strong>C11</strong> : Illustrer un transfert spontané d'électrons par contact entre réactifs et par l'intermédiaire d'un circuit extérieur</td><td>18 · 36 · M3 · M4</td></tr>
-<tr><td><strong>C12</strong> : Réaliser une pile, déterminer sa tension à vide et la polarité des électrodes, identifier la transformation mise en jeu, illustrer le rôle du pont salin</td><td>18 · M4</td></tr></table></div>
-<div class="def"><div class="t">Rappel, en tête des exercices</div>Réaction <span class="ch">a A + b B ⇄ c C + d D</span> entre espèces dissoutes : Q<sub>r</sub> = <span class="frac"><span>([C]/c°)<sup>c</sup> × ([D]/c°)<sup>d</sup></span><span>([A]/c°)<sup>a</sup> × ([B]/c°)<sup>b</sup></span></span>, sans unité, avec c° = 1 mol·L<sup>−1</sup> ; les solides et le solvant n'y figurent pas. À l'équilibre, Q<sub>r,éq</sub> = K(T), qui ne dépend que de la réaction et de la température. Critère d'évolution spontanée : Q<sub>r</sub> &lt; K, sens direct ; Q<sub>r</sub> &gt; K, sens indirect ; Q<sub>r</sub> = K, équilibre, plus d'évolution. K &gt; 10<sup>4</sup> : transformation considérée comme totale. Taux d'avancement final τ = x<sub>f</sub>/x<sub>max</sub> ; τ = 1, transformation totale ; τ &lt; 1, non totale, et tous les réactifs et tous les produits coexistent à l'état final. Pile : anode, siège de l'oxydation, borne − ; cathode, siège de la réduction, borne + ; dans le circuit extérieur, les électrons vont de l'anode vers la cathode et le courant en sens inverse ; dans la pile (solutions et pont salin), ce sont des ions qui se déplacent. Tension à vide E, mesurée au voltmètre en circuit ouvert, toujours positive. Capacité Q<sub>max</sub> = n(e<sup>−</sup>)<sub>max</sub> × F, avec F = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup> ; 1 A·h = 3 600 C ; durée de fonctionnement Δt = Q<sub>max</sub>/I. La pile est usée quand Q<sub>r</sub> atteint K.</div>
+<tr><td><strong>C11</strong> : Illustrer un transfert spontané d'électrons par contact entre réactifs</td><td>M3</td></tr>
+</table></div>
+<div class="def"><div class="t">Rappel, en tête des exercices</div>Réaction <span class="ch">a A + b B ⇄ c C + d D</span> entre espèces dissoutes : Q<sub>r</sub> = <span class="frac"><span>([C]/c°)<sup>c</sup> × ([D]/c°)<sup>d</sup></span><span>([A]/c°)<sup>a</sup> × ([B]/c°)<sup>b</sup></span></span>, sans unité, avec c° = 1 mol·L<sup>−1</sup> ; les solides et le solvant n'y figurent pas. À l'équilibre, Q<sub>r,éq</sub> = K(T), qui ne dépend que de la réaction et de la température. Critère d'évolution spontanée : Q<sub>r</sub> &lt; K, sens direct ; Q<sub>r</sub> &gt; K, sens indirect ; Q<sub>r</sub> = K, équilibre, plus d'évolution. K &gt; 10<sup>4</sup> : transformation considérée comme totale. Taux d'avancement final τ = x<sub>f</sub>/x<sub>max</sub> ; τ = 1, transformation totale ; τ &lt; 1, non totale, et tous les réactifs et tous les produits coexistent à l'état final.</div>
 <h3 style="margin-top:26px">Revoir les bases</h3>
-<details class="rap"><summary><span class="lvl d2">Base</span>QCM · Le QCM du manuel, p. 162<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
-<p class="exo-comp">Savoir-faire : <strong>C1</strong> · <strong>C2</strong> · <strong>C3</strong> · <strong>C4</strong> · <strong>C5</strong> · <strong>C7</strong></p>
+<details class="rap"><summary><span class="lvl d2">Base</span>QCM · Le QCM du manuel, p. 162, question 1<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
+<p class="exo-comp">Savoir-faire : <strong>C1</strong> · <strong>C2</strong> · <strong>C3</strong></p>
 <div class="enonce"><p><strong>1. Transformations chimiques.</strong> a) Une transformation est non totale si : tous les réactifs et tous les produits sont présents à l'état final ; il reste au moins un réactif à l'état final ; tous les réactifs ont été consommés. b) Pour la réaction <span class="ch">HCOOH(aq) + H<sub>2</sub>O(l)</span> ⇄ <span class="ch">HCOO<sup>−</sup>(aq) + H<sub>3</sub>O<sup>+</sup>(aq)</span>, le quotient de réaction s'écrit : Q<sub>r</sub> = [<span class="ch">HCOOH</span>] × [<span class="ch">H<sub>2</sub>O</span>] / ([<span class="ch">HCOO<sup>−</sup></span>] × [<span class="ch">H<sub>3</sub>O<sup>+</sup></span>]) ; Q<sub>r</sub> = [<span class="ch">HCOO<sup>−</sup></span>] / [<span class="ch">HCOOH</span>] ; Q<sub>r</sub> = [<span class="ch">HCOO<sup>−</sup></span>] × [<span class="ch">H<sub>3</sub>O<sup>+</sup></span>] / ([<span class="ch">HCOOH</span>] × c°). c) À l'équilibre : Q<sub>r</sub> &gt; K ; Q<sub>r</sub> = K ; Q<sub>r</sub> &lt; K. d) <em>(supplément numérique)</em> Le taux d'avancement final : s'exprime en mol·L<sup>−1</sup> et dépasse toujours 1 ; n'a pas d'unité et n'est jamais inférieur à 1 ; n'a pas d'unité et n'est jamais supérieur à 1.</p>
-<p><strong>2. Fonctionnement d'une pile.</strong> a) L'anode est le siège : d'une réduction ; d'une oxydation ; d'une réaction d'oxydoréduction. b) Le pont salin permet : de faire circuler des ions ; de faire circuler des électrons ; d'ouvrir le circuit. c) Une pile contient : une demi-pile ; deux demi-piles ; quatre demi-piles. d) L'équation de fonctionnement d'une pile est celle d'une réaction : acide-base ; d'oxydoréduction ; de dissolution. e) <em>(supplément numérique)</em> Dans une pile, les électrons circulent toujours : vers l'anode ; vers la cathode ; dans le même sens que le courant électrique.</p>
-<p><strong>3. Grandeurs caractéristiques d'une pile.</strong> a) La capacité électrique d'une pile s'exprime en : ampère (A) ; ampère par heure (A·h<sup>−1</sup>) ; coulomb (C). b) La tension à vide E d'une pile se mesure avec : un voltmètre ; un multimètre ; un ampèremètre. c) La durée de fonctionnement d'une pile vaut : Δt = I/Q<sub>max</sub> ; Δt = Q<sub>max</sub>/I ; Δt = Q<sub>max</sub> × I. d) La capacité électrique Q<sub>max</sub> d'une pile dépend de la quantité de matière : d'électrons échangés ; de protons échangés ; d'ions échangés. e) <em>(supplément numérique)</em> F étant la constante de Faraday et n(e<sup>−</sup>) la quantité d'électrons échangés, Q<sub>max</sub> vaut : n(e<sup>−</sup>) × F ; n(e<sup>−</sup>)/F ; F/n(e<sup>−</sup>).</p>
-<p><strong>4. Jeopardy.</strong> Formuler une question dont la réponse serait : a) « L'équation de la transformation globale est <span class="ch">Cu<sup>2+</sup>(aq) + Zn(s)</span> → <span class="ch">Cu(s) + Zn<sup>2+</sup>(aq)</span>. » b) « Au sein d'une pile, une réaction spontanée permet le transfert d'électrons. »</p></div>
+</div>
 <details class="corr"><summary>Voir la correction</summary><div class="in prose">
 <p><strong>1.</strong> a) <strong>Tous les réactifs et tous les produits sont présents à l'état final</strong>. « Il reste au moins un réactif » ne suffit pas : dans une transformation totale, le réactif en excès reste aussi ; ce qui signe une transformation non totale, c'est qu'il reste aussi le réactif limitant. b) <strong>La troisième</strong> : produits dissous au numérateur, réactif dissous au dénominateur ; l'eau, solvant, n'apparaît pas, et c° rend le quotient sans unité. c) <strong>Q<sub>r</sub> = K</strong> : à l'équilibre, le quotient de réaction prend la valeur de la constante d'équilibre et le système n'évolue plus. d) <strong>Sans unité, jamais supérieur à 1</strong> : τ = x<sub>f</sub>/x<sub>max</sub> est un rapport de deux quantités de matière, et x<sub>f</sub> ne peut pas dépasser x<sub>max</sub>.</p>
-<p><strong>2.</strong> a) <strong>Une oxydation</strong> (« anode » et « oxydation » commencent par une voyelle). b) <strong>De faire circuler des ions</strong> : il ferme le circuit à l'intérieur de la pile et garde chaque solution électriquement neutre ; les électrons, eux, ne circulent que dans les fils et les électrodes. c) <strong>Deux demi-piles</strong>, chacune formée d'un couple oxydant/réducteur. d) <strong>D'oxydoréduction</strong> : des électrons passent du réducteur d'un couple à l'oxydant de l'autre. e) <strong>Vers la cathode</strong> : dans le circuit extérieur, ils partent de l'anode, où ils sont produits, et arrivent à la cathode, où ils sont consommés ; le courant va en sens inverse.</p>
-<p><strong>3.</strong> a) <strong>Le coulomb (C)</strong> : la capacité est une charge électrique. On l'exprime aussi en ampère-heure, A·h (1 A·h = 3 600 C), produit d'une intensité par une durée ; l'« ampère par heure » proposé n'est pas une unité de charge. b) <strong>Un voltmètre</strong>, branché aux bornes de la pile en circuit ouvert ; un multimètre réglé en voltmètre convient aussi. c) <strong>Δt = Q<sub>max</sub>/I</strong>, puisque Q<sub>max</sub> = I × Δt pour un courant d'intensité constante. d) <strong>D'électrons échangés</strong>. e) <strong>Q<sub>max</sub> = n(e<sup>−</sup>) × F</strong> : F est la charge d'une mole d'électrons, 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup>.</p>
-<p><strong>4.</strong> a) « Quelle est l'équation de fonctionnement d'une pile formée d'une lame de cuivre dans une solution d'ions <span class="ch">Cu<sup>2+</sup></span> et d'une lame de zinc dans une solution d'ions <span class="ch">Zn<sup>2+</sup></span> ? » b) « Qu'est-ce qui permet le transfert d'électrons d'une demi-pile à l'autre ? »</p>
-<div class="piege"><div class="t">Corrigé du manuel</div>La version en ligne du QCM accepte aussi « ampère par heure (A·h<sup>−1</sup>) » à la question 3 a) ; l'unité pratique est l'ampère-heure, A·h, sans exposant.</div>
 </div></details>
 </div></details>
 <details class="rap"><summary><span class="lvl d2">Base</span>7 · Sens spontané<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
@@ -11238,79 +10925,6 @@ print("Qr,éq =", np.mean(Qr), "; u(Qr,éq) =", np.std(Qr, ddof=1))</pre>
 <p><span class="ch">CH<sub>3</sub>COO<sup>−</sup>(aq) + NH<sub>4</sub><sup>+</sup>(aq)</span> → <span class="ch">CH<sub>3</sub>COOH(aq) + NH<sub>3</sub>(aq)</span></p>
 <p>L'évolution s'arrête quand Q<sub>r</sub> = K : les quatre espèces sont alors présentes.</p>
 <div class="piege"><div class="t">Corrigé du manuel</div>Le corrigé du manuel écrit bien K &lt; Q<sub>r,i</sub>, puis conclut au sens direct ; Q<sub>r,i</sub> &gt; K donne le <strong>sens indirect</strong>.</div>
-</div></details>
-</div></details>
-<details class="rap"><summary><span class="lvl d2">Base</span>9 · Schéma d'une pile<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
-<p class="exo-comp">Savoir-faire : <strong>C4</strong> · <strong>C7</strong></p>
-<div class="enonce"><p>Le schéma ci-dessous représente une pile qui débite dans un résistor : deux béchers (deux demi-piles), chacun avec une électrode, reliés par un tube en U renversé. L'électrode de gauche porte le signe +, celle de droite le signe −. Sur le fil, la flèche du courant I part de l'électrode de gauche vers le résistor ; celle des électrons e<sup>−</sup> part de l'électrode de droite vers le résistor.</p>
-<div class="fig"><svg viewBox="0 0 340 236" role="img" aria-label="Pile : deux demi-piles reliées par un tube en U renversé ; à gauche l'électrode marquée plus, à droite l'électrode marquée moins ; un résistor relie les électrodes ; le courant I part de l'électrode de gauche, les électrons e moins partent de l'électrode de droite.">
-<g font-family="Charter,Georgia,serif" font-size="11.5" fill="currentColor" text-anchor="middle">
-<rect x="28" y="112" width="110" height="80" fill="#3d8fd6" opacity=".16"/>
-<path d="M28 92 V192 H138 V92" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect x="202" y="112" width="110" height="80" fill="#3d8fd6" opacity=".16"/>
-<path d="M202 92 V192 H312 V92" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect x="58" y="58" width="14" height="124" fill="#e08a2c" stroke="currentColor" stroke-width=".8"/>
-<rect x="268" y="58" width="14" height="124" fill="#6b6f75" stroke="currentColor" stroke-width=".8"/>
-<path d="M65 58 V26 H150 M190 26 H275 V58" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect x="150" y="19" width="40" height="14" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<text x="170" y="13" font-size="11">résistor</text>
-<path d="M100 26 h14" stroke="var(--orange)" stroke-width="2"/><path d="M120 26 l-8 -4.5 v9 z" fill="var(--orange)"/>
-<text x="108" y="16" fill="var(--orange)" font-weight="700" font-style="italic">I</text>
-<path d="M240 26 h-14" stroke="#c0392b" stroke-width="2"/><path d="M220 26 l8 -4.5 v9 z" fill="#c0392b"/>
-<text x="232" y="16" fill="#c0392b" font-weight="700">e<tspan font-size="8" dy="-4">−</tspan></text>
-<path d="M118 172 V76 H222 V172" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round" opacity=".38"/>
-<circle cx="40" cy="70" r="8" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M36 70 h8 M40 66 v8" stroke="currentColor" stroke-width="1.4"/>
-<circle cx="300" cy="70" r="8" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M296 70 h8" stroke="currentColor" stroke-width="1.4"/>
-<text x="95" y="187" font-size="10.5"></text>
-<text x="245" y="187" font-size="10.5"></text>
-<text x="83" y="210" font-size="10.5">demi-pile</text><text x="257" y="210" font-size="10.5">demi-pile</text>
-</g></svg><div class="cap">La pile à annoter.</div></div>
-<p>Annoter ce schéma avec les termes anode, cathode et pont salin.</p></div>
-<details class="corr"><summary>Voir la correction</summary><div class="in prose">
-<p>Les électrons quittent l'électrode de droite : c'est là qu'ils sont produits, par une <strong>oxydation</strong>. L'électrode de droite (borne −) est l'<strong>anode</strong>. Ils arrivent à l'électrode de gauche, où ils sont consommés par une <strong>réduction</strong> : l'électrode de gauche (borne +) est la <strong>cathode</strong>. Le tube en U qui relie les deux solutions est le <strong>pont salin</strong>.</p>
-<div class="fig"><svg viewBox="0 0 340 236" role="img" aria-label="Pile annotée : cathode, borne plus, à gauche ; anode, borne moins, à droite ; pont salin entre les deux béchers ; dans le pont, les cations vont vers la cathode et les anions vers l'anode.">
-<g font-family="Charter,Georgia,serif" font-size="11.5" fill="currentColor" text-anchor="middle">
-<rect x="28" y="112" width="110" height="80" fill="#3d8fd6" opacity=".16"/>
-<path d="M28 92 V192 H138 V92" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect x="202" y="112" width="110" height="80" fill="#3d8fd6" opacity=".16"/>
-<path d="M202 92 V192 H312 V92" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect x="58" y="58" width="14" height="124" fill="#e08a2c" stroke="currentColor" stroke-width=".8"/>
-<rect x="268" y="58" width="14" height="124" fill="#6b6f75" stroke="currentColor" stroke-width=".8"/>
-<path d="M65 58 V26 H150 M190 26 H275 V58" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect x="150" y="19" width="40" height="14" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<text x="170" y="13" font-size="11">résistor</text>
-<path d="M100 26 h14" stroke="var(--orange)" stroke-width="2"/><path d="M120 26 l-8 -4.5 v9 z" fill="var(--orange)"/>
-<text x="108" y="16" fill="var(--orange)" font-weight="700" font-style="italic">I</text>
-<path d="M240 26 h-14" stroke="#c0392b" stroke-width="2"/><path d="M220 26 l8 -4.5 v9 z" fill="#c0392b"/>
-<text x="232" y="16" fill="#c0392b" font-weight="700">e<tspan font-size="8" dy="-4">−</tspan></text>
-<path d="M118 172 V76 H222 V172" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round" opacity=".38"/>
-<text x="170" y="102" font-size="10.5">Pont</text>
-<text x="170" y="115" font-size="10.5">salin</text>
-<circle cx="40" cy="70" r="8" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M36 70 h8 M40 66 v8" stroke="currentColor" stroke-width="1.4"/>
-<circle cx="300" cy="70" r="8" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M296 70 h8" stroke="currentColor" stroke-width="1.4"/>
-<text x="95" y="187" font-size="10.5"></text>
-<text x="245" y="187" font-size="10.5"></text>
-<path d="M196 50 h-46" stroke="currentColor" stroke-width="1.4"/><path d="M144 50 l7 -4 v8 z" fill="currentColor"/>
-<text x="202" y="54" font-size="10" text-anchor="start">cations</text>
-<path d="M144 62 h46" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M196 62 l-7 -4 v8 z" fill="currentColor"/>
-<text x="138" y="66" font-size="10" text-anchor="end">anions</text>
-<text x="83" y="210" font-weight="700" fill="var(--orange)">Cathode (+)</text><text x="83" y="226" font-size="10.5">électrode de gauche, réduction</text>
-<text x="257" y="210" font-weight="700" fill="var(--orange)">Anode (−)</text><text x="257" y="226" font-size="10.5">électrode de droite, oxydation</text>
-</g></svg><div class="cap">La pile annotée. Dans le pont salin, les cations vont vers la cathode et les anions vers l'anode.</div></div>
-<p>Le pont salin contient une solution ionique (par exemple de nitrate de potassium) gélifiée. Il ferme le circuit et garde chaque solution neutre : la réduction consomme des cations dans la demi-pile de gauche, donc des cations du pont y entrent ; l'oxydation produit des cations dans la demi-pile de droite, donc des anions du pont y entrent.</p>
-<div class="piege"><div class="t">Corrigé du manuel</div>Sur le schéma corrigé du manuel, les flèches des ions dans le pont salin sont inversées : les cations du pont vont vers la cathode, les anions vers l'anode.</div>
-</div></details>
-</div></details>
-<details class="rap"><summary><span class="lvl d2">Base</span>20 · Pile Daniell<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
-<p class="exo-comp">Savoir-faire : <strong>C4</strong> · <strong>C5</strong></p>
-<div class="enonce">La pile Daniell a une anode en zinc <span class="ch">Zn(s)</span> et une cathode en cuivre <span class="ch">Cu(s)</span>. 1. Écrire les demi-équations des couples <span class="ch">Zn<sup>2+</sup>(aq)/Zn(s)</span> et <span class="ch">Cu<sup>2+</sup>(aq)/Cu(s)</span>. 2. En déduire l'équation de fonctionnement de la pile. 3. D'après cette équation, quelle quantité d'électrons est mise en jeu ? 4. Exprimer la capacité électrique Q<sub>max</sub> en fonction de la quantité de matière de zinc n(Zn). Données : M(Zn) = 65,4 g·mol<sup>−1</sup> ; F = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup>.</div>
-<details class="corr"><summary>Voir la correction</summary><div class="in prose">
-<p><strong>1.</strong> À l'anode, oxydation du zinc : <span class="ch">Zn(s) → Zn<sup>2+</sup>(aq) + 2 e<sup>−</sup></span>. À la cathode, réduction des ions cuivre(II) : <span class="ch">Cu<sup>2+</sup>(aq) + 2 e<sup>−</sup> → Cu(s)</span>.</p>
-<p><strong>2.</strong> Les deux demi-équations échangent chacune 2 électrons : on les additionne telles quelles, les électrons disparaissent.</p>
-<p><span class="ch">Zn(s) + Cu<sup>2+</sup>(aq)</span> → <span class="ch">Zn<sup>2+</sup>(aq) + Cu(s)</span></p>
-<p><strong>3.</strong> Chaque atome de zinc oxydé cède 2 électrons : <strong>n(e<sup>−</sup>) = 2 n(Zn)</strong>, n(Zn) étant la quantité de zinc consommée.</p>
-<p><strong>4.</strong> Si le zinc est le réactif limitant, toute la lame peut être consommée : <strong>Q<sub>max</sub> = n(e<sup>−</sup>)<sub>max</sub> × F = 2 n(Zn) × F</strong>, soit, avec la masse de la lame, Q<sub>max</sub> = 2 m(Zn) × F / M(Zn). Pour une lame de 10 g, par exemple : <span class="ch">Q<sub>max</sub> = 2 × 10 × 9,65 × 10<sup>4</sup> / 65,4</span> ≈ <span class="ch">3,0 × 10<sup>4</sup> C</span>, soit 8,2 A·h.</p>
-<div class="piege"><div class="t">Le réactif limitant d'abord</div>La capacité se calcule avec le réactif limitant de l'équation de fonctionnement. Si les ions <span class="ch">Cu<sup>2+</sup></span> de la cathode sont en défaut, c'est leur quantité qui fixe Q<sub>max</sub> = 2 n(<span class="ch">Cu<sup>2+</sup></span>) × F, quelle que soit la masse de zinc.</div>
 </div></details>
 </div></details>
 <h3 style="margin-top:30px">Les exercices obligatoires</h3>
@@ -11342,46 +10956,6 @@ print("Qr,éq =", np.mean(Qr), "; u(Qr,éq) =", np.std(Qr, ddof=1))</pre>
 <div class="piege"><div class="t">Énoncé du manuel</div>L'énoncé du manuel écrit l'équation avec 2 <span class="ch">H<sub>2</sub>O(l)</span> ; pour conserver les éléments H et O, il en faut 3. Le solvant ne figure pas dans Q<sub>r</sub> : la réponse ne change pas.</div>
 </div></details>
 </div></details>
-<details class="rap"><summary><span class="lvl d1">Obligatoire</span>18 · Pile cuivre-plomb<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
-<p class="exo-comp">Savoir-faire : <strong>C4</strong> · <strong>C11</strong> · <strong>C12</strong></p>
-<div class="enonce"><p>Une pile est formée de deux demi-piles reliées par un pont salin : une lame de cuivre <span class="ch">Cu(s)</span> dans une solution de sulfate de cuivre (<span class="ch">Cu<sup>2+</sup>(aq)</span> ; <span class="ch">SO<sub>4</sub><sup>2−</sup>(aq)</span>), et une lame de plomb <span class="ch">Pb(s)</span> dans une solution contenant des ions plomb <span class="ch">Pb<sup>2+</sup>(aq)</span>. Les deux lames sont reliées par un résistor, et un voltmètre est branché entre elles : borne V sur la lame de cuivre, borne COM sur la lame de plomb. Sur le fil relié à la lame de cuivre, une flèche indique que les électrons arrivent sur cette lame.</p>
-<p>1. Déterminer le sens du courant. 2. Identifier l'anode et la cathode. 3. Écrire les demi-équations d'oxydoréduction. 4. En déduire l'équation de fonctionnement de la pile.</p></div>
-<details class="corr"><summary>Voir la correction</summary><div class="in prose">
-<p><strong>1.</strong> Le courant circule dans le sens opposé au déplacement des électrons. Dans le circuit extérieur, les électrons vont de la lame de plomb vers la lame de cuivre : <strong>le courant va de la lame de cuivre vers la lame de plomb</strong>, à travers le résistor.</p>
-<p><strong>2.</strong> Les électrons partent de la lame de plomb : ils y sont produits par une oxydation, <strong>la lame de plomb est l'anode</strong> (borne −). Ils arrivent sur la lame de cuivre, où ils sont consommés par une réduction : <strong>la lame de cuivre est la cathode</strong> (borne +). Le voltmètre, borne V sur la borne + et COM sur la borne −, affiche une valeur positive : c'est la tension à vide E de la pile si le résistor est débranché.</p>
-<p><strong>3.</strong> Anode : <span class="ch">Pb(s) → Pb<sup>2+</sup>(aq) + 2 e<sup>−</sup></span>. Cathode : <span class="ch">Cu<sup>2+</sup>(aq) + 2 e<sup>−</sup> → Cu(s)</span>.</p>
-<p><strong>4.</strong> Chaque demi-équation met en jeu 2 électrons :</p>
-<p><span class="ch">Pb(s) + Cu<sup>2+</sup>(aq)</span> → <span class="ch">Pb<sup>2+</sup>(aq) + Cu(s)</span></p>
-<p>Les électrons passent du plomb aux ions cuivre(II) par le circuit extérieur, parce que les deux réactifs sont séparés dans deux demi-piles. Une lame de plomb plongée directement dans la solution de sulfate de cuivre se couvrirait de cuivre : le même transfert d'électrons se ferait par contact, sans courant utilisable.</p>
-</div></details>
-</div></details>
-<details class="rap"><summary><span class="lvl d1">Obligatoire</span>27 · Question de taille<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
-<p class="exo-comp">Savoir-faire : <strong>C5</strong></p>
-<div class="enonce">L'équation de fonctionnement d'une pile cuivre-zinc est <span class="ch">Zn(s) + Cu<sup>2+</sup>(aq)</span> ⇄ <span class="ch">Cu(s) + Zn<sup>2+</sup>(aq)</span> ; la lame de zinc est l'anode. 1. Écrire les demi-équations associées. 2. Exprimer la quantité de matière d'électrons transférés. 3. Calculer la capacité électrique de cette pile. 4. On double la masse de chaque électrode. Calculer la nouvelle capacité. 5. Conclure sur l'influence de la masse de l'anode et de celle de la cathode. Données : m<sub>anode</sub> = 8,0 g ; m<sub>cathode</sub> = 6,0 g ; M(Zn) = 65,4 g·mol<sup>−1</sup> ; M(Cu) = 63,5 g·mol<sup>−1</sup> ; F = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup>.</div>
-<details class="corr"><summary>Voir la correction</summary><div class="in prose">
-<p><strong>1.</strong> Anode : <span class="ch">Zn(s) → Zn<sup>2+</sup>(aq) + 2 e<sup>−</sup></span>. Cathode : <span class="ch">Cu<sup>2+</sup>(aq) + 2 e<sup>−</sup> → Cu(s)</span>.</p>
-<p><strong>2.</strong> Une mole de zinc consommée libère deux moles d'électrons : <strong>n(e<sup>−</sup>) = 2 n(Zn) = 2 m<sub>anode</sub>/M(Zn)</strong>. On suppose, comme l'énoncé, que les ions <span class="ch">Cu<sup>2+</sup></span> sont en excès : le zinc est le réactif limitant.</p>
-<p><strong>3.</strong> <span class="ch">n(Zn) = 8,0 / 65,4</span> = <span class="ch">0,122 mol</span>, donc <span class="ch">n(e<sup>−</sup>) = 0,245 mol</span>.</p>
-<p><span class="ch">Q<sub>max</sub> = n(e<sup>−</sup>) × F</span> = <span class="ch">0,245 × 9,65 × 10<sup>4</sup></span> = <span class="ch">2,4 × 10<sup>4</sup> C</span>, soit <span class="ch">2,36 × 10<sup>4</sup> / 3 600</span> = <span class="ch">6,6 A·h</span>.</p>
-<p><strong>4.</strong> En doublant la masse de l'anode, on double n(Zn), donc n(e<sup>−</sup>) : <span class="ch">Q′<sub>max</sub> = 2 Q<sub>max</sub></span> = <span class="ch">4,7 × 10<sup>4</sup> C</span>, soit environ <strong>13 A·h</strong>. Doubler la masse de la cathode ne change rien.</p>
-<p><strong>5.</strong> La capacité dépend de la quantité du réactif limitant. Le métal de l'anode est un réactif : <strong>plus l'anode est lourde, plus la capacité est grande</strong> (tant que le zinc reste limitant). La cathode en cuivre n'est pas consommée : c'est sur elle que le cuivre se dépose, et le réactif de cette demi-pile, ce sont les ions <span class="ch">Cu<sup>2+</sup></span> de la solution. <strong>Sa masse n'a aucune influence</strong> ; pour augmenter la capacité côté cathode, il faudrait plus d'ions <span class="ch">Cu<sup>2+</sup></span> (solution plus concentrée ou plus abondante).</p>
-<div class="piege"><div class="t">Corrigé du manuel</div>Le corrigé du manuel donne 6,7 A·h, en arrondissant Q<sub>max</sub> à 2,4 × 10<sup>4</sup> C avant la conversion ; sans arrondi intermédiaire, Q<sub>max</sub> = <strong>6,6 A·h</strong>, et 13 A·h après doublement.</div>
-</div></details>
-</div></details>
-<details class="rap"><summary><span class="lvl d1">Obligatoire</span>34 · Pile nickel-cadmium<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
-<p class="exo-comp">Savoir-faire : <strong>C2</strong> · <strong>C4</strong> · <strong>C7</strong></p>
-<div class="enonce"><p>D'après un sujet du bac S (Polynésie, 2010). Une pile est formée de deux demi-piles reliées par un pont salin, avec les couples <span class="ch">Ni<sup>2+</sup>(aq)/Ni(s)</span> et <span class="ch">Cd<sup>2+</sup>(aq)/Cd(s)</span> : une lame de nickel dans une solution d'ions <span class="ch">Ni<sup>2+</sup></span>, une lame de cadmium dans une solution d'ions <span class="ch">Cd<sup>2+</sup></span>. Chaque demi-pile contient 20 mL d'électrolyte, et les deux concentrations initiales valent c<sub>i</sub> = 0,10 mol·L<sup>−1</sup>. On propose l'équation :</p>
-<p><span class="ch">Cd<sup>2+</sup>(aq) + Ni(s)</span> ⇄ <span class="ch">Cd(s) + Ni<sup>2+</sup>(aq)</span>, de constante d'équilibre K = 2,2 × 10<sup>−6</sup> à 298 K.</p>
-<p>1. Calculer le quotient de réaction à l'état initial Q<sub>r,i</sub>. 2. En déduire le sens d'évolution spontanée du système. 3. Indiquer la polarité des électrodes de nickel et de cadmium. 4. Préciser le rôle du pont salin.</p></div>
-<details class="corr"><summary>Voir la correction</summary><div class="in prose">
-<p><strong>1.</strong> Les métaux solides ne figurent pas dans le quotient : <span class="ch">Q<sub>r,i</sub> = [Ni<sup>2+</sup>]<sub>i</sub> / [Cd<sup>2+</sup>]<sub>i</sub></span> = <span class="ch">0,10 / 0,10</span> = <span class="ch">1,0</span>.</p>
-<p><strong>2.</strong> <span class="ch">Q<sub>r,i</sub> = 1,0</span> &gt; <span class="ch">K = 2,2 × 10<sup>−6</sup></span> : le système évolue dans le <strong>sens indirect</strong> de l'équation proposée :</p>
-<p><span class="ch">Cd(s) + Ni<sup>2+</sup>(aq)</span> → <span class="ch">Cd<sup>2+</sup>(aq) + Ni(s)</span></p>
-<p><strong>3.</strong> Le cadmium est oxydé, <span class="ch">Cd(s) → Cd<sup>2+</sup>(aq) + 2 e<sup>−</sup></span> : l'électrode de cadmium est l'anode, la <strong>borne −</strong>. Les ions nickel(II) sont réduits, <span class="ch">Ni<sup>2+</sup>(aq) + 2 e<sup>−</sup> → Ni(s)</span> : l'électrode de nickel est la cathode, la <strong>borne +</strong>. Dans le circuit extérieur, les électrons vont du cadmium vers le nickel.</p>
-<p><strong>4.</strong> Le pont salin relie les deux solutions et ferme le circuit : à l'intérieur de la pile, le courant est porté par ses ions. Il garde chaque solution électriquement neutre (des cations entrent dans la demi-pile du nickel, où des ions <span class="ch">Ni<sup>2+</sup></span> sont consommés ; des anions entrent dans celle du cadmium, où des ions <span class="ch">Cd<sup>2+</sup></span> apparaissent). Il permet de garder les réactifs <span class="ch">Cd(s)</span> et <span class="ch">Ni<sup>2+</sup>(aq)</span> séparés : sans contact direct, les électrons doivent passer par le circuit extérieur. Sans pont salin, aucun courant ne circule.</p>
-<div class="piege"><div class="t">L'équation « proposée »</div>Une équation de réaction s'écrit dans un sens arbitraire. C'est la comparaison de Q<sub>r,i</sub> et K qui donne le sens réel de fonctionnement, et donc la polarité.</div>
-</div></details>
-</div></details>
 <details class="rap"><summary><span class="lvl d1">Obligatoire</span>37 · Odeur de rhum<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
 <p class="exo-comp">Savoir-faire : <strong>C1</strong> · <strong>C3</strong></p>
 <div class="enonce"><p>D'après un sujet du bac S (Polynésie, 2003). Le méthanoate d'éthyle <span class="ch">C<sub>3</sub>H<sub>6</sub>O<sub>2</sub></span> est un ester à l'odeur de rhum, utilisé pour parfumer des aliments sans alcool. On le synthétise à partir d'acide méthanoïque <span class="ch">HCOOH</span> et d'éthanol <span class="ch">C<sub>2</sub>H<sub>6</sub>O</span>.</p>
@@ -11405,66 +10979,8 @@ print("Qr,éq =", np.mean(Qr), "; u(Qr,éq) =", np.std(Qr, ddof=1))</pre>
 <div class="piege"><div class="t">Corrigé du manuel</div>Le tableau du corrigé du manuel porte « excès » dans la colonne de l'eau ; ici l'eau est un produit, formé en même quantité que l'ester : 0 au départ, x<sub>f</sub> = 0,80 mol à la fin.</div>
 </div></details>
 </div></details>
-<h3 style="margin-top:30px">Aller plus loin</h3>
-<details class="rap"><summary><span class="lvl d3">Aller plus loin</span>36 · Pile cuivre-aluminium<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
-<p class="exo-comp">Savoir-faire : <strong>C2</strong> · <strong>C4</strong> · <strong>C5</strong> · <strong>C7</strong> · <strong>C11</strong></p>
-<div class="enonce"><p>D'après un sujet du bac S (Antilles, 2004). Deux demi-piles sont reliées par un papier filtre imbibé d'une solution de chlorure de potassium (<span class="ch">K<sup>+</sup>(aq)</span> ; <span class="ch">Cl<sup>−</sup>(aq)</span>). Dans la première, une lame d'aluminium de masse m<sub>1</sub> = 1,0 g plonge dans 50 mL de solution de sulfate d'aluminium, où [<span class="ch">Al<sup>3+</sup></span>] = 5,0 × 10<sup>−1</sup> mol·L<sup>−1</sup>. Dans la seconde, une lame de cuivre de masse m<sub>2</sub> = 8,9 g plonge dans 50 mL de solution de sulfate de cuivre, où [<span class="ch">Cu<sup>2+</sup></span>] = 5,0 × 10<sup>−1</sup> mol·L<sup>−1</sup>. Un ampèremètre indique qu'à l'extérieur de la pile, le courant circule de la lame de cuivre vers la lame d'aluminium.</p>
-<p>1. Rappeler le rôle du papier filtre. 2. Préciser le sens de déplacement des électrons. 3. Indiquer quelle lame est l'anode. 4. Faire le schéma annoté de la pile.</p>
-<p>L'équation de fonctionnement est <span class="ch">3 Cu<sup>2+</sup>(aq) + 2 Al(s)</span> ⇄ <span class="ch">3 Cu(s) + 2 Al<sup>3+</sup>(aq)</span>, de constante d'équilibre K = 10<sup>200</sup>.</p>
-<p>5. Écrire les demi-équations à chaque électrode. 6. a) Exprimer puis calculer le quotient de réaction initial Q<sub>r,i</sub>. b) Ce résultat est-il cohérent avec le sens de fonctionnement observé ? 7. Calculer les quantités de matière des quatre espèces à l'état initial. 8. Établir le tableau d'avancement, de façon littérale. 9. En déduire l'avancement maximal x<sub>max</sub>. 10. Calculer la capacité électrique de cette pile.</p>
-<p>Données : F = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup> ; M(Al) = 27,0 g·mol<sup>−1</sup> ; M(Cu) = 63,5 g·mol<sup>−1</sup> ; couples <span class="ch">Cu<sup>2+</sup>(aq)/Cu(s)</span> et <span class="ch">Al<sup>3+</sup>(aq)/Al(s)</span>.</p></div>
-<details class="corr"><summary>Voir la correction</summary><div class="in prose">
-<p><strong>1.</strong> Le papier filtre imbibé joue le rôle de <strong>pont salin</strong> : il ferme le circuit, le courant y est porté par les ions <span class="ch">K<sup>+</sup></span> et <span class="ch">Cl<sup>−</sup></span>, et il garde chaque solution neutre tout en séparant les réactifs.</p>
-<p><strong>2.</strong> Les électrons se déplacent en sens inverse du courant : dans le circuit extérieur, <strong>de la lame d'aluminium vers la lame de cuivre</strong>.</p>
-<p><strong>3.</strong> Les électrons sont produits sur la lame d'aluminium, par une oxydation : <strong>la lame d'aluminium est l'anode</strong> (borne −) ; la lame de cuivre est la cathode (borne +).</p>
-<p><strong>4.</strong></p>
-<div class="fig"><svg viewBox="0 0 340 236" role="img" aria-label="Pile cuivre-aluminium : à gauche la lame de cuivre dans une solution d'ions cuivre, cathode, borne plus ; à droite la lame d'aluminium dans une solution d'ions aluminium, anode, borne moins ; papier filtre imbibé de chlorure de potassium entre les deux ; les électrons vont de l'aluminium vers le cuivre dans le résistor, le courant en sens inverse ; dans le papier, les ions potassium vont vers le cuivre et les ions chlorure vers l'aluminium.">
-<g font-family="Charter,Georgia,serif" font-size="11.5" fill="currentColor" text-anchor="middle">
-<rect x="28" y="112" width="110" height="80" fill="#3d8fd6" opacity=".16"/>
-<path d="M28 92 V192 H138 V92" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect x="202" y="112" width="110" height="80" fill="#3d8fd6" opacity=".16"/>
-<path d="M202 92 V192 H312 V92" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect x="58" y="58" width="14" height="124" fill="#b87333" stroke="currentColor" stroke-width=".8"/>
-<rect x="268" y="58" width="14" height="124" fill="#8a8f96" stroke="currentColor" stroke-width=".8"/>
-<path d="M65 58 V26 H150 M190 26 H275 V58" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect x="150" y="19" width="40" height="14" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<text x="170" y="13" font-size="11">résistor</text>
-<path d="M100 26 h14" stroke="var(--orange)" stroke-width="2"/><path d="M120 26 l-8 -4.5 v9 z" fill="var(--orange)"/>
-<text x="108" y="16" fill="var(--orange)" font-weight="700" font-style="italic">I</text>
-<path d="M240 26 h-14" stroke="#c0392b" stroke-width="2"/><path d="M220 26 l8 -4.5 v9 z" fill="#c0392b"/>
-<text x="232" y="16" fill="#c0392b" font-weight="700">e<tspan font-size="8" dy="-4">−</tspan></text>
-<path d="M118 172 V76 H222 V172" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round" opacity=".38"/>
-<text x="170" y="102" font-size="10.5">Papier filtre</text>
-<text x="170" y="115" font-size="10.5">(K⁺ ; Cl⁻)</text>
-<circle cx="40" cy="70" r="8" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M36 70 h8 M40 66 v8" stroke="currentColor" stroke-width="1.4"/>
-<circle cx="300" cy="70" r="8" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M296 70 h8" stroke="currentColor" stroke-width="1.4"/>
-<text x="95" y="187" font-size="10.5">Cu<tspan font-size="8" dy="-4">2+</tspan><tspan dy="4">(aq)</tspan></text>
-<text x="245" y="187" font-size="10.5">Al<tspan font-size="8" dy="-4">3+</tspan><tspan dy="4">(aq)</tspan></text>
-<path d="M196 50 h-46" stroke="currentColor" stroke-width="1.4"/><path d="M144 50 l7 -4 v8 z" fill="currentColor"/>
-<text x="202" y="54" font-size="10" text-anchor="start">cations</text>
-<path d="M144 62 h46" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M196 62 l-7 -4 v8 z" fill="currentColor"/>
-<text x="138" y="66" font-size="10" text-anchor="end">anions</text>
-<text x="83" y="210" font-weight="700" fill="var(--orange)">Cathode (+)</text><text x="83" y="226" font-size="10.5">cuivre, réduction</text>
-<text x="257" y="210" font-weight="700" fill="var(--orange)">Anode (−)</text><text x="257" y="226" font-size="10.5">aluminium, oxydation</text>
-</g></svg><div class="cap">Pile cuivre-aluminium : électrons de l'aluminium vers le cuivre dans le résistor ; dans le papier filtre, ions <span class="ch">K<sup>+</sup></span> vers la cathode, ions <span class="ch">Cl<sup>−</sup></span> vers l'anode.</div></div>
-<p><strong>5.</strong> Cathode : <span class="ch">Cu<sup>2+</sup>(aq) + 2 e<sup>−</sup> → Cu(s)</span>. Anode : <span class="ch">Al(s) → Al<sup>3+</sup>(aq) + 3 e<sup>−</sup></span>. Pour échanger le même nombre d'électrons (6), on multiplie la première par 3 et la seconde par 2 : on retrouve l'équation de fonctionnement.</p>
-<p><strong>6. a)</strong> <strong>Q<sub>r,i</sub> = <span class="frac"><span>[<span class="ch">Al<sup>3+</sup></span>]<sub>i</sub><sup>2</sup> × c°</span><span>[<span class="ch">Cu<sup>2+</sup></span>]<sub>i</sub><sup>3</sup></span></span></strong> = <span class="ch">(5,0 × 10<sup>−1</sup>)<sup>2</sup> × 1 / (5,0 × 10<sup>−1</sup>)<sup>3</sup></span> = <span class="ch">2,0</span>. <strong>b)</strong> Q<sub>r,i</sub> = 2,0 &lt; K = 10<sup>200</sup> : le système évolue dans le sens direct, l'aluminium est oxydé et les ions cuivre(II) réduits. C'est bien le fonctionnement observé.</p>
-<p><strong>7.</strong> <span class="ch">n<sub>0</sub>(Al) = 1,0 / 27,0</span> = <span class="ch">3,7 × 10<sup>−2</sup> mol</span> ; <span class="ch">n<sub>0</sub>(Cu) = 8,9 / 63,5</span> = <span class="ch">0,14 mol</span> ; <span class="ch">n<sub>0</sub>(Cu<sup>2+</sup>) = 5,0 × 10<sup>−1</sup> × 50 × 10<sup>−3</sup></span> = <span class="ch">2,5 × 10<sup>−2</sup> mol</span> ; de même <span class="ch">n<sub>0</sub>(Al<sup>3+</sup>) = 2,5 × 10<sup>−2</sup> mol</span>.</p>
-<p><strong>8.</strong></p>
-<div class="tb-wrap"><table class="tb"><tr><th>État</th><th>Avancement</th><th><span class="ch">3 Cu<sup>2+</sup>(aq)</span></th><th><span class="ch">2 Al(s)</span></th><th><span class="ch">3 Cu(s)</span></th><th><span class="ch">2 Al<sup>3+</sup>(aq)</span></th></tr>
-<tr><td>Initial</td><td>0</td><td>n<sub>0</sub>(Cu<sup>2+</sup>)</td><td>n<sub>0</sub>(Al)</td><td>n<sub>0</sub>(Cu)</td><td>n<sub>0</sub>(Al<sup>3+</sup>)</td></tr>
-<tr><td>En cours</td><td>x</td><td>n<sub>0</sub>(Cu<sup>2+</sup>) − 3x</td><td>n<sub>0</sub>(Al) − 2x</td><td>n<sub>0</sub>(Cu) + 3x</td><td>n<sub>0</sub>(Al<sup>3+</sup>) + 2x</td></tr>
-<tr><td>Final</td><td>x<sub>max</sub></td><td>n<sub>0</sub>(Cu<sup>2+</sup>) − 3x<sub>max</sub></td><td>n<sub>0</sub>(Al) − 2x<sub>max</sub></td><td>n<sub>0</sub>(Cu) + 3x<sub>max</sub></td><td>n<sub>0</sub>(Al<sup>3+</sup>) + 2x<sub>max</sub></td></tr></table></div>
-<p>K = 10<sup>200</sup> est immense : la transformation est totale, d'où l'avancement maximal à l'état final.</p>
-<p><strong>9.</strong> Si <span class="ch">Cu<sup>2+</sup></span> est limitant : <span class="ch">x<sub>max</sub> = 2,5 × 10<sup>−2</sup> / 3</span> = <span class="ch">8,3 × 10<sup>−3</sup> mol</span>. Si <span class="ch">Al</span> est limitant : <span class="ch">x<sub>max</sub> = 3,7 × 10<sup>−2</sup> / 2</span> = <span class="ch">1,9 × 10<sup>−2</sup> mol</span>. On garde la plus petite valeur : <strong>x<sub>max</sub> = 8,3 × 10<sup>−3</sup> mol</strong>, les ions cuivre(II) sont le réactif limitant. La lame de cuivre, produit, ne compte pas.</p>
-<p><strong>10.</strong> L'équation échange 6 électrons par avancement unité : <span class="ch">n(e<sup>−</sup>) = 6 x<sub>max</sub> = 2 n<sub>0</sub>(Cu<sup>2+</sup>)</span> = <span class="ch">5,0 × 10<sup>−2</sup> mol</span>.</p>
-<p><span class="ch">Q<sub>max</sub> = n(e<sup>−</sup>) × F</span> = <span class="ch">5,0 × 10<sup>−2</sup> × 9,65 × 10<sup>4</sup></span> = <span class="ch">4,8 × 10<sup>3</sup> C</span>, soit <span class="ch">4 825 / 3 600</span> = <span class="ch">1,3 A·h</span>.</p>
-<div class="piege"><div class="t">Corrigé du manuel</div>Le corrigé du manuel calcule x<sub>max</sub> = 8,3 × 10<sup>−3</sup> mol, puis écrit 8,3 × 10<sup>−2</sup> mol dans sa conclusion ; c'est bien <strong>8,3 × 10<sup>−3</sup> mol</strong>. Sur son schéma, les flèches des ions du pont salin sont inversées : les cations (<span class="ch">K<sup>+</sup></span>) vont vers la cathode en cuivre, les anions (<span class="ch">Cl<sup>−</sup></span>) vers l'anode en aluminium.</div>
-</div></details>
-</div></details>
-
 <h3 style="margin-top:30px">Exercices maison</h3>
-<p class="exo-comp">Exercices écrits pour ce site. Données à 25 °C partout : c° = 1 mol·L<sup>−1</sup> ; F = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup> ; V<sub>m</sub> = 24 L·mol<sup>−1</sup></p>
+<p class="exo-comp">Exercices écrits pour ce site. Données à 25 °C partout : c° = 1 mol·L<sup>−1</sup> ; V<sub>m</sub> = 24 L·mol<sup>−1</sup></p>
 
 <details class="rap"><summary><span class="lvl dmaison">Maison</span>M1 · Un ajout de réactif pour savoir s'il en reste<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
 <p class="exo-comp">Savoir-faire : <strong>C1</strong> · <strong>C2</strong> · <strong>C3</strong> · <strong>C9</strong></p>
@@ -11519,7 +11035,7 @@ print("Qr,éq =", np.mean(Qr), "; u(Qr,éq) =", np.std(Qr, ddof=1))</pre>
 <details class="rap"><summary><span class="lvl dmaison">Maison</span>M3 · Oxydants et réducteurs usuels, métaux du bloc s<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
 <p class="exo-comp">Savoir-faire : <strong>C2</strong> · <strong>C6</strong> · <strong>C8</strong> · <strong>C11</strong></p>
 <div class="enonce"><p>Données : M(Na) = 23,0 g·mol<sup>−1</sup> ; M(C) = 12,0 g·mol<sup>−1</sup> ; M(H) = 1,0 g·mol<sup>−1</sup> ; M(O) = 16,0 g·mol<sup>−1</sup> ; numéros atomiques Na : 11, Mg : 12.</p>
-<p>1. Classer en oxydants et réducteurs les espèces suivantes, et associer à chacune son couple : l'ion hypochlorite de l'eau de Javel <span class="ch">ClO<sup>−</sup></span> (il se réduit en <span class="ch">Cl<sup>−</sup></span>), le dioxygène <span class="ch">O<sub>2</sub></span>, le dichlore <span class="ch">Cl<sub>2</sub></span>, l'acide ascorbique <span class="ch">C<sub>6</sub>H<sub>8</sub>O<sub>6</sub></span> (il s'oxyde en <span class="ch">C<sub>6</sub>H<sub>6</sub>O<sub>6</sub></span>), le dihydrogène <span class="ch">H<sub>2</sub></span>, le zinc <span class="ch">Zn</span>, le sodium <span class="ch">Na</span>. 2. Écrire les demi-équations, en milieu acide, des couples de l'ion hypochlorite, du dioxygène et de l'acide ascorbique. 3. Écrire la configuration électronique du sodium et du magnésium. Où sont-ils placés dans le tableau périodique ? Justifier leur caractère réducteur. 4. On jette m = 0,23 g de sodium dans un grand volume d'eau additionnée de phénolphtaléine. Un gaz se dégage et la solution devient rose. a) Écrire les demi-équations des couples <span class="ch">Na<sup>+</sup>/Na</span> et <span class="ch">H<sub>2</sub>O/H<sub>2</sub></span> (en milieu basique), puis l'équation de la réaction. b) Calculer le volume de gaz dégagé. c) Pourquoi une batterie au lithium percée est-elle dangereuse ? 5. On ajoute de l'acide ascorbique à un vin pour le protéger du dioxygène dissous. Écrire l'équation de la réaction entre l'acide ascorbique et le dioxygène, puis calculer la masse d'acide ascorbique qui consomme le dioxygène d'une bouteille de 75 cL contenant 8,0 mg·L<sup>−1</sup> de dioxygène dissous. 6. On plonge une lame de zinc dans une solution de sulfate de cuivre bleue. La réaction <span class="ch">Zn(s) + Cu<sup>2+</sup>(aq)</span> ⇄ <span class="ch">Zn<sup>2+</sup>(aq) + Cu(s)</span> a pour constante K = 1,9 × 10<sup>37</sup>. Prévoir le sens d'évolution et les observations. Où passent les électrons ? Comment les faire passer par un fil ?</p></div>
+<p>1. Classer en oxydants et réducteurs les espèces suivantes, et associer à chacune son couple : l'ion hypochlorite de l'eau de Javel <span class="ch">ClO<sup>−</sup></span> (il se réduit en <span class="ch">Cl<sup>−</sup></span>), le dioxygène <span class="ch">O<sub>2</sub></span>, le dichlore <span class="ch">Cl<sub>2</sub></span>, l'acide ascorbique <span class="ch">C<sub>6</sub>H<sub>8</sub>O<sub>6</sub></span> (il s'oxyde en <span class="ch">C<sub>6</sub>H<sub>6</sub>O<sub>6</sub></span>), le dihydrogène <span class="ch">H<sub>2</sub></span>, le zinc <span class="ch">Zn</span>, le sodium <span class="ch">Na</span>. 2. Écrire les demi-équations, en milieu acide, des couples de l'ion hypochlorite, du dioxygène et de l'acide ascorbique. 3. Écrire la configuration électronique du sodium et du magnésium. Où sont-ils placés dans le tableau périodique ? Justifier leur caractère réducteur. 4. On jette m = 0,23 g de sodium dans un grand volume d'eau additionnée de phénolphtaléine. Un gaz se dégage et la solution devient rose. a) Écrire les demi-équations des couples <span class="ch">Na<sup>+</sup>/Na</span> et <span class="ch">H<sub>2</sub>O/H<sub>2</sub></span> (en milieu basique), puis l'équation de la réaction. b) Calculer le volume de gaz dégagé. c) Le lithium est lui aussi dans la colonne 1. Que prévoir s'il est mis au contact de l'eau ? 5. On ajoute de l'acide ascorbique à un vin pour le protéger du dioxygène dissous. Écrire l'équation de la réaction entre l'acide ascorbique et le dioxygène, puis calculer la masse d'acide ascorbique qui consomme le dioxygène d'une bouteille de 75 cL contenant 8,0 mg·L<sup>−1</sup> de dioxygène dissous. 6. On plonge une lame de zinc dans une solution de sulfate de cuivre bleue. La réaction <span class="ch">Zn(s) + Cu<sup>2+</sup>(aq)</span> ⇄ <span class="ch">Zn<sup>2+</sup>(aq) + Cu(s)</span> a pour constante K = 1,9 × 10<sup>37</sup>. Prévoir le sens d'évolution et les observations. Où passent les électrons ?</p></div>
 <details class="corr"><summary>Un indice</summary><div class="in prose">Un oxydant capte des électrons, un réducteur en cède. Pour équilibrer une demi-équation en milieu acide : les éléments autres que H et O, puis O avec <span class="ch">H<sub>2</sub>O</span>, puis H avec <span class="ch">H<sup>+</sup></span>, enfin les charges avec <span class="ch">e<sup>−</sup></span>. Un atome du bloc s a un ou deux électrons sur sa dernière couche.</div></details>
 <details class="corr"><summary>Voir la correction</summary><div class="in prose">
 <p><strong>1.</strong> Oxydants : <span class="ch">ClO<sup>−</sup></span> (couple <span class="ch">ClO<sup>−</sup>/Cl<sup>−</sup></span>), <span class="ch">O<sub>2</sub></span> (<span class="ch">O<sub>2</sub>/H<sub>2</sub>O</span>), <span class="ch">Cl<sub>2</sub></span> (<span class="ch">Cl<sub>2</sub>/Cl<sup>−</sup></span>). Réducteurs : <span class="ch">C<sub>6</sub>H<sub>8</sub>O<sub>6</sub></span> (<span class="ch">C<sub>6</sub>H<sub>6</sub>O<sub>6</sub>/C<sub>6</sub>H<sub>8</sub>O<sub>6</sub></span>), <span class="ch">H<sub>2</sub></span> (<span class="ch">H<sup>+</sup>/H<sub>2</sub></span>), les métaux <span class="ch">Zn</span> (<span class="ch">Zn<sup>2+</sup>/Zn</span>) et <span class="ch">Na</span> (<span class="ch">Na<sup>+</sup>/Na</span>). Dans un couple, on écrit toujours l'oxydant en premier.</p>
@@ -11531,32 +11047,11 @@ print("Qr,éq =", np.mean(Qr), "; u(Qr,éq) =", np.std(Qr, ddof=1))</pre>
 <p><strong>5.</strong> En combinant <span class="ch">C<sub>6</sub>H<sub>8</sub>O<sub>6</sub> = C<sub>6</sub>H<sub>6</sub>O<sub>6</sub> + 2 H<sup>+</sup> + 2 e<sup>−</sup></span> (× 2) et la demi-équation du dioxygène :</p>
 <p><span class="ch">2 C<sub>6</sub>H<sub>8</sub>O<sub>6</sub>(aq) + O<sub>2</sub>(aq)</span> → <span class="ch">2 C<sub>6</sub>H<sub>6</sub>O<sub>6</sub>(aq) + 2 H<sub>2</sub>O(l)</span></p>
 <p><span class="ch">m(O<sub>2</sub>) = 8,0 × 10<sup>−3</sup> × 0,75</span> = <span class="ch">6,0 × 10<sup>−3</sup> g</span> ; <span class="ch">n(O<sub>2</sub>) = 6,0 × 10<sup>−3</sup> / 32,0</span> = <span class="ch">1,875 × 10<sup>−4</sup> mol</span> ; il faut deux fois plus d'acide ascorbique, <span class="ch">3,75 × 10<sup>−4</sup> mol</span>. Avec M(<span class="ch">C<sub>6</sub>H<sub>8</sub>O<sub>6</sub></span>) = 6 × 12,0 + 8 × 1,0 + 6 × 16,0 = 176 g·mol<sup>−1</sup> : <span class="ch">m = 3,75 × 10<sup>−4</sup> × 176</span> ≈ <span class="ch">66 mg</span>. L'acide ascorbique, réducteur, est oxydé à la place des constituants du vin.</p>
-<p><strong>6.</strong> Au départ, la solution ne contient pas d'ions <span class="ch">Zn<sup>2+</sup></span> : <span class="ch">Q<sub>r,i</sub> = [Zn<sup>2+</sup>]<sub>i</sub> / [Cu<sup>2+</sup>]<sub>i</sub></span> = 0 &lt; K, évolution dans le <strong>sens direct</strong>. La lame se couvre d'un dépôt rouge-brun de cuivre et la solution se décolore (les ions <span class="ch">Cu<sup>2+</sup></span>, bleus, sont consommés) ; K est si grand que la transformation est totale. Les électrons passent <strong>directement</strong> des atomes de zinc aux ions cuivre(II), au contact de la lame : aucun courant n'est utilisable et l'énergie libérée chauffe la solution. Pour les faire passer par un fil, on sépare les réactifs dans deux demi-piles (zinc dans une solution d'ions <span class="ch">Zn<sup>2+</sup></span>, cuivre dans une solution d'ions <span class="ch">Cu<sup>2+</sup></span>), reliées par un pont salin et par un circuit extérieur : c'est la pile Daniell.</p>
-</div></details>
-</div></details>
-
-<details class="rap"><summary><span class="lvl dmaison">Maison</span>M4 · Une pile cuivre-argent, de sa constitution à sa durée<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
-<p class="exo-comp">Savoir-faire : <strong>C2</strong> · <strong>C4</strong> · <strong>C5</strong> · <strong>C7</strong> · <strong>C11</strong> · <strong>C12</strong></p>
-<div class="enonce"><p>On réalise une pile avec deux demi-piles. Demi-pile A : une lame d'argent plonge dans 50,0 mL de solution de nitrate d'argent (<span class="ch">Ag<sup>+</sup></span> ; <span class="ch">NO<sub>3</sub><sup>−</sup></span>) à 0,100 mol·L<sup>−1</sup>. Demi-pile B : une lame de cuivre de masse 5,00 g plonge dans 50,0 mL de solution de nitrate de cuivre(II) (<span class="ch">Cu<sup>2+</sup></span> ; 2 <span class="ch">NO<sub>3</sub><sup>−</sup></span>) à 0,100 mol·L<sup>−1</sup>. Un pont salin au nitrate de potassium (<span class="ch">K<sup>+</sup></span> ; <span class="ch">NO<sub>3</sub><sup>−</sup></span>) relie les deux solutions. Un voltmètre, borne V sur la lame d'argent et borne COM sur la lame de cuivre, affiche 0,46 V.</p>
-<p>Réaction : <span class="ch">Cu(s) + 2 Ag<sup>+</sup>(aq)</span> ⇄ <span class="ch">Cu<sup>2+</sup>(aq) + 2 Ag(s)</span>, K = 2,1 × 10<sup>15</sup>. Données : M(Cu) = 63,5 g·mol<sup>−1</sup> ; M(Ag) = 107,9 g·mol<sup>−1</sup>.</p>
-<p>1. Exprimer et calculer Q<sub>r,i</sub>. En déduire le sens d'évolution spontanée. 2. Identifier l'anode et la cathode, et la polarité de la pile. Est-ce cohérent avec l'indication du voltmètre ? Quelle est la tension à vide E ? Qu'afficherait le voltmètre branché à l'envers ? 3. Écrire les demi-équations. Décrire le schéma de la pile en fonctionnement : sens des électrons et du courant dans le circuit extérieur, déplacement des ions du pont salin. 4. Pourquoi faut-il deux demi-piles et un pont salin ? Que se passerait-il si l'on plongeait directement la lame de cuivre dans la solution de nitrate d'argent ? 5. Déterminer le réactif limitant et l'avancement maximal, puis la capacité Q<sub>max</sub> de la pile en coulomb et en mA·h. 6. La pile alimente un appareil qui consomme un courant constant de 5,0 mA. Calculer sa durée de fonctionnement. 7. Calculer Q<sub>r</sub> quand la moitié de la capacité a été débitée. La pile s'arrête quand Q<sub>r</sub> = K : calculer [<span class="ch">Ag<sup>+</sup></span>] à ce moment, et la variation de masse de chaque électrode. 8. Pour faire fonctionner la pile deux fois plus longtemps au même courant, faut-il doubler la masse de la lame de cuivre, ou autre chose ?</p></div>
-<details class="corr"><summary>Un indice</summary><div class="in prose">Les métaux ne figurent pas dans Q<sub>r</sub>, et [<span class="ch">Ag<sup>+</sup></span>] y est au carré. L'équation échange 2 électrons par avancement unité : n(e<sup>−</sup>) = 2 x<sub>max</sub>. Pour le dernier calcul, on isole [<span class="ch">Ag<sup>+</sup></span>] dans Q<sub>r</sub> = K.</div></details>
-<details class="corr"><summary>Voir la correction</summary><div class="in prose">
-<p><strong>1.</strong> <strong>Q<sub>r</sub> = <span class="frac"><span>[<span class="ch">Cu<sup>2+</sup></span>] × c°</span><span>[<span class="ch">Ag<sup>+</sup></span>]<sup>2</sup></span></span></strong>, d'où <span class="ch">Q<sub>r,i</sub> = 0,100 × 1 / 0,100<sup>2</sup></span> = <span class="ch">10</span>. Q<sub>r,i</sub> = 10 &lt; K = 2,1 × 10<sup>15</sup> : évolution dans le <strong>sens direct</strong>, le cuivre est oxydé et les ions argent sont réduits.</p>
-<p><strong>2.</strong> Oxydation à la lame de cuivre : c'est l'<strong>anode</strong>, la <strong>borne −</strong>. Réduction à la lame d'argent : c'est la <strong>cathode</strong>, la <strong>borne +</strong>. Le voltmètre affiche une valeur positive avec sa borne V sur l'argent : l'argent est bien la borne +. La tension à vide vaut <strong>E = 0,46 V</strong> ; branché à l'envers, le voltmètre afficherait −0,46 V. E, elle, est toujours positive.</p>
-<p><strong>3.</strong> Anode : <span class="ch">Cu(s) → Cu<sup>2+</sup>(aq) + 2 e<sup>−</sup></span>. Cathode : <span class="ch">Ag<sup>+</sup>(aq) + e<sup>−</sup> → Ag(s)</span> (× 2). Dans le circuit extérieur, les électrons vont de la lame de cuivre vers la lame d'argent ; le courant va de l'argent vers le cuivre. Dans le pont salin, les ions <span class="ch">K<sup>+</sup></span> vont vers la demi-pile A, qui perd des cations <span class="ch">Ag<sup>+</sup></span>, et les ions <span class="ch">NO<sub>3</sub><sup>−</sup></span> vers la demi-pile B, qui gagne des cations <span class="ch">Cu<sup>2+</sup></span> : chaque solution reste neutre.</p>
-<p><strong>4.</strong> Les réactifs, <span class="ch">Cu(s)</span> et <span class="ch">Ag<sup>+</sup>(aq)</span>, doivent être <strong>séparés</strong> : sinon les électrons passent directement du cuivre aux ions argent, au contact. Une lame de cuivre plongée dans le nitrate d'argent se couvre de cristaux d'argent et la solution bleuit (ions <span class="ch">Cu<sup>2+</sup></span>) : la même réaction a lieu, mais aucun courant ne traverse un circuit. Le pont salin, lui, ferme le circuit à l'intérieur de la pile en laissant passer des ions, sans mettre les réactifs en contact.</p>
-<p><strong>5.</strong> <span class="ch">n(Ag<sup>+</sup>)<sub>i</sub> = 0,100 × 50,0 × 10<sup>−3</sup></span> = <span class="ch">5,00 × 10<sup>−3</sup> mol</span> ; <span class="ch">n(Cu)<sub>i</sub> = 5,00 / 63,5</span> = <span class="ch">7,87 × 10<sup>−2</sup> mol</span>. Si <span class="ch">Ag<sup>+</sup></span> est limitant : <span class="ch">x<sub>max</sub> = 5,00 × 10<sup>−3</sup> / 2</span> = <span class="ch">2,50 × 10<sup>−3</sup> mol</span> ; si <span class="ch">Cu</span> est limitant : 7,87 × 10<sup>−2</sup> mol. <strong>Les ions argent sont limitants</strong>, x<sub>max</sub> = 2,50 × 10<sup>−3</sup> mol (K &gt; 10<sup>4</sup> : la transformation peut être considérée comme totale).</p>
-<p><span class="ch">n(e<sup>−</sup>) = 2 x<sub>max</sub></span> = <span class="ch">5,00 × 10<sup>−3</sup> mol</span> ; <span class="ch">Q<sub>max</sub> = 5,00 × 10<sup>−3</sup> × 9,65 × 10<sup>4</sup></span> = <span class="ch">4,83 × 10<sup>2</sup> C</span>, soit <span class="ch">482,5 / 3,6</span> = <span class="ch">134 mA·h</span> (1 mA·h = 3,6 C).</p>
-<p><strong>6.</strong> <span class="ch">Δt = Q<sub>max</sub> / I</span> = <span class="ch">482,5 / 5,0 × 10<sup>−3</sup></span> = <span class="ch">9,65 × 10<sup>4</sup> s</span>, soit environ <strong>27 h</strong> (26,8 h).</p>
-<p><strong>7.</strong> À mi-décharge, x = 1,25 × 10<sup>−3</sup> mol : n(<span class="ch">Ag<sup>+</sup></span>) = 2,50 × 10<sup>−3</sup> mol et n(<span class="ch">Cu<sup>2+</sup></span>) = 6,25 × 10<sup>−3</sup> mol, soit [<span class="ch">Ag<sup>+</sup></span>] = 5,00 × 10<sup>−2</sup> mol·L<sup>−1</sup> et [<span class="ch">Cu<sup>2+</sup></span>] = 0,125 mol·L<sup>−1</sup>. <span class="ch">Q<sub>r</sub> = 0,125 / (5,00 × 10<sup>−2</sup>)<sup>2</sup></span> = <span class="ch">50</span> : Q<sub>r</sub> augmente, mais reste très loin de K, la pile fonctionne. En fin de vie, [<span class="ch">Cu<sup>2+</sup></span>] = <span class="frac"><span>5,00 × 10<sup>−3</sup> + 2,50 × 10<sup>−3</sup></span><span>50,0 × 10<sup>−3</sup></span></span> = <span class="ch">0,150 mol·L<sup>−1</sup></span> et, avec Q<sub>r</sub> = K :</p>
-<p><span class="ch">[Ag<sup>+</sup>] = √([Cu<sup>2+</sup>] × c° / K)</span> = <span class="ch">√(0,150 / 2,1 × 10<sup>15</sup>)</span> ≈ <span class="ch">8,5 × 10<sup>−9</sup> mol·L<sup>−1</sup></span> : les ions argent ont pratiquement disparu, la pile est usée. La lame de cuivre a perdu <span class="ch">2,50 × 10<sup>−3</sup> × 63,5</span> ≈ <span class="ch">0,16 g</span> ; la lame d'argent a gagné <span class="ch">5,00 × 10<sup>−3</sup> × 107,9</span> ≈ <span class="ch">0,54 g</span>.</p>
-<p><strong>8.</strong> La durée est fixée par le réactif limitant, les ions <span class="ch">Ag<sup>+</sup></span>. Doubler la masse de cuivre ne change rien. Il faut <strong>doubler la quantité d'ions argent</strong> : 100 mL de solution à 0,100 mol·L<sup>−1</sup>, ou 50,0 mL à 0,200 mol·L<sup>−1</sup>. Alors x<sub>max</sub> = 5,00 × 10<sup>−3</sup> mol, toujours inférieur à n(Cu), et Δt ≈ 54 h.</p>
-<div class="piege"><div class="t">La masse d'une électrode</div>Une électrode ne compte dans la capacité que si son métal est un réactif, donc à l'anode. La masse de la cathode n'intervient jamais : c'est la quantité d'ions oxydants de sa solution qui compte.</div>
+<p><strong>6.</strong> Au départ, la solution ne contient pas d'ions <span class="ch">Zn<sup>2+</sup></span> : <span class="ch">Q<sub>r,i</sub> = [Zn<sup>2+</sup>]<sub>i</sub> / [Cu<sup>2+</sup>]<sub>i</sub></span> = 0 &lt; K, évolution dans le <strong>sens direct</strong>. La lame se couvre d'un dépôt rouge-brun de cuivre et la solution se décolore (les ions <span class="ch">Cu<sup>2+</sup></span>, bleus, sont consommés) ; K est si grand que la transformation est totale. Les électrons passent <strong>directement</strong> des atomes de zinc aux ions cuivre(II), au contact de la lame : aucun courant n'est utilisable et l'énergie libérée chauffe la solution.</p>
 </div></details>
 </div></details>
 <h3 style="margin-top:30px">Problèmes d'après bac</h3>
-<p class="exo-comp">D'après des sujets du bac de spécialité (2021 à 2026), reformulés ; figures décrites en mots ou redessinées. Seules les questions de ce chapitre sont reprises</p>
+<p class="exo-comp">D'après des sujets du bac de spécialité (2023 et 2026), reformulés ; figures décrites en mots ou redessinées. Seules les questions de ce chapitre sont reprises</p>
 
 <!-- source : https://www.labolycee.org/fichiers/2024-01/2023-09-Polynesie-Exo2-Sujet-Kholrausch-Qr-Tau-5pts_0.pdf (corrigé : https://www.labolycee.org/fichiers/2026-06/2023-09-Polynesie-Exo2-Correction-Kholrausch-Qr-Tau-5pts.pdf) -->
 <details class="rap"><summary><span class="lvl dmaison">Bac 2023</span>P1 · L'acide butanoïque, Bac 2023 Polynésie (septembre)<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
@@ -11565,10 +11060,7 @@ print("Qr,éq =", np.mean(Qr), "; u(Qr,éq) =", np.std(Qr, ddof=1))</pre>
 <p>1. Pour une solution de volume V et de concentration apportée c, dresser le tableau d'avancement avec des expressions littérales (état initial, état intermédiaire, état final si la transformation était totale, état final observé). En déduire la relation entre [<span class="ch">H<sub>3</sub>O<sup>+</sup></span>]<sub>f</sub> et [<span class="ch">C<sub>3</sub>H<sub>7</sub>COO<sup>−</sup></span>]<sub>f</sub>.</p>
 <p>On prépare trois solutions d'acide butanoïque de volume 1,00 L. Des mesures de conductivité donnent leur composition à l'état final (concentrations en mmol·L<sup>−1</sup>) :</p>
 <div class="tb-wrap"><table class="tb"><tr><th>Mélange</th><th>1</th><th>2</th><th>3</th></tr>
-<tr><td>c apportée</td><td>10,0</td><td>5,00</td><td>1,00</td></tr>
-<tr><td>[<span class="ch">H<sub>3</sub>O<sup>+</sup></span>]<sub>f</sub> = [<span class="ch">C<sub>3</sub>H<sub>7</sub>COO<sup>−</sup></span>]<sub>f</sub></td><td>0,381</td><td>0,267</td><td>0,115</td></tr>
-<tr><td>[<span class="ch">C<sub>3</sub>H<sub>7</sub>COOH</span>]<sub>f</sub></td><td>9,619</td><td>4,73</td><td>0,885</td></tr>
-<tr><td>Q<sub>r,f</sub></td><td>?</td><td>1,5 × 10<sup>−5</sup></td><td>1,5 × 10<sup>−5</sup></td></tr></table></div>
+</table></div>
 <p>2. Donner l'expression littérale du quotient de réaction Q<sub>r,f</sub> à l'état final du mélange 1, puis calculer sa valeur. Commenter les trois valeurs du tableau.</p>
 <p>On considère maintenant une solution d'acide butanoïque de concentration C = 1,0 × 10<sup>−3</sup> mol·L<sup>−1</sup> et de volume V = 1,00 L, à 25 °C.</p>
 <p>3. À l'aide du tableau d'avancement, établir que la constante d'équilibre de la réaction s'écrit K<sub>A</sub> = <span class="frac"><span>(x<sub>f</sub>/V)<sup>2</sup></span><span>(C − x<sub>f</sub>/V) × c°</span></span>.</p>
@@ -11577,10 +11069,7 @@ print("Qr,éq =", np.mean(Qr), "; u(Qr,éq) =", np.std(Qr, ddof=1))</pre>
 <details class="corr"><summary>Voir la correction</summary><div class="in prose">
 <p><strong>1.</strong> L'eau est le solvant, en excès ; on néglige les ions <span class="ch">H<sub>3</sub>O<sup>+</sup></span> apportés par l'autoprotolyse de l'eau.</p>
 <div class="tb-wrap"><table class="tb"><tr><th>État</th><th>Avancement</th><th><span class="ch">C<sub>3</sub>H<sub>7</sub>COOH</span></th><th><span class="ch">H<sub>2</sub>O</span></th><th><span class="ch">C<sub>3</sub>H<sub>7</sub>COO<sup>−</sup></span></th><th><span class="ch">H<sub>3</sub>O<sup>+</sup></span></th></tr>
-<tr><td>Initial</td><td>0</td><td>cV</td><td>excès</td><td>0</td><td>0</td></tr>
-<tr><td>Intermédiaire</td><td>x</td><td>cV − x</td><td>excès</td><td>x</td><td>x</td></tr>
-<tr><td>Final si totale</td><td>x<sub>max</sub> = cV</td><td>0</td><td>excès</td><td>x<sub>max</sub></td><td>x<sub>max</sub></td></tr>
-<tr><td>Final observé</td><td>x<sub>f</sub></td><td>cV − x<sub>f</sub></td><td>excès</td><td>x<sub>f</sub></td><td>x<sub>f</sub></td></tr></table></div>
+</table></div>
 <p>Les deux ions sont formés en même quantité : n<sub>f</sub>(<span class="ch">H<sub>3</sub>O<sup>+</sup></span>) = n<sub>f</sub>(<span class="ch">C<sub>3</sub>H<sub>7</sub>COO<sup>−</sup></span>) = x<sub>f</sub>. En divisant par V : <strong>[<span class="ch">H<sub>3</sub>O<sup>+</sup></span>]<sub>f</sub> = [<span class="ch">C<sub>3</sub>H<sub>7</sub>COO<sup>−</sup></span>]<sub>f</sub> = x<sub>f</sub>/V</strong>.</p>
 <p><strong>2.</strong> L'eau, solvant, ne figure pas dans le quotient : <strong>Q<sub>r,f</sub> = <span class="frac"><span>[<span class="ch">C<sub>3</sub>H<sub>7</sub>COO<sup>−</sup></span>]<sub>f</sub> × [<span class="ch">H<sub>3</sub>O<sup>+</sup></span>]<sub>f</sub></span><span>[<span class="ch">C<sub>3</sub>H<sub>7</sub>COOH</span>]<sub>f</sub> × c°</span></span></strong>. Mélange 1, concentrations en mol·L<sup>−1</sup> : <span class="ch">Q<sub>r,f</sub></span> = <span class="ch">(0,381 × 10<sup>−3</sup>)<sup>2</sup></span> / <span class="ch">(9,619 × 10<sup>−3</sup> × 1)</span> ≈ <span class="ch">1,51 × 10<sup>−5</sup></span>. Les trois mélanges ont la même valeur de Q<sub>r,f</sub> alors que leurs concentrations apportées varient d'un facteur 10 : à température donnée, <strong>le quotient de réaction à l'état final ne dépend pas de la composition initiale</strong>. Cette valeur commune est la constante d'équilibre : <span class="ch">K<sub>A</sub> = 10<sup>−4,82</sup></span> ≈ <span class="ch">1,51 × 10<sup>−5</sup></span>.</p>
 <p>Le taux d'avancement final, lui, change : τ = [<span class="ch">H<sub>3</sub>O<sup>+</sup></span>]<sub>f</sub>/c vaut 3,8 % (mélange 1), 5,3 % (mélange 2) et 11,5 % (mélange 3). Plus la solution est diluée, plus l'acide réagit avec l'eau en proportion.</p>
@@ -11609,136 +11098,15 @@ print("Qr,éq =", np.mean(Qr), "; u(Qr,éq) =", np.std(Qr, ddof=1))</pre>
 </div></details>
 </div></details>
 
-<!-- source : https://www.labolycee.org/fichiers/2022-04/2021-09-Metro-Sujet2-ExoB-Pile-5pts.pdf (corrigé : https://www.labolycee.org/fichiers/2024-02/2021-09-Metro-Sujet2-Correction-ExoB-Pile-5pts.pdf) -->
-<details class="rap"><summary><span class="lvl dmaison">Bac 2021</span>P3 · Étude d'une pile au laboratoire, Bac 2021 Métropole (septembre)<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
-<p class="exo-comp">Savoir-faire : <strong>C2</strong> · <strong>C4</strong> · <strong>C5</strong> · <strong>C7</strong> · <strong>C12</strong></p>
-<div class="enonce"><p>(La rédaction du protocole de dissolution n'est pas reprise.) On compare la capacité d'une pile réalisée au laboratoire à celle d'une pile AA du commerce, de capacité 2 800 mA·h. On prépare deux solutions de même concentration en soluté apporté C = 0,100 mol·L<sup>−1</sup> : une solution S de sulfate d'aluminium, obtenue en dissolvant le solide <span class="ch">Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>(s)</span> dans l'eau, et une solution S′ de sulfate de cuivre (<span class="ch">Cu<sup>2+</sup>(aq)</span> ; <span class="ch">SO<sub>4</sub><sup>2−</sup>(aq)</span>). La pile est montée comme sur le schéma : une plaque d'aluminium de masse 19,2 g plonge dans 50,0 mL de S, une plaque de cuivre dans 50,0 mL de S′ ; un pont salin, gel imbibé d'une solution saturée de chlorure d'ammonium (<span class="ch">NH<sub>4</sub><sup>+</sup>(aq)</span> ; <span class="ch">Cl<sup>−</sup>(aq)</span>), relie les deux béchers. La borne COM du voltmètre est reliée à la plaque d'aluminium ; il affiche U = 0,92 V.</p>
-<div class="fig"><svg viewBox="0 0 340 215" role="img" aria-label="Pile aluminium-cuivre : à gauche, une plaque d'aluminium dans 50,0 mL de solution S ; à droite, une plaque de cuivre dans 50,0 mL de solution S prime ; un pont salin en U relie les deux béchers ; un voltmètre relie les plaques, borne COM côté aluminium, borne V côté cuivre.">
-<g font-family="Charter,Georgia,serif" font-size="12" fill="currentColor" text-anchor="middle">
-<rect x="128" y="8" width="84" height="34" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<text x="170" y="22" font-weight="700">Voltmètre</text>
-<circle cx="150" cy="34" r="3"/><circle cx="190" cy="34" r="3"/>
-<text x="150" y="56" font-size="10">COM</text><text x="190" y="56" font-size="10">V</text>
-<path d="M147 34H60V66" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<path d="M193 34H280V66" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect x="31" y="115" width="98" height="74" fill="currentColor" opacity=".12"/>
-<rect x="211" y="115" width="98" height="74" fill="var(--orange)" opacity=".16"/>
-<path d="M30 90V190H130V90M210 90V190H310V90" fill="none" stroke="currentColor" stroke-width="1.6"/>
-<rect x="54" y="66" width="12" height="104" fill="currentColor" opacity=".55"/>
-<rect x="274" y="66" width="12" height="104" fill="var(--orange)" opacity=".85"/>
-<path d="M104 172V80H236V172" fill="none" stroke="var(--orange)" stroke-width="12" opacity=".3"/>
-<path d="M104 172V80H236V172" fill="none" stroke="currentColor" stroke-width="1"/>
-<text x="170" y="74" font-size="10">pont salin (NH<tspan font-size="8" dy="3">4</tspan><tspan font-size="8" dy="-8">+</tspan><tspan dy="5"> ; Cl</tspan><tspan font-size="8" dy="-5">−</tspan><tspan dy="5">)</tspan></text>
-<text x="84" y="140" font-size="11">Al</text><text x="256" y="140" font-size="11">Cu</text>
-<text x="80" y="204" font-size="10">S : 50,0 mL</text><text x="260" y="204" font-size="10">S′ : 50,0 mL</text>
-<text x="80" y="102" font-size="9">19,2 g</text>
-</g></svg><div class="cap">Montage de la pile aluminium-cuivre (d'après le schéma du sujet).</div></div>
-<p>Données : M(Al) = 27,0 g·mol<sup>−1</sup> ; couples <span class="ch">Cu<sup>2+</sup>(aq)/Cu(s)</span> et <span class="ch">Al<sup>3+</sup>(aq)/Al(s)</span> ; e = 1,602 × 10<sup>−19</sup> C ; N<sub>A</sub> = 6,022 × 10<sup>23</sup> mol<sup>−1</sup> ; 1 mA·h = 3,60 C.</p>
-<p>1. Écrire l'équation de dissolution du sulfate d'aluminium, puis calculer les concentrations en ions <span class="ch">Al<sup>3+</sup></span> et <span class="ch">SO<sub>4</sub><sup>2−</sup></span> dans S.</p>
-<p>2. Déterminer le pôle positif de la pile à l'aide de la mesure.</p>
-<p>3. Le voltmètre est remplacé par un conducteur ohmique. Indiquer la polarité de la pile, le sens du courant électrique et le sens de déplacement des porteurs de charge, à l'extérieur et à l'intérieur de la pile.</p>
-<p>4. Écrire les équations des réactions aux électrodes et en déduire que l'équation de fonctionnement de la pile est <span class="ch">3 <span class="ch">Cu<sup>2+</sup></span>(aq) + 2 Al(s) ⇄</span> <span class="ch">3 Cu(s) + 2 <span class="ch">Al<sup>3+</sup></span>(aq)</span>. À 25 °C, sa constante d'équilibre vaut K ≈ 10<sup>200</sup>.</p>
-<p>5. Montrer que le quotient de réaction initial vaut Q<sub>r,i</sub> = 40. Conclure sur le sens d'évolution du système.</p>
-<p>6. Déterminer le réactif limitant, puis la capacité électrique de la pile. La comparer à celle d'une pile AA.</p>
-<p>7. Quel paramètre de la constitution de la pile faudrait-il modifier pour augmenter sa capacité, et dans quel sens ? Justifier.</p></div>
-<details class="corr"><summary>Voir la correction</summary><div class="in prose">
-<p><strong>1.</strong> <span class="ch"><span class="ch">Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub></span>(s) →</span> <span class="ch">2 <span class="ch">Al<sup>3+</sup></span>(aq) + 3 <span class="ch">SO<sub>4</sub><sup>2−</sup></span>(aq)</span>. Une mole de solide libère deux moles d'ions aluminium et trois moles d'ions sulfate : <strong>[<span class="ch">Al<sup>3+</sup></span>] = 2C = 0,200 mol·L<sup>−1</sup></strong> et <strong>[<span class="ch">SO<sub>4</sub><sup>2−</sup></span>] = 3C = 0,300 mol·L<sup>−1</sup></strong>.</p>
-<p><strong>2.</strong> Le voltmètre mesure U = V<sub>Cu</sub> − V<sub>Al</sub> = 0,92 V &gt; 0 : le potentiel de la plaque de cuivre est le plus élevé. <strong>La plaque de cuivre est le pôle positif</strong>, la plaque d'aluminium le pôle négatif. La tension à vide de la pile vaut E = 0,92 V.</p>
-<p><strong>3.</strong> À l'extérieur de la pile, le courant va de la plaque de cuivre (+) vers la plaque d'aluminium (−) à travers le conducteur ohmique ; les <strong>électrons</strong> circulent en sens inverse, de l'aluminium vers le cuivre. Dans les solutions et le pont salin, ce sont des <strong>ions</strong> qui se déplacent : les anions (<span class="ch">Cl<sup>−</sup></span> du pont) vont vers la demi-pile de l'aluminium, où des ions <span class="ch">Al<sup>3+</sup></span> apparaissent ; les cations (<span class="ch">NH<sub>4</sub><sup>+</sup></span>) vont vers la demi-pile du cuivre, où des ions <span class="ch">Cu<sup>2+</sup></span> disparaissent. Chaque solution reste électriquement neutre et le circuit est fermé.</p>
-<p><strong>4.</strong> À la plaque d'aluminium (anode, pôle −), oxydation : <span class="ch">Al(s) → <span class="ch">Al<sup>3+</sup></span>(aq) + 3 e<sup>−</sup></span>. À la plaque de cuivre (cathode, pôle +), réduction : <span class="ch"><span class="ch">Cu<sup>2+</sup></span>(aq) + 2 e<sup>−</sup> → Cu(s)</span>. Pour que les électrons cédés soient tous captés, on multiplie la première par 2 et la seconde par 3 (6 électrons échangés) : <span class="ch">3 <span class="ch">Cu<sup>2+</sup></span>(aq) + 2 Al(s) ⇄</span> <span class="ch">3 Cu(s) + 2 <span class="ch">Al<sup>3+</sup></span>(aq)</span>.</p>
-<p><strong>5.</strong> Les solides ne figurent pas dans le quotient : Q<sub>r,i</sub> = <span class="frac"><span>([<span class="ch">Al<sup>3+</sup></span>]<sub>i</sub>/c°)<sup>2</sup></span><span>([<span class="ch">Cu<sup>2+</sup></span>]<sub>i</sub>/c°)<sup>3</sup></span></span> = <span class="frac"><span>0,200<sup>2</sup></span><span>0,100<sup>3</sup></span></span> = <span class="frac"><span>0,0400</span><span>0,00100</span></span> = <strong>40</strong>. Q<sub>r,i</sub> &lt; K (40 contre 10<sup>200</sup>) : le système évolue spontanément dans le <strong>sens direct</strong>, celui de la consommation des ions cuivre et de l'aluminium, ce qui confirme la polarité trouvée.</p>
-<p><strong>6.</strong> n(Al) = 19,2/27,0 ≈ 0,711 mol, d'où n(Al)/2 ≈ 0,356 mol ; n(<span class="ch">Cu<sup>2+</sup></span>) = C × V = 0,100 × 50,0 × 10<sup>−3</sup> = 5,00 × 10<sup>−3</sup> mol, d'où n(<span class="ch">Cu<sup>2+</sup></span>)/3 ≈ 1,67 × 10<sup>−3</sup> mol. Ce rapport est le plus petit : <strong>les ions cuivre(II) sont le réactif limitant</strong>. Chaque ion <span class="ch">Cu<sup>2+</sup></span> capte 2 électrons : n<sub>e</sub> = 2 × 5,00 × 10<sup>−3</sup> = 1,00 × 10<sup>−2</sup> mol. <span class="ch">Q<sub>max</sub> = n<sub>e</sub> × N<sub>A</sub> × e</span> = <span class="ch">1,00 × 10<sup>−2</sup> × 6,022 × 10<sup>23</sup></span> × <span class="ch">1,602 × 10<sup>−19</sup></span> ≈ <strong>965 C</strong>, soit environ 268 mA·h. La pile AA stocke 2 800 × 3,60 ≈ 1,01 × 10<sup>4</sup> C : environ <strong>dix fois plus</strong> que la pile du laboratoire.</p>
-<p><strong>7.</strong> La capacité est fixée par la quantité d'ions <span class="ch">Cu<sup>2+</sup></span>, réactif limitant. Il faut <strong>augmenter la concentration de la solution de sulfate de cuivre</strong> (ou son volume) : plus d'ions <span class="ch">Cu<sup>2+</sup></span>, plus d'électrons échangés. Augmenter la masse d'aluminium ne servirait à rien : seuls 0,09 g de la plaque sont consommés.</p>
-</div></details>
-</div></details>
-
-<!-- source : https://www.labolycee.org/fichiers/2024-06/2022-Metropole-J2-ExoC-Sujet-PilesHistoriques-5pts.pdf (corrigé : https://www.labolycee.org/fichiers/2022-05/2022-Metropole-J2-ExoC-Correction-PilesHistoriques-5pts_0.pdf) -->
-<details class="rap"><summary><span class="lvl dmaison">Bac 2022</span>P4 · Des piles historiques, Bac 2022 Métropole<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
-<p class="exo-comp">Savoir-faire : <strong>C4</strong> · <strong>C5</strong> · <strong>C7</strong> · <strong>C11</strong> · <strong>C12</strong></p>
-<div class="enonce"><p>(L'association de cellules en série n'est pas reprise.) <strong>La pile de Volta (1799).</strong> Une cellule élémentaire est formée d'une rondelle de cuivre, d'une rondelle de feutre imbibée d'eau salée et d'une rondelle de zinc. Reliée à un conducteur ohmique d'une dizaine d'ohms, elle débite un courant et un gaz se dégage. On considère que le cuivre est inerte : il ne se transforme pas. Couples mis en jeu : <span class="ch">Zn<sup>2+</sup>(aq)/Zn(s)</span> et <span class="ch">H<sup>+</sup>(aq)/H<sub>2</sub>(g)</span>.</p>
-<p>1. Justifier que l'équation de la transformation qui a lieu quand la cellule débite s'écrit <span class="ch">Zn(s) + 2 <span class="ch">H<sup>+</sup></span>(aq) →</span> <span class="ch"><span class="ch">Zn<sup>2+</sup></span>(aq) + <span class="ch">H<sub>2</sub></span>(g)</span>.</p>
-<p>2. Quelle électrode, zinc ou cuivre, joue le rôle de cathode ? Justifier.</p>
-<p>3. Indiquer les pôles de la cellule, le sens de déplacement des électrons, celui des cations et des anions dans le feutre, et le sens du courant.</p>
-<p>4. Un voltmètre a sa borne V reliée au cuivre et sa borne COM au zinc ; il affiche U = 0,82 V. Ce signe est-il cohérent avec les réponses précédentes ?</p>
-<p><strong>La pile Daniell (1836).</strong> Le gaz formé dans la pile de Volta empêche d'obtenir un courant constant. Dans la pile Daniell, une électrode de cuivre plonge dans V = 100 mL de solution de sulfate de cuivre de concentration C = 0,100 mol·L<sup>−1</sup>, contenue dans un vase poreux qui joue le rôle de pont salin ; ce vase est placé dans un bécher qui contient une solution acide et une électrode de zinc de masse m ≈ 100 g. L'équation de fonctionnement est <span class="ch"><span class="ch">Cu<sup>2+</sup></span>(aq) + Zn(s) →</span> <span class="ch">Cu(s) + <span class="ch">Zn<sup>2+</sup></span>(aq)</span>. Données : M(Zn) = 65,4 g·mol<sup>−1</sup> ; charge d'une mole d'électrons : F = 9,65 × 10<sup>4</sup> C.</p>
-<p>5. Montrer que l'ion <span class="ch">Cu<sup>2+</sup></span> est le réactif limitant.</p>
-<p>6. La pile alimente un appareil qui demande un courant de 20 mA. Déterminer sa durée maximale de fonctionnement. (Question ouverte : présenter la démarche.)</p></div>
-<details class="corr"><summary>Voir la correction</summary><div class="in prose">
-<p><strong>1.</strong> Le zinc est oxydé : <span class="ch">Zn(s) = <span class="ch">Zn<sup>2+</sup></span>(aq) + 2 e<sup>−</sup></span>. Les ions hydrogène sont réduits, d'où le dégagement de dihydrogène : <span class="ch">2 <span class="ch">H<sup>+</sup></span>(aq) + 2 e<sup>−</sup> = <span class="ch">H<sub>2</sub></span>(g)</span>. Les deux demi-équations échangent 2 électrons ; leur somme donne l'équation proposée.</p>
-<p><strong>2.</strong> La cathode est le siège d'une réduction. La réduction des ions <span class="ch">H<sup>+</sup></span> se fait au contact de la rondelle de cuivre, qui leur apporte les électrons venus du zinc par le circuit extérieur : <strong>le cuivre est la cathode</strong> (le zinc, oxydé, est l'anode).</p>
-<p><strong>3.</strong> Le zinc cède des électrons au circuit : c'est le <strong>pôle −</strong> ; le cuivre est le <strong>pôle +</strong>. Les électrons vont du zinc vers le cuivre dans le circuit extérieur ; le courant va du cuivre vers le zinc à l'extérieur. Dans le feutre, les <strong>cations</strong> se déplacent vers le cuivre, où des ions <span class="ch">H<sup>+</sup></span> disparaissent, et les <strong>anions</strong> vers le zinc, où des ions <span class="ch">Zn<sup>2+</sup></span> apparaissent.</p>
-<p><strong>4.</strong> U = V<sub>Cu</sub> − V<sub>Zn</sub> = 0,82 V &gt; 0, donc V<sub>Cu</sub> &gt; V<sub>Zn</sub> : le cuivre est bien le pôle positif.</p>
-<p><strong>5.</strong> n(Zn) = 100/65,4 ≈ 1,53 mol ; n(<span class="ch">Cu<sup>2+</sup></span>) = C × V = 0,100 × 100 × 10<sup>−3</sup> = 1,00 × 10<sup>−2</sup> mol. Les coefficients sont tous égaux à 1 : le plus petit nombre de moles désigne le réactif limitant, <strong>l'ion <span class="ch">Cu<sup>2+</sup></span></strong>.</p>
-<p><strong>6.</strong> Chaque ion <span class="ch">Cu<sup>2+</sup></span> réduit capte 2 électrons : n<sub>e</sub> = 2 n(<span class="ch">Cu<sup>2+</sup></span>) = 2,00 × 10<sup>−2</sup> mol. Capacité : <span class="ch">Q<sub>max</sub> = n<sub>e</sub> × F</span> = <span class="ch">2,00 × 10<sup>−2</sup> × 9,65 × 10<sup>4</sup></span> = <span class="ch">1,93 × 10<sup>3</sup> C</span>. À intensité constante, Q<sub>max</sub> = I × Δt : <span class="ch">Δt = Q<sub>max</sub>/I</span> = <span class="ch">1,93 × 10<sup>3</sup> / 20 × 10<sup>−3</sup></span> ≈ <span class="ch">9,65 × 10<sup>4</sup> s</span>, soit environ <strong>27 h</strong> (26,8 h).</p>
-<p>Dans la cellule de Volta, le zinc et les ions <span class="ch">H<sup>+</sup></span> sont au contact l'un de l'autre : une partie des électrons passe directement, sans traverser le circuit, et le gaz recouvre le cuivre. Dans la pile Daniell, les ions <span class="ch">Cu<sup>2+</sup></span> sont séparés du zinc par le vase poreux : les électrons ne peuvent aller de l'un à l'autre que par le circuit extérieur, et le vase laisse passer les ions qui ferment le circuit.</p>
-</div></details>
-</div></details>
-
-<!-- source : https://www.labolycee.org/fichiers/2025-05/2024-AmNord-J2-Exo2-Sujet-Batterie-Comestible-5pts.pdf (corrigé : https://www.labolycee.org/fichiers/2024-05/2024-AmNord-J2-Exo2-Correction-BatterieComestible-5pts_0.pdf) -->
-<details class="rap"><summary><span class="lvl dmaison">Bac 2024</span>P5 · Une batterie comestible, Bac 2024 Amérique du Nord<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
-<p class="exo-comp">Savoir-faire : <strong>C4</strong> · <strong>C5</strong> · <strong>C7</strong></p>
-<div class="enonce"><p>(La question sur les courbes de charge et de décharge n'est pas reprise.) Des chercheurs ont mis au point une batterie entièrement comestible. Elle comporte deux électrodes en or recouvertes de charbon actif : l'une porte 0,75 mg de riboflavine (vitamine B2), notée R ; l'autre porte 0,60 mg de quercétine (pigment de l'oignon rouge et des câpres), notée Q. Les deux électrodes sont séparées par un film d'algue nori imbibé d'une solution d'hydrogénosulfate de sodium (<span class="ch">Na<sup>+</sup>(aq)</span> ; <span class="ch">HSO<sub>4</sub><sup>−</sup>(aq)</span>), le tout enrobé de cire d'abeille. La pile fournit une tension de 0,65 V et un courant d'intensité constante 48 µA pendant Δt = 12 min.</p>
-<div class="tb-wrap"><table class="tb"><tr><th>Espèce</th><th>Formule brute</th><th>M (g·mol<sup>−1</sup>)</th><th>Couple oxydant/réducteur</th></tr>
-<tr><td>Riboflavine (R)</td><td><span class="ch">C<sub>17</sub>H<sub>20</sub>N<sub>4</sub>O<sub>6</sub></span></td><td>376,36</td><td><span class="ch">C<sub>17</sub>H<sub>18</sub>N<sub>4</sub>O<sub>6</sub>(s)</span>/<span class="ch">C<sub>17</sub>H<sub>20</sub>N<sub>4</sub>O<sub>6</sub>(s)</span></td></tr>
-<tr><td>Quercétine (Q)</td><td><span class="ch">C<sub>15</sub>H<sub>10</sub>O<sub>7</sub></span></td><td>302,24</td><td><span class="ch">C<sub>15</sub>H<sub>10</sub>O<sub>7</sub>(s)</span>/<span class="ch">C<sub>15</sub>H<sub>12</sub>O<sub>7</sub>(s)</span></td></tr></table></div>
-<p>Données : F = 96 500 C·mol<sup>−1</sup> ; 1 A·h = 3 600 C.</p>
-<p>1. Écrire l'équation de la réaction qui modélise la transformation de la riboflavine pendant le fonctionnement de la pile.</p>
-<p>2. La riboflavine subit-elle une oxydation ou une réduction ? Justifier.</p>
-<p>3. La pile alimente une résistance. Indiquer sa borne positive et sa borne négative, le sens du courant et celui des électrons dans le circuit.</p>
-<p>4. Quel est le rôle du film d'algue imbibé de la solution électrolytique ?</p>
-<p>À l'électrode recouverte de quercétine, la réaction est <span class="ch"><span class="ch">C<sub>15</sub>H<sub>10</sub>O<sub>7</sub></span>(s) + 2 <span class="ch">H<sup>+</sup></span>(aq) + 2 e<sup>−</sup> →</span> <span class="ch"><span class="ch">C<sub>15</sub>H<sub>12</sub>O<sub>7</sub></span>(s)</span>.</p>
-<p>5. Calculer la charge électrique Q délivrée pendant les 12 min de fonctionnement.</p>
-<p>6. En déduire que la quantité d'électrons consommée par l'électrode à la quercétine pendant cette durée vaut n<sub>e</sub> ≈ 3,6 × 10<sup>−7</sup> mol.</p>
-<p>7. Calculer le pourcentage de la quercétine consommée en 12 min. La demi-pile est-elle déchargée ?</p>
-<p>8. Une petite pile nickel-métal hydrure de jouet porte les indications 1,2 V et 0,048 W·h. On admet que l'énergie stockée E et la capacité Q<sub>max</sub> sont liées par E = U × Q<sub>max</sub> (relation hors programme). Calculer la capacité de cette pile en A·h. La batterie comestible a une capacité d'environ 10 µA·h. Peut-elle remplacer les piles des jouets ?</p></div>
-<details class="corr"><summary>Voir la correction</summary><div class="in prose">
-<p><strong>1.</strong> La riboflavine <span class="ch">C<sub>17</sub>H<sub>20</sub>N<sub>4</sub>O<sub>6</sub></span> est le réducteur de son couple. Demi-équation : <span class="ch"><span class="ch">C<sub>17</sub>H<sub>18</sub>N<sub>4</sub>O<sub>6</sub></span> + 2 <span class="ch">H<sup>+</sup></span> + 2 e<sup>−</sup> =</span> <span class="ch"><span class="ch">C<sub>17</sub>H<sub>20</sub>N<sub>4</sub>O<sub>6</sub></span></span>. Pendant le fonctionnement, elle se transforme selon <span class="ch"><span class="ch">C<sub>17</sub>H<sub>20</sub>N<sub>4</sub>O<sub>6</sub></span>(s) →</span> <span class="ch"><span class="ch">C<sub>17</sub>H<sub>18</sub>N<sub>4</sub>O<sub>6</sub></span>(s) + 2 <span class="ch">H<sup>+</sup></span>(aq) + 2 e<sup>−</sup></span>.</p>
-<p><strong>2.</strong> Elle cède des électrons : la riboflavine, réducteur, subit une <strong>oxydation</strong>. Son électrode est l'anode.</p>
-<p><strong>3.</strong> L'électrode à la riboflavine fournit des électrons au circuit : c'est la <strong>borne négative</strong> ; l'électrode à la quercétine, où les électrons sont consommés (réduction, cathode), est la <strong>borne positive</strong>. Dans le circuit extérieur, les électrons vont de l'électrode R vers l'électrode Q ; le courant va de Q vers R.</p>
-<p><strong>4.</strong> Le film imbibé joue le rôle de <strong>pont salin</strong> : il sépare l'oxydant et le réducteur, ce qui empêche tout transfert direct d'électrons entre eux, et il laisse circuler les ions de l'électrolyte, ce qui ferme le circuit et maintient la neutralité électrique de chaque compartiment.</p>
-<p><strong>5.</strong> À intensité constante, <span class="ch">Q = I × Δt</span> = <span class="ch">48 × 10<sup>−6</sup> × 12 × 60</span> ≈ <strong>3,5 × 10<sup>−2</sup> C</strong>.</p>
-<p><strong>6.</strong> <span class="ch">Q = n<sub>e</sub> × F</span>, donc <span class="ch">n<sub>e</sub> = Q/F</span> = <span class="ch">3,46 × 10<sup>−2</sup> / 96 500</span> ≈ <strong>3,6 × 10<sup>−7</sup> mol</strong>.</p>
-<p><strong>7.</strong> Une molécule de quercétine capte 2 électrons : n(Q)<sub>consommée</sub> = n<sub>e</sub>/2 ≈ 1,8 × 10<sup>−7</sup> mol. Quantité initiale : n(Q)<sub>i</sub> = 0,60 × 10<sup>−3</sup>/302,24 ≈ 2,0 × 10<sup>−6</sup> mol. Pourcentage consommé : 1,8 × 10<sup>−7</sup>/2,0 × 10<sup>−6</sup> × 100 ≈ <strong>9 %</strong>. La demi-pile n'est pas déchargée : il reste plus de 90 % de la quercétine.</p>
-<p><strong>8.</strong> <span class="ch">Q<sub>max</sub> = E/U</span> = <span class="ch">0,048 W·h / 1,2 V</span> = <strong>4,0 × 10<sup>−2</sup> A·h</strong> (40 mA·h). La batterie comestible stocke environ 10 µA·h, soit 1,0 × 10<sup>−5</sup> A·h, environ <strong>4 000 fois moins</strong> (le fonctionnement de la question 5 correspond d'ailleurs à 48 µA × 0,20 h ≈ 9,6 µA·h). Elle ne peut pas remplacer les piles des jouets ; elle convient aux petits capteurs médicaux qui consomment très peu.</p>
-</div></details>
-</div></details>
-
-<!-- source : https://www.labolycee.org/fichiers/2026-01/2025-Asie-J2-Exo1-Sujet-BatterieLi-9pts_0.pdf (corrigé : https://www.labolycee.org/fichiers/2025-06/2025-Asie-J2-Exo1-Correction-BatterieLi-9pts.pdf) -->
-<details class="rap"><summary><span class="lvl dmaison">Bac 2025</span>P6 · Batteries au lithium, Bac 2025 Asie<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
-<p class="exo-comp">Savoir-faire : <strong>C4</strong> · <strong>C5</strong></p>
-<div class="enonce"><p>(Seule la partie 2 est reprise ; la partie 1 porte sur un titrage.) Une batterie lithium-ion est formée de plusieurs piles reliées entre elles. Dans chaque pile, une électrode est en oxyde de cobalt, l'autre en graphite contenant du lithium ; entre les deux, un électrolyte laisse circuler les ions lithium <span class="ch">Li<sup>+</sup></span>. Pendant le fonctionnement, une réaction a lieu à chaque électrode :</p>
-<p>réaction 1 : <span class="ch"><span class="ch">CoO<sub>2</sub></span>(s) + <span class="ch">Li<sup>+</sup></span>(aq) + e<sup>−</sup> →</span> <span class="ch"><span class="ch">LiCoO<sub>2</sub></span>(s)</span> ;<br>réaction 2 : <span class="ch"><span class="ch">LiC<sub>6</sub></span>(s) →</span> <span class="ch"><span class="ch">Li<sup>+</sup></span>(aq) + <span class="ch">C<sub>6</sub></span>(s) + e<sup>−</sup></span>.</p>
-<p>Données : e = 1,60 × 10<sup>−19</sup> C ; N<sub>A</sub> = 6,02 × 10<sup>23</sup> mol<sup>−1</sup> ; 1,0 A·h = 3,6 × 10<sup>3</sup> C ; M(<span class="ch">LiC<sub>6</sub></span>) = 79,0 g·mol<sup>−1</sup> ; Q = n<sub>e</sub> × N<sub>A</sub> × e.</p>
-<p>1. Associer chaque réaction à l'électrode où elle a lieu, et dire laquelle est l'anode, laquelle la cathode. Justifier.</p>
-<p>2. La pile se décharge dans un récepteur. Indiquer ses pôles, le sens du courant à l'extérieur de la pile, la nature et le sens de déplacement des porteurs de charge à l'extérieur, et le sens de déplacement des ions lithium dans la pile.</p>
-<p>Une voiture électrique d'une autonomie de 500 km est équipée d'une batterie lithium-ion de capacité totale Q = 214 A·h.</p>
-<p>3. Calculer la quantité d'électrons échangée lors d'une décharge complète de la batterie.</p>
-<p>4. En déduire la masse de <span class="ch">LiC<sub>6</sub></span> nécessaire.</p></div>
-<details class="corr"><summary>Voir la correction</summary><div class="in prose">
-<p><strong>1.</strong> La réaction 1 consomme un électron : c'est une <strong>réduction</strong>, elle a lieu à l'électrode en oxyde de cobalt, qui est la <strong>cathode</strong>. La réaction 2 libère un électron : c'est une <strong>oxydation</strong>, elle a lieu à l'électrode en graphite lithié, qui est l'<strong>anode</strong>.</p>
-<p><strong>2.</strong> L'anode fournit des électrons au circuit : l'électrode en graphite est le <strong>pôle −</strong>, l'électrode en oxyde de cobalt le <strong>pôle +</strong>. À l'extérieur de la pile, le courant va du pôle + vers le pôle − ; les porteurs de charge sont des <strong>électrons</strong>, qui vont du graphite vers l'oxyde de cobalt. Dans la pile, les ions <span class="ch">Li<sup>+</sup></span> formés à l'anode traversent l'électrolyte et sont consommés à la cathode : ils vont <strong>du graphite vers l'oxyde de cobalt</strong>.</p>
-<p><strong>3.</strong> En coulombs : <span class="ch">Q</span> = <span class="ch">214 × 3,6 × 10<sup>3</sup></span> ≈ <span class="ch">7,70 × 10<sup>5</sup> C</span>. <span class="ch">n<sub>e</sub> = Q/(N<sub>A</sub> × e)</span> = <span class="ch">7,70 × 10<sup>5</sup></span> / <span class="ch">(6,02 × 10<sup>23</sup> × 1,60 × 10<sup>−19</sup>)</span> ≈ <strong>8,00 mol</strong>.</p>
-<p><strong>4.</strong> D'après la réaction 2, une mole de <span class="ch">LiC<sub>6</sub></span> libère une mole d'électrons : n(<span class="ch">LiC<sub>6</sub></span>) = n<sub>e</sub> = 8,00 mol. <span class="ch">m = n × M</span> = <span class="ch">8,00 × 79,0</span> ≈ <strong>632 g</strong> au minimum.</p>
-<p>Le lithium est un métal du bloc s (configuration 1s<sup>2</sup> 2s<sup>1</sup>) : il perd facilement son unique électron de valence, ce qui en fait un très bon réducteur. Il est aussi très léger, d'où son intérêt pour les batteries des véhicules.</p>
-</div></details>
-</div></details>
-
-<h3 style="margin-top:30px">Exercices bilan</h3>
-<p class="exo-comp">Exercices écrits pour ce site. B1 (environ 40 minutes) : quotient de réaction, constante d'équilibre, taux d'avancement, sens d'évolution ; B2 (environ 40 minutes) : une pile, de sa constitution à son usure. c° = 1 mol·L<sup>−1</sup></p>
-<div class="def"><div class="t">Toutes les notions, en deux sujets</div>Les deux sujets réunis couvrent les douze savoir-faire du chapitre. Chacun se traite en environ 40 minutes, comme un exercice de bac.</div>
+<h3 style="margin-top:30px">Exercice bilan</h3>
+<p class="exo-comp">Exercice écrit pour ce site, environ 40 minutes : quotient de réaction, constante d'équilibre, taux d'avancement, sens d'évolution. c° = 1 mol·L<sup>−1</sup></p>
 <div class="tb-wrap"><table class="tb"><tr><th>Notion exigible</th><th>Questions</th></tr>
 <tr><td>Caractère non total et présence de tous les réactifs et produits à l'état final (C1)</td><td>B1 · A3, A4, B3</td></tr>
-<tr><td>Sens d'évolution spontanée d'un système (C2)</td><td>B1 · C1, C3, D1, D2 ; B2 · C3</td></tr>
+<tr><td>Sens d'évolution spontanée d'un système (C2)</td><td>B1 · C1, C3, D1, D2</td></tr>
 <tr><td>Taux d'avancement final à partir de la composition finale (C3)</td><td>B1 · A2, B2</td></tr>
-<tr><td>Modéliser et schématiser le fonctionnement d'une pile (C4)</td><td>B2 · B1, C1, C2</td></tr>
-<tr><td>Capacité électrique d'une pile (C5)</td><td>B2 · D1 à D4</td></tr>
-<tr><td>Oxydants et réducteurs usuels (C6)</td><td>B2 · E2</td></tr>
-<tr><td>Séparer les réactifs dans deux demi-piles, rôle du pont salin (C7)</td><td>B2 · A2, B2, C2</td></tr>
-<tr><td>Caractère réducteur des métaux du bloc s (C8)</td><td>B2 · E1</td></tr>
 <tr><td>Mettre en évidence les réactifs restants par un nouvel ajout (C9)</td><td>B1 · C1, C2</td></tr>
 <tr><td>Quotient de réaction à l'état final, indépendant de la composition initiale (C10)</td><td>B1 · A5, B1</td></tr>
-<tr><td>Transfert spontané d'électrons par contact ou par un circuit extérieur (C11)</td><td>B2 · A1, A2</td></tr>
-<tr><td>Tension à vide et polarité d'une pile (C12)</td><td>B2 · B3</td></tr></table></div>
+</table></div>
 
 <details class="rap"><summary><span class="lvl dmaison">Bilan · 40 min</span>B1 · Les ions fer(III) et thiocyanate<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
 <p class="exo-comp">Couvre <strong>C1</strong> · <strong>C2</strong> · <strong>C3</strong> · <strong>C9</strong> · <strong>C10</strong></p>
@@ -11766,60 +11134,6 @@ print("Qr,éq =", np.mean(Qr), "; u(Qr,éq) =", np.std(Qr, ddof=1))</pre>
 <p><strong>D2.</strong> À l'état final, K = <span class="frac"><span>5,0 × 10<sup>−4</sup> − y</span><span>(1,0 × 10<sup>−3</sup> + y)<sup>2</sup></span></span> = 1,0 × 10<sup>2</sup>, soit 100 y<sup>2</sup> + 1,2 y − 4,0 × 10<sup>−4</sup> = 0. La solution acceptable (concentrations positives) est y ≈ 3,25 × 10<sup>−4</sup> mol·L<sup>−1</sup>. Composition finale : <strong>[<span class="ch">FeSCN<sup>2+</sup></span>]<sub>f</sub> ≈ 1,8 × 10<sup>−4</sup> mol·L<sup>−1</sup></strong> et <strong>[<span class="ch">Fe<sup>3+</sup></span>]<sub>f</sub> = [<span class="ch">SCN<sup>−</sup></span>]<sub>f</sub> ≈ 1,3 × 10<sup>−3</sup> mol·L<sup>−1</sup></strong>. Vérification : 1,75 × 10<sup>−4</sup>/(1,32 × 10<sup>−3</sup>)<sup>2</sup> ≈ 1,0 × 10<sup>2</sup> = K.</p>
 </div></details>
 </div></details>
-
-<details class="rap"><summary><span class="lvl dmaison">Bilan · 40 min</span>B2 · La pile zinc-argent<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rin prose">
-<p class="exo-comp">Couvre <strong>C2</strong> · <strong>C4</strong> · <strong>C5</strong> · <strong>C6</strong> · <strong>C7</strong> · <strong>C8</strong> · <strong>C11</strong> · <strong>C12</strong></p>
-<div class="enonce"><p>Données : couples <span class="ch">Zn<sup>2+</sup>(aq)/Zn(s)</span> et <span class="ch">Ag<sup>+</sup>(aq)/Ag(s)</span> ; M(Zn) = 65,4 g·mol<sup>−1</sup> ; M(Ag) = 107,9 g·mol<sup>−1</sup> ; F = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup> ; 1 A·h = 3 600 C ; les ions <span class="ch">Ag<sup>+</sup></span> et <span class="ch">Cl<sup>−</sup></span> forment un précipité blanc de chlorure d'argent <span class="ch">AgCl(s)</span> ; numéros atomiques : Li (Z = 3), Mg (Z = 12).</p>
-<p><strong>Partie A : Un transfert direct d'électrons.</strong> On plonge une lame de zinc dans une solution de nitrate d'argent (<span class="ch">Ag<sup>+</sup>(aq)</span> ; <span class="ch">NO<sub>3</sub><sup>−</sup>(aq)</span>). Après quelques minutes, la lame se couvre d'un dépôt gris d'argent et la solution contient des ions <span class="ch">Zn<sup>2+</sup></span>. 1. Écrire les deux demi-équations électroniques et l'équation de la réaction. Sa constante d'équilibre vaut K ≈ 10<sup>52</sup> à 25 °C : que peut-on dire de cette transformation ? 2. Comment les électrons passent-ils du réducteur à l'oxydant dans cette expérience ? Peut-on en tirer un courant électrique ? Pourquoi faut-il placer les deux réactifs dans deux demi-piles séparées pour réaliser une pile ?</p>
-<p><strong>Partie B : Réaliser la pile.</strong> Demi-pile 1 : une lame de zinc de masse 5,0 g plonge dans 100 mL d'une solution de sulfate de zinc à 0,100 mol·L<sup>−1</sup>. Demi-pile 2 : un fil d'argent plonge dans 100 mL d'une solution de nitrate d'argent à 0,100 mol·L<sup>−1</sup>. Les deux béchers sont reliés par une bande de papier filtre imbibée d'une solution de nitrate de potassium (<span class="ch">K<sup>+</sup>(aq)</span> ; <span class="ch">NO<sub>3</sub><sup>−</sup>(aq)</span>). Un voltmètre, borne V reliée au fil d'argent et borne COM à la lame de zinc, affiche 1,53 V. 1. Faire un schéma légendé de la pile. 2. Pourquoi imbiber le pont salin de nitrate de potassium plutôt que de chlorure de potassium ? 3. Donner la tension à vide E de la pile et sa polarité. Justifier.</p>
-<p><strong>Partie C : La pile débite.</strong> On remplace le voltmètre par une résistance ; on admet que la pile débite un courant d'intensité constante I = 25 mA. 1. Écrire les réactions aux électrodes, nommer l'anode et la cathode, et écrire l'équation de fonctionnement de la pile. 2. Indiquer le sens de déplacement des électrons et le sens du courant dans le circuit extérieur, puis le sens de déplacement des ions <span class="ch">K<sup>+</sup></span> et <span class="ch">NO<sub>3</sub><sup>−</sup></span> dans le pont salin. Quel est le rôle du pont salin ? 3. Calculer le quotient de réaction initial Q<sub>r,i</sub> et vérifier que le sens d'évolution spontanée correspond à la polarité trouvée. Comment Q<sub>r</sub> évolue-t-il pendant le fonctionnement ? Calculer sa valeur au bout d'une heure. Quand la pile cesse-t-elle de débiter ?</p>
-<p><strong>Partie D : Capacité et durée.</strong> 1. Déterminer le réactif limitant. 2. En déduire la quantité d'électrons qui peut circuler, puis la capacité Q<sub>max</sub> de la pile en coulombs et en ampère-heures. 3. Calculer la durée de fonctionnement Δt de la pile. 4. Quelle masse d'argent s'est déposée et quelle masse de zinc a disparu quand la pile est usée ?</p>
-<p><strong>Partie E : Réducteurs et oxydants usuels.</strong> 1. Le lithium et le magnésium sont des métaux du bloc s. Écrire leur configuration électronique et justifier qu'ils sont de bons réducteurs. Pourquoi le lithium est-il placé à l'anode de nombreuses piles ? 2. Classer en oxydants et réducteurs les espèces suivantes, à l'aide des couples donnés : l'ion hypochlorite de l'eau de Javel (<span class="ch">ClO<sup>−</sup></span>/<span class="ch">Cl<sup>−</sup></span>), le dioxygène (<span class="ch">O<sub>2</sub></span>/<span class="ch">H<sub>2</sub>O</span>), le dichlore (<span class="ch">Cl<sub>2</sub></span>/<span class="ch">Cl<sup>−</sup></span>), l'acide ascorbique (<span class="ch">C<sub>6</sub>H<sub>6</sub>O<sub>6</sub></span>/<span class="ch">C<sub>6</sub>H<sub>8</sub>O<sub>6</sub></span>), le dihydrogène (<span class="ch">H<sup>+</sup></span>/<span class="ch">H<sub>2</sub></span>) et le zinc. Écrire la demi-équation du couple de l'acide ascorbique en milieu acide.</p></div>
-<details class="corr"><summary>Voir la correction : parties A et B</summary><div class="in prose">
-<p><strong>A1.</strong> Oxydation du zinc : <span class="ch">Zn(s) = <span class="ch">Zn<sup>2+</sup></span>(aq) + 2 e<sup>−</sup></span> ; réduction des ions argent : <span class="ch"><span class="ch">Ag<sup>+</sup></span>(aq) + e<sup>−</sup> = Ag(s)</span>, à multiplier par 2. Équation : <span class="ch">Zn(s) + 2 <span class="ch">Ag<sup>+</sup></span>(aq) →</span> <span class="ch"><span class="ch">Zn<sup>2+</sup></span>(aq) + 2 Ag(s)</span>. K ≈ 10<sup>52</sup> est très supérieur à 10<sup>4</sup> : la transformation peut être considérée comme <strong>totale</strong>.</p>
-<p><strong>A2.</strong> Les électrons passent <strong>directement</strong>, par contact, des atomes de zinc de la lame aux ions <span class="ch">Ag<sup>+</sup></span> qui la touchent. Ils ne traversent aucun circuit : l'énergie libérée se perd en chaleur, on ne peut pas en tirer de courant. Pour obliger les électrons à passer par un fil (et un appareil), il faut <strong>séparer</strong> le réducteur (zinc) et l'oxydant (ions <span class="ch">Ag<sup>+</sup></span>) dans deux demi-piles, reliées par un conducteur extérieur et par un pont salin.</p>
-<div class="fig"><svg viewBox="0 0 340 225" role="img" aria-label="Pile zinc-argent en fonctionnement : à gauche, la lame de zinc, pôle moins, dans une solution de sulfate de zinc ; à droite, le fil d'argent, pôle plus, dans une solution de nitrate d'argent ; un pont salin au nitrate de potassium relie les béchers. Dans le fil extérieur, les électrons vont du zinc vers l'argent à travers la résistance et le courant en sens inverse. Dans le pont salin, les ions potassium vont vers l'argent et les ions nitrate vers le zinc.">
-<g font-family="Charter,Georgia,serif" font-size="12" fill="currentColor" text-anchor="middle">
-<rect x="145" y="12" width="50" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="1.4"/><text x="170" y="28" font-weight="700">R</text>
-<path d="M145 23H60V66M195 23H280V66" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<path d="M94 10H125" stroke="var(--orange)" stroke-width="1.8"/><path d="M131 10l-8-4v8z" fill="var(--orange)"/>
-<text x="82" y="14" font-size="11" fill="var(--orange)">e<tspan font-size="8" dy="-5">−</tspan></text>
-<path d="M250 41H215" stroke="currentColor" stroke-width="1.4"/><path d="M209 41l8-4v8z" fill="currentColor"/>
-<text x="234" y="56" font-size="10">I</text>
-<rect x="31" y="115" width="98" height="74" fill="currentColor" opacity=".12"/>
-<rect x="211" y="115" width="98" height="74" fill="currentColor" opacity=".12"/>
-<path d="M30 90V190H130V90M210 90V190H310V90" fill="none" stroke="currentColor" stroke-width="1.6"/>
-<rect x="54" y="66" width="12" height="104" fill="currentColor" opacity=".55"/>
-<rect x="277" y="66" width="6" height="104" fill="currentColor" opacity=".8"/>
-<path d="M104 172V82H236V172" fill="none" stroke="var(--orange)" stroke-width="14" opacity=".3"/>
-<text x="40" y="62" font-size="14" font-weight="700">−</text><text x="298" y="62" font-size="14" font-weight="700">+</text>
-<text x="84" y="132" font-size="11">Zn</text><text x="258" y="132" font-size="11">Ag</text>
-<text x="170" y="70" font-size="10">pont salin (K<tspan font-size="8" dy="-5">+</tspan><tspan dy="5"> ; NO</tspan><tspan font-size="8" dy="3">3</tspan><tspan font-size="8" dy="-8">−</tspan><tspan dy="5">)</tspan></text>
-<path d="M180 82H212" stroke="currentColor" stroke-width="1.4"/><path d="M219 82l-8-4v8z" fill="currentColor"/>
-<text x="198" y="104" font-size="10">K<tspan font-size="8" dy="-5">+</tspan></text>
-<path d="M160 82H128" stroke="currentColor" stroke-width="1.4"/><path d="M121 82l8-4v8z" fill="currentColor"/>
-<text x="142" y="104" font-size="10">NO<tspan font-size="8" dy="3">3</tspan><tspan font-size="8" dy="-8">−</tspan></text>
-<text x="80" y="204" font-size="10">anode : Zn → Zn<tspan font-size="8" dy="-5">2+</tspan><tspan dy="5"> + 2 e</tspan><tspan font-size="8" dy="-5">−</tspan></text>
-<text x="260" y="204" font-size="10">cathode : Ag<tspan font-size="8" dy="-5">+</tspan><tspan dy="5"> + e</tspan><tspan font-size="8" dy="-5">−</tspan><tspan dy="5"> → Ag</tspan></text>
-<text x="80" y="219" font-size="9">Zn<tspan font-size="7" dy="-4">2+</tspan><tspan dy="4"> ; SO</tspan><tspan font-size="7" dy="3">4</tspan><tspan font-size="7" dy="-7">2−</tspan></text>
-<text x="260" y="219" font-size="9">Ag<tspan font-size="7" dy="-4">+</tspan><tspan dy="4"> ; NO</tspan><tspan font-size="7" dy="3">3</tspan><tspan font-size="7" dy="-7">−</tspan></text>
-</g></svg><div class="cap">Pile zinc-argent en fonctionnement : électrons et courant dans le circuit extérieur, ions dans le pont salin.</div></div>
-<p><strong>B1.</strong> Le schéma comporte les deux demi-piles (lame de zinc dans la solution de sulfate de zinc, fil d'argent dans la solution de nitrate d'argent), le pont salin qui plonge dans les deux solutions et le voltmètre relié aux deux électrodes (borne COM au zinc). Le schéma ci-dessus montre la même pile quand elle débite (partie C).</p>
-<p><strong>B2.</strong> Les ions <span class="ch">Cl<sup>−</sup></span> du pont salin entreraient dans la demi-pile de l'argent et formeraient un précipité de chlorure d'argent avec les ions <span class="ch">Ag<sup>+</sup></span> : l'oxydant de la pile serait consommé sans fournir de courant. Les ions <span class="ch">K<sup>+</sup></span> et <span class="ch">NO<sub>3</sub><sup>−</sup></span> ne réagissent avec aucune espèce de la pile.</p>
-<p><strong>B3.</strong> Le voltmètre, en circuit ouvert, mesure la tension à vide : <strong>E = 1,53 V</strong>. Il affiche U = V<sub>Ag</sub> − V<sub>Zn</sub> &gt; 0 : le fil d'argent est le <strong>pôle +</strong>, la lame de zinc le <strong>pôle −</strong>.</p>
-</div></details>
-<details class="corr"><summary>Voir la correction : parties C, D et E</summary><div class="in prose">
-<p><strong>C1.</strong> À la lame de zinc (pôle −), oxydation : <span class="ch">Zn(s) → <span class="ch">Zn<sup>2+</sup></span>(aq) + 2 e<sup>−</sup></span> ; c'est l'<strong>anode</strong>. Au fil d'argent (pôle +), réduction : <span class="ch"><span class="ch">Ag<sup>+</sup></span>(aq) + e<sup>−</sup> → Ag(s)</span> ; c'est la <strong>cathode</strong>. Équation de fonctionnement : <span class="ch">Zn(s) + 2 <span class="ch">Ag<sup>+</sup></span>(aq) →</span> <span class="ch"><span class="ch">Zn<sup>2+</sup></span>(aq) + 2 Ag(s)</span>.</p>
-<p><strong>C2.</strong> Dans le circuit extérieur, les <strong>électrons</strong> vont de la lame de zinc vers le fil d'argent ; le <strong>courant</strong> va de l'argent vers le zinc. Dans le pont salin, les cations <span class="ch">K<sup>+</sup></span> vont vers la demi-pile de l'argent, où des ions <span class="ch">Ag<sup>+</sup></span> disparaissent, et les anions <span class="ch">NO<sub>3</sub><sup>−</sup></span> vers la demi-pile du zinc, où des ions <span class="ch">Zn<sup>2+</sup></span> apparaissent. Le pont salin <strong>ferme le circuit</strong> (le courant y est porté par des ions) et <strong>maintient la neutralité électrique</strong> de chaque solution, tout en séparant les réactifs.</p>
-<p><strong>C3.</strong> Les solides ne figurent pas dans le quotient : <span class="ch">Q<sub>r,i</sub> = [<span class="ch">Zn<sup>2+</sup></span>]<sub>i</sub> × c° / [<span class="ch">Ag<sup>+</sup></span>]<sub>i</sub><sup>2</sup></span> = <span class="ch">0,100 / 0,100<sup>2</sup></span> = <strong>10</strong>. Q<sub>r,i</sub> &lt; K ≈ 10<sup>52</sup> : le système évolue dans le <strong>sens direct</strong>, le zinc est oxydé et cède des électrons, ce qui fait bien de la lame de zinc le pôle −. Pendant le fonctionnement, [<span class="ch">Zn<sup>2+</sup></span>] augmente et [<span class="ch">Ag<sup>+</sup></span>] diminue : <strong>Q<sub>r</sub> augmente</strong>. Au bout d'une heure, la charge débitée vaut 25 × 10<sup>−3</sup> × 3 600 = 90 C, soit n<sub>e</sub> = 90/96 500 ≈ 9,3 × 10<sup>−4</sup> mol ; [<span class="ch">Ag<sup>+</sup></span>] = (1,00 × 10<sup>−2</sup> − 9,3 × 10<sup>−4</sup>)/0,100 ≈ 9,1 × 10<sup>−2</sup> mol·L<sup>−1</sup> et [<span class="ch">Zn<sup>2+</sup></span>] = (1,00 × 10<sup>−2</sup> + 4,7 × 10<sup>−4</sup>)/0,100 ≈ 0,105 mol·L<sup>−1</sup>, d'où Q<sub>r</sub> ≈ 0,105/(9,1 × 10<sup>−2</sup>)<sup>2</sup> ≈ <strong>13</strong>. La pile cesse de débiter quand Q<sub>r</sub> atteint K, c'est-à-dire quand les ions <span class="ch">Ag<sup>+</sup></span> sont pratiquement épuisés : la pile est <strong>usée</strong>.</p>
-<p><strong>D1.</strong> n(<span class="ch">Ag<sup>+</sup></span>) = 0,100 × 0,100 = 1,00 × 10<sup>−2</sup> mol, d'où n(<span class="ch">Ag<sup>+</sup></span>)/2 = 5,00 × 10<sup>−3</sup> mol ; n(Zn) = 5,0/65,4 ≈ 7,6 × 10<sup>−2</sup> mol. Le plus petit rapport est celui des ions argent : <strong><span class="ch">Ag<sup>+</sup></span> est le réactif limitant</strong>.</p>
-<p><strong>D2.</strong> Chaque ion <span class="ch">Ag<sup>+</sup></span> capte un électron : n<sub>e</sub> = n(<span class="ch">Ag<sup>+</sup></span>) = 1,00 × 10<sup>−2</sup> mol. <span class="ch">Q<sub>max</sub> = n<sub>e</sub> × F</span> = <span class="ch">1,00 × 10<sup>−2</sup> × 9,65 × 10<sup>4</sup></span> = <strong>965 C</strong>, soit 965/3 600 ≈ <strong>0,268 A·h</strong>.</p>
-<p><strong>D3.</strong> <span class="ch">Δt = Q<sub>max</sub>/I</span> = <span class="ch">965 / 25 × 10<sup>−3</sup></span> ≈ <span class="ch">3,86 × 10<sup>4</sup> s</span>, soit environ <strong>10,7 h</strong>.</p>
-<p><strong>D4.</strong> m(Ag) = 1,00 × 10<sup>−2</sup> × 107,9 ≈ <strong>1,08 g</strong> d'argent déposé. Zinc consommé : n<sub>e</sub>/2 = 5,00 × 10<sup>−3</sup> mol, soit 5,00 × 10<sup>−3</sup> × 65,4 ≈ <strong>0,33 g</strong> ; il reste plus de 4,6 g de zinc dans la lame.</p>
-<p><strong>E1.</strong> Li : <strong>1s<sup>2</sup> 2s<sup>1</sup></strong> ; Mg : <strong>1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup></strong>. Leurs électrons de valence, un pour le lithium et deux pour le magnésium, occupent une sous-couche s et sont facilement cédés : l'atome devient l'ion <span class="ch">Li<sup>+</sup></span> ou <span class="ch">Mg<sup>2+</sup></span>, de même structure que le gaz noble qui précède. Céder des électrons, c'est être un <strong>réducteur</strong>. Le lithium, réducteur et très léger, fournit beaucoup d'électrons pour une petite masse : il est placé à l'anode, le siège de l'oxydation.</p>
-<p><strong>E2.</strong> <strong>Oxydants</strong> : l'ion hypochlorite <span class="ch">ClO<sup>−</sup></span> de l'eau de Javel, le dioxygène <span class="ch">O<sub>2</sub></span>, le dichlore <span class="ch">Cl<sub>2</sub></span> (chacun est l'oxydant de son couple). <strong>Réducteurs</strong> : l'acide ascorbique <span class="ch">C<sub>6</sub>H<sub>8</sub>O<sub>6</sub></span>, le dihydrogène <span class="ch">H<sub>2</sub></span> et le zinc, comme les autres métaux. Demi-équation : <span class="ch"><span class="ch">C<sub>6</sub>H<sub>6</sub>O<sub>6</sub></span> + 2 <span class="ch">H<sup>+</sup></span> + 2 e<sup>−</sup> =</span> <span class="ch"><span class="ch">C<sub>6</sub>H<sub>8</sub>O<sub>6</sub></span></span>.</p>
-</div></details>
-</div></details>
 </div>
 </section>
 
@@ -11834,8 +11148,8 @@ print("Qr,éq =", np.mean(Qr), "; u(Qr,éq) =", np.std(Qr, ddof=1))</pre>
 <div class="exo"><div class="q">3. Une oxydation est…</div><button class="qcm-opt" data-r="1">une perte d'électrons par un réducteur</button><button class="qcm-opt" data-r="0">un gain d'électrons par un oxydant</button><button class="qcm-opt" data-r="0">une perte d'ions H<sup>+</sup> par un acide</button><button class="qcm-opt" data-r="0">une réaction avec le dioxygène seulement</button><div class="qcm-exp">Oxydation : perte d'électrons ; réduction : gain d'électrons.</div></div>
 <div class="exo"><div class="q">4. La demi-équation du couple Cu<sup>2+</sup>/Cu s'écrit…</div><button class="qcm-opt" data-r="1">Cu<sup>2+</sup> + 2 e<sup>−</sup> = Cu</button><button class="qcm-opt" data-r="0">Cu + 2 e<sup>−</sup> = Cu<sup>2+</sup></button><button class="qcm-opt" data-r="0">Cu<sup>2+</sup> = Cu + 2 e<sup>−</sup></button><button class="qcm-opt" data-r="0">Cu<sup>2+</sup> + e<sup>−</sup> = Cu</button><div class="qcm-exp">L'oxydant Cu<sup>2+</sup> capte deux électrons pour donner le métal : les charges sont égales des deux côtés.</div></div>
 <div class="exo"><div class="q">5. On mélange 10 mL d'une solution d'ions Ag<sup>+</sup> à 0,20 mol·L<sup>−1</sup> et 30 mL d'eau. [Ag<sup>+</sup>] dans le mélange vaut…</div><button class="qcm-opt" data-r="1">0,050 mol·L<sup>−1</sup></button><button class="qcm-opt" data-r="0">0,20 mol·L<sup>−1</sup></button><button class="qcm-opt" data-r="0">0,067 mol·L<sup>−1</sup></button><button class="qcm-opt" data-r="0">0,80 mol·L<sup>−1</sup></button><div class="qcm-exp">n = 0,20 × 0,010 = 2,0 × 10<sup>−3</sup> mol dans 40 mL : 2,0 × 10<sup>−3</sup> / 0,040 = 0,050 mol·L<sup>−1</sup>.</div></div>
-<div class="exo"><div class="q">6. Dans un fil métallique, le courant électrique est dû à…</div><button class="qcm-opt" data-r="1">des électrons, qui vont dans le sens opposé au courant</button><button class="qcm-opt" data-r="0">des électrons, qui vont dans le même sens que le courant</button><button class="qcm-opt" data-r="0">des ions, qui vont dans le sens opposé au courant</button><button class="qcm-opt" data-r="0">des ions, qui vont dans le même sens que le courant</button><div class="qcm-exp">Dans les métaux, ce sont les électrons qui se déplacent, en sens inverse du sens conventionnel du courant.</div></div>
-<div class="exo"><div class="q">7. Une charge de 3 600 C correspond à…</div><button class="qcm-opt" data-r="1">1 A·h</button><button class="qcm-opt" data-r="0">1 mA·h</button><button class="qcm-opt" data-r="0">60 A·h</button><button class="qcm-opt" data-r="0">3,6 A·h</button><div class="qcm-exp">1 A·h = 1 A × 3 600 s = 3 600 C.</div></div>
+<div class="exo"><div class="q">6. Dans la réaction Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu, le zinc est…</div><button class="qcm-opt" data-r="1">oxydé, il cède deux électrons</button><button class="qcm-opt" data-r="0">réduit, il cède deux électrons</button><button class="qcm-opt" data-r="0">oxydé, il capte deux électrons</button><button class="qcm-opt" data-r="0">réduit, il capte deux électrons</button><div class="qcm-exp">Zn = Zn<sup>2+</sup> + 2 e<sup>−</sup> : le zinc perd deux électrons, c'est une oxydation.</div></div>
+<div class="exo"><div class="q">7. On mélange 0,20 mol de A et 0,30 mol de B, qui réagissent selon A + 2 B → C. x<sub>max</sub> vaut…</div><button class="qcm-opt" data-r="1">0,15 mol</button><button class="qcm-opt" data-r="0">0,20 mol</button><button class="qcm-opt" data-r="0">0,30 mol</button><button class="qcm-opt" data-r="0">0,10 mol</button><div class="qcm-exp">0,20 − x = 0 donne x = 0,20 mol ; 0,30 − 2x = 0 donne x = 0,15 mol. B est limitant : x<sub>max</sub> = 0,15 mol.</div></div>
 <div class="qcm-bar"><span class="qcm-score"></span><button class="btn-reset" onclick="qcmReset(this)">Recommencer la série</button></div>
 </div>
 <h3 style="margin-top:26px">Série 2 · Transformation non totale et équilibre</h3>
@@ -11871,15 +11185,15 @@ print("Qr,éq =", np.mean(Qr), "; u(Qr,éq) =", np.std(Qr, ddof=1))</pre>
 <div class="exo"><div class="q">7. Une solution d'acide éthanoïque est à l'équilibre. On y dissout de l'éthanoate de sodium. Son pH…</div><button class="qcm-opt" data-r="1">augmente</button><button class="qcm-opt" data-r="0">diminue</button><button class="qcm-opt" data-r="0">ne change pas</button><button class="qcm-opt" data-r="0">devient neutre</button><div class="qcm-exp">L'ion éthanoate est un produit de la réaction de l'acide avec l'eau : le système évolue dans le sens indirect et consomme des ions H<sub>3</sub>O<sup>+</sup>.</div></div>
 <div class="qcm-bar"><span class="qcm-score"></span><button class="btn-reset" onclick="qcmReset(this)">Recommencer la série</button></div>
 </div>
-<h3 style="margin-top:26px">Série 5 · Piles et oxydants usuels</h3>
+<h3 style="margin-top:26px">Série 5 · Oxydants, réducteurs et transfert par contact</h3>
 <div class="qcm-serie">
-<div class="exo"><div class="q">1. Dans une pile, l'anode est…</div><button class="qcm-opt" data-r="1">le siège de l'oxydation, la borne −</button><button class="qcm-opt" data-r="0">le siège de la réduction, la borne −</button><button class="qcm-opt" data-r="0">le siège de l'oxydation, la borne +</button><button class="qcm-opt" data-r="0">le siège de la réduction, la borne +</button><div class="qcm-exp">Anode, oxydation : elle fournit les électrons au circuit, c'est la borne négative.</div></div>
-<div class="exo"><div class="q">2. Dans le pont salin d'une pile en fonctionnement, circulent…</div><button class="qcm-opt" data-r="1">des ions</button><button class="qcm-opt" data-r="0">des électrons</button><button class="qcm-opt" data-r="0">des atomes de métal</button><button class="qcm-opt" data-r="0">des molécules d'eau seulement</button><div class="qcm-exp">Les électrons ne circulent que dans les métaux ; dans le pont salin, des ions migrent et maintiennent la neutralité des solutions.</div></div>
-<div class="exo"><div class="q">3. On sépare les réactifs dans deux demi-piles pour…</div><button class="qcm-opt" data-r="1">obliger les électrons à passer par le circuit extérieur</button><button class="qcm-opt" data-r="0">empêcher la réaction d'avoir lieu dans le sens direct</button><button class="qcm-opt" data-r="0">augmenter la constante d'équilibre de la réaction</button><button class="qcm-opt" data-r="0">éviter que la tension à vide ne devienne négative</button><div class="qcm-exp">Au contact, les électrons passeraient directement : l'énergie partirait en chaleur, sans courant utilisable.</div></div>
-<div class="exo"><div class="q">4. La tension à vide d'une pile se mesure…</div><button class="qcm-opt" data-r="1">au voltmètre, la pile ne débitant aucun courant</button><button class="qcm-opt" data-r="0">à l'ampèremètre, la pile ne débitant aucun courant</button><button class="qcm-opt" data-r="0">au voltmètre, la pile débitant son courant maximal</button><button class="qcm-opt" data-r="0">à l'ampèremètre, la pile débitant son courant maximal</button><div class="qcm-exp">E est la tension entre les bornes en circuit ouvert, mesurée avec un voltmètre seul.</div></div>
-<div class="exo"><div class="q">5. Une pile est usée quand…</div><button class="qcm-opt" data-r="1">son quotient de réaction a atteint K</button><button class="qcm-opt" data-r="0">son quotient de réaction est devenu nul</button><button class="qcm-opt" data-r="0">sa tension à vide a atteint sa valeur maximale</button><button class="qcm-opt" data-r="0">ses deux électrodes ont la même masse</button><div class="qcm-exp">Le système est à l'équilibre : plus aucun transfert d'électrons, la tension est nulle.</div></div>
-<div class="exo"><div class="q">6. Une pile échange au maximum 2,0 × 10<sup>−2</sup> mol d'électrons. Sa capacité vaut…</div><button class="qcm-opt" data-r="1">1,9 × 10<sup>3</sup> C</button><button class="qcm-opt" data-r="0">9,7 × 10<sup>2</sup> C</button><button class="qcm-opt" data-r="0">2,0 × 10<sup>−2</sup> C</button><button class="qcm-opt" data-r="0">4,8 × 10<sup>6</sup> C</button><div class="qcm-exp">Q<sub>max</sub> = n(e<sup>−</sup>) × F = 2,0 × 10<sup>−2</sup> × 9,65 × 10<sup>4</sup> = 1,9 × 10<sup>3</sup> C.</div></div>
-<div class="exo"><div class="q">7. Parmi ces espèces, celle qui est un réducteur est…</div><button class="qcm-opt" data-r="1">l'acide ascorbique</button><button class="qcm-opt" data-r="0">l'ion hypochlorite</button><button class="qcm-opt" data-r="0">le dichlore gazeux</button><button class="qcm-opt" data-r="0">le dioxygène de l'air</button><div class="qcm-exp">L'acide ascorbique (vitamine C) cède des électrons : il protège les aliments de l'oxydation par le dioxygène. Les trois autres sont des oxydants.</div></div>
+<div class="exo"><div class="q">1. Parmi ces espèces, celle qui est un réducteur est…</div><button class="qcm-opt" data-r="1">l'acide ascorbique</button><button class="qcm-opt" data-r="0">l'ion hypochlorite</button><button class="qcm-opt" data-r="0">le dichlore gazeux</button><button class="qcm-opt" data-r="0">le dioxygène de l'air</button><div class="qcm-exp">L'acide ascorbique (vitamine C) cède des électrons : c'est un réducteur. Les trois autres sont des oxydants usuels.</div></div>
+<div class="exo"><div class="q">2. L'ion hypochlorite de l'eau de Javel est…</div><button class="qcm-opt" data-r="1">un oxydant, il se réduit en ion chlorure</button><button class="qcm-opt" data-r="0">un réducteur, il s'oxyde en ion chlorure</button><button class="qcm-opt" data-r="0">un oxydant, il s'oxyde en ion chlorure</button><button class="qcm-opt" data-r="0">un réducteur, il se réduit en ion chlorure</button><div class="qcm-exp">Couple ClO<sup>−</sup>/Cl<sup>−</sup> : l'ion hypochlorite capte des électrons, il est réduit.</div></div>
+<div class="exo"><div class="q">3. Les métaux du bloc s sont de bons réducteurs parce qu'ils…</div><button class="qcm-opt" data-r="1">perdent facilement leurs électrons de valence</button><button class="qcm-opt" data-r="0">captent facilement des électrons de valence</button><button class="qcm-opt" data-r="0">ont beaucoup d'électrons de valence</button><button class="qcm-opt" data-r="0">ont une sous-couche p presque pleine</button><div class="qcm-exp">Un ou deux électrons de valence sur une sous-couche s : en les cédant, l'atome prend la configuration du gaz noble qui le précède.</div></div>
+<div class="exo"><div class="q">4. Un morceau de sodium réagit avec l'eau. Le gaz qui se dégage est…</div><button class="qcm-opt" data-r="1">le dihydrogène</button><button class="qcm-opt" data-r="0">le dioxygène</button><button class="qcm-opt" data-r="0">le dichlore</button><button class="qcm-opt" data-r="0">la vapeur d'eau</button><div class="qcm-exp">2 Na + 2 H<sub>2</sub>O → 2 Na<sup>+</sup> + 2 HO<sup>−</sup> + H<sub>2</sub> : le sodium réduit l'eau en dihydrogène.</div></div>
+<div class="exo"><div class="q">5. L'acide ascorbique protège un aliment parce qu'il…</div><button class="qcm-opt" data-r="1">réagit avec le dioxygène avant l'aliment</button><button class="qcm-opt" data-r="0">réagit avec l'aliment avant le dioxygène</button><button class="qcm-opt" data-r="0">capte les électrons cédés par l'aliment</button><button class="qcm-opt" data-r="0">transforme le dioxygène en dichlore</button><div class="qcm-exp">Réducteur, il est oxydé par le dioxygène dissous à la place de l'aliment.</div></div>
+<div class="exo"><div class="q">6. On plonge une lame de zinc dans une solution d'ions Cu<sup>2+</sup>. Les électrons passent…</div><button class="qcm-opt" data-r="1">directement du zinc aux ions Cu<sup>2+</sup></button><button class="qcm-opt" data-r="0">directement des ions Cu<sup>2+</sup> au zinc</button><button class="qcm-opt" data-r="0">des ions Cu<sup>2+</sup> aux ions sulfate</button><button class="qcm-opt" data-r="0">des ions Cu<sup>2+</sup> à l'eau</button><div class="qcm-exp">Le zinc, réducteur, cède ses électrons aux ions cuivre qui touchent la lame : c'est un transfert par contact.</div></div>
+<div class="exo"><div class="q">7. Lors du transfert d'électrons par contact entre le zinc et les ions Cu<sup>2+</sup>, l'énergie libérée…</div><button class="qcm-opt" data-r="1">part en chaleur dans la solution</button><button class="qcm-opt" data-r="0">reste stockée dans le dépôt de cuivre</button><button class="qcm-opt" data-r="0">est absorbée par les ions sulfate</button><button class="qcm-opt" data-r="0">fait refroidir la solution</button><div class="qcm-exp">Les électrons passent directement d'un réactif à l'autre : l'énergie se dissipe en chaleur.</div></div>
 <div class="qcm-bar"><span class="qcm-score"></span><button class="btn-reset" onclick="qcmReset(this)">Recommencer la série</button></div>
 </div>
 </div>
@@ -11892,7 +11206,7 @@ print("Qr,éq =", np.mean(Qr), "; u(Qr,éq) =", np.std(Qr, ddof=1))</pre>
 <h3>1 · Rappels</h3>
 <ul><li>Tableau d'avancement ; x<sub>max</sub> : comme si la transformation était totale (réactif limitant) ; x<sub>f</sub> : tiré d'une mesure.</li>
 <li>Oxydant : capte des électrons (est réduit) ; réducteur : en cède (est oxydé) ; couple Ox/Red : Ox + n e<sup>−</sup> = Red.</li>
-<li>Mélange : [X]<sub>i</sub> = n(X) / (V<sub>1</sub> + V<sub>2</sub>). Charge : Q = I × Δt.</li></ul>
+<li>Mélange : [X]<sub>i</sub> = n(X) / (V<sub>1</sub> + V<sub>2</sub>).</li></ul>
 <h3>2 · Totale ou non totale</h3>
 <div class="fbloc"><strong>τ = x<sub>f</sub> / x<sub>max</sub></strong> &nbsp;·&nbsp; τ = 1 : totale (→) &nbsp;·&nbsp; τ &lt; 1 : non totale (⇄)</div>
 <ul><li>Non totale : <strong>tous les réactifs et tous les produits coexistent</strong> à l'état final, pas de réactif limitant.</li>
@@ -11917,18 +11231,9 @@ print("Qr,éq =", np.mean(Qr), "; u(Qr,éq) =", np.std(Qr, ddof=1))</pre>
 <ul><li>Oxydants : eau de Javel ClO<sup>−</sup>/Cl<sup>−</sup>, dioxygène O<sub>2</sub>/H<sub>2</sub>O, dichlore Cl<sub>2</sub>/Cl<sup>−</sup>.</li>
 <li>Réducteurs : acide ascorbique C<sub>6</sub>H<sub>6</sub>O<sub>6</sub>/C<sub>6</sub>H<sub>8</sub>O<sub>6</sub>, dihydrogène H<sup>+</sup>/H<sub>2</sub>, métaux M<sup>n+</sup>/M.</li>
 <li>Métaux du bloc s (Li, Na, K, Mg, Ca) : un ou deux électrons de valence cédés très facilement, configuration du gaz noble précédent : réducteurs très forts.</li></ul>
-<h3>8 · Transfert d'électrons et pile</h3>
-<ul><li>Par contact (Zn dans Cu<sup>2+</sup>) : transfert direct, énergie perdue en chaleur. Réactifs <strong>séparés</strong> dans deux demi-piles : les électrons passent par le circuit extérieur.</li>
-<li><strong>Anode</strong> = oxydation = <strong>borne −</strong> ; <strong>cathode</strong> = réduction = <strong>borne +</strong>. Électrons de l'anode vers la cathode dans les fils, courant en sens inverse.</li>
-<li><strong>Pont salin</strong> : ions (anions vers l'anode, cations vers la cathode) ; ferme le circuit, maintient la neutralité, sépare les réactifs.</li>
-<li>Pile Daniell : Zn = Zn<sup>2+</sup> + 2 e<sup>−</sup> ; Cu<sup>2+</sup> + 2 e<sup>−</sup> = Cu ; Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu ; E ≈ 1,1 V.</li></ul>
-<h3>9 · Tension à vide et usure</h3>
-<ul><li><strong>E</strong> (force électromotrice) : tension entre les bornes en circuit ouvert, au voltmètre ; toujours positive. Valeur affichée positive : borne V reliée à la borne +.</li>
-<li>Pendant le fonctionnement, Q<sub>r</sub> augmente vers K ; la pile est <strong>usée quand Q<sub>r</sub> = K</strong> (équilibre).</li></ul>
-<h3>10 · Capacité et durée</h3>
-<div class="fbloc"><strong>Q<sub>max</sub> = n(e<sup>−</sup>)<sub>max</sub> × F = I × Δt</strong> &nbsp;·&nbsp; F = N<sub>A</sub> × e = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup> &nbsp;·&nbsp; 1 A·h = 3 600 C</div>
-<ul><li>Réactif limitant → x<sub>max</sub> → n(e<sup>−</sup>)<sub>max</sub> (2 x<sub>max</sub> pour Zn = Zn<sup>2+</sup> + 2 e<sup>−</sup>) → Q<sub>max</sub> → Δt = Q<sub>max</sub>/I.</li>
-<li>Ex. : 1,0 × 10<sup>−2</sup> mol de Cu<sup>2+</sup> limitant : Q<sub>max</sub> = 1,9 × 10<sup>3</sup> C = 0,54 A·h ; à 20 mA, Δt ≈ 27 h.</li></ul>
+<h3>8 · Transfert d'électrons par contact</h3>
+<ul><li>Zn dans Cu<sup>2+</sup> : Q<sub>r,i</sub> = 0 &lt; K ≈ 10<sup>37</sup>, sens direct, transformation totale ; dépôt de cuivre, solution qui se décolore.</li>
+<li>Zn = Zn<sup>2+</sup> + 2 e<sup>−</sup> (oxydation) ; Cu<sup>2+</sup> + 2 e<sup>−</sup> = Cu (réduction). Transfert direct au contact : énergie perdue en chaleur.</li></ul>
 </div>
 </section>
 </div>
@@ -15562,7 +14867,7 @@ window.MO_SCENES = {jouer:jouer, SCENES:SCENES};
 <script>
 /* Animations explicatives (anim/*.html, moteur repris de svt/anim) : montees en iframe dans le cours */
 (function(){
-var ANIMS={photon:"Absorber, émettre : les états d'énergie de l'atome", photoelec:"L'effet photoélectrique : un photon, un électron", cellule:"La cellule photovoltaïque : du photon au courant", acidebase:"Acides, bases et pH : le voyage de l'ion H⁺", beerlambert:"La loi de Beer-Lambert : compter les photons absorbés", conductivite:"La conductivité : des ions qui portent le courant", titrage:"Le titrage goutte à goutte : jusqu'à l'équivalence", lunette:"La lunette astronomique : du faisceau parallèle au grossissement", diffraction:"La diffraction : quand une onde s'étale", interferences:"Les interférences : quand deux ondes se rencontrent", sonore:"Intensité et niveau sonores : ce qui arrive à l'oreille", doppler:"L'effet Doppler : quand la source se déplace", forceacide:"Acide fort, acide faible : ce qui se passe dans l'eau", equilibre:"Équilibre chimique et sens d'évolution", pile:"La pile Daniell"};
+var ANIMS={photon:"Absorber, émettre : les états d'énergie de l'atome", photoelec:"L'effet photoélectrique : un photon, un électron", cellule:"La cellule photovoltaïque : du photon au courant", acidebase:"Acides, bases et pH : le voyage de l'ion H⁺", beerlambert:"La loi de Beer-Lambert : compter les photons absorbés", conductivite:"La conductivité : des ions qui portent le courant", titrage:"Le titrage goutte à goutte : jusqu'à l'équivalence", lunette:"La lunette astronomique : du faisceau parallèle au grossissement", diffraction:"La diffraction : quand une onde s'étale", interferences:"Les interférences : quand deux ondes se rencontrent", sonore:"Intensité et niveau sonores : ce qui arrive à l'oreille", doppler:"L'effet Doppler : quand la source se déplace", forceacide:"Acide fort, acide faible : ce qui se passe dans l'eau", equilibre:"Équilibre chimique et sens d'évolution"};
 function theme(){ return document.documentElement.getAttribute('data-theme')==='sombre' ? 'dark' : 'light'; }
 document.querySelectorAll('[data-anim]').forEach(function(slot){
   var id=slot.getAttribute('data-anim'), titre=ANIMS[id]||'';
