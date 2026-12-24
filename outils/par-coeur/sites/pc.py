@@ -283,6 +283,8 @@ def extraire(html):
             css += '\n#u-%s .u-tete::before{content:"%s"}#u-%s .u-tete::after{content:"%s"}' % (
                 m.group(1), texte_de(sym), m.group(1), texte_de(no) if no else "")
     for page in soup.select("div.page[id^=page-ch]"):
+        if "reserve-seul" in (page.get("class") or []):
+            continue   # chapitre encore réservé : pas de cartes avant sa publication
         cid = page["id"][5:]
         h1 = page.find("h1")
         bloc = page.find(id=("s-formules" if cid == "ch1" else "c" + cid[2:] + "-formules"))
