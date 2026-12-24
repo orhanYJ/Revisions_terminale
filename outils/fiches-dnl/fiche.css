@@ -38,6 +38,9 @@ h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-s
 .sw.hatch-es { background: repeating-linear-gradient(-45deg, #B8924F 0 2px, #EFE3C4 2px 5px); }
 .bloc.carte { break-inside: auto; }
 .carte .svg, .carte .leg, .serie, .tete-carte { break-inside: avoid; }
+.tete-carte { break-after: avoid; }
+.carte-corps { break-inside: avoid; }
+.bloc.duo { break-inside: auto; }
 .serie.monde { width: 86%; margin: 0 auto; }
 .serie-t { font-size: 8pt; letter-spacing: .07em; text-transform: uppercase; color: var(--gold2); margin: 9px 0 4px; break-after: avoid; }
 .carte.carre .serie { width: 84%; margin: 0 auto; }
