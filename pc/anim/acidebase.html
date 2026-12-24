@@ -80,7 +80,7 @@
       </div>
     </section>
   </div>
-  <p class="note">Modèles moléculaires simplifiés : tailles, angles et distances non respectés. Les nombres d'ions des étapes 6 et 7 sont des images à l'échelle : ce qui compte, ce sont les proportions (10 fois moins d'ions, 16 % de molécules dissociées).</p>
+  <p class="note">Modèles moléculaires simplifiés : tailles, angles et distances non respectés. Les nombres d'ions des étapes 6 et 7 sont des images à l'échelle : ce qui compte, ce sont les proportions (10 fois moins d'ions, 4 % de molécules dissociées).</p>
   <section class="quiz" id="quiz" aria-labelledby="quizTitle">
     <h2 id="quizTitle">Vérifie que tu as compris</h2>
     <div class="qcard" id="qcard">
@@ -272,15 +272,15 @@ function draw(c){
   if(v7 > 0){
     BECHERS.forEach(([bx, by], j) => {
       cells += `<path d="M${bx} ${by} L${bx} ${by + BH} Q${bx} ${by + BH + 8} ${bx + 8} ${by + BH + 8} L${bx + BW - 8} ${by + BH + 8} Q${bx + BW} ${by + BH + 8} ${bx + BW} ${by + BH} L${bx + BW} ${by}" fill="#5AA9FF" fill-opacity=".07" stroke="#9AA3BC" stroke-width="1.4" opacity="${op(v7)}"/>`;
-      const nb = j === 0 ? 25 : 4;
+      const nb = j === 0 ? 25 : 1;
       MOLS.forEach(([mx, my], i) => {
         const x = bx + mx, y = by + my;
         let d = i < nb ? kAt(t, 62 + i*.06, 63.2 + i*.06) : 0;
-        /* équilibre : chaque paire (i, i + 4) échange son état, il y a toujours 4 molécules dissociées sur 25 */
-        if(j === 1 && i < 8){
-          const q = i % 4, base = kAt(t, 62 + q*.06, 63.2 + q*.06);
+        /* équilibre : les molécules 0 et 1 échangent leur état, il y a toujours 1 molécule dissociée sur 25 */
+        if(j === 1 && i < 2){
+          const q = 0, base = kAt(t, 62 + q*.06, 63.2 + q*.06);
           const sw = lerp(0, .5 - .5*Math.cos((t - 64)*1.1 + q*1.6), k(64, 65));
-          d = base*(i < 4 ? 1 - sw : sw);
+          d = base*(i < 1 ? 1 - sw : sw);
         }
         if(d < .5){
           chr += `<g opacity="${op(v7*(1 - d*2))}"><circle cx="${f(x)}" cy="${f(y)}" r="5.4" fill="${j === 0 ? C_Cl : C_C}"/><circle cx="${f(x + 7)}" cy="${f(y)}" r="3.4" fill="${C_H}"/></g>`;
@@ -292,7 +292,7 @@ function draw(c){
       lab += `<text x="${bx + BW/2}" y="${by - 8}" font-size="9" fill="${BLANC}" opacity="${op(v7)}">${j === 0 ? "acide chlorhydrique" : "acide éthanoïque"} · 1,0 × 10⁻² mol·L⁻¹</text>`;
     });
     lab += label(BECHERS[0][0] + BW/2, 262, "25 sur 25 ont réagi : pH = 2,0", '#FFC9A8', 9, v7*k(63.6, 64.4));
-    lab += label(BECHERS[1][0] + BW/2, 262, "4 sur 25 (16 %) : pH = 2,8", '#C9DAFF', 9, v7*k(64.4, 65.2));
+    lab += label(BECHERS[1][0] + BW/2, 262, "1 sur 25 (4 %) : pH = 3,4", '#C9DAFF', 9, v7*k(64.4, 65.2));
     lab += label(BECHERS[0][0] + BW/2, 300, "réaction totale : →", OR, 10, v7*k(65.4, 66.2));
     lab += label(BECHERS[1][0] + BW/2, 300, "réaction limitée : ⇌", OR, 10, v7*k(66, 66.8));
     lab += label(200, 340, "pH mesuré > pH si tout avait réagi : réaction limitée", BLANC, 9, v7*k(67, 67.8));
@@ -320,7 +320,7 @@ const SCENES = [
   text:"Le pH mesure la concentration en ions oxonium : <strong>pH = −log([H₃O⁺]/c°)</strong>. Diluer 10 fois une solution d'acide fort laisse 10 fois moins d'ions dans le même volume : le pH <strong>augmente de 1</strong>. Le logarithme transforme chaque division par 10 en une simple addition de 1.",
   state:"[H₃O⁺] ÷ 10 ⟺ pH + 1"},
  {t:60.5, e:75, title:"7. Acide fort, acide faible",
-  text:"À la même concentration, l'acide chlorhydrique a réagi <strong>totalement</strong> avec l'eau (pH = 2,0), alors que l'acide éthanoïque n'a réagi qu'à 16 % environ (pH = 2,8) : sa réaction avec l'eau est <strong>limitée</strong>, certaines molécules se dissocient pendant que d'autres se reforment. On le sait en comparant le pH mesuré au pH qu'on aurait si tout avait réagi.",
+  text:"À la même concentration, l'acide chlorhydrique a réagi <strong>totalement</strong> avec l'eau (pH = 2,0), alors que l'acide éthanoïque n'a réagi qu'à 4 % environ (pH = 3,4) : sa réaction avec l'eau est <strong>limitée</strong>, certaines molécules se dissocient pendant que d'autres se reforment. On le sait en comparant le pH mesuré au pH qu'on aurait si tout avait réagi.",
   state:"pH mesuré > pH théorique ⟹ réaction limitée (⇌)"}
 ];
 
@@ -343,7 +343,7 @@ const QUIZ = [
  {q:"On dilue 10 fois une solution d'acide fort de pH 2,0. Le nouveau pH vaut…",
   o:["0,2","3,0","20"], a:1,
   ex:"La concentration en ions oxonium est divisée par 10 : le pH augmente de 1, puisque pH = −log[H₃O⁺]."},
- {q:"Une solution d'acide éthanoïque à 1,0 × 10⁻² mol·L⁻¹ a un pH de 2,8. On en déduit que…",
+ {q:"Une solution d'acide éthanoïque à 1,0 × 10⁻² mol·L⁻¹ a un pH de 3,4. On en déduit que…",
   o:["la réaction avec l'eau est totale","la réaction avec l'eau est limitée","le pH-mètre est déréglé"], a:1,
   ex:"Si tout l'acide avait réagi, on aurait [H₃O⁺] = 1,0 × 10⁻² mol·L⁻¹ et pH = 2,0. Un pH plus élevé signifie moins d'ions oxonium : la réaction est limitée."}
 ];
