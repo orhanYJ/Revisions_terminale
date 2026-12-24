@@ -3,7 +3,7 @@ from fx_lib import F, P, CH
 
 molL = 'mol·L<sup>−1</sup>'
 SU = 'sans unité'
-E = CH('e<sup>−</sup>'); NE = 'n(' + E + ')<sub>max</sub>'
+E = CH('e<sup>−</sup>')
 A = CH('[A]'); B = CH('[B]'); Cc = CH('[C]'); Dd = CH('[D]')
 
 CH8 = [
@@ -35,26 +35,5 @@ CH8 = [
        g=[('Q<sub>r,i</sub>', "quotient de réaction dans l'état initial", SU)],
        p="Le critère dit dans quel sens le système peut évoluer, pas à quelle vitesse.",
        o="Ajouter un réactif à l'équilibre fait passer Q<sub>r</sub> sous K : le système repart dans le sens direct."),
- ]),
- ("Piles", [
-  dict(nom="Demi-équations d'une pile", st='savoir',
-       eq='anode (−) : ' + CH('Red<sub>1</sub> = Ox<sub>1</sub> + n e<sup>−</sup>') + '<br>cathode (+) : ' + CH('Ox<sub>2</sub> + n e<sup>−</sup> = Red<sub>2</sub>'),
-       d="À l'anode, oxydation : elle fournit les électrons au circuit, c'est la borne −. À la cathode, réduction : elle les reçoit, c'est la borne +. Pile Daniell : Zn = Zn<sup>2+</sup> + 2 e<sup>−</sup> et Cu<sup>2+</sup> + 2 e<sup>−</sup> = Cu.",
-       g=[('Ox, Red', 'oxydant et réducteur d\'un couple', '·'), ('n', "nombre d'électrons échangés", SU)],
-       p="Électrons dans les fils, de l'anode vers la cathode ; ions dans les solutions et le pont salin."),
-  dict(nom="Constante de Faraday", st='donnee',
-       eq='F = N<sub>A</sub> × e = 9,65 × 10<sup>4</sup> ' + CH('C·mol<sup>−1</sup>'),
-       d="Charge d'une mole d'électrons.",
-       g=[('N<sub>A</sub>', "constante d'Avogadro, 6,022 × 10<sup>23</sup>", 'mol<sup>−1</sup>'), ('e', 'charge élémentaire, 1,602 × 10<sup>−19</sup>', 'C')]),
-  dict(nom="Capacité d'une pile", st='savoir',
-       eq='Q<sub>max</sub> = ' + NE + ' × F',
-       d="Charge maximale que la pile peut faire circuler. n(e<sup>−</sup>)<sub>max</sub> se déduit de x<sub>max</sub> et d'une demi-équation : 2 x<sub>max</sub> pour Zn = Zn<sup>2+</sup> + 2 e<sup>−</sup>.",
-       g=[('Q<sub>max</sub>', 'capacité électrique', 'C'), (NE, "quantité maximale d'électrons échangés", 'mol'), ('F', 'constante de Faraday', 'C·mol<sup>−1</sup>')],
-       v=[("Conversion :", CH('1 A·h = 3 600 C ; 1 mA·h = 3,6 C'))]),
-  dict(nom="Durée de fonctionnement", st='savoir',
-       eq='Q<sub>max</sub> = I × Δt<br>Δt = ' + F('Q<sub>max</sub>', 'I'),
-       d="Pour une pile qui débite un courant d'intensité constante I jusqu'à son usure.",
-       g=[('Δt', 'durée de fonctionnement', 's'), ('I', 'intensité du courant débité', 'A'), ('Q<sub>max</sub>', 'capacité de la pile', 'C')],
-       p="Capacité en mA·h et intensité en mA : Δt sort directement en heures."),
  ]),
 ]
