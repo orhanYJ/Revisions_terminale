@@ -1583,7 +1583,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
       <p>Un pH mesuré <em>inférieur</em> au pH théorique est impossible : on ne peut pas produire plus d'ions oxonium que ce que l'acide contient. Si tu trouves ça, c'est une erreur de calcul.</p>
       </div>
       <div class="exemple"><div class="t">Exemple traité : l'acide éthanoïque</div>
-      <p>On dispose de 100 mL de solution d'acide éthanoïque de concentration apportée <span class="ch">c = 1,0 × 10<sup>−2</sup> mol·L<sup>−1</sup></span>. Le pH mesuré vaut 2,8.</p>
+      <p>On dispose de 100 mL de solution d'acide éthanoïque de concentration apportée <span class="ch">c = 1,0 × 10<sup>−2</sup> mol·L<sup>−1</sup></span>. Le pH mesuré vaut 3,4.</p>
       <div class="eqc">CH<sub>3</sub>COOH(aq) + H<sub>2</sub>O(l) ⇌ CH<sub>3</sub>COO<sup>−</sup>(aq) + H<sub>3</sub>O<sup>+</sup>(aq)</div>
       <div class="eqc">n<sub>initial</sub> = c × V = 1,0 × 10<sup>−2</sup> × 0,100 = 1,0 × 10<sup>−3</sup> mol</div>
       <div class="tb-wrap"><table class="tb">
@@ -1594,7 +1594,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
       </table></div>
       <p>L'acide est le réactif limitant, donc <span class="ch">x<sub>max</sub> = 1,0 × 10<sup>−3</sup> mol</span>, d'où :</p>
       <div class="eqc">[H<sub>3</sub>O<sup>+</sup>]<sub>max</sub> = x<sub>max</sub>/V = 1,0 × 10<sup>−2</sup> mol·L<sup>−1</sup> &nbsp;⟹&nbsp; pH<sub>théo</sub> = 2,00</div>
-      <p>Or le pH mesuré vaut 2,8, donc <strong>supérieur</strong> au pH théorique : il s'est formé moins d'ions oxonium que si tout avait réagi. La réaction est <strong>limitée</strong>. On peut même chiffrer : <span class="ch">[H<sub>3</sub>O<sup>+</sup>]<sub>réel</sub> = 10<sup>−2,8</sup> = 1,6 × 10<sup>−3</sup> mol·L<sup>−1</sup></span>, soit environ <strong>16 %</strong> de l'acide qui a réagi.</p>
+      <p>Or le pH mesuré vaut 3,4, donc <strong>supérieur</strong> au pH théorique : il s'est formé moins d'ions oxonium que si tout avait réagi. La réaction est <strong>limitée</strong>. On peut même chiffrer : <span class="ch">[H<sub>3</sub>O<sup>+</sup>]<sub>réel</sub> = 10<sup>−3,4</sup> = 4,0 × 10<sup>−4</sup> mol·L<sup>−1</sup></span>, soit environ <strong>4 %</strong> de l'acide qui a réagi.</p>
       </div>
       <div class="piege"><div class="t">L'eau ne figure pas dans le tableau</div>Elle est le solvant : elle est en énorme excès, sa quantité varie de façon négligeable. On met un trait ou « excès » dans sa colonne, et elle n'est jamais le réactif limitant.</div>
 <div class="isch" id="isch-ph">
@@ -1622,17 +1622,17 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
   </svg>
   <div class="isch-c"><label class="isch-r"><span>Concentration apportée c <b id="isch-ph-cv">1,0 × 10<sup>−2</sup> mol·L<sup>−1</sup></b></span><input type="range" id="isch-ph-c" min="1" max="4" step="0.05" value="2" aria-label="Concentration apportée, de 10 puissance moins 1 à 10 puissance moins 4 mole par litre"></label></div>
   <div class="isch-o">
-    <span>pH = <b id="isch-ph-ph">2,80</b></span>
+    <span>pH = <b id="isch-ph-ph">3,39</b></span>
     <span>pH si tout avait réagi = <b id="isch-ph-pht">2,00</b></span>
-    <span>molécules qui ont réagi : <b id="isch-ph-pc">16 %</b></span>
-    <span>dilué 10 fois : pH <b id="isch-ph-dl">+0,58</b></span>
+    <span>molécules qui ont réagi : <b id="isch-ph-pc">4 %</b></span>
+    <span>dilué 10 fois : pH <b id="isch-ph-dl">+0,52</b></span>
   </div>
   <p class="isch-n" id="isch-ph-msg"></p>
-  <p class="isch-p" id="isch-ph-note">Acide éthanoïque : calcul fait avec une constante d'acidité K<sub>a</sub> (hors programme, vue au chapitre suivant), choisie pour retrouver l'exemple de la fiche (pH 2,8 à 1,0 × 10<sup>−2</sup> mol·L<sup>−1</sup>). Les tables de données donnent pour cet acide un pH plutôt voisin de 3,4 à cette concentration.</p>
+  <p class="isch-p" id="isch-ph-note">Acide éthanoïque : calcul fait avec sa constante d'acidité, K<sub>A</sub> = 1,7 × 10<sup>−5</sup> (pK<sub>A</sub> = 4,76), notion étudiée dans un chapitre suivant.</p>
   <ol class="isch-defis">
     <li>Trouve la concentration d'acide chlorhydrique qui donne pH = 3,0. <details><summary>Réponse</summary>c = 1,0 × 10<sup>−3</sup> mol·L<sup>−1</sup> : la réaction est totale, donc [H<sub>3</sub>O<sup>+</sup>] = c et pH = −log(1,0 × 10<sup>−3</sup>) = 3,0.</details></li>
-    <li>À c = 1,0 × 10<sup>−2</sup> mol·L<sup>−1</sup>, compare les deux acides. <details><summary>Réponse</summary>Acide chlorhydrique : pH 2,0, toutes les molécules ont réagi. Acide éthanoïque : pH 2,8, supérieur au pH si tout avait réagi (2,0) : seules 16 % des molécules ont réagi, la réaction est limitée (⇌).</details></li>
-    <li>Dilue l'acide éthanoïque dix fois, de 10<sup>−2</sup> à 10<sup>−3</sup> mol·L<sup>−1</sup>. Le pH monte-t-il d'une unité ? <details><summary>Réponse</summary>Non : il passe de 2,8 à 3,4 environ (+0,6). La proportion de molécules qui réagissent passe de 16 % à 42 % : diluer favorise la réaction avec l'eau, ce qui compense en partie la dilution.</details></li>
+    <li>À c = 1,0 × 10<sup>−2</sup> mol·L<sup>−1</sup>, compare les deux acides. <details><summary>Réponse</summary>Acide chlorhydrique : pH 2,0, toutes les molécules ont réagi. Acide éthanoïque : pH 3,4, supérieur au pH si tout avait réagi (2,0) : seules 4 % des molécules ont réagi, la réaction est limitée (⇌).</details></li>
+    <li>Dilue l'acide éthanoïque dix fois, de 10<sup>−2</sup> à 10<sup>−3</sup> mol·L<sup>−1</sup>. Le pH monte-t-il d'une unité ? <details><summary>Réponse</summary>Non : il passe de 3,4 à 3,9 environ (+0,5). La proportion de molécules qui réagissent passe de 4 % à 12 % : diluer favorise la réaction avec l'eau, ce qui compense en partie la dilution.</details></li>
   </ol>
 </div>
 <script>
@@ -1640,7 +1640,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
   var racine = document.getElementById('isch-ph'); if(!racine) return;
   var $ = function(s){ return document.getElementById('isch-ph-' + s); };
   var NS = 'http://www.w3.org/2000/svg';
-  var KA = 2.985e-4;          /* calé sur pH = 2,8 pour c = 1,0 × 10^-2 mol/L (exemple de la fiche 12) */
+  var KA = 1.74e-5;           /* acide éthanoïque, pKA = 4,76 : pH = 3,39 pour c = 1,0 × 10^-2 mol/L */
   var acide = 'faible';
   var Y0 = 30, PAS = 34;      /* axe : pH 0 en y = 30, une unité = 34 */
   /* ordre fixe dans lequel les molécules réagissent */
@@ -2307,7 +2307,7 @@ html[data-identite="lumiere"] .fx{border-radius:16px}
         <p><strong>3.</strong> Le pH théorique correspondant, si tout le gaz avait réagi, vaut :</p>
         <div class="eqc">pH<sub>théo</sub> = −log(9,2 × 10<sup>−4</sup>) = 3,0</div>
         <p>On retrouve le pH mesuré. Tout le chlorure d'hydrogène a donc bien réagi : <strong>la réaction est totale</strong>, ce qui justifie d'écrire une flèche simple dans son équation.</p>
-        <div class="def"><div class="t">Le même raisonnement dans l'autre sens</div>Avec l'acide éthanoïque de la fiche 12 du cours, le pH mesuré (2,8) est <em>supérieur</em> au pH théorique (2,00) : il s'est formé moins d'ions oxonium que prévu, donc une partie de l'acide n'a pas réagi et la réaction est limitée. C'est cette comparaison, et elle seule, qui permet de trancher.</div>
+        <div class="def"><div class="t">Le même raisonnement dans l'autre sens</div>Avec l'acide éthanoïque de la fiche 12, le pH mesuré (3,4) est <em>supérieur</em> au pH théorique (2,00) : il s'est formé moins d'ions oxonium que prévu, donc une partie de l'acide n'a pas réagi et la réaction est limitée. C'est cette comparaison, et elle seule, qui permet de trancher.</div>
       </div></details>
       </div></details>
 
