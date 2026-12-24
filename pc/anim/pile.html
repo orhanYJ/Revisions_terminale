@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1A120B">
+<title>La pile Daniell</title>
+<link rel="stylesheet" href="moteur.css?v=4">
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <p><a href="../#anim-pile">← Retour au cours</a> · Chapitre 8 : transfert direct d'électrons, pile cuivre-zinc, tension à vide et polarité, anode et cathode, pont salin, quotient de réaction et usure de la pile, capacité électrique</p>
+    <h1>La pile Daniell</h1>
+  </header>
+  <div class="player">
+    <figure class="stage">
+      <svg id="scene" viewBox="0 0 400 430" role="img" aria-label="Animation : une lame de zinc plongée dans une solution de sulfate de cuivre se couvre de cuivre ; les deux réactifs séparés dans deux demi-piles ; pont salin et voltmètre, tension à vide et polarité ; la pile débite dans une résistance, électrons et courant dans les fils, oxydation à l'anode et réduction à la cathode ; ions du pont salin ; quotient de réaction qui augmente jusqu'à la constante d'équilibre ; calcul de la capacité électrique et de la durée de fonctionnement">
+        <defs>
+          <radialGradient id="field" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#1E1A2E"/><stop offset=".7" stop-color="#110E1A"/><stop offset="1" stop-color="#08070D"/></radialGradient>
+          <radialGradient id="cyto" gradientUnits="userSpaceOnUse" cx="200" cy="190" r="240"><stop offset="0" stop-color="#1A2E52"/><stop offset="1" stop-color="#0F1B33"/></radialGradient>
+          <radialGradient id="halo"><stop offset="0" stop-color="#FF8B3E" stop-opacity=".65"/><stop offset="1" stop-color="#FF8B3E" stop-opacity="0"/></radialGradient>
+          <radialGradient id="flash"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset=".4" stop-color="#FFE3C4" stop-opacity=".6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+          <clipPath id="zoomClip"><circle cx="292" cy="182" r="80"/></clipPath>
+          <filter id="glow" filterUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="530">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <clipPath id="cellClip"><path id="clipP" d="M0 0Z"/></clipPath>
+        </defs>
+        <rect width="400" height="430" fill="url(#field)"/>
+        <g id="world">
+          <g id="cells"></g>
+          <g id="ves" clip-path="url(#cellClip)"></g>
+          <g id="nucleus"></g>
+          <g id="spindle"></g>
+          <g id="chromo" filter="url(#glow)"></g>
+          <g id="letters" font-family="system-ui, sans-serif" font-weight="700" font-size="10.5" fill="#0A1222" text-anchor="middle"></g>
+          <g id="fx"></g>
+          <g id="callouts" font-family="system-ui, sans-serif" text-anchor="middle"></g>
+          <g id="labels" font-family="system-ui, sans-serif" text-anchor="middle"></g>
+        </g>
+      </svg>
+      <button class="bigplay" id="bigplay" type="button">
+        <span class="ic" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M2 1.5v15l13-7.5z" fill="currentColor"/></svg></span>
+        <span id="bigplayLabel">Lancer l'animation</span>
+      </button>
+    </figure>
+    <section class="panel" aria-label="Explications et commandes">
+      <ul class="legend">
+        <li><span class="sw" style="background:#AEB9C8"></span>zinc Zn(s)</li>
+        <li><span class="sw" style="background:#E0915A"></span>cuivre Cu(s)</li>
+        <li><span class="sw" style="background:#4F95F0"></span>ion Cu²⁺(aq)</li>
+        <li><span class="sw" style="background:#E4EAF2;border:2px solid #5A6478"></span>ion Zn²⁺(aq)</li>
+        <li><span class="sw" style="background:#FFD24A"></span>électron e⁻</li>
+        <li><span class="sw" style="background:#C58CFF"></span>ion K⁺ du pont salin</li>
+        <li><span class="sw" style="background:#7CE08A"></span>ion NO₃⁻ du pont salin</li>
+      </ul>
+      <div class="cap" id="cap" aria-live="polite">
+        <p class="stepno" id="stepNo"></p>
+        <h2 id="capTitle"></h2>
+        <p class="txt" id="capText"></p>
+        <p class="state"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="7" r="2" fill="currentColor"/></svg><span id="capState"></span></p>
+        <div class="capact">
+          <button class="btn" id="optBtn" type="button" hidden></button>
+          <a class="btn primary" id="toQuiz" href="#quiz" hidden>Passer au quiz</a>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="scrub">
+          <input type="range" id="scrub" min="0" max="600" step="1" value="0" aria-label="Position dans l'animation">
+          <div class="ticks" id="ticks"></div>
+        </div>
+        <div class="bar">
+          <div class="side"><span class="time" id="time">0:00</span></div>
+          <button class="ctl" id="prev" type="button" aria-label="Étape précédente"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3v12M15 3 6 9l9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <button class="ctl play" id="play" type="button" aria-label="Lecture"><svg id="playIc" width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"></svg></button>
+          <button class="ctl" id="next" type="button" aria-label="Étape suivante"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15 3v12M3 3l9 6-9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <div class="side r"><button class="ctl" id="mute" type="button" aria-label="Couper le son" aria-pressed="false"><svg id="muteIc" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"></svg></button></div>
+        </div>
+        <label class="switch"><input type="checkbox" id="stepMode"><span class="tr"></span>Pause après chaque étape</label>
+      </div>
+    </section>
+  </div>
+  <p class="note">Schémas simplifiés : tailles non respectées, ions sulfate SO₄²⁻ et molécules d'eau non dessinés. Dans la pile, le nombre d'ions dessinés est proportionnel aux quantités : 100 mL de chaque solution, 0,10 mol·L⁻¹ d'ions Zn²⁺ et d'ions Cu²⁺ au départ, un ion dessiné pour 1,25 × 10⁻³ mol. L'amincissement de la lame de zinc est exagéré (elle perd 0,65 g sur 5,0 g). Avec ces concentrations égales, la tension à vide vaut 1,10 V à 25 °C ; elle baisse un peu quand la pile débite, ce qui n'est pas représenté. K ≈ 10³⁷ est un ordre de grandeur (environ 1,5 × 10³⁷ à 25 °C). L'intensité est supposée constante pour calculer la durée de fonctionnement.</p>
+  <section class="quiz" id="quiz" aria-labelledby="quizTitle">
+    <h2 id="quizTitle">Vérifie que tu as compris</h2>
+    <div class="qcard" id="qcard">
+      <div id="qMain">
+        <div class="qhead"><span id="qNum"></span><span class="dots" id="qDots"></span></div>
+        <p class="qtext" id="qText"></p>
+        <div class="opts" id="qOpts"></div>
+        <p class="qex" id="qEx" hidden></p>
+        <button class="btn primary" id="qNext" type="button" hidden></button>
+      </div>
+      <div class="qend" id="qEnd" hidden>
+        <p class="big" id="qScore"></p>
+        <p id="qMsg"></p>
+        <button class="btn" id="qAgain" type="button">Recommencer le quiz</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="moteur.js?v=4"></script>
+<script>
+(() => {
+const {clamp, ease, lerp, f, op, mix, flash} = ANIM.H;
+const BLANC = '#F2F5FA', GRIS = '#9C93AE', OR = '#FFD24A', VERT = '#7CE08A', KO = '#FF6B5B', ORANGE = '#FF8B3E', BLEU = '#A8C8FF', ROSE = '#FFC9A8';
+const ZN = '#AEB9C8', ZN_D = '#7F8CA1', CU = '#E0915A', CU_D = '#A8582A', ION_CU = '#4F95F0', ION_ZN = '#E4EAF2', ELEC = '#FFD24A', KP = '#C58CFF', NO3 = '#7CE08A';
+const kAt = (tt,a,b) => ease(clamp((tt-a)/(b-a),0,1));
+const lin = (tt,a,b) => clamp((tt-a)/(b-a),0,1);
+const vis = (t, a, b) => kAt(t, a, a + .8)*(1 - kAt(t, b - .8, b));
+const virg = (x,n=1) => x.toFixed(n).replace('.', ',');
+
+/* ---------- texte : indices notés _{…}, exposants ^{…}, pastille centrée ---------- */
+function riche(txt, size){
+  let ouverts = 0;
+  const s = txt.replace(/([_^])\{([^}]*)\}/g, (m, q, sub) => { ouverts++; const d = q === '_' ? .3 : -.42; return `<tspan dy="${f(d*size)}" font-size="${f(.72*size)}">${sub}</tspan><tspan dy="${f(-d*size)}">`; });
+  return s + '</tspan>'.repeat(ouverts);
+}
+const longueur = txt => txt.replace(/[_^]\{([^}]*)\}/g, (m, sub) => sub.slice(0, Math.ceil(sub.length*.72))).length;
+function pill(x, y, txt, col=BLANC, size=8.6, o=1){
+  if(o <= 0) return '';
+  const w = Math.min(392, longueur(txt)*size*.54 + 18);
+  x = clamp(x, w/2 + 4, 396 - w/2);
+  return `<g opacity="${op(o)}"><rect x="${f(x - w/2)}" y="${f(y - size)}" width="${f(w)}" height="${f(size*2)}" rx="${f(size)}" fill="#0A1222" fill-opacity=".86"/><text x="${f(x)}" y="${f(y)}" dy=".36em" font-size="${size}" font-weight="700" fill="${col}" text-anchor="middle">${riche(txt, size)}</text></g>`;
+}
+function texte(x, y, txt, col, size, o, ancre='middle', poids=700){
+  if(o <= 0) return '';
+  return `<text x="${f(x)}" y="${f(y)}" font-size="${size}" font-weight="${poids}" fill="${col}" text-anchor="${ancre}" opacity="${op(o)}">${riche(txt, size)}</text>`;
+}
+/* deux lignes de pastilles qui se relaient au même endroit */
+const relais = (t, a, b) => kAt(t, a, a + .6)*(1 - kAt(t, b, b + .6));
+/* nombres : 2 chiffres significatifs, virgule, puissance de 10 au-delà */
+function sci(x){
+  if(x >= .01 && x < 100) return x.toPrecision(2).replace('.', ',');
+  const e = Math.floor(Math.log10(x)); let m = x/Math.pow(10, e);
+  if(m >= 9.95){ m = 1; return `1,0 × 10^{${(e+1) < 0 ? '−' + (-(e+1)) : e+1}}`; }
+  return `${virg(m)} × 10^{${e < 0 ? '−' + (-e) : e}}`;
+}
+function charge(x, y, s, o){
+  if(o <= 0) return '';
+  const col = s === '+' ? '#FFB0A8' : BLEU;
+  return `<g opacity="${op(o)}"><circle cx="${f(x)}" cy="${f(y)}" r="7.5" fill="#120E1C" stroke="${col}" stroke-width="1.4"/><text x="${f(x)}" y="${f(y + 3.8)}" font-size="11.5" font-weight="800" fill="${col}" text-anchor="middle">${s === '+' ? '+' : '−'}</text></g>`;
+}
+const ionZn = (x, y, o, r=4.4) => o > 0 ? `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${ION_ZN}" stroke="#5A6478" stroke-width="1.2" opacity="${op(o)}"/>` : '';
+const ionCu = (x, y, o, col=ION_CU, r=4.4) => o > 0 ? `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${col}" opacity="${op(o)}"/>` : '';
+function becher(bx, by, w, h, o){
+  if(o <= 0) return '';
+  return `<path d="M${bx} ${by} L${bx} ${by + h} Q${bx} ${by + h + 8} ${bx + 8} ${by + h + 8} L${bx + w - 8} ${by + h + 8} Q${bx + w} ${by + h + 8} ${bx + w} ${by + h} L${bx + w} ${by}" fill="none" stroke="#9AA3BC" stroke-width="1.4" opacity="${op(o)}"/>`;
+}
+function liquide(bx, by, w, h, ys, col, fo, o){
+  if(o <= 0) return '';
+  return `<path d="M${bx + 1} ${ys} L${bx + 1} ${by + h} Q${bx + 1} ${by + h + 7} ${bx + 8} ${by + h + 7} L${bx + w - 8} ${by + h + 7} Q${bx + w - 1} ${by + h + 7} ${bx + w - 1} ${by + h} L${bx + w - 1} ${ys} Z" fill="${col}" fill-opacity="${f(fo*100)/100}" opacity="${op(o)}"/><line x1="${bx + 1}" y1="${ys}" x2="${bx + w - 1}" y2="${ys}" stroke="${col}" stroke-opacity=".5" opacity="${op(o)}"/>`;
+}
+/* point d'une ligne brisée, paramètre u de 0 à 1 */
+function lePong(P, u){
+  const L = []; let tot = 0;
+  for(let i = 1; i < P.length; i++){ const d = Math.hypot(P[i][0] - P[i-1][0], P[i][1] - P[i-1][1]); L.push(d); tot += d; }
+  let s = clamp(u, 0, 1)*tot;
+  for(let i = 0; i < L.length; i++){ if(s <= L[i]) return [lerp(P[i][0], P[i+1][0], s/L[i]), lerp(P[i][1], P[i+1][1], s/L[i])]; s -= L[i]; }
+  return P[P.length - 1];
+}
+const bouge = (i, t) => [1.8*Math.sin(t*1.1 + i*1.7), 1.8*Math.cos(t*.9 + i*2.3)];
+
+/* ========== étape 1 : lame de zinc dans le sulfate de cuivre ========== */
+const B1 = {x:30, y:130, w:150, h:150, s:150};
+const PL = {x0:99, x1:113, y0:104, y1:262};
+const ZC = {cx:292, cy:182, r:80};
+const CYC = [{tc:2.4, yc:142, s:[338,128]}, {tc:5.4, yc:182, s:[352,198]}, {tc:8.4, yc:222, s:[330,248]}];
+const RES = Array.from({length:9}, (_, i) => 102 + 20*i);
+
+function etape1(t, o){
+  let s = '', fx = '';
+  const g1 = kAt(t, 2.5, 10.5), cuF = 1 - .9*g1;
+  s += liquide(B1.x, B1.y, B1.w, B1.h, B1.s, mix('#9FB4CC', '#2F7FE0', cuF), .1 + .38*cuF, o);
+  /* ions Cu²⁺ qui disparaissent peu à peu, ions Zn²⁺ qui apparaissent */
+  for(let i = 0; i < 10; i++){
+    const x = 44 + (i % 5)*28 + (i % 5 > 1 ? 14 : 0), y = 172 + Math.floor(i/5)*48 + (i % 2)*14, [dx, dy] = bouge(i, t);
+    const xx = x > 92 && x < 120 ? x + 30 : x;
+    s += ionCu(xx + dx, y + dy, o*(1 - kAt(t, 2.5 + i*.75, 3.3 + i*.75)));
+    s += ionZn(xx + dx + 6, y + dy + 22, o*kAt(t, 2.8 + i*.75, 3.6 + i*.75), 3.8);
+  }
+  /* la lame et son dépôt de cuivre */
+  s += `<rect x="${PL.x0}" y="${PL.y0}" width="${PL.x1 - PL.x0}" height="${PL.y1 - PL.y0}" rx="2" fill="${ZN}" opacity="${op(o)}"/>`;
+  if(g1 > 0){
+    s += `<rect x="${f(PL.x0 - 2.2*g1)}" y="${B1.s + 2}" width="${f(PL.x1 - PL.x0 + 4.4*g1)}" height="${f(PL.y1 - B1.s - 1)}" rx="2" fill="${CU_D}" opacity="${op(o*g1)}"/>`;
+    for(let i = 0; i < 12; i++){ const y = 160 + i*8.6, r = (1.4 + (i*7 % 5)*.35)*g1;
+      s += `<circle cx="${f(PL.x0 - 2*g1)}" cy="${f(y)}" r="${f(r)}" fill="${CU}" opacity="${op(o)}"/><circle cx="${f(PL.x1 + 2*g1)}" cy="${f(y + 4)}" r="${f(r)}" fill="${CU}" opacity="${op(o)}"/>`; }
+  }
+  s += texte(86, 122, 'Zn', ZN, 9, o);
+  s += becher(B1.x, B1.y, B1.w, B1.h, o);
+  /* chaleur */
+  const ch = o*kAt(t, 8.6, 9.6);
+  if(ch > 0) for(let i = 0; i < 3; i++){ const x = 132 + i*20, y = 122 - 6*Math.sin(t*2 + i);
+    s += `<path d="M${x} ${f(y)} q5 -6 0 -12 t0 -12" fill="none" stroke="${ORANGE}" stroke-width="1.6" stroke-linecap="round" opacity="${op(ch*.8)}"/>`; }
+  /* loupe */
+  const oz = o*kAt(t, .6, 1.6);
+  if(oz > 0){
+    s += `<g opacity="${op(oz)}"><circle cx="106" cy="214" r="13" fill="none" stroke="#C9CEDA" stroke-width="1.2"/><line x1="113" y1="203" x2="222" y2="136" stroke="#C9CEDA" stroke-width=".8" stroke-dasharray="3 3"/><line x1="113" y1="225" x2="222" y2="228" stroke="#C9CEDA" stroke-width=".8" stroke-dasharray="3 3"/>`;
+    s += `<circle cx="${ZC.cx}" cy="${ZC.cy}" r="${ZC.r}" fill="#0C1322" stroke="#C9CEDA" stroke-width="1.6"/>`;
+    s += `<g clip-path="url(#zoomClip)"><rect x="266" y="96" width="118" height="172" fill="#2F7FE0" opacity="${f(.06 + .14*cuF)}"/>`;
+    /* réseau d'atomes de zinc */
+    const parti = new Set();
+    CYC.forEach(c => { if(t > c.tc + 2.0) parti.add(c.yc); });
+    for(const x of [216, 236, 256]) for(const y of RES){ if(x === 256 && parti.has(y)) continue; if(x === 256 && CYC.some(c => c.yc === y)) continue;
+      s += `<circle cx="${x}" cy="${y}" r="9" fill="${ZN}"/><circle cx="${x - 3}" cy="${y - 3}" r="3.2" fill="#FFFFFF" opacity=".3"/>`; }
+    CYC.forEach(c => {
+      const {tc, yc} = c;
+      /* l'atome de zinc de surface : il cède 2 électrons et part en Zn²⁺ */
+      const u = kAt(t, tc + 2.0, tc + 3.4), pz = [lerp(256, 312, u), lerp(yc, yc - 24, u)];
+      if(u < 1){
+        const col = mix(ZN, ION_ZN, kAt(t, tc + 1.8, tc + 2.2));
+        s += `<circle cx="${f(pz[0])}" cy="${f(pz[1])}" r="9" fill="${col}" stroke="#5A6478" stroke-width="${t > tc + 2 ? 1.2 : 0}" opacity="${op(1 - kAt(t, tc + 2.8, tc + 3.4))}"/>`;
+        s += texte(pz[0], pz[1] + 2.4, t > tc + 2 ? 'Zn^{2+}' : 'Zn', '#1A1424', 6.6, 1 - kAt(t, tc + 2.8, tc + 3.4));
+      }
+      /* l'ion Cu²⁺ arrive, capte les électrons, devient Cu et prend la place libérée */
+      const a = kAt(t, tc, tc + 1.2), m = kAt(t, tc + 3.2, tc + 3.9);
+      const pc = t < tc + 3.2 ? [lerp(c.s[0], 282, a), lerp(c.s[1], yc + 20, a)] : [lerp(282, 256, m), lerp(yc + 20, yc, m)];
+      const cu = kAt(t, tc + 1.8, tc + 2.1);
+      s += `<circle cx="${f(pc[0])}" cy="${f(pc[1])}" r="9" fill="${mix(ION_CU, CU, cu)}"/>`;
+      s += texte(pc[0], pc[1] + 2.4, cu > .5 ? 'Cu' : 'Cu^{2+}', '#0A1222', 6.6, 1);
+      /* les deux électrons sautent du zinc vers l'ion cuivre */
+      const e = kAt(t, tc + 1.2, tc + 1.85), oe = clamp((t - tc - 1.1)/.15, 0, 1)*(1 - clamp((t - tc - 1.95)/.15, 0, 1));
+      if(oe > 0) for(const d of [-4, 4]) s += `<circle cx="${f(lerp(262 + d*.6, 276 + d*.6, e))}" cy="${f(lerp(yc + 5 - d*.6, yc + 15 - d*.6, e))}" r="2.6" fill="${ELEC}" opacity="${op(oe)}"/>`;
+      fx += flash(270, yc + 10, tc + 1.7, 1);
+    });
+    s += `</g>`;
+    s += texte(ZC.cx, 92, 'à l\'échelle des atomes', GRIS, 8, 1, 'middle', 600);
+    s += texte(236, 276, 'zinc', ZN, 7.6, 1, 'middle', 700) + texte(334, 276, 'solution', BLEU, 7.6, 1, 'middle', 700);
+    s += `</g>`;
+  }
+  return {s, fx, depot:[PL.x0 - 2.5, 236]};
+}
+
+/* ========== étapes 2 à 7 : la pile ========== */
+const BL = 26, BR = 226, BW = 148, BY = 150, BH = 140, SURF = 168;
+const ZX = 59, CX = 341, ETOP = 96, EBOT = 272, WY = 48;
+const PONT = {xl:128, xr:272, yt:116, yb:212};
+/* emplacements des ions : 8 par bécher au départ, 8 de plus côté zinc */
+const CASES = (() => {
+  const L = [];
+  for(const y of [190, 218, 246, 274]) for(const x of [80, 101, 122, 145, 166]){ if(x === 122 && y < 230) continue; L.push([x + (y % 3)*2, y]); }
+  const ordre = [0, 9, 4, 13, 2, 16, 6, 11, 1, 14, 8, 3, 15, 5, 10, 12, 7];
+  return ordre.map(i => L[i]);
+})();
+const ZN0 = CASES.slice(0, 8), ZNN = CASES.slice(8, 16);
+const CU0 = CASES.slice(0, 8).map(([x, y]) => [400 - x, y]);
+const EVT = [38.5, 41.5, 44.5, 49.8, 52.4];
+const LA = Math.log10(1.99/.01);
+function Lat(t){
+  if(t < 66.5){ const p = pAt(t); return Math.log10((1 + p)/(1 - p)); }
+  return lerp(LA, 37, ease(clamp((t - 66.5)/3, 0, 1)));
+}
+function pAt(t){
+  if(t >= 73.2) return kAt(t, 84, 87.4);
+  if(t < 64) return EVT.reduce((s, te) => s + kAt(t, te, te + 1.4), 0)/8;
+  if(t < 66.5) return lerp(.625, .99, (t - 64)/2.5);
+  return 1 - 2/(1 + Math.pow(10, Lat(t)));
+}
+const pontAt = t => t < 73.2 ? kAt(t, 27, 28.5)*(1 - kAt(t, 54.6, 56)) + kAt(t, 57.6, 58.8) : 1;
+function flux(t){
+  if(t < 73.2) return kAt(t, 35, 36)*(1 - kAt(t, 54.8, 55.6)) + kAt(t, 58.2, 59.2)*(1 - kAt(t, 69.2, 70));
+  return kAt(t, 84, 84.5)*(1 - kAt(t, 87.2, 87.8));
+}
+/* phase des porteurs de charge : intégrale du flux, tabulée */
+const DT = .02, PHT = (() => { const a = [0]; for(let i = 1; i <= 100/DT; i++) a.push(a[i-1] + flux(i*DT)*DT); return a; })();
+const phase = t => { const x = clamp(t, 0, 99.98)/DT, i = Math.floor(x); return lerp(PHT[i], PHT[i+1], x - i); };
+const FIL = [[ZX, ETOP], [ZX, WY], [CX, WY], [CX, ETOP]];
+const PONTL = dy => [[PONT.xl, PONT.yb + dy], [PONT.xl, PONT.yt + dy], [PONT.xr, PONT.yt + dy], [PONT.xr, PONT.yb + dy]];
+
+function pile(t, p, o, st){
+  if(o <= 0) return '';
+  let s = '';
+  const fl = flux(t), ph = phase(t), b = pontAt(t), dyP = -56*(1 - b);
+  const cuF = 1 - p;
+  /* solutions */
+  s += liquide(BL, BY, BW, BH, SURF, '#9FB4CC', .1, 1);
+  s += liquide(BR, BY, BW, BH, SURF, mix('#9FB4CC', '#2F7FE0', cuF), .1 + .36*cuF, 1);
+  /* ions : Zn²⁺ du départ, Zn²⁺ formés à l'anode, Cu²⁺ consommés à la cathode */
+  const wz = 14 - 6*p, dw = 3.5*p;
+  ZN0.forEach(([x, y], i) => { const [dx, dy] = bouge(i, t); s += ionZn(x + dx, y + dy, 1); });
+  ZNN.forEach(([x, y], j) => {
+    const q = clamp(p*8 - j, 0, 1); if(q <= 0) return;
+    const [dx, dy] = bouge(j + 9, t), u = ease(q);
+    s += ionZn(lerp(ZX + wz/2 + 4, x + dx, u), lerp(y - 10, y + dy, u), 1);
+  });
+  CU0.forEach(([x, y], j) => {
+    const q = clamp(p*8 - j, 0, 1); if(q >= 1) return;
+    const [dx, dy] = bouge(j + 20, t), u = ease(q);
+    s += ionCu(lerp(x + dx, CX - 7 - dw - 4, u), lerp(y + dy, y - 10, u), 1 - clamp((q - .8)/.2, 0, 1), mix(ION_CU, CU, clamp((q - .7)/.3, 0, 1)));
+  });
+  /* électrodes */
+  s += `<rect x="${ZX - 7}" y="${ETOP}" width="14" height="${SURF - ETOP}" fill="${ZN}"/><rect x="${f(ZX - wz/2)}" y="${SURF}" width="${f(wz)}" height="${EBOT - SURF}" rx="2" fill="${ZN}"/>`;
+  s += `<rect x="${f(CX - 7 - dw)}" y="${SURF + 2}" width="${f(14 + 2*dw)}" height="${f(EBOT - SURF - 2 + dw)}" rx="2" fill="${CU_D}"/><rect x="${CX - 7}" y="${ETOP}" width="14" height="${EBOT - ETOP}" rx="2" fill="${CU}"/>`;
+  s += texte(ZX - 15, 140, 'Zn', ZN, 9, 1) + texte(CX + 16, 140, 'Cu', CU, 9, 1);
+  s += becher(BL, BY, BW, BH, 1) + becher(BR, BY, BW, BH, 1);
+  /* pont salin et ses ions */
+  if(b > .01){
+    const P = PONTL(dyP), d = `M${P[0][0]} ${f(P[0][1])} L${P[1][0]} ${f(P[1][1] + 12)} Q${P[1][0]} ${f(P[1][1])} ${P[1][0] + 12} ${f(P[1][1])} L${P[2][0] - 12} ${f(P[2][1])} Q${P[2][0]} ${f(P[2][1])} ${P[2][0]} ${f(P[2][1] + 12)} L${P[3][0]} ${f(P[3][1])}`;
+    s += `<g opacity="${op(b)}"><path d="${d}" stroke="#C9CEDA" stroke-width="20" fill="none"/><path d="${d}" stroke="#2A2B3A" stroke-width="16.5" fill="none"/><path d="${d}" stroke="#F2E6C8" stroke-opacity=".1" stroke-width="16.5" fill="none"/>`;
+    for(let i = 0; i < 5; i++){
+      const uk = ((i/5 + .045*ph) % 1 + 1) % 1, un = ((i/5 + .1 - .045*ph) % 1 + 1) % 1;
+      const ok = clamp(Math.min(uk, 1 - uk)/.06, 0, 1), on = clamp(Math.min(un, 1 - un)/.06, 0, 1);
+      const [kx, ky] = lePong(P, uk), [nx, ny] = lePong(P, un);
+      s += `<circle cx="${f(kx)}" cy="${f(ky)}" r="3.6" fill="${KP}" opacity="${op(ok)}"/><circle cx="${f(nx)}" cy="${f(ny)}" r="3.6" fill="${NO3}" opacity="${op(on)}"/>`;
+      if(i === 2) st.pont = [kx, ky];
+    }
+    s += `</g>`;
+  }
+  /* fils */
+  const ow = kAt(t, 23.8, 24.6);
+  if(ow > 0) s += `<path d="M${ZX} ${ETOP} V${WY} H${CX} V${ETOP}" fill="none" stroke="#C9CEDA" stroke-width="2" opacity="${op(ow)}"/>`;
+  /* électrons dans les fils */
+  const oR = t < 73.2 ? kAt(t, 34.4, 35.2) : 1;
+  if(oR > 0){
+    let best = 1e9;
+    for(let i = 0; i < 12; i++){
+      const u = ((i/12 + .1*ph) % 1 + 1) % 1, [x, y] = lePong(FIL, u);
+      s += `<circle cx="${f(x)}" cy="${f(y)}" r="3" fill="${ELEC}" stroke="#3A2A08" stroke-width=".6" opacity="${op(oR*(.45 + .55*fl))}"/>`;
+      if(y === WY && Math.abs(x - 300) < best){ best = Math.abs(x - 300); st.elec = [x, y]; }
+    }
+  }
+  /* voltmètre */
+  const oV = t < 73.2 ? kAt(t, 23.8, 24.6)*(1 - kAt(t, 34.2, 35)) : 0;
+  if(oV > 0){
+    const val = b > .6 ? '1,10 V' : '0,00 V', ec = clamp(1 - Math.abs(t - 28.4)/.7, 0, 1);
+    s += `<g opacity="${op(oV)}"><rect x="164" y="32" width="72" height="32" rx="6" fill="#0A1222" stroke="${mix('#5A6478', OR, ec)}" stroke-width="1.4"/>`;
+    s += `<text x="200" y="53" font-size="13" font-weight="800" fill="${VERT}" text-anchor="middle">${val}</text>`;
+    s += texte(148, 41, 'COM', GRIS, 7.2, 1) + texte(250, 41, 'V', GRIS, 8, 1) + `</g>`;
+  }
+  /* résistance et ampèremètre */
+  if(oR > 0){
+    const mA = Math.round(50*fl);
+    s += `<g opacity="${op(oR)}"><rect x="104" y="36" width="66" height="24" rx="5" fill="#0A1222" stroke="#5A6478" stroke-width="1.2"/>`;
+    s += texte(117, 51.5, 'A', ORANGE, 9, 1) + `<text x="146" y="52" font-size="10.5" font-weight="800" fill="${VERT}" text-anchor="middle">${mA} mA</text>`;
+    s += `<rect x="228" y="41" width="50" height="14" rx="3" fill="#1A1424" stroke="${mix('#9AA3BC', ORANGE, fl)}" stroke-width="1.6"/>` + texte(253, 35, 'R', GRIS, 8, 1);
+    /* sens du courant */
+    const oi = oR*fl;
+    if(oi > .01) s += `<g opacity="${op(oi)}"><path d="M212 43.5 L202 48 L212 52.5 Z" fill="${ORANGE}"/>` + texte(198, 39, 'I', ORANGE, 9.5, 1) + `<path d="M72 86 V64 M68 69 L72 63 L76 69" fill="none" stroke="${ELEC}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>` + texte(85, 79, 'e⁻', ELEC, 9, 1) + `</g>`;
+    s += `</g>`;
+  }
+  /* polarité */
+  const oP = t < 73.2 ? kAt(t, 30.2, 31) : 1;
+  s += charge(ZX - 18, 104, '-', oP) + charge(CX + 18, 104, '+', oP);
+  return s;
+}
+
+/* ========== étape 6 : Qr sur une échelle logarithmique ========== */
+const AX0 = 44, AXS = 8, AXY = 270;
+const ax = L => AX0 + AXS*clamp(L, 0, 40);
+const S6 = t => t < 73.2 ? lerp(1, .6, kAt(t, 60, 61.5)) : .6;
+const R = [318, 342, 366, 390, 414];
+const milliers = n => n >= 1000 ? Math.floor(n/1000) + ' ' + String(n % 1000).padStart(3, '0') : String(n);
+
+function draw(c){
+  const {t, k} = c;
+  const st = {};
+  let cells = '', fx = '', lab = '';
+
+  /* ===== 1 : transfert direct ===== */
+  const v1 = vis(t, -1, 12.4);
+  if(v1 > 0){
+    const e = etape1(t, v1); cells += e.s; fx += e.fx; st.depot = e.depot;
+    lab += texte(200, 16, 'lame de zinc dans une solution de sulfate de cuivre', GRIS, 8.6, v1, 'middle', 600);
+    lab += pill(200, R[0], 'au contact, les ions Cu²⁺ captent les électrons du zinc', BLEU, 8.6, v1*k(3.6, 4.4));
+    lab += pill(200, R[1], 'Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)', OR, 9.2, v1*k(5.2, 6));
+    lab += pill(200, R[2], 'la solution se décolore, du cuivre se dépose sur le zinc', BLANC, 8.6, v1*k(6.8, 7.6));
+    lab += pill(200, R[3], 'transfert direct : l\'énergie libérée chauffe le mélange', ROSE, 8.6, v1*k(9, 9.8));
+    lab += pill(200, R[4], 'aucune énergie électrique récupérable', KO, 8.8, v1*k(10, 10.8));
+  }
+
+  /* ===== 2 à 7 : la pile ===== */
+  const vP = vis(t, 12, 73.4) + vis(t, 73.2, 88.4);
+  if(vP > 0){
+    const sc = S6(t), g = pile(t, pAt(t), 1, st);
+    cells += `<g opacity="${op(vP)}" transform="translate(200 30) scale(${f(sc*1000)/1000}) translate(-200 -30)">${g}</g>`;
+    const oSol = vP*(1 - kAt(t, 59.6, 60.2));
+    lab += texte(100, 306, 'Zn²⁺(aq) + SO₄²⁻(aq)', GRIS, 7.8, oSol, 'middle', 600);
+    lab += texte(300, 306, 'Cu²⁺(aq) + SO₄²⁻(aq)', GRIS, 7.8, oSol, 'middle', 600);
+    lab += texte(200, 16, 'pile Daniell : zinc et cuivre', GRIS, 8.6, vis(t, 12, 60.4), 'middle', 600);
+  }
+
+  /* ===== 2 : deux demi-piles ===== */
+  const v2 = vis(t, 12, 23.4);
+  if(v2 > 0){
+    lab += pill(200, R[0], 'demi-pile 1 : lame de zinc dans une solution d\'ions Zn²⁺', BLANC, 8.6, v2*k(13.6, 14.4));
+    lab += pill(200, R[1], 'demi-pile 2 : lame de cuivre dans une solution d\'ions Cu²⁺', BLANC, 8.6, v2*k(15, 15.8));
+    lab += pill(200, R[2], 'le zinc ne touche plus les ions Cu²⁺', BLEU, 8.8, v2*k(17, 17.8));
+    lab += pill(200, R[3], 'rien ne relie les deux béchers : il ne se passe rien', KO, 8.8, v2*k(19, 19.8));
+  }
+
+  /* ===== 3 : pont salin, tension à vide, polarité ===== */
+  const v3 = vis(t, 23.2, 34.4);
+  if(v3 > 0){
+    lab += pill(200, R[0], 'voltmètre seul : U = 0 V, le circuit n\'est pas fermé', BLANC, 8.6, v3*k(24.8, 25.6));
+    lab += pill(200, R[1], 'pont salin ajouté : U = E = 1,10 V, la tension à vide', OR, 8.8, v3*k(28.6, 29.4));
+    lab += pill(200, R[2], 'borne V sur le cuivre, U > 0 : cuivre borne +, zinc borne −', VERT, 8.6, v3*k(30.6, 31.4));
+    lab += pill(200, R[3], 'un voltmètre ne fait presque pas circuler de courant', BLANC, 8.6, v3*k(32, 32.8));
+    lab += pill(200, R[4], 'la pile ne débite pas : E se mesure en circuit ouvert', BLANC, 8.6, v3*k(32.8, 33.6));
+  }
+
+  /* ===== 4 : la pile débite ===== */
+  const oAC = kAt(t, 36.4, 37.2)*(1 - kAt(t, 59.6, 60.2));
+  lab += pill(97, 140, 'anode', ROSE, 8, oAC) + pill(305, 140, 'cathode', BLEU, 8, oAC);
+  const v4 = vis(t, 34.2, 48.4);
+  if(v4 > 0){
+    lab += pill(200, R[0], 'anode (−) : oxydation, Zn → Zn²⁺ + 2 e⁻', ROSE, 8.8, v4*k(36.6, 37.4));
+    lab += pill(200, R[1], 'cathode (+) : réduction, Cu²⁺ + 2 e⁻ → Cu', BLEU, 8.8, v4*k(38.4, 39.2));
+    lab += pill(200, R[2], 'électrons : du zinc vers le cuivre, dans les fils', OR, 8.8, v4*k(40.2, 41));
+    lab += pill(200, R[3], 'courant I : du cuivre vers le zinc, sens inverse', ORANGE, 8.8, v4*k(42, 42.8));
+    lab += pill(200, R[4], 'Zn + Cu²⁺ → Zn²⁺ + Cu : énergie chimique → électrique', VERT, 8.6, v4*k(44.4, 45.2));
+  }
+
+  /* ===== 5 : le pont salin ===== */
+  const v5 = vis(t, 48, 60.2);
+  if(v5 > 0){
+    lab += pill(200, R[0], 'dans le pont salin, ce sont des ions qui circulent', BLANC, 8.8, v5*k(48.6, 49.4));
+    lab += pill(200, R[1], 'anions NO₃⁻ vers l\'anode, cations K⁺ vers la cathode', OR, 8.8, v5*k(50, 50.8));
+    lab += pill(200, R[2], 'ils compensent les Zn²⁺ formés et les Cu²⁺ consommés', BLANC, 8.6, v5*k(51.4, 52.2));
+    lab += pill(200, R[3], 'chaque solution reste électriquement neutre', VERT, 8.8, v5*k(52.8, 53.6));
+    lab += pill(200, R[4], 'pont salin retiré : circuit ouvert, I = 0', KO, 8.8, v5*relais(t, 55.2, 57.8));
+    lab += pill(200, R[4], 'le pont salin ferme le circuit et sépare les réactifs', VERT, 8.6, v5*k(58.4, 59));
+  }
+
+  /* ===== 6 : Qr tend vers K ===== */
+  const v6 = vis(t, 60, 73.4);
+  if(v6 > 0){
+    lab += texte(200, 16, 'quotient de réaction de la pile', GRIS, 8.6, v6, 'middle', 600);
+    lab += pill(200, 204, 'Q_{r} = [Zn²⁺] / [Cu²⁺] : les solides n\'y figurent pas', OR, 8.8, v6*k(61.6, 62.4));
+    lab += pill(200, 230, 'pile neuve : Q_{r,i} = 0,10 / 0,10 = 1', BLANC, 8.6, v6*k(62.8, 63.6));
+    const oa = v6*k(63.4, 64.2);
+    if(oa > 0){
+      let a = `<g opacity="${op(oa)}"><line x1="${AX0}" y1="${AXY}" x2="${ax(40)}" y2="${AXY}" stroke="#C9CEDA" stroke-width="1.6"/>`;
+      for(let d = 0; d <= 40; d += 5) a += `<line x1="${ax(d)}" y1="${AXY - 3}" x2="${ax(d)}" y2="${AXY + 3}" stroke="#C9CEDA" stroke-width="1"/>`;
+      a += `<line x1="${ax(37)}" y1="${AXY - 14}" x2="${ax(37)}" y2="${AXY + 6}" stroke="${ORANGE}" stroke-width="2"/></g>`;
+      lab += a;
+      [[0, '1'], [10, '10^{10}'], [20, '10^{20}'], [30, '10^{30}']].forEach(([d, s]) => { lab += texte(ax(d), AXY + 16, s, GRIS, 8, oa, 'middle', 600); });
+      lab += texte(ax(37), AXY + 17, 'K ≈ 10^{37}', ORANGE, 9, oa);
+      lab += texte(200, AXY + 31, 'échelle logarithmique', GRIS, 7.6, oa, 'middle', 600);
+      const L = Lat(t), xm = ax(L), Q = Math.pow(10, L), cu = .2/(1 + Q), zn = .2 - cu;
+      const avant = 1 - k(69.4, 69.9);
+      if(avant > 0 && xm < ax(37) - 16) lab += `<line x1="${f(xm + 6)}" y1="${AXY - 6}" x2="${f(ax(37) - 8)}" y2="${AXY - 6}" stroke="${VERT}" stroke-width="1.3" stroke-dasharray="4 3" opacity="${op(oa*avant)}"/><path d="M${f(ax(37) - 8)} ${AXY - 9.5} L${f(ax(37) - 2)} ${AXY - 6} L${f(ax(37) - 8)} ${AXY - 2.5} Z" fill="${VERT}" opacity="${op(oa*avant)}"/>`;
+      lab += `<path d="M${f(xm - 5)} ${AXY - 12} L${f(xm + 5)} ${AXY - 12} L${f(xm)} ${AXY - 3} Z" fill="${BLEU}" opacity="${op(oa)}"/>`;
+      lab += pill(xm, AXY - 24, 'Q_{r}', BLEU, 8.6, oa);
+      const Qt = L >= 36.99 ? '≈ 10^{37}' : '= ' + sci(Q);
+      lab += pill(200, 322, `[Zn²⁺] = ${sci(zn)} mol·L⁻¹ · [Cu²⁺] = ${sci(cu)} mol·L⁻¹ · Q_{r} ${Qt}`, BLANC, 8.4, oa);
+      st.qr = [xm, AXY];
+    }
+    lab += pill(200, 348, 'Q_{r} < K : évolution spontanée dans le sens direct', VERT, 8.8, v6*k(64.4, 65)*(1 - k(69.4, 69.9)));
+    lab += pill(200, 348, 'Q_{r} = K : équilibre atteint, la pile est usée', KO, 8.8, v6*k(70, 70.6));
+    lab += pill(200, 374, 'Q_{r} ne s\'envole qu\'à la fin, quand Cu²⁺ est presque épuisé', BLANC, 8.6, v6*k(67, 67.8));
+    lab += pill(200, 400, 'plus de courant, I = 0, alors qu\'il reste du zinc', ROSE, 8.8, v6*k(71, 71.6));
+  }
+
+  /* ===== 7 : capacité électrique ===== */
+  const v7 = vis(t, 73.2, 88.4);
+  if(v7 > 0){
+    lab += texte(200, 16, 'capacité électrique de la pile', GRIS, 8.6, v7, 'middle', 600);
+    lab += pill(120, 204, 'lame de zinc : 5,0 g', ZN, 8.2, v7*k(74.4, 75.2));
+    lab += pill(284, 204, '100 mL, [Cu²⁺] = 0,10 mol·L⁻¹', BLEU, 8.2, v7*k(74.4, 75.2));
+    lab += pill(200, 230, 'n(Zn) = 5,0 / 65,4 = 7,6 × 10⁻² mol', BLANC, 8.6, v7*k(75.4, 76.2));
+    lab += pill(200, 255, 'n(Cu²⁺) = 0,10 × 0,100 = 1,0 × 10⁻² mol', BLANC, 8.6, v7*k(76.6, 77.4));
+    lab += pill(200, 280, 'réactif limitant : Cu²⁺, x_{max} = 1,0 × 10⁻² mol', OR, 8.8, v7*k(77.8, 78.6));
+    lab += pill(200, 306, 'Cu²⁺ + 2 e⁻ → Cu : n(e⁻)_{max} = 2 x_{max} = 2,0 × 10⁻² mol', BLANC, 8.6, v7*k(79, 79.8));
+    lab += pill(200, 332, 'Q_{max} = n(e⁻)_{max} × F = 2,0 × 10⁻² × 9,65 × 10⁴ = 1,9 × 10³ C', OR, 8.4, v7*k(80.4, 81.2));
+    lab += pill(200, 358, '1 A·h = 3 600 C : Q_{max} = 0,54 A·h', VERT, 8.8, v7*k(81.8, 82.6));
+    lab += pill(200, 384, 'I = 50 mA : Δt = Q_{max} / I = 3,9 × 10⁴ s, environ 11 h', VERT, 8.6, v7*k(83, 83.8));
+    const u = pAt(t);
+    lab += pill(200, 410, `débit de 50 mA : ${milliers(Math.round(1930*u))} C en ${virg(10.72*u, 1)} h`, BLEU, 8.6, v7*k(83.8, 84.3));
+  }
+
+  /* ===== 8 : bilan ===== */
+  const v8 = vis(t, 88, 99);
+  if(v8 > 0){
+    lab += texte(200, 22, 'à retenir', GRIS, 9.4, v8, 'middle', 700);
+    const L = [
+      ['contact direct : réaction spontanée, aucun courant utilisable', ROSE],
+      ['pile : deux demi-piles reliées par un pont salin', BLANC],
+      ['tension à vide E : au voltmètre, en circuit ouvert', OR],
+      ['anode (−) : oxydation · cathode (+) : réduction', BLANC],
+      ['fils : électrons de l\'anode vers la cathode, courant inverse', OR],
+      ['pont salin : des ions circulent, les solutions restent neutres', BLEU],
+      ['Q_{r} < K : la pile débite · Q_{r} = K : la pile est usée', VERT],
+      ['Q_{max} = n(e⁻)_{max} × F, avec F = 9,65 × 10⁴ C·mol⁻¹', OR],
+      ['Δt = Q_{max} / I · 1 A·h = 3 600 C', VERT]
+    ];
+    L.forEach(([txt, col], n) => { lab += pill(200, 56 + n*41, txt, col, 8.8, v8*k(88.6 + n*.9, 89.4 + n*.9)); });
+  }
+  return {cells, fx, lab, st};
+}
+
+const SCENES = [
+ {t:0, e:12, title:"1. Le transfert direct d'électrons",
+  text:"On plonge une lame de zinc dans une solution bleue de sulfate de cuivre (Cu<sup>2+</sup>(aq) ; SO<sub>4</sub><sup>2−</sup>(aq)). Au contact du métal, chaque ion Cu<sup>2+</sup> capte <strong>deux électrons cédés par un atome de zinc</strong> : du cuivre métallique se dépose sur la lame, des ions Zn<sup>2+</sup> passent en solution et la couleur bleue disparaît peu à peu. Équation : Zn(s) + Cu<sup>2+</sup>(aq) → Zn<sup>2+</sup>(aq) + Cu(s). La réaction est spontanée, mais les électrons passent <strong>directement</strong> d'un réactif à l'autre : l'énergie libérée chauffe le mélange, <strong>aucune énergie électrique n'est récupérable</strong>.",
+  state:"Transfert direct par contact : aucun courant utilisable"},
+ {t:12, e:23, title:"2. Séparer les réactifs : deux demi-piles",
+  text:"Pour obliger les électrons à passer par un fil, on sépare les réactifs. Première <strong>demi-pile</strong> : une lame de zinc dans une solution de sulfate de zinc (couple Zn<sup>2+</sup>(aq) / Zn(s)). Seconde demi-pile : une lame de cuivre dans une solution de sulfate de cuivre (couple Cu<sup>2+</sup>(aq) / Cu(s)). Chaque lame est une <strong>électrode</strong>, chaque solution un <strong>électrolyte</strong>. Le zinc ne touche plus les ions Cu<sup>2+</sup> et rien ne relie les deux béchers : il ne se passe rien.",
+  state:"Réactifs séparés, rien ne relie les deux demi-piles"},
+ {t:23, e:34.2, title:"3. Pont salin, tension à vide et polarité",
+  text:"On relie les deux lames à un voltmètre : il affiche 0 V, le circuit n'est pas fermé. On ajoute un <strong>pont salin</strong>, un tube rempli d'une solution gélifiée d'ions (ici K<sup>+</sup> et NO<sub>3</sub><sup>−</sup>) qui plonge dans les deux solutions. Le voltmètre indique alors <strong>1,10 V</strong> : c'est la <strong>tension à vide E</strong> de la pile, aussi appelée force électromotrice, mesurée en circuit ouvert et toujours positive. La borne V du voltmètre est reliée au cuivre et la tension affichée est positive : le <strong>cuivre est la borne +</strong>, le <strong>zinc la borne −</strong>. Un voltmètre ne fait pratiquement pas circuler de courant : la pile ne débite pas.",
+  state:"E = 1,10 V · zinc : borne − · cuivre : borne +"},
+ {t:34.2, e:48, title:"4. La pile débite",
+  text:"On remplace le voltmètre par une résistance et un ampèremètre : le circuit est fermé, un courant circule. Sur la lame de zinc, une <strong>oxydation</strong> : Zn(s) → Zn<sup>2+</sup>(aq) + 2 e<sup>−</sup>. C'est l'<strong>anode</strong>, la borne −. Les électrons libérés parcourent les fils <strong>du zinc vers le cuivre</strong>. Sur la lame de cuivre, une <strong>réduction</strong> : Cu<sup>2+</sup>(aq) + 2 e<sup>−</sup> → Cu(s). C'est la <strong>cathode</strong>, la borne +. Dans les fils, le courant électrique circule en <strong>sens inverse</strong> des électrons : du cuivre vers le zinc, donc de la borne + vers la borne − à l'extérieur de la pile. Bilan : Zn(s) + Cu<sup>2+</sup>(aq) → Zn<sup>2+</sup>(aq) + Cu(s), la même réaction qu'à l'étape 1, mais l'énergie est maintenant récupérée sous forme électrique. La lame de zinc s'amincit, du cuivre se dépose sur l'autre lame et la solution de sulfate de cuivre pâlit.",
+  state:"Anode (−) : oxydation · cathode (+) : réduction"},
+ {t:48, e:60, title:"5. Le rôle du pont salin",
+  text:"Dans les solutions et dans le pont salin, aucun électron ne circule : ce sont des <strong>ions</strong> qui se déplacent. Côté zinc, des ions Zn<sup>2+</sup> apparaissent : les <strong>anions</strong> NO<sub>3</sub><sup>−</sup> du pont salin migrent vers l'anode. Côté cuivre, des ions Cu<sup>2+</sup> disparaissent : les <strong>cations</strong> K<sup>+</sup> migrent vers la cathode. Chaque solution reste ainsi <strong>électriquement neutre</strong> et le circuit est fermé. Si on retire le pont salin, l'ampèremètre affiche 0 : plus de courant. Le pont salin ferme le circuit tout en gardant les réactifs séparés.",
+  state:"Pont salin : des ions circulent, les solutions restent neutres"},
+ {t:60, e:73.2, title:"6. Le quotient de réaction tend vers K",
+  text:"Le quotient de réaction de la pile est Q<sub>r</sub> = [Zn<sup>2+</sup>] / [Cu<sup>2+</sup>], les concentrations étant divisées par c° = 1 mol·L<sup>−1</sup> ; les solides Zn et Cu n'y figurent pas. Pile neuve : Q<sub>r,i</sub> = 0,10 / 0,10 = 1, bien inférieur à la constante d'équilibre K ≈ 10<sup>37</sup>. Comme <strong>Q<sub>r</sub> &lt; K</strong>, la réaction évolue spontanément dans le <strong>sens direct</strong> : la pile débite. [Zn<sup>2+</sup>] augmente, [Cu<sup>2+</sup>] diminue, donc Q<sub>r</sub> augmente. Sur une échelle logarithmique, il reste longtemps petit, puis s'envole quand les ions Cu<sup>2+</sup> sont presque épuisés. Quand <strong>Q<sub>r</sub> = K</strong>, l'équilibre est atteint : la transformation s'arrête, plus aucun courant ne circule, la <strong>pile est usée</strong>, alors qu'il reste du zinc.",
+  state:"Qr < K : la pile débite · Qr = K : la pile est usée"},
+ {t:73.2, e:88, title:"7. Capacité électrique et durée de fonctionnement",
+  text:"Pile neuve : lame de zinc de 5,0 g, 100 mL de solution à 0,10 mol·L<sup>−1</sup> d'ions Cu<sup>2+</sup>. n(Zn) = 5,0 / 65,4 = 7,6 × 10<sup>−2</sup> mol et n(Cu<sup>2+</sup>) = 0,10 × 0,100 = 1,0 × 10<sup>−2</sup> mol. Pour Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu, le réactif limitant est Cu<sup>2+</sup> : x<sub>max</sub> = 1,0 × 10<sup>−2</sup> mol. Chaque ion Cu<sup>2+</sup> capte 2 électrons : n(e<sup>−</sup>)<sub>max</sub> = 2 x<sub>max</sub> = 2,0 × 10<sup>−2</sup> mol. La <strong>capacité électrique</strong> est la charge maximale que la pile peut faire circuler : <strong>Q<sub>max</sub> = n(e<sup>−</sup>)<sub>max</sub> × F</strong> = 2,0 × 10<sup>−2</sup> × 9,65 × 10<sup>4</sup> = 1,9 × 10<sup>3</sup> C, où F = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup> est la charge d'une mole d'électrons. En ampères-heures (1 A·h = 3 600 C) : 0,54 A·h. Avec une intensité constante I = 50 mA, la pile fonctionne <strong>Δt = Q<sub>max</sub> / I</strong> = 3,9 × 10<sup>4</sup> s, environ 11 h. Il reste alors 4,3 g de zinc : c'est l'épuisement des ions Cu<sup>2+</sup> qui arrête la pile.",
+  state:"Qmax = n(e⁻)max × F · Δt = Qmax / I"},
+ {t:88, e:98, title:"8. Bilan",
+  text:"Une réaction d'oxydoréduction spontanée par contact direct ne fournit pas de courant. En séparant l'oxydant et le réducteur dans deux demi-piles reliées par un <strong>pont salin</strong>, on oblige les électrons à passer par le circuit extérieur : <strong>de l'anode (oxydation, borne −) vers la cathode (réduction, borne +)</strong>, le courant circulant en sens inverse. Dans le pont salin et les solutions, ce sont des ions qui assurent le passage du courant. La <strong>tension à vide E</strong> se mesure au voltmètre en circuit ouvert. La pile débite tant que <strong>Q<sub>r</sub> &lt; K</strong> et elle est usée quand Q<sub>r</sub> = K. Sa capacité vaut <strong>Q<sub>max</sub> = n(e<sup>−</sup>)<sub>max</sub> × F</strong> et sa durée de fonctionnement à intensité constante <strong>Δt = Q<sub>max</sub> / I</strong>.",
+  state:"Demi-piles, pont salin, E, anode et cathode, Qr et K, Qmax"}
+];
+
+const CALL = [
+  {a:5.4, b:11.4, text:"dépôt de cuivre", lab:[62,84], anc:st => st.depot ? [st.depot] : [], col:CU},
+  {a:29, b:33.4, text:"pont salin", lab:[200,86], anc:() => [[200,116]], col:BLANC},
+  {a:39.4, b:47, text:"électrons dans le fil", lab:[250,80], anc:st => st.elec ? [st.elec] : [], col:OR},
+  {a:49, b:54.2, text:"ions K⁺ et NO₃⁻", lab:[200,86], anc:st => st.pont ? [st.pont] : [], col:KP}
+];
+
+const CUES = [[.2,'step'],[3.6,'spark'],[6.6,'spark'],[9.6,'spark'],[12.2,'step'],[23.2,'step'],[24.4,'pop'],[28.4,'good'],[34.4,'step'],[35.4,'whoosh'],[38.8,'pop'],[41.8,'pop'],[44.8,'pop'],[48.2,'step'],[50.1,'pop'],[52.7,'pop'],[55,'error'],[58.6,'fuse'],[60.2,'step'],[64.4,'whoosh'],[69.6,'pinch'],[73.4,'step'],[80.6,'good'],[84,'whoosh'],[87.4,'pinch'],[88.2,'step'],[96,'final']];
+
+const QUIZ = [
+ {q:"Dans une pile Daniell qui débite, que se passe-t-il sur la lame de zinc ?",
+  o:["une réduction : c'est la cathode, la borne −","une oxydation : c'est la cathode, la borne +","une oxydation : c'est l'anode, la borne −","une réduction : c'est l'anode, la borne +"], a:2,
+  ex:"Le zinc est oxydé : Zn(s) → Zn<sup>2+</sup>(aq) + 2 e<sup>−</sup>. L'électrode où a lieu l'oxydation est l'anode ; elle fournit les électrons au circuit extérieur, c'est la borne −. La réduction des ions Cu<sup>2+</sup> a lieu sur la lame de cuivre, la cathode, borne +."},
+ {q:"Quand la pile débite, qu'est-ce qui circule dans le pont salin ?",
+  o:["des électrons, du zinc vers le cuivre","des ions K⁺ et NO₃⁻, en sens opposés","des électrons, du cuivre vers le zinc","des ions Cu²⁺, du cuivre vers le zinc"], a:1,
+  ex:"Les électrons ne circulent que dans les fils et les électrodes. Dans le pont salin, les anions NO<sub>3</sub><sup>−</sup> migrent vers l'anode (zinc) et les cations K<sup>+</sup> vers la cathode (cuivre) : chaque solution reste électriquement neutre et le circuit est fermé."},
+ {q:"Après un moment de fonctionnement, [Zn²⁺] = 0,15 mol·L⁻¹ et [Cu²⁺] = 0,050 mol·L⁻¹ (K ≈ 10³⁷). Que vaut Qr, et où en est la pile ?",
+  o:["Qr = 0,33 : Qr < K, la pile débite encore","Qr = 3,0 : Qr = K, la pile est usée","Qr = 0,33 : Qr > K, la pile est usée","Qr = 3,0 : Qr < K, la pile débite encore"], a:3,
+  ex:"Q<sub>r</sub> = [Zn<sup>2+</sup>] / [Cu<sup>2+</sup>] = 0,15 / 0,050 = 3,0 : le produit Zn<sup>2+</sup> est au numérateur. C'est très loin de K ≈ 10<sup>37</sup> : Q<sub>r</sub> &lt; K, la réaction continue dans le sens direct et la pile peut encore débiter."},
+ {q:"Une pile cuivre-zinc contient 2,0 × 10⁻³ mol d'ions Cu²⁺, le réactif limitant (Cu²⁺ + 2 e⁻ → Cu). Avec F = 9,65 × 10⁴ C·mol⁻¹, sa capacité électrique vaut…",
+  o:["1,9 × 10² C","3,9 × 10² C","7,7 × 10² C","9,7 × 10¹ C"], a:1,
+  ex:"Chaque ion Cu<sup>2+</sup> capte 2 électrons : n(e<sup>−</sup>)<sub>max</sub> = 2 × 2,0 × 10<sup>−3</sup> = 4,0 × 10<sup>−3</sup> mol. Q<sub>max</sub> = n(e<sup>−</sup>)<sub>max</sub> × F = 4,0 × 10<sup>−3</sup> × 9,65 × 10<sup>4</sup> = 3,9 × 10<sup>2</sup> C, soit 0,11 A·h. Oublier le facteur 2 donne 1,9 × 10<sup>2</sup> C."}
+];
+
+ANIM.lancer({id:'pile', END:98, SCENES, CALL, CUES, QUIZ, draw, graine:23});
+})();
+</script>
+</body>
+</html>
