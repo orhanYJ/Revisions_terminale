@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070B14">
+<title>Dater en années : la radiochronologie</title>
+<link rel="stylesheet" href="moteur.css?v=7">
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <p><a href="../#t5">← SVT Terminale</a> · Chapitre B1 : le temps et les roches</p>
+    <h1>Dater en années : la radiochronologie</h1>
+  </header>
+  <div class="player">
+    <figure class="stage">
+      <svg id="scene" viewBox="0 0 400 430" role="img" aria-label="Animation : des atomes pères se désintègrent en atomes fils, la moitié par demi-vie ; un cristal se ferme et l'horloge démarre ; trois chronomètres et leurs domaines d'âge ; une isochrone rubidium-strontium pivote et donne l'âge d'un granite">
+        <defs>
+          <radialGradient id="field" cx="50%" cy="47%" r="62%"><stop offset="0" stop-color="#15223A"/><stop offset=".7" stop-color="#0B1322"/><stop offset="1" stop-color="#060A12"/></radialGradient>
+          <radialGradient id="cyto" gradientUnits="userSpaceOnUse" cx="200" cy="190" r="240"><stop offset="0" stop-color="#1A2E52"/><stop offset="1" stop-color="#0F1B33"/></radialGradient>
+          <radialGradient id="halo"><stop offset="0" stop-color="#F5C451" stop-opacity=".6"/><stop offset="1" stop-color="#F5C451" stop-opacity="0"/></radialGradient>
+          <radialGradient id="flash"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset=".4" stop-color="#FFF3C4" stop-opacity=".6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+          <filter id="glow" filterUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="530">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="2.6" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <clipPath id="cellClip"><path id="clipP" d="M0 0Z"/></clipPath>
+        </defs>
+        <rect width="400" height="430" fill="url(#field)"/>
+        <g id="world">
+          <g id="cells"></g>
+          <g id="ves" clip-path="url(#cellClip)"></g>
+          <g id="nucleus"></g>
+          <g id="spindle"></g>
+          <g id="chromo" filter="url(#glow)"></g>
+          <g id="letters" font-family="system-ui, sans-serif" font-weight="700" font-size="10.5" fill="#0A1222" text-anchor="middle"></g>
+          <g id="fx"></g>
+          <g id="callouts" font-family="system-ui, sans-serif" text-anchor="middle"></g>
+          <g id="labels" font-family="system-ui, sans-serif" text-anchor="middle"></g>
+        </g>
+      </svg>
+      <button class="bigplay" id="bigplay" type="button">
+        <span class="ic" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M2 1.5v15l13-7.5z" fill="currentColor"/></svg></span>
+        <span id="bigplayLabel">Lancer l'animation</span>
+      </button>
+    </figure>
+    <section class="panel" aria-label="Explications et commandes">
+      <ul class="legend">
+        <li><span class="sw" style="background:#FF5CA8"></span>élément père</li>
+        <li><span class="sw" style="background:#3FD9C8"></span>élément fils</li>
+        <li><span class="sw" style="background:#F5C451"></span>demi-vie, pente de l'isochrone</li>
+      </ul>
+      <div class="cap" id="cap" aria-live="polite">
+        <p class="stepno" id="stepNo"></p>
+        <h2 id="capTitle"></h2>
+        <p class="txt" id="capText"></p>
+        <p class="state"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="7" r="2" fill="currentColor"/></svg><span id="capState"></span></p>
+        <div class="capact">
+          <button class="btn" id="optBtn" type="button" hidden></button>
+          <a class="btn primary" id="toQuiz" href="#quiz" hidden>Passer au quiz</a>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="scrub">
+          <input type="range" id="scrub" min="0" max="600" step="1" value="0" aria-label="Position dans l'animation">
+          <div class="ticks" id="ticks"></div>
+        </div>
+        <div class="bar">
+          <div class="side"><span class="time" id="time">0:00</span></div>
+          <button class="ctl" id="prev" type="button" aria-label="Étape précédente"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3v12M15 3 6 9l9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <button class="ctl play" id="play" type="button" aria-label="Lecture"><svg id="playIc" width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"></svg></button>
+          <button class="ctl" id="next" type="button" aria-label="Étape suivante"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15 3v12M3 3l9 6-9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <div class="side r"><button class="ctl" id="mute" type="button" aria-label="Couper le son" aria-pressed="false"><svg id="muteIc" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"></svg></button></div>
+        </div>
+        <label class="switch"><input type="checkbox" id="stepMode"><span class="tr"></span>Pause après chaque étape</label>
+      </div>
+    </section>
+  </div>
+  <p class="note">Schéma simplifié : 64 atomes représentent des milliards d'atomes, et leur nombre est arrondi à une moitié exacte par demi-vie. Le diagramme rubidium-strontium reprend la pente (0,0044385) et le rapport initial (0,707) d'un granite du Limousin ; les teneurs des minéraux sont choisies pour le schéma, et le léger recul des points, quand le ⁸⁷Rb diminue, n'est pas dessiné.</p>
+  <section class="quiz" id="quiz" aria-labelledby="quizTitle">
+    <h2 id="quizTitle">Vérifie que tu as compris</h2>
+    <div class="qcard" id="qcard">
+      <div id="qMain">
+        <div class="qhead"><span id="qNum"></span><span class="dots" id="qDots"></span></div>
+        <p class="qtext" id="qText"></p>
+        <div class="opts" id="qOpts"></div>
+        <p class="qex" id="qEx" hidden></p>
+        <button class="btn primary" id="qNext" type="button" hidden></button>
+      </div>
+      <div class="qend" id="qEnd" hidden>
+        <p class="big" id="qScore"></p>
+        <p id="qMsg"></p>
+        <button class="btn" id="qAgain" type="button">Recommencer le quiz</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="moteur.js?v=7"></script>
+<script>
+(() => {
+const {clamp, ease, lerp, f, op, flash, halo, mix, AMB, MAG, CYA} = ANIM.H;
+const W = '#F2F5FA', MU = '#9FB0CC', ROUGE = '#FF7A7A', ENCRE = '#0A1222';
+const kAt = (tt,a,b) => ease(clamp((tt-a)/(b-a),0,1));
+const vis = (t,a,b,fi=.6,fo=.6) => kAt(t,a,a+fi)*(1 - kAt(t,b-fo,b));
+const virg = (x, n) => x.toFixed(n).replace('.', ',');
+function tx(x,y,s,o={}){
+  const {sz=11, col=W, a='middle', w=700, v=1} = o;
+  if(v <= 0) return '';
+  return `<text x="${f(x)}" y="${f(y)}" font-size="${sz}" font-weight="${w}" fill="${col}" text-anchor="${a}" opacity="${op(v)}">${s}</text>`;
+}
+function boite(x,y,s,o={}){
+  const {sz=11.5, col=W, bord=AMB, v=1, l=null} = o;
+  if(v <= 0) return '';
+  const w = (l || s.replace(/<[^>]+>/g,'').length)*sz*.53 + 24;
+  return `<g opacity="${op(v)}"><rect x="${f(x-w/2)}" y="${f(y-sz-3)}" width="${f(w)}" height="${f(sz*2+6)}" rx="${f(sz)}" fill="#0A1222" fill-opacity=".9" stroke="${bord}" stroke-opacity=".7"/><text x="${f(x)}" y="${f(y)}" dy=".36em" font-size="${sz}" font-weight="700" fill="${col}" text-anchor="middle">${s}</text></g>`;
+}
+const atome = (x, y, c, r=5, v=1) => v > 0 ? `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${c}" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1" opacity="${op(v)}"/>` : '';
+let graine = 17; const rnd = () => (graine = (graine*16807) % 2147483647, (graine-1)/2147483646);
+
+/* ---------- 1 à 3 : 64 atomes, la moitié par demi-vie ---------- */
+const GC = [105, 150];
+const GRILLE = (() => {
+  const ordre = Array.from({length:64}, (_,i) => i);
+  for(let i = 63; i > 0; i--){ const j = Math.floor(rnd()*(i+1)); [ordre[i], ordre[j]] = [ordre[j], ordre[i]]; }
+  const tau = new Array(64).fill(99);
+  /* 32 désintégrations pendant la 1re demi-vie, 16 pendant la 2e, 8 pendant la 3e, à des instants tirés au hasard */
+  [[0,32,0],[32,16,1],[48,8,2]].forEach(([d, n, h]) => {
+    const ts = Array.from({length:n}, () => h + .03 + rnd()*.94).sort((a,b) => a-b);
+    for(let i = 0; i < n; i++) tau[ordre[d+i]] = ts[i];
+  });
+  return Array.from({length:64}, (_,i) => ({x:GC[0] - 52.5 + (i%8)*15, y:GC[1] - 52.5 + Math.floor(i/8)*15, tau:tau[i]}));
+})();
+/* le temps, compté en demi-vies */
+function tauDe(t){
+  if(t < 3) return 0;
+  if(t < 9) return (t-3)/6;
+  if(t < 13) return 1;
+  if(t < 21) return 1 + (t-13)/4;
+  return 3;
+}
+const HEX = (cx, cy, r) => Array.from({length:6}, (_,i) => { const a = Math.PI/3*i; return `${f(cx + r*Math.cos(a))} ${f(cy + r*Math.sin(a))}`; }).join(' ');
+/* le graphique */
+const GO = [228, 222], GW = 37.5, GH = 140;
+const gx = tau => GO[0] + tau*GW, gyP = tau => GO[1] - GH*Math.pow(2, -tau), gyF = tau => GO[1] - GH*(1 - Math.pow(2, -tau));
+/* le curseur de lecture, scène 3 */
+function tauC(t){
+  return 1*kAt(t, 23.6, 25) + 1*kAt(t, 26.2, 27.4) + 1*kAt(t, 28.6, 29.8);
+}
+
+/* ---------- 4 : la fermeture du système ---------- */
+const MC = [160, 190];
+const K = Array.from({length:22}, () => { const a = rnd()*6.283, r = Math.sqrt(rnd()); return {x:MC[0] + Math.cos(a)*r*80, y:MC[1] + Math.sin(a)*r*58, ph:rnd()*6.28, sp:.8 + rnd()*.9}; });
+const AR = Array.from({length:10}, (_,i) => ({a:rnd()*6.283, ph:i/10, r0:.2 + rnd()*.5}));
+const TC = 40.4;   /* passage sous la température de fermeture */
+function temp(t){
+  if(t < 35) return 1000;
+  if(t < TC) return lerp(1000, 600, (t-35)/(TC-35));
+  return lerp(600, 300, clamp((t-TC)/3.6, 0, 1));
+}
+const thY = T => 300 - (T-200)/900*200;
+
+/* ---------- 5 : trois chronomètres ---------- */
+const lx = L => 70 + (L-2)*37.5;
+const CHRONO = [
+  {y:130, nom:'¹⁴C → ¹⁴N', dv:'demi-vie 5 730 ans', dom:'objets de moins de 40 000 ans', a:2, b:4.602, c:'#7FD3A8', t:47},
+  {y:195, nom:'⁴⁰K → ⁴⁰Ar', dv:'demi-vie 1,25 milliard d\'années', dom:'1 Ma à 4 500 Ma', a:6, b:9.653, c:'#F5A65B', t:48.2},
+  {y:260, nom:'⁸⁷Rb → ⁸⁷Sr', dv:'demi-vie 48,8 milliards d\'années', dom:'10 Ma à 4 500 Ma', a:7, b:9.653, c:'#C58CFF', t:49.4}
+];
+const OBJ = [
+  {nom:'os : 10 000 ans', L:4, y:70, t:51.6, bons:[0]},
+  {nom:'basalte : 3,6 Ma', L:6.556, y:88, t:53, bons:[1]},
+  {nom:'granite : 312 Ma', L:8.494, y:70, t:54.4, bons:[1,2]}
+];
+
+/* ---------- 6 à 8 : l'isochrone rubidium-strontium ---------- */
+const RO = [78, 318], R0 = .707, AF = .0044385, LAMBDA = 1.42e-11;
+const rx = x => RO[0] + x*18, ry = y => RO[1] - (y - .700)*2875;
+const MIN = [{n:'plag.', x:.8},{n:'roche', x:3.6},{n:'feld. K', x:6.8},{n:'musc.', x:10.2},{n:'biot.', x:14}];
+const pente = t => AF*kAt(t, 69, 78);
+
+function draw(c){
+  const {t} = c;
+  const st = {};
+  let cells = '', sp = '', ch = '', fx = '', lab = '';
+
+  /* ===== 1 à 3 ===== */
+  const v13 = vis(t, 0, 33.4, .6, .8);
+  if(v13 > 0){
+    const tau = tauDe(t);
+    let g = `<polygon points="${HEX(GC[0], GC[1], 88)}" fill="#1A2E52" fill-opacity=".7" stroke="#86A9DB" stroke-width="1.6"/>`;
+    let np = 0;
+    GRILLE.forEach(a => {
+      const pere = tau < a.tau; if(pere) np++;
+      g += atome(a.x, a.y, pere ? MAG : CYA, 5);
+      const u = (tau - a.tau)/.06;
+      if(u > 0 && u < 1) g += `<circle cx="${f(a.x)}" cy="${f(a.y)}" r="${f(5 + 9*u)}" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="${op(1-u)}"/>`;
+    });
+    st.pere = [GRILLE.find(a => a.tau > 50).x, GRILLE.find(a => a.tau > 50).y];
+    g += `<text x="${GC[0]}" y="262" font-size="12" font-weight="700" text-anchor="middle"><tspan fill="${MAG}">pères : ${np}</tspan><tspan fill="${MU}">   ·   </tspan><tspan fill="${CYA}">fils : ${64-np}</tspan></text>`;
+    g += tx(GC[0], 280, tau < .02 ? 'avant toute désintégration' : `après ${virg(tau, 1)} demi-vie${tau >= 1.95 ? 's' : ''}`, {sz:10, col:MU, w:600});
+    cells += `<g opacity="${op(v13)}">${g}</g>`;
+
+    /* scène 1 : le principe, à droite */
+    const v1 = vis(t, .4, 11.4) * v13;
+    if(v1 > 0){
+      const u = kAt(t, 1.4, 2.6);
+      lab += atome(258, 112, MAG, 8, v1) + `<path d="M276 112 h34 m-7 -5 l7 5 l-7 5" stroke="${W}" stroke-width="1.6" fill="none" opacity="${op(v1*u)}"/>` + atome(328, 112, CYA, 8, v1*u);
+      lab += tx(258, 140, 'élément', {sz:10, col:MAG, v:v1}) + tx(258, 153, 'père', {sz:10, col:MAG, v:v1});
+      lab += tx(328, 140, 'élément', {sz:10, col:CYA, v:v1*u}) + tx(328, 153, 'fils', {sz:10, col:CYA, v:v1*u});
+      lab += tx(293, 182, 'à un instant imprévisible', {sz:10, col:MU, w:600, v:v1*kAt(t, 2.4, 3.2)});
+      lab += boite(293, 222, '1 demi-vie : 32 pères sur 64', {sz:11, v:vis(t, 9, 12.6) * v13});
+    }
+    /* scènes 2 et 3 : le graphique */
+    const v2 = kAt(t, 11, 11.8) * v13;
+    if(v2 > 0){
+      const tg = t < 13 ? lerp(0, 1, kAt(t, 11.3, 13)) : tau;
+      let s = `<line x1="${GO[0]}" y1="${GO[1]}" x2="${GO[0] + 4*GW + 6}" y2="${GO[1]}" stroke="${MU}" stroke-width="1.2"/><line x1="${GO[0]}" y1="${GO[1]}" x2="${GO[0]}" y2="${GO[1] - GH - 10}" stroke="${MU}" stroke-width="1.2"/>`;
+      s += tx(GO[0], 72, "nombre d'atomes", {sz:10, col:MU, a:'start', w:600});
+      s += tx(378, 252, 'temps', {sz:10, col:MU, a:'end', w:600});
+      [[64,0],[32,1],[16,2],[8,3]].forEach(([n, h]) => { s += tx(GO[0] - 4, gyP(h) + 3.5, n, {sz:10, col:MU, a:'end', w:600}); });
+      ['T','2T','3T'].forEach((l, i) => { s += tx(gx(i+1), GO[1] + 14, l, {sz:10, col: tg >= i+1 - .02 ? AMB : MU, w:700}); });
+      /* constructions aux demi-vies */
+      for(let h = 1; h <= 3; h++){
+        const vv = kAt(tg, h - .02, h + .25);
+        if(vv > 0) s += `<path d="M${GO[0]} ${f(gyP(h))} H${f(gx(h))} V${GO[1]}" fill="none" stroke="${AMB}" stroke-width="1" stroke-dasharray="3 3" opacity="${op(.8*vv)}"/>`;
+      }
+      const pp = [], pf = [];
+      for(let i = 0; i <= 60; i++){ const ta = tg*i/60; pp.push(`${f(gx(ta))} ${f(gyP(ta))}`); pf.push(`${f(gx(ta))} ${f(gyF(ta))}`); }
+      s += `<path d="M${pp.join(' L')}" fill="none" stroke="${MAG}" stroke-width="2.6"/><path d="M${pf.join(' L')}" fill="none" stroke="${CYA}" stroke-width="2.6"/>`;
+      s += atome(gx(tg), gyP(tg), MAG, 4) + atome(gx(tg), gyF(tg), CYA, 4);
+      if(tg > .4){ s += tx(gx(tg) + 8, gyP(tg) + 15, 'pères', {sz:10, col:MAG, a:'start'}) + tx(gx(tg) + 8, gyF(tg) - 9, 'fils', {sz:10, col:CYA, a:'start'}); }
+      st.T = [gx(1), gyP(1)];
+      /* scène 3 : le curseur */
+      const v3 = vis(t, 23.2, 33.4);
+      if(v3 > 0){
+        const tc = tauC(t), r = Math.pow(2, tc) - 1;
+        s += `<g opacity="${op(v3)}"><line x1="${f(gx(tc))}" y1="${GO[1]}" x2="${f(gx(tc))}" y2="${GO[1] - GH - 6}" stroke="${AMB}" stroke-width="1.6"/>${atome(gx(tc), gyP(tc), MAG, 5.5)}${atome(gx(tc), gyF(tc), CYA, 5.5)}</g>`;
+        lab += boite(300, 282, `fils / père = ${virg(r, r < 9.95 && Math.abs(r - Math.round(r)) > .04 ? 1 : 0)}`, {sz:11.5, v:v3});
+        lab += boite(300, 316, `âge : ${virg(tc, Math.abs(tc - Math.round(tc)) > .04 ? 1 : 0)} demi-vie${tc >= 1.96 ? 's' : ''}`, {sz:11.5, col:AMB, v:v3});
+      }
+      lab += boite(300, 282, 'P = P<tspan font-size="9" dy="3">0</tspan><tspan dy="-3"> × e</tspan><tspan font-size="10" dy="-6">−λt</tspan>', {sz:12, l:12, v:vis(t, 15, 23.2)});
+      cells += `<g opacity="${op(v2)}">${s}</g>`;
+      lab += boite(200, 360, 'Le rapport ne dépend que du temps écoulé', {v:vis(t, 30, 33.4)});
+    }
+  }
+
+  /* ===== 4 : la fermeture du système ===== */
+  const v4 = vis(t, 33.2, 46.2);
+  if(v4 > 0){
+    const kc = kAt(t, TC, TC + 1.3);
+    let s = '';
+    /* le magma, liquide, qui se change en cristal */
+    const bl = [];
+    for(let i = 0; i < 48; i++){ const a = i/48*6.283; const r = 1 + .05*Math.sin(3*a + t*1.6) + .04*Math.sin(5*a - t*1.1); bl.push(`${f(MC[0] + 104*r*Math.cos(a))} ${f(MC[1] + 76*r*Math.sin(a))}`); }
+    s += `<path d="M${bl.join(' L')}Z" fill="#C2552B" fill-opacity="${op(.55*(1-kc))}" stroke="#FF9A5A" stroke-opacity="${op(.8*(1-kc))}" stroke-width="2"/>`;
+    s += `<polygon points="${HEX(MC[0], MC[1], 96)}" fill="#1A2E52" fill-opacity="${op(.75*kc)}" stroke="#86A9DB" stroke-width="2" stroke-dasharray="620" stroke-dashoffset="${f(620*(1-kc))}" opacity="${op(Math.min(1, kc*3))}"/>`;
+    /* atomes pères : ils bougent tant que tout est liquide, puis se figent */
+    const fige = kAt(t, TC, TC + .8);
+    K.forEach((a, i) => {
+      const m = (1 - fige)*5, x = a.x + m*Math.sin(t*a.sp*2 + a.ph), y = a.y + m*Math.cos(t*a.sp*1.7 + a.ph);
+      const td = 42 + i*.45, fils = i < 7 && t > td;
+      s += atome(x, y, fils ? CYA : MAG, 4.6);
+      if(i < 7) s += flash(x, y, td, .8);
+    });
+    /* l'argon s'échappe du liquide */
+    if(t < TC + .6){
+      AR.forEach((p, i) => {
+        const u = ((t - 33)/2.2 + p.ph) % 1, r = p.r0 + 1.1*u;
+        const x = MC[0] + Math.cos(p.a)*104*r, y = MC[1] + Math.sin(p.a)*76*r;
+        const v = (1 - u)*(1 - kAt(t, TC - .4, TC + .5));
+        s += atome(x, y, CYA, 4, v);
+        if(i === 2) st.ar = [x, y];
+      });
+    }
+    /* le thermomètre */
+    const T = temp(t), yl = thY(T), yf = thY(600);
+    s += `<rect x="342" y="90" width="16" height="216" rx="8" fill="#0A1222" stroke="${MU}" stroke-width="1.2"/><circle cx="350" cy="314" r="13" fill="${mix('#FF5A3A', '#5B8CFF', clamp((1000-T)/700,0,1))}"/>`;
+    s += `<rect x="346" y="${f(yl)}" width="8" height="${f(312 - yl)}" rx="4" fill="${mix('#FF5A3A', '#5B8CFF', clamp((1000-T)/700,0,1))}"/>`;
+    s += `<line x1="330" y1="${f(yf)}" x2="370" y2="${f(yf)}" stroke="${AMB}" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+    st.tf = [334, yf];
+    s += tx(350, 80, 'température', {sz:10, col:MU, w:600});
+    /* l'horloge */
+    const ang = t > TC ? (t - TC)*110 : 0, vh = kAt(t, 34, 35);
+    s += `<g opacity="${op(vh)}"><circle cx="160" cy="320" r="15" fill="#0A1222" stroke="${t > TC ? AMB : MU}" stroke-width="2"/><rect x="157" y="300" width="6" height="4" fill="${t > TC ? AMB : MU}"/><line x1="160" y1="320" x2="${f(160 + 11*Math.sin(ang*Math.PI/180))}" y2="${f(320 - 11*Math.cos(ang*Math.PI/180))}" stroke="${t > TC ? AMB : MU}" stroke-width="2" stroke-linecap="round"/></g>`;
+    s += tx(184, 324, t > TC ? "l'horloge démarre : t = 0" : 'pas encore d\'horloge', {sz:11, col: t > TC ? AMB : MU, a:'start', v:vh});
+    cells += `<g opacity="${op(v4)}">${s}</g>`;
+    fx += flash(MC[0], MC[1], TC, 1.4);
+    lab += boite(170, 40, 'Magma liquide : les éléments circulent', {v:vis(t, 34, TC) * v4});
+    lab += boite(170, 40, 'Cristal fermé : plus rien n\'entre ni ne sort', {v:vis(t, TC + .4, 46.2) * v4});
+  }
+
+  /* ===== 5 : choisir le chronomètre ===== */
+  const v5 = vis(t, 46.2, 57.2);
+  if(v5 > 0){
+    let s = `<line x1="70" y1="305" x2="372" y2="305" stroke="${MU}" stroke-width="1.2"/>`;
+    for(let L = 2; L <= 10; L++) s += `<line x1="${f(lx(L))}" y1="301" x2="${f(lx(L))}" y2="309" stroke="${MU}" stroke-width="1"/>`;
+    [[3,'1 000 ans'],[6,'1 Ma'],[9,'1 Ga']].forEach(([L, n]) => { s += tx(lx(L), 322, n, {sz:10, col:MU, w:600}); });
+    s += tx(221, 340, 'âge de l\'objet (échelle logarithmique)', {sz:10, col:MU, w:600});
+    CHRONO.forEach((r, i) => {
+      const k = kAt(t, r.t, r.t + 1.1); if(k <= 0) return;
+      s += tx(70, r.y - 14, `<tspan fill="${r.c}">${r.nom}</tspan><tspan fill="${MU}" font-weight="600"> · ${r.dv}</tspan>`, {sz:11, a:'start', v:k});
+      const x1 = lx(r.a), x2 = lerp(x1, lx(r.b), k);
+      let hl = 0;
+      OBJ.forEach(o => { if(o.bons.includes(i)) hl = Math.max(hl, vis(t, o.t + 1.1, 57.2)); });
+      s += `<rect x="${f(x1)}" y="${r.y - 7}" width="${f(x2 - x1)}" height="14" rx="7" fill="${r.c}" fill-opacity="${op(.45 + .45*hl)}" stroke="${r.c}" stroke-width="${f(1 + 1.4*hl)}"/>`;
+      s += tx(x1, r.y + 21, r.dom, {sz:10, col:MU, a:'start', w:600, v:kAt(t, r.t + .8, r.t + 1.5)});
+    });
+    OBJ.forEach(o => {
+      const k = kAt(t, o.t, o.t + 1); if(k <= 0) return;
+      const x = lx(o.L), yb = lerp(o.y + 6, 305, k);
+      s += tx(x, o.y, o.nom, {sz:10.5, col:W, v:Math.min(1, k*2)});
+      s += `<line x1="${f(x)}" y1="${o.y + 6}" x2="${f(x)}" y2="${f(yb)}" stroke="${W}" stroke-opacity=".7" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="${f(x)}" cy="${f(yb)}" r="3.4" fill="${W}"/>`;
+    });
+    cells += `<g opacity="${op(v5)}">${s}</g>`;
+  }
+
+  /* ===== 6 à 8 : l'isochrone ===== */
+  const v6 = vis(t, 57.2, 90.8);
+  if(v6 > 0){
+    const a = pente(t), dim = 1 - .7*kAt(t, 80.2, 81);
+    let s = `<line x1="${RO[0]}" y1="${RO[1]}" x2="370" y2="${RO[1]}" stroke="${MU}" stroke-width="1.2"/><line x1="${RO[0]}" y1="${RO[1]}" x2="${RO[0]}" y2="84" stroke="${MU}" stroke-width="1.2"/>`;
+    [.70, .72, .74, .76, .78].forEach(y => { s += tx(RO[0] - 4, ry(y) + 3.5, virg(y, 3), {sz:10, col:MU, a:'end', w:600}) + `<line x1="${RO[0]}" y1="${f(ry(y))}" x2="${RO[0] + 4}" y2="${f(ry(y))}" stroke="${MU}"/>`; });
+    [0, 4, 8, 12, 16].forEach(x => { s += tx(rx(x), RO[1] + 14, x, {sz:10, col:MU, w:600}); });
+    s += tx(370, 350, '⁸⁷Rb / ⁸⁶Sr', {sz:11, col:MU, a:'end'});
+    s += tx(RO[0] + 4, 78, '⁸⁷Sr / ⁸⁶Sr', {sz:11, col:MU, a:'start'});
+    /* la droite de départ, horizontale */
+    const kh = kAt(t, 61.2, 62.6);
+    if(kh > 0) s += `<line x1="${RO[0]}" y1="${f(ry(R0))}" x2="${f(lerp(RO[0], rx(16), kh))}" y2="${f(ry(R0))}" stroke="${t > 68.6 ? MU : AMB}" stroke-width="${t > 68.6 ? 1.2 : 2}" ${t > 68.6 ? 'stroke-dasharray="4 4"' : ''}/>`;
+    /* l'isochrone qui pivote */
+    if(t > 68.6) s += `<line x1="${RO[0]}" y1="${f(ry(R0))}" x2="${f(rx(16))}" y2="${f(ry(R0 + a*16))}" stroke="${AMB}" stroke-width="2.4"/>`;
+    MIN.forEach((m, i) => {
+      const k = kAt(t, 57.8 + i*.55, 58.9 + i*.55); if(k <= 0) return;
+      const y = R0 + a*m.x, py = lerp(70, ry(y), k);
+      if(a > 0) s += `<line x1="${f(rx(m.x))}" y1="${f(ry(R0))}" x2="${f(rx(m.x))}" y2="${f(py)}" stroke="${W}" stroke-opacity=".5" stroke-dasharray="2 3"/>`;
+      s += `<circle cx="${f(rx(m.x))}" cy="${f(py)}" r="5.6" fill="${W}" stroke="${AMB}" stroke-width="2"/>`;
+      s += tx(rx(m.x), py - 11, m.n, {sz:10, col:W, w:600, v:k});
+    });
+    st.r0 = [RO[0], ry(R0)];
+    cells += `<g opacity="${op(v6*dim)}">${s}</g>`;
+    if(t > 68.6 && t < 81){
+      const age = Math.log(1 + a)/LAMBDA/1e6;
+      lab += boite(232, 44, `pente a = ${virg(a, 5)}  ·  âge : ${Math.round(age)} Ma`, {v:vis(t, 68.8, 81)*v6});
+      fx += halo(RO[0], ry(R0), vis(t, 69, 76.6)*v6, 7);
+    }
+    lab += boite(232, 44, 'Au départ : même ⁸⁷Sr/⁸⁶Sr pour tous', {v:vis(t, 62.6, 68.6)*v6});
+    /* le calcul */
+    const CAL = [['Pente mesurée : a = 0,0044385', 80.8, W], ['t = ln(a + 1) / λ', 82, W], ['λ = 1,42 × 10⁻¹¹ an⁻¹', 83.2, W], ['t ≈ 3,12 × 10⁸ ans', 84.4, W], ['soit 312 millions d\'années', 85.6, AMB]];
+    CAL.forEach(([s2, t0, col], i) => { lab += boite(210, 110 + i*40, s2, {sz:12.5, col, bord: col === AMB ? AMB : MU, v:vis(t, t0, 90.8)*v6}); });
+    fx += flash(210, 270, 85.8, 1.4);
+  }
+
+  /* ===== 9 : bilan ===== */
+  const v9 = vis(t, 90.6, 120);
+  if(v9 > 0){
+    [['Les pères diminuent de moitié à chaque demi-vie', 91], ['Le rapport fils / père ne dépend que du temps', 92.4], ['L\'horloge démarre à la fermeture du système', 93.8], ['La demi-vie fixe le domaine d\'âge', 95.2], ['Rb/Sr : la pente de l\'isochrone donne l\'âge', 96.6]].forEach(([s2, t0], i) => {
+      lab += boite(200, 100 + i*52, s2, {sz:11.5, v:kAt(t, t0, t0 + .7)});
+    });
+  }
+  return {cells, sp, chr:ch, fx, lab, st};
+}
+
+const SCENES = [
+ {t:0, e:11, title:"Des atomes qui se désintègrent",
+  text:"Un minéral contient des atomes radioactifs, les <strong>éléments pères</strong>. Chacun se désintègre spontanément en un <strong>élément fils</strong>, à un instant imprévisible. Mais au bout d'une durée fixe, la <strong>demi-vie</strong>, la moitié des pères a disparu.",
+  state:"64 pères, puis 32 après une demi-vie"},
+ {t:11, e:23, title:"La loi de désintégration",
+  text:"À chaque demi-vie, le nombre de pères est divisé par deux : 64, 32, 16, 8. Il suit la loi <strong>P = P<sub>0</sub> × e<sup>−λt</sup></strong>, avec λ = ln 2 / t<sub>1/2</sub>. Les fils s'accumulent d'autant. La désintégration ne dépend ni de la température ni de la pression.",
+  state:"Après 3 demi-vies : 8 pères et 56 fils"},
+ {t:23, e:33, title:"Un chronomètre naturel",
+  text:"Le rapport <strong>fils / père</strong> ne dépend que du temps écoulé : 1 après une demi-vie, 3 après deux, 7 après trois. En le mesurant, on calcule l'âge.",
+  state:"fils / père = 1, puis 3, puis 7"},
+ {t:33, e:46, title:"La fermeture du système",
+  text:"Dans un magma, les éléments circulent : l'argon, un gaz, s'échappe. Quand le cristal refroidit sous sa <strong>température de fermeture</strong>, plus rien n'entre ni ne sort. L'horloge démarre alors à zéro : l'âge mesuré est celui de la <strong>fermeture du système</strong>.",
+  state:"Sous la température de fermeture, l'horloge démarre"},
+ {t:46, e:57, title:"Choisir le chronomètre",
+  text:"Chaque couple père / fils a sa demi-vie, donc son domaine d'âges. Le <strong>carbone 14</strong> date des objets de moins de 40 000 ans ; le <strong>potassium-argon</strong> et le <strong>rubidium-strontium</strong> datent des roches de plusieurs millions à plusieurs milliards d'années. L'objet doit aussi contenir l'élément père.",
+  state:"Os : ¹⁴C ; basalte : K/Ar ; granite : Rb/Sr ou K/Ar"},
+ {t:57, e:68, title:"Rb/Sr : au départ, une droite horizontale",
+  text:"Les minéraux d'un granite reçoivent des quantités de <strong>rubidium</strong> différentes, mais le <strong>même rapport ⁸⁷Sr/⁸⁶Sr initial</strong>. À la fermeture du système, leurs points s'alignent sur une droite horizontale.",
+  state:"(⁸⁷Sr/⁸⁶Sr)₀ = 0,707 pour tous les minéraux"},
+ {t:68, e:80, title:"La droite pivote : l'isochrone",
+  text:"Chaque minéral perd du ⁸⁷Rb et gagne autant de ⁸⁷Sr, d'autant plus qu'il contenait de rubidium. Les points restent alignés sur une droite, l'<strong>isochrone</strong>, qui pivote autour de son ordonnée à l'origine : sa <strong>pente a augmente</strong> avec le temps.",
+  state:"La pente a mesure le temps écoulé"},
+ {t:80, e:90, title:"Calculer l'âge",
+  text:"La pente vaut a = e<sup>λt</sup> − 1, donc <strong>t = ln(a + 1) / λ</strong>, avec λ = 1,42 × 10<sup>−11</sup> an<sup>−1</sup>. Pour le granite de Piégut-Pluviers (Limousin), a = 0,0044385 : t ≈ <strong>312 millions d'années</strong>.",
+  state:"t = ln(1,0044385) / 1,42 × 10⁻¹¹ ≈ 312 Ma"},
+ {t:90, e:100, title:"À retenir",
+  text:"La désintégration est régulière : la moitié des pères disparaît à chaque demi-vie, et le rapport fils / père donne le temps écoulé depuis la <strong>fermeture du système</strong>. On choisit le chronomètre selon l'âge supposé et la composition de l'objet. Avec la méthode Rb/Sr, la <strong>pente de l'isochrone</strong> donne l'âge.",
+  state:"Demi-vie, fermeture, chronomètre, isochrone"}
+];
+
+const CALL = [
+  {a:3.2, b:10, text:"un père encore intact", lab:[292,300], col:MAG, anc:st=>st.pere ? [st.pere] : []},
+  {a:18.4, b:22.8, text:"une demi-vie", lab:[318,106], anc:st=>st.T ? [st.T] : []},
+  {a:35.2, b:39.6, text:"⁴⁰Ar s'échappe", lab:[300,262], col:CYA, anc:st=>st.ar ? [st.ar] : []},
+  {a:39.6, b:45.4, text:"température de fermeture", lab:[262,284], anc:st=>st.tf ? [st.tf] : []},
+  {a:70, b:76.4, text:"rapport initial : 0,707", lab:[170,262], anc:st=>st.r0 ? [st.r0] : []}
+];
+
+const CUES = [[.2,'step'],[1.6,'pop'],[9,'pinch'],[11.1,'step'],[17,'pinch'],[21,'pinch'],[23.1,'step'],[25,'pop'],[27.4,'pop'],[29.8,'pop'],[33.1,'step'],[TC,'spark'],[42.2,'pop'],[46.1,'step'],[47,'whoosh'],[48.2,'whoosh'],[49.4,'whoosh'],[51.8,'pair'],[53.2,'pair'],[54.6,'pair'],[57.1,'step'],[58,'pop'],[59.1,'pop'],[61.4,'pinch'],[68.1,'step'],[69,'flip'],[80.1,'step'],[85.8,'final'],[90.1,'step'],[97.4,'final']];
+
+const QUIZ = [
+ {q:"Un minéral contenait 64 atomes pères. Combien en reste-t-il après trois demi-vies ?", o:["8","16","32"], a:0,
+  ex:"64, puis 32 après une demi-vie, 16 après deux, 8 après trois. Les 56 autres sont devenus des atomes fils."},
+ {q:"Quand l'horloge radioactive d'un minéral démarre-t-elle ?", o:["Quand le magma commence à fondre en profondeur","Quand le cristal passe sous sa température de fermeture","Quand la roche arrive à la surface par érosion"], a:1,
+  ex:"Avant, les éléments circulent et l'argon s'échappe. Une fois le système fermé, les fils s'accumulent : l'âge mesuré est celui de la fermeture."},
+ {q:"Pourquoi ne date-t-on pas un granite de 312 Ma par le carbone 14 ?", o:["Sa désintégration s'arrête après 40 000 ans","Il ne se désintègre qu'à très haute température","Sa demi-vie est trop courte : il n'en resterait rien"], a:2,
+  ex:"Avec une demi-vie de 5 730 ans, le carbone 14 a presque entièrement disparu au bout de 40 000 ans. Un granite ne contient d'ailleurs pas de carbone d'origine vivante."},
+ {q:"Sur un diagramme isochrone Rb/Sr, que donne la pente a de la droite ?", o:["L'âge, par t = ln(a + 1) / λ","Le rapport ⁸⁷Sr/⁸⁶Sr initial","La teneur en rubidium du granite"], a:0,
+  ex:"La pente augmente avec le temps écoulé depuis la fermeture du système. L'ordonnée à l'origine donne le rapport initial (⁸⁷Sr/⁸⁶Sr)₀."}
+];
+
+ANIM.lancer({id:'radiochrono', END:100, SCENES, CALL, CUES, QUIZ, draw, graine:6});
+})();
+</script>
+</body>
+</html>

@@ -38,6 +38,9 @@ h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-s
 .sw.hatch-es { background: repeating-linear-gradient(-45deg, #B8924F 0 2px, #EFE3C4 2px 5px); }
 .bloc.carte { break-inside: auto; }
 .carte .svg, .carte .leg, .serie, .tete-carte { break-inside: avoid; }
+.tete-carte { break-after: avoid; }
+.carte-corps { break-inside: avoid; }
+.bloc.duo { break-inside: auto; }
 .serie.monde { width: 86%; margin: 0 auto; }
 .serie-t { font-size: 8pt; letter-spacing: .07em; text-transform: uppercase; color: var(--gold2); margin: 9px 0 4px; break-after: avoid; }
 .carte.carre .serie { width: 84%; margin: 0 auto; }
@@ -50,6 +53,13 @@ h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-s
 .sw.line-f41 { border: 0; height: 0; border-top: 2.5px dashed #2B0E0C; margin-top: 6px; }
 .sw.line-f42 { border: 0; height: 0; border-top: 3px solid #2B0E0C; margin-top: 6px; }
 .sw.line { border: 0; height: 0; border-top: 2.5px dashed var(--slate); margin-top: 6px; }
+.sw.line-rideau { border: 0; height: 0; border-top: 3.5px solid #1E1E1E; margin-top: 6px; }
+.sw.line-zones { border: 0; height: 0; border-top: 2.5px dashed #1E1E1E; margin-top: 6px; }
+.sw.line-bleu { border: 0; height: 0; border-top: 3.5px solid #2F5E8E; margin-top: 6px; }
+.sw.line-bleu-t { border: 0; height: 0; border-top: 3px dashed #2F5E8E; margin-top: 6px; }
+.sw.line-rouge { border: 0; height: 0; border-top: 3.5px solid #8E2F2A; margin-top: 6px; }
+.sw.line-ardoise { border: 0; height: 0; border-top: 3.5px solid #17233F; margin-top: 6px; }
+.sw.line-or { border: 0; height: 0; border-top: 3.5px solid #B8924F; margin-top: 6px; }
 .sw.dots { border: 0; height: 0; border-top: 3.5px dotted var(--slate); margin-top: 5px; }
 .reperes { margin: 0; padding-left: 0; list-style: none; counter-reset: r; font-size: 8pt; line-height: 1.32; }
 .reperes li { counter-increment: r; position: relative; padding-left: 20px; margin-bottom: 3px; }

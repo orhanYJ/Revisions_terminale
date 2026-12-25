@@ -3,6 +3,7 @@
    viennent de fiches.js et de cartes/ (produites par cartes.py pour l'histoire, par cartes-geo.js pour la géographie,
    à relancer d'abord : node outils/fiches-dnl/cartes-geo.js).
    Usage, depuis la racine du dépôt :  node outils/fiches-dnl/generer.js [H1 H2 …]
+   Par défaut, la fiche condensée (quatre pages : carte, idées et exemples) ; LONGUE=1 pour la fiche complète.
    Dépendance : playwright (Chromium). Relancer après toute modification d'un chapitre. */
 const fs = require("fs");
 const path = require("path");
@@ -82,7 +83,7 @@ function schema(sc, lang) {
 
 function fiche(code, lang) {
   const d = lire(code), c = CONF[code], F = lang === "fr", t = T[lang], m = F && d.fr ? d.fr : d;
-  const carte = fs.readFileSync(path.join(ICI, "cartes", `${code}-${lang}.svg`), "utf8");
+  const carte = c.carte ? fs.readFileSync(path.join(ICI, "cartes", `${code}-${lang}.svg`), "utf8") : "";   // fiche sans carte (H4)
   const vides = d.sections.filter(s => s.num !== "✓" && !(s.ideas || []).length);
   const secs = d.sections.filter(s => s.num !== "✓" && (s.ideas || []).length);
   const horsCours = ex => /outside the course|from outside|hors du cours|hors cours/i.test(ex || "");
@@ -108,7 +109,7 @@ ${vides.length ? `<div class="partiel">${t.partiel}${vides.map(s => esc(s.num + 
   <div class="kik"><h3>${t.ki}</h3><ul>${d.keyIssues.map(k => `<li>${esc(k)}</li>`).join("")}</ul><h3>${t.kt}</h3><p>${d.keyTerms.map(esc).join(" · ")}</p></div>
 </section>
 ${(c.schemas || [c.schema]).map(sc => `<section class="bloc"><h2>${t.schema}, ${esc(sc.titre[F ? 1 : 0])}</h2>${schema(sc, lang)}</section>`).join("\n")}
-${blocCarte(c.carte, carte, t.carte, lang, c.carte.serie ? `<h3 class="serie-t">${t.serie}</h3>
+${!c.carte ? "" : blocCarte(c.carte, carte, t.carte, lang, c.carte.serie ? `<h3 class="serie-t">${t.serie}</h3>
   <div class="serie${c.carte.monde ? " monde" : ""}" style="--n:${c.carte.serie.length}">${c.carte.serie.map((e, i) => `<figure><div class="svg">${fs.readFileSync(path.join(ICI, "cartes", `${code}-serie${i + 1}-${lang}.svg`), "utf8")}</div><figcaption><b>${esc(e[0][F ? 1 : 0])}</b> ${esc(e[F ? 2 : 1])}</figcaption></figure>`).join("")}</div>` : "")}
 ${(c.zooms || (c.zoom ? [Object.assign({ fichier: "france" }, c.zoom)] : [])).map(z => blocCarte(z, fs.readFileSync(path.join(ICI, "cartes", `${code}-${z.fichier}-${lang}.svg`), "utf8"), z.label ? esc(z.label[F ? 1 : 0]) : t.zoom, lang)).join("\n")}
 <section class="cours"><h2 class="h2c">${t.cours}</h2>
@@ -121,13 +122,43 @@ ${secs.map(s => `<div class="sec"><div class="tete-sec"><h3><span>${esc(s.num)}<
 </body></html>`;
 }
 
+/* fiche condensée (24/12/2026, consigne : « ce que tu dois apprendre par cœur : les idées et leurs exemples avec la carte ;
+   2 feuilles recto verso par chapitre ») : la carte de synthèse, puis chaque idée et son exemple, sans l'explication.
+   La phrase de lien « This shows… » / « Cela montre… » est retirée (l'idée la dit déjà). */
+const exCourt = (ex, aussi) => String(ex || "").split("\n").filter((l, i) => aussi || i === 0)
+  .map(l => l.replace(/\s*(This shows|This is why|Cela montre)[\s\S]*$/, "").replace(/^(Complementary example|Exemple complémentaire)\s*:\s*/, "").trim())
+  .filter(Boolean).map((l, i) => i ? `<span class="aussi">${esc(l)}</span>` : esc(l)).join(" ");
+function ficheCourte(code, lang, aussi) {
+  const d = lire(code), c = CONF[code], F = lang === "fr", m = F && d.fr ? d.fr : d;
+  const secs = d.sections.filter(s => s.num !== "✓" && (s.ideas || []).length);
+  const compl = ex => /^(Complementary example|Exemple complémentaire)|outside the course|hors du cours|hors cours/i.test(ex || "");
+  const cc = c.carte;
+  const svg = cc ? fs.readFileSync(path.join(ICI, "cartes", `${code}-${lang}.svg`), "utf8") : "";
+  const vb = /viewBox="[\d.\s-]*?([\d.]+)\s+([\d.]+)"/.exec(svg), large = !vb || vb[1] / vb[2] >= 1.45;   // carte haute : légende à côté
+  const carte = !cc ? "" : `<section class="carte-c${large ? "" : " cote"}"><h2>${esc(cc.titre[F ? 1 : 0])}</h2><div class="svg">${svg}</div>
+  <div class="leg${cc.cles.length && cc.reperes.length ? "" : " une"}">${cc.cles.length ? `<ul class="cles">${cc.cles.map(k => legendeCle(k, lang)).join("")}</ul>` : ""}${cc.reperes.length ? `<ol class="reperes">${cc.reperes.map(r => `<li>${esc(r[F ? 1 : 0])}</li>`).join("")}</ol>` : ""}</div></section>`;
+  const idee = it => {
+    const ti = F ? it.fr.title : it.title, ex = F ? it.fr.ex : it.example;
+    return `<div class="i"><p class="t">${esc(ti)}</p>${ex ? `<p class="e">${compl(ex) ? `<i class="x">${F ? "compl." : "extra"}</i> ` : ""}${exCourt(ex, aussi)}</p>` : ""}</div>`;
+  };
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${esc(code)} — ${esc(m.title || d.title)}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>${fs.readFileSync(path.join(ICI, "fiche.css"), "utf8")}${fs.readFileSync(path.join(ICI, "fiche-courte.css"), "utf8")}</style></head><body class="court">
+<header class="tete-c"><span class="code">${esc(code)}</span><div><div class="kicker">${F ? "DNL Histoire-Géographie · à savoir par cœur" : "DNL History-Geography · learn by heart"}</div><h1>${esc(m.title || d.title)}</h1></div></header>
+${carte}
+<section class="idees">${secs.map(s => `<h3><span>${esc(s.num)}</span> ${esc(F && s.frTitle ? s.frTitle : s.title)}</h3>${s.ideas.map(idee).join("")}`).join("")}</section>
+</body></html>`;
+}
+
 (async () => {
   const codes = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(CONF);
   const out = path.join(RACINE, "dnl", "fiches");
   fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch();
   const p = await b.newPage();
+  const LONGUE = !!process.env.LONGUE;   // LONGUE=1 : l'ancienne fiche complète (cours entier, annexes)
   for (const code of codes) for (const lang of ["en", "fr"]) {
+    if (!LONGUE) { await courte(p, code, lang, out); continue; }
     const h = fiche(code, lang);
     if (process.env.HTML) fs.writeFileSync(path.join(process.env.HTML, `${code}-${lang}.html`), h);
     await p.setContent(h, { waitUntil: "networkidle" });
@@ -139,3 +170,20 @@ ${secs.map(s => `<div class="sec"><div class="tete-sec"><h3><span>${esc(s.num)}<
   }
   await b.close();
 })();
+
+/* quatre pages au plus : le texte rétrécit de 8,6 à 6,6 pt ; s'il ne tient toujours pas, les lignes « Also » / « Aussi » tombent */
+async function courte(p, code, lang, out) {
+  const f = path.join(out, `${code}-${lang}.pdf`);
+  const pied = `<div style="width:100%;font-family:Arial,sans-serif;font-size:7px;color:#6B6350;padding:0 10mm;display:flex;justify-content:space-between"><span>${esc(code)} · ${lang === "fr" ? "Atlas de révision" : "Revision Atlas"}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`;
+  for (const aussi of [true, false]) {
+    await p.setContent(ficheCourte(code, lang, aussi), { waitUntil: "networkidle" });
+    await p.evaluate(() => document.fonts.ready);
+    for (let t = 8.6; t >= 6.59; t -= 0.2) {
+      await p.evaluate(v => document.documentElement.style.setProperty("--fs", v + "pt"), t);
+      const buf = await p.pdf({ format: "A4", printBackground: true, displayHeaderFooter: true, headerTemplate: "<span></span>", footerTemplate: pied, margin: { top: "9mm", bottom: "11mm", left: "10mm", right: "10mm" } });
+      const n = (buf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) || []).length;
+      if (n <= 4) { fs.writeFileSync(f, buf); console.log(path.relative(RACINE, f), n + " pages · " + t.toFixed(1) + " pt" + (aussi ? "" : " · sans « Also »")); return; }
+    }
+  }
+  throw new Error(code + "-" + lang + " : ne tient pas sur quatre pages");
+}

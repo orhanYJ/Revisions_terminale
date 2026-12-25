@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1A120B">
+<title>Équilibre chimique et sens d'évolution</title>
+<link rel="stylesheet" href="moteur.css?v=4">
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <p><a href="../#anim-equilibre">← Retour au cours</a> · Chapitre 8 : équilibre dynamique, quotient de réaction, constante d'équilibre, critère d'évolution spontanée, ajout d'un réactif, taux d'avancement final</p>
+    <h1>Équilibre chimique et sens d'évolution</h1>
+  </header>
+  <div class="player">
+    <figure class="stage">
+      <svg id="scene" viewBox="0 0 400 430" role="img" aria-label="Animation : estérification de l'acide éthanoïque par l'éthanol vue à l'échelle des molécules ; réactions directe et inverse jusqu'à l'équilibre dynamique ; quotient de réaction qui tend vers la constante d'équilibre ; trois mélanges initiaux qui aboutissent au même quotient final ; mélange de départ qui évolue dans le sens inverse ; ajout d'acide à l'équilibre ; taux d'avancement final">
+        <defs>
+          <radialGradient id="field" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#1E1A2E"/><stop offset=".7" stop-color="#110E1A"/><stop offset="1" stop-color="#08070D"/></radialGradient>
+          <radialGradient id="cyto" gradientUnits="userSpaceOnUse" cx="200" cy="190" r="240"><stop offset="0" stop-color="#1A2E52"/><stop offset="1" stop-color="#0F1B33"/></radialGradient>
+          <radialGradient id="halo"><stop offset="0" stop-color="#FF8B3E" stop-opacity=".65"/><stop offset="1" stop-color="#FF8B3E" stop-opacity="0"/></radialGradient>
+          <radialGradient id="flash"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset=".4" stop-color="#FFE3C4" stop-opacity=".6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+          <filter id="glow" filterUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="530">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <clipPath id="cellClip"><path id="clipP" d="M0 0Z"/></clipPath>
+        </defs>
+        <rect width="400" height="430" fill="url(#field)"/>
+        <g id="world">
+          <g id="cells"></g>
+          <g id="ves" clip-path="url(#cellClip)"></g>
+          <g id="nucleus"></g>
+          <g id="spindle"></g>
+          <g id="chromo" filter="url(#glow)"></g>
+          <g id="letters" font-family="system-ui, sans-serif" font-weight="700" font-size="10.5" fill="#0A1222" text-anchor="middle"></g>
+          <g id="fx"></g>
+          <g id="callouts" font-family="system-ui, sans-serif" text-anchor="middle"></g>
+          <g id="labels" font-family="system-ui, sans-serif" text-anchor="middle"></g>
+        </g>
+      </svg>
+      <button class="bigplay" id="bigplay" type="button">
+        <span class="ic" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M2 1.5v15l13-7.5z" fill="currentColor"/></svg></span>
+        <span id="bigplayLabel">Lancer l'animation</span>
+      </button>
+    </figure>
+    <section class="panel" aria-label="Explications et commandes">
+      <ul class="legend">
+        <li><span class="sw" style="background:#FF7A90;width:12px;height:12px;border-radius:50%"></span>acide éthanoïque CH₃COOH</li>
+        <li><span class="sw" style="background:#6FA8FF;width:11px;height:11px;border-radius:3px"></span>éthanol C₂H₅OH</li>
+        <li><span class="sw" style="background:#FFC23A;width:18px;height:11px;border-radius:6px"></span>éthanoate d'éthyle (ester)</li>
+        <li><span class="sw" style="background:#4FD8E0;width:8px;height:8px;border-radius:50%"></span>eau H₂O</li>
+      </ul>
+      <div class="cap" id="cap" aria-live="polite">
+        <p class="stepno" id="stepNo"></p>
+        <h2 id="capTitle"></h2>
+        <p class="txt" id="capText"></p>
+        <p class="state"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="7" r="2" fill="currentColor"/></svg><span id="capState"></span></p>
+        <div class="capact">
+          <button class="btn" id="optBtn" type="button" hidden></button>
+          <a class="btn primary" id="toQuiz" href="#quiz" hidden>Passer au quiz</a>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="scrub">
+          <input type="range" id="scrub" min="0" max="600" step="1" value="0" aria-label="Position dans l'animation">
+          <div class="ticks" id="ticks"></div>
+        </div>
+        <div class="bar">
+          <div class="side"><span class="time" id="time">0:00</span></div>
+          <button class="ctl" id="prev" type="button" aria-label="Étape précédente"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3v12M15 3 6 9l9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <button class="ctl play" id="play" type="button" aria-label="Lecture"><svg id="playIc" width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"></svg></button>
+          <button class="ctl" id="next" type="button" aria-label="Étape suivante"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15 3v12M3 3l9 6-9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <div class="side r"><button class="ctl" id="mute" type="button" aria-label="Couper le son" aria-pressed="false"><svg id="muteIc" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"></svg></button></div>
+        </div>
+        <label class="switch"><input type="checkbox" id="stepMode"><span class="tr"></span>Pause après chaque étape</label>
+      </div>
+    </section>
+  </div>
+  <p class="note">Une particule dessinée représente 0,10 mol ; les autres molécules du mélange ne sont pas dessinées. Les quantités, le quotient de réaction et le taux d'avancement affichés sont calculés sur les quantités de matière, avec K = 4, valeur usuelle pour l'estérification de l'acide éthanoïque par l'éthanol. Le déroulement dans le temps est schématique et très accéléré : sans catalyseur, à température ambiante, cet équilibre met des mois à s'établir ; avec un chauffage et un catalyseur, il est atteint en quelques heures, sans que K change. Les barres de vitesse ne sont pas à l'échelle : seul leur rapport compte, et elles deviennent égales à l'équilibre. Les quelques réactions dessinées à l'équilibre ne sont qu'un échantillon : en réalité, un très grand nombre de molécules réagissent à chaque instant dans les deux sens.</p>
+  <section class="quiz" id="quiz" aria-labelledby="quizTitle">
+    <h2 id="quizTitle">Vérifie que tu as compris</h2>
+    <div class="qcard" id="qcard">
+      <div id="qMain">
+        <div class="qhead"><span id="qNum"></span><span class="dots" id="qDots"></span></div>
+        <p class="qtext" id="qText"></p>
+        <div class="opts" id="qOpts"></div>
+        <p class="qex" id="qEx" hidden></p>
+        <button class="btn primary" id="qNext" type="button" hidden></button>
+      </div>
+      <div class="qend" id="qEnd" hidden>
+        <p class="big" id="qScore"></p>
+        <p id="qMsg"></p>
+        <button class="btn" id="qAgain" type="button">Recommencer le quiz</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="moteur.js?v=4"></script>
+<script>
+(() => {
+const {clamp, ease, lerp, f, op, flash} = ANIM.H;
+const BLANC = '#F2F5FA', GRIS = '#9C93AE', OR = '#FFD24A', VERT = '#7CE08A', ORANGE = '#FF8B3E', BLEU = '#A8C8FF';
+const C_ACI = '#FF7A90', C_ETH = '#6FA8FF', C_EST = '#FFC23A', C_EAU = '#4FD8E0';
+const kAt = (tt,a,b) => ease(clamp((tt-a)/(b-a),0,1));
+const virg = (x,n=1) => x.toFixed(n).replace('.', ',');
+const vis = (t, a, b) => kAt(t, a, a + .8)*(1 - kAt(t, b - .8, b));
+/* fenêtre d'un texte qui en remplace un autre au même endroit */
+const fen = (t, a, b) => b == null ? kAt(t, a, a + .8) : kAt(t, a, a + .8)*(1 - kAt(t, b - .5, b));
+
+/* ---------- texte : indices notés _{…}, exposants ^{…}, pastille centrée ---------- */
+function riche(txt, size){
+  let ouverts = 0;
+  const s = txt.replace(/([_^])\{([^}]*)\}/g, (m, q, sub) => { ouverts++; const d = q === '_' ? .3 : -.42; return `<tspan dy="${f(d*size)}" font-size="${f(.72*size)}">${sub}</tspan><tspan dy="${f(-d*size)}">`; });
+  return s + '</tspan>'.repeat(ouverts);
+}
+const longueur = txt => txt.replace(/[_^]\{([^}]*)\}/g, (m, sub) => sub.slice(0, Math.ceil(sub.length*.72))).length;
+function pill(x, y, txt, col=BLANC, size=8.6, o=1){
+  if(o <= 0) return '';
+  const w = Math.min(392, longueur(txt)*size*.54 + 18);
+  x = clamp(x, w/2 + 4, 396 - w/2);
+  return `<g opacity="${op(o)}"><rect x="${f(x - w/2)}" y="${f(y - size)}" width="${f(w)}" height="${f(size*2)}" rx="${f(size)}" fill="#0A1222" fill-opacity=".86"/><text x="${f(x)}" y="${f(y)}" dy=".36em" font-size="${size}" font-weight="700" fill="${col}" text-anchor="middle">${riche(txt, size)}</text></g>`;
+}
+function texte(x, y, txt, col, size, o, ancre='middle', poids=700){
+  if(o <= 0) return '';
+  return `<text x="${f(x)}" y="${f(y)}" font-size="${size}" font-weight="${poids}" fill="${col}" text-anchor="${ancre}" opacity="${op(o)}">${riche(txt, size)}</text>`;
+}
+const fmtQ = q => !isFinite(q) ? '∞' : q <= 0 ? '0' : q < 1 ? virg(q, 2) : q < 9.95 ? virg(q, 1) : String(Math.round(q));
+
+/* ---------- la réaction : acide éthanoïque + éthanol ⇄ éthanoate d'éthyle + eau, K = 4 ----------
+   unités internes : une particule = 0,10 mol ; n = [acide, éthanol, ester, eau] */
+const KEQ = 4, KF = .03, VREF = KF*225, W_EV = .5;
+const ACI = 0, ETH = 1, EST = 2, EAU = 3;
+const vd = n => KF*n[0]*n[1], vi = n => KF*n[2]*n[3]/KEQ;
+const quot = n => n[0]*n[1] > 0 ? n[2]*n[3]/(n[0]*n[1]) : Infinity;
+/* avancement d'équilibre (en particules) : (c + x)(d + x) = K (a − x)(b − x) */
+function xEq([a, b, c, d]){
+  const A = 1 - KEQ, B = (c + d) + KEQ*(a + b), Cc = c*d - KEQ*a*b, D = Math.sqrt(B*B - 4*A*Cc);
+  for(const s of [1, -1]){ const x = (-B + s*D)/(2*A); if(x >= -Math.min(c, d) - 1e-9 && x <= Math.min(a, b) + 1e-9) return x; }
+  return 0;
+}
+/* déroulement schématique : x(t) = x_éq (1 − (1 − u)³), u = (t − t0) / T ; vitesses par la loi d'action de masse */
+function segment(base, t0, T){
+  const xe = xEq(base);
+  const x = t => { const u = clamp((t - t0)/T, 0, 1); return xe*(1 - Math.pow(1 - u, 3)); };
+  const n = t => { const v = x(t); return [base[0] - v, base[1] - v, base[2] + v, base[3] + v]; };
+  return {base, t0, T, xe, x, n};
+}
+
+/* ---------- les particules ---------- */
+let graine = 7;
+const rnd = () => (graine = (graine*16807) % 2147483647, (graine - 1)/2147483646);
+const GRILLE = [];
+for(let r = 0; r < 5; r++) for(let c = 0; c < 8; c++) GRILLE.push([32 + c*26 + (r % 2)*5 + (rnd() - .5)*6, 58 + r*31 + (rnd() - .5)*6]);
+const VIDES = [1, 5, 11, 15, 16, 20, 26, 30, 33, 37];           /* places libres, remplies par l'acide ajouté à l'étape 6 */
+const PLEINES = GRILLE.map((_, i) => i).filter(i => !VIDES.includes(i));
+
+/* événements d'un segment : réactions « nettes » (quand l'arrondi de x change) et échanges
+   (une réaction directe et une réaction inverse au même instant), au rythme de la réaction minoritaire */
+function evenements(seg, tA, tB){
+  const ev = [], sg = seg.xe >= 0 ? 1 : -1, N = Math.round(Math.abs(seg.xe));
+  let M = 0, j = 1, kk = 1;
+  for(let t = tA; t < tB; t += .01){
+    const n = seg.n(t);
+    M += (sg > 0 ? vi(n) : vd(n))*.01;
+    while(M >= j - .5){ ev.push({tc:t, ech:true}); j++; }
+    while(kk <= N && Math.abs(seg.x(t)) >= kk - .5){ ev.push({tc:t, ech:false, dir:sg}); kk++; }
+  }
+  return ev;
+}
+/* attribue chaque événement à des particules voisines et libres ; renvoie les éclairs */
+function construire(mols, evs){
+  const type = mols.map(m => m.type0);
+  mols.forEach(m => { m.ch = []; m.mv = []; m.occ = []; });
+  const libre = (i, tc) => mols[i].app + .75 <= tc - W_EV && mols[i].occ.every(c => Math.abs(c - tc) > 2*W_EV + .05);
+  function paire(tA, tB, tc){
+    const L = [];
+    mols.forEach((m, i) => { if(type[i] !== tA || !libre(i, tc)) return;
+      mols.forEach((p, j) => { if(type[j] !== tB || !libre(j, tc)) return; L.push([Math.hypot(m.home[0] - p.home[0], m.home[1] - p.home[1]), i, j]); }); });
+    if(!L.length) return null;
+    L.sort((a, b) => a[0] - b[0]);
+    return L[Math.floor(rnd()*Math.min(3, L.length))];
+  }
+  const eclairs = [];
+  function reagir(tA, tB, nA, nB, tc, sens, ech){
+    const p = paire(tA, tB, tc); if(!p) return;
+    const [, i, j] = p, P = mols[i].home, Q = mols[j].home, Mx = (P[0] + Q[0])/2, My = (P[1] + Q[1])/2;
+    const d = Math.hypot(Q[0] - P[0], Q[1] - P[1]) || 1, ux = (Q[0] - P[0])/d, uy = (Q[1] - P[1])/d;
+    mols[i].mv.push({tc, to:[Mx - ux*7, My - uy*7]}); mols[j].mv.push({tc, to:[Mx + ux*7, My + uy*7]});
+    mols[i].ch.push({tc, type:nA}); mols[j].ch.push({tc, type:nB});
+    mols[i].occ.push(tc); mols[j].occ.push(tc);
+    type[i] = nA; type[j] = nB;
+    eclairs.push({tc, x:Mx, y:My, sens, ech});
+  }
+  evs.sort((a, b) => a.tc - b.tc).forEach(e => {
+    if(e.ech){ reagir(ACI, ETH, EST, EAU, e.tc, 1, true); reagir(EST, EAU, ACI, ETH, e.tc, -1, true); }
+    else if(e.dir > 0) reagir(ACI, ETH, EST, EAU, e.tc, 1, false);
+    else reagir(EST, EAU, ACI, ETH, e.tc, -1, false);
+  });
+  return {mols, eclairs, final:type};
+}
+
+/* expérience 1 (étapes 1-3) : 1,50 mol d'acide + 1,50 mol d'éthanol */
+const SEG1 = segment([15, 15, 0, 0], 1.2, 20);
+const EXP1 = construire(PLEINES.map((g, i) => ({home:GRILLE[g], type0:i % 2 ? ETH : ACI, app:-9})), evenements(SEG1, 1.2, 23.6));
+
+/* étape 4 : trois mélanges */
+const T4 = 38.6, MEL = [
+  {l:'A', col:'#FFB36B', base:[15, 15, 0, 0], init:"1,50 mol d'acide + 1,50 mol d'éthanol"},
+  {l:'B', col:'#B9E36B', base:[15, 30, 0, 0], init:"1,50 mol d'acide + 3,00 mol d'éthanol"},
+  {l:'C', col:'#E6A3FF', base:[10, 20, 5, 10], init:"1,00 mol d'acide + 2,00 mol d'éthanol + 0,50 mol d'ester + 1,00 mol d'eau"}
+];
+MEL.forEach(m => { m.seg = segment(m.base, T4, 7); });
+
+/* expérience 5 : 0,10 mol d'acide, 0,10 mol d'éthanol, 1,40 mol d'ester, 1,40 mol d'eau : Qr = 196 > K */
+const SEG5 = segment([1, 1, 14, 14], 51, 8);
+const types5 = PLEINES.map((g, i) => i % 2 ? EAU : EST); types5[12] = ACI; types5[13] = ETH;
+const EXP5 = construire(PLEINES.map((g, i) => ({home:GRILLE[g], type0:types5[i], app:-9})), evenements(SEG5, 51, 61.2));
+
+/* expérience 6 : on repart de l'équilibre de l'étape 5 et on ajoute 0,90 mol d'acide */
+const T_AJ = 64, T6 = 65.8;
+const SEG6a = segment([5, 5, 10, 10], 62, 1), SEG6 = segment([14, 5, 10, 10], T6, 6.5);
+const mols6 = PLEINES.map((g, i) => ({home:GRILLE[g], type0:EXP5.final[i], app:-9}))
+  .concat(VIDES.slice(0, 9).map((g, i) => ({home:GRILLE[g], type0:ACI, app:T_AJ + i*.1, ajout:true})));
+const EXP6 = construire(mols6, evenements(SEG6a, 62.3, 63.6).concat(evenements(SEG6, T6, 74.4)));
+const poses = t => EXP6.mols.filter(m => m.ajout && m.app + .7 <= t).length;
+function n6(t){
+  if(t < T_AJ) return [5, 5, 10, 10];
+  if(t < T6) return [5 + poses(t), 5, 10, 10];
+  return SEG6.n(t);
+}
+
+function typeA(m, t){ let ty = m.type0; for(const c of m.ch) if(c.tc <= t) ty = c.type; return ty; }
+function posA(m, t, i){
+  let x = m.home[0] + 1.6*Math.sin(t*1.3 + i*1.7), y = m.home[1] + 1.6*Math.cos(t*1.1 + i*2.3);
+  for(const v of m.mv){ const d = Math.abs(t - v.tc); if(d < W_EV){ const u = ease(1 - d/W_EV); x = lerp(x, v.to[0], u); y = lerp(y, v.to[1], u); } }
+  if(m.ajout && t < m.app + .7) y = lerp(14, y, ease(clamp((t - m.app)/.7, 0, 1)));
+  return [x, y];
+}
+function forme(ty, x, y, o){
+  if(o <= 0) return '';
+  const hl = (cx, cy, r) => `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="#FFFFFF" opacity=".35"/>`;
+  let s = `<g opacity="${op(o)}">`;
+  if(ty === ACI) s += `<circle cx="${f(x)}" cy="${f(y)}" r="6.6" fill="${C_ACI}"/>` + hl(x - 2.1, y - 2.2, 2.4);
+  else if(ty === ETH) s += `<rect x="${f(x - 6)}" y="${f(y - 6)}" width="12" height="12" rx="3" fill="${C_ETH}"/>` + hl(x - 2.2, y - 2.2, 2.2);
+  else if(ty === EST) s += `<rect x="${f(x - 9.5)}" y="${f(y - 5.6)}" width="19" height="11.2" rx="5.6" fill="${C_EST}"/>` + hl(x - 5, y - 2, 2.2);
+  else s += `<circle cx="${f(x)}" cy="${f(y)}" r="4.3" fill="${C_EAU}"/>` + hl(x - 1.4, y - 1.5, 1.5);
+  return s + '</g>';
+}
+function dessinerMols(E, t, o){
+  let s = '';
+  E.mols.forEach((m, i) => {
+    if(t < m.app) return;
+    const [x, y] = posA(m, t, i), oa = m.ajout ? clamp((t - m.app)/.25, 0, 1) : 1;
+    s += forme(typeA(m, t), x, y, o*oa);
+  });
+  return s;
+}
+function eclairs(E, t, o){
+  let s = '';
+  for(const e of E.eclairs) if(t > e.tc - .4 && t < e.tc + .9) s += `<g opacity="${op(o)}">${flash(e.x, e.y, e.tc, .7)}</g>`;
+  return s;
+}
+/* petites étiquettes au-dessus des réactions pendant l'équilibre dynamique */
+function etiquettes(E, t, o, tA, tB){
+  let s = '';
+  for(const e of E.eclairs){
+    if(!e.ech || e.tc < tA || e.tc > tB) continue;
+    const oo = o*vis(t, e.tc - .5, e.tc + 1.6); if(oo <= 0) continue;
+    s += pill(clamp(e.x, 52, 198), e.y - 17, e.sens > 0 ? 'un ester se forme' : 'un ester se défait', e.sens > 0 ? ORANGE : BLEU, 7.4, oo);
+  }
+  return s;
+}
+const compter = (E, t) => { let d = 0, r = 0; for(const e of E.eclairs) if(e.tc <= t){ if(e.sens > 0) d++; else r++; } return [d, r]; };
+
+/* ---------- décor commun ---------- */
+const BX = 14, BY = 34, BW = 222, BH = 162;
+function becher(o){
+  if(o <= 0) return '';
+  return `<path d="M${BX} ${BY} L${BX} ${BY + BH} Q${BX} ${BY + BH + 8} ${BX + 8} ${BY + BH + 8} L${BX + BW - 8} ${BY + BH + 8} Q${BX + BW} ${BY + BH + 8} ${BX + BW} ${BY + BH} L${BX + BW} ${BY}" fill="#5AA9FF" fill-opacity=".07" stroke="#9AA3BC" stroke-width="1.4" opacity="${op(o)}"/>`;
+}
+const NOMS = ['acide', 'éthanol', 'ester', 'eau'], COLS = [C_ACI, C_ETH, C_EST, C_EAU];
+/* colonne de droite : quantités de matière, vitesses, nombre de réactions */
+function colonne(n, cpt, o){
+  if(o <= 0) return '';
+  let s = texte(250, 46, 'quantités de matière', GRIS, 8, o, 'start', 600);
+  NOMS.forEach((nm, i) => {
+    const y = 62 + i*18;
+    s += forme(i, 259, y - 3, o);
+    s += texte(272, y, nm, BLANC, 8.8, o, 'start');
+    s += texte(392, y, virg(n[i]/10, 2) + ' mol', COLS[i], 8.8, o, 'end');
+  });
+  s += texte(250, 140, 'vitesse de la réaction', GRIS, 8, o, 'start', 600);
+  const L = v => 142*Math.sqrt(clamp(v/VREF, 0, 1));
+  [[vd(n), 'sens direct', ORANGE, cpt[0]], [vi(n), 'sens inverse', BLEU, cpt[1]]].forEach(([v, nm, col, c], i) => {
+    const y = 156 + i*24;
+    s += texte(250, y, nm, col, 8.4, o, 'start');
+    s += texte(392, y, c + (c > 1 ? ' réactions' : ' réaction'), GRIS, 7.8, o, 'end', 600);
+    s += `<g opacity="${op(o)}"><rect x="250" y="${y + 4}" width="142" height="7" rx="3.5" fill="#2A2438"/><rect x="250" y="${y + 4}" width="${f(L(v))}" height="7" rx="3.5" fill="${col}"/></g>`;
+  });
+  return s;
+}
+/* graphe n = f(t) ; fn(t) renvoie n en particules */
+const GX0 = 44, GX1 = 380, GYB = 298, GYH = 226;
+const gy = m => GYB - m/1.6*(GYB - GYH);
+function axes(o){
+  if(o <= 0) return '';
+  let s = `<g opacity="${op(o)}"><line x1="${GX0}" y1="${GYB}" x2="${GX1}" y2="${GYB}" stroke="#7D8AA8"/><line x1="${GX0}" y1="${GYH - 4}" x2="${GX0}" y2="${GYB}" stroke="#7D8AA8"/>`;
+  for(const m of [.5, 1, 1.5]) s += `<line x1="${GX0 - 3}" y1="${f(gy(m))}" x2="${GX1}" y2="${f(gy(m))}" stroke="#7D8AA8" stroke-opacity=".22"/><text x="${GX0 - 6}" y="${f(gy(m) + 3)}" font-size="7.4" fill="${GRIS}" text-anchor="end">${virg(m, 1)}</text>`;
+  s += `<text x="${GX0 - 6}" y="${GYB + 3}" font-size="7.4" fill="${GRIS}" text-anchor="end">0</text>`;
+  s += `<text x="${GX0 - 6}" y="${GYH - 8}" font-size="7.4" fill="${GRIS}" text-anchor="end">mol</text>`;
+  s += `<text x="${GX1}" y="${GYB + 11}" font-size="7.6" fill="${GRIS}" text-anchor="end">temps</text></g>`;
+  const leg = [['acide', C_ACI, ''], ['éthanol', C_ETH, '4 3'], ['ester', C_EST, ''], ['eau', C_EAU, '4 3']];
+  leg.forEach(([nm, col, da], i) => {
+    const x = 70 + i*78;
+    s += `<line x1="${x}" y1="214" x2="${x + 16}" y2="214" stroke="${col}" stroke-width="2.2" stroke-dasharray="${da}" opacity="${op(o)}"/>`;
+    s += texte(x + 21, 217, nm, col, 8, o, 'start');
+  });
+  return s;
+}
+function courbes(fn, tg0, tg1, tFin, o){
+  if(o <= 0 || tFin <= tg0) return '';
+  const gx = t => GX0 + (t - tg0)/(tg1 - tg0)*(GX1 - GX0);
+  const P = [[], [], [], []];
+  const fin = Math.min(tFin, tg1);
+  for(let t = tg0; t <= fin + 1e-9; t += .08){ const n = fn(t); for(let i = 0; i < 4; i++) P[i].push(`${f(gx(t))} ${f(gy(n[i]/10))}`); }
+  { const n = fn(fin); for(let i = 0; i < 4; i++) P[i].push(`${f(gx(fin))} ${f(gy(n[i]/10))}`); }
+  let s = '';
+  [[0, ''], [2, ''], [1, '4 3'], [3, '4 3']].forEach(([i, da]) => { s += `<path d="M${P[i].join('L')}" fill="none" stroke="${COLS[i]}" stroke-width="2.2" stroke-dasharray="${da}" stroke-linejoin="round" opacity="${op(o)}"/>`; });
+  return s;
+}
+/* échelle logarithmique des valeurs de Qr, de 0,01 à 1 000 */
+const SX0 = 30, SX1 = 370, xq = q => q <= 0 ? SX0 : SX0 + (clamp(Math.log10(q), -2, 3) + 2)/5*(SX1 - SX0);
+function echelle(y, o, curseurs, pile=false){
+  const yt = y + (pile ? 25 : 14), yk = y - (pile ? 24 : 13), yz = y - (pile ? 36 : 25);
+  if(o <= 0) return '';
+  let s = `<g opacity="${op(o)}"><line x1="${SX0}" y1="${y}" x2="${SX1}" y2="${y}" stroke="#C9CEDA" stroke-width="2"/>`;
+  s += `<rect x="${SX0}" y="${y - 4}" width="${f(xq(KEQ) - SX0)}" height="8" fill="${ORANGE}" fill-opacity=".14"/><rect x="${f(xq(KEQ))}" y="${y - 4}" width="${f(SX1 - xq(KEQ))}" height="8" fill="${BLEU}" fill-opacity=".14"/>`;
+  [[.01, '0,01'], [.1, '0,1'], [1, '1'], [10, '10'], [100, '100'], [1000, '1 000']].forEach(([v, l]) => {
+    s += `<line x1="${f(xq(v))}" y1="${y - 4}" x2="${f(xq(v))}" y2="${y + 4}" stroke="#C9CEDA"/><text x="${f(xq(v))}" y="${yt}" font-size="7.4" fill="${GRIS}" text-anchor="middle">${l}</text>`;
+  });
+  s += `<line x1="${f(xq(KEQ))}" y1="${y - 9}" x2="${f(xq(KEQ))}" y2="${y + 7}" stroke="${OR}" stroke-width="2.4"/></g>`;
+  s += texte(xq(KEQ), yk, 'K = 4', OR, 8.8, o);
+  {
+    s += texte(SX0, yz, 'Q_{r} < K : sens direct →', ORANGE, 8.2, o, 'start');
+    s += texte(SX1, yz, '← sens inverse : Q_{r} > K', BLEU, 8.2, o, 'end');
+  }
+  for(const c of curseurs){
+    const x = xq(c.q), oc = o*(c.o == null ? 1 : c.o), yc = y + (c.dy || 0); if(oc <= 0) continue;
+    s += `<g opacity="${op(oc)}"><circle cx="${f(x)}" cy="${yc}" r="${c.l ? 6.8 : 5.6}" fill="${c.col}" stroke="#0A1222" stroke-width="1.4"/>` + (c.l ? `<text x="${f(x)}" y="${yc + 3}" font-size="7.6" font-weight="800" fill="#1A1424" text-anchor="middle">${c.l}</text>` : '') + `</g>`;
+    if(c.txt) s += pill(clamp(x, 60, 340), y + 27, c.txt, c.col, 8.6, oc);
+  }
+  return s;
+}
+
+/* ---------- étape 7 : barres d'avancement ---------- */
+const BARRES = [
+  {titre:'mélange A, K = 4', xf:1.0, xm:1.5, col:'#FFB36B', y:66},
+  {titre:'mélange B (excès d\'éthanol), K = 4', xf:xEq([15, 30, 0, 0])/10, xm:1.5, col:'#B9E36B', y:140},
+  {titre:'mélange A, si K valait 10⁴', xf:1.5*.9901, xm:1.5, col:VERT, y:214}
+];
+
+function draw(c){
+  const {t, k} = c;
+  const st = {};
+  let cells = '', sp = '', chr = '', fx = '', lab = '';
+
+  /* en-tête : l'équation */
+  const vEq = vis(t, -1, 75.2);
+  lab += texte(200, 20, 'CH₃COOH + C₂H₅OH ⇄ CH₃COOC₂H₅ + H₂O', OR, 9.4, vEq);
+
+  /* ===== 1-2 : la réaction, puis l'équilibre dynamique ===== */
+  const v12 = vis(t, -1, 24.6), vg1 = vis(t, -1, 37.2);
+  if(v12 > 0){
+    cells += becher(v12);
+    chr += dessinerMols(EXP1, t, v12);
+    fx += eclairs(EXP1, t, v12);
+    lab += etiquettes(EXP1, t, v12, 13, 24);
+    lab += colonne(SEG1.n(t), compter(EXP1, t), v12);
+    const o1 = v12*(1 - k(11.4, 12));
+    lab += pill(200, 336, 'état initial : 1,50 mol d\'acide et 1,50 mol d\'éthanol, ni ester ni eau', BLANC, 8.2, k(.6, 1.4)*o1);
+    lab += pill(200, 362, 'réaction directe : acide + éthanol → ester + eau', ORANGE, 8.8, k(3, 3.8)*o1);
+    lab += pill(200, 388, 'la vitesse directe diminue : les réactifs se raréfient', BLANC, 8.6, k(6.4, 7.2)*o1);
+    lab += pill(200, 414, 'réaction inverse : ester + eau → acide + éthanol', BLEU, 8.8, k(9, 9.8)*o1);
+    const o2 = v12*k(12.2, 13);
+    lab += pill(200, 336, 'la vitesse inverse augmente, la vitesse directe diminue', BLANC, 8.6, o2);
+    lab += pill(200, 362, 'v_{directe} = v_{inverse} : les quantités ne varient plus', VERT, 8.8, o2*k(20.8, 21.6));
+    lab += pill(200, 388, 'les réactions continuent : équilibre dynamique', OR, 8.8, o2*k(21.6, 22.4));
+    lab += pill(200, 414, 'état final : réactifs et produits sont tous présents', BLANC, 8.6, o2*k(22.4, 23.2));
+  }
+  if(vg1 > 0){
+    lab += axes(vg1);
+    chr += courbes(SEG1.n, 1.2, 24, t, vg1);
+  }
+
+  /* ===== 3 : le quotient de réaction ===== */
+  const v3 = vis(t, 24.2, 37.2);
+  if(v3 > 0){
+    const ts = 1.2 + clamp((t - 25.8)/7.4, 0, 1)*21.8, n = SEG1.n(ts), m = n.map(v => v/10), q = quot(n);
+    lab += texte(200, 44, 'quotient de réaction (c° = 1 mol·L⁻¹)', GRIS, 8.4, v3, 'middle', 600);
+    const of = v3*k(24.6, 25.4);
+    lab += texte(112, 82, 'Q_{r} =', OR, 12, of, 'end');
+    lab += texte(246, 72, '([ester] / c°) × ([eau] / c°)', OR, 9.8, of);
+    lab += `<line x1="122" y1="78" x2="370" y2="78" stroke="${OR}" stroke-width="1.3" opacity="${op(of)}"/>`;
+    lab += texte(246, 93, '([acide] / c°) × ([éthanol] / c°)', OR, 9.8, of);
+    lab += pill(200, 120, 'même volume V : Q_{r} = n_{ester} × n_{eau} / (n_{acide} × n_{éthanol})', BLANC, 8.4, v3*k(25.8, 26.6));
+    const tq = `Q_{r} = (${virg(m[2], 2)} × ${virg(m[3], 2)}) / (${virg(m[0], 2)} × ${virg(m[1], 2)}) = ${fmtQ(q)}`;
+    lab += pill(200, 152, tq, VERT, 9.6, v3*k(26.6, 27.4));
+    lab += pill(200, 184, 'à l\'équilibre : Q_{r,éq} = 4,0, c\'est la constante d\'équilibre K', OR, 8.8, v3*k(33.4, 34.2));
+    /* curseur sur le graphe */
+    const gx = GX0 + (ts - 1.2)/22.8*(GX1 - GX0), oc = v3*k(25.6, 26.2);
+    sp += `<line x1="${f(gx)}" y1="${GYH - 4}" x2="${f(gx)}" y2="${GYB}" stroke="${VERT}" stroke-width="1.6" opacity="${op(oc)}"/>`;
+    fx += [0, 2].map(i => `<circle cx="${f(gx)}" cy="${f(gy(m[i]))}" r="3.8" fill="${COLS[i]}" opacity="${op(oc)}"/>`).join('');
+    lab += echelle(352, v3*k(27, 27.8), [{q, col:VERT}]);
+    lab += pill(200, 400, 'Q_{r} < K : le système évolue dans le sens direct', ORANGE, 8.8, v3*fen(t, 28, 33.6));
+    lab += pill(200, 400, 'Q_{r} = K : état d\'équilibre, plus d\'évolution', VERT, 8.8, v3*fen(t, 33.6));
+    lab += pill(200, 421, 'K ne dépend que de la réaction et de la température', OR, 8.6, v3*k(34.6, 35.4));
+  }
+
+  /* ===== 4 : trois mélanges, une même valeur finale ===== */
+  const v4 = vis(t, 37, 50.2);
+  if(v4 > 0){
+    MEL.forEach((M, i) => {
+      const yb = 46 + i*62, o = v4*k(37.4 + i*.5, 38.2 + i*.5), n = M.seg.n(t), m = n.map(v => v/10), q = quot(n), fini = k(45.6, 46.2);
+      sp += `<rect x="14" y="${yb - 12}" width="372" height="54" rx="10" fill="#0A1222" fill-opacity=".55" stroke="${M.col}" stroke-opacity=".45" opacity="${op(o)}"/>`;
+      sp += `<g opacity="${op(o)}"><circle cx="30" cy="${yb + 4}" r="8.5" fill="${M.col}"/><text x="30" y="${yb + 7.4}" font-size="9.5" font-weight="800" fill="#1A1424" text-anchor="middle">${M.l}</text></g>`;
+      lab += texte(46, yb + 3, M.init, BLANC, i === 2 ? 7.9 : 8.6, o, 'start');
+      lab += texte(46, yb + 19, `acide ${virg(m[0], 2)} · éthanol ${virg(m[1], 2)} · ester ${virg(m[2], 2)} · eau ${virg(m[3], 2)} (mol)`, GRIS, 7.8, o, 'start', 600);
+      lab += texte(46, yb + 34, 'Q_{r} = ' + fmtQ(q), M.col, 9.4, o, 'start');
+      lab += texte(380, yb + 34, 'équilibre atteint', VERT, 8.2, o*fini, 'end');
+    });
+    lab += echelle(262, v4*k(38.4, 39.2), MEL.map((M, i) => ({q:quot(M.seg.n(t)), col:M.col, l:M.l, dy:(i - 1)*12})), true);
+    lab += pill(200, 316, 'au départ, Q_{r} < K pour A, B et C : évolution dans le sens direct', ORANGE, 8.4, v4*k(39.4, 40.2));
+    lab += pill(200, 344, 'les compositions finales sont différentes', BLANC, 8.8, v4*k(46.2, 47));
+    lab += pill(200, 372, 'même valeur finale : Q_{r,éq} = K = 4,0', VERT, 9.2, v4*k(46.8, 47.6));
+    lab += pill(200, 400, 'Q_{r,éq} ne dépend pas de la composition initiale', OR, 8.8, v4*k(47.6, 48.4));
+  }
+
+  /* ===== 5-6 : départ avec Qr > K, puis ajout d'acide à l'équilibre ===== */
+  const v56 = vis(t, 50, 75.2);
+  if(v56 > 0){
+    const six = t >= 62, E = six ? EXP6 : EXP5, n = six ? n6(t) : SEG5.n(t), q = quot(n);
+    cells += becher(v56);
+    chr += dessinerMols(E, t, v56);
+    fx += eclairs(E, t, v56);
+    lab += colonne(n, compter(E, t), v56);
+    lab += axes(v56);
+    chr += courbes(SEG5.n, 50.6, 62, t, v56*(1 - k(61.6, 62.2)));
+    chr += courbes(n6, 62, 75, t, v56*k(61.8, 62.4));
+    lab += echelle(352, v56*k(50.4, 51.2), [{q, col:six ? (q < KEQ - .05 ? ORANGE : VERT) : (q > KEQ + .05 ? BLEU : VERT), txt:'Q_{r} = ' + fmtQ(q)}]);
+    /* étape 5 */
+    const o5 = v56*(1 - k(61.6, 62.2));
+    lab += pill(200, 400, 'au départ : Q_{r} = (1,40 × 1,40) / (0,10 × 0,10) = 196 > K', BLEU, 8.8, o5*fen(t, 50.8, 58.8));
+    lab += pill(200, 400, 'Q_{r} = K : même état final que le mélange A', VERT, 8.8, o5*fen(t, 59.2));
+    lab += pill(200, 421, 'Q_{r} > K : évolution dans le sens inverse', BLEU, 8.8, o5*k(52, 52.8));
+    /* étape 6 */
+    const o6 = v56*k(62, 62.6);
+    lab += pill(200, 400, 'équilibre : on ajoute 0,90 mol d\'acide', BLANC, 8.8, o6*fen(t, 62.4, 65.8));
+    lab += pill(200, 400, 'Q_{r} = (1,00 × 1,00) / (1,40 × 0,50) = 1,4 < K', ORANGE, 8.8, o6*fen(t, 65.8, 72.4));
+    lab += pill(200, 400, 'nouvel équilibre : Q_{r,éq} = (1,20 × 1,20) / (1,20 × 0,30) = 4,0', VERT, 8.4, o6*fen(t, 72.6));
+    lab += pill(200, 421, 'sens direct : l\'éthanol restant réagit (0,50 → 0,30 mol)', ORANGE, 8.6, o6*fen(t, 66.8, 72.4));
+    lab += pill(200, 421, 'il restait de l\'éthanol : tous les réactifs étaient présents', VERT, 8.6, o6*fen(t, 72.8));
+    lab += pill(125, 37, '+ 0,90 mol d\'acide', C_ACI, 8.4, v56*vis(t, 63.6, 67));
+  }
+
+  /* ===== 7 : taux d'avancement final ===== */
+  const v7 = vis(t, 75, 86.2);
+  if(v7 > 0){
+    lab += texte(200, 26, 'taux d\'avancement final : τ = x_{f} / x_{max}', OR, 10, v7);
+    BARRES.forEach((B, i) => {
+      const o = v7*k(75.6 + i*1.6, 76.4 + i*1.6), g = kAt(t, 76.2 + i*1.6, 77.8 + i*1.6), y = B.y, L = 320;
+      lab += texte(40, y, B.titre, BLANC, 8.8, o, 'start');
+      sp += `<g opacity="${op(o)}"><rect x="40" y="${y + 10}" width="${L}" height="16" rx="5" fill="none" stroke="#C9CEDA" stroke-dasharray="4 3"/><rect x="40" y="${y + 10}" width="${f(L*B.xf/B.xm*g)}" height="16" rx="5" fill="${B.col}" fill-opacity=".85"/></g>`;
+      lab += texte(360, y + 40, 'x_{max} = ' + virg(B.xm, 2) + ' mol', GRIS, 8, o, 'end', 600);
+      lab += texte(40, y + 40, 'x_{f} = ' + virg(B.xf*g, 2) + ' mol', B.col, 8.4, o, 'start');
+      lab += pill(200, y + 58, 'τ = ' + virg(B.xf, 2) + ' / ' + virg(B.xm, 2) + ' = ' + virg(B.xf/B.xm, 2), B.col, 9, o*k(77.8 + i*1.6, 78.4 + i*1.6));
+    });
+    lab += pill(200, 312, 'τ < 1 : transformation non totale, réactifs et produits coexistent', BLANC, 8.4, v7*k(81, 81.8));
+    lab += pill(200, 340, 'τ dépend du mélange initial, K n\'en dépend pas', VERT, 8.8, v7*k(82, 82.8));
+    lab += pill(200, 368, 'K > 10⁴ : transformation considérée comme totale', OR, 8.8, v7*k(83, 83.8));
+  }
+
+  /* ===== 8 : bilan ===== */
+  const v8 = vis(t, 86, 99);
+  if(v8 > 0){
+    lab += texte(200, 22, 'à retenir', GRIS, 9.4, v8, 'middle', 700);
+    const L = [
+      ['transformation non totale : réactifs et produits coexistent à l\'état final', BLANC],
+      ['équilibre dynamique : v_{directe} = v_{inverse}, quantités constantes', OR],
+      ['Q_{r} = ([C]/c°)^{c} ([D]/c°)^{d} / (([A]/c°)^{a} ([B]/c°)^{b}), sans unité', OR],
+      ['solides et solvant ne figurent pas dans Q_{r}', GRIS],
+      ['à l\'équilibre : Q_{r,éq} = K, qui ne dépend que de la réaction et de T', VERT],
+      ['Q_{r} < K : sens direct ; Q_{r} > K : sens inverse ; Q_{r} = K : équilibre', VERT],
+      ['ajout d\'un réactif à l\'équilibre : Q_{r} < K, le système repart', ORANGE],
+      ['τ = x_{f} / x_{max} < 1 pour une transformation non totale', BLEU],
+      ['K > 10⁴ : transformation considérée comme totale', BLANC]
+    ];
+    L.forEach(([txt, col], i) => { lab += pill(200, 54 + i*41, txt, col, 8.4, v8*k(86.6 + i*.9, 87.4 + i*.9)); });
+  }
+  return {cells, sp, chr, fx, lab, st};
+}
+
+const SCENES = [
+ {t:0, e:12, title:"1. Un mélange qui réagit",
+  text:"On mélange 1,50 mol d'acide éthanoïque CH<sub>3</sub>COOH et 1,50 mol d'éthanol C<sub>2</sub>H<sub>5</sub>OH. Ils réagissent pour former un ester, l'éthanoate d'éthyle CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>, et de l'eau : c'est une <strong>estérification</strong>. Au départ, il n'y a ni ester ni eau : seule la <strong>réaction directe</strong>, de gauche à droite, peut avoir lieu. Sa vitesse est grande au début, puis elle diminue à mesure que l'acide et l'éthanol se raréfient. Dès que de l'ester et de l'eau sont présents, la <strong>réaction inverse</strong> devient possible.",
+  state:"Au départ, seule la réaction directe a lieu"},
+ {t:12, e:24, title:"2. Le sens inverse et l'équilibre dynamique",
+  text:"L'ester et l'eau réagissent ensemble pour redonner de l'acide et de l'éthanol. La vitesse de la réaction inverse augmente pendant que celle de la réaction directe diminue. Quand les deux vitesses sont <strong>égales</strong>, les quantités ne varient plus : il reste 0,50 mol d'acide et 0,50 mol d'éthanol, il s'est formé 1,00 mol d'ester et 1,00 mol d'eau. Les molécules continuent pourtant de réagir dans les deux sens : c'est un <strong>équilibre dynamique</strong>. La transformation n'est pas totale : <strong>tous les réactifs et tous les produits</strong> sont présents à l'état final.",
+  state:"Équilibre dynamique : vitesses égales dans les deux sens, quantités constantes"},
+ {t:24, e:37, title:"3. Le quotient de réaction tend vers K",
+  text:"Pour une réaction a A + b B ⇄ c C + d D, le <strong>quotient de réaction</strong> vaut Q<sub>r</sub> = ([C]/c°)<sup>c</sup> × ([D]/c°)<sup>d</sup> / (([A]/c°)<sup>a</sup> × ([B]/c°)<sup>b</sup>), sans unité, avec c° = 1 mol·L<sup>−1</sup>. Ici, tous les coefficients valent 1, et l'eau est un produit, pas le solvant : elle figure dans Q<sub>r</sub>. Les quatre espèces occupent le même volume, qui se simplifie : on calcule Q<sub>r</sub> avec les quantités de matière. Q<sub>r</sub> part de 0, augmente pendant l'évolution et se stabilise à l'équilibre : Q<sub>r,éq</sub> = (1,00 × 1,00) / (0,50 × 0,50) = <strong>4,0</strong>. C'est la <strong>constante d'équilibre K</strong>, qui ne dépend que de la réaction et de la température. Tant que Q<sub>r</sub> &lt; K, le système évolue dans le <strong>sens direct</strong>.",
+  state:"Qr < K : sens direct, jusqu'à Qr,éq = K"},
+ {t:37, e:50, title:"4. Trois mélanges, une même constante K",
+  text:"On recommence, à la même température, avec trois mélanges initiaux différents : A (celui des étapes 1 à 3), B (deux fois plus d'éthanol) et C (qui contient déjà de l'ester et de l'eau, avec Q<sub>r</sub> = (0,50 × 1,00) / (1,00 × 2,00) = 0,25 au départ). Dans les trois cas, Q<sub>r</sub> &lt; K au départ et le système évolue dans le sens direct. Les compositions finales sont différentes, mais le quotient de réaction final est le même : <strong>Q<sub>r,éq</sub> = K = 4,0</strong>. À température donnée, Q<sub>r,éq</sub> <strong>ne dépend pas de la composition initiale</strong>.",
+  state:"Même température : même Qr,éq = K, quelles que soient les quantités de départ"},
+ {t:50, e:62, title:"5. Départ avec Qr > K : sens inverse",
+  text:"Ce mélange contient 1,40 mol d'ester, 1,40 mol d'eau et seulement 0,10 mol d'acide et 0,10 mol d'éthanol : Q<sub>r</sub> = (1,40 × 1,40) / (0,10 × 0,10) = 196, bien plus grand que K = 4. La réaction inverse l'emporte : l'ester et l'eau sont consommés, l'acide et l'éthanol se forment, et Q<sub>r</sub> <strong>diminue</strong> jusqu'à K. Le système évolue spontanément dans le <strong>sens inverse</strong> (ou sens indirect). Il contient les mêmes atomes que le mélange A et aboutit au même état final : 0,50 mol d'acide, 0,50 mol d'éthanol, 1,00 mol d'ester et 1,00 mol d'eau.",
+  state:"Qr > K : évolution spontanée dans le sens inverse"},
+ {t:62, e:75, title:"6. Ajouter un réactif à l'équilibre",
+  text:"On part de cet état d'équilibre et on ajoute 0,90 mol d'acide éthanoïque. Q<sub>r</sub> tombe à (1,00 × 1,00) / (1,40 × 0,50) = 1,4 : il devient inférieur à K, et le système <strong>repart dans le sens direct</strong>. L'acide ajouté réagit avec l'éthanol qui restait, dont la quantité passe de 0,50 à 0,30 mol. Si la transformation avait été totale, il n'y aurait plus eu d'éthanol et l'ajout d'acide n'aurait rien changé : ce nouvel ajout montre que <strong>tous les réactifs étaient encore présents</strong> à l'état final. Nouvel équilibre : Q<sub>r,éq</sub> = (1,20 × 1,20) / (1,20 × 0,30) = 4,0 = K.",
+  state:"Ajout d'un réactif : Qr < K, nouvelle évolution dans le sens direct"},
+ {t:75, e:86, title:"7. Le taux d'avancement final",
+  text:"L'avancement maximal x<sub>max</sub> est celui qu'on atteindrait si la réaction était totale, c'est-à-dire si le réactif limitant était entièrement consommé. Pour le mélange A, x<sub>max</sub> = 1,50 mol, mais l'avancement final n'est que x<sub>f</sub> = 1,00 mol : le <strong>taux d'avancement final</strong> vaut τ = x<sub>f</sub> / x<sub>max</sub> = 1,00 / 1,50 = <strong>0,67</strong>. Pour le mélange B, en excès d'éthanol, τ = 1,27 / 1,50 = 0,85 : τ dépend du mélange initial, alors que K n'en dépend pas. Un taux τ &lt; 1 caractérise une transformation non totale. Une réaction de constante K &gt; 10<sup>4</sup> est considérée comme totale : avec K = 10<sup>4</sup>, le mélange A donnerait déjà τ = 0,99.",
+  state:"τ = xf / xmax < 1 : transformation non totale"},
+ {t:86, e:98, title:"8. Bilan",
+  text:"Une transformation non totale aboutit à un <strong>équilibre dynamique</strong> : les réactions directe et inverse ont lieu à la même vitesse, et tous les réactifs et produits coexistent. Le <strong>quotient de réaction</strong> Q<sub>r</sub> évolue jusqu'à la <strong>constante d'équilibre K</strong>, qui ne dépend que de la réaction et de la température, pas de la composition initiale. En comparant Q<sub>r</sub> à K, on prévoit le <strong>sens d'évolution spontanée</strong> : sens direct si Q<sub>r</sub> &lt; K, sens inverse si Q<sub>r</sub> &gt; K, aucune évolution si Q<sub>r</sub> = K. Le taux d'avancement final τ = x<sub>f</sub> / x<sub>max</sub> est inférieur à 1 ; si K &gt; 10<sup>4</sup>, la transformation est considérée comme totale.",
+  state:"Qr comparé à K : sens d'évolution spontanée"}
+];
+
+const CALL = [
+];
+
+const CUES = [[.2,'step'],[1.6,'pop'],[2.4,'pop'],[12.2,'step'],[21.4,'good'],[24.4,'step'],[27,'whoosh'],[34,'good'],[37.2,'step'],[39,'whoosh'],[46.4,'good'],[50.2,'step'],[51.4,'whoosh'],[59.4,'good'],[62.2,'step'],[64,'dup'],[66,'whoosh'],[72.8,'good'],[75.2,'step'],[78,'pinch'],[86.2,'step'],[95.6,'final']];
+
+const QUIZ = [
+ {q:"On mélange 1,50 mol d'acide éthanoïque et 1,50 mol d'éthanol. À l'équilibre, il s'est formé 1,00 mol d'ester. Le taux d'avancement final vaut…",
+  o:["0,33 : la transformation n'est pas totale","0,67 : la transformation n'est pas totale","1,00 : la transformation est bien totale"], a:1,
+  ex:"x<sub>max</sub> = 1,50 mol (les deux réactifs s'épuiseraient en même temps) et x<sub>f</sub> = 1,00 mol, donc τ = 1,00 / 1,50 = 0,67. La valeur 0,33 est la part d'acide qui reste, pas le taux d'avancement."},
+ {q:"Un mélange d'estérification a atteint l'équilibre : les quantités ne varient plus. À l'échelle des molécules…",
+  o:["les réactions directe et inverse continuent, à la même vitesse","les réactions directe et inverse se sont arrêtées toutes les deux","seule la réaction inverse continue, aussi vite qu'au départ"], a:0,
+  ex:"C'est un équilibre dynamique : à chaque instant, autant d'ester se forme qu'il s'en décompose. Les deux vitesses sont égales, donc les quantités restent constantes."},
+ {q:"Deux mélanges initiaux différents d'acide éthanoïque et d'éthanol évoluent à la même température. À l'équilibre…",
+  o:["les compositions finales sont égales, les quotients Qr,éq diffèrent","les quotients Qr,éq et les compositions finales sont tous égaux","les quotients Qr,éq sont égaux, les compositions finales diffèrent"], a:2,
+  ex:"Q<sub>r,éq</sub> = K ne dépend que de la réaction et de la température. Les compositions finales, elles, dépendent du mélange de départ : avec plus d'éthanol, on obtient 1,27 mol d'ester au lieu de 1,00 mol."},
+ {q:"À l'équilibre, un mélange contient 0,50 mol d'acide, 0,50 mol d'éthanol, 1,00 mol d'ester et 1,00 mol d'eau (K = 4). On ajoute 0,90 mol d'acide. Juste après l'ajout, Qr vaut…",
+  o:["0,70 : inférieur à K, évolution dans le sens direct","1,4 : inférieur à K, évolution dans le sens direct","4,0 : égal à K, le système reste à l'équilibre"], a:1,
+  ex:"Q<sub>r</sub> = (1,00 × 1,00) / (1,40 × 0,50) = 1,4 &lt; K : le système évolue dans le sens direct et consomme une partie de l'éthanol restant. Nouvel équilibre : 1,20 mol d'acide, 0,30 mol d'éthanol, 1,20 mol d'ester et 1,20 mol d'eau, Q<sub>r,éq</sub> = 4,0. La valeur 0,70 vient d'un quotient écrit à l'envers."}
+];
+
+ANIM.lancer({id:'equilibre', END:98, SCENES, CALL, CUES, QUIZ, draw, graine:23});
+})();
+</script>
+</body>
+</html>
