@@ -39,13 +39,41 @@
     };
   }
 
+  /* Fondu de secours : en mode léger ou sous « réduire les animations », un changement d'écran n'est jamais
+     une coupure nette. LEGER.fondu(fn, {el}) fait le changement fn() dans une transition de vue réduite à
+     un fondu (la nouvelle vue monte en 0,2 s par-dessus l'ancienne, opacité seule) ; sans transition de vue,
+     l'élément el (ou le corps de la page) remonte de 0,25 à 1 d'opacité. Les couches de mouvement des sites
+     l'appellent à la place de fn() quand leur propre transition est refusée. */
+  var calmeReel = mm ? mm("(prefers-reduced-motion: reduce)") : null;
+  L.calme = function () { return L.actif || !!(calmeReel && calmeReel.matches); };
+  L.fondu = function (fn, o) {
+    o = o || {};
+    if (document.hidden || !document.body) { fn(); return null; }
+    if (document.startViewTransition && !o.sansVT) {
+      R.setAttribute("data-fondu", "");
+      var t;
+      try { t = document.startViewTransition(function () { fn(); }); }
+      catch (e) { R.removeAttribute("data-fondu"); fn(); return null; }
+      var fin = function () { if (!L._vt || L._vt === t) R.removeAttribute("data-fondu"); };
+      L._vt = t;
+      t.finished.then(fin, fin);
+      return t;
+    }
+    fn();
+    var el = o.el;
+    if (typeof el === "string") el = document.querySelector(el);
+    el = el || document.body;
+    if (el && el.animate) try { el.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 220, easing: "ease-out" }); } catch (e) {}
+    return null;
+  };
+
   L.passer = function (garder) {
     if (L.actif) return;
     L.actif = true;
     R.classList.add("leger");
     R.classList.remove("mo");
-    var vt = document.getElementById("vt-pages");   /* plus de transition entre les pages (outils/leger/pages.js) */
-    if (vt) vt.remove();
+    var vt = document.getElementById("vt-pages");   /* entre deux pages : fondu simple (outils/leger/pages.js) */
+    if (vt && window.VT_PAGES_FONDU) vt.textContent = window.VT_PAGES_FONDU;
     if (garder) ecrire("animations-auto", "leger");
     suivis.forEach(function (s) {
       try {

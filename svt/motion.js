@@ -347,9 +347,15 @@ function origine(el){
   return [innerWidth / 2, innerHeight / 3];
 }
 function vtFin(){ vtEnCours = false; vtAttente = false; R.removeAttribute("data-vt"); R.removeAttribute("data-vt-sens"); }
+/* mode léger ou « réduire les animations » : jamais de coupure, un fondu court (LEGER.fondu, outils/leger) */
+function vtCalme(){ return calme() || R.classList.contains("leger"); }
+function fonduPossible(){ return vtCalme() && !vtEnCours && !document.hidden && !!(window.LEGER && LEGER.fondu); }
 function vt(type, fn, o){
   o = o || {};
-  if(!vtPossible()){ fn(); return false; }
+  if(!vtPossible()){
+    if(fonduPossible()){ LEGER.fondu(fn, {el:vue}); return true; }
+    fn(); return false;
+  }
   var p = o.point || origine(o.el), W = innerWidth, H = innerHeight;
   R.style.setProperty("--vt-x", Math.round(p[0]) + "px");
   R.style.setProperty("--vt-y", Math.round(p[1]) + "px");
@@ -389,7 +395,7 @@ window.SVT_HASH = function(e){
   var avant = routeDe(e.oldURL), apres = routeDe(e.newURL);
   var arriere = pile.length > 1 && pile[pile.length - 2] === apres;
   if(arriere) pile.pop(); else { pile.push(apres); if(pile.length > 40) pile.shift(); }
-  if(!vtPossible()) return;
+  if(!vtPossible() && !fonduPossible()) return;
   var pa = profondeur(avant), pn = profondeur(apres), type = "page", sens = "";
   var ca = G.CH[avant], cn = G.CH[apres];
   if(pn === pa && ca && cn && ca.kind === cn.kind && G.ORDER[ca.kind]){
@@ -410,7 +416,7 @@ window.SVT_HASH = function(e){
 /* thème clair / sombre : il éclot depuis le bouton */
 document.addEventListener("click", function(e){
   var b = e.target && e.target.closest ? e.target.closest("#themebtn") : null;
-  if(!b || typeof b.onclick !== "function" || !vtPossible()) return;
+  if(!b || typeof b.onclick !== "function" || !(vtPossible() || fonduPossible())) return;
   e.stopImmediatePropagation();
   vt("theme", function(){ b.onclick.call(b, e); }, {el:b});
 }, true);
