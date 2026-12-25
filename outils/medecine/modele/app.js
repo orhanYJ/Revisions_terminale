@@ -126,8 +126,10 @@ function glOuvrir(id, ancre) {
   if (ancre) glAncre = ancre;
   document.querySelectorAll(".gl.act").forEach(function (x) { x.classList.remove("act"); });
   if (glAncre) glAncre.classList.add("act");
+  var deja = pop.classList.contains("on");
   pop.classList.add("on");
   glPlacer();
+  if (!deja) apparait(pop, 160);
   pop.querySelector(".glclose").onclick = glFermer;
   pop.querySelectorAll(".glvoir button").forEach(function (b) { b.onclick = function (ev) { ev.stopPropagation(); glOuvrir(b.getAttribute("data-v")); }; });
 }
@@ -562,16 +564,62 @@ function parcoursHTML(m, pro) {
   return h;
 }
 
+
+/* ---------- transitions entre les écrans (comme Wordsmith) ----------
+   transition(type, maj) : la mise à jour passe dans une transition de vue (data-vt sur <html> le temps
+   du passage, styles dans ajouts.css) ; en mode léger ou sous « réduire les animations », jamais de
+   coupure : la nouvelle vue monte en fondu (LEGER.fondu de leger.js) ; navigateur sans transition de
+   vue : elle se fait tout de suite, les animations d'entrée des écrans prennent le relais. */
+function calmeMv() { var R = document.documentElement; return !R.classList.contains("mo") || R.classList.contains("leger"); }
+var fonduEnCours = false;
+function fonduPossible() { return !!(window.LEGER && window.LEGER.fondu) && !document.hidden && !fonduEnCours; }
+function fondu(maj, el) {
+  if (!fonduPossible()) { maj(); return; }
+  fonduEnCours = true;
+  var t = null;
+  try { t = window.LEGER.fondu(maj, { el: el }); } catch (e) { fonduEnCours = false; throw e; }
+  function fin() { fonduEnCours = false; }
+  if (t && t.finished) t.finished.then(fin, fin); else fin();
+}
+/* petit élément (fenêtre, pied de la séance, bulle du lexique) : un fondu d'opacité, seulement en mode calme */
+function apparait(el, ms, de) {
+  if (!el || !el.animate || !calmeMv() || document.hidden || fonduEnCours) return;
+  try { el.animate([{ opacity: de || 0 }, { opacity: 1 }], { duration: ms || 180, easing: "ease-out" }); } catch (e) {}
+}
+function transition(type, maj) {
+  var R = document.documentElement;
+  if (!type) { maj(); return; }
+  if (calmeMv()) { fondu(maj); return; }
+  if (document.hidden || !document.startViewTransition) { maj(); return; }
+  R.setAttribute("data-vt", type);
+  var vt;
+  try { vt = document.startViewTransition(maj); } catch (e) { R.removeAttribute("data-vt"); maj(); return; }
+  vt.ready.catch(function () {});
+  function fin() { if (R.getAttribute("data-vt") === type) R.removeAttribute("data-vt"); }
+  vt.finished.then(fin, fin);
+}
+
 /* ---------- feuille du bas : départ d'une leçon ou d'un examen ---------- */
-var modale = document.getElementById("modale");
+var modale = document.getElementById("modale"), jetonModale = 0;
 function ouvrirModale(html) {
+  jetonModale++;
   document.getElementById("m-corps").innerHTML = html;
   modale.classList.add("on");
+  apparait(modale, 200);
   document.body.classList.add("sans-ia");
   history.pushState({ fiche: 1 }, "");
   modale.querySelector(".fermer").focus();
 }
-function fermerModale(retour) { if (!modale.classList.contains("on")) return; modale.classList.remove("on"); document.body.classList.remove("sans-ia"); if (!retour) history.back(); }
+function fermerModale(retour) {
+  if (!modale.classList.contains("on") || modale._ferme === jetonModale) return;
+  var j = modale._ferme = jetonModale;
+  transition("fiche", function () {
+    if (j !== jetonModale) return;   /* une autre feuille s'est ouverte entre-temps */
+    modale.classList.remove("on");
+    if (!S) document.body.classList.remove("sans-ia");
+  });
+  if (!retour) history.back();
+}
 modale.addEventListener("click", function (e) { if (e.target === modale || e.target.classList.contains("fermer")) fermerModale(); });
 function ouvrirDepart(id) {
   var l = LECON[id], c = l.ch, fait = etat.lecons[id];
@@ -758,7 +806,7 @@ function rendreProfil() {
   document.getElementById("son").onchange = function () { etat.son = this.checked; enregistrer(); if (this.checked) son("ok"); };
   document.querySelectorAll("[data-theme-choix]").forEach(function (b) {
     b.onclick = function () {
-      etat.theme = b.getAttribute("data-theme-choix"); enregistrer(); appliquerTheme();
+      etat.theme = b.getAttribute("data-theme-choix"); enregistrer(); transition("theme", appliquerTheme);
       document.querySelectorAll("[data-theme-choix]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
       animerBlot(b.querySelector(".blot"), "saute"); son("ok");
     };
@@ -781,7 +829,14 @@ document.getElementById("f-import").addEventListener("change", function (e) {
 });
 
 function rendreTout() { rendreAccueil(); rendreCours(); rendreProfil(); majBarre(); }
+var ORDRE_VUES = ["accueil", "cours", "profil"], vueCourante = "accueil";
 function montrer(v) {
+  var a = ORDRE_VUES.indexOf(vueCourante), b = ORDRE_VUES.indexOf(v);
+  vueCourante = v;
+  document.documentElement.setAttribute("data-vt-sens", b < a ? "arriere" : "avant");
+  transition(a === b || S ? "" : "onglet", function () { montrerVue(v); });
+}
+function montrerVue(v) {
   document.querySelectorAll(".vue").forEach(function (s) { s.classList.toggle("on", s.id === "v-" + v); });
   document.querySelectorAll("nav.bas button").forEach(function (b) {
     if (b.getAttribute("data-vue") === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
@@ -804,13 +859,21 @@ document.querySelectorAll("nav.bas button").forEach(function (b) { b.onclick = f
 var S = null;
 var seanceEl = document.getElementById("seance"), corps = document.getElementById("s-corps");
 
+/* l'écran de séance monte par-dessus l'accueil ; le contenu de la première étape est déjà en place */
 function ouvrirSeance() {
   majCombo();
-  seanceEl.classList.add("on");
-  document.body.classList.add("sans-ia", "en-seance");
-  document.body.style.overflow = "hidden";
   history.pushState({ seance: 1 }, "");
-  etape();
+  corps.textContent = "";
+  var s0 = S;
+  transition("seance", function () {
+    if (S !== s0 || !S) return;
+    jetonModale++;
+    modale.classList.remove("on");
+    seanceEl.classList.add("on");
+    document.body.classList.add("sans-ia", "en-seance");
+    document.body.style.overflow = "hidden";
+    etape();
+  });
 }
 function nouvelleS(type, etapes, extra) {
   var s = { type: type, etapes: etapes, j: 0, reprises: {}, bons: 0, total: 0, rates: [], xp: 0, combo: 0, comboMax: 0, xpAvant: etat.xp || 0, points: 0, nq: 0 };
@@ -1074,6 +1137,7 @@ function reagir(bon) {
 function colorerPied() {
   var p = document.getElementById("pied"), r = corps.querySelector(".retour");
   if (p) p.className = "pied " + (r ? (r.classList.contains("ok") ? "ok" : r.classList.contains("ko") ? "ko" : "presque") : "");
+  if (p && r) apparait(p, 180, 0.35);
 }
 function majCombo() {
   var c = document.getElementById("combo");
@@ -1153,18 +1217,36 @@ function montrerNiveau(n, acc) {
   o.innerHTML = '<div class="nu-carte">' + blot("joie", 140, "fete") + '<div class="etape">Niveau supérieur</div><div class="nu-n">' + n + '</div><p class="nu-t">' + esc(titre(n)) + '</p>' +
     (acc ? '<p>Globule gagne ' + esc(acc.nom) + '</p>' : '') + '<button class="btn large safran">Continuer</button></div>';
   document.body.appendChild(o);
+  apparait(o, 200);
   son("niveau"); confettis(120); vibre([20, 60, 20]);
   var b = o.querySelector("button"); b.focus();
-  b.onclick = function () { o.remove(); };
+  b.onclick = function () {
+    /* l'écran s'efface au lieu de disparaître d'un coup */
+    if (o._part) return;
+    o._part = true;
+    var a = null, carte = o.querySelector(".nu-carte");
+    try {
+      if (o.animate && !document.hidden) {
+        a = o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: calmeMv() ? 180 : 260, easing: "ease-in", fill: "forwards" });
+        if (!calmeMv() && carte && carte.animate) carte.animate([{ transform: "none" }, { transform: "translateY(14px) scale(.94)" }], { duration: 260, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" });
+      }
+    } catch (e) { a = null; }
+    if (!a) { o.remove(); return; }
+    a.onfinish = a.oncancel = function () { o.remove(); };
+    setTimeout(function () { o.remove(); }, 700);
+  };
 }
 function quitter(retour) {
   if (!S) return;
   S = null;
-  seanceEl.classList.remove("on");
-  document.body.classList.remove("sans-ia", "en-seance");
-  document.body.style.overflow = "";
   if (!retour) history.back();
-  rendreTout();
+  transition("quitte", function () {
+    if (S) return;   /* une nouvelle séance a commencé entre-temps */
+    seanceEl.classList.remove("on");
+    document.body.classList.remove("sans-ia", "en-seance");
+    document.body.style.overflow = "";
+    rendreTout();
+  });
 }
 document.getElementById("s-quitter").onclick = function () {
   if (S && S.type !== "lecture" && S.j > 0 && S.j < S.etapes.length && !confirm("Quitter ? Les réponses déjà données sont enregistrées" + (S.type === "lecon" ? ". La leçon ne sera comptée comme faite qu'à la fin" : ""))) return;
@@ -1177,6 +1259,46 @@ window.addEventListener("popstate", function () {
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") { if (modale.classList.contains("on")) fermerModale(); }
 });
+
+/* mode calme : l'étape suivante de la séance monte en fondu au lieu d'apparaître d'un coup */
+(function () {
+  var desc = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
+  if (!desc || !desc.set) return;
+  Object.defineProperty(corps, "innerHTML", { configurable: true,
+    get: function () { return desc.get.call(this); },
+    set: function (v) {
+      desc.set.call(this, v);
+      if (seanceEl.classList.contains("on") && this.firstElementChild) apparait(this, 200);
+    } });
+})();
+/* les listes repliables (cours, lexique, aide) s'ouvrent et se referment en douceur ; en mode calme, en fondu */
+document.addEventListener("click", function (e) {
+  if (document.hidden) return;
+  var s = e.target.closest ? e.target.closest("summary") : null;
+  if (!s || e.target.closest("a, button, input")) return;
+  var d = s.parentElement;
+  if (!d || d.tagName !== "DETAILS" || !d.animate) return;
+  if (calmeMv()) {
+    if (!fonduPossible()) return;
+    e.preventDefault();
+    fondu(function () { d.open = !d.open; }, d);
+    return;
+  }
+  e.preventDefault();
+  if (d._mv) d._mv.cancel();
+  var ouvrir = !d.open, h0 = d.offsetHeight;
+  if (ouvrir) d.open = true;
+  var cs = getComputedStyle(d), hs = s.offsetHeight + (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) + (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+  var h1 = ouvrir ? d.offsetHeight : hs;
+  var k = 0;
+  if (ouvrir && !d.classList.contains("lx")) [].forEach.call(d.children, function (el) { if (el !== s && k < 6) el.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 300, delay: 40 + 40 * k++, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }); });
+  if (Math.max(h0, h1) > innerHeight * 2.2) { if (!ouvrir) d.open = false; return; }   /* très longue liste : pas de glissé de hauteur */
+  var ov = d.style.overflow; d.style.overflow = "clip";
+  var a = d.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: Math.min(440, 200 + Math.abs(h1 - h0) * .3), easing: "cubic-bezier(.2,.8,.2,1)" });
+  d._mv = a;
+  a.onfinish = function () { d._mv = null; d.style.overflow = ov; if (!ouvrir) d.open = false; };
+  a.oncancel = function () { d._mv = null; d.style.overflow = ov; };
+}, true);
 
 appliquerTheme();
 rendreTout();
