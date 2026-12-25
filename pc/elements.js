@@ -180,14 +180,32 @@
     }
     if (nom === "lumiere") chargerLumiere(poser); else poser();
   }
+  /* la couche de mouvement charge la feuille de « Pleine lumière » avant le fondu du changement de thème */
+  window.PC_IDENTITE = { charger: chargerLumiere };
 
   /* hauteur de l'en-tête pour les onglets collants (calerBarres de la page) */
   function caler() { if (typeof window.calerBarres === "function") window.calerBarres(); }
 
   /* ---------- menu des thèmes ---------- */
   var menu = null;
-  function fermerMenu() { if (menu) { menu.hidden = true; var b = document.getElementById("btnIdent"); if (b) b.setAttribute("aria-expanded", "false"); } }
+  /* le menu se ferme en fondu (en glissant un peu vers le bouton quand les animations sont complètes) */
+  function calme() { return !!(window.LEGER && window.LEGER.calme && window.LEGER.calme()) || document.documentElement.classList.contains("leger"); }
+  function fermerMenu() {
+    if (!menu || menu.hidden || menu._ferme) return;
+    var b = document.getElementById("btnIdent"); if (b) b.setAttribute("aria-expanded", "false");
+    var m = menu, a = null;
+    if (m.animate && !document.hidden) {
+      try {
+        a = m.animate(calme() ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-6px) scale(.97)" }],
+          { duration: 160, easing: "ease-in", fill: "forwards" });
+      } catch (e) { a = null; }
+    }
+    if (!a) { m.hidden = true; return; }
+    m._ferme = a;
+    a.onfinish = function () { if (m._ferme === a) { m._ferme = null; m.hidden = true; a.cancel(); } };
+  }
   function ouvrirMenu() {
+    var dejaOuvert = !!(menu && !menu.hidden && !menu._ferme);
     if (!menu) {
       menu = document.createElement("div"); menu.className = "el-menu"; menu.setAttribute("role", "menu");
       var h = '<div class="el-menu-t">Thème du site</div>';
@@ -199,9 +217,11 @@
       document.addEventListener("click", function (e) { if (menu && !menu.hidden && !menu.contains(e.target) && !e.target.closest("#btnIdent")) fermerMenu(); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape") fermerMenu(); });
     }
+    if (menu._ferme) { var fa = menu._ferme; menu._ferme = null; fa.cancel(); }
     var cur = identite(), bs = menu.querySelectorAll("[data-id]");
     for (var i = 0; i < bs.length; i++) bs[i].setAttribute("aria-checked", bs[i].getAttribute("data-id") === cur ? "true" : "false");
     menu.hidden = false;
+    if (!dejaOuvert && calme() && menu.animate) { try { menu.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: "ease-out" }); } catch (e) {} }
     document.getElementById("btnIdent").setAttribute("aria-expanded", "true");
     var f = menu.querySelector('[aria-checked="true"]'); if (f) f.focus();
   }
@@ -210,7 +230,7 @@
     var b = document.createElement("button"); b.type = "button"; b.id = "btnIdent"; b.className = "btn-ident";
     b.setAttribute("aria-haspopup", "true"); b.setAttribute("aria-expanded", "false"); b.title = "Changer de thème";
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="12" r="6" fill="currentColor" opacity=".55"/></svg><span>Thème</span>';
-    b.addEventListener("click", function (e) { e.stopPropagation(); if (menu && !menu.hidden) fermerMenu(); else ouvrirMenu(); });
+    b.addEventListener("click", function (e) { e.stopPropagation(); if (menu && !menu.hidden && !menu._ferme) fermerMenu(); else ouvrirMenu(); });
     bt.parentNode.insertBefore(b, bt);
   }
 

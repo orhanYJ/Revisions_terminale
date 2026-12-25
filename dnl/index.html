@@ -1101,8 +1101,34 @@ html.mo-vt-net *,html.mo-vt-net *::before,html.mo-vt-net *::after{transition:non
 html[data-mo-vt]::view-transition-old(root),html[data-mo-vt]::view-transition-new(root){mix-blend-mode:normal}
 html[data-mo-vt]::view-transition-old(root){animation:mo-vt-tient .44s linear both}
 html[data-mo-vt="page"]::view-transition-new(root){animation:mo-vt-deroule .42s cubic-bezier(.3,.7,.2,1) both}
-html[data-mo-vt="onglet"]::view-transition-old(root){animation-duration:.26s}
-html[data-mo-vt="onglet"]::view-transition-new(root){animation:mo-fadein .24s ease-out both}
+/* chapitre voisin (menu, Précédent, Suivant) : l'ancien chapitre part de côté, le nouveau arrive par-dessus */
+html[data-mo-vt="cote"]::view-transition-old(root){animation:mo-vt-part .5s cubic-bezier(.4,0,.2,1) both}
+html[data-mo-vt="cote"]::view-transition-new(root){animation:mo-vt-arrive .5s cubic-bezier(.25,.8,.25,1) both;box-shadow:0 0 40px rgba(23,35,63,.28)}
+/* onglet : le contenu glisse d'un cran du côté où l'on va, en fondu enchaîné */
+html[data-mo-vt="onglet"]::view-transition-old(root){animation:mo-vt-onglet-part .3s cubic-bezier(.4,0,.6,1) both}
+html[data-mo-vt="onglet"]::view-transition-new(root){animation:mo-vt-onglet-arrive .4s cubic-bezier(.25,.8,.25,1) both}
+/* dans un chapitre, seul le contenu de l'onglet glisse : le haut du chapitre ne bouge pas */
+html[data-mo-vt="onglet"]:has(.main .tab-body) .main .tab-body{view-transition-name:dnl-contenu}
+html[data-mo-vt="onglet"]:has(.main .tab-body)::view-transition-old(root),html[data-mo-vt="onglet"]:has(.main .tab-body)::view-transition-new(root){animation:none}
+::view-transition-group(dnl-contenu){animation:none}
+::view-transition-old(dnl-contenu){animation:mo-vt-onglet-part .3s cubic-bezier(.4,0,.6,1) both}
+::view-transition-new(dnl-contenu){animation:mo-vt-onglet-arrive .4s cubic-bezier(.25,.8,.25,1) both}
+/* le menu, la barre du téléphone, la bascule de langue et la barre d'onglets restent en place (le tiroir du téléphone se referme en glissant) */
+html:is([data-mo-vt="page"],[data-mo-vt="cote"],[data-mo-vt="onglet"]) .sidebar{view-transition-name:dnl-menu}
+html:is([data-mo-vt="page"],[data-mo-vt="cote"],[data-mo-vt="onglet"]) .mobile-bar{view-transition-name:dnl-barre}
+html:is([data-mo-vt="page"],[data-mo-vt="cote"],[data-mo-vt="onglet"]) .lang-fab{view-transition-name:dnl-langue}
+html[data-mo-vt="onglet"] .chap-tabs{view-transition-name:dnl-onglets}
+html:is([data-mo-vt="page"],[data-mo-vt="cote"],[data-mo-vt="onglet"]) .asr-btn{view-transition-name:dnl-ia}
+html:is([data-mo-vt="page"],[data-mo-vt="cote"],[data-mo-vt="onglet"]) .mo-sound{view-transition-name:dnl-son}
+::view-transition-group(dnl-ia),::view-transition-group(dnl-son),::view-transition-new(dnl-ia),::view-transition-new(dnl-son){animation:none}
+::view-transition-old(dnl-ia),::view-transition-old(dnl-son){animation:none;opacity:0}
+::view-transition-group(dnl-menu),::view-transition-group(dnl-barre),::view-transition-group(dnl-langue),::view-transition-group(dnl-onglets){animation-duration:.32s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+::view-transition-old(dnl-onglets){animation:none;opacity:0}
+::view-transition-new(dnl-onglets){animation:none}
+@keyframes mo-vt-part{to{transform:translateX(calc(-30% * var(--mo-vs,1)));opacity:.35}}
+@keyframes mo-vt-arrive{from{transform:translateX(calc(100% * var(--mo-vs,1)))}}
+@keyframes mo-vt-onglet-part{to{transform:translateX(calc(-7% * var(--mo-vs,1)));opacity:0}}
+@keyframes mo-vt-onglet-arrive{from{transform:translateX(calc(12% * var(--mo-vs,1)));opacity:0}}
 html[data-mo-vt="fondu"]::view-transition-new(root){animation:mo-fadein .34s ease-in-out both}
 @keyframes mo-vt-tient{from,to{opacity:1}}
 @keyframes mo-vt-deroule{
@@ -8130,6 +8156,37 @@ function sortir(rec, el){
   const a = g.animate([{height:h0 + "px", opacity:1}, {height:"0px", opacity:0, paddingTop:"0px", paddingBottom:"0px"}], {duration:partie ? 320 : 240, easing:"cubic-bezier(.4,0,.6,1)"});
   a.onfinish = a.oncancel = () => g.remove();
 }
+/* fenêtre (recherche, glossaire) retirée : son fantôme s'efface au lieu de disparaître d'un coup */
+const FENETRE = ".srch-scrim";
+function effacer(rec, el){
+  if(!(el instanceof HTMLElement) || !el.matches(FENETRE) || el.classList.contains("mo-ghost") || !rec.target.isConnected || document.hidden) return false;
+  const g = el.cloneNode(true); g.classList.add("mo-ghost"); g.setAttribute("aria-hidden", "true"); g.inert = true;
+  g.style.pointerEvents = "none"; g.style.animation = "none";
+  try{ rec.target.insertBefore(g, rec.nextSibling && rec.nextSibling.parentNode === rec.target ? rec.nextSibling : null); }catch(e){ return false; }
+  const a = g.animate([{opacity:1}, {opacity:0}], {duration:200, easing:"ease-in", fill:"forwards"});
+  a.onfinish = a.oncancel = () => g.remove();
+  return true;
+}
+/* mode léger ou « réduire les animations » : jamais de coupure, un fondu d'opacité court (pas de mouvement) */
+function fonduCalme(recs){
+  const vus = new Set(); let n = 0;
+  const bloc = el => (el.closest && el.closest("p,li,button,label,section,div")) || el;
+  const fondre = (el, de) => {
+    if(n >= 12 || !(el instanceof HTMLElement) || vus.has(el) || el === document.body || el.id === "root") return;
+    if(el.closest(DEDANS) || el.closest(".mo-ghost") || !visible(el)) return;
+    for(const v of vus) if(v.contains(el)) return;
+    vus.add(el); n++;
+    try{ el.animate([{opacity:de}, {opacity:1}], {duration:200, easing:"ease-out"}); }catch(e){}
+  };
+  for(const r of recs){
+    if(r.type === "childList"){
+      r.addedNodes.forEach(x => { if(x.nodeType === 1) fondre(x, 0); else if(x.nodeType === 3 && x.parentElement) fondre(bloc(x.parentElement), .3); });
+      let retire = false;
+      r.removedNodes.forEach(x => { if(x.nodeType === 1 && !x.classList.contains("mo-ghost") && !effacer(r, x)) retire = true; });
+      if(retire && r.target.nodeType === 1 && !(r.target.closest && r.target.closest(".sidebar"))) fondre(bloc(r.target), .4);
+    } else if(r.type === "characterData" && r.target.parentElement) fondre(bloc(r.target.parentElement), .3);
+  }
+}
 function glisser(el){
   if(!(el instanceof HTMLElement) || dejaAnime(el) || !visible(el)) return;
   el.animate([{opacity:.25, transform:"translateX(10px)"}, {opacity:1, transform:"none"}], {duration:320, easing:"cubic-bezier(.2,.7,.2,1)"});
@@ -8196,19 +8253,57 @@ document.addEventListener("pointerdown", e => {
 const VT_PAGE = ".chap-btn:not(.soon),.tc-chap:not(.soon),.brand,.train-btn,.or-btn-menu,.or-btn-theme,.foot-btn,.ps-chip";
 const VT_ONGLET = ".chap-tab,.sous-tabs > button,.tr-tab";
 const VT_FONDU = ".theme-btn,.lang-toggle";
+/* en mode léger ou « réduire les animations », ces gestes changent aussi d'écran dans un fondu court :
+   résultat de recherche ou du glossaire, et (mode léger) le tiroir du menu du téléphone */
+const VT_CALME = ".srch-row,.gloss-row";
+const VT_TIROIR = ".burger,.scrim";
 let vtPasse = false, vtEnCours = false;
 const ici = t => t.classList.contains("on") || t.classList.contains("here") || (t.matches(".chap-btn,.tc-chap,.ps-chip") && t.classList.contains("active"));
+/* mode calme : le clic est rejoué dans LEGER.fondu (outils/leger) */
+function fonduClic(t){
+  vtEnCours = true;
+  R.classList.add("mo-vt-net");
+  const fin = () => { vtEnCours = false; R.classList.remove("mo-vt-net"); };
+  let vt = null;
+  try{
+    vt = LEGER.fondu(() => { vtPasse = true; try{ ReactDOM.flushSync(() => t.click()); } finally { vtPasse = false; } },
+      {el:document.querySelector(".main") || document.body});
+  }catch(x){ fin(); return; }
+  if(vt && vt.finished){ if(vt.ready) vt.ready.then(() => R.classList.remove("mo-vt-net"), () => {}); vt.finished.then(fin, fin); } else fin();
+}
 document.addEventListener("click", e => {
-  if(vtPasse || calme || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
-  if(!document.startViewTransition || !window.ReactDOM || !ReactDOM.flushSync) return;
+  if(vtPasse || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if(!window.ReactDOM || !ReactDOM.flushSync) return;
+  if(calme){
+    if(vtEnCours || R.hasAttribute("data-fondu") || document.hidden || !window.LEGER || !LEGER.fondu) return;
+    const sel = VT_PAGE + "," + VT_ONGLET + "," + VT_FONDU + "," + VT_CALME + (R.classList.contains("leger") ? "," + VT_TIROIR : "");
+    const t = e.target && e.target.closest ? e.target.closest(sel) : null;
+    const racine = document.getElementById("root");
+    if(!t || t.disabled || !racine || !racine.contains(t) || ici(t)) return;
+    if(t.matches(".scrim") && !t.classList.contains("show")) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    fonduClic(t);
+    return;
+  }
+  if(!document.startViewTransition) return;
   const t = e.target && e.target.closest ? e.target.closest(VT_PAGE + "," + VT_ONGLET + "," + VT_FONDU) : null;
   const racine = document.getElementById("root");
   if(!t || t.disabled || !racine || !racine.contains(t) || ici(t)) return;
   let type = "page", sens = 1;
+  const dansChapitre = !!document.querySelector(".main .chap-hero");
   if(t.matches(VT_FONDU)) type = "fondu";
-  else if(t.matches(VT_ONGLET)) type = "onglet";
+  else if(t.matches(VT_ONGLET)){
+    type = "onglet";
+    const freres = [...t.parentElement.children].filter(x => x.matches(VT_ONGLET)), avant = freres.findIndex(ici);
+    if(avant >= 0 && freres.indexOf(t) < avant) sens = -1;
+  }
   else if(t.matches(".brand") || t.matches(".foot-btn.home")) sens = -1;
-  else if(t.matches(".foot-btn:not(.next)")) sens = -1;
+  else if(dansChapitre && t.matches(".foot-btn")){ type = "cote"; sens = t.matches(".next") ? 1 : -1; }
+  else if(dansChapitre && t.matches(".chap-btn")){
+    type = "cote";
+    const liste = [...document.querySelectorAll(".sidebar .chap-btn")], avant = liste.findIndex(x => x.classList.contains("active"));
+    if(avant >= 0 && liste.indexOf(t) < avant) sens = -1;
+  }
   e.preventDefault(); e.stopImmediatePropagation();
   R.setAttribute("data-mo-vt", type);
   R.style.setProperty("--mo-vs", String(sens));
@@ -8237,7 +8332,13 @@ const signePage = () => {
   return (k ? (k.className + "|" + k.textContent.slice(0, 40)) : "") + "|" + (m.firstElementChild ? m.firstElementChild.className : "");
 };
 new MutationObserver(recs => {
-  if(calme) return;
+  if(calme){
+    if(!vtEnCours && !R.hasAttribute("data-fondu")){
+      if(enAction()) fonduCalme(recs);
+      else recs.forEach(r => { if(r.type === "childList") r.removedNodes.forEach(x => effacer(r, x)); });
+    }
+    return;
+  }
   const lang = FR();
   if(langAvant !== null && lang !== langAvant){ langAvant = lang; const m = document.querySelector(".main"); if(m && !vtEnCours) m.animate([{opacity:.15}, {opacity:1}], {duration:360, easing:"ease-out"}); return; }
   langAvant = lang;
@@ -8249,7 +8350,7 @@ new MutationObserver(recs => {
   for(const r of recs){
     if(r.type === "childList"){
       r.addedNodes.forEach(n => { if(n.nodeType === 1) ajoutes.add(n); else if(n.nodeType === 3 && n.parentElement) textes.add(n.parentElement); });
-      r.removedNodes.forEach(n => { if(n.nodeType === 1 && !n.classList.contains("mo-ghost") && !(r.target.closest && r.target.closest(".sidebar"))) sortir(r, n); });
+      r.removedNodes.forEach(n => { if(n.nodeType === 1 && !n.classList.contains("mo-ghost") && !effacer(r, n) && !(r.target.closest && r.target.closest(".sidebar"))) sortir(r, n); });
     } else if(r.type === "characterData" && r.target.parentElement) textes.add(r.target.parentElement);
   }
   /* seulement les racines : un bloc ajouté dont le parent est aussi ajouté n'est pas animé à part */
