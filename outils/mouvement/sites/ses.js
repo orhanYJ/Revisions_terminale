@@ -11,6 +11,8 @@
    Les chiffres clés défilent déjà (compteurs() de la page) : rien n'est refait ici. */
 window.MOUV_SITE = {
   main: "#app",
+  /* mode léger : menu, voile et recherche qui s'ouvrent ou se ferment dans un fondu (moteur, section F) */
+  calques: [["#lat", "ouv"], ["#voile", "on"], ["#srch", "on"]],
   /* la page fait déjà arriver ses premiers blocs en cascade (.vue.cascade > *) : le moteur ne le refait pas */
   cascade: ".mv-ses-aucun",
   blocs: ".vue > :not(.idee):not(h2):not(header):not(.onglets):not(.une):not(.champ):not(.pied):not(.objs):not(.fiche):not(.auts):not(.res-l), .idee > :not(h2), .champ > h3, .qs > .qc, .objs > li, .fiche > :not(h2), .auts > .aut, .res-l > li",

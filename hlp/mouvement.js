@@ -28,6 +28,8 @@
   var CASCADE = "#main > :not(.entre):not(.folio):not(.pied):not([aria-hidden])";
   window.MOUV_SITE = {
     main: "#main",
+    /* mode léger : menu, voile et recherche qui s'ouvrent ou se ferment dans un fondu (moteur, section F) */
+    calques: [["#menu", "ouvert"], ["#voile-menu", "on"], ["#srch", "on"]],
     /* les blocs qui arrivent au défilement (ceux qui ont déjà leur mouvement sont dans « exclure ») */
     blocs: ".idee, .texte, .attention, .essentiel, .cadre-prog, .defs, .defile, .sujet, .redige, .plan-l, details.pli, .notion, .carte, .entree-c, .acces > a, .plus, .cle, .ex, h2",
     /* contenus remplacés d'un clic : la question suivante (une fois la réponse donnée), la citation suivante, la carte suivante */
@@ -244,6 +246,10 @@
    Rien n'est caché en attendant une animation : les animations partent de
    l'état final et ne sont posées que si l'appareil accepte le mouvement
    (pas de « réduire les animations », pas de mode léger).
+   F. En mode léger et sous « réduire les animations », jamais de coupure non
+      plus : changement de page, menu, recherche et thème dans un fondu de
+      0,2 s (LEGER.fondu, outils/leger), contenu remplacé ou ajouté par un clic
+      et fiches <details> en fondu d'opacité (WAAPI, opacité seule).
    Attention : les images clés « revele » ne doivent pas contenir de
    clip-path ni de mask (l'IntersectionObserver de Chrome en tient compte :
    un bloc réduit à une bande de pixels ne serait jamais révélé).
@@ -255,7 +261,8 @@
   var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   function calme() { return !!(mq && mq.matches) || R.classList.contains("leger") || D.hidden; }
   var DOUX = "cubic-bezier(.2,.8,.2,1)";
-  var EXCLURE = "svg, canvas, iframe, video, audio, input, textarea, select, [contenteditable], .mv-non" + (C.exclure ? ", " + C.exclure : "");
+  var BASE = "svg, canvas, iframe, video, audio, input, textarea, select, [contenteditable], .mv-non";
+  var EXCLURE = BASE + (C.exclure ? ", " + C.exclure : "");
   var ENTREE = C.entree || [{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }];
   var APPARAIT = C.apparait || [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }];
   function anim(el, kf, o) {
@@ -264,8 +271,19 @@
   }
   function $main() { return C.main ? D.querySelector(C.main) : null; }
   function exclu(el) { return !el || el.nodeType !== 1 || (el.closest && !!el.closest(EXCLURE)); }
+  /* mode calme : les sites n'animent plus eux-mêmes ce qu'ils excluent (cartes, widgets) ; seul le fondu du moteur reste */
+  function excluBase(el) { return !el || el.nodeType !== 1 || (el.closest && !!el.closest(BASE)); }
   function visible(el) { var r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight; }
   var MV = window.MOUV = { calme: calme, anim: anim, DOUX: DOUX };
+  /* mode calme : opacité seule, quel que soit le mode (les règles de html.leger ne touchent pas les animations WAAPI) */
+  function opac(el, kf, o) {
+    if (!el || !el.animate || D.hidden) return null;
+    try { return el.animate(kf, o); } catch (e) { return null; }
+  }
+  var MONTE = [{ opacity: 0 }, { opacity: 1 }];
+  function fonduEnCours() { return R.hasAttribute("data-fondu") || !!file; }
+  function fonduPossible() { return calme() && !D.hidden && !!(window.LEGER && LEGER.fondu) && !enTransition && !fonduEnCours(); }
+  MV.fondu = function (fn) { if (fonduPossible()) LEGER.fondu(fn, { el: $main() }); else fn(); };
 
   /* ---------- A. changement de page dans une transition de vue ---------- */
   var passe = false, pile = [], enTransition = false, finTransition = 0, pageRecente = 0;
@@ -283,9 +301,20 @@
     if (C.typePage) type = C.typePage(avant, apres, type) || type;
     R.setAttribute("data-mv", type);
     R.setAttribute("data-mv-sens", arriere ? "arriere" : "avant");
+    var ev = e;
+    function rejouer() {
+      passe = true;
+      try { dispatchEvent(new HashChangeEvent("hashchange", { oldURL: ev.oldURL, newURL: ev.newURL })); }
+      finally { passe = false; }
+      apresPage(type);
+    }
+    var sansFondu = type === "aucune" || type === "ancre";
+    /* un menu ou la recherche se referme dans un fondu qui n'a pas encore pris sa capture : la page change avec lui */
+    if (!sansFondu && file) { e.stopImmediatePropagation(); file.push(rejouer); setTimeout(nettoyer, 0); return; }
+    /* mode léger, « réduire les animations » : un fondu au lieu d'une coupure */
+    if (!sansFondu && fonduPossible()) { e.stopImmediatePropagation(); LEGER.fondu(rejouer, { el: $main() }); setTimeout(nettoyer, 0); return; }
     if (type === "aucune" || calme() || !D.startViewTransition || enTransition) { if (type !== "aucune") apresPage(type); setTimeout(nettoyer, 0); return; }
     e.stopImmediatePropagation();
-    var ev = e;
     enTransition = true;
     var vt;
     try {
@@ -364,7 +393,6 @@
   /* ---------- D. ce qu'un clic remplace sur place ---------- */
   var clic = null;
   D.addEventListener("click", function (e) {
-    if (calme()) { clic = null; return; }
     var t = e.target && e.target.closest ? e.target : null;
     if (!t || t.closest("summary")) { clic = null; return; }
     var m = $main();
@@ -379,6 +407,13 @@
       copie.removeAttribute("id");
     }
     clic = { t: Date.now(), h: h, z: z, premier: z && z.firstElementChild, parent: z && z.parentElement, copie: copie, rect: rect, main: m };
+    /* mode calme : une carte mémoire qui se retourne (classe « tourne ») passe par un fondu au lieu de changer de face d'un coup */
+    var RET = C.retourne || "button.fc, .flash .carte, .fc", fc = null;
+    if (calme()) { fc = t.closest(RET); var boite = fc ? null : t.closest("[data-cartes], [data-fc], #fc-zone, .flash"); if (boite) fc = boite.querySelector(RET); }
+    if (fc) {
+      var avant = fc.classList.contains("tourne");
+      setTimeout(function () { if (fc.isConnected && fc.classList.contains("tourne") !== avant) opac(fc, [{ opacity: .3 }, { opacity: 1 }], { duration: 200, easing: "ease-out" }); }, 0);
+    }
   }, true);
   function fantome(c) {
     if (!c.copie || !c.rect || !c.z) return;
@@ -391,7 +426,8 @@
     /* un ancêtre transformé déplace le repère de position:fixed : on corrige l'écart mesuré */
     var r2 = f.getBoundingClientRect();
     if (Math.abs(r2.left - r.left) > 1 || Math.abs(r2.top - r.top) > 1) { f.style.left = (2 * r.left - r2.left) + "px"; f.style.top = (2 * r.top - r2.top) + "px"; }
-    var a = anim(f, C.disparait || [{ opacity: 1 }, { opacity: 0, transform: "translateY(-4px)" }], { duration: 220, easing: "ease-out", fill: "forwards" });
+    var a = calme() ? opac(f, [{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: "ease-out", fill: "forwards" })
+      : anim(f, C.disparait || [{ opacity: 1 }, { opacity: 0, transform: "translateY(-4px)" }], { duration: 220, easing: "ease-out", fill: "forwards" });
     /* la page peut défiler pendant le fondu (question suivante ramenée en haut) : la copie suit */
     var y0 = scrollY, top0 = parseFloat(f.style.top);
     function suivre() { f.style.top = (top0 - (scrollY - y0)) + "px"; }
@@ -402,11 +438,12 @@
   }
   var mo = new MutationObserver(function (muts) {
     var c = clic;
-    if (!c || Date.now() - c.t > 900 || calme() || enTransition || Date.now() - finTransition < 60 || Date.now() - pageRecente < 150) return;
+    if (!c || Date.now() - c.t > 900 || D.hidden || enTransition || fonduEnCours() || Date.now() - finTransition < 60 || Date.now() - pageRecente < 150) return;
+    var doux = calme();
     var ajouts = [];
     muts.forEach(function (m) {
       [].forEach.call(m.addedNodes, function (n) {
-        if (n.nodeType !== 1 || n.classList.contains("mv-fantome") || exclu(n)) return;
+        if (n.nodeType !== 1 || n.classList.contains("mv-fantome") || (doux ? excluBase(n) : exclu(n))) return;
         if (c.main && !c.main.contains(n) && !(C.zonesHors && n.closest && n.closest(C.zonesHors))) return;
         ajouts.push(n);
       });
@@ -414,12 +451,24 @@
     if (!ajouts.length) return;
     /* seulement les nœuds de tête : un nœud ajouté dans un autre nœud ajouté suit son parent */
     var tete = ajouts.filter(function (n) { return n.isConnected && !ajouts.some(function (o) { return o !== n && o.contains(n); }); });
-    /* gros redessin sans changement d'adresse (« Recommencer », nouvelle série) : on prépare seulement le défilement */
-    if (!tete.length || tete.length > 40) { if (tete.length) preparer(c.main); return; }
+    /* gros redessin sans changement d'adresse (« Recommencer », nouvelle série) : le bloc qui les contient remonte en fondu */
+    if (!tete.length || tete.length > 40) {
+      if (!tete.length) return;
+      var hote = tete[0].parentElement;
+      while (hote && hote !== c.main && !tete.every(function (n) { return hote.contains(n); })) hote = hote.parentElement;
+      /* (pas pendant une transition de vue lancée par le site : elle s'en charge) */
+      if (hote && hote !== D.body && !exclu(hote) && !R.hasAttribute("data-mv")) opac(hote, [{ opacity: .3 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
+      preparer(c.main); return;
+    }
     /* le contenu d'une zone a été remplacé : fondu enchaîné */
     /* seulement si la zone a été remplacée, pas simplement complétée (explication ajoutée sous la question) */
     if (c.copie && c.z && (!c.z.isConnected || c.premier && !c.premier.isConnected && tete.some(function (n) { return c.z.contains(n); }))) {
       fantome(c); c.copie = null;
+    }
+    /* mode calme : opacité seule (ni hauteur qui glisse, ni mouvement) */
+    if (doux) {
+      tete.slice(0, 14).forEach(function (n) { if (visible(n)) opac(n, MONTE, { duration: 180, easing: "ease-out" }); });
+      return;
     }
     /* la hauteur glisse au lieu de sauter */
     c.h.forEach(function (p) {
@@ -448,11 +497,14 @@
 
   /* ---------- E. les fiches <details> s'ouvrent en douceur ---------- */
   D.addEventListener("click", function (e) {
-    if (calme()) return;
     var s = e.target.closest ? e.target.closest("summary") : null;
     if (!s || e.target.closest("a, button, input")) return;
     var d = s.parentElement;
-    if (!d || d.tagName !== "DETAILS" || exclu(d) || (C.detailsExclus && d.matches(C.detailsExclus)) || !d.animate) return;
+    if (!d || d.tagName !== "DETAILS" || !d.animate) return;
+    /* mode calme : toutes les fiches, même celles que le site anime lui-même en mode complet ;
+       fiches exclues du dépliage (detailsExclus) : le même fondu d'opacité, sans changement de hauteur animé */
+    if (calme() || (C.detailsExclus && d.matches(C.detailsExclus))) { detailsCalme(e, d, s); return; }
+    if (exclu(d)) return;
     e.preventDefault();
     if (d._mv) { d._mv.cancel(); }
     var h0 = d.offsetHeight, ouvrir = !d.open;
@@ -470,9 +522,87 @@
     a.oncancel = function () { d._mv = null; d.style.overflow = ov; };
   }, true);
 
+  /* mode calme (et fiches exclues du dépliage) : le contenu de la fiche apparaît en fondu, ou s'efface avant qu'elle se referme */
+  function detailsCalme(e, d, s) {
+    if (D.hidden) return;
+    var corps = [].filter.call(d.children, function (el) { return el !== s; });
+    if (!d.open) {
+      setTimeout(function () { if (d.open) corps.forEach(function (el) { opac(el, MONTE, { duration: 180, easing: "ease-out" }); }); }, 0);
+      return;
+    }
+    if (d._mvf) return;
+    e.preventDefault();
+    var fini = false, as = corps.map(function (el) { return opac(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: "ease-in", fill: "forwards" }); });
+    function fermer() {
+      if (fini) return; fini = true; d._mvf = 0;
+      d.open = false;
+      as.forEach(function (a) { if (a) try { a.cancel(); } catch (x) {} });
+    }
+    d._mvf = 1;
+    if (as[0]) as[0].onfinish = fermer;
+    setTimeout(fermer, as[0] ? 220 : 0);
+  }
+
+  /* ---------- F. mode calme : menu, recherche, thème dans un fondu ----------
+     C.calques = [[sélecteur, classe d'état], …] : quand la classe d'état d'un de ces éléments change
+     (menu ou recherche qui s'ouvre ou se ferme, quel qu'en soit le déclencheur : bouton, voile, Échap,
+     retour du téléphone), ou quand le thème (data-theme de <html>) change, le changement est remis à
+     l'état d'avant le temps de la capture, puis refait dans le fondu de LEGER.fondu.
+     Un changement de page demandé pendant ce temps (lien du menu) passe dans le même fondu (file). */
+  var file = null, moC = null;
+  function calquesObserver() {
+    if (!("MutationObserver" in window)) return;
+    var liste = C.calques || [], suivis = [];
+    moC = new MutationObserver(function (muts) {
+      var ch = [];
+      /* la première mutation de chaque attribut porte sa valeur d'avant */
+      muts.forEach(function (m) {
+        if (ch.some(function (x) { return x[0] === m.target && x[1] === m.attributeName; })) return;
+        ch.push([m.target, m.attributeName, m.oldValue]);
+      });
+      /* seulement ce qui ouvre, ferme ou change de thème */
+      ch = ch.filter(function (x) {
+        var el = x[0], nv = el.getAttribute(x[1]);
+        if (x[1] === "data-theme") return nv !== x[2];
+        var k = null;
+        suivis.forEach(function (s) { if (s[0] === el) k = s[1]; });
+        if (!k) return false;
+        var avant = (" " + (x[2] || "") + " ").indexOf(" " + k + " ") >= 0, apres = el.classList.contains(k);
+        return avant !== apres;
+      });
+      if (!ch.length || !fonduPossible()) return;
+      var nouv = ch.map(function (x) { return [x[0], x[1], x[0].getAttribute(x[1])]; });
+      function poser(l) { l.forEach(function (x) { if (x[2] == null) x[0].removeAttribute(x[1]); else x[0].setAttribute(x[1], x[2]); }); moC.takeRecords(); }
+      /* le temps de la capture, l'élément qui vient de recevoir le focus (champ de recherche) peut être masqué : on le lui rend */
+      var foc = D.activeElement;
+      poser(ch);
+      file = [];
+      LEGER.fondu(function () {
+        var f = file; file = null;
+        poser(nouv);
+        if (foc && foc !== D.body && foc.isConnected && D.activeElement !== foc) try { foc.focus({ preventScroll: true }); } catch (x) {}
+        (f || []).forEach(function (g) { try { g(); } catch (x) {} });
+      }, { el: $main() });
+      /* sans transition de vue, LEGER.fondu a déjà tout refait */
+    });
+    function brancher() {
+      liste.forEach(function (c) {
+        [].forEach.call(D.querySelectorAll(c[0]), function (el) {
+          if (suivis.some(function (s) { return s[0] === el; })) return;
+          suivis.push([el, c[1]]);
+          moC.observe(el, { attributes: true, attributeFilter: ["class"], attributeOldValue: true });
+        });
+      });
+    }
+    brancher();
+    moC.observe(R, { attributes: true, attributeFilter: ["data-theme"], attributeOldValue: true });
+    MV.brancherCalques = brancher;
+  }
+
   /* ---------- départ ---------- */
   function depart() {
     observer();
+    calquesObserver();
     var m = $main();
     pile.push(cle(location.href));
     setTimeout(function () { cascade(m, "page"); preparer(m); if (C.apres) try { C.apres(m, "depart"); } catch (e) {} }, 30);

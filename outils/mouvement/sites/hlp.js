@@ -27,6 +27,8 @@
   var CASCADE = "#main > :not(.entre):not(.folio):not(.pied):not([aria-hidden])";
   window.MOUV_SITE = {
     main: "#main",
+    /* mode léger : menu, voile et recherche qui s'ouvrent ou se ferment dans un fondu (moteur, section F) */
+    calques: [["#menu", "ouvert"], ["#voile-menu", "on"], ["#srch", "on"]],
     /* les blocs qui arrivent au défilement (ceux qui ont déjà leur mouvement sont dans « exclure ») */
     blocs: ".idee, .texte, .attention, .essentiel, .cadre-prog, .defs, .defile, .sujet, .redige, .plan-l, details.pli, .notion, .carte, .entree-c, .acces > a, .plus, .cle, .ex, h2",
     /* contenus remplacés d'un clic : la question suivante (une fois la réponse donnée), la citation suivante, la carte suivante */
