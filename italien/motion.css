@@ -118,12 +118,12 @@ html.mo .nav-cap button:not(:disabled):active{transform:translateY(1px) scale(.9
 /* E. changer de chapitre : la page se tourne */
 html.mo header{view-transition-name:mo-testata}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
-html[data-mo-verso="avanti"]::view-transition-old(root){animation:mo-via-sx .38s cubic-bezier(.4,0,.6,1) both}
-html[data-mo-verso="avanti"]::view-transition-new(root){animation:mo-da-dx .46s cubic-bezier(.2,.8,.2,1) both}
-html[data-mo-verso="indietro"]::view-transition-old(root){animation:mo-via-dx .38s cubic-bezier(.4,0,.6,1) both}
-html[data-mo-verso="indietro"]::view-transition-new(root){animation:mo-da-sx .46s cubic-bezier(.2,.8,.2,1) both}
-html[data-mo-verso="salto"]::view-transition-old(root){animation:mo-svanisce .25s ease both}
-html[data-mo-verso="salto"]::view-transition-new(root){animation:mo-sale .42s cubic-bezier(.2,.8,.2,1) both}
+html[data-mo-verso="avanti"]::view-transition-old(root){animation:mo-via-sx .44s cubic-bezier(.4,0,.6,1) both}
+html[data-mo-verso="avanti"]::view-transition-new(root){animation:mo-da-dx .52s cubic-bezier(.2,.8,.2,1) both}
+html[data-mo-verso="indietro"]::view-transition-old(root){animation:mo-via-dx .44s cubic-bezier(.4,0,.6,1) both}
+html[data-mo-verso="indietro"]::view-transition-new(root){animation:mo-da-sx .52s cubic-bezier(.2,.8,.2,1) both}
+html[data-mo-verso="salto"]::view-transition-old(root){animation:mo-svanisce-giu .32s ease-in both}
+html[data-mo-verso="salto"]::view-transition-new(root){animation:mo-sale-pagina .5s cubic-bezier(.2,.8,.2,1) both}
 
 @keyframes mo-sale{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes mo-schiude{0%{opacity:0;transform:scale(.4)}65%{opacity:1;transform:scale(1.12)}100%{transform:scale(1)}}
@@ -139,8 +139,10 @@ html[data-mo-verso="salto"]::view-transition-new(root){animation:mo-sale .42s cu
   100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 70px)) rotate(var(--r)) scale(.85)}}
 @keyframes mo-tendina{from{opacity:0;transform:translateY(-6px) scaleY(.94)}to{opacity:1;transform:none}}
 @keyframes mo-inchiostro{from{background-color:var(--verde-c);color:var(--inchiostro)}to{background-color:var(--inchiostro);color:var(--carta2)}}
-@keyframes mo-via-sx{to{opacity:0;transform:translateX(-36px)}}
-@keyframes mo-via-dx{to{opacity:0;transform:translateX(36px)}}
-@keyframes mo-da-dx{from{opacity:0;transform:translateX(44px)}}
-@keyframes mo-da-sx{from{opacity:0;transform:translateX(-44px)}}
+@keyframes mo-via-sx{to{opacity:0;transform:translateX(-16%)}}
+@keyframes mo-via-dx{to{opacity:0;transform:translateX(16%)}}
+@keyframes mo-da-dx{from{opacity:0;transform:translateX(24%)}}
+@keyframes mo-da-sx{from{opacity:0;transform:translateX(-24%)}}
+@keyframes mo-svanisce-giu{to{opacity:0;transform:scale(.97)}}
+@keyframes mo-sale-pagina{from{opacity:0;transform:translateY(56px)}}
 @keyframes mo-svanisce{to{opacity:0}}
