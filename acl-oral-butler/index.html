@@ -650,8 +650,8 @@ html.clair .aco-opt.ko{background:rgba(143,51,36,.08)}
   .tri .elab text:nth-child(2){transform:translateX(32px)}
 }
 </style><!-- acl-plus:fin --><!-- mouvement:debut — couche maintenue à part (motion.css, motion.js) ; à conserver lors des mises à jour -->
-<link rel="stylesheet" href="motion.css?v=2">
-<script src="motion.js?v=2" defer></script>
+<link rel="stylesheet" href="motion.css?v=3">
+<script src="motion.js?v=3" defer></script>
 <!-- mouvement:fin -->
 <!-- compte:debut — connexion et synchronisation (../commun/compte/ ; outils/compte/build.py) ; à conserver lors des mises à jour -->
 <script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
@@ -5155,6 +5155,15 @@ html.clair .aco-opt.ko{background:rgba(143,51,36,.08)}
   function calme() {
     return R.classList.contains("leger") || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }
+  /* mode léger ou mouvement réduit : jamais de coupure, un fondu d'opacité (LEGER.fondu, ou WAAPI pour un petit élément) */
+  function fonduLeger(fn, el) {
+    if (window.ACO_FONDU) { window.ACO_FONDU(fn, el); return; }
+    if (window.LEGER && window.LEGER.fondu && !window.__acoVT) { window.LEGER.fondu(fn, { el: el }); return; }
+    fn();
+  }
+  function apparait(el, ms) {
+    if (el && el.animate && calme()) try { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms || 180, easing: "ease-out" }); } catch (e) {}
+  }
 
   /* ================================================================ mode clair / sombre */
   var MQ = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
@@ -5178,11 +5187,10 @@ html.clair .aco-opt.ko{background:rgba(143,51,36,.08)}
   if (tb) tb.addEventListener("click", function () {
     var c = !clairEffectif();
     ecrire("acl-oral-mode", c ? "clair" : "sombre");
-    if (!calme()) {
-      R.classList.add("aco-bascule");
-      clearTimeout(appliquerMode.t);
-      appliquerMode.t = setTimeout(function () { R.classList.remove("aco-bascule"); }, 450);
-    }
+    if (calme()) { fonduLeger(appliquerMode); return; }
+    R.classList.add("aco-bascule");
+    clearTimeout(appliquerMode.t);
+    appliquerMode.t = setTimeout(function () { R.classList.remove("aco-bascule"); }, 450);
     appliquerMode();
   });
   appliquerMode();
@@ -5321,6 +5329,7 @@ html.clair .aco-opt.ko{background:rgba(143,51,36,.08)}
     var r = $("nav.rail"); if (r) r.classList.remove("open");
     SRCH.hidden = false;
     SRCH.classList.remove("ouvre"); void SRCH.offsetWidth; SRCH.classList.add("ouvre");
+    apparait(SRCH, 180);
     R.style.overflow = "hidden";
     SQ.focus(); SQ.select();
     resultats();
@@ -5336,6 +5345,17 @@ html.clair .aco-opt.ko{background:rgba(143,51,36,.08)}
       var fin = function () { window.__acoVT = 0; SRCH.style.viewTransitionName = ""; if (apres) apres(); };
       try { document.startViewTransition(fait).finished.then(fin, fin); return; }
       catch (e) { window.__acoVT = 0; SRCH.style.viewTransitionName = ""; }
+    }
+    if (calme() && SRCH.animate && !document.hidden) {
+      /* mode léger : la recherche s'efface en fondu, puis la page choisie s'ouvre */
+      var a;
+      try { a = SRCH.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: "ease-in", fill: "forwards" }); } catch (e) { a = null; }
+      if (a) {
+        var fini = false, suiteF = function () { if (fini) return; fini = true; fait(); try { a.cancel(); } catch (e) {} if (apres) apres(); };
+        a.onfinish = a.oncancel = suiteF;
+        setTimeout(suiteF, 400);
+        return;
+      }
     }
     fait();
     if (apres) apres();
@@ -5424,7 +5444,11 @@ html.clair .aco-opt.ko{background:rgba(143,51,36,.08)}
     return GR[m] ? [GR[m].fr, GR[m].en] : ["", ""];
   }
   function nq(n) { return bi(n + (n > 1 ? " questions" : " question"), n + (n > 1 ? " questions" : " question")); }
-  function entrer(el) { if (el && !calme()) { el.classList.remove("entre"); void el.offsetWidth; el.classList.add("entre"); } }
+  function entrer(el) {
+    if (!el) return;
+    if (calme()) { apparait(el, 200); return; }
+    el.classList.remove("entre"); void el.offsetWidth; el.classList.add("entre");
+  }
   function accueil() {
     QS = charger();
     var h = '<div class="aco-modes">';
