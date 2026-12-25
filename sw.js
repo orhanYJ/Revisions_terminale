@@ -6,7 +6,7 @@
 // répond par une courte page d'explication au lieu de l'erreur du navigateur.
 // Le manifest de l'accueil a pour portée la seule page « ./index.html » (19/12/2026) : installée, l'application
 // d'accueil n'englobe pas les matières, qui s'installent chacune de leur côté. L'« id » garde son identité.
-const CACHE = "accueil-v2";
+const CACHE = "accueil-v3";
 const PREFIXE = "accueil-";   /* à l'activation, seuls les anciens caches de la page d'accueil sont effacés */
 const PAGES = ["./", "./apropos.html", "./confidentialite.html", "./mentions-legales.html"];
 const CORE = PAGES.concat([

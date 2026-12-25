@@ -273,6 +273,8 @@
 
   window.MOUV_SITE = {
     main: "#page",
+    /* mode léger : menu, voile et recherche qui s'ouvrent ou se ferment dans un fondu (moteur, section F) */
+    calques: [["#menu", "ouvert"], ["#voile", "ouvert"], ["#srch", "on"]],
     blocs: ".boite:not(.exo .boite):not(.demo .boite):not(.fiche .boite), .demo, .exo, .annale, .fiche > h2, .ch-carte, .carte-prog > h3, .code, .wid, .cinq, .video-c, section.bloc > h2, #page > h2, #page > h3, .bandeau-video",
     /* contenus remplacés sur place : question suivante, score (les cartes ont leur propre geste) */
     zones: A_HAS ? ".qcm:has(.bas), .qcm:has([data-re])" : ".qcm",

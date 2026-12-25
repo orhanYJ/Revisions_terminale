@@ -21,6 +21,8 @@
 
   window.MOUV_SITE = {
     main: "#app",
+    /* mode léger : menu, voile et recherche qui s'ouvrent ou se ferment dans un fondu (moteur, section F) */
+    calques: [["#nav", "ouvert"], ["#voile-nav", "on"], ["#srch", "on"]],
     /* blocs révélés en défilant ; la cascade d'arrivée d'une page est celle du site (.page > *) */
     blocs: ".carte-p, h2.sec, .fiche-r, .structure .bloc, figure.anim, figure.carto, figure.schema, .frise-bloc, .seg, .alerte, .suite, .tab-cadre, .video-b, details.pli",
     cascade: ".mv-aucun",
