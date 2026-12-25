@@ -322,11 +322,22 @@
   /* ---------- passage d'un écran à l'autre ----------
      sortie(sens) : juste avant que l'écran soit remplacé, une copie de l'écran qui s'en va est posée par-dessus et
      s'efface en glissant (« avant » vers la gauche, « retour » vers la droite, « fondu » sur place) ; l'écran suivant
-     arrive en cascade (classe « arrive »). Rien sous mouvement réduit ni en mode léger : l'écran change tout de suite. */
-  function mouvementOk() { return !reduit && !document.documentElement.classList.contains("leger") && !document.hidden && !!voile && voile.classList.contains("on"); }
+     arrive en cascade (classe « arrive »). Sous mouvement réduit ou en mode léger, jamais de coupure : la copie
+     s'efface sur place (opacité seule) par-dessus l'écran suivant, sans cascade. */
+  function calmeMv() { return reduit || document.documentElement.classList.contains("leger"); }
+  function mouvementOk() { return !calmeMv() && !document.hidden && !!voile && voile.classList.contains("on"); }
+  /* mode calme : un fondu d'opacité (WAAPI, que la règle du mode léger ne touche pas) */
+  function fonduCalme(el, de, a, ms, fin) {
+    var x = null;
+    if (el && el.animate && calmeMv() && !document.hidden) try { x = el.animate([{ opacity: de }, { opacity: a }], { duration: ms || 180, easing: "ease-out", fill: fin ? "forwards" : "none" }); } catch (e) { x = null; }
+    if (fin) { if (!x) fin(); else { var f = false, g = function () { if (f) return; f = true; fin(); try { x.cancel(); } catch (e) {} }; x.onfinish = x.oncancel = g; setTimeout(g, (ms || 180) + 300); } }
+    return x;
+  }
   var derniereSortie = 0;
   function sortie(sens) {
-    if (!mouvementOk() || !ecran.firstElementChild || !ecran.animate || Date.now() - derniereSortie < 120) return;
+    var doux = calmeMv();
+    if (document.hidden || !voile || !voile.classList.contains("on")) return;
+    if (!ecran.firstElementChild || !ecran.animate || Date.now() - derniereSortie < 120) return;
     var r = ecran.getBoundingClientRect();
     if (!r.width || !r.height) return;
     derniereSortie = Date.now();
@@ -338,11 +349,12 @@
     if (bas) c.style.clipPath = "inset(0 0 " + bas + "px 0)";   /* la barre d'onglets du bas reste nette */
     voile.appendChild(c);
     c.scrollTop = y;
-    var dx = sens === "retour" ? 26 : sens === "fondu" ? 0 : -26;
-    var a = c.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(" + dx + "px)" }], { duration: 200, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" });
+    var dx = doux || sens === "fondu" ? 0 : sens === "retour" ? 26 : -26;
+    var a = c.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(" + dx + "px)" }], { duration: doux ? 220 : 200, easing: doux ? "ease-out" : "cubic-bezier(.4,0,1,1)", fill: "forwards" });
     function ote() { c.remove(); }
     a.onfinish = a.oncancel = ote;
     setTimeout(ote, 800);
+    if (doux) return;   /* mode calme : pas de cascade, l'écran suivant est déjà là sous la copie qui s'efface */
     ecran.classList.remove("arrive", "arrive-r"); void ecran.offsetWidth;
     ecran.classList.add(sens === "retour" ? "arrive-r" : "arrive");
     clearTimeout(sortie.t);
@@ -353,7 +365,7 @@
   }
   /* un chapitre du parcours se déplie ou se replie en glissant */
   function plier(sec, o) {
-    if (!mouvementOk() || !sec.animate) { sec.classList.toggle("ouverte", o); return; }
+    if (!mouvementOk() || !sec.animate) { sec.classList.toggle("ouverte", o); fonduCalme(sec, .3, 1, 180); return; }
     if (sec._pl) sec._pl.cancel();
     var h0 = sec.offsetHeight, h1, cs = getComputedStyle(sec), t = sec.firstElementChild;
     if (o) { sec.classList.add("ouverte"); h1 = sec.offsetHeight; }
@@ -365,11 +377,18 @@
   }
   /* les volets (En français, Le détail, Comment ça marche) s'ouvrent et se referment en douceur */
   function volets(e) {
-    if (!mouvementOk()) return;
+    if (document.hidden) return;
     var s = e.target.closest ? e.target.closest("summary") : null;
     if (!s || e.target.closest("a, button, input")) return;
     var d = s.parentElement;
     if (!d || d.tagName !== "DETAILS" || !d.animate) return;
+    if (!mouvementOk()) {   /* mode calme : le volet s'ouvre ou se ferme en fondu */
+      if (!calmeMv()) return;
+      e.preventDefault();
+      d.open = !d.open;
+      fonduCalme(d, .3, 1, 180);
+      return;
+    }
     e.preventDefault();
     if (d._mv) d._mv.cancel();
     var ouvrir = !d.open, h0 = d.offsetHeight;
@@ -394,7 +413,8 @@
     voile.classList.remove("sort");
     voile.classList.add("on");
     if (APPLI) { voile.classList.add("page"); return APPLI_DEBUT(); }   /* appli : page pleine, jamais fermée */
-    if (!reduit) { voile.classList.remove("entre"); void voile.offsetWidth; voile.classList.add("entre"); }
+    if (!calmeMv()) { voile.classList.remove("entre"); void voile.offsetWidth; voile.classList.add("entre"); }
+    else fonduCalme(voile, 0, 1, 200);
     history.pushState({ parCoeur: 1 }, "");
     ecran.innerHTML = '<div class="vide">' + bristol("", 90, "flotte") + '<p>Chargement des cartes…</p></div>';
     charger(function () {
@@ -412,6 +432,9 @@
     if (mouvementOk() && voile.animate) {   /* le calque s'efface avant de disparaître */
       voile.classList.add("sort");
       setTimeout(function () { if (!ouvert) voile.classList.remove("on", "seance", "sort"); }, 220);
+    } else if (calmeMv() && voile.animate && !document.hidden) {   /* mode calme : en fondu */
+      voile.style.pointerEvents = "none";
+      fonduCalme(voile, 1, 0, 180, function () { voile.style.pointerEvents = ""; if (!ouvert) voile.classList.remove("on", "seance"); });
     } else voile.classList.remove("on", "seance");
     document.documentElement.style.overflow = "";
     majBouton();
@@ -1278,8 +1301,24 @@
     o.className = "niveau-up"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Niveau supérieur");
     o.innerHTML = '<div class="nu-carte">' + bristol("joie", 130, "fete", S && S.site) + '<div class="etape">Niveau supérieur</div><div class="nu-n">' + n + '</div><p class="nu-t">' + esc(titre(n)) + '</p><button class="btn large acc">Continuer</button></div>';
     voile.appendChild(o);
+    fonduCalme(o, 0, 1, 200);
     son("niveau"); confettis(110); vibre([20, 60, 20]);
-    var b = o.querySelector("button"); b.focus(); b.onclick = function () { o.remove(); };
+    var b = o.querySelector("button"); b.focus();
+    b.onclick = function () {   /* l'écran s'efface au lieu de disparaître d'un coup */
+      if (o._part) return;
+      o._part = true;
+      if (calmeMv()) { fonduCalme(o, 1, 0, 180, function () { o.remove(); }); return; }
+      var a = null, c = o.querySelector(".nu-carte");
+      try {
+        if (o.animate && !document.hidden) {
+          a = o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: "ease-in", fill: "forwards" });
+          if (c && c.animate) c.animate([{ transform: "none" }, { transform: "translateY(14px) scale(.94)" }], { duration: 240, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" });
+        }
+      } catch (e) { a = null; }
+      if (!a) { o.remove(); return; }
+      a.onfinish = a.oncancel = function () { o.remove(); };
+      setTimeout(function () { o.remove(); }, 700);
+    };
   }
 
   /* ============================================================

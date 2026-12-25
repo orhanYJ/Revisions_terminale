@@ -51,7 +51,7 @@ const ANIMS = ["mitose", "replication", "expression", "enzyme", "globe", "tecton
   "ecosysteme", "immunite", "anticorps", "clonal", "meiose", "nondisj", "coinegal", "globines",
   "thg", "insuline", "endosymbiose", "hardy", "derive", "selection"];
 const ASSETS = [/* compte */ '../commun/compte/compte.js?v=e1d4c6d4', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, "./", "index.html", "manifest.json", "icon-192.png", "icon-512.png",
-  "anim/moteur.css?v=7", "anim/moteur.js?v=7", "carte-mentale.js?v=7", /* par-coeur */ './par-coeur.js?v=ae650843', './par-coeur-data.js?v=5cb1bdac'].concat(ANIMS.map((a) => "anim/" + a + ".html"));
+  "anim/moteur.css?v=7", "anim/moteur.js?v=7", "carte-mentale.js?v=7", /* par-coeur */ './par-coeur.js?v=52bb2f86', './par-coeur-data.js?v=5cb1bdac'].concat(ANIMS.map((a) => "anim/" + a + ".html"));
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));

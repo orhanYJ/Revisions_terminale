@@ -253,3 +253,29 @@ details.lx>summary b{font-family:var(--titre);font-weight:400;font-size:1.12rem;
 .n-lib{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .noeud.gauche .n-lib,.noeud.droite .n-lib{-webkit-line-clamp:3}
 .noeud.palier .n-lib{-webkit-line-clamp:unset;display:block}
+
+/* transitions entre les écrans (transitions de vue posées par transition() d'app.js, data-vt sur <html> le temps du passage) */
+@media (prefers-reduced-motion:no-preference){
+  html.mo[data-vt]::view-transition-old(root),html.mo[data-vt]::view-transition-new(root){mix-blend-mode:normal}
+  html.mo[data-vt="onglet"] .barre-haut{view-transition-name:po-haut}
+  html.mo[data-vt="onglet"] nav.bas{view-transition-name:po-bas}
+  html.mo[data-vt="onglet"]::view-transition-group(po-haut),html.mo[data-vt="onglet"]::view-transition-group(po-bas){animation-duration:.26s}
+  html.mo[data-vt="onglet"]::view-transition-old(root){z-index:1;animation:po-sort .28s cubic-bezier(.4,0,1,1) both}
+  html.mo[data-vt="onglet"][data-vt-sens="arriere"]::view-transition-old(root){animation-name:po-sort-d}
+  html.mo[data-vt="onglet"]::view-transition-new(root){animation:none}
+  html.mo[data-vt="seance"]::view-transition-old(root){animation:none}
+  html.mo[data-vt="seance"]::view-transition-new(root){animation:po-ecran-monte .44s cubic-bezier(.2,.9,.25,1) both}
+  html.mo[data-vt="quitte"]::view-transition-old(root){z-index:1;animation:po-ecran-descend .38s cubic-bezier(.4,0,.8,.6) both}
+  html.mo[data-vt="quitte"]::view-transition-new(root){animation:none}
+  html.mo[data-vt="fiche"] #modale.on>.carte{view-transition-name:po-feuille}
+  html.mo[data-vt="fiche"]::view-transition-group(root){animation-duration:.26s}
+  html.mo[data-vt="fiche"]::view-transition-old(po-feuille){animation:po-feuille-sort .26s cubic-bezier(.4,0,.9,.6) both}
+  html.mo[data-vt="theme"]::view-transition-old(root){z-index:1;animation:po-fond .34s ease-out both}
+  html.mo[data-vt="theme"]::view-transition-new(root){animation:none}
+}
+@keyframes po-sort{to{opacity:0;transform:translateX(-18px)}}
+@keyframes po-sort-d{to{opacity:0;transform:translateX(18px)}}
+@keyframes po-ecran-monte{from{opacity:0;transform:translateY(30%)}45%{opacity:1}to{opacity:1;transform:none}}
+@keyframes po-ecran-descend{60%{opacity:0}to{opacity:0;transform:translateY(30%)}}
+@keyframes po-feuille-sort{to{transform:translateY(105%)}}
+@keyframes po-fond{to{opacity:0}}
