@@ -658,12 +658,12 @@ section.vue.on{display:block}
   html[data-vt="onglet"] .barre-haut{view-transition-name:ws-haut}
   html[data-vt="onglet"] nav.bas{view-transition-name:ws-bas}
   html[data-vt="onglet"]::view-transition-group(ws-haut),html[data-vt="onglet"]::view-transition-group(ws-bas){animation-duration:.26s}
-  html[data-vt="onglet"]::view-transition-old(root){z-index:1;animation:ws-sort .22s cubic-bezier(.4,0,1,1) both}
+  html[data-vt="onglet"]::view-transition-old(root){z-index:1;animation:ws-sort .28s cubic-bezier(.4,0,1,1) both}
   html[data-vt="onglet"][data-vt-sens="arriere"]::view-transition-old(root){animation-name:ws-sort-d}
   html[data-vt="onglet"]::view-transition-new(root){animation:none}
   html[data-vt="seance"]::view-transition-old(root){animation:none}
-  html[data-vt="seance"]::view-transition-new(root){animation:ws-ecran-monte .34s cubic-bezier(.2,.9,.25,1) both}
-  html[data-vt="quitte"]::view-transition-old(root){z-index:1;animation:ws-ecran-descend .3s cubic-bezier(.4,0,.8,.6) both}
+  html[data-vt="seance"]::view-transition-new(root){animation:ws-ecran-monte .44s cubic-bezier(.2,.9,.25,1) both}
+  html[data-vt="quitte"]::view-transition-old(root){z-index:1;animation:ws-ecran-descend .38s cubic-bezier(.4,0,.8,.6) both}
   html[data-vt="quitte"]::view-transition-new(root){animation:none}
   html[data-vt="fiche"] #modale.on>.carte{view-transition-name:ws-feuille}
   html[data-vt="fiche"]::view-transition-group(root){animation-duration:.26s}
@@ -4030,6 +4030,7 @@ function ouvrirFiche(id) {
   jetonFiche++;
   document.getElementById("m-corps").innerHTML = ficheHTML(PAR_ID[id]);
   modale.classList.add("on");
+  apparait(modale, 200);
   document.body.classList.add("sans-ia");
   history.pushState({ fiche: 1 }, "");
   modale.querySelector(".fermer").focus();
@@ -4213,6 +4214,7 @@ function reagir(bon) {
 function colorerPied() {
   var p = document.getElementById("pied"), r = corps.querySelector(".retour");
   if (p) p.className = "pied " + (r ? (r.classList.contains("ok") ? "ok" : r.classList.contains("ko") ? "ko" : "presque") : "");
+  if (p && r) apparait(p, 180, 0.35);
 }
 function majCombo() {
   var c = document.getElementById("combo");
@@ -4650,6 +4652,7 @@ function ouvrirFicheG(id, o) {
   modale.setAttribute("data-garde", document.body.classList.contains("sans-ia") ? "1" : "");
   modale.classList.toggle("sur-seance", !!o.seance);   /* au-dessus de l'écran de séance */
   modale.classList.add("on");
+  apparait(modale, 200);
   document.body.classList.add("sans-ia");
   history.pushState({ fiche: 1 }, "");
   modale.querySelector(".carte").scrollTop = 0;
@@ -4756,9 +4759,24 @@ function montrerNiveau(n, acc) {
   o.innerHTML = '<div class="nu-carte">' + blot("joie", 140, "fete") + '<div class="etape">Niveau supérieur</div><div class="nu-n">' + n + '</div><p class="nu-t">' + esc(titre(n)) + '</p>' +
     (acc ? '<p>Blot gagne ' + esc(acc.nom) + '</p>' : '') + '<button class="btn large safran">Continuer</button></div>';
   document.body.appendChild(o);
+  apparait(o, 200);
   son("niveau"); confettis(120); vibre([20, 60, 20]);
   var b = o.querySelector("button"); b.focus();
-  b.onclick = function () { o.remove(); };
+  b.onclick = function () {
+    /* l'écran s'efface au lieu de disparaître d'un coup */
+    if (o._part) return;
+    o._part = true;
+    var a = null, carte = o.querySelector(".nu-carte");
+    try {
+      if (o.animate && !document.hidden) {
+        a = o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: calmeMv() ? 180 : 260, easing: "ease-in", fill: "forwards" });
+        if (!calmeMv() && carte && carte.animate) carte.animate([{ transform: "none" }, { transform: "translateY(14px) scale(.94)" }], { duration: 260, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" });
+      }
+    } catch (e) { a = null; }
+    if (!a) { o.remove(); return; }
+    a.onfinish = a.oncancel = function () { o.remove(); };
+    setTimeout(function () { o.remove(); }, 700);
+  };
 }
 function quitter(retour) {
   if (!S) return;
@@ -4788,12 +4806,31 @@ document.addEventListener("keydown", function (e) {
 
 /* ---------- transitions entre les écrans ----------
    transition(type, maj) : la mise à jour passe dans une transition de vue (data-vt sur <html> le temps
-   du passage, styles « transitions entre les écrans ») ; sans mouvement (html.mo absente, mode léger,
-   navigateur sans transition de vue), elle se fait tout de suite. */
+   du passage, styles « transitions entre les écrans ») ; en mode léger ou sous « réduire les animations »,
+   jamais de coupure : la nouvelle vue monte en fondu (LEGER.fondu de leger.js) ; navigateur sans
+   transition de vue : elle se fait tout de suite, les animations d'entrée des écrans prennent le relais. */
 function calmeEcran() { var R = document.documentElement; return !R.classList.contains("mo") || R.classList.contains("leger") || document.hidden; }
+function calmeMv() { var R = document.documentElement; return !R.classList.contains("mo") || R.classList.contains("leger"); }
+var fonduEnCours = false;
+function fonduPossible() { return !!(window.LEGER && window.LEGER.fondu) && !document.hidden && !fonduEnCours; }
+function fondu(maj, el) {
+  if (!fonduPossible()) { maj(); return; }
+  fonduEnCours = true;
+  var t = null;
+  try { t = window.LEGER.fondu(maj, { el: el }); } catch (e) { fonduEnCours = false; throw e; }
+  function fin() { fonduEnCours = false; }
+  if (t && t.finished) t.finished.then(fin, fin); else fin();
+}
+/* petit élément (fenêtre, pied de la séance) : un fondu d'opacité, seulement en mode calme */
+function apparait(el, ms, de) {
+  if (!el || !el.animate || !calmeMv() || document.hidden || fonduEnCours) return;
+  try { el.animate([{ opacity: de || 0 }, { opacity: 1 }], { duration: ms || 180, easing: "ease-out" }); } catch (e) {}
+}
 function transition(type, maj) {
   var R = document.documentElement;
-  if (!type || calmeEcran() || !document.startViewTransition) { maj(); return; }
+  if (!type) { maj(); return; }
+  if (calmeMv()) { fondu(maj); return; }
+  if (document.hidden || !document.startViewTransition) { maj(); return; }
   R.setAttribute("data-vt", type);
   var vt;
   try { vt = document.startViewTransition(maj); } catch (e) { R.removeAttribute("data-vt"); maj(); return; }
@@ -4809,7 +4846,12 @@ function transition(type, maj) {
   seanceEl.addEventListener("scroll", function () { haut0 = seanceEl.scrollTop; }, { passive: true });
   Object.defineProperty(corps, "innerHTML", { configurable: true,
     get: function () { return desc.get.call(this); },
-    set: function (v) { try { fantome(); } catch (e) {} desc.set.call(this, v); } });
+    set: function (v) {
+      try { fantome(); } catch (e) {}
+      desc.set.call(this, v);
+      /* mode calme : l'étape suivante monte en fondu au lieu d'apparaître d'un coup */
+      if (seanceEl.classList.contains("on") && this.firstElementChild) apparait(this, 200);
+    } });
   function fantome() {
     if (calmeEcran() || !seanceEl.classList.contains("on") || !corps.firstElementChild || Date.now() - dernier < 120) return;
     var r = corps.getBoundingClientRect();
@@ -4831,11 +4873,18 @@ function transition(type, maj) {
 })();
 /* les listes repliables (mots, grammaire, aide) s'ouvrent et se referment en douceur */
 document.addEventListener("click", function (e) {
-  if (calmeEcran()) return;
+  if (document.hidden) return;
   var s = e.target.closest ? e.target.closest("summary") : null;
   if (!s || e.target.closest("a, button, input")) return;
   var d = s.parentElement;
   if (!d || d.tagName !== "DETAILS" || !d.animate) return;
+  if (calmeMv()) {
+    /* mode calme : la liste s'ouvre ou se ferme en fondu */
+    if (!fonduPossible()) return;
+    e.preventDefault();
+    fondu(function () { d.open = !d.open; }, d);
+    return;
+  }
   e.preventDefault();
   if (d._mv) d._mv.cancel();
   var ouvrir = !d.open, h0 = d.offsetHeight;
