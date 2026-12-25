@@ -8483,7 +8483,7 @@ const SERIES_SVT = {
   c4: {code:"svt-ch4", dispo:true, titre:"Mécanismes de diversité non génétique du vivant"},
   /* géologie : derrière l'espace réservé comme les chapitres t5 et t6 */
   cB1: {code:"svt-chB1", dispo:true, reserve:true, titre:"Le temps et les roches"},
-  cB2: {code:"svt-chB2", dispo:false, reserve:true, titre:"Les traces du passé mouvementé de la Terre"},
+  cB2: {code:"svt-chB2", dispo:true, reserve:true, titre:"Les traces du passé mouvementé de la Terre"},
 };
 function videoDe(cc){ const s = SERIES_SVT[cc]; return s && s.dispo && (!s.reserve || window.RESERVE) ? "video-" + cc : null; }
 function mountCartes(root){
