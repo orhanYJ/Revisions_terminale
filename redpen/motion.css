@@ -81,12 +81,15 @@ html.mo #mo-encre.ecrit .e-plume svg{animation:mo-plume .5s ease-in-out infinite
 html.mo-vt-net *,html.mo-vt-net *::before,html.mo-vt-net *::after{transition:none!important}
 html[data-mo-vt]:not([data-mo-vt="theme"]) .bar{view-transition-name:mo-barre}
 html[data-mo-vt]::view-transition-group(mo-barre){animation-duration:.3s}
-html[data-mo-vt="onglet"]::view-transition-old(root){animation:mo-vt-sort .26s cubic-bezier(.4,0,.6,1) both}
-html[data-mo-vt="onglet"]::view-transition-new(root){animation:mo-vt-entre .38s cubic-bezier(.2,.8,.2,1) both}
-html[data-mo-vt="fondu"]::view-transition-old(root),html[data-mo-vt="fondu"]::view-transition-new(root){animation-duration:.3s}
+html[data-mo-vt="onglet"]::view-transition-old(root){animation:mo-vt-sort .32s cubic-bezier(.4,0,.6,1) both}
+html[data-mo-vt="onglet"]::view-transition-new(root){animation:mo-vt-entre .48s cubic-bezier(.2,.8,.2,1) both}
+html[data-mo-vt="fondu"]::view-transition-old(root){animation:mo-vt-recule .3s ease-in both}
+html[data-mo-vt="fondu"]::view-transition-new(root){animation:mo-vt-monte .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes mo-vt-recule{to{opacity:0;transform:scale(.98)}}
+@keyframes mo-vt-monte{from{opacity:0;transform:translateY(28px)}}
 html[data-mo-vt="theme"]::view-transition-old(root),html[data-mo-vt="theme"]::view-transition-new(root){animation:none;mix-blend-mode:normal}
 html[data-mo-vt="theme"]::view-transition-new(root){animation:mo-vt-cercle .5s cubic-bezier(.4,0,.2,1) both}
-@keyframes mo-vt-sort{to{opacity:0;transform:translateX(calc(var(--mo-vs,1) * -28px))}}
-@keyframes mo-vt-entre{from{opacity:0;transform:translateX(calc(var(--mo-vs,1) * 36px))}}
+@keyframes mo-vt-sort{to{opacity:0;transform:translateX(calc(var(--mo-vs,1) * -48px))}}
+@keyframes mo-vt-entre{from{opacity:0;transform:translateX(calc(var(--mo-vs,1) * 80px))}}
 @keyframes mo-vt-cercle{from{clip-path:circle(0 at var(--mo-vx,90%) var(--mo-vy,40px))}to{clip-path:circle(150vmax at var(--mo-vx,90%) var(--mo-vy,40px))}}
 

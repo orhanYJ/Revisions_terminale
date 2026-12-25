@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<!-- leger:debut --><style>html.leger *,html.leger *::before,html.leger *::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;scroll-behavior:auto!important}</style><script>(function () {
+<!-- leger:debut --><style>html.leger *,html.leger *::before,html.leger *::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;scroll-behavior:auto!important}html[data-fondu]::view-transition-group(*),html[data-fondu]::view-transition-image-pair(*){animation:none!important}html[data-fondu]::view-transition-old(*){animation:none!important;mix-blend-mode:normal}html[data-fondu]::view-transition-new(*){animation:lg-fondu .2s ease-out both!important;mix-blend-mode:normal}@keyframes lg-fondu{from{opacity:0}}</style><script>(function () {
 var R = document.documentElement, ls = null;
 try { ls = window.localStorage; } catch (e) {}
 function lire(k) { try { return ls ? ls.getItem(k) : null; } catch (e) { return null; } }
@@ -28,13 +28,35 @@ Object.defineProperty(o, "matches", { get: function () { return L.actif ? reduir
 return o;
 };
 }
+var calmeReel = mm ? mm("(prefers-reduced-motion: reduce)") : null;
+L.calme = function () { return L.actif || !!(calmeReel && calmeReel.matches); };
+L.fondu = function (fn, o) {
+o = o || {};
+if (document.hidden || !document.body) { fn(); return null; }
+if (document.startViewTransition && !o.sansVT) {
+R.setAttribute("data-fondu", "");
+var t;
+try { t = document.startViewTransition(function () { fn(); }); }
+catch (e) { R.removeAttribute("data-fondu"); fn(); return null; }
+var fin = function () { if (!L._vt || L._vt === t) R.removeAttribute("data-fondu"); };
+L._vt = t;
+t.finished.then(fin, fin);
+return t;
+}
+fn();
+var el = o.el;
+if (typeof el === "string") el = document.querySelector(el);
+el = el || document.body;
+if (el && el.animate) try { el.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 220, easing: "ease-out" }); } catch (e) {}
+return null;
+};
 L.passer = function (garder) {
 if (L.actif) return;
 L.actif = true;
 R.classList.add("leger");
 R.classList.remove("mo");
 var vt = document.getElementById("vt-pages");
-if (vt) vt.remove();
+if (vt && window.VT_PAGES_FONDU) vt.textContent = window.VT_PAGES_FONDU;
 if (garder) ecrire("animations-auto", "leger");
 suivis.forEach(function (s) {
 try {
@@ -65,17 +87,22 @@ requestAnimationFrame(function (t) { t0 = avant = t; requestAnimationFrame(image
 function lancer() { sonder(1500, 1800); sonder(6000, 1800); }
 if (document.readyState === "complete") lancer(); else window.addEventListener("load", lancer);
 })();</script><script>(function () {
+var FONDU = "@view-transition{navigation:auto;types:entre-pages}" +
+"html:active-view-transition-type(entre-pages)::view-transition-old(root){animation:none}" +
+"html:active-view-transition-type(entre-pages)::view-transition-new(root){animation:vt-pages-f .2s ease-out both;mix-blend-mode:normal}" +
+"@keyframes vt-pages-f{from{opacity:0}}";
+window.VT_PAGES_FONDU = FONDU;
 var ls = null;
 try { ls = window.localStorage; } catch (e) {}
 function lire(k) { try { return ls ? ls.getItem(k) : null; } catch (e) { return null; } }
 var choix = (location.search.match(/[?&]anim=(leger|plein)/) || [])[1] || lire("animations");
 var faible = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
-if (choix === "leger" || (choix !== "plein" && (lire("animations-auto") === "leger" || faible))) return;
-if (document.documentElement.classList.contains("leger")) return;
-if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+var calme = choix === "leger" || (choix !== "plein" && (lire("animations-auto") === "leger" || faible)) ||
+document.documentElement.classList.contains("leger") ||
+(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 var s = document.createElement("style");
 s.id = "vt-pages";
-s.textContent = "@view-transition{navigation:auto;types:entre-pages}" +
+s.textContent = calme ? FONDU : "@view-transition{navigation:auto;types:entre-pages}" +
 "html:active-view-transition-type(entre-pages)::view-transition-old(root){animation:none}" +
 "html:active-view-transition-type(entre-pages)::view-transition-new(root){animation:vt-pages .34s cubic-bezier(.2,.8,.2,1) both;mix-blend-mode:normal}" +
 "@keyframes vt-pages{from{opacity:0;transform:translateY(14px)}}";
@@ -650,15 +677,15 @@ html.clair .aco-opt.ko{background:rgba(143,51,36,.08)}
   .tri .elab text:nth-child(2){transform:translateX(32px)}
 }
 </style><!-- acl-plus:fin --><!-- mouvement:debut — couche maintenue à part (motion.css, motion.js) ; à conserver lors des mises à jour -->
-<link rel="stylesheet" href="motion.css?v=2">
-<script src="motion.js?v=2" defer></script>
+<link rel="stylesheet" href="motion.css?v=3">
+<script src="motion.js?v=3" defer></script>
 <!-- mouvement:fin -->
 <!-- compte:debut — connexion et synchronisation (../commun/compte/ ; outils/compte/build.py) ; à conserver lors des mises à jour -->
 <script src="../commun/compte/compte.js?v=e1d4c6d4"></script>
 <!-- compte:fin -->
 <!-- analyse:debut --><script src="../commun/analyse/analyse.js?v=bed85b3a" data-site="acl-oral-butler" defer></script><!-- analyse:fin -->
 <!-- par-coeur:debut — appli « Par cœur » maintenue à part (par-coeur.js, par-coeur-data.js ; outils/par-coeur/build.py) ; à conserver lors des mises à jour -->
-<script src="par-coeur.js?v=7dc0bc77" defer></script>
+<script src="par-coeur.js?v=b3657942" defer></script>
 <!-- par-coeur:fin -->
 <!-- assistant:debut — bouton « Demander à une IA » maintenu à part (assistant.js) ; à conserver lors des mises à jour -->
 <script src="assistant.js?v=16" defer></script>
@@ -5155,6 +5182,15 @@ html.clair .aco-opt.ko{background:rgba(143,51,36,.08)}
   function calme() {
     return R.classList.contains("leger") || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }
+  /* mode léger ou mouvement réduit : jamais de coupure, un fondu d'opacité (LEGER.fondu, ou WAAPI pour un petit élément) */
+  function fonduLeger(fn, el) {
+    if (window.ACO_FONDU) { window.ACO_FONDU(fn, el); return; }
+    if (window.LEGER && window.LEGER.fondu && !window.__acoVT) { window.LEGER.fondu(fn, { el: el }); return; }
+    fn();
+  }
+  function apparait(el, ms) {
+    if (el && el.animate && calme()) try { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms || 180, easing: "ease-out" }); } catch (e) {}
+  }
 
   /* ================================================================ mode clair / sombre */
   var MQ = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
@@ -5178,11 +5214,10 @@ html.clair .aco-opt.ko{background:rgba(143,51,36,.08)}
   if (tb) tb.addEventListener("click", function () {
     var c = !clairEffectif();
     ecrire("acl-oral-mode", c ? "clair" : "sombre");
-    if (!calme()) {
-      R.classList.add("aco-bascule");
-      clearTimeout(appliquerMode.t);
-      appliquerMode.t = setTimeout(function () { R.classList.remove("aco-bascule"); }, 450);
-    }
+    if (calme()) { fonduLeger(appliquerMode); return; }
+    R.classList.add("aco-bascule");
+    clearTimeout(appliquerMode.t);
+    appliquerMode.t = setTimeout(function () { R.classList.remove("aco-bascule"); }, 450);
     appliquerMode();
   });
   appliquerMode();
@@ -5321,6 +5356,7 @@ html.clair .aco-opt.ko{background:rgba(143,51,36,.08)}
     var r = $("nav.rail"); if (r) r.classList.remove("open");
     SRCH.hidden = false;
     SRCH.classList.remove("ouvre"); void SRCH.offsetWidth; SRCH.classList.add("ouvre");
+    apparait(SRCH, 180);
     R.style.overflow = "hidden";
     SQ.focus(); SQ.select();
     resultats();
@@ -5336,6 +5372,17 @@ html.clair .aco-opt.ko{background:rgba(143,51,36,.08)}
       var fin = function () { window.__acoVT = 0; SRCH.style.viewTransitionName = ""; if (apres) apres(); };
       try { document.startViewTransition(fait).finished.then(fin, fin); return; }
       catch (e) { window.__acoVT = 0; SRCH.style.viewTransitionName = ""; }
+    }
+    if (calme() && SRCH.animate && !document.hidden) {
+      /* mode léger : la recherche s'efface en fondu, puis la page choisie s'ouvre */
+      var a;
+      try { a = SRCH.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: "ease-in", fill: "forwards" }); } catch (e) { a = null; }
+      if (a) {
+        var fini = false, suiteF = function () { if (fini) return; fini = true; fait(); try { a.cancel(); } catch (e) {} if (apres) apres(); };
+        a.onfinish = a.oncancel = suiteF;
+        setTimeout(suiteF, 400);
+        return;
+      }
     }
     fait();
     if (apres) apres();
@@ -5424,7 +5471,11 @@ html.clair .aco-opt.ko{background:rgba(143,51,36,.08)}
     return GR[m] ? [GR[m].fr, GR[m].en] : ["", ""];
   }
   function nq(n) { return bi(n + (n > 1 ? " questions" : " question"), n + (n > 1 ? " questions" : " question")); }
-  function entrer(el) { if (el && !calme()) { el.classList.remove("entre"); void el.offsetWidth; el.classList.add("entre"); } }
+  function entrer(el) {
+    if (!el) return;
+    if (calme()) { apparait(el, 200); return; }
+    el.classList.remove("entre"); void el.offsetWidth; el.classList.add("entre");
+  }
   function accueil() {
     QS = charger();
     var h = '<div class="aco-modes">';

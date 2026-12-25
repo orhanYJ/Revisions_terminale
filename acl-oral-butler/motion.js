@@ -13,7 +13,8 @@
       poème s'éclairent à mesure ; chez Butler, la scène atteinte par
       l'index rougeoie et le changement de mode fond le texte
    F. d'une page à l'autre : transition de vue, la nouvelle page s'ouvre
-      sous un projecteur qui s'allume ; le tiroir du téléphone se range
+      sous un projecteur qui s'allume ; le tiroir du téléphone se range ;
+      en mode léger ou sous « réduire les animations », un fondu (LEGER.fondu)
    G. les volets « Mon analyse » s'ouvrent en douceur
    Script maintenu à part de index.html. Il ne réécrit aucune fonction du
    site : il écoute les gestes et observe le DOM. Il ne cache jamais ce qui
@@ -239,7 +240,7 @@ document.addEventListener("click", function(ev){
 $$("#modetoggle button").forEach(function(b){
   b.addEventListener("click", function(){
     var sec = $("section.on .body") || $("section.on");
-    if(sec && sec.animate && !calme()) sec.animate([{opacity:.25}, {opacity:1}], {duration:380, easing:"ease-out"});
+    if(sec && sec.animate) sec.animate([{opacity:.25}, {opacity:1}], {duration:calme() ? 220 : 380, easing:"ease-out"});
     requestAnimationFrame(function(){ preparer($("section.on")); lecture(); });
   });
 });
@@ -271,12 +272,26 @@ sections.forEach(function(s){ mo.observe(s, {attributes:true, attributeFilter:["
    la nouvelle s'ouvre comme sous un projecteur qui s'allume, de la droite
    vers l'avant, de la gauche quand on revient en arrière ; elle arrive déjà
    en haut. Sur téléphone, le tiroir du menu repart sur le côté pendant ce
-   temps. La langue passe en fondu. Sans transition de vue, mouvement réduit
-   ou mode léger : le site change de page comme avant. */
+   temps. La langue passe en fondu. Mode léger ou mouvement réduit : jamais
+   de coupure, la nouvelle page monte en fondu (LEGER.fondu de leger.js).
+   Sans transition de vue : la page entre en fondu (section.on, motion.css). */
 var VT = !!document.startViewTransition, passe = false;
-function vtOk(){ return VT && !calme() && !R.classList.contains("leger") && !document.hidden && !window.__acoVT; }
+function leger(){ return calme() || R.classList.contains("leger"); }
+function vtOk(){ return VT && !leger() && !document.hidden && !window.__acoVT; }
+function fonduOk(){ return leger() && !!(window.LEGER && LEGER.fondu) && !document.hidden && !window.__acoVT; }
+/* le changement maj() en fondu (mode léger, mouvement réduit) ; sinon tel quel */
+function fondu(maj, el){
+  if(!fonduOk()){ maj(); return; }
+  window.__acoVT = 1;
+  var t = null;
+  try{ t = LEGER.fondu(maj, {el:el || $("main") || document.body}); }
+  catch(e){ window.__acoVT = 0; throw e; }
+  function fin(){ window.__acoVT = 0; }
+  if(t && t.finished) t.finished.then(fin, fin); else fin();
+}
+window.ACO_FONDU = fondu;
 function transition(type, sens, maj){
-  if(!vtOk()){ maj(); return; }
+  if(!vtOk()){ fondu(maj); return; }
   window.__acoVT = 1;
   R.setAttribute("data-vt", type);
   R.setAttribute("data-vt-sens", sens || "avant");
@@ -290,7 +305,7 @@ function transition(type, sens, maj){
 function rejouerClic(el){ passe = true; try{ el.click(); } finally{ passe = false; } }
 function liens(){ return $$(".navlink[data-s]:not(.soon):not(.ext)"); }
 addEventListener("click", function(e){
-  if(passe || !e.target.closest || !vtOk()) return;
+  if(passe || !e.target.closest || !(vtOk() || fonduOk())) return;
   var l = e.target.closest(".navlink[data-s]:not(.soon):not(.ext)"), b;
   if(l){
     if(l.classList.contains("active")) return;
@@ -300,7 +315,7 @@ addEventListener("click", function(e){
     var tous = liens(), ici = $(".navlink.active");
     var sens = ici && tous.indexOf(l) < tous.indexOf(ici) ? "arriere" : "avant";
     /* le tiroir ouvert (téléphone) est capturé à part : il glisse jusqu'à sa place fermée */
-    var tiroir = rail && rail.classList.contains("open") ? rail : null;
+    var tiroir = rail && rail.classList.contains("open") && vtOk() ? rail : null;
     if(tiroir) tiroir.style.viewTransitionName = "aco-tiroir";
     transition("page", sens, function(){
       var tr = tiroir ? tiroir.style.transition : "";
@@ -308,7 +323,7 @@ addEventListener("click", function(e){
       rejouerClic(l);
       /* la nouvelle page arrive déjà en haut : pas de défilement visible, pas de fondu en double */
       window.scrollTo({top:0, behavior:"instant"});
-      sec.style.animationName = "none";
+      if(VT) sec.style.animationName = "none";
       if(tiroir){ void tiroir.offsetWidth; tiroir.style.transition = tr; }
     });
     if(tiroir) setTimeout(function(){ tiroir.style.viewTransitionName = ""; }, 900);
@@ -325,13 +340,28 @@ sections.forEach(function(s){
     .observe(s, {attributes:true, attributeFilter:["class"]});
 });
 
+/* le tiroir du téléphone : en mode léger, il apparaît et disparaît en fondu */
+document.addEventListener("click", function(e){
+  if(!e.target.closest || !rail || !fonduOk()) return;
+  if(!e.target.closest(".mtoggle")) return;
+  e.stopPropagation();
+  fondu(function(){ rail.classList.toggle("open"); }, rail);
+}, true);
+
 /* ---------- G. les volets « Mon analyse » s'ouvrent et se referment en douceur ---------- */
 document.addEventListener("click", function(e){
-  if(calme() || R.classList.contains("leger") || !e.target.closest) return;
+  if(!e.target.closest) return;
   var s = e.target.closest("summary");
   if(!s || e.target.closest("a, button, input, textarea")) return;
   var d = s.parentElement;
   if(!d || d.tagName !== "DETAILS" || !d.animate) return;
+  if(leger()){
+    /* mode léger : le volet s'ouvre ou se ferme en fondu */
+    if(!fonduOk()) return;
+    e.preventDefault();
+    fondu(function(){ d.open = !d.open; }, d);
+    return;
+  }
   e.preventDefault();
   if(d._mo) d._mo.cancel();
   var cs = getComputedStyle(d), h0 = d.offsetHeight, ouvrir = !d.open;

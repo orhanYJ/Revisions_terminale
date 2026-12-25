@@ -107,7 +107,7 @@ html.mo .mo-repere{animation:mo-repere 1.8s ease-out}
   html.mo[data-vt="langue"]::view-transition-new(root){animation:mo-vt-fondu .3s ease-out both}
   html.mo::view-transition-group(aco-tiroir){animation-duration:.4s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
 }
-html.leger::view-transition-group(*),html.leger::view-transition-old(*),html.leger::view-transition-new(*){animation:none !important}
+html.leger:not([data-fondu])::view-transition-group(*),html.leger:not([data-fondu])::view-transition-old(*),html.leger:not([data-fondu])::view-transition-new(*){animation:none !important}
 @keyframes mo-vt-projecteur{
   from{opacity:.65;-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 97%);mask-image:radial-gradient(closest-side,#000 78%,transparent 97%);
     -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:68% 34%;mask-position:68% 34%;-webkit-mask-size:8% 8%;mask-size:8% 8%}

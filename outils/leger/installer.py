@@ -21,7 +21,12 @@ from installer import SITES  # noqa: E402
 # Animations et transitions ramenées à leur état final, flous d'arrière-plan retirés.
 CSS = ("html.leger *,html.leger *::before,html.leger *::after{animation-duration:1ms!important;animation-delay:0s!important;"
        "animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important;"
-       "-webkit-backdrop-filter:none!important;backdrop-filter:none!important;scroll-behavior:auto!important}")
+       "-webkit-backdrop-filter:none!important;backdrop-filter:none!important;scroll-behavior:auto!important}"
+       # LEGER.fondu (leger.js) : la nouvelle vue monte en fondu par-dessus l'ancienne, opacité seule
+       "html[data-fondu]::view-transition-group(*),html[data-fondu]::view-transition-image-pair(*){animation:none!important}"
+       "html[data-fondu]::view-transition-old(*){animation:none!important;mix-blend-mode:normal}"
+       "html[data-fondu]::view-transition-new(*){animation:lg-fondu .2s ease-out both!important;mix-blend-mode:normal}"
+       "@keyframes lg-fondu{from{opacity:0}}")
 
 BLOC = re.compile(r"<!-- leger:debut -->.*?<!-- leger:fin -->\n?", re.S)
 TETE = re.compile(r"<head(\s[^>]*)?>\n?")

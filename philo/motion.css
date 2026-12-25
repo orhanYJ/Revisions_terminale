@@ -93,8 +93,8 @@ html.mo .serie-ep.on{animation:mo-ep-on 2.8s ease-in-out infinite}
 /* changer de page : la nouvelle s'ouvre depuis le doigt ; un onglet glisse */
 ::view-transition-old(root){animation:mo-vt-recul .55s cubic-bezier(.4,0,.2,1) both}
 ::view-transition-new(root){animation:mo-vt-cercle .65s cubic-bezier(.3,.7,.2,1) both}
-html[data-mo-vt="onglet"]::view-transition-old(root){animation:mo-vt-sort .3s ease-in both}
-html[data-mo-vt="onglet"]::view-transition-new(root){animation:mo-vt-entre .42s cubic-bezier(.2,.8,.2,1) both}
+html[data-mo-vt="onglet"]::view-transition-old(root){animation:mo-vt-sort .32s ease-in both}
+html[data-mo-vt="onglet"]::view-transition-new(root){animation:mo-vt-entre .48s cubic-bezier(.2,.8,.2,1) both}
 /* le menu du téléphone se déplie depuis la barre et s'y replie ; le reste de la page ne bouge pas */
 html[data-mo-vt="tiroir"] .mob-nav{view-transition-name:mo-tiroir}
 html[data-mo-vt="tiroir"]::view-transition-old(root),html[data-mo-vt="tiroir"]::view-transition-new(root){animation-duration:.22s}
@@ -115,5 +115,5 @@ html[data-mo-vt="tiroir"]::view-transition-old(root),html[data-mo-vt="tiroir"]::
 @keyframes mo-perche{0%{transform:scale(1)}40%{transform:scale(1.6) rotate(-10deg)}100%{transform:scale(1)}}
 @keyframes mo-vt-recul{to{opacity:.3;transform:scale(.975)}}
 @keyframes mo-vt-cercle{from{clip-path:circle(0 at var(--vx,50%) var(--vy,40%))}to{clip-path:circle(150% at var(--vx,50%) var(--vy,40%))}}
-@keyframes mo-vt-sort{to{opacity:0;transform:translateX(calc(var(--vs,1) * -24px))}}
-@keyframes mo-vt-entre{from{opacity:0;transform:translateX(calc(var(--vs,1) * 32px))}}
+@keyframes mo-vt-sort{to{opacity:0;transform:translateX(calc(var(--vs,1) * -40px))}}
+@keyframes mo-vt-entre{from{opacity:0;transform:translateX(calc(var(--vs,1) * 64px))}}

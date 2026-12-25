@@ -17,6 +17,15 @@
   function calme() {
     return R.classList.contains("leger") || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }
+  /* mode léger ou mouvement réduit : jamais de coupure, un fondu d'opacité (LEGER.fondu, ou WAAPI pour un petit élément) */
+  function fonduLeger(fn, el) {
+    if (window.ACO_FONDU) { window.ACO_FONDU(fn, el); return; }
+    if (window.LEGER && window.LEGER.fondu && !window.__acoVT) { window.LEGER.fondu(fn, { el: el }); return; }
+    fn();
+  }
+  function apparait(el, ms) {
+    if (el && el.animate && calme()) try { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms || 180, easing: "ease-out" }); } catch (e) {}
+  }
 
   /* ================================================================ mode clair / sombre */
   var MQ = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
@@ -40,11 +49,10 @@
   if (tb) tb.addEventListener("click", function () {
     var c = !clairEffectif();
     ecrire("acl-oral-mode", c ? "clair" : "sombre");
-    if (!calme()) {
-      R.classList.add("aco-bascule");
-      clearTimeout(appliquerMode.t);
-      appliquerMode.t = setTimeout(function () { R.classList.remove("aco-bascule"); }, 450);
-    }
+    if (calme()) { fonduLeger(appliquerMode); return; }
+    R.classList.add("aco-bascule");
+    clearTimeout(appliquerMode.t);
+    appliquerMode.t = setTimeout(function () { R.classList.remove("aco-bascule"); }, 450);
     appliquerMode();
   });
   appliquerMode();
@@ -183,6 +191,7 @@
     var r = $("nav.rail"); if (r) r.classList.remove("open");
     SRCH.hidden = false;
     SRCH.classList.remove("ouvre"); void SRCH.offsetWidth; SRCH.classList.add("ouvre");
+    apparait(SRCH, 180);
     R.style.overflow = "hidden";
     SQ.focus(); SQ.select();
     resultats();
@@ -198,6 +207,17 @@
       var fin = function () { window.__acoVT = 0; SRCH.style.viewTransitionName = ""; if (apres) apres(); };
       try { document.startViewTransition(fait).finished.then(fin, fin); return; }
       catch (e) { window.__acoVT = 0; SRCH.style.viewTransitionName = ""; }
+    }
+    if (calme() && SRCH.animate && !document.hidden) {
+      /* mode léger : la recherche s'efface en fondu, puis la page choisie s'ouvre */
+      var a;
+      try { a = SRCH.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: "ease-in", fill: "forwards" }); } catch (e) { a = null; }
+      if (a) {
+        var fini = false, suiteF = function () { if (fini) return; fini = true; fait(); try { a.cancel(); } catch (e) {} if (apres) apres(); };
+        a.onfinish = a.oncancel = suiteF;
+        setTimeout(suiteF, 400);
+        return;
+      }
     }
     fait();
     if (apres) apres();
@@ -286,7 +306,11 @@
     return GR[m] ? [GR[m].fr, GR[m].en] : ["", ""];
   }
   function nq(n) { return bi(n + (n > 1 ? " questions" : " question"), n + (n > 1 ? " questions" : " question")); }
-  function entrer(el) { if (el && !calme()) { el.classList.remove("entre"); void el.offsetWidth; el.classList.add("entre"); } }
+  function entrer(el) {
+    if (!el) return;
+    if (calme()) { apparait(el, 200); return; }
+    el.classList.remove("entre"); void el.offsetWidth; el.classList.add("entre");
+  }
   function accueil() {
     QS = charger();
     var h = '<div class="aco-modes">';

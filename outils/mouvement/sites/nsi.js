@@ -14,6 +14,8 @@
    - le voile du menu qui s'efface au lieu de disparaître. */
 window.MOUV_SITE = {
   main: "#page",
+  /* mode léger : menu, voile et recherche qui s'ouvrent ou se ferment dans un fondu (moteur, section F) */
+  calques: [[".lat", "ouvert"], [".voile", "on"], ["#srch", "on"]],
   /* blocs révélés au défilement (les widgets .w ont leurs propres animations : on révèle leur conteneur) */
   blocs: ".page>h2, .page>section.idee, .page>.boite, .page>.attendus, .page>.rangee, .page>p, .page>ul, .page>ol, .page>.code, .nav-ch, .exo, .q, [data-w], .rubrique, .carte-ch, .dossier-acc, .fiche>*, .bandeau-video",
   /* widgets, cartes mémoire et score du QCM : animés par le site ou par la signature ci-dessous */
