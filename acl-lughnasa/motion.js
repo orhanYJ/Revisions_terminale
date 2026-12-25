@@ -393,6 +393,12 @@ document.addEventListener("click", function(ev){
   if(!ev.target.closest) return;
   if(ev.target.closest("[data-showall]")) requestAnimationFrame(function(){ preparer(vue()); lecture(); });
   var b;
+  /* mode calme : la réponse retrouvée et le paquet redistribué se fondent */
+  if(calme() && (b = ev.target.closest("[data-reveal],[data-shuffle],[data-mode]"))){
+    var hb = b.closest(b.hasAttribute("data-reveal") ? ".cit-entry" : "[data-bank]");
+    if(hb) requestAnimationFrame(function(){ fondre(hb, false, 200); });
+    return;
+  }
   /* une citation retrouvée */
   if((b = ev.target.closest("[data-reveal]")) && !calme()){
     var carte = b.closest(".cit-entry"), hote = carte && carte.closest("[data-bank]");
@@ -426,12 +432,28 @@ document.addEventListener("click", function(ev){
    sous la nouvelle, qui se découvre depuis le dos de la reliure (de droite
    quand on revient en arrière). Sommaire et recherche se rangent pendant ce
    temps ; langue et mode clair / sombre passent en fondu. Sans transition de
-   vue (ancien navigateur), mouvement réduit ou mode léger : le site change
-   d'écran comme avant. */
+   vue (ancien navigateur), mouvement réduit ou mode léger : jamais de coupure,
+   un fondu court (LEGER.fondu, outils/leger). */
 var VT = !!document.startViewTransition, enVT = false, passe = false;
 function vtOk(){ return VT && !calme() && !R.classList.contains("leger") && !document.hidden && !enVT; }
+function fonduOk(){ return !vtOk() && !enVT && !document.hidden && !!(window.LEGER && LEGER.fondu); }
+function peutChanger(){ return vtOk() || fonduOk(); }
+/* petit fondu d'opacité, permis en mode calme (l'API Web Animations n'est pas touchée par html.leger) */
+function fondre(el, sortie, ms){
+  if(!el || !el.animate) return null;
+  try{ return el.animate(sortie ? [{opacity:1}, {opacity:0}] : [{opacity:0}, {opacity:1}], {duration:ms || 180, easing:sortie ? "ease-in" : "ease-out", fill:sortie ? "forwards" : "none"}); }catch(e){ return null; }
+}
 function transition(type, sens, maj){
-  if(!vtOk()){ maj(); return; }
+  if(!vtOk()){
+    if(!fonduOk()){ maj(); return; }
+    var f = LEGER.fondu(function(){
+      var sb = R.style.scrollBehavior;
+      R.style.scrollBehavior = "auto";
+      try{ maj(); } finally{ R.style.scrollBehavior = sb; }
+    }, {el:mainEl || document.body});
+    if(f){ enVT = true; var fin0 = function(){ enVT = false; }; f.finished.then(fin0, fin0); }
+    return;
+  }
   enVT = true;
   R.setAttribute("data-vt", type);
   R.setAttribute("data-vt-sens", sens || "avant");
@@ -470,7 +492,7 @@ function ranger(el){ if(el){ el.classList.remove("open"); document.body.style.ov
 window.MO_PAGE = function(e){
   if(passe) return;
   var ferme = aRanger; aRanger = null; clearTimeout(aRangerT);
-  if(!vtOk()){ ranger(ferme); return; }
+  if(!peutChanger()){ ranger(ferme); return; }
   e.stopImmediatePropagation();
   var av = cle(e.oldURL), ap = cle(e.newURL);
   var type = (av.split("/")[0] || "") === (ap.split("/")[0] || "") ? "onglet" : "page";
@@ -492,7 +514,7 @@ function partirDe(volet, route){
   return true;
 }
 addEventListener("click", function(e){
-  if(passe || !e.target.closest || !vtOk()) return;
+  if(passe || !e.target.closest || !peutChanger()) return;
   var t = e.target, el;
   if(sheetEl && sheetEl.classList.contains("open")){
     if((el = t.closest(".sheet-in a[href^='#']")) && partirDe(sheetEl, el.getAttribute("href").slice(1))){ e.stopPropagation(); return; }
@@ -518,11 +540,69 @@ addEventListener("click", function(e){
   }
 }, true);
 addEventListener("keydown", function(e){
-  if(e.key !== "Escape" || !vtOk()) return;
+  if(e.key !== "Escape" || !peutChanger()) return;
   var v = (searchEl && searchEl.classList.contains("open")) ? searchEl : (sheetEl && sheetEl.classList.contains("open")) ? sheetEl : null;
   if(!v) return;
   e.stopPropagation();
   transition("volet", "avant", function(){ ranger(searchEl); ranger(sheetEl); });
+}, true);
+
+/* mode calme : sommaire et recherche se fondent en s'ouvrant */
+[sheetEl, searchEl].forEach(function(v){
+  if(!v) return;
+  var ouvert = v.classList.contains("open");
+  new MutationObserver(function(){
+    var o = v.classList.contains("open");
+    if(o && !ouvert && (calme() || R.classList.contains("leger"))) fondre(v, false, 200);
+    ouvert = o;
+  }).observe(v, {attributes:true, attributeFilter:["class"]});
+});
+/* mode calme : les premiers résultats de recherche se fondent en apparaissant */
+var resEl = $(".search-res");
+if(resEl){
+  /* « vide » : rien que le message d'attente, sans résultat */
+  var vide = !$(".hit", resEl);
+  new MutationObserver(function(){
+    var v = !$(".hit", resEl);
+    if(vide && !v && (calme() || R.classList.contains("leger"))) fondre(resEl, false, 180);
+    vide = v;
+  }).observe(resEl, {childList:true});
+}
+/* QCM d'œuvre : question suivante, bilan, nouvelle partie ; en mode calme le contenu se fond
+   (en mode complet, qcm.js le fait arriver de la droite) ; la correction se fond partout */
+/* écouté en capture : le QCM redessine son contenu au clic, le bouton touché n'est plus dans la page après */
+document.addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest(".qcm button") : null, hote = b && b.closest(".qcm");
+  if(!hote) return;
+  var k = b.hasAttribute("data-k"), act = b.hasAttribute("data-act");
+  requestAnimationFrame(function(){ qcmFondu(hote, k, act); });
+}, true);
+function qcmFondu(hote, k, act){
+  if(k){
+    var x = hote.querySelectorAll(".qcm-expl, .qcm-actions");
+    [].forEach.call(x, function(el){
+      if(calme() || R.classList.contains("leger")) fondre(el, false, 200);
+      else if(el.animate) el.animate([{opacity:0, transform:"translateY(8px)"}, {opacity:1, transform:"none"}], {duration:300, easing:"cubic-bezier(.2,.8,.2,1)", fill:"backwards"});
+    });
+  } else if(act && (calme() || R.classList.contains("leger"))){
+    [].forEach.call(hote.children, function(el, i){ if(i >= 2) fondre(el, false, 200); });
+  }
+}
+/* mode calme : un volet « Mon analyse » se fond en s'ouvrant, s'efface avant de se refermer */
+document.addEventListener("click", function(e){
+  if(!(calme() || R.classList.contains("leger")) || !e.target.closest) return;
+  var s = e.target.closest("summary");
+  if(!s || e.target.closest("a, button, input, textarea")) return;
+  var d = s.parentElement;
+  if(!d || d.tagName !== "DETAILS") return;
+  var kids = [].filter.call(d.children, function(el){ return el !== s; });
+  if(!d.open){ requestAnimationFrame(function(){ if(d.open) kids.forEach(function(el){ fondre(el, false, 200); }); }); return; }
+  e.preventDefault();
+  if(d._mo) return;
+  var an = kids.map(function(el){ return fondre(el, true, 150); }), a = an.filter(Boolean)[0];
+  var fin = function(){ d._mo = null; d.open = false; an.forEach(function(x){ if(x) x.cancel(); }); };
+  d._mo = a || true;
+  if(a) a.onfinish = a.oncancel = fin; else fin();
 }, true);
 
 /* ---------- F. les volets « Mon analyse » s'ouvrent et se referment en douceur ---------- */

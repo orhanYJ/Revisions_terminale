@@ -156,9 +156,25 @@ if(filet && !calme()) rejouer(filet, "mo-trace", 1600);
    déplier / replier) sont rejoués dans une transition de vue : l'ancienne page glisse et
    s'efface, la nouvelle arrive du côté de l'onglet choisi ; le thème nuit / jour s'étend
    en cercle depuis son bouton. Le retour en haut se fait pendant la saisie, d'un coup. */
-var passe = false;
+var passe = false, enVT = false;
+/* petit fondu d'opacité, permis en mode calme (l'API Web Animations n'est pas touchée par html.leger) */
+function fondre(el, sortie, ms){
+  if(!el || !el.animate) return null;
+  try{ return el.animate(sortie ? [{opacity:1}, {opacity:0}] : [{opacity:0}, {opacity:1}], {duration:ms || 180, easing:sortie ? "ease-in" : "ease-out", fill:sortie ? "forwards" : "none"}); }catch(e){ return null; }
+}
+function sous(fn){ passe = true; try{ fn(); } finally { passe = false; } }
 function vt(fn, type, ms){
-  if(calme() || !document.startViewTransition){ fn(); return; }
+  if(enVT){ sous(fn); return; }
+  /* mode léger, « réduire les animations » ou navigateur sans transition de vue :
+     jamais de coupure, un fondu court (LEGER.fondu, outils/leger) */
+  if(calme() || !document.startViewTransition){
+    if(document.hidden || !window.LEGER || !LEGER.fondu){ sous(fn); return; }
+    var f = LEGER.fondu(function(){ R.style.scrollBehavior = "auto"; sous(fn); }, {el:document.querySelector("main") || document.body});
+    var fin0 = function(){ enVT = false; R.style.scrollBehavior = ""; };
+    if(f){ enVT = true; f.finished.then(fin0, fin0); } else fin0();
+    return;
+  }
+  enVT = true;
   R.setAttribute("data-mo-vt", type);
   /* la nouvelle page est saisie telle qu'elle sera : sans les transitions de couleur du thème */
   R.classList.add("mo-vt-net");
@@ -170,13 +186,13 @@ function vt(fn, type, ms){
       try{ fn(); } finally { passe = false; }
       if(ms) return new Promise(function(ok){ setTimeout(ok, ms); });
     });
-  }catch(e){ R.removeAttribute("data-mo-vt"); R.classList.remove("mo-vt-net"); fn(); return; }
-  var net = function(){ R.style.scrollBehavior = ""; R.classList.remove("mo-vt-net"); }, fin = function(){ R.removeAttribute("data-mo-vt"); };
+  }catch(e){ enVT = false; R.removeAttribute("data-mo-vt"); R.classList.remove("mo-vt-net"); fn(); return; }
+  var net = function(){ R.style.scrollBehavior = ""; R.classList.remove("mo-vt-net"); }, fin = function(){ enVT = false; R.removeAttribute("data-mo-vt"); };
   t.ready.then(net, net);
   t.finished.then(fin, fin);
 }
 document.addEventListener("click", function(ev){
-  if(passe || calme() || !document.startViewTransition || !ev.target.closest) return;
+  if(passe || enVT || !ev.target.closest) return;
   var b = ev.target.closest("#tabbar button[data-tab], #themeToggle, #quizRestart, .panel-tools button");
   if(!b || b.classList.contains("active")) return;
   ev.preventDefault(); ev.stopImmediatePropagation();
@@ -195,10 +211,37 @@ document.addEventListener("click", function(ev){
 }, true);
 var qs = document.getElementById("quizSelect");
 if(qs) document.addEventListener("change", function(ev){
-  if(passe || ev.target !== qs || calme() || !document.startViewTransition) return;
+  if(passe || enVT || ev.target !== qs) return;
   ev.stopImmediatePropagation();
   vt(function(){ qs.dispatchEvent(new Event("change")); }, "fondu", 0);
 }, true);
+
+/* lien direct vers une fiche (#id) : l'onglet change dans la même transition ;
+   écouté en capture, donc avant le site */
+addEventListener("hashchange", function(e){
+  if(passe || enVT) return;
+  e.stopImmediatePropagation();
+  vt(function(){ dispatchEvent(new HashChangeEvent("hashchange", {oldURL:e.oldURL, newURL:e.newURL})); }, "fondu", 70);
+}, true);
+/* la recherche commence ou s'efface : les fiches affichées se fondent (tous les modes, opacité seule) */
+var etat = document.getElementById("searchStatus");
+if(etat){
+  var cherche = etat.classList.contains("show");
+  new MutationObserver(function(){
+    var c = etat.classList.contains("show");
+    if(c === cherche) return;
+    cherche = c;
+    var k = 0;
+    [].forEach.call(document.querySelectorAll(".panel.active > .card:not(.hidden-by-search)"), function(x){
+      if(k > 14) return;
+      var r = x.getBoundingClientRect();
+      if(r.bottom < 0 || r.top > innerHeight) return;
+      k++;
+      if(calme()) fondre(x, false, 200);
+      else if(x.animate) x.animate([{opacity:0, transform:"translateY(14px)"}, {opacity:1, transform:"none"}], {duration:380, delay:k * 30, easing:"cubic-bezier(.2,.8,.2,1)", fill:"backwards"});
+    });
+  }).observe(etat, {attributes:true, attributeFilter:["class"]});
+}
 
 /* ---------- F. une fiche se déplie et se replie en glissant ----------
    La hauteur suit : le texte d'en dessous descend ou remonte au lieu de sauter.
@@ -212,6 +255,32 @@ function glisse(c, de, a, ms, apres){
   var an = c.animate([{height:de + "px"}, {height:a + "px"}], {duration:ms, easing:"cubic-bezier(.3,.7,.2,1)"});
   an.onfinish = an.oncancel = function(){ c.style.overflow = ""; if(apres) apres(); };
 }
+/* mode calme : la fiche se fond en s'ouvrant, son contenu s'efface avant qu'elle se replie */
+function gesteCalme(ev){
+  if(replie || !calme() || !ev.target.closest) return;
+  if(ev.type === "keydown" && ev.key !== "Enter" && ev.key !== " ") return;
+  var h2 = ev.target.closest("section.card > h2[role=button]");
+  if(!h2) return;
+  var c = h2.parentNode, kids = [].filter.call(c.children, function(k){ return k !== h2; });
+  if(c.classList.contains("collapsed")){
+    requestAnimationFrame(function(){ if(!c.classList.contains("collapsed")) kids.forEach(function(k){ fondre(k, false, 200); }); });
+    return;
+  }
+  ev.preventDefault(); ev.stopImmediatePropagation();
+  if(c._moReplie) return;
+  c._moReplie = true;
+  var an = kids.map(function(k){ return fondre(k, true, 150); }), a = an.filter(Boolean)[0];
+  var apres = function(){
+    c._moReplie = false;
+    replie = true;
+    try{ if(ev.type === "keydown") h2.dispatchEvent(new KeyboardEvent("keydown", {key:ev.key, bubbles:true})); else h2.click(); }
+    finally { replie = false; }
+    an.forEach(function(x){ if(x) x.cancel(); });
+  };
+  if(a) a.onfinish = apres; else apres();
+}
+document.addEventListener("click", gesteCalme, true);
+document.addEventListener("keydown", gesteCalme, true);
 function geste(ev){
   if(replie || calme() || !ev.target.closest) return;
   if(ev.type === "keydown" && ev.key !== "Enter" && ev.key !== " ") return;

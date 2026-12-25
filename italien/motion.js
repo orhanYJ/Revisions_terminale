@@ -118,21 +118,37 @@ window.scrollTo = function(a, b){
   if(passa && a && typeof a === "object") a = {top:a.top, left:a.left, behavior:"instant"};
   return scrollSite.apply(window, b === undefined ? [a] : [a, b]);
 };
+/* mode léger, « réduire les animations » ou navigateur sans transition de vue : jamais de
+   coupure, un fondu court (LEGER.fondu, outils/leger) */
+var inCorso = false;
+function fondu(fn){
+  if(inCorso || document.hidden || !window.LEGER || !LEGER.fondu){ senza(fn); return; }
+  var f = LEGER.fondu(function(){ senza(fn); }, {el:document.getElementById("contenuto")});
+  if(f){ inCorso = true; f.finished.then(libera, libera); }
+}
+function libera(){ inCorso = false; }
 function transizione(fn, verso){
-  if(calme() || !document.startViewTransition){ senza(fn); return; }
+  if(calme() || !document.startViewTransition){ fondu(fn); return; }
+  if(inCorso){ senza(fn); return; }
   R.setAttribute("data-mo-verso", verso || "salto");
   var vt;
-  try{ vt = document.startViewTransition(function(){ senza(fn); }); }
-  catch(e){ R.removeAttribute("data-mo-verso"); senza(fn); return; }
+  try{ inCorso = true; vt = document.startViewTransition(function(){ senza(fn); }); }
+  catch(e){ inCorso = false; R.removeAttribute("data-mo-verso"); senza(fn); return; }
   vt.finished.then(fine, fine);
-  function fine(){ R.removeAttribute("data-mo-verso"); }
+  function fine(){ inCorso = false; R.removeAttribute("data-mo-verso"); }
+}
+/* petit fondu d'opacité, permis en mode calme (l'API Web Animations n'est pas touchée par html.leger) */
+function sfuma(el, uscita, ms){
+  if(!el || !el.animate) return null;
+  try{ return el.animate(uscita ? [{opacity:1}, {opacity:0}] : [{opacity:0}, {opacity:1}], {duration:ms || 180, easing:uscita ? "ease-in" : "ease-out", fill:uscita ? "forwards" : "none"}); }catch(e){ return null; }
 }
 /* chaque geste qui change de chapitre est rejoué à l'intérieur de la transition :
    la fonction d'origine du site s'exécute telle quelle */
 document.addEventListener("click", function(ev){
-  if(passa || calme() || !document.startViewTransition) return;
+  if(passa || inCorso) return;
   var t = ev.target.closest ? ev.target.closest(".nav-cap button, #indice a, nav.tabs button, #risultati a") : null;
   if(!t || t.disabled) return;
+  if(t.matches("nav.tabs button") && t.classList.contains("att")) return;
   ev.preventDefault(); ev.stopImmediatePropagation();
   var verso = "salto";
   if(t.closest(".nav-cap")) verso = t === t.parentNode.firstElementChild ? "indietro" : "avanti";
@@ -253,6 +269,18 @@ function altezza(el, da, a, ms, dopo){
   an.onfinish = an.oncancel = function(){ el.style.overflow = ""; if(dopo) dopo(); };
 }
 if(btnIndice && indice) document.addEventListener("click", function(ev){
+  if(ripiega || !calme() || !ev.target.closest || ev.target.closest("#btn-indice") !== btnIndice) return;
+  /* mode calme : l'index se fond en s'ouvrant, s'efface avant de se refermer */
+  if(indice.classList.contains("aperto")){
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    if(indice._moChiude) return;
+    indice._moChiude = true;
+    var a = sfuma(indice, true, 150);
+    var dopo = function(){ indice._moChiude = false; ripiega = true; try{ btnIndice.click(); } finally { ripiega = false; } if(a) a.cancel(); };
+    if(a) a.onfinish = a.oncancel = dopo; else dopo();
+  } else requestAnimationFrame(function(){ if(indice.classList.contains("aperto")) sfuma(indice, false, 200); });
+}, true);
+if(btnIndice && indice) document.addEventListener("click", function(ev){
   if(ripiega || calme() || !ev.target.closest || ev.target.closest("#btn-indice") !== btnIndice) return;
   if(indice.classList.contains("aperto")){
     ev.preventDefault(); ev.stopImmediatePropagation();
@@ -268,6 +296,14 @@ if(btnIndice && indice) document.addEventListener("click", function(ev){
     });
   }
 }, true);
+
+/* la liste des résultats de recherche se fond en apparaissant (mode calme ; sinon CSS) */
+var risultati = document.getElementById("risultati"), cercaVisto = false;
+if(risultati) new MutationObserver(function(){
+  var vis = risultati.style.display === "block";
+  if(vis && !cercaVisto && calme()) sfuma(risultati, false, 180);
+  cercaVisto = vis;
+}).observe(risultati, {attributes:true, attributeFilter:["style"]});
 
 /* ---------- état initial ---------- */
 ultima = capAtt();

@@ -44,6 +44,15 @@ function anim(el, kf, o){
   try{ return el.animate(kf, o); }catch(e){ return null; }
 }
 function centre(el){ var r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+/* mode léger ou « réduire les animations » : pas de mouvement, mais jamais de coupure nette.
+   fondre() : petit fondu d'opacité (API Web Animations, non touchée par html.leger) ;
+   fonduPossible() : un changement d'écran passe par LEGER.fondu (outils/leger) */
+function fondre(el, sortie, duree){
+  if(!el || !el.animate) return null;
+  try{ return el.animate(sortie ? [{opacity:1}, {opacity:0}] : [{opacity:0}, {opacity:1}], {duration:duree || 180, easing:sortie ? "ease-in" : "ease-out", fill:sortie ? "forwards" : "none"}); }catch(e){ return null; }
+}
+var enVT = false;
+function fonduPossible(){ return !enVT && !document.hidden && !!(window.LEGER && LEGER.fondu); }
 var $ = function(s, r){ return (r || document).querySelector(s); };
 var $$ = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)); };
 
@@ -199,16 +208,29 @@ document.body.appendChild(boutonSon);
 var px = null, py = null, passe = false;
 addEventListener("pointerdown", function(e){ px = e.clientX; py = e.clientY; }, {capture:true, passive:true});
 /* .chap-txt et .vc-lien : cartes et liens du cours public (accueil, chapitre, index des notions) */
-var NAVIGUE = ".navitem, .index-cell, .authlink, .backlink, .dom-notion-link, .acard, .txcard, .rc-auteur, .tp-item, .serie-ban, .chap-txt, .vc-lien, .mx-lien, .hf-ago";
+var NAVIGUE = ".navitem, .index-cell, .authlink, .backlink, .dom-notion-link, .acard, .txcard, .rc-auteur, .tp-item, .serie-ban, .chap-txt, .vc-lien, .mx-lien, .hf-ago, .mln-tag.aut";
+/* onglets : ceux des pages, et dans le guide de l'explication « Suite » et les renvois vers un onglet */
+var ONGLETS = ".btnrow .pill, .chap-tabs .chap-tab, .gx-suite, .gx-mini";
 document.addEventListener("click", function(ev){
-  if(passe || calme() || !document.startViewTransition || !window.ReactDOM || !ReactDOM.flushSync) return;
-  var t = ev.target.closest ? ev.target.closest(NAVIGUE + ", .btnrow .pill, .chap-tabs .chap-tab, .burger") : null;
+  if(passe || enVT || !window.ReactDOM || !ReactDOM.flushSync) return;
+  var t = ev.target.closest ? ev.target.closest(NAVIGUE + ", " + ONGLETS + ", .burger") : null;
   if(!t || !root.contains(t) || t.disabled) return;
-  /* le menu du téléphone se déplie et se replie sous la barre, la page reste en place */
-  if(t.classList.contains("burger")){ R.setAttribute("data-mo-vt", "tiroir"); rejouer(t, ev, 0); return; }
-  var onglet = t.classList.contains("pill") || t.classList.contains("chap-tab");
+  var onglet = t.matches(ONGLETS);
   if(onglet && t.classList.contains("on")) return;
   if(t.classList.contains("navitem") && t.classList.contains("on")) return;
+  /* mode léger, « réduire les animations » ou navigateur sans transition de vue : un fondu court */
+  if(calme() || !document.startViewTransition){
+    if(!fonduPossible()) return;
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    var f = LEGER.fondu(function(){
+      passe = true;
+      try{ ReactDOM.flushSync(function(){ t.click(); }); } finally { passe = false; }
+    }, {el:$("main.main", root) || root});
+    if(f){ enVT = true; var fin0 = function(){ enVT = false; }; f.finished.then(fin0, fin0); }
+    return;
+  }
+  /* le menu du téléphone se déplie et se replie sous la barre, la page reste en place */
+  if(t.classList.contains("burger")){ R.setAttribute("data-mo-vt", "tiroir"); rejouer(t, ev, 0); return; }
   ev.preventDefault(); ev.stopImmediatePropagation();
   var r = t.getBoundingClientRect();
   R.style.setProperty("--vx", (px == null ? r.left + r.width / 2 : px) + "px");
@@ -227,9 +249,10 @@ document.addEventListener("click", function(ev){
    de glisser sous les yeux ; l'attente couvre le défilement vers l'ancre du cours public */
 function rejouer(t, ev, attendre){
   ev.preventDefault(); ev.stopImmediatePropagation();
-  function fin(){ R.removeAttribute("data-mo-vt"); }
+  function fin(){ enVT = false; R.removeAttribute("data-mo-vt"); }
   function net(){ R.style.scrollBehavior = ""; }
   try{
+    enVT = true;
     var vt = document.startViewTransition(function(){
       R.style.scrollBehavior = "auto";
       passe = true;
@@ -533,6 +556,26 @@ var VOLETS = [[".approf-btn", ".approf", ".approf-body"], [".domcard-head", ".do
   [".citecard-toggle", ".citecard", ".citecard-approf"], [".dtrans-head", ".dtrans", ".dtrans-body"],
   [".theme-toggle", ".themepick", ".theme-panel"], [".disp-toggle", ".dispset", ".disp-panel"]];
 var rejoue = false;
+/* mode calme : le volet se fond en s'ouvrant, s'efface avant de se refermer */
+document.addEventListener("click", function(ev){
+  if(rejoue || !calme() || !ev.target.closest) return;
+  for(var i = 0; i < VOLETS.length; i++){
+    var v = VOLETS[i], t = ev.target.closest(v[0]);
+    if(!t || !root.contains(t)) continue;
+    var boite = t.closest(v[1]);
+    if(!boite) return;
+    var b = $(v[2], boite);
+    if(b && b.offsetHeight > 1){
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      if(b._moReplie) return;
+      b._moReplie = true;
+      var a = fondre(b, true, 150);
+      var fini = function(){ b._moReplie = false; rejoue = true; try{ t.click(); } finally { rejoue = false; } if(a) a.cancel(); };
+      if(a) a.onfinish = a.oncancel = fini; else fini();
+    } else requestAnimationFrame(function(){ fondre($(v[2], boite), false, 200); });
+    return;
+  }
+}, true);
 document.addEventListener("click", function(ev){
   if(rejoue || calme() || !ev.target.closest) return;
   for(var i = 0; i < VOLETS.length; i++){
@@ -592,8 +635,9 @@ function series(inner){
 /* changer d'épisode : l'écran se rallume, la carte choisie fait une onde */
 document.addEventListener("click", function(ev){
   var c = ev.target.closest ? ev.target.closest(".serie-ep") : null;
-  if(!c || calme()) return;
+  if(!c) return;
   var f = $(".serie-frame");
+  if(calme()){ if(f && !c.classList.contains("on")) fondre(f, false, 220); return; }
   if(f && !c.classList.contains("on")) anim(f, [{opacity:.25, transform:"scale(.97)", filter:"blur(6px)"}, {opacity:1, transform:"none", filter:"blur(0)"}], {duration:650, easing:DOUX});
   anim(c, [{transform:"scale(.96)"}, {transform:"scale(1.03)", offset:.5}, {transform:"none"}], {duration:420, easing:RESSORT});
 }, true);
@@ -603,6 +647,8 @@ var retournees = new WeakSet(), nbRetournees = 0, toutesFete = false;
 document.addEventListener("click", function(ev){
   var f = ev.target.closest ? ev.target.closest(".flash") : null;
   if(!f || !root.contains(f)) return;
+  /* mode calme : la carte ne tourne pas, elle se fond d'une face à l'autre */
+  if(calme()){ fondre(f, false, 200); return; }
   requestAnimationFrame(function(){
     if(!f.classList.contains("flip")) return;
     if(retournees.has(f)) return;
@@ -634,7 +680,16 @@ var ioCartes = ("IntersectionObserver" in window) ? new IntersectionObserver(fun
 /* ---------- les citations : filtrer redistribue les fiches ---------- */
 document.addEventListener("click", function(ev){
   var c = ev.target.closest ? ev.target.closest(".citechip, .citetag, .citereset, .citecard-auteur, .filterbar .pill, .pill:not(.btnrow .pill)") : null;
-  if(!c || calme()) return;
+  if(!c) return;
+  if(calme()){
+    requestAnimationFrame(function(){
+      $$(".citecard, .acard, .txcard, .exitem", root).forEach(function(x){
+        var r = x.getBoundingClientRect();
+        if(r.bottom >= 0 && r.top <= innerHeight) fondre(x, false, 200);
+      });
+    });
+    return;
+  }
   requestAnimationFrame(function(){ requestAnimationFrame(function(){
     var k = 0;
     $$(".citecard, .acard, .txcard, .exitem", root).forEach(function(x){

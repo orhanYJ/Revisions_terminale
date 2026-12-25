@@ -125,8 +125,8 @@ html.mo .search.open{view-transition-name:acl-recherche}
 @media (prefers-reduced-motion:no-preference){
   html.mo[data-vt]::view-transition-old(root),html.mo[data-vt]::view-transition-new(root){mix-blend-mode:normal}
   html.mo[data-vt]::view-transition-old(root){animation:none}
-  html.mo[data-vt="page"]::view-transition-new(root){animation:mo-vt-feuille .46s cubic-bezier(.3,.7,.2,1) both}
-  html.mo[data-vt="onglet"]::view-transition-new(root){animation:mo-vt-feuille .34s cubic-bezier(.3,.7,.2,1) both}
+  html.mo[data-vt="page"]::view-transition-new(root){animation:mo-vt-feuille .52s cubic-bezier(.3,.7,.2,1) both}
+  html.mo[data-vt="onglet"]::view-transition-new(root){animation:mo-vt-feuille .42s cubic-bezier(.3,.7,.2,1) both}
   html.mo[data-vt-sens="arriere"]::view-transition-new(root){animation-name:mo-vt-feuille-retour}
   html.mo[data-vt="volet"]::view-transition-new(root){animation:none}
   html.mo[data-vt="langue"]::view-transition-new(root){animation:mo-vt-fondu .3s ease-out both}
@@ -135,7 +135,8 @@ html.mo .search.open{view-transition-name:acl-recherche}
   html.mo::view-transition-old(acl-sommaire){animation:mo-vt-sommaire .3s cubic-bezier(.4,0,.6,1) both}
   html.mo::view-transition-old(acl-recherche){animation:mo-vt-recherche .26s ease-out both}
 }
-html.leger::view-transition-group(*),html.leger::view-transition-old(*),html.leger::view-transition-new(*){animation:none !important}
+/* en mode léger, seul le fondu de secours (LEGER.fondu, html[data-fondu]) reste */
+html.leger:not([data-fondu])::view-transition-group(*),html.leger:not([data-fondu])::view-transition-old(*),html.leger:not([data-fondu])::view-transition-new(*){animation:none !important}
 @keyframes mo-vt-feuille{
   from{opacity:.55;-webkit-mask-image:linear-gradient(90deg,#000 44%,rgba(0,0,0,.5) 49%,transparent 54%);mask-image:linear-gradient(90deg,#000 44%,rgba(0,0,0,.5) 49%,transparent 54%);
     -webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:100% 0;mask-position:100% 0}

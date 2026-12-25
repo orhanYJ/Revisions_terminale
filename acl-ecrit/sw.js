@@ -39,7 +39,7 @@
   };
 })();
 /* demenagement:fin */
-const CACHE = 'acl-ecrit-v53';
+const CACHE = 'acl-ecrit-v54';
 const PREFIXE = 'acl-ecrit-';   /* à l'activation, seuls les anciens caches de CE site sont effacés : les autres sites (même origine) gardent les leurs */
 const ASSETS = [/* compte */ '../commun/compte/compte.js?v=e1d4c6d4', '../commun/compte/firebase-auth.js?v=46f4ac77' /* fin compte */, './', './index.html', './manifest.json', './icon-192.png', './icon-512.png', /* par-coeur */ './par-coeur.js?v=bc6e3868', './par-coeur-data.js?v=aabbe152'];
 self.addEventListener('install', e => {
